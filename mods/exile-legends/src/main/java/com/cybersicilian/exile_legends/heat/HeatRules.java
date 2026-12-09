@@ -9,7 +9,8 @@ package com.cybersicilian.exile_legends.heat;
 public final class HeatRules {
     private HeatRules() {}
 
-    public enum Source { FIRE, LAVA }
+    /** A loose flame, a lava flow, or a hearth: a campfire or a furnace as it lights, hot on its side walls only. */
+    public enum Source { FIRE, LAVA, HEARTH }
 
     public enum Reaction {
         NONE,
@@ -24,7 +25,11 @@ public final class HeatRules {
     /** {@code warmRoom}: the block is inside a closed room whose climate is above freezing. */
     public static Reaction react(HeatTable.Material m, Source source, HeatTable table, boolean warmRoom) {
         if (m == null || m.never()) return Reaction.NONE;
-        double c = source == Source.LAVA ? table.lavaC : table.fireC;
+        double c = switch (source) {
+            case LAVA -> table.lavaC;
+            case FIRE -> table.fireC;
+            case HEARTH -> table.hearthC;
+        };
         if (m.thaws()) return warmRoom ? Reaction.THAW : Reaction.NONE;
         if (m.ignitesAt(c)) return Reaction.IGNITE;
         if (source == Source.LAVA && m.meltsAt(c)) return Reaction.MELT;

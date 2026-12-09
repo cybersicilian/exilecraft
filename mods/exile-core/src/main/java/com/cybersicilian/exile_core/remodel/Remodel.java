@@ -35,6 +35,8 @@ public record Remodel(ResourceLocation entity, String model, float shadow, Strin
     /** Every remodel. A new one needs its row here and its draft in tools/textures/creatures.py. */
     public static final List<Remodel> ALL = List.of(
             of("naturalist:rat", 0.3F, "brown", "sleep", "sit", "swim", "standing", "run", "walk", "idle"),
+            // Exile Legends' black rat (Rattus rattus, the store raider) wears the same model in its black coat
+            of("exile_legends:rat", 0.3F, "black", "swim", "run", "walk", "idle"),
             of("naturalist:butterfly", 0.15F, "monarch", "fly", "idle"),
             of("naturalist:caterpillar", 0.15F, "caterpillar", "crawl", "idle"),
             of("naturalist:firefly", 0.15F, "firefly", "fly", "walk", "idle").glow("isGlowing"),

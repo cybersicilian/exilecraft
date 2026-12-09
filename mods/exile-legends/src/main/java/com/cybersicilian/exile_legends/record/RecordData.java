@@ -48,6 +48,8 @@ public final class RecordData extends SavedData {
     final List<FoundingRecord.Relation> relations = new ArrayList<>();
     final List<Slot> slots = new ArrayList<>();
     final List<String> books = new ArrayList<>();
+    /** Ids of the books already put out at their home site ({@link RecordShelves}). */
+    final Set<String> shelved = new HashSet<>();
     /** Commons town id to the Record figure who founded it. */
     final Map<UUID, Integer> townFounders = new LinkedHashMap<>();
     /** Commons towns already looked at, so each is checked once. */
@@ -93,6 +95,7 @@ public final class RecordData extends SavedData {
         slots.clear();
         for (FoundingRecord.Site s : r.sites()) slots.add(new Slot(s));
         books.clear();
+        shelved.clear();
         for (LoreBooks.Book b : written) books.add(b.toJson());
         setDirty();
     }
@@ -151,6 +154,9 @@ public final class RecordData extends SavedData {
         ListTag bs = new ListTag();
         for (String b : books) bs.add(StringTag.valueOf(b));
         tag.put("books", bs);
+        ListTag sh = new ListTag();
+        for (String b : shelved) sh.add(StringTag.valueOf(b));
+        tag.put("shelved", sh);
         CompoundTag towns = new CompoundTag();
         townFounders.forEach((k, v) -> towns.putInt(k.toString(), v));
         tag.put("town_founders", towns);
@@ -196,6 +202,7 @@ public final class RecordData extends SavedData {
             d.slots.add(s);
         }
         for (Tag raw : tag.getList("books", Tag.TAG_STRING)) d.books.add(raw.getAsString());
+        for (Tag raw : tag.getList("shelved", Tag.TAG_STRING)) d.shelved.add(raw.getAsString());
         CompoundTag towns = tag.getCompound("town_founders");
         for (String k : towns.getAllKeys()) {
             try {

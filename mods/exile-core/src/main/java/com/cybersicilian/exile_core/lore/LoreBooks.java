@@ -60,6 +60,8 @@ public final class LoreBooks {
     public static final Supplier<Item> NOTE = ITEMS.register("note", () -> new BookItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<AttachmentType<Library>> LIBRARY = ATTACHMENTS.register("library", () -> AttachmentType.serializable(Library::new).copyOnDeath().build());
     private static final Map<ResourceLocation, Definition> DEFINITIONS = new LinkedHashMap<>();
+    /** Books a world writes as it runs (Exile Legends' Founding Record), by the source that set them, beside the pack's. */
+    private static final Map<String, Map<ResourceLocation, Definition>> WORLD = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Set<String> KINDS = Set.of("journal", "letter", "note", "field_notes", "treatise");
     private LoreBooks() {}
 
@@ -77,6 +79,36 @@ public final class LoreBooks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer player)) return;
         if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof LecternBlockEntity lectern) || !isLoreBook(lectern.getBook())) return;
         if (read(player, bookOf(lectern.getBook()))) { e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS); }
+    }
+
+    /**
+     * Sets the books one source wrote for this world ({@code source} names it, "exile_legends:record"), replacing what it
+     * set before; an empty list clears them. They read, log and reopen as the data-pack books do. Server thread.
+     */
+    public static void worldBooks(String source, java.util.Collection<Definition> books) {
+        Map<ResourceLocation, Definition> byId = new LinkedHashMap<>();
+        for (Definition d : books) if (KINDS.contains(d.kind()) && !d.text().isEmpty()) byId.put(d.id(), d);
+        if (byId.isEmpty()) WORLD.remove(source);
+        else WORLD.put(source, Map.copyOf(byId));
+    }
+
+    /** A pack book by id, else a world's. */
+    private static Definition definition(ResourceLocation key) {
+        if (key == null) return null;
+        Definition d = DEFINITIONS.get(key);
+        if (d != null) return d;
+        for (Map<ResourceLocation, Definition> books : WORLD.values()) if ((d = books.get(key)) != null) return d;
+        return null;
+    }
+
+    /** A copy of a book to put in the world: a folded note for a letter or note, else a bound lore book. */
+    public static ItemStack copy(Definition def) {
+        boolean sheet = def.kind().equals("letter") || def.kind().equals("note");
+        ItemStack stack = new ItemStack(sheet ? NOTE.get() : BOOK.get());
+        CompoundTag tag = new CompoundTag();
+        tag.putString("book", def.id().toString());
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return stack;
     }
 
     private static boolean isLoreBook(ItemStack stack) { return stack.is(BOOK.get()) || stack.is(NOTE.get()); }
@@ -134,7 +166,7 @@ public final class LoreBooks {
     /** Reading a physical copy records the first location and applies its reward once. */
     public static boolean read(ServerPlayer player, String id) {
         ResourceLocation key = ResourceLocation.tryParse(id);
-        Definition def = key == null ? null : DEFINITIONS.get(key);
+        Definition def = definition(key);
         if (def == null) return false;
         Library library = player.getData(LIBRARY);
         if (library.record(key.toString(), player)) {
@@ -176,7 +208,7 @@ public final class LoreBooks {
     public static boolean open(ServerPlayer player, String id) {
         if (id.startsWith(WRITTEN)) return openWritten(player, id);
         ResourceLocation key = ResourceLocation.tryParse(id);
-        Definition def = key == null ? null : DEFINITIONS.get(key);
+        Definition def = definition(key);
         if (def == null || !player.getData(LIBRARY).has(key.toString())) return false;
         show(player, def); return true;
     }
@@ -202,7 +234,7 @@ public final class LoreBooks {
         Library library = player.getData(LIBRARY);
         for (String id : library.entries.getAllKeys()) {
             ResourceLocation key = ResourceLocation.tryParse(id);
-            Definition def = key == null ? null : DEFINITIONS.get(key);
+            Definition def = definition(key);
             if (def == null) continue;
             CompoundTag at = library.entries.getCompound(id);
             out.add(new LedgerPlaces.Place(def.title(), BOOK_PLACE, "", at.getInt("x"), at.getInt("y"), at.getInt("z"),
@@ -226,7 +258,7 @@ public final class LoreBooks {
                 continue;
             }
             ResourceLocation key = ResourceLocation.tryParse(id);
-            Definition def = key == null ? null : DEFINITIONS.get(key);
+            Definition def = definition(key);
             if (def == null) continue;
             CompoundTag row = library.entries.getCompound(id).copy();
             row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());

@@ -10930,3 +10930,50 @@ so filling the gaps would add a dozen blocks with no verb of their own. All 14 r
 `replaced_by create:white_sail`; the datapack's ten fixed sail recipes are deleted and the ledger's cut rule removes
 the mod's own by output. Create Wooden Sails, cut earlier for these, now points at Create's sail too. The
 Things and Misc decor subsystem's Create part link is now the andesite casing in the casing trapdoors.
+
+## A hearth's side wall is 260 C: hay catches, wood and wool don't (#177; 2026-12-09)
+
+Exile Legends' heat hook (`heat/HeatEvents.java`) now also fires when a campfire or furnace lights, as a third source,
+the hearth, beside fire (600 C) and lava (1000 C). It heats the four side walls only, so the hay under a signal fire
+and the block over a stove are left alone. Its default is 260 C (`"hearth"` in `legends/heat/materials.json`): of the
+table's rows only hay (250 C) catches, so a stove set against a plank wall is safe, as players build them, while a hay
+bale stacked against one is the danger the Founding Record's smith warns of. Fire, not vanilla, decides here (vanilla
+never burns anything from a hearth), at the same three-in-ten chance per lighting. A lit hearth in a closed warm room
+also thaws ice and snow, as a fire does. "Indoors" for thawing is now Core's room scan (`RoomClimates.inRoom`), with
+the sky check kept only as the cheap first test. The materials file is the heat table: #52 closed without block heat
+points.
+
+## CelesTech implants on Core's body; Create pipes and ChemLib gases for CelesTech (#939, #940)
+
+Defaults under README rule 10; Ian can overrule any.
+
+1. **CelesTech keeps its surgery; Core sets the strength (#939).** The hook planned a fork that moves CelesTech's
+   implants into Core's slots. CelesTech has no fork, and its implant table, surgery chair, zones, neural load and body
+   energy already are the implant game (#450's clean room, the Act 8-10 recipes). So Core reads them instead: each
+   implant works at the strength of the Core body part its zone sits in (Core's own floor rule), and the learning
+   implant raises skill XP, not vanilla XP. Core's placeholder implants (optic lens, regulator, servo, frame) are left
+   to #240. Code-only effects (climbing, magnetic hands, camouflage) keep CelesTech's on/off rule; scaling them would
+   mean a number on each verb.
+2. **Implant tiers II and III stay (the hook's merge dropped).** CelesTech keeps one implant per family; a tier II or III
+   item installed over it upgrades it in place, so "one implant per kind" already holds in the body. The tier items
+   stay as each act's grade (II Act 9, III Act 10, pacing #1084), as Ian's 2026-12-01 card kept chip and tank tiers.
+3. **CelesTech's tanks stay; its pipes are cut (#940).** The hook cut the pipes, gas pipes and tanks I-V. Ian's
+   2026-12-01 card un-merged tank tiers 2-5, so the tank family stays and tier 1 with it. The nine pipes are cut to
+   Create's fluid pipe: CelesTech's machines open their liquid and gas ports to Create's pipes, pumps, valves and tanks
+   (`#exile_core:celestech_fluid_conduits`), the face's port picked on the machine's screen as before.
+4. **One hydrogen, oxygen, helium, argon and nitrogen: ChemLib's (#940).** CelesTech's code reaches every fluid through
+   one holder; for these five it now answers with ChemLib's, so the gas centrifuge, cryogenizer, thermoelectric
+   generator and condensers make and take ChemLib's. The arc furnace and the star-core condensers take `#c:argon` and
+   `#c:helium`, which now hold ChemLib's only. Liquid gases, deuterium, nebula and enriched gas, air and plasma stay
+   CelesTech's.
+
+## Bestiary page level and the book on a lectern (#242, 2026-12-09)
+
+1. **A page's level is the last one you studied in the flesh.** Since #1835 every monster rolls its own level from
+   its band, so a species page has no single true level. The page shows the species' usual level (`level` in its page
+   file) until the player kills or sketches one; from then on it shows that one's level (`exile_core:mob_level`),
+   and the skull pips compare that against yours. A catch, a fish or a field-notes book still studies the species
+   without changing its level. The individual's own level is on the look-at card (#2475).
+2. **The Bestiary goes on a lectern** (`#minecraft:lectern_books`). Using the lectern opens the Bestiary, never
+   vanilla's blank book; each reader sees their own pages, since studies live on the player. Sneaking with an empty
+   hand takes it back. One click to read, one to take, no menu.
