@@ -10871,3 +10871,22 @@ Defaults under README rule 10; Ian can overrule any.
    elder redwood chamber, gunsmithing in its cellar, gemcutting at the survey post, enchanting and warding at the
    observatory, performance at the hedge hut. The Act 3 and Act 4 story books (Workshop Stoppage, The Foundry Below),
    placed nowhere until now, lie in the lost expedition's chest.
+
+## Alchemy's field draughts get their readers (#86; 2026-12-09)
+
+Sensible defaults for the custom effects that had no consumer (`alchemy/FieldVerbs`, `alchemy/SenseVerbs`). Starting
+numbers (don't block on balance).
+
+1. **Legion is one more summon** on Iron's spells whose level is their count (Raise Dead, Summon Vex): +1 spell level
+   while the flask lasts. Single-creature summons are unchanged.
+2. **Round trip goes to the respawn point** (bed or anchor without spending a charge, else world spawn). The rift back
+   stands there 60 seconds; it takes you only once you have stepped out of it and back in.
+3. **Tether picks the nearest awake party member**, this world first; with no one awake it does nothing.
+4. **Wrecker's doubles crate bite weight per grade; sounding shows what bit as Tide's echo rod does** (Tide FORK.md
+   change 17, `crate_weight` and `sees_hook`).
+5. **Wary reads a tag** (`#exile_core:wary_shows`: pressure plates, tripwires, TNT, powder snow, dripstone, magma) plus
+   loose falling blocks over air; gas pockets join the tag when they exist. **Survey's Dissonance** reads
+   `#exile_core:dissonant_ground`, empty until the Dissonance has ground blocks.
+6. **Hearthblood is a body cold pip per grade** (`Resistances.addBody`), on top of what is worn, capped at +3.
+7. **Left open:** the tensile draught (gravity flip) and gilt oil (more coin from kills, against "coins can't be
+   made"'s spirit) still have no reader.

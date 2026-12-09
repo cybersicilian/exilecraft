@@ -124,6 +124,12 @@ final class AlchemyInstants {
                 return blink(player);
             }
             case "ruddle" -> ruddle(player);
+            case FieldVerbs.TETHER -> {   // to the nearest awake party member (#86)
+                return FieldVerbs.tether(player);
+            }
+            case FieldVerbs.ROUND_TRIP -> {   // home, and a rift back (#86)
+                return FieldVerbs.roundTrip(player);
+            }
             case "turnabout" -> {   // the pack has no animal sexes (#316's genome has none): a resting breeder is ready again
                 boolean any = false;
                 for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) any |= creature(a, action, grade);

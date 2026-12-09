@@ -137,6 +137,11 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     block still does not). Which fish come still follows each fish's conditions. Exile Wilderness's `WaterLife` lends
     the streams and lakes, which lie in land biomes, a river biome's spawn list.
 
+17. **Crates and the echo by angler.** `CatchGates` also takes `"crate_weight"` (`ToDoubleFunction<Player>`), a factor
+    on every crate's bite weight for that angler's hook (`CrateData.weight`), and `"sees_hook"` (`Predicate<Player>`):
+    an angler it says yes to learns what bit, as the echo rod shows it (`TideFishingHook`). Exile Core sends both from
+    alchemy's wrecker's and sounding draughts (#86).
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

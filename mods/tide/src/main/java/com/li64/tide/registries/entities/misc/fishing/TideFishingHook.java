@@ -502,7 +502,8 @@ public class TideFishingHook extends Projectile {
                 this.getEntityData().set(DATA_BITING, true);
                 if (getPlayerOwner() != null) {
                     this.selectCatch(rod);
-                    if (rod.is(TideItems.ECHO_FISHING_ROD)) {
+                    // Exilecraft fork (FORK.md, change 17): another mod may show an angler what bit, as the echo rod does.
+                    if (rod.is(TideItems.ECHO_FISHING_ROD) || CatchGates.seesHook(getPlayerOwner())) {
                         ServerPlayer serverPlayer = (ServerPlayer) getPlayerOwner();
                         if (catchType == CatchType.ITEM || catchType == CatchType.FISH) {
                             if (!hookedItems.isEmpty() && !hookedItems.get(0).isEmpty())

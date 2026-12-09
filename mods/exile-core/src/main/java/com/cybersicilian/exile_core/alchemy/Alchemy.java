@@ -26,6 +26,7 @@ public final class Alchemy {
         NeoForge.EVENT_BUS.register(new SenseVerbs());
         NeoForge.EVENT_BUS.register(new OilVerbs());
         NeoForge.EVENT_BUS.register(new WildVerbs());
+        NeoForge.EVENT_BUS.register(new FieldVerbs());
         NeoForge.EVENT_BUS.register(new ReagentDraughts());
         ReagentBrews.init();
         ReagentOils.init();

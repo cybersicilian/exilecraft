@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -40,6 +41,7 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
  * {@code exile_core:resistances}, plus what a mod reads off the stack ({@link #add}: Exile Tinkers, its material).
  * Armour counts from its slot, and clothes and cloaks from their vanity place; armour worn there is a look only.
  * Damage in the tag {@code exile_core:resists/<id>} lands by the wearer's pips, and so does a sickness's dose.
+ * What the body itself resists for a while (a brewed draught: hearthblood's cold) adds through {@link #addBody}.
  */
 public final class Resistances {
     private static final Codec<Resist> NAME = Codec.STRING.comapFlatMap(
@@ -54,6 +56,8 @@ public final class Resistances {
 
     private static final List<BiFunction<ItemStack, HolderLookup.Provider, Resists>> SOURCES = new CopyOnWriteArrayList<>();
 
+    private static final List<Function<LivingEntity, Resists>> BODY = new CopyOnWriteArrayList<>();
+
     private Resistances() {}
 
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
@@ -65,6 +69,9 @@ public final class Resistances {
 
     /** Adds what a mod reads off a stack: the stack and the registries in, its pips out. */
     public static void add(BiFunction<ItemStack, HolderLookup.Provider, Resists> source) { SOURCES.add(source); }
+
+    /** Adds pips a creature has on itself rather than worn: the creature in, its pips out. */
+    public static void addBody(Function<LivingEntity, Resists> source) { BODY.add(source); }
 
     /** One piece's pips. */
     public static Resists of(ItemStack stack, HolderLookup.Provider registries) {
@@ -87,6 +94,7 @@ public final class Resistances {
                 if (s.getItem() instanceof ClothesItem || s.getItem() instanceof CloakItem) out = out.plus(of(s, registries));
             }
         }
+        for (Function<LivingEntity, Resists> b : BODY) out = out.plus(b.apply(e));
         return out;
     }
 

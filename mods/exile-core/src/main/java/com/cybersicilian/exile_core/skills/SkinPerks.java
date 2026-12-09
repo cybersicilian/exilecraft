@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -42,7 +44,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       behind it) is washed away, and any acid effect ends.</li>
  *   <li><b>Resilience's Hard Head</b>: a blow can't daze you: no nausea or blindness lands in the moment a blow does.</li>
  *   <li><b>Afterglow's Glow</b>: while you carry a radiation dose, you light the dark round you (a light that moves
- *       with you, and a faint green shimmer).</li>
+ *       with you, and a faint green shimmer). Others light a player the same way through {@link #lightsWhile}
+ *       (alchemy's lantern draught, #86).</li>
  *   <li><b>Afterglow's Hear It Tick</b>: you hear a radiation hot spot as a counter would, softly, without holding
  *       one.</li>
  * </ul>
@@ -60,7 +63,18 @@ public final class SkinPerks {
     /** Hear It Tick: each player's last reading, in clicks a second. */
     private static final Map<UUID, Double> RATE = new ConcurrentHashMap<>();
 
+    /** Other reasons a player lights the dark round them, as Glow does (alchemy's lantern draught). */
+    private static final List<Predicate<ServerPlayer>> LIGHTERS = new CopyOnWriteArrayList<>();
+
     private SkinPerks() {}
+
+    /** Lights the dark round a player while {@code when} holds, with Glow's moving light. */
+    public static void lightsWhile(Predicate<ServerPlayer> when) { LIGHTERS.add(when); }
+
+    private static boolean lit(ServerPlayer p) {
+        for (Predicate<ServerPlayer> l : LIGHTERS) if (l.test(p)) return true;
+        return false;
+    }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SkinPerks::onHarm);
@@ -112,7 +126,7 @@ public final class SkinPerks {
             return;
         }
         if (wet(p) && ExileSkills.has(p, WASH_OFF)) washOff(p);
-        if (ExileSkills.has(p, GLOW) && dosed(p)) glow(p);
+        if ((ExileSkills.has(p, GLOW) && dosed(p)) || lit(p)) glow(p);
         else douse(p);
     }
 
