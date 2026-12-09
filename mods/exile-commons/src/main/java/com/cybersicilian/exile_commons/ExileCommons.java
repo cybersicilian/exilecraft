@@ -43,6 +43,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)
         com.cybersicilian.exile_commons.world.TownShop.init();   // counter gifts and deals (#2508), everyday errands (#2279)
         com.cybersicilian.exile_commons.world.Humblebrag.init();   // townsfolk who see you work a skill at 99 (#2104)
+        com.cybersicilian.exile_commons.world.NightWatch.init();   // Watchkeeping: a night on a town's walls or roofs (#1008)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);

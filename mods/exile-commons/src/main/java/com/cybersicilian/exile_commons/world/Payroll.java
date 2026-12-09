@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.StockpileAccess;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
@@ -24,6 +25,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -43,6 +45,8 @@ public final class Payroll {
     public static final double VIEW = 16;
     /** Ticks between reminders over the in crate while a worker waits unpaid. */
     public static final int REMIND_EVERY = 200;
+    /** A station worker's day wage paid from the in crates: trains the employer's Middle Management (act_xp/niche.json). */
+    public static final ResourceLocation PAID_WAGE = com.cybersicilian.exile_commons.ExileCommons.id("paid_wage");
 
     private Payroll() {
     }
@@ -99,7 +103,11 @@ public final class Payroll {
         boolean paying = due && take(level, WorkCrates.supply(level, station), station, wage);
         Wages.Settled s = job.account.settle(day, paying);
         job.account = s.account();
-        if (paying) b.town.settlement.market.addTreasury(wage);
+        if (paying) {
+            b.town.settlement.market.addTreasury(wage);
+            // Middle Management (#1008): the employer, if awake, once for each worker's day wage paid
+            NicheActs.credit(Characters.awake(level.getServer(), job.employer), PAID_WAGE, null, 0);
+        }
         if (paying || s.newMiss()) b.data.setDirty();
         return switch (s.outcome()) {
             case PAID -> Pay.PAID;

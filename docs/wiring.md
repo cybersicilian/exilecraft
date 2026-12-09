@@ -23,7 +23,10 @@ Tables:
   (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and Exile Legends'
   `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
   `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
-  `copy`). Still without a hook: #1008. `event/CrimeActs` names the five crime acts that need no law (#1501,
+  `copy`). Other mods credit through it too (#1008): Exile Tinkers' bench salvage (`exile_tinkers:salvage`, Salvage,
+  a `Plan.act()`), Exile Commons' `Payroll.payday` (`exile_commons:paid_wage`, the employer's Middle Management) and
+  `world/NightWatch` (`exile_commons:night_watch`, Watchkeeping on a town's walls and roofs at night). Still without a
+  hook: Getting Lost, Bushcraft and Property (#1008). `event/CrimeActs` names the five crime acts that need no law (#1501,
   `act_xp/crime.json`) and `crime/` fires them and their unlocks and perks: `loot_body` (`crime/Looting`: a
   `#exile_core:niche/searchable` kill, a boss or a raider kept until searched, then a held sneak-use by it; it rolls
   Pickpocketing's pockets table), `plunder` and `grave_rob` (`crime/Stores`: goods carried off from a container in a

@@ -100,5 +100,8 @@
   "exile_core:navigate": { "skill": "navigation", "xp": 3 },
   "exile_core:hurt": { "skill": "self_awareness", "xp": 2, "per_level": 0.5 },
   "exile_core:winded": { "skill": "self_awareness", "xp": 4 },
-  "exile_core:read_figures": { "skill": "precision", "xp": 3 }
+  "exile_core:read_figures": { "skill": "precision", "xp": 3 },
+  "exile_tinkers:salvage": { "skill": "salvage", "xp": 3, "per_level": 1 },
+  "exile_commons:paid_wage": { "skill": "middle_management", "xp": 5 },
+  "exile_commons:night_watch": { "skill": "watchkeeping", "xp": 3 }
 }

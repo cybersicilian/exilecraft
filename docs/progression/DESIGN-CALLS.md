@@ -11266,3 +11266,14 @@ Agent defaults (rule 10), `exile_frontier/exile/townsfolk/piglin_prisoner.json`:
 3. **It is drawn as a piglin.** A resident file may name `species` (ResidentDefinition), set on the townsperson so
    the body follows the species; its look is the piglin palette (bristle tone, pig ears, snout) in the refugee's
    clothes.
+
+## Niche skills: Salvage, Middle Management and Watchkeeping hooks (#1008, 2026-12-09)
+
+Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
+1. **Salvage trains from bench salvage** (`exile_tinkers:salvage`, #2415): 3 XP plus 1 for each part that comes off.
+   It still trains Smithing too, as assembly does; one act may train two skills. Machines and wrecks join later.
+2. **Middle Management trains when a station worker's day wage is paid** (`exile_commons:paid_wage`, 5 XP, once a
+   worker a day), to the employer while awake. Flat, not scaled by the wage, so cheap hands train as well as dear ones.
+3. **Watchkeeping is a lookout, not high ground** (`exile_commons:night_watch`, 3 XP each 30 s): at night over the
+   spot, in a town's bounds, under the open sky, with ground 4 or more blocks down within 2 blocks. A hilltop with no
+   drop beside it does not count. Spotting a raid first is not yet credited.
