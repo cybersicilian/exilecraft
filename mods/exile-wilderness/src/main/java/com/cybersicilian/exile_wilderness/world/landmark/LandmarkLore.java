@@ -150,6 +150,25 @@ public final class LandmarkLore {
         return Charting.mark(book("Journal of " + p.keeper.split(" ")[0], p.keeper, pages), p, 2);
     }
 
+    /** The drowned bell tower: the Tolling Ring's keeper on why the bell still rings in a storm. */
+    public static ItemStack bellKeeperLog(LandmarkPiece p, RandomSource rnd) {
+        String toward = p.towardFoundry();
+        List<String> pages = new ArrayList<>();
+        pages.add("Log of " + p.name + ". " + p.founder + " hung the bell here to call the marsh-farms in from the fog.");
+        List<String> pool = new ArrayList<>(List.of(
+                "The water came up a hand a year. We raised the floor twice and then stopped raising anything.",
+                "Since the Starfall the bell rings with no wind and no rope, always toward the " + toward + ".",
+                "Storm nights it tolls the count of those who have not come home. I stopped counting along with it.",
+                "The frogs go quiet a breath before it sounds. They know something we have forgotten.",
+                "A tinker took the clapper in the autumn. The bell rang the next storm anyway."));
+        for (int i = 0; i < 3; i++) {
+            pages.add(pool.remove(rnd.nextInt(pool.size())));
+        }
+        pages.add("If you can hear it, the " + toward + " is where it is calling you. I have gone as far as I can.\n\n- " + p.keeper + ", last ringer");
+        return Charting.mark(book("Log of " + p.name, p.keeper, pages), p, 2);
+    }
+
+
     static ItemStack book(String title, String author, List<String> pages) {
         ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
         List<Filterable<Component>> list = new ArrayList<>();
