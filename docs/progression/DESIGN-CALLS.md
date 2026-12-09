@@ -10305,3 +10305,13 @@ out because a despawn would strand them. Defaults taken:
   floor is 31 blocks across, walled in calcite 14 high, and she is summoned at its centre. Her web's rays from the
   centre (16 blocks) meet the walls, the diagonals' posts stand on the floor, and her perches are close. Her own
   hollow (#2049) has no placeable structure yet, so the shoot builds this stand-in.
+
+## Conlang coining: short words stay short before they keep their family (#2197)
+
+- **A stuck short word drops its family's opening syllable before it grows a syllable** (`tools/conlang/words.py`
+  `COIN_BANDS`). Pronouns and other closed-class words share a family root (`to-` for Hesk's pronouns and conjunctions), so in a
+  small palette the root plus a coda ran out at once and each grew to two or three syllables. Now a stuck word tries,
+  16 times each: its own length with the root, its own length without it, its own length in the closed shape (every
+  syllable onset + vowel + coda), and only then one syllable more. Over the Studio's four palettes the short words'
+  mean length fell from 3.5 to 2.7 letters (longest 7 to 5), and nothing needs the Studio's old longer-lemma fallback.
+  Words already coined keep their forms: a list's `[coined]` section holds them.

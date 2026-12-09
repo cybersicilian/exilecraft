@@ -176,6 +176,14 @@ def learned_sounds(s: Spec) -> dict:
             "coda_chance": inner_c / max(inner_n, 1), "final_coda_chance": ends_c / len(words)}
 
 
+# How coin widens its search when a word is stuck (a small palette, many short words), 16 tries a band: the
+# syllables added to the word's own count, whether it keeps its family's opening syllable, and whether every
+# syllable takes an onset and a coda (the closed shape, CVC: the most words of that length a palette can make).
+# Short words stay short as long as the palette allows (#2197); only then does a word grow.
+COIN_BANDS = ((0, True, False), (0, False, False), (0, False, True), (1, True, False), (1, False, True),
+              (2, True, False), (2, False, True), (3, True, False))
+
+
 def coin(s: Spec, lemma: str) -> str:
     """A word for one the lexicon lacks, from the language's sounds: the same on every machine, never one already
     taken. Kept in s.coined (conlang.py learn writes them back)."""
@@ -185,20 +193,22 @@ def coin(s: Spec, lemma: str) -> str:
     taken = s.all_words()
     snd = s.sounds or learned_sounds(s)
     syll = 1 if len(lemma) <= 3 else 2 if len(lemma) <= 7 else 3
-    root = family(s, lemma)  # words alike in meaning start alike: "fire = yehes" gives "ember" yeh-...
-    for attempt in range(64):  # stuck (few sounds, a short family root): one more syllable every 16 tries
+    family_root = family(s, lemma)  # words alike in meaning start alike: "fire = yehes" gives "ember" yeh-...
+    for attempt in range(16 * len(COIN_BANDS)):
+        more, kin, closed = COIN_BANDS[attempt // 16]
         rng = Rng(f"{s.seed}/{lemma}/{attempt}")
-        n = syll + attempt // 16
+        n = syll + more
+        root = family_root if kin else ""
         w = root
         if root and n == 1 and rng.chance(snd["final_coda_chance"]):
             w += rng.pick(snd["codas"])
         for i in range(1 if root else 0, n):
             last = i == n - 1
-            if (i == 0 and rng.chance(snd["onset_chance"])) or \
+            if closed or (i == 0 and rng.chance(snd["onset_chance"])) or \
                     (i > 0 and (not w or w[-1] in "aeiou" or rng.chance(snd["onset_chance"]))):
                 w += rng.pick(snd["onsets"])
             w += rng.pick(snd["nuclei"])
-            if rng.chance(snd["final_coda_chance"] if last else snd["coda_chance"]):
+            if closed or rng.chance(snd["final_coda_chance"] if last else snd["coda_chance"]):
                 w += rng.pick(snd["codas"])
         w = re.sub(r"(.)\1\1+", r"\1\1", w)
         if len(w) >= 2 and w not in taken:
