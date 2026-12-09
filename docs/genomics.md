@@ -7,8 +7,9 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 
 - **The rules** (pure Java, tested): `libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/genome/`.
   `Allele`, `Gene`, `AllelePair`, `Genome`, `GeneSet` (stats, traits, hybrid vigor, true-bred), `Breeding` (Punnett
-  odds, offspring), `Landrace` (alleles by place), `MutationLuck` (the bad-luck floor, for the mutations to come).
-  Tests: `GenomeTest`. They ship in Exile Core's jar like every rule.
+  odds, offspring), `BreedingSheet` (a cross's numbers for the Breeding page: per-gene odds, the chance each allele
+  shows, expected vigor, the chance of a true-bred child), `Landrace` (alleles by place), `MutationLuck` (the bad-luck
+  floor, for the mutations to come). Tests: `GenomeTest`, `BreedingSheetTest`. They ship in Exile Core's jar like every rule.
 - **The mod**: `mods/exile-genomics` (`exile_genomics`, needs Exile Core).
   - `GenomeKind`: a datapack registry, synced to clients, one file per bred kind:
     `data/exile_genomics/exile_genomics/kind/crop.json` holds the crop genes, vigor, landrace weights and the
@@ -109,7 +110,7 @@ Next.
 - #2686 holders with composting, feeding, recipes and the worn backpack
 - #2713 farmhands replant from pinned packets
 - #2715 bees in a bee box are still discovered
-- #1012 the Ledger's Breeding page (odds before you plant)
+- #1012 the Ledger's Breeding page (odds before you plant; its model, `BreedingSheet`, is in the rules)
 - #1013 crop mutations (new crops from crosses, with the bad-luck floor)
 - #1014 a flavor gene that feeds dish quality
 - #1015 the Farming skill's breeding perks and the Farming 99 seed-saving unlock
