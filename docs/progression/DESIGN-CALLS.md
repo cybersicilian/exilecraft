@@ -11197,3 +11197,11 @@ Calls made by default for the Act 0 rung of the ore-cue ladder (signatures.md):
 ## Royal Comb: each apiary takes one (#806, 2026-12-09)
 
 Each apiary uses up a Royal Comb. The Thrummother drops one per player present on the first kill and one per repeat kill (her arena resets after 2400 ticks). No boss_shares core: a once-per-player core would cap every player at one apiary. The alternative, a kept key, would need a crafting remainder in Java.
+
+## magic-industry 5: spell turrets run any glyph (#558 seam 1, 2026-12-09)
+
+Ars spell turrets fed from a piped Source jar may run every glyph, Break, Harvest and Place included (agent default).
+Options: (a) any glyph; (b) only verbs no machine owns (Freeze, Grow, Light, Conjure Water, Ignite), which needs a
+glyph filter on the turret in Java. Recommend (a): a turret's Break or Harvest is a second road to a later-tier job
+(many roads, rule 13 over rule 1), and each cast costs Source, so Create's drills, harvesters and deployers stay the
+cheap road. No block, no code. Revisit if turrets displace Create lines in play.

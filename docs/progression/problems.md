@@ -357,9 +357,9 @@ _Each gate has three roads from at least two lenses (#1131); the quantities, thr
 | tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #463 |
 | magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #463 |
 | knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #463 |
-| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #464 |
-| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #464 |
-| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #464 |
+| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #2286 |
+| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #2286 |
+| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #2286 |
 
 ## Act 10: reach-hazards
 

@@ -30852,8 +30852,8 @@
    "name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array",
    "pillar": "power",
    "act": 10,
-   "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
-   "gap": "#447 (#461-#464): designed, not built",
+   "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Stellar Cannon is charged by its own four chargers, not by the gates (#1962).",
+   "gap": "#2286: designed, not built; frozen until the Reaches are redrafted",
    "takes": [
     {
      "from": "celestech:stellar",
