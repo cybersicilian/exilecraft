@@ -10695,3 +10695,13 @@ Defaults under README rule 10; Ian can overrule any.
 6. **No step file for a tray.** A tray craft's steps follow from the recipe and the ladder (lay each unit, strike as
    many times as `units_per_stroke` gives, take), both plain data the simulation reads; the hand tools' strokes are
    `exile/handwork`.
+
+## Scriptura Vitae: pruned to kept content, not hidden (#1366, 2026-12-09)
+
+1. **The guide stays and loses what the pack cut.** `tools/progression/generators/vitae/vitae_guide.py` overrides the
+   Modonomicon book from the ledger's cuts and the recipe rules: 217 of 229 entries and the Rituals, Spiritus and
+   Tabula Vitae chapters go; 12 entries stay (altar, slates, sigils, Demon Realm, lantern, bucket, lexicon). Hiding the
+   whole book like Mystical Agriculture's waits for the Ledger's lore books (#45), as the ledger row already said.
+2. **A kept entry that mentions cut content in passing is rewritten, not dropped:** one_resonance's lang override
+   now says slates and the lantern are steeped in a Mana Pool, the Divination Sigil is made at the Enchanting
+   Apparatus, tier 4 capstones are platinum blocks, and the "Alchemy Arrays" chapter is called "Sigils".

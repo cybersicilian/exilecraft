@@ -24775,7 +24775,7 @@
 ["vitae","neovitae:guide_book","Scriptura Vitae (guide book)","item",1,"book + redstone","keep","","","exile:workbench",""],
 ["vitae","neovitae:guide_book_open","Scriptura Vitae (open model)","item",0,"model id","hide","","","",""],
 ["vitae","neovitae:book","Book model","item",0,"model id","hide","","","",""],
-["vitae","mechanic:guide_book_chapters","Scriptura Vitae chapters on cut content","mechanic",0,"-","hook","","","","The Ledger (#45)"],
+["vitae","mechanic:guide_book_chapters","Scriptura Vitae chapters on cut content","mechanic",null,"removed","cut","","","","The Ledger (#45)"],
 ["vitae","mechanic:modonomicon_books","Modonomicon book engine","mechanic",0,"-","keep","","","",""],
 ["vitae","modonomicon:*","Modonomicon base books and leaflet","item",0,"no recipe: books come from the mods that use them","hide","","","",""],
 ["warfare","superbwarfare:aa_12","AA-12","item",null,"cut","cut","","","","Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md)"],
