@@ -128,15 +128,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:above_the_sky/space_suit": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:above_the_sky/space_suit"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:above_the_sky/factory_building": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -183,9 +174,6 @@
     ],
     [
       "after:exile_frontier:above_the_sky/spatial"
-    ],
-    [
-      "after:exile_frontier:above_the_sky/space_suit"
     ],
     [
       "after:exile_frontier:above_the_sky/factory_building"
