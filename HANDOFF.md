@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-09 16:24 MST, by local-agent-mode-eng-journal: Audited the mods added 2026-12-08/09 (Confluence, Seamless Ores, TRMT, Vampirism, Werewolves, Burnt, The Sift, Dive in, Punchy! Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-09 16:59 MST, by local-agent-mode-eng-journal: Late delta: Ian chose to drop Confluence: Otherworld. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -207,6 +207,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-09 16:59 MST** · local-agent-mode-eng-journal · `h-73254d` — Late delta: Ian chose to drop Confluence: Otherworld. **Next:** One boot of the pack to confirm Terra Curio 1.1.1 loads alone with the accessories combos; then #3070 regen.sh drops the stale terra_curio 1.3 and confluence entries from the generated outputs. **Late for:** `h-508d6c`. **Issues:** closed #3063, #3064, #3065.
 - **2026-12-09 16:24 MST** · local-agent-mode-eng-journal · `h-508d6c` — Audited the mods added 2026-12-08/09 (Confluence, Seamless Ores, TRMT, Vampirism, Werewolves, Burnt, The Sift, Dive in, Punchy! **Next:** #3070: regenerate the progression outputs (regen.sh) with the full pack index; #3066: put Seamless Ores variants in the base ores' act tags; #3056: bridge to the native forms; boot-check exile-compat… **Issues:** opened #3056, #3057, #3058, #3059, #3060, #3061, #3062, #3063, #3064, #3065, #3066, #3067, #3068, #3069, #3070; closed #2878, #2879, #2880, #2881, #2882.
 - **2026-12-09 10:51 MST** · local-agent-mode-eng-journal · `h-cb351b` — Built all 21 mods and the Tide fork from main (~09:50) and installed them into the "everything (test)" launcher instance via pack/tools/install-instance.sh, which also removed the Terra Curio 1.1.1 jar that crashed its boot. **Next:** #2954: make RegionFeaturesOnASeedTest robust to machine load. **Issues:** opened #2954, #2958.
 - **2026-12-09 09:39 MST** · claude-code (after me) · `h-3530bf` — Finished #26. **Next:** #2942: one client play check of buying and selling, a refusal line appearing and clearing on the Ledger, and an Export Post sale. **Issues:** opened #2942; closed #26.
@@ -216,7 +217,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-09 06:44 MST** · claude-code · `h-b37681` — Beam processing (#1345, power-tiers call 3): Oritech fork change 15 (api/laser/BeamWork, LaserBeams.points, laser arm hook) offers each firing tick's beam path and FE to Exile Core's power/beam (exile_core:beam recipe type, blasting→smelting fallback, item en… **Next:** One build of :oritech and :exile-core, then run GameTest batch exile_beam_work with -PwithIntegratedFarming; boot with Oritech to see a real laser across a depot. **Issues:** opened #2903.
 - **2026-12-09 06:07 MST** · codex-mcp-client · `h-c8bd02` — Identified two new ExileCraft runtime costs from current source: Manifold recomputes whole-lane item interpolation for each visible belt block, and stockpile tally updates reread much of the volume after measuring height. **Next:** Profile a saturated conveyor and representative restocking, then test the changes at -Xmx8G. **Issues:** opened #2901, #2902.
 - **2026-12-09 05:29 MST** · claude-code · `h-fcffba` — #1050: merged the 8 Dec jar-check branch (never on main), added exile-core's -PwithWarband flag (Clay Soldiers jar, GeckoLib, Modular Golems, L2Library in the dev run), fixed GrowRooms' missing Optional import that kept main's exile-core from compiling, and r… **Next:** #1050's remaining checks need a client in a world and are a line on #2489: Propulsion wings in the Nether/End; Clay render, owner across reload, cap hotbar line, Command Post, EMI recipes, disruptor,…
-- **2026-12-08 20:46 MST** · codex-mcp-client · `h-b2479c` — Local main 0cdc0196b2 adds offline Every Compat snapshot capture, release and installer seeding, and the opt-in CompactBench implementation. **Next:** Qualify clean pinned client and server snapshots for #2866. **Issues:** opened #2866, #2867.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
