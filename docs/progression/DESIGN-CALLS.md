@@ -11222,3 +11222,17 @@ Agent defaults, all hooks on events the game already fires (`event/SkillActs`, r
   horn and lute (above: "Immersive Melodies plays the Bard's songs").
 - **Dressing a wound trains Warding**, more on someone else; it replaces "treating trains nothing" in `TreatmentItem`.
 - **Runes** have no verb yet (`enchanting.runesmith` deferred, #1819); they pay when that verb exists.
+
+## Undermining, Gleaning, Wallwright and defector (#557, 2026-12-09)
+
+Agent defaults for the rosters whose mobs are in the pack:
+1. **The wild rumble sac stays.** Cave and dripstone creepers a player kills still drop one (`exile_core:rumble_sacs`),
+   so a town can hang its listening drum before its first Undermining. Each Undermining sapper killed leaves one more.
+2. **The Gleaning's elder is Enderman Overhaul's End enderman** at three times its health, a barred leader with no
+   verb yet. "Catch it before it blinks" needs a leader to carry the best stack, which is Java (follow-up).
+3. **The defector comes after the Wither to a town the Wallwright lives in.** Arrivals read world flags, not one
+   town's wins, so "a town that beat a Hollowed muster" is read as "the Wallwright moved in". It sells the illificers'
+   gun fittings (Iron's Artifice), the Hollowed's own make; no vanilla gear.
+4. **The Wallwright sells each act's defence piece at its act's boss flag** (portcullis, barbed coping, listening
+   drum, bound chest, iron portcullis, storm lens). Every piece stays craftable; this is a second road at a price.
+5. **Both reuse existing outfits** (master builder, hexer) until they have their own.
