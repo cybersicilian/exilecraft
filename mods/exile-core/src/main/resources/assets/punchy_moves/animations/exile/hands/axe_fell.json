@@ -1,0 +1,68 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.hands.axe_fell": {
+   "animation_length": 0.6,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       -20,
+       0,
+       0
+      ],
+      "0.24": {
+       "post": [
+        -110,
+        40,
+        40
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.38": {
+       "post": [
+        -40,
+        -30,
+        -10
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.6": {
+       "post": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeOutCubic"
+      }
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.24": [
+       0,
+       18,
+       0
+      ],
+      "0.38": [
+       0,
+       -14,
+       0
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  }
+ }
+}

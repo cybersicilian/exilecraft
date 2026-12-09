@@ -7333,5 +7333,15 @@
   "exile_core.precision.blocks_away": "%s blocks",
   "exile_core.ledger.skill_past": "Level %s  ·  %s XP past it",
   "exile_core.ledger.skill_max": "Level %s",
-  "exile_core.ledger.library.kind.written": "Written books"
+  "exile_core.ledger.library.kind.written": "Written books",
+  "exile_core.creation.one_pattern": "One pattern",
+  "exile_core.creation.one_pattern_text": "Your first death is final: no pod rebuilds this sleeper. Your grave and the Chronicle remain.",
+  "exile_core.vanity.outfit": "Outfit %s: click to wear",
+  "exile_core.vanity.outfit_worn": "Outfit %s (worn)",
+  "exile_core.table_effect.stone_brow": "Stone Brow",
+  "exile_core.table_effect.grave_blood": "Grave Blood",
+  "exile_core.table_effect.sea_legs": "Sea Legs",
+  "exile_core.table_effect.bee_friend": "Bee Friend",
+  "exile_core.table_effect.thorn_walk": "Thorn Walk",
+  "exile_core.table_effect.strong_gut": "Strong Gut"
 }

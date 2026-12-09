@@ -250,7 +250,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "steady_hands",
+    "table_effect": "bee_friend",
     "variety": "chocolate_candy"
   },
   "create_confectionery:black_chocolate_candy": {
@@ -261,7 +261,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "steady_hands",
+    "table_effect": "bee_friend",
     "variety": "chocolate_candy"
   },
   "create_confectionery:white_chocolate_candy": {
@@ -272,7 +272,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "steady_hands",
+    "table_effect": "bee_friend",
     "variety": "chocolate_candy"
   },
   "create_confectionery:ruby_chocolate_candy": {
@@ -283,7 +283,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "steady_hands",
+    "table_effect": "bee_friend",
     "variety": "chocolate_candy"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#c:is_desert",
+    "exile_frontier:scintillant_sands",
+    {
+      "id": "exile_wilderness:stormglass_erg",
+      "required": false
+    }
+  ]
+}

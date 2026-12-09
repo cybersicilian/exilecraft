@@ -1542,5 +1542,11 @@
   "item.exile_frontier.clotted_gel": "Clotted Gel",
   "entity.exile_frontier.gale_rider": "Gale-rider",
   "exile_frontier.bestiary.gale_rider.lore": "A storm-riding raptor of the high air, seldom seen below the clouds unless a thunderstorm brings it down to look. It hangs in the wind over anything that walks in the open, then folds its wings and falls on it like a thrown stone. Those who have watched it from cover report that it ignores a roofed walk entirely and appears to resent the invention.",
-  "exile_frontier.bestiary.gale_rider.behaviour": "Circles anyone in the open in a thunderstorm. It stalls and shrieks before each dive: step aside or get under a roof. Lightning does not hurt it."
+  "exile_frontier.bestiary.gale_rider.behaviour": "Circles anyone in the open in a thunderstorm. It stalls and shrieks before each dive: step aside or get under a roof. Lightning does not hurt it.",
+  "entity.exile_frontier.sand_swimmer": "Sand-swimmer",
+  "exile_frontier.bestiary.sand_swimmer.lore": "The young of the great sand-shark, which swim the loose dunes as fish swim water and grow toward their parent's size.",
+  "exile_frontier.bestiary.sand_swimmer.behaviour": "Hears footsteps on sand and comes up under them. It cannot swim stone: stand off the sand, or thump a piston or a drum, and it breaches and lies stranded with its maw open.",
+  "entity.exile_frontier.shardling": "Shardling",
+  "exile_frontier.bestiary.shardling.lore": "A splinterling grown wild where the ground hums wrong, far from any matriarch.",
+  "exile_frontier.bestiary.shardling.behaviour": "Climbs any face after you and bites. Pop the glowing crystal on its back and it falls apart; a blow on a flank takes a leg."
 }

@@ -136,20 +136,20 @@ public final class BossLeverGameTest {
             TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 2, 4))), "lee_test");
             Vec3 wind = new Vec3(1, 0, 0); // blowing toward +x, so lee is a thing on the player's -x side
             helper.runAfterDelay(3, () -> {
-                helper.assertTrue(!orrery.inLee(player, wind), "open ground counted as lee");
-                helper.assertTrue(Math.abs(orrery.shoveShare(player, wind, false) - 1.0) < 1.0E-6, "an open player wasn't shoved whole");
+                helper.assertTrue(!orrery.gusts().inLee(player, wind), "open ground counted as lee");
+                helper.assertTrue(Math.abs(orrery.gusts().shoveShare(player, wind, false) - 1.0) < 1.0E-6, "an open player wasn't shoved whole");
                 helper.setBlock(new BlockPos(3, 3, 4), Blocks.COBBLESTONE); // a wall they built, chest high, upwind
             });
             helper.runAfterDelay(5, () -> {
-                helper.assertTrue(orrery.inLee(player, wind), "a placed wall upwind gave no lee");
-                helper.assertTrue(Math.abs(orrery.shoveShare(player, wind, false) - Lee.IN_LEE) < 1.0E-6, "lee didn't cut the shove");
+                helper.assertTrue(orrery.gusts().inLee(player, wind), "a placed wall upwind gave no lee");
+                helper.assertTrue(Math.abs(orrery.gusts().shoveShare(player, wind, false) - Lee.IN_LEE) < 1.0E-6, "lee didn't cut the shove");
                 helper.setBlock(new BlockPos(3, 3, 4), Blocks.AIR);
                 IronGolem golem = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(2, 2, 4));
                 golem.setNoAi(true);
             });
             helper.runAfterDelay(8, () -> {
-                helper.assertTrue(orrery.inLee(player, wind), "a body standing upwind gave no lee");
-                helper.assertTrue(!orrery.inLee(player, wind.reverse()), "lee from the downwind side");
+                helper.assertTrue(orrery.gusts().inLee(player, wind), "a body standing upwind gave no lee");
+                helper.assertTrue(!orrery.gusts().inLee(player, wind.reverse()), "lee from the downwind side");
                 orrery.discard();
                 TestPlayers.remove(player);
                 helper.succeed();

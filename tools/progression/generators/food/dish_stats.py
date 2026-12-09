@@ -88,6 +88,17 @@ EFFECT_WORDS = [  # first match wins: what the dish is says what it does for the
     ("sure_foot", r"beef|pork|lamb|mutton|chicken|rabbit|steak|chop|rib|meat|roast|burger|ham"),
     ("green_thumb", r""),
 ]
+# A dish's verb by its cuisine (#2191): every complex dish of these kitchens does its kitchen's one thing for the diner,
+# whatever it is called (a cave miner's meal shrugs off a cave-in, a sailor's stew keeps you on your feet in the surf).
+# Kitchens not named here keep the dish words above. TableEffects.java holds what each verb does.
+CUISINE_EFFECTS = {
+    "minersdelight": "stone_brow", "alexscaves": "stone_brow", "accdelight": "stone_brow",
+    "goetydelight": "grave_blood",
+    "oceansdelight": "sea_legs", "aquamirae": "sea_legs", "crabbersdelight": "sea_legs",
+    "bakery": "bee_friend", "create_confectionery": "bee_friend", "createaddition": "bee_friend",
+    "twilightdelight": "thorn_walk", "twilightforest": "thorn_walk", "fruitsdelight": "thorn_walk",
+    "brewinandchewin": "strong_gut", "wok_and_bowl": "strong_gut", "ubesdelight": "strong_gut",
+}
 GROUP_WORDS = [("fruit", r"salad"), ("preserved", r"jam|jelly|pickle|preserve|candied|candy|jerky|dried|cured|ham_slices|ristra|strung"),
                ("bread", r"cookie|bread|bun|roll|mantou|toast|sandwich|cake|pie|tart(?!are)|cobbler|samsa|snickerdoodle|baozi|baguette|"
                           r"croissant|waffle|bagel|brioche|loaf|pretzel|muffin|scone|donut|doughnut|crepe|pancake|biscuit|"
@@ -274,12 +285,16 @@ class Kitchen:
         if tier == "raw" and main.get("poison"):
             out["poison"] = main["poison"]
         if tier == "complex":
-            out["table_effect"] = effect_for(name, " ".join(ref for ref, _, _ in foods))
+            out["table_effect"] = effect_for(item, " ".join(ref for ref, _, _ in foods))
         return _round(out, item in self.whole)
 
 
 def effect_for(name, refs=""):
-    """A complex dish's table effect: what it is called says first, then what is in it; green_thumb otherwise."""
+    """A complex dish's table effect: its kitchen's verb when the id names a kitchen in CUISINE_EFFECTS, else what it is
+    called says first, then what is in it; green_thumb otherwise."""
+    mod, _, name = name.rpartition(":")
+    if mod in CUISINE_EFFECTS:
+        return CUISINE_EFFECTS[mod]
     return next((e for e, w in EFFECT_WORDS[:-1] if re.search(w, name)), None) or next(
         e for e, w in EFFECT_WORDS if re.search(w, refs))
 

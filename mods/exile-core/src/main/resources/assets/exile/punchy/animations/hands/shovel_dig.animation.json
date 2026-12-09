@@ -1,0 +1,102 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.hands.shovel_dig": {
+   "animation_length": 0.6,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": {
+       "post": [
+        18,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.38": {
+       "post": [
+        -22,
+        4,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.6": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": [
+       0,
+       -1.5,
+       -2
+      ],
+      "0.38": [
+       0,
+       0.5,
+       1
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "left_arm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": {
+       "post": [
+        14,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.38": {
+       "post": [
+        -16,
+        -4,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.6": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   },
+   "timeline": {
+    "0.0": "use_keyframes_v2;anim_speed_1;dual_handed;"
+   },
+   "loop": true
+  }
+ }
+}

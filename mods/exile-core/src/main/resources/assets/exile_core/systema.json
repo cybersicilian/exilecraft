@@ -2431,6 +2431,12 @@
       "Osteoglossiformes",
       "Protopiscidae"
     ],
+    "Psammonectes": [
+      "Animalia",
+      "Chondrichthyes",
+      "Psammoformes",
+      "Psammonectidae"
+    ],
     "Psammovermis": [
       "Animalia",
       "Polychaeta",
@@ -3759,7 +3765,9 @@
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:ringhorn": "Selenaries anulicornis",
+    "exile_frontier:sand_swimmer": "Psammonectes insidians",
     "exile_frontier:selenarch": "Selenaries colossus",
+    "exile_frontier:shardling": "Vitraranea dissona",
     "exile_frontier:shardskipper": "Saltiregolus caecans",
     "exile_frontier:slag_regent": "Fusor regens",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",

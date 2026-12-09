@@ -247,9 +247,10 @@ public final class CharacterNet {
             list(b, c.sheet.flaws(), FriendlyByteBuf::writeUtf);
             CharacterData.writeLook(b, c.sheet.look());
             clothes(b, c.sheet.clothes());
+            b.writeBoolean(c.sheet.onePattern());
             b.writeUtf(c.home);
         }, b -> new Create(new Sheet(s(b), s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
-                CharacterData.readLook(b), clothes(b)), s(b)));
+                CharacterData.readLook(b), clothes(b), b.readBoolean()), s(b)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }

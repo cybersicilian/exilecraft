@@ -75,6 +75,15 @@ public final class Roster {
         return sleepers.removeIf(s -> s.id().equals(id));
     }
 
+    /**
+     * Ends a one-pattern sleeper whose death was final, the one awake included: it leaves the roster, and the next
+     * sleeper put in it is awake.
+     */
+    public boolean bury(UUID id) {
+        if (id.equals(awake)) awake = null;
+        return sleepers.removeIf(s -> s.id().equals(id));
+    }
+
     /** Whether {@code id} may be woken now: kept, made, and not the one already awake. */
     public boolean canWake(UUID id) {
         return !id.equals(awake) && find(id).map(Sleeper::created).orElse(false);
