@@ -7372,5 +7372,11 @@
   "exile_core.ledger.fishing.ask.done": "Brought",
   "exile_core.ledger.fishing.ask.town": "Angler of %s",
   "item.exile_core.davy_lamp": "Davy Lamp",
-  "item.exile_core.davy_lamp.desc": "Its flame burns tall and blue in firedamp and sinks low in blackdamp; it never sets firedamp off."
+  "item.exile_core.davy_lamp.desc": "Its flame burns tall and blue in firedamp and sinks low in blackdamp; it never sets firedamp off.",
+  "combo.exile_core.combo.warding_band": "Warding Band",
+  "combo.exile_core.combo.shade_band": "Shadestep Band",
+  "combo.exile_core.combo.heartward_locket": "Heartward Locket",
+  "combo.exile_core.combo.deathless_locket": "Deathless Locket",
+  "combo.exile_core.combo.marshals_codex": "Marshal's Codex",
+  "combo.exile_core.combo.sappers_visor": "Sapper's Visor"
 }

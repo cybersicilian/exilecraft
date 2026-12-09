@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/heartward_locket",
+  "parts": [
+    "exile_core:combo/guardian_locket",
+    "artifacts:crystal_heart"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:topaz_bead"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ]
+}
