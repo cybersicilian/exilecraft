@@ -22,7 +22,6 @@ public final class LegacyBenchColors {
         ResourceLocation name = ResourceLocation.tryParse(id);
         CompoundTag properties = state.getCompound("Properties");
         if (!properties.contains("color", Tag.TAG_STRING) || name == null
-               
                 || !(BuiltInRegistries.BLOCK.getOptional(name).orElse(null) instanceof CompactBench)) return null;
         return BenchBlock.COLOR.getValue(properties.getString("color"))
                 .orElseThrow(() -> new IllegalArgumentException("Unknown bench color in " + state));
