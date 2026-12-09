@@ -15,6 +15,7 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,10 +29,10 @@ import org.joml.Matrix4f;
 /**
  * Covers what the post can't see while the view is open. The ground round the post is a {@link SightGrid} of
  * {@link #CELL}-block cells; each tick {@link #BUDGET} of them are tested with the same ray the server orders by
- * ({@link Lookout#clear}), from the commander's eye at the post to just above the cell's top. Hidden cells get a dark
- * cap over their top and skirts down their sides to lower neighbours, so cliffs and the far sides of hills are
- * covered too; mobs standing in them aren't drawn ({@code mixin/EntityRenderDispatcherMixin}). The caps are one
- * vertex buffer, rebuilt at most twice a second while cells change.
+ * ({@link Lookout#clear}), from the commander's eye at the post to just above the cell's ground. Hidden cells are
+ * covered by one dark sheet draped over their ground, with skirts down to seen land below, so cliffs and the far sides
+ * of hills are covered too; mobs standing in them aren't drawn ({@code mixin/EntityRenderDispatcherMixin}). The sheet
+ * is one vertex buffer, rebuilt at most twice a second while cells change.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID, value = Dist.CLIENT)
 public final class FogOfWar {
@@ -43,11 +44,15 @@ public final class FogOfWar {
      * room's roof): unseen from inside, but hiding nothing, so it isn't covered.
      */
     static final int OWN = 8;
-    /** The cover's colour: nearly opaque slate, so the shape of the land barely shows through. */
-    static final int COLOR = 0xEE14181E;
+    /** The cover's colour: dark slate, opaque enough to hide, light enough that the lie of the land shows (#523). */
+    static final int COLOR = 0xCC14181E;
     private static final float LIP = 0.02F;
     /** How far a skirt hangs at the grid's edge, where there's no neighbour to meet. */
     private static final int EDGE_DROP = 12;
+    /** Skirts shorter than this many blocks aren't hung: the sheet's slope covers a small step (#523). */
+    private static final int SKIRT = 2;
+    /** Log blocks a column's ground is followed down a trunk, at most (old-growth trunks). */
+    private static final int TRUNK = 40;
 
     @Nullable private static SightGrid grid;
     @Nullable private static VertexBuffer mesh;
@@ -115,45 +120,50 @@ public final class FogOfWar {
         return look.clear(level, new Vec3(g.centreX(i), g.top(i) + 0.5, g.centreZ(i)));
     }
 
-    /** The highest top among the cell's columns: the cover sits on it. */
+    /**
+     * The highest ground among the cell's columns: the cover sits on it. Ground is under the leaves and down the trunks
+     * (#523), so a forest's cover lies on the forest floor, where its townspeople stand, not on the canopy.
+     */
     private static int top(Level level, SightGrid g, int i) {
         int y = level.getMinBuildHeight();
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int x = 0; x < g.cell; x++) {
             for (int z = 0; z < g.cell; z++) {
-                y = Math.max(y, level.getHeight(Heightmap.Types.MOTION_BLOCKING, g.minX(i) + x, g.minZ(i) + z));
+                int wx = g.minX(i) + x, wz = g.minZ(i) + z;
+                int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, wx, wz);
+                for (int k = 0; k < TRUNK && h > y && level.getBlockState(at.set(wx, h - 1, wz)).is(BlockTags.LOGS); k++) {
+                    h--;
+                }
+                y = Math.max(y, h);
             }
         }
         return y;
     }
 
     /**
-     * Rebuilds the cover. A cell whose land hasn't loaded has no top yet (the world's floor): it gets one once its
-     * chunk loads, and until then it isn't covered and nothing hangs down to it, so no slab drops into the void.
+     * Rebuilds the cover: one sheet draped over the hidden cells, each corner at the highest hidden top it touches
+     * ({@link SightGrid#cornerTop}), so slopes read as shaded ground rather than steps (#523). Skirts hang only where
+     * the cover meets seen land or the grid's edge, and only when the drop is at least {@link #SKIRT} blocks. A cell
+     * whose land hasn't loaded has no top yet (the world's floor): it gets one once its chunk loads, and until then it
+     * isn't covered and nothing hangs down to it, so no slab drops into the void.
      */
     private static void rebuild(Level level, SightGrid g) {
         BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         int floor = level.getMinBuildHeight();
         for (int i = 0; i < g.size * g.size; i++) {
             if (g.top(i) <= floor && level.hasChunk(g.minX(i) >> 4, g.minZ(i) >> 4)) g.setTop(i, top(level, g, i));
         }
         for (int i = 0; i < g.size * g.size; i++) {
             if (g.state(i) == SightGrid.SEEN || g.top(i) <= floor) continue;
+            int gx = g.gx(i), gz = g.gz(i);
             float x0 = g.minX(i) - g.originX, z0 = g.minZ(i) - g.originZ, x1 = x0 + g.cell, z1 = z0 + g.cell;
-            float y = g.top(i) + LIP;
-            quad(b, x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
-            for (int[] s : sides) {
-                int n = g.neighbour(i, s[0], s[1]);
-                float low = n < 0 || g.top(n) <= floor ? y - EDGE_DROP : g.top(n) + LIP;
-                if (low >= y) continue;
-                if (s[0] != 0) {
-                    float ex = s[0] == 1 ? x1 : x0;
-                    quad(b, ex, low, z0, ex, y, z0, ex, y, z1, ex, low, z1);
-                } else {
-                    float ez = s[1] == 1 ? z1 : z0;
-                    quad(b, x0, low, ez, x0, y, ez, x1, y, ez, x1, low, ez);
-                }
-            }
+            float a = g.cornerTop(gx, gz, floor) + LIP, bx = g.cornerTop(gx + 1, gz, floor) + LIP;
+            float c = g.cornerTop(gx + 1, gz + 1, floor) + LIP, d = g.cornerTop(gx, gz + 1, floor) + LIP;
+            quad(b, x0, a, z0, x1, bx, z0, x1, c, z1, x0, d, z1);
+            skirt(b, g, g.neighbour(i, 1, 0), floor, x1, bx, z0, x1, c, z1);
+            skirt(b, g, g.neighbour(i, -1, 0), floor, x0, a, z0, x0, d, z1);
+            skirt(b, g, g.neighbour(i, 0, 1), floor, x0, d, z1, x1, c, z1);
+            skirt(b, g, g.neighbour(i, 0, -1), floor, x0, a, z0, x1, bx, z0);
         }
         MeshData data = b.build();
         if (data == null) {
@@ -167,6 +177,20 @@ public final class FogOfWar {
         mesh.bind();
         mesh.upload(data);
         VertexBuffer.unbind();
+    }
+
+    /**
+     * A skirt down one edge (p to q, at the cover's heights there) toward neighbour n: none toward another covered cell
+     * (the sheet already joins it) or a drop under {@link #SKIRT} blocks; {@link #EDGE_DROP} at the grid's edge or over
+     * land not yet loaded.
+     */
+    private static void skirt(BufferBuilder b, SightGrid g, int n, int floor, float px, float py, float pz,
+                              float qx, float qy, float qz) {
+        if (n >= 0 && g.state(n) != SightGrid.SEEN && g.top(n) > floor) return;
+        float high = Math.min(py, qy);
+        float low = n < 0 || g.top(n) <= floor ? high - EDGE_DROP : g.top(n) + LIP;
+        if (high - low < SKIRT) return;
+        quad(b, px, low, pz, px, py, pz, qx, qy, qz, qx, low, qz);
     }
 
     private static void quad(BufferBuilder b, float ax, float ay, float az, float bx, float by, float bz,

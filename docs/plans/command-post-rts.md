@@ -25,7 +25,7 @@ on 2026-12-02.
 | Piece | Where | State | Note |
 | --- | --- | --- | --- |
 | The bird's-eye view: pan, turn, tilt and zoom within the post's range, with a free cursor | Command `client/TacticalScreen`, `TacticalView`, `TacticalInput`; `logic/BirdsEye` | Reachable | The sanctioned screen. A post must stand 12 blocks above the ground, in a Commons command-post room |
-| Fog of war: the view shows only what the post sees | `client/FogOfWar`, `logic/SightGrid`, `order/Sight` | Reachable | #523: fog breaks up on rough terrain, and units under canopy go unseen |
+| Fog of war: the view shows only what the post sees | `client/FogOfWar`, `logic/SightGrid`, `order/Sight` | Reachable | #523 done, unbuilt: one draped sheet with short skirts dropped; a look passes 3 leaf blocks, so units under a crown show |
 | The town's land: a 96-block column round the hall, drawn as a gold band (T) | `logic/Territory`, `client/TerritoryLayer`; Commons `town/TownGround` | Reachable | #524: the land doesn't grow with the town yet |
 | Orders: move, hold, attack, release, attack-move, patrol, stance, work, volley, shield wall | `order/` (`OrderKind`, `Orders`, `OrderGoal`, `Combat`, `Lookout`) | Reachable | Orders are saved on the mob, so they outlast the view. Every order is checked against sight and land on the server |
 | Roles: civilian, mender, hauler, guard, medic, worker, all sheltering from hostiles except the guard | `role/` (`Roles`, `RoleGoal`, `work/*`) | Reachable | One click in the roster changes a role. Starting roles come from `command_roles` data |
@@ -348,7 +348,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Command | Alarm (peace, alert, battle), rally point, the bell | C2 | Reachable | #1922 closed |
 | Command | Guard posts and patrol routes saved with the town, drafted from the town's books, raising its safety | C3 | **Built 2026-12-06**, unbuilt and GameTests unrun: `post/Posts`, rules `GuardPosts` (JUnit), `client/WatchTool`, `client/LayerBar` | #1923 |
 | Command | Formations: a square for a move, a line for the shield wall; drawn formations next | invasions-and-command | Reachable; Ian chose freehand drawing that snaps to shapes (§9, call 6) | #2366 |
-| Command | Fog on rough terrain; the town's land growing | invasions-and-command | Doc | #523, #524 |
+| Command | Fog on rough terrain (draped sheet, leaves pass 3); the town's land growing | invasions-and-command | Fog landed unbuilt; land growth open | #523, #524 |
 | Results | Kill bar, Chronicle lines, victory flag | invasions-and-command §1 | Reachable | — |
 | Results | Prep list and weak-points layer | C5 | Reachable | #1908 closed |
 | Results | The listening drum counts as the sappers' answer; sea walls, floors and sorties read (not "?") | #1946 items 2 and 3 | Doc | #1946 |
