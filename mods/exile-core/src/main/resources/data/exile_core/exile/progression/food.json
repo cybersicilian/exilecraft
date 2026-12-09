@@ -2279,32 +2279,50 @@
     {
       "id": "createcafe:coconut_iced_coffee",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_syrup",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_syrup_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coffee",

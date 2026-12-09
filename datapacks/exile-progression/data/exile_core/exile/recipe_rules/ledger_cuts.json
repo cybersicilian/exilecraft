@@ -1726,6 +1726,8 @@
     "create_integrated_farming:vacuum_harvester",
     "create_jetpack:netherite_jetpack",
     "create_jetpack:netherite_jetpack_placeable",
+    "create_ltab:potion_of_luck",
+    "create_ltab:potion_of_luck_lore",
     "create_new_age:advanced_solar_heating_plate",
     "create_new_age:basic_solar_heating_plate",
     "create_new_age:carbon_brushes",

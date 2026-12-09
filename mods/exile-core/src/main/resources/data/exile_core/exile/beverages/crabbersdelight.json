@@ -1,0 +1,12 @@
+{
+  "crabbersdelight:coconut_milk": {
+    "fluid": "crabbersdelight:coconut_milk",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "crabbersdelight:sea_pickle_juice": {
+    "fluid": "crabbersdelight:sea_pickle_juice",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  }
+}

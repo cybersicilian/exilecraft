@@ -14,11 +14,14 @@
     "garnished:sweet_tea"
   ],
   "filling": [
+    "crabbersdelight:coconut_milk",
+    "crabbersdelight:sea_pickle_juice",
     "create:builders_tea",
     "createcafe:apple_milk_tea",
     "createcafe:banana_milk_tea",
     "createcafe:blackberry_milk_tea",
     "createcafe:blueberry_milk_tea",
+    "createcafe:coconut_milk_tea",
     "createcafe:iced_coffee",
     "createcafe:mango_milk_tea",
     "createcafe:oreo_milk_tea",

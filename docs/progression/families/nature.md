@@ -339,7 +339,9 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
 - Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
   spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
 - Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7). Done
-  2026-11-30: `c:rubbers` holds `#c:ingots/rubber` (TFMG's rubber sheet) and the rubber crop is open.
+  2026-11-30: the rubber crop is open. The tag MA reads is `c:rubber` (singular, `ModCrops`); the file
+  (`datapacks/exile-progression/data/c/tags/item/rubber.json`, holding `#c:ingots/rubber`, TFMG's rubber sheet from
+  latex) landed 2026-12-09 (#621).
 
 **Design calls.**
 1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron. Cast iron
@@ -383,7 +385,7 @@ Insanium is Mystical Agradditions' grade, registered by its own plugin in whatev
 crops are made on grade 5 and moved to the grade of value 6 once every plugin has run (off without Agradditions).
 Agradditions' kept insanium crops (Nether Star, dragon egg, Gaia spirit) now pay Farming XP too (11, like ours).
 
-**Rubber.** `c:rubbers` (empty) now holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
+**Rubber.** `c:rubber` (the tag MA's rubber crop reads) holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
 and infusion recipes left the recipe rules.
 
 **Seasons.** `#mysticalagriculture:crops` and `#mysticalagriculture:seeds` are year-round in Serene Seasons: resource

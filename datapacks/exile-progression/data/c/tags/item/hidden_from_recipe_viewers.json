@@ -14742,6 +14742,14 @@
       "required": false
     },
     {
+      "id": "create_ltab:potion_of_luck",
+      "required": false
+    },
+    {
+      "id": "create_ltab:potion_of_luck_lore",
+      "required": false
+    },
+    {
       "id": "create_mixed_casing:brass_gearbox",
       "required": false
     },
@@ -15859,30 +15867,6 @@
     },
     {
       "id": "createcafe:citron_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_iced_coffee",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_syrup",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_syrup_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_tea_bucket",
       "required": false
     },
     {

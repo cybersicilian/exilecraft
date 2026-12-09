@@ -11094,3 +11094,17 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 2. **The "writable stat hook" needs no new store.** Implant modifiers can already name `exile_core:skill_level.<skill>`
    (`SkillLevels`, 2026-12-05), which feeds that skill's flat bonuses and is scaled by the part's health like any
    other implant modifier.
+
+## Crabber's and Dusty follow-ups settled (#667, #621, 2026-12-09)
+
+1. **Create Cafe's coconut drinks are back.** Both coconuts (Crabber's from beach palms, Fish of Thieves' from coconut
+   palms) are in `c:fruits/coconut` and `c:crops/coconut`, and `neoforge:crops/coconut` holds the latter, so the tea,
+   milk tea, syrup and iced coffee are kept like every other fruit the pack grows (consistency). Coconut milk and sea
+   pickle juice are beverage rows (spout, drain, keg).
+2. **No cooked-rice or crab-meat tag in the overrides.** Rice is one item (Kaleidoscope's merged into Farmer's Delight's,
+   #590) and crab meat is one item (Quark's crab leg, #1364), so naming them is the same as naming a tag of one.
+3. **Shop props stay player furniture.** A town's shop is its shopkeeper (`world/TownShop`), not a dressed room, so
+   Dusty's hanging fish, sausages, produce barrels and baskets, lures, buoys, oars and anchor are furniture rows for
+   players to dress a Market Hall; towns don't place them.
+4. **The MA rubber crop reads `c:rubber`, not `c:rubbers`.** The tag (holding `#c:ingots/rubber`, TFMG's sheet from
+   latex) was recorded as applied on 30 Nov but never landed; it is in `datapacks/exile-progression` now.
