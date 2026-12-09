@@ -401,14 +401,6 @@ file = "config/fancymenu/assets/exilecraft_splashes.txt"
 hash = "5ea6f15de5251ade9337a9f6315330053dc9449dbbe89a7a6e93e25bb123c08b"
 
 [[files]]
-file = "config/fancymenu/assets/exilecraft_tipbar.png"
-hash = "24a0c533d0e339ebddf49d1c16d0ff0a10d9861207eb78d821ebc3f58b9c035a"
-
-[[files]]
-file = "config/fancymenu/assets/exilecraft_tips.txt"
-hash = "2ca4abf824c443b21f064c0532acfd6cf1d465095f1a32d5960b753b3935342c"
-
-[[files]]
 file = "config/fancymenu/assets/exilecraft_title.jpg"
 hash = "7ad5b83c92582e7941c785ebd0af5df9151c4368b91fbbcac9e4faa8ea58c02c"
 
@@ -422,7 +414,7 @@ hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_loading_overlay.txt"
-hash = "dcd2815da6a05551b8755886b6ce18d1d0920d99c3285b0a7915652e84591ce3"
+hash = "081933c60c710321e791d6d85e99961186ef3a19d755a259cc034616fb328cba"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_title_screen.txt"
