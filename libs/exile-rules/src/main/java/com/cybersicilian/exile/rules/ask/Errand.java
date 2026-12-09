@@ -47,10 +47,10 @@ public record Errand(Ask ask, UUID from, UUID to, long pay, int regard, int pena
         return new Errand(ask.withDone(n), from, to, pay, regard, penalty, gift, townRegard, lead, onDone, onFailed);
     }
 
-    /** The same errand pointing to {@code to}, when it has the stars for a lead; else unchanged. */
-    public Errand withLead(String to) {
-        return stars() < LEAD_STARS || to == null ? this
-                : new Errand(ask, from, to, pay, regard, penalty, gift, townRegard, to, onDone, onFailed);
+    /** The same errand pointing to {@code target}, when it has the stars for a lead; else unchanged. */
+    public Errand withLead(String target) {
+        return stars() < LEAD_STARS || target == null ? this
+                : new Errand(ask, from, to, pay, regard, penalty, gift, townRegard, target, onDone, onFailed);
     }
 
     public int stars() {
