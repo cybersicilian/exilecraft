@@ -1,0 +1,28 @@
+{
+  "_comment": "Roast (#794): the refinery burns the sulphur off nickel concentrate, leaving the oxide for the foundry's reduce and drawing off a bucket of sulphur dioxide. Piped into an air scrubber it becomes four sulphuric acid (#795), the acid for one leach.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ],
+  "type": "oritech:refinery",
+  "ingredients": [
+    {
+      "item": "oritech:nickel_gem"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "chemlib:nickel_oxide_dust"
+    }
+  ],
+  "fluidOutputs": [
+    {
+      "amount": 1000,
+      "fluid": "chemlib:sulfur_dioxide_fluid"
+    }
+  ],
+  "time": 80
+}

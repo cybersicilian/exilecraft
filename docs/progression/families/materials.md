@@ -319,6 +319,12 @@ history.
    - State (30 Nov 2026, #947): no roasting machine exists yet (#266 closed on yields; the Oritech roast step was never
      added). The roast line, its SO2 and the sulfur it frees are tracked in #795. Until then sulfur comes from TFMG's
      deposit (Act 1) and fumaroles (Act 5); the sulfide dusts stay hidden with no source.
+   - State (9 Dec 2026, #794, #795): two roasts now exist. The Chemist's roasting hearth (Act 0) roasts pyrite to
+     sulfur and iron oxide; the Oritech refinery (Act 7) roasts iron, copper and nickel concentrate to their oxides and
+     a bucket of sulphur dioxide, which an air scrubber turns into four sulphuric acid (an item drain pours each as
+     250 mB of Oritech's acid, so a roast feeds one leach). ChemLib's sulfide dusts stay hidden: the pack's pyrite is
+     Exile Core's cube. TFMG's sulfur deposit stays in world generation (DESIGN-CALLS "Oritech roast and the
+     scrubber's acid").
 
 9. **Register Resonium, Starglass and Shardglass (R9).**
    - What: Core registers `exile_core:resonium_salts`, `exile_core:starglass` and `exile_core:shardglass`.
