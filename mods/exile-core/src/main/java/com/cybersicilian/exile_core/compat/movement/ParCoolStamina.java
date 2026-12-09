@@ -1,10 +1,18 @@
 package com.cybersicilian.exile_core.compat.movement;
 
+import com.alrex.parcool.api.action.StaminaConsumption;
 import com.alrex.parcool.api.stamina.AbstractLocalStamina;
 import com.alrex.parcool.api.stamina.RegisterParCoolStaminaTypeEvent;
 import com.alrex.parcool.api.stamina.StaminaTypeEntry;
+import com.alrex.parcool.common.Parkourability;
+import com.alrex.parcool.common.action.ParCoolActions;
+import com.alrex.parcool.common.action.impl.HangOn;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.FightSync;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -43,7 +51,20 @@ public final class ParCoolStamina extends AbstractLocalStamina {
 
     @Override
     public void consume(double amount) {
-        if (amount > 0.0 && Double.isFinite(amount)) owed += amount;
+        if (amount > 0.0 && Double.isFinite(amount) && !freeHang(amount)) owed += amount;
+    }
+
+    /**
+     * Agility's Ledge Hang: each tick held on a ledge (ParCool's hang_on) costs nothing. Only hang_on's own per-tick
+     * cost is waived; a climb or jump started from the hang still pays.
+     */
+    private boolean freeHang(double amount) {
+        Parkourability parkour = Parkourability.get(owner);
+        if (parkour == null) return false;
+        HangOn hang = parkour.get(ParCoolActions.HANG_ON);
+        if (hang == null || !hang.isDoing()
+                || amount != parkour.getCost(ParCoolActions.HANG_ON, StaminaConsumption.Type.WORKING)) return false;
+        return owner instanceof ServerPlayer sp ? ExileSkills.has(sp, Stamina.LEDGE_HANG) : FightSync.clientHas(Stamina.LEDGE_HANG);
     }
 
     @Override

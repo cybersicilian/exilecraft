@@ -54,6 +54,8 @@ public final class Stamina {
      * every other move still spend through {@link #spend}.
      */
     public static final String PACE_SETTER = "agility.pace_setter";
+    /** Agility's Ledge Hang (Climber, 40): holding on to a ledge (ParCool's hang_on) spends nothing ({@code ParCoolStamina}). */
+    public static final String LEDGE_HANG = "agility.ledge_hang";
     /** Self Awareness: Last Reserves (once a day a dry bar gets a quarter back), Steady Breathing (regen half a second sooner). */
     public static final String LAST_RESERVES = "self_awareness.last_reserves", STEADY_BREATHING = "self_awareness.steady_breathing";
     static final float RESERVE_SHARE = 0.25F;
@@ -227,6 +229,12 @@ public final class Stamina {
         return player.server.overworld().getGameTime();
     }
 
+    /**
+     * One charge per swing. Better Combat (2.4.0) keeps to this with no code of its own: a swing that hits sends one
+     * attack request, served in one tick as {@code player.attack} per target (each an {@link AttackEntityEvent}, folded
+     * into one charge here); a swing that hits nothing posts NeoForge's LeftClickEmpty on the client, which sends
+     * {@link Miss}. Its vanilla click is cancelled, so a swing never reaches both paths.
+     */
     private static void melee(ServerPlayer player) {
         if (!enabled(player) || !player.isAlive()) return;
         Meter meter = meter(player);
