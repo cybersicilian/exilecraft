@@ -1,0 +1,47 @@
+{
+  "_comment": "The living Vigil's order line (#2111 mechanism, #2119 content; docs/factions.md § The order lines). Draft beats; the Director's crisis comes before band IV. Roles are cast per world by picks (story/OrderCast).",
+  "faction": "vigil",
+  "crisis_band": 4,
+  "beats": [
+    {
+      "band": 1, "key": "letter",
+      "cast": {"TARGET": ["neighbour", "rival"]},
+      "steps": [{"verb": "FIND", "target": "TARGET"}, {"verb": "TALK", "target": "TARGET"}],
+      "rewards": [{"kind": "title", "rank": "FRIEND"}]
+    },
+    {
+      "band": 2, "key": "hide",
+      "cast": {"LIEGE": ["ruler", "patron"], "PLACE": ["seat"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "rewards": [{"kind": "title", "rank": "WARDEN"}],
+      "choice": [
+        {"key": "keep", "steps": [{"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+         "deeds": [{"kind": "PROOF_BURIED", "subject": "PLACE"}]},
+        {"key": "confess", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "PROOF"}],
+         "deeds": [{"kind": "BETRAYER_EXPOSED", "subject": "HOUSE"}]}
+      ]
+    },
+    {
+      "band": 3, "key": "pages",
+      "cast": {"PLACE": ["ring:3", "far", "seat"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}, {"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+      "rewards": [{"kind": "title", "rank": "CHAMPION"}]
+    },
+    {
+      "band": 4, "key": "pilgrimage",
+      "cast": {"PLACE": ["far"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}, {"verb": "READ", "target": "PLACE"}]
+    },
+    {
+      "band": 5, "key": "shot",
+      "cast": {"TOWN": ["home", "town"], "LIEGE": ["ruler", "patron"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "choice": [
+        {"key": "charge", "steps": [{"verb": "DEFEND", "target": "TOWN"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}]},
+        {"key": "warn", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "WARNING"}],
+         "deeds": [{"kind": "PEACE_CARRIED", "subject": "HOUSE"}]}
+      ]
+    }
+  ]
+}

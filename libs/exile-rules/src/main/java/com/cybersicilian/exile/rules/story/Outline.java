@@ -34,19 +34,23 @@ public final class Outline {
                     .append('\n');
         }
         for (Undertaking u : q.undertakings()) {
-            b.append("  ").append(u.beat().name().toLowerCase(Locale.ROOT)).append(": ")
+            b.append("  ").append(u.beat().name().toLowerCase(Locale.ROOT))
+                    .append(u.beat() == Beat.ORDER ? " " + u.key() : "").append(": ")
                     .append(u.stages().stream().flatMap(s -> s.objectives().stream()).map(o -> objective(o, w))
                             .collect(Collectors.joining(", then ")))
                     .append(rewards(u.rewards(), w)).append('\n');
+            u.choice().forEach(e -> ending(b, "    or (", e, w));
         }
-        for (Ending e : q.endings()) {
-            b.append("  ending (").append(e.verb().approach().name().toLowerCase(Locale.ROOT)).append("): ")
-                    .append(e.objectives().stream().map(o -> objective(o, w)).collect(Collectors.joining(", then ")))
-                    .append(" => ").append(e.deeds().stream().map(d -> d.kind().name().toLowerCase(Locale.ROOT))
-                            .collect(Collectors.joining(", ")))
-                    .append(rewards(e.rewards(), w)).append('\n');
-        }
+        q.endings().forEach(e -> ending(b, "  ending (", e, w));
         return b.toString();
+    }
+
+    private static void ending(StringBuilder b, String lead, Ending e, StoryWorld w) {
+        b.append(lead).append(e.verb().approach().name().toLowerCase(Locale.ROOT)).append("): ")
+                .append(e.objectives().stream().map(o -> objective(o, w)).collect(Collectors.joining(", then ")))
+                .append(" => ").append(e.deeds().stream().map(d -> d.kind().name().toLowerCase(Locale.ROOT))
+                        .collect(Collectors.joining(", ")))
+                .append(rewards(e.rewards(), w)).append('\n');
     }
 
     /** An event the same way: its facts, its cast, and each reply with its price. */
