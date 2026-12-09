@@ -51,11 +51,12 @@ KEEP = {
     "copycat_wing": (4, "Engineering 22; zinc at the stonecutter", "Keep. Verb: lift from forward speed (fixed-wing "
                      "flight), in any block's look. Wider and symmetric wings are its shapes"),
     "symmetric_copycat_wing": (4, "Engineering 22; from a copycat wing", "Keep: the copycat wing's symmetric shape"),
-    "copycat_wing_8": (4, "Engineering 22; from copycat wings", "Keep: the 8 m copycat wing (no recipe of its own: "
-                       "check in game how it is made, #1050)"),
-    "copycat_wing_12": (4, "Engineering 22; from copycat wings", "Keep: the 12 m copycat wing (as above, #1050)"),
-    "symmetric_copycat_wing_8": (4, "Engineering 22; from copycat wings", "Keep: symmetric 8 m shape (#1050)"),
-    "symmetric_copycat_wing_12": (4, "Engineering 22; from copycat wings", "Keep: symmetric 12 m shape (#1050)"),
+    "copycat_wing_8": (4, "Engineering 22; from copycat wings", "Keep: the 8 m copycat wing. No recipe: sneak-use a "
+                       "copycat wing on a placed one and it widens 4 to 8 to 12 m, using up the wing in hand"),
+    "copycat_wing_12": (4, "Engineering 22; from copycat wings", "Keep: the 12 m copycat wing (widened, as the 8 m)"),
+    "symmetric_copycat_wing_8": (4, "Engineering 22; from copycat wings", "Keep: symmetric 8 m shape (widened, as the "
+                                 "8 m)"),
+    "symmetric_copycat_wing_12": (4, "Engineering 22; from copycat wings", "Keep: symmetric 12 m shape (widened)"),
     "hush_kit": (4, "Engineering 22; iron sheet and wool", "Keep: muffles one thruster by 70%"),
     "redstone_converter": (4, "Engineering 22", "Keep. Verb: maps a signal's strength onto another (a throttle curve "
                            "for thrusters). No other block in the pack remaps analog strength"),
@@ -83,7 +84,7 @@ KEEP = {
                      "power. Free thrust waits for space (rule 5)"),
     "single_rcs_thruster": (9, "Engineering 65; with Cosmonautics", "Keep: one RCS nozzle"),
     "hydrazine": (9, "Engineering 65; mixed from water, redstone and blaze powder", "Keep: pumped into an RCS "
-                  "thruster's base, it boosts the jets. Toxic. Check ChemLib has no hydrazine of its own (#1050)"),
+                  "thruster's base, it boosts the jets. Toxic. The pack's only hydrazine: ChemLib has none (rule 7)"),
     "hydrazine_bucket": (9, "Engineering 65", "Keep: hydrazine's bucket"),
     "platinum_casing": (8, "Engineering 55; a platinum sheet on a log", "Keep: the casing of Act 8 propulsion builds"),
     "striped_platinum_casing": (8, "Stonecut from platinum casing", "Keep: platinum casing look"),
@@ -124,8 +125,10 @@ CUT = {
 HIDE_CREATIVE = ["creative_thruster", "creative_vector_thruster", "toolgun", "super_bucket", "assembler_stick",
                  "auto_glue", "glued_contraption_mover", "glued_contraption_cloner", "contraption_remover",
                  "assembly_gauge"]
-HIDE_NO_RECIPE = ["wing", "symmetric_wing", "tempered_wing", "reaction_wheel", "tilt_adapter",
-                  "advanced_tilt_adapter", "optical_lens", "focus_lens", "fluid_lens", "invisibility_lens",
+# Registered in 2.0 with no recipe and no other way in (legacy wings, tilt adapters).
+HIDE_NO_RECIPE = ["wing", "symmetric_wing", "tempered_wing", "tilt_adapter", "advanced_tilt_adapter"]
+# Item models that ship with no item behind them in 2.0 (checked in the jar's registries, #1050).
+NOT_REGISTERED = ["reaction_wheel", "optical_lens", "focus_lens", "fluid_lens", "invisibility_lens",
                   "unfinished_lens", "propulsion_core/depleted_core", "propulsion_core/depleted_ring1",
                   "propulsion_core/depleted_ring2", "propulsion_core/ring1", "propulsion_core/ring2"]
 # Early platinum sources and the cut items' recipes. Outputs of cut items are removed by remove_outputs.
@@ -172,11 +175,16 @@ def rows_for(d):
                           "copies ships, so neither may ever get one (rule 5)"))
     for p in HIDE_NO_RECIPE:
         rows.append(w.row(NS, rid(p), name(p), w.kind_of(d, rid(p)), 0, "No recipe ships", change="hide",
-                          mech="datapack", notes="Unobtainable upstream (legacy wing, a model part, or unfinished); "
-                          "the reaction wheel would be fuel-free attitude control, so it stays hidden (#1050)"))
+                          mech="datapack", notes="Unobtainable upstream: registered, but no recipe, loot or other "
+                          "way in ships"))
+    for p in NOT_REGISTERED:
+        rows.append(w.row(NS, rid(p), name(p), w.kind_of(d, rid(p)), 0, "Not in the game", change="hide",
+                          mech="datapack", notes="Only a model ships: 2.0 registers no such item, so there is "
+                          "nothing to obtain or gate"))
     rows.append(w.row(NS, "mechanic:createpropulsion:atmospheres", "Air density by dimension", "mechanic", 4,
-                      "Data: minecraft/atmospheres", notes="Keep. Wings and propellers lose lift as air thins with "
-                      "height and in other dimensions; thrusters don't. Check it agrees with Sable's own (#1050)"))
+                      "Data: sable/dimension_physics", notes="Keep. Air pressure is Sable's (dimension_physics; the "
+                      "pack ships none, so Sable's defaults hold). Propulsion's minecraft/atmospheres files are read "
+                      "by nothing in 2.0. Thrusters ignore pressure (useAtmosphericPressure is off by default)"))
     covered = {r["item"] for r in rows}
     missing = sorted(known - covered)
     if missing:
@@ -191,7 +199,8 @@ def write_data():
     # Create's gold washing, as Create ships it: Propulsion's copy adds a 5% platinum nugget (Act 8 metal at Act 1).
     w.write(os.path.join(DP, "create/recipe/splashing/crushed_raw_gold.json"), {
         "type": "create:splashing", "ingredients": [{"item": "create:crushed_raw_gold"}],
-        "results": [{"count": 9, "id": "minecraft:gold_nugget"}, {"chance": 0.5, "id": "minecraft:quartz"}]})
+        "results": [{"count": 9, "id": "minecraft:gold_nugget"}, {"chance": 0.5, "id": "minecraft:quartz"},
+                    {"chance": 0.25, "id": "chemlib:silver_nugget"}]})  # silver: #1078
     w.write(os.path.join(DP, NS, "recipe/crafting/lidar.json"), {
         "type": "exile_core:shaped", "category": "redstone",
         "key": {"G": {"item": "minecraft:tinted_glass"}, "S": {"item": "simulated:optical_sensor"},

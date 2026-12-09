@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrShadow.Lane;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
@@ -14,8 +15,6 @@ import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -234,7 +233,7 @@ final class VohrAttacks {
         for (Lane lane : lanes) VohrShadow.draw(level, List.of(lane), VohrShadow.FX.get("reap"), 1.5);
         if (taken > 0) {
             her.heal(her.getMaxHealth() * FARE * taken);
-            level.playSound(null, her.getX(), her.getY(), her.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 2.0F, 1.8F);
+            BossSound.play(level, her.position(), "entity.vohr_ym_terat.fare", 2.0F, 1.8F);
         } else {
             her.unpaid();
         }

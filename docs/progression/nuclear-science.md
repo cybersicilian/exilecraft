@@ -48,14 +48,25 @@ Both are libraries. Every Electrodynamics item is hidden and cut by output; its 
 globe's ore table stays the one source of ore. Nuclear Science recipes that ran on Electrodynamics' machines (chemical
 mixer, crystallizer, reactor) are removed and remade at our stations.
 
+## Power: on the FE grid
+
+Ian, 2026-12-09: "bring it into FE". The kept machines run on Voltaic power (joules at a voltage), and as shipped
+none of them takes FE: Nuclear Science registers no FE capability, and Voltaic's own FE component
+(`ComponentForgeEnergy`) is opt-in and never added. Exile Core's `compat/voltaic/VoltaicFe` gives every block in
+`#exile_core:fe_bridged` an FE input face: one FE is one joule, delivered at the machine's own voltage, so FE can
+never over-volt it (Voltaic's own conversion). Input only. Which machines take FE is data: the tag holds the
+chemical extractor, the radioactive processor and the fallout scrubber. They join the FE grid at Act 8 like any
+Oritech machine, so no Voltaic wire, transformer or generator is ever needed.
+
+`pack/config/voltaic-common.toml` turns Voltaic's radiation system and ore radiation off (Exile Core's dose owns
+radiation) and the guidebook off.
+
 ## Open ([#2889](https://github.com/cybersicilian/exilecraft/issues/2889))
 
-- **Power.** The kept machines draw Voltaic's power (voltage and joules). The pack's electricity is FE (Act 7 on).
-  Check whether Voltaic accepts FE; if not, the kept machines need an FE adapter, never a second wire grid (power
-  ladder).
 - Their own recipes rewritten to pack materials (no Electrodynamics circuits or motors).
-- Nuclear Science's radiation and its fallout spread off by config: Exile Core's dose and HBM's land contamination own
-  them. Grass to irradiated grass comes from the contamination field (code).
+- Check that nothing of Nuclear Science's radiation survives `radiationSystemEnabled = false` (its fallout, irradiated
+  items in hand). Grass to irradiated grass comes from the contamination field (code).
+- Boot check: an FE cable from an Oritech generator feeds each bridged machine, and it runs.
 - The iodine tablet's dose hook in `RadiationDose`; the Chemist's-lab recipes for iodine solution and decontamination
   foam; Electrodynamics' worldgen config.
 - Re-run `tools/progression/build.py` so the ledger rows reach `ledger_cuts.json` and the recipe-viewer hide tag.

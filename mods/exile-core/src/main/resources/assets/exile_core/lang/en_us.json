@@ -7343,5 +7343,12 @@
   "exile_core.table_effect.sea_legs": "Sea Legs",
   "exile_core.table_effect.bee_friend": "Bee Friend",
   "exile_core.table_effect.thorn_walk": "Thorn Walk",
-  "exile_core.table_effect.strong_gut": "Strong Gut"
+  "exile_core.table_effect.strong_gut": "Strong Gut",
+  "block.exile_core.specimen_case": "Specimen Case",
+  "exile_core.process.specimen_case": "Specimen case",
+  "exile_core.process.specimen_case.goal": "Pin netted insects in a glass case; a whole family is a collection.",
+  "exile_core.process.specimen_case.step.1": "Net an insect.",
+  "exile_core.process.specimen_case.step.2": "Use the full net on a specimen case to pin it.",
+  "exile_core.process.specimen_case.step.3": "Pin every insect of one family (or six of a big one) in one case.",
+  "attribute.exile_core.construction_build": "Construction (building)"
 }

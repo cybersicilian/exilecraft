@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.critters;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -58,6 +60,7 @@ public final class GiltBrushing {
         data.putLong(LAST, now);
         critter.spawnAtLocation(new ItemStack(AlchemyRegistry.GILT.get()));
         critter.level().playSound(null, critter, SoundEvents.ARMADILLO_BRUSH, SoundSource.NEUTRAL, 1.0f, 1.0f);
+        Beats.beat(player, WorkBeat.BRUSH, "husbandry");   // the body's beat (#2884)
         player.getItemInHand(hand).hurtAndBreak(BRUSH_WEAR, player, LivingEntity.getSlotForHand(hand));
         critter.gameEvent(GameEvent.ENTITY_INTERACT, player);
         return true;

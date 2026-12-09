@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.lumber;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -133,6 +135,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack planks = Sawing.planks(level, log, Lumber.SAWHORSE);
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.7f, 0.8f + 0.4f * done / Lumber.SAWHORSE.strokes());
+        Beats.beat(who, WorkBeat.SAW, "lumber");   // the body's beat (#2884)
         if (log.getItem() instanceof BlockItem block) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
                     pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.2, 0.05, 0.2, 0.05);

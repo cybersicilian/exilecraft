@@ -1,0 +1,27 @@
+{
+  "_comment": "The living Vigil: found, not joined; members pass as townsfolk with a hidden mark. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "ranks": [
+    {
+      "title": "exile_legends.core_faction.vigil.rank1",
+      "power": "cells_open",
+      "standing": 0
+    },
+    {
+      "title": "exile_legends.core_faction.vigil.rank2",
+      "power": "cell_letters",
+      "standing": 20
+    },
+    {
+      "title": "exile_legends.core_faction.vigil.rank3",
+      "power": "ringer_books",
+      "standing": 45
+    },
+    {
+      "title": "exile_legends.core_faction.vigil.rank4",
+      "power": "ringer",
+      "standing": 70
+    }
+  ],
+  "stock": [],
+  "hidden": true
+}

@@ -423,6 +423,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Punchy! | `punchy-fpa` | 3.2c | ARR (modpack use allowed) | Client (Ian, 2026-12-08). First-person hands and held-item animation; our clips and rules season every system through Exile Core's `anim/Moves` (docs/animation.md, #2883) |
 | Punchy! Moves | `punchymoves` | 1.1 | ARR (modpack use allowed) | Client (Ian, 2026-12-08). Third-person body animation, framing camera, emotes, faces; clips from resource packs. Lanes #2883-#2886; Not Enough Animations cut for it (#2883, DESIGN-CALLS: same arms, one poser) |
 | Fluid & Foolish | `fluid-foolish` (resource pack) | 1.0.1 | ARR | Client. Punchy! Moves' base clips, on by default below `mod_resources` (`config/defaultoptions/options.txt`) so our clips win |
+| Dive in | `dive-in` | 0.1.14-1.21.1-neo | MIT | Both sides (Ian, 2026-12-09): a dive when falling from height into water or lava, seen by other players, through playerAnimator. Its split with Punchy! Moves' `splash_in`: #2899 |
 
 ## Performance and shaders
 
@@ -612,6 +613,7 @@ Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing e
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Tool Trims (asked for 2026-11-29): it trims only vanilla tools, which the pack cuts, and its five chest loot tables lose to `datapacks/exile-progression`. Tinkers armor already takes trims at the Tinker Station; Tinkers tools get the same in #628 (gear design call 9).
+- Flowing Fluids (asked for 2026-12-09): finite volume water; it can only exempt whole fluids, so it fought our drainage streams, our bucket measure and the Welkin's falls, and multiplied waterloggable block states by eight. Cut the same day (Ian: "let's go ahead and ditch it"; #2894-#2896 closed).
 - Goety: Awaken (asked for 2026-12-01): Forge 1.20.1 only, needs Goety 2.5.x. Cut, no port (Ian: "ditch Goety: Awaken"; #1461 closed).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (late-tech hook 11, #120): Creating Space. Design call 1 gives space to Cosmonautics (crewed rockets, orbit, the Moon) and CelesTech (the space tier's tech); its content was already cut, so the jar left the pack.
@@ -657,7 +659,7 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |
 | Twilight's Flavor & Delight | `twilight-delight` | 3.2.10 | LGPL-2.1 | Twilight Forest food for Farmer's Delight, at Twilight's act. Food family fit pending |
 | Display Delight | `display-delight` | 1.7.0 | LGPL-3.0 | Places Farmer's Delight foods in 3D (397 food blocks) and food plates. Ian: "should extend to everything": every food in the pack sets down, through Exile Core's set-down group (`storage/SetDown.java`) for foods Display Delight has no model for. Its wandering-trader emerald trades go (rule 8) |
-| Effortless Building | `effortless-building` | 4.2 | LGPL-3.0 | Mirrors, arrays and build modes, survival places from the inventory. Pending: reach and block caps by config, gated by Construction like FTB Ultimine by Mining |
+| Effortless Building | `effortless-building` | 4.2 | LGPL-3.0 | Mirrors, arrays, build modes and replace mode (block swap), survival places from the inventory. Fitted (#2186): reach and block caps by Construction (rules `BuildingCaps`, Core `compat/effortless`), as FTB Ultimine by Mining; 3 blocks at Construction 0 |
 
 - Players Drop Heads (asked for 2026-11-29): its 1.21.1 build is a data pack (the mod jar is Forge/Fabric only), and the pack ships no loader for third-party data packs (datapacks/README.md), so Exile Core does the same job: a player killed by another player drops their own head (`hunt/HuntEvents.onPlayerDrops`).
 - Cyberspace (asked for 2026-11-29; Ian: "Gate at Act 7+"): pinned. Ian, 2026-12-05: the pack's one pocket world, made an extension of AE2; Iron's pocket dimension is cut (#2375). A per-player 4096x4096 pocket dimension with survival flight, ARR. Opens at Act 7 at the earliest: its dimensions go behind Exile Core's dimension lock as the Aether's do, and its Virtual Machine's parts at Act 7 in the late-tech ledger (fit pending).

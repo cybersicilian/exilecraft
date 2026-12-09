@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "horizontal": 0.95,
+  "vertical": 0.0,
+  "depth": 3.2,
+  "fov": 70,
+  "rotationYaw": 0,
+  "rotationPitch": 0,
+  "fenceCamera": true,
+  "ladderCamera": true,
+  "proximityCamera": true,
+  "elytraCamera": true,
+  "mapCamera": true,
+  "bowAndCrossbowCameraFix": true,
+  "spearAndTridentCameraFix": true,
+  "ladderBodyLock": true
+}

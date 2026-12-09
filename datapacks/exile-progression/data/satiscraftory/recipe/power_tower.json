@@ -1,0 +1,35 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "X": {
+      "item": "satiscraftory:screws"
+    }
+  },
+  "pattern": [
+    "WXW",
+    "SRS",
+    " R ",
+    "SRS",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "satiscraftory:power_tower"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "satiscraftory"
+    }
+  ]
+}

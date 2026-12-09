@@ -21,9 +21,12 @@ import java.util.regex.Pattern;
  * @param cultures the naming cultures (docs/naming.md) born to it
  * @param speakers entity ids that speak it
  * @param mutters  lang keys of what its speakers say among themselves
+ * @param script   the generated script its books are written in ({@code data/exile_core/scripts/<script>.json},
+ *                 tools/conlang/font), or "" for our letters
  */
 public record Tongue(String id, String name, String people, Phonetic sounds, Spelling spelling, List<String> kin,
-                     Set<String> species, Set<String> cultures, Set<String> speakers, List<String> mutters) {
+                     Set<String> species, Set<String> cultures, Set<String> speakers, List<String> mutters,
+                     String script) {
     /** How a stretch of a heard line came through. */
     public enum Sense {
         /** Understood, or the same in every tongue. */
@@ -62,6 +65,7 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
         cultures = Set.copyOf(cultures);
         speakers = Set.copyOf(speakers);
         mutters = List.copyOf(mutters);
+        script = script == null ? "" : script;
     }
 
     /** Reads {@code exile/tongues/<id>.json}; a tongue may take its sounds from a naming culture. */
@@ -73,7 +77,8 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
                         .orElseThrow(() -> new IllegalArgumentException(id + ": no phonetic sounds, and no culture that has them"));
         return new Tongue(id, o.get("name") instanceof String s ? s : id, o.get("people") instanceof String s ? s : "", sounds,
                 peoples.spelling(), words(o, "kin", id), Set.copyOf(words(o, "species", id)), Set.copyOf(words(o, "cultures", id)),
-                Set.copyOf(words(o, "speakers", id)), words(o, "mutters", id));
+                Set.copyOf(words(o, "speakers", id)), words(o, "mutters", id),
+                o.get("script") instanceof String s ? s : "");
     }
 
     private static List<String> words(Map<String, Object> o, String key, String id) {

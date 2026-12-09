@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.ThermalShock;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -45,7 +46,7 @@ final class KeeperDeath {
         Vec3 at = keeper.position();
         if (t == 1) { // quenched: its last white heat, and the steam bursts off it
             level.sendParticles(FoundryKeeperEntity.FX.get("steam"), at.x, at.y + 2.0, at.z, 60, 1.0, 1.4, 1.0, 0.06);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 4.0F, 0.5F);
+            BossSound.play(level, at, "entity.foundry_keeper.quench", 4.0F, 0.5F);
             BossImpact.shake(level, at, 20.0, 0.35F, 10);
         }
         if (t < COOLS && t % 3 == 0) {

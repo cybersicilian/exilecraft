@@ -7861,6 +7861,7 @@
 ["factory-sim","satiscraftory:miner_mk1","Miner","block",6,"Engineering 38 at the engineering bench: steel, screws, echo shards, a steel rod","recipe","engineering","38","exile:engineering_bench",""],
 ["factory-sim","satiscraftory:biomass_burner","Biomass burner","block",6,"Engineering 38 at the engineering bench: steel, iron rods, copper wire","recipe","engineering","38","exile:engineering_bench",""],
 ["factory-sim","satiscraftory:power_pole_mk1","Power pole","block",6,"Engineering 38 at the engineering bench: steel rods, copper wire","recipe","engineering","38","exile:engineering_bench",""],
+["factory-sim","satiscraftory:power_tower","Transmission tower","block",6,"Engineering 38 at the engineering bench: steel rods and plates, screws, copper wire","recipe","engineering","38","exile:engineering_bench",""],
 ["factory-sim","satiscraftory:cable","Cable","item",6,"Copper wire","recipe","","","",""],
 ["factory-sim","satiscraftory:screws","Screws","item",6,"Iron rods","recipe","","","",""],
 ["factory-sim","satiscraftory:belt_mk1","Lane belt","block",null,"Not offered: see replaced_by","cut","","","","the drive pulley fitted to a Create belt, Act 3 (#2383)"],

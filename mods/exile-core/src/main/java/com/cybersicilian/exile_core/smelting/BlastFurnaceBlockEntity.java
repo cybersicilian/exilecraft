@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 
@@ -235,6 +237,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             return false;
         }
         blast = BlastRules.pump(blast);
+        Beats.beat(who, WorkBeat.PUMP, "smithy");   // the body's beat (#2884)
         if (level instanceof ServerLevel sl) {
             Direction f = getBlockState().getValue(FACING);
             sl.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.6f);

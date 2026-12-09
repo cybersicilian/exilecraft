@@ -50,6 +50,30 @@
       "hub": "none",
       "standalone": "A catch in the field, not a staged job."
     },
+    "specimen_case": {
+      "act": 0,
+      "skill": "curating",
+      "blocks": [
+        "exile_core:specimen_case"
+      ],
+      "hint": "exile_core.process.specimen_case.goal",
+      "kit": "critters",
+      "in": [
+        "exile_core:netted_critter"
+      ],
+      "steps": 3,
+      "icons": [
+        "#exile_core:critter_nets",
+        "exile_core:specimen_case",
+        "exile_core:specimen_case"
+      ],
+      "feeds": [],
+      "tests": [
+        "SpecimenCaseGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A collection kept at home, not a staged job."
+    },
     "coppice": {
       "act": 0,
       "skill": "logging",

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
@@ -11,8 +12,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -179,7 +178,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         unpaid = UNPAID_TICKS;
         act(Act.UNPAID);
         windup(UNPAID_TICKS, null, () -> {});
-        level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.HOSTILE, 2.5F, 0.6F);
+        BossSound.play(level(), position(), "entity.vohr_ym_terat.unpaid", 2.5F, 0.6F);
     }
 
     // ---- her fight ----
@@ -221,7 +220,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         windup(LIGHTS_SNUFF, null, () -> shadow.snuff(level));
         windup(GREAT_REAP, new GroundMark(position(), VohrAttacks.GREAT_RADIUS, COUNT), () -> attacks.greatReap(level));
         windup(LIGHTS_TICKS, null, () -> {});
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.HOSTILE, 4.0F, 0.6F);
+        BossSound.play(level, position(), "entity.vohr_ym_terat.lights_out", 4.0F, 0.6F);
     }
 
     @Override

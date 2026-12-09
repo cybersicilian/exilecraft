@@ -581,6 +581,10 @@ file = "config/petrolsparts-server.toml"
 hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
 
 [[files]]
+file = "config/punchy_moves/camera.json"
+hash = "aaf041e8e850e89e7b90a6c4287fbac49bb9caaef644b993eca5c96df8633aa7"
+
+[[files]]
 file = "config/quark-common.toml"
 hash = "abe831eff923acbdb5050da91d04e1fc8a56ef16e778be811baae5aa29b55e8b"
 
@@ -2812,3 +2816,12 @@ metafile = true
 file = "mods/voltaic.pw.toml"
 hash = "c53530f7b5d08bc99c2399898456bd254e92aa6f4f7cbedc8f287ebd821beb77"
 metafile = true
+
+[[files]]
+file = "mods/dive-in.pw.toml"
+hash = "8723d56f6966e8fa4f71d3309df4c26b33eda2e81c5714df8c0e7605da50cc05"
+metafile = true
+
+[[files]]
+file = "config/voltaic-common.toml"
+hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"

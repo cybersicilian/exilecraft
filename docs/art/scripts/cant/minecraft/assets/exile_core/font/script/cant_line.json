@@ -1,0 +1,31 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 1
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/cant.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "aAeErRtTsSnNoOuU",
+    "iIvVmMcCdDfFlLpP",
+    "xXbBhH012345678",
+    "9.,:;!?-'\"()",
+    "",
+    "",
+    "",
+    "",
+    "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

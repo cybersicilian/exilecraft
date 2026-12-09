@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 
@@ -211,6 +213,7 @@ public final class ForgeEvents {
         held.remove(Forge.HEAT.get());
         ServerLevel level = player.serverLevel();
         level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.9F, 0.8F);
+        Beats.beat(player, WorkBeat.QUENCH, "smithy");   // the body's beat (#2884)
         level.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 8,
                 0.2, 0.1, 0.2, 0.02);
         Forged forged = held.get(Forge.FORGED.get());

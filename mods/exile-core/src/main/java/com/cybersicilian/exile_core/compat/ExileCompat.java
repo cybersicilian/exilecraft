@@ -111,6 +111,7 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.movement.ParCoolTraining.init(game);   // moves train Agility (#1377)
         }
         if (mods.isLoaded("paraglider")) com.cybersicilian.exile_core.compat.movement.GliderGusts.init(game);   // #654
+        if (mods.isLoaded("effortlessbuilding")) com.cybersicilian.exile_core.compat.effortless.EffortlessCaps.init(modBus, game);   // #2186
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);

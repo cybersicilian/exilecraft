@@ -10359,6 +10359,28 @@ maybe?)".
   block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
   for a spawner some mod's own feature code still places.
 
+## Transmission towers; MineTorio circuits ride the poles; circuits never touch rotation (#1351, Ian, 2026-11-30)
+
+Ian: "I would like powerpoles for long range electrical connections to help serve the satisfactory and factorio
+components", "can they also support factorio-esque circuits?", and "circuits should not directly work with
+rotational, absent things that take an electrical signal".
+
+- **Steel transmission tower** (`satiscraftory:power_tower`, Act 6, Engineering 38 at the engineering bench: steel
+  rods and plates, screws, copper wire). Eight blocks tall, two connections. A cable may run as far as the shorter of
+  its two ends' spans (`PowerLinkable.getMaxCableSpan` in Manifold, default 32): 128 blocks tower to tower, 32 for any
+  other span (tower to pole, tower to machine). Steel is the pylon material (design-calls-big-grids.md). The grid
+  interface at the far end still feeds MineTorio's FE machines (radar, roboport, laser turret) on their own sides.
+- **MineTorio's circuit wires ride the poles.** A block in `#exile_core:circuit_relays` (the Satiscraftory power pole
+  and the tower) takes a red or green wire the way MineTorio's cut electric poles did: a relay (kind -1) that carries a
+  net's signals and gives none, with no settings screen. A wire's reach from it is its power span (pole 32, tower 128),
+  so a circuit runs along the power line. Exile Compat `minetorio.CircuitRelaysMixin` on MineTorio's `Circuit`; only
+  with MineTorio and Manifold loaded. Breaking a pole cuts its wires (MineTorio drops a wire whose end stops being
+  connectable).
+- **Circuits never read or drive rotation directly.** No Create block is circuit-connectable: `CircuitRelays.is`
+  refuses a `create:` block even if someone tags it. The bridge to rotation is a block that takes an electrical signal
+  (MineTorio's power switch or an FE breaker feeding an electric motor; redstone on electricity, #405).
+- **Defaults taken:** the tower reuses the pole's texture and item icon until it has its own sprite; MineTorio draws a
+  circuit wire to the pole's base cell, not its head.
 ## Caravans feel the ground and the winter (#2206, seasons N4)
 
 - **The ground's toll is the route's climb.** `Transport.relief` sums the height gained and lost along the route's
@@ -10444,6 +10466,10 @@ maybe?)".
 3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
    Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
    wire grid (power ladder).
+4. **On the FE grid** (Ian, 2026-12-09: "bring it into FE"). Voltaic's FE component is opt-in and Nuclear Science
+   never adds it, so Exile Core bridges it: `compat/voltaic/VoltaicFe` gives the blocks in `#exile_core:fe_bridged`
+   (extractor, radioactive processor, fallout scrubber) an FE input face, one FE to one joule at the machine's own
+   voltage. No Voltaic wire or generator is used. Voltaic's radiation system is off by config.
 
 ## One-pattern sleepers, outfit tabs and cuisine verbs (2026-12-08, agent defaults, #2193, #2152, #2191)
 
@@ -10526,3 +10552,141 @@ to overrule. Not booted.
   hand routes beside Delightful Creators' assembly) and leaves no intermediate without a use; stuffed dough also makes
   baozi, samsa, meat pie and shengjian mantou. Alternative: switch the steamer and stockpot routes off and cut the raw
   dumplings. Brewery's potato dumplings stay their own plate (#1590).
+
+## Flowing Fluids cut (2026-12-09, Ian, #2894-#2896 closed)
+
+Ian, of Flowing Fluids: "ooh we like this too", then, once its cost was laid out: "let's go ahead and ditch it". It can only exempt whole fluids, so holding our drainage streams took hooks into its internals; it also brought a second bucket measure (eighths beside our mB), stopped the Welkin's falls ending in the air, and multiplies every waterloggable block's states by eight against the 8 GB cap. Cut the same day, before any build. Water stays finite as before (docs/worldgen.md, "Fluids are finite"). Revisit only with a finite-water mod that can leave chosen blocks alone.
+## Boss sounds: own events now, stand-ins behind them (#2070, #2163, #2200, 2026-12-09)
+
+Every boss sound the code, clips and scenes play is the boss's own event (`exile_frontier:entity.<boss>.*`,
+`boss.tolling_ring.*`, `boss.phase_roar`), played through `boss/fx/BossSound`. Each event stands in for one vanilla
+sound in `sounds.json` (its `_doc` says "Stand-in until its own .ogg"), at the same volume and pitch as before, so the
+fights sound as they did until the `.ogg` files are made; then only `sounds.json` changes. Why not the `.ogg` files
+now: `tools/sounds/*.py` need `soundfile` or an ffmpeg with libvorbis, and this machine's ffmpeg has only the
+experimental stereo-only Vorbis encoder (positional sounds must be mono). Themes B23 (Vohr Ym Terat) and B24 (Kaplan,
+80 bpm) are pushed from each reveal's first frame and play nothing until Ian cuts them from Suno (`docs/music.md`).
+
+## Specimen case and Effortless Building caps (2026-12-09, #2148, #2186)
+
+- **An insect is a Systema class.** The specimen case takes a critter page whose Systema class is Insecta; its family
+  is the Systema's family rank. Caterpillars and other forms pin as their species' page. Spiders and other
+  non-insects are refused (why-mark: wrong thing).
+- **A collection is one case.** A case holding every species of a family is a collection; a family larger than a case
+  (Nymphalidae) completes with any six of its species. It pays `exile_core:insect_collection` (Curating, 10 + 5 per
+  species counted) once per player and family. A first pin of a species pays the frame's `exile_core:curate` and one
+  bestiary study. Collector rises through Curating, its skill.
+- **Pins are for good.** A pinned insect is dead, so nothing unpins; the case keeps its pins on its item when broken
+  (KeepsState). The dye and reagent uses of a collector's surplus (#2148 "Joins") stay with their own issues.
+- **Oak first.** The case is registered in oak only; the per-wood set (rule 3) follows the crate list
+  (`StorageRegistry.WOODS` + `PackWoodCrates.IDS`) once its models and recipes are generated.
+- **Effortless Building is capped, not configured.** Its server config is per world, so the pack cannot ship it; Core
+  lowers each survival getter to `BuildingCaps` by Construction level (0: 3 blocks, 3 per axis, reach 6; 99: 1024
+  blocks, 48 per axis, reach 32), and the world's config stays the ceiling. Every mode (rulers, replace, mirror,
+  array) is open from the start; only its size is earned. Creative is uncapped.
+
+## Core-faction order lines and standings as data (#2111, #2112, 2026-12-09)
+
+- **Beats around the crisis.** A core faction's order file (`legends/orders/<id>.json`) holds one beat per act band
+  (I 0-2, II 3-4, III 5-6, IV 7-8, V 9-Afterlight). The Director's crisis goes before the beat of `crisis_band`
+  (default IV); the Crown has no band-IV beat, so its crisis is that band. Roles are cast per world by named picks
+  (`story/OrderCast`: seat, home, town, march, rival, neighbour, site:KIND, ruin, heirloom, beast, ring:N, far), nearest
+  the house's seat first.
+- **Choices inside a line.** A beat may end in a choice (`Undertaking.choice`). When beats follow the crisis, the
+  crisis's endings become its last step's choice and the last beat's choice ends the line. Checks: authored beats do
+  not count toward the seven undertakings; a step's choice needs two endings by different verbs.
+- **Core factions are not peoples' files.** The core factions live in `legends/core_factions/`, not
+  `legends/factions/`: that folder is the town's standing with an invasion force (members, wants, raids), and a
+  Crown or Vigil there would become a raid side. `core_factions/hollowed.json` points at the peoples' file by `people`.
+- **Rank by title, kept by standing.** Ranks 1-4 are earned by the line's titles (Friend 1, Warden or Envoy 2,
+  Champion 3, lead 4) and never fall; a rank's power is used only while the character keeps its standing (defaults 0,
+  20, 45, 70). Standing is per character (`Characters.id`), -100 to 100. The Hollowed are sworn to first (kinship,
+  defector, bargain); the sworn are spared by their bands. The Vigil's mark shows only to its ranks or the law's inquiry.
+
+## The Crown's and the Starwatch's order beats (#2113, #2115, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The lead rank is the ask's yes.** A new R8 title `LEAD` (core rank 4: Hand of the Crown, the Provost's voice) is
+  given only by the band-V ask's ending that sides with the faction. Declining the ask costs the house's standing and
+  leaves the character at Champion or Keeper of the Charts.
+- **The asks by each faction's verb.** The Crown's: hold its seat town at Afterlight (Defend) or decline by word
+  (Deliver a warning). The Watch's: chart the stars in their places from the far ring (Read) or decline by word. Two
+  verbs, two approaches each, as the Director's checks want.
+- **The log moves core standing, not only deeds.** Publishing (Deliver the proof to a neighbouring or rival ruler,
+  `BETRAYER_EXPOSED`) raises the Hollowed's standing 10 and lowers the Vigil's 10; burying it (Take it from the seat's
+  archive, `PROOF_BURIED`) does the reverse. The Hollowed and the Vigil are no houses in the realm ledger, so an
+  order ending carries a `standing` map by core faction id (`OrderBeats.End.standing`, looked up by ending key); the
+  Legends standing wiring reads it.
+- **The Crown's crisis stays the Director's.** Band IV is whatever crisis the Director chose for the Crown's house
+  from its realm ledger (a succession or court faction when it has one); the order file does not narrow it.
+
+## The Hollowed's and the Vigil's order beats, and the Vigil's cells (#2117, #2119, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The Muster rides on another realm's town.** Band II's raid target is the most peopled town of a rival's realm
+  (else the nearest other house's: the `foe` pick). Two roads, both costing Crown standing: ride with the band
+  (Escort the levy on the town: Crown -15, the town's lord's house loses standing) or herald the muster at Hearthwatch
+  (Deliver the warning to its lord: Crown -5), as the calendar's "a town at odds with them is heralded a muster".
+- **The Wither moves core standing.** Freeing the bound star raises the Hollowed's 20 and lowers the Starwatch's 10;
+  keeping it bound does the reverse for both and raises the Crown's 5. Leading the Hollowed home to a town or into the
+  Dark Realm both make the character the Warlord's hand (`LEAD`); home raises the Crown's standing, the dark lowers it.
+- **The Vigil's member is a cadet.** The letter's sender, and the cell whose secret band II keeps, is a living member
+  of another house who is not its ruler (the `cadet` pick), so a member passes as anyone. Keeping the secret (Take the
+  cell's papers before the reeve) makes the character Keeper of a cell; confessing it (Deliver the proof to the ruler)
+  exposes the member, costs the Vigil 25 and gives no rank. The shot's charge makes the Ringer (`LEAD`); warning a
+  ruler instead costs the Vigil 30.
+- **Cells by seed, one town in three.** `order/VigilCells` plans a world's cells from its towns and a seed: hamlets
+  hide none; of villages and larger, one in three holds a cell (at least one per world), with a member per 25
+  residents, two to five, as resident slots. A letter's rumour chain runs from a gossip in the character's town, at
+  most one more in a town nearer the cell, to the cell's first member. Nothing is saved but the seed.
+
+## Fish in planned water, and other mods' fish on Tide (2026-12-09)
+
+Ian asked to explore Tide Extra Compatibility and to make sure fish reach the expanded rivers; he chose by card to
+port its files for our mods rather than ship the jar. Defaults under README rule 10; Ian can overrule any.
+
+- **Stream and lake fish swim, not only bite.** The drainage plan's water lies in land biomes, so Tide's 20 river
+  spawn entries are added to every land biome (Frontier's `fresh_spawns/`), and Tide fish may spawn above sea level in
+  surface water (Tide fork change 16). Each fish's own conditions still decide which fish, so a temperate brook holds
+  temperate fish.
+- **"River" fish come up in big water.** Sturgeon and mooneye bite in a river biome or where the water round the hook
+  is wide and deep (a planned river, a lake): lake sturgeon and mooneye are real lake fish too.
+- **One catch per animal.** Only fish whose item the pack keeps are ported: both squid mods' squid and Crabber's
+  Delight's crab are hidden; Naturalist's catfish was deduped for Tide's; Naturalist's bass stays a mob, and Tide's
+  two basses are the catch (rule 1). The C&C clam's journal stub is dropped (the journal is off).
+- **Placed by our world.** Koi and the C&C river clam also in the temperate, warm and wet regions (ponds and slow
+  streams); flying fish in warm seas and the barrier reef; bluefish also in the Boundary Seas; the Undergarden's
+  gwibling is a cave fish for the Fishing gates (Fishing 10), not open water.
+
+## Inner Ear and Keen Eye verbs: what "about to strike" and "breaks first" mean (#2120, #2143; 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **Pins and Needles takes the flicker from everyone else.** Vanilla flickers every status badge in its last ten
+  seconds; with that left on, the perk would add nothing. Now a badge holds still to its end unless you hold Pins and
+  Needles, which gives back the ten-second flicker (`mixin/EffectEndFlickerMixin`). The inventory's buff tray still
+  shows each time.
+- **Gut Feeling's minute is measured, not looked up.** The client times the calories bar's steps down and pulses it
+  once the next drop into the red (under 10%, where stamina comes back at half speed) is under a minute away, so
+  sprinting brings the warning on sooner. No new packet.
+- **Body Clock reads the local sun:** gold at noon, amber at dawn and dusk, blue at night; nothing in a world with a
+  fixed sky. A waiting level-up draft still turns the diamond red over it.
+- **A Tell is a creature after you and ready:** its target is you and you are in its melee reach, or it is drawing a
+  bow or the like at you, or it is a creeper swelling. Ordinary mobs have no wind-up of their own, so this is the
+  honest signal; bosses keep their own telegraphs. The mark is a red crossed-swords glyph on the panel, no words.
+- **Weak Spot is the unbroken part with the least health left once its hitzone multiplies a blow**, read from the
+  synced crack levels of Exile Frontier's parted mobs and bosses. A creature with no breakable parts shows nothing.
+  Part names are their model ids made plain ("left_shin": Left shin) until a lang key `exile_core.part.<id>` names one.
+
+## Cant and Vigil scripts in their books (2026-12-09, #2209, #2213)
+
+- **The Cant and Vigil each have a generated script**, from `tools/conlang/examples/cant.txt` and `vigil.txt`: sample
+  words coined from the Artificer and Starwatch naming cultures' sounds, the same sounds the game coins their words
+  from, so every word the game writes in either is in the script's letters. Kind and look are what the sounds chose
+  (both abugidas, brushed); only the digraph is set (`qu` for the Cant, `th` for Vigil).
+- **Scripts are for writing, not speech.** A tongue's file names its `script`; a book or letter in it writes the words
+  the reader doesn't know in that script's half-size line font. Speech bubbles keep those words in our letters, so a
+  heard word can still be learned by its sound. Words known or guessed stay in plain letters, as before.
+- **Urun names no script.** It keeps its hand-made runes on its stones and posts (Ian's card, 2026-12-04); the
+  generated Urun script stays installed and unused.

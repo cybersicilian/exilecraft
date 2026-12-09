@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.vise;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
@@ -88,6 +90,7 @@ public class ViseBlockEntity extends BlockEntity {
     public boolean strike(ServerPlayer player) {
         if (GunWear.mends(clamped, laid)) {   // a worn gun and its barrel's metal: the bore is dressed (#491)
             GunWear.mend(clamped);
+            Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
             laid = ItemStack.EMPTY;
             level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);
             Cue.done(player.serverLevel(), worldPosition);
@@ -101,6 +104,7 @@ public class ViseBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return false;
         }
+        Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         clamped = after.get();   // the same item worked in place, or what the work turned it into (#2560)
         ExileXp.awardFirst(player, fitter.get().skill(), XP_PER_SEAT,
                 "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));

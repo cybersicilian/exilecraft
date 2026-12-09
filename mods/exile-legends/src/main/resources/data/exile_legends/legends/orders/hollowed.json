@@ -1,0 +1,62 @@
+{
+  "_comment": "The Hollowed's order line (#2111 mechanism, #2117 content; docs/factions.md § The order lines). Five bands: I the creed (the shrine's tablets, a Hearthwatch tithe for the Taking), II the Muster on a rival's town (both roads cost Crown standing), III the heat (the order's Nether forges), the Director's crisis for the Hollowed's house, IV the Wither (Act 7: free the bound star or keep it bound), V what's left (lead them home to a town, or into the Dark Realm). Ranks: Sworn (I), Raider (II), Captain (III), Warlord's hand (V). A sworn faction: titles count only once the character has taken an oath (CoreStandings). Roles are cast per world by picks (story/OrderCast).",
+  "faction": "hollowed",
+  "crisis_band": 4,
+  "beats": [
+    {
+      "band": 1, "key": "creed",
+      "cast": {"PLACE": ["site:SHRINE", "ruin", "seat"], "TOWN": ["home", "town"]},
+      "steps": [{"verb": "READ", "target": "PLACE"}, {"verb": "ESCORT", "target": "TOWN", "carry": "LEVY"}],
+      "rewards": [{"kind": "title", "rank": "FRIEND"}]
+    },
+    {
+      "band": 2, "key": "muster",
+      "cast": {"LIEGE": ["ruler", "patron"], "TARGET": ["rival", "neighbour"], "TOWN": ["foe"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "rewards": [{"kind": "title", "rank": "WARDEN"}],
+      "choice": [
+        {"key": "ride", "steps": [{"verb": "ESCORT", "target": "TOWN", "carry": "LEVY"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE", "object": "TARGET"}],
+         "rewards": [{"kind": "standing_loss", "of": "TARGET"}],
+         "standing": {"hollowed": 15, "crown": -15}},
+        {"key": "herald", "steps": [{"verb": "DELIVER", "target": "TARGET", "carry": "WARNING"}],
+         "deeds": [{"kind": "PACT_OFFERED", "subject": "HOUSE", "object": "TARGET"}],
+         "standing": {"hollowed": 5, "crown": -5}}
+      ]
+    },
+    {
+      "band": 3, "key": "heat",
+      "cast": {"SITE": ["ruin", "site:MINE", "far"], "PLACE": ["ring:5", "far", "seat"]},
+      "steps": [{"verb": "REACH", "target": "SITE"}, {"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+      "rewards": [{"kind": "title", "rank": "CHAMPION"}]
+    },
+    {
+      "band": 4, "key": "wither",
+      "cast": {"PLACE": ["site:SHRINE", "ruin", "seat"], "TOWN": ["home", "town"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}],
+      "choice": [
+        {"key": "free", "steps": [{"verb": "READ", "target": "PLACE"}],
+         "deeds": [{"kind": "BARGAIN_KEPT", "subject": "HOUSE"}],
+         "standing": {"hollowed": 20, "starwatch": -10}},
+        {"key": "bind", "steps": [{"verb": "DEFEND", "target": "TOWN"}],
+         "deeds": [{"kind": "BARGAIN_REFUSED", "subject": "HOUSE"}],
+         "standing": {"hollowed": -20, "starwatch": 10, "crown": 5}}
+      ]
+    },
+    {
+      "band": 5, "key": "whats_left",
+      "cast": {"LIEGE": ["ruler", "patron"], "TOWN": ["town", "home"], "PLACE": ["far"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "choice": [
+        {"key": "home", "steps": [{"verb": "ESCORT", "target": "TOWN", "carry": "PERSON", "with": "LIEGE"}],
+         "deeds": [{"kind": "PEACE_CARRIED", "subject": "HOUSE"}],
+         "rewards": [{"kind": "title", "rank": "LEAD"}],
+         "standing": {"hollowed": 15, "crown": 10}},
+        {"key": "dark", "steps": [{"verb": "REACH", "target": "PLACE"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}],
+         "rewards": [{"kind": "title", "rank": "LEAD"}],
+         "standing": {"hollowed": 25, "crown": -10, "starwatch": -10}}
+      ]
+    }
+  ]
+}

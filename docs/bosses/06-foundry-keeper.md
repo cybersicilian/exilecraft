@@ -424,6 +424,9 @@ Under `exile_frontier:entity.foundry_keeper.*`:
 | `cast_shatter` | a cast breaking into shards |
 | `crucible_crack` (Dissonant) | a long splitting groan |
 | `death` | a settling creak as it cools, and one last ping |
+| `vault_land` | the vault's landing: iron and slag thrown on the floor (stand-in anvil landing, #2163; `KeeperVault`) |
+
+`quench` plays at the first tick of its death too (`KeeperDeath`; stand-in fire going out, #2163).
 
 ## Build plan
 

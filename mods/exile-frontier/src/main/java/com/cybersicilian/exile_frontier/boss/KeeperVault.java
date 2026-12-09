@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -172,7 +172,7 @@ final class KeeperVault {
                     at.z + Math.sin(a) * RADIUS, 1, 0.05, 0.05, 0.05, 0.05);
         }
         level.sendParticles(FoundryKeeperEntity.FX.get("spatter"), at.x, at.y + 0.3, at.z, 12, 1.0, 0.1, 1.0, 0.08);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.5F, 0.6F);
+        BossSound.play(level, at, "entity.foundry_keeper.vault_land", 2.5F, 0.6F);
         BossImpact.shake(level, at, 24.0, 0.6F, 14);
         if (keeper.heat().stands()) return; // quenched in the air: it comes down, but strikes nobody
         boolean struck = false;

@@ -109,6 +109,11 @@ Client side:
   costs pay in each act's materials: miner, container, biomass burner, power pole at Act 6; belt Mk1, splitter,
   merger, constructor at 7; belt Mk2 at 8; belt Mk3 at 9 (the files are the numbers).
 - **Loot tables (#1260).** The miner, belts, power pole and biomass burner drop themselves (and Manifold's blocks).
+- **Transmission tower (#1351).** `power_tower` (`PowerTowerBlock`/`PowerTowerBlockEntity` beside the pole, which
+  they extend): 1x1x8, two connections, a 128-block cable span to another tower (`getMaxCableSpan`); `CableItem` lets
+  a cable run as far as the shorter of its ends' spans, so every other span stays 32. Its model (`PowerTowerModel`)
+  reuses the pole's texture and UV regions, its item icon is the pole's for now, and it stays drawn out to 256 blocks.
+  The pole and tower are in `#exile_core:circuit_relays`, so MineTorio's circuit wires hop them (Exile Compat).
 
 ## Stubbed (TODO)
 

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.station;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -183,6 +185,7 @@ public final class Fletching {
         Cue.made(level, pos, laid, List.of(arrows));
         Bench.deliver(level, pos, who, List.of(arrows));
         level.playSound(null, pos, SoundEvents.VILLAGER_WORK_FLETCHER, SoundSource.BLOCKS, 1.0F, 1.0F);
+        Beats.beat(who, WorkBeat.BIND, "fletching");   // the body's beat (#2884)
         String first = "fletch:" + materials.getFirst().getVariant();
         who.asPlayer().ifPresent(p -> ExileXp.awardFirst(p, Skill.ARCHERY, XP_PER_SET, first));
         return true;

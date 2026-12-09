@@ -1,0 +1,5 @@
+{
+  "extends": "happy",
+  "cheeks": 0.5,
+  "tilt": 0.3
+}

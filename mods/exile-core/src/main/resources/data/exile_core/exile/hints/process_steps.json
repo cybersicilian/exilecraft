@@ -114,6 +114,12 @@
     "text": "exile_core.process.genomics.goal",
     "tooltip": true
   },
+  "process_specimen_case": {
+    "trigger": "look",
+    "match": "exile_core:specimen_case",
+    "text": "exile_core.process.specimen_case.goal",
+    "tooltip": true
+  },
   "process_critter_net": {
     "trigger": "craft",
     "match": "#exile_core:critter_nets",

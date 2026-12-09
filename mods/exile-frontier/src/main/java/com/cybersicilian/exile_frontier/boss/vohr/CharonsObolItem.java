@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.sky.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -74,8 +75,8 @@ public class CharonsObolItem extends Item {
         her.setTarget(player);
         server.addFreshEntity(her);
         her.reveal(); // her reveal scene and theme, cut to her summon clip (docs/score-and-scenes.md)
-        server.playSound(null, player.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1.5F, 1.8F);
-        server.playSound(null, BlockPos.containing(ahead), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossSound.play(server, player.position(), "entity.vohr_ym_terat.fare", 1.5F, 1.8F);
+        BossSound.play(server, ahead, "entity.vohr_ym_terat.toll", 3.0F, 0.5F);
         server.sendParticles(VohrShadow.FX.get("ink"), ahead.x, y + 0.2, ahead.z, 60, 1.5, 0.1, 1.5, 0.02);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.vohr_ym_terat.summoned"), false);

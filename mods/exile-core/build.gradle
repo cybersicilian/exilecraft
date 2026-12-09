@@ -60,6 +60,7 @@ neoForge {
                 withIncubation: ['incubation', 'blueprint'],
                 withBrewin: ['brewinandchewin', 'farmersdelight', 'greenhouseconfig', 'greenhouseconfig_toml'],
                 withKaleidoscope: ['kaleidoscopecookery'],
+                withWarband: ['clay', 'geckolib', 'modulargolems', 'l2library'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -261,6 +262,9 @@ dependencies {
     // Punchy! 3.2c (project 8aoMKplv, version UdhuOSin), as pack/mods/punchy-fpa.pw.toml: compat/punchy forwards anim/Moves
     // to punchy.api.PunchyApi behind ModList (#2883). Punchy! Moves has no Java API, so no dependency for it.
     compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
+    // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
+    // Nuclear Science's kept machines an FE face behind ModList (#2889).
+    compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
     // Complicated Bees 3.6.2 (project uhqEKIQS, version mgIcHfld; MIT), as pack/mods/complicated-bees.pw.toml: in the dev
     // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
@@ -298,6 +302,16 @@ dependencies {
         localRuntime 'maven.modrinth:k23mNPhZ:lKu7coya'
         localRuntime 'maven.modrinth:49C5QgTK:kCXNhuIV'
         localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    }
+    // The Clay Soldiers port (mods/clay-soldiers, its dist/clay.jar; -PwithWarband=<jar> takes one from elsewhere) with
+    // GeckoLib 4.9.5 (8BmcQJ2H/fTQxFFMT), and Modular Golems 3.2.1 (gtGDlsAD/Bykkkixb) with L2Library 3.0.10
+    // (4Vh3BQ3F/tmLrL542), as pinned in pack/mods/: in the dev run only with -PwithWarband (runs WarbandGameTest, #1050).
+    // Core names none of their classes: it reaches the soldier by id and the golem through OwnableEntity.
+    if (project.hasProperty('withWarband')) {
+        localRuntime files(project.withWarband ?: '../clay-soldiers/dist/clay.jar')
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+        localRuntime 'maven.modrinth:gtGDlsAD:Bykkkixb'
+        localRuntime 'maven.modrinth:4Vh3BQ3F:tmLrL542'
     }
     // Create 6.0.10 (LNytGWDc/UjX6dr61; MIT) and Create: Integrated Farming 1.4.4 (9k1pAsfR/3WTN4xaW; LGPL-3.0-or-later), as
     // pinned in pack/mods/: the fishing net's Netter gates (#1062). Soft: only compat/cif and mixin/compat/cif name

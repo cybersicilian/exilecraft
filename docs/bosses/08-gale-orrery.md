@@ -458,6 +458,9 @@ All `exile_frontier:entity.gale_orrery.*` unless noted. Subtitles for every tell
 | `planet.swing_windup` / `planet.embed` / `planet.relaunch` | a thin whistle / a crunch of rock / a rising hum |
 | `rim_draft` | a soft rushing lift |
 | `hurt` / `death` | a brass clang / gears winding down over 4 s, ending in one bell-like ring |
+| `gear_jam` / `crash` | its death's jolts, the gears jamming / its fall hitting the floor (`OrreryDeath`; stand-ins grindstone, anvil landing, #2163) |
+| `syzygy_discharge` | the storm running down the line (`OrrerySyzygy`; stand-in thunder) |
+| `planet_thud` | a planet dropping to the floor (`OrreryPlanetEntity`; stand-in anvil landing) |
 
 ## Build plan
 
