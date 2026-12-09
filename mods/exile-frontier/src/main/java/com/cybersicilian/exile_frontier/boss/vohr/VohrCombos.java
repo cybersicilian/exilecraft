@@ -169,6 +169,8 @@ final class VohrCombos implements BossCombo.Dancer<VohrCombos.Move, VohrCombos.R
     private final BossCombo<Move, Read> combo;
     /** The new link clips found baked into her model (checked until they are). */
     private final Set<Act> baked = EnumSet.of(Act.SWEEP, Act.TURNING, Act.LONG_STEP, Act.PIERCE, Act.REAP);
+    /** GameTests: the only moves she may dance, so one branch of her choreography is run alone; null for all. */
+    private @Nullable Set<Move> rehearsed;
 
     VohrCombos(VohrYmTeratEntity her, VohrAttacks attacks) {
         this.her = her;
@@ -187,6 +189,16 @@ final class VohrCombos implements BossCombo.Dancer<VohrCombos.Move, VohrCombos.R
 
     void tick() {
         combo.tick();
+    }
+
+    /** The link dancing now, or null between strings. */
+    @Nullable Move move() {
+        return combo.move();
+    }
+
+    /** GameTests: she dances only {@code moves} from now on (null: all of them again). */
+    void rehearseForTest(@Nullable Set<Move> moves) {
+        rehearsed = moves == null ? null : EnumSet.copyOf(moves);
     }
 
     void drewBlood(LivingEntity victim) {
@@ -225,6 +237,7 @@ final class VohrCombos implements BossCombo.Dancer<VohrCombos.Move, VohrCombos.R
 
     @Override
     public boolean can(Move move) {
+        if (rehearsed != null && !rehearsed.contains(move)) return false;
         if (move == Move.PIERCE && !VohrBody.canPierce(her)) return false;
         if (!VohrBody.LIMBS.can(her.parts(), move.act.clip)) return false; // on her knees, nothing danced on pointe
         return baked(move.act);
