@@ -11179,3 +11179,17 @@ Calls made by default for the Act 0 rung of the ore-cue ladder (signatures.md):
    (a choked growth signal sets it to 0, and failed growth wears it down). Disease would strip the twigs from every
    grown forest, not only trees on worn ground. The slope (#2633) and the fertility cap (#2501) already make worn soil
    slow a tree and spent soil stop it (`RootySoilNutrientsMixin`, `SoilGameTest.wornRootySoilSlowsItsTree`).
+
+## The Scribe's stock and the town's act (#549, 2026-12-09)
+
+1. **A town's act is the act of the furthest-along player within 128 blocks of its centre** (agent default). Towns
+   keep no act of their own, and the raids already read a town this way (`RaidManager.act`); the globe ring's first
+   act (`RingActs`) steps 0, 1, 3, 5, 7 and could not give the Act 2 town the spellcraft doc names.
+   `ProfessionWares.townAct` is the commons copy.
+2. **A trade may carry its own stock beyond its product** (`exile/profession_wares/<profession>.json`, read by
+   `ProfessionWares`, sold through the shop's ware lots like a specialist's wares). The Scribe's lists one Iron's
+   scroll per school (a roll of `exile_commons:scribe/<school>`, Iron's `randomize_spell` filtered to the school,
+   opening at the school's act), the Ars glyphs of a school by `glyph_act`, and the deck cards by `DeckCard.openAct`.
+   Eight a day, the same eight all day (rolled from the town and the day). Prices in copper: scrolls 120 to 1500 by
+   the school's act, glyphs 150, 500 and 1500 by tier, deck cards 300 to 3000 by act. Balance is open (rule: don't
+   block on balance).

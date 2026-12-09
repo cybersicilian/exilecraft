@@ -442,7 +442,8 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   `assets/ars_nouveau/lang` override); a school's reagent says "Component: writes Fire words". Every kept boss drops one
   word of its act (`tools/progression/generators/magic/spellcraft_words.py`: an Iron's scroll of an open school, or an
   Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
-  hold a tier I glyph one time in four. The town Scribe's stock waits for the town act system.
+  hold a tier I glyph one time in four. The town Scribe sells eight a day of the scrolls, glyphs and deck cards its town's act has opened (#549:
+  `exile_commons` `profession_wares/scribe.json`, `world/ProfessionWares`; the town's act is the furthest-along player near it).
 - **Circles** (#552): `CircleGate` asks Channeling for casting and Arcana for writing, one circle over allowed
   (overreach, surges not yet), further refused with a line on the action bar. Iron's spellbook and imbued casts are
   checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event; inscribing an

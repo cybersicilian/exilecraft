@@ -132,6 +132,7 @@ public final class TownShop {
             offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact);
             job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup, exact));
         }
+        if (p.profession != null) professionWares(level, town.get(), p.profession, stall, markup, exact);   // the Scribe's words (#549)
         check(level, town.get(), stall);
         return stall;
     }
@@ -147,6 +148,7 @@ public final class TownShop {
         Settlement s = town.settlement;
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null && (deals(s, job.product()) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
+        if (ProfessionWares.of(p.profession).isPresent()) return true;   // a trade with its own stock (#549)
         ResourceLocation id = p.isSpecialist() ? ResourceLocation.tryParse(p.specialist) : null;
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         return def != null && (def.goods().stream().anyMatch(c -> deals(s, c))
@@ -260,6 +262,15 @@ public final class TownShop {
     }
 
     /** Whether a specialist's ware is open to this town: its flag is set and it doesn't grow wild here. */
+    /** A trade's own stock beyond its product, what the town's act has opened ({@link ProfessionWares}, #549). */
+    private static void professionWares(ServerLevel level, SettlementData.Town town, String profession, Stall stall,
+                                        double price, boolean exact) {
+        town.rollWares(town.settlement.day);
+        for (ProfessionWares.Offered w : ProfessionWares.today(level, town, profession)) {
+            sellWare(stall, town, w.goods(), w.key(), w.perDay(), w.copper(), price, exact);
+        }
+    }
+
     private static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
         return (ware.after().isEmpty() || SpecialistArrivals.flag(level, ware.after().get())) && !Wares.grownHere(ware, s.biomes);
     }
