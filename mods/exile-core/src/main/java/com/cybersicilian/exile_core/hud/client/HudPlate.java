@@ -15,6 +15,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -62,10 +64,22 @@ public final class HudPlate {
      * figure (#283).
      */
     static final ResourceLocation FIRST_AID_FIGURE = ResourceLocation.fromNamespaceAndPath("firstaid", "hud_overlay");
+    /**
+     * Confluence's Terraria HUD: hearts, drumsticks, armour, mana stars, the hit marker and the Soulcerer's quick-skill
+     * wheel and skill card. Its client config turns the first ones off, but an instance whose config predates the pack's
+     * (2026-12-09) drew them all over the crown; its mana and the Soulcerer are cut (ledger/confluence.csv), so they
+     * never show. Ids from its {@code ModClientEvents.registerGuiLayers} (1.2.13).
+     */
+    static final List<ResourceLocation> CONFLUENCE_HUD = List.of("health_hud", "armor_hud", "mana_hud", "food_hud",
+            "hit_marker", "roulette_wheel_small_hud", "roulette_wheel_big_hud", "card_horizontal_l_hud",
+            "card_horizontal_r_hud", "current_selected_skill_hud").stream()
+            .map(p -> ResourceLocation.fromNamespaceAndPath("confluence", p)).toList();
     /** What the crown replaces, the mount's hearts and jump meter included ({@link #mount}, {@link #jump}). */
-    static final Set<ResourceLocation> HIDDEN = Set.of(VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.ARMOR_LEVEL,
-            VanillaGuiLayers.FOOD_LEVEL, VanillaGuiLayers.AIR_LEVEL, VanillaGuiLayers.EXPERIENCE_BAR,
-            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.VEHICLE_HEALTH, VanillaGuiLayers.JUMP_METER, FIRST_AID_FIGURE);
+    static final Set<ResourceLocation> HIDDEN = Stream.concat(Stream.of(
+            VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.ARMOR_LEVEL, VanillaGuiLayers.FOOD_LEVEL,
+            VanillaGuiLayers.AIR_LEVEL, VanillaGuiLayers.EXPERIENCE_BAR, VanillaGuiLayers.EXPERIENCE_LEVEL,
+            VanillaGuiLayers.VEHICLE_HEALTH, VanillaGuiLayers.JUMP_METER, FIRST_AID_FIGURE), CONFLUENCE_HUD.stream())
+            .collect(Collectors.toUnmodifiableSet());
 
     /** Vital order: below {@link #ORDER_MANA} on the left, from it on the right; the first on a side is its tall bar. */
     public static final int ORDER_HEALTH = 0, ORDER_STAMINA = 10, ORDER_MANA = 20, ORDER_CALORIES = 30;
