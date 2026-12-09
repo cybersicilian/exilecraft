@@ -98,8 +98,10 @@ easter-egg items.
    run pays Arcana once; making a flower in the apothecary trains Arcana. Where: Core XP adapter (#99). Done when each pays.
 4. **Endoflame pollution.** What: each Endoflame burn adds pollution like a furnace burning the same fuel. Where: Core
    pollution. Done when a running Endoflame raises local pollution.
-5. **Ledger replaces the lexicon.** What: the Lexica Botania's pages move into the Ledger, then its recipe is cut and
-   the dungeon injection drops it. Where: #45. Done when the lexicon row is `cut`.
+5. **The lexicon stays a book (settled).** The Lexica Botania is kept as Botania's guide, shelved in the Wake Hall
+   library (`exile/library/mod_guides.json`) and placeable as a book (DESIGN-CALLS, 1 Dec library); guide books stay
+   until the Ledger holds them (rule 11), as Ars' notebook does. #45 (lore books) closed without moving its pages, so
+   the lexicon row is `keep` and the dungeon injection keeps it.
 
 ## Requests to other families
 
