@@ -1432,8 +1432,8 @@
   "modifier.exile_tinkers.orrery.description": "A charged blow sets a mob spinning: for 4 seconds it turns on the nearest other creature within 8 blocks, and can't turn back on you.",
   "item.exile_tinkers.leeward_bow.description": "An arrow that lands within 3 blocks of you bursts in a gust that throws you about 6 blocks up, and that fall doesn't hurt you.",
   "modifier.exile_tinkers.updraft": "Updraft",
-  "modifier.exile_tinkers.updraft.flavor": "Lift on the lee side",
-  "modifier.exile_tinkers.updraft.description": "An arrow that lands within 3 blocks of you bursts in a gust that throws you about 6 blocks up, and that fall doesn't hurt you.",
+  "modifier.exile_tinkers.updraft.flavor": "The wind lifts you",
+  "modifier.exile_tinkers.updraft.description": "Jump while crouching to launch 5 blocks up, with no fall damage from it. Once every 10 seconds.",
   "item.exile_tinkers.sun_disc.description": "Thrown while you stand in daylight, it dazzles each foe it strikes: for 3 seconds their attacks miss.",
   "modifier.exile_tinkers.dazzle": "Dazzle",
   "modifier.exile_tinkers.dazzle.flavor": "Sun in the eyes",
@@ -1754,5 +1754,14 @@
   "modifier.exile_tinkers.fold_damascus.description": "Two steels folded together: 10% more durability and 5% more damage.",
   "exile_tinkers.hint.press_pattern_unknown": "Your press can't make this part yet. Forge it by hand on an anvil once, in this metal, first.",
   "item.exile_tinkers.gun_barrel_sand_cast": "Barrel Sand Cast",
-  "item.exile_tinkers.gun_barrel_cast": "Barrel Cast"
+  "item.exile_tinkers.gun_barrel_cast": "Barrel Cast",
+  "modifier.exile_tinkers.afterring": "Afterring",
+  "modifier.exile_tinkers.afterring.flavor": "It rings twice",
+  "modifier.exile_tinkers.afterring.description": "A hit strikes the same target again 0.8 seconds later for 25% of its damage.",
+  "modifier.exile_tinkers.brittle_cast": "Brittle Cast",
+  "modifier.exile_tinkers.brittle_cast.flavor": "Quenched, it cracks",
+  "modifier.exile_tinkers.brittle_cast.description": "A hit on a wet target makes it brittle for 3 seconds; the next hit on it deals 4 more.",
+  "modifier.exile_tinkers.smother": "Smother",
+  "modifier.exile_tinkers.smother.flavor": "Fire into force",
+  "modifier.exile_tinkers.smother.description": "A hit on a burning target puts the fire out and deals 1.5 more for each second it had left (up to 10)."
 }

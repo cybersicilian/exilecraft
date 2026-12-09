@@ -49,6 +49,26 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:smother\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "type": "neoforge:components",
+      "items": "tconstruct:modifier_crystal",
+      "components": {
+        "minecraft:custom_data": {
+          "modifier": "exile_tinkers:updraft"
+        }
+      },
+      "strict": false
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:updraft",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/boots"
+  }
+}

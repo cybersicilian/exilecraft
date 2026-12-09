@@ -58,6 +58,7 @@ public final class IronsSpellcraft {
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onHeal);
         IronsCards.init();
+        ScrollUnravel.init();   // unravel a found scroll at the Arcana bench (#1028)
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onInscribe);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) ->
                 SpellConfigManager.onDatapackSync(new OnDatapackSyncEvent(e.getServer().getPlayerList(), null)));

@@ -518,7 +518,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             FoundryData data = FoundryData.get(server.getServer());
             starfallDue = !data.hasFlag(FLAG);
             data.setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG); // and its Dissonant kill, for Afterring (#1019)
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.tolling_ring.defeated"), false);
         }

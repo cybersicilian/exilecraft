@@ -997,7 +997,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             putOutFires(server, true);
             draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG); // and its Dissonant kill, for Smother (#1019)
             server.sendParticles(FX.get("spatter"), getX(), getY() + 1.5, getZ(), 60, 1.5, 1.5, 1.5, 0.2);
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.slag_regent.defeated"), false);

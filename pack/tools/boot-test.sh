@@ -6,6 +6,7 @@
 #                     so a test does not touch the shared install)
 #   BOOT_NO_INSTALL=1 boot the mods already installed in PACK_RUN (no packwiz, no network)
 #   BOOT_OURS=0       leave out our own mods (default: in, see below)
+#   BOOT_CLIENT=1     after the server boot, boot the client too (pack/tools/boot-client.sh; needs BOOT_CLIENT_CMD)
 #   BOOT_TIMEOUT=SEC  give up on reaching Done after SEC seconds (default 900; a loaded machine needs longer)
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
@@ -103,3 +104,4 @@ exec 3>&-
 rm -f console.fifo
 grep -E "Done \(|ERROR|Exception|Mixin apply failed|Missing or unsupported mandatory dependencies" boot.log | head -200 > boot-summary.txt || true
 echo "Log: $RUN/server/boot.log  Summary: $RUN/server/boot-summary.txt"
+[ "${BOOT_CLIENT:-0}" != 1 ] || exec "$ROOT/pack/tools/boot-client.sh"

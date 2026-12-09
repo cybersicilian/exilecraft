@@ -98,7 +98,7 @@ final class KeeperDeath {
         FoundryData town = FoundryData.get(server.getServer());
         town.setFlag(FoundryKeeperEntity.FLAG);
         KeepersHallCools.begin(server.getServer()); // its hall goes cold (#1893)
-        Resonance.bossFell(server.getServer());
+        Resonance.bossFell(server.getServer(), FoundryKeeperEntity.FLAG); // and its Dissonant kill, for Brittle Cast (#1019)
         // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
         for (BlockPos seal : town.takeSeals()) {
             if (server.getBlockState(seal).is(FrontierRegistries.KEEPER_SEAL.get())) {

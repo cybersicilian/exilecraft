@@ -42,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class RightClickHarvestGameTest {
     private static final TagKey<Block> C_CROPS = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:crops"));
-    private static final TagKey<Block> RCH_BLACKLIST =
+    static final TagKey<Block> RCH_BLACKLIST =
             TagKey.create(Registries.BLOCK, ResourceLocation.parse("rightclickharvest:blacklist"));
     private static final ResourceLocation EXEMPT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "exile/right_click_harvest.json");
 
