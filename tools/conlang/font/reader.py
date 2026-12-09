@@ -10,7 +10,8 @@ Every character the font has writes one key (structures.Unit), so most of readin
 - a run of figures is a number in the language's base, read back in tens;
 - anything the font doesn't know (punctuation, spaces, letters outside the language) stands for itself.
 
-An abjad leaves vowels out, so it is read the way abjads are: by knowing the words. Each written stem is looked up
+An abjad leaves vowels out, so it is read the way abjads are: by knowing the words (a pointed abjad, `script.points`,
+writes each vowel as a point, `k|a` or `·|a` on its carrier, and reads back letter by letter). Each written stem is looked up
 among the language's words; failing that, as a known word plus endings (the grammar's suffixes, written as their
 consonants). `readings()` gives every word a written form could be, for a caller that can choose by context; `read()`
 takes the first (shortest, then alphabetical). A stem no word fits reads as its bare consonants.
@@ -39,7 +40,7 @@ class Reader:
         self.inner: dict[str, list[str]] = {}    # the same, written before an ending
         self.whole: dict[str, list[str]] = {}
         self.endings: list[tuple[str, str, str]] = []   # (written last, written inside a word, the ending)
-        if s.kind == "abjad":
+        if s.kind == "abjad" and not s.points:   # a pointed abjad writes its vowels: read letter by letter
             extra = {unicodedata.normalize("NFC", w.lower()) for w in [*words, *_grammar_words(s.grammar)]}
             self._index(set(s.inv.words) | {w for w in extra if w.isalpha()})
 
@@ -167,6 +168,8 @@ class Reader:
             return c
         if u.key == "·":        # an abjad's carrier: a vowel, which one unwritten; read as the commonest
             return self.s.inherent
+        if u.key.startswith("·|"):  # a pointed abjad's carrier: its point says the vowel
+            return u.key[2:]
         if u.group == "logograms":          # a word's own character
             return u.key[1:]
         if u.group in ("determinatives", "cartouche"):   # unspoken: they say what a spelled word is about

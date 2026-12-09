@@ -91,6 +91,10 @@
     "char": "U+0075"
    },
    {
+    "key": "k",
+    "char": "U+006B"
+   },
+   {
     "key": "b",
     "char": "U+0062"
    },
@@ -99,20 +103,16 @@
     "char": "U+0065"
    },
    {
-    "key": "k",
-    "char": "U+006B"
-   },
-   {
     "key": "n",
     "char": "U+006E"
    },
    {
-    "key": "d",
-    "char": "U+0064"
-   },
-   {
     "key": "h",
     "char": "U+0068"
+   },
+   {
+    "key": "d",
+    "char": "U+0064"
    },
    {
     "key": "s",
@@ -123,12 +123,12 @@
     "char": "U+0069"
    },
    {
-    "key": "v",
-    "char": "U+0076"
-   },
-   {
     "key": "l",
     "char": "U+006C"
+   },
+   {
+    "key": "v",
+    "char": "U+0076"
    },
    {
     "key": "m",
@@ -320,6 +320,10 @@
   [
    "kul",
    "kul"
+  ],
+  [
+   "kurhol",
+   "kurhol"
   ],
   [
    "ma",
@@ -590,6 +594,18 @@
    "kul"
   ],
   [
+   "kurholulan",
+   "kurhol"
+  ],
+  [
+   "kurholen",
+   "kurhol"
+  ],
+  [
+   "kurholul",
+   "kurhol"
+  ],
+  [
    "maulan",
    "ma"
   ],
@@ -746,18 +762,6 @@
    "sol"
   ],
   [
-   "subulan",
-   "sub"
-  ],
-  [
-   "suben",
-   "sub"
-  ],
-  [
-   "subul",
-   "sub"
-  ],
-  [
    "Ta mak rhun dovar.",
    " mak rhun dovar."
   ],
@@ -820,6 +824,30 @@
   [
    "Ta mak rhun dovar morulan.",
    " mak rhun dovar mor."
+  ],
+  [
+   "Vai dovar busori ath.",
+   "vai dovar busori ath."
+  ],
+  [
+   "Vai dovaren rhuneni ath.",
+   "vai dovar rhuneni ath."
+  ],
+  [
+   "Vai rhun kurhol.",
+   "vai rhun kurhol."
+  ],
+  [
+   "Vai rhun kurholul.",
+   "vai rhun kurhol."
+  ],
+  [
+   "Vai rhun kurholulan.",
+   "vai rhun kurhol."
+  ],
+  [
+   "Vai dovar morul.",
+   "vai dovar mor."
   ],
   [
    "0",

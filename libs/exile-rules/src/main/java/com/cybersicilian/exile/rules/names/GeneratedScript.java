@@ -13,7 +13,7 @@ import java.util.Set;
 /**
  * A script the conlang tool generated (tools/conlang/font), read from its {@code script.json}: each unit's
  * {@code key} (what it writes) and {@code char}, the digraphs, affix signs, vowels, inherent vowel, kind, base,
- * figures and direction, and for a logographic kind its {@link Logo}. {@link #spell} is a line-for-line port of
+ * figures and direction, whether an abjad is pointed, and for a logographic kind its {@link Logo}. {@link #spell} is a line-for-line port of
  * {@code structures.Script.spell}; the parity test holds the two to the same output on every example language.
  */
 final class GeneratedScript implements Script {
@@ -27,11 +27,12 @@ final class GeneratedScript implements Script {
     private final String inherent;
     private final String figures;
     private final boolean rtl;
+    private final boolean points;   // a pointed abjad: every vowel a point ("k|a", or "·|a" on the carrier)
     private final Logo logo;   // null for the phonetic kinds
 
     private GeneratedScript(String font, String lineFont, String kind, List<String> digraphs, Map<String, String> table,
                             List<String> affixes, Set<String> vowels, String inherent, String figures, boolean rtl,
-                            Logo logo) {
+                            boolean points, Logo logo) {
         this.font = font;
         this.lineFont = lineFont;
         this.kind = kind;
@@ -42,6 +43,7 @@ final class GeneratedScript implements Script {
         this.inherent = inherent;
         this.figures = figures;
         this.rtl = rtl;
+        this.points = points;
         this.logo = logo;
     }
 
@@ -69,7 +71,7 @@ final class GeneratedScript implements Script {
         Logo logo = o.containsKey("logo") ? Logo.parse(map(o.get("logo"), "logo")) : null;
         return new GeneratedScript(font, lineFont, str(o.get("kind"), "kind"), digraphs, Map.copyOf(table),
                 List.copyOf(affixes), vowels, o.get("inherent_vowel") instanceof String s ? s : "", figures.toString(),
-                "rtl".equals(o.get("direction")), logo);
+                "rtl".equals(o.get("direction")), Boolean.TRUE.equals(o.get("points")), logo);
     }
 
     @Override
@@ -246,7 +248,16 @@ final class GeneratedScript implements Script {
             switch (kind) {
                 case "alphabet" -> out.append(letter(s));
                 case "abjad" -> {
-                    if (!isVowel(s)) out.append(letter(s));
+                    if (points) {   // a vowel's point on the consonant before it, else on a carrier (#2205)
+                        if (isVowel(s)) {
+                            out.append(table.getOrDefault("·|" + s, letter(s)));
+                        } else if (!nxt.isEmpty() && isVowel(nxt) && table.containsKey(s + "|" + nxt)) {
+                            out.append(table.get(s + "|" + nxt));
+                            i++;
+                        } else {
+                            out.append(letter(s));
+                        }
+                    } else if (!isVowel(s)) out.append(letter(s));
                     else if (i == 0 || i == segs.size() - 1) out.append(table.get("·"));
                 }
                 default -> {
