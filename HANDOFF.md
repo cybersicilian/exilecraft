@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-09 06:44 MST, by claude-code: Beam processing (#1345, power-tiers call 3): Oritech fork change 15 (api/laser/BeamWork, LaserBeams.points, laser arm hook) offers each firing tick's beam path and FE to Exile Core's power/beam (exile_core:beam recipe t… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-09 07:45 MST, by codex-mcp-client: Landed shared conveyor interpolation (d005ccf8) and verified eight selected tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
