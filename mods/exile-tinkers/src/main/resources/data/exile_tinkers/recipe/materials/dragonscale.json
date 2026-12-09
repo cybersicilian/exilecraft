@@ -7,7 +7,7 @@
   ],
   "type": "tconstruct:material",
   "ingredient": {
-    "item": "iceandfire:dragonscales"
+    "tag": "iceandfire:scales/dragon"
   },
   "material": "exile_tinkers:dragonscale",
   "needed": 1,

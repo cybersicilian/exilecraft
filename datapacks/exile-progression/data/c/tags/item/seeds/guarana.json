@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "createcafe:coffee_seeds",
+      "id": "createcafe:coffee_beans",
       "required": false
     }
   ]
