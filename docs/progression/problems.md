@@ -145,7 +145,7 @@ _Pressure sickness (slows, drains stamina) is its own sickness, cured by sleepin
 | gear | wear a breathing helmet | Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1). | `tconstruct:modifiers` | ◐ wired #1170 |
 | gear | carry a tank of air | Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving). | `tconstruct:modifiers`, `chemlib:elements` | ◐ wired #1299 |
 | build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness. | `exile_core:home` | ◐ wired #1170 |
-| build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. | `minecraft:building` | ◐ wired #1170 |
+| build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. Plain torches and lanterns drown in water (#exile_core:drowning_lights), so the lights that burn wet (#exile_core:wet_lights) are the road (what burns where, #2187). | `minecraft:building` | ◐ wired #1170 |
 | alchemy | drink before the dive | A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds. | `exile_core:alchemy` | ◐ wired #1170 |
 | tech | pilot down | The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose. | `alexscaves:tech` | ◐ wired #1170 |
 | knowledge | chart the descent | Tide's depth meter, held, reads the Deep's band beside the depth below sea level ("-57 m, Deep band 4"), by depth alone, so it reads from a diving bell too and the dive is planned band by band. | `tide:fishing` | ◐ wired #1299 |
@@ -348,15 +348,15 @@ _Each gate has three roads from at least two lenses (#1131); the quantities, thr
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #461 |
-| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #461 |
-| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #461 |
-| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #462 |
-| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #462 |
-| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #462 |
-| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #463 |
-| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #463 |
-| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #463 |
+| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #2286 |
+| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #2286 |
+| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #2286 |
+| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #2286 |
+| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #2286 |
+| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #2286 |
+| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #2286 |
+| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #2286 |
+| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #2286 |
 | tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #2286 |
 | build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #2286 |
 | tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #2286 |
