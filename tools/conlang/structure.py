@@ -167,17 +167,48 @@ def moves(s: Spec, mocks: list[Mock]) -> list[tuple[str, dict]]:
         for at in ("S", "X", "O", "V", "end"):
             if at != g["complement"]["at"]:
                 out.append((f"complement: {at}", {"complement": {**g["complement"], "at": at}}))
-    for tag in sorted({p for m in mocks for tok in m.mock.split() for p in tok.strip(".,;:!?").split("-")
-                       if p.isupper()}):  # an ending the mocks show: suffix, prefix or particle
+    for _, opts in ending_moves(g, mocks):
+        out += [(label, patch) for label, _, patch in opts]
+    return out
+
+
+def _tags(mocks: list[Mock]) -> list[str]:
+    return sorted({p for m in mocks for tok in m.mock.split() for p in tok.strip(".,;:!?").split("-") if p.isupper()})
+
+
+def ending_moves(g: dict, mocks: list[Mock]) -> list[tuple[tuple, list[tuple[str, str, dict]]]]:
+    """Per ending the mocks show (its path in the grammar), every other form it could take: suffix, prefix or
+    particle, as (label, value, patch)."""
+    out = []
+    for tag in _tags(mocks):
         for hkey, path in _homes(g, tag):
             cur = _get(g, path)
             sound = cur.strip("-+")
             if not sound or sound == cur:  # none, or a word of its own (an article said as a word)
                 continue
-            for f in FORMS:
-                v = f.format(sound)
-                if v != cur:
-                    out.append((f"{hkey}: {v}", _set(g, path, v)))
+            opts = [(f"{hkey}: {v}", v, _set(g, path, v)) for v in (f.format(sound) for f in FORMS) if v != cur]
+            out.append((path, opts))
+    return out
+
+
+def pair_moves(s: Spec, res: Result) -> list[tuple[list[str], dict]]:
+    """Two endings changed together, for when no single change helps: "FUT NEG keep" from "keep-FUT-NEG" takes
+    both particles moving at once, since either alone is no closer. Only endings the unmatched mocks show, so the
+    pairs stay few."""
+    odd = [m for m, want, got in res.rows if want != got]
+    g, out = s.g, []
+    for (p1, o1), (p2, o2) in itertools.combinations(ending_moves(g, odd), 2):
+        for l1, v1, _ in o1:
+            for l2, v2, _ in o2:
+                patch = _set(g, p1, v1)
+                if p2[0] == p1[0]:  # the same group (two cases): change the second inside the first's copy
+                    d = patch[p1[0]]
+                    for k in p2[1:-1]:
+                        d = d[k]
+                    d[p2[-1]] = v2
+                else:
+                    patch.update(_set(g, p2, v2))
+                out.append(([l1, l2], patch))
     return out
 
 
@@ -224,30 +255,39 @@ def patched(s: Spec, patch: dict) -> Spec:
 
 def search(s: Spec, mocks: list[Mock], sweeps: int = 30) -> tuple[Spec, Result, list[str]]:
     """Coordinate descent over the switches: each sweep tries every one-switch change and keeps the best, until
-    nothing helps or every mock matches."""
+    nothing helps or every mock matches. Stuck short of every mock, a sweep tries two endings changed at once
+    (pair_moves), the local optimum one switch at a time can't leave."""
     best, res, said = s, evaluate(s, mocks), []
     for _ in range(sweeps):
         if res.exact == len(mocks):
             break
-        cands = moves(best, mocks)
-        top = None
-        with Bar(f"sweep {len(said) + 1}: {res.exact}/{len(mocks)} match", len(cands)) as bar:
-            bar.on = SHOW
-            for label, patch in cands:
-                try:
-                    trial = patched(best, patch)
-                except ValueError:
-                    bar.step()
-                    continue
-                r = evaluate(trial, mocks)
-                if r.key() > (top[1].key() if top else res.key()):
-                    top = (trial, r, label)
-                bar.step(label)
+        top = _sweep(best, res, mocks, [([label], patch) for label, patch in moves(best, mocks)], len(said) + 1)
+        if not top:
+            top = _sweep(best, res, mocks, pair_moves(best, res), f"{len(said) + 1} (two endings at once)")
         if not top:
             break
         best, res = top[0], top[1]
-        said.append(top[2])
+        said += top[2]
     return best, res, said
+
+
+def _sweep(best: Spec, res: Result, mocks: list[Mock], cands: list[tuple[list[str], dict]],
+           n) -> tuple[Spec, Result, list[str]] | None:
+    """The candidate that beats `res` most, or None."""
+    top = None
+    with Bar(f"sweep {n}: {res.exact}/{len(mocks)} match", len(cands)) as bar:
+        bar.on = SHOW
+        for labels, patch in cands:
+            try:
+                trial = patched(best, patch)
+            except ValueError:
+                bar.step()
+                continue
+            r = evaluate(trial, mocks)
+            if r.key() > (top[1].key() if top else res.key()):
+                top = (trial, r, labels)
+            bar.step(", ".join(labels))
+    return top
 
 
 # --- writing the switches back into the list ------------------------------------------------------------------------
@@ -334,8 +374,7 @@ def selftest(s: Spec) -> int:
     patch = {k: v for k, v in FORGET.items() if not (k == "np" and "art" in s.g["np"])}
     truth = {k: s.g[k] for k in FORGET}
     g = copy.deepcopy(s.g)
-    for tag in sorted({p for m in mocks for tok in m.mock.split() for p in tok.strip(".,;:!?").split("-")
-                       if p.isupper()}):
+    for tag in _tags(mocks):
         for hkey, path in _homes(g, tag):
             cur = _get(g, path)
             sound = cur.strip("-+")

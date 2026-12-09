@@ -1,25 +1,18 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.ThermalShock;
-import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
-import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
-import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
-import com.cybersicilian.exile_frontier.foundry.FoundryData;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -40,10 +33,8 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -89,17 +80,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/foundry_keeper";
     private static final double LEASH = 30.0;
-    private static final int POUR_PERIOD = 110;
-    /** Ticks from the pour's cue to the metal landing: its clip tips the crucible full over at 1.2 s. */
-    private static final int POUR_TELEGRAPH = 24;
-    private static final int POUR_LENGTH = 14;
-    private static final int WHITE_HOT_POUR_PERIOD = 70;
-    /** The blowout: molten iron jets along this many lines from its feet, this long, hitting this near either side. */
-    private static final int BLOWOUT_LINES = 6;
-    private static final double BLOWOUT_LENGTH = 7.0;
-    private static final double BLOWOUT_HALF_WIDTH = 0.9;
-    /** Ticks between cast copies in phase two. */
-    private static final int THROW_PERIOD = 60;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * foundry_keeper_rig.py): the jaws clap shut at 0.8 s, the cast leaves the left tongs at 1.0 s ({@link KeeperRanged}
@@ -147,9 +127,10 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final ThermalShock heat = new ThermalShock();
-    private int pourTimer;
-    private final List<Vec3> pourLine = new ArrayList<>();
-    private int castTimer;
+    /** The meter at work: its glow, the quench and the blowout. */
+    private final KeeperHeat heatTurns = new KeeperHeat(this);
+    /** The crucible's pours and cast copies, and the Hollow's pool. */
+    private final KeeperPour pours = new KeeperPour(this);
     /** The Mould Torch and the Whirligigs. */
     private final KeeperRanged ranged = new KeeperRanged(this);
     /** Its answers to where you stand (docs/bosses/06 § Attacks): the vault, the slop, the strings, the boiling floor. */
@@ -157,11 +138,6 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     private final KeeperSlop slop = new KeeperSlop(this);
     private final KeeperCombos combos = new KeeperCombos(this);
     private final KeeperChannel channel = new KeeperChannel(this);
-    /** The facing the blowout's six lines are laid from, set as it plants. */
-    private float blowoutYaw;
-    /** Hollow: where the target stood a few seconds ago, and how long it has been far away. */
-    private Vec3 lastSeenAt = Vec3.ZERO;
-    private int farTicks;
 
     public FoundryKeeperEntity(EntityType<? extends FoundryKeeperEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
@@ -283,19 +259,31 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         return slop;
     }
 
+    KeeperCombos combos() {
+        return combos;
+    }
+
+    KeeperHeat heatTurns() {
+        return heatTurns;
+    }
+
+    KeeperPour pours() {
+        return pours;
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (!level().isClientSide && ColdContact.touching(this)) {
             // Checked every tick, AI or not: whatever brought the cold, it counts.
-            douse((ServerLevel) level());
+            heatTurns.douse((ServerLevel) level());
         }
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (!level().isClientSide && ColdContact.cold(source)) {
-            douse((ServerLevel) level());
+            heatTurns.douse((ServerLevel) level());
         }
         return super.hurt(source, (float) (amount * heat.damageTaken()));
     }
@@ -312,7 +300,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
      */
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (!(target instanceof LivingEntity living) || ranged.burning() || !pourLine.isEmpty()) return false;
+        if (!(target instanceof LivingEntity living) || ranged.burning() || pours.pouring()) return false;
         if (gait().prone()) return strikeFromFloor(living);
         return Kneel.kneeling(this) && KNEEL_STRIKE.reaches(this, living) ? kneelStrike(living) : combos.open(living);
     }
@@ -346,46 +334,9 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         return true;
     }
 
-    /**
-     * The tong clap: both arms swing out wide now and clap shut across its front {@link #CLAP_IMPACT} ticks later,
-     * through the arc marked on the floor, the Keeper turned to {@code target} at the swing. Whoever reads the wind-up
-     * steps in against it, behind it or back out of reach. False when it can't swing (staggered, planted, mid-blow,
-     * burning, armless) or the director has no room for the tell.
-     */
+    /** The tong clap at {@code target} ({@link KeeperClap}); false when it can't swing or has no room for the tell. */
     boolean clap(LivingEntity target) {
-        if (!(level() instanceof ServerLevel level) || heat.stands() || windingUp() || ranged.burning()
-                || !LIMBS.can(parts(), "tong_clap") || !director.admit(target.getUUID(), level.getGameTime(), CLAP_IMPACT)) {
-            return false;
-        }
-        faceToward(target);
-        GroundArc arc = new GroundArc(position(), yBodyRot, CLAP_INNER, CLAP_OUTER, CLAP_HALF_ANGLE, FX.get("mark"));
-        cue(CLAP_CUE);
-        windup(CLAP_IMPACT, arc, () -> clapLands(arc));
-        return true;
-    }
-
-    /** The jaws clap shut: everyone in the marked arc is hit and thrown back. Quenched mid-swing, it fizzles. */
-    private void clapLands(GroundArc arc) {
-        if (!(level() instanceof ServerLevel level) || heat.stands() || !LIMBS.can(parts(), "tong_clap")) {
-            return;
-        }
-        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
-        AABB blow = new AABB(arc.centre(), arc.centre()).inflate(CLAP_OUTER, 3.0, CLAP_OUTER);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
-                && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
-                && arc.contains(e.position()))) {
-            if (e.hurt(damageSources().mobAttack(this), damage)) {
-                Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(1.2);
-                e.push(push.x, 0.4, push.z);
-                e.hurtMarked = true;
-                struck(e);
-                BossImpact.hitStop(this, e, 3);
-            }
-        }
-        Vec3 meet = arc.centre().add(Vec3.directionFromRotation(0.0F, arc.yaw()).scale((CLAP_INNER + CLAP_OUTER) / 2.0));
-        level.sendParticles(FX.get("spark"), meet.x, meet.y + 1.2, meet.z, 20, 0.4, 0.3, 0.4, 0.3);
-        playSound(SoundEvents.ANVIL_LAND, 2.5F, 1.6F); // the jaws meet with a ringing clang
-        BossImpact.shake(level, meet, 16.0, 0.35F, 8);
+        return KeeperClap.swing(this, target, ranged.burning());
     }
 
     /** Turns body, head and facing to {@code target} at once, so a blow cued now is laid out toward them. */
@@ -475,7 +426,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     protected void phaseBeat(int from, int to) {
         if (!(level() instanceof ServerLevel level)) return;
         combos.stop();
-        pourLine.clear();
+        pours.clear();
         cue(STAMP_CUE);
         reel(PHASE_REEL);
         Vec3 pot = position().add(0.0, 4.2, 0.0);
@@ -489,7 +440,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F); // the crucible cracks
         }
         BossImpact.shake(level, position(), 32.0, to >= 3 ? 0.7F : 0.55F, 24);
-        onHeat(level, heat.pour(ThermalShock.POUR_HEAT));
+        heatTurns.add(level, ThermalShock.POUR_HEAT);
     }
 
     @Override
@@ -522,20 +473,19 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
         vault.fly(); // first: in the air it rides its arc whatever else happens
-        tickHeat(level);
+        heatTurns.tick(level);
         combos.tick();
         ranged.tickRotors(level); // flung rotors fly on whatever the Keeper does
         if (heat.stands()) {
             getNavigation().stop();
-            pourLine.clear();
+            pours.clear();
             ranged.douse(level);
             return;
         }
 
         if (arena.pullHome(this)) {
             // Out of its hall: it goes home and cools.
-            pourLine.clear();
-            pourTimer = 0;
+            pours.stop();
             ranged.douse(level);
             combos.stop();
             return;
@@ -543,7 +493,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
 
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) {
-            pourLine.clear();
+            pours.clear();
             return;
         }
         reveal(); // once: the Keeper wakes to the first player it turns on, to B06
@@ -555,14 +505,13 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             setPhase(3); // the third phase: the crucible cracks and it pours in crosses
         }
         if (Resonance.hollow(level.getServer())) {
-            learn(level, target);
+            pours.learn(target);
         }
 
         if (gait().prone()) {
             // Fallen: no pours, torch, rotors, strings or vault, only the tongs' strike from the floor once it is up on
             // its arms. The hall still boils over (phase two).
-            pourLine.clear();
-            pourTimer = 0;
+            pours.stop();
             ranged.douse(level);
             combos.stop();
             if (gait().risen()) strikeFromFloor(target);
@@ -570,8 +519,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             return;
         }
         if (!heat.canPour()) {
-            pourLine.clear(); // brittle: the crucible is cold
-            pourTimer = 0;
+            pours.stop(); // brittle: the crucible is cold
             ranged.douse(level);
         }
         vault.tick();
@@ -579,269 +527,23 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         if (!stringing || ranged.burning()) {
             ranged.tick(level, target); // the torch and the rotors wait out a string of blows
         }
-        if (!stringing && !ranged.burning() && pourLine.isEmpty()) {
+        if (!stringing && !ranged.burning() && !pours.pouring()) {
             combos.open(target); // a string starts wherever they stand: the vault reaches past the jaws
         }
         if (phase() >= 2 && !stringing) {
             channel.tick(level); // the hall joins in: the channel boils over under whoever kites it
         }
-        int period = pourPeriod();
-        if (!ranged.burning() && (!stringing || pourTimer >= period - POUR_TELEGRAPH)) {
-            pourTimer++; // the torch and the pours share the crucible: the pour waits while the torch burns
-        }
-        if (pourTimer == period - POUR_TELEGRAPH) {
-            if (pourLine.isEmpty()) {
-                planPour(target);
-            }
-            if (!pourLine.isEmpty()) {
-                cue(POUR_CUE); // it tips its crucible as the line glows
-            }
-        }
-        if (!pourLine.isEmpty() && pourTimer < period && pourTimer % 4 == 0) {
-            for (Vec3 p : pourLine) {
-                level.sendParticles(FX.get("mark"), p.x, p.y + 0.05, p.z, 1, 0.2, 0.0, 0.2, 0.0);
-            }
-        }
-        if (pourTimer >= period) {
-            pour(level);
-            pourTimer = 0;
-        }
-
-        if (phase() >= 2 && LIMBS.can(parts(), "cast_throw") && ++castTimer >= THROW_PERIOD && !windingUp()
-                && !ranged.burning() && !stringing) {
-            castTimer = 0;
-            cue(THROW_CUE); // the left tongs dip into the crucible for the copy
-            windup(THROW_RELEASE, this::releaseCast);
-        }
-    }
-
-    private int pourPeriod() {
-        return heat.whiteHot() ? WHITE_HOT_POUR_PERIOD : POUR_PERIOD;
-    }
-
-    /** The meter's tick, and the glow players read it by: flames at quench heat, white sparks and a whistle above. */
-    private void tickHeat(ServerLevel level) {
-        onHeat(level, heat.tick(phase()));
-        entityData.set(HEAT, heat.heat());
-        if (heat.state() == ThermalShock.State.BLOWING) {
-            if (heat.stateTicks() % 4 == 0) {
-                // The six spark lines: where the jets will run, a bar along each meeting its end as they go.
-                double progress = heat.stateTicks() / (double) ThermalShock.BLOWOUT_TELL;
-                for (int i = 0; i < BLOWOUT_LINES; i++) {
-                    new GroundLane(position(), position().add(blowoutLine(i).scale(BLOWOUT_LENGTH)), BLOWOUT_HALF_WIDTH,
-                            FX.get("mark")).draw(level, progress);
-                }
-            }
-            if (heat.stateTicks() % 10 == 0) {
-                playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 3.0F, 1.0F + heat.stateTicks() / 40.0F);
-            }
-        } else if (heat.whiteHot()) {
-            if (tickCount % 3 == 0) {
-                level.sendParticles(FX.get("glint"), getX(), getY() + 2.5, getZ(), 2, 0.6, 0.6, 0.6, 0.02);
-            }
-            if (tickCount % 40 == 0) {
-                playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 2.0F, 1.8F); // the kettle whistle
-            }
-        } else if (heat.quenchable() && tickCount % 6 == 0) {
-            level.sendParticles(FX.get("flare"), getX(), getY() + 2.0, getZ(), 3, 0.5, 0.8, 0.5, 0.01);
-        } else if (heat.state() == ThermalShock.State.BRITTLE && tickCount % 10 == 0) {
-            level.sendParticles(FX.get("soot"), getX(), getY() + 2.0, getZ(), 4, 0.5, 0.8, 0.5, 0.01);
-        }
-    }
-
-    /** Cold reached it: it boils the cold off, and steams or cracks. */
-    private void douse(ServerLevel level) {
-        ThermalShock.Event event = heat.douse();
-        if (event != ThermalShock.Event.NONE) {
-            ColdContact.boilOff(this);
-            entityData.set(HEAT, heat.heat());
-            onHeat(level, event);
-        }
+        pours.tick(level, target, stringing, ranged.burning()); // the pour clock and the cast throw
     }
 
     /** Heat drawn from the crucible by a move: the torch, the whirligigs. */
     void addHeat(ServerLevel level, int amount) {
-        onHeat(level, heat.pour(amount));
+        heatTurns.add(level, amount);
     }
 
-    private void onHeat(ServerLevel level, ThermalShock.Event event) {
-        switch (event) {
-            case WHITE_HOT -> {
-                playSound(SoundEvents.FIRECHARGE_USE, 3.0F, 0.6F);
-                level.sendParticles(FX.get("glint"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.05);
-            }
-            case BLOWOUT_TELL -> {
-                pourLine.clear();
-                combos.stop();
-                blowoutYaw = yBodyRot;
-                cue(BLOWOUT_CUE); // it plants and its parting lines split white, the jets leaving on the clip's 2.0 s
-                playSound(SoundEvents.ANVIL_LAND, 3.0F, 0.5F);
-            }
-            case BLOWOUT -> blowout(level);
-            case STEAMED -> {
-                playSound(SoundEvents.FIRE_EXTINGUISH, 2.0F, 1.0F);
-                level.sendParticles(FX.get("steam"), getX(), getY() + 1.5, getZ(), 15, 0.6, 1.0, 0.6, 0.02);
-            }
-            case QUENCHED -> {
-                // A crack like a bell: the iron goes from white heat to cold all at once.
-                pourLine.clear();
-                combos.stop();
-                cue(QUENCH_CUE); // it recoils and shudders through the stagger
-                BossImpact.shake(level, position(), 24.0, 0.5F, 14);
-                finisher().free(); // its verb lets go of anyone in its tongs (docs/bosses/finishers.md)
-                playSound(SoundEvents.FIRE_EXTINGUISH, 4.0F, 0.6F);
-                playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.6F);
-                level.sendParticles(FX.get("steam"), getX(), getY() + 1.5, getZ(), 80, 1.5, 1.5, 1.5, 0.05);
-            }
-            case BRITTLE -> playSound(SoundEvents.IRON_GOLEM_DAMAGE, 2.0F, 0.5F);
-            default -> {
-            }
-        }
-    }
-
-    /**
-     * Left white-hot, it blows out: molten iron jets along the six lines it showed for two seconds. Between two lines
-     * is safe, and the gaps widen outward, so the way out is to back off along one.
-     */
-    private void blowout(ServerLevel level) {
-        playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0F, 0.7F);
-        BossImpact.shake(level, position(), 28.0, 0.7F, 20);
-        Vec3 from = position();
-        for (int i = 0; i < BLOWOUT_LINES; i++) {
-            Vec3 along = blowoutLine(i);
-            for (double d = 0.5; d <= BLOWOUT_LENGTH; d += 0.75) {
-                level.sendParticles(FX.get("spatter"), from.x + along.x * d, from.y + 0.2, from.z + along.z * d,
-                        2, 0.15, 0.1, 0.15, 0.1);
-                level.sendParticles(FX.get("flare"), from.x + along.x * d, from.y + 0.3, from.z + along.z * d,
-                        2, 0.2, 0.3, 0.2, 0.02);
-            }
-        }
-        for (Player player : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(BLOWOUT_LENGTH, 2.0, BLOWOUT_LENGTH),
-                pl -> !pl.isCreative() && !pl.isSpectator() && onBlowoutLine(pl.position()))) {
-            player.hurt(damageSources().mobAttack(this), 14.0F);
-            player.igniteForSeconds(3.0F);
-        }
-    }
-
-    /** The blowout's line {@code i}, a flat unit direction: six of them 60 degrees apart from its facing as it planted. */
-    private Vec3 blowoutLine(int i) {
-        return Vec3.directionFromRotation(0.0F, blowoutYaw + i * (360.0F / BLOWOUT_LINES));
-    }
-
-    /** Whether {@code at} stands on one of the blowout's lines: within its half width of one, out to its length. */
+    /** Whether {@code at} stands on one of the blowout's lines ({@link KeeperHeat#onBlowoutLine}). */
     boolean onBlowoutLine(Vec3 at) {
-        double dx = at.x - getX();
-        double dz = at.z - getZ();
-        for (int i = 0; i < BLOWOUT_LINES; i++) {
-            Vec3 along = blowoutLine(i);
-            double t = Mth.clamp(dx * along.x + dz * along.z, 0.0, BLOWOUT_LENGTH);
-            if (Mth.square(dx - along.x * t) + Mth.square(dz - along.z * t) <= BLOWOUT_HALF_WIDTH * BLOWOUT_HALF_WIDTH) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** Marks out a straight line along the floor from the Keeper toward the target. */
-    private void planPour(LivingEntity target) {
-        pourLine.clear();
-        Vec3 from = position();
-        Vec3 dir = new Vec3(target.getX() - from.x, 0, target.getZ() - from.z);
-        if (dir.lengthSqr() < 1.0E-4) {
-            return;
-        }
-        dir = dir.normalize();
-        for (int i = 1; i <= POUR_LENGTH; i++) {
-            pourLine.add(from.add(dir.scale(i)));
-        }
-        if (phase() >= 3) {
-            // A second line across the first, through where the target stands.
-            Vec3 across = new Vec3(-dir.z, 0, dir.x);
-            Vec3 at = new Vec3(target.getX(), from.y, target.getZ());
-            for (int i = -POUR_LENGTH / 2; i <= POUR_LENGTH / 2; i++) {
-                pourLine.add(at.add(across.scale(i)));
-            }
-        }
-        playSound(SoundEvents.LAVA_AMBIENT, 2.0F, 0.6F);
-    }
-
-    private void pour(ServerLevel level) {
-        if (pourLine.isEmpty()) {
-            return;
-        }
-        playSound(SoundEvents.LAVA_POP, 3.0F, 0.5F);
-        BossImpact.shake(level, pourLine.get(pourLine.size() / 2), 16.0, 0.3F, 8);
-        onHeat(level, heat.pour(ThermalShock.POUR_HEAT));
-        float damage = phase() == 1 ? 9.0F : 12.0F; // the third phase adds lines, not damage
-        for (Vec3 p : pourLine) {
-            level.sendParticles(FX.get("spatter"), p.x, p.y + 0.2, p.z, 3, 0.2, 0.0, 0.2, 0.12);
-            for (Player player : level.getEntitiesOfClass(Player.class, new AABB(p, p).inflate(0.9, 1.0, 0.9),
-                    pl -> !pl.isCreative() && !pl.isSpectator())) {
-                if (player.invulnerableTime == 0) {
-                    player.hurt(damageSources().mobAttack(this), damage);
-                    player.igniteForSeconds(4.0F);
-                }
-            }
-        }
-        pourLine.clear();
-    }
-
-    /**
-     * Hollow: the Keeper reads how you fight it. Every three seconds it checks the target. If they've barely
-     * moved, it plans a pool under their feet for the next pour; if they've kept more than 10 blocks off for
-     * three seconds, its Tong Vault comes due at once (a marked leap, never an untold one: {@link KeeperVault}).
-     */
-    private void learn(ServerLevel level, LivingEntity target) {
-        if (distanceToSqr(target) > 10.0 * 10.0) {
-            if (++farTicks >= 60) {
-                farTicks = 0;
-                vault.due();
-            }
-        } else {
-            farTicks = 0;
-        }
-        if (tickCount % 60 == 0) {
-            if (lastSeenAt.distanceToSqr(target.position()) < 2.0 * 2.0 && pourLine.isEmpty()
-                    && pourTimer < pourPeriod() - POUR_TELEGRAPH) {
-                // Standing still: skip ahead to a pour around them.
-                pourTimer = pourPeriod() - POUR_TELEGRAPH - 1;
-                pourLine.clear();
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        pourLine.add(new Vec3(target.getX() + dx, target.getY(), target.getZ() + dz));
-                    }
-                }
-                playSound(SoundEvents.LAVA_AMBIENT, 2.0F, 0.6F);
-            }
-            lastSeenAt = target.position();
-        }
-    }
-
-    /**
-     * The cast copy leaves the left tongs, where the throw clip draws them on its release frame, a copy of what the
-     * target holds now, thrown with no spread at where they stand: the wind-up was the warning, and a strafe beats it.
-     */
-    private void releaseCast() {
-        LivingEntity target = getTarget();
-        if (!(level() instanceof ServerLevel level) || target == null || !target.isAlive() || heat.stands()
-                || !LIMBS.can(parts(), "cast_throw")) {
-            return;
-        }
-        Vec3 from = parts().boneAt(CLIPS[THROW_CUE - CLAP_CUE], THROW_RELEASE, "left_tongs");
-        if (from == null) from = new Vec3(getX(), getEyeY() - 0.2, getZ());
-        CastCopyProjectile cast = new CastCopyProjectile(level, this);
-        ItemStack held = target.getMainHandItem();
-        if (!held.isEmpty()) {
-            cast.setItem(held.copyWithCount(1));
-        }
-        cast.setPos(from.x, from.y, from.z);
-        double dx = target.getX() - from.x;
-        double dy = target.getY(0.5) - from.y;
-        double dz = target.getZ() - from.z;
-        double flat = Math.sqrt(dx * dx + dz * dz);
-        cast.shoot(dx, dy + flat * 0.15, dz, 1.3F, 0.0F);
-        level.addFreshEntity(cast);
-        playSound(SoundEvents.BLAZE_SHOOT, 1.5F, 0.6F);
+        return heatTurns.onBlowoutLine(at);
     }
 
     @Override
@@ -855,29 +557,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         ranged.clear();
         vault.touchDown(); // killed in the air, it falls
         combos.stop();
-        if (level() instanceof ServerLevel server) {
-            FoundryData town = FoundryData.get(server.getServer());
-            town.setFlag(FLAG);
-            com.cybersicilian.exile_frontier.foundry.KeepersHallCools.begin(server.getServer()); // its hall goes cold (#1893)
-            Resonance.bossFell(server.getServer());
-            // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
-            for (net.minecraft.core.BlockPos seal : town.takeSeals()) {
-                if (server.getBlockState(seal).is(com.cybersicilian.exile_frontier.registry.FrontierRegistries.KEEPER_SEAL.get())) {
-                    com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock.open(server, seal,
-                            com.cybersicilian.exile_frontier.registry.FrontierRegistries.KEEPER_SEAL.get());
-                }
-            }
-            // The Archivist's chains break with the Keeper; he'll move into town once there's a room.
-            server.getEntitiesOfClass(TownspersonEntity.class, getBoundingBox().inflate(64.0),
-                    r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))
-                    .forEach(r -> {
-                        // The captive's own going, not the Keeper's matter: vanilla's poof.
-                        server.sendParticles(ParticleTypes.CLOUD, r.getX(), r.getY() + 1, r.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
-                        r.discard();
-                    });
-            server.getServer().getPlayerList().broadcastSystemMessage(
-                    Component.translatable("exile_frontier.boss.foundry_keeper.defeated"), false);
-        }
+        if (level() instanceof ServerLevel server) KeeperDeath.fell(this, server);
     }
 
     @Override
