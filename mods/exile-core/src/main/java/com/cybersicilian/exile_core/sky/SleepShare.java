@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.sky;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameRules;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
@@ -19,10 +20,10 @@ public final class SleepShare {
     }
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(SleepShare::onNewWorld);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, SleepShare::onNewWorld);
     }
 
-    /** Fired once, when a new world's spawn is first chosen. */
+    /** Fired once, when a new world's spawn is first chosen; heard even when a mod cancels it to name the spawn. */
     static void onNewWorld(LevelEvent.CreateSpawnPosition e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         level.getGameRules().getRule(GameRules.RULE_PLAYERS_SLEEPING_PERCENTAGE).set(NEW_WORLD, level.getServer());
