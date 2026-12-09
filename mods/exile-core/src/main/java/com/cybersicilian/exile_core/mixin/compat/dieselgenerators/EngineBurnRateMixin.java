@@ -19,7 +19,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * at full throttle (the engine scales it by throttle and upgrade as before). A fluid the table doesn't name keeps the
  * file's rate. The fuel files still set speed and strength. Checked against createdieselgenerators-1.21.1-1.3.16:
  * each engine keeps private {@code lastCachedFluid}, {@code cachedFuelSpeed} and {@code cachedFuelCapacity} and has
- * {@code setCachedBurnRate(float)}. Only vanilla and NeoForge types are named; applied with Diesel Generators.
+ * {@code setCachedBurnRate(float)}. Only vanilla and NeoForge types are named; applied with Diesel Generators. The
+ * shadows say {@code remap = false} themselves: with three targets Mixin refuses a remappable @Shadow and drops the
+ * mixin at load ("Found a remappable @Shadow annotation", 2026-12-09), whatever the @Mixin says.
  */
 @Pseudo
 @Mixin(targets = {
@@ -27,9 +29,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
         "com.jesz.createdieselgenerators.content.diesel_engine.modular.ModularDieselEngineBlockEntity",
         "com.jesz.createdieselgenerators.content.diesel_engine.huge.HugeDieselEngineBlockEntity"}, remap = false)
 public abstract class EngineBurnRateMixin {
-    @Shadow private FluidStack lastCachedFluid;
-    @Shadow private float cachedFuelSpeed;
-    @Shadow private float cachedFuelCapacity;
+    @Shadow(remap = false) private FluidStack lastCachedFluid;
+    @Shadow(remap = false) private float cachedFuelSpeed;
+    @Shadow(remap = false) private float cachedFuelCapacity;
 
     @ModifyVariable(method = "setCachedBurnRate(F)V", at = @At("HEAD"), argsOnly = true, require = 0)
     private float exile$burnByEnergy(float burn) {

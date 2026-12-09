@@ -501,7 +501,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "exile_core:redwood_seed",
+          "name": "exile_wilderness:redwood_sapling",
           "weight": 25,
           "functions": [
             {
