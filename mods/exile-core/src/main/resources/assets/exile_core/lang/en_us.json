@@ -7386,5 +7386,11 @@
   "exile_core.alchemy.effect.cool_draught": "Cool draught",
   "exile_core.alchemy.effect.cool_draught.desc": "The sun in hot lands doesn't sap you",
   "exile_core.alchemy.effect.sinking_draught": "Sinking draught",
-  "exile_core.alchemy.effect.sinking_draught.desc": "You sink through the ground into the first open space below, up to 48 blocks; nothing breaks, and you stop above water or lava"
+  "exile_core.alchemy.effect.sinking_draught.desc": "You sink through the ground into the first open space below, up to 48 blocks; nothing breaks, and you stop above water or lava",
+  "exile_core.process.joinery": "Joinery bench",
+  "exile_core.process.joinery.goal": "General crafting on a grid that grows with its tier: 3x3, then 4x4, 5x5 and 6x6.",
+  "exile_core.process.joinery.step.1": "Lay a recipe on the top's cells, or use the side for its cards; use the side to craft.",
+  "exile_core.process.joinery.step.2": "Give it a room of its own with a carpenter's table beside it: it works to 4x4.",
+  "exile_core.process.joinery.step.3": "Make the engineering bench on it; it takes the workbench's place and works to 5x5.",
+  "exile_core.process.joinery.step.4": "Set a mechanical press and a deployer against the grand assembly table: 6x6."
 }

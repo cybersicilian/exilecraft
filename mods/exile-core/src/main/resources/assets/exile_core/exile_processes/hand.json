@@ -102,6 +102,32 @@
       ],
       "hub": "joinery"
     },
+    "joinery": {
+      "act": 0,
+      "skill": "construction",
+      "blocks": [
+        "exile_core:workbench",
+        "exile_core:engineering_bench",
+        "exile_core:grand_assembly_table"
+      ],
+      "hint": "exile_core.hint.process.bench",
+      "kit": "stump",
+      "feeds": [
+        "recipe_rack"
+      ],
+      "steps": 4,
+      "icons": [
+        "exile_core:workbench",
+        "chipped:carpenters_table",
+        "exile_core:engineering_bench",
+        "create:mechanical_press"
+      ],
+      "tests": [
+        "BenchTierGameTest",
+        "RecipeRackGameTest"
+      ],
+      "hub": "joinery"
+    },
     "bow_drill": {
       "act": 0,
       "skill": "firemaking",
