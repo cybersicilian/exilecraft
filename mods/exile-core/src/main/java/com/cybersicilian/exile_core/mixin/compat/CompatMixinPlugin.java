@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech,
  * {@code sodium} Sodium, {@code flywheel} Flywheel: paint's draw paths, #1554; {@code iris} Iris: the globe's sky in
  * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
- * Trees' reading of it: local seasons, #1786). Without this, a missing target class is a
+ * Trees' reading of it: local seasons, #1786; {@code jei} JEI: its start held off the join, #3009). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
  */
@@ -55,6 +55,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String DIESEL_GENERATORS = "com.cybersicilian.exile_core.mixin.compat.dieselgenerators.";
     private static final String OFFROAD = "com.cybersicilian.exile_core.mixin.compat.offroad.";
     private static final String EFFORTLESS = "com.cybersicilian.exile_core.mixin.compat.effortless.";
+    private static final String JEI = "com.cybersicilian.exile_core.mixin.compat.jei.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -93,6 +94,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
         if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
         if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
+        if (mixinClassName.startsWith(JEI)) return loaded("jei");
         return true;
     }
 

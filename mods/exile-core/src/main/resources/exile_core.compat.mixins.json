@@ -155,7 +155,8 @@
     "iris.ShadowMatricesSkyMixin",
     "sereneseasons.client.SeasonColorHandlersMixin",
     "sereneseasons.client.ModClientMixin",
-    "create.BeltDriveRenderMixin"
+    "create.BeltDriveRenderMixin",
+    "jei.StartEventObserverHoldMixin"
   ],
   "injectors": {
     "defaultRequire": 1

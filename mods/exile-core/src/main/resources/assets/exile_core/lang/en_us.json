@@ -1232,6 +1232,7 @@
   "hint.exile_core.card.again": "again",
   "exile_core.ledger.title": "The Ledger",
   "exile_core.ledger.opening": "Loading…",
+  "exile_core.ledger.reading_recipes": "Reading the recipe books…",
   "exile_core.ledger.tab.self": "Self",
   "exile_core.ledger.tab.skills": "Skills",
   "exile_core.ledger.tab.meals": "Meals",
