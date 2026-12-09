@@ -148,8 +148,14 @@ What else holds memory, and where it is tracked:
   **Undone the same day:** the Every Compat Handcrafted trim (about 207,000 of those states, roughly 90 MB) came
   back: Ian, "Consistency and cohesion is a mandatory requirement"; a furniture set is whole for every wood or not in
   the pack (DESIGN-CALLS item 19). Expect the next census near 1.97 M states.
-- Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
-  try (#1361).
+- Mixin and ASM data kept after launch, about 130 MB on the client, and eager entity renderers: ModernFix options
+  `clear_mixin_classinfo` and `dynamic_entity_renderers` (#1361). **Dedicated server, 9 Dec** (worktree pack, load
+  average near 200, so the boot took 63 minutes): a histogram after Done holds 62 MB of `org.objectweb.asm` and 20 MB of
+  `org.spongepowered.asm` in a 3.34 GB live set. `clear_mixin_classinfo` frees none of it there. Its audit force-loads
+  every mixin target, and Sable's common-side `compatibility.create.frogports.ChainPackageInteractionHandlerMixin` needs
+  the client-only `LocalPlayer`, so Mixin throws `MixinTransformerError`. That is an `Error`, which ModernFix does not
+  catch, so the clear task dies before it frees anything ("Caught exception in thread Worker-ResourceReload-0",
+  no "Cleared mixin data structures"). The server keeps running. The client loads `LocalPlayer`, so its result is below.
 - GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session
   (`GeoVertex` 2.4 M between them). Two copies of one job; no option shrinks them.
 - `Object[]` 523 MB and `int[]` 427 MB: not yet attributed; a heap dump of a played save names their owners (#1358).
