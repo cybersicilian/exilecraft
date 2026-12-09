@@ -17,6 +17,7 @@ published.
 | `mods/exile-core/` | Exile Core: levels, stats, talents, skills, meals, the room scanner, flasks, maps |
 | `mods/exile-tinkers/` | Exile Tinkers: the Apotheosis-Tinkers bridge, spear, hammer, wings, rod, hands-on forging |
 | `mods/exile-ramps/` | Exile Ramps: Eco-style four-block ramps that mounts and carts ride up, from any stairs, with corners |
+| `mods/exile-portals/` | Exile Portals: see-through windows between places (far box, stencil draw, crossing), the implementation of Core's `SeeThroughPortals` (#1572; the spike is `exile-portals-spike`) |
 | `mods/exile-frontier/` | Reserved for Exile Frontier (bosses, biomes, town folk), owned by the Terraria-track work |
 | `pack/` | The modpack as a packwiz manifest (third-party mods, configs) |
 | `datapacks/exile-ores/` | The one ore data pack: all ore placement, keyed to the boss ladder |

@@ -325,7 +325,7 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 
 1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris. Done 2026-12-01: go, with changes
    (§ Exile Portals).
-2. #1572 Exile Portals: windows, far-side sync, render and crossing.
+2. #1572 Exile Portals: windows, far-side sync, render and crossing. **Written** (2026-12-09, `mods/exile-portals`), not yet compiled or booted; shader-pack render, sound carry-over and far light updates are follow-ups.
 3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
 4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
 5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).

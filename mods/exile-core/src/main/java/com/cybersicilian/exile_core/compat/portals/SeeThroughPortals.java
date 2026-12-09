@@ -16,9 +16,9 @@ import org.jetbrains.annotations.Nullable;
  * See-through portals between dimensions, for a portal mod to provide. Every way into another dimension in the pack
  * asks here: the Descent (Exile Frontier), the Twilight Forest pool ({@code compat/twilight}) and the factory buildings'
  * doors. Callers ask {@link #get()} and keep their plain teleport when it is empty, so no portal mod is ever required.
- * None is installed: Immersive Portals left the pack on 2026-11-30 for its render and tick cost (#1228), and its bridge
- * went with it. A new portal mod plugs in as one implementation returned from {@link #get()}, loaded only when that
- * mod is (see git history for the Immersive Portals 6.x bridge).
+ * The implementation is Exile Portals ({@code mods/exile-portals}, #1572), which {@link #register}s itself when it
+ * loads; Immersive Portals left the pack on 2026-11-30 for its render and tick cost (#1228). Without it, {@link #get()}
+ * is empty and every caller keeps its plain teleport.
  */
 public interface SeeThroughPortals {
     /** How the far side is turned relative to this one. */
@@ -135,8 +135,22 @@ public interface SeeThroughPortals {
     /** Removes a portal this opened, and its way back. False when no such portal is loaded. */
     boolean close(ServerLevel level, UUID id);
 
-    /** The installed portal mod's bridge, or empty when none is installed (none is today). */
+    /** The installed portal mod's bridge, or empty when none is installed. */
     static Optional<SeeThroughPortals> get() {
-        return Optional.empty();
+        return Optional.ofNullable(Holder.INSTANCE.get());
+    }
+
+    /** Called once by the portal mod when it loads. */
+    static void register(SeeThroughPortals portals) {
+        Holder.INSTANCE.set(portals);
+    }
+
+    /** Holds the registered bridge (an interface cannot have a mutable field of its own). */
+    final class Holder {
+        private static final java.util.concurrent.atomic.AtomicReference<SeeThroughPortals> INSTANCE =
+                new java.util.concurrent.atomic.AtomicReference<>();
+
+        private Holder() {
+        }
     }
 }
