@@ -70,4 +70,27 @@ public final class AttackDirectorGameTest {
             helper.succeed();
         });
     }
+
+    /**
+     * #2162: a hit-stop holds the boss's wind-ups, and its director's landings with them, so a blow held by the stop
+     * still counts as in flight, and a second blow on that player can't land within the spacing of it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "attack_director")
+    public static void aStopKeepsTheSpacing(GameTestHelper helper) {
+        GaleOrreryEntity boss = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(1, 2, 1));
+        AttackDirector director = boss.director();
+        UUID a = UUID.randomUUID();
+        UUID b = UUID.randomUUID();
+        long start = helper.getLevel().getGameTime();
+        helper.assertTrue(director.admit(a, start, 10), "the first tell was refused");
+        BossImpact.hitStop(boss, null, 5); // it now lands at start + 15
+        helper.runAfterDelay(11, () -> {
+            long now = helper.getLevel().getGameTime();
+            helper.assertTrue(director.inFlight(now) == 1, "a blow held by the stop counted as landed");
+            helper.assertTrue(!director.admit(a, now, 7), "a second landing within the spacing of a held blow");
+            helper.assertTrue(director.admit(b, now, 7), "another player's tell was refused");
+            boss.discard();
+            helper.succeed();
+        });
+    }
 }

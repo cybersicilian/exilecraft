@@ -220,11 +220,12 @@ public abstract class PartedBoss extends FrontierBoss implements Parted {
 
     @Override
     public void tick() {
+        boolean held = stopped(); // a hit-stop holds this tick's step (FrontierBoss.aiStep), so its clip holds too (#2162)
         super.tick();
         gait().tick();
         // Back on its feet (a body that regrows its legs): the next fall is a fall of its own.
         if (!level().isClientSide && entityData.get(FELL) != Gait.NEVER && !gait().prone()) entityData.set(FELL, Gait.NEVER);
-        if (!level().isClientSide) parts().tick();
+        if (!level().isClientSide) parts().tick(held);
         else cracks().tick();
     }
 
