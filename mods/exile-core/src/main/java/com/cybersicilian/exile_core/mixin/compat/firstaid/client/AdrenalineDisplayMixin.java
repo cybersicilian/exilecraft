@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * First Aid New's adrenaline display (the pale edge and wash, the swaying view, muffled sound) all reads one figure,
+ * First Aid New's adrenaline display (the pale edge and wash, muffled sound) all reads one figure,
  * set in {@code pack/config/firstaid-server.toml}; Bravery takes its share off it ({@link Bravery.ClientState#left}).
  */
 @Mixin(targets = "ichttt.mods.firstaid.FirstAid")

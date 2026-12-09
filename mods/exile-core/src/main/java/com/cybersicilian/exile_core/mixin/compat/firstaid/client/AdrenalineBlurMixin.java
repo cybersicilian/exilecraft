@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Bravery's Clear Eyes: a fight no longer blurs or greys your view. Adrenaline's share of First Aid New's screen
- * shader (its blur and its desaturation) reads as nothing; the sway and muffled sound stay for the other unlocks, and
+ * shader (its blur and its desaturation) reads as nothing; the muffled sound stays for another unlock, and
  * pain's own blur and the medicines' colour are wounds, not fear, so they stay. First Aid's pale rim is gone for
  * everyone with its overlays ({@code StatusOverlayMixin}).
  */

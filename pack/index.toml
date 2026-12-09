@@ -458,7 +458,7 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 
 [[files]]
 file = "config/firstaid-server.toml"
-hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
+hash = "00e6bca666fc7aec1cb824fcd53fcd94197f9a999c56226ea7053b0ab078b413"
 
 [[files]]
 file = "config/fml.toml"
