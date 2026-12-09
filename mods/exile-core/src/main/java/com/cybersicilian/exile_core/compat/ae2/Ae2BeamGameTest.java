@@ -1,16 +1,28 @@
 package com.cybersicilian.exile_core.compat.ae2;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.compat.ExileCompat;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * AE2's quantum link runs on the beam (#1104), a wiring signal stops its molecular assembler (#1355), and the assembler
- * runs only learned patterns (#2575); only the Resonium cell holds blocks (#950). AE2 is in
+ * runs only learned patterns (#2575); only the Resonium cell holds blocks (#950); no FE or fluid P2P attunement and the
+ * crafting terminal is your own grid (#953). AE2 is in
  * Core's dev run only with {@code -PwithAe2}; without it these pass as skipped, and the bodies ({@link Ae2BeamChecks},
  * {@link Ae2AssemblerChecks}, which name AE2's classes) are never loaded.
  */
@@ -57,6 +69,31 @@ public final class Ae2BeamGameTest {
     @GameTest(template = "empty")
     public static void onlyTheResoniumCellHoldsBlocks(GameTestHelper helper) {
         if (!skipped(helper)) Ae2CellChecks.onlyTheResoniumCellHoldsBlocks(helper);
+    }
+
+    /** Not a beam case: a bucket no longer turns an ME P2P into a fluid tunnel (#953, {@code P2PAttunementMixin}). */
+    @GameTest(template = "empty")
+    public static void bucketsNoLongerAttuneTunnels(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2TunnelChecks.bucketsNoLongerAttuneTunnels(helper);
+    }
+
+    /**
+     * Not a beam case, and runs without AE2 ({@link Ae2Grid} names none of its classes): the crafting terminal makes
+     * nothing for a player whose own grid is still shut (#953), not even a one-cell recipe vanilla finds.
+     */
+    @GameTest(template = "empty")
+    public static void craftingTerminalFollowsYourOwnGrid(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "ae2_terminal");
+        try {
+            ServerLevel level = helper.getLevel();
+            CraftingInput input = CraftingInput.of(1, 1, List.of(new ItemStack(Items.OAK_LOG)));
+            Optional<RecipeHolder<CraftingRecipe>> found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+            helper.assertTrue(found.isPresent(), "no crafting recipe takes one oak log");
+            helper.assertTrue(Ae2Grid.own(p, input, level, found).isEmpty(), "a shut grid made " + found.get().id());
+        } finally {
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

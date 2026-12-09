@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "ae2:fe_p2p_tunnel", "required": false },
+    { "id": "ae2:fluid_p2p_tunnel", "required": false }
+  ]
+}

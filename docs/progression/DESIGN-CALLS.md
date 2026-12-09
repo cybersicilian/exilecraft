@@ -10827,3 +10827,34 @@ Defaults under README rule 10; Ian can overrule any.
    would make every mod's stacking code drop stamps.
 3. **Dishes are not research-gated.** The Cook's Table's ring already comes with Cooking level; a research unlock
    would be an unlock flag on a mechanic (soft gates). Research by study (#22) may still teach a dish as a hint.
+
+## Create press line for forging blanks (#303, 2026-12-09)
+
+1. **One hand forging teaches the press, per character.** Finishing a part in a metal on the anvil learns the pattern
+   `exile_tinkers:forge/<part>/<metal>` in Exile Core's `Patterns` (the crafter's store, #2570), so a press its owner
+   placed may make it, owner asleep or not. Not per team: companies have no shared pattern store yet, and the crafter
+   gate is per character too.
+2. **The press makes Plain; forge oil makes Fine, the line's ceiling.** A hot blank (or a piece lifted part-way off the
+   anvil) under a Create press becomes the whole part, no draw-out bar, ingots it does not use back. A pressed steel
+   part dropped hot into a bath quenches as a novice (bronze when it hardens, never straw, never cracked); forge oil
+   adds its grade up to Fine. Steel now lists forge oil among its baths (it listed none, so forge oil's grade never
+   applied, by hand either). Masterwork by machine (Act 7) is left for later.
+3. **A blank the press refuses stays a blank.** Too cold, too few ingots or an unknown pattern: Create's own pressing
+   never turns it into sheets. The hook is Exile Core's `PressWork` (any mod can claim stacks under the press), not a
+   pressing recipe, since a recipe can't read the blank's part or its owner.
+
+## Backpack feeding and the AE2 terminal grid (#951, #953, 2026-12-09)
+
+1. **The feeding upgrade eats what the stomach counts for most** (`compat/pack/PackMeals`): repeat factor times tier
+   density, the same figures `Stomach.eat` applies; ties keep the pack's slot order. A meal whose calories would spill
+   past the reserve waits. Sophisticated's filter, hunger level and hurt rule still apply. Option: weigh balance
+   (nutrients) too.
+2. **The smoking upgrade needed no code**: Sophisticated's cooking upgrades read `ItemStack.getBurnTime`, which fires
+   the fuel table's `FurnaceFuelBurnTimeEvent`, and halve it as the world's smoker does (checked in Sophisticated Core
+   1.5.43's jar). The smelting upgrades stay cut (#440).
+3. **The AE2 crafting terminal is your own grid at a distance** (`compat/ae2/Ae2Grid`): it makes only what your own
+   grid makes (the station rule), and only shapes that fit the ring your perks opened (shut at the start, 2x2, 3x3).
+   Cells outside the ring still take items; they just make nothing. Option: draw the shut cells blocked, as the
+   inventory does.
+4. **No FE or fluid P2P attunement** is a tag, `#exile_core:storage/unattunable_tunnels`, checked after AE2's lookup,
+   so tag and capability attunement both lose those tunnels.
