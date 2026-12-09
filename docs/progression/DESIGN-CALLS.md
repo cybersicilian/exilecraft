@@ -11051,3 +11051,18 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
    (). First Aid's admin command list was already off (2 Dec).
 3. **Kept:** the cryopod wake scene for a new character, and the pack's own how-to cards. These teach and stand in
    the world; they are not popups. The death hint after a respawn also stays.
+
+## Bard instruments settled, structure traders in coins (#576, #619, 2026-12-09)
+
+1. **The Bard plays Exile Tinkers instruments only (#576).** The Brass horn and Lute exist (#542: `CallModifier`,
+   `SongModifier`, `Earshot`, Performance XP by audience), so Immersive Melodies' trumpet and lute stop standing in
+   for them and join its other nine instruments as pastimes: they play songs and train Musicianship (#1000), no Bard
+   effect. This answers call 4 of "mods added 2026-11-29" and pastimes call 2: rule 1 gives the Bard's job to one
+   mod. The `bard_songs` hook row is merged into the Tinkers pair; the trumpet and lute keep their brass and steel
+   recipes and acts.
+2. **Structure traders keep their trades, priced in coins (#619).** Dungeons and Taverns' quest trader (14 emeralds
+   and a compass for a structure map) and Trek's camp and post traders are vanilla merchants, so Exile Core's
+   `shop/MerchantCoins` (#640) prices them in coins when a player trades; no Commons merchant replaces them.
+3. **The Peddler sells wine (#619).** Red, noir and clark wine (24 copper, two a day) after the Tolling Ring, cristel
+   wine (60 copper, one a day) after the Foundry Keeper, as Peddler wares. The town brewer still sells the drink
+   commodity's first item (beer); a vintner specialist was not added (lean).

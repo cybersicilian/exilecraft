@@ -43,15 +43,15 @@ Melodies for the Bard (Ian, 2026-11-29, #576).
 - Hidden: 31 render and state ids (camera states and parts, album and chromatic-sheet fill states, frame-size blocks,
   the flash light block, the active projector) and the broken projector, which nothing in the pack places.
 
-## Immersive Melodies: the Bard's two instruments, and the rest as pastimes (#576)
+## Immersive Melodies: eleven pastime instruments (#576)
 
-The design has two Bard instruments with two song shapes: the **Brass horn** (Act 1, calls) and the **Lute** (Act 4,
-held songs). Immersive Melodies already does the playing, songs, animation and earshot; the Bard needs the effect.
+The Bard has two instruments with two song shapes, both Exile Tinkers builds (#542): the **Brass horn** (Act 1,
+calls) and the **Lute** (Act 4, held songs). Immersive Melodies' instruments are pastimes: they play songs.
 
 | Instrument | Act | Role | Change |
 | --- | --- | --- | --- |
-| Trumpet | 1 | **The Brass horn**: calls, one blast spends Inspiration on an instant effect | copper and iron became brass ingot and sheet (brass's role is instruments), at the forge |
-| Lute | 4 | **The Lute**: held songs, the effect lasts while you play | string became steel (`#c:nuggets/steel`: steel is the first metal drawn to wire) |
+| Trumpet | 1 | Pastime (stood in for the Brass horn until #542) | copper and iron became brass ingot and sheet (brass's role is instruments), at the forge |
+| Lute | 4 | Pastime (stood in for the Tinkers Lute until #542) | string became steel (`#c:nuggets/steel`: steel is the first metal drawn to wire) |
 | Flute, vielle, tiny drum, bagpipe, didgeridoo | 0 | Pastime: plays songs, no Bard effect | didgeridoo's lapis (Act 3) became blue dye |
 | Piano, ender bass | 1 | Pastime | none (note blocks, ender pearl) |
 | Handpan, triangle | 1 | Pastime | copper became brass |
@@ -60,19 +60,14 @@ The eleven `*_hand` ids are render models (hidden). `pack/config/immersive_melod
 or dropping instruments (upstream: 1% of zombies, skeletons, piglins and pillagers carry one and drop it at 8.5%),
 so a lute never drops from an Act 0 zombie before steel. Song uploads stay open to every player (a friends' server).
 
-**The hook Exile Core needs** (`mechanic:immersive_melodies:bard_songs`, #576): a guarded compat class (loaded only
-with Immersive Melodies) that reads the server-side play state, `InstrumentItem`'s playback and the
-`ItemActionMessage` start and stop, for the trumpet and lute only. On a trumpet's first note it spends Inspiration and
-applies the call to players within the mod's earshot (`maxAudibleDistance`, 48 blocks); while a lute keeps playing it
-holds the song's effect on them. Each use trains Performance (Summoning until the 30-skill layout, #547) and playing
-to an audience fills Inspiration. Effects are data (a call or song id per instrument) so the Exile Tinkers horn and
-lute, when they exist, use the same table.
+**The Bard's effect is not here** (#576): the calls, held songs, earshot and Performance XP are the Exile Tinkers
+Brass horn and Lute (#542). Immersive Melodies' instruments only play songs, which trains Musicianship (`MelodyPlayMixin`,
+#1000); the `bard_songs` hook row is merged into the Tinkers pair.
 
 ## Hooks (each an issue to file)
 
-1. **The Bard's calls and songs** (above, #576). Done when a trumpet blast gives a nearby ally the rally effect and
-   costs Inspiration, a lute's held song lasts only while it plays, and both pay Performance, shown in a GameTest or
-   client check.
+1. **The Bard's calls and songs** (#576): done on the Exile Tinkers horn and lute (`classtools/CallModifier`,
+   `SongModifier`, `Earshot`, #542, checked by `ClassToolsGameTest`); no Immersive Melodies hook is needed.
 2. **Photographs train Exploration.** What: the first photograph of each biome, structure or named place (Wilderness
    names) pays Exploration once, `ExileXp.awardFirst(player, EXPLORATION, xp, "photo:<place>")`. Why: the camera is
    the survey's instrument (Exploration), and nothing else trains on it. Where: Commons' or Core's listener on
@@ -97,9 +92,10 @@ lute, when they exist, use the same table.
 1. **Immersive Melodies' other nine instruments.** Options: keep them as pastimes with no Bard effect; give the
    call-shaped ones (bagpipe, ender bass) the horn's calls and the held ones (flute, vielle, piano) the lute's songs;
    cut them. Applied: pastimes (play songs only), so the Bard's two verbs stay on the horn and lute.
-2. **Instruments as the Bard's tools now, or only the look of Exile Tinkers instruments later.** Applied: the
-   trumpet and lute are the Bard's instruments now (rule 9: the Tinkers horn and lute aren't built), gated by act;
-   when Exile Tinkers builds them, these become their renderer and song player or are merged.
+2. **Instruments as the Bard's tools now, or only the look of Exile Tinkers instruments later.** Applied until
+   #542: the trumpet and lute stood in as the Bard's instruments. Settled (#576): Exile Tinkers built the Brass horn
+   and Lute (#542), so the Bard's calls and songs live on them; Immersive Melodies' trumpet and lute join the other
+   nine as pastimes (play songs, train Musicianship, #1000). The `bard_songs` hook row is merged into the Tinkers pair.
 3. **The interplanar projector** loads an image from a file or URL on the photographer's PC into a print. Options:
    keep it at Act 4; disable projecting (`projecting_enabled`). Applied: kept at Act 4 (a friends' server; prints
    from it carry no survey stamp).
