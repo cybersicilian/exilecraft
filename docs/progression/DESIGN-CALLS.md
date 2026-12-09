@@ -11314,3 +11314,10 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 1. **One gene, two alleles: savoury (dominant) and bland (wild).** Landraces are 8% savoury everywhere. A fourth gene thins the hybrid-vigor share of crosses that agree on flavor (three differing genes of four is 0.75, not 1.0); crossing a savoury line back in restores it.
 2. **Savoury is a mark on the produce, not its genome.** Exile Core's `exile_core:savoury` component, stamped by Exile Genomics at harvest, so Core reads it without knowing genes. Savoury and bland produce don't stack together, which is the point of sorting a harvest.
 3. **One grade when at least half the ingredients are savoury,** capped at the top grade, at the Cook's Table and in handwork. Furnaces, the crafting grid, Create's mixer, the curing rack and tiered work don't see their inputs at grading and are left for a follow-up.
+
+## Held sigils from Animus: cleansing and mending (2026-12-09, agent defaults, #874)
+
+1. **Two of Animus' toggles, as Neo Vitae sigils in Exile Core:** the Sigil of Cleansing (Remedium: lifts harmful effects that milk would cure, each second while on; Act 7, Arcana 46) and the Sigil of Mending (Reparare: 1 wear every 2 s off the most worn gear in hand or worn; Act 8, Arcana 55). Both are made at Ars' enchanting apparatus on a Tabula Animata, as the kept sigils are. Being Neo Vitae sigil items on their own sigil types, they switch on by use, glint while on, pay their upkeep from Iron's bar and train Channeling, and one sigil on ends another (concentration).
+2. **Mending is not a second repair.** Its verb is mending on the move, paid in mana; repairing with material at the station stays Tinkers'. Its rate is slow on purpose (upkeep and rate are data in `data/exile_core/neovitae/sigil_type/`).
+3. **Cleansing reads the milk cure.** An effect that opts out of milk (a disease, a curse, a form) stays, so the sigil never undoes the body or alchemy systems.
+4. **Ghost form and Nature's Leach were not borrowed:** a death-saving ghost form would spend around the lives count (Ian's call if wanted), and the Leach feeds from plants, which is the food system's job.
