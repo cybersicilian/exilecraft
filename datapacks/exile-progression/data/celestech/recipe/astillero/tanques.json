@@ -1,0 +1,31 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "count": 32,
+      "tag": "c:plates/titanium"
+    },
+    {
+      "count": 24,
+      "tag": "c:plates/steel"
+    },
+    {
+      "count": 32,
+      "item": "celestech:containment_glass"
+    },
+    {
+      "count": 16,
+      "item": "create:fluid_pipe"
+    },
+    {
+      "count": 8,
+      "item": "celestech:basic_circuit"
+    }
+  ],
+  "resultado": {
+    "cohete": "celestech:minero",
+    "parte": "tanques"
+  },
+  "tier": 1,
+  "type": "celestech:astillero"
+}

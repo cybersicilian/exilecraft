@@ -33,13 +33,18 @@ public final class Implants {
 
     public static ImplantData data(Player player) { return player.getData(ImplantInit.IMPLANTS); }
 
-    /** How many known implants the player has installed (Cybernetics' dawn credit). */
+    /** How many known implants the player has installed, CelesTech's too (Cybernetics' dawn credit). */
     public static int count(Player player) {
-        int n = 0;
+        int n = CelestechImplants.count(player);
         for (BodyPart part : BodyPart.values()) {
             for (String item : data(player).loadout.at(part)) if (ImplantTable.INSTANCE.spec(item) != null) n++;
         }
         return n;
+    }
+
+    /** Whether an implant sits in the player's head: Core's head slots or CelesTech's cortex and nerves. */
+    public static boolean inHead(Player player) {
+        return !data(player).loadout.at(BodyPart.HEAD).isEmpty() || CelestechImplants.inHead(player);
     }
 
     /** The id of the modifier for modifier {@code index} of the implant in slot {@code slot} of {@code part}. */

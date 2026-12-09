@@ -63060,6 +63060,42 @@
     {
       "id": "rocketnautics:space_helmet",
       "required": false
+    },
+    {
+      "id": "celestech:insulated_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iridium_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iridium_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iron_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iron_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_alloy_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_alloy_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:steel_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:steel_pipe",
+      "required": false
     }
   ]
 }

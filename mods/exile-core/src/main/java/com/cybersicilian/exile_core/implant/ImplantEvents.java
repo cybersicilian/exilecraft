@@ -56,7 +56,10 @@ public final class ImplantEvents {
 
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) Implants.apply(p);
+        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
+            Implants.apply(p);
+            CelestechImplants.tick(p);   // CelesTech's implants weaken with a hurt limb too (#939)
+        }
     }
 
     /** A new login or respawn entity has no transient modifiers yet; write them without waiting a second. */
