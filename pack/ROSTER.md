@@ -394,6 +394,7 @@ are not part of this set.
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: pre-generation is a server job (it once crashed singleplayer world creation through Distant Horizons, now cut, #151) |
+| Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.27 | LicenseRef-All-Rights-Reserved | Added (#39, second wave): proximity voice, both sides. Server needs UDP 24454 open. Not booted yet |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
 | Mouse Tweaks | `mouse-tweaks` | 2.26.1 | BSD-3-Clause | Client only (#882). Drag to spread or gather a stack, scroll to move items, in every screen we keep (inventory, chests, stations with slots). Defaults kept. Check it beside the 1x1 inventory and pack frames at #672 (Inventory Profiles Next was left out for clashing with them) |
