@@ -34,7 +34,8 @@ import net.minecraft.world.level.ItemLike;
  * the next Bestiary stage (a catch is a study), then a "???" for each not yet caught; on the right the fish picked, with
  * its own creature's model inked as the Bestiary inks it, its scientific name once its page shows it, its best length against the record, the Tide Reader's hours, weather and
  * moon, and a link to its Bestiary page; under it the waters the Fishing level has opened, or, a click on "Bait" away,
- * every bait with its bite speed, luck and whether it works in lava (#2188).
+ * every bait with its bite speed, luck and whether it works in lava (#2188). Over the list, the nearest town Angler's
+ * fish of the day, with its hours (#1182).
  */
 final class FishGallery {
     private static final int ROW = 18, ICON = 18, PLATE_H = 64;
@@ -65,20 +66,41 @@ final class FishGallery {
         c.text(tr("tab.fishing"), x, c.top(), INK);
         c.right(page.caught().size() + "/" + total, x + w, c.top(), FADED);
         LedgerInk.bar(c.g(), x, c.top() + 11, w, 4, total == 0 ? 0 : page.caught().size() / (float) total, GOLD);
+        int top = ask(c, page.ask(), x, c.top() + 20);
         if (page.caught().isEmpty()) {
-            c.wrap(tr("fishing.none"), x, c.top() + 20, FADED);
+            c.wrap(tr("fishing.none"), x, top, FADED);
             waters(c, page, c.top() + 20);
             return;
         }
         List<Filter<Caught>> filters = new ArrayList<>();
         WATERS.forEach((id, icon) -> filters.add(new Filter<>("water", id, icon, tr("fishing.water." + id), f -> f.water().equals(id))));
-        int y = search.draw(c.g(), c.font(), x, c.top() + 20, w, page.caught(), filters, c.hot());
+        int y = search.draw(c.g(), c.font(), x, top, w, page.caught(), filters, c.hot());
         List<Caught> kept = search.kept();
         Caught open = page.caught().stream().filter(f -> f.item().equals(selected)).findFirst()
                 .orElse(kept.isEmpty() ? page.caught().get(0) : kept.get(0));
         list(c, kept, search.active() ? 0 : total - page.caught().size(), open, x, y);
         int under = fish(c, open, toBestiary);
         waters(c, page, under + 8);
+    }
+
+    /**
+     * The Angler's fish of the day as one row: its icon and name, its hours on the right (gold once brought today);
+     * the water and town on hover. Returns the y under it, or {@code y} when no Angler is near.
+     */
+    private int ask(LedgerCtx c, FishingPage.Ask ask, int x, int y) {
+        if (ask.item().isEmpty()) return y;
+        ItemStack fish = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ask.item())));
+        String when = ask.done() ? tr("fishing.ask.done").getString() : ask.hours();
+        int w = w(), room = w - ICON - (when.isEmpty() ? 0 : c.font().width(when) + 4);
+        c.g().renderItem(fish, x, y);
+        c.text(Component.literal(c.font().plainSubstrByWidth(tr("fishing.ask", fish.getHoverName()).getString(), room)), x + ICON, y + 4,
+                ask.done() ? FADED : INK);
+        if (!when.isEmpty()) c.right(when, x + w, y + 4, ask.done() ? GOLD : RESONANT);
+        List<Component> tip = new ArrayList<>(List.of(fish.getHoverName(), tr("fishing.water." + ask.water()).copy().withStyle(ChatFormatting.GRAY)));
+        if (!ask.hours().isEmpty()) tip.add(tr("fishing.hours", ask.hours()));
+        tip.add(tr("fishing.ask.town", ask.town()).copy().withStyle(ChatFormatting.GRAY));
+        c.hot().add(x, y - 1, w, ROW, () -> selected = ask.item(), tip);
+        return y + ROW + 2;
     }
 
     /** The fish kept, then a locked row for each not yet caught. */

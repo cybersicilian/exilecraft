@@ -11,6 +11,11 @@ Also writes the Welkin's sky crate (#2189), which Tide has none of: a crate (dat
 comes up from the sky water (tools/fishing/frontier_waters.json "sky"), and its table: Tide's fresh-water crate at
 the sky act, plus a pool of the islands' own goods.
 
+Regional crates (#1182): Tide's surface fresh-water crate also rolls one pool for the Frontier fishing region it is
+fished in (the biome tags exile_frontier:fishing/<region>, tools/fishing/frontier_waters.json), by a location check
+on the hook: that region's crop seeds, tree seeds, a dye of its flowers and, rarely, a wild bird's egg (a specimen
+to hatch). A crate from a river or a biome in no region rolls none of them.
+
 Writes datapacks/exile-progression/data/tide/loot_table/. Run from anywhere: python3 tools/fishing/tide_loot.py
 """
 import copy
@@ -65,6 +70,45 @@ SKY_GOODS = [  # (item, weight, min, max): the Welkin islands' wild crops and th
     ("exile_wilderness:cloudcotton_seeds", 15, 1, 2),
     ("exile_wilderness:sunmelon_seeds", 15, 1, 2),
 ]
+
+
+FRESH = "chests/crates/surface_freshwater"
+# region -> [(item, weight, min, max)]: crop seeds, tree seeds (Dynamic Trees, as the trees drop them), a dye, an egg
+REGION_GOODS = {
+    "temperate": [("minecraft:beetroot_seeds", 25, 1, 3), ("dynamictrees:oak_seed", 20, 1, 2), ("dynamictrees:birch_seed", 15, 1, 2),
+                  ("minecraft:red_dye", 15, 1, 3), ("exile_core:cardinal_egg", 4, 1, 1)],
+    "boreal": [("minecraft:sweet_berries", 25, 1, 3), ("dynamictrees:spruce_seed", 20, 1, 2), ("dtterralith:larch_seed", 15, 1, 2),
+               ("minecraft:white_dye", 15, 1, 3), ("exile_core:raven_egg", 4, 1, 1)],
+    "frozen": [("minecraft:sweet_berries", 20, 1, 2), ("dtterralith:dwarf_spruce_seed", 20, 1, 2), ("dynamictrees:spruce_seed", 15, 1, 2),
+               ("minecraft:light_blue_dye", 15, 1, 3), ("exile_core:shima_enaga_egg", 4, 1, 1)],
+    "upland": [("minecraft:potato", 25, 1, 3), ("dtterralith:blue_pine_seed", 20, 1, 2), ("dynamictrees:spruce_seed", 15, 1, 2),
+               ("minecraft:purple_dye", 15, 1, 3), ("exile_core:bald_eagle_egg", 4, 1, 1)],
+    "redwood": [("minecraft:sweet_berries", 20, 1, 3), ("exile_core:redwood_seed", 25, 1, 2), ("dynamictrees:spruce_seed", 10, 1, 2),
+                ("minecraft:green_dye", 15, 1, 3), ("exile_core:woodpecker_egg", 4, 1, 1)],
+    "warm": [("minecraft:melon_seeds", 25, 1, 3), ("dynamictrees:acacia_seed", 20, 1, 2), ("dtterralith:lush_acacia_seed", 10, 1, 2),
+             ("minecraft:orange_dye", 15, 1, 3), ("exile_core:vulture_egg", 4, 1, 1)],
+    "arid": [("minecraft:cactus", 25, 1, 2), ("dtterralith:oasis_seed", 15, 1, 2), ("dynamictrees:acacia_seed", 10, 1, 2),
+             ("minecraft:yellow_dye", 15, 1, 3), ("exile_core:roadrunner_egg", 4, 1, 1)],
+    "wet": [("minecraft:cocoa_beans", 25, 1, 3), ("dynamictrees:jungle_seed", 15, 1, 2), ("dynamictrees:mangrove_seed", 15, 1, 2),
+            ("minecraft:magenta_dye", 15, 1, 3), ("exile_core:heron_egg", 4, 1, 1)],
+}
+
+
+def region_pools():
+    """One pool per fishing region, rolled only when the hook is in that region's biomes."""
+    regions = json.loads((ROOT / "tools/fishing/frontier_waters.json").read_text())["regions"]
+    if set(regions) != set(REGION_GOODS):
+        sys.exit(f"tide_loot.py: REGION_GOODS must name every region of frontier_waters.json: {sorted(regions)}")
+    pools = []
+    for region, goods in REGION_GOODS.items():
+        pools.append({
+            "rolls": {"type": "minecraft:uniform", "min": 1, "max": 2},
+            "conditions": [{"condition": "minecraft:location_check",
+                            "predicate": {"biomes": f"#exile_frontier:fishing/{region}"}}],
+            "entries": [{"type": "minecraft:item", "name": item, "weight": w,
+                         "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
+                        for item, w, lo, hi in goods]})
+    return pools
 
 
 def sky_crate():
@@ -132,6 +176,9 @@ def main():
         out = rewrite(path, json.loads(src.read_text()))
         if out is None:
             continue
+        if path == FRESH:
+            out["pools"] += region_pools()
+            out["_comment"] += " Plus one pool for the fishing region it is fished in (#1182)."
         dest = OUT / f"{path}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(out, indent=2) + "\n")

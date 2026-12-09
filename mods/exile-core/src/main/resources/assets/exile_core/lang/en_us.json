@@ -7393,5 +7393,8 @@
   "exile_core.process.joinery.step.2": "Give it a room of its own with a carpenter's table beside it: it works to 4x4.",
   "exile_core.process.joinery.step.3": "Make the engineering bench on it; it takes the workbench's place and works to 5x5.",
   "exile_core.process.joinery.step.4": "Set a mechanical press and a deployer against the grand assembly table: 6x6.",
-  "exile_core.ledger.places.book": "Books"
+  "exile_core.ledger.places.book": "Books",
+  "exile_core.ledger.fishing.ask": "Angler wants: %s",
+  "exile_core.ledger.fishing.ask.done": "Brought",
+  "exile_core.ledger.fishing.ask.town": "Angler of %s"
 }

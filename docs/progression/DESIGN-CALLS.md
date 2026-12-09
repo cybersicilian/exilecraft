@@ -10977,3 +10977,26 @@ Defaults under README rule 10; Ian can overrule any.
 2. **The Bestiary goes on a lectern** (`#minecraft:lectern_books`). Using the lectern opens the Bestiary, never
    vanilla's blank book; each reader sees their own pages, since studies live on the player. Sneaking with an empty
    hand takes it back. One click to read, one to take, no menu.
+
+## Angler's ask and regional crates (#1182, 2026-12-09)
+
+1. **The ask is regional and fair.** The Angler picks from `exile_core:fishing/quest/<region>` where the town lies in a
+   Frontier fishing region (that region's fresh fish, the river's, the fish of any fresh water, Tide's own regional
+   fish), else `exile_core:fishing/quest` (every such fresh fish plus the sea's). Never a cave, sky, lava, night,
+   void or legendary fish (so Acts 0-5, no Fishing gate above 30), and never one out of season at the town. The
+   Ledger's Fish page shows the nearest town's ask (512 blocks) with its hours; rewards are unchanged.
+2. **A region's crate cargo** (`REGION_GOODS`, `tide_loot.py`): one pool on the surface fresh-water crate per region,
+   by a location check on the hook: a crop seed, two tree seeds (Dynamic Trees', as the trees drop them), a dye of
+   its flowers and, at weight 4, a wild bird's egg of the region as the specimen (cardinal, raven, shima enaga, bald
+   eagle, woodpecker, vulture, roadrunner, heron). Rivers and biomes in no region add nothing.
+
+## Carried instruments on the HUD; the GPS is the instrument case (#1174, 2026-12-09)
+
+1. **Carry once, read always.** A compass, watch or depth meter carried anywhere, worn, or fused adds a gauge row on
+   the HUD plate's right (heading, hour, height), only while it can read there; figures stay on the F3 roll. Tide's
+   text lines for its watch and depth meter are dropped (`#tide:gauged`, FORK.md change 18).
+2. **No new case item.** The combination recipe already fuses accessories into one pool slot, so the GPS combination
+   takes the brass compass as a third part (watch, depth meter, compass) and is the instrument case: three
+   instruments, one slot. The Angler's Almanac does the same for the fishing three. Tide's other readouts (fish
+   finder, climate gauge, weather radio, lunar calendar) and Terra Curio's (stopwatch, metal detector, DPS meter,
+   life-form analyzer, tally counter) keep their text lines: they need server readings the HUD rows don't have yet.

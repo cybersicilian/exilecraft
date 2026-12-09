@@ -27,13 +27,18 @@ public final class Verbs {
         register("exile_commons:guide", new Guide());
         register("exile_commons:mend", new Mend());
         register("exile_commons:study", new Study());
-        register("exile_commons:fish_request", new FishRequest());
+        register(FishRequest.ID, new FishRequest());
         register("exile_commons:read_air", new ReadAir());
         register("exile_commons:buy_critters", new BuyCritters());
         register("exile_commons:appraise", new Appraise());
     }
 
     private Verbs() {
+    }
+
+    /** Called once at construction: the Ledger's Fish page reads the nearest Angler's fish of the day (#1182). */
+    public static void installAnglers() {
+        FishRequest.install();
     }
 
     public static void register(String id, Verb verb) {

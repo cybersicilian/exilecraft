@@ -54,6 +54,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.Coaches.init();   // a town road's signpost is a coach stop (2026-12-05)
         com.cybersicilian.exile_commons.world.CoachYard.init();   // a carter and a hitched cart by each stop (#2330)
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
+        com.cybersicilian.exile_commons.resident.verbs.Verbs.installAnglers();   // the Ledger's Fish page shows the Angler's ask (#1182)
         com.cybersicilian.exile_commons.room.CommonsRoomFacts.init();      // what a town room opens, on the room card (#2454)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)
