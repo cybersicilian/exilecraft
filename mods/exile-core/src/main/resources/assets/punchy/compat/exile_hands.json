@@ -16,12 +16,12 @@
       "customAnimation": [
         {
           "type": "attack",
-          "var_1": "exile_hands_pick_swing_1",
-          "var_2": "exile_hands_pick_swing_2"
+          "var_1": "exile.hands.pick_swing_1",
+          "var_2": "exile.hands.pick_swing_2"
         },
         {
           "type": "mining",
-          "name": "exile_hands_pick_mine"
+          "name": "exile.hands.pick_mine"
         }
       ]
     },
@@ -39,11 +39,11 @@
       "customAnimation": [
         {
           "type": "attack",
-          "var_1": "exile_hands_axe_chop"
+          "var_1": "exile.hands.axe_chop"
         },
         {
           "type": "mining",
-          "name": "exile_hands_axe_fell"
+          "name": "exile.hands.axe_fell"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "customAnimation": [
         {
           "type": "mining",
-          "name": "exile_hands_shovel_dig"
+          "name": "exile.hands.shovel_dig"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "customAnimation": [
         {
           "type": "useItem",
-          "name": "exile_hands_hoe_till"
+          "name": "exile.hands.hoe_till"
         }
       ]
     },
@@ -97,20 +97,20 @@
       "customAnimation": [
         {
           "type": "attack",
-          "var_1": "exile_hands_blade_cut_1",
-          "var_2": "exile_hands_blade_cut_2",
-          "var_3": "exile_hands_blade_thrust"
+          "var_1": "exile.hands.blade_cut_1",
+          "var_2": "exile.hands.blade_cut_2",
+          "var_3": "exile.hands.blade_thrust"
         }
       ],
       "betterCombat": [
         {
           "type": "melee_combo",
-          "attack_1": "exile_hands_blade_cut_1",
-          "attack_2": "exile_hands_blade_cut_2",
-          "attack_3": "exile_hands_blade_thrust",
-          "attack_4": "exile_hands_blade_cut_1",
-          "attack_5": "exile_hands_blade_cut_2",
-          "attack_6": "exile_hands_blade_thrust"
+          "attack_1": "exile.hands.blade_cut_1",
+          "attack_2": "exile.hands.blade_cut_2",
+          "attack_3": "exile.hands.blade_thrust",
+          "attack_4": "exile.hands.blade_cut_1",
+          "attack_5": "exile.hands.blade_cut_2",
+          "attack_6": "exile.hands.blade_thrust"
         }
       ]
     },
@@ -124,9 +124,9 @@
       "customAnimation": [
         {
           "type": "drinking",
-          "start": "exile_hands_flask_raise",
-          "looping": "exile_hands_flask_swig",
-          "end": "exile_hands_flask_lower"
+          "start": "exile.hands.flask_raise",
+          "looping": "exile.hands.flask_swig",
+          "end": "exile.hands.flask_lower"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "customAnimation": [
         {
           "type": "useItem",
-          "name": "exile_hands_coat_rub"
+          "name": "exile.hands.coat_rub"
         }
       ]
     },
@@ -152,9 +152,9 @@
       "customAnimation": [
         {
           "type": "drinking",
-          "start": "exile_hands_flask_raise",
-          "looping": "exile_hands_sip",
-          "end": "exile_hands_flask_lower"
+          "start": "exile.hands.flask_raise",
+          "looping": "exile.hands.sip",
+          "end": "exile.hands.flask_lower"
         }
       ]
     }

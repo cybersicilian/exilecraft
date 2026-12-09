@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile_hands_sip": {
+  "exile.hands.sip": {
    "animation_length": 0.5,
    "bones": {
     "right_arm": {

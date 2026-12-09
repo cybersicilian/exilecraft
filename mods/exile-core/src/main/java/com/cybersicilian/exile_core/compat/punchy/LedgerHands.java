@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /**
  * The Ledger in hand (#2883): the book is UI, not an item, so the hands show it at its edges. While it is open the
  * condition {@code exile:ledger/open} holds (rules may lower the held item); when it closes, both hands shut the
- * book and lower it ({@code exile_hands_ledger_shut}). Goes through {@link Moves}, so it is silent without Punchy!.
+ * book and lower it ({@code exile.hands.ledger_shut}). Goes through {@link Moves}, so it is silent without Punchy!.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class LedgerHands {

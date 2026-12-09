@@ -3,64 +3,64 @@
   "items": {
     "tconstruct:pickaxe": {
       "animations": {
-        "mining": "exile_hands_pick_mine"
+        "mining": "exile.hands.pick_mine"
       }
     },
     "tconstruct:sledge_hammer": {
       "animations": {
-        "mining": "exile_hands_pick_mine"
+        "mining": "exile.hands.pick_mine"
       }
     },
     "tconstruct:vein_hammer": {
       "animations": {
-        "mining": "exile_hands_pick_mine"
+        "mining": "exile.hands.pick_mine"
       }
     },
     "tconstruct:pickadze": {
       "animations": {
-        "mining": "exile_hands_pick_mine"
+        "mining": "exile.hands.pick_mine"
       }
     },
     "tconstruct:war_pick": {
       "animations": {
-        "mining": "exile_hands_pick_mine"
+        "mining": "exile.hands.pick_mine"
       }
     },
     "tconstruct:hand_axe": {
       "animations": {
-        "mining": "exile_hands_axe_fell"
+        "mining": "exile.hands.axe_fell"
       }
     },
     "tconstruct:broad_axe": {
       "animations": {
-        "mining": "exile_hands_axe_fell"
+        "mining": "exile.hands.axe_fell"
       }
     },
     "tconstruct:minotaur_axe": {
       "animations": {
-        "mining": "exile_hands_axe_fell"
+        "mining": "exile.hands.axe_fell"
       }
     },
     "tconstruct:mattock": {
       "animations": {
-        "mining": "exile_hands_shovel_dig"
+        "mining": "exile.hands.shovel_dig"
       }
     },
     "tconstruct:excavator": {
       "animations": {
-        "mining": "exile_hands_shovel_dig"
+        "mining": "exile.hands.shovel_dig"
       }
     },
     "tconstruct:melting_pan": {
       "animations": {
-        "mining": "exile_hands_shovel_dig"
+        "mining": "exile.hands.shovel_dig"
       }
     },
     "exile_core:flask": {
       "static_when_using": true,
       "animations": {
         "drinking": {
-          "clip": "exile_hands_flask_swig"
+          "clip": "exile.hands.flask_swig"
         }
       }
     },
@@ -68,7 +68,7 @@
       "static_when_using": true,
       "animations": {
         "drinking": {
-          "clip": "exile_hands_flask_swig"
+          "clip": "exile.hands.flask_swig"
         }
       }
     }

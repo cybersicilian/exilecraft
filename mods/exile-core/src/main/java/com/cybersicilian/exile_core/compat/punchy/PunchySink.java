@@ -15,7 +15,7 @@ import punchy.api.PunchyApi;
  *   <li>A condition is pushed with {@code PunchyApi.setCondition(owner, "exile:<system>/<state>", on)}: rules and
  *       compat entries read it in {@code when}/{@code unless}.</li>
  *   <li>A clip is {@code PunchyApi.playClip(owner, ClipRequest.named(name))}, first person. The clip for
- *       {@code exile:hands/ledger_shut} is named {@code exile_hands_ledger_shut} ({@link #clipName}).</li>
+ *       {@code exile:hands/ledger_shut} is named {@code exile.hands.ledger_shut} ({@link #clipName}).</li>
  * </ul>
  *
  * <p>Third person: Punchy!'s {@code playThirdPersonClip} plays only Punchy!'s own {@code player_3_p} clips, and
@@ -50,9 +50,9 @@ final class PunchySink implements Moves.Sink {
         ExileCore.LOGGER.info("Punchy! API {}: Exile moves go to Punchy!", version);
     }
 
-    /** {@code exile:hands/ledger_shut} → {@code exile_hands_ledger_shut}: clip names are global text in Punchy! */
+    /** {@code exile:hands/ledger_shut} → {@code exile.hands.ledger_shut}: clip names are global text in Punchy! */
     static String clipName(ResourceLocation clip) {
-        return clip.getNamespace() + "_" + clip.getPath().replace('/', '_');
+        return clip.getNamespace() + "." + clip.getPath().replace('/', '.');
     }
 
     @Override

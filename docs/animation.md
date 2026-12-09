@@ -16,8 +16,8 @@ Systems never name an animation mod. They call `com.cybersicilian.exile_core.ani
 - `Moves.play("emote/bow")`: a named clip, for actions with no moment of their own.
 
 Names are `exile:<system>/<beat>`. A clip asked for by `Moves.play("hands/ledger_shut")` is the clip named
-`exile_hands_ledger_shut` (namespace, then the path, `/` as `_`); clip names are global text in Punchy!, so
-every lane names its clips `exile_<lane>_<beat>`, the same name in first and third person. With no adapter installed every call does nothing. The Punchy adapter
+`exile.hands.ledger_shut` (namespace, then the path, `/` as `.`); clip names are global text in Punchy!, so
+every lane names its clips `exile.<lane>.<beat>`, the same name in first and third person. With no adapter installed every call does nothing. The Punchy adapter
 (`compat/punchy`, lane 1 below) installs the sink and forwards to `punchy.api.PunchyApi` (moments, conditions,
 `playClip`; Moves' third-person clip call where the API offers one). Server-side actions reach the client by the
 feedback packet the system already sends (sound, particles, a panel update); add the `Moves` call there.
@@ -66,7 +66,7 @@ Blockbench rig export takes the look kit's species bodies.
 
 ## Lane 1: hands (done unbuilt, 2026-12-09)
 
-| Held | First person (`exile_hands_*`) | Third person (Moves) |
+| Held | First person (`exile.hands.*`) | Third person (Moves) |
 |---|---|---|
 | Pickaxes (`#minecraft:pickaxes`, Tinkers pickaxe, sledge, vein hammer, pickadze, war pick) | overhand strikes `pick_swing_1/2`, mining `pick_mine` | `pick_mine` (Tinkers ids) |
 | Axes (`#minecraft:axes`, hand axe, broad axe, minotaur axe) | `axe_chop`, felling `axe_fell` | `axe_fell` |

@@ -10489,7 +10489,7 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
    left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
 2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
-3. **Clip names** are `exile_<lane>_<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
 
 ## Not Enough Animations cut (#2883, 2026-12-09)
 
@@ -10500,4 +10500,4 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
    left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
 2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
-3. **Clip names** are `exile_<lane>_<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
