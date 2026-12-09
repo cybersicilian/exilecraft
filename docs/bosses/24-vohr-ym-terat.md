@@ -66,7 +66,7 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 | --- | --- | --- | --- |
 | left_leg / right_leg | root | (±3, 48, 0) | thigh 4x23x4 in diamond tights |
 | *_shin, *_foot, *_ribbon | the leg | (±3, 25, 0) | shin, a pointed foot en pointe, a ribbon wound up the shin in spiral bands |
-| body, hips, peplum | root | (0, 48, 0) | the hip pivot; hips 9x5x6; a peplum of gold-edged tabs |
+| body, hips, peplum, peplum_left / peplum_right | root | (0, 48, 0), (±4.5, 51.5, 0.5) | the hip pivot; hips 9x5x6; a peplum of gold-edged tabs, the side tab over each hip its own bone, hinged at its top |
 | coat_back, coat_left / coat_right (+ hems) | hips | (0, 51, 3), (±5, 51, 0) | the coat's tails: a dagged 14x46x1 panel behind, the side tails flared 5° out; sprung |
 | waist, belt | body | (0, 52, 0) | 6x8x4.5, stretched by her reaching moves; an ornate belt with a buckle |
 | chest | body | (0, 60, 0) | none: the torso pivot, leaning 5° forward |
@@ -123,8 +123,8 @@ cut: "don't feel nearly elegant or eerily uncanny valley enough"; then "she shou
   above it, and springs on the hands and talons), a body that sways in an S over its toes, a bourrée to cross the
   floor, a fouetté in every sweep, an arabesque, a grand jeté, a port de bras, a grand battement, pirouettes and
   fouettés en dehors with the head spotting, a révérence to bow and to die on. Moves glide on long eases and finish
-  on a held line. Her clothes keep clear of her limbs on their own (`dressed` in the clips): a coat panel opens with
-  a leg raised to its side, the peplum lifts ahead of a leg raised in front, a pauldron stays seated as its arm opens.
+  on a held line. Her clothes keep clear of her limbs on their own (`dressed` in the clips): a coat panel and the
+  peplum's side tab open with a leg raised to their side, the peplum lifts ahead of a leg raised in front, a pauldron stays seated as its arm opens.
 - **Something wearing one.** Her head is steadied (`anim.py` "steady"): it holds where it looks while the body
   sways, winds, folds and spins under it, so the mask floats and always faces where the blow lands. It moves on its
   own clock and in dropped frames, as on film with frames missing. She holds still too long, creeping, then snaps.

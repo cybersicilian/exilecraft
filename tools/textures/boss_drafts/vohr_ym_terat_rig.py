@@ -199,8 +199,12 @@ def body() -> list[dict]:
         bone("body", "root", (0, 48, 0), []),
         bone("hips", "body", (0, 48, 0), [cube((0, 49.5, 0), (9, 5, 6))]),
         bone("peplum", "hips", (0, 52, 0), [
-            cube((s * 3.25, 47.5, -3.25), (4.5, 8, 1), (-12, 0, 8 * s)) for s in (1, -1)]
-            + [cube((s * 4.75, 47.5, 0.5), (1, 8, 6.5), (0, 0, -12 * s)) for s in (1, -1)]),
+            cube((s * 3.25, 47.5, -3.25), (4.5, 8, 1), (-12, 0, 8 * s)) for s in (1, -1)]),
+        # Its side tabs hang over the hip joints, so each is its own bone hinged at its top: it opens with a leg
+        # raised to its side (``clips.dressed``), as the coat's side tails do, instead of the thigh's root passing
+        # through it (#2072).
+        *[bone(f"peplum_{name}", "peplum", (s * 4.5, 51.5, 0.5),
+               [cube((s * 4.75, 47.5, 0.5), (1, 8, 6.5), (0, 0, -12 * s))]) for name, s in SIDES.items()],
         bone("coat_back", "hips", (0, 51, 3), [cube((0, 28, 3.5), (14, 46, 1)),
                                                *dags(4.5, [-6, -3, 0, 3, 6], 3.5)], rotation=(7, 0, 0)),
         bone("coat_back_hem", "coat_back", (0, 6, 3.5), [cube((0, 6, 3.5), (14.5, 1, 1.5))]),
@@ -287,7 +291,34 @@ def choreo() -> dict:
                     "vohr_ym_terat_clips.py. Impact frames match the server's tells (VohrAttacks); a clip's marks are "
                     "those timings for tools/textures/geo_viewer.",
             "model": MODEL, "fps": 20, "springs": springs, "steady": steady, "clips": clips()}
-    return kneeling(out, MODEL)  # her kneel, drag and kneel strike for broken legs (#2093)
+    return carried(kneeling(out, MODEL))  # her kneel, drag and kneel strike for broken legs (#2093)
+
+
+# The scythe in her knee clips (kneel.py poses only the arms): turned end over end as the arm goes up for the kneel
+# strike, so the haft stays upright beside her head and chops down out in front; on the crutch, leaning out to her
+# right, and back as well while the arm is forward, so the haft clears her head as the arm swings and plants and her
+# legs and coat as it swings back (#2072).
+STRIKE_SCYTHE = [180, 0, 0]
+CRUTCH_SCYTHE = {"back": [0, 0, 15], "forward": [-15, 0, 26]}
+CRUTCH_YAW = 40.0  # degrees the crutch arm is turned out to her right, so its folded hand passes wide of her mask
+
+
+def carried(choreo: dict) -> dict:
+    for k in choreo["clips"]["kneel_strike"]["keys"]:
+        if not k["pose"]:
+            continue  # the strike starts and ends from her rest
+        arm = k["pose"]["right_arm"]
+        if arm[0] < -150:  # raised overhead out past her mask, not beside it (overhead, out is -z)
+            arm = [arm[0], arm[1], min(arm[2], -14.0)]
+        k["pose"] = {**k["pose"], "right_arm": arm, "scythe": list(STRIKE_SCYTHE)}
+    for clip in ("crutch_right", "brace_right"):  # a yaw keeps the hand at its height, so the plant stays on the floor
+        back = False
+        for k in choreo["clips"][clip]["keys"]:
+            arm = list(k["pose"]["right_arm"])
+            was, back = back, arm[0] > -60
+            turn = CRUTCH_SCYTHE["back" if back or was else "forward"]  # turned once the arm has come through
+            k["pose"] = {**k["pose"], "right_arm": [arm[0], arm[1] + CRUTCH_YAW, arm[2]], "scythe": list(turn)}
+    return choreo
 
 
 def main() -> None:
