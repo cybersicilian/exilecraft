@@ -3,11 +3,19 @@ package com.cybersicilian.exile_core.workshop;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.station.StationLadder;
+import com.cybersicilian.exile_core.crafting.tier.StationTiers;
+import java.util.UUID;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,5 +55,27 @@ public final class TextileRoom {
     public static boolean dyed(ServerPlayer p, Level level, BlockPos vat, BlockState state) {
         if (TextileDye.courier(p) || !state.is(VATS) || !room(level, vat).has(LOOM)) return false;   // the hub pays its picker itself (#2740)
         return ActXpTable.award(p, DYE, null, 0) > 0;
+    }
+
+    /**
+     * The grade work {@code p} does at the loom table at {@code loom} comes out at (#2135, exile/station_ladders/textile.json):
+     * the tier its room carries, no higher than their act allows, one grade lower per ten Tailoring levels short. Plain
+     * off the ladder.
+     */
+    public static ForgeQuality grade(ServerLevel level, BlockPos loom, ServerPlayer p) {
+        ResourceLocation station = BuiltInRegistries.BLOCK.getKey(level.getBlockState(loom).getBlock());
+        return StationTiers.at(level, loom, station)
+                .map(s -> s.ladder().grade(s.built(), s.usable(p), s.skillLevel(p)))
+                .orElse(ForgeQuality.PLAIN);
+    }
+
+    /**
+     * One more of a pick the loom's room finished for {@code picker}, by the chance its grade gives (finer work wastes
+     * less: Fine 10%, Superior 20%, Masterwork 30%); empty when none, or when the picker is away.
+     */
+    static ItemStack spare(ServerLevel level, BlockPos loom, @Nullable UUID picker, ItemStack made) {
+        ServerPlayer p = picker == null ? null : level.getServer().getPlayerList().getPlayer(picker);
+        if (p == null || made.isEmpty() || made.getMaxStackSize() <= 1) return ItemStack.EMPTY;
+        return level.random.nextDouble() < StationLadder.extraChance(grade(level, loom, p)) ? made.copyWithCount(1) : ItemStack.EMPTY;
     }
 }

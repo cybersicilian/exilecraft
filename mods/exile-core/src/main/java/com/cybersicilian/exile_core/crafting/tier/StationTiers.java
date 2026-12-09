@@ -112,7 +112,27 @@ public final class StationTiers {
         Workshop.Layout room = WorkshopScanner.room(level, pos, ladder.domain());
         java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
         kinds.addAll(formedBeside(level, pos));
+        for (int r = 1; r <= ladder.top(); r++) {
+            for (String part : ladder.tier(r).parts()) if (counted(room, part)) kinds.add(part);
+        }
         return kinds;
+    }
+
+    /**
+     * A part written {@code <kind>/<n>} (the apothecary's great cauldron, three iron cauldrons: {@code metal_cauldron/3},
+     * #2134) stands when the room holds {@code n} blocks of that kind. A kind tag never holds a slash, so it can't clash.
+     */
+    static boolean counted(Workshop.Layout room, String part) {
+        int slash = part.lastIndexOf('/');
+        if (slash <= 0 || part.startsWith(FORMED)) return false;
+        int want;
+        try {
+            want = Integer.parseInt(part.substring(slash + 1));
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        String kind = part.substring(0, slash);
+        return room.blocks().values().stream().filter(k -> k.contains(kind)).count() >= want;
     }
 
     /** The formed machines the station at {@code pos} stands in or touches (a block away, corners too), as part kinds. */
