@@ -302,7 +302,19 @@ public final class FolkHooks implements TownEvents.Listener {
             return;
         }
         // What they know you did and haven't said to you yet comes first; then what is on their mind.
-        Cue.say(target, WordHooks.say(server, f, me, day).orElseGet(() -> thought(FolkRules.onMind(f, p.needs, day))));
+        Cue.say(target, WordHooks.say(server, f, me, day)
+                .orElseGet(() -> thought(FolkRules.onMind(f, p.needs, day, me, players(server)))));
+    }
+
+    /**
+     * Whether an id is a player's character (#1900): one awake now, one asleep in an account's register, or an account's
+     * first character (its id is the account's, known to the profile cache). Townsfolk ids are none of these.
+     */
+    public static java.util.function.Predicate<UUID> players(MinecraftServer server) {
+        var register = com.cybersicilian.exile_core.character.SleeperRegister.get(server);
+        var profiles = server.getProfileCache();
+        return id -> Characters.awake(server, id) != null || register.find(id) != null || register.sleeper(id).isPresent()
+                || (profiles != null && profiles.get(id).isPresent());
     }
 
     /** Made of their liked material (in its item tag) or their liked food. */
