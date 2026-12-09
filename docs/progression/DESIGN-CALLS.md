@@ -11291,3 +11291,14 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 2. **The tuning tower is Act 1, not Hardlands.** The story table puts tuning towers with the first craters at Act 1 and the Tolling Ring is Act 1, so the tower stands on the Settling ring's high ground (1,200 to 3,000 out). The old landmark roster row (Hardlands, peaks) is dropped; one tuning tower, not two.
 3. **The workshop ruin is Acts 2 to 3** (2,000 to 5,400 out), per the story table; its barrel is the first place to see a brass nugget, and its Create blocks fall back to plain stand-ins.
 4. **Legends binds them** in `legends/record/sites.json`; the trail ruins stand-in for workshops is dropped.
+
+## Swing cost by weapon speed, and comma-set relatives (2026-12-09, agent defaults, #2966, #2964)
+
+1. **A swing costs 4 stamina at a sword's speed (1.6 attacks a second) and scales inversely with the held weapon's attack speed**, read live from the player's attack-speed attribute (so Wielding's grip and stance count). It is clamped to half and three times the base: a fist or quick dagger pays 2 to 3.2, an axe at 0.8 pays 8, a sledge at 0.53 or slower pays 12. One curve, no per-weapon table; tune it in #341.
+2. **A relative clause set off by commas translates as one without them.** The conlangs say no commas, so "the king, who built the hall, slept" and "the king who built the hall slept" give the same line; the non-restrictive sense is not marked.
+
+## Crop mutations: sorghum and quinoa from crosses (2026-12-09, agent defaults, #1013)
+
+1. **Two mutations to start, both grains the design names for genetics:** wheat beside millet, hot and dry, gives sorghum; wheat beside rye, cold, gives quinoa; each 10% a harvest with the bad-luck floor (by the tenth). Sorghum and quinoa stay Act 3 wild-garden crops; the cross is a second road for a farmer who brings Act 1 grains into a hot, dry or cold place (or a glass room set that way), not a way around the act.
+2. **Conditions are climate band and soil only.** Resonance is left out until a crop reads it; a condition the game can't read is simply unmet.
+3. **Tries count per field (the chunk) and per mutation,** not per player, so a shared farm shares its luck; a hit sets the count back to zero. One mutant seed a harvest at most, carrying the parents' offspring genes.
