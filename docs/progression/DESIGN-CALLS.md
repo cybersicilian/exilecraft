@@ -10490,3 +10490,14 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
 2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
 3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
+
+## Not Enough Animations cut (#2883, 2026-12-09)
+
+1. **Cut, not trimmed.** Punchy! Moves poses the same third-person arms Not Enough Animations did (eating, drinking,
+   maps, lanterns, climbing, crawling, riding, cold), and two mods writing one player model fight frame to frame.
+   What NEA was kept for, "friends see you holding the Ledger or a map", Moves does from shared state on every
+   client (maps by its `map_view`); the Ledger is a screen, which neither mod shows to others. Nothing it did is
+   left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
+2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
+   Third-person clips come from Moves' compat files only, as Moves has no Java API.
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).

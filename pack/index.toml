@@ -2241,11 +2241,6 @@ hash = "b3e831b3e4d6ddbf23806b0fec6087eca264af1ebc04e747c89024972aaa8607"
 metafile = true
 
 [[files]]
-file = "mods/not-enough-animations.pw.toml"
-hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
-metafile = true
-
-[[files]]
 file = "mods/not-enough-glyphs.pw.toml"
 hash = "f10d0014dc1418e1e2a8766ea65d9ffb21b1f9ab9873db82610b543371ebb03b"
 metafile = true
