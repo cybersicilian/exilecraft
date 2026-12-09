@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -115,6 +116,7 @@ public final class LoreBooks {
             CompoundTag at = new CompoundTag();
             at.putString("dimension", player.level().dimension().location().toString());
             at.putInt("x", player.blockPosition().getX()); at.putInt("y", player.blockPosition().getY()); at.putInt("z", player.blockPosition().getZ());
+            at.putLong("day", player.level().getDayTime() / 24000L);   // the same day the Ledger's places keep
             entries.put(id, at); return true;
         }
         /** A written book, kept whole: its title, author and pages with where it was first read. */
@@ -191,6 +193,27 @@ public final class LoreBooks {
         // a title and author read in any tongue; the pages are in their own (docs/languages.md)
         Words.read(player, lines, Hearing.page(player, def.tongue(), def.id().toString()), 2);
     }
+    /**
+     * Where each lore book this player has read was found, as a Ledger place of kind {@code book} (#45), so the Places
+     * map and gazetteer mark it. Written books kept by Photographic Memory are left out: they were read, not found.
+     */
+    public static List<LedgerPlaces.Place> places(ServerPlayer player) {
+        List<LedgerPlaces.Place> out = new ArrayList<>();
+        Library library = player.getData(LIBRARY);
+        for (String id : library.entries.getAllKeys()) {
+            ResourceLocation key = ResourceLocation.tryParse(id);
+            Definition def = key == null ? null : DEFINITIONS.get(key);
+            if (def == null) continue;
+            CompoundTag at = library.entries.getCompound(id);
+            out.add(new LedgerPlaces.Place(def.title(), BOOK_PLACE, "", at.getInt("x"), at.getInt("y"), at.getInt("z"),
+                    at.getLong("day"), 0, at.getString("dimension")));
+        }
+        return out;
+    }
+
+    /** The place kind a found book is filed under on the Ledger's Places page. */
+    public static final String BOOK_PLACE = "book";
+
     public static ListTag writeLibrary(ServerPlayer player) {
         ListTag result = new ListTag();
         Library library = player.getData(LIBRARY);

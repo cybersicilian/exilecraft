@@ -47,7 +47,7 @@ findings (CI, doc drift) are in [world.md](world.md) section 0. Surveyed 2026-12
 ## B3. Deep history and lore generation (Realm R7, lore from places)
 1. **Purpose:** about 300 years of Dwarf Fortress-style history on the real land features, writing a site ledger (ruins, battlefields, vaults, shrines, lairs), names with their eras, and roads.
 2. **Where it lives:**
-   - Docs: `docs/lore-generation.md`, `docs/realms.md:267-283`, `docs/lore/history.md`, `docs/lore/future-books/`.
+   - Docs: `docs/lore-generation.md`, `docs/realms.md:267-283`, `docs/lore/history.md`, `mods/exile-core/src/main/resources/data/exile_core/exile/books/`.
    - Rules: `libs/exile-rules` `realm` (`History.run`, `RealmState.sites`, `calc.SiteNames`).
    - Code: Wilderness `geo/RegionFeatures`. Legends `record/` (Founding Record), `chronicle/`.
    - Rust: `realm/history/*`.

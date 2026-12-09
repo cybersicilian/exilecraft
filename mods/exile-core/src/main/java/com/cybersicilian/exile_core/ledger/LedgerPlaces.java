@@ -61,7 +61,7 @@ public final class LedgerPlaces {
 
     private LedgerPlaces() {}
 
-    /** Both records, newest first; places found the same day by name. */
+    /** Both records and the lore books read (kind {@code book}), newest first; places found the same day by name. */
     static List<Place> of(ServerPlayer player) {
         List<Place> out = new ArrayList<>();
         for (String record : List.of(KEY, LAND)) {
@@ -72,6 +72,7 @@ public final class LedgerPlaces {
                         e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day"), e.getInt("below"), dim(e)));
             }
         }
+        out.addAll(com.cybersicilian.exile_core.lore.LoreBooks.places(player));   // where each lore book was found (#45)
         out.sort(Comparator.comparingLong(Place::day).reversed().thenComparing(Place::name));
         return out;
     }

@@ -10858,3 +10858,16 @@ Defaults under README rule 10; Ian can overrule any.
    inventory does.
 4. **No FE or fluid P2P attunement** is a tag, `#exile_core:storage/unattunable_tunnels`, checked after AE2's lookup,
    so tag and capability attunement both lose those tunnels.
+
+## Lore books on the Places map, and a treatise for every core skill (#45, 2026-12-09)
+
+1. **A book read is a place.** Each lore book in the Library also stands on the Ledger's Places page (kind `book`, an
+   open-book mark, a "Books" filter), at the spot it was first read, which is the same spot the Library's "found"
+   line already gives. Written books kept by Photographic Memory stay off the map: they were read, not found.
+2. **The thirteen parked treatises are live.** The ones left in `docs/lore/future-books/` (their skills did not exist
+   when they were written) moved into `exile/books/`, so every core skill has at least one; warrior has four, sentinel two.
+3. **Where they lie**, each in a landmark that fits its verb: foraging at the apiary, husbandry in the sheepfold,
+   hunting and throwing at the hunter's stand, gunnery and siegecraft at the cold camp, warrior and sentinel in the
+   elder redwood chamber, gunsmithing in its cellar, gemcutting at the survey post, enchanting and warding at the
+   observatory, performance at the hedge hut. The Act 3 and Act 4 story books (Workshop Stoppage, The Foundry Below),
+   placed nowhere until now, lie in the lost expedition's chest.

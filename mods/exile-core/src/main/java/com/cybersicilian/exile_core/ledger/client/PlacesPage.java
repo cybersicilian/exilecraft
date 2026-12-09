@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.calendar.CalendarSync;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces.Place;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
+import com.cybersicilian.exile_core.lore.LoreBooks;
 import com.cybersicilian.exile_core.multiblock.works.client.WorksBeam;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,8 @@ import net.minecraft.world.level.Level;
  * the Works beam on it (#2553), a gilt column for you alone, and clicking again puts it out. Places lie in their own
  * dimensions (#2760): one out of the overworld says which ("in the Undergarden") where no region holds it, its way and
  * beam show only while you are in it, and the sketch map draws the places of the dimension you stand in (the
- * overworld's when none lies there), each in that dimension's own x and z.
+ * overworld's when none lies there), each in that dimension's own x and z. Each lore book read is marked where it was
+ * found, an open book on the map (#45).
  */
 final class PlacesPage {
     private static final int LINE = 10, PLACE = 2 * LINE, MARGIN = 13, MAP_PAD = 10, LEAST_RANGE = 48, MAP_SPOT = 7;
@@ -51,7 +53,9 @@ final class PlacesPage {
         REGION("#.#.#"),
         BUILDING(".#.", "###", "#.#"),
         /** A place below the ground (#2753): a cave mouth over its steps. */
-        CAVERN(".###.", "#...#", "#.#.#", "###.#");
+        CAVERN(".###.", "#...#", "#.#.#", "###.#"),
+        /** Where a lore book was found (#45): an open book. */
+        BOOK("##.##", "#.#.#", "##.##");
 
         final String[] rows;
 
@@ -69,6 +73,7 @@ final class PlacesPage {
                 case "peak" -> PEAK;
                 case "river", "stream" -> WATER;
                 case "lake" -> LAKE;
+                case LoreBooks.BOOK_PLACE -> BOOK;
                 default -> BUILDING;
             };
         }
@@ -88,7 +93,8 @@ final class PlacesPage {
         }
         int y = search.draw(c.g(), c.font(), c.lx(), c.top() + 20, w(), all, List.of(
                 new Filter<>("kind", "land", Items.GRASS_BLOCK, tr("places.land"), p -> land(p.kind())),
-                new Filter<>("kind", "building", Items.BRICKS, tr("places.building"), p -> !land(p.kind()))), c.hot());
+                new Filter<>("kind", "building", Items.BRICKS, tr("places.building"), p -> !land(p.kind()) && !book(p)),
+                new Filter<>("kind", "book", Items.BOOK, tr("places.book"), PlacesPage::book)), c.hot());
         List<Place> kept = search.kept();
         Place lit = gazetteer(c, kept);
         ResourceKey<Level> shown = shown(kept);
@@ -261,6 +267,9 @@ final class PlacesPage {
     // ---- Words for places, shared with the Diary and History ---------------------------------------------------
 
     static boolean land(String kind) { return kind.contains("/") || LAND.contains(kind); }
+
+    /** Whether a place is where a lore book was found. */
+    private static boolean book(Place p) { return p.kind().equals(LoreBooks.BOOK_PLACE); }
 
     /**
      * A landmark kind ({@code observatory}), another mod's structure id, or a kind of land ({@code region/fells},
