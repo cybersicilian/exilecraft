@@ -423,6 +423,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Punchy! | `punchy-fpa` | 3.2c | ARR (modpack use allowed) | Client (Ian, 2026-12-08). First-person hands and held-item animation; our clips and rules season every system through Exile Core's `anim/Moves` (docs/animation.md, #2883) |
 | Punchy! Moves | `punchymoves` | 1.1 | ARR (modpack use allowed) | Client (Ian, 2026-12-08). Third-person body animation, framing camera, emotes, faces; clips from resource packs. Lanes #2883-#2886; Not Enough Animations cut for it (#2883, DESIGN-CALLS: same arms, one poser) |
 | Fluid & Foolish | `fluid-foolish` (resource pack) | 1.0.1 | ARR | Client. Punchy! Moves' base clips, on by default below `mod_resources` (`config/defaultoptions/options.txt`) so our clips win |
+| Dive in | `dive-in` | 0.1.14-1.21.1-neo | MIT | Both sides (Ian, 2026-12-09): a dive when falling from height into water or lava, seen by other players, through playerAnimator. Its split with Punchy! Moves' `splash_in`: #2899 |
 
 ## Performance and shaders
 
