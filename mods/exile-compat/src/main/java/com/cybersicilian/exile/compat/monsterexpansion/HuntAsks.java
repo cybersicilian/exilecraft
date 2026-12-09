@@ -23,6 +23,9 @@ import net.saksolm.monsterexpansion.quest.SlayQuest;
  * clock). Monster Expansion's own HUD stays on the left as the live card (ticks, faints, the party's health).
  */
 public final class HuntAsks {
+    /** What one head of a hunt counts as worth, in copper, for its stars (#2726). */
+    static final long HEAD_WORTH = 10;
+
     private HuntAsks() {}
 
     public static void install() {
@@ -46,7 +49,10 @@ public final class HuntAsks {
         String want = type == null ? "" : BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
         UUID target = q.getTargetUuid();
         String id = "monsterexpansion:" + (target != null ? target : Integer.toHexString(System.identityHashCode(q)));
-        Ask ask = new Ask(Ask.Kind.HUNT, id, null, null, want, left, 0, Long.MAX_VALUE);
+        // rated in stars like every ask (#2726): heads at a notional bounty each, never a rush
+        int stars = com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(
+                Ask.Kind.HUNT, 0, (long) left * HEAD_WORTH, Integer.MAX_VALUE), com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT);
+        Ask ask = new Ask(Ask.Kind.HUNT, id, null, null, want, left, 0, Long.MAX_VALUE, stars);
         SpawnEggItem egg = type == null ? null : SpawnEggItem.byId(type);
         ItemStack icon = new ItemStack(egg != null ? egg : Items.IRON_SWORD, Math.max(1, left));
         return new Asks.Held(ask, Component.literal(q.getDisplayName()),
