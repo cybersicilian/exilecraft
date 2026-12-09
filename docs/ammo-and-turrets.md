@@ -40,6 +40,11 @@ place you point at, or the nearest that takes it.
 with them full, it hands you the stack you point at. Exile-rules `AmmoRefill` decides
 what moves: a slot holding ammo takes more of the same; an empty slot takes the ammo the rack holds most of.
 
+**Wireless resupply (Act 7, #543).** With an AE2 wireless terminal carried or worn, linked to a network whose
+powered access point reaches you, an empty ammo slot refills from that network every two seconds, by the same pick
+(the ammo of its kind the network holds most of). Slots still holding ammo are left alone. Each round costs the
+terminal 0.5 AE and the network its extraction power (`compat/ae2/WirelessResupply`).
+
 ## Turrets: one targeting core, launchers per ammo kind
 
 A turret is a block that holds no ammo of its own: it draws from the ammo stores touching it, one round per shot,
@@ -114,7 +119,7 @@ run: the pitch sign per mount facing, and the muzzle speed `Turrets.CANNON` assu
 
 ## Which mod owns what
 
-- **Exile Core**: the ammo stores (`storage/`), refill (`gear/AmmoRefills`), the turret core, the arrow turret and fire control (`defense/`, `compat/cbc`).
+- **Exile Core**: the ammo stores (`storage/`), refill (`gear/AmmoRefills`; wireless from an AE2 network, `compat/ae2/WirelessResupply`), the turret core, the arrow turret and fire control (`defense/`, `compat/cbc`).
 - **exile-rules**: `AmmoRefill`, `Turrets`.
 - **Create Big Cannons**: cannons and munitions; the munitions rack only stores them.
 - **Exile Legends invasions**: unchanged; turrets are the base defence the doc already expects the pack to supply.

@@ -54,7 +54,7 @@ Key: ✓ built, ◇ designed elsewhere (named source), ✚ new in this pass.
 | 4 Foundry Keeper | ◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✚ **Obsidian-faced shield**; ◇ slimesuit | trophy ✚ **Keeper's mould** (Rogue); ◇ Create: Gunsmithing guns | ◇ Cinder wand, Ember brazier | ◇ Ember imp; ◇ Conductor's baton; ◇ Frost spire sentry (act set here); ✚ **Lute** (Bard) |
 | 5 Overworld bosses | ◇ cobalt, manyullyn, knightmetal; ◇ Cinderite (cuts Foundry stone); trophy ✚ **Slag maw**; ◇ Mowzie's Earthrend modifier (design call 2). Sentinel: ◇ hepatizon | trophy ✚ **Gale limb** | ◇ Grave lantern, Grimoire, Spellguard charm; ◇ Mowzie's Sol Visage and ice crystal modifiers (design call 2); ◇ Neo Vitae | ◇ Grave moth swarm; ◇ Grave bell sentry (act set here) |
 | 6 The Warden | ✓ **Hushed** (echo shard modifier) | ✚ **Lure arrow** (Trapper) | ◇ Lodestone staff, Mirror pendant | ◇ Stormwire drones; trophy ✚ **Sculk tine** (Bard) |
-| 7 The Wither | ◇ Starsteel spends Resonance; ✚ **Flail** | ✚ **Repeater**; ✚ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
+| 7 The Wither | ◇ Starsteel spends Resonance; ✚ **Flail** | ✚ **Repeater**; ✓ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
 | 8 Ender Dragon | ✚ **Displace** (Enderite trait), on a lunge | ✚ **Displace** on an arrow | ◇ Void staff, Codex | trophy ✚ **Perch crystal** (sentry) |
 | 9 Second wave | trophy ✚ **Abbot's bore**. Sentinel: trophy ✚ **Loomed pavise** | trophy ✚ **Walker's breech** | ◇ mana implants (magic-by-act 8) | ◇ Starling |
 | 10 The four Reaches | ◇ Tensium (a stored strike). Sentinel: trophy ✚ **Escapement plate** | ◇ Fulgurium (energy weapons); trophy ✚ **Tyrant's coil** | ◇ Reach foci, Hollow seal. Healer: trophy ✚ **Choir prism** | trophy ✚ **Wyrm core** |
@@ -98,7 +98,7 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Gale limb | 5 | Trophy bow limb | A shot loosed in mid-air throws you the other way on a gust | Gale Orrery (#181); its Gimbal still gives the wings |
 | Lure arrow | 6 | Arrow fitting (sculk sensor) | Where it lands it sounds like footsteps; sculk and blind mobs go there | Trapper; the Deep Dark's sound rules |
 | Repeater | 7 | Exile Tinkers tool (limb, grip, string: the crossbow's parts) | One slow draw loads a bolt and a magazine of four more; each shot racks the next from your ammo at once, until the magazine is spent | Tinkers' crossbow and ammo hooks; `classtools/RepeaterItem` (#2488) |
-| Wireless resupply | 7 | Core rule | With an AE2 wireless terminal worn, empty ammo slots refill from your network | `AmmoRefill`; AE2 opens at Act 7 |
+| Wireless resupply | 7 | Core rule | With an AE2 wireless terminal carried or worn and an access point in reach, empty ammo slots refill from your network | `AmmoRefill`; AE2 opens at Act 7; built: `compat/ae2/WirelessResupply` |
 | Wrecking ball | 9 | Trophy sledge-hammer head | Verb to set (the old Walker's breech went with the old trio, #563) | Crane Foreman; gun plans |
 | Tyrant's coil | 10 | Trophy gun lock | A gun charged under lightning or at a Stormwire spire fires a beam that jumps along metal | Arc Tyrant (the Stormwire) |
 
@@ -209,4 +209,4 @@ decision.
 - **Traits and fixes:** Hushed, Displace and the amethyst broadhead go into the Cataclysm fix (#541).
 - **Accessories:** Weighted pommel, Challenge gorget, Fletcher's satchel and Knife bandolier join the Curios pool as
   Exile Core items (#543).
-- **Core rule:** Wireless resupply on `AmmoRefill` (#543).
+- **Core rule:** Wireless resupply on `AmmoRefill` (#543): built, `compat/ae2/WirelessResupply` (docs/ammo-and-turrets.md).

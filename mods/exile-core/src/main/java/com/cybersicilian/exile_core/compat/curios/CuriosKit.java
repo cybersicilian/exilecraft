@@ -3,10 +3,13 @@ package com.cybersicilian.exile_core.compat.curios;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.gear.KitSwap;
 import java.util.List;
+import java.util.function.Predicate;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
@@ -21,6 +24,11 @@ public final class CuriosKit implements KitSwap.Slots {
     /** Called from {@code ExileCompat} when Curios is loaded. */
     public static void init() {
         KitSwap.provide(new CuriosKit());
+    }
+
+    /** The first stack {@code test} takes in any of the entity's Curios slots, or empty (wireless resupply's terminal, #543). */
+    public static ItemStack firstWorn(LivingEntity entity, Predicate<ItemStack> test) {
+        return CuriosApi.getCuriosInventory(entity).flatMap(h -> h.findFirstCurio(test)).map(SlotResult::stack).orElse(ItemStack.EMPTY);
     }
 
     private static IDynamicStackHandler stacks(Player player, String kind) {
