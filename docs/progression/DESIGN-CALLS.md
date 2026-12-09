@@ -11170,3 +11170,12 @@ Calls made by default for the Act 0 rung of the ore-cue ladder (signatures.md):
 3. **No sample over ore that shows.** Ore in the top two blocks is skipped: an outcrop, or a rich deposit's boulder
    tell, which is the next rung. Columns near a deposit can still sample its veins; deposits are rare and far out.
 4. **A sample drops itself**, a specimen to carry home; it never drops raw ore, so the surface is no free mine.
+
+## Rooty soil: spent soil, not disease (#808, 2026-12-09)
+
+1. **Spent soil slows, then stops, its tree through the soil's N-P-K, and `diseaseChance` stays at Dynamic Trees' own
+   0** (agent default, rule 10). Nature hook 5 asked that disease stand for depleted soil, but DT 1.7.2 rolls disease on
+   any rooty soil whose fertility reads 0 (`Species.handleDisease`), and every tree reaches 0 when it is fully grown
+   (a choked growth signal sets it to 0, and failed growth wears it down). Disease would strip the twigs from every
+   grown forest, not only trees on worn ground. The slope (#2633) and the fertility cap (#2501) already make worn soil
+   slow a tree and spent soil stop it (`RootySoilNutrientsMixin`, `SoilGameTest.wornRootySoilSlowsItsTree`).
