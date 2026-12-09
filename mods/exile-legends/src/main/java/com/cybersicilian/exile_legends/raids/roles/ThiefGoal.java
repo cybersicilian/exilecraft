@@ -46,7 +46,12 @@ final class ThiefGoal extends Goal {
     }
 
     boolean carrying() {
-        return mob.getPersistentData().getBoolean(LOOT);
+        return carrying(mob);
+    }
+
+    /** Whether {@code m} carries a stolen stack. */
+    static boolean carrying(Mob m) {
+        return m.getPersistentData().getBoolean(LOOT);
     }
 
     @Override

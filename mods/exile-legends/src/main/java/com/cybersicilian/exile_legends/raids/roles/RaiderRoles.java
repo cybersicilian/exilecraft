@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
@@ -170,6 +171,17 @@ public final class RaiderRoles {
     public static void register(IEventBus game) {
         game.addListener(RaiderRoles::onJoin);
         game.addListener(RaiderRoles::onIncomingDamage);
+        game.addListener(RaiderRoles::onEnderTeleport);
+    }
+
+    /**
+     * A thief carrying a stolen stack can't blink away with it (#555): an enderman thief (the Gleaning's) has to walk
+     * out like any other, so it can be caught. It may teleport again once it has dropped or lost the stack.
+     */
+    static void onEnderTeleport(EntityTeleportEvent.EnderEntity event) {
+        if (event.getEntityLiving() instanceof Mob m && !m.level().isClientSide() && ThiefGoal.carrying(m)) {
+            event.setCanceled(true);
+        }
     }
 
     /** A raider back from disk gets its role's goals again. */

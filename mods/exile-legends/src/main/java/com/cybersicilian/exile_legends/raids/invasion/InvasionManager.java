@@ -396,6 +396,8 @@ public final class InvasionManager {
             case LOST -> {
                 town.ifPresent(t -> t.settlement.safety = Math.max(0, t.settlement.safety - InvasionPlan.SAFETY_LOST));
                 ChronicleData.record(level, "invasion_lost", center, args, List.of(), true);
+                // Sacked (rule 6): a share of every store taken and relief asks up, as a disaster is (#555, #1909).
+                town.ifPresent(t -> com.cybersicilian.exile_legends.relief.ReliefHooks.sacked(server, t));
                 level.playSound(null, center, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 8F, 0.5F);   // a low knell
             }
             default -> ChronicleData.record(level, "invasion_faded", center, args, List.of(), false);

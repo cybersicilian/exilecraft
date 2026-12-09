@@ -89,7 +89,7 @@ read as fighter and shield), so a leader's Trick and an invasion's role are one 
 - **Breachers** break doors, planks and glass in front of them, as before.
 - **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
   biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.
-  The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
+  A thief carrying a stack can't teleport (#555), so the Gleaning's endermen have to be caught on foot. The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
 - **Fire-throwers** throw a fire charge every four seconds at something that burns, once near the town.
 - **Archers** of any kind keep 6 to 14 blocks off and shoot, unless the mob shoots its own way (skeletons, and the
   `#exile_legends:own_ranged` entity tag: the biters' spitters).
@@ -185,9 +185,14 @@ Harmonizer (#13).
 
 **Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
 
-**Sacked** (decided, Ian, 2026-11-29). A defeat fires a `sacked` town event that `relief/ReliefHooks` handles like a disaster: 15% of every
-store is taken (thieves' stolen stacks come on top), Safety falls as now, and two relief asks go up. A thief who
-reaches the edge of town teleports away and its stack is gone, counted in the sack.
+**Sacked** (decided, Ian, 2026-11-29; built 2026-12-09, #555). A defeat sacks the town through `relief/ReliefHooks`
+like a disaster (`ReliefHooks.sacked`, the `sack` disaster in `ReliefRules`): 15% of every store is taken (thieves'
+stolen stacks come on top), Safety falls by the invasion's own loss and no more, two relief asks go up for the two
+goods it lost most of (grain and timber if it had nothing), the reeve's letter goes out and the Chronicle records it.
+The sack's pace is the invasion's (`PaceHooks.SACKED`), not counted twice. A thief who reaches the edge of town is
+gone with its stack, counted in the sack; while it carries one it can't teleport (an enderman thief walks out like any
+other, `RaiderRoles.onEnderTeleport`). Written, not compiled: `ReliefRulesTest` (JUnit) and
+`ReliefGameTest.aSackedTownLosesAShareOfItsStoresAndAsksForRelief`.
 
 ## The roster
 
@@ -483,15 +488,15 @@ Each of the three shows its how-to card, standing by it, the first time you look
 - **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
   in range shells it.
 
-And one view: the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
+And one view (built, #1908): the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
 fails each role the herald named: soft blocks for breachers, faces with no lip for climbers, shallow foundations for
 sappers, flammable roofs for arsonists, stores outside strongboxes for thieves. The herald says what is coming, and
 the layer says where the town is not ready.
 
 ### After the fight
 
-Already built, now joined up: menders put back what was broken from the stores, haulers bring in the drops, the
-medic tends the hurt, and a lost invasion goes to relief, where friends who bring goods are remembered.
+Built and joined up: menders put back what was broken from the stores, haulers bring in the drops, the medic tends
+the hurt, and a lost invasion sacks the town into relief (#555), where friends who bring goods are remembered.
 
 ## Scaling and fairness
 
