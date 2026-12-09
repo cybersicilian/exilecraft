@@ -29,6 +29,7 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init(modBus);
         com.cybersicilian.exile_core.client.perf.PerfClient.init();
+        com.cybersicilian.exile_core.client.perf.FrameWatch.init();   // a stalled frame's stack goes to the log
         ArrivalHush.init();   // no toasts while a character spawns in
         NagScreens.init();    // other mods' tours and warnings never open (Punchy, Confluence)
         com.cybersicilian.exile_core.sky.client.ClientSky.init();   // the sky over the camera (docs/sky.md)
