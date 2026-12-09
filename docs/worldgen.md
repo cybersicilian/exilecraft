@@ -1312,7 +1312,8 @@ filled map is the survey map (#239). The plan and what's left is #520.
     except those in either hand and locked ones (kept for walls). Those show on a Bind strip in the open atlas's
     top-left corner: click one, or Bind all (`client/AtlasBinding`, `world/atlas/AtlasBind`, #2270).
   - The first one is found on Gepetto, a corpse slumped against the Wake Library's wall west of the door, over the
-    open grave he was dug from, its earth heaped beside it, by a cairn whose dressed stone is cut "Gepetto, Loyal Father"
+    open grave he was dug from, its earth heaped beside it, by a cairn with three candles burning on it (they light him, so
+    he is seen from the door; looked at, he shows the TAKE mark), whose dressed stone is cut "Gepetto, Loyal Father"
     and in Urun under it, *Gepetto lurshel oda* (`WakeLibrary.gepetto`, `cairn_gepetto` in tools/urun/grove.py,
     `carving/CarvedStoneBlock`, #2270). He carries an atlas, his rations gone off (stale bread, spoiling mutton, Rot, by the loot function
     `exile_core:spoil`), a few coins, a ratty rag doll and a folded note from his child Silvie, *Onrot vahayo ummak* ("Keep
