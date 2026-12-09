@@ -655,7 +655,7 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | Name | Slug | Version | License | Role and pending fit |
 | --- | --- | --- | --- | --- |
 | ME Requester | `merequester` | 1.21.1-1.5.1 | LGPL-3.0 | Ian asked for it again, reversing the 28 Nov "out": one block keeps chosen items and fluids in stock (fewer clicks than a level emitter and crafting card per item). Act of AE2; late-tech ledger rows pending |
-| Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md). Pending: cut its duplicates of Artifacts (cloud in a bottle and others), loot by act, recipes onto pack materials |
+| Terra Curio | (in Confluence) | 1.3.2 | LGPL-3.0 | Bundled inside Confluence since 2026-12-09; no standalone pin (1.1.1 beside it crashed boot on `ValueType$UnitType`). 150+ Terraria accessories into the accessory pool (docs/accessories.md). Pending: cut its duplicates of Artifacts (cloud in a bottle and others), loot by act, recipes onto pack materials |
 | Trail&Tales Delight | `trailtales-delight` | 2.40 | MIT | Farmer's Delight dishes from 1.20 content (cherry, pitcher, sniffer egg). Food family fit pending (fit_kitchen_mods pattern) |
 | GravelMiner | `gravelminer` | 21.1.3 | ARR | Breaks falling gravel that drops into a mined gap. QoL, no items; needs Balm (in the pack) |
 | Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |
