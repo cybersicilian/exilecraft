@@ -176,6 +176,18 @@
     "firefly_eye": ["af9280", "b99a87", "ceaf9b"],
     "mole_fur": ["292424", "373031", "443c3d", "554c4d", "686060"],
     "mole_skin": ["814f59", "a96270", "be707f", "d7808f", "ee96a3"],
-    "mole_claw": ["a48d7b", "b59b88", "dfcab1", "e6d1b7", "f0ddc3"]
+    "mole_claw": ["a48d7b", "b59b88", "dfcab1", "e6d1b7", "f0ddc3"],
+    "ant_shell": ["3b1008", "64170a", "962310", "be351e", "e44b30"],
+    "ant_limb": ["2b0b05", "4c140b", "6e1c10", "a82a17"],
+    "ant_gaster": ["2f0c07", "551409", "831e0e", "ba331d", "f27452"],
+    "caterpillar_green": ["397405", "4f9911", "67a310", "81c019", "9fdc2e"],
+    "caterpillar_yellow": ["c1a903", "dad102", "f8d900", "fddf03", "cdee4b"],
+    "caterpillar_cream": ["d2b862", "e1c975", "ebd181", "eed784", "f7dd8a"],
+    "caterpillar_dark": ["25360a", "293a0b", "2e3c11", "2d6305", "4d5f21"],
+    "starfish_skin": ["d35b18", "f5741b", "fa7b1e", "fba334", "fdab39"],
+    "starfish_red": ["d33634", "ee3c41", "f84149", "f8454d", "f94c52"],
+    "starfish_blue": ["2930ae", "3032b1", "3042ea", "3842ea", "4a58f8"],
+    "starfish_purple": ["7e21ae", "8423b5", "9d2ddb", "ac31e4", "c844f7"],
+    "starfish_bumps": ["fa7b1e", "fba334", "fdab39"]
   }
 }
