@@ -163,7 +163,6 @@
 "spawn:tide_pool": {"sky": "7ba4ff", "fog": "a19bdf", "grass": "887553", "foliage": "887553", "water": "1f679e", "temp": 0.8, "rain": true},
 "spawn:tropical_island": {"sky": "7ba4ff", "fog": "90fef1", "grass": "6eda34", "foliage": "95c728", "water": "43d5ee", "temp": 0.8, "rain": true},
 "spawn:volcanic_island": {"sky": "7ba4ff", "fog": "8c8578", "grass": "afac46", "foliage": "83963a", "water": "43d5ee", "temp": 0.8, "rain": true},
-"streamsreflowing:stream": {"sky": "7ba4ff", "fog": "c0d8ff", "water": "3f76e4", "temp": 0.5, "rain": true},
 "terrablender:deferred_placeholder": {"sky": "7ba4ff", "fog": "c0d8ff", "water": "3f76e4", "temp": 0.5, "rain": false},
 "terralith:alpha_islands": {"sky": "79a6ff", "fog": "c0d8ff", "grass": "b0ff7b", "foliage": "78ff39", "water": "274fff", "temp": 0.7, "rain": true},
 "terralith:alpha_islands_winter": {"sky": "79a6ff", "fog": "c0d8ff", "grass": "b0ff7b", "foliage": "78ff39", "water": "274fff", "temp": 0.0, "rain": true},
