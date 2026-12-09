@@ -108,7 +108,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
-| Confluence: Otherworld | `confluence` | 1.2.13+1.21.1 | LGPL-3.0-only | Added 2026-12-08 (Ian). Terraria fusion. Verdict (#2882, ledger `confluence.csv`): about 97% cut as duplicates of the pack's own money, bosses, Hardmode, towns, gear, stations and biomes; kept: shimmer at Act 6 (#3064), signal wiring and wired traps (#3065). Its vanilla-wide changes (10x lightning, 4x fire, villagers immune to players, money drops) are off in `config/confluence-*.toml`; worldgen and loot injections off in the progression datapack; biomes, screens and enchantments: #3063 |
 
 ## World generation
 
@@ -654,7 +653,7 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | Name | Slug | Version | License | Role and pending fit |
 | --- | --- | --- | --- | --- |
 | ME Requester | `merequester` | 1.21.1-1.5.1 | LGPL-3.0 | Ian asked for it again, reversing the 28 Nov "out": one block keeps chosen items and fluids in stock (fewer clicks than a level emitter and crafting card per item). Act of AE2; late-tech ledger rows pending |
-| Terra Curio | (in Confluence) | 1.3.3 | LGPL-3.0 | Bundled inside Confluence (1.3.3, read from its jar-in-jar metadata on 2026-12-09); no standalone pin (1.1.1 beside it crashed boot on `ValueType$UnitType`). 150+ Terraria accessories into the accessory pool (docs/accessories.md). Pending: cut its duplicates of Artifacts (cloud in a bottle and others), loot by act, recipes onto pack materials |
+| Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md), ledger `accessories.csv`. Standalone again since Confluence was dropped (Ian, 2026-12-09); Modrinth's newest for 1.21.1 is 1.1.1, which the ledger and the crafting-stump combos were written against. Pending: cut its duplicates of Artifacts, loot by act, recipes onto pack materials |
 | Trail&Tales Delight | `trailtales-delight` | 2.40 | MIT | Farmer's Delight dishes from 1.20 content (cherry, pitcher, sniffer egg). Food family fit pending (fit_kitchen_mods pattern) |
 | GravelMiner | `gravelminer` | 21.1.3 | ARR | Breaks falling gravel that drops into a mined gap. QoL, no items; needs Balm (in the pack) |
 | Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |

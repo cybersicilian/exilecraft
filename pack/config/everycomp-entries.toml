@@ -68,37 +68,3 @@
 [entries.wood_type.quark]
 	post = false
 	stripped_post = false
-
-# Confluence's woods and leaves are cut (#2882), so Every Compat builds nothing from them (8 GB budget, #1047).
-[types.wood_type.confluence]
-ebony = false
-pearl = false
-shadow = false
-palm = false
-baobab = false
-yellow_willow = false
-spooky = false
-living = false
-living_mahogany = false
-ash = false
-void = false
-gaze = false
-moonglow_willow = false
-dynasty = false
-pine = false
-fey = false
-
-[types.leaves_type.confluence]
-ebony = false
-pearl = false
-shadow = false
-palm = false
-baobab = false
-yellow_willow = false
-spooky = false
-living = false
-living_mahogany = false
-void = false
-gaze = false
-moonglow_willow = false
-pine = false

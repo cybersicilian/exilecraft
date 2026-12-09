@@ -11386,7 +11386,7 @@ Mine. The rest are agent defaults, each a constant:
 
 Ian: "The mods I have added in the last 24 hours, audit for content overlap, cohesion, and consistency, and rework and
 retool them to fit into the overall modpack." Each mod got a verdict pass by the rules above; the ledger rows are
-`afflictions.csv`, `confluence.csv`, `burnt.csv`, `seamless-ores.csv` (and `the-sift.csv`). `tools/progression/regen.sh`
+`afflictions.csv`, `burnt.csv`, `seamless-ores.csv` (and `the-sift.csv`). `tools/progression/regen.sh`
 still has to fold them into the cut lists and the hide tag (it needs the whole pack's content index).
 
 1. **Vampirism and Werewolves: the mods own the body, our skills own progress.** Exile Core already had native
@@ -11400,14 +11400,12 @@ still has to fold them into the cut lists and the hide tag (it needs the whole p
    vampires spawn only in the vampire forest and spooky biomes. Kept until their pack forms exist (rule 9): holy
    water, purified garlic, the diffuser cores, Werewolves' silver oil (#3060, #3056). The Mother waits on a boss
    pass (#3061). Open: whether one bite rate (0.25, the forms call's one in four) is too high per hit.
-2. **Confluence: about 97% cut, three verbs kept.** It is Terraria whole (about 3,400 ids, 20 bosses, 207 enemies,
-   money, Hardmode, a town and a spreading evil), and the Terraria audit already maps nearly every verb to something
-   the pack has. Kept: shimmer (transmute by immersion) at Act 6 (#3064), signal wiring (the pack's own #22 slice is
-   unbuilt) and its wired traps at Acts 2 and 5 (#3065). Cut: coins (coins can't be made), bosses, NPCs, events,
-   biomes, structures, gear (rule 6), stations, furniture, woods. Its vanilla-wide changes are off by config (10x
-   lightning, 4x fire, Terraria explosions, villagers immune to players, spawning without light). **The jar stays**
-   for now as a mostly hidden library: it also carries Terra Curio 1.3.3 (not 1.3.2), whose kept accessories live
-   only in it. Every Compat no longer builds from its 16 woods and 13 leaves.
+2. **Confluence: dropped.** It is Terraria whole (about 3,400 ids, 20 bosses, 207 enemies, money, Hardmode, a town
+   and a spreading evil), and the Terraria audit already maps nearly every verb to something the pack has. The audit
+   kept shimmer and signal wiring and hid the rest, but Ian chose to drop the jar (2026-12-09: "Drop the jar"), which
+   also saves about 15,000 block states and 6,000 textures. Terra Curio, which it bundled at 1.3.3, is pinned on its
+   own again at 1.1.1 (Modrinth's newest for 1.21.1; the accessories ledger and the crafting-stump combos were written
+   against it). Signal wiring stays with the pack's own slice (#22); shimmer has no replacement and needs none.
 3. **Seamless Ores is look only.** Every setting that moves ore is off; the globe's ore table owns amounts and
    places. Non-vanilla hosts (Create, Quark, Meadow, reefstone, calcite) stay on for the look, a small ore rise in
    those stone blobs accepted. Variants are hidden and drop their base ore's loot; until the alias hook (#3066) a
