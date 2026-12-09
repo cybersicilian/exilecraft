@@ -43,6 +43,9 @@ def test_every_kind_and_style():
             p = problems(str(HERE / "examples/tazhri.txt"), {"kind": kind, "style": style})
             if p:
                 bad[f"{kind}/{style}"] = p
+        p = problems(str(HERE / "examples/tazhri.txt"), {"kind": "abjad", "style": style, "points": "yes"})
+        if p:
+            bad[f"pointed abjad/{style}"] = p
     assert not bad, bad
 
 
@@ -106,15 +109,28 @@ def test_read_examples():
 
 
 def test_read_every_kind():
+    """Every kind reads back exactly; an abjad with its vowel points on (script.points, #2205), and unpointed by
+    its words."""
     bad = {}
     for name in ("tazhri", "osv-test", "sarn"):
         spec = load(str(HERE / f"examples/{name}.txt"))
         for kind in KINDS:
             for extra in ({}, {"direction": "rtl"}):
-                s = build(spec, {**options(spec, []), "kind": kind, **extra})
-                if p := round_trip(s, spec, kind != "abjad"):
-                    bad[f"{name} {kind} {extra}"] = p[:5]
+                for points in (("yes", "no") if kind == "abjad" else ("auto",)):
+                    s = build(spec, {**options(spec, []), "kind": kind, "points": points, **extra})
+                    if p := round_trip(s, spec, s.kind != "abjad" or s.points):
+                        bad[f"{name} {kind} {points} {extra}"] = p[:5]
     assert not bad, bad
+
+
+def test_points():
+    """An abjad points its vowels when asked, and by default when two of its words are written alike."""
+    tazhri = load(str(HERE / "examples/tazhri.txt"))
+    s = build(tazhri, {"kind": "abjad"})
+    assert s.points, "Tazhri as an abjad has homographs (kul, kel): points come on by default"
+    assert s.spell("kul") != s.spell("kel") and s.read(s.spell("kel")) == "kel"
+    assert not build(tazhri, {"kind": "abjad", "points": "no"}).points
+    assert not build(load(str(HERE / "examples/vessan.txt")), {}).points, "Vessan has no homographs"
 
 
 def test_reading():

@@ -413,6 +413,7 @@ public abstract class FrontierBoss extends Monster {
     public void aiStep() {
         if (stopped > 0 && !level().isClientSide) {
             stopped--; // a hit-stop: no step, no AI, its wind-ups wait (the clients hold its clips as long)
+            director.hold(); // and the landings its director spaces wait with them (#2162)
             return;
         }
         if (level() instanceof ServerLevel level) {

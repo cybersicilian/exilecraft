@@ -58,6 +58,15 @@ public final class AttackDirector {
         return true;
     }
 
+    /**
+     * One tick of a hit-stop ({@link BossImpact#hitStop}): the boss's wind-ups wait a tick, so every tell in flight lands
+     * a tick later. Its spacing then holds across the stop, rather than a tell counted as landed while its blow is still
+     * held (#2162).
+     */
+    void hold() {
+        tells.replaceAll(t -> new Tell(t.target(), t.landsAt() + 1));
+    }
+
     /** Tells shown and not yet landed. */
     public int inFlight(long now) {
         prune(now);

@@ -148,6 +148,7 @@ def describe(s: Script, font_id: str) -> dict:
                    "aliases": [f"U+{ord(a):04X}" for a in u.aliases], "advance": advance(u.px),
                    "bitmap": _rows(u.px, top, cw, ch)} for u in s.units],
         **({"logo": logo(s)} if s.logo else {}),
+        **({"points": True} if s.points else {}),   # a pointed abjad (structures._points); left out when unpointed
     }
 
 

@@ -409,6 +409,14 @@ public final class BossParts {
 
     /** Server, every tick after the boss moves: poses the bones and puts each hitbox on its bone. */
     void tick() {
+        tick(false);
+    }
+
+    /**
+     * As {@link #tick()}; {@code held} through a boss's hit-stop ({@link PartedBoss#stopped}): its clips don't advance
+     * and its bones keep their pose, as the clients hold its drawn clip, so the hitboxes stay on the bones drawn (#2162).
+     */
+    void tick(boolean held) {
         if (player == null) {
             if (noRig) return;
             BedrockRig rig = BedrockRig.get(spec.model());
@@ -421,9 +429,11 @@ public final class BossParts {
         // The walk while it moves, if the model has one; else the idle (a flying boss with no walk idles on the wing).
         boolean walking = player.getAnimation("walk") != null
                 && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
-        player.tick();
-        cuts.tick(player);
-        StancePose.pose(this, boss, player, cuts, walking);
+        if (!held) {
+            player.tick();
+            cuts.tick(player);
+            StancePose.pose(this, boss, player, cuts, walking);
+        }
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
         for (int i = 0; i < entities.length; i++) {
             if (gone(i) || host.partAway(spec.hitboxes().get(i).bone()) != null) {

@@ -2,9 +2,9 @@
  "script": {
   "name": "Hill Tazhri",
   "kind": "block",
-  "kind_why": "70% closed syllables, 7% clusters",
+  "kind_why": "71% closed syllables, 7% clusters",
   "style": "angular",
-  "style_why": "36% of consonants are stops (typical 30%): cut",
+  "style_why": "35% of consonants are stops (typical 30%): cut",
   "cell": 16,
   "weight": 1,
   "base": 10,
@@ -47,12 +47,12 @@
    }
   ],
   "affixes": {
-   "-ulan": "U+E466",
-   "-en": "U+E464",
-   "-ul": "U+E465",
-   "ta+": "U+E467",
-   "sa+": "U+E468",
-   "na+": "U+E469"
+   "-ulan": "U+E468",
+   "-en": "U+E466",
+   "-ul": "U+E467",
+   "ta+": "U+E469",
+   "sa+": "U+E46A",
+   "na+": "U+E46B"
   },
   "bands": {
    "tip": 0,
@@ -81,44 +81,48 @@
   },
   "units": [
    {
-    "key": "a",
-    "char": "U+0061"
-   },
-   {
     "key": "r",
     "char": "U+0072"
+   },
+   {
+    "key": "a",
+    "char": "U+0061"
    },
    {
     "key": "o",
     "char": "U+006F"
    },
    {
-    "key": "e",
-    "char": "U+0065"
-   },
-   {
     "key": "k",
     "char": "U+006B"
-   },
-   {
-    "key": "n",
-    "char": "U+006E"
    },
    {
     "key": "u",
     "char": "U+0075"
    },
    {
+    "key": "e",
+    "char": "U+0065"
+   },
+   {
+    "key": "n",
+    "char": "U+006E"
+   },
+   {
     "key": "b",
     "char": "U+0062"
+   },
+   {
+    "key": "h",
+    "char": "U+0068"
    },
    {
     "key": "d",
     "char": "U+0064"
    },
    {
-    "key": "h",
-    "char": "U+0068"
+    "key": "l",
+    "char": "U+006C"
    },
    {
     "key": "s",
@@ -127,10 +131,6 @@
    {
     "key": "i",
     "char": "U+0069"
-   },
-   {
-    "key": "l",
-    "char": "U+006C"
    },
    {
     "key": "v",
@@ -273,403 +273,411 @@
     "char": "U+E408"
    },
    {
-    "key": "h|o|r",
+    "key": "h|o|l",
     "char": "U+E409"
    },
    {
-    "key": "h|u|n",
+    "key": "h|o|r",
     "char": "U+E40A"
    },
    {
-    "key": "k|a|",
+    "key": "h|u|n",
     "char": "U+E40B"
    },
    {
-    "key": "k|e|d",
+    "key": "k|a|",
     "char": "U+E40C"
    },
    {
-    "key": "k|e|l",
+    "key": "k|e|d",
     "char": "U+E40D"
    },
    {
-    "key": "k|e|r",
+    "key": "k|e|l",
     "char": "U+E40E"
    },
    {
-    "key": "k|i|",
+    "key": "k|e|r",
     "char": "U+E40F"
    },
    {
-    "key": "k|u|l",
+    "key": "k|i|",
     "char": "U+E410"
    },
    {
-    "key": "m|a|",
+    "key": "k|u|l",
     "char": "U+E411"
    },
    {
-    "key": "m|a|k",
+    "key": "k|u|r",
     "char": "U+E412"
    },
    {
-    "key": "m|o|r",
+    "key": "m|a|",
     "char": "U+E413"
    },
    {
-    "key": "n|i|",
+    "key": "m|a|k",
     "char": "U+E414"
    },
    {
-    "key": "n|u|v",
+    "key": "m|o|r",
     "char": "U+E415"
    },
    {
-    "key": "p|a|r",
+    "key": "n|i|",
     "char": "U+E416"
    },
    {
-    "key": "r|a|k",
+    "key": "n|u|v",
     "char": "U+E417"
    },
    {
-    "key": "r|e|n",
+    "key": "p|a|r",
     "char": "U+E418"
    },
    {
-    "key": "s|a|r",
+    "key": "r|a|k",
     "char": "U+E419"
    },
    {
-    "key": "s|o|l",
+    "key": "r|e|n",
     "char": "U+E41A"
    },
    {
-    "key": "s|o|r",
+    "key": "s|a|r",
     "char": "U+E41B"
    },
    {
-    "key": "s|u|b",
+    "key": "s|o|l",
     "char": "U+E41C"
    },
    {
-    "key": "t|i|r",
+    "key": "s|o|r",
     "char": "U+E41D"
    },
    {
-    "key": "v|a|n",
+    "key": "s|u|b",
     "char": "U+E41E"
    },
    {
-    "key": "v|e|d",
+    "key": "t|i|r",
     "char": "U+E41F"
    },
    {
-    "key": "|a|d",
+    "key": "v|a|n",
     "char": "U+E420"
    },
    {
-    "key": "|a|t",
+    "key": "v|e|d",
     "char": "U+E421"
    },
    {
-    "key": "|i|r",
+    "key": "|a|d",
     "char": "U+E422"
    },
    {
-    "key": "|o|",
+    "key": "|a|t",
     "char": "U+E423"
    },
    {
-    "key": "|o|n",
+    "key": "|i|r",
     "char": "U+E424"
    },
    {
-    "key": "|o|r",
+    "key": "|o|",
     "char": "U+E425"
    },
    {
-    "key": "|o|s",
+    "key": "|o|n",
     "char": "U+E426"
    },
    {
-    "key": "b|e|",
+    "key": "|o|r",
     "char": "U+E427"
    },
    {
-    "key": "b|i|",
+    "key": "|o|s",
     "char": "U+E428"
    },
    {
-    "key": "b|o|",
+    "key": "b|e|",
     "char": "U+E429"
    },
    {
-    "key": "d|a|",
+    "key": "b|i|",
     "char": "U+E42A"
    },
    {
-    "key": "d|e|",
+    "key": "b|o|",
     "char": "U+E42B"
    },
    {
-    "key": "d|i|",
+    "key": "d|a|",
     "char": "U+E42C"
    },
    {
-    "key": "d|o|",
+    "key": "d|e|",
     "char": "U+E42D"
    },
    {
-    "key": "d|u|",
+    "key": "d|i|",
     "char": "U+E42E"
    },
    {
-    "key": "h|a|",
+    "key": "d|o|",
     "char": "U+E42F"
    },
    {
-    "key": "h|e|",
+    "key": "d|u|",
     "char": "U+E430"
    },
    {
-    "key": "h|i|",
+    "key": "h|a|",
     "char": "U+E431"
    },
    {
-    "key": "h|o|",
+    "key": "h|e|",
     "char": "U+E432"
    },
    {
-    "key": "h|u|",
+    "key": "h|i|",
     "char": "U+E433"
    },
    {
-    "key": "k|e|",
+    "key": "h|o|",
     "char": "U+E434"
    },
    {
-    "key": "k|o|",
+    "key": "h|u|",
     "char": "U+E435"
    },
    {
-    "key": "k|u|",
+    "key": "k|e|",
     "char": "U+E436"
    },
    {
-    "key": "l|a|",
+    "key": "k|o|",
     "char": "U+E437"
    },
    {
-    "key": "l|e|",
+    "key": "k|u|",
     "char": "U+E438"
    },
    {
-    "key": "l|i|",
+    "key": "l|a|",
     "char": "U+E439"
    },
    {
-    "key": "l|o|",
+    "key": "l|e|",
     "char": "U+E43A"
    },
    {
-    "key": "l|u|",
+    "key": "l|i|",
     "char": "U+E43B"
    },
    {
-    "key": "m|e|",
+    "key": "l|o|",
     "char": "U+E43C"
    },
    {
-    "key": "m|i|",
+    "key": "l|u|",
     "char": "U+E43D"
    },
    {
-    "key": "m|o|",
+    "key": "m|e|",
     "char": "U+E43E"
    },
    {
-    "key": "m|u|",
+    "key": "m|i|",
     "char": "U+E43F"
    },
    {
-    "key": "n|e|",
+    "key": "m|o|",
     "char": "U+E440"
    },
    {
-    "key": "n|o|",
+    "key": "m|u|",
     "char": "U+E441"
    },
    {
-    "key": "n|u|",
+    "key": "n|e|",
     "char": "U+E442"
    },
    {
-    "key": "p|a|",
+    "key": "n|o|",
     "char": "U+E443"
    },
    {
-    "key": "p|e|",
+    "key": "n|u|",
     "char": "U+E444"
    },
    {
-    "key": "p|i|",
+    "key": "p|a|",
     "char": "U+E445"
    },
    {
-    "key": "p|o|",
+    "key": "p|e|",
     "char": "U+E446"
    },
    {
-    "key": "p|u|",
+    "key": "p|i|",
     "char": "U+E447"
    },
    {
-    "key": "r|a|",
+    "key": "p|o|",
     "char": "U+E448"
    },
    {
-    "key": "r|e|",
+    "key": "p|u|",
     "char": "U+E449"
    },
    {
-    "key": "r|i|",
+    "key": "r|a|",
     "char": "U+E44A"
    },
    {
-    "key": "r|o|",
+    "key": "r|e|",
     "char": "U+E44B"
    },
    {
-    "key": "r|u|",
+    "key": "r|i|",
     "char": "U+E44C"
    },
    {
-    "key": "s|a|",
+    "key": "r|o|",
     "char": "U+E44D"
    },
    {
-    "key": "s|e|",
+    "key": "r|u|",
     "char": "U+E44E"
    },
    {
-    "key": "s|i|",
+    "key": "s|a|",
     "char": "U+E44F"
    },
    {
-    "key": "s|o|",
+    "key": "s|e|",
     "char": "U+E450"
    },
    {
-    "key": "s|u|",
+    "key": "s|i|",
     "char": "U+E451"
    },
    {
-    "key": "t|a|",
+    "key": "s|o|",
     "char": "U+E452"
    },
    {
-    "key": "t|e|",
+    "key": "s|u|",
     "char": "U+E453"
    },
    {
-    "key": "t|i|",
+    "key": "t|a|",
     "char": "U+E454"
    },
    {
-    "key": "t|o|",
+    "key": "t|e|",
     "char": "U+E455"
    },
    {
-    "key": "t|u|",
+    "key": "t|i|",
     "char": "U+E456"
    },
    {
-    "key": "v|a|",
+    "key": "t|o|",
     "char": "U+E457"
    },
    {
-    "key": "v|e|",
+    "key": "t|u|",
     "char": "U+E458"
    },
    {
-    "key": "v|i|",
+    "key": "v|a|",
     "char": "U+E459"
    },
    {
-    "key": "v|o|",
+    "key": "v|e|",
     "char": "U+E45A"
    },
    {
-    "key": "v|u|",
+    "key": "v|i|",
     "char": "U+E45B"
    },
    {
-    "key": "z|a|",
+    "key": "v|o|",
     "char": "U+E45C"
    },
    {
-    "key": "z|e|",
+    "key": "v|u|",
     "char": "U+E45D"
    },
    {
-    "key": "z|i|",
+    "key": "z|a|",
     "char": "U+E45E"
    },
    {
-    "key": "z|o|",
+    "key": "z|e|",
     "char": "U+E45F"
    },
    {
-    "key": "z|u|",
+    "key": "z|i|",
     "char": "U+E460"
    },
    {
-    "key": "|a|",
+    "key": "z|o|",
     "char": "U+E461"
    },
    {
-    "key": "|i|",
+    "key": "z|u|",
     "char": "U+E462"
    },
    {
-    "key": "|u|",
+    "key": "|a|",
     "char": "U+E463"
    },
    {
-    "key": "-en",
+    "key": "|i|",
     "char": "U+E464"
    },
    {
-    "key": "-ul",
+    "key": "|u|",
     "char": "U+E465"
    },
    {
-    "key": "-ulan",
+    "key": "-en",
     "char": "U+E466"
    },
    {
-    "key": "ta+",
+    "key": "-ul",
     "char": "U+E467"
    },
    {
-    "key": "sa+",
+    "key": "-ulan",
     "char": "U+E468"
    },
    {
-    "key": "na+",
+    "key": "ta+",
     "char": "U+E469"
+   },
+   {
+    "key": "sa+",
+    "char": "U+E46A"
+   },
+   {
+    "key": "na+",
+    "char": "U+E46B"
    }
   ]
  },
  "cases": [
   [
    "ad",
-   ""
+   ""
   ],
   [
    "ath",
-   "h"
+   "h"
   ],
   [
    "ba",
@@ -689,11 +697,11 @@
   ],
   [
    "busor",
-   ""
+   ""
   ],
   [
    "dovren",
-   "r"
+   "r"
   ],
   [
    "e",
@@ -701,7 +709,7 @@
   ],
   [
    "eked",
-   ""
+   ""
   ],
   [
    "haz",
@@ -709,199 +717,203 @@
   ],
   [
    "ir",
-   ""
-  ],
-  [
-   "kaker",
-   ""
-  ],
-  [
-   "kel",
-   ""
-  ],
-  [
-   "kivan",
-   ""
-  ],
-  [
-   "kul",
-   ""
-  ],
-  [
-   "lhun",
-   "l"
-  ],
-  [
-   "ma",
-   ""
-  ],
-  [
-   "mak",
-   ""
-  ],
-  [
-   "mor",
-   ""
-  ],
-  [
-   "ni",
-   ""
-  ],
-  [
-   "nuv",
-   ""
-  ],
-  [
-   "on",
    ""
   ],
   [
-   "ona",
-   ""
+   "kaker",
+   ""
   ],
   [
-   "orhor",
-   ""
+   "kel",
+   ""
   ],
   [
-   "ost",
-   "t"
+   "kivan",
+   ""
   ],
   [
-   "par",
+   "kul",
+   ""
+  ],
+  [
+   "kurhol",
+   ""
+  ],
+  [
+   "lhun",
+   "l"
+  ],
+  [
+   "ma",
+   ""
+  ],
+  [
+   "mak",
+   ""
+  ],
+  [
+   "mor",
+   ""
+  ],
+  [
+   "ni",
    ""
   ],
   [
+   "nuv",
+   ""
+  ],
+  [
+   "on",
+   ""
+  ],
+  [
+   "ona",
+   ""
+  ],
+  [
+   "orhor",
+   ""
+  ],
+  [
+   "ost",
+   "t"
+  ],
+  [
+   "par",
+   ""
+  ],
+  [
    "sar",
-   ""
+   ""
   ],
   [
    "sol",
-   ""
-  ],
-  [
-   "sub",
    ""
   ],
   [
+   "sub",
+   ""
+  ],
+  [
    "tirrak",
-   ""
+   ""
   ],
   [
    "ved",
-   ""
+   ""
   ],
   [
    "adulan",
-   ""
+   ""
   ],
   [
    "aden",
-   ""
+   ""
   ],
   [
    "adul",
-   ""
+   ""
   ],
   [
    "ta",
-   ""
-  ],
-  [
-   "sa",
-   ""
-  ],
-  [
-   "na",
    ""
   ],
   [
+   "sa",
+   ""
+  ],
+  [
+   "na",
+   ""
+  ],
+  [
    "athulan",
-   "h"
+   "h"
   ],
   [
    "athen",
-   "h"
+   "h"
   ],
   [
    "athul",
-   "h"
+   "h"
   ],
   [
    "baulan",
-   ""
+   ""
   ],
   [
    "baen",
-   ""
+   ""
   ],
   [
    "baul",
-   ""
+   ""
   ],
   [
    "borulan",
-   ""
+   ""
   ],
   [
    "boren",
-   ""
+   ""
   ],
   [
    "borul",
-   ""
+   ""
   ],
   [
    "bubudulan",
-   ""
+   ""
   ],
   [
    "bubuden",
-   ""
+   ""
   ],
   [
    "bubudul",
-   ""
+   ""
   ],
   [
    "bunaherulan",
-   ""
+   ""
   ],
   [
    "bunaheren",
-   ""
+   ""
   ],
   [
    "bunaherul",
-   ""
+   ""
   ],
   [
    "busorulan",
-   ""
+   ""
   ],
   [
    "busoren",
-   ""
+   ""
   ],
   [
    "busorul",
-   ""
+   ""
   ],
   [
    "dovrenulan",
-   "r"
+   "r"
   ],
   [
    "dovrenen",
-   "r"
+   "r"
   ],
   [
    "dovrenul",
-   "r"
+   "r"
   ],
   [
    "eulan",
-   "lan"
+   "lan"
   ],
   [
    "een",
@@ -913,263 +925,263 @@
   ],
   [
    "ekedulan",
-   ""
+   ""
   ],
   [
    "ekeden",
-   ""
+   ""
   ],
   [
    "ekedul",
-   ""
+   ""
   ],
   [
    "hazulan",
-   ""
+   ""
   ],
   [
    "hazen",
-   ""
+   ""
   ],
   [
    "hazul",
-   ""
+   ""
   ],
   [
    "irulan",
-   ""
+   ""
   ],
   [
    "iren",
-   ""
-  ],
-  [
-   "irul",
-   ""
-  ],
-  [
-   "kakerulan",
-   ""
-  ],
-  [
-   "kakeren",
-   ""
-  ],
-  [
-   "kakerul",
-   ""
-  ],
-  [
-   "kelulan",
-   ""
-  ],
-  [
-   "kelen",
-   ""
-  ],
-  [
-   "kelul",
-   ""
-  ],
-  [
-   "kivanulan",
-   ""
-  ],
-  [
-   "kivanen",
-   ""
-  ],
-  [
-   "kivanul",
-   ""
-  ],
-  [
-   "kululan",
-   ""
-  ],
-  [
-   "kulen",
-   ""
-  ],
-  [
-   "kulul",
-   ""
-  ],
-  [
-   "lhunulan",
-   "l"
-  ],
-  [
-   "lhunen",
-   "l"
-  ],
-  [
-   "lhunul",
-   "l"
-  ],
-  [
-   "maulan",
-   ""
-  ],
-  [
-   "maen",
-   ""
-  ],
-  [
-   "maul",
-   ""
-  ],
-  [
-   "makulan",
-   ""
-  ],
-  [
-   "maken",
-   ""
-  ],
-  [
-   "makul",
-   ""
-  ],
-  [
-   "morulan",
-   ""
-  ],
-  [
-   "moren",
-   ""
-  ],
-  [
-   "morul",
-   ""
-  ],
-  [
-   "niulan",
-   ""
-  ],
-  [
-   "nien",
-   ""
-  ],
-  [
-   "niul",
-   ""
-  ],
-  [
-   "nuvulan",
-   ""
-  ],
-  [
-   "nuven",
-   ""
-  ],
-  [
-   "nuvul",
-   ""
-  ],
-  [
-   "onulan",
    ""
   ],
   [
-   "onen",
-   ""
+   "irul",
+   ""
   ],
   [
-   "onul",
-   ""
+   "kakerulan",
+   ""
   ],
   [
-   "onaulan",
-   ""
+   "kakeren",
+   ""
   ],
   [
-   "onaen",
-   ""
+   "kakerul",
+   ""
   ],
   [
-   "onaul",
-   ""
+   "kelulan",
+   ""
   ],
   [
-   "orhorulan",
-   ""
+   "kelen",
+   ""
   ],
   [
-   "orhoren",
-   ""
+   "kelul",
+   ""
   ],
   [
-   "orhorul",
-   ""
+   "kivanulan",
+   ""
   ],
   [
-   "ostulan",
-   "t"
+   "kivanen",
+   ""
   ],
   [
-   "osten",
-   "t"
+   "kivanul",
+   ""
   ],
   [
-   "ostul",
-   "t"
+   "kululan",
+   ""
   ],
   [
-   "parulan",
+   "kulen",
+   ""
+  ],
+  [
+   "kulul",
+   ""
+  ],
+  [
+   "kurholulan",
+   ""
+  ],
+  [
+   "kurholen",
+   ""
+  ],
+  [
+   "kurholul",
+   ""
+  ],
+  [
+   "lhunulan",
+   "l"
+  ],
+  [
+   "lhunen",
+   "l"
+  ],
+  [
+   "lhunul",
+   "l"
+  ],
+  [
+   "maulan",
+   ""
+  ],
+  [
+   "maen",
+   ""
+  ],
+  [
+   "maul",
+   ""
+  ],
+  [
+   "makulan",
+   ""
+  ],
+  [
+   "maken",
+   ""
+  ],
+  [
+   "makul",
+   ""
+  ],
+  [
+   "morulan",
+   ""
+  ],
+  [
+   "moren",
+   ""
+  ],
+  [
+   "morul",
+   ""
+  ],
+  [
+   "niulan",
+   ""
+  ],
+  [
+   "nien",
    ""
   ],
   [
+   "niul",
+   ""
+  ],
+  [
+   "nuvulan",
+   ""
+  ],
+  [
+   "nuven",
+   ""
+  ],
+  [
+   "nuvul",
+   ""
+  ],
+  [
+   "onulan",
+   ""
+  ],
+  [
+   "onen",
+   ""
+  ],
+  [
+   "onul",
+   ""
+  ],
+  [
+   "onaulan",
+   ""
+  ],
+  [
+   "onaen",
+   ""
+  ],
+  [
+   "onaul",
+   ""
+  ],
+  [
+   "orhorulan",
+   ""
+  ],
+  [
+   "orhoren",
+   ""
+  ],
+  [
+   "orhorul",
+   ""
+  ],
+  [
+   "ostulan",
+   "t"
+  ],
+  [
+   "osten",
+   "t"
+  ],
+  [
+   "ostul",
+   "t"
+  ],
+  [
+   "parulan",
+   ""
+  ],
+  [
    "paren",
-   ""
+   ""
   ],
   [
    "parul",
-   ""
+   ""
   ],
   [
    "sarulan",
-   ""
+   ""
   ],
   [
    "saren",
-   ""
+   ""
   ],
   [
    "sarul",
-   ""
+   ""
   ],
   [
    "solulan",
-   ""
+   ""
   ],
   [
    "solen",
-   ""
-  ],
-  [
-   "solul",
-   ""
-  ],
-  [
-   "subulan",
    ""
   ],
   [
-   "suben",
-   ""
-  ],
-  [
-   "subul",
-   ""
+   "solul",
+   ""
   ],
   [
    "Lhun ta mak dovren.",
-   "l   r."
+   "l   r."
   ],
   [
    "Lhun ta haz tirrak ona.",
-   "l    ."
+   "l    ."
   ],
   [
    "0",
@@ -1205,7 +1217,7 @@
   ],
   [
    "Year 59, the 3rd!",
-   "year 59, t 3rd!"
+   "year 59, t 3rd!"
   ],
   [
    "(q x) - 'zz'",

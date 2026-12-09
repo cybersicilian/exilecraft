@@ -4,7 +4,7 @@
   "kind": "logographic",
   "kind_why": "set by # script.kind; sounds spelled as a block",
   "style": "square",
-  "style_why": "45% of consonants are flowing sounds (typical 40%): stamped",
+  "style_why": "46% of consonants are flowing sounds (typical 40%): stamped",
   "cell": 16,
   "weight": 1,
   "base": 12,
@@ -52,16 +52,16 @@
    }
   ],
   "affixes": {
-   "-ash": "U+E51A",
-   "-osh": "U+E51C",
-   "-ast": "U+E51D",
-   "-im": "U+E517",
-   "-ka": "U+E518",
-   "-ri": "U+E519",
-   "-an": "U+E51B",
-   "-um": "U+E51E",
-   "-ta": "U+E51F",
-   "ma-": "U+E520"
+   "-ash": "U+E51F",
+   "-osh": "U+E521",
+   "-ast": "U+E522",
+   "-im": "U+E51C",
+   "-ka": "U+E51D",
+   "-ri": "U+E51E",
+   "-an": "U+E520",
+   "-um": "U+E523",
+   "-ta": "U+E524",
+   "ma-": "U+E525"
   },
   "bands": {
    "lab": 0,
@@ -114,12 +114,12 @@
     "char": "U+006E"
    },
    {
-    "key": "s",
-    "char": "U+0073"
-   },
-   {
     "key": "o",
     "char": "U+006F"
+   },
+   {
+    "key": "s",
+    "char": "U+0073"
    },
    {
     "key": "l",
@@ -858,2028 +858,2060 @@
     "char": "U+E492"
    },
    {
-    "key": "m|a|l",
+    "key": "l|u|r",
     "char": "U+E493"
    },
    {
-    "key": "m|a|r",
+    "key": "m|a|k",
     "char": "U+E494"
    },
    {
-    "key": "m|a|s",
+    "key": "m|a|l",
     "char": "U+E495"
    },
    {
-    "key": "m|e|k",
+    "key": "m|a|r",
     "char": "U+E496"
    },
    {
-    "key": "m|e|s",
+    "key": "m|a|s",
     "char": "U+E497"
    },
    {
-    "key": "m|e|sh",
+    "key": "m|e|k",
     "char": "U+E498"
    },
    {
-    "key": "m|i|",
+    "key": "m|e|s",
     "char": "U+E499"
    },
    {
-    "key": "m|o|k",
+    "key": "m|e|sh",
     "char": "U+E49A"
    },
    {
-    "key": "m|o|l",
+    "key": "m|i|",
     "char": "U+E49B"
    },
    {
-    "key": "m|u|l",
+    "key": "m|o|k",
     "char": "U+E49C"
    },
    {
-    "key": "m|u|n",
+    "key": "m|o|l",
     "char": "U+E49D"
    },
    {
-    "key": "m|u|r",
+    "key": "m|u|l",
     "char": "U+E49E"
    },
    {
-    "key": "n|a|k",
+    "key": "m|u|n",
     "char": "U+E49F"
    },
    {
-    "key": "n|a|n",
+    "key": "m|u|r",
     "char": "U+E4A0"
    },
    {
-    "key": "n|a|r",
+    "key": "n|a|k",
     "char": "U+E4A1"
    },
    {
-    "key": "n|e|b",
+    "key": "n|a|n",
     "char": "U+E4A2"
    },
    {
-    "key": "n|e|k",
+    "key": "n|a|r",
     "char": "U+E4A3"
    },
    {
-    "key": "n|e|s",
+    "key": "n|e|b",
     "char": "U+E4A4"
    },
    {
-    "key": "n|i|l",
+    "key": "n|e|k",
     "char": "U+E4A5"
    },
    {
-    "key": "n|i|n",
+    "key": "n|e|s",
     "char": "U+E4A6"
    },
    {
-    "key": "n|o|n",
+    "key": "n|i|l",
     "char": "U+E4A7"
    },
    {
-    "key": "n|u|b",
+    "key": "n|i|n",
     "char": "U+E4A8"
    },
    {
-    "key": "n|u|k",
+    "key": "n|o|n",
     "char": "U+E4A9"
    },
    {
-    "key": "n|u|m",
+    "key": "n|u|b",
     "char": "U+E4AA"
    },
    {
-    "key": "p|a|d",
+    "key": "n|u|k",
     "char": "U+E4AB"
    },
    {
-    "key": "p|a|g",
+    "key": "n|u|m",
     "char": "U+E4AC"
    },
    {
-    "key": "p|e|",
+    "key": "p|a|d",
     "char": "U+E4AD"
    },
    {
-    "key": "p|e|k",
+    "key": "p|a|g",
     "char": "U+E4AE"
    },
    {
-    "key": "p|e|n",
+    "key": "p|e|",
     "char": "U+E4AF"
    },
    {
-    "key": "p|i|k",
+    "key": "p|e|k",
     "char": "U+E4B0"
    },
    {
-    "key": "p|o|s",
+    "key": "p|e|n",
     "char": "U+E4B1"
    },
    {
-    "key": "p|u|r",
+    "key": "p|i|k",
     "char": "U+E4B2"
    },
    {
-    "key": "r|a|k",
+    "key": "p|o|s",
     "char": "U+E4B3"
    },
    {
-    "key": "r|a|n",
+    "key": "p|u|r",
     "char": "U+E4B4"
    },
    {
-    "key": "r|a|sh",
+    "key": "r|a|k",
     "char": "U+E4B5"
    },
    {
-    "key": "r|a|w",
+    "key": "r|a|n",
     "char": "U+E4B6"
    },
    {
-    "key": "r|e|",
+    "key": "r|a|sh",
     "char": "U+E4B7"
    },
    {
-    "key": "r|e|k",
+    "key": "r|a|w",
     "char": "U+E4B8"
    },
    {
-    "key": "r|i|s",
+    "key": "r|e|",
     "char": "U+E4B9"
    },
    {
-    "key": "r|i|v",
+    "key": "r|e|k",
     "char": "U+E4BA"
    },
    {
-    "key": "r|o|s",
+    "key": "r|i|s",
     "char": "U+E4BB"
    },
    {
-    "key": "r|u|h",
+    "key": "r|i|v",
     "char": "U+E4BC"
    },
    {
-    "key": "r|u|v",
+    "key": "r|o|",
     "char": "U+E4BD"
    },
    {
-    "key": "sh|e|",
+    "key": "r|o|s",
     "char": "U+E4BE"
    },
    {
-    "key": "sh|i|n",
+    "key": "r|u|h",
     "char": "U+E4BF"
    },
    {
-    "key": "sh|o|",
+    "key": "r|u|v",
     "char": "U+E4C0"
    },
    {
-    "key": "sh|u|l",
+    "key": "sh|e|",
     "char": "U+E4C1"
    },
    {
-    "key": "s|a|b",
+    "key": "sh|e|l",
     "char": "U+E4C2"
    },
    {
-    "key": "s|a|r",
+    "key": "sh|i|n",
     "char": "U+E4C3"
    },
    {
-    "key": "s|e|k",
+    "key": "sh|o|",
     "char": "U+E4C4"
    },
    {
-    "key": "s|e|l",
+    "key": "sh|u|l",
     "char": "U+E4C5"
    },
    {
-    "key": "s|e|s",
+    "key": "s|a|b",
     "char": "U+E4C6"
    },
    {
-    "key": "s|i|",
+    "key": "s|a|r",
     "char": "U+E4C7"
    },
    {
-    "key": "s|i|k",
+    "key": "s|e|k",
     "char": "U+E4C8"
    },
    {
-    "key": "s|i|r",
+    "key": "s|e|l",
     "char": "U+E4C9"
    },
    {
-    "key": "s|o|r",
+    "key": "s|e|s",
     "char": "U+E4CA"
    },
    {
-    "key": "s|u|s",
+    "key": "s|i|",
     "char": "U+E4CB"
    },
    {
-    "key": "s|u|t",
+    "key": "s|i|k",
     "char": "U+E4CC"
    },
    {
-    "key": "th|a|n",
+    "key": "s|i|r",
     "char": "U+E4CD"
    },
    {
-    "key": "t|a|l",
+    "key": "s|o|r",
     "char": "U+E4CE"
    },
    {
-    "key": "t|a|m",
+    "key": "s|u|s",
     "char": "U+E4CF"
    },
    {
-    "key": "t|e|k",
+    "key": "s|u|t",
     "char": "U+E4D0"
    },
    {
-    "key": "t|e|m",
+    "key": "th|a|n",
     "char": "U+E4D1"
    },
    {
-    "key": "t|e|n",
+    "key": "t|a|l",
     "char": "U+E4D2"
    },
    {
-    "key": "t|e|p",
+    "key": "t|a|m",
     "char": "U+E4D3"
    },
    {
-    "key": "t|i|n",
+    "key": "t|e|k",
     "char": "U+E4D4"
    },
    {
-    "key": "t|o|k",
+    "key": "t|e|m",
     "char": "U+E4D5"
    },
    {
-    "key": "t|o|r",
+    "key": "t|e|n",
     "char": "U+E4D6"
    },
    {
-    "key": "t|u|",
+    "key": "t|e|p",
     "char": "U+E4D7"
    },
    {
-    "key": "t|u|b",
+    "key": "t|i|n",
     "char": "U+E4D8"
    },
    {
-    "key": "t|u|d",
+    "key": "t|o|k",
     "char": "U+E4D9"
    },
    {
-    "key": "t|u|m",
+    "key": "t|o|r",
     "char": "U+E4DA"
    },
    {
-    "key": "t|u|n",
+    "key": "t|u|",
     "char": "U+E4DB"
    },
    {
-    "key": "t|u|s",
+    "key": "t|u|b",
     "char": "U+E4DC"
    },
    {
-    "key": "v|a|d",
+    "key": "t|u|d",
     "char": "U+E4DD"
    },
    {
-    "key": "v|a|k",
+    "key": "t|u|m",
     "char": "U+E4DE"
    },
    {
-    "key": "v|e|d",
+    "key": "t|u|n",
     "char": "U+E4DF"
    },
    {
-    "key": "v|e|l",
+    "key": "t|u|s",
     "char": "U+E4E0"
    },
    {
-    "key": "v|e|s",
+    "key": "v|a|d",
     "char": "U+E4E1"
    },
    {
-    "key": "v|e|y",
+    "key": "v|a|k",
     "char": "U+E4E2"
    },
    {
-    "key": "v|o|l",
+    "key": "v|e|d",
     "char": "U+E4E3"
    },
    {
-    "key": "v|o|s",
+    "key": "v|e|l",
     "char": "U+E4E4"
    },
    {
-    "key": "v|u|",
+    "key": "v|e|s",
     "char": "U+E4E5"
    },
    {
-    "key": "v|u|m",
+    "key": "v|e|y",
     "char": "U+E4E6"
    },
    {
-    "key": "v|u|r",
+    "key": "v|o|l",
     "char": "U+E4E7"
    },
    {
-    "key": "w|e|r",
+    "key": "v|o|s",
     "char": "U+E4E8"
    },
    {
-    "key": "y|a|n",
+    "key": "v|u|",
     "char": "U+E4E9"
    },
    {
-    "key": "y|e|",
+    "key": "v|u|m",
     "char": "U+E4EA"
    },
    {
-    "key": "y|e|m",
+    "key": "v|u|r",
     "char": "U+E4EB"
    },
    {
-    "key": "y|e|n",
+    "key": "w|e|r",
     "char": "U+E4EC"
    },
    {
-    "key": "y|i|s",
+    "key": "y|a|n",
     "char": "U+E4ED"
    },
    {
-    "key": "y|o|",
+    "key": "y|e|",
     "char": "U+E4EE"
    },
    {
-    "key": "|a|n",
+    "key": "y|e|m",
     "char": "U+E4EF"
    },
    {
-    "key": "|e|l",
+    "key": "y|e|n",
     "char": "U+E4F0"
    },
    {
-    "key": "|e|s",
+    "key": "y|i|s",
     "char": "U+E4F1"
    },
    {
-    "key": "|e|sh",
+    "key": "y|o|",
     "char": "U+E4F2"
    },
    {
-    "key": "|i|n",
+    "key": "|a|n",
     "char": "U+E4F3"
    },
    {
-    "key": "|i|v",
+    "key": "|e|l",
     "char": "U+E4F4"
    },
    {
-    "key": "|o|s",
+    "key": "|e|s",
     "char": "U+E4F5"
    },
    {
-    "key": "|o|sh",
+    "key": "|e|sh",
     "char": "U+E4F6"
    },
    {
-    "key": "|u|sh",
+    "key": "|i|n",
     "char": "U+E4F7"
    },
    {
-    "key": "b|e|",
+    "key": "|i|v",
     "char": "U+E4F8"
    },
    {
-    "key": "b|i|",
+    "key": "|o|n",
     "char": "U+E4F9"
    },
    {
-    "key": "b|o|",
+    "key": "|o|s",
     "char": "U+E4FA"
    },
    {
-    "key": "b|u|",
+    "key": "|o|sh",
     "char": "U+E4FB"
    },
    {
-    "key": "d|i|",
+    "key": "|u|m",
     "char": "U+E4FC"
    },
    {
-    "key": "g|i|",
+    "key": "|u|sh",
     "char": "U+E4FD"
    },
    {
-    "key": "g|u|",
+    "key": "b|e|",
     "char": "U+E4FE"
    },
    {
-    "key": "k|i|",
+    "key": "b|i|",
     "char": "U+E4FF"
    },
    {
-    "key": "l|e|",
+    "key": "b|o|",
     "char": "U+E500"
    },
    {
-    "key": "m|e|",
+    "key": "b|u|",
     "char": "U+E501"
    },
    {
-    "key": "p|a|",
+    "key": "d|i|",
     "char": "U+E502"
    },
    {
-    "key": "p|o|",
+    "key": "g|i|",
     "char": "U+E503"
    },
    {
-    "key": "p|u|",
+    "key": "g|u|",
     "char": "U+E504"
    },
    {
-    "key": "r|o|",
+    "key": "k|i|",
     "char": "U+E505"
    },
    {
-    "key": "sh|i|",
+    "key": "l|e|",
     "char": "U+E506"
    },
    {
-    "key": "sh|u|",
+    "key": "m|e|",
     "char": "U+E507"
    },
    {
-    "key": "s|o|",
+    "key": "p|a|",
     "char": "U+E508"
    },
    {
-    "key": "th|a|",
+    "key": "p|o|",
     "char": "U+E509"
    },
    {
-    "key": "th|e|",
+    "key": "p|u|",
     "char": "U+E50A"
    },
    {
-    "key": "th|i|",
+    "key": "sh|i|",
     "char": "U+E50B"
    },
    {
-    "key": "th|o|",
+    "key": "sh|u|",
     "char": "U+E50C"
    },
    {
-    "key": "th|u|",
+    "key": "s|o|",
     "char": "U+E50D"
    },
    {
-    "key": "t|o|",
+    "key": "th|a|",
     "char": "U+E50E"
    },
    {
-    "key": "v|i|",
+    "key": "th|e|",
     "char": "U+E50F"
    },
    {
-    "key": "v|o|",
+    "key": "th|i|",
     "char": "U+E510"
    },
    {
-    "key": "w|e|",
+    "key": "th|o|",
     "char": "U+E511"
    },
    {
-    "key": "w|i|",
+    "key": "th|u|",
     "char": "U+E512"
    },
    {
-    "key": "w|o|",
+    "key": "t|o|",
     "char": "U+E513"
    },
    {
-    "key": "w|u|",
+    "key": "v|i|",
     "char": "U+E514"
    },
    {
-    "key": "y|i|",
+    "key": "v|o|",
     "char": "U+E515"
    },
    {
-    "key": "y|u|",
+    "key": "w|e|",
     "char": "U+E516"
    },
    {
-    "key": "-im",
+    "key": "w|i|",
     "char": "U+E517"
    },
    {
-    "key": "-ka",
+    "key": "w|o|",
     "char": "U+E518"
    },
    {
-    "key": "-ri",
+    "key": "w|u|",
     "char": "U+E519"
    },
    {
-    "key": "-ash",
+    "key": "y|i|",
     "char": "U+E51A"
    },
    {
-    "key": "-an",
+    "key": "y|u|",
     "char": "U+E51B"
    },
    {
-    "key": "-osh",
+    "key": "-im",
     "char": "U+E51C"
    },
    {
-    "key": "-ast",
+    "key": "-ka",
     "char": "U+E51D"
    },
    {
-    "key": "-um",
+    "key": "-ri",
     "char": "U+E51E"
    },
    {
-    "key": "-ta",
+    "key": "-ash",
     "char": "U+E51F"
    },
    {
-    "key": "ma-",
+    "key": "-an",
     "char": "U+E520"
    },
    {
-    "key": "=ur",
+    "key": "-osh",
     "char": "U+E521"
    },
    {
-    "key": "=sha",
+    "key": "-ast",
     "char": "U+E522"
    },
    {
-    "key": "=kela",
+    "key": "-um",
     "char": "U+E523"
    },
    {
-    "key": "=eru",
+    "key": "-ta",
     "char": "U+E524"
    },
    {
-    "key": "=dau",
+    "key": "ma-",
     "char": "U+E525"
    },
    {
-    "key": "=orn",
+    "key": "=ur",
     "char": "U+E526"
    },
    {
-    "key": "=moran",
+    "key": "=sha",
     "char": "U+E527"
    },
    {
-    "key": "=veyan",
+    "key": "=kela",
     "char": "U+E528"
    },
    {
-    "key": "=ta",
+    "key": "=eru",
     "char": "U+E529"
    },
    {
-    "key": "=la",
+    "key": "=dau",
     "char": "U+E52A"
    },
    {
-    "key": "=teru",
+    "key": "=orn",
     "char": "U+E52B"
    },
    {
-    "key": "=dalo",
+    "key": "=moran",
     "char": "U+E52C"
    },
    {
-    "key": "=ora",
+    "key": "=veyan",
     "char": "U+E52D"
    },
    {
-    "key": "=uls",
+    "key": "=ta",
     "char": "U+E52E"
    },
    {
-    "key": "=dre",
+    "key": "=la",
     "char": "U+E52F"
    },
    {
-    "key": "=ani",
+    "key": "=teru",
     "char": "U+E530"
    },
    {
-    "key": "=gathan",
+    "key": "=dalo",
     "char": "U+E531"
    },
    {
-    "key": "=vadan",
+    "key": "=ora",
     "char": "U+E532"
    },
    {
-    "key": "=hun",
+    "key": "=uls",
     "char": "U+E533"
    },
    {
-    "key": "=kesla",
+    "key": "=dre",
     "char": "U+E534"
    },
    {
-    "key": "=dal",
+    "key": "=ani",
     "char": "U+E535"
    },
    {
-    "key": "=ruk",
+    "key": "=gathan",
     "char": "U+E536"
    },
    {
-    "key": "=kola",
+    "key": "=vadan",
     "char": "U+E537"
    },
    {
-    "key": "=maru",
+    "key": "=hun",
     "char": "U+E538"
    },
    {
-    "key": "=sirva",
+    "key": "=kesla",
     "char": "U+E539"
    },
    {
-    "key": "=eshe",
+    "key": "=dal",
     "char": "U+E53A"
    },
    {
-    "key": "=pen",
+    "key": "=ruk",
     "char": "U+E53B"
    },
    {
-    "key": "=mul",
+    "key": "=kola",
     "char": "U+E53C"
    },
    {
-    "key": "=pip",
+    "key": "=maru",
     "char": "U+E53D"
    },
    {
-    "key": "=rukpip",
+    "key": "=sirva",
     "char": "U+E53E"
    },
    {
-    "key": "=ris",
+    "key": "=eshe",
     "char": "U+E53F"
    },
    {
-    "key": "=tub",
+    "key": "=pen",
     "char": "U+E540"
    },
    {
-    "key": "=wik",
+    "key": "=mul",
     "char": "U+E541"
    },
    {
-    "key": "=huri",
+    "key": "=pip",
     "char": "U+E542"
    },
    {
-    "key": "=lio",
+    "key": "=rukpip",
     "char": "U+E543"
    },
    {
-    "key": "=samalio",
+    "key": "=ris",
     "char": "U+E544"
    },
    {
-    "key": "=sut",
+    "key": "=tub",
     "char": "U+E545"
    },
    {
-    "key": "=bru",
+    "key": "=wik",
     "char": "U+E546"
    },
    {
-    "key": "=brutik",
+    "key": "=huri",
     "char": "U+E547"
    },
    {
-    "key": "=rukhal",
+    "key": "=lio",
     "char": "U+E548"
    },
    {
-    "key": "=gir",
+    "key": "=samalio",
     "char": "U+E549"
    },
    {
-    "key": "=bae",
+    "key": "=sut",
     "char": "U+E54A"
    },
    {
-    "key": "=gru",
+    "key": "=bru",
     "char": "U+E54B"
    },
    {
-    "key": "=seya",
+    "key": "=brutik",
     "char": "U+E54C"
    },
    {
-    "key": "=rak",
+    "key": "=rukhal",
     "char": "U+E54D"
    },
    {
-    "key": "=tupi",
+    "key": "=gir",
     "char": "U+E54E"
    },
    {
-    "key": "=vela",
+    "key": "=bae",
     "char": "U+E54F"
    },
    {
-    "key": "=graw",
+    "key": "=gru",
     "char": "U+E550"
    },
    {
-    "key": "=gonn",
+    "key": "=seya",
     "char": "U+E551"
    },
    {
-    "key": "=el",
+    "key": "=rak",
     "char": "U+E552"
    },
    {
-    "key": "=sil",
+    "key": "=tupi",
     "char": "U+E553"
    },
    {
-    "key": "=ira",
+    "key": "=vela",
     "char": "U+E554"
    },
    {
-    "key": "=ulma",
+    "key": "=graw",
     "char": "U+E555"
    },
    {
-    "key": "=iru",
+    "key": "=gonn",
     "char": "U+E556"
    },
    {
-    "key": "=mokan",
+    "key": "=el",
     "char": "U+E557"
    },
    {
-    "key": "=kur",
+    "key": "=sil",
     "char": "U+E558"
    },
    {
-    "key": "=kurn",
+    "key": "=ira",
     "char": "U+E559"
    },
    {
-    "key": "=nu",
+    "key": "=ulma",
     "char": "U+E55A"
    },
    {
-    "key": "=nuru",
+    "key": "=iru",
     "char": "U+E55B"
    },
    {
-    "key": "=nuva",
+    "key": "=mokan",
     "char": "U+E55C"
    },
    {
-    "key": "=hu",
+    "key": "=kur",
     "char": "U+E55D"
    },
    {
-    "key": "=neb",
+    "key": "=kurn",
     "char": "U+E55E"
    },
    {
-    "key": "=yis",
+    "key": "=nu",
     "char": "U+E55F"
    },
    {
-    "key": "=kis",
+    "key": "=nuru",
     "char": "U+E560"
    },
    {
-    "key": "=ama",
+    "key": "=nuva",
     "char": "U+E561"
    },
    {
-    "key": "=omu",
+    "key": "=hu",
     "char": "U+E562"
    },
    {
-    "key": "=horu",
+    "key": "=neb",
     "char": "U+E563"
    },
    {
-    "key": "=tum",
+    "key": "=yis",
     "char": "U+E564"
    },
    {
-    "key": "=wer",
+    "key": "=kis",
     "char": "U+E565"
    },
    {
-    "key": "=hesk",
+    "key": "=ama",
     "char": "U+E566"
    },
    {
-    "key": "=kona",
+    "key": "=omu",
     "char": "U+E567"
    },
    {
-    "key": "=lom",
+    "key": "=horu",
     "char": "U+E568"
    },
    {
-    "key": "=mal",
+    "key": "=tum",
     "char": "U+E569"
    },
    {
-    "key": "=kum",
+    "key": "=wer",
     "char": "U+E56A"
    },
    {
-    "key": "=kas",
+    "key": "=hesk",
     "char": "U+E56B"
    },
    {
-    "key": "=kasu",
+    "key": "=kona",
     "char": "U+E56C"
    },
    {
-    "key": "=pek",
+    "key": "=lom",
     "char": "U+E56D"
    },
    {
-    "key": "=tis",
+    "key": "=mal",
     "char": "U+E56E"
    },
    {
-    "key": "=gor",
+    "key": "=kum",
     "char": "U+E56F"
    },
    {
-    "key": "=selu",
+    "key": "=kas",
     "char": "U+E570"
    },
    {
-    "key": "=ilu",
+    "key": "=kasu",
     "char": "U+E571"
    },
    {
-    "key": "=kam",
+    "key": "=pek",
     "char": "U+E572"
    },
    {
-    "key": "=dun",
+    "key": "=tis",
     "char": "U+E573"
    },
    {
-    "key": "=bor",
+    "key": "=gor",
     "char": "U+E574"
    },
    {
-    "key": "=gesa",
+    "key": "=selu",
     "char": "U+E575"
    },
    {
-    "key": "=kurla",
+    "key": "=ilu",
     "char": "U+E576"
    },
    {
-    "key": "=dunla",
+    "key": "=kam",
     "char": "U+E577"
    },
    {
-    "key": "=bara",
+    "key": "=dun",
     "char": "U+E578"
    },
    {
-    "key": "=bai",
+    "key": "=bor",
     "char": "U+E579"
    },
    {
-    "key": "=hesh",
+    "key": "=gesa",
     "char": "U+E57A"
    },
    {
-    "key": "=gamb",
+    "key": "=kurla",
     "char": "U+E57B"
    },
    {
-    "key": "=ked",
+    "key": "=dunla",
     "char": "U+E57C"
    },
    {
-    "key": "=tep",
+    "key": "=bara",
     "char": "U+E57D"
    },
    {
-    "key": "=dorla",
+    "key": "=bai",
     "char": "U+E57E"
    },
    {
-    "key": "=nuk",
+    "key": "=hesh",
     "char": "U+E57F"
    },
    {
-    "key": "=ost",
+    "key": "=gamb",
     "char": "U+E580"
    },
    {
-    "key": "=gub",
+    "key": "=ked",
     "char": "U+E581"
    },
    {
-    "key": "=morla",
+    "key": "=tep",
     "char": "U+E582"
    },
    {
-    "key": "=bakka",
+    "key": "=dorla",
     "char": "U+E583"
    },
    {
-    "key": "=veyla",
+    "key": "=nuk",
     "char": "U+E584"
    },
    {
-    "key": "=kova",
+    "key": "=ost",
     "char": "U+E585"
    },
    {
-    "key": "=isla",
+    "key": "=gub",
     "char": "U+E586"
    },
    {
-    "key": "=hed",
+    "key": "=morla",
     "char": "U+E587"
    },
    {
-    "key": "=barsh",
+    "key": "=bakka",
     "char": "U+E588"
    },
    {
-    "key": "=kesho",
+    "key": "=veyla",
     "char": "U+E589"
    },
    {
-    "key": "=tud",
+    "key": "=kova",
     "char": "U+E58A"
    },
    {
-    "key": "=sar",
+    "key": "=isla",
     "char": "U+E58B"
    },
    {
-    "key": "=ren",
+    "key": "=hed",
     "char": "U+E58C"
    },
    {
-    "key": "=tisk",
+    "key": "=barsh",
     "char": "U+E58D"
    },
    {
-    "key": "=pleg",
+    "key": "=kesho",
     "char": "U+E58E"
    },
    {
-    "key": "=pag",
+    "key": "=tud",
     "char": "U+E58F"
    },
    {
-    "key": "=selem",
+    "key": "=sar",
     "char": "U+E590"
    },
    {
-    "key": "=ova",
+    "key": "=ren",
     "char": "U+E591"
    },
    {
-    "key": "=tik",
+    "key": "=tisk",
     "char": "U+E592"
    },
    {
-    "key": "=riv",
+    "key": "=pleg",
     "char": "U+E593"
    },
    {
-    "key": "=wikren",
+    "key": "=pag",
     "char": "U+E594"
    },
    {
-    "key": "=dan",
+    "key": "=selem",
     "char": "U+E595"
    },
    {
-    "key": "=danim",
+    "key": "=ova",
     "char": "U+E596"
    },
    {
-    "key": "=ara",
+    "key": "=tik",
     "char": "U+E597"
    },
    {
-    "key": "=nil",
+    "key": "=riv",
     "char": "U+E598"
    },
    {
-    "key": "=oda",
+    "key": "=wikren",
     "char": "U+E599"
    },
    {
-    "key": "=ema",
+    "key": "=dan",
     "char": "U+E59A"
    },
    {
-    "key": "=sab",
+    "key": "=danim",
     "char": "U+E59B"
    },
    {
-    "key": "=saba",
+    "key": "=ara",
     "char": "U+E59C"
    },
    {
-    "key": "=lai",
+    "key": "=nil",
     "char": "U+E59D"
    },
    {
-    "key": "=hask",
+    "key": "=oda",
     "char": "U+E59E"
    },
    {
-    "key": "=horur",
+    "key": "=ema",
     "char": "U+E59F"
    },
    {
-    "key": "=eliur",
+    "key": "=sab",
     "char": "U+E5A0"
    },
    {
-    "key": "=hunur",
+    "key": "=saba",
     "char": "U+E5A1"
    },
    {
-    "key": "=kumur",
+    "key": "=lai",
     "char": "U+E5A2"
    },
    {
-    "key": "=dunur",
+    "key": "=hask",
     "char": "U+E5A3"
    },
    {
-    "key": "=gorur",
+    "key": "=horur",
     "char": "U+E5A4"
    },
    {
-    "key": "=bakkur",
+    "key": "=eliur",
     "char": "U+E5A5"
    },
    {
-    "key": "=vahur",
+    "key": "=hunur",
     "char": "U+E5A6"
    },
    {
-    "key": "=tam",
+    "key": "=kumur",
     "char": "U+E5A7"
    },
    {
-    "key": "=kad",
+    "key": "=dunur",
     "char": "U+E5A8"
    },
    {
-    "key": "=lua",
+    "key": "=gorur",
     "char": "U+E5A9"
    },
    {
-    "key": "=tok",
+    "key": "=bakkur",
     "char": "U+E5AA"
    },
    {
-    "key": "=tun",
+    "key": "=vahur",
     "char": "U+E5AB"
    },
    {
-    "key": "=ruo",
+    "key": "=tam",
     "char": "U+E5AC"
    },
    {
-    "key": "=kol",
+    "key": "=kad",
     "char": "U+E5AD"
    },
    {
-    "key": "=yen",
+    "key": "=lua",
     "char": "U+E5AE"
    },
    {
-    "key": "=hel",
+    "key": "=tok",
     "char": "U+E5AF"
    },
    {
-    "key": "=sem",
+    "key": "=tun",
     "char": "U+E5B0"
    },
    {
-    "key": "=mesk",
+    "key": "=ruo",
     "char": "U+E5B1"
    },
    {
-    "key": "=ket",
+    "key": "=kol",
     "char": "U+E5B2"
    },
    {
-    "key": "=ulen",
+    "key": "=yen",
     "char": "U+E5B3"
    },
    {
-    "key": "=basa",
+    "key": "=hel",
     "char": "U+E5B4"
    },
    {
-    "key": "=kora",
+    "key": "=sem",
     "char": "U+E5B5"
    },
    {
-    "key": "=gesh",
+    "key": "=mesk",
     "char": "U+E5B6"
    },
    {
-    "key": "=irsur",
+    "key": "=ket",
     "char": "U+E5B7"
    },
    {
-    "key": "=semesh",
+    "key": "=ulen",
     "char": "U+E5B8"
    },
    {
-    "key": "=hira",
+    "key": "=basa",
     "char": "U+E5B9"
    },
    {
-    "key": "=dene",
+    "key": "=kora",
     "char": "U+E5BA"
    },
    {
-    "key": "=irala",
+    "key": "=gesh",
     "char": "U+E5BB"
    },
    {
-    "key": "=semla",
+    "key": "=irsur",
     "char": "U+E5BC"
    },
    {
-    "key": "=yem",
+    "key": "=semesh",
     "char": "U+E5BD"
    },
    {
-    "key": "=loba",
+    "key": "=hira",
     "char": "U+E5BE"
    },
    {
-    "key": "=kuru",
+    "key": "=dene",
     "char": "U+E5BF"
    },
    {
-    "key": "=veyora",
+    "key": "=irala",
     "char": "U+E5C0"
    },
    {
-    "key": "=ken",
+    "key": "=semla",
     "char": "U+E5C1"
    },
    {
-    "key": "=pira",
+    "key": "=yem",
     "char": "U+E5C2"
    },
    {
-    "key": "=uda",
+    "key": "=loba",
     "char": "U+E5C3"
    },
    {
-    "key": "=kes",
+    "key": "=kuru",
     "char": "U+E5C4"
    },
    {
-    "key": "=pur",
+    "key": "=veyora",
     "char": "U+E5C5"
    },
    {
-    "key": "=dog",
+    "key": "=ken",
     "char": "U+E5C6"
    },
    {
-    "key": "=do",
+    "key": "=pira",
     "char": "U+E5C7"
    },
    {
-    "key": "=kap",
+    "key": "=uda",
     "char": "U+E5C8"
    },
    {
-    "key": "=ya",
+    "key": "=kes",
     "char": "U+E5C9"
    },
    {
-    "key": "=esh",
+    "key": "=pur",
     "char": "U+E5CA"
    },
    {
-    "key": "=dros",
+    "key": "=dog",
     "char": "U+E5CB"
    },
    {
-    "key": "=vaha",
+    "key": "=do",
     "char": "U+E5CC"
    },
    {
-    "key": "=iss",
+    "key": "=kap",
     "char": "U+E5CD"
    },
    {
-    "key": "=vad",
+    "key": "=ya",
     "char": "U+E5CE"
    },
    {
-    "key": "=kor",
+    "key": "=esh",
     "char": "U+E5CF"
    },
    {
-    "key": "=hob",
+    "key": "=dros",
     "char": "U+E5D0"
    },
    {
-    "key": "=pera",
+    "key": "=vaha",
     "char": "U+E5D1"
    },
    {
-    "key": "=shul",
+    "key": "=iss",
     "char": "U+E5D2"
    },
    {
-    "key": "=dra",
+    "key": "=vad",
     "char": "U+E5D3"
    },
    {
-    "key": "=vol",
+    "key": "=kor",
     "char": "U+E5D4"
    },
    {
-    "key": "=esk",
+    "key": "=hob",
     "char": "U+E5D5"
    },
    {
-    "key": "=liv",
+    "key": "=pera",
     "char": "U+E5D6"
    },
    {
-    "key": "=beh",
+    "key": "=shul",
     "char": "U+E5D7"
    },
    {
-    "key": "=nub",
+    "key": "=dra",
     "char": "U+E5D8"
    },
    {
-    "key": "=lu",
+    "key": "=vol",
     "char": "U+E5D9"
    },
    {
-    "key": "=mi",
+    "key": "=esk",
     "char": "U+E5DA"
    },
    {
-    "key": "=sen",
+    "key": "=liv",
     "char": "U+E5DB"
    },
    {
-    "key": "=rek",
+    "key": "=beh",
     "char": "U+E5DC"
    },
    {
-    "key": "=ulk",
+    "key": "=nub",
     "char": "U+E5DD"
    },
    {
-    "key": "=maorn",
+    "key": "=lu",
     "char": "U+E5DE"
    },
    {
-    "key": "=mor",
+    "key": "=mi",
     "char": "U+E5DF"
    },
    {
-    "key": "=ve",
+    "key": "=sen",
     "char": "U+E5E0"
    },
    {
-    "key": "=dor",
+    "key": "=rek",
     "char": "U+E5E1"
    },
    {
-    "key": "=ish",
+    "key": "=ulk",
     "char": "U+E5E2"
    },
    {
-    "key": "=kat",
+    "key": "=maorn",
     "char": "U+E5E3"
    },
    {
-    "key": "=sur",
+    "key": "=mor",
     "char": "U+E5E4"
    },
    {
-    "key": "=gol",
+    "key": "=ve",
     "char": "U+E5E5"
    },
    {
-    "key": "=sendo",
+    "key": "=dor",
     "char": "U+E5E6"
    },
    {
-    "key": "=senkap",
+    "key": "=ish",
     "char": "U+E5E7"
    },
    {
-    "key": "=rusya",
+    "key": "=kat",
     "char": "U+E5E8"
    },
    {
-    "key": "=gath",
+    "key": "=sur",
     "char": "U+E5E9"
    },
    {
-    "key": "=mordo",
+    "key": "=gol",
     "char": "U+E5EA"
    },
    {
-    "key": "=kup",
+    "key": "=sendo",
     "char": "U+E5EB"
    },
    {
-    "key": "=pomya",
+    "key": "=senkap",
     "char": "U+E5EC"
    },
    {
-    "key": "=hor",
+    "key": "=rusya",
     "char": "U+E5ED"
    },
    {
-    "key": "=aru",
+    "key": "=gath",
     "char": "U+E5EE"
    },
    {
-    "key": "=nor",
+    "key": "=mordo",
     "char": "U+E5EF"
    },
    {
-    "key": "=nordo",
+    "key": "=kup",
     "char": "U+E5F0"
    },
    {
-    "key": "=dorlu",
+    "key": "=pomya",
     "char": "U+E5F1"
    },
    {
-    "key": "=taru",
+    "key": "=hor",
     "char": "U+E5F2"
    },
    {
-    "key": "=dosh",
+    "key": "=aru",
     "char": "U+E5F3"
    },
    {
-    "key": "=bel",
+    "key": "=nor",
     "char": "U+E5F4"
    },
    {
-    "key": "=pad",
+    "key": "=nordo",
     "char": "U+E5F5"
    },
    {
-    "key": "=ruh",
+    "key": "=dorlu",
     "char": "U+E5F6"
    },
    {
-    "key": "=halya",
+    "key": "=taru",
     "char": "U+E5F7"
    },
    {
-    "key": "=tika",
+    "key": "=dosh",
     "char": "U+E5F8"
    },
    {
-    "key": "=eshin",
+    "key": "=bel",
     "char": "U+E5F9"
    },
    {
-    "key": "=unsur",
+    "key": "=pad",
     "char": "U+E5FA"
    },
    {
-    "key": "=dura",
+    "key": "=ruh",
     "char": "U+E5FB"
    },
    {
-    "key": "=nasha",
+    "key": "=halya",
     "char": "U+E5FC"
    },
    {
-    "key": "=mun",
+    "key": "=tika",
     "char": "U+E5FD"
    },
    {
-    "key": "=pos",
+    "key": "=eshin",
     "char": "U+E5FE"
    },
    {
-    "key": "=ved",
+    "key": "=unsur",
     "char": "U+E5FF"
    },
    {
-    "key": "=dosya",
+    "key": "=dura",
     "char": "U+E600"
    },
    {
-    "key": "=sik",
+    "key": "=nasha",
     "char": "U+E601"
    },
    {
-    "key": "=nur",
+    "key": "=mun",
     "char": "U+E602"
    },
    {
-    "key": "=tash",
+    "key": "=pos",
     "char": "U+E603"
    },
    {
-    "key": "=rusuda",
+    "key": "=ved",
     "char": "U+E604"
    },
    {
-    "key": "=hosya",
+    "key": "=dosya",
     "char": "U+E605"
    },
    {
-    "key": "=dul",
+    "key": "=sik",
     "char": "U+E606"
    },
    {
-    "key": "=mar",
+    "key": "=nur",
     "char": "U+E607"
    },
    {
-    "key": "=pik",
+    "key": "=tash",
     "char": "U+E608"
    },
    {
-    "key": "=aten",
+    "key": "=rusuda",
     "char": "U+E609"
    },
    {
-    "key": "=nai",
+    "key": "=hosya",
     "char": "U+E60A"
    },
    {
-    "key": "=nila",
+    "key": "=dul",
     "char": "U+E60B"
    },
    {
-    "key": "=sor",
+    "key": "=mar",
     "char": "U+E60C"
    },
    {
-    "key": "=halu",
+    "key": "=pik",
     "char": "U+E60D"
    },
    {
-    "key": "=osh",
+    "key": "=aten",
     "char": "U+E60E"
    },
    {
-    "key": "=kuri",
+    "key": "=nai",
     "char": "U+E60F"
    },
    {
-    "key": "=kurra",
+    "key": "=nila",
     "char": "U+E610"
    },
    {
-    "key": "=nui",
+    "key": "=sor",
     "char": "U+E611"
    },
    {
-    "key": "=mok",
+    "key": "=halu",
     "char": "U+E612"
    },
    {
-    "key": "=kai",
+    "key": "=osh",
     "char": "U+E613"
    },
    {
-    "key": "=ves",
+    "key": "=kuri",
     "char": "U+E614"
    },
    {
-    "key": "=ruda",
+    "key": "=kurra",
     "char": "U+E615"
    },
    {
-    "key": "=sama",
+    "key": "=nui",
     "char": "U+E616"
    },
    {
-    "key": "=tus",
+    "key": "=mok",
     "char": "U+E617"
    },
    {
-    "key": "=vasa",
+    "key": "=kai",
     "char": "U+E618"
    },
    {
-    "key": "=dur",
+    "key": "=ves",
     "char": "U+E619"
    },
    {
-    "key": "=morash",
+    "key": "=ruda",
     "char": "U+E61A"
    },
    {
-    "key": "=vean",
+    "key": "=sama",
     "char": "U+E61B"
    },
    {
-    "key": "=vak",
+    "key": "=tus",
     "char": "U+E61C"
    },
    {
-    "key": "=bom",
+    "key": "=vasa",
     "char": "U+E61D"
    },
    {
-    "key": "=ulta",
+    "key": "=dur",
     "char": "U+E61E"
    },
    {
-    "key": "=unta",
+    "key": "=morash",
     "char": "U+E61F"
    },
    {
-    "key": "=nesa",
+    "key": "=vean",
     "char": "U+E620"
    },
    {
-    "key": "=vura",
+    "key": "=vak",
     "char": "U+E621"
    },
    {
-    "key": "=tala",
+    "key": "=bom",
     "char": "U+E622"
    },
    {
-    "key": "=maeru",
+    "key": "=ulta",
     "char": "U+E623"
    },
    {
-    "key": "=sus",
+    "key": "=unta",
     "char": "U+E624"
    },
    {
-    "key": "=dunva",
+    "key": "=nesa",
     "char": "U+E625"
    },
    {
-    "key": "=lenta",
+    "key": "=vura",
     "char": "U+E626"
    },
    {
-    "key": "=ruha",
+    "key": "=tala",
     "char": "U+E627"
    },
    {
-    "key": "=osa",
+    "key": "=maeru",
     "char": "U+E628"
    },
    {
-    "key": "=makesash",
+    "key": "=sus",
     "char": "U+E629"
    },
    {
-    "key": "=katash",
+    "key": "=dunva",
     "char": "U+E62A"
    },
    {
-    "key": "=hosash",
+    "key": "=lenta",
     "char": "U+E62B"
    },
    {
-    "key": "=bekta",
+    "key": "=ruha",
     "char": "U+E62C"
    },
    {
-    "key": "=ikla",
+    "key": "=osa",
     "char": "U+E62D"
    },
    {
-    "key": "=ukla",
+    "key": "=makesash",
     "char": "U+E62E"
    },
    {
-    "key": "=nak",
+    "key": "=katash",
     "char": "U+E62F"
    },
    {
-    "key": "=eno",
+    "key": "=hosash",
     "char": "U+E630"
    },
    {
-    "key": "=kalo",
+    "key": "=bekta",
     "char": "U+E631"
    },
    {
-    "key": "=kal",
+    "key": "=ikla",
     "char": "U+E632"
    },
    {
-    "key": "=makal",
+    "key": "=ukla",
     "char": "U+E633"
    },
    {
-    "key": "=nin",
+    "key": "=nak",
     "char": "U+E634"
    },
    {
-    "key": "=rus",
+    "key": "=eno",
     "char": "U+E635"
    },
    {
-    "key": "=sum",
+    "key": "=kalo",
     "char": "U+E636"
    },
    {
-    "key": "=hosa",
+    "key": "=kal",
     "char": "U+E637"
    },
    {
-    "key": "=hala",
+    "key": "=makal",
     "char": "U+E638"
    },
    {
-    "key": "=unum",
+    "key": "=nin",
     "char": "U+E639"
    },
    {
-    "key": "=taivum",
+    "key": "=rus",
     "char": "U+E63A"
    },
    {
-    "key": "=nesum",
+    "key": "=sum",
     "char": "U+E63B"
    },
    {
-    "key": "=lek",
+    "key": "=hosa",
     "char": "U+E63C"
    },
    {
-    "key": "=tek",
+    "key": "=hala",
     "char": "U+E63D"
    },
    {
-    "key": "=dek",
+    "key": "=unum",
     "char": "U+E63E"
    },
    {
-    "key": "=mek",
+    "key": "=taivum",
     "char": "U+E63F"
    },
    {
-    "key": "=ma",
+    "key": "=nesum",
     "char": "U+E640"
    },
    {
-    "key": "=talum",
+    "key": "=lek",
     "char": "U+E641"
    },
    {
-    "key": "=bair",
+    "key": "=tek",
     "char": "U+E642"
    },
    {
-    "key": "=na",
+    "key": "=dek",
     "char": "U+E643"
    },
    {
-    "key": "=nan",
+    "key": "=mek",
     "char": "U+E644"
    },
    {
-    "key": "=no",
+    "key": "=ma",
     "char": "U+E645"
    },
    {
-    "key": "=non",
+    "key": "=talum",
     "char": "U+E646"
    },
    {
-    "key": "=ti",
+    "key": "=bair",
     "char": "U+E647"
    },
    {
-    "key": "=tin",
+    "key": "=na",
     "char": "U+E648"
    },
    {
-    "key": "=ha",
+    "key": "=nan",
     "char": "U+E649"
    },
    {
-    "key": "=han",
+    "key": "=no",
     "char": "U+E64A"
    },
    {
-    "key": "=hi",
+    "key": "=non",
     "char": "U+E64B"
    },
    {
-    "key": "=hin",
+    "key": "=ti",
     "char": "U+E64C"
    },
    {
-    "key": "=he",
+    "key": "=tin",
     "char": "U+E64D"
    },
    {
-    "key": "=hen",
+    "key": "=ha",
     "char": "U+E64E"
    },
    {
-    "key": "=nek",
+    "key": "=han",
     "char": "U+E64F"
    },
    {
-    "key": "=sek",
+    "key": "=hi",
     "char": "U+E650"
    },
    {
-    "key": "=nekun",
+    "key": "=hin",
     "char": "U+E651"
    },
    {
-    "key": "=ik",
+    "key": "=he",
     "char": "U+E652"
    },
    {
-    "key": "=uk",
+    "key": "=hen",
     "char": "U+E653"
    },
    {
-    "key": "=tal",
+    "key": "=nek",
     "char": "U+E654"
    },
    {
-    "key": "=sei",
+    "key": "=sek",
     "char": "U+E655"
    },
    {
-    "key": "=hes",
+    "key": "=nekun",
     "char": "U+E656"
    },
    {
-    "key": "=mu",
+    "key": "=ik",
     "char": "U+E657"
    },
    {
-    "key": "=eli",
+    "key": "=uk",
     "char": "U+E658"
    },
    {
-    "key": "=iva",
+    "key": "=tal",
     "char": "U+E659"
    },
    {
-    "key": "=taiva",
+    "key": "=sei",
     "char": "U+E65A"
    },
    {
-    "key": "=e",
+    "key": "=hes",
     "char": "U+E65B"
    },
    {
-    "key": "=bur",
+    "key": "=mu",
     "char": "U+E65C"
    },
    {
-    "key": "=wa",
+    "key": "=eli",
     "char": "U+E65D"
    },
    {
-    "key": "=si",
+    "key": "=iva",
     "char": "U+E65E"
    },
    {
-    "key": "=tem",
+    "key": "=taiva",
     "char": "U+E65F"
    },
    {
-    "key": "=ses",
+    "key": "=e",
     "char": "U+E660"
    },
    {
-    "key": "=dok",
+    "key": "=bur",
     "char": "U+E661"
    },
    {
-    "key": "=hoi",
+    "key": "=wa",
     "char": "U+E662"
    },
    {
-    "key": "=ula",
+    "key": "=si",
     "char": "U+E663"
    },
    {
-    "key": "=vel",
+    "key": "=tem",
     "char": "U+E664"
    },
    {
-    "key": "=mawa",
+    "key": "=ses",
     "char": "U+E665"
    },
    {
-    "key": "=tor",
+    "key": "=dok",
     "char": "U+E666"
    },
    {
-    "key": "=bek",
+    "key": "=hoi",
     "char": "U+E667"
    },
    {
-    "key": "=uka",
+    "key": "=ula",
     "char": "U+E668"
    },
    {
-    "key": "=hos",
+    "key": "=vel",
     "char": "U+E669"
    },
    {
-    "key": "=hal",
+    "key": "=mawa",
     "char": "U+E66A"
    },
    {
-    "key": "=sel",
+    "key": "=tor",
     "char": "U+E66B"
    },
    {
-    "key": "=pom",
+    "key": "=bek",
     "char": "U+E66C"
    },
    {
-    "key": "=ina",
+    "key": "=uka",
     "char": "U+E66D"
    },
    {
-    "key": "=nar",
+    "key": "=hos",
     "char": "U+E66E"
    },
    {
-    "key": "=mol",
+    "key": "=hal",
     "char": "U+E66F"
    },
    {
-    "key": "=ush",
+    "key": "=sel",
     "char": "U+E670"
    },
    {
-    "key": "=vos",
+    "key": "=pom",
     "char": "U+E671"
    },
    {
-    "key": "=nes",
+    "key": "=ina",
     "char": "U+E672"
    },
    {
-    "key": "=vur",
+    "key": "=nar",
     "char": "U+E673"
    },
    {
-    "key": "=huk",
+    "key": "=mol",
     "char": "U+E674"
    },
    {
-    "key": "=iv",
+    "key": "=ush",
     "char": "U+E675"
    },
    {
-    "key": "=teruv",
+    "key": "=vos",
     "char": "U+E676"
    },
    {
-    "key": "=bekya",
+    "key": "=nes",
     "char": "U+E677"
    },
    {
-    "key": "=ul",
+    "key": "=vur",
     "char": "U+E678"
    },
    {
-    "key": "=eka",
+    "key": "=huk",
     "char": "U+E679"
    },
    {
-    "key": "=eri",
+    "key": "=iv",
     "char": "U+E67A"
    },
    {
-    "key": "=ne",
+    "key": "=teruv",
     "char": "U+E67B"
    },
    {
-    "key": "=nul",
+    "key": "=bekya",
     "char": "U+E67C"
    },
    {
-    "key": "=pa",
+    "key": "=ul",
     "char": "U+E67D"
    },
    {
-    "key": "=tel",
+    "key": "=ummak",
     "char": "U+E67E"
    },
    {
-    "key": "=un",
+    "key": "=lurshel",
     "char": "U+E67F"
    },
    {
-    "key": "=tai",
+    "key": "=onro",
     "char": "U+E680"
    },
    {
-    "key": "=rin",
+    "key": "=eka",
     "char": "U+E681"
    },
    {
-    "key": "=kav",
+    "key": "=eri",
     "char": "U+E682"
    },
    {
-    "key": "=mas",
+    "key": "=ne",
     "char": "U+E683"
    },
    {
-    "key": "=sef",
+    "key": "=nul",
     "char": "U+E684"
    },
    {
-    "key": "=ol",
+    "key": "=pa",
     "char": "U+E685"
    },
    {
-    "key": "=dus",
+    "key": "=tel",
     "char": "U+E686"
    },
    {
-    "key": "=nev",
+    "key": "=un",
     "char": "U+E687"
    },
    {
-    "key": "=pel",
+    "key": "=tai",
     "char": "U+E688"
    },
    {
-    "key": "=gur",
+    "key": "=rin",
     "char": "U+E689"
    },
    {
-    "key": "=mog",
+    "key": "=kav",
     "char": "U+E68A"
    },
    {
-    "key": "~open",
+    "key": "=mas",
     "char": "U+E68B"
    },
    {
-    "key": "~close",
+    "key": "=sef",
     "char": "U+E68C"
+   },
+   {
+    "key": "=ol",
+    "char": "U+E68D"
+   },
+   {
+    "key": "=dus",
+    "char": "U+E68E"
+   },
+   {
+    "key": "=nev",
+    "char": "U+E68F"
+   },
+   {
+    "key": "=pel",
+    "char": "U+E690"
+   },
+   {
+    "key": "=gur",
+    "char": "U+E691"
+   },
+   {
+    "key": "=mog",
+    "char": "U+E692"
+   },
+   {
+    "key": "~open",
+    "char": "U+E693"
+   },
+   {
+    "key": "~close",
+    "char": "U+E694"
    }
   ],
   "logo": {
@@ -2927,8039 +2959,8051 @@
  "cases": [
   [
    "ama",
-   ""
-  ],
-  [
-   "ani",
-   ""
-  ],
-  [
-   "ara",
-   ""
-  ],
-  [
-   "aru",
-   ""
-  ],
-  [
-   "aten",
-   ""
-  ],
-  [
-   "bae",
-   ""
-  ],
-  [
-   "bai",
-   ""
-  ],
-  [
-   "bair",
-   ""
-  ],
-  [
-   "bakka",
-   ""
-  ],
-  [
-   "bakkur",
-   ""
-  ],
-  [
-   "bara",
-   ""
-  ],
-  [
-   "barsh",
-   ""
-  ],
-  [
-   "basa",
-   ""
-  ],
-  [
-   "beh",
-   ""
-  ],
-  [
-   "bek",
-   ""
-  ],
-  [
-   "bekta",
-   ""
-  ],
-  [
-   "bekya",
-   ""
-  ],
-  [
-   "bel",
-   ""
-  ],
-  [
-   "bom",
-   ""
-  ],
-  [
-   "bor",
-   ""
-  ],
-  [
-   "bru",
-   ""
-  ],
-  [
-   "brutik",
-   ""
-  ],
-  [
-   "bur",
-   ""
-  ],
-  [
-   "dal",
-   ""
-  ],
-  [
-   "dalo",
-   ""
-  ],
-  [
-   "dan",
-   ""
-  ],
-  [
-   "danim",
-   ""
-  ],
-  [
-   "dau",
-   ""
-  ],
-  [
-   "dek",
-   ""
-  ],
-  [
-   "dene",
-   ""
-  ],
-  [
-   "do",
-   ""
-  ],
-  [
-   "dog",
-   ""
-  ],
-  [
-   "dok",
-   ""
-  ],
-  [
-   "dor",
-   ""
-  ],
-  [
-   "dorla",
-   ""
-  ],
-  [
-   "dorlu",
-   ""
-  ],
-  [
-   "dosh",
-   ""
-  ],
-  [
-   "dosya",
-   ""
-  ],
-  [
-   "dra",
-   ""
-  ],
-  [
-   "dre",
-   ""
-  ],
-  [
-   "dros",
-   ""
-  ],
-  [
-   "dul",
-   ""
-  ],
-  [
-   "dun",
-   ""
-  ],
-  [
-   "dunla",
-   ""
-  ],
-  [
-   "dunur",
-   ""
-  ],
-  [
-   "dunva",
-   ""
-  ],
-  [
-   "dur",
-   ""
-  ],
-  [
-   "dura",
-   ""
-  ],
-  [
-   "e",
-   ""
-  ],
-  [
-   "einharun",
-   ""
-  ],
-  [
-   "el",
-   ""
-  ],
-  [
-   "eli",
-   ""
-  ],
-  [
-   "eliur",
-   ""
-  ],
-  [
-   "ema",
-   ""
-  ],
-  [
-   "eno",
-   ""
-  ],
-  [
-   "eru",
-   ""
-  ],
-  [
-   "esh",
-   ""
-  ],
-  [
-   "eshe",
-   ""
-  ],
-  [
-   "eshin",
-   ""
-  ],
-  [
-   "esk",
-   ""
-  ],
-  [
-   "gamb",
-   ""
-  ],
-  [
-   "gath",
-   ""
-  ],
-  [
-   "gathan",
-   ""
-  ],
-  [
-   "gesa",
-   ""
-  ],
-  [
-   "gesh",
-   ""
-  ],
-  [
-   "gir",
-   ""
-  ],
-  [
-   "gol",
-   ""
-  ],
-  [
-   "gonn",
-   ""
-  ],
-  [
-   "gor",
-   ""
-  ],
-  [
-   "gorur",
-   ""
-  ],
-  [
-   "graw",
-   ""
-  ],
-  [
-   "gru",
-   ""
-  ],
-  [
-   "gub",
-   ""
-  ],
-  [
-   "ha",
-   ""
-  ],
-  [
-   "hal",
-   ""
-  ],
-  [
-   "hala",
-   ""
-  ],
-  [
-   "halu",
-   ""
-  ],
-  [
-   "halya",
-   ""
-  ],
-  [
-   "han",
-   ""
-  ],
-  [
-   "hask",
-   ""
-  ],
-  [
-   "he",
-   ""
-  ],
-  [
-   "hed",
-   ""
-  ],
-  [
-   "hel",
-   ""
-  ],
-  [
-   "hen",
-   ""
-  ],
-  [
-   "hes",
-   ""
-  ],
-  [
-   "hesh",
-   ""
-  ],
-  [
-   "hesk",
    ""
   ],
   [
-   "hi",
-   ""
+   "ani",
+   ""
   ],
   [
-   "hin",
-   ""
-  ],
-  [
-   "hira",
-   ""
-  ],
-  [
-   "hob",
-   ""
-  ],
-  [
-   "hoi",
-   ""
-  ],
-  [
-   "hor",
-   ""
-  ],
-  [
-   "horu",
-   ""
-  ],
-  [
-   "horur",
-   ""
-  ],
-  [
-   "hos",
-   ""
-  ],
-  [
-   "hosa",
-   ""
-  ],
-  [
-   "hosash",
-   ""
-  ],
-  [
-   "hosya",
-   ""
-  ],
-  [
-   "hu",
-   ""
-  ],
-  [
-   "huk",
-   ""
-  ],
-  [
-   "hun",
-   ""
-  ],
-  [
-   "hunur",
-   ""
-  ],
-  [
-   "huri",
-   ""
-  ],
-  [
-   "ik",
-   ""
-  ],
-  [
-   "ikla",
-   ""
-  ],
-  [
-   "ilu",
-   ""
-  ],
-  [
-   "ina",
-   ""
-  ],
-  [
-   "ira",
-   ""
-  ],
-  [
-   "irala",
-   ""
-  ],
-  [
-   "irsur",
-   ""
-  ],
-  [
-   "iru",
-   ""
-  ],
-  [
-   "ish",
-   ""
-  ],
-  [
-   "ishbara",
-   ""
-  ],
-  [
-   "ishteru",
-   ""
-  ],
-  [
-   "isla",
-   ""
-  ],
-  [
-   "iss",
-   ""
-  ],
-  [
-   "iv",
-   ""
-  ],
-  [
-   "iva",
-   ""
-  ],
-  [
-   "kad",
-   ""
-  ],
-  [
-   "kai",
-   ""
-  ],
-  [
-   "kal",
-   ""
-  ],
-  [
-   "kalo",
-   ""
-  ],
-  [
-   "kam",
-   ""
-  ],
-  [
-   "kap",
-   ""
-  ],
-  [
-   "kas",
-   ""
-  ],
-  [
-   "kasu",
-   ""
-  ],
-  [
-   "kat",
-   ""
-  ],
-  [
-   "katash",
-   ""
-  ],
-  [
-   "ked",
-   ""
-  ],
-  [
-   "kela",
-   ""
-  ],
-  [
-   "ken",
-   ""
-  ],
-  [
-   "kes",
-   ""
-  ],
-  [
-   "kesho",
-   ""
-  ],
-  [
-   "kesla",
-   ""
-  ],
-  [
-   "ket",
-   ""
-  ],
-  [
-   "kis",
-   ""
-  ],
-  [
-   "kol",
-   ""
-  ],
-  [
-   "kola",
-   ""
-  ],
-  [
-   "kona",
-   ""
-  ],
-  [
-   "kor",
-   ""
-  ],
-  [
-   "kora",
-   ""
-  ],
-  [
-   "kova",
-   ""
-  ],
-  [
-   "kum",
-   ""
-  ],
-  [
-   "kumur",
-   ""
-  ],
-  [
-   "kup",
-   ""
-  ],
-  [
-   "kur",
-   ""
-  ],
-  [
-   "kuri",
-   ""
-  ],
-  [
-   "kurla",
-   ""
-  ],
-  [
-   "kurn",
-   ""
-  ],
-  [
-   "kurra",
-   ""
-  ],
-  [
-   "kuru",
-   ""
-  ],
-  [
-   "la",
-   ""
-  ],
-  [
-   "lai",
-   ""
-  ],
-  [
-   "lek",
-   ""
-  ],
-  [
-   "lenta",
-   ""
-  ],
-  [
-   "lio",
-   ""
-  ],
-  [
-   "liv",
-   ""
-  ],
-  [
-   "loba",
-   ""
-  ],
-  [
-   "lom",
-   ""
-  ],
-  [
-   "lu",
-   ""
-  ],
-  [
-   "lua",
-   ""
-  ],
-  [
-   "ma",
-   ""
-  ],
-  [
-   "maeru",
-   ""
-  ],
-  [
-   "makal",
-   ""
-  ],
-  [
-   "makesash",
-   ""
-  ],
-  [
-   "mal",
-   ""
-  ],
-  [
-   "maorn",
-   ""
-  ],
-  [
-   "mar",
-   ""
-  ],
-  [
-   "maru",
-   ""
-  ],
-  [
-   "masgur",
-   "s"
-  ],
-  [
-   "mawa",
-   ""
-  ],
-  [
-   "mek",
-   ""
-  ],
-  [
-   "mesk",
-   ""
-  ],
-  [
-   "mi",
-   ""
-  ],
-  [
-   "mok",
-   ""
-  ],
-  [
-   "mokan",
-   ""
-  ],
-  [
-   "mol",
-   ""
-  ],
-  [
-   "mor",
-   ""
-  ],
-  [
-   "moran",
-   ""
-  ],
-  [
-   "morash",
-   ""
-  ],
-  [
-   "mordo",
-   ""
-  ],
-  [
-   "morla",
-   ""
-  ],
-  [
-   "mu",
-   ""
-  ],
-  [
-   "mul",
-   ""
-  ],
-  [
-   "mun",
-   ""
-  ],
-  [
-   "na",
-   ""
-  ],
-  [
-   "nai",
-   ""
-  ],
-  [
-   "nak",
-   ""
-  ],
-  [
-   "nan",
-   ""
-  ],
-  [
-   "nar",
-   ""
-  ],
-  [
-   "nasha",
-   ""
-  ],
-  [
-   "neb",
-   ""
-  ],
-  [
-   "nek",
-   ""
-  ],
-  [
-   "nekun",
-   ""
-  ],
-  [
-   "nes",
-   ""
-  ],
-  [
-   "nesa",
-   ""
-  ],
-  [
-   "nesum",
-   ""
-  ],
-  [
-   "nil",
-   ""
-  ],
-  [
-   "nila",
-   ""
-  ],
-  [
-   "nin",
-   ""
-  ],
-  [
-   "no",
-   ""
-  ],
-  [
-   "non",
-   ""
-  ],
-  [
-   "nor",
-   ""
-  ],
-  [
-   "nordo",
-   ""
-  ],
-  [
-   "nu",
-   ""
-  ],
-  [
-   "nub",
-   ""
-  ],
-  [
-   "nui",
-   ""
-  ],
-  [
-   "nuk",
-   ""
-  ],
-  [
-   "nur",
-   ""
-  ],
-  [
-   "nuru",
-   ""
-  ],
-  [
-   "nuva",
-   ""
-  ],
-  [
-   "oda",
-   ""
-  ],
-  [
-   "omu",
-   ""
-  ],
-  [
-   "ora",
-   ""
-  ],
-  [
-   "orn",
-   ""
-  ],
-  [
-   "osa",
-   ""
-  ],
-  [
-   "osh",
-   ""
-  ],
-  [
-   "ost",
-   ""
-  ],
-  [
-   "ova",
-   ""
-  ],
-  [
-   "pad",
-   ""
-  ],
-  [
-   "pag",
-   ""
-  ],
-  [
-   "pek",
-   ""
-  ],
-  [
-   "pen",
-   ""
-  ],
-  [
-   "pera",
-   ""
-  ],
-  [
-   "pik",
-   ""
-  ],
-  [
-   "pip",
-   ""
-  ],
-  [
-   "pira",
-   ""
-  ],
-  [
-   "pleg",
-   ""
-  ],
-  [
-   "pom",
-   ""
-  ],
-  [
-   "pomya",
-   ""
-  ],
-  [
-   "pos",
-   ""
-  ],
-  [
-   "pur",
-   ""
-  ],
-  [
-   "rak",
-   ""
-  ],
-  [
-   "rek",
-   ""
-  ],
-  [
-   "ren",
-   ""
-  ],
-  [
-   "ris",
-   ""
-  ],
-  [
-   "riv",
-   ""
-  ],
-  [
-   "ruda",
-   ""
-  ],
-  [
-   "ruh",
-   ""
-  ],
-  [
-   "ruha",
-   ""
-  ],
-  [
-   "ruk",
-   ""
-  ],
-  [
-   "rukhal",
-   ""
-  ],
-  [
-   "rukpip",
-   ""
-  ],
-  [
-   "ruo",
-   ""
-  ],
-  [
-   "rus",
-   ""
-  ],
-  [
-   "rusuda",
-   ""
-  ],
-  [
-   "rusya",
-   ""
-  ],
-  [
-   "sab",
-   ""
-  ],
-  [
-   "saba",
+   "ara",
    ""
   ],
   [
-   "sama",
-   ""
+   "aru",
+   ""
   ],
   [
-   "samalio",
-   ""
+   "aten",
+   ""
   ],
   [
-   "sar",
-   ""
-  ],
-  [
-   "sei",
-   ""
-  ],
-  [
-   "sek",
-   ""
-  ],
-  [
-   "sel",
-   ""
-  ],
-  [
-   "selem",
-   ""
-  ],
-  [
-   "selu",
-   ""
-  ],
-  [
-   "sem",
-   ""
-  ],
-  [
-   "semesh",
-   ""
-  ],
-  [
-   "semla",
-   ""
-  ],
-  [
-   "sen",
-   ""
-  ],
-  [
-   "sendo",
-   ""
-  ],
-  [
-   "senkap",
-   ""
-  ],
-  [
-   "ses",
-   ""
-  ],
-  [
-   "seya",
-   ""
-  ],
-  [
-   "sha",
-   ""
-  ],
-  [
-   "shul",
-   ""
-  ],
-  [
-   "si",
-   ""
-  ],
-  [
-   "sik",
-   ""
-  ],
-  [
-   "sil",
-   ""
-  ],
-  [
-   "silkat",
-   ""
-  ],
-  [
-   "sirva",
-   ""
-  ],
-  [
-   "sor",
-   ""
-  ],
-  [
-   "sum",
-   ""
-  ],
-  [
-   "sur",
-   ""
-  ],
-  [
-   "sus",
-   ""
-  ],
-  [
-   "sut",
-   ""
-  ],
-  [
-   "ta",
-   ""
-  ],
-  [
-   "taiva",
-   ""
-  ],
-  [
-   "taivum",
-   ""
-  ],
-  [
-   "tal",
-   ""
-  ],
-  [
-   "tala",
-   ""
-  ],
-  [
-   "talum",
-   ""
-  ],
-  [
-   "tam",
-   ""
-  ],
-  [
-   "taru",
-   ""
-  ],
-  [
-   "tash",
-   ""
-  ],
-  [
-   "tek",
-   ""
-  ],
-  [
-   "tem",
-   ""
-  ],
-  [
-   "tep",
-   ""
-  ],
-  [
-   "teru",
-   ""
-  ],
-  [
-   "teruv",
-   ""
-  ],
-  [
-   "ti",
-   ""
-  ],
-  [
-   "tik",
-   ""
-  ],
-  [
-   "tika",
-   ""
-  ],
-  [
-   "tin",
-   ""
-  ],
-  [
-   "tis",
-   ""
-  ],
-  [
-   "tisk",
-   ""
-  ],
-  [
-   "tok",
-   ""
-  ],
-  [
-   "tor",
-   ""
-  ],
-  [
-   "tub",
-   ""
-  ],
-  [
-   "tud",
-   ""
-  ],
-  [
-   "tum",
-   ""
-  ],
-  [
-   "tun",
-   ""
-  ],
-  [
-   "tupi",
-   ""
-  ],
-  [
-   "tus",
-   ""
-  ],
-  [
-   "uda",
-   ""
-  ],
-  [
-   "uk",
-   ""
-  ],
-  [
-   "uka",
-   ""
-  ],
-  [
-   "ukla",
-   ""
-  ],
-  [
-   "ul",
-   ""
-  ],
-  [
-   "ula",
-   ""
-  ],
-  [
-   "ulen",
-   ""
-  ],
-  [
-   "ulk",
-   ""
-  ],
-  [
-   "ulma",
-   ""
-  ],
-  [
-   "uls",
-   ""
-  ],
-  [
-   "ulta",
-   ""
-  ],
-  [
-   "unsur",
-   ""
-  ],
-  [
-   "unta",
-   ""
-  ],
-  [
-   "unum",
-   ""
-  ],
-  [
-   "ur",
-   ""
-  ],
-  [
-   "urun",
-   ""
-  ],
-  [
-   "ush",
-   ""
-  ],
-  [
-   "vad",
-   ""
-  ],
-  [
-   "vadan",
-   ""
-  ],
-  [
-   "vaha",
-   ""
-  ],
-  [
-   "vahur",
-   ""
-  ],
-  [
-   "vak",
-   ""
-  ],
-  [
-   "vasa",
-   ""
-  ],
-  [
-   "ve",
-   ""
-  ],
-  [
-   "vean",
-   ""
-  ],
-  [
-   "ved",
-   ""
-  ],
-  [
-   "vel",
-   ""
-  ],
-  [
-   "vela",
+   "bae",
    ""
   ],
   [
-   "ves",
-   ""
+   "bai",
+   ""
   ],
   [
-   "veyan",
-   ""
+   "bair",
+   ""
   ],
   [
-   "veyla",
-   ""
+   "bakka",
+   ""
   ],
   [
-   "veyora",
-   ""
+   "bakkur",
+   ""
   ],
   [
-   "vol",
-   ""
+   "bara",
+   ""
   ],
   [
-   "vos",
-   ""
+   "barsh",
+   ""
   ],
   [
-   "vur",
-   ""
+   "basa",
+   ""
   ],
   [
-   "vura",
-   ""
+   "beh",
+   ""
   ],
   [
-   "wa",
+   "bek",
+   ""
+  ],
+  [
+   "bekta",
+   ""
+  ],
+  [
+   "bekya",
+   ""
+  ],
+  [
+   "bel",
+   ""
+  ],
+  [
+   "bom",
+   ""
+  ],
+  [
+   "bor",
+   ""
+  ],
+  [
+   "bru",
+   ""
+  ],
+  [
+   "brutik",
+   ""
+  ],
+  [
+   "bur",
+   ""
+  ],
+  [
+   "dal",
+   ""
+  ],
+  [
+   "dalo",
+   ""
+  ],
+  [
+   "dan",
+   ""
+  ],
+  [
+   "danim",
+   ""
+  ],
+  [
+   "dau",
+   ""
+  ],
+  [
+   "dek",
+   ""
+  ],
+  [
+   "dene",
+   ""
+  ],
+  [
+   "do",
+   ""
+  ],
+  [
+   "dog",
+   ""
+  ],
+  [
+   "dok",
+   ""
+  ],
+  [
+   "dor",
+   ""
+  ],
+  [
+   "dorla",
+   ""
+  ],
+  [
+   "dorlu",
+   ""
+  ],
+  [
+   "dosh",
+   ""
+  ],
+  [
+   "dosya",
+   ""
+  ],
+  [
+   "dra",
+   ""
+  ],
+  [
+   "dre",
+   ""
+  ],
+  [
+   "dros",
+   ""
+  ],
+  [
+   "dul",
+   ""
+  ],
+  [
+   "dun",
+   ""
+  ],
+  [
+   "dunla",
+   ""
+  ],
+  [
+   "dunur",
+   ""
+  ],
+  [
+   "dunva",
+   ""
+  ],
+  [
+   "dur",
+   ""
+  ],
+  [
+   "dura",
+   ""
+  ],
+  [
+   "e",
+   ""
+  ],
+  [
+   "einharun",
+   ""
+  ],
+  [
+   "el",
+   ""
+  ],
+  [
+   "eli",
    ""
   ],
   [
-   "wer",
-   ""
+   "eliur",
+   ""
   ],
   [
-   "wik",
-   ""
+   "ema",
+   ""
   ],
   [
-   "wikren",
-   ""
+   "eno",
+   ""
   ],
   [
-   "ya",
+   "eru",
+   ""
+  ],
+  [
+   "esh",
+   ""
+  ],
+  [
+   "eshe",
+   ""
+  ],
+  [
+   "eshin",
+   ""
+  ],
+  [
+   "esk",
+   ""
+  ],
+  [
+   "gamb",
+   ""
+  ],
+  [
+   "gath",
+   ""
+  ],
+  [
+   "gathan",
+   ""
+  ],
+  [
+   "gesa",
+   ""
+  ],
+  [
+   "gesh",
+   ""
+  ],
+  [
+   "gir",
+   ""
+  ],
+  [
+   "gol",
+   ""
+  ],
+  [
+   "gonn",
+   ""
+  ],
+  [
+   "gor",
+   ""
+  ],
+  [
+   "gorur",
+   ""
+  ],
+  [
+   "graw",
+   ""
+  ],
+  [
+   "gru",
+   ""
+  ],
+  [
+   "gub",
+   ""
+  ],
+  [
+   "ha",
+   ""
+  ],
+  [
+   "hal",
+   ""
+  ],
+  [
+   "hala",
+   ""
+  ],
+  [
+   "halu",
+   ""
+  ],
+  [
+   "halya",
+   ""
+  ],
+  [
+   "han",
+   ""
+  ],
+  [
+   "hask",
+   ""
+  ],
+  [
+   "he",
+   ""
+  ],
+  [
+   "hed",
+   ""
+  ],
+  [
+   "hel",
+   ""
+  ],
+  [
+   "hen",
+   ""
+  ],
+  [
+   "hes",
+   ""
+  ],
+  [
+   "hesh",
+   ""
+  ],
+  [
+   "hesk",
+   ""
+  ],
+  [
+   "hi",
+   ""
+  ],
+  [
+   "hin",
+   ""
+  ],
+  [
+   "hira",
+   ""
+  ],
+  [
+   "hob",
+   ""
+  ],
+  [
+   "hoi",
+   ""
+  ],
+  [
+   "hor",
+   ""
+  ],
+  [
+   "horu",
+   ""
+  ],
+  [
+   "horur",
+   ""
+  ],
+  [
+   "hos",
+   ""
+  ],
+  [
+   "hosa",
+   ""
+  ],
+  [
+   "hosash",
+   ""
+  ],
+  [
+   "hosya",
+   ""
+  ],
+  [
+   "hu",
+   ""
+  ],
+  [
+   "huk",
+   ""
+  ],
+  [
+   "hun",
+   ""
+  ],
+  [
+   "hunur",
+   ""
+  ],
+  [
+   "huri",
+   ""
+  ],
+  [
+   "ik",
+   ""
+  ],
+  [
+   "ikla",
+   ""
+  ],
+  [
+   "ilu",
+   ""
+  ],
+  [
+   "ina",
+   ""
+  ],
+  [
+   "ira",
+   ""
+  ],
+  [
+   "irala",
+   ""
+  ],
+  [
+   "irsur",
+   ""
+  ],
+  [
+   "iru",
+   ""
+  ],
+  [
+   "ish",
+   ""
+  ],
+  [
+   "ishbara",
+   ""
+  ],
+  [
+   "ishteru",
+   ""
+  ],
+  [
+   "isla",
+   ""
+  ],
+  [
+   "iss",
+   ""
+  ],
+  [
+   "iv",
+   ""
+  ],
+  [
+   "iva",
+   ""
+  ],
+  [
+   "kad",
+   ""
+  ],
+  [
+   "kai",
+   ""
+  ],
+  [
+   "kal",
+   ""
+  ],
+  [
+   "kalo",
+   ""
+  ],
+  [
+   "kam",
+   ""
+  ],
+  [
+   "kap",
+   ""
+  ],
+  [
+   "kas",
+   ""
+  ],
+  [
+   "kasu",
+   ""
+  ],
+  [
+   "kat",
+   ""
+  ],
+  [
+   "katash",
+   ""
+  ],
+  [
+   "ked",
+   ""
+  ],
+  [
+   "kela",
+   ""
+  ],
+  [
+   "ken",
+   ""
+  ],
+  [
+   "kes",
    ""
   ],
   [
-   "yem",
-   ""
+   "kesho",
+   ""
   ],
   [
-   "yen",
+   "kesla",
+   ""
+  ],
+  [
+   "ket",
+   ""
+  ],
+  [
+   "kis",
+   ""
+  ],
+  [
+   "kol",
+   ""
+  ],
+  [
+   "kola",
+   ""
+  ],
+  [
+   "kona",
+   ""
+  ],
+  [
+   "kor",
+   ""
+  ],
+  [
+   "kora",
+   ""
+  ],
+  [
+   "kova",
+   ""
+  ],
+  [
+   "kum",
+   ""
+  ],
+  [
+   "kumur",
+   ""
+  ],
+  [
+   "kup",
+   ""
+  ],
+  [
+   "kur",
+   ""
+  ],
+  [
+   "kuri",
+   ""
+  ],
+  [
+   "kurla",
+   ""
+  ],
+  [
+   "kurn",
+   ""
+  ],
+  [
+   "kurra",
+   ""
+  ],
+  [
+   "kuru",
+   ""
+  ],
+  [
+   "la",
+   ""
+  ],
+  [
+   "lai",
+   ""
+  ],
+  [
+   "lek",
+   ""
+  ],
+  [
+   "lenta",
+   ""
+  ],
+  [
+   "lio",
+   ""
+  ],
+  [
+   "liv",
+   ""
+  ],
+  [
+   "loba",
+   ""
+  ],
+  [
+   "lom",
+   ""
+  ],
+  [
+   "lu",
+   ""
+  ],
+  [
+   "lua",
    ""
   ],
   [
-   "yenim",
-   ""
+   "lurshel",
+   ""
   ],
   [
-   "yis",
+   "ma",
+   ""
+  ],
+  [
+   "maeru",
+   ""
+  ],
+  [
+   "makal",
+   ""
+  ],
+  [
+   "makesash",
+   ""
+  ],
+  [
+   "mal",
+   ""
+  ],
+  [
+   "maorn",
+   ""
+  ],
+  [
+   "mar",
+   ""
+  ],
+  [
+   "maru",
+   ""
+  ],
+  [
+   "masgur",
+   "s"
+  ],
+  [
+   "mawa",
+   ""
+  ],
+  [
+   "mek",
+   ""
+  ],
+  [
+   "mesk",
+   ""
+  ],
+  [
+   "mi",
+   ""
+  ],
+  [
+   "mok",
+   ""
+  ],
+  [
+   "mokan",
+   ""
+  ],
+  [
+   "mol",
+   ""
+  ],
+  [
+   "mor",
+   ""
+  ],
+  [
+   "moran",
+   ""
+  ],
+  [
+   "morash",
+   ""
+  ],
+  [
+   "mordo",
+   ""
+  ],
+  [
+   "morla",
+   ""
+  ],
+  [
+   "mu",
+   ""
+  ],
+  [
+   "mul",
+   ""
+  ],
+  [
+   "mun",
+   ""
+  ],
+  [
+   "na",
+   ""
+  ],
+  [
+   "nai",
+   ""
+  ],
+  [
+   "nak",
+   ""
+  ],
+  [
+   "nan",
+   ""
+  ],
+  [
+   "nar",
+   ""
+  ],
+  [
+   "nasha",
+   ""
+  ],
+  [
+   "neb",
+   ""
+  ],
+  [
+   "nek",
+   ""
+  ],
+  [
+   "nekun",
+   ""
+  ],
+  [
+   "nes",
+   ""
+  ],
+  [
+   "nesa",
+   ""
+  ],
+  [
+   "nesum",
+   ""
+  ],
+  [
+   "nil",
+   ""
+  ],
+  [
+   "nila",
+   ""
+  ],
+  [
+   "nin",
+   ""
+  ],
+  [
+   "no",
+   ""
+  ],
+  [
+   "non",
+   ""
+  ],
+  [
+   "nor",
+   ""
+  ],
+  [
+   "nordo",
+   ""
+  ],
+  [
+   "nu",
    ""
   ],
   [
+   "nub",
+   ""
+  ],
+  [
+   "nui",
+   ""
+  ],
+  [
+   "nuk",
+   ""
+  ],
+  [
+   "nur",
+   ""
+  ],
+  [
+   "nuru",
+   ""
+  ],
+  [
+   "nuva",
+   ""
+  ],
+  [
+   "oda",
+   ""
+  ],
+  [
+   "omu",
+   ""
+  ],
+  [
+   "onro",
+   ""
+  ],
+  [
+   "ora",
+   ""
+  ],
+  [
+   "orn",
+   ""
+  ],
+  [
+   "osa",
+   ""
+  ],
+  [
+   "osh",
+   ""
+  ],
+  [
+   "ost",
+   ""
+  ],
+  [
+   "ova",
+   ""
+  ],
+  [
+   "pad",
+   ""
+  ],
+  [
+   "pag",
+   ""
+  ],
+  [
+   "pek",
+   ""
+  ],
+  [
+   "pen",
+   ""
+  ],
+  [
+   "pera",
+   ""
+  ],
+  [
+   "pik",
+   ""
+  ],
+  [
+   "pip",
+   ""
+  ],
+  [
+   "pira",
+   ""
+  ],
+  [
+   "pleg",
+   ""
+  ],
+  [
+   "pom",
+   ""
+  ],
+  [
+   "pomya",
+   ""
+  ],
+  [
+   "pos",
+   ""
+  ],
+  [
+   "pur",
+   ""
+  ],
+  [
+   "rak",
+   ""
+  ],
+  [
+   "rek",
+   ""
+  ],
+  [
+   "ren",
+   ""
+  ],
+  [
+   "ris",
+   ""
+  ],
+  [
+   "riv",
+   ""
+  ],
+  [
+   "ruda",
+   ""
+  ],
+  [
+   "ruh",
+   ""
+  ],
+  [
+   "ruha",
+   ""
+  ],
+  [
+   "ruk",
+   ""
+  ],
+  [
+   "rukhal",
+   ""
+  ],
+  [
+   "rukpip",
+   ""
+  ],
+  [
+   "ruo",
+   ""
+  ],
+  [
+   "rus",
+   ""
+  ],
+  [
+   "rusuda",
+   ""
+  ],
+  [
+   "rusya",
+   ""
+  ],
+  [
+   "sab",
+   ""
+  ],
+  [
+   "saba",
+   ""
+  ],
+  [
+   "sama",
+   ""
+  ],
+  [
+   "samalio",
+   ""
+  ],
+  [
+   "sar",
+   ""
+  ],
+  [
+   "sei",
+   ""
+  ],
+  [
+   "sek",
+   ""
+  ],
+  [
+   "sel",
+   ""
+  ],
+  [
+   "selem",
+   ""
+  ],
+  [
+   "selu",
+   ""
+  ],
+  [
+   "sem",
+   ""
+  ],
+  [
+   "semesh",
+   ""
+  ],
+  [
+   "semla",
+   ""
+  ],
+  [
+   "sen",
+   ""
+  ],
+  [
+   "sendo",
+   ""
+  ],
+  [
+   "senkap",
+   ""
+  ],
+  [
+   "ses",
+   ""
+  ],
+  [
+   "seya",
+   ""
+  ],
+  [
+   "sha",
+   ""
+  ],
+  [
+   "shul",
+   ""
+  ],
+  [
+   "si",
+   ""
+  ],
+  [
+   "sik",
+   ""
+  ],
+  [
+   "sil",
+   ""
+  ],
+  [
+   "silkat",
+   ""
+  ],
+  [
+   "sirva",
+   ""
+  ],
+  [
+   "sor",
+   ""
+  ],
+  [
+   "sum",
+   ""
+  ],
+  [
+   "sur",
+   ""
+  ],
+  [
+   "sus",
+   ""
+  ],
+  [
+   "sut",
+   ""
+  ],
+  [
+   "ta",
+   ""
+  ],
+  [
+   "taiva",
+   ""
+  ],
+  [
+   "taivum",
+   ""
+  ],
+  [
+   "tal",
+   ""
+  ],
+  [
+   "tala",
+   ""
+  ],
+  [
+   "talum",
+   ""
+  ],
+  [
+   "tam",
+   ""
+  ],
+  [
+   "taru",
+   ""
+  ],
+  [
+   "tash",
+   ""
+  ],
+  [
+   "tek",
+   ""
+  ],
+  [
+   "tem",
+   ""
+  ],
+  [
+   "tep",
+   ""
+  ],
+  [
+   "teru",
+   ""
+  ],
+  [
+   "teruv",
+   ""
+  ],
+  [
+   "ti",
+   ""
+  ],
+  [
+   "tik",
+   ""
+  ],
+  [
+   "tika",
+   ""
+  ],
+  [
+   "tin",
+   ""
+  ],
+  [
+   "tis",
+   ""
+  ],
+  [
+   "tisk",
+   ""
+  ],
+  [
+   "tok",
+   ""
+  ],
+  [
+   "tor",
+   ""
+  ],
+  [
+   "tub",
+   ""
+  ],
+  [
+   "tud",
+   ""
+  ],
+  [
+   "tum",
+   ""
+  ],
+  [
+   "tun",
+   ""
+  ],
+  [
+   "tupi",
+   ""
+  ],
+  [
+   "tus",
+   ""
+  ],
+  [
+   "uda",
+   ""
+  ],
+  [
+   "uk",
+   ""
+  ],
+  [
+   "uka",
+   ""
+  ],
+  [
+   "ukla",
+   ""
+  ],
+  [
+   "ul",
+   ""
+  ],
+  [
+   "ula",
+   ""
+  ],
+  [
+   "ulen",
+   ""
+  ],
+  [
+   "ulk",
+   ""
+  ],
+  [
+   "ulma",
+   ""
+  ],
+  [
+   "uls",
+   ""
+  ],
+  [
+   "ulta",
+   ""
+  ],
+  [
+   "ummak",
+   ""
+  ],
+  [
+   "unsur",
+   ""
+  ],
+  [
+   "unta",
+   ""
+  ],
+  [
+   "unum",
+   ""
+  ],
+  [
+   "ur",
+   ""
+  ],
+  [
+   "urun",
+   ""
+  ],
+  [
+   "ush",
+   ""
+  ],
+  [
+   "vad",
+   ""
+  ],
+  [
+   "vadan",
+   ""
+  ],
+  [
+   "vaha",
+   ""
+  ],
+  [
+   "vahur",
+   ""
+  ],
+  [
+   "vak",
+   ""
+  ],
+  [
+   "vasa",
+   ""
+  ],
+  [
+   "ve",
+   ""
+  ],
+  [
+   "vean",
+   ""
+  ],
+  [
+   "ved",
+   ""
+  ],
+  [
+   "vel",
+   ""
+  ],
+  [
+   "vela",
+   ""
+  ],
+  [
+   "ves",
+   ""
+  ],
+  [
+   "veyan",
+   ""
+  ],
+  [
+   "veyla",
+   ""
+  ],
+  [
+   "veyora",
+   ""
+  ],
+  [
+   "vol",
+   ""
+  ],
+  [
+   "vos",
+   ""
+  ],
+  [
+   "vur",
+   ""
+  ],
+  [
+   "vura",
+   ""
+  ],
+  [
+   "wa",
+   ""
+  ],
+  [
+   "wer",
+   ""
+  ],
+  [
+   "wik",
+   ""
+  ],
+  [
+   "wikren",
+   ""
+  ],
+  [
+   "ya",
+   ""
+  ],
+  [
+   "yem",
+   ""
+  ],
+  [
+   "yen",
+   ""
+  ],
+  [
+   "yenim",
+   ""
+  ],
+  [
+   "yis",
+   ""
+  ],
+  [
    "amaash",
-   ""
+   ""
   ],
   [
    "amaosh",
-   ""
+   ""
   ],
   [
    "amaast",
-   ""
+   ""
   ],
   [
    "amaim",
-   ""
+   ""
   ],
   [
    "amaka",
-   ""
+   ""
   ],
   [
    "amari",
-   ""
+   ""
   ],
   [
    "amaan",
-   ""
+   ""
   ],
   [
    "amaum",
-   ""
+   ""
   ],
   [
    "amata",
-   ""
+   ""
   ],
   [
    "maama",
-   ""
+   ""
   ],
   [
    "aniash",
-   ""
-  ],
-  [
-   "aniosh",
-   ""
-  ],
-  [
-   "aniast",
-   ""
-  ],
-  [
-   "aniim",
-   ""
-  ],
-  [
-   "anika",
-   ""
-  ],
-  [
-   "aniri",
-   ""
-  ],
-  [
-   "anian",
-   ""
-  ],
-  [
-   "anium",
-   ""
-  ],
-  [
-   "anita",
-   ""
-  ],
-  [
-   "maani",
-   ""
-  ],
-  [
-   "araash",
-   ""
-  ],
-  [
-   "araosh",
-   ""
-  ],
-  [
-   "araast",
-   ""
-  ],
-  [
-   "araim",
-   ""
-  ],
-  [
-   "araka",
-   ""
-  ],
-  [
-   "arari",
-   ""
-  ],
-  [
-   "araan",
-   ""
-  ],
-  [
-   "araum",
-   ""
-  ],
-  [
-   "arata",
-   ""
-  ],
-  [
-   "maara",
-   ""
-  ],
-  [
-   "aruash",
-   ""
-  ],
-  [
-   "aruosh",
-   ""
-  ],
-  [
-   "aruast",
-   ""
-  ],
-  [
-   "aruim",
-   ""
-  ],
-  [
-   "aruka",
-   ""
-  ],
-  [
-   "aruri",
-   ""
-  ],
-  [
-   "aruan",
-   ""
-  ],
-  [
-   "aruum",
-   ""
-  ],
-  [
-   "aruta",
-   ""
-  ],
-  [
-   "maaru",
-   ""
-  ],
-  [
-   "atenash",
-   ""
-  ],
-  [
-   "atenosh",
-   ""
-  ],
-  [
-   "atenast",
-   ""
-  ],
-  [
-   "atenim",
-   ""
-  ],
-  [
-   "atenka",
-   ""
-  ],
-  [
-   "atenri",
-   ""
-  ],
-  [
-   "atenan",
-   ""
-  ],
-  [
-   "atenum",
-   ""
-  ],
-  [
-   "atenta",
-   ""
-  ],
-  [
-   "maaten",
-   ""
-  ],
-  [
-   "baeash",
-   ""
-  ],
-  [
-   "baeosh",
-   ""
-  ],
-  [
-   "baeast",
-   ""
-  ],
-  [
-   "baeim",
-   ""
-  ],
-  [
-   "baeka",
-   ""
-  ],
-  [
-   "baeri",
-   ""
-  ],
-  [
-   "baean",
-   ""
-  ],
-  [
-   "baeum",
-   ""
-  ],
-  [
-   "baeta",
-   ""
-  ],
-  [
-   "mabae",
-   ""
-  ],
-  [
-   "baiash",
-   ""
-  ],
-  [
-   "baiosh",
-   ""
-  ],
-  [
-   "baiast",
-   ""
-  ],
-  [
-   "baiim",
-   ""
-  ],
-  [
-   "baika",
-   ""
-  ],
-  [
-   "bairi",
-   ""
-  ],
-  [
-   "baian",
-   ""
-  ],
-  [
-   "baium",
-   ""
-  ],
-  [
-   "baita",
-   ""
-  ],
-  [
-   "mabai",
-   ""
-  ],
-  [
-   "bairash",
-   ""
-  ],
-  [
-   "bairosh",
-   ""
-  ],
-  [
-   "bairast",
-   ""
-  ],
-  [
-   "bairim",
-   ""
-  ],
-  [
-   "bairka",
-   ""
-  ],
-  [
-   "bairri",
-   ""
-  ],
-  [
-   "bairan",
-   ""
-  ],
-  [
-   "bairum",
-   ""
-  ],
-  [
-   "bairta",
-   ""
-  ],
-  [
-   "mabair",
-   ""
-  ],
-  [
-   "bakkaash",
-   ""
-  ],
-  [
-   "bakkaosh",
-   ""
-  ],
-  [
-   "bakkaast",
-   ""
-  ],
-  [
-   "bakkaim",
-   ""
-  ],
-  [
-   "bakkaka",
-   ""
-  ],
-  [
-   "bakkari",
-   ""
-  ],
-  [
-   "bakkaan",
-   ""
-  ],
-  [
-   "bakkaum",
-   ""
-  ],
-  [
-   "bakkata",
-   ""
-  ],
-  [
-   "mabakka",
-   ""
-  ],
-  [
-   "bakkurash",
-   ""
-  ],
-  [
-   "bakkurosh",
-   ""
-  ],
-  [
-   "bakkurast",
-   ""
-  ],
-  [
-   "bakkurim",
-   ""
-  ],
-  [
-   "bakkurka",
-   ""
-  ],
-  [
-   "bakkurri",
-   ""
-  ],
-  [
-   "bakkuran",
-   ""
-  ],
-  [
-   "bakkurum",
-   ""
-  ],
-  [
-   "bakkurta",
-   ""
-  ],
-  [
-   "mabakkur",
-   ""
-  ],
-  [
-   "baraash",
-   ""
-  ],
-  [
-   "baraosh",
-   ""
-  ],
-  [
-   "baraast",
-   ""
-  ],
-  [
-   "baraim",
-   ""
-  ],
-  [
-   "baraka",
-   ""
-  ],
-  [
-   "barari",
-   ""
-  ],
-  [
-   "baraan",
-   ""
-  ],
-  [
-   "baraum",
-   ""
-  ],
-  [
-   "barata",
-   ""
-  ],
-  [
-   "mabara",
-   ""
-  ],
-  [
-   "barshash",
-   ""
-  ],
-  [
-   "barshosh",
-   ""
-  ],
-  [
-   "barshast",
-   ""
-  ],
-  [
-   "barshim",
-   ""
-  ],
-  [
-   "barshka",
-   ""
-  ],
-  [
-   "barshri",
-   ""
-  ],
-  [
-   "barshan",
-   ""
-  ],
-  [
-   "barshum",
-   ""
-  ],
-  [
-   "barshta",
-   ""
-  ],
-  [
-   "mabarsh",
-   ""
-  ],
-  [
-   "basaash",
-   ""
-  ],
-  [
-   "basaosh",
-   ""
-  ],
-  [
-   "basaast",
-   ""
-  ],
-  [
-   "basaim",
-   ""
-  ],
-  [
-   "basaka",
-   ""
-  ],
-  [
-   "basari",
-   ""
-  ],
-  [
-   "basaan",
-   ""
-  ],
-  [
-   "basaum",
-   ""
-  ],
-  [
-   "basata",
-   ""
-  ],
-  [
-   "mabasa",
-   ""
-  ],
-  [
-   "behash",
-   ""
-  ],
-  [
-   "behosh",
-   ""
-  ],
-  [
-   "behast",
-   ""
-  ],
-  [
-   "behim",
-   ""
-  ],
-  [
-   "behka",
-   ""
-  ],
-  [
-   "behri",
-   ""
-  ],
-  [
-   "behan",
-   ""
-  ],
-  [
-   "behum",
-   ""
-  ],
-  [
-   "behta",
-   ""
-  ],
-  [
-   "mabeh",
-   ""
-  ],
-  [
-   "bekash",
-   ""
-  ],
-  [
-   "bekosh",
-   ""
-  ],
-  [
-   "bekast",
-   ""
-  ],
-  [
-   "bekim",
-   ""
-  ],
-  [
-   "bekka",
-   ""
-  ],
-  [
-   "bekri",
-   ""
-  ],
-  [
-   "bekan",
-   ""
-  ],
-  [
-   "bekum",
-   ""
-  ],
-  [
-   "mabek",
-   ""
-  ],
-  [
-   "bektaash",
-   ""
-  ],
-  [
-   "bektaosh",
-   ""
-  ],
-  [
-   "bektaast",
-   ""
-  ],
-  [
-   "bektaim",
-   ""
-  ],
-  [
-   "bektaka",
-   ""
-  ],
-  [
-   "bektari",
-   ""
-  ],
-  [
-   "bektaan",
-   ""
-  ],
-  [
-   "bektaum",
-   ""
-  ],
-  [
-   "bektata",
-   ""
-  ],
-  [
-   "mabekta",
-   ""
-  ],
-  [
-   "bekyaash",
-   ""
-  ],
-  [
-   "bekyaosh",
-   ""
-  ],
-  [
-   "bekyaast",
-   ""
-  ],
-  [
-   "bekyaim",
-   ""
-  ],
-  [
-   "bekyaka",
-   ""
-  ],
-  [
-   "bekyari",
-   ""
-  ],
-  [
-   "bekyaan",
-   ""
-  ],
-  [
-   "bekyaum",
-   ""
-  ],
-  [
-   "bekyata",
-   ""
-  ],
-  [
-   "mabekya",
-   ""
-  ],
-  [
-   "belash",
-   ""
-  ],
-  [
-   "belosh",
-   ""
-  ],
-  [
-   "belast",
-   ""
-  ],
-  [
-   "belim",
-   ""
-  ],
-  [
-   "belka",
-   ""
-  ],
-  [
-   "belri",
-   ""
-  ],
-  [
-   "belan",
-   ""
-  ],
-  [
-   "belum",
-   ""
-  ],
-  [
-   "belta",
-   ""
-  ],
-  [
-   "mabel",
-   ""
-  ],
-  [
-   "bomash",
-   ""
-  ],
-  [
-   "bomosh",
-   ""
-  ],
-  [
-   "bomast",
-   ""
-  ],
-  [
-   "bomim",
-   ""
-  ],
-  [
-   "bomka",
-   ""
-  ],
-  [
-   "bomri",
-   ""
-  ],
-  [
-   "boman",
-   ""
-  ],
-  [
-   "bomum",
-   ""
-  ],
-  [
-   "bomta",
-   ""
-  ],
-  [
-   "mabom",
-   ""
-  ],
-  [
-   "borash",
-   ""
-  ],
-  [
-   "borosh",
-   ""
-  ],
-  [
-   "borast",
-   ""
-  ],
-  [
-   "borim",
-   ""
-  ],
-  [
-   "borka",
-   ""
-  ],
-  [
-   "borri",
-   ""
-  ],
-  [
-   "boran",
-   ""
-  ],
-  [
-   "borum",
-   ""
-  ],
-  [
-   "borta",
-   ""
-  ],
-  [
-   "mabor",
-   ""
-  ],
-  [
-   "bruash",
-   ""
-  ],
-  [
-   "bruosh",
-   ""
-  ],
-  [
-   "bruast",
-   ""
-  ],
-  [
-   "bruim",
-   ""
-  ],
-  [
-   "bruka",
-   ""
-  ],
-  [
-   "bruri",
-   ""
-  ],
-  [
-   "bruan",
-   ""
-  ],
-  [
-   "bruum",
-   ""
-  ],
-  [
-   "bruta",
-   ""
-  ],
-  [
-   "mabru",
-   ""
-  ],
-  [
-   "brutikash",
-   ""
-  ],
-  [
-   "brutikosh",
-   ""
-  ],
-  [
-   "brutikast",
-   ""
-  ],
-  [
-   "brutikim",
-   ""
-  ],
-  [
-   "brutikka",
-   ""
-  ],
-  [
-   "brutikri",
-   ""
-  ],
-  [
-   "brutikan",
-   ""
-  ],
-  [
-   "brutikum",
-   ""
-  ],
-  [
-   "brutikta",
-   ""
-  ],
-  [
-   "mabrutik",
-   ""
-  ],
-  [
-   "burash",
-   ""
-  ],
-  [
-   "burosh",
-   ""
-  ],
-  [
-   "burast",
-   ""
-  ],
-  [
-   "burim",
-   ""
-  ],
-  [
-   "burka",
-   ""
-  ],
-  [
-   "burri",
-   ""
-  ],
-  [
-   "buran",
-   ""
-  ],
-  [
-   "burum",
-   ""
-  ],
-  [
-   "burta",
-   ""
-  ],
-  [
-   "mabur",
-   ""
-  ],
-  [
-   "dalash",
-   ""
-  ],
-  [
-   "dalosh",
-   ""
-  ],
-  [
-   "dalast",
-   ""
-  ],
-  [
-   "dalim",
-   ""
-  ],
-  [
-   "dalka",
-   ""
-  ],
-  [
-   "dalri",
-   ""
-  ],
-  [
-   "dalan",
-   ""
-  ],
-  [
-   "dalum",
-   ""
-  ],
-  [
-   "dalta",
    ""
   ],
   [
+   "aniosh",
+   ""
+  ],
+  [
+   "aniast",
+   ""
+  ],
+  [
+   "aniim",
+   ""
+  ],
+  [
+   "anika",
+   ""
+  ],
+  [
+   "aniri",
+   ""
+  ],
+  [
+   "anian",
+   ""
+  ],
+  [
+   "anium",
+   ""
+  ],
+  [
+   "anita",
+   ""
+  ],
+  [
+   "maani",
+   ""
+  ],
+  [
+   "araash",
+   ""
+  ],
+  [
+   "araosh",
+   ""
+  ],
+  [
+   "araast",
+   ""
+  ],
+  [
+   "araim",
+   ""
+  ],
+  [
+   "araka",
+   ""
+  ],
+  [
+   "arari",
+   ""
+  ],
+  [
+   "araan",
+   ""
+  ],
+  [
+   "araum",
+   ""
+  ],
+  [
+   "arata",
+   ""
+  ],
+  [
+   "maara",
+   ""
+  ],
+  [
+   "aruash",
+   ""
+  ],
+  [
+   "aruosh",
+   ""
+  ],
+  [
+   "aruast",
+   ""
+  ],
+  [
+   "aruim",
+   ""
+  ],
+  [
+   "aruka",
+   ""
+  ],
+  [
+   "aruri",
+   ""
+  ],
+  [
+   "aruan",
+   ""
+  ],
+  [
+   "aruum",
+   ""
+  ],
+  [
+   "aruta",
+   ""
+  ],
+  [
+   "maaru",
+   ""
+  ],
+  [
+   "atenash",
+   ""
+  ],
+  [
+   "atenosh",
+   ""
+  ],
+  [
+   "atenast",
+   ""
+  ],
+  [
+   "atenim",
+   ""
+  ],
+  [
+   "atenka",
+   ""
+  ],
+  [
+   "atenri",
+   ""
+  ],
+  [
+   "atenan",
+   ""
+  ],
+  [
+   "atenum",
+   ""
+  ],
+  [
+   "atenta",
+   ""
+  ],
+  [
+   "maaten",
+   ""
+  ],
+  [
+   "baeash",
+   ""
+  ],
+  [
+   "baeosh",
+   ""
+  ],
+  [
+   "baeast",
+   ""
+  ],
+  [
+   "baeim",
+   ""
+  ],
+  [
+   "baeka",
+   ""
+  ],
+  [
+   "baeri",
+   ""
+  ],
+  [
+   "baean",
+   ""
+  ],
+  [
+   "baeum",
+   ""
+  ],
+  [
+   "baeta",
+   ""
+  ],
+  [
+   "mabae",
+   ""
+  ],
+  [
+   "baiash",
+   ""
+  ],
+  [
+   "baiosh",
+   ""
+  ],
+  [
+   "baiast",
+   ""
+  ],
+  [
+   "baiim",
+   ""
+  ],
+  [
+   "baika",
+   ""
+  ],
+  [
+   "bairi",
+   ""
+  ],
+  [
+   "baian",
+   ""
+  ],
+  [
+   "baium",
+   ""
+  ],
+  [
+   "baita",
+   ""
+  ],
+  [
+   "mabai",
+   ""
+  ],
+  [
+   "bairash",
+   ""
+  ],
+  [
+   "bairosh",
+   ""
+  ],
+  [
+   "bairast",
+   ""
+  ],
+  [
+   "bairim",
+   ""
+  ],
+  [
+   "bairka",
+   ""
+  ],
+  [
+   "bairri",
+   ""
+  ],
+  [
+   "bairan",
+   ""
+  ],
+  [
+   "bairum",
+   ""
+  ],
+  [
+   "bairta",
+   ""
+  ],
+  [
+   "mabair",
+   ""
+  ],
+  [
+   "bakkaash",
+   ""
+  ],
+  [
+   "bakkaosh",
+   ""
+  ],
+  [
+   "bakkaast",
+   ""
+  ],
+  [
+   "bakkaim",
+   ""
+  ],
+  [
+   "bakkaka",
+   ""
+  ],
+  [
+   "bakkari",
+   ""
+  ],
+  [
+   "bakkaan",
+   ""
+  ],
+  [
+   "bakkaum",
+   ""
+  ],
+  [
+   "bakkata",
+   ""
+  ],
+  [
+   "mabakka",
+   ""
+  ],
+  [
+   "bakkurash",
+   ""
+  ],
+  [
+   "bakkurosh",
+   ""
+  ],
+  [
+   "bakkurast",
+   ""
+  ],
+  [
+   "bakkurim",
+   ""
+  ],
+  [
+   "bakkurka",
+   ""
+  ],
+  [
+   "bakkurri",
+   ""
+  ],
+  [
+   "bakkuran",
+   ""
+  ],
+  [
+   "bakkurum",
+   ""
+  ],
+  [
+   "bakkurta",
+   ""
+  ],
+  [
+   "mabakkur",
+   ""
+  ],
+  [
+   "baraash",
+   ""
+  ],
+  [
+   "baraosh",
+   ""
+  ],
+  [
+   "baraast",
+   ""
+  ],
+  [
+   "baraim",
+   ""
+  ],
+  [
+   "baraka",
+   ""
+  ],
+  [
+   "barari",
+   ""
+  ],
+  [
+   "baraan",
+   ""
+  ],
+  [
+   "baraum",
+   ""
+  ],
+  [
+   "barata",
+   ""
+  ],
+  [
+   "mabara",
+   ""
+  ],
+  [
+   "barshash",
+   ""
+  ],
+  [
+   "barshosh",
+   ""
+  ],
+  [
+   "barshast",
+   ""
+  ],
+  [
+   "barshim",
+   ""
+  ],
+  [
+   "barshka",
+   ""
+  ],
+  [
+   "barshri",
+   ""
+  ],
+  [
+   "barshan",
+   ""
+  ],
+  [
+   "barshum",
+   ""
+  ],
+  [
+   "barshta",
+   ""
+  ],
+  [
+   "mabarsh",
+   ""
+  ],
+  [
+   "basaash",
+   ""
+  ],
+  [
+   "basaosh",
+   ""
+  ],
+  [
+   "basaast",
+   ""
+  ],
+  [
+   "basaim",
+   ""
+  ],
+  [
+   "basaka",
+   ""
+  ],
+  [
+   "basari",
+   ""
+  ],
+  [
+   "basaan",
+   ""
+  ],
+  [
+   "basaum",
+   ""
+  ],
+  [
+   "basata",
+   ""
+  ],
+  [
+   "mabasa",
+   ""
+  ],
+  [
+   "behash",
+   ""
+  ],
+  [
+   "behosh",
+   ""
+  ],
+  [
+   "behast",
+   ""
+  ],
+  [
+   "behim",
+   ""
+  ],
+  [
+   "behka",
+   ""
+  ],
+  [
+   "behri",
+   ""
+  ],
+  [
+   "behan",
+   ""
+  ],
+  [
+   "behum",
+   ""
+  ],
+  [
+   "behta",
+   ""
+  ],
+  [
+   "mabeh",
+   ""
+  ],
+  [
+   "bekash",
+   ""
+  ],
+  [
+   "bekosh",
+   ""
+  ],
+  [
+   "bekast",
+   ""
+  ],
+  [
+   "bekim",
+   ""
+  ],
+  [
+   "bekka",
+   ""
+  ],
+  [
+   "bekri",
+   ""
+  ],
+  [
+   "bekan",
+   ""
+  ],
+  [
+   "bekum",
+   ""
+  ],
+  [
+   "mabek",
+   ""
+  ],
+  [
+   "bektaash",
+   ""
+  ],
+  [
+   "bektaosh",
+   ""
+  ],
+  [
+   "bektaast",
+   ""
+  ],
+  [
+   "bektaim",
+   ""
+  ],
+  [
+   "bektaka",
+   ""
+  ],
+  [
+   "bektari",
+   ""
+  ],
+  [
+   "bektaan",
+   ""
+  ],
+  [
+   "bektaum",
+   ""
+  ],
+  [
+   "bektata",
+   ""
+  ],
+  [
+   "mabekta",
+   ""
+  ],
+  [
+   "bekyaash",
+   ""
+  ],
+  [
+   "bekyaosh",
+   ""
+  ],
+  [
+   "bekyaast",
+   ""
+  ],
+  [
+   "bekyaim",
+   ""
+  ],
+  [
+   "bekyaka",
+   ""
+  ],
+  [
+   "bekyari",
+   ""
+  ],
+  [
+   "bekyaan",
+   ""
+  ],
+  [
+   "bekyaum",
+   ""
+  ],
+  [
+   "bekyata",
+   ""
+  ],
+  [
+   "mabekya",
+   ""
+  ],
+  [
+   "belash",
+   ""
+  ],
+  [
+   "belosh",
+   ""
+  ],
+  [
+   "belast",
+   ""
+  ],
+  [
+   "belim",
+   ""
+  ],
+  [
+   "belka",
+   ""
+  ],
+  [
+   "belri",
+   ""
+  ],
+  [
+   "belan",
+   ""
+  ],
+  [
+   "belum",
+   ""
+  ],
+  [
+   "belta",
+   ""
+  ],
+  [
+   "mabel",
+   ""
+  ],
+  [
+   "bomash",
+   ""
+  ],
+  [
+   "bomosh",
+   ""
+  ],
+  [
+   "bomast",
+   ""
+  ],
+  [
+   "bomim",
+   ""
+  ],
+  [
+   "bomka",
+   ""
+  ],
+  [
+   "bomri",
+   ""
+  ],
+  [
+   "boman",
+   ""
+  ],
+  [
+   "bomum",
+   ""
+  ],
+  [
+   "bomta",
+   ""
+  ],
+  [
+   "mabom",
+   ""
+  ],
+  [
+   "borash",
+   ""
+  ],
+  [
+   "borosh",
+   ""
+  ],
+  [
+   "borast",
+   ""
+  ],
+  [
+   "borim",
+   ""
+  ],
+  [
+   "borka",
+   ""
+  ],
+  [
+   "borri",
+   ""
+  ],
+  [
+   "boran",
+   ""
+  ],
+  [
+   "borum",
+   ""
+  ],
+  [
+   "borta",
+   ""
+  ],
+  [
+   "mabor",
+   ""
+  ],
+  [
+   "bruash",
+   ""
+  ],
+  [
+   "bruosh",
+   ""
+  ],
+  [
+   "bruast",
+   ""
+  ],
+  [
+   "bruim",
+   ""
+  ],
+  [
+   "bruka",
+   ""
+  ],
+  [
+   "bruri",
+   ""
+  ],
+  [
+   "bruan",
+   ""
+  ],
+  [
+   "bruum",
+   ""
+  ],
+  [
+   "bruta",
+   ""
+  ],
+  [
+   "mabru",
+   ""
+  ],
+  [
+   "brutikash",
+   ""
+  ],
+  [
+   "brutikosh",
+   ""
+  ],
+  [
+   "brutikast",
+   ""
+  ],
+  [
+   "brutikim",
+   ""
+  ],
+  [
+   "brutikka",
+   ""
+  ],
+  [
+   "brutikri",
+   ""
+  ],
+  [
+   "brutikan",
+   ""
+  ],
+  [
+   "brutikum",
+   ""
+  ],
+  [
+   "brutikta",
+   ""
+  ],
+  [
+   "mabrutik",
+   ""
+  ],
+  [
+   "burash",
+   ""
+  ],
+  [
+   "burosh",
+   ""
+  ],
+  [
+   "burast",
+   ""
+  ],
+  [
+   "burim",
+   ""
+  ],
+  [
+   "burka",
+   ""
+  ],
+  [
+   "burri",
+   ""
+  ],
+  [
+   "buran",
+   ""
+  ],
+  [
+   "burum",
+   ""
+  ],
+  [
+   "burta",
+   ""
+  ],
+  [
+   "mabur",
+   ""
+  ],
+  [
+   "dalash",
+   ""
+  ],
+  [
+   "dalosh",
+   ""
+  ],
+  [
+   "dalast",
+   ""
+  ],
+  [
+   "dalim",
+   ""
+  ],
+  [
+   "dalka",
+   ""
+  ],
+  [
+   "dalri",
+   ""
+  ],
+  [
+   "dalan",
+   ""
+  ],
+  [
+   "dalum",
+   ""
+  ],
+  [
+   "dalta",
+   ""
+  ],
+  [
    "madal",
-   ""
+   ""
   ],
   [
    "daloash",
-   ""
+   ""
   ],
   [
    "daloosh",
-   ""
+   ""
   ],
   [
    "daloast",
-   ""
+   ""
   ],
   [
    "daloim",
-   ""
+   ""
   ],
   [
    "daloka",
-   ""
+   ""
   ],
   [
    "dalori",
-   ""
+   ""
   ],
   [
    "daloan",
-   ""
+   ""
   ],
   [
    "daloum",
-   ""
+   ""
   ],
   [
    "dalota",
-   ""
+   ""
   ],
   [
    "madalo",
-   ""
+   ""
   ],
   [
    "danash",
-   ""
+   ""
   ],
   [
    "danosh",
-   ""
+   ""
   ],
   [
    "danast",
-   ""
+   ""
   ],
   [
    "danka",
-   ""
+   ""
   ],
   [
    "danri",
-   ""
+   ""
   ],
   [
    "danan",
-   ""
+   ""
   ],
   [
    "danum",
-   ""
+   ""
   ],
   [
    "danta",
-   ""
+   ""
   ],
   [
    "madan",
-   ""
+   ""
   ],
   [
    "danimash",
-   ""
+   ""
   ],
   [
    "danimosh",
-   ""
+   ""
   ],
   [
    "danimast",
-   ""
+   ""
   ],
   [
    "danimim",
-   ""
+   ""
   ],
   [
    "danimka",
-   ""
+   ""
   ],
   [
    "danimri",
-   ""
+   ""
   ],
   [
    "daniman",
-   ""
+   ""
   ],
   [
    "danimum",
-   ""
+   ""
   ],
   [
    "danimta",
-   ""
+   ""
   ],
   [
    "madanim",
-   ""
+   ""
   ],
   [
    "dauash",
-   ""
+   ""
   ],
   [
    "dauosh",
-   ""
+   ""
   ],
   [
    "dauast",
-   ""
+   ""
   ],
   [
    "dauim",
-   ""
+   ""
   ],
   [
    "dauka",
-   ""
+   ""
   ],
   [
    "dauri",
-   ""
+   ""
   ],
   [
    "dauan",
-   ""
+   ""
   ],
   [
    "dauum",
-   ""
+   ""
   ],
   [
    "dauta",
-   ""
+   ""
   ],
   [
    "madau",
-   ""
+   ""
   ],
   [
    "dekash",
-   ""
+   ""
   ],
   [
    "dekosh",
-   ""
+   ""
   ],
   [
    "dekast",
-   ""
+   ""
   ],
   [
    "dekim",
-   ""
+   ""
   ],
   [
    "dekka",
-   ""
+   ""
   ],
   [
    "dekri",
-   ""
+   ""
   ],
   [
    "dekan",
-   ""
+   ""
   ],
   [
    "dekum",
-   ""
+   ""
   ],
   [
    "dekta",
-   ""
+   ""
   ],
   [
    "madek",
-   ""
+   ""
   ],
   [
    "deneash",
-   ""
+   ""
   ],
   [
    "deneosh",
-   ""
+   ""
   ],
   [
    "deneast",
-   ""
+   ""
   ],
   [
    "deneim",
-   ""
+   ""
   ],
   [
    "deneka",
-   ""
+   ""
   ],
   [
    "deneri",
-   ""
+   ""
   ],
   [
    "denean",
-   ""
+   ""
   ],
   [
    "deneum",
-   ""
+   ""
   ],
   [
    "deneta",
-   ""
+   ""
   ],
   [
    "madene",
-   ""
+   ""
   ],
   [
    "amaashu",
-   ""
+   ""
   ],
   [
    "amaashy",
-   "y"
+   "y"
   ],
   [
    "amaastu",
-   ""
+   ""
   ],
   [
    "amaasty",
-   "y"
+   "y"
   ],
   [
    "amaoshu",
-   ""
+   ""
   ],
   [
    "amaoshy",
-   "y"
+   "y"
   ],
   [
    "amaanu",
-   ""
+   ""
   ],
   [
    "amaany",
-   "y"
+   "y"
   ],
   [
    "amaimu",
-   ""
+   ""
   ],
   [
    "amaimy",
-   "y"
+   "y"
   ],
   [
    "amakau",
-   ""
+   ""
   ],
   [
    "amakay",
-   "y"
+   "y"
   ],
   [
    "amariu",
-   ""
+   ""
   ],
   [
    "amariy",
-   "y"
+   "y"
   ],
   [
    "amatau",
-   ""
+   ""
   ],
   [
    "amatay",
-   "y"
+   "y"
   ],
   [
    "amaumu",
-   ""
+   ""
   ],
   [
    "amaumy",
-   "y"
+   "y"
   ],
   [
    "amak",
-   "k"
+   "k"
   ],
   [
    "amaku",
-   ""
+   ""
   ],
   [
    "amaky",
-   "ky"
+   "ky"
   ],
   [
    "amal",
-   "l"
+   "l"
   ],
   [
    "amalu",
-   ""
+   ""
   ],
   [
    "amaly",
-   "ly"
+   "ly"
   ],
   [
    "aman",
-   "n"
+   "n"
   ],
   [
    "amanu",
-   ""
+   ""
   ],
   [
    "amany",
-   "ny"
+   "ny"
   ],
   [
    "amao",
-   ""
+   ""
   ],
   [
    "amaou",
-   ""
+   ""
   ],
   [
    "amaoy",
-   "oy"
+   "oy"
   ],
   [
    "amar",
-   "r"
+   "r"
   ],
   [
    "amaru",
-   ""
+   ""
   ],
   [
    "amary",
-   "ry"
+   "ry"
   ],
   [
    "amas",
-   "s"
+   "s"
   ],
   [
    "amasu",
-   ""
+   ""
   ],
   [
    "amasy",
-   "sy"
+   "sy"
   ],
   [
    "amat",
-   "t"
+   "t"
   ],
   [
    "amatu",
-   ""
+   ""
   ],
   [
    "amaty",
-   "ty"
+   "ty"
   ],
   [
    "amau",
-   ""
+   ""
   ],
   [
    "amauu",
-   ""
+   ""
   ],
   [
    "amauy",
-   "uy"
+   "uy"
   ],
   [
    "amay",
-   "y"
+   "y"
   ],
   [
    "amayu",
-   ""
+   ""
   ],
   [
    "amayy",
-   "yy"
+   "yy"
   ],
   [
    "aniashu",
-   ""
-  ],
-  [
-   "aniashy",
-   "y"
-  ],
-  [
-   "aniastu",
-   ""
-  ],
-  [
-   "aniasty",
-   "y"
-  ],
-  [
-   "anioshu",
-   ""
-  ],
-  [
-   "anioshy",
-   "y"
-  ],
-  [
-   "anianu",
-   ""
-  ],
-  [
-   "aniany",
-   "y"
-  ],
-  [
-   "aniimu",
-   ""
-  ],
-  [
-   "aniimy",
-   "y"
-  ],
-  [
-   "anikau",
-   ""
-  ],
-  [
-   "anikay",
-   "y"
-  ],
-  [
-   "aniriu",
-   ""
-  ],
-  [
-   "aniriy",
-   "y"
-  ],
-  [
-   "anitau",
-   ""
-  ],
-  [
-   "anitay",
-   "y"
-  ],
-  [
-   "aniumu",
-   ""
-  ],
-  [
-   "aniumy",
-   "y"
-  ],
-  [
-   "anik",
-   "k"
-  ],
-  [
-   "aniku",
-   ""
-  ],
-  [
-   "aniky",
-   "ky"
-  ],
-  [
-   "anil",
-   "l"
-  ],
-  [
-   "anilu",
-   ""
-  ],
-  [
-   "anily",
-   "ly"
-  ],
-  [
-   "anin",
-   "n"
-  ],
-  [
-   "aninu",
-   ""
-  ],
-  [
-   "aniny",
-   "ny"
-  ],
-  [
-   "anio",
-   ""
-  ],
-  [
-   "aniou",
-   ""
-  ],
-  [
-   "anioy",
-   "oy"
-  ],
-  [
-   "anir",
-   "r"
-  ],
-  [
-   "aniru",
-   ""
-  ],
-  [
-   "aniry",
-   "ry"
-  ],
-  [
-   "anis",
-   "s"
-  ],
-  [
-   "anisu",
-   ""
-  ],
-  [
-   "anisy",
-   "sy"
-  ],
-  [
-   "anit",
-   "t"
-  ],
-  [
-   "anitu",
-   ""
-  ],
-  [
-   "anity",
-   "ty"
-  ],
-  [
-   "aniu",
-   ""
-  ],
-  [
-   "aniuu",
-   ""
-  ],
-  [
-   "aniuy",
-   "uy"
-  ],
-  [
-   "aniy",
-   "y"
-  ],
-  [
-   "aniyu",
-   ""
-  ],
-  [
-   "aniyy",
-   "yy"
-  ],
-  [
-   "araashu",
-   ""
-  ],
-  [
-   "araashy",
-   "y"
-  ],
-  [
-   "araastu",
-   ""
-  ],
-  [
-   "araasty",
-   "y"
-  ],
-  [
-   "araoshu",
-   ""
-  ],
-  [
-   "araoshy",
-   "y"
-  ],
-  [
-   "araanu",
-   ""
-  ],
-  [
-   "araany",
-   "y"
-  ],
-  [
-   "araimu",
-   ""
-  ],
-  [
-   "araimy",
-   "y"
-  ],
-  [
-   "arakau",
-   ""
-  ],
-  [
-   "arakay",
-   "y"
-  ],
-  [
-   "arariu",
-   ""
-  ],
-  [
-   "arariy",
-   "y"
-  ],
-  [
-   "aratau",
-   ""
-  ],
-  [
-   "aratay",
-   "y"
-  ],
-  [
-   "araumu",
-   ""
-  ],
-  [
-   "araumy",
-   "y"
-  ],
-  [
-   "arak",
-   "k"
-  ],
-  [
-   "araku",
-   ""
-  ],
-  [
-   "araky",
-   "ky"
-  ],
-  [
-   "aral",
-   "l"
-  ],
-  [
-   "aralu",
-   ""
-  ],
-  [
-   "araly",
-   "ly"
-  ],
-  [
-   "aran",
-   "n"
-  ],
-  [
-   "aranu",
-   ""
-  ],
-  [
-   "arany",
-   "ny"
-  ],
-  [
-   "arao",
-   ""
-  ],
-  [
-   "araou",
-   ""
-  ],
-  [
-   "araoy",
-   "oy"
-  ],
-  [
-   "arar",
-   "r"
-  ],
-  [
-   "araru",
-   ""
-  ],
-  [
-   "arary",
-   "ry"
-  ],
-  [
-   "aras",
-   "s"
-  ],
-  [
-   "arasu",
-   ""
-  ],
-  [
-   "arasy",
-   "sy"
-  ],
-  [
-   "arat",
-   "t"
-  ],
-  [
-   "aratu",
-   ""
-  ],
-  [
-   "araty",
-   "ty"
-  ],
-  [
-   "arau",
-   ""
-  ],
-  [
-   "arauu",
-   ""
-  ],
-  [
-   "arauy",
-   "uy"
-  ],
-  [
-   "aray",
-   "y"
-  ],
-  [
-   "arayu",
-   ""
-  ],
-  [
-   "arayy",
-   "yy"
-  ],
-  [
-   "aruashu",
-   ""
-  ],
-  [
-   "aruashy",
-   "y"
-  ],
-  [
-   "aruastu",
-   ""
-  ],
-  [
-   "aruasty",
-   "y"
-  ],
-  [
-   "aruoshu",
-   ""
-  ],
-  [
-   "aruoshy",
-   "y"
-  ],
-  [
-   "aruanu",
-   ""
-  ],
-  [
-   "aruany",
-   "y"
-  ],
-  [
-   "aruimu",
-   ""
-  ],
-  [
-   "aruimy",
-   "y"
-  ],
-  [
-   "arukau",
-   ""
-  ],
-  [
-   "arukay",
-   "y"
-  ],
-  [
-   "aruriu",
-   ""
-  ],
-  [
-   "aruriy",
-   "y"
-  ],
-  [
-   "arutau",
-   ""
-  ],
-  [
-   "arutay",
-   "y"
-  ],
-  [
-   "aruumu",
-   ""
-  ],
-  [
-   "aruumy",
-   "y"
-  ],
-  [
-   "aruk",
-   "k"
-  ],
-  [
-   "aruku",
-   ""
-  ],
-  [
-   "aruky",
-   "ky"
-  ],
-  [
-   "arul",
-   "l"
-  ],
-  [
-   "arulu",
-   ""
-  ],
-  [
-   "aruly",
-   "ly"
-  ],
-  [
-   "arun",
-   "n"
-  ],
-  [
-   "arunu",
-   ""
-  ],
-  [
-   "aruny",
-   "ny"
-  ],
-  [
-   "aruo",
-   ""
-  ],
-  [
-   "aruou",
-   ""
-  ],
-  [
-   "aruoy",
-   "oy"
-  ],
-  [
-   "arur",
-   "r"
-  ],
-  [
-   "aruru",
-   ""
-  ],
-  [
-   "arury",
-   "ry"
-  ],
-  [
-   "arus",
-   "s"
-  ],
-  [
-   "arusu",
-   ""
-  ],
-  [
-   "arusy",
-   "sy"
-  ],
-  [
-   "arut",
-   "t"
-  ],
-  [
-   "arutu",
-   ""
-  ],
-  [
-   "aruty",
-   "ty"
-  ],
-  [
-   "aruu",
-   ""
-  ],
-  [
-   "aruuu",
-   ""
-  ],
-  [
-   "aruuy",
-   "uy"
-  ],
-  [
-   "aruy",
-   "y"
-  ],
-  [
-   "aruyu",
-   ""
-  ],
-  [
-   "aruyy",
-   "yy"
-  ],
-  [
-   "atenashu",
-   ""
-  ],
-  [
-   "atenashy",
-   "y"
-  ],
-  [
-   "atenastu",
-   ""
-  ],
-  [
-   "atenasty",
-   "y"
-  ],
-  [
-   "atenoshu",
-   ""
-  ],
-  [
-   "atenoshy",
-   "y"
-  ],
-  [
-   "atenanu",
-   ""
-  ],
-  [
-   "atenany",
-   "y"
-  ],
-  [
-   "atenimu",
-   ""
-  ],
-  [
-   "atenimy",
-   "y"
-  ],
-  [
-   "atenkau",
-   ""
-  ],
-  [
-   "atenkay",
-   "y"
-  ],
-  [
-   "atenriu",
-   ""
-  ],
-  [
-   "atenriy",
-   "y"
-  ],
-  [
-   "atentau",
-   ""
-  ],
-  [
-   "atentay",
-   "y"
-  ],
-  [
-   "atenumu",
-   ""
-  ],
-  [
-   "atenumy",
-   "y"
-  ],
-  [
-   "atenk",
-   "k"
-  ],
-  [
-   "atenku",
-   ""
-  ],
-  [
-   "atenky",
-   "ky"
-  ],
-  [
-   "atenl",
-   "l"
-  ],
-  [
-   "atenlu",
-   ""
-  ],
-  [
-   "atenly",
-   "ly"
-  ],
-  [
-   "atenn",
-   "n"
-  ],
-  [
-   "atennu",
-   ""
-  ],
-  [
-   "atenny",
-   "ny"
-  ],
-  [
-   "ateno",
-   ""
-  ],
-  [
-   "atenou",
-   ""
-  ],
-  [
-   "atenoy",
-   "oy"
-  ],
-  [
-   "atenr",
-   "r"
-  ],
-  [
-   "atenru",
-   ""
-  ],
-  [
-   "atenry",
-   "ry"
-  ],
-  [
-   "atens",
-   "s"
-  ],
-  [
-   "atensu",
-   ""
-  ],
-  [
-   "atensy",
-   "sy"
-  ],
-  [
-   "atent",
-   "t"
-  ],
-  [
-   "atentu",
-   ""
-  ],
-  [
-   "atenty",
-   "ty"
-  ],
-  [
-   "atenu",
-   ""
-  ],
-  [
-   "atenuu",
-   ""
-  ],
-  [
-   "atenuy",
-   "uy"
-  ],
-  [
-   "ateny",
-   "y"
-  ],
-  [
-   "atenyu",
-   ""
-  ],
-  [
-   "atenyy",
-   "yy"
-  ],
-  [
-   "baeashu",
-   ""
-  ],
-  [
-   "baeashy",
-   "y"
-  ],
-  [
-   "baeastu",
-   ""
-  ],
-  [
-   "baeasty",
-   "y"
-  ],
-  [
-   "baeoshu",
-   ""
-  ],
-  [
-   "baeoshy",
-   "y"
-  ],
-  [
-   "baeanu",
-   ""
-  ],
-  [
-   "baeany",
-   "y"
-  ],
-  [
-   "baeimu",
-   ""
-  ],
-  [
-   "baeimy",
-   "y"
-  ],
-  [
-   "baekau",
-   ""
-  ],
-  [
-   "baekay",
-   "y"
-  ],
-  [
-   "baeriu",
-   ""
-  ],
-  [
-   "baeriy",
-   "y"
-  ],
-  [
-   "baetau",
-   ""
-  ],
-  [
-   "baetay",
-   "y"
-  ],
-  [
-   "baeumu",
-   ""
-  ],
-  [
-   "baeumy",
-   "y"
-  ],
-  [
-   "baek",
-   "k"
-  ],
-  [
-   "baeku",
-   ""
-  ],
-  [
-   "baeky",
-   "ky"
-  ],
-  [
-   "bael",
-   "l"
-  ],
-  [
-   "baelu",
-   ""
-  ],
-  [
-   "baely",
-   "ly"
-  ],
-  [
-   "baen",
-   "n"
-  ],
-  [
-   "baenu",
-   ""
-  ],
-  [
-   "baeny",
-   "ny"
-  ],
-  [
-   "baeo",
-   ""
-  ],
-  [
-   "baeou",
-   ""
-  ],
-  [
-   "baeoy",
-   "oy"
-  ],
-  [
-   "baer",
-   "r"
-  ],
-  [
-   "baeru",
-   ""
-  ],
-  [
-   "baery",
-   "ry"
-  ],
-  [
-   "baes",
-   "s"
-  ],
-  [
-   "baesu",
-   ""
-  ],
-  [
-   "baesy",
-   "sy"
-  ],
-  [
-   "baet",
-   "t"
-  ],
-  [
-   "baetu",
-   ""
-  ],
-  [
-   "baety",
-   "ty"
-  ],
-  [
-   "baeu",
-   ""
-  ],
-  [
-   "baeuu",
-   ""
-  ],
-  [
-   "baeuy",
-   "uy"
-  ],
-  [
-   "baey",
-   "y"
-  ],
-  [
-   "baeyu",
-   ""
-  ],
-  [
-   "baeyy",
-   "yy"
-  ],
-  [
-   "baiashu",
-   ""
-  ],
-  [
-   "baiashy",
-   "y"
-  ],
-  [
-   "baiastu",
-   ""
-  ],
-  [
-   "baiasty",
-   "y"
-  ],
-  [
-   "baioshu",
-   ""
-  ],
-  [
-   "baioshy",
-   "y"
-  ],
-  [
-   "baianu",
-   ""
-  ],
-  [
-   "baiany",
-   "y"
-  ],
-  [
-   "baiimu",
-   ""
-  ],
-  [
-   "baiimy",
-   "y"
-  ],
-  [
-   "baikau",
-   ""
-  ],
-  [
-   "baikay",
-   "y"
-  ],
-  [
-   "bairiu",
-   ""
-  ],
-  [
-   "bairiy",
-   "y"
-  ],
-  [
-   "baitau",
-   ""
-  ],
-  [
-   "baitay",
-   "y"
-  ],
-  [
-   "baiumu",
-   ""
-  ],
-  [
-   "baiumy",
-   "y"
-  ],
-  [
-   "baik",
-   "k"
-  ],
-  [
-   "baiku",
-   ""
-  ],
-  [
-   "baiky",
-   "ky"
-  ],
-  [
-   "bail",
-   "l"
-  ],
-  [
-   "bailu",
-   ""
-  ],
-  [
-   "baily",
-   "ly"
-  ],
-  [
-   "bain",
-   "n"
-  ],
-  [
-   "bainu",
-   ""
-  ],
-  [
-   "bainy",
-   "ny"
-  ],
-  [
-   "baio",
-   ""
-  ],
-  [
-   "baiou",
-   ""
-  ],
-  [
-   "baioy",
-   "oy"
-  ],
-  [
-   "bairu",
-   ""
-  ],
-  [
-   "bairy",
-   "y"
-  ],
-  [
-   "bais",
-   "s"
-  ],
-  [
-   "baisu",
-   ""
-  ],
-  [
-   "baisy",
-   "sy"
-  ],
-  [
-   "bait",
-   "t"
-  ],
-  [
-   "baitu",
-   ""
-  ],
-  [
-   "baity",
-   "ty"
-  ],
-  [
-   "baiu",
-   ""
-  ],
-  [
-   "baiuu",
-   ""
-  ],
-  [
-   "baiuy",
-   "uy"
-  ],
-  [
-   "baiy",
-   "y"
-  ],
-  [
-   "baiyu",
-   ""
-  ],
-  [
-   "baiyy",
-   "yy"
-  ],
-  [
-   "bairashu",
-   ""
-  ],
-  [
-   "bairashy",
-   "y"
-  ],
-  [
-   "bairastu",
-   ""
-  ],
-  [
-   "bairasty",
-   "y"
-  ],
-  [
-   "bairoshu",
-   ""
-  ],
-  [
-   "bairoshy",
-   "y"
-  ],
-  [
-   "bairanu",
-   ""
-  ],
-  [
-   "bairany",
-   "y"
-  ],
-  [
-   "bairimu",
-   ""
-  ],
-  [
-   "bairimy",
-   "y"
-  ],
-  [
-   "bairkau",
-   ""
-  ],
-  [
-   "bairkay",
-   "y"
-  ],
-  [
-   "bairriu",
-   ""
-  ],
-  [
-   "bairriy",
-   "y"
-  ],
-  [
-   "bairtau",
-   ""
-  ],
-  [
-   "bairtay",
-   "y"
-  ],
-  [
-   "bairumu",
-   ""
-  ],
-  [
-   "bairumy",
-   "y"
-  ],
-  [
-   "bairk",
-   "k"
-  ],
-  [
-   "bairku",
-   ""
-  ],
-  [
-   "bairky",
-   "ky"
-  ],
-  [
-   "bairl",
-   "l"
-  ],
-  [
-   "bairlu",
-   ""
-  ],
-  [
-   "bairly",
-   "ly"
-  ],
-  [
-   "bairn",
-   "n"
-  ],
-  [
-   "bairnu",
-   ""
-  ],
-  [
-   "bairny",
-   "ny"
-  ],
-  [
-   "bairo",
-   ""
-  ],
-  [
-   "bairou",
-   ""
-  ],
-  [
-   "bairoy",
-   "oy"
-  ],
-  [
-   "bairr",
-   "r"
-  ],
-  [
-   "bairru",
-   ""
-  ],
-  [
-   "bairry",
-   "ry"
-  ],
-  [
-   "bairs",
-   "s"
-  ],
-  [
-   "bairsu",
-   ""
-  ],
-  [
-   "bairsy",
-   "sy"
-  ],
-  [
-   "bairt",
-   "t"
-  ],
-  [
-   "bairtu",
-   ""
-  ],
-  [
-   "bairty",
-   "ty"
-  ],
-  [
-   "bairuu",
-   ""
-  ],
-  [
-   "bairuy",
-   "uy"
-  ],
-  [
-   "bairyu",
-   ""
-  ],
-  [
-   "bairyy",
-   "yy"
-  ],
-  [
-   "bakkaashu",
-   ""
-  ],
-  [
-   "bakkaashy",
-   "y"
-  ],
-  [
-   "bakkaastu",
-   ""
-  ],
-  [
-   "bakkaasty",
-   "y"
-  ],
-  [
-   "bakkaoshu",
-   ""
-  ],
-  [
-   "bakkaoshy",
-   "y"
-  ],
-  [
-   "bakkaanu",
-   ""
-  ],
-  [
-   "bakkaany",
-   "y"
-  ],
-  [
-   "bakkaimu",
-   ""
-  ],
-  [
-   "bakkaimy",
-   "y"
-  ],
-  [
-   "bakkakau",
-   ""
-  ],
-  [
-   "bakkakay",
-   "y"
-  ],
-  [
-   "bakkariu",
-   ""
-  ],
-  [
-   "bakkariy",
-   "y"
-  ],
-  [
-   "bakkatau",
-   ""
-  ],
-  [
-   "bakkatay",
-   "y"
-  ],
-  [
-   "bakkaumu",
-   ""
-  ],
-  [
-   "bakkaumy",
-   "y"
-  ],
-  [
-   "bakkak",
-   "k"
-  ],
-  [
-   "bakkaku",
-   ""
-  ],
-  [
-   "bakkaky",
-   "ky"
-  ],
-  [
-   "bakkal",
-   "l"
-  ],
-  [
-   "bakkalu",
-   ""
-  ],
-  [
-   "bakkaly",
-   "ly"
-  ],
-  [
-   "bakkan",
-   "n"
-  ],
-  [
-   "bakkanu",
-   ""
-  ],
-  [
-   "bakkany",
-   "ny"
-  ],
-  [
-   "bakkao",
-   ""
-  ],
-  [
-   "bakkaou",
-   ""
-  ],
-  [
-   "bakkaoy",
-   "oy"
-  ],
-  [
-   "bakkar",
-   "r"
-  ],
-  [
-   "bakkaru",
-   ""
-  ],
-  [
-   "bakkary",
-   "ry"
-  ],
-  [
-   "bakkas",
-   "s"
-  ],
-  [
-   "bakkasu",
-   ""
-  ],
-  [
-   "bakkasy",
-   "sy"
-  ],
-  [
-   "bakkat",
-   "t"
-  ],
-  [
-   "bakkatu",
-   ""
-  ],
-  [
-   "bakkaty",
-   "ty"
-  ],
-  [
-   "bakkau",
-   ""
-  ],
-  [
-   "bakkauu",
-   ""
-  ],
-  [
-   "bakkauy",
-   "uy"
-  ],
-  [
-   "bakkay",
-   "y"
-  ],
-  [
-   "bakkayu",
-   ""
-  ],
-  [
-   "bakkayy",
-   "yy"
-  ],
-  [
-   "bakkurashu",
-   ""
-  ],
-  [
-   "bakkurashy",
-   "y"
-  ],
-  [
-   "bakkurastu",
-   ""
-  ],
-  [
-   "bakkurasty",
-   "y"
-  ],
-  [
-   "bakkuroshu",
-   ""
-  ],
-  [
-   "bakkuroshy",
-   "y"
-  ],
-  [
-   "bakkuranu",
-   ""
-  ],
-  [
-   "bakkurany",
-   "y"
-  ],
-  [
-   "bakkurimu",
-   ""
-  ],
-  [
-   "bakkurimy",
-   "y"
-  ],
-  [
-   "bakkurkau",
-   ""
-  ],
-  [
-   "bakkurkay",
-   "y"
-  ],
-  [
-   "bakkurriu",
-   ""
-  ],
-  [
-   "bakkurriy",
-   "y"
-  ],
-  [
-   "bakkurtau",
-   ""
-  ],
-  [
-   "bakkurtay",
-   "y"
-  ],
-  [
-   "bakkurumu",
-   ""
-  ],
-  [
-   "bakkurumy",
-   "y"
-  ],
-  [
-   "bakkurk",
-   "k"
-  ],
-  [
-   "bakkurku",
-   ""
-  ],
-  [
-   "bakkurky",
-   "ky"
-  ],
-  [
-   "bakkurl",
-   "l"
-  ],
-  [
-   "bakkurlu",
-   ""
-  ],
-  [
-   "bakkurly",
-   "ly"
-  ],
-  [
-   "bakkurn",
-   "n"
-  ],
-  [
-   "bakkurnu",
-   ""
-  ],
-  [
-   "bakkurny",
-   "ny"
-  ],
-  [
-   "bakkuro",
-   ""
-  ],
-  [
-   "bakkurou",
-   ""
-  ],
-  [
-   "bakkuroy",
-   "oy"
-  ],
-  [
-   "bakkurr",
-   "r"
-  ],
-  [
-   "bakkurru",
-   ""
-  ],
-  [
-   "bakkurry",
-   "ry"
-  ],
-  [
-   "bakkurs",
-   "s"
-  ],
-  [
-   "bakkursu",
-   ""
-  ],
-  [
-   "bakkursy",
-   "sy"
-  ],
-  [
-   "bakkurt",
-   "t"
-  ],
-  [
-   "bakkurtu",
-   ""
-  ],
-  [
-   "bakkurty",
-   "ty"
-  ],
-  [
-   "bakkuru",
-   ""
-  ],
-  [
-   "bakkuruu",
-   ""
-  ],
-  [
-   "bakkuruy",
-   "uy"
-  ],
-  [
-   "bakkury",
-   "y"
-  ],
-  [
-   "bakkuryu",
-   ""
-  ],
-  [
-   "bakkuryy",
-   "yy"
-  ],
-  [
-   "baraashu",
-   ""
-  ],
-  [
-   "baraashy",
-   "y"
-  ],
-  [
-   "baraastu",
-   ""
-  ],
-  [
-   "baraasty",
-   "y"
-  ],
-  [
-   "baraoshu",
-   ""
-  ],
-  [
-   "baraoshy",
-   "y"
-  ],
-  [
-   "baraanu",
-   ""
-  ],
-  [
-   "baraany",
-   "y"
-  ],
-  [
-   "baraimu",
-   ""
-  ],
-  [
-   "baraimy",
-   "y"
-  ],
-  [
-   "barakau",
-   ""
-  ],
-  [
-   "barakay",
-   "y"
-  ],
-  [
-   "barariu",
-   ""
-  ],
-  [
-   "barariy",
-   "y"
-  ],
-  [
-   "baratau",
-   ""
-  ],
-  [
-   "baratay",
-   "y"
-  ],
-  [
-   "baraumu",
-   ""
-  ],
-  [
-   "baraumy",
-   "y"
-  ],
-  [
-   "barak",
-   "k"
-  ],
-  [
-   "baraku",
-   ""
-  ],
-  [
-   "baraky",
-   "ky"
-  ],
-  [
-   "baral",
-   "l"
-  ],
-  [
-   "baralu",
-   ""
-  ],
-  [
-   "baraly",
-   "ly"
-  ],
-  [
-   "baran",
-   "n"
-  ],
-  [
-   "baranu",
-   ""
-  ],
-  [
-   "barany",
-   "ny"
-  ],
-  [
-   "barao",
-   ""
-  ],
-  [
-   "baraou",
-   ""
-  ],
-  [
-   "baraoy",
-   "oy"
-  ],
-  [
-   "barar",
-   "r"
-  ],
-  [
-   "bararu",
-   ""
-  ],
-  [
-   "barary",
-   "ry"
-  ],
-  [
-   "baras",
-   "s"
-  ],
-  [
-   "barasu",
-   ""
-  ],
-  [
-   "barasy",
-   "sy"
-  ],
-  [
-   "barat",
-   "t"
-  ],
-  [
-   "baratu",
-   ""
-  ],
-  [
-   "baraty",
-   "ty"
-  ],
-  [
-   "barau",
-   ""
-  ],
-  [
-   "barauu",
-   ""
-  ],
-  [
-   "barauy",
-   "uy"
-  ],
-  [
-   "baray",
-   "y"
-  ],
-  [
-   "barayu",
-   ""
-  ],
-  [
-   "barayy",
-   "yy"
-  ],
-  [
-   "barshashu",
-   ""
-  ],
-  [
-   "barshashy",
-   "y"
-  ],
-  [
-   "barshastu",
-   ""
-  ],
-  [
-   "barshasty",
-   "y"
-  ],
-  [
-   "barshoshu",
-   ""
-  ],
-  [
-   "barshoshy",
-   "y"
-  ],
-  [
-   "barshanu",
-   ""
-  ],
-  [
-   "barshany",
-   "y"
-  ],
-  [
-   "barshimu",
-   ""
-  ],
-  [
-   "barshimy",
-   "y"
-  ],
-  [
-   "barshkau",
-   ""
-  ],
-  [
-   "barshkay",
-   "y"
-  ],
-  [
-   "barshriu",
-   ""
-  ],
-  [
-   "barshriy",
-   "y"
-  ],
-  [
-   "barshtau",
-   ""
-  ],
-  [
-   "barshtay",
-   "y"
-  ],
-  [
-   "barshumu",
-   ""
-  ],
-  [
-   "barshumy",
-   "y"
-  ],
-  [
-   "barshk",
-   "k"
-  ],
-  [
-   "barshku",
-   ""
-  ],
-  [
-   "barshky",
-   "ky"
-  ],
-  [
-   "barshl",
-   "l"
-  ],
-  [
-   "barshlu",
-   ""
-  ],
-  [
-   "barshly",
-   "ly"
-  ],
-  [
-   "barshn",
-   "n"
-  ],
-  [
-   "barshnu",
-   ""
-  ],
-  [
-   "barshny",
-   "ny"
-  ],
-  [
-   "barsho",
-   ""
-  ],
-  [
-   "barshou",
-   ""
-  ],
-  [
-   "barshoy",
-   "oy"
-  ],
-  [
-   "barshr",
-   "r"
-  ],
-  [
-   "barshru",
-   ""
-  ],
-  [
-   "barshry",
-   "ry"
-  ],
-  [
-   "barshs",
-   "s"
-  ],
-  [
-   "barshsu",
-   ""
-  ],
-  [
-   "barshsy",
-   "sy"
-  ],
-  [
-   "barsht",
-   "t"
-  ],
-  [
-   "barshtu",
-   ""
-  ],
-  [
-   "barshty",
-   "ty"
-  ],
-  [
-   "barshu",
-   ""
-  ],
-  [
-   "barshuu",
-   ""
-  ],
-  [
-   "barshuy",
-   "uy"
-  ],
-  [
-   "barshy",
-   "y"
-  ],
-  [
-   "barshyu",
-   ""
-  ],
-  [
-   "barshyy",
-   "yy"
-  ],
-  [
-   "basaashu",
-   ""
-  ],
-  [
-   "basaashy",
-   "y"
-  ],
-  [
-   "basaastu",
-   ""
-  ],
-  [
-   "basaasty",
-   "y"
-  ],
-  [
-   "basaoshu",
-   ""
-  ],
-  [
-   "basaoshy",
-   "y"
-  ],
-  [
-   "basaanu",
-   ""
-  ],
-  [
-   "basaany",
-   "y"
-  ],
-  [
-   "basaimu",
-   ""
-  ],
-  [
-   "basaimy",
-   "y"
-  ],
-  [
-   "basakau",
-   ""
-  ],
-  [
-   "basakay",
-   "y"
-  ],
-  [
-   "basariu",
-   ""
-  ],
-  [
-   "basariy",
-   "y"
-  ],
-  [
-   "basatau",
-   ""
-  ],
-  [
-   "basatay",
-   "y"
-  ],
-  [
-   "basaumu",
-   ""
-  ],
-  [
-   "basaumy",
-   "y"
-  ],
-  [
-   "basak",
-   "k"
-  ],
-  [
-   "basaku",
-   ""
-  ],
-  [
-   "basaky",
-   "ky"
-  ],
-  [
-   "basal",
-   "l"
-  ],
-  [
-   "basalu",
-   ""
-  ],
-  [
-   "basaly",
-   "ly"
-  ],
-  [
-   "basan",
-   "n"
-  ],
-  [
-   "basanu",
-   ""
-  ],
-  [
-   "basany",
-   "ny"
-  ],
-  [
-   "basao",
-   ""
-  ],
-  [
-   "basaou",
-   ""
-  ],
-  [
-   "basaoy",
-   "oy"
-  ],
-  [
-   "basar",
-   "r"
-  ],
-  [
-   "basaru",
-   ""
-  ],
-  [
-   "basary",
-   "ry"
-  ],
-  [
-   "basas",
-   "s"
-  ],
-  [
-   "basasu",
-   ""
-  ],
-  [
-   "basasy",
-   "sy"
-  ],
-  [
-   "basat",
-   "t"
-  ],
-  [
-   "basatu",
-   ""
-  ],
-  [
-   "basaty",
-   "ty"
-  ],
-  [
-   "basau",
-   ""
-  ],
-  [
-   "basauu",
-   ""
-  ],
-  [
-   "basauy",
-   "uy"
-  ],
-  [
-   "basay",
-   "y"
-  ],
-  [
-   "basayu",
-   ""
-  ],
-  [
-   "basayy",
-   "yy"
-  ],
-  [
-   "behashu",
-   ""
-  ],
-  [
-   "behashy",
-   "y"
-  ],
-  [
-   "behastu",
-   ""
-  ],
-  [
-   "behasty",
-   "y"
-  ],
-  [
-   "behoshu",
-   ""
-  ],
-  [
-   "behoshy",
-   "y"
-  ],
-  [
-   "behanu",
-   ""
-  ],
-  [
-   "behany",
-   "y"
-  ],
-  [
-   "behimu",
-   ""
-  ],
-  [
-   "behimy",
-   "y"
-  ],
-  [
-   "behkau",
-   ""
-  ],
-  [
-   "behkay",
-   "y"
-  ],
-  [
-   "behriu",
-   ""
-  ],
-  [
-   "behriy",
-   "y"
-  ],
-  [
-   "behtau",
-   ""
-  ],
-  [
-   "behtay",
-   "y"
-  ],
-  [
-   "behumu",
-   ""
-  ],
-  [
-   "behumy",
-   "y"
-  ],
-  [
-   "behk",
-   "k"
-  ],
-  [
-   "behku",
-   ""
-  ],
-  [
-   "behky",
-   "ky"
-  ],
-  [
-   "behl",
-   "l"
-  ],
-  [
-   "behlu",
-   ""
-  ],
-  [
-   "behly",
-   "ly"
-  ],
-  [
-   "behn",
-   "n"
-  ],
-  [
-   "behnu",
-   ""
-  ],
-  [
-   "behny",
-   "ny"
-  ],
-  [
-   "beho",
-   ""
-  ],
-  [
-   "behou",
-   ""
-  ],
-  [
-   "behoy",
-   "oy"
-  ],
-  [
-   "behr",
-   "r"
-  ],
-  [
-   "behru",
-   ""
-  ],
-  [
-   "behry",
-   "ry"
-  ],
-  [
-   "behs",
-   "s"
-  ],
-  [
-   "behsu",
-   ""
-  ],
-  [
-   "behsy",
-   "sy"
-  ],
-  [
-   "beht",
-   "t"
-  ],
-  [
-   "behtu",
-   ""
-  ],
-  [
-   "behty",
-   "ty"
-  ],
-  [
-   "behu",
-   ""
-  ],
-  [
-   "behuu",
-   ""
-  ],
-  [
-   "behuy",
-   "uy"
-  ],
-  [
-   "behy",
-   "y"
-  ],
-  [
-   "behyu",
-   ""
-  ],
-  [
-   "behyy",
-   "yy"
-  ],
-  [
-   "bekashu",
-   ""
-  ],
-  [
-   "bekashy",
-   "y"
-  ],
-  [
-   "bekastu",
-   ""
-  ],
-  [
-   "bekasty",
-   "y"
-  ],
-  [
-   "bekoshu",
-   ""
-  ],
-  [
-   "bekoshy",
-   "y"
-  ],
-  [
-   "bekanu",
-   ""
-  ],
-  [
-   "bekany",
-   "y"
-  ],
-  [
-   "bekimu",
-   ""
-  ],
-  [
-   "bekimy",
-   "y"
-  ],
-  [
-   "bekkau",
-   ""
-  ],
-  [
-   "bekkay",
-   "y"
-  ],
-  [
-   "bekriu",
-   ""
-  ],
-  [
-   "bekriy",
-   "y"
-  ],
-  [
-   "bektau",
-   ""
-  ],
-  [
-   "bektay",
-   "y"
-  ],
-  [
-   "bekumu",
-   ""
-  ],
-  [
-   "bekumy",
-   "y"
-  ],
-  [
-   "bekk",
-   "k"
-  ],
-  [
-   "bekku",
-   ""
-  ],
-  [
-   "bekky",
-   "ky"
-  ],
-  [
-   "bekl",
-   "l"
-  ],
-  [
-   "beklu",
-   ""
-  ],
-  [
-   "bekly",
-   "ly"
-  ],
-  [
-   "bekn",
-   "n"
-  ],
-  [
-   "beknu",
-   ""
-  ],
-  [
-   "bekny",
-   "ny"
-  ],
-  [
-   "beko",
-   ""
-  ],
-  [
-   "bekou",
-   ""
-  ],
-  [
-   "bekoy",
-   "oy"
-  ],
-  [
-   "bekr",
-   "r"
-  ],
-  [
-   "bekru",
-   ""
-  ],
-  [
-   "bekry",
-   "ry"
-  ],
-  [
-   "beks",
-   "s"
-  ],
-  [
-   "beksu",
-   ""
-  ],
-  [
-   "beksy",
-   "sy"
-  ],
-  [
-   "bekt",
-   "t"
-  ],
-  [
-   "bektu",
-   ""
-  ],
-  [
-   "bekty",
-   "ty"
-  ],
-  [
-   "beku",
-   ""
-  ],
-  [
-   "bekuu",
-   ""
-  ],
-  [
-   "bekuy",
-   "uy"
-  ],
-  [
-   "beky",
-   "y"
-  ],
-  [
-   "bekyu",
-   ""
-  ],
-  [
-   "bekyy",
-   "yy"
-  ],
-  [
-   "bektaashu",
-   ""
-  ],
-  [
-   "bektaashy",
-   "y"
-  ],
-  [
-   "bektaastu",
-   ""
-  ],
-  [
-   "bektaasty",
-   "y"
-  ],
-  [
-   "bektaoshu",
-   ""
-  ],
-  [
-   "bektaoshy",
-   "y"
-  ],
-  [
-   "bektaanu",
-   ""
-  ],
-  [
-   "bektaany",
-   "y"
-  ],
-  [
-   "bektaimu",
-   ""
-  ],
-  [
-   "bektaimy",
-   "y"
-  ],
-  [
-   "bektakau",
-   ""
-  ],
-  [
-   "bektakay",
-   "y"
-  ],
-  [
-   "bektariu",
-   ""
-  ],
-  [
-   "bektariy",
-   "y"
-  ],
-  [
-   "bektatau",
-   ""
-  ],
-  [
-   "bektatay",
-   "y"
-  ],
-  [
-   "bektaumu",
-   ""
-  ],
-  [
-   "bektaumy",
-   "y"
-  ],
-  [
-   "bektak",
-   "k"
-  ],
-  [
-   "bektaku",
-   ""
-  ],
-  [
-   "bektaky",
-   "ky"
-  ],
-  [
-   "bektal",
-   "l"
-  ],
-  [
-   "bektalu",
-   ""
-  ],
-  [
-   "bektaly",
-   "ly"
-  ],
-  [
-   "bektan",
-   "n"
-  ],
-  [
-   "bektanu",
-   ""
-  ],
-  [
-   "bektany",
-   "ny"
-  ],
-  [
-   "bektao",
-   ""
-  ],
-  [
-   "bektaou",
-   ""
-  ],
-  [
-   "bektaoy",
-   "oy"
-  ],
-  [
-   "bektar",
-   "r"
-  ],
-  [
-   "bektaru",
-   ""
-  ],
-  [
-   "bektary",
-   "ry"
-  ],
-  [
-   "bektas",
-   "s"
-  ],
-  [
-   "bektasu",
-   ""
-  ],
-  [
-   "bektasy",
-   "sy"
-  ],
-  [
-   "bektat",
-   "t"
-  ],
-  [
-   "bektatu",
-   ""
-  ],
-  [
-   "bektaty",
-   "ty"
-  ],
-  [
-   "bektauu",
-   ""
-  ],
-  [
-   "bektauy",
-   "uy"
-  ],
-  [
-   "bektayu",
-   ""
-  ],
-  [
-   "bektayy",
-   "yy"
-  ],
-  [
-   "bekyaashu",
-   ""
-  ],
-  [
-   "bekyaashy",
-   "y"
-  ],
-  [
-   "bekyaastu",
-   ""
-  ],
-  [
-   "bekyaasty",
-   "y"
-  ],
-  [
-   "bekyaoshu",
-   ""
-  ],
-  [
-   "bekyaoshy",
-   "y"
-  ],
-  [
-   "bekyaanu",
-   ""
-  ],
-  [
-   "bekyaany",
-   "y"
-  ],
-  [
-   "bekyaimu",
-   ""
-  ],
-  [
-   "bekyaimy",
-   "y"
-  ],
-  [
-   "bekyakau",
-   ""
-  ],
-  [
-   "bekyakay",
-   "y"
-  ],
-  [
-   "bekyariu",
-   ""
-  ],
-  [
-   "bekyariy",
-   "y"
-  ],
-  [
-   "bekyatau",
-   ""
-  ],
-  [
-   "bekyatay",
-   "y"
-  ],
-  [
-   "bekyaumu",
-   ""
-  ],
-  [
-   "bekyaumy",
-   "y"
-  ],
-  [
-   "bekyak",
-   "k"
-  ],
-  [
-   "bekyaku",
-   ""
-  ],
-  [
-   "bekyaky",
-   "ky"
-  ],
-  [
-   "bekyal",
-   "l"
-  ],
-  [
-   "bekyalu",
-   ""
-  ],
-  [
-   "bekyaly",
-   "ly"
-  ],
-  [
-   "bekyan",
-   "n"
-  ],
-  [
-   "bekyanu",
-   ""
-  ],
-  [
-   "bekyany",
-   "ny"
-  ],
-  [
-   "bekyao",
-   ""
-  ],
-  [
-   "bekyaou",
-   ""
-  ],
-  [
-   "bekyaoy",
-   "oy"
-  ],
-  [
-   "bekyar",
-   "r"
-  ],
-  [
-   "bekyaru",
-   ""
-  ],
-  [
-   "bekyary",
-   "ry"
-  ],
-  [
-   "bekyas",
-   "s"
-  ],
-  [
-   "bekyasu",
-   ""
-  ],
-  [
-   "bekyasy",
-   "sy"
-  ],
-  [
-   "bekyat",
-   "t"
-  ],
-  [
-   "bekyatu",
-   ""
-  ],
-  [
-   "bekyaty",
-   "ty"
-  ],
-  [
-   "bekyau",
-   ""
-  ],
-  [
-   "bekyauu",
-   ""
-  ],
-  [
-   "bekyauy",
-   "uy"
-  ],
-  [
-   "bekyay",
-   "y"
-  ],
-  [
-   "bekyayu",
-   ""
-  ],
-  [
-   "bekyayy",
-   "yy"
-  ],
-  [
-   "belashu",
-   ""
-  ],
-  [
-   "belashy",
-   "y"
-  ],
-  [
-   "belastu",
-   ""
-  ],
-  [
-   "belasty",
-   "y"
-  ],
-  [
-   "beloshu",
-   ""
-  ],
-  [
-   "beloshy",
-   "y"
-  ],
-  [
-   "belanu",
-   ""
-  ],
-  [
-   "belany",
-   "y"
-  ],
-  [
-   "belimu",
-   ""
-  ],
-  [
-   "belimy",
-   "y"
-  ],
-  [
-   "belkau",
-   ""
-  ],
-  [
-   "belkay",
-   "y"
-  ],
-  [
-   "belriu",
-   ""
-  ],
-  [
-   "belriy",
-   "y"
-  ],
-  [
-   "beltau",
-   ""
-  ],
-  [
-   "beltay",
-   "y"
-  ],
-  [
-   "belumu",
-   ""
-  ],
-  [
-   "belumy",
-   "y"
-  ],
-  [
-   "belk",
-   "k"
-  ],
-  [
-   "belku",
-   ""
-  ],
-  [
-   "belky",
-   "ky"
-  ],
-  [
-   "bell",
-   "l"
-  ],
-  [
-   "bellu",
-   ""
-  ],
-  [
-   "belly",
-   "ly"
-  ],
-  [
-   "beln",
-   "n"
-  ],
-  [
-   "belnu",
-   ""
-  ],
-  [
-   "belny",
-   "ny"
-  ],
-  [
-   "belo",
-   ""
-  ],
-  [
-   "belou",
-   ""
-  ],
-  [
-   "beloy",
-   "oy"
-  ],
-  [
-   "belr",
-   "r"
-  ],
-  [
-   "belru",
-   ""
-  ],
-  [
-   "belry",
-   "ry"
-  ],
-  [
-   "bels",
-   "s"
-  ],
-  [
-   "belsu",
-   ""
-  ],
-  [
-   "belsy",
-   "sy"
-  ],
-  [
-   "belt",
-   "t"
-  ],
-  [
-   "beltu",
-   ""
-  ],
-  [
-   "belty",
-   "ty"
-  ],
-  [
-   "belu",
-   ""
-  ],
-  [
-   "beluu",
-   ""
-  ],
-  [
-   "beluy",
-   "uy"
-  ],
-  [
-   "bely",
-   "y"
-  ],
-  [
-   "belyu",
-   ""
-  ],
-  [
-   "belyy",
-   "yy"
-  ],
-  [
-   "bomashu",
-   ""
-  ],
-  [
-   "bomashy",
-   "y"
-  ],
-  [
-   "bomastu",
-   ""
-  ],
-  [
-   "bomasty",
-   "y"
-  ],
-  [
-   "bomoshu",
-   ""
-  ],
-  [
-   "bomoshy",
-   "y"
-  ],
-  [
-   "bomanu",
-   ""
-  ],
-  [
-   "bomany",
-   "y"
-  ],
-  [
-   "bomimu",
-   ""
-  ],
-  [
-   "bomimy",
-   "y"
-  ],
-  [
-   "bomkau",
-   ""
-  ],
-  [
-   "bomkay",
-   "y"
-  ],
-  [
-   "bomriu",
-   ""
-  ],
-  [
-   "bomriy",
-   "y"
-  ],
-  [
-   "bomtau",
-   ""
-  ],
-  [
-   "bomtay",
-   "y"
-  ],
-  [
-   "bomumu",
-   ""
-  ],
-  [
-   "bomumy",
-   "y"
-  ],
-  [
-   "bomk",
-   "k"
-  ],
-  [
-   "bomku",
-   ""
-  ],
-  [
-   "bomky",
-   "ky"
-  ],
-  [
-   "boml",
-   "l"
-  ],
-  [
-   "bomlu",
-   ""
-  ],
-  [
-   "bomly",
-   "ly"
-  ],
-  [
-   "bomn",
-   "n"
-  ],
-  [
-   "bomnu",
-   ""
-  ],
-  [
-   "bomny",
-   "ny"
-  ],
-  [
-   "bomo",
-   ""
-  ],
-  [
-   "bomou",
-   ""
-  ],
-  [
-   "bomoy",
-   "oy"
-  ],
-  [
-   "bomr",
-   "r"
-  ],
-  [
-   "bomru",
-   ""
-  ],
-  [
-   "bomry",
-   "ry"
-  ],
-  [
-   "boms",
-   "s"
-  ],
-  [
-   "bomsu",
-   ""
-  ],
-  [
-   "bomsy",
-   "sy"
-  ],
-  [
-   "bomt",
-   "t"
-  ],
-  [
-   "bomtu",
-   ""
-  ],
-  [
-   "bomty",
-   "ty"
-  ],
-  [
-   "bomu",
-   ""
-  ],
-  [
-   "bomuu",
-   ""
-  ],
-  [
-   "bomuy",
-   "uy"
-  ],
-  [
-   "bomy",
-   "y"
-  ],
-  [
-   "bomyu",
-   ""
-  ],
-  [
-   "bomyy",
-   "yy"
-  ],
-  [
-   "borashu",
-   ""
-  ],
-  [
-   "borashy",
-   "y"
-  ],
-  [
-   "borastu",
-   ""
-  ],
-  [
-   "borasty",
-   "y"
-  ],
-  [
-   "boroshu",
-   ""
-  ],
-  [
-   "boroshy",
-   "y"
-  ],
-  [
-   "boranu",
-   ""
-  ],
-  [
-   "borany",
-   "y"
-  ],
-  [
-   "borimu",
-   ""
-  ],
-  [
-   "borimy",
-   "y"
-  ],
-  [
-   "borkau",
-   ""
-  ],
-  [
-   "borkay",
-   "y"
-  ],
-  [
-   "borriu",
-   ""
-  ],
-  [
-   "borriy",
-   "y"
-  ],
-  [
-   "bortau",
-   ""
-  ],
-  [
-   "bortay",
-   "y"
-  ],
-  [
-   "borumu",
-   ""
-  ],
-  [
-   "borumy",
-   "y"
-  ],
-  [
-   "bork",
-   "k"
-  ],
-  [
-   "borku",
-   ""
-  ],
-  [
-   "borky",
-   "ky"
-  ],
-  [
-   "borl",
-   "l"
-  ],
-  [
-   "borlu",
-   ""
-  ],
-  [
-   "borly",
-   "ly"
-  ],
-  [
-   "born",
-   "n"
-  ],
-  [
-   "bornu",
-   ""
-  ],
-  [
-   "borny",
-   "ny"
-  ],
-  [
-   "boro",
-   ""
-  ],
-  [
-   "borou",
-   ""
-  ],
-  [
-   "boroy",
-   "oy"
-  ],
-  [
-   "borr",
-   "r"
-  ],
-  [
-   "borru",
-   ""
-  ],
-  [
-   "borry",
-   "ry"
-  ],
-  [
-   "bors",
-   "s"
-  ],
-  [
-   "borsu",
-   ""
-  ],
-  [
-   "borsy",
-   "sy"
-  ],
-  [
-   "bort",
-   "t"
-  ],
-  [
-   "bortu",
-   ""
-  ],
-  [
-   "borty",
-   "ty"
-  ],
-  [
-   "boru",
-   ""
-  ],
-  [
-   "boruu",
-   ""
-  ],
-  [
-   "boruy",
-   "uy"
-  ],
-  [
-   "bory",
-   "y"
-  ],
-  [
-   "boryu",
-   ""
-  ],
-  [
-   "boryy",
-   "yy"
-  ],
-  [
-   "bruashu",
-   ""
-  ],
-  [
-   "bruashy",
-   "y"
-  ],
-  [
-   "bruastu",
-   ""
-  ],
-  [
-   "bruasty",
-   "y"
-  ],
-  [
-   "bruoshu",
-   ""
-  ],
-  [
-   "bruoshy",
-   "y"
-  ],
-  [
-   "bruanu",
-   ""
-  ],
-  [
-   "bruany",
-   "y"
-  ],
-  [
-   "bruimu",
-   ""
-  ],
-  [
-   "bruimy",
-   "y"
-  ],
-  [
-   "brukau",
-   ""
-  ],
-  [
-   "brukay",
-   "y"
-  ],
-  [
-   "bruriu",
-   ""
-  ],
-  [
-   "bruriy",
-   "y"
-  ],
-  [
-   "brutau",
-   ""
-  ],
-  [
-   "brutay",
-   "y"
-  ],
-  [
-   "bruumu",
-   ""
-  ],
-  [
-   "bruumy",
-   "y"
-  ],
-  [
-   "bruk",
-   "k"
-  ],
-  [
-   "bruku",
-   ""
-  ],
-  [
-   "bruky",
-   "ky"
-  ],
-  [
-   "brul",
-   "l"
-  ],
-  [
-   "brulu",
-   ""
-  ],
-  [
-   "bruly",
-   "ly"
-  ],
-  [
-   "brun",
-   "n"
-  ],
-  [
-   "brunu",
-   ""
-  ],
-  [
-   "bruny",
-   "ny"
-  ],
-  [
-   "bruo",
-   ""
-  ],
-  [
-   "bruou",
-   ""
-  ],
-  [
-   "bruoy",
-   "oy"
-  ],
-  [
-   "brur",
-   "r"
-  ],
-  [
-   "bruru",
-   ""
-  ],
-  [
-   "brury",
-   "ry"
-  ],
-  [
-   "brus",
-   "s"
-  ],
-  [
-   "brusu",
-   ""
-  ],
-  [
-   "brusy",
-   "sy"
-  ],
-  [
-   "brut",
-   "t"
-  ],
-  [
-   "brutu",
-   ""
-  ],
-  [
-   "bruty",
-   "ty"
-  ],
-  [
-   "bruu",
-   ""
-  ],
-  [
-   "bruuu",
-   ""
-  ],
-  [
-   "bruuy",
-   "uy"
-  ],
-  [
-   "bruy",
-   "y"
-  ],
-  [
-   "bruyu",
-   ""
-  ],
-  [
-   "bruyy",
-   "yy"
-  ],
-  [
-   "brutikashu",
-   ""
-  ],
-  [
-   "brutikashy",
-   "y"
-  ],
-  [
-   "brutikastu",
-   ""
-  ],
-  [
-   "brutikasty",
-   "y"
-  ],
-  [
-   "brutikoshu",
-   ""
-  ],
-  [
-   "brutikoshy",
-   "y"
-  ],
-  [
-   "brutikanu",
-   ""
-  ],
-  [
-   "brutikany",
-   "y"
-  ],
-  [
-   "brutikimu",
-   ""
-  ],
-  [
-   "brutikimy",
-   "y"
-  ],
-  [
-   "brutikkau",
-   ""
-  ],
-  [
-   "brutikkay",
-   "y"
-  ],
-  [
-   "brutikriu",
-   ""
-  ],
-  [
-   "brutikriy",
-   "y"
-  ],
-  [
-   "brutiktau",
-   ""
-  ],
-  [
-   "brutiktay",
-   "y"
-  ],
-  [
-   "brutikumu",
-   ""
-  ],
-  [
-   "brutikumy",
-   "y"
-  ],
-  [
-   "brutikk",
-   "k"
-  ],
-  [
-   "brutikku",
-   ""
-  ],
-  [
-   "brutikky",
-   "ky"
-  ],
-  [
-   "brutikl",
-   "l"
-  ],
-  [
-   "brutiklu",
-   ""
-  ],
-  [
-   "brutikly",
-   "ly"
-  ],
-  [
-   "brutikn",
-   "n"
-  ],
-  [
-   "brutiknu",
-   ""
-  ],
-  [
-   "brutikny",
-   "ny"
-  ],
-  [
-   "brutiko",
-   ""
-  ],
-  [
-   "brutikou",
-   ""
-  ],
-  [
-   "brutikoy",
-   "oy"
-  ],
-  [
-   "brutikr",
-   "r"
-  ],
-  [
-   "brutikru",
-   ""
-  ],
-  [
-   "brutikry",
-   "ry"
-  ],
-  [
-   "brutiks",
-   "s"
-  ],
-  [
-   "brutiksu",
-   ""
-  ],
-  [
-   "brutiksy",
-   "sy"
-  ],
-  [
-   "brutikt",
-   "t"
-  ],
-  [
-   "brutiktu",
-   ""
-  ],
-  [
-   "brutikty",
-   "ty"
-  ],
-  [
-   "brutiku",
-   ""
-  ],
-  [
-   "brutikuu",
-   ""
-  ],
-  [
-   "brutikuy",
-   "uy"
-  ],
-  [
-   "brutiky",
-   "y"
-  ],
-  [
-   "brutikyu",
-   ""
-  ],
-  [
-   "brutikyy",
-   "yy"
-  ],
-  [
-   "burashu",
-   ""
-  ],
-  [
-   "burashy",
-   "y"
-  ],
-  [
-   "burastu",
-   ""
-  ],
-  [
-   "burasty",
-   "y"
-  ],
-  [
-   "buroshu",
-   ""
-  ],
-  [
-   "buroshy",
-   "y"
-  ],
-  [
-   "buranu",
-   ""
-  ],
-  [
-   "burany",
-   "y"
-  ],
-  [
-   "burimu",
-   ""
-  ],
-  [
-   "burimy",
-   "y"
-  ],
-  [
-   "burkau",
-   ""
-  ],
-  [
-   "burkay",
-   "y"
-  ],
-  [
-   "burriu",
-   ""
-  ],
-  [
-   "burriy",
-   "y"
-  ],
-  [
-   "burtau",
-   ""
-  ],
-  [
-   "burtay",
-   "y"
-  ],
-  [
-   "burumu",
-   ""
-  ],
-  [
-   "burumy",
-   "y"
-  ],
-  [
-   "burk",
-   "k"
-  ],
-  [
-   "burku",
-   ""
-  ],
-  [
-   "burky",
-   "ky"
-  ],
-  [
-   "burl",
-   "l"
-  ],
-  [
-   "burlu",
-   ""
-  ],
-  [
-   "burly",
-   "ly"
-  ],
-  [
-   "burn",
-   "n"
-  ],
-  [
-   "burnu",
-   ""
-  ],
-  [
-   "burny",
-   "ny"
-  ],
-  [
-   "buro",
-   ""
-  ],
-  [
-   "burou",
-   ""
-  ],
-  [
-   "buroy",
-   "oy"
-  ],
-  [
-   "burr",
-   "r"
-  ],
-  [
-   "burru",
-   ""
-  ],
-  [
-   "burry",
-   "ry"
-  ],
-  [
-   "burs",
-   "s"
-  ],
-  [
-   "bursu",
-   ""
-  ],
-  [
-   "bursy",
-   "sy"
-  ],
-  [
-   "burt",
-   "t"
-  ],
-  [
-   "burtu",
-   ""
-  ],
-  [
-   "burty",
-   "ty"
-  ],
-  [
-   "buru",
-   ""
-  ],
-  [
-   "buruu",
-   ""
-  ],
-  [
-   "buruy",
-   "uy"
-  ],
-  [
-   "bury",
-   "y"
-  ],
-  [
-   "buryu",
-   ""
-  ],
-  [
-   "buryy",
-   "yy"
-  ],
-  [
-   "dalashu",
-   ""
-  ],
-  [
-   "dalashy",
-   "y"
-  ],
-  [
-   "dalastu",
-   ""
-  ],
-  [
-   "dalasty",
-   "y"
-  ],
-  [
-   "daloshu",
-   ""
-  ],
-  [
-   "daloshy",
-   "y"
-  ],
-  [
-   "dalanu",
-   ""
-  ],
-  [
-   "dalany",
-   "y"
-  ],
-  [
-   "dalimu",
-   ""
-  ],
-  [
-   "dalimy",
-   "y"
-  ],
-  [
-   "dalkau",
-   ""
-  ],
-  [
-   "dalkay",
-   "y"
-  ],
-  [
-   "dalriu",
-   ""
-  ],
-  [
-   "dalriy",
-   "y"
-  ],
-  [
-   "daltau",
    ""
   ],
   [
-   "daltay",
+   "aniashy",
    "y"
   ],
   [
-   "dalumu",
+   "aniastu",
+   ""
+  ],
+  [
+   "aniasty",
+   "y"
+  ],
+  [
+   "anioshu",
+   ""
+  ],
+  [
+   "anioshy",
+   "y"
+  ],
+  [
+   "anianu",
+   ""
+  ],
+  [
+   "aniany",
+   "y"
+  ],
+  [
+   "aniimu",
+   ""
+  ],
+  [
+   "aniimy",
+   "y"
+  ],
+  [
+   "anikau",
+   ""
+  ],
+  [
+   "anikay",
+   "y"
+  ],
+  [
+   "aniriu",
    ""
   ],
   [
-   "dalumy",
+   "aniriy",
    "y"
   ],
   [
-   "dalk",
+   "anitau",
+   ""
+  ],
+  [
+   "anitay",
+   "y"
+  ],
+  [
+   "aniumu",
+   ""
+  ],
+  [
+   "aniumy",
+   "y"
+  ],
+  [
+   "anik",
    "k"
   ],
   [
-   "dalku",
+   "aniku",
    ""
   ],
   [
-   "dalky",
+   "aniky",
    "ky"
   ],
   [
-   "dall",
+   "anil",
    "l"
   ],
   [
-   "dallu",
+   "anilu",
    ""
   ],
   [
-   "dally",
+   "anily",
    "ly"
   ],
   [
-   "daln",
+   "anin",
    "n"
   ],
   [
-   "dalnu",
+   "aninu",
    ""
   ],
   [
-   "dalny",
+   "aniny",
    "ny"
   ],
   [
-   "dalou",
-   ""
+   "anio",
+   ""
   ],
   [
-   "daloy",
-   "y"
+   "aniou",
+   ""
   ],
   [
-   "dalr",
+   "anioy",
+   "oy"
+  ],
+  [
+   "anir",
    "r"
   ],
   [
-   "dalru",
+   "aniru",
    ""
   ],
   [
-   "dalry",
+   "aniry",
    "ry"
   ],
   [
-   "dals",
+   "anis",
    "s"
   ],
   [
-   "dalsu",
+   "anisu",
    ""
   ],
   [
-   "dalsy",
+   "anisy",
    "sy"
   ],
   [
-   "dalt",
+   "anit",
    "t"
   ],
   [
-   "daltu",
-   ""
+   "anitu",
+   ""
   ],
   [
-   "dalty",
+   "anity",
    "ty"
   ],
   [
-   "dalu",
+   "aniu",
    ""
   ],
   [
-   "daluu",
+   "aniuu",
    ""
   ],
   [
-   "daluy",
+   "aniuy",
    "uy"
   ],
   [
-   "daly",
+   "aniy",
    "y"
   ],
   [
-   "dalyu",
-   ""
+   "aniyu",
+   ""
   ],
   [
-   "dalyy",
+   "aniyy",
    "yy"
   ],
   [
+   "araashu",
+   ""
+  ],
+  [
+   "araashy",
+   "y"
+  ],
+  [
+   "araastu",
+   ""
+  ],
+  [
+   "araasty",
+   "y"
+  ],
+  [
+   "araoshu",
+   ""
+  ],
+  [
+   "araoshy",
+   "y"
+  ],
+  [
+   "araanu",
+   ""
+  ],
+  [
+   "araany",
+   "y"
+  ],
+  [
+   "araimu",
+   ""
+  ],
+  [
+   "araimy",
+   "y"
+  ],
+  [
+   "arakau",
+   ""
+  ],
+  [
+   "arakay",
+   "y"
+  ],
+  [
+   "arariu",
+   ""
+  ],
+  [
+   "arariy",
+   "y"
+  ],
+  [
+   "aratau",
+   ""
+  ],
+  [
+   "aratay",
+   "y"
+  ],
+  [
+   "araumu",
+   ""
+  ],
+  [
+   "araumy",
+   "y"
+  ],
+  [
+   "arak",
+   "k"
+  ],
+  [
+   "araku",
+   ""
+  ],
+  [
+   "araky",
+   "ky"
+  ],
+  [
+   "aral",
+   "l"
+  ],
+  [
+   "aralu",
+   ""
+  ],
+  [
+   "araly",
+   "ly"
+  ],
+  [
+   "aran",
+   "n"
+  ],
+  [
+   "aranu",
+   ""
+  ],
+  [
+   "arany",
+   "ny"
+  ],
+  [
+   "arao",
+   ""
+  ],
+  [
+   "araou",
+   ""
+  ],
+  [
+   "araoy",
+   "oy"
+  ],
+  [
+   "arar",
+   "r"
+  ],
+  [
+   "araru",
+   ""
+  ],
+  [
+   "arary",
+   "ry"
+  ],
+  [
+   "aras",
+   "s"
+  ],
+  [
+   "arasu",
+   ""
+  ],
+  [
+   "arasy",
+   "sy"
+  ],
+  [
+   "arat",
+   "t"
+  ],
+  [
+   "aratu",
+   ""
+  ],
+  [
+   "araty",
+   "ty"
+  ],
+  [
+   "arau",
+   ""
+  ],
+  [
+   "arauu",
+   ""
+  ],
+  [
+   "arauy",
+   "uy"
+  ],
+  [
+   "aray",
+   "y"
+  ],
+  [
+   "arayu",
+   ""
+  ],
+  [
+   "arayy",
+   "yy"
+  ],
+  [
+   "aruashu",
+   ""
+  ],
+  [
+   "aruashy",
+   "y"
+  ],
+  [
+   "aruastu",
+   ""
+  ],
+  [
+   "aruasty",
+   "y"
+  ],
+  [
+   "aruoshu",
+   ""
+  ],
+  [
+   "aruoshy",
+   "y"
+  ],
+  [
+   "aruanu",
+   ""
+  ],
+  [
+   "aruany",
+   "y"
+  ],
+  [
+   "aruimu",
+   ""
+  ],
+  [
+   "aruimy",
+   "y"
+  ],
+  [
+   "arukau",
+   ""
+  ],
+  [
+   "arukay",
+   "y"
+  ],
+  [
+   "aruriu",
+   ""
+  ],
+  [
+   "aruriy",
+   "y"
+  ],
+  [
+   "arutau",
+   ""
+  ],
+  [
+   "arutay",
+   "y"
+  ],
+  [
+   "aruumu",
+   ""
+  ],
+  [
+   "aruumy",
+   "y"
+  ],
+  [
+   "aruk",
+   "k"
+  ],
+  [
+   "aruku",
+   ""
+  ],
+  [
+   "aruky",
+   "ky"
+  ],
+  [
+   "arul",
+   "l"
+  ],
+  [
+   "arulu",
+   ""
+  ],
+  [
+   "aruly",
+   "ly"
+  ],
+  [
+   "arun",
+   "n"
+  ],
+  [
+   "arunu",
+   ""
+  ],
+  [
+   "aruny",
+   "ny"
+  ],
+  [
+   "aruo",
+   ""
+  ],
+  [
+   "aruou",
+   ""
+  ],
+  [
+   "aruoy",
+   "oy"
+  ],
+  [
+   "arur",
+   "r"
+  ],
+  [
+   "aruru",
+   ""
+  ],
+  [
+   "arury",
+   "ry"
+  ],
+  [
+   "arus",
+   "s"
+  ],
+  [
+   "arusu",
+   ""
+  ],
+  [
+   "arusy",
+   "sy"
+  ],
+  [
+   "arut",
+   "t"
+  ],
+  [
+   "arutu",
+   ""
+  ],
+  [
+   "aruty",
+   "ty"
+  ],
+  [
+   "aruu",
+   ""
+  ],
+  [
+   "aruuu",
+   ""
+  ],
+  [
+   "aruuy",
+   "uy"
+  ],
+  [
+   "aruy",
+   "y"
+  ],
+  [
+   "aruyu",
+   ""
+  ],
+  [
+   "aruyy",
+   "yy"
+  ],
+  [
+   "atenashu",
+   ""
+  ],
+  [
+   "atenashy",
+   "y"
+  ],
+  [
+   "atenastu",
+   ""
+  ],
+  [
+   "atenasty",
+   "y"
+  ],
+  [
+   "atenoshu",
+   ""
+  ],
+  [
+   "atenoshy",
+   "y"
+  ],
+  [
+   "atenanu",
+   ""
+  ],
+  [
+   "atenany",
+   "y"
+  ],
+  [
+   "atenimu",
+   ""
+  ],
+  [
+   "atenimy",
+   "y"
+  ],
+  [
+   "atenkau",
+   ""
+  ],
+  [
+   "atenkay",
+   "y"
+  ],
+  [
+   "atenriu",
+   ""
+  ],
+  [
+   "atenriy",
+   "y"
+  ],
+  [
+   "atentau",
+   ""
+  ],
+  [
+   "atentay",
+   "y"
+  ],
+  [
+   "atenumu",
+   ""
+  ],
+  [
+   "atenumy",
+   "y"
+  ],
+  [
+   "atenk",
+   "k"
+  ],
+  [
+   "atenku",
+   ""
+  ],
+  [
+   "atenky",
+   "ky"
+  ],
+  [
+   "atenl",
+   "l"
+  ],
+  [
+   "atenlu",
+   ""
+  ],
+  [
+   "atenly",
+   "ly"
+  ],
+  [
+   "atenn",
+   "n"
+  ],
+  [
+   "atennu",
+   ""
+  ],
+  [
+   "atenny",
+   "ny"
+  ],
+  [
+   "ateno",
+   ""
+  ],
+  [
+   "atenou",
+   ""
+  ],
+  [
+   "atenoy",
+   "oy"
+  ],
+  [
+   "atenr",
+   "r"
+  ],
+  [
+   "atenru",
+   ""
+  ],
+  [
+   "atenry",
+   "ry"
+  ],
+  [
+   "atens",
+   "s"
+  ],
+  [
+   "atensu",
+   ""
+  ],
+  [
+   "atensy",
+   "sy"
+  ],
+  [
+   "atent",
+   "t"
+  ],
+  [
+   "atentu",
+   ""
+  ],
+  [
+   "atenty",
+   "ty"
+  ],
+  [
+   "atenu",
+   ""
+  ],
+  [
+   "atenuu",
+   ""
+  ],
+  [
+   "atenuy",
+   "uy"
+  ],
+  [
+   "ateny",
+   "y"
+  ],
+  [
+   "atenyu",
+   ""
+  ],
+  [
+   "atenyy",
+   "yy"
+  ],
+  [
+   "baeashu",
+   ""
+  ],
+  [
+   "baeashy",
+   "y"
+  ],
+  [
+   "baeastu",
+   ""
+  ],
+  [
+   "baeasty",
+   "y"
+  ],
+  [
+   "baeoshu",
+   ""
+  ],
+  [
+   "baeoshy",
+   "y"
+  ],
+  [
+   "baeanu",
+   ""
+  ],
+  [
+   "baeany",
+   "y"
+  ],
+  [
+   "baeimu",
+   ""
+  ],
+  [
+   "baeimy",
+   "y"
+  ],
+  [
+   "baekau",
+   ""
+  ],
+  [
+   "baekay",
+   "y"
+  ],
+  [
+   "baeriu",
+   ""
+  ],
+  [
+   "baeriy",
+   "y"
+  ],
+  [
+   "baetau",
+   ""
+  ],
+  [
+   "baetay",
+   "y"
+  ],
+  [
+   "baeumu",
+   ""
+  ],
+  [
+   "baeumy",
+   "y"
+  ],
+  [
+   "baek",
+   "k"
+  ],
+  [
+   "baeku",
+   ""
+  ],
+  [
+   "baeky",
+   "ky"
+  ],
+  [
+   "bael",
+   "l"
+  ],
+  [
+   "baelu",
+   ""
+  ],
+  [
+   "baely",
+   "ly"
+  ],
+  [
+   "baen",
+   "n"
+  ],
+  [
+   "baenu",
+   ""
+  ],
+  [
+   "baeny",
+   "ny"
+  ],
+  [
+   "baeo",
+   ""
+  ],
+  [
+   "baeou",
+   ""
+  ],
+  [
+   "baeoy",
+   "oy"
+  ],
+  [
+   "baer",
+   "r"
+  ],
+  [
+   "baeru",
+   ""
+  ],
+  [
+   "baery",
+   "ry"
+  ],
+  [
+   "baes",
+   "s"
+  ],
+  [
+   "baesu",
+   ""
+  ],
+  [
+   "baesy",
+   "sy"
+  ],
+  [
+   "baet",
+   "t"
+  ],
+  [
+   "baetu",
+   ""
+  ],
+  [
+   "baety",
+   "ty"
+  ],
+  [
+   "baeu",
+   ""
+  ],
+  [
+   "baeuu",
+   ""
+  ],
+  [
+   "baeuy",
+   "uy"
+  ],
+  [
+   "baey",
+   "y"
+  ],
+  [
+   "baeyu",
+   ""
+  ],
+  [
+   "baeyy",
+   "yy"
+  ],
+  [
+   "baiashu",
+   ""
+  ],
+  [
+   "baiashy",
+   "y"
+  ],
+  [
+   "baiastu",
+   ""
+  ],
+  [
+   "baiasty",
+   "y"
+  ],
+  [
+   "baioshu",
+   ""
+  ],
+  [
+   "baioshy",
+   "y"
+  ],
+  [
+   "baianu",
+   ""
+  ],
+  [
+   "baiany",
+   "y"
+  ],
+  [
+   "baiimu",
+   ""
+  ],
+  [
+   "baiimy",
+   "y"
+  ],
+  [
+   "baikau",
+   ""
+  ],
+  [
+   "baikay",
+   "y"
+  ],
+  [
+   "bairiu",
+   ""
+  ],
+  [
+   "bairiy",
+   "y"
+  ],
+  [
+   "baitau",
+   ""
+  ],
+  [
+   "baitay",
+   "y"
+  ],
+  [
+   "baiumu",
+   ""
+  ],
+  [
+   "baiumy",
+   "y"
+  ],
+  [
+   "baik",
+   "k"
+  ],
+  [
+   "baiku",
+   ""
+  ],
+  [
+   "baiky",
+   "ky"
+  ],
+  [
+   "bail",
+   "l"
+  ],
+  [
+   "bailu",
+   ""
+  ],
+  [
+   "baily",
+   "ly"
+  ],
+  [
+   "bain",
+   "n"
+  ],
+  [
+   "bainu",
+   ""
+  ],
+  [
+   "bainy",
+   "ny"
+  ],
+  [
+   "baio",
+   ""
+  ],
+  [
+   "baiou",
+   ""
+  ],
+  [
+   "baioy",
+   "oy"
+  ],
+  [
+   "bairu",
+   ""
+  ],
+  [
+   "bairy",
+   "y"
+  ],
+  [
+   "bais",
+   "s"
+  ],
+  [
+   "baisu",
+   ""
+  ],
+  [
+   "baisy",
+   "sy"
+  ],
+  [
+   "bait",
+   "t"
+  ],
+  [
+   "baitu",
+   ""
+  ],
+  [
+   "baity",
+   "ty"
+  ],
+  [
+   "baiu",
+   ""
+  ],
+  [
+   "baiuu",
+   ""
+  ],
+  [
+   "baiuy",
+   "uy"
+  ],
+  [
+   "baiy",
+   "y"
+  ],
+  [
+   "baiyu",
+   ""
+  ],
+  [
+   "baiyy",
+   "yy"
+  ],
+  [
+   "bairashu",
+   ""
+  ],
+  [
+   "bairashy",
+   "y"
+  ],
+  [
+   "bairastu",
+   ""
+  ],
+  [
+   "bairasty",
+   "y"
+  ],
+  [
+   "bairoshu",
+   ""
+  ],
+  [
+   "bairoshy",
+   "y"
+  ],
+  [
+   "bairanu",
+   ""
+  ],
+  [
+   "bairany",
+   "y"
+  ],
+  [
+   "bairimu",
+   ""
+  ],
+  [
+   "bairimy",
+   "y"
+  ],
+  [
+   "bairkau",
+   ""
+  ],
+  [
+   "bairkay",
+   "y"
+  ],
+  [
+   "bairriu",
+   ""
+  ],
+  [
+   "bairriy",
+   "y"
+  ],
+  [
+   "bairtau",
+   ""
+  ],
+  [
+   "bairtay",
+   "y"
+  ],
+  [
+   "bairumu",
+   ""
+  ],
+  [
+   "bairumy",
+   "y"
+  ],
+  [
+   "bairk",
+   "k"
+  ],
+  [
+   "bairku",
+   ""
+  ],
+  [
+   "bairky",
+   "ky"
+  ],
+  [
+   "bairl",
+   "l"
+  ],
+  [
+   "bairlu",
+   ""
+  ],
+  [
+   "bairly",
+   "ly"
+  ],
+  [
+   "bairn",
+   "n"
+  ],
+  [
+   "bairnu",
+   ""
+  ],
+  [
+   "bairny",
+   "ny"
+  ],
+  [
+   "bairo",
+   ""
+  ],
+  [
+   "bairou",
+   ""
+  ],
+  [
+   "bairoy",
+   "oy"
+  ],
+  [
+   "bairr",
+   "r"
+  ],
+  [
+   "bairru",
+   ""
+  ],
+  [
+   "bairry",
+   "ry"
+  ],
+  [
+   "bairs",
+   "s"
+  ],
+  [
+   "bairsu",
+   ""
+  ],
+  [
+   "bairsy",
+   "sy"
+  ],
+  [
+   "bairt",
+   "t"
+  ],
+  [
+   "bairtu",
+   ""
+  ],
+  [
+   "bairty",
+   "ty"
+  ],
+  [
+   "bairuu",
+   ""
+  ],
+  [
+   "bairuy",
+   "uy"
+  ],
+  [
+   "bairyu",
+   ""
+  ],
+  [
+   "bairyy",
+   "yy"
+  ],
+  [
+   "bakkaashu",
+   ""
+  ],
+  [
+   "bakkaashy",
+   "y"
+  ],
+  [
+   "bakkaastu",
+   ""
+  ],
+  [
+   "bakkaasty",
+   "y"
+  ],
+  [
+   "bakkaoshu",
+   ""
+  ],
+  [
+   "bakkaoshy",
+   "y"
+  ],
+  [
+   "bakkaanu",
+   ""
+  ],
+  [
+   "bakkaany",
+   "y"
+  ],
+  [
+   "bakkaimu",
+   ""
+  ],
+  [
+   "bakkaimy",
+   "y"
+  ],
+  [
+   "bakkakau",
+   ""
+  ],
+  [
+   "bakkakay",
+   "y"
+  ],
+  [
+   "bakkariu",
+   ""
+  ],
+  [
+   "bakkariy",
+   "y"
+  ],
+  [
+   "bakkatau",
+   ""
+  ],
+  [
+   "bakkatay",
+   "y"
+  ],
+  [
+   "bakkaumu",
+   ""
+  ],
+  [
+   "bakkaumy",
+   "y"
+  ],
+  [
+   "bakkak",
+   "k"
+  ],
+  [
+   "bakkaku",
+   ""
+  ],
+  [
+   "bakkaky",
+   "ky"
+  ],
+  [
+   "bakkal",
+   "l"
+  ],
+  [
+   "bakkalu",
+   ""
+  ],
+  [
+   "bakkaly",
+   "ly"
+  ],
+  [
+   "bakkan",
+   "n"
+  ],
+  [
+   "bakkanu",
+   ""
+  ],
+  [
+   "bakkany",
+   "ny"
+  ],
+  [
+   "bakkao",
+   ""
+  ],
+  [
+   "bakkaou",
+   ""
+  ],
+  [
+   "bakkaoy",
+   "oy"
+  ],
+  [
+   "bakkar",
+   "r"
+  ],
+  [
+   "bakkaru",
+   ""
+  ],
+  [
+   "bakkary",
+   "ry"
+  ],
+  [
+   "bakkas",
+   "s"
+  ],
+  [
+   "bakkasu",
+   ""
+  ],
+  [
+   "bakkasy",
+   "sy"
+  ],
+  [
+   "bakkat",
+   "t"
+  ],
+  [
+   "bakkatu",
+   ""
+  ],
+  [
+   "bakkaty",
+   "ty"
+  ],
+  [
+   "bakkau",
+   ""
+  ],
+  [
+   "bakkauu",
+   ""
+  ],
+  [
+   "bakkauy",
+   "uy"
+  ],
+  [
+   "bakkay",
+   "y"
+  ],
+  [
+   "bakkayu",
+   ""
+  ],
+  [
+   "bakkayy",
+   "yy"
+  ],
+  [
+   "bakkurashu",
+   ""
+  ],
+  [
+   "bakkurashy",
+   "y"
+  ],
+  [
+   "bakkurastu",
+   ""
+  ],
+  [
+   "bakkurasty",
+   "y"
+  ],
+  [
+   "bakkuroshu",
+   ""
+  ],
+  [
+   "bakkuroshy",
+   "y"
+  ],
+  [
+   "bakkuranu",
+   ""
+  ],
+  [
+   "bakkurany",
+   "y"
+  ],
+  [
+   "bakkurimu",
+   ""
+  ],
+  [
+   "bakkurimy",
+   "y"
+  ],
+  [
+   "bakkurkau",
+   ""
+  ],
+  [
+   "bakkurkay",
+   "y"
+  ],
+  [
+   "bakkurriu",
+   ""
+  ],
+  [
+   "bakkurriy",
+   "y"
+  ],
+  [
+   "bakkurtau",
+   ""
+  ],
+  [
+   "bakkurtay",
+   "y"
+  ],
+  [
+   "bakkurumu",
+   ""
+  ],
+  [
+   "bakkurumy",
+   "y"
+  ],
+  [
+   "bakkurk",
+   "k"
+  ],
+  [
+   "bakkurku",
+   ""
+  ],
+  [
+   "bakkurky",
+   "ky"
+  ],
+  [
+   "bakkurl",
+   "l"
+  ],
+  [
+   "bakkurlu",
+   ""
+  ],
+  [
+   "bakkurly",
+   "ly"
+  ],
+  [
+   "bakkurn",
+   "n"
+  ],
+  [
+   "bakkurnu",
+   ""
+  ],
+  [
+   "bakkurny",
+   "ny"
+  ],
+  [
+   "bakkuro",
+   ""
+  ],
+  [
+   "bakkurou",
+   ""
+  ],
+  [
+   "bakkuroy",
+   "oy"
+  ],
+  [
+   "bakkurr",
+   "r"
+  ],
+  [
+   "bakkurru",
+   ""
+  ],
+  [
+   "bakkurry",
+   "ry"
+  ],
+  [
+   "bakkurs",
+   "s"
+  ],
+  [
+   "bakkursu",
+   ""
+  ],
+  [
+   "bakkursy",
+   "sy"
+  ],
+  [
+   "bakkurt",
+   "t"
+  ],
+  [
+   "bakkurtu",
+   ""
+  ],
+  [
+   "bakkurty",
+   "ty"
+  ],
+  [
+   "bakkuru",
+   ""
+  ],
+  [
+   "bakkuruu",
+   ""
+  ],
+  [
+   "bakkuruy",
+   "uy"
+  ],
+  [
+   "bakkury",
+   "y"
+  ],
+  [
+   "bakkuryu",
+   ""
+  ],
+  [
+   "bakkuryy",
+   "yy"
+  ],
+  [
+   "baraashu",
+   ""
+  ],
+  [
+   "baraashy",
+   "y"
+  ],
+  [
+   "baraastu",
+   ""
+  ],
+  [
+   "baraasty",
+   "y"
+  ],
+  [
+   "baraoshu",
+   ""
+  ],
+  [
+   "baraoshy",
+   "y"
+  ],
+  [
+   "baraanu",
+   ""
+  ],
+  [
+   "baraany",
+   "y"
+  ],
+  [
+   "baraimu",
+   ""
+  ],
+  [
+   "baraimy",
+   "y"
+  ],
+  [
+   "barakau",
+   ""
+  ],
+  [
+   "barakay",
+   "y"
+  ],
+  [
+   "barariu",
+   ""
+  ],
+  [
+   "barariy",
+   "y"
+  ],
+  [
+   "baratau",
+   ""
+  ],
+  [
+   "baratay",
+   "y"
+  ],
+  [
+   "baraumu",
+   ""
+  ],
+  [
+   "baraumy",
+   "y"
+  ],
+  [
+   "barak",
+   "k"
+  ],
+  [
+   "baraku",
+   ""
+  ],
+  [
+   "baraky",
+   "ky"
+  ],
+  [
+   "baral",
+   "l"
+  ],
+  [
+   "baralu",
+   ""
+  ],
+  [
+   "baraly",
+   "ly"
+  ],
+  [
+   "baran",
+   "n"
+  ],
+  [
+   "baranu",
+   ""
+  ],
+  [
+   "barany",
+   "ny"
+  ],
+  [
+   "barao",
+   ""
+  ],
+  [
+   "baraou",
+   ""
+  ],
+  [
+   "baraoy",
+   "oy"
+  ],
+  [
+   "barar",
+   "r"
+  ],
+  [
+   "bararu",
+   ""
+  ],
+  [
+   "barary",
+   "ry"
+  ],
+  [
+   "baras",
+   "s"
+  ],
+  [
+   "barasu",
+   ""
+  ],
+  [
+   "barasy",
+   "sy"
+  ],
+  [
+   "barat",
+   "t"
+  ],
+  [
+   "baratu",
+   ""
+  ],
+  [
+   "baraty",
+   "ty"
+  ],
+  [
+   "barau",
+   ""
+  ],
+  [
+   "barauu",
+   ""
+  ],
+  [
+   "barauy",
+   "uy"
+  ],
+  [
+   "baray",
+   "y"
+  ],
+  [
+   "barayu",
+   ""
+  ],
+  [
+   "barayy",
+   "yy"
+  ],
+  [
+   "barshashu",
+   ""
+  ],
+  [
+   "barshashy",
+   "y"
+  ],
+  [
+   "barshastu",
+   ""
+  ],
+  [
+   "barshasty",
+   "y"
+  ],
+  [
+   "barshoshu",
+   ""
+  ],
+  [
+   "barshoshy",
+   "y"
+  ],
+  [
+   "barshanu",
+   ""
+  ],
+  [
+   "barshany",
+   "y"
+  ],
+  [
+   "barshimu",
+   ""
+  ],
+  [
+   "barshimy",
+   "y"
+  ],
+  [
+   "barshkau",
+   ""
+  ],
+  [
+   "barshkay",
+   "y"
+  ],
+  [
+   "barshriu",
+   ""
+  ],
+  [
+   "barshriy",
+   "y"
+  ],
+  [
+   "barshtau",
+   ""
+  ],
+  [
+   "barshtay",
+   "y"
+  ],
+  [
+   "barshumu",
+   ""
+  ],
+  [
+   "barshumy",
+   "y"
+  ],
+  [
+   "barshk",
+   "k"
+  ],
+  [
+   "barshku",
+   ""
+  ],
+  [
+   "barshky",
+   "ky"
+  ],
+  [
+   "barshl",
+   "l"
+  ],
+  [
+   "barshlu",
+   ""
+  ],
+  [
+   "barshly",
+   "ly"
+  ],
+  [
+   "barshn",
+   "n"
+  ],
+  [
+   "barshnu",
+   ""
+  ],
+  [
+   "barshny",
+   "ny"
+  ],
+  [
+   "barsho",
+   ""
+  ],
+  [
+   "barshou",
+   ""
+  ],
+  [
+   "barshoy",
+   "oy"
+  ],
+  [
+   "barshr",
+   "r"
+  ],
+  [
+   "barshru",
+   ""
+  ],
+  [
+   "barshry",
+   "ry"
+  ],
+  [
+   "barshs",
+   "s"
+  ],
+  [
+   "barshsu",
+   ""
+  ],
+  [
+   "barshsy",
+   "sy"
+  ],
+  [
+   "barsht",
+   "t"
+  ],
+  [
+   "barshtu",
+   ""
+  ],
+  [
+   "barshty",
+   "ty"
+  ],
+  [
+   "barshu",
+   ""
+  ],
+  [
+   "barshuu",
+   ""
+  ],
+  [
+   "barshuy",
+   "uy"
+  ],
+  [
+   "barshy",
+   "y"
+  ],
+  [
+   "barshyu",
+   ""
+  ],
+  [
+   "barshyy",
+   "yy"
+  ],
+  [
+   "basaashu",
+   ""
+  ],
+  [
+   "basaashy",
+   "y"
+  ],
+  [
+   "basaastu",
+   ""
+  ],
+  [
+   "basaasty",
+   "y"
+  ],
+  [
+   "basaoshu",
+   ""
+  ],
+  [
+   "basaoshy",
+   "y"
+  ],
+  [
+   "basaanu",
+   ""
+  ],
+  [
+   "basaany",
+   "y"
+  ],
+  [
+   "basaimu",
+   ""
+  ],
+  [
+   "basaimy",
+   "y"
+  ],
+  [
+   "basakau",
+   ""
+  ],
+  [
+   "basakay",
+   "y"
+  ],
+  [
+   "basariu",
+   ""
+  ],
+  [
+   "basariy",
+   "y"
+  ],
+  [
+   "basatau",
+   ""
+  ],
+  [
+   "basatay",
+   "y"
+  ],
+  [
+   "basaumu",
+   ""
+  ],
+  [
+   "basaumy",
+   "y"
+  ],
+  [
+   "basak",
+   "k"
+  ],
+  [
+   "basaku",
+   ""
+  ],
+  [
+   "basaky",
+   "ky"
+  ],
+  [
+   "basal",
+   "l"
+  ],
+  [
+   "basalu",
+   ""
+  ],
+  [
+   "basaly",
+   "ly"
+  ],
+  [
+   "basan",
+   "n"
+  ],
+  [
+   "basanu",
+   ""
+  ],
+  [
+   "basany",
+   "ny"
+  ],
+  [
+   "basao",
+   ""
+  ],
+  [
+   "basaou",
+   ""
+  ],
+  [
+   "basaoy",
+   "oy"
+  ],
+  [
+   "basar",
+   "r"
+  ],
+  [
+   "basaru",
+   ""
+  ],
+  [
+   "basary",
+   "ry"
+  ],
+  [
+   "basas",
+   "s"
+  ],
+  [
+   "basasu",
+   ""
+  ],
+  [
+   "basasy",
+   "sy"
+  ],
+  [
+   "basat",
+   "t"
+  ],
+  [
+   "basatu",
+   ""
+  ],
+  [
+   "basaty",
+   "ty"
+  ],
+  [
+   "basau",
+   ""
+  ],
+  [
+   "basauu",
+   ""
+  ],
+  [
+   "basauy",
+   "uy"
+  ],
+  [
+   "basay",
+   "y"
+  ],
+  [
+   "basayu",
+   ""
+  ],
+  [
+   "basayy",
+   "yy"
+  ],
+  [
+   "behashu",
+   ""
+  ],
+  [
+   "behashy",
+   "y"
+  ],
+  [
+   "behastu",
+   ""
+  ],
+  [
+   "behasty",
+   "y"
+  ],
+  [
+   "behoshu",
+   ""
+  ],
+  [
+   "behoshy",
+   "y"
+  ],
+  [
+   "behanu",
+   ""
+  ],
+  [
+   "behany",
+   "y"
+  ],
+  [
+   "behimu",
+   ""
+  ],
+  [
+   "behimy",
+   "y"
+  ],
+  [
+   "behkau",
+   ""
+  ],
+  [
+   "behkay",
+   "y"
+  ],
+  [
+   "behriu",
+   ""
+  ],
+  [
+   "behriy",
+   "y"
+  ],
+  [
+   "behtau",
+   ""
+  ],
+  [
+   "behtay",
+   "y"
+  ],
+  [
+   "behumu",
+   ""
+  ],
+  [
+   "behumy",
+   "y"
+  ],
+  [
+   "behk",
+   "k"
+  ],
+  [
+   "behku",
+   ""
+  ],
+  [
+   "behky",
+   "ky"
+  ],
+  [
+   "behl",
+   "l"
+  ],
+  [
+   "behlu",
+   ""
+  ],
+  [
+   "behly",
+   "ly"
+  ],
+  [
+   "behn",
+   "n"
+  ],
+  [
+   "behnu",
+   ""
+  ],
+  [
+   "behny",
+   "ny"
+  ],
+  [
+   "beho",
+   ""
+  ],
+  [
+   "behou",
+   ""
+  ],
+  [
+   "behoy",
+   "oy"
+  ],
+  [
+   "behr",
+   "r"
+  ],
+  [
+   "behru",
+   ""
+  ],
+  [
+   "behry",
+   "ry"
+  ],
+  [
+   "behs",
+   "s"
+  ],
+  [
+   "behsu",
+   ""
+  ],
+  [
+   "behsy",
+   "sy"
+  ],
+  [
+   "beht",
+   "t"
+  ],
+  [
+   "behtu",
+   ""
+  ],
+  [
+   "behty",
+   "ty"
+  ],
+  [
+   "behu",
+   ""
+  ],
+  [
+   "behuu",
+   ""
+  ],
+  [
+   "behuy",
+   "uy"
+  ],
+  [
+   "behy",
+   "y"
+  ],
+  [
+   "behyu",
+   ""
+  ],
+  [
+   "behyy",
+   "yy"
+  ],
+  [
+   "bekashu",
+   ""
+  ],
+  [
+   "bekashy",
+   "y"
+  ],
+  [
+   "bekastu",
+   ""
+  ],
+  [
+   "bekasty",
+   "y"
+  ],
+  [
+   "bekoshu",
+   ""
+  ],
+  [
+   "bekoshy",
+   "y"
+  ],
+  [
+   "bekanu",
+   ""
+  ],
+  [
+   "bekany",
+   "y"
+  ],
+  [
+   "bekimu",
+   ""
+  ],
+  [
+   "bekimy",
+   "y"
+  ],
+  [
+   "bekkau",
+   ""
+  ],
+  [
+   "bekkay",
+   "y"
+  ],
+  [
+   "bekriu",
+   ""
+  ],
+  [
+   "bekriy",
+   "y"
+  ],
+  [
+   "bektau",
+   ""
+  ],
+  [
+   "bektay",
+   "y"
+  ],
+  [
+   "bekumu",
+   ""
+  ],
+  [
+   "bekumy",
+   "y"
+  ],
+  [
+   "bekk",
+   "k"
+  ],
+  [
+   "bekku",
+   ""
+  ],
+  [
+   "bekky",
+   "ky"
+  ],
+  [
+   "bekl",
+   "l"
+  ],
+  [
+   "beklu",
+   ""
+  ],
+  [
+   "bekly",
+   "ly"
+  ],
+  [
+   "bekn",
+   "n"
+  ],
+  [
+   "beknu",
+   ""
+  ],
+  [
+   "bekny",
+   "ny"
+  ],
+  [
+   "beko",
+   ""
+  ],
+  [
+   "bekou",
+   ""
+  ],
+  [
+   "bekoy",
+   "oy"
+  ],
+  [
+   "bekr",
+   "r"
+  ],
+  [
+   "bekru",
+   ""
+  ],
+  [
+   "bekry",
+   "ry"
+  ],
+  [
+   "beks",
+   "s"
+  ],
+  [
+   "beksu",
+   ""
+  ],
+  [
+   "beksy",
+   "sy"
+  ],
+  [
+   "bekt",
+   "t"
+  ],
+  [
+   "bektu",
+   ""
+  ],
+  [
+   "bekty",
+   "ty"
+  ],
+  [
+   "beku",
+   ""
+  ],
+  [
+   "bekuu",
+   ""
+  ],
+  [
+   "bekuy",
+   "uy"
+  ],
+  [
+   "beky",
+   "y"
+  ],
+  [
+   "bekyu",
+   ""
+  ],
+  [
+   "bekyy",
+   "yy"
+  ],
+  [
+   "bektaashu",
+   ""
+  ],
+  [
+   "bektaashy",
+   "y"
+  ],
+  [
+   "bektaastu",
+   ""
+  ],
+  [
+   "bektaasty",
+   "y"
+  ],
+  [
+   "bektaoshu",
+   ""
+  ],
+  [
+   "bektaoshy",
+   "y"
+  ],
+  [
+   "bektaanu",
+   ""
+  ],
+  [
+   "bektaany",
+   "y"
+  ],
+  [
+   "bektaimu",
+   ""
+  ],
+  [
+   "bektaimy",
+   "y"
+  ],
+  [
+   "bektakau",
+   ""
+  ],
+  [
+   "bektakay",
+   "y"
+  ],
+  [
+   "bektariu",
+   ""
+  ],
+  [
+   "bektariy",
+   "y"
+  ],
+  [
+   "bektatau",
+   ""
+  ],
+  [
+   "bektatay",
+   "y"
+  ],
+  [
+   "bektaumu",
+   ""
+  ],
+  [
+   "bektaumy",
+   "y"
+  ],
+  [
+   "bektak",
+   "k"
+  ],
+  [
+   "bektaku",
+   ""
+  ],
+  [
+   "bektaky",
+   "ky"
+  ],
+  [
+   "bektal",
+   "l"
+  ],
+  [
+   "bektalu",
+   ""
+  ],
+  [
+   "bektaly",
+   "ly"
+  ],
+  [
+   "bektan",
+   "n"
+  ],
+  [
+   "bektanu",
+   ""
+  ],
+  [
+   "bektany",
+   "ny"
+  ],
+  [
+   "bektao",
+   ""
+  ],
+  [
+   "bektaou",
+   ""
+  ],
+  [
+   "bektaoy",
+   "oy"
+  ],
+  [
+   "bektar",
+   "r"
+  ],
+  [
+   "bektaru",
+   ""
+  ],
+  [
+   "bektary",
+   "ry"
+  ],
+  [
+   "bektas",
+   "s"
+  ],
+  [
+   "bektasu",
+   ""
+  ],
+  [
+   "bektasy",
+   "sy"
+  ],
+  [
+   "bektat",
+   "t"
+  ],
+  [
+   "bektatu",
+   ""
+  ],
+  [
+   "bektaty",
+   "ty"
+  ],
+  [
+   "bektauu",
+   ""
+  ],
+  [
+   "bektauy",
+   "uy"
+  ],
+  [
+   "bektayu",
+   ""
+  ],
+  [
+   "bektayy",
+   "yy"
+  ],
+  [
+   "bekyaashu",
+   ""
+  ],
+  [
+   "bekyaashy",
+   "y"
+  ],
+  [
+   "bekyaastu",
+   ""
+  ],
+  [
+   "bekyaasty",
+   "y"
+  ],
+  [
+   "bekyaoshu",
+   ""
+  ],
+  [
+   "bekyaoshy",
+   "y"
+  ],
+  [
+   "bekyaanu",
+   ""
+  ],
+  [
+   "bekyaany",
+   "y"
+  ],
+  [
+   "bekyaimu",
+   ""
+  ],
+  [
+   "bekyaimy",
+   "y"
+  ],
+  [
+   "bekyakau",
+   ""
+  ],
+  [
+   "bekyakay",
+   "y"
+  ],
+  [
+   "bekyariu",
+   ""
+  ],
+  [
+   "bekyariy",
+   "y"
+  ],
+  [
+   "bekyatau",
+   ""
+  ],
+  [
+   "bekyatay",
+   "y"
+  ],
+  [
+   "bekyaumu",
+   ""
+  ],
+  [
+   "bekyaumy",
+   "y"
+  ],
+  [
+   "bekyak",
+   "k"
+  ],
+  [
+   "bekyaku",
+   ""
+  ],
+  [
+   "bekyaky",
+   "ky"
+  ],
+  [
+   "bekyal",
+   "l"
+  ],
+  [
+   "bekyalu",
+   ""
+  ],
+  [
+   "bekyaly",
+   "ly"
+  ],
+  [
+   "bekyan",
+   "n"
+  ],
+  [
+   "bekyanu",
+   ""
+  ],
+  [
+   "bekyany",
+   "ny"
+  ],
+  [
+   "bekyao",
+   ""
+  ],
+  [
+   "bekyaou",
+   ""
+  ],
+  [
+   "bekyaoy",
+   "oy"
+  ],
+  [
+   "bekyar",
+   "r"
+  ],
+  [
+   "bekyaru",
+   ""
+  ],
+  [
+   "bekyary",
+   "ry"
+  ],
+  [
+   "bekyas",
+   "s"
+  ],
+  [
+   "bekyasu",
+   ""
+  ],
+  [
+   "bekyasy",
+   "sy"
+  ],
+  [
+   "bekyat",
+   "t"
+  ],
+  [
+   "bekyatu",
+   ""
+  ],
+  [
+   "bekyaty",
+   "ty"
+  ],
+  [
+   "bekyau",
+   ""
+  ],
+  [
+   "bekyauu",
+   ""
+  ],
+  [
+   "bekyauy",
+   "uy"
+  ],
+  [
+   "bekyay",
+   "y"
+  ],
+  [
+   "bekyayu",
+   ""
+  ],
+  [
+   "bekyayy",
+   "yy"
+  ],
+  [
+   "belashu",
+   ""
+  ],
+  [
+   "belashy",
+   "y"
+  ],
+  [
+   "belastu",
+   ""
+  ],
+  [
+   "belasty",
+   "y"
+  ],
+  [
+   "beloshu",
+   ""
+  ],
+  [
+   "beloshy",
+   "y"
+  ],
+  [
+   "belanu",
+   ""
+  ],
+  [
+   "belany",
+   "y"
+  ],
+  [
+   "belimu",
+   ""
+  ],
+  [
+   "belimy",
+   "y"
+  ],
+  [
+   "belkau",
+   ""
+  ],
+  [
+   "belkay",
+   "y"
+  ],
+  [
+   "belriu",
+   ""
+  ],
+  [
+   "belriy",
+   "y"
+  ],
+  [
+   "beltau",
+   ""
+  ],
+  [
+   "beltay",
+   "y"
+  ],
+  [
+   "belumu",
+   ""
+  ],
+  [
+   "belumy",
+   "y"
+  ],
+  [
+   "belk",
+   "k"
+  ],
+  [
+   "belku",
+   ""
+  ],
+  [
+   "belky",
+   "ky"
+  ],
+  [
+   "bell",
+   "l"
+  ],
+  [
+   "bellu",
+   ""
+  ],
+  [
+   "belly",
+   "ly"
+  ],
+  [
+   "beln",
+   "n"
+  ],
+  [
+   "belnu",
+   ""
+  ],
+  [
+   "belny",
+   "ny"
+  ],
+  [
+   "belo",
+   ""
+  ],
+  [
+   "belou",
+   ""
+  ],
+  [
+   "beloy",
+   "oy"
+  ],
+  [
+   "belr",
+   "r"
+  ],
+  [
+   "belru",
+   ""
+  ],
+  [
+   "belry",
+   "ry"
+  ],
+  [
+   "bels",
+   "s"
+  ],
+  [
+   "belsu",
+   ""
+  ],
+  [
+   "belsy",
+   "sy"
+  ],
+  [
+   "belt",
+   "t"
+  ],
+  [
+   "beltu",
+   ""
+  ],
+  [
+   "belty",
+   "ty"
+  ],
+  [
+   "belu",
+   ""
+  ],
+  [
+   "beluu",
+   ""
+  ],
+  [
+   "beluy",
+   "uy"
+  ],
+  [
+   "bely",
+   "y"
+  ],
+  [
+   "belyu",
+   ""
+  ],
+  [
+   "belyy",
+   "yy"
+  ],
+  [
+   "bomashu",
+   ""
+  ],
+  [
+   "bomashy",
+   "y"
+  ],
+  [
+   "bomastu",
+   ""
+  ],
+  [
+   "bomasty",
+   "y"
+  ],
+  [
+   "bomoshu",
+   ""
+  ],
+  [
+   "bomoshy",
+   "y"
+  ],
+  [
+   "bomanu",
+   ""
+  ],
+  [
+   "bomany",
+   "y"
+  ],
+  [
+   "bomimu",
+   ""
+  ],
+  [
+   "bomimy",
+   "y"
+  ],
+  [
+   "bomkau",
+   ""
+  ],
+  [
+   "bomkay",
+   "y"
+  ],
+  [
+   "bomriu",
+   ""
+  ],
+  [
+   "bomriy",
+   "y"
+  ],
+  [
+   "bomtau",
+   ""
+  ],
+  [
+   "bomtay",
+   "y"
+  ],
+  [
+   "bomumu",
+   ""
+  ],
+  [
+   "bomumy",
+   "y"
+  ],
+  [
+   "bomk",
+   "k"
+  ],
+  [
+   "bomku",
+   ""
+  ],
+  [
+   "bomky",
+   "ky"
+  ],
+  [
+   "boml",
+   "l"
+  ],
+  [
+   "bomlu",
+   ""
+  ],
+  [
+   "bomly",
+   "ly"
+  ],
+  [
+   "bomn",
+   "n"
+  ],
+  [
+   "bomnu",
+   ""
+  ],
+  [
+   "bomny",
+   "ny"
+  ],
+  [
+   "bomo",
+   ""
+  ],
+  [
+   "bomou",
+   ""
+  ],
+  [
+   "bomoy",
+   "oy"
+  ],
+  [
+   "bomr",
+   "r"
+  ],
+  [
+   "bomru",
+   ""
+  ],
+  [
+   "bomry",
+   "ry"
+  ],
+  [
+   "boms",
+   "s"
+  ],
+  [
+   "bomsu",
+   ""
+  ],
+  [
+   "bomsy",
+   "sy"
+  ],
+  [
+   "bomt",
+   "t"
+  ],
+  [
+   "bomtu",
+   ""
+  ],
+  [
+   "bomty",
+   "ty"
+  ],
+  [
+   "bomu",
+   ""
+  ],
+  [
+   "bomuu",
+   ""
+  ],
+  [
+   "bomuy",
+   "uy"
+  ],
+  [
+   "bomy",
+   "y"
+  ],
+  [
+   "bomyu",
+   ""
+  ],
+  [
+   "bomyy",
+   "yy"
+  ],
+  [
+   "borashu",
+   ""
+  ],
+  [
+   "borashy",
+   "y"
+  ],
+  [
+   "borastu",
+   ""
+  ],
+  [
+   "borasty",
+   "y"
+  ],
+  [
+   "boroshu",
+   ""
+  ],
+  [
+   "boroshy",
+   "y"
+  ],
+  [
+   "boranu",
+   ""
+  ],
+  [
+   "borany",
+   "y"
+  ],
+  [
+   "borimu",
+   ""
+  ],
+  [
+   "borimy",
+   "y"
+  ],
+  [
+   "borkau",
+   ""
+  ],
+  [
+   "borkay",
+   "y"
+  ],
+  [
+   "borriu",
+   ""
+  ],
+  [
+   "borriy",
+   "y"
+  ],
+  [
+   "bortau",
+   ""
+  ],
+  [
+   "bortay",
+   "y"
+  ],
+  [
+   "borumu",
+   ""
+  ],
+  [
+   "borumy",
+   "y"
+  ],
+  [
+   "bork",
+   "k"
+  ],
+  [
+   "borku",
+   ""
+  ],
+  [
+   "borky",
+   "ky"
+  ],
+  [
+   "borl",
+   "l"
+  ],
+  [
+   "borlu",
+   ""
+  ],
+  [
+   "borly",
+   "ly"
+  ],
+  [
+   "born",
+   "n"
+  ],
+  [
+   "bornu",
+   ""
+  ],
+  [
+   "borny",
+   "ny"
+  ],
+  [
+   "boro",
+   ""
+  ],
+  [
+   "borou",
+   ""
+  ],
+  [
+   "boroy",
+   "oy"
+  ],
+  [
+   "borr",
+   "r"
+  ],
+  [
+   "borru",
+   ""
+  ],
+  [
+   "borry",
+   "ry"
+  ],
+  [
+   "bors",
+   "s"
+  ],
+  [
+   "borsu",
+   ""
+  ],
+  [
+   "borsy",
+   "sy"
+  ],
+  [
+   "bort",
+   "t"
+  ],
+  [
+   "bortu",
+   ""
+  ],
+  [
+   "borty",
+   "ty"
+  ],
+  [
+   "boru",
+   ""
+  ],
+  [
+   "boruu",
+   ""
+  ],
+  [
+   "boruy",
+   "uy"
+  ],
+  [
+   "bory",
+   "y"
+  ],
+  [
+   "boryu",
+   ""
+  ],
+  [
+   "boryy",
+   "yy"
+  ],
+  [
+   "bruashu",
+   ""
+  ],
+  [
+   "bruashy",
+   "y"
+  ],
+  [
+   "bruastu",
+   ""
+  ],
+  [
+   "bruasty",
+   "y"
+  ],
+  [
+   "bruoshu",
+   ""
+  ],
+  [
+   "bruoshy",
+   "y"
+  ],
+  [
+   "bruanu",
+   ""
+  ],
+  [
+   "bruany",
+   "y"
+  ],
+  [
+   "bruimu",
+   ""
+  ],
+  [
+   "bruimy",
+   "y"
+  ],
+  [
+   "brukau",
+   ""
+  ],
+  [
+   "brukay",
+   "y"
+  ],
+  [
+   "bruriu",
+   ""
+  ],
+  [
+   "bruriy",
+   "y"
+  ],
+  [
+   "brutau",
+   ""
+  ],
+  [
+   "brutay",
+   "y"
+  ],
+  [
+   "bruumu",
+   ""
+  ],
+  [
+   "bruumy",
+   "y"
+  ],
+  [
+   "bruk",
+   "k"
+  ],
+  [
+   "bruku",
+   ""
+  ],
+  [
+   "bruky",
+   "ky"
+  ],
+  [
+   "brul",
+   "l"
+  ],
+  [
+   "brulu",
+   ""
+  ],
+  [
+   "bruly",
+   "ly"
+  ],
+  [
+   "brun",
+   "n"
+  ],
+  [
+   "brunu",
+   ""
+  ],
+  [
+   "bruny",
+   "ny"
+  ],
+  [
+   "bruo",
+   ""
+  ],
+  [
+   "bruou",
+   ""
+  ],
+  [
+   "bruoy",
+   "oy"
+  ],
+  [
+   "brur",
+   "r"
+  ],
+  [
+   "bruru",
+   ""
+  ],
+  [
+   "brury",
+   "ry"
+  ],
+  [
+   "brus",
+   "s"
+  ],
+  [
+   "brusu",
+   ""
+  ],
+  [
+   "brusy",
+   "sy"
+  ],
+  [
+   "brut",
+   "t"
+  ],
+  [
+   "brutu",
+   ""
+  ],
+  [
+   "bruty",
+   "ty"
+  ],
+  [
+   "bruu",
+   ""
+  ],
+  [
+   "bruuu",
+   ""
+  ],
+  [
+   "bruuy",
+   "uy"
+  ],
+  [
+   "bruy",
+   "y"
+  ],
+  [
+   "bruyu",
+   ""
+  ],
+  [
+   "bruyy",
+   "yy"
+  ],
+  [
+   "brutikashu",
+   ""
+  ],
+  [
+   "brutikashy",
+   "y"
+  ],
+  [
+   "brutikastu",
+   ""
+  ],
+  [
+   "brutikasty",
+   "y"
+  ],
+  [
+   "brutikoshu",
+   ""
+  ],
+  [
+   "brutikoshy",
+   "y"
+  ],
+  [
+   "brutikanu",
+   ""
+  ],
+  [
+   "brutikany",
+   "y"
+  ],
+  [
+   "brutikimu",
+   ""
+  ],
+  [
+   "brutikimy",
+   "y"
+  ],
+  [
+   "brutikkau",
+   ""
+  ],
+  [
+   "brutikkay",
+   "y"
+  ],
+  [
+   "brutikriu",
+   ""
+  ],
+  [
+   "brutikriy",
+   "y"
+  ],
+  [
+   "brutiktau",
+   ""
+  ],
+  [
+   "brutiktay",
+   "y"
+  ],
+  [
+   "brutikumu",
+   ""
+  ],
+  [
+   "brutikumy",
+   "y"
+  ],
+  [
+   "brutikk",
+   "k"
+  ],
+  [
+   "brutikku",
+   ""
+  ],
+  [
+   "brutikky",
+   "ky"
+  ],
+  [
+   "brutikl",
+   "l"
+  ],
+  [
+   "brutiklu",
+   ""
+  ],
+  [
+   "brutikly",
+   "ly"
+  ],
+  [
+   "brutikn",
+   "n"
+  ],
+  [
+   "brutiknu",
+   ""
+  ],
+  [
+   "brutikny",
+   "ny"
+  ],
+  [
+   "brutiko",
+   ""
+  ],
+  [
+   "brutikou",
+   ""
+  ],
+  [
+   "brutikoy",
+   "oy"
+  ],
+  [
+   "brutikr",
+   "r"
+  ],
+  [
+   "brutikru",
+   ""
+  ],
+  [
+   "brutikry",
+   "ry"
+  ],
+  [
+   "brutiks",
+   "s"
+  ],
+  [
+   "brutiksu",
+   ""
+  ],
+  [
+   "brutiksy",
+   "sy"
+  ],
+  [
+   "brutikt",
+   "t"
+  ],
+  [
+   "brutiktu",
+   ""
+  ],
+  [
+   "brutikty",
+   "ty"
+  ],
+  [
+   "brutiku",
+   ""
+  ],
+  [
+   "brutikuu",
+   ""
+  ],
+  [
+   "brutikuy",
+   "uy"
+  ],
+  [
+   "brutiky",
+   "y"
+  ],
+  [
+   "brutikyu",
+   ""
+  ],
+  [
+   "brutikyy",
+   "yy"
+  ],
+  [
+   "burashu",
+   ""
+  ],
+  [
+   "burashy",
+   "y"
+  ],
+  [
+   "burastu",
+   ""
+  ],
+  [
+   "burasty",
+   "y"
+  ],
+  [
+   "buroshu",
+   ""
+  ],
+  [
+   "buroshy",
+   "y"
+  ],
+  [
+   "buranu",
+   ""
+  ],
+  [
+   "burany",
+   "y"
+  ],
+  [
+   "burimu",
+   ""
+  ],
+  [
+   "burimy",
+   "y"
+  ],
+  [
+   "burkau",
+   ""
+  ],
+  [
+   "burkay",
+   "y"
+  ],
+  [
+   "burriu",
+   ""
+  ],
+  [
+   "burriy",
+   "y"
+  ],
+  [
+   "burtau",
+   ""
+  ],
+  [
+   "burtay",
+   "y"
+  ],
+  [
+   "burumu",
+   ""
+  ],
+  [
+   "burumy",
+   "y"
+  ],
+  [
+   "burk",
+   "k"
+  ],
+  [
+   "burku",
+   ""
+  ],
+  [
+   "burky",
+   "ky"
+  ],
+  [
+   "burl",
+   "l"
+  ],
+  [
+   "burlu",
+   ""
+  ],
+  [
+   "burly",
+   "ly"
+  ],
+  [
+   "burn",
+   "n"
+  ],
+  [
+   "burnu",
+   ""
+  ],
+  [
+   "burny",
+   "ny"
+  ],
+  [
+   "buro",
+   ""
+  ],
+  [
+   "burou",
+   ""
+  ],
+  [
+   "buroy",
+   "oy"
+  ],
+  [
+   "burr",
+   "r"
+  ],
+  [
+   "burru",
+   ""
+  ],
+  [
+   "burry",
+   "ry"
+  ],
+  [
+   "burs",
+   "s"
+  ],
+  [
+   "bursu",
+   ""
+  ],
+  [
+   "bursy",
+   "sy"
+  ],
+  [
+   "burt",
+   "t"
+  ],
+  [
+   "burtu",
+   ""
+  ],
+  [
+   "burty",
+   "ty"
+  ],
+  [
+   "buru",
+   ""
+  ],
+  [
+   "buruu",
+   ""
+  ],
+  [
+   "buruy",
+   "uy"
+  ],
+  [
+   "bury",
+   "y"
+  ],
+  [
+   "buryu",
+   ""
+  ],
+  [
+   "buryy",
+   "yy"
+  ],
+  [
+   "dalashu",
+   ""
+  ],
+  [
+   "dalashy",
+   "y"
+  ],
+  [
+   "dalastu",
+   ""
+  ],
+  [
+   "dalasty",
+   "y"
+  ],
+  [
+   "daloshu",
+   ""
+  ],
+  [
+   "daloshy",
+   "y"
+  ],
+  [
+   "dalanu",
+   ""
+  ],
+  [
+   "dalany",
+   "y"
+  ],
+  [
+   "dalimu",
+   ""
+  ],
+  [
+   "dalimy",
+   "y"
+  ],
+  [
+   "dalkau",
+   ""
+  ],
+  [
+   "dalkay",
+   "y"
+  ],
+  [
+   "dalriu",
+   ""
+  ],
+  [
+   "dalriy",
+   "y"
+  ],
+  [
+   "daltau",
+   ""
+  ],
+  [
+   "daltay",
+   "y"
+  ],
+  [
+   "dalumu",
+   ""
+  ],
+  [
+   "dalumy",
+   "y"
+  ],
+  [
+   "dalk",
+   "k"
+  ],
+  [
+   "dalku",
+   ""
+  ],
+  [
+   "dalky",
+   "ky"
+  ],
+  [
+   "dall",
+   "l"
+  ],
+  [
+   "dallu",
+   ""
+  ],
+  [
+   "dally",
+   "ly"
+  ],
+  [
+   "daln",
+   "n"
+  ],
+  [
+   "dalnu",
+   ""
+  ],
+  [
+   "dalny",
+   "ny"
+  ],
+  [
+   "dalou",
+   ""
+  ],
+  [
+   "daloy",
+   "y"
+  ],
+  [
+   "dalr",
+   "r"
+  ],
+  [
+   "dalru",
+   ""
+  ],
+  [
+   "dalry",
+   "ry"
+  ],
+  [
+   "dals",
+   "s"
+  ],
+  [
+   "dalsu",
+   ""
+  ],
+  [
+   "dalsy",
+   "sy"
+  ],
+  [
+   "dalt",
+   "t"
+  ],
+  [
+   "daltu",
+   ""
+  ],
+  [
+   "dalty",
+   "ty"
+  ],
+  [
+   "dalu",
+   ""
+  ],
+  [
+   "daluu",
+   ""
+  ],
+  [
+   "daluy",
+   "uy"
+  ],
+  [
+   "daly",
+   "y"
+  ],
+  [
+   "dalyu",
+   ""
+  ],
+  [
+   "dalyy",
+   "yy"
+  ],
+  [
    "daloashu",
-   ""
+   ""
   ],
   [
    "daloashy",
-   "y"
+   "y"
   ],
   [
    "daloastu",
-   ""
+   ""
   ],
   [
    "daloasty",
-   "y"
+   "y"
   ],
   [
    "dalooshu",
-   ""
+   ""
   ],
   [
    "dalooshy",
-   "y"
+   "y"
   ],
   [
    "daloanu",
-   ""
+   ""
   ],
   [
    "daloany",
-   "y"
+   "y"
   ],
   [
    "daloimu",
-   ""
+   ""
   ],
   [
    "daloimy",
-   "y"
+   "y"
   ],
   [
    "dalokau",
-   ""
+   ""
   ],
   [
    "dalokay",
-   "y"
+   "y"
   ],
   [
    "daloriu",
-   ""
+   ""
   ],
   [
    "daloriy",
-   "y"
+   "y"
   ],
   [
    "dalotau",
-   ""
+   ""
   ],
   [
    "dalotay",
-   "y"
+   "y"
   ],
   [
    "daloumu",
-   ""
+   ""
   ],
   [
    "daloumy",
-   "y"
+   "y"
   ],
   [
    "dalok",
-   "k"
+   "k"
   ],
   [
    "daloku",
-   ""
+   ""
   ],
   [
    "daloky",
-   "ky"
+   "ky"
   ],
   [
    "dalol",
-   "l"
+   "l"
   ],
   [
    "dalolu",
-   ""
+   ""
   ],
   [
    "daloly",
-   "ly"
+   "ly"
   ],
   [
    "dalon",
-   "n"
+   "n"
   ],
   [
    "dalonu",
-   ""
+   ""
   ],
   [
    "dalony",
-   "ny"
+   "ny"
   ],
   [
    "daloo",
-   ""
+   ""
   ],
   [
    "daloou",
-   ""
+   ""
   ],
   [
    "dalooy",
-   "oy"
+   "oy"
   ],
   [
    "dalor",
-   "r"
+   "r"
   ],
   [
    "daloru",
-   ""
+   ""
   ],
   [
    "dalory",
-   "ry"
+   "ry"
   ],
   [
    "dalos",
-   "s"
+   "s"
   ],
   [
    "dalosu",
-   ""
+   ""
   ],
   [
    "dalosy",
-   "sy"
+   "sy"
   ],
   [
    "dalot",
-   "t"
+   "t"
   ],
   [
    "dalotu",
-   ""
+   ""
   ],
   [
    "daloty",
-   "ty"
+   "ty"
   ],
   [
    "dalouu",
-   ""
+   ""
   ],
   [
    "dalouy",
-   "uy"
+   "uy"
   ],
   [
    "daloyu",
-   ""
+   ""
   ],
   [
    "daloyy",
-   "yy"
+   "yy"
   ],
   [
    "danashu",
-   ""
+   ""
   ],
   [
    "danashy",
-   "y"
+   "y"
   ],
   [
    "danastu",
-   ""
+   ""
   ],
   [
    "danasty",
-   "y"
+   "y"
   ],
   [
    "danoshu",
-   ""
+   ""
   ],
   [
    "danoshy",
-   "y"
+   "y"
   ],
   [
    "dananu",
-   ""
+   ""
   ],
   [
    "danany",
-   "y"
+   "y"
   ],
   [
    "danimu",
-   ""
+   ""
   ],
   [
    "danimy",
-   "y"
+   "y"
   ],
   [
    "dankau",
-   ""
+   ""
   ],
   [
    "dankay",
-   "y"
+   "y"
   ],
   [
    "danriu",
-   ""
+   ""
   ],
   [
    "danriy",
-   "y"
+   "y"
   ],
   [
    "dantau",
-   ""
+   ""
   ],
   [
    "dantay",
-   "y"
+   "y"
   ],
   [
    "danumu",
-   ""
+   ""
   ],
   [
    "danumy",
-   "y"
+   "y"
   ],
   [
    "dank",
-   "k"
+   "k"
   ],
   [
    "danku",
-   ""
+   ""
   ],
   [
    "danky",
-   "ky"
+   "ky"
   ],
   [
    "danl",
-   "l"
+   "l"
   ],
   [
    "danlu",
-   ""
+   ""
   ],
   [
    "danly",
-   "ly"
+   "ly"
   ],
   [
    "dann",
-   "n"
+   "n"
   ],
   [
    "dannu",
-   ""
+   ""
   ],
   [
    "danny",
-   "ny"
+   "ny"
   ],
   [
    "dano",
-   ""
+   ""
   ],
   [
    "danou",
-   ""
+   ""
   ],
   [
    "danoy",
-   "oy"
+   "oy"
   ],
   [
    "danr",
-   "r"
+   "r"
   ],
   [
    "danru",
-   ""
+   ""
   ],
   [
    "danry",
-   "ry"
+   "ry"
   ],
   [
    "dans",
-   "s"
+   "s"
   ],
   [
    "dansu",
-   ""
+   ""
   ],
   [
    "dansy",
-   "sy"
+   "sy"
   ],
   [
    "dant",
-   "t"
+   "t"
   ],
   [
    "dantu",
-   ""
+   ""
   ],
   [
    "danty",
-   "ty"
+   "ty"
   ],
   [
    "danu",
-   ""
+   ""
   ],
   [
    "danuu",
-   ""
+   ""
   ],
   [
    "danuy",
-   "uy"
+   "uy"
   ],
   [
    "dany",
-   "y"
+   "y"
   ],
   [
    "danyu",
-   ""
+   ""
   ],
   [
    "danyy",
-   "yy"
+   "yy"
   ],
   [
    "danimashu",
-   ""
+   ""
   ],
   [
    "danimashy",
-   "y"
+   "y"
   ],
   [
    "danimastu",
-   ""
+   ""
   ],
   [
    "danimasty",
-   "y"
+   "y"
   ],
   [
    "danimoshu",
-   ""
+   ""
   ],
   [
    "danimoshy",
-   "y"
+   "y"
   ],
   [
    "danimanu",
-   ""
+   ""
   ],
   [
    "danimany",
-   "y"
+   "y"
   ],
   [
    "danimimu",
-   ""
+   ""
   ],
   [
    "danimimy",
-   "y"
+   "y"
   ],
   [
    "danimkau",
-   ""
+   ""
   ],
   [
    "danimkay",
-   "y"
+   "y"
   ],
   [
    "danimriu",
-   ""
+   ""
   ],
   [
    "danimriy",
-   "y"
+   "y"
   ],
   [
    "danimtau",
-   ""
+   ""
   ],
   [
    "danimtay",
-   "y"
+   "y"
   ],
   [
    "danimumu",
-   ""
+   ""
   ],
   [
    "danimumy",
-   "y"
+   "y"
   ],
   [
    "danimk",
-   "k"
+   "k"
   ],
   [
    "danimku",
-   ""
+   ""
   ],
   [
    "danimky",
-   "ky"
+   "ky"
   ],
   [
    "daniml",
-   "l"
+   "l"
   ],
   [
    "danimlu",
-   ""
+   ""
   ],
   [
    "danimly",
-   "ly"
+   "ly"
   ],
   [
    "danimn",
-   "n"
+   "n"
   ],
   [
    "danimnu",
-   ""
+   ""
   ],
   [
    "danimny",
-   "ny"
+   "ny"
   ],
   [
    "danimo",
-   ""
+   ""
   ],
   [
    "danimou",
-   ""
+   ""
   ],
   [
    "danimoy",
-   "oy"
+   "oy"
   ],
   [
    "danimr",
-   "r"
+   "r"
   ],
   [
    "danimru",
-   ""
+   ""
   ],
   [
    "danimry",
-   "ry"
+   "ry"
   ],
   [
    "danims",
-   "s"
+   "s"
   ],
   [
    "danimsu",
-   ""
+   ""
   ],
   [
    "danimsy",
-   "sy"
+   "sy"
   ],
   [
    "danimt",
-   "t"
+   "t"
   ],
   [
    "danimtu",
-   ""
+   ""
   ],
   [
    "danimty",
-   "ty"
+   "ty"
   ],
   [
    "danimuu",
-   ""
+   ""
   ],
   [
    "danimuy",
-   "uy"
+   "uy"
   ],
   [
    "danimyu",
-   ""
+   ""
   ],
   [
    "danimyy",
-   "yy"
+   "yy"
   ],
   [
    "dauashu",
-   ""
+   ""
   ],
   [
    "dauashy",
-   "y"
+   "y"
   ],
   [
    "dauastu",
-   ""
+   ""
   ],
   [
    "dauasty",
-   "y"
+   "y"
   ],
   [
    "dauoshu",
-   ""
+   ""
   ],
   [
    "dauoshy",
-   "y"
+   "y"
   ],
   [
    "dauanu",
-   ""
+   ""
   ],
   [
    "dauany",
-   "y"
+   "y"
   ],
   [
    "dauimu",
-   ""
+   ""
   ],
   [
    "dauimy",
-   "y"
+   "y"
   ],
   [
    "daukau",
-   ""
+   ""
   ],
   [
    "daukay",
-   "y"
+   "y"
   ],
   [
    "dauriu",
-   ""
+   ""
   ],
   [
    "dauriy",
-   "y"
+   "y"
   ],
   [
    "dautau",
-   ""
+   ""
   ],
   [
    "dautay",
-   "y"
+   "y"
   ],
   [
    "dauumu",
-   ""
+   ""
   ],
   [
    "dauumy",
-   "y"
+   "y"
   ],
   [
    "dauk",
-   "k"
+   "k"
   ],
   [
    "dauku",
-   ""
+   ""
   ],
   [
    "dauky",
-   "ky"
+   "ky"
   ],
   [
    "daul",
-   "l"
+   "l"
   ],
   [
    "daulu",
-   ""
+   ""
   ],
   [
    "dauly",
-   "ly"
+   "ly"
   ],
   [
    "daun",
-   "n"
+   "n"
   ],
   [
    "daunu",
-   ""
+   ""
   ],
   [
    "dauny",
-   "ny"
+   "ny"
   ],
   [
    "dauo",
-   ""
+   ""
   ],
   [
    "dauou",
-   ""
+   ""
   ],
   [
    "dauoy",
-   "oy"
+   "oy"
   ],
   [
    "daur",
-   "r"
+   "r"
   ],
   [
    "dauru",
-   ""
+   ""
   ],
   [
    "daury",
-   "ry"
+   "ry"
   ],
   [
    "daus",
-   "s"
+   "s"
   ],
   [
    "dausu",
-   ""
+   ""
   ],
   [
    "dausy",
-   "sy"
+   "sy"
   ],
   [
    "daut",
-   "t"
+   "t"
   ],
   [
    "dautu",
-   ""
+   ""
   ],
   [
    "dauty",
-   "ty"
+   "ty"
   ],
   [
    "dauu",
-   ""
+   ""
   ],
   [
    "dauuu",
-   ""
+   ""
   ],
   [
    "dauuy",
-   "uy"
+   "uy"
   ],
   [
    "dauy",
-   "y"
+   "y"
   ],
   [
    "dauyu",
-   ""
+   ""
   ],
   [
    "dauyy",
-   "yy"
+   "yy"
   ],
   [
    "dekashu",
-   ""
+   ""
   ],
   [
    "dekashy",
-   "y"
+   "y"
   ],
   [
    "dekastu",
-   ""
+   ""
   ],
   [
    "dekasty",
-   "y"
+   "y"
   ],
   [
    "dekoshu",
-   ""
+   ""
   ],
   [
    "dekoshy",
-   "y"
+   "y"
   ],
   [
    "dekanu",
-   ""
+   ""
   ],
   [
    "dekany",
-   "y"
+   "y"
   ],
   [
    "dekimu",
-   ""
+   ""
   ],
   [
    "dekimy",
-   "y"
+   "y"
   ],
   [
    "dekkau",
-   ""
+   ""
   ],
   [
    "dekkay",
-   "y"
+   "y"
   ],
   [
    "dekriu",
-   ""
+   ""
   ],
   [
    "dekriy",
-   "y"
+   "y"
   ],
   [
    "dektau",
-   ""
+   ""
   ],
   [
    "dektay",
-   "y"
+   "y"
   ],
   [
    "dekumu",
-   ""
+   ""
   ],
   [
    "dekumy",
-   "y"
+   "y"
   ],
   [
    "dekk",
-   "k"
+   "k"
   ],
   [
    "dekku",
-   ""
+   ""
   ],
   [
    "dekky",
-   "ky"
+   "ky"
   ],
   [
    "dekl",
-   "l"
+   "l"
   ],
   [
    "deklu",
-   ""
+   ""
   ],
   [
    "dekly",
-   "ly"
+   "ly"
   ],
   [
    "dekn",
-   "n"
+   "n"
   ],
   [
    "deknu",
-   ""
+   ""
   ],
   [
    "dekny",
-   "ny"
+   "ny"
   ],
   [
    "deko",
-   ""
+   ""
   ],
   [
    "dekou",
-   ""
+   ""
   ],
   [
    "dekoy",
-   "oy"
+   "oy"
   ],
   [
    "dekr",
-   "r"
+   "r"
   ],
   [
    "dekru",
-   ""
+   ""
   ],
   [
    "dekry",
-   "ry"
+   "ry"
   ],
   [
    "deks",
-   "s"
+   "s"
   ],
   [
    "deksu",
-   ""
+   ""
   ],
   [
    "deksy",
-   "sy"
+   "sy"
   ],
   [
    "dekt",
-   "t"
+   "t"
   ],
   [
    "dektu",
-   ""
+   ""
   ],
   [
    "dekty",
-   "ty"
+   "ty"
   ],
   [
    "deku",
-   ""
+   ""
   ],
   [
    "dekuu",
-   ""
+   ""
   ],
   [
    "dekuy",
-   "uy"
+   "uy"
   ],
   [
    "deky",
-   "y"
+   "y"
   ],
   [
    "dekyu",
-   ""
+   ""
   ],
   [
    "dekyy",
-   "yy"
+   "yy"
   ],
   [
    "deneashu",
-   ""
+   ""
   ],
   [
    "deneashy",
-   "y"
+   "y"
   ],
   [
    "deneastu",
-   ""
+   ""
   ],
   [
    "deneasty",
-   "y"
+   "y"
   ],
   [
    "deneoshu",
-   ""
+   ""
   ],
   [
    "deneoshy",
-   "y"
+   "y"
   ],
   [
    "deneanu",
-   ""
+   ""
   ],
   [
    "deneany",
-   "y"
+   "y"
   ],
   [
    "deneimu",
-   ""
+   ""
   ],
   [
    "deneimy",
-   "y"
+   "y"
   ],
   [
    "denekau",
-   ""
+   ""
   ],
   [
    "denekay",
-   "y"
+   "y"
   ],
   [
    "deneriu",
-   ""
+   ""
   ],
   [
    "deneriy",
-   "y"
+   "y"
   ],
   [
    "denetau",
-   ""
+   ""
   ],
   [
    "denetay",
-   "y"
+   "y"
   ],
   [
    "deneumu",
-   ""
+   ""
   ],
   [
    "deneumy",
-   "y"
+   "y"
   ],
   [
    "denek",
-   "k"
+   "k"
   ],
   [
    "deneku",
-   ""
+   ""
   ],
   [
    "deneky",
-   "ky"
+   "ky"
   ],
   [
    "denel",
-   "l"
+   "l"
   ],
   [
    "denelu",
-   ""
+   ""
   ],
   [
    "denely",
-   "ly"
+   "ly"
   ],
   [
    "denen",
-   "n"
+   "n"
   ],
   [
    "denenu",
-   ""
+   ""
   ],
   [
    "deneny",
-   "ny"
+   "ny"
   ],
   [
    "deneo",
-   ""
+   ""
   ],
   [
    "deneou",
-   ""
+   ""
   ],
   [
    "deneoy",
-   "oy"
+   "oy"
   ],
   [
    "dener",
-   "r"
+   "r"
   ],
   [
    "deneru",
-   ""
+   ""
   ],
   [
    "denery",
-   "ry"
+   "ry"
   ],
   [
    "denes",
-   "s"
+   "s"
   ],
   [
    "denesu",
-   ""
+   ""
   ],
   [
    "denesy",
-   "sy"
+   "sy"
   ],
   [
    "denet",
-   "t"
+   "t"
   ],
   [
    "denetu",
-   ""
+   ""
   ],
   [
    "denety",
-   "ty"
+   "ty"
   ],
   [
    "deneu",
-   ""
+   ""
   ],
   [
    "deneuu",
-   ""
+   ""
   ],
   [
    "deneuy",
-   "uy"
+   "uy"
   ],
   [
    "deney",
-   "y"
+   "y"
   ],
   [
    "deneyu",
-   ""
+   ""
   ],
   [
    "deneyy",
-   "yy"
+   "yy"
   ],
   [
    "maamaash",
-   ""
+   ""
   ],
   [
    "maamaast",
-   ""
+   ""
   ],
   [
    "maaniash",
-   ""
+   ""
   ],
   [
    "maaniast",
-   ""
+   ""
   ],
   [
    "maaraash",
-   ""
+   ""
   ],
   [
    "maaraast",
-   ""
+   ""
   ],
   [
    "maaruash",
-   ""
+   ""
   ],
   [
    "maaruast",
-   ""
+   ""
   ],
   [
    "maatenash",
-   ""
+   ""
   ],
   [
    "maatenast",
-   ""
+   ""
   ],
   [
    "mabaeash",
-   ""
+   ""
   ],
   [
    "mabaeast",
-   ""
+   ""
   ],
   [
    "mabaiash",
-   ""
+   ""
   ],
   [
    "mabaiast",
-   ""
+   ""
   ],
   [
    "mabairash",
-   ""
+   ""
   ],
   [
    "mabairast",
-   ""
+   ""
   ],
   [
    "mabakkaash",
-   ""
+   ""
   ],
   [
    "mabakkaast",
-   ""
+   ""
   ],
   [
    "mabakkurash",
-   ""
+   ""
   ],
   [
    "mabakkurast",
-   ""
+   ""
   ],
   [
    "0",
@@ -10995,11 +11039,11 @@
   ],
   [
    "Year 59, the 3rd!",
-   "ar 4↋,  3rd!"
+   "ar 4↋,  3rd!"
   ],
   [
    "(q x) - 'zz'",
-   "(q x) - 'zz'"
+   "(q x) - 'zz'"
   ]
  ]
 }

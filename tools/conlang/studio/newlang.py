@@ -49,22 +49,6 @@ def _syllable(spec: Spec, tag: str, taken: set[str]) -> str:
     raise ValueError(f"no syllable left for {tag}")
 
 
-def _coin(spec: Spec, en: str) -> str:
-    """words.coin, and when a small palette has no short word left for a short one (we, of), a longer word."""
-    from words import coin
-    try:
-        return coin(spec, en)
-    except ValueError:
-        for i in range(8):
-            try:
-                w = coin(spec, f"{en}{'_' * (4 - min(len(en), 3))}{i}")
-                spec.coined[en] = w
-                return w
-            except ValueError:
-                continue
-        raise
-
-
 def make_text(name: str, order: str = "SVO", adposition: str = "pre", endings: str = "suffix",
               sounds: str = "rough", gender: str = "none") -> str:
     """The new language's list."""
@@ -73,12 +57,13 @@ def make_text(name: str, order: str = "SVO", adposition: str = "pre", endings: s
     if order not in ORDERS or adposition not in ("pre", "post") or endings not in ENDINGS or sounds not in SOUNDS \
             or gender not in GENDERS:
         raise ValueError("pick from the choices offered")
+    from words import coin
     snd = SOUNDS[sounds]
     base = Spec(name, {}, {}, sounds=snd, seed=name.lower())
     body: list[str] = []
     for sec, ws in list(CORE.items()) + list(CLOSED.items()):
         body.append(f"[{sec}]")
-        body += [f"{en} = {_coin(base, en)}" for en in ws if en not in ("be", "have")]
+        body += [f"{en} = {coin(base, en)}" for en in ws if en not in ("be", "have")]
     taken: set[str] = set(base.coined.values())
     form = ENDINGS[endings]
     affix = {k: form.format(_syllable(base, k, taken)) for k in ("plural", "past", "future", "negative")}

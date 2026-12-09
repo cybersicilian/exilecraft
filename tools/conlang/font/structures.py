@@ -68,6 +68,7 @@ class Script:
     direction: str = "ltr"
     signs: bool = True
     grammar: dict = field(default_factory=dict)   # the spec's grammar, for reading an abjad's endings
+    points: bool = False                           # a pointed abjad: every vowel a point (# script.points, _points)
     logo: logograms.Logo | None = None             # a logographic kind's phonetic letters and word signs
 
     @property
@@ -180,6 +181,14 @@ class Script:
             s, nxt = segs[i], segs[i + 1] if i + 1 < len(segs) else ""
             if kind == "alphabet":
                 out.append(letter(s))
+            elif kind == "abjad" and self.points:   # a vowel's point on the consonant before it, else on a carrier
+                if isv(s):
+                    out.append(t.get(f"·|{s}", letter(s)))
+                elif nxt and isv(nxt) and f"{s}|{nxt}" in t:
+                    out.append(t[f"{s}|{nxt}"])
+                    i += 1
+                else:
+                    out.append(letter(s))
             elif kind == "abjad":
                 if isv(s):   # a vowel is unwritten, but a word's first and last stand on the carrier
                     out += [t["·"]] if i == 0 or i == len(segs) - 1 else []
@@ -260,6 +269,9 @@ def build(spec, opts: dict | None = None) -> Script:
         shape.why += f"; {len(design.acro)} letters are pictures of words they begin (acrophonic)"
     if not 2 <= inv.base <= MAX_BASE:
         raise ValueError(f"base {inv.base}: figures are drawn for bases 2 to {MAX_BASE}")
+    points = str(opts.get("points", "auto")).lower()
+    if points not in POINTS:
+        raise ValueError(f"script.points: {points!r} is not yes, no or auto")
     cell = int(opts.get("cell") or max(DEFAULT_CELL[shape.kind], ROUND_CELL if style == "round" else 0))
     last: Exception | None = None
     for c in range(cell, 17, 2 if cell % 2 == 0 else 1):
@@ -268,7 +280,7 @@ def build(spec, opts: dict | None = None) -> Script:
                    direction=opts.get("direction", "ltr"), grammar=spec.g,
                    signs=str(opts.get("signs", "yes")).lower() not in ("no", "false", "0"), logo=logo)
         try:
-            _fill(s, spec, sylls)
+            _fill(s, spec, sylls, points)
             return s
         except ValueError as e:
             last = e
@@ -294,7 +306,7 @@ def _logo(spec, shape: Shape, opts: dict) -> logograms.Logo:
     return logograms.Logo(phon, mode, dets not in ("no", "false", "0"), names, suf, pre)
 
 
-def _fill(s: Script, spec, sylls) -> None:
+def _fill(s: Script, spec, sylls, points: str = "no") -> None:
     g = s.grid
     if s.logo and (g.cell < 16 or g.weight > 1):
         raise ValueError("logograms are drawn in a 16 px cell at stroke 1: their pictures keep their own sizes")
@@ -333,6 +345,8 @@ def _fill(s: Script, spec, sylls) -> None:
     elif kind == "block":
         _blocks(s, atlas, chars, cons, vows, sylls)
     _signs(s, spec, atlas, chars)
+    if kind == "abjad" and not s.logo and (points == "yes" or points == "auto" and _homographs(s)):
+        _points(s, atlas, chars, cons, vows)
     if s.logo:
         logograms.add(s, spec, atlas, chars, {})
 
@@ -350,6 +364,36 @@ def _abugida(s, atlas, chars, cons, vows) -> None:
                                     c.grapheme + v.grapheme, sk, px))
         sk, px = atlas.accept(f"{c.grapheme}|", sk0 + hat_mark("ends", 1, w))
         s.units.append(Unit(f"{c.grapheme}|", chars.next(), "finals", c.grapheme, sk, px))
+
+
+POINTS = ("yes", "no", "auto")
+
+
+def _homographs(s: Script) -> bool:
+    """Whether two of the language's words are written alike unpointed (Tazhri's kul and kel)."""
+    t, seen = s.table(), set()
+    for w in dict.fromkeys(w.lower() for w in s.inv.words if w.isalpha()):
+        g = s._word(w, t)
+        if g in seen:
+            return True
+        seen.add(g)
+    return False
+
+
+def _points(s, atlas, chars, cons, vows) -> None:
+    """A pointed abjad (# script.points, like niqqud): every vowel a point over the consonant before it, drawn as the
+    abugida's vowel marks are (vowel_hat), or over the carrier when no consonant comes before it. A consonant with no
+    point has no vowel after it, so the script reads back exactly with no word list (#2205)."""
+    base = {u.key: u.skel for u in s.units}
+    for c in [*(c.grapheme for c in cons), "·"]:
+        sk0 = [st for st in base[c] if all(y >= 0 for _, y in st)]
+        w = width(sk0)
+        for v in vows:
+            key = f"{c}|{v.grapheme}"
+            sk, px = atlas.accept(key, sk0 + vowel_hat(*v.features[:2], w))
+            s.units.append(Unit(key, chars.next(), "vowels" if c == "·" else "syllables",
+                                c.replace("·", "") + v.grapheme, sk, px))
+    s.points = True
 
 
 def _syllabary(s, atlas, chars, cons, vows) -> None:

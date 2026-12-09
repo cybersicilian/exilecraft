@@ -94,6 +94,7 @@ Put these in a vocabulary list's header (they land in the spec's grammar as `scr
 # script.vowels: stem | ring | box   # script.design: featural | free | acrophonic  (free: Latin-like letters)
 # script.places: lab tip back        # script.marks: stop=tick nasal=pocket fric=hook sib=bar liquid=fall
 # script.digraphs: sh th | none      # script.signs: yes | no        # script.direction: ltr | rtl
+# script.points: yes | no | auto      (an abjad's vowel points, like niqqud; auto: on when two words are written alike)
 # script.phonetic: alphabet | abugida | syllabary | block   (a logographic kind's letters for sounds)
 # script.logograms: all | content | pictured | N            (which words are logograms; default all, or pictured
 #                                                             for logosyllabic: content words near a picture)

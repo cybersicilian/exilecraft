@@ -16,6 +16,7 @@ The script's choices come from the language (see README.md) and can be set in th
   # script.vowels: stem | ring | box   # script.design: featural | free
   # script.places: lab tip back       # script.marks: stop=tick nasal=pocket fric=hook sib=bar liquid=fall
   # script.digraphs: sh th | none     # script.signs: yes | no   # script.direction: ltr | rtl
+  # script.points: yes | no | auto     (an abjad's vowel points; auto: on when two words are written alike)
 
 Output goes to docs/art/scripts/<name>/ unless --out says: <Name>.ttf, specimen.png, script.json, and a Minecraft
 resource tree under minecraft/ (font <namespace>:script/<name>)."""

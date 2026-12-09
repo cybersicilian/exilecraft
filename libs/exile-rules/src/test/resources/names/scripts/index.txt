@@ -4,6 +4,7 @@ kesh.json
 lirenna.json
 ostrak.json
 osvtest.json
+osvtest_abjad_pointed.json
 osvtest_base20.json
 osvtest_logographic.json
 osvtest_logosyllabic_logograms2.json
