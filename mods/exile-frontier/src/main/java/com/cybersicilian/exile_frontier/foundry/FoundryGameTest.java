@@ -240,6 +240,37 @@ public final class FoundryGameTest {
         helper.succeed();
     }
 
+    /**
+     * Gepetto sits by the library door on a new world, carrying his table, and that table loads and holds an atlas.
+     * The roll is checked only where the atlas and the table's other items exist (the full pack, not every dev run).
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void gepettoCarriesAnAtlas(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        BlockPos at = WakeLibrary.gepettoAt(cryo.pods().get(0).at().getY() - 1);
+        helper.assertTrue(level.getBlockState(at).is(FrontierRegistries.LOOTED_CORPSE.get()),
+                "no Gepetto at " + at + ", but " + level.getBlockState(at));
+        helper.assertTrue(level.getBlockEntity(at) instanceof com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity
+                corpse && WakeLibrary.DOOR_CORPSE.equals(corpse.lootTable()), "Gepetto at " + at + " carries nothing");
+        var mods = net.neoforged.fml.ModList.get();
+        if (mods.isLoaded("exile_wilderness") && mods.isLoaded("farmersdelight")) {
+            var table = level.getServer().reloadableRegistries().getLootTable(WakeLibrary.DOOR_CORPSE);
+            helper.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
+                    WakeLibrary.DOOR_CORPSE.location() + " did not load");
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                            Vec3.atCenterOf(at))
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            var atlas = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_wilderness", "atlas");
+            helper.assertTrue(table.getRandomItems(params, 1L).stream().anyMatch(stack ->
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(atlas)),
+                    "Gepetto's pockets hold no atlas");
+        }
+        helper.succeed();
+    }
+
     private static List<FoundryKeeperEntity> keepers(ServerLevel level, BlockPos at) {
         return level.getEntitiesOfClass(FoundryKeeperEntity.class, new AABB(at).inflate(48.0));
     }

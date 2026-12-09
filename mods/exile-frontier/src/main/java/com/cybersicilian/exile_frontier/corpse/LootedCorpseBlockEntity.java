@@ -48,6 +48,11 @@ public class LootedCorpseBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /** The table each player's share is rolled from, or null if none was set. */
+    public @Nullable ResourceKey<LootTable> lootTable() {
+        return lootTable;
+    }
+
     /** This player's share, rolled from the loot table the first time they search the corpse. */
     SimpleContainer shareOf(ServerPlayer player) {
         NonNullList<ItemStack> items = shares.computeIfAbsent(player.getUUID(), id -> roll(player));
@@ -78,6 +83,11 @@ public class LootedCorpseBlockEntity extends BlockEntity {
             return items;
         }
         LootTable table = server.getServer().reloadableRegistries().getLootTable(lootTable);
+        if (table == LootTable.EMPTY) { // one bad entry fails the whole file, and the corpse would carry nothing
+            com.cybersicilian.exile_frontier.ExileFrontier.LOG.error("The corpse at {} carries {}, which did not load:"
+                    + " it is missing or one of its entries names something this game lacks", worldPosition,
+                    lootTable.location());
+        }
         LootParams params = new LootParams.Builder(server)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
                 .withParameter(LootContextParams.THIS_ENTITY, player)

@@ -156,6 +156,11 @@ final class WakeLibrary {
         gepetto(y);
     }
 
+    /** Where Gepetto sits, for a library whose floor is at {@code y}. */
+    static BlockPos gepettoAt(int y) {
+        return new BlockPos(-4, y + 1, SOUTH + 1);
+    }
+
     /**
      * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, over the open grave he was dug from,
      * its earth heaped beside it; and against the wall at his right hand, his cairn, carved "Gepetto, Loyal Father" and
@@ -164,8 +169,7 @@ final class WakeLibrary {
      */
     private void gepetto(int y) {
         int z = SOUTH + 1;
-        com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock.place(level, new BlockPos(-4, y + 1, z), Direction.SOUTH,
-                DOOR_CORPSE);
+        com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock.place(level, gepettoAt(y), Direction.SOUTH, DOOR_CORPSE);
         for (int dz = 1; dz <= 2; dz++) { // the grave, a body long and a spade deep, loose earth at its bottom
             b.set(-4, y, z + dz, Blocks.AIR);
             b.set(-4, y - 1, z + dz, Blocks.COARSE_DIRT);
