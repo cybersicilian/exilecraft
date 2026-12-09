@@ -33,7 +33,9 @@ flat bonus. The Ledger's skill pages read their XP figures through `Figures.read
   fight JSON it copies, not a screen of the character's.
 - Study XP needs the item in your inventory, once per kind of item per in-game day, so leafing through a recipe viewer
   or the creative tab teaches nothing.
-- The branch perks below are drawn now and wait for their verbs, as Social's (#2101) do (#2141).
+- The branch perks act (#2141): Rule of Thumb (client `skills/client/RuleOfThumb`), Exact Change (Commons' `Market` and
+  `ShopLots` round the customer's way), Measure Twice (a 10% chance each ingredient in a brew or a chemist's batch is not
+  used up), Dead Reckoning (`InstrumentRoll` keeps the last fix, `Readings.keepsFix`) and Hairline.
   The fixed unlocks, the XP and the flat bonus act now.
 
 ### Precision
