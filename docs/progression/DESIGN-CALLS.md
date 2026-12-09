@@ -10471,3 +10471,22 @@ maybe?)".
 - **Outriders (#2185).** A tailed outrider still counts as a report (the Muster comes sooner), but its camp is built and goes on the follower's atlas, and every herald after a report comes from the camp's side: knowledge for time. A kill holds the herald three days and cancels one report. Up to three reports raise the herald's chance by half each. Stand-in: a pillager on foot, its target goals removed.
 - **Sand-swimmer (#2183).** Footfall (a moving player) draws it; standing still does not, the Mare Lurker's opposite. A breach on a cue (stone underfoot, a piston, a bass-drum note block) strands it 6 s with its maw open. Sandstorms let every spawn roll through, clear air one in three, set in its spawn placement rather than a `weather` spawn rule (which would forbid it outside storms).
 - **Mob variants (#2182).** The Seal is `killed/minecraft:ender_dragon` (Commons' boss-kill flag). Starborn's table is shard shot, souring bolt, climb and frenzy (the turn-when-hurt trick); Dissonant's is shard shot, split, souring bolt, climb, two traits after the Seal. Only natural spawns of hostile, non-boss mobs roll. The shard and bolt fly as plain no-pickup arrows until they have their own projectiles.
+
+## Market board: dawn prices, short first, glut in shade (2026-12-09, agent default, #2123)
+
+The market board shows the prices the town posted at dawn (`economy/PriceBook`), not live ones, so it reads as "today's
+prices" and its arrow compares two dawns; a slip copied at the board still takes the price of the moment. A good is
+short below 70% of the stock the town wants (`ShortWord.BELOW`, the same line its people complain at) and glutted
+above 1/0.7 of it. The board has two states per card, lit and shade, so short goods lead the board and glutted ones
+hang in shade at its end; the hovered line names the mark in words. Read only: picking a card does nothing.
+
+## Not Enough Animations cut (#2883, 2026-12-09)
+
+1. **Cut, not trimmed.** Punchy! Moves poses the same third-person arms Not Enough Animations did (eating, drinking,
+   maps, lanterns, climbing, crawling, riding, cold), and two mods writing one player model fight frame to frame.
+   What NEA was kept for, "friends see you holding the Ledger or a map", Moves does from shared state on every
+   client (maps by its `map_view`); the Ledger is a screen, which neither mod shows to others. Nothing it did is
+   left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
+2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
+   Third-person clips come from Moves' compat files only, as Moves has no Java API.
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).

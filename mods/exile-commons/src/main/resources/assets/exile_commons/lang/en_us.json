@@ -685,5 +685,10 @@
   "exile_commons.good.books": "books",
   "exile_commons.good.abyssal_goods": "abyssal goods",
   "exile_commons.good.grove_goods": "grove goods",
-  "exile_commons.good.stores": "stores"
+  "exile_commons.good.stores": "stores",
+  "block.exile_commons.market_board": "Market Board",
+  "exile_commons.market_board.price": "%s: %s",
+  "exile_commons.market_board.price_was": "%s: %s (yesterday %s)",
+  "exile_commons.market_board.short": ". Short: the town buys.",
+  "exile_commons.market_board.glut": ". Glutted: the town sells cheap."
 }

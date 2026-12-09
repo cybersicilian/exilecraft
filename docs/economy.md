@@ -132,10 +132,13 @@ stores, and a rich trade's folk drink better than a poor one's.
 No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-menu rule).
 
 - **Built:** the market counter's trays and the shop window show today's price. A need held in reserve shows as sold out.
-- **The market board** (#2123): a board at the market square, a `WorldBoard` (as the stockpile's tally board, #1737)
-  that everyone near sees: each good the town
-  deals in, as icon, price and an arrow against yesterday, with a mark where the town is short (it buys) or glutted (it
-  sells). Icons before words.
+- **The market board** (#2123, built, not yet seen in a world): Commons' `market_board` block at the market square.
+  Use it and a chalked slate stands on it, a `WorldBoard` (`client/MarketSlate`, the tally board's look, #1737) that
+  everyone near sees: each good the town deals in, as icon and the price it posted at dawn, with an arrow against
+  yesterday's (`economy/PriceBook`, written by the daily step). Goods the town is short of (stock under 70% of what it
+  wants) come first; glutted ones (over 1/0.7 of it) last and in shade; pointing at a good writes its price,
+  yesterday's and the mark in plain words. A book and quill on the board copies a price slip, as at a stall.
+  Icons before words.
 - **Wants in talk** (#2124): a townsperson whose need went short says so once in plain words ("No fuel in town for two
   days."), from `TownWants.lastDay`.
 - **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
@@ -144,7 +147,7 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   for its town, its tooltip giving its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
   backpack or box you carry) under "Prices on your slips" (`ledger/client/PriceNews`): each good with the town where
   it sold dearest and the one where it sold cheapest, and how many days old each figure is, widest gap first; a
-  town's newest slip stands for it. The market board (#2123) will copy through the same call when it stands. Prices
+  town's newest slip stands for it. The market board (#2123) copies through the same call. Prices
   travel by players, as they would.
 - **Haggling** (#2126): a short haggle at the counter (Ian's call). Offer under the asking price; the keeper meets you
   within a band that Bartering widens and goodwill shifts. A bad offer sours them for the day; a blind offer is
