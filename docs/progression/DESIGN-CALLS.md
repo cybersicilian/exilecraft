@@ -10350,7 +10350,9 @@ maybe?)".
 - **Vanilla's cave dungeons are removed** (`neoforge/biome_modifier/no_monster_rooms.json`): without the spawner they
   would be two chests in a mossy box.
 - **Cave spiders keep a home**: they came only from mineshaft spawners (and the Tinkers cave spider head from them),
-  so mineshafts spawn them naturally (`neoforge/structure_modifier/*cave_spiders.json`; inside a mineshaft's pieces the monsters are cave spiders).
+  so inside a mineshaft's pieces they join the monsters that already spawn there (`exile/structure_spawns/mineshafts.json`,
+  `world/StructureSpawns`, NeoForge's potential-spawns event). Not a structure spawn override: that replaces the
+  whole list, and Ian wants every other mob to keep spawning there.
 - **Apothic Spawners is out of the pack** (an optional dependency of Apotheosis; its spawner was already
   unharvestable and its modifiers cut).
 - **Kept:** trial spawners and their finite trials (#2504: "specifically vanilla" read as the monster spawner
