@@ -57,8 +57,8 @@ What a tier buys:
 
 ## The parts tray (for the artisan families)
 
-Built and kept for the artisan families (#2129-#2135); no station uses it yet, since the joinery benches went back to
-their grids (Ian, 2026-12-03). It is a station's top, with its places along the far edge and the work in front. As first
+Built for the artisan families (#2129-#2135); the prep table (#2129) and the Arcana bench (#2130) use it, a 4-wide tray
+whose places fill from the back row (up to 16). The joinery benches went back to their grids (Ian, 2026-12-03). It is a station's top, with its places along the far edge and the work in front. As first
 written for the benches:
 
 - **Lay out:** use a place while holding an item to set one down; sneak-use sets the whole stack. An empty hand takes
@@ -104,26 +104,35 @@ bench's fixtures, the press and arm that strike a whole bill at once.
 
 ### Kitchen: prep table to the full kitchen ([#2129](https://github.com/cybersicilian/exilecraft/issues/2129))
 
-Skill: Cooking. Workroom: the **kitchen**. Today the prep table is a 3x3 grid; the Cook's Table room is already a
-multiblock (docs/workshops.md).
+Skill: Cooking. Workroom: the **kitchen**. Domain `kitchen`. The prep table is a parts tray (built: `exile/station_ladders/kitchen.json`;
+`StationKind.PREP_TABLE`), every tier the same block, the room around it the machine. Parts are the tags
+`exile_core:workshop/kitchen/<kind>` (`fire`, `cooks_table`, `oven`, `cold`, `smoker`), which point at the Cook's
+Table's own `exile_core:kitchen/<kind>` tags. A dish made on it, by a set or by a hand tool, is stamped no finer than
+the tier the cook works it at: grade 1 at tier 1, 2 at tier 2, 3 at tier 3, no cap in the full kitchen
+(`StationTiers.Standing.gradeCap`). Tier 1 holds six places, not four, so every Act 0 grid dish (the stuffed cod has
+six kinds) stays at tier 1. Tested by `crafting/PrepTableGameTest`.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Prep table | 0 | Cooking 0 | 4 | Plain | none | Tray; the hand tools (rolling pin, mortar, knife) work a place as they work a cell now |
-| 2 | Prep table in its kitchen | 1 | Cooking 15 | 6 | Fine | a fire or stove touching it, the workroom | The same block |
-| 3 | Cook's Table kitchen | 2 | Cooking 35 | 9 | Superior | the Cook's Table and two appliance kinds | The room is the machine (existing workshop rule) |
-| 4 | The full kitchen | 4 | Cooking 60 | 12 | Masterwork | an oven, a cold store (#84) and a smoker | The grade cap of every dish made in the room rises |
+| 1 | Prep table | 0 | Cooking 0 | 6 | Plain | none | Tray; the hand tools (rolling pin, mortar, knife) work a place as they work a cell now |
+| 2 | Prep table in its kitchen | 1 | Cooking 15 | 9 | Fine | a fire or stove touching it, the workroom | The same block |
+| 3 | Cook's Table kitchen | 2 | Cooking 35 | 12 | Superior | the Cook's Table and a fire, the workroom | The room is the machine (existing workshop rule) |
+| 4 | The full kitchen | 4 | Cooking 60 | 16 | Masterwork | an oven, a cold store (#84) and a smoker (the smoking station, #2409), the workroom | The grade cap of a dish made on it lifts |
 
 ### Arcana: the bench to the observatory ([#2130](https://github.com/cybersicilian/exilecraft/issues/2130))
 
-Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; the study is a room (#1185). It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
+Skill: Arcana. Workroom: the **study**. Domain `arcana` (the study, #1185). The Arcana bench is a parts tray (built:
+`exile/station_ladders/arcana.json`; `StationKind.ARCANA_BENCH`), every tier the same block: the scribe's desk is a
+part by tag (`exile_core:workshop/arcana/desk`), not a new block, and the observatory's ritual circle is Ars' ritual
+brazier (`exile_core:workshop/arcana/ritual`). Not read yet: the observatory's open sky and its night or moon-phase
+workings, and a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Arcana bench | 1 | Arcana 0 | 4 | Plain | none | Tray; a wand laid along it takes cards in slot order (#1518) |
-| 2 | Bench in its study | 3 | Arcana 25 | 6 | Fine | a lectern and candles, the workroom | The same block |
-| 3 | Scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table or scribe's table (by tag) | Upgrade in place |
-| 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | an open window to the sky and a ritual circle | Workings at night or under a moon phase |
+| 2 | Bench in its study | 3 | Arcana 15 | 6 | Fine | a lectern and candles, the workroom | The same block |
+| 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
+| 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | a ritual brazier (the ritual circle), the workroom; later an open window to the sky | Workings at night or under a moon phase (not yet) |
 
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
@@ -205,7 +214,7 @@ doors) and none of its stations belong to another family. Tags under `exile_core
 | smithy | Smithy | the Anvil (any metal), the gunsmith's vise, the assembly bench |
 | textile | Textile room | the loom, Chipped's loom table |
 
-Only the joinery's ladder reads its workroom so far; the others' tags are in place so a joinery shared with a kitchen
+The joinery, kitchen, Arcana and smithy ladders read their workrooms; the others' tags are in place so a joinery shared with a kitchen
 already counts as not dedicated.
 
 ## Steps a player or an NPC drives

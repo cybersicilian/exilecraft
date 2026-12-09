@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:kitchen/fire",
+    "#exile_core:kitchen/stove"
+  ]
+}

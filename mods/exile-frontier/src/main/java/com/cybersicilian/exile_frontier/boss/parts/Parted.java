@@ -24,4 +24,24 @@ public interface Parted extends MonsterPartHost {
     default @Nullable Gait gait() {
         return null;
     }
+
+    /**
+     * Observation's Weak Spot (#2143): the zone that breaks first, the unbroken breakable one with the least health
+     * left after its hitzone multiplies a blow; null when none can break. Reads the synced crack levels, so either side.
+     */
+    default @Nullable String weakSpot() {
+        BossParts parts = parts();
+        String best = null;
+        float least = Float.MAX_VALUE;
+        for (BossParts.Zone z : parts.spec().zones()) {
+            int level = parts.level(z.name());
+            if (!z.breakable() || level >= BossParts.BROKEN || z.hitzone() <= 0) continue;
+            float left = z.share() * (BossParts.BROKEN - level) / BossParts.BROKEN / z.hitzone();
+            if (left < least) {
+                least = left;
+                best = z.name();
+            }
+        }
+        return best;
+    }
 }

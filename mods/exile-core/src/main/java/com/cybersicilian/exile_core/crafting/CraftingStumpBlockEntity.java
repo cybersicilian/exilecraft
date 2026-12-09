@@ -220,7 +220,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     @Nullable
     public net.minecraft.resources.ResourceLocation last() { return last; }
 
-    /** Its machine panel (#2556): a station on a ladder has one ({@link StationPanel}); a stump or the Arcana bench none. */
+    /** Its machine panel (#2556): a station on a ladder has one ({@link StationPanel}); a stump none. */
     @Override
     public java.util.Optional<com.cybersicilian.exile_core.multiblock.panel.MachineHost> machineHost() {
         if (level == null) return java.util.Optional.empty();
@@ -510,7 +510,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
             boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
                     && com.cybersicilian.exile_core.food.FoodStacks.food(out) != null;
-            if (dish) com.cybersicilian.exile_core.food.Cooking.dishCooked(player, out, level, null);
+            if (dish) TierWork.cookDish(player, this, out);   // its grade capped by the kitchen's tier (#2129)
             if (dish) com.cybersicilian.exile_core.food.GrownWhere.carry(out, consumed);   // tainted ingredients taint it (#2456)
             com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797)
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece

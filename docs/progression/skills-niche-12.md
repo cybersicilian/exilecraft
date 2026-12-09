@@ -25,8 +25,13 @@ Legs.
   gives comes from the true value. Untrained, you can't tell 30% health from 50%, but you always know when it's low.
 - Air, the mount's health and the other thin rows stay exact: they are readings of things, not of you.
 - The card's dimming at Near and Far measures against the server's base range (1,024 blocks), not the widened one.
-- The branch perks below are drawn now and wait for their verbs, as the odd jobs' did (#1821) and Social's do (#2101).
-  The fixed unlocks, the XP and the flat bonuses act now.
+- The branch perks act (#2120). Pilot's are `skills/NavigationPerks` with the compass card (Star Bearing and
+  Back-Bearing known on the client through `FightSync`). Inner Ear's Steady Breathing and Last Reserves are the server's
+  (`stamina/Stamina`); Gut Feeling, Pins and Needles and Body Clock are the HUD's (`hud/client/InnerEar`). Gut Feeling
+  times the calories bar's own steps down, so its minute follows how hard you work; it pulses until the bar turns red
+  (under 10%). Without Pins and Needles a status badge holds still to its end; with it, it flickers its last ten seconds
+  (`mixin/EffectEndFlickerMixin`). Body Clock tints the diamond by the sun where you stand: gold at noon, amber at dawn
+  and dusk, blue at night.
 
 ### Navigation
 

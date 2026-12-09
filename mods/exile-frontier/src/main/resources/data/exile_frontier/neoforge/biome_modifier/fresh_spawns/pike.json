@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:not",
+        "value": "#tide:water_biomes"
+      },
+      {
+        "type": "neoforge:not",
+        "value": "#tide:is_saltwater"
+      }
+    ]
+  },
+  "spawners": {
+    "type": "tide:pike",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 10
+  }
+}

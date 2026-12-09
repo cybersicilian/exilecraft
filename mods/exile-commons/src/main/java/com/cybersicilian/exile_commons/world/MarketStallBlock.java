@@ -116,6 +116,8 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
+        // an empty hand points at a tray: that is useWithoutItem's (the game calls this first, with the empty stack)
+        if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.getItem() instanceof CoinItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel server)) return ItemInteractionResult.SUCCESS;
         if (stack.is(net.minecraft.world.item.Items.WRITABLE_BOOK) && player instanceof ServerPlayer sp) {
