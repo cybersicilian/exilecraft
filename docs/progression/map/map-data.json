@@ -3352,7 +3352,7 @@
     {
      "to": "create_things_and_misc:decor",
      "via": "part",
-     "what": "andesite alloy in the wood sails"
+     "what": "andesite casing in the casing trapdoors"
     },
     {
      "to": "createcobblestone:generator",
@@ -3897,23 +3897,23 @@
    "family": "create-core",
    "mod": "create_things_and_misc",
    "modName": "Create: Misc and Things",
-   "name": "Wood sails, casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes",
+   "name": "Casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes",
    "pillar": "build",
    "act": 0,
-   "role": "Industrial decor in Create's materials: windmill sails in every wood, casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
+   "role": "Industrial decor in Create's materials: casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
    "gap": "",
    "takes": [
     {
      "from": "create:kinetics",
      "via": "part",
-     "what": "andesite alloy in the wood sails",
+     "what": "andesite casing in the casing trapdoors",
      "known": true,
      "optional": false
     },
     {
      "from": "minecraft:wood",
      "via": "material",
-     "what": "planks for the sails",
+     "what": "wooden trapdoors under the casing trapdoors",
      "known": true,
      "optional": false
     }
@@ -12119,7 +12119,7 @@
     {
      "to": "create_things_and_misc:decor",
      "via": "material",
-     "what": "planks for the sails"
+     "what": "wooden trapdoors under the casing trapdoors"
     },
     {
      "to": "createbiomass:biofuel",

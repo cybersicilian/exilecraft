@@ -79,7 +79,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_mobile_packages:robo_bees` | `create:vaults` | an item vault in each robo bee | `create_mobile_packages:robo_bee` (Act 3 into Act 4) |
 | OK | `create_pattern_schematics:patterns` | `create:processing` | an iron sheet in the empty pattern schematic | `create_pattern_schematics:pattern_schematic` (Act 1 into Act 1) |
 | OK | `create_things_and_misc:access` | `create:processing` | a copper sheet in each card | `create_things_and_misc:card_craft` (Act 1 into Act 1) |
-| OK | `create_things_and_misc:decor` | `create:kinetics` | andesite alloy in the wood sails | `create_things_and_misc:oak_sail_craft` (Act 0 into Act 1) |
+| OK | `create_things_and_misc:decor` | `create:kinetics` | andesite casing in the casing trapdoors | `create_things_and_misc:new_trapdoor_andesite` (Act 0 into Act 4) |
 | OK | `create_things_and_misc:radar` | `create:processing` | a display board and an electron tube | 35 recipes, e.g. `#c:plates/brass`, `#c:plates/copper`, `#c:plates/gold` |
 | OK | `create_things_and_misc:sculk_gadgets` | `create:processing` | cogwheels in the vibration mechanism | `create_things_and_misc:vibration_mecanism_craft` (Act 0 into Act 6) |
 | OK | `create_things_and_misc:sprinkler` | `create:fluids` | a fluid tank in the sprinkler | `create_things_and_misc:sprinkler_craft` (Act 1 into Act 1) |

@@ -15178,6 +15178,18 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:acacia_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:bamboo_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:birch_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:blaze_ballon",
       "required": false
     },
@@ -15194,6 +15206,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:cherry_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:chorus_sail",
       "required": false
     },
@@ -15202,7 +15218,15 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:crimson_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:crushed_magma",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:dark_oak_sail",
       "required": false
     },
     {
@@ -15222,7 +15246,15 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:jungle_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:magnifying_glass",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:mangrove_sail",
       "required": false
     },
     {
@@ -15231,6 +15263,10 @@
     },
     {
       "id": "create_things_and_misc:netherite_portable_whistle",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:oak_sail",
       "required": false
     },
     {
@@ -15278,6 +15314,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:spruce_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:sticky_boots_boots",
       "required": false
     },
@@ -15287,6 +15327,10 @@
     },
     {
       "id": "create_things_and_misc:train_stop",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:warped_sail",
       "required": false
     },
     {

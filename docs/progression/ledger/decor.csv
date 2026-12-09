@@ -511,7 +511,7 @@ interiors,interiors:*,Create: Interiors,block,1,"Wool and a Create seat at the c
 interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry_bench,construction,5,keep,none,,
 interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
 interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
-create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create_things_and_misc:*_sail,Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed
+create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create:white_sail,Create's dyeable sail is the one windmill sail (Create: Things and Misc's wood sails are cut too: #2933); recipes removed
 dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the workbench, Engineering 5",exile:workbench,engineering,5,keep,none,,
 dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:workbench,engineering,1,keep,none,,
 dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one asphalt mix, #432) and a dye",exile:workbench,engineering,5,gate,none,,
