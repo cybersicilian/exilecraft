@@ -55,6 +55,25 @@ public final class Sicknesses {
         exposure.values().removeIf(e -> e <= 0);
     }
 
+    /**
+     * Draws a sickness off (Arcana's Grounding): its exposure falls by {@code exposureAmount} and, once it has set in, it
+     * ends {@code seconds} sooner. Returns true if anything changed.
+     */
+    public boolean ease(Sickness s, double exposureAmount, double seconds) {
+        boolean changed = false;
+        Double e = exposure.get(s);
+        if (e != null && exposureAmount > 0) {
+            if (e - exposureAmount <= 0) exposure.remove(s); else exposure.put(s, e - exposureAmount);
+            changed = true;
+        }
+        Double r = remaining.get(s);
+        if (r != null && seconds > 0) {
+            if (r - seconds <= 0) remaining.remove(s); else remaining.put(s, r - seconds);
+            changed = true;
+        }
+        return changed;
+    }
+
     /** Time passes: sicknesses wear off. Returns those that ended. */
     public Set<Sickness> tick(double seconds) {
         Set<Sickness> ended = EnumSet.noneOf(Sickness.class);

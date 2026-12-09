@@ -229,12 +229,12 @@
     "create_things_and_misc": {
       "name": "Create: Misc and Things",
       "subsystems": {
-        "decor": {"name": "Wood sails, casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes", "pillar": "build", "act": 0,
-          "role": "Industrial decor in Create's materials: windmill sails in every wood, casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
+        "decor": {"name": "Casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes", "pillar": "build", "act": 0,
+          "role": "Industrial decor in Create's materials: casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
           "leaf": "Decor: placed in the world.",
           "takes": [
-            {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the wood sails", "items": ["create:andesite_alloy", "create_things_and_misc:oak_sail"]},
-            {"from": "minecraft:wood", "via": "material", "what": "planks for the sails"}
+            {"from": "create:kinetics", "via": "part", "what": "andesite casing in the casing trapdoors", "items": ["create:andesite_casing", "create_things_and_misc:andesite_casing_trapdoor"]},
+            {"from": "minecraft:wood", "via": "material", "what": "wooden trapdoors under the casing trapdoors"}
           ]},
         "access": {"name": "Cards, card press and reader, tickets, portable whistle", "pillar": "move", "act": 1,
           "role": "Access by token: a card press writes cards that open a reader's door, tickets pass riders through station gates, and the portable whistle (Act 4) calls a train.",

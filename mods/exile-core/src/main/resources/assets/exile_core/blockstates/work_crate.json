@@ -1,10 +1,5 @@
 {
   "variants": {
-    "mark=in": {
-      "model": "exile_core:block/work_crate_in"
-    },
-    "mark=out": {
-      "model": "exile_core:block/work_crate_out"
-    }
+    "": {"model": "exile_core:block/work_crate"}
   }
 }

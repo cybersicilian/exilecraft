@@ -1,0 +1,210 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "spiritus",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "spiritus/spiritus"
+  },
+  "description": "book.neovitae.guide.spiritus.athanor.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "neovitae:athanor"
+  },
+  "name": "book.neovitae.guide.spiritus.athanor.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.intro.text",
+      "title": "book.neovitae.guide.spiritus.athanor.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:athanor_block",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.sanguine_reverter.text",
+      "title": "book.neovitae.guide.spiritus.athanor.sanguine_reverter.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.athanor_recipes.text",
+      "title": "book.neovitae.guide.spiritus.athanor.athanor_recipes.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.reversion.text",
+      "title": "book.neovitae.guide.spiritus.athanor.reversion.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.disenchanting.text",
+      "title": "book.neovitae.guide.spiritus.athanor.disenchanting.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.spiritus_costs.text",
+      "title": "book.neovitae.guide.spiritus.athanor.spiritus_costs.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.spiritus_recipes.text",
+      "title": "book.neovitae.guide.spiritus.athanor.spiritus_recipes.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.automation.text",
+      "title": "book.neovitae.guide.spiritus.athanor.automation.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.prismatic_gem.text",
+      "title": "book.neovitae.guide.spiritus.athanor.prismatic_gem.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:athanor_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:athanor/orb/prismatic_spiritus_gem",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.deus_tools.text",
+      "title": "book.neovitae.guide.spiritus.athanor.deus_tools.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:hellfire_forge_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:hellfire_forge/deus_cutting_fluid",
+      "recipe_id_2": "neovitae:hellfire_forge/deus_resonator",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "neovitae:hellfire_forge_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:hellfire_forge/deus_hydration_cell",
+      "recipe_id_2": "neovitae:hellfire_forge/deus_reverter",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.athanor.sanguine_deus_block.text",
+      "title": "book.neovitae.guide.spiritus.athanor.sanguine_deus_block.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:athanor_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:athanor/orb/sanguine_deus_block",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "spiritus/spiritus",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 21,
+  "x": 6,
+  "y": -3,
+  "load_condition": {
+    "type": "modonomicon:false"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_tinkers:knapping_surface",
+    "exile_tinkers:carving",
+    "exile_tinkers:workpiece",
+    "exile_tinkers:assembly",
+    "exile_tinkers:gunsmith_vise"
+  ]
+}

@@ -19,7 +19,7 @@
     "crate": ["dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
     "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "grave": ["exile_legends:headstone", "goety:shade_gravestone", {"block": "minecraft:mossy_stone_brick_wall", "fallback": true}],
-    "instrument": ["supplementaries:hourglass", {"block": "minecraft:candle", "state": {"candles": "1", "lit": "true"}, "fallback": true}],
+    "instrument": [{"block": "supplementaries:hourglass", "state": {"facing": "up"}},{"block": "minecraft:candle", "state": {"candles": "1", "lit": "true"}, "fallback": true}],
     "lamp_hanging": [{"block": "mcwlights:chain_lantern", "state": {"hanging": "true"}}, {"block": "mcwlights:cross_lantern", "state": {"hanging": "true"}}, "mcwlights:iron_small_chandelier", {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
     "lamp_table": ["mcwlights:iron_low_candle_holder", "mcwlights:iron_candle_holder", {"block": "minecraft:candle", "state": {"candles": "2", "lit": "true"}, "fallback": true}],
     "lamp_wall": [{"block": "supplementaries:sconce_wall", "state": {"lit": "true"}}, "mcwlights:iron_wall_candle_holder", "mcwlights:chain_wall_lantern", "mcwlights:cross_wall_lantern", {"block": "minecraft:wall_torch", "fallback": true}],

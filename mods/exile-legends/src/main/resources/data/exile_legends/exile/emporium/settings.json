@@ -1,0 +1,13 @@
+{
+  "_doc": "Rhev Boul's Emporium (docs/emporium.md). The door rules themselves (never the same door, never within 4 chunks of the last, never two at once, never twice in a week, open until the last shopper leaves) are Ian's and live in code (DoorRules).",
+  "chance_per_door": 0.02,
+  "flamingo_factor": 4.0,
+  "flamingo_range": 32,
+  "first_act": 1,
+  "ban_days": 90,
+  "markup": 3.0,
+  "floor_copper": 5,
+  "curios_per_visit": 1,
+  "curio_copper": 450,
+  "curios": ["exile_legends:lawn_flamingo", "exile_legends:disco_ball", "exile_legends:kazoo"]
+}

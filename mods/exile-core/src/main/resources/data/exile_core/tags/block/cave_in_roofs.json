@@ -1,0 +1,7 @@
+{
+  "_comment": "Roof rock that can come down as gravel over a wide unpropped span (#321, mine/CaveIns).",
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld"
+  ]
+}

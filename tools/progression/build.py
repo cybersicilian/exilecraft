@@ -16,7 +16,9 @@ index) and the rows are validated.
 Only --write writes files; every other run is a report that names how many generated files a --write would change.
 --check exits non-zero on any invalid row, on a row made at a station (Exile's or another mod's) that its act can't
 build yet (station_acts.py, #1341, #1348), and on a stale output that needs no index (cuts.md, the mob level bands,
-the map): those can't drift from one content index to another, so a stale one is a ledger edit nobody regenerated. --coverage prints the ids no row covers (for one family, or all).
+the map): those can't drift from one content index to another, so a stale one is a ledger edit nobody regenerated.
+Every run also fails a `hook` row whose cited issues are all closed, against the saved list open_issues.txt
+(hook_issues.py, #2644; refresh it with hook_issues.py --refresh). --coverage prints the ids no row covers (for one family, or all).
 With an index, every merge owner (a cut, merge or hide row's replaced_by id) that no row covers prints as a NOTE
 (merge_owners.py, #1318): the act tools would read it as Act 0.
 --verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
@@ -296,6 +298,12 @@ def main(argv):
         if winner is not None and (r["change"] in hidden) != (winner["change"] in hidden):
             errors.append(f"{r['_family']}.csv:{r['_line']}: {item} is {r['change']} here, but the later glob {winner['item']} "
                           f"({winner['_family']}.csv:{winner['_line']}, {winner['change']}) wins: move this row below it, or drop it")
+    import hook_issues  # every hook row cites an open issue, from a saved list (#2644)
+    open_issues = hook_issues.load()
+    if open_issues is None:
+        print("NOTE no tools/progression/open_issues.txt: hook rows' issues not checked (hook_issues.py --refresh)")
+    else:
+        errors += hook_issues.errors(rows, open_issues)
     for e in errors:
         print("ERROR", e)
     idx = load_index(idx_path)

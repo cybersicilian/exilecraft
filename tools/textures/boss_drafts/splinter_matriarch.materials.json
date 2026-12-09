@@ -1,0 +1,327 @@
+{
+ "body": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "thorax": {
+  "material": "violet_chitin",
+  "cracks": "resonant",
+  "finish": [
+   "seams"
+  ]
+ },
+ "head": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "eyes": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "abdomen": {
+  "material": "violet_chitin",
+  "cracks": "resonant",
+  "finish": [
+   "seams"
+  ]
+ },
+ "core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "fang_l": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "fang_r": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "palp_l": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "palp_r": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "spinneret_l": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "spinneret_r": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "spire_a": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "spire_a_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "spire_b1": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "spire_b1_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "spire_b2": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "spire_b2_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "spire_c1": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "spire_c1_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "spire_c2": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "spire_c2_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_l1_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l1_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l1_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_l1_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_r1_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r1_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r1_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_r1_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_l2_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l2_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l2_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_l2_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_r2_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r2_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r2_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_r2_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_l3_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l3_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l3_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_l3_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_r3_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r3_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r3_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_r3_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_l4_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l4_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_l4_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_l4_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "leg_r4_femur": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r4_tibia": {
+  "material": "violet_chitin",
+  "cracks": "resonant"
+ },
+ "leg_r4_tip": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "leg_r4_glint": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "crystal": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "shard": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ],
+  "cracks": "glass"
+ },
+ "sac": {
+  "material": "shardglass",
+  "finish": [
+   "gel"
+  ]
+ },
+ "clutch": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "tether": {
+  "material": "linen"
+ }
+}

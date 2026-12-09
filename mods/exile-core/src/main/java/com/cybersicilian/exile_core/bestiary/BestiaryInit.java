@@ -49,6 +49,8 @@ public final class BestiaryInit {
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, BestiaryConfig.SPEC, "exile_core-bestiary.toml");
+        PlantLatin.init(modBus);
+        BestiaryLectern.init(modBus);   // the book on a lectern opens the Bestiary (#242)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(SKETCHING_KIT.get());
@@ -63,6 +65,7 @@ public final class BestiaryInit {
         NeoForge.EVENT_BUS.addListener(BestiaryInit::onDeath);
         NeoForge.EVENT_BUS.addListener(CritterCatch::onInteract);
         NeoForge.EVENT_BUS.addListener(CritterCatch::onAttack);
+        NeoForge.EVENT_BUS.addListener(Diet::onInteract);
         NeoForge.EVENT_BUS.addListener(CritterCatch::settle);
         NeoForge.EVENT_BUS.addListener(WorldRange::onStarted);
         NeoForge.EVENT_BUS.addListener(WorldRange::onStopped);
@@ -76,7 +79,6 @@ public final class BestiaryInit {
     /** A player's kill is a study of what died. */
     static void onDeath(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer killer) || killer instanceof FakePlayer || e.getEntity() instanceof Player) return;
-        Bestiary.study(killer, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()),
-                BestiaryConfig.studiesPerKill());
+        Bestiary.study(killer, e.getEntity(), BestiaryConfig.studiesPerKill());
     }
 }

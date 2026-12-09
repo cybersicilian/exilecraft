@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** A retired furnace (the vanilla furnace and blast furnace; the smoker stays the kitchen's oven) never cooks, even fed by a funnel. */
+/** A retired furnace (the vanilla furnace, blast furnace and smoker, #2409) never cooks, even fed by a funnel. */
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class RetiredFurnaceMixin {
     @Inject(method = "serverTick", at = @At("HEAD"), cancellable = true)

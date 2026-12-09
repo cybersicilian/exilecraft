@@ -1,0 +1,177 @@
+package com.cybersicilian.exile_core.food.larder;
+
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.world.RoomClimates;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+
+/**
+ * The formed curing chamber (#2374; docs/food-systems.md § The curing chamber): the larder's upper tier, Act 2, formed
+ * with any hammer from {@code exile/multiblocks/curing_chamber.json}, a walled room whose ceiling is a grid of chains.
+ * Its verb is the larder's, at scale: each chain is a {@link CuringRack} of four hooks, cured by the same
+ * {@link com.cybersicilian.exile.rules.Curing} rule in the room the chamber makes. Point at a chain: a salted cut or a
+ * cheese wheel hangs on it, an empty hand takes down its most-cured cut; a full chain knocks. Unformed, every hook's
+ * cut drops under its chain. The master checks about every ten seconds and reads the room once a day.
+ *
+ * <p>Panel (#2582): the wall left of the door is the control part, its plate the hooks filled and the cuts cured
+ * ({@link CuringPanel}). Its Take setting makes an empty hand on a chain take down only cured cuts. The Record counts
+ * cuts taken down cured.
+ */
+public final class CuringChamber implements FormedBehaviour, MachinePanelSource {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curing_chamber");
+    /** The chain cells' part name in the definition. */
+    public static final String HOOKS = "hooks";
+    private static final long CHECK_TICKS = 200;
+    static final CuringChamber INSTANCE = new CuringChamber();
+
+    private CuringChamber() {}
+
+    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        boolean hanging = CuringRack.hangable(stack);
+        if (HOOKS.equals(part) && CuringRack.refused(stack)) {   // unsalted or cured already: told why (#2549)
+            if (player instanceof ServerPlayer sp) CuringRack.refuse(sp, hit.getBlockPos(), stack);
+            return ItemInteractionResult.sidedSuccess(m.level().isClientSide);
+        }
+        if (!HOOKS.equals(part) || !hanging && !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
+        BlockPos chain = hit.getBlockPos();
+        CuringRack rack = racks.at(chain.subtract(m.controllerPos()));
+        if (rack == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        ServerPlayer cook = player instanceof ServerPlayer sp ? sp : null;
+        long today = FoodStacks.today(level);
+        if (hanging) {
+            if (!rack.hang(stack, today)) {
+                if (cook != null) Cue.no(cook, chain, Why.FULL);   // every hook on this chain is full
+                return ItemInteractionResult.CONSUME;
+            }
+            level.playSound(null, chain, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
+        } else {
+            rack.advance(today, room(m, level));
+            boolean readyOnly = CuringPanel.readyOnly(m);
+            ItemStack cut = readyOnly ? rack.takeDown(level, cook, s -> true, true) : rack.takeDown(level, cook);
+            if (cut.isEmpty()) {
+                if (!readyOnly || rack.marks(false).isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                if (cook != null) Cue.no(cook, chain, Why.TIME);   // set to cured only, and nothing here is cured yet
+                return ItemInteractionResult.CONSUME;
+            }
+            if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);
+            if (!player.getInventory().add(cut)) player.drop(cut, false);
+            level.playSound(null, chain, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.6f, 1.1f);
+        }
+        racks.write(m.data(), level.registryAccess());
+        m.changed();
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        Level level = m.level();
+        if (!(level instanceof ServerLevel server) || (level.getGameTime() + m.controllerPos().asLong()) % CHECK_TICKS != 0) return;
+        long today = FoodStacks.today(server);
+        if (m.data().getLong(ChamberRacks.DAY) < today) advance(m, today, room(m, server));
+    }
+
+    /** Brings every chain up to {@code today} in the room {@code roomNow} gives (asked at most once). */
+    static void advance(FormedMachine m, long today, Supplier<Spoilage.Storage> roomNow) {
+        Spoilage.Storage[] room = new Spoilage.Storage[1];
+        Supplier<Spoilage.Storage> once = () -> room[0] != null ? room[0] : (room[0] = roomNow.get());
+        ChamberRacks racks = ChamberRacks.read(m.data(), m.level().registryAccess());
+        boolean moved = false;
+        for (CuringRack rack : racks.all().values()) moved |= rack.advance(today, once);
+        m.data().putLong(ChamberRacks.DAY, today);
+        if (moved) racks.write(m.data(), m.level().registryAccess());
+        m.changed();
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        ChamberRacks racks = new ChamberRacks();
+        for (FormLayout.PartCell c : m.layout().cellsOf(HOOKS)) racks.add(new BlockPos(c.dx(), c.dy(), c.dz()));
+        racks.write(m.data(), m.level().registryAccess());
+        m.data().putLong(ChamberRacks.DAY, FoodStacks.today(m.level()));
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        Level level = m.level();
+        ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
+        Supplier<Spoilage.Storage> room = room(m, level);
+        long today = FoodStacks.today(level);
+        racks.all().forEach((offset, rack) -> {
+            rack.advance(today, room);
+            BlockPos at = m.controllerPos().offset(offset);
+            List<ItemStack> cuts = rack.release(level);
+            for (ItemStack cut : cuts) Containers.dropItemStack(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, cut);
+        });
+        m.data().remove(ChamberRacks.RACKS);
+    }
+
+    // ---- Panel and plate (#2582; CuringPanel) ------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return CuringPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return CuringPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return CuringPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return CuringPanel.SETTINGS; }
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return CuringPanel.act(m, player, action, arg, value);
+    }
+
+    /** The chamber's room: read under its first chain, in the space the cuts hang in. */
+    static Supplier<Spoilage.Storage> room(FormedMachine m, Level level) {
+        BlockPos under = m.layout().cellsOf(HOOKS).stream().findFirst().map(m::worldPos).orElse(m.controllerPos()).below();
+        return () -> RoomClimates.at(level, under, RoomClimate.AVERAGE_SUN).storage();
+    }
+}

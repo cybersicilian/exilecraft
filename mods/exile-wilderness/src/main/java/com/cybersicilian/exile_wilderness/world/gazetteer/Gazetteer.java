@@ -143,7 +143,8 @@ public final class Gazetteer {
     private static boolean foundNear(CompoundTag found, int x, int z) {
         for (String k : found.getAllKeys()) {
             CompoundTag e = found.getCompound(k);
-            if (Math.abs(e.getInt("x") - x) <= FOUND_NEAR && Math.abs(e.getInt("z") - z) <= FOUND_NEAR) {
+            if (LandmarkDiscovery.in(e, net.minecraft.world.level.Level.OVERWORLD) // regions are the overworld's (#2760)
+                    && Math.abs(e.getInt("x") - x) <= FOUND_NEAR && Math.abs(e.getInt("z") - z) <= FOUND_NEAR) {
                 return true;
             }
         }

@@ -1,6 +1,7 @@
 {
   "skill": "improvised_weapons",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Improvised Weapons. That was a frying pan. We hope you know that.",
   "trained_by": "hitting foes with things that aren't weapons",
   "stations": "None",
@@ -11,13 +12,12 @@
   "bonuses": [
     {
       "stat": "improvised_weapons.damage_non_weapons",
-      "at99": 0.5,
-      "text": "damage with non-weapons"
-    },
-    {
-      "stat": "improvised_weapons.tools_used_as",
-      "at99": 0.3,
-      "text": "tools used as weapons wear slower"
+      "at99": 0.6,
+      "text": "damage with things that aren't weapons",
+      "kind": "damage",
+      "when": [
+        "improvised"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +47,41 @@
           "id": "broken_bottle",
           "name": "Broken Bottle",
           "text": "smash a glass bottle on a foe and it becomes a dagger that lasts a few hits",
-          "level": 15
+          "level": 5,
+          "needs": "a glass bottle",
+          "how": "Smash a glass bottle on a foe and it becomes a dagger that lasts a few hits."
         },
         {
           "id": "pan_block",
           "name": "Pan Block",
           "text": "raise a pan or pot as a shield",
-          "level": 30
+          "level": 25,
+          "needs": "a pan or pot",
+          "how": "Raise a pan or pot to block as a shield."
         },
         {
           "id": "table_flip",
           "name": "Table Flip",
           "text": "flip a table beside you up as a wall that stops arrows for five seconds",
-          "level": 50
+          "level": 40,
+          "needs": "a table",
+          "how": "Flip a table beside you up as a wall that stops arrows for five seconds."
         },
         {
           "id": "haymaker",
           "name": "Haymaker",
           "text": "a tool's charged swing knocks the foe's held item away",
-          "level": 70
+          "level": 65,
+          "needs": "a tool",
+          "how": "Charge a swing with a tool to knock the foe's held item away."
         },
         {
           "id": "tavern_legend",
           "name": "Tavern Legend",
           "text": "in a tavern brawl townsfolk cheer, and each hit you land heals you",
-          "level": 90
+          "level": 90,
+          "needs": "a tavern",
+          "how": "Brawl in a tavern; townsfolk cheer and each hit heals you."
         }
       ]
     }

@@ -1,0 +1,54 @@
+{
+ "_doc": "The Ooze Regent's own particles, thrown by it and its gel corks (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): gobbets of its sky-slime gel flung off every landing and gush, drops running off its rinds and strands, its bubbles popping, the fine spray of a splat, the gel mist Undertow draws in, the Resonance forking out of its nucleus and the motes it sheds as it wakes, and clods of slime-island earth where it bursts up through the ground. Each is exile_frontier:ooze_regent/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/ooze_regent/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/ooze_regent.particles.txt and written by tools/textures/boss_particles.py. The gel is drawn in sky slime; the earth variant's recolour is the entity's (#55). 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["ooze_regent", "gel_cork"],
+ "particles": {
+  "glob": {
+   "_doc": "A gobbet of gel flung off a landing or a gush: lit on top, deeper beneath; it arcs down and lands.",
+   "replaces": ["minecraft:splash"],
+   "frames": 4, "pick": "random", "life": [16, 30], "size": [0.06, 0.11],
+   "alpha": [0.95, 0.9, 0.6], "gravity": 0.05, "friction": 0.97, "collide": true
+  },
+  "drip": {
+   "_doc": "A drop running off a rind or a strand: it hangs, lets go and rounds as it falls.",
+   "replaces": ["minecraft:falling_water"],
+   "frames": 4, "pick": "age", "life": [20, 36], "size": [0.04, 0.06],
+   "alpha": [0.95, 0.9, 0.8], "gravity": 0.06, "friction": 0.98, "collide": true
+  },
+  "bubble": {
+   "_doc": "A gel bubble at the skin: it swells, wobbles and pops into specks.",
+   "replaces": ["minecraft:bubble_pop"],
+   "frames": 4, "pick": "age", "life": [6, 10], "size": [0.08, 0.12],
+   "alpha": [0.9, 0.9, 0.5], "friction": 0.9, "gravity": -0.002
+  },
+  "spray": {
+   "_doc": "The fine spray of a splat: a puff of droplets that opens out and settles.",
+   "replaces": ["minecraft:poof"],
+   "frames": 4, "pick": "age", "life": [10, 20], "size": [0.15, 0.25],
+   "scale": [0.8, 1.2, 1.4], "alpha": [0.85, 0.7, 0], "friction": 0.88, "gravity": 0.004
+  },
+  "mist": {
+   "_doc": "Gel mist drawn in by Undertow: pale wisps that fade in as they stream toward it, and out again.",
+   "replaces": ["minecraft:cloud"],
+   "frames": 4, "pick": "random", "life": [16, 28], "size": [0.2, 0.3],
+   "scale": [0.8, 1.0, 1.2], "alpha": [0, 0.6, 0.55, 0], "friction": 0.95
+  },
+  "spark": {
+   "_doc": "Resonance forking out of the nucleus as it wakes, blue-white, a new fork every tick.",
+   "replaces": ["minecraft:electric_spark"],
+   "frames": 4, "pick": "flicker", "life": [4, 8], "size": [0.05, 0.09],
+   "friction": 0.7, "glow": true
+  },
+  "mote": {
+   "_doc": "A mote of Resonance shed by the waking nucleus: it drifts up, dims and goes out.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 4, "pick": "age", "life": [20, 40], "size": [0.06, 0.1],
+   "alpha": [1, 0.9, 0], "gravity": -0.004, "friction": 0.94, "jitter": 0.004, "glow": true
+  },
+  "clod": {
+   "_doc": "A clod of slime-island earth, slime grass on top, thrown up where it bursts through the ground.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:dirt\"}"],
+   "frames": 4, "pick": "random", "life": [24, 44], "size": [0.06, 0.1],
+   "gravity": 0.05, "friction": 0.98, "spin": 0.2, "collide": true
+  }
+ }
+}

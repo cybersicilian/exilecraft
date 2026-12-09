@@ -493,8 +493,8 @@ for rid in ["storagedrawers:compacting_drawers_2", "storagedrawers:compacting_dr
 edit_key("storagedrawers:controller", {"C": T("c:ingots/brass"), "D": RES})
 edit_key("storagedrawers:controller_io", {"C": T("c:plates/brass"), "G": RES})
 edit_key("storagedrawers:obsidian_storage_upgrade", {"#": RES, "/": T("c:ingots/bronze")})
-edit_key("storagedrawers:copper_storage_upgrade", {"#": I("minecraft:echo_shard"), "/": T("c:ingots/steel")})
-edit_key("storagedrawers:iron_storage_upgrade", {"#": T("c:gems/certus_quartz"), "/": T("c:ingots/nickel")})
+edit_key("storagedrawers:copper_storage_upgrade", {"#": I("minecraft:echo_shard"), "/": T("c:ingots/steel"), "R": RES}, ["/R/", "#X#", "///"])
+edit_key("storagedrawers:iron_storage_upgrade", {"#": T("c:gems/certus_quartz"), "/": T("c:ingots/nickel"), "R": RES}, ["/R/", "#X#", "///"])
 # Sophisticated Backpacks
 o = json.loads(json.dumps(R[SB + "backpack"]))
 o["key"] = {"S": T("c:strings"), "L": T("c:leathers"), "B": T("c:ingots/brass"), "C": I("exile_frontier:tuned_core")}

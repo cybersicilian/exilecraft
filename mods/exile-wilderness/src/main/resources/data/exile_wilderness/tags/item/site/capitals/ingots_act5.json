@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "alloyed:bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_ingot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cinderite_ingot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:scorchsteel_ingot",
+      "required": false
+    },
+    {
+      "id": "goety:cursed_ingot",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:pyrium_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cinderslime_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "skill": "precision",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Precision. Numbers are more of a vibe.",
+  "trained_by": "reading the figures on a card for an item you carry, once a kind a day",
+  "stations": "None",
+  "root": {
+    "name": "Precision",
+    "text": "Free: names Precision as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "precision.critical_hit_damage",
+      "at99": 0.1,
+      "text": "critical hit damage"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Ballpark: figures keep two significant figures, still \"ish\""
+    },
+    {
+      "level": 45,
+      "text": "Dead On: figures read exactly"
+    },
+    {
+      "level": 70,
+      "text": "Fine Print: a tool's or a piece of gear's card shows how much wear it has left"
+    },
+    {
+      "level": 99,
+      "text": "Splitting Hairs: comparing gear shows each difference as a share too (+12%)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "measure_twice",
+      "name": "Measure Twice",
+      "nodes": [
+        {
+          "id": "rule_of_thumb",
+          "name": "Rule of Thumb",
+          "text": "sneak and look at a block to read how many blocks away it is",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and look at a block to read how many blocks away it is."
+        },
+        {
+          "id": "exact_change",
+          "name": "Exact Change",
+          "text": "a merchant's price is never rounded in their favour",
+          "level": 25,
+          "needs": "a merchant",
+          "how": "Works by itself: a merchant's price is never rounded in their favour."
+        },
+        {
+          "id": "measure_twice",
+          "name": "Measure Twice",
+          "text": "a brew or a chemist's batch wastes 10% less",
+          "level": 40,
+          "needs": "a brew or a chemist's batch",
+          "how": "Works by itself: a brew or a chemist's batch wastes 10% less."
+        },
+        {
+          "id": "dead_reckoning",
+          "name": "Dead Reckoning",
+          "text": "the instrument roll keeps your last fix for a minute after the sky closes",
+          "level": 65,
+          "needs": "an instrument",
+          "how": "Works by itself: the instrument roll keeps your last fix for a minute after the sky closes."
+        },
+        {
+          "id": "hairline",
+          "name": "Hairline",
+          "text": "a hit that leaves a foe with under 2% of its health finishes it",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a hit that leaves a foe under 2% of its health finishes it."
+        }
+      ]
+    }
+  ]
+}

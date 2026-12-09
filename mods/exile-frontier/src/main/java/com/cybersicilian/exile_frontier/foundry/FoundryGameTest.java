@@ -68,7 +68,7 @@ public final class FoundryGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 1400)
     public static void archivistWakesKeeperWhoseDeathOpensDescent(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         FoundryData town = FoundryData.get(level.getServer());
@@ -110,6 +110,17 @@ public final class FoundryGameTest {
             helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == below,
                     "the Descent did not send the player to " + below.location() + " after the Keeper fell");
             TestPlayers.remove(player);
+            KeepersHallCools.Census hot = KeepersHallCools.census(level, town);
+            helper.assertTrue(hot.warmWorks() > 0 && hot.litFires() > 0 && hot.molten() > 0,
+                    "the Keeper's Hall was not lit as a working forge before it cooled: " + hot);
+        });
+        // The hall goes cold over a minute from the fall (#1893): ladles and moulds set, fires out, no molten metal.
+        helper.runAtTickTime(3 + KeepersHallCools.Step.BLACKENS.at + 20, () -> {
+            KeepersHallCools.Census cold = KeepersHallCools.census(level, town);
+            helper.assertTrue(cold.works() > 0 && cold.warmWorks() == 0, "the ladles and moulds did not go cold: " + cold);
+            helper.assertTrue(cold.fires() > 0 && cold.litFires() == 0, "the campfires did not go out: " + cold);
+            helper.assertTrue(cold.molten() == 0, "molten metal is left in the Keeper's Hall: " + cold);
+            helper.assertTrue(town.hasFlag(KeepersHallCools.FLAG), "the hall's cold flag was not set");
             helper.succeed();
         });
     }
@@ -170,6 +181,8 @@ public final class FoundryGameTest {
             CaretakerEntity caretaker = found.get(0);
             caretaker.hurt(level.damageSources().generic(), 100.0F);
             helper.assertTrue(caretaker.getHealth() == caretaker.getMaxHealth(), "the Caretaker was hurt");
+            helper.assertTrue(com.cybersicilian.exile_core.cue.Dialogues.exists(CaretakerEntity.TALK),
+                    "the Caretaker's dialogue tree didn't load (see the log for its problems)");
             for (CryoData.Pod pod : cryo.pods()) {
                 Path path = caretaker.getNavigation().createPath(pod.at().relative(pod.out(), 3), 1);
                 helper.assertTrue(path != null && path.canReach(), "the Caretaker can't walk to the pod at " + pod.at());
@@ -223,6 +236,37 @@ public final class FoundryGameTest {
             }
             helper.assertTrue(copies == WakeLibrary.COPIES,
                     "the library has " + copies + " copies of " + book.getHoverName().getString());
+        }
+        helper.succeed();
+    }
+
+    /**
+     * Gepetto sits by the library door on a new world, carrying his table, and that table loads and holds an atlas.
+     * The roll is checked only where the atlas and the table's other items exist (the full pack, not every dev run).
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void gepettoCarriesAnAtlas(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        BlockPos at = WakeLibrary.gepettoAt(cryo.pods().get(0).at().getY() - 1);
+        helper.assertTrue(level.getBlockState(at).is(FrontierRegistries.LOOTED_CORPSE.get()),
+                "no Gepetto at " + at + ", but " + level.getBlockState(at));
+        helper.assertTrue(level.getBlockEntity(at) instanceof com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity
+                corpse && WakeLibrary.DOOR_CORPSE.equals(corpse.lootTable()), "Gepetto at " + at + " carries nothing");
+        var mods = net.neoforged.fml.ModList.get();
+        if (mods.isLoaded("exile_wilderness") && mods.isLoaded("farmersdelight")) {
+            var table = level.getServer().reloadableRegistries().getLootTable(WakeLibrary.DOOR_CORPSE);
+            helper.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
+                    WakeLibrary.DOOR_CORPSE.location() + " did not load");
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                            Vec3.atCenterOf(at))
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            var atlas = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_wilderness", "atlas");
+            helper.assertTrue(table.getRandomItems(params, 1L).stream().anyMatch(stack ->
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(atlas)),
+                    "Gepetto's pockets hold no atlas");
         }
         helper.succeed();
     }

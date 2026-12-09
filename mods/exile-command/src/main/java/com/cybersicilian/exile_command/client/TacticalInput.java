@@ -37,7 +37,8 @@ import org.lwjgl.glfw.GLFW;
  * attacks (shift queues the move), A or P arms attack-move or patrol for the next left click, F or B a volley or a
  * shield wall (#1048, square to the way the camera looks), V steps the
  * selection's stance, H holds, R releases, period finds the next idle unit, Ctrl-A selects all in sight, Ctrl and
- * a digit makes or refills that squad, the digit selects it (twice turns to it), Tab shows the roster.
+ * a digit makes or refills that squad, the digit selects it (twice turns to it), Tab shows the roster. Held D with a
+ * left drag draws a formation ({@link FormationDraw}, #2366).
  */
 final class TacticalInput {
     static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F,
@@ -54,21 +55,27 @@ final class TacticalInput {
     @Nullable private Entity lastClicked;
     private int idleCursor;
     private final DoubleTap recalls = new DoubleTap();
+    /** A formation drawn freehand while D is held (#2366). */
+    final FormationDraw draw;
 
     TacticalInput(TacticalScreen screen) {
         this.screen = screen;
+        this.draw = new FormationDraw(screen, this);
     }
 
     // --- mouse ---
 
     void clicked(double x, double y, int button) {
+        if (button == 0 && armed == null && draw.begin(x, y)) return;   // D held: this drag is a stroke
         if (button == 0 && armed == null) dragStart = new double[] {x, y};
         if (button == 1) rightTravel = 0;
     }
 
-    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along. */
-    void dragged(int button, double dx, double dy) {
-        if (button == 1) {
+    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along; a left drag with D held draws. */
+    void dragged(int button, double x, double y, double dx, double dy) {
+        if (button == 0 && draw.stroking()) {
+            draw.add(x, y);
+        } else if (button == 1) {
             rightTravel += Math.abs(dx) + Math.abs(dy);
             TacticalView.turn((float) (dx * TURN_PER_PIXEL), (float) (dy * TURN_PER_PIXEL));
         } else if (button == 2) {
@@ -77,7 +84,10 @@ final class TacticalInput {
     }
 
     void released(double x, double y, int button) {
-        if (button == 0 && armed != null) {
+        if (button == 0 && draw.stroking()) {
+            draw.add(x, y);
+            draw.end();
+        } else if (button == 0 && armed != null) {
             place(armed, x, y);
             if (!Screen.hasShiftDown()) armed = null;
         } else if (button == 0 && dragStart != null) {
@@ -111,6 +121,9 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_PERIOD -> nextIdle();
             case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
             case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
+            case GLFW.GLFW_KEY_L -> DefenceLayer.toggle();
+            case GLFW.GLFW_KEY_G -> WatchTool.toggle();
+            case GLFW.GLFW_KEY_Y -> TownLayer.toggle();
             case GLFW.GLFW_KEY_ESCAPE -> {
                 if (armed == null) return false;
                 armed = null;
@@ -123,7 +136,15 @@ final class TacticalInput {
     }
 
     private void arm(OrderKind kind) {
-        if (!screen.selected.isEmpty()) armed = kind;
+        if (screen.selected.isEmpty()) return;
+        armed = kind;
+        screen.plans.drop();
+        screen.districts.drop();
+    }
+
+    /** Whether the right button has moved far enough since it went down to be a turn, not a click. */
+    boolean turned() {
+        return rightTravel >= CLICK_SLOP;
     }
 
     /**
@@ -211,7 +232,7 @@ final class TacticalInput {
     private void nextIdle() {
         List<PathfinderMob> idle = new ArrayList<>();
         for (PathfinderMob e : screen.inSight) {
-            if (UnitBook.state(e.getId()).map(s -> s.task() == Task.IDLE && s.order().isEmpty()).orElse(false)) idle.add(e);
+            if (UnitBook.state(e.getId()).map(s -> s.task().free() && s.order().isEmpty()).orElse(false)) idle.add(e);
         }
         if (idle.isEmpty()) {
             screen.toast(Component.translatable("screen.exile_command.no_idle"));
@@ -273,7 +294,8 @@ final class TacticalInput {
             screen.mark(foe.position(), ATTACK_MARK);
         } else if (ground != null && CoreWork.loaded() && CoreWork.isInCrate(mc.level, ground.getBlockPos())) {
             supply(ground.getBlockPos());
-        } else if (ground != null && CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())) {
+        } else if (ground != null && (CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())
+                || screen.districts.hires(ground.getBlockPos()))) {     // a station, or district ground with the tray out (#2465)
             send(OrderKind.WORK, ground.getBlockPos(), -1, false, Stance.DEFENSIVE);
             screen.mark(Vec3.atCenterOf(ground.getBlockPos()), WORK_MARK);
         } else {
@@ -306,14 +328,25 @@ final class TacticalInput {
         screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), color);
     }
 
+    /** The open block on the ground under screen point (x, y): where a unit would stand, or a planned wall begins. */
     @Nullable
-    private BlockPos groundAt(double x, double y) {
+    BlockPos groundAt(double x, double y) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
         if (ray == null || mc.level == null) return null;
         BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
         if (ground == null) return null;
         return ground.getDirection() == Direction.UP ? ground.getBlockPos().above() : ground.getBlockPos().relative(ground.getDirection());
+    }
+
+    /** The block the view sees under screen point (x, y): ground, or a roof seen from above (the rally point's pick). */
+    @Nullable
+    BlockPos seenAt(double x, double y) {
+        Minecraft mc = Minecraft.getInstance();
+        Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
+        if (ray == null || mc.level == null) return null;
+        BlockHitResult hit = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
+        return hit == null ? null : hit.getBlockPos();
     }
 
     private void send(OrderKind kind, BlockPos target, int entity, boolean queue, Stance stance) {

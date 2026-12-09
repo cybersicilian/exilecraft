@@ -3,7 +3,7 @@ package com.cybersicilian.exile_commons.client;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
-import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.character.client.Legless;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.look.client.WornMesh;
@@ -24,7 +24,7 @@ import net.minecraft.world.entity.Mob;
  * What stands off a person's body: the boxes of their look (hair, beards, ears, horns, tails), the clothes they wear
  * over their outfit, and, near by, the overlays their skin paints (an apron, a coat, a fringe) at their thickness.
  */
-final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel<T>> {
+final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
     private static final String HAIR = "hair";
     private final FolkRenderer<T> renderer;
 
@@ -32,6 +32,8 @@ final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel
 
     /** The overlays each layer's texture paints: shared by everyone who wears it, whatever its colour. */
     private static final Map<Overlay, WornMesh> OVERLAYS = new HashMap<>();
+    /** Each garment place's fit, read once rather than upper-cased and looked up per garment per frame (#1880). */
+    private static final Map<String, WornMesh.Fit> FITS = new HashMap<>();
 
     FolkLayer(FolkRenderer<T> renderer) {
         super(renderer);
@@ -66,8 +68,8 @@ final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel
 
     private void draw(PoseStack pose, MultiBufferSource buffers, int light, T e, float limbSwingAmount, float age) {
         PlayerModel<T> model = getParentModel();
-        FolkRenderer.Dressed d = FolkRenderer.dressed(e);
-        boolean slim = e.slender(), hatted = d.look().crowned();
+        FolkRenderer.Dressed d = renderer.dressed(e);
+        boolean slim = renderer.wearer(e).slender(), hatted = d.look().crowned();
         float walk = Math.min(limbSwingAmount, 1);
         int overlay = LivingEntityRenderer.getOverlayCoords(e, 0);
         if (renderer.near(e)) {
@@ -75,12 +77,15 @@ final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel
             for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay);
         }
         for (LookKit.Worn w : d.shapes()) {
-            Shapes.mesh(w.shape(), slim).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
                     hatted && w.slot().equals(HAIR), light, overlay));
         }
+        boolean legless = Legless.of(d.shapes());
         for (Looks.Garb g : d.look().wears()) {
+            WornMesh.Fit fit = FITS.computeIfAbsent(g.place(), place -> WornMesh.Fit.valueOf(place.toUpperCase(Locale.ROOT)));
+            if (legless && Legless.bare(fit)) continue;   // no trousers or shoes on a tail
             Layers look = g.layers(slim);
-            Shapes.garment(g.shape(), WornMesh.Fit.valueOf(g.place().toUpperCase(Locale.ROOT)), look, slim)
+            Shapes.garment(g.shape(), fit, look, slim, LookKit.around(LookKit.garment(g.shape()), d.shapes()))
                     .ifPresent(mesh -> mesh.draw(pose, out(buffers, e, look), model, age, walk, false, light, overlay));
         }
     }

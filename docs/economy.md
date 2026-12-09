@@ -1,0 +1,313 @@
+# The economy: needs, prices and trade
+
+Ian, 2026-12-03: work on the NPC trade systems: a simulated economy with supply and demand, trading (player and NPC,
+NPC and NPC, town and town), and NPC needs and wants that drive what they buy, make and pay. Then: "I would also like a
+web UI so I can see this info even if I'm NOT in game."
+
+Status (2026-12-03): **the first loop is built and unit-tested, not yet seen in a world.** Who lives in a town now sets
+what it wants, that sets its prices, and every shop, link, merchant and wage reads those prices. The economy's web page
+reads a snapshot the game writes each day. Off-screen trade between towns nobody visits has its rules in Rust, not yet
+called by the module. Open work is under § Open work.
+
+## What was already there
+
+Most of the market was built before this pass; this doc ties it together and fills the gap in the middle.
+
+| Piece | What it does | Code (Exile Commons unless said) |
+| --- | --- | --- |
+| Market | A town's stock of each good and its purse (treasury) | `economy/Market` |
+| Price | Price follows stock against target: `base × clamp((target / stock)^0.6, ¼, 4)` | `economy/PriceRule`, now over `libs/exile-rules` `economy/PriceCurve` |
+| Price level | One server-wide multiplier from the money in circulation (inflation) | `economy/PriceLevel`, `WorldEconomy` |
+| Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
+| Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
+| Shops | A working townsperson sells their product and buys their inputs, in lots, at the town's prices × mood × goodwill × hygiene | `world/TownShop`, `economy/ShopLots` |
+| Market counter | Point at a tray to hear its price; beads on the counter buy it; hold a good to it to sell | `world/MarketStallBlock` (#1838) |
+| Export Post | Sells piped-in goods to the town | `world/TradePostBlockEntity` |
+| Town to town | Each day surplus goes down each link to a town short of it, at the midpoint price, under the realm's tolls, food and staples on the tab | `economy/trade/TownTrade`, `world/TownLinks` |
+| Regional staples | Each town's two or three cheap staples from its land, and what it can't make | `economy/trade/RegionalStaples` (not yet called, #1459) |
+| Merchants | Lasting travellers who buy where cheap and sell where dear along the roads | Exile Legends `roads/Merchant`, `MerchantRules` |
+| Law on the roads | Tolls, embargoes, toll posts | `libs/exile-rules` `realm/trade/TradeLaw`, `TollPost` |
+
+## The gap this pass fills
+
+Demand was one number a head. A town's target stock of a good was `daily_use × population × 4`: every person wanted the
+same things, nobody wanted anything because of who they were, a dear good was used up as fast as a cheap one, and
+going without non-food goods cost nobody anything.
+
+## The loop
+
+```
+who lives here ──► each person's appetite ──► the town's demand ──► target stock ──► price
+   (trade, species,        (needs and wants)          (sum)            (4 days)      (stock vs target)
+    tier, climate)                                                                      │
+        ▲                                                                               ▼
+   mood, migration ◄── what each got of what they wanted ◄── the day's use ◄── shops, links, merchants,
+   (MoodModifiers)          (Provisioning.content)          (demand curve)      wages, job choice
+```
+
+A newcomer who wants a good raises its target at the same stock, so its price rises. The shop counter quotes the higher
+price, players and merchants bring it in, linked towns send their surplus, and the trade that makes it pays more, so
+the next newcomer may take it up. Each day the town uses what it can afford along the demand curve, and what each
+person got moves their mood, which moves their prices, their output and whether they stay.
+
+## Appetites: needs and wants
+
+Every person goes through each good's `daily_use` a day, as before. On top of that, each **trait** a person carries
+adds a **basket** of goods, and may scale their whole day.
+
+| Trait | Who carries it | Example basket (default data) |
+| --- | --- | --- |
+| `trade:<id>` | their trade | a miner wants drink and needs meat; a cook needs salt; a tailor wants dyes |
+| `specialist:<id>` | a Frontier specialist | none yet |
+| `species:<id>` | their species (docs/characters.md) | a Deep One needs fish and wants abyssal goods; a Kobold wants gems; the Wrought need fuel and ingots |
+| `tier:<tier>` | everyone in a town that size | a town wants glass, furniture and books; a city gems and flasks |
+| `climate:cold`, `climate:hot` | everyone in a town whose centre is in such a biome | the cold need fuel, hides and cloth; the heat wants drink and needs salt |
+| `child` | children | everything × ½ |
+
+Each portion is a **need** or a **want**. Food, staples and tools are needs for everyone; anything a basket marks as a
+need is one for that person. A need is bought at nearly any price and costs mood when short; a want is cut back when
+dear and gives mood when met.
+
+Data: `data/<ns>/exile/economy/*.json`, an `appetites` block (`needs`, and `baskets` of trait to `{"good": {"need": n}}`
+or `{"want": n}`, with an optional `scale`). Later files add to a trait's basket, so any mod can give its species or
+specialist a taste. Default table: `exile_commons/exile/economy/appetites.json`. A trait nobody has a basket for costs
+nothing, so glue passes every trait it knows; another mod adds traits with `TownWants.addTraits`.
+
+## The demand curve
+
+How much of a portion people take at today's price, as a ratio to base (the stock multiplier above, so the server's
+price level moves nothing here): `taken = portion × min(cap, ratio^-e)`.
+
+| | Elasticity e | Cap | At double the price | When cheap |
+| --- | --- | --- | --- | --- |
+| Need | 0.15 | 1 | 90% | the whole portion, no more |
+| Want | 1.0 | 1.5 | 50% | up to half again |
+
+Food still goes by the town's meals (`Settlement.eat`, which counts variety and cooking); the curve governs every
+other good. Target stock is four days of the town's portions at base price, so the curve changes how fast stores run
+down, not what the town aims to hold.
+
+## A day's use and mood
+
+Each day the town takes each non-food good along its curve, as far as its stores reach. For each person, the mean
+share met of the goods they need and of the goods they want makes their content, worth `-12 × (1 - needs met) + 6 ×
+wants met` in mood, through `MoodModifiers` (which caps every outside offset at ±25 together). A cold town with no fuel
+is unhappy; a town that drinks well is a little cheerier, so its prices are a little kinder (`Mood.priceFactor`).
+
+## Prices, and the shopkeeper's reserve
+
+Prices are as built: the stock curve, the price level, then the seller's mood, the buyer's goodwill and hygiene. One
+addition: **a shopkeeper keeps a day of the town's need back** (`TownWants.reserve`). The last of the fuel in a cold town
+is not for sale at any price; the tray for it shows sold out. Wants have no reserve.
+
+## Who trades with whom
+
+| Who | Where | Price |
+| --- | --- | --- |
+| Player and townsperson | The shop window, the market counter, the Export Post | The town's price × mood × goodwill × hygiene |
+| Townsperson and town | The town's stores: a trade's product goes in, its inputs come out; each buys the day's use from them with their own purse | The town's price; wages come from the treasury |
+| Town and town (near players or not) | Commons' daily step along each link | Midpoint of the two prices, less loss and toll; food and staples on the tab |
+| Merchant and town | At the square | Buys at the town's price, sells where it fetches most per day walked |
+| Realm towns nobody visits | The off-screen simulation, each season | The same curves, as rows (below) |
+
+### Purses
+
+Each townsperson has their own purse (Ian, 2026-12-03: "each their own"; `Townsperson.purse`, saved, and counted in the
+money census). Each day, in `Households` (libs/exile-rules) through `TownWants.payWages` and `TownWants.use`:
+
+1. **Wages.** Every adult with a trade who is at work (not employed by a player, not away) is owed half the town's pay
+   (`Settlement.pay`) from the treasury. A short treasury pays everyone the same share of what they are owed.
+2. **Needs first.** Each good's needed portions are taken along the demand curve and shared out when stores run short.
+   Each pays what they can at today's price; the town covers the rest as alms, so nobody freezes for want of a coin, but
+   it costs the treasury.
+3. **Wants after,** from what is left, each only as far as their purse reaches: a good wage buys a drink, an empty purse
+   does not. A dear want is bought less, and bought less still by the poor.
+4. A day's buy of a good is paid rounded up to the whole copper (garnet bead), so small daily portions are never free.
+
+Coin only moves between purses and the treasury, so the census still balances. A town's wages flow back through its
+stores, and a rich trade's folk drink better than a poor one's.
+
+## What the player sees
+
+No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-menu rule).
+
+- **Built:** the market counter's trays and the shop window show today's price. A need held in reserve shows as sold out.
+- **The market board** (#2123, built, not yet seen in a world): Commons' `market_board` block at the market square.
+  Use it and a chalked slate stands on it, a `WorldBoard` (`client/MarketSlate`, the tally board's look, #1737) that
+  everyone near sees: each good the town deals in, as icon and the price it posted at dawn, with an arrow against
+  yesterday's (`economy/PriceBook`, written by the daily step). Goods the town is short of (stock under 70% of what it
+  wants) come first; glutted ones (over 1/0.7 of it) last and in shade; pointing at a good writes its price,
+  yesterday's and the mark in plain words. A book and quill on the board copies a price slip, as at a stall.
+  Icons before words.
+- **Wants in talk** (#2124): a townsperson whose need went short says so once in plain words ("No fuel in town for two
+  days."), from `TownWants.lastDay`.
+- **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
+  from your pack becomes a slip (Commons `economy/PriceSlips`): the town's name, the day, and each good the town deals
+  in at today's price. A slip is plain paper with Core's `exile_core:price_slip` component (`shop/PriceSlip`), named
+  for its town, its tooltip giving its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
+  backpack or box you carry) under "Prices on your slips" (`ledger/client/PriceNews`): each good with the town where
+  it sold dearest and the one where it sold cheapest, and how many days old each figure is, widest gap first; a
+  town's newest slip stands for it. The market board (#2123) copies through the same call. Prices
+  travel by players, as they would.
+- **Haggling** (#2126): a short haggle at the counter (Ian's call). Offer under the asking price; the keeper meets you
+  within a band that Bartering widens and goodwill shifts. A bad offer sours them for the day; a blind offer is
+  never worse than the asking price.
+
+## Seeing it outside the game
+
+Ian, 2026-12-03: "it should follow the simulation live using SpacetimeDB". The economy lives in each server's own SpacetimeDB
+database on Maincloud, **`exile-<uuid>`**, beside its worlds' history (one module, `libs/exile-sim/module`, with the
+economy in `src/econ`; `libs/exile-sim/new-server.sh` makes it, docs/spacetime.md). The page takes it as `?db=exile-<uuid>`. The database runs it (§ What runs where); the page subscribes to its tables and
+redraws as their rows change, every five seconds while the clock runs.
+
+- **The tables** are public to read and written only by reducers:
+  - `econ_world`: owner, price level, the simulation's time and day, and the game's last heartbeat;
+  - `econ_good`, `econ_recipe` (each trade's work), `econ_town`, `econ_market`;
+  - `econ_person`: trade, level, phase of the day, step at work, purse, wage, needs, wants, food;
+  - `econ_driver`, `econ_road`, `econ_caravan` (on the road, and arrived today);
+  - `econ_price`: 60 days of prices for the lines over time.
+
+  Only the identity that pushed a world shapes it; only the clock runs it.
+- **Reducers.**
+  - `econ_push(name, snapshot)`: the game's shape of its world.
+  - `econ_beat(name, time)`: the game's clock.
+  - `econ_sync(name, deltas)`: what players changed.
+  - `econ_forget(name)`.
+  - `econ_tick`: the scheduled clock.
+
+The page is `libs/exile-sim/view/economy.html`. It needs no build: its link, `js/economy-live.js`, is built from
+`libs/exile-sim/economy/web` and committed.
+
+    libs/exile-sim/view/preview.sh
+    # then open http://localhost:8774/view/economy.html
+
+It connects to Maincloud and follows the newest pushed world. A menu picks another when there are several; `?world=<name>`
+picks one by name, and `?db=` and `?host=` point it elsewhere (`libs/exile-sim/economy/local.sh` runs a throwaway local
+database; open the page with `?host=ws://127.0.0.1:3199`).
+
+If Maincloud can't be reached in twelve seconds, the page falls back to the world's save file (`EXILE_WORLD=<save
+folder>` for preview.sh) under a banner saying it is the fallback. The server still writes that file each day, as
+`<world>/exile/economy.json` and `economy-history.jsonl`. Made-up towns always show a "Sample data" banner: the
+`sample` world, which runs on its own clock, or `economy-sample.json` when nothing else is there. "Open" takes any
+`economy.json` or history file by hand.
+
+The tabs:
+
+- **Market**: the chosen town's goods, with each good's price over time.
+- **People**: each person's trade and level, what they are doing now (asleep, at market, "Making wool, stroke 159 of
+  198", waiting for an input), pieces made this shift, purse, last wage, needs and wants met, and mood.
+- **Who wants what**: the traits behind the town's demand.
+- **Prices across towns**: each good's price in every town, with where to buy and where to sell.
+
+Towns and roads are tables; a row picks a town. Roads list the day's caravans and how long each has left on the road.
+**Factory lines nobody is near** lists the lines the database runs for the game (docs/simulation-engine.md, #1757):
+where each stands, each stage's share of the last step it ran, and what each store holds.
+
+## What runs where
+
+Ian, 2026-12-03: "When the chunks aren't loaded, the simulation should still continue; and when the chunks are loaded,
+it syncs to what the player sees, but the point is the simulation should be high fidelity to 'reality'."
+
+**The database is the economy's source of truth**, near a player or not. The rules are the rules crate's `econ::life`;
+the module keeps the rows and the clock.
+
+- **The clock is the game's.** The game sends its overworld day time every half minute (`econ_beat`). The clock runs on
+  from it at 20 ticks a second, a hundred ticks every five seconds. A world not heard from for a minute is a game that
+  is off, and it stands still. A night slept through is caught up, at most two days per run of the clock. A jump back
+  (`/time set`) is followed, not simulated.
+- **People** keep Commons' `DayPlan`:
+  - **The day.** Wake, work, market, evening and sleep, each person off the bell by their own offset.
+  - **Work.** They work their trade in the steps a station shows: load each input, strokes paced by their level and
+    mood (none below mood 20), take the piece. A level-1 worker at an even mood fills a shift with their trade's daily
+    output. They wait at the station when an input is out. A piece unfinished at the end of the shift is resumed the
+    next day.
+  - **Pay.** Clocking out, they are paid half the day's value (product less inputs, at today's prices) from the treasury,
+    as far as it reaches.
+  - **The market hour.** They eat from the stores, meals first, and buy their own needs and wants from their purse
+    along the demand curve (§ Purses). Needs are covered by the town when the purse is short; wants are bought only as
+    far as the purse goes.
+- **Dawn.** Food spoils, the land's staples come in, and every open road sends caravans: the trade rules' orders, paid
+  for when they leave. A caravan arrives after the road's length at its pace (trail 0.10, road 0.15, river 0.20, train
+  0.60 blocks a tick), less the road's loss.
+- **The game's half** (`world/EconomyLink`, `EconomySync`):
+  - Every half minute it sends what its players changed in each town since its last read (stock, treasury, purses: a
+    stall sale, a lesson, a gift).
+  - It then sends the world's shape (`econ_push`: towns, people, levels, moods, appetites, trades, roads) when that
+    changed, else the clock alone.
+  - Last, it reads each town's stores, treasury and purses back. Changes made while those figures were on their way
+    are kept for the next round.
+  - A town read back is the database's to run (`Settlement.SIMULATED`): it no longer makes, buys, pays or trades on
+    its own, and it still works out how fed its people are for their needs.
+  - If the link fails, every town runs here again until it works.
+  - A town or person new to the database comes in with the game's figures; one it knows keeps its own.
+
+**Simplifications** in this first pass, each with an issue:
+
+- Caravans travel at the road's pace on any terrain (#2206).
+- Food spoils at its rate (slower in winter) and the land yields by the month ([seasons.md](seasons.md) § N1, N2), but
+  a town's stores have no cap from its storage rooms, and an empty store only lowers how fed people are (famine is #2239).
+- Levels and XP come from the game. Mood is the game's too, but a linked town's people take it from the database's
+  day: `EconomyLink` reads each person's `needs_met`, `wants_met` and `fed` back, `TownWants.fromSim` moves their
+  mood, and `Settlement.simFed` is the town's fed share (#2208).
+- Room seats, hired hands and people away count as working their trade (#2210).
+- Townsfolk entities don't yet stand at the step the database has them on (#2211, with #2155).
+- Caravans near a player are carters on the road who can be met, traded with, escorted or robbed; losses go back
+  with `econ_lose` (#2212, docs/townsfolk-and-merchants.md § Caravans).
+- The market and wages are first come, first served, person by person, not shared out (closer to a real market than
+  Commons' shared day, and the same in the long run).
+
+| | Minecraft (Java, Commons) | SpacetimeDB (Rust, `libs/exile-sim`) |
+| --- | --- | --- |
+| Every town, loaded or not | Its shape: buildings, people, levels, moods, appetites, roads; players' trades as deltas | Its life: each person's day and work steps, wages, buying, eating, stores, treasury, purses, caravans |
+| Far realm towns | Nothing | A season of trade along realm roads under the law (`econ::trade::season`, #1920) |
+| Prices | `PriceCurve`, `DemandCurve` in `libs/exile-rules` | `econ::price_multiplier`, `econ::demand_share`: the same curves, one shared fixture (`libs/exile-rules/src/test/resources/economy/curves.txt`) |
+| Players see | Counters, boards, talk, slips, from figures read back each half minute | The web page, live |
+
+## Ian's calls
+
+Asked as question cards on 2026-12-03 and answered the same day:
+
+1. **Purses: each their own.** Every townsperson has a purse, is paid a wage and buys for themself (§ Purses).
+2. **Haggling: a short haggle** at the counter that Bartering widens (#2126).
+3. **The web page: live from Maincloud** (#2127), with the save file as the fallback. The first pass read only the
+   save file; Ian corrected it on 2026-12-03 ("follow the simulation live using SpacetimeDB"), and it now does.
+4. **The simulation is the truth, at full fidelity** (2026-12-03): it runs whether or not chunks are loaded, and a
+   loaded town syncs to it (§ What runs where).
+
+## Decisions taken by default
+
+Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
+
+1. Everyday use stays each good's `daily_use`; baskets add to it. One source for each number, and every existing town
+   prices as before until a trait with a basket arrives.
+2. Food keeps its meal rules; the demand curve governs other goods.
+3. Target stock is four days at base price, unchanged by the curve.
+4. A shop holds back a day of the town's need, none of a want.
+5. Species baskets wait on townsfolk carrying a species (the species lane's `Townsperson.species`); the trait hook is in
+   place.
+6. The off-screen trade is written in Rust first, since the module is where it runs; the curves are shared with the Java
+   by a fixture, not by a port.
+
+## Code
+
+- `libs/exile-rules` `economy/`: `Appetite`, `Appetites`, `DemandCurve`, `Provisioning`, `PriceCurve`, `Households`
+  (`EconomyCurvesTest` with the shared fixture, `HouseholdsTest`).
+- Exile Commons `economy/TownWants` (appetites into targets, wages, the day's buying, mood, reserve; `TownWantsTest`),
+  `economy/EconomyView` (the snapshot), `world/EconomyExport` (writes it), `EconomyData` (`appetites` block),
+  `ShopLots.sells` with a reserve, `TownShop`, `Settlement.target` and `useGoods`.
+- `libs/exile-sim/rules/src/econ/` (curves, `trade::season`, `life`: each person's day; `cargo test econ`).
+- `libs/exile-sim/economy` (the database: `rows`, `seed`, `clock`, reducers in `lib.rs`; `local.sh`; `web/` builds
+  the page's live link). Exile Commons `world/EconomyLink`, `world/EconomySync`, `Settlement.SIMULATED`.
+- `libs/exile-sim/view/economy.html`, `js/economy.js`, `economy.css`, `economy-sample.json`.
+
+## Open work
+
+- #1459: call `RegionalStaples` so towns' land gives them cheap staples and price gaps.
+- #1920: the module's town rows and a seasonal reducer calling `econ::trade::season`; far famines as rumours.
+- #2123: the market board. #2124: wants in talk. #2125: price slips. #2126: the short haggle.
+- #2127: the web page follows the economy's database on Maincloud (wired and run locally; publishing waits on Ian).
+- #2206 terrain travel time, #2207 spoil rates, #2208 mood from the sim, #2210 seats and hired hands, #2211 townsfolk
+  acting out the sim's steps, #2212 caravans on the road.
+- #2131: see the loop in the world (a boot with townsfolk arriving, the price moving on the counter).
+- #2128: species baskets for townsfolk, once `Townsperson.species` is on `main`.
+- #26, #619, #1525, #1526, #1915, #1916, #1918, #1919, #1926 stay as filed; each now prices from this demand.

@@ -1,0 +1,253 @@
+package com.cybersicilian.exile_core.cue;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workables;
+import com.cybersicilian.exile.rules.LookAtRules;
+import com.cybersicilian.exile_core.compat.jade.LookAtTable;
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Consumer;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/**
+ * Tells at rest (docs/diegetic-tells.md, layer 2): every half second the server looks where each player's crosshair
+ * rests; on a block within reach that is a station ({@link Workables}) or a {@link Tell}, it sends that player alone
+ * the block's dial and the mark of what to do next. Looking away sends a fold. Refusals and click glances are unchanged.
+ */
+public final class Tells {
+    private Tells() {}
+
+    /** How often each player's look is read, in ticks. */
+    static final int EVERY = 10;
+
+    /** Server to client: what the block at {@code pos} tells, or a fold ({@code on} false). */
+    public record Show(BlockPos pos, boolean on, boolean dialed, int tint, float share, List<ItemStack> holds,
+                       byte verb, byte why, List<ItemStack> ghosts, String step, List<Slip> slip) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tell"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
+                (buf, m) -> {
+                    buf.writeBlockPos(m.pos);
+                    buf.writeBoolean(m.on);
+                    buf.writeBoolean(m.dialed);
+                    buf.writeInt(m.tint);
+                    buf.writeFloat(m.share);
+                    items(buf, m.holds);
+                    buf.writeByte(m.verb);
+                    buf.writeByte(m.why);
+                    items(buf, m.ghosts);
+                    buf.writeUtf(m.step, 64);
+                    buf.writeVarInt(m.slip.size());
+                    for (Slip s : m.slip) Slip.CODEC.encode(buf, s);
+                },
+                buf -> new Show(buf.readBlockPos(), buf.readBoolean(), buf.readBoolean(), buf.readInt(), buf.readFloat(),
+                        items(buf), buf.readByte(), buf.readByte(), items(buf), buf.readUtf(64), slips(buf)));
+
+        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of(), "", List.of()); }
+
+        Show withSlip(List<Slip> lines) {
+            return new Show(pos, on, dialed, tint, share, holds, verb, why, ghosts, step, List.copyOf(lines));
+        }
+
+        /** The next step's mark, or null. */
+        public Verb mark() { return Verb.of(verb); }
+
+        /** Why it can't work as built, or null. */
+        public Why reason() { return Why.of(why); }
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Set by the client init so this class never loads client code on a server. */
+    public static volatile Consumer<Show> onShow = s -> {};
+
+    /** The block each player was last told of, to fold it when they look away. */
+    private static final Map<UUID, BlockPos> LOOKING = new HashMap<>();
+
+    static void register(PayloadRegistrar r) {
+        r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
+    }
+
+    static void listen() {
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            if (e.getServer().getTickCount() % EVERY != 0) return;
+            for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) look(p);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            LOOKING.remove(e.getEntity().getUUID());
+            Stuck.forget(e.getEntity().getUUID());
+        });
+    }
+
+    static void look(ServerPlayer p) {
+        BlockPos was = LOOKING.get(p.getUUID());
+        Show show = p.isSpectator() ? null : read(p);
+        if (show != null) {
+            if (was != null && !was.equals(show.pos)) ToClient.send(p, Show.fold(was));
+            LOOKING.put(p.getUUID(), show.pos);
+            ToClient.send(p, show);
+        } else if (was != null) {
+            LOOKING.remove(p.getUUID());
+            ToClient.send(p, Show.fold(was));
+        }
+    }
+
+    /**
+     * A line of the sneak-look slip (layer 4): its icon and figure, or, when the looker's skills can't read it, the
+     * icon with no figure and the skill that would ({@code value} empty, {@code skill} set).
+     */
+    public record Slip(ItemStack icon, Component value, String skill) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Slip> CODEC = StreamCodec.composite(
+                ItemStack.OPTIONAL_STREAM_CODEC, Slip::icon, ComponentSerialization.TRUSTED_STREAM_CODEC, Slip::value,
+                ByteBufCodecs.stringUtf8(64), Slip::skill, Slip::new);
+
+        public boolean read() { return skill.isEmpty(); }
+    }
+
+    /** At most this many slip lines go out. */
+    static final int SLIP_LINES = 8;
+
+    /** What the block under the player's crosshair tells, or null when it tells nothing; sneaking adds the slip. */
+    @Nullable
+    static Show read(ServerPlayer p) {
+        HitResult hit = p.pick(p.blockInteractionRange(), 1.0f, false);
+        if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
+        Show show = read(p.serverLevel(), bh.getBlockPos());
+        Tell tell = show == null || !p.isShiftKeyDown() ? null : tellAt(p.serverLevel(), bh.getBlockPos());
+        return tell == null ? show : show.withSlip(slip(p, tell.figures()));
+    }
+
+    /**
+     * The slip's lines as this player reads them, by the look-at panel's rules (docs/look-at-panel.md): the figure of a
+     * line they read; for one they don't, only its icon and the first skill that reads it. Figures never leave the
+     * server for a line the player can't read.
+     */
+    static List<Slip> slip(ServerPlayer p, List<Tell.Figure> figures) {
+        if (figures.isEmpty()) return List.of();
+        LookAtRules rules = LookAtTable.rules();
+        BitSet known = LookAtTable.known(p);
+        List<Slip> out = new ArrayList<>();
+        for (Tell.Figure f : figures) {
+            if (out.size() >= SLIP_LINES) break;
+            int i = rules.match(f.line());
+            if (i < 0 || known.get(i)) {
+                out.add(new Slip(f.icon().copyWithCount(1), f.value(), ""));
+            } else {
+                String skill = rules.line(i).firstSkill();
+                out.add(new Slip(f.icon().copyWithCount(1), Component.empty(), skill == null ? "observation" : skill));
+            }
+        }
+        return out;
+    }
+
+    private static List<Slip> slips(RegistryFriendlyByteBuf buf) {
+        int n = Math.min(buf.readVarInt(), SLIP_LINES);
+        List<Slip> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) out.add(Slip.CODEC.decode(buf));
+        return out;
+    }
+
+    /** Sources asked, in order, for a block that is no {@link Tell} itself (formed machines register theirs, #2624). */
+    private static final List<Tell.Source> SOURCES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void source(Tell.Source source) { SOURCES.add(source); }
+
+    /**
+     * A source for every block in {@code tag}: for a block another mod owns, which can't be a {@link Tell.Source}
+     * itself (the mason table's chisel work, #2681). Asked only where the block is in the tag.
+     */
+    public static void source(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, Tell.Source source) {
+        SOURCES.add((level, pos) -> level.getBlockState(pos).is(tag) ? source.tellAt(level, pos) : null);
+    }
+
+    /**
+     * The tell at {@code pos}: its block entity when that is one, else its block when that is a {@link Tell.Source},
+     * else the first registered source that answers; null for none.
+     */
+    @Nullable
+    public static Tell tellAt(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof Tell t) return t;
+        if (level.getBlockState(pos).getBlock() instanceof Tell.Source s) {
+            Tell t = s.tellAt(level, pos);
+            if (t != null) return t;
+        }
+        for (Tell.Source s : SOURCES) {
+            Tell t = s.tellAt(level, pos);
+            if (t != null) return t;
+        }
+        return null;
+    }
+
+    @Nullable
+    public static Show read(ServerLevel level, BlockPos pos) {
+        Tell tell = tellAt(level, pos);
+        Tell.Dial dial = tell == null ? null : tell.dial();
+        Step step = Workables.at(level, pos).map(w -> w.next(level, pos)).orElse(tell == null ? null : tell.next());
+        if (dial == null && step == null) return null;
+        Verb verb = step == null ? null : Verb.of(step);
+        List<ItemStack> ghosts = switch (step) {
+            case Step.Load l -> l.ghosts();
+            case Step.Stroke s -> s.ghosts();
+            case Step.Take t -> List.of(t.what());
+            case null, default -> List.of();
+        };
+        Why why = step instanceof Step.Blocked ? Why.MISSING : null;
+        return new Show(pos, true, dial != null, dial == null ? 0 : dial.gauge().tint, dial == null ? 0 : (float) dial.share(),
+                dial == null ? List.of() : dial.holds(), (byte) (verb == null ? -1 : verb.ordinal()),
+                (byte) (why == null ? -1 : why.ordinal()), ghosts.stream().filter(s -> !s.isEmpty()).limit(8).map(s -> s.copyWithCount(1)).toList(),
+                key(step), List.of());
+    }
+
+    /**
+     * The step's key, which a process's card lights its step by ({@code "lit"} in the process registry,
+     * docs/process-registry.md): {@code load:<what>} ({@code load:fuel}, {@code load:piece}), {@code stroke} (or
+     * {@code stroke:<what>} for a named one, {@code stroke:bellows}),
+     * {@code take}, {@code wait}, {@code blocked}; empty for none.
+     */
+    public static String key(@Nullable Step step) {
+        return switch (step) {
+            case Step.Load l -> "load:" + l.what();
+            case Step.Stroke s -> s.what().isEmpty() ? "stroke" : "stroke:" + s.what();
+            case Step.Take t -> "take";
+            case Step.Wait w -> "wait";
+            case Step.Blocked b -> "blocked";
+            case null -> "";
+        };
+    }
+
+    private static void items(RegistryFriendlyByteBuf buf, List<ItemStack> items) {
+        buf.writeVarInt(items.size());
+        for (ItemStack s : items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
+    }
+
+    private static List<ItemStack> items(RegistryFriendlyByteBuf buf) {
+        int n = Math.min(buf.readVarInt(), 8);
+        List<ItemStack> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) out.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
+        return out;
+    }
+}

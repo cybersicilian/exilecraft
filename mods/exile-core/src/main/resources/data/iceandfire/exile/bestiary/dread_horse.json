@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:dread_horse",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.dread_horse.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_horse.behaviour"
+}

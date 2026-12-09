@@ -9,7 +9,23 @@ import net.neoforged.fml.ModList;
 public final class AtlasFinder {
     private static final boolean CURIOS = ModList.get() != null && ModList.get().isLoaded("curios");
 
+    /** The client's last answer, kept for the rest of its tick (#2261): the minimap asks every frame. */
+    private static Player cachedFor;
+    private static int cachedTick = -1;
+    private static ItemStack cached = ItemStack.EMPTY;
+
     private AtlasFinder() {
+    }
+
+    /** As {@link #find}, but on the client answered once per player tick; for per-frame callers (HUD). */
+    public static ItemStack findThisTick(Player player) {
+        if (!player.level().isClientSide()) return find(player);
+        if (player != cachedFor || player.tickCount != cachedTick) {
+            cachedFor = player;
+            cachedTick = player.tickCount;
+            cached = find(player);
+        }
+        return cached;
     }
 
     public static ItemStack find(Player player) {

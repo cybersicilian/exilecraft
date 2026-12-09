@@ -11,6 +11,8 @@ import io.github.stainlessstasis.satiscraftory.client.miner.MinerRenderer;
 import io.github.stainlessstasis.satiscraftory.client.miner.MinerScreen;
 import io.github.stainlessstasis.satiscraftory.client.power_pole.PowerPoleModel;
 import io.github.stainlessstasis.satiscraftory.client.power_pole.PowerPoleRenderer;
+import io.github.stainlessstasis.satiscraftory.client.power_pole.PowerTowerModel;
+import io.github.stainlessstasis.satiscraftory.client.power_pole.PowerTowerRenderer;
 import io.github.stainlessstasis.satiscraftory.client.building.BuildGunHUD;
 import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
 import io.github.stainlessstasis.satiscraftory.client.resource_scanner.ResourceScannerHUD;
@@ -67,6 +69,7 @@ public class SatiscraftoryClient {
     static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(MinerModel.LAYER_LOCATION, MinerModel::createBodyLayer);
         event.registerLayerDefinition(PowerPoleModel.LAYER_LOCATION, PowerPoleModel::createBodyLayer);
+        event.registerLayerDefinition(PowerTowerModel.LAYER_LOCATION, PowerTowerModel::createBodyLayer);
         event.registerLayerDefinition(BiomassBurnerModel.LAYER_LOCATION, BiomassBurnerModel::createBodyLayer);
     }
 
@@ -74,6 +77,7 @@ public class SatiscraftoryClient {
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(SCBlockEntities.MINER.get(), MinerRenderer::new);
         event.registerBlockEntityRenderer(SCBlockEntities.POWER_POLE.get(), PowerPoleRenderer::new);
+        event.registerBlockEntityRenderer(SCBlockEntities.POWER_TOWER.get(), PowerTowerRenderer::new);
         event.registerBlockEntityRenderer(SCBlockEntities.BIOMASS_BURNER.get(), BiomassBurnerRenderer::new);
     }
 

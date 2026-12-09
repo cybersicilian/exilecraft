@@ -50,7 +50,7 @@ u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)
 | `sea` | `{radius, half, pole, sphere}`: the Boundary Seas, the land's radius, the pole in whole blocks, the south pole's distance from the Foundry and the sphere's radius (3,189). Nothing past the pole is sampled: the sea wraps over it |
 | `rings` | `[{name, outer}]` |
 | `biomes` | `[{id, name, ground, deep, temperature, downfall, water, grass?, foliage?, modifier}]`, shared by every grid |
-| `regions` | `[{id, title, kind, voice, ring, x, z, peak?}]` |
+| `regions` | `[{id, title, kind, voice, ring, levels?, x, z, peak?}]`, `levels` the recommended character levels, "50-200" |
 | `grids` | `{biome: u16, height: u16, region: u16, ring: u8}` over the overworld grid |
 | `globe` | `{layers: [{name, dimension, scale, disc, sphere, map}]}`, crust first; `map` is -1 for the top-level map, else an index into `maps`; a layer whose dimension isn't loaded is left out |
 | `maps` | `[{dimension, step, origin, size, seaLevel, minY, maxY, ceiling, grids: {biome: u16, height: i16}}]`: the lower layers. With a ceiling, `height` is the floor of the highest open space (down through the roof to the first open block, then on to the first solid one), or -32768 where the column is rock all the way down; the biome is read at the floor, or at sea level where the column is rock |

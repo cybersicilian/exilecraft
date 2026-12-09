@@ -1,0 +1,7 @@
+{
+  "_comment": "Goods banned only under a strict charter (#2645, docs/crime/contraband.md): strong drink.",
+  "replace": false,
+  "values": [
+    { "id": "#exile_core:drinks/alcoholic", "required": false }
+  ]
+}

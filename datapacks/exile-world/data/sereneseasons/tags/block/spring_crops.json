@@ -1,0 +1,43 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expandeddelight:wild_asparagus",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:wild_garlic",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_beans",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_lettuce",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_nettle",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_ribwort",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_carrots",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_potatoes",
+      "required": false
+    }
+  ],
+  "remove": [
+    {
+      "id": "minecraft:sweet_berry_bush",
+      "required": false
+    }
+  ]
+}

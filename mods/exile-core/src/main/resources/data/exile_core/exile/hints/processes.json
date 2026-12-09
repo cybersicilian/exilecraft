@@ -1,0 +1,298 @@
+{
+  "_note": "Diegetic processes met in the world (docs/feedback.md, \"How a process is taught\"): each stands as a card by its thing the first time, and is kept in the Diary. Blocks on `look` (crosshair first rests on it); world boards on exile_core:board, fired when one first stands up (RecipeRack, WorkshopRack, StockpileView).",
+  "drawn_vehicle": {
+    "trigger": "look_entity",
+    "match": "exile_core:wheelbarrow|astikorcartsredux:hand_cart|astikorcartsredux:supply_cart|astikorcartsredux:animal_cart|astikorcartsredux:plow|astikorcartsredux:seed_drill",
+    "text": "exile_core.hint.process.drawn_vehicle",
+    "tooltip": true
+  },
+  "board_rack": {
+    "trigger": "exile_core:board",
+    "match": "rack",
+    "text": "exile_core.hint.process.board_rack",
+    "tooltip": true
+  },
+  "board_tally": {
+    "trigger": "exile_core:board",
+    "match": "tally",
+    "text": "exile_core.hint.process.board_tally",
+    "tooltip": true
+  },
+  "bench": {
+    "trigger": "look",
+    "match": "exile_core:workbench|exile_core:engineering_bench|exile_core:grand_assembly_table|exile_core:arcana_bench",
+    "text": "exile_core.hint.process.bench",
+    "tooltip": true
+  },
+  "prep_table": {
+    "trigger": "look",
+    "match": "exile_core:prep_table",
+    "text": "exile_core.hint.process.prep_table",
+    "tooltip": true
+  },
+  "feeding_trough": {
+    "trigger": "look",
+    "match": "animal_feeding_trough:feeding_trough",
+    "text": "exile_core.hint.process.feeding_trough",
+    "tooltip": true
+  },
+  "grow_room": {
+    "trigger": "exile_core:grow_room",
+    "match": "*",
+    "text": "exile_core.hint.process.grow_room",
+    "tooltip": true
+  },
+  "pickling": {
+    "trigger": "look",
+    "match": "exile_core:crock|exile_core:pickling_crock",
+    "text": "exile_core.hint.process.pickling",
+    "tooltip": true
+  },
+  "larder": {
+    "trigger": "look",
+    "match": "exile_core:larder",
+    "text": "exile_core.hint.process.larder",
+    "tooltip": true
+  },
+  "curing_chamber": {
+    "trigger": "look",
+    "match": "formed:exile_core:curing_chamber",
+    "text": "exile_core.hint.process.curing_chamber",
+    "tooltip": true
+  },
+  "workshop_table": {
+    "trigger": "look",
+    "match": "exile_core:chemists_bench",
+    "text": "exile_core.hint.process.workshop_table",
+    "tooltip": true
+  },
+  "appliance": {
+    "trigger": "look",
+    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth|exile_core:electrolysis_cell",
+    "text": "exile_core.hint.process.appliance",
+    "tooltip": true
+  },
+  "flame_test": {
+    "trigger": "look",
+    "match": "#exile_core:workshop/lab/hearth",
+    "text": "exile_core.hint.process.flame_test",
+    "order": 1,
+    "tooltip": true
+  },
+  "cooks_table": {
+    "trigger": "look",
+    "match": "exile_core:cooks_table",
+    "text": "exile_core.hint.process.cooks_table",
+    "tooltip": true
+  },
+  "crucible": {
+    "trigger": "look",
+    "match": "exile_core:crucible",
+    "text": "exile_core.hint.process.crucible",
+    "tooltip": true
+  },
+  "iron_cauldron": {
+    "trigger": "look",
+    "match": "exile_core:cauldron",
+    "text": "exile_core.hint.process.iron_cauldron",
+    "tooltip": true
+  },
+  "alchemy_bench": {
+    "trigger": "look",
+    "match": "exile_core:alchemy_bench",
+    "text": "exile_core.hint.process.alchemy_bench",
+    "tooltip": true
+  },
+  "kiln_hatch": {
+    "trigger": "look",
+    "match": "exile_core:kiln_hatch",
+    "text": "exile_core.hint.process.kiln_hatch",
+    "tooltip": true
+  },
+  "salt_pan": {
+    "trigger": "look",
+    "match": "exile_core:salt_pan",
+    "text": "exile_core.hint.process.salt_pan",
+    "tooltip": true
+  },
+  "market_stall": {
+    "trigger": "look",
+    "match": "exile_commons:market_stall",
+    "text": "exile_core.hint.process.market_stall",
+    "tooltip": true
+  },
+  "town_ledger": {
+    "trigger": "look",
+    "match": "exile_commons:town_ledger",
+    "text": "exile_core.hint.process.town_ledger",
+    "tooltip": true
+  },
+  "tinker_station": {
+    "trigger": "look",
+    "match": "tconstruct:tinker_station|tconstruct:tinkers_anvil|tconstruct:scorched_anvil",
+    "text": "exile_core.hint.process.tinker_station",
+    "tooltip": true
+  },
+  "assembly": {
+    "trigger": "look",
+    "match": "exile_tinkers:assembly",
+    "text": "exile_core.hint.process.assembly",
+    "tooltip": true
+  },
+  "workpiece": {
+    "trigger": "look",
+    "match": "exile_tinkers:workpiece",
+    "text": "exile_core.hint.process.workpiece",
+    "tooltip": true
+  },
+  "vise": {
+    "trigger": "look",
+    "match": "exile_tinkers:gunsmith_vise",
+    "text": "exile_core.hint.process.vise",
+    "tooltip": true
+  },
+  "listening_shelf": {
+    "trigger": "look",
+    "match": "exile_core:listening_shelf",
+    "text": "exile_core.hint.process.listening_shelf",
+    "tooltip": true
+  },
+  "ammo_store": {
+    "trigger": "look",
+    "match": "exile_core:ammo_crate",
+    "text": "exile_core.hint.process.ammo_store",
+    "tooltip": true
+  },
+  "brew_shelf": {
+    "trigger": "look",
+    "match": "exile_core:brew_shelf",
+    "text": "exile_core.hint.process.brew_shelf",
+    "tooltip": true
+  },
+  "storage_jar": {
+    "trigger": "look",
+    "match": "exile_core:storage_jar",
+    "text": "exile_core.hint.process.storage_jar",
+    "tooltip": true
+  },
+  "clay_forming": {
+    "trigger": "look",
+    "match": "exile_core:clay_forming",
+    "text": "exile_core.hint.process.clay_forming",
+    "tooltip": true
+  },
+  "pit_kiln": {
+    "trigger": "look",
+    "match": "exile_core:pit_kiln",
+    "text": "exile_core.hint.process.pit_kiln",
+    "tooltip": true
+  },
+  "mould": {
+    "trigger": "look",
+    "match": "exile_core:pick_head_mould|exile_core:axe_head_mould|exile_core:blade_mould|exile_core:ingot_mould",
+    "text": "exile_core.hint.process.mould",
+    "tooltip": true
+  },
+  "crank_sawmill": {
+    "trigger": "look",
+    "match": "exile_core:crank_sawmill",
+    "text": "exile_core.hint.process.crank_sawmill",
+    "tooltip": true
+  },
+  "sawhorse": {
+    "trigger": "look",
+    "match": "exile_core:sawhorse",
+    "text": "exile_core.hint.process.sawhorse",
+    "tooltip": true
+  },
+  "toilet": {
+    "trigger": "look",
+    "match": "exile_core:toilet",
+    "text": "exile_core.hint.process.toilet",
+    "tooltip": true
+  },
+  "arrow_turret": {
+    "trigger": "look",
+    "match": "exile_core:arrow_turret",
+    "text": "exile_core.hint.process.arrow_turret",
+    "tooltip": true
+  },
+  "coin_turret": {
+    "trigger": "look",
+    "match": "exile_core:coin_turret",
+    "text": "exile_core.hint.process.coin_turret",
+    "tooltip": true
+  },
+  "fire_control": {
+    "trigger": "look",
+    "match": "exile_core:fire_control",
+    "text": "exile_core.hint.process.fire_control",
+    "tooltip": true
+  },
+  "keystone_herb": {
+    "trigger": "look",
+    "match": "exile_core:sunwort|exile_core:nightlace|exile_core:flickerroot|exile_core:rainleaf|exile_core:frostspine|exile_core:gravebell|exile_core:cinderbloom",
+    "text": "exile_core.hint.process.keystone_herb",
+    "tooltip": true
+  },
+  "kiln_form": {
+    "trigger": "look",
+    "match": "formed:exile_core:kiln_*",
+    "text": "exile_core.hint.process.kiln_form",
+    "tooltip": true
+  },
+  "bloomery": {
+    "trigger": "look",
+    "match": "formed:exile_core:bloomery_*",
+    "text": "exile_core.hint.process.bloomery",
+    "tooltip": true
+  },
+  "greenhouse": {
+    "trigger": "look",
+    "match": "formed:exile_core:greenhouse_*",
+    "text": "exile_core.hint.process.greenhouse",
+    "tooltip": true
+  },
+  "spalling_stone": {
+    "trigger": "look",
+    "match": "exile_core:spalling_stone",
+    "text": "exile_core.hint.process.spalling_stone",
+    "tooltip": true
+  },
+  "rocker_box": {
+    "trigger": "look",
+    "match": "exile_core:rocker_box",
+    "text": "exile_core.hint.process.rocker_box",
+    "tooltip": true
+  },
+  "crank_stamp_mill": {
+    "trigger": "look",
+    "match": "exile_core:crank_stamp_mill",
+    "text": "exile_core.hint.process.crank_stamp_mill",
+    "tooltip": true
+  },
+  "crank_stone_saw": {
+    "trigger": "look",
+    "match": "exile_core:crank_stone_saw",
+    "text": "exile_core.hint.process.crank_stone_saw",
+    "tooltip": true
+  },
+  "mason_table_chisel": {
+    "trigger": "look",
+    "match": "chipped:mason_table",
+    "text": "exile_core.hint.process.mason_table_chisel",
+    "tooltip": true
+  },
+  "bench_vise": {
+    "trigger": "look",
+    "match": "exile_core:bench_vise",
+    "text": "exile_core.hint.process.bench_vise",
+    "tooltip": true
+  },
+  "drawing_bench": {
+    "trigger": "look",
+    "match": "exile_core:drawing_bench",
+    "text": "exile_core.hint.process.drawing_bench",
+    "tooltip": true
+  }
+}

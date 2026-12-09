@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/soulhew"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/ashen_sling"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/tithe_ward_wand"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/bone_horn"
+        }
+      ]
+    }
+  ]
+}

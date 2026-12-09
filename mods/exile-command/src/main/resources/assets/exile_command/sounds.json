@@ -1,0 +1,17 @@
+{
+  "block.alarm_bell.ring": {
+    "subtitle": "subtitles.exile_command.block.alarm_bell.ring",
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "attenuation_distance": 96,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/bell/bell_use02",
+        "attenuation_distance": 96,
+        "pitch": 0.8
+      }
+    ]
+  }
+}

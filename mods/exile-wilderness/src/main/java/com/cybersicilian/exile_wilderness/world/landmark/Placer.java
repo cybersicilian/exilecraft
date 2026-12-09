@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -18,12 +19,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
 import com.cybersicilian.exile_core.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.rewrite.LootHolds;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -134,9 +137,20 @@ public final class Placer {
             return null;
         }
         T mob = type.create(level.getLevel());
-        if (mob == null) {
+        return mob == null ? null : settle(mob, p, rnd);
+    }
+
+    /** Spawns a mod's creature by its id (a pegasus, an eagle), as {@link #spawn}; nothing when the mod is absent. */
+    public Mob spawn(ResourceLocation id, int x, int y, int z, RandomSource rnd) {
+        BlockPos p = world(x, y, z);
+        if (!chunkBox.isInside(p)) {
             return null;
         }
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
+        return type != null && type.create(level.getLevel()) instanceof Mob mob ? settle(mob, p, rnd) : null;
+    }
+
+    private <T extends Mob> T settle(T mob, BlockPos p, RandomSource rnd) {
         mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.STRUCTURE, null);
         mob.setPersistenceRequired();
@@ -180,7 +194,7 @@ public final class Placer {
     public void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, s, 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417)
         }
     }
 
@@ -206,8 +220,20 @@ public final class Placer {
     public void loot(int x, int y, int z, BlockState container, ResourceKey<LootTable> table, RandomSource rnd) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, container, 2);
+            level.setBlock(p, LootHolds.forLoot(container), 2); // loot only in what Lootr makes per-player
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
+        }
+    }
+
+    /**
+     * Loads saved data into the block entity at a local block, as a structure's block NBT would: how a piece places
+     * another mod's block by id and sets it up by that mod's data contract (a boss omen's boss, say).
+     */
+    public void data(int x, int y, int z, CompoundTag tag) {
+        BlockPos p = world(x, y, z);
+        if (chunkBox.isInside(p) && level.getBlockEntity(p) instanceof BlockEntity be) {
+            be.loadCustomOnly(tag, level.registryAccess());
+            be.setChanged();
         }
     }
 
@@ -252,7 +278,7 @@ public final class Placer {
     public void decor(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd, BlockState fallback) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, decor(style, role, localFacing, rnd, fallback), 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(decor(style, role, localFacing, rnd, fallback)), 2);
         }
     }
 

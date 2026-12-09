@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "parent": "exile_core:landfall/fire",
+  "display": {
+    "icon": {
+      "id": "exile_commons:garnet_bead"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.inlay"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.inlay.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:stump_inlaid",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

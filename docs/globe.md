@@ -23,13 +23,14 @@ Undergarden and the Nether are exactly the ones nested shells would give.
 | Sky | the Aether | 1:1 | 10,019 | (above the crust) | 5 to 7 |
 | Cloud layer | **the Welkin** (new) | 1:1 | 10,019 | (above the crust) | 0 on |
 | Crust | overworld | 1:1 | 10,019 (land to 9,763, then the Boundary Seas) | 3,189 | 0 to 9 |
+| Hive | **the biter world** (MineTorio's) | 1:2 | 5,009 | 1,595 | 7 |
 | Mantle | the Undergarden | 1:4 | 2,505 | 797 | 4 (catacombs 5) |
 | Outer core | the Nether | 1:8 | 1,252 | 399 | 4 to 5 |
 | Inner core | **the Core** (new) | 1:16 | 626 | 199 | 10 |
 
 **Above the crust** the layers stack by altitude, not by scale (`docs/welkin.md`, #1610): the Welkin carries the
 overworld's great mountains on through a cloud deck to y 1,295 at the same x, y and z, and the Aether's portal lights
-only there. Rise to 280 to enter the Welkin; fall below 272 to leave it.
+only there. Rise to 293 to enter the Welkin; fall below 290 to leave it, both inside one cloud layer you see through.
 
 Earth's order fits: a liquid outer core (the Nether's lava seas) round a solid inner core. The acts don't change.
 The Undergarden was already Act 4 and the Nether Acts 4 to 5, so putting the Undergarden first moves no ledger rows.
@@ -148,7 +149,8 @@ its own, and the prime meridian's equator at an equinox has vanilla's day tick f
 
 ## The poles
 
-The only ways between the overworld and the underground are the two poles.
+The ways between the overworld and the underground are the two poles and the Outlands' burrows down into the hive
+(§ Burrows).
 
 - **North: the Descent** (Exile Frontier). The Foundry's floor opens onto the **Undergarden**, not the Nether, at
   Undergarden (0, y, 0), with the Ascent gate beside the landing. The Nether is reached only by going down through
@@ -157,31 +159,35 @@ The only ways between the overworld and the underground are the two poles.
 - **South: the Rising.** The Foundry sits at the centre, so its antipode is the whole rim of the disc. A sphere's
   south pole is one point, but on the map it is the full circle. The south pole is set **due south** (+z) on
   every layer's rim:
-  - In the overworld at (0, 10,000), in the Boundary Seas 19 blocks short of the pole. The Rising stands there as
-    a sea stack.
+  - In the overworld at (0, 9,876), in the Boundary Seas 143 blocks short of the pole. The Rising comes up there as
+    the bore of the **Stellar Cannon**, with the Vigil, Maserrinth's city of the dead, round it
+    ([stellar-cannon.md](stellar-cannon.md)). The lower mouths are the Cannon's barrel and breech.
   - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
     Core (0, 610).
 
   Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
   Undergarden and come up in the Outlands. The only thing stopping them is danger.
-  - *Default:* the stack's hatch opens from below first. Once someone has come up through it, it works both ways.
+  - *Default:* the hatch (the tompion, at the foot of the Cannon's bore) opens from below first. Once someone has come up through it, it works both ways.
     That keeps the Foundry Keeper as the only first way down.
 
 ## Going down
 
-- **Through a floor.** The Undergarden's floor opens onto the Nether's roof, and the Nether's floor onto the Core's
-  roof, wherever a player digs through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
+- **Through a floor.** The hive's floor opens onto the Undergarden's roof (one way: the roof stays bedrock), the
+  Undergarden's floor onto the Nether's roof, and the Nether's floor onto the Core's roof, wherever a player digs
+  through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
   through a roof at (x, z) comes out at (2x, 2z) in the layer above.
 - **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 4 for the
-  Undergarden's floor and endgame for the Nether's floor.
+  hive's and the Undergarden's floors and endgame for the Nether's floor.
 
 **On plain teleports (built, #1574, #1575).** Exile Wilderness's `world/globe` package:
 
 - **Seams.** `LayerSeamFeature` swaps the bedrock in the bottom and top six layers for seam rock wherever a floor
-  or roof opens onto another layer: the Undergarden's floor, the Nether's roof and floor, and the Core's roof and
-  floor. The overworld's floor and the Undergarden's roof stay bedrock, because the poles are the only ways between
-  them. It runs from the biome modifier `layer_seams` (tag `#exile_wilderness:has_layer_seams`), and the world
-  update `globe_seams` replays it into land generated before it. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
+  or roof opens onto another layer: the hive's floor, the Undergarden's floor, the Nether's roof and floor, and the
+  Core's roof and floor. The overworld's floor and the Undergarden's roof stay bedrock: the overworld meets the
+  underground only at the poles and the burrows, and the hive's floor opens one way. It runs from the biome
+  modifier `layer_seams` (tag `#exile_wilderness:has_layer_seams`, which takes the overworld's biomes for the hive,
+  whose biomes they are), and the world updates `globe_seams` and `hive_burrows` replay it into land generated
+  before them. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
   `needs_diamond_tool` and `#exile_tinkers:needs_tier_8_tool` (Enderite, Act 8). A wrong pick mines them slowly
   with no drops, as Exile Tinkers' tier 8 does: a soft gate.
 - **Roof height.** The roof's top is read from the generator's noise settings, not the dimension type, because
@@ -199,6 +205,39 @@ The only ways between the overworld and the underground are the two poles.
 - **Not yet:** a see-through hole (Exile Portals, #1572) and a hollow that keeps the player falling. GameTests in
   `GlobeGameTest` cover the seams, each scale and the turn through the centre. `GlobeMapTest` (JUnit) covers the
   antipode map.
+
+## Burrows
+
+Ian, 2026-12-03: "I'd like Biter nests to be scattered around the world that are portals to the biter world rather
+than other normal portals", and "It should be canonically between the undergarden and the underground, and you should
+be able to access the undergarden from it". By card: burrows only in the Outlands (Act 7), and MineTorio's dimension
+gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)).
+
+- **The hive** is MineTorio's biter world (`minetorio:biter_dimension`), the globe's layer between the crust and the
+  mantle at **1:2** (`GlobeLayers.HIVE`; border 5,009 in `rings/dimensions.json`; `coordinate_scale` 2 in
+  `datapacks/exile-world`, so maps and waypoints read it at 1:2). Its look is MineTorio's own, sky and all.
+- **Burrows** are its only doors from the overworld. A burrow is a biter nest: a 3x3 shaft nine blocks down under
+  a mound of packed mud and old bones, guarded by three of MineTorio's biter spawners, so its biters, worms and
+  blight come with it. They stand on dry land from the Outlands ring (7,800) out, about one per 1,500 chunks of
+  ball (`placed_feature/burrow.json`, `globe_density`), so they lead to 3,900 to 4,882 out in the hive.
+- **Through.** At the shaft's foot lies the mouth (`exile_wilderness:burrow`): unseen, unbreakable, no item. Drop
+  onto it and you come out on the rim of the matching burrow in the hive at (x/2, z/2), dug the first time anyone
+  comes through (unguarded: the hive has nests enough). That one leads back up to (2x, 2z), by the burrow you went
+  down. Players only; biters and items stay at the foot. `Burrows`, `BurrowCrossing`.
+- **Known to the guides (#2764).** A burrow is a placed feature, so nothing can locate one later: each is written
+  down as it is dug (`BurrowIndex`, saved with the overworld) or when a player first drops through one, and cavern
+  towns' guides sell the way to one within 3,000 blocks (`BurrowWays`, through Core's `Descents`).
+- **On to the Undergarden.** The hive's floor is mantle seam (iron pick, Act 4), and digging through it lands at
+  (x/2, z/2) under the Undergarden's roof, as any floor does (§ Going down). It opens **one way**: the Undergarden's
+  roof stays bedrock, so nobody climbs from the Undergarden (Act 4) into the hive (Act 7). Back up is the Ascent or
+  the Rising.
+- **Past MineTorio's guard.** MineTorio cancels every crossing of its biter world that its own gate doesn't make, so
+  the globe's crossings run inside `DeliberateTravel`, which lifts that one cancel for them alone.
+- **The gate's things.** The dimension gate, its frame and the Biter Frame are cut (ledger, `factory-sim.csv`); the
+  nest horn, worm resin and biter carapace that built the frame are alchemy ingredients now (Thorn, Sapping and Bane
+  Oil, `biter_parts.json`).
+- **Not yet:** the Rising's hive mouth (#1576) and a see-through shaft (Exile Portals, #1572). Seen in a client:
+  #1952.
 
 ## Through the centre
 
@@ -226,6 +265,14 @@ Built (#1575): `exile_wilderness:core`, which is 192 high (-64 to 127), always d
 has one fixed biome, `exile_wilderness:core`, which is empty until the endgame plan fills it. Its noise is vanilla's
 cave settings with deepslate for stone and a lava sea at -40. Its world border is 1:16 (`rings/dimensions.json`).
 Nothing but the Nether's floor leads in.
+
+**Its heart: the Hearth and Kaplan's Keep** (Ian, 2026-12-03: "The final boss that you fight in the Core is Kaplan,
+Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core."; [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)). At the centre a
+cavern 300 blocks across and 150 high is carved into the Core's terrain over its lava sea (the density function
+`exile_wilderness:hollow` wraps the noise's final density). A rock plinth stands in it with the Pit open through it,
+and on the plinth is Kaplan's Keep (`exile_wilderness:kaplans_keep`): a Causeway over the lava, two colossi, a
+curtain and towers, the colliers' Bailey, and the Pit Hall, where the Great Span crosses the Pit to his throne. The
+fight and every position are in [bosses/23-kaplan.md](bosses/23-kaplan.md). New Core chunks only; seen in a client: [#1943](https://github.com/cybersicilian/exilecraft/issues/1943).
 
 ## Exile Portals
 
@@ -282,7 +329,9 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
 4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
 5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).
-6. #1576 the Rising, the south-pole shaft with mouths in every layer.
+6. #1576 the Rising, the south-pole shaft with mouths in every layer. The overworld's mouth is **built** as the
+   Stellar Cannon's muzzle and the Vigil (2026-12-03, [stellar-cannon.md](stellar-cannon.md)); the lower mouths and
+   the crossings are not.
 7. #1577 realm portals and the ziggurat's Egress on Exile Portals.
 
 #1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
@@ -298,6 +347,10 @@ Ian's, 2026-12-01:
    Core", which would have kept the Outlands out of reach from the Undergarden; Ian chose access, gated by danger.
 4. **The Core's size** (card): 1:16, radius 625 (626 once the overworld became a sphere of 3,189).
 5. **See-through portals:** our own constrained mod (Exile Portals), for the globe, realm portals and ziggurats.
+6. **The hive** (2026-12-03): MineTorio's biter world is the layer between the crust and the Undergarden, reached by
+   biter-nest burrows instead of a portal, and it opens onto the Undergarden. Burrows only in the Outlands (card;
+   recommended was the Frontier ring, Act 3); the dimension gate is cut (card). The Undergarden's roof staying
+   bedrock (one way down) is a default that keeps the hive at Act 7.
    Immersive Portals stays out (#1228).
 6. **Generated on the sphere** (card, Other): "Let's reconfigure world generation to be a sphere topological."
    Read as "everything on the sphere", terrain included: every generator works on the ball and the map only draws it
@@ -307,7 +360,9 @@ Ian's, 2026-12-01:
 Defaults applied:
 
 - a. The south pole is due south (+z) on every rim (for the Rising; a ship crosses the overworld's pole anywhere).
-- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole.
+- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole. *Superseded*
+  (Ian, 2026-12-03): the Rising is the Stellar Cannon, its muzzle at (0, 9,876) with the Vigil round it
+  ([stellar-cannon.md](stellar-cannon.md)).
 - c. The overworld hatch opens from below first.
 - d. Seams open anywhere a floor is dug through, with the scales above. Seam rock takes an Act 4 pick in the
   Undergarden and an endgame pick in the Nether.

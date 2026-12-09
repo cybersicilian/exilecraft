@@ -26,7 +26,7 @@ public class ModConfig {
 
       Client(Builder builder) {
          builder.comment("Client-side HUD settings.").push("hud");
-         this.QUEST_HUD_ON_RIGHT = builder.comment("Show the quest HUD (banner, targets, party health) on the right side of the screen instead of the left.")
+         this.QUEST_HUD_ON_RIGHT = builder.comment("Ignored in Exilecraft: the quest HUD stays on the left, since the top right is the quest tracker's (#2711).")
             .define("questHudOnRight", false);
          this.SHOW_DAMAGE_INDICATORS = builder.comment("Show floating damage number indicators when you hit a monster.").define("showDamageIndicators", true);
          builder.pop();

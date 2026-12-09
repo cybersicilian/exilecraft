@@ -1,0 +1,48 @@
+{
+  "_comment": "Mob variants (#2182; docs/progression/terraria/enemies.md thin spots 1-2). First rule that holds wins. Dissonant: on Dissonance ground or in its biome (both tags empty until the Dissonance lands, #13), one trait, two after the Seal (the Ender Dragon's kill). Starborn after the Seal: every Starwake spawn, and night spawns anywhere; a band up and a glow. sours_to and the Resonant mote drop wait for the Dissonance's blocks and the mote item.",
+  "rules": [
+    {
+      "variant": "dissonant",
+      "blocks": "#exile_core:dissonant_ground",
+      "biomes": "#exile_core:is_dissonance",
+      "traits": [
+        "shard_shot",
+        "split",
+        "souring_bolt",
+        "climb"
+      ],
+      "rolls": 1,
+      "after": {
+        "flag": "killed/minecraft:ender_dragon",
+        "rolls": 2
+      },
+      "split_into": "exile_frontier:shardling"
+    },
+    {
+      "variant": "starborn",
+      "biomes": "#exile_core:is_starwake",
+      "flag": "killed/minecraft:ender_dragon",
+      "traits": [
+        "shard_shot",
+        "souring_bolt",
+        "climb",
+        "frenzy"
+      ],
+      "band_up": 1,
+      "glow": true
+    },
+    {
+      "variant": "starborn",
+      "flag": "killed/minecraft:ender_dragon",
+      "night": true,
+      "traits": [
+        "shard_shot",
+        "souring_bolt",
+        "climb",
+        "frenzy"
+      ],
+      "band_up": 1,
+      "glow": true
+    }
+  ]
+}

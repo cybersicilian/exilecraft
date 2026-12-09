@@ -78,6 +78,11 @@ impl Person {
         self.deeds.iter().filter(|d| *d == deed).count() as i32
     }
 
+    /// The same person, now of another house (a player's character changing company).
+    pub fn in_house(&self, h: HouseId) -> Person {
+        Person { house: h, ..self.clone() }
+    }
+
     /// Eldest first; the key every choice among kin sorts by.
     pub fn eldest(&self) -> (i32, PersonId) {
         (self.born_turn, self.id)

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LRL",
+    "ICI",
+    "BBB"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    },
+    "B": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "exile_core:crank_stamp_mill",
+    "count": 1
+  }
+}

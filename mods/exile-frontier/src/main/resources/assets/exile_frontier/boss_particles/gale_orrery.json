@@ -1,0 +1,67 @@
+{
+ "_doc": "The Gale Orrery's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): charge crawling in its storm glass, its gale, its slate storm cloud, the light it calls down, and brass off its clockwork. Each is exile_frontier:gale_orrery/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/gale_orrery/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/gale_orrery.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["gale_orrery", "orrery_planet", "loose_storm"],
+ "particles": {
+  "static": {
+   "_doc": "Storm charge: a forked crackle, a new fork every tick, gone in a blink.",
+   "replaces": ["minecraft:electric_spark"],
+   "frames": 4, "pick": "flicker", "life": [4, 9], "size": [0.07, 0.12],
+   "alpha": [1, 1, 0.4], "friction": 0.75, "jitter": 0.03, "glow": true
+  },
+  "gale": {
+   "_doc": "A curl of wind off the sails: it unrolls and thins as it goes.",
+   "replaces": ["minecraft:white_smoke", "minecraft:small_gust", "minecraft:gust_emitter_small"],
+   "frames": 4, "pick": "age", "life": [10, 20], "size": [0.22, 0.36],
+   "scale": [0.6, 1.0, 1.3], "alpha": [0.85, 0.7, 0], "friction": 0.9, "spin": 0.12
+  },
+  "stormcloud": {
+   "_doc": "A puff of the storm glass's slate cloud, lit on top, that swells, lifts and breaks up.",
+   "replaces": ["minecraft:cloud", "minecraft:poof"],
+   "frames": 4, "pick": "age", "life": [10, 24], "size": [0.2, 0.32],
+   "scale": [0.8, 1.1, 1.3], "alpha": [0.95, 0.85, 0], "friction": 0.9, "gravity": -0.003
+  },
+  "mote": {
+   "_doc": "A mote of called light: a four-point twinkle that drifts and dwindles.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 4, "pick": "age", "life": [24, 44], "size": [0.08, 0.12],
+   "friction": 0.91, "gravity": 0.0005, "glow": true
+  },
+  "filings": {
+   "_doc": "Brass slivers, shavings and verdigris flecks shaken off the clockwork; they tumble down and settle.",
+   "replaces": ["minecraft:crit"],
+   "frames": 4, "pick": "random", "life": [20, 40], "size": [0.04, 0.07],
+   "gravity": 0.04, "friction": 0.98, "spin": 0.3, "collide": true
+  },
+  "cog": {
+   "_doc": "Clockwork coming apart: a cog, half a cog, a spoke and a pinion, tumbling.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:raw_gold_block\"}"],
+   "frames": 4, "pick": "random", "life": [30, 60], "size": [0.07, 0.12],
+   "gravity": 0.05, "friction": 0.98, "spin": 0.25, "collide": true
+  },
+  "cobalt_chip": {
+   "_doc": "A chip of a cobalt-enamel planet's shell, white at the break, as it bursts (OrreryPlanetEntity).",
+   "frames": 3, "pick": "random", "life": [30, 60], "size": [0.06, 0.1],
+   "gravity": 0.04, "friction": 0.98, "spin": 0.25, "collide": true
+  },
+  "copper_chip": {
+   "_doc": "A chip of a verdigris-copper planet's shell, bright copper at the break, as it bursts (OrreryPlanetEntity).",
+   "frames": 3, "pick": "random", "life": [30, 60], "size": [0.06, 0.1],
+   "gravity": 0.04, "friction": 0.98, "spin": 0.25, "collide": true
+  },
+  "mark": {
+   "_doc": "Its ground tells (a strike's ring, a lance's mark where they stood): a little storm-blue orrery ring with a brass pivot, lying flat on the ground, lit and seen from afar.",
+   "frames": 3, "pick": "age", "life": [10, 20], "size": [0.14, 0.18],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "tell": {
+   "_doc": "Its ground tells (where a sweep, a downdraft, a pass, a planet's run, the alignment and every strike will land): a gilt orrery ring with a white pivot, lying flat, lit and seen from afar. Warm gold, so it reads against the blue rain and the wet ground.",
+   "frames": 3, "pick": "age", "life": [10, 18], "size": [0.16, 0.2],
+   "alpha": [1, 1, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "flash": {
+   "_doc": "Where a bolt lands: a white-blue starburst flat on the ground, gone in a blink, seen from afar.",
+   "frames": 3, "pick": "age", "life": [6, 10], "size": [0.6, 0.8],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  }
+ }
+}

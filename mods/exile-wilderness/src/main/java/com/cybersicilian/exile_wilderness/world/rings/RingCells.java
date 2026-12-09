@@ -165,7 +165,7 @@ public class RingCells implements Cells {
     }
 
     /** A per-ecoregion pick in [0, n): every cell of one ecoregion picks alike for the same salt. */
-    int ecoPick(long cell, int n, int salt) {
+    public int ecoPick(long cell, int n, int salt) {
         return Seeded.index(eco.hash(ecoregionOf(cell), salt), n);
     }
 

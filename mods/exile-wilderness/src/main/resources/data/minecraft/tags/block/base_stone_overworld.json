@@ -1,0 +1,18 @@
+{
+  "values": [
+    "minecraft:smooth_basalt",
+    "minecraft:sandstone",
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "quark:shale",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cragstone",
+      "required": false
+    }
+  ]
+}

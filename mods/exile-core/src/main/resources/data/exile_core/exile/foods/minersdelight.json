@@ -164,7 +164,7 @@
   "vitamins": 18,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "stone_brow"
  },
  "minersdelight:insect_stew": {
   "calories": 1740,
@@ -174,7 +174,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "stone_brow"
  },
  "minersdelight:bat_rolls": {
   "calories": 880,
@@ -184,7 +184,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "stone_brow"
  },
  "minersdelight:plate_of_fake_meatloaf": {
   "calories": 1000,
@@ -194,7 +194,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "stone_brow"
  },
  "minersdelight:plate_of_glazed_arachnid_limbs": {
   "calories": 1000,
@@ -204,7 +204,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "stone_brow"
  },
  "minersdelight:pasta_with_veggieballs": {
   "calories": 430,
@@ -214,7 +214,7 @@
   "vitamins": 22,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "stone_brow"
  },
  "minersdelight:glow_ink_pasta": {
   "calories": 510,
@@ -224,7 +224,7 @@
   "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "stone_brow"
  },
  "minersdelight:takoyaki": {
   "calories": 430,
@@ -234,7 +234,7 @@
   "vitamins": 6,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "stone_brow"
  },
  "minersdelight:vegan_hamburger": {
   "calories": 610,
@@ -325,6 +325,6 @@
   "vitamins": 0,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "green_thumb"
+  "table_effect": "stone_brow"
  }
 }

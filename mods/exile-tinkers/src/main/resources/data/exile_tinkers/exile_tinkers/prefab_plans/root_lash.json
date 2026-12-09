@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:root_lash",
+  "act": 6,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "deeperdarker:warden_carapace"
+    },
+    {
+      "item": "minecraft:sculk_vein"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ]
+}

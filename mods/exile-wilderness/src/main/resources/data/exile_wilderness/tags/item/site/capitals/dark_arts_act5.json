@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "goety:chill_fabric",
+      "required": false
+    },
+    {
+      "id": "goety:cursed_ingot",
+      "required": false
+    },
+    {
+      "id": "goety:dark_fabric",
+      "required": false
+    },
+    {
+      "id": "goety:ectoplasm",
+      "required": false
+    },
+    {
+      "id": "goety:gale_fabric",
+      "required": false
+    },
+    {
+      "id": "goety:grave_dust",
+      "required": false
+    },
+    {
+      "id": "goety:magic_fabric",
+      "required": false
+    },
+    {
+      "id": "goety:occult_fabric",
+      "required": false
+    },
+    {
+      "id": "goety:shadow_essence",
+      "required": false
+    },
+    {
+      "id": "goety:soul_ruby",
+      "required": false
+    },
+    {
+      "id": "goety:spirit_fabric",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blood_vial",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_sweat_and_tears",
+      "required": false
+    }
+  ]
+}

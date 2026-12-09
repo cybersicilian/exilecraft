@@ -48,4 +48,8 @@ final class VanillaSky implements Sky.Source {
 
     @Override
     public void clearStorms(ServerLevel level, BlockPos pos) { level.setWeatherParameters(SUMMONED_TICKS, 0, false, false); }
+
+    /** One storm over the whole world: clearing it clears everyone's rain. */
+    @Override
+    public boolean local() { return false; }
 }

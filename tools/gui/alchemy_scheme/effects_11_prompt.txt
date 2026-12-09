@@ -1,0 +1,18 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./effects_11.png in the current directory and stop. Do not write code to draw it.
+
+The image: a sprite sheet of Minecraft-style pixel-art SYMBOLS for an alchemist's brews, as if each were a 12x12 pixel icon drawn by Mojang and enlarged with hard square pixels. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no letters, no numbers, no text, no frames, no circles or badges behind them, no drop shadows. 5 columns by 4 rows, every symbol centred in its own equal cell and filling about 70% of it, none touching a neighbour. Each symbol is one bold, simple, readable object with a strong silhouette that reads at 12 pixels, a one-pixel dark outline in the darkest shade of its own colour (never pure black), light from the top left, 3 or 4 clear shades per colour, at most three colours, one bright accent. No gradients, no dithering, no noise, no blur. No magenta or pink in any symbol (use rose or coral red for anything pink).
+Symbols, left to right, top to bottom:
+1 a small clay pot puffing a curl of yellow smoke;
+2 a wooden plank beaded with pale blue water drops;
+3 a black lump of charcoal with grey ashy edges;
+4 a green acid drop eating a round hole into a grey stone block;
+5 three glowing pale green footprints on dark stone;
+6 a copper breastplate spotted with blue-green verdigris;
+7 a grey lead weight with three small yellow stars circling above it;
+8 a red star-shaped flare bursting over a short stick;
+9 a white salt crystal cube with blue water splashing round it;
+10 a pale purple crocus flower with orange stamens on a green stem;
+11 a red crab claw pinching a small gold coin;
+12 a black and white penguin sliding on its belly;
+13 a green mint sprig with a pale blue frost glint;
+14 a brown boot half sunk into a grey stone block;

@@ -7,8 +7,9 @@ A pack wood is not a full family the way vanilla's are: its mod makes some of th
 boat, sometimes only a log and planks) and the pack adds Exile Core's stump and crate and Every Compat's drying rack.
 So each variant carries its own `required` list (tools/pack-audit/check.py: a variant's `required` replaces the
 family's), naming exactly the members found: its mod's blocks by the usual names in the content index, the crate and
-stump the generators made (gen_crates.py, gen_crafting_stumps.py) and, for a wood with a log block, the Every Compat
-rack gen_drying_racks.py writes the recipe for (Blooming Nature's cactus has only planks and a log item: a crate only). A member it lacks is not a gap; one it lists and the game lacks is (FamilyGameTest checks loaded mods' members).
+stump the generators made (gen_crates.py, gen_crafting_stumps.py; open on #1468 until they exist) and, for a wood with a log block, the Every Compat
+rack gen_drying_racks.py writes the recipe for (Blooming Nature's cactus has only planks and a log item: a crate only). A member it lacks is not a gap; one it lists and the game lacks is (FamilyGameTest checks loaded mods' members). Items the
+ledger hides don't count; a Dynamic Trees wood without a sapling lists its seed.
 
 Variants are the crates' ids (mod_wood where two mods share a name); Spawn's date fills the manifest's `date_palm`.
 """
@@ -38,14 +39,20 @@ FORMS = {
 }
 
 
+HIDDEN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))),
+                      "datapacks/exile-progression/data/c/tags/item/hidden_from_recipe_viewers.json")
+
+
 def index_items(index: str) -> set[str]:
+    """The pack's items a player can see: the ledger's hidden ones don't fill a member (#90)."""
     items = set()
     for f in glob.glob(os.path.join(index, "*.json")):
         try:
             items |= set(json.load(open(f)).get("items", []))
         except ValueError:
             continue
-    return items
+    hidden = json.load(open(HIDDEN))["values"] if os.path.exists(HIDDEN) else []
+    return items - {v if isinstance(v, str) else v["id"] for v in hidden}
 
 
 def variant(c: dict, items: set[str], stumps: set[str], order: list[str]) -> dict:
@@ -54,9 +61,14 @@ def variant(c: dict, items: set[str], stumps: set[str], order: list[str]) -> dic
         found = next((f"{c['ns']}:{f.format(w=c['wood'])}" for f in forms if f"{c['ns']}:{f.format(w=c['wood'])}" in items), None)
         if found:
             members[member] = {"item": found}
-    members["crate"] = {"item": f"exile_core:{c['id']}_crate"}
+    if "sapling" not in members and f"exile_core:{c['id']}_seed" in items:  # a Dynamic Trees species: its seed
+        members["sapling"] = {"item": f"exile_core:{c['id']}_seed"}
+    # Exile Core's crate and stump, once gen_crates.py and gen_crafting_stumps.py have made them; until then the member
+    # is open on #1468, so the family still asks for it.
+    crate, stump = f"exile_core:{c['id']}_crate", f"exile_core:{c['id']}_crafting_stump"
+    members["crate"] = {"item": crate} if crate in items else {"open": "#1468"}
     if c["id"] in stumps:  # a log block: a stump, and a wood type to Every Compat (Moonlight), so its rack
-        members["crafting_stump"] = {"item": f"exile_core:{c['id']}_crafting_stump", "tags": ["exile_core:crafting_stumps"]}
+        members["crafting_stump"] = {"item": stump, "tags": ["exile_core:crafting_stumps"]} if stump in items else {"open": "#1468"}
         members["drying_rack"] = {"item": f"everycomp:tf/{c['ns']}/{c['wood']}_drying_rack"}
     members = {m: members[m] for m in order if m in members}
     return {"required": list(members), "members": members}

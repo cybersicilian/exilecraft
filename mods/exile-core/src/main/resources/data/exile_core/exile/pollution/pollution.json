@@ -1,5 +1,5 @@
 {
-  "_comment": "Air pollution (design bible: Finite world, Pollution). params: step_seconds is how often the model steps; half_life_seconds how long air takes to halve; spread the share of a chunk's air that drifts to its four neighbours each step; prune drops chunks below it; clean and heavy bound the 0..1 pressure curve (air at or below clean is 0, at or above heavy is 1); min_crop_growth is the crop growth multiplier at full pressure. emitters: per_minute air added to the block's chunk while 'when' holds (property=value, | for alternatives; none means always). Negative scrubs. Only block entities are scanned. A single lit furnace holds a chunk near 43 air (pressure 0.06); ten hold it near 430 (heavy). absorbers (#1115): air per minute a chunk wholly topped by that surface takes out, sampled at 16 columns (top block by the motion-blocking heightmap, so leaves and water count) and averaged; a block id beats a tag, the first tag listed wins, and a surface with no row takes absorb_default. Leaves 1.5 soak most of one furnace (2 per minute); ten furnaces outrun any land. evolution_half is the level's cumulative emission at which raid evolution reaches 0.5 (1 - 0.5^(total/half)); it only rises. wither_pressure and wither_columns (#1146): where a chunk's pressure is at least wither_pressure, each step tries wither_columns random columns and turns a leaf on top (and the leaves just under it) into its withered block from a 'withers' map (minetorio.json); with no withers rows nothing withers. A file with 'requires': [mod ids] is skipped unless every one is loaded. boost_per_minute (#1116): a machine with drive shards or an echo core smokes its own row times the boost's power multiple, plus boost_per_minute for each multiple over 1 (three shards, 3.36x power, add 2.36 a minute; an echo core, 4x, adds 3), so a rushed machine pollutes even where its block has no row.",
+  "_comment": "Air pollution (design bible: Finite world, Pollution). params: step_seconds is how often the model steps; half_life_seconds how long air takes to halve; spread the share of a chunk's air that drifts to its four neighbours each step; prune drops chunks below it; clean and heavy bound the 0..1 pressure curve (air at or below clean is 0, at or above heavy is 1); min_crop_growth is the crop growth multiplier at full pressure. Emitters live in the emitters_<namespace>.json files beside this one, generated from tools/pollution/emitters.csv by tools/pollution/emitters.py (#2490 M19): per_minute air added to the block's chunk while 'when' holds (property=value, | for alternatives; none means always), negative scrubs, only block entities scanned. A single emitter at 2 a minute (a lit kiln) holds a chunk near 43 air (pressure 0.06); ten hold it near 430 (heavy). absorbers (#1115): air per minute a chunk wholly topped by that surface takes out, sampled at 16 columns (top block by the motion-blocking heightmap, so leaves and water count) and averaged; a block id beats a tag, the first tag listed wins, and a surface with no row takes absorb_default. Leaves 1.5 soak most of one kiln (2 per minute); ten kilns outrun any land. evolution_half is the level's cumulative emission at which raid evolution reaches 0.5 (1 - 0.5^(total/half)); it only rises. wither_pressure and wither_columns (#1146): where a chunk's pressure is at least wither_pressure, each step tries wither_columns random columns and turns a leaf on top (and the leaves just under it) into its withered block from a 'withers' map (minetorio.json); with no withers rows nothing withers. A file with 'requires': [mod ids] is skipped unless every one is loaded. boost_per_minute (#1116): a machine with drive shards or an echo core smokes its own row times the boost's power multiple, plus boost_per_minute for each multiple over 1 (three shards, 3.36x power, add 2.36 a minute; an echo core, 4x, adds 3), so a rushed machine pollutes even where its block has no row.",
   "params": {
     "step_seconds": 30,
     "half_life_seconds": 900,
@@ -25,55 +25,5 @@
     "minecraft:water": 0.4,
     "#minecraft:sand": 0.02,
     "#minecraft:base_stone_overworld": 0.02
-  },
-  "emitters": {
-    "minecraft:furnace": {
-      "per_minute": 2,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "minecraft:blast_furnace": {
-      "per_minute": 4,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "minecraft:smoker": {
-      "per_minute": 1,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "minecraft:campfire": {
-      "per_minute": 0.5,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "minecraft:soul_campfire": {
-      "per_minute": 0.25,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "exile_core:charcoal_pit": {
-      "per_minute": 3
-    },
-    "exile_core:pit_kiln": {
-      "per_minute": 3,
-      "when": {
-        "lit": "true"
-      }
-    },
-    "create:blaze_burner": {
-      "per_minute": 2,
-      "when": {
-        "blaze": "kindled|seething"
-      }
-    },
-    "exile_core:scrubber": {
-      "per_minute": -6
-    }
   }
 }

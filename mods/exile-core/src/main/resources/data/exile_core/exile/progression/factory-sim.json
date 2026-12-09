@@ -47,11 +47,8 @@
     },
     {
       "id": "manifold:merger",
-      "act": 7,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "manifold:multiblock_filler",
@@ -75,11 +72,8 @@
     },
     {
       "id": "manifold:splitter",
-      "act": 7,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:accumulator",
@@ -260,11 +254,8 @@
     },
     {
       "id": "minetorio:biter_frame",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:biter_spawner",
@@ -289,8 +280,8 @@
     },
     {
       "id": "minetorio:body",
-      "act": 0,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:boiler",
@@ -491,11 +482,8 @@
     },
     {
       "id": "minetorio:dimension_gate",
-      "act": 7,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:dimensional_converter",
@@ -704,8 +692,8 @@
     },
     {
       "id": "minetorio:gate_frame",
-      "act": 7,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:ghost",
@@ -854,43 +842,28 @@
     },
     {
       "id": "minetorio:logistic_chest_active_provider",
-      "act": 6,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:logistic_chest_buffer",
-      "act": 6,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:logistic_chest_passive_provider",
-      "act": 6,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:logistic_chest_requester",
-      "act": 6,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:logistic_chest_storage",
-      "act": 6,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 38,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:logistic_robot",
@@ -1542,52 +1515,52 @@
     {
       "id": "minetorio:withered_acacia_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_azalea_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_birch_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_cherry_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_dark_oak_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_flowering_azalea_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_jungle_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_mangrove_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_oak_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_spruce_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:wooden_chest",
@@ -1606,27 +1579,18 @@
     },
     {
       "id": "satiscraftory:belt_mk1",
-      "act": 7,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "satiscraftory:belt_mk2",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "satiscraftory:belt_mk3",
-      "act": 9,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 65,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "satiscraftory:biomass_burner",
@@ -1681,6 +1645,14 @@
     },
     {
       "id": "satiscraftory:power_pole_mk1",
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "satiscraftory:power_tower",
       "act": 6,
       "change": "recipe",
       "skill": "engineering",

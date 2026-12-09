@@ -8,11 +8,9 @@ import com.cybersicilian.exile_wilderness.geo.RegionOutline.Point;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * What the realm history reads off the map (docs/lore-generation.md § What the geography gives the history): each
@@ -28,8 +26,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * (structure sets and the biome source), confluences of biome rivers, and lakes.
  *
  * <p>Make one once the drainage plan stands (its rivers are read when this is made); then everything is a pure function
- * of the seed. Results are cached, so the history can ask freely; one thread at a time is the intended use, though
- * the caches are safe to share. Off the main thread: the first read of a stretch of country reads a lot of terrain.
+ * of the seed. Results are cached, so the history can ask freely. Off the main thread: the first read of a stretch of
+ * country reads a lot of terrain. To read many regions at once, prepare them first on as many threads as you like
+ * (prepare: all the terrain a reading reads, no names claimed), then ask for their features and links in a fixed order
+ * on one thread: the rivers the biomes draw are named as they are first asked for (WaterIndex, NameBook: first come,
+ * first served), so asking in the same order gives the same names, prepared or not.
  */
 public final class RegionFeatures {
     /** Features that cover ground (found on anywhere along it), as against those at one point. */
@@ -50,9 +51,12 @@ public final class RegionFeatures {
     private final Ball ball;
     private final FeatureReader reader;
     private final RegionCrossings crossings;
-    private final Map<Region.Key, RegionOutline> outlines = new ConcurrentHashMap<>();
-    private final Map<Pair, Optional<Crossing>> met = new ConcurrentHashMap<>();
-    private final Map<Region.Key, Reading> readings = new ConcurrentHashMap<>();
+    private final WaterAhead ahead;
+    private final Memo<Region.Key, RegionOutline> outlines = new Memo<>();
+    private final Memo<Region.Key, FeatureReader.Draft> drafts = new Memo<>();
+    private final Memo<Pair, Optional<RegionCrossings.Draft>> crossed = new Memo<>();
+    private final Memo<Pair, Optional<Crossing>> met = new Memo<>();
+    private final Memo<Region.Key, Reading> readings = new Memo<>();
 
     public RegionFeatures(Geography geography) {
         this(geography, FeatureTuning.DEFAULT);
@@ -65,6 +69,20 @@ public final class RegionFeatures {
         SurfaceHeights heights = SurfaceHeights.of(geography);
         this.reader = new FeatureReader(geography, ball, heights, rivers, tuning);
         this.crossings = new RegionCrossings(geography, ball, heights, rivers, tuning);
+        this.ahead = geography.waterAhead();
+    }
+
+    /**
+     * Works out ahead, on the calling thread, all of the region's reading that reads the terrain: its own features
+     * short of the biomes' rivers' names, how it meets each neighbour, and the water lookups those will make. Safe on
+     * many threads at once, and claims no name, so features and links answer afterwards as they would have without it.
+     */
+    public void prepare(Region.Key key) {
+        draft(key).waterPoints().forEach(p -> ahead.warm(p.x(), p.z()));
+        for (Region.Key other : outline(key).neighbours()) {
+            crossingDraft(Pair.of(key, other)).filter(RegionCrossings.Draft::asksWater)
+                    .ifPresent(c -> ahead.warm(c.x(), c.z()));
+        }
     }
 
     /**
@@ -88,12 +106,7 @@ public final class RegionFeatures {
 
     /** The region's ground on the lattice and its borders: the region graph at this region (Regions.outline). */
     public RegionOutline outline(Region.Key key) {
-        RegionOutline o = outlines.get(key);
-        if (o == null) {
-            o = geo.regions().outline(key);
-            outlines.putIfAbsent(key, o);
-        }
-        return o;
+        return outlines.get(key, geo.regions()::outline);
     }
 
     /**
@@ -144,17 +157,16 @@ public final class RegionFeatures {
     }
 
     private Reading reading(Region.Key key) {
-        Reading r = readings.get(key);
-        if (r == null) {
-            r = read(key);
-            readings.putIfAbsent(key, r);
-        }
-        return r;
+        return readings.get(key, this::read);
+    }
+
+    private FeatureReader.Draft draft(Region.Key key) {
+        return drafts.get(key, k -> reader.draft(outline(k)));
     }
 
     private Reading read(Region.Key key) {
         RegionOutline outline = outline(key);
-        List<Found> found = new ArrayList<>(reader.read(outline));
+        List<Found> found = new ArrayList<>(reader.finish(draft(key), ahead));
         List<RegionLink> links = new ArrayList<>();
         for (Region.Key other : outline.neighbours()) {
             Optional<Crossing> c = crossing(key, other);
@@ -177,16 +189,17 @@ public final class RegionFeatures {
         return new Reading(List.copyOf(found), found.stream().map(Found::feature).toList(), List.copyOf(links));
     }
 
-    /** How two regions meet, read once for the pair from the border as the lower one sees it (or the other, if empty). */
+    /** How two regions meet, read once for the pair (its river named as the reading first asks for it). */
     private Optional<Crossing> crossing(Region.Key a, Region.Key b) {
-        Pair pair = Pair.of(a, b);
-        Optional<Crossing> c = met.get(pair);
-        if (c == null) {
-            List<RegionOutline.Step> border = outline(pair.lo()).border(pair.hi());
-            c = crossings.read(border.isEmpty() ? outline(pair.hi()).border(pair.lo()) : border);
-            met.putIfAbsent(pair, c);
-        }
-        return c;
+        return met.get(Pair.of(a, b), p -> crossingDraft(p).map(d -> crossings.finish(d, ahead)));
+    }
+
+    /** The terrain's part of how a pair meets, from the border as the lower one sees it (or the other, if empty). */
+    private Optional<RegionCrossings.Draft> crossingDraft(Pair pair) {
+        return crossed.get(pair, p -> {
+            List<RegionOutline.Step> border = outline(p.lo()).border(p.hi());
+            return crossings.draft(border.isEmpty() ? outline(p.hi()).border(p.lo()) : border);
+        });
     }
 
     /**

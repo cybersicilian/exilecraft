@@ -42,7 +42,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * does is an attribute, sickness or damage lever. This class holds their ids and what they do once a second; what they
  * do in a fight is {@link StrikeVerbs}, to the body itself {@link BodyVerbs}, and where armour doesn't fit
  * {@link BareBody}; {@link PeopleVerbs} holds the rest of the peoples', {@link BoonVerbs} the boons' and
- * {@link FlawVerbs} the flaws'. Ask with {@link Characters#has}.
+ * {@link FlawVerbs} the flaws' and {@link OddVerbs} the second pass of classes and species'. Ask with {@link Characters#has}.
  */
 public final class CharacterVerbs {
     /** Mosskin: standing in daylight under open sky feeds you. */
@@ -130,7 +130,9 @@ public final class CharacterVerbs {
         NeoForge.EVENT_BUS.register(new BodyVerbs());
         NeoForge.EVENT_BUS.register(new PeopleVerbs());
         NeoForge.EVENT_BUS.register(new BoonVerbs());
+        NeoForge.EVENT_BUS.register(new KnackVerbs());
         NeoForge.EVENT_BUS.register(new FlawVerbs());
+        NeoForge.EVENT_BUS.register(new OddVerbs());
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);
         });
@@ -162,6 +164,7 @@ public final class CharacterVerbs {
         PeopleVerbs.tick(p);
         BoonVerbs.tick(p);
         FlawVerbs.tick(p);
+        OddVerbs.tick(p);
         AccessoryPool.open(p, has(p, EIGHT_ARMS));
         BareBody.tick(p);
     }
@@ -283,6 +286,7 @@ public final class CharacterVerbs {
     private static void outline(ServerPlayer p) {
         if (SenseVerbs.soulsighted(p)) return;
         Set<LivingEntity> lit = new HashSet<>(BoonVerbs.grudged(p));
+        lit.addAll(OddVerbs.marked(p));
         if (has(p, KEEN_NOSE) && still(p)) {
             lit.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
                     l -> l != p && l.isAlive() && !(l instanceof ArmorStand) && l.distanceTo(p) <= NOSE_RANGE));

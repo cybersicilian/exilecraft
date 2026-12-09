@@ -66,6 +66,10 @@ public final class TerritoryLayer {
         shown = !shown;
     }
 
+    static boolean shown() {
+        return shown;
+    }
+
     static void tick(Level level) {
         Territory t = land;
         if (t == null || ++sinceBuild < REBUILD_TICKS) return;

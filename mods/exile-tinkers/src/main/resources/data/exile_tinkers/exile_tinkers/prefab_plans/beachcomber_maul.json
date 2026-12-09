@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:beachcomber_maul",
+  "act": 0,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:hammer_head",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ]
+}

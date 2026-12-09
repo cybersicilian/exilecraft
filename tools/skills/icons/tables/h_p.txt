@@ -6,19 +6,19 @@ gentle_touch=sheep+hand milking_parlour=bucket~i:quartz+gear rotational_grazing=
 smoker=hive+fume swarm_calling=bee+two hive_reading=hive+ear pollination_routes=bee+leaf true_queen=bee+crown
 pedigree=scroll+paw crossbreed=chicken+link draft_line=bull+gear hardy_line=cow_head+snow wild_blood=wolf_pack+blood
 [hydrology] stone_well
-b:water_drawn_fields=channel+down b:well_yield=stone_well+up
+b:well_yield=stone_well+up
 20=stone_well+eye 45=hill_spring+drop 70=channel~t:fired_clay+lock 99=map+drop
 cut_a_ditch=hoe+drop sluice=sluice+open both_banks=channel+two dew_trap=cauldron+moon oasis=pond_map+leaf
 [improvised_armour] bucket_helm
-b:protection_junk_armour=bucket_helm+shield b:weight_junk_armour=bucket_helm+down
+b:protection_junk_armour=bucket_helm+shield
 20=bucket_helm+bell 45=crate+arrow 70=cook_pot+shield 99=bucket_helm+star
 clang=bucket_helm+burst just_a_barrel=crate+mask full_bucket=bucket_helm+drop spare_parts=bucket_helm+gear dented=bucket_helm+loop
 [improvised_weapons] frying_pan
-b:damage_non_weapons=frying_pan+sword b:tools_used_as=shovel_dig+sword
+b:damage_non_weapons=frying_pan+sword
 20=frying_pan+bolt 45=chair+burst 70=fish+sword 99=frying_pan+question
 broken_bottle=broken_bottle+sword pan_block=frying_pan+shield table_flip=table+shield haymaker=hammer+out tavern_legend=beer_mug+sword
 [insomnia] owl
-b:tiredness_lost_sleep=owl+down b:movement_speed_night=owl+haste
+b:movement_speed_night=owl+haste
 20=sun+eye 45=owl+mask 70=owl+question 99=owl+star
 coffee_run=coffee+heart phantom_bait=phantom+target zombie_walk=@zombie_disguise+zzz witching_hour=clock+skull up_all_night=villager+moon
 [intimidation] clenched_fist
@@ -36,7 +36,7 @@ grave_calling=grave_mound+up bone_armour=@strong_bones+shield corpse_burst=@stro
 reap=soul+sword soul_lantern=lantern~e:energite+wing drain=soul+heart soul_shield=soul+shield soul_storm=soul+out
 frightful_presence=crowned_skull+alert chill_touch=hand+snow withering_gaze=eye+skull deaths_door=door+skull undead_dominion=@zombie_disguise+crown
 [licking] tongue_out
-b:harm_licking_something=tongue_out+shield b:salt_licks=salt+up
+b:salt_licks=salt+up
 20=tongue_out+drop 45=salt+bolt 70=battery+drop 99=tongue_out+magnify
 frozen_pole=tongue_out+snow toad_lick=frog+eye lick_your_wounds=bandage+drop acquired_taste=tongue_out+paw tastes_like_victory=blade+heart
 [linguistics] foreign_speech
@@ -53,8 +53,9 @@ b:fell_speed=axe+haste b:logs=log+plus
 notch=tree+target crown_drop=tree+leaf domino=tree+right stump_puller=stump+haste lumberlord=axe_in_log+crown
 quarter_sawing=plank+axe bark_stripper=log+drop fine_grain=chair+star pitch_kiln=kiln+drop curved_timber=plank+swirl
 seed_pocket=acorn+bag grove_sense=tree+loop coppicing=stump+leaf old_growth=tree+star living_timber=bridge+leaf
+timber=tree+alert limbing=log+leaf sawdust=dust+flame froe_work=log+half thinning=tree+haste windbreak=tree+wind
 [logistics] parcel
-b:speed_trains_schedules=train+haste b:package_handling_time=parcel+haste
+b:speed_trains_schedules=train+haste
 20=parcel+eye 45=board+haste 70=parcel+alert 99=train+eye
 sealed=parcel+lock consolidate=parcel+two milk_run=train+check cross_dock=parcel+swap just_in_time=parcel+clock
 [looting] loot_sack
@@ -66,27 +67,36 @@ b:chance_lie_believed=crossed_fingers+up b:mark_lie_fails=crossed_fingers+down
 20=mask+eye 45=villager+check 70=mask+question 99=crossed_fingers+star
 wasn_t_me=point+paw tall_tale=speech+swirl lost_my_way=guard+heart seeds_of_doubt=eye+question word_of_honour=scroll+heart
 [masonry] chisel_stone
-b:stonecutter_output=chisel_stone+plus b:stone_walls_cut=chisel_stone+shield
+b:stonecutter_output=chisel_stone+plus
 20=chisel_stone+star 45=hearth+house 70=window+arrow 99=wall+star
 slab_split=brick_pair+half seam_read=chisel_stone+eye mortar=piston+no hollow_knock=wall+ear living_rock=wall+heart
 [middle_management] necktie
-b:wages=coins+person b:workers_quit=necktie+link
+b:wages=coins+person
 20=necktie+people 45=necktie+magnify 70=necktie+moon 99=necktie+crown
 pep_rally=necktie+heart team_building=crate+people casual_friday=@unburdened+calendar restructuring=necktie+swap hostile_takeover=necktie+sword
 [mining] ore_pick
-b:dig_speed=ore_pick+haste b:hand_ore=ore+plus
+b:dig_speed=ore_pick+haste b:hand_ore=ore+plus b:underwater=ore_pick+wave
 1=ore~c:copper+pick 10=ore+three 20=ore+eye 30=ore+bomb 45=ore_pick+magnify 60=ore+up 70=raw_gem+up 85=ore+out 99=ore+star
 tap_test=ore_pick+ear assayer=ore+scroll dowsing=pump_valve+eye vein_map=map+pick lodestar=star_big+pick
 lamp_hook=helm+spark cave_sense=cave_mouth+out gas_nose=nose+alert dust_mask=mask+fume stoneheart=eye+moon
 tunneler=ore_pick+right clean_break=brick_pair+check vein_chaser=ore+link blast_charges=dynamite+pick survey_stakes=banner+pick
+float=ore+down gossan=ore+leaf way_back=footprints+left pebble_drop=pit+ear stone_stairs=platform_stairs+pick shoring=log+shield
 [musicianship] lute
-b:coin_busking=lute+coin b:instrument_wear=lute+down
+b:coin_busking=lute+coin
 20=ear+note 45=lute+people 70=ship+note 99=quill+note
 campfire_song=campfire_lit+note serenade=window+note encore=lute+loop perfect_pitch=metronome+ear town_song=town+note
 [napping] pillow_z
-b:limb_healing_asleep=arm+zzz b:calories_burned_overnight=pillow_z+food
+b:rested=pillow_z+heart
 20=chair+zzz 45=pillow_z+question 70=pillow_z+shield 99=pillow_z+target
 catnap=cat+zzz sleep_talk=pillow_z+speech well_rested=bed_thing+sun early_bird=pillow_z+alert dream_walk=ghost+zzz
+[navigation] compass_rose
+b:distance_found_places=map+out
+20=compass_rose+pin 45=compass_rose+lock 70=compass_rose+eye 99=compass_rose+gem
+star_bearing=compass_rose+moon waymark=compass_rose+plus back_bearing=compass_rose+skull homeward=compass_rose+bed lead_the_way=compass_rose+people
+[observation] magnifier
+b:skill_needed_read=magnifier+down
+20=wolf_head+magnify 45=kiln+magnify 70=brass_gear+magnify 99=magnifier+star
+field_notes=read_book+pin tells=claw+alert weak_spot=cuirass+target appraiser=frame+coin long_look=spyglass+out
 [percussive_maintenance] wrench_whack
 b:chance_thump_works=wrench_whack+up b:hurt_hand_thump=wrench_whack+hand
 20=wrench_whack+three 45=wrench_whack+target 70=wrench_whack+haste 99=wrench_whack+lock
@@ -102,10 +112,10 @@ b:damage_vermin=fly_swatter+sword b:poison_bite_damage=fang+down
 20=@unburdened+web 45=silverfish+eye 70=roast~l:ergot+web 99=silverfish+no
 swatter=book+web smoke_out=smoke+web fumigate=flask+web squeaky_clean=house+web pied_piper=flute+web
 [petting] big_paw
-b:taming_chance=big_paw+up b:tamed_animals_pet=big_paw+shield
+b:tamed_animals_pet=big_paw+shield
 20=big_paw+check 45=hound+heart 70=big_paw+zzz 99=@creeper_disguise+heart
 scritches=big_paw+heart trick=@loyal+star pack_leader=wolf_pack+sword emotional_support=cat+heart beast_talk=sheep+speech
 [photography] camera
-b:shots_film_roll=camera+plus b:flash_range=camera+out
+b:shots_film_roll=camera+plus
 20=camera+eye 45=camera+bolt 70=wanted_poster+paw 99=frame+person
 candid=camera+mask long_lens=camera+spyglass spirit_photography=camera+wing postcard=envelope+pin photo_finish=frame+skull

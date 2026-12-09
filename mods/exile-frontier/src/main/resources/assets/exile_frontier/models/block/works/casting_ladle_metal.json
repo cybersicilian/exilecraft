@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/plate", "molten": "exile_core:block/works/molten"},
+  "elements": [
+    {"from": [4, 3, 4], "to": [12, 8, 12], "faces": {"north": {"uv": [4, 8, 12, 13], "texture": "#molten"}, "south": {"uv": [4, 8, 12, 13], "texture": "#molten"}, "west": {"uv": [4, 8, 12, 13], "texture": "#molten"}, "east": {"uv": [4, 8, 12, 13], "texture": "#molten"}, "up": {"uv": [4, 4, 12, 12], "texture": "#molten"}, "down": {"uv": [4, 4, 12, 12], "texture": "#molten"}}}
+  ]
+}

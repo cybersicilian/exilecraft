@@ -38,6 +38,7 @@ public final class ExilePower {
         container.registerConfig(ModConfig.Type.COMMON, PowerConfig.SPEC, "exile_core-power.toml");
         ResonanceCoil.init(modBus);
         GeothermalVents.init(modBus);
+        com.cybersicilian.exile_core.power.beam.BeamWork.init(modBus);   // beam processing (#1345)
         NeoForge.EVENT_BUS.addListener(ExilePower::sickness);
         NeoForge.EVENT_BUS.addListener(ExilePower::tooltip);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> audit());

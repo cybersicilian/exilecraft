@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile.living.salute": {
+      "animation_length": 1.4,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -145,
+              0,
+              28
+            ],
+            "1.1": [
+              -145,
+              0,
+              28
+            ],
+            "1.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "face": "exile_proud"
+    }
+  }
+}

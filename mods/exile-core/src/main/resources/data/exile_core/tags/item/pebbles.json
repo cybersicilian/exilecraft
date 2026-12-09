@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#c:cobblestones",
+    "#c:stones",
+    {"id": "#exile_tinkers:loose_rocks", "required": false}
+  ]
+}

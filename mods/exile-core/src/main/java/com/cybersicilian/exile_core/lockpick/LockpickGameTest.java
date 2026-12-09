@@ -12,7 +12,10 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.CrimeAccess;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -41,7 +44,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * player's lock is never picked; a stranger picks a town lock with the minigame's rules, the door opens, and a pick
  * someone saw is reported with them as witness, then the trespass through the door; and the pick's difficulty follows
  * the lock's tier and the picker's Lockpicking; and breaking into a locked building is a break-in, breaking a town's
- * block vandalism.
+ * block vandalism. What a player is told of a lock ({@link LockSight}, #1449) agrees with what it does to them.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -177,6 +180,43 @@ public final class LockpickGameTest {
             helper.succeed();
         } finally {
             MockPlayers.leave(passer);
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void whatAPlayerSeesOfALockMatchesWhatItDoes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = door(helper);
+        ServerPlayer owner = at(helper, "lk_seen_owner", DOOR.north()), stranger = at(helper, "lk_seen_stranger", DOOR.north());
+        try {
+            helper.assertTrue(LockSight.of(level, abs, stranger).isEmpty(), "no lock, nothing to see");
+            Locks.fit(level, abs, new LockRecord(Characters.id(owner), LockTier.STEEL, true, false, 1449));
+            long t = level.getGameTime(), d = level.getDayTime();
+            LockSight mine = LockSight.of(level, abs.above(), owner).orElseThrow(), theirs = LockSight.of(level, abs, stranger).orElseThrow();
+            helper.assertTrue(mine.access(t, d) == LockRules.Access.YOURS && !Locks.keepsOut(level, abs, owner),
+                    "the owner sees their own key, from either half of the door");
+            helper.assertTrue(theirs.tier() == LockTier.STEEL && theirs.access(t, d) == LockRules.Access.BARRED
+                    && Locks.keepsOut(level, abs, stranger), "a stranger sees a player's steel lock that no pick opens");
+
+            Locks.fit(level, abs, new LockRecord(UUID.randomUUID(), LockTier.IRON, false, false, 1449));
+            LockSight shut = LockSight.of(level, abs, stranger).orElseThrow();
+            helper.assertTrue(shut.access(t, d) == LockRules.Access.SHUT && Locks.keepsOut(level, abs, stranger),
+                    "a townsperson's lock is shut to a stranger");
+            Locks.grantPass(level, stranger, abs, t + Locks.PASS_TICKS);
+            LockSight picked = LockSight.of(level, abs.above(), stranger).orElseThrow();
+            helper.assertTrue(picked.access(t, d) == LockRules.Access.PICKED && !Locks.keepsOut(level, abs, stranger),
+                    "once picked it reads picked and lets the picker through");
+            helper.assertTrue(picked.access(t + Locks.PASS_TICKS + 1, d) == LockRules.Access.SHUT,
+                    "and shut again when the pass lapses, by the reader's own clock");
+
+            ByteBuf buf = Unpooled.buffer();
+            LockSight.CODEC.encode(buf, picked);
+            helper.assertTrue(picked.equals(LockSight.CODEC.decode(buf)), "a lock's sight reaches the client whole");
+            helper.succeed();
+        } finally {
+            Locks.forget(stranger.getUUID());
+            MockPlayers.leave(owner);
+            MockPlayers.leave(stranger);
         }
     }
 

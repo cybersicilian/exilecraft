@@ -1,0 +1,598 @@
+{
+ "style": "seljuk",
+ "id": "hamlettownhall",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [],
+ "residents": 2,
+ "town_hall": true,
+ "tags": [
+  "leisure"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 3,
+   "tags": [
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/hamlettownhall/a_0",
+     "size": [
+      23,
+      9,
+      28
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 3,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "door",
+       "pos": [
+        0,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        3,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        3,
+        1,
+        16
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        8,
+        1,
+        0
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        8,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        14,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        24
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        1,
+        24
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        16,
+        1,
+        21
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        1,
+        24
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        18,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        24
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        1,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        1,
+        20
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        1,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        1,
+        23
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        9
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        16,
+        4,
+        21
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        4,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        5,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        5,
+        20
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        5,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        5,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        5,
+        23
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        6,
+        20
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        6,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        6,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        7,
+        10
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        8,
+        7,
+        9
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        8,
+        7,
+        11
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        7,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        7,
+        21
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/hamlettownhall/a_1",
+     "size": [
+      23,
+      9,
+      28
+     ],
+     "priority": 900,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        5
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/hamlettownhall/a_2",
+     "size": [
+      23,
+      9,
+      28
+     ],
+     "priority": 750,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 3,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "leisure",
+       "pos": [
+        12,
+        1,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        1,
+        16
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        16
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        15
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        16
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        15,
+        4,
+        21
+       ]
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        8,
+        10
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        8,
+        8,
+        9
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        8,
+        8,
+        11
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        8,
+        10
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/hamlettownhall/a_3",
+     "size": [
+      23,
+      9,
+      28
+     ],
+     "priority": 320,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "leisure",
+       "pos": [
+        13,
+        1,
+        13
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        18,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        13,
+        4,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/hamlettownhall/a_4",
+     "size": [
+      23,
+      9,
+      28
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "leisure",
+       "pos": [
+        5,
+        1,
+        5
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        12,
+        1,
+        13
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        16,
+        4,
+        22
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

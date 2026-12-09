@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hexalia:lotus_flower",
+      "required": false
+    }
+  ]
+}

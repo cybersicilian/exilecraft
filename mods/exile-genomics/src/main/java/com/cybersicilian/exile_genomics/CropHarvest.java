@@ -72,9 +72,12 @@ public final class CropHarvest extends LootModifier {
         if (set.isEmpty() || genome.isEmpty()) return loot;
         Item seed = CropGenetics.seedItem(level, pos, state);
         boolean mature = CropGenetics.mature(state);
-        Result r = harvest(set.get(), genome.get(), mature, CropGenetics.clonal(seed), seed, donors(level, pos, state),
-                loot, level.random);
+        boolean backcross = mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer bp && CropPerks.backcrosses(bp);
+        Result r = harvest(set.get(), genome.get(), mature, CropGenetics.clonal(seed), seed, CropPerks.fathers(level, pos, state),
+                loot, level.random, backcross);
+        PlantedGenes.clearPollen(level, pos);   // hand-brushed pollen serves one harvest
         r.firstSeed().ifPresent(g -> PlantedGenes.put(level, pos, g));
+        if (mature) PinnedPackets.harvested(level, pos, state, seed, r.firstSeed());   // a pinned packet replants it
         if (mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p && !(p instanceof FakePlayer))
             payTrueLine(p, set.get(), genome.get());
         return r.loot();
@@ -86,6 +89,15 @@ public final class CropHarvest extends LootModifier {
     /** What {@link #doApply} drops, apart from the world: the crop, its donors and the loot table's drops. */
     static Result harvest(GeneSet set, Genome crop, boolean mature, boolean clonal, Item seed, List<Genome> donors,
                           List<ItemStack> loot, RandomSource randomSource) {
+        return harvest(set, crop, mature, clonal, seed, donors, loot, randomSource, false);
+    }
+
+    /**
+     * As above; with {@code backcross} (Farming's Backcross), a hybrid crossed with a true-bred parent line gives seed of
+     * that line ({@link CropPerks#backcross}).
+     */
+    static Result harvest(GeneSet set, Genome crop, boolean mature, boolean clonal, Item seed, List<Genome> donors,
+                          List<ItemStack> loot, RandomSource randomSource, boolean backcross) {
         RandomGenerator random = CropGenetics.random(randomSource);
         double yield = mature ? set.stat(crop, CropGenetics.YIELD) : 1;
         ObjectArrayList<ItemStack> out = new ObjectArrayList<>();
@@ -98,7 +110,7 @@ public final class CropHarvest extends LootModifier {
             }
             int n = clonal && mature ? CropGenetics.stochastic(stack.getCount() * yield, randomSource) : stack.getCount();
             for (int i = 0; i < n; i++) {
-                Genome child = clonal || !mature ? crop : Breeding.offspring(set, crop, donor(crop, donors, random), random);
+                Genome child = clonal || !mature ? crop : child(set, crop, donor(crop, donors, random), random, backcross);
                 seeds.merge(child, 1, Integer::sum);
             }
         }
@@ -109,6 +121,11 @@ public final class CropHarvest extends LootModifier {
         ObjectArrayList<ItemStack> ordered = new ObjectArrayList<>(seedStacks);
         ordered.addAll(out);
         return new Result(ordered, mature && !clonal ? first : Optional.empty());
+    }
+
+    /** One seed's genome: the parents' offspring, or under Backcross the true-bred father's own line. */
+    static Genome child(GeneSet set, Genome crop, Genome father, RandomGenerator random, boolean backcross) {
+        return backcross && CropPerks.backcross(set, crop, father) ? father : Breeding.offspring(set, crop, father, random);
     }
 
     static Genome donor(Genome crop, List<Genome> donors, RandomGenerator random) {

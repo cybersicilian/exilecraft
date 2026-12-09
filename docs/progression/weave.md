@@ -83,11 +83,11 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 
 | Takes from → | Create | Crafts & Additions | TFMG | Diesel Generators | Oritech | AE2 | CelesTech | Cosmonautics | Create Simulated | Create Aeronautics |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Create | · |  | 4 |  |  | 5 |  | 1 | 7 |  |
+| Create | · | 1 | 4 |  |  | 5 |  | 1 | 7 |  |
 | Crafts & Additions | 17 | · |  |  |  |  |  |  |  |  |
 | TFMG | 9 |  | · |  |  |  |  |  |  |  |
 | Diesel Generators | 21 | 1 | 6 | · | 5 |  |  |  |  |  |
-| Oritech | 41 | 13 | 4 |  | · | 11 | 1 |  |  |  |
+| Oritech | 41 | 16 | 4 |  | · | 11 | 1 |  |  |  |
 | AE2 | 5 | 4 |  |  | 18 | · | 1 |  |  |  |
 | CelesTech | 5 |  | 2 |  | 103 | 16 | · | 2 |  |  |
 | Cosmonautics | 12 |  |  |  |  | 2 | 4 | · |  |  |
@@ -112,6 +112,7 @@ None: every industry mod takes a part from another.
 - CelesTech ← Cosmonautics: `#c:raw_materials/titanium`
 - CelesTech ← TFMG: `tfmg:fireproof_bricks`
 - Create ← AE2: `#c:gems/certus_quartz`
+- Create ← Crafts & Additions: `#c:wires/copper`
 - Create ← Cosmonautics: `rocketnautics:lunar_shattered_regolith`
 - Create ← Create Simulated: `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail`
 - Create ← TFMG: `tfmg:deepslate_lead_ore`, `tfmg:lead_ore`
@@ -123,7 +124,7 @@ None: every industry mod takes a part from another.
 - Oritech ← AE2: `#c:gems/fluix`, `#c:silicon`, `ae2:calculation_processor`
 - Oritech ← CelesTech: `celestech:containment_crystal`
 - Oritech ← Create: `#c:nuggets/copper`, `#c:plates/copper`, `#c:plates/iron`, `create:andesite_casing`, `create:andesite_funnel`, `create:brass_casing`
-- Oritech ← Crafts & Additions: `#c:ingots/electrum`, `createaddition:capacitor`, `createaddition:copper_spool`
+- Oritech ← Crafts & Additions: `#c:ingots/electrum`, `createaddition:alternator`, `createaddition:capacitor`, `createaddition:copper_spool`, `createaddition:modular_accumulator`
 - Oritech ← TFMG: `tfmg:fireproof_bricks`
 - Cosmonautics ← AE2: `#c:silicon`
 - Cosmonautics ← CelesTech: `celestech:quantum_circuit`

@@ -1,0 +1,10 @@
+{
+  "_comment": "Fish for the drainage plan's streams and lakes (world/drainage/WaterLife): open water in a land biome borrows the first matching river biome's spawns for these categories, so what any mod adds to rivers swims there too; each mob's own spawn rule still decides. Temperatures are the land biome's base temperature (snowy biomes are 0.15 or less; deserts, savannas and badlands 1.0 or more). A rule whose biome is not registered is passed over.",
+  "categories": ["water_ambient"],
+  "skip_biomes": ["#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_beach"],
+  "borrow": [
+    {"biome": "minecraft:frozen_river", "max_temperature": 0.15},
+    {"biome": "terralith:warm_river", "min_temperature": 1.0},
+    {"biome": "minecraft:river"}
+  ]
+}

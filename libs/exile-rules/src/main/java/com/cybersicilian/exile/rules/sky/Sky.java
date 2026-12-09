@@ -245,6 +245,25 @@ public final class Sky {
         return -1;
     }
 
+    /**
+     * Ticks from now until the place's deepest night within {@code within} ticks: the moment its sun stands lowest, to
+     * the nearest {@code 50} ticks. -1 if the sun never sets far enough to make it night there (a polar day, or the
+     * long-day latitudes in their summer). For an operator's "bring the night" (a boss called by command, #2695).
+     */
+    public static long ticksToMidnight(SkyCalibration c, double dayTime, double dayOfYear, double latitude,
+                                       double longitude, long within) {
+        long step = 50, best = -1;
+        double lowest = Double.MAX_VALUE;
+        for (long t = 0; t <= within; t += step) {
+            double sin = Math.cos(TAU * timeOfDay(at(c, dayTime + t, dayOfYear + t / DAY), latitude, longitude));
+            if (sin < lowest) {
+                lowest = sin;
+                best = t;
+            }
+        }
+        return best >= 0 && !isDay(skyDarken(lowest, 0, 0)) ? best : -1;
+    }
+
     private static boolean awake(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {
         double tod = timeOfDay(at(c, dayTime + dt, dayOfYear + dt / DAY), lat, lon);
         double sin = Math.cos(TAU * tod);

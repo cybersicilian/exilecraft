@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -50,5 +51,15 @@ class OreScanRulesTest {
         assertEquals(0, RichnessMap.shade(0, 100));
         assertEquals(1, RichnessMap.shade(1, 100));
         assertEquals(RichnessMap.SHADES - 1, RichnessMap.shade(100, 100));
+    }
+
+    @Test
+    void aPresenceScanShowsWhereButNotHowMuch() {
+        int u = RichnessMap.UNKNOWN;
+        int[] raw = {30, 28, 35, u, 0, 31, 200, 29, 64};
+        int[] seen = java.util.Arrays.stream(raw).map(RichnessMap::presence).toArray();
+        assertArrayEquals(new int[] {1, 1, 1, u, 0, 1, 1, 1, 1}, seen);
+        assertTrue(RichnessMap.richCells(seen, 24).isEmpty(), "no deposit stands out (#2370)");
+        assertEquals(RichnessMap.shade(1, 1), RichnessMap.shade(seen[6], 1), "the deposit shades like its country");
     }
 }

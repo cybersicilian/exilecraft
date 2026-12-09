@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * nests: the same pulse points at the {@value #SHOWN} nearest nests within {@value #REACH_CHUNKS} chunks, each with a
  * {@link Cue} mark and dial {@value #ARM} blocks out in its direction (fuller the nearer, the nest in its face), and,
  * with MineTorio loaded, charts the loaded chunks in that reach onto MineTorio's map, so the nests show there for the
- * artillery remote and turrets.
+ * artillery remote and turrets. Every nest in reach is charted for the atlas too ({@link NestChart}, #2105).
  *
  * <p>Nests are the {@code nests} rows of {@link PollutionTable}, read from the list the last pollution step found
  * ({@link PollutionService#nests}): no scan of its own and nothing per tick. Vanilla checks the item's cooldown before
@@ -62,6 +62,7 @@ public final class NestRadar {
             Cue.mark(p, at);
             Cue.glance(p, at, Cue.Gauge.HEAT, RadarSweep.closeness(b.distance(), reach), new ItemStack(state.getBlock()));
         }
+        NestChart.get(level).chart(level, p.getX(), p.getZ(), reach, nests); // for the atlas (AirMap, #2105)
         MineTorioMap.chart(level, p.chunkPosition(), REACH_CHUNKS);
     }
 

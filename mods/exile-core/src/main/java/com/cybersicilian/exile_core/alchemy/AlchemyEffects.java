@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
 
@@ -85,7 +86,7 @@ public final class AlchemyEffects {
 
     /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits and shared sips. */
     public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
-        AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
+        AlchemyFinish.Stats stats = brew.stats();
         for (AlchemyComponents.BrewEffect e : brew.effects()) {
             String id = e.id();
             int grade = e.grade();
@@ -162,7 +163,7 @@ public final class AlchemyEffects {
         // a thrown tree tonic or coaxing draught pours where it splashes (BrewItem.throwBrew), not round whoever stood in
         // the splash; a form is only ever taken by drinking it: a thrown Sanguine draught never turns the player it splashes
         if (spec.instant() != null && !(thrown && (TreeTonics.is(spec.instant()) || KeystoneHerbBlock.COAX.equals(spec.instant())
-                || com.cybersicilian.exile_core.forms.Forms.givesForm(spec.instant())))) {
+                || ReagentBrews.pours(spec.instant()) || com.cybersicilian.exile_core.forms.Forms.givesForm(spec.instant())))) {
             instant(player, spec.instant(), grade);
         }
         if (!recorded && ticks > 0) {
@@ -275,7 +276,7 @@ public final class AlchemyEffects {
             }
             case "scatter" -> {
                 if (level(player, DraughtVerbs.ANCHOR) > 0) {
-                    Cue.no(player);   // anchored: nothing moves you, not even this
+                    Cue.no(player, Why.TURNED);   // anchored: nothing moves you, not even this
                     return;
                 }
                 Level level = player.level();
@@ -293,7 +294,7 @@ public final class AlchemyEffects {
                 for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
             }
             default -> {
-                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player);   // an action this build does not know yet
+                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player, Why.MISSING);   // an action this build does not know yet
             }
         }
     }

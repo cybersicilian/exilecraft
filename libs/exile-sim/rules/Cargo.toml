@@ -7,7 +7,8 @@ description = "The pack's world simulation rules: pure, deterministic, no Spacet
 
 [dependencies]
 serde = { version = "1", features = ["derive", "rc"] }
-serde_json = "1"
+# float_roundtrip: rows hold JSON, and without it about one float in ten reads back a bit off (simcore::tests).
+serde_json = { version = "1", features = ["float_roundtrip"] }
 # fdlibm's exp, the one Java's StrictMath uses: the same bits natively and in wasm.
 libm = "0.2"
 

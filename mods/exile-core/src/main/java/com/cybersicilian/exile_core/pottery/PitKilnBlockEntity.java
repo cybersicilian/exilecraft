@@ -1,7 +1,12 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -57,7 +62,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * load: each item's energy is summed and the stage is re-read the next time a player touches it.
  */
 @KeepsState.Exempt("A worksite built in place from fuel and pieces; breaking it returns them, there is no kiln item.")
-public class PitKilnBlockEntity extends BlockEntity implements Workable.Station {
+public class PitKilnBlockEntity extends BlockEntity implements Workable.Station, Tell {
     public static final int SLOTS = 4;
     /** Most of a day, when the pieces don't say. */
     public static final int DEFAULT_TICKS = 16000;
@@ -119,7 +124,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
     public boolean addPiece(Worker who, ItemStack stack) {
         if (stage() != PIECES || filled()) return false;
         if (KilnRecipes.firing(level, stack, false) == null) {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.WRONG_TOOL));
             return false;
         }
         for (int i = 0; i < SLOTS; i++) {
@@ -130,7 +135,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
                 return true;
             }
         }
-        who.cue(p -> Cue.no(p, worldPosition));
+        who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
         return false;
     }
 
@@ -150,7 +155,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
         boolean isKindling = FuelTable.kindling(stack);
         int e = FuelTable.energy(stack);
         if (!takesFuel(stack, need, min)) {
-            if (e <= 0 && !isKindling) who.cue(p -> Cue.no(p, worldPosition));
+            if (e <= 0 && !isKindling) who.cue(p -> Cue.no(p, worldPosition, Why.WRONG_TOOL));
             else if (FireRules.kilnReady(energy, need, kindling, min)) glance(who);   // packed: the dial reads full
             else who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
             return false;
@@ -189,6 +194,28 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
      * and once the fuel is in but it still won't catch, a ghost of kindling asks for it. The stage model already
      * shows the pile growing.
      */
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): pieces in the pit, then fuel against need or time left once lit. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        int n = 0;
+        ItemStack first = ItemStack.EMPTY;
+        for (ItemStack p : pieces) if (!p.isEmpty()) { n++; if (first.isEmpty()) first = p; }
+        out.add(new Tell.Figure(Tell.Figure.COUNT, first.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.CLAY_BALL) : first.copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(n + "/" + SLOTS)));
+        if (stage() >= BURNING) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(burnLeft)));
+        else out.add(Tell.Figure.of(Tell.Figure.FUEL, net.minecraft.world.item.Items.CHARCOAL, energy + "/" + need()));
+        return out;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        if (stage() >= BURNING) return Tell.Dial.of(Cue.Gauge.HEAT, progress());
+        int need = need();
+        return energy <= 0 ? null : Tell.Dial.of(Cue.Gauge.FUEL, need <= 0 ? 1 : energy / (double) need);
+    }
+
     private void glance(Worker who) {
         int need = need(), min = FuelTable.kilnMinKindling();
         if (energy >= need && kindling < min) {
@@ -209,13 +236,13 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
             List<BlockPos> gaps = PitKilnBlock.gaps(level, worldPosition);
             who.cue(p -> {
                 for (BlockPos gap : gaps) Cue.mark(p, gap);
-                Cue.no(p, worldPosition);
+                Cue.no(p, worldPosition, Why.MISSING);
             });
             return false;
         }
         if (Sky.wetFromSky(level, worldPosition)) {
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
-            who.cue(p -> Cue.no(p, worldPosition));   // the spark hisses out in the rain
+            who.cue(p -> Cue.no(p, worldPosition, Why.WET));   // the spark hisses out in the rain
             return false;
         }
         int ticks = 0;
@@ -233,6 +260,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
     /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
     public boolean ignite(Worker who, ItemStack igniter) {
         if (!light(who)) return false;
+        Beats.beat(who, WorkBeat.LIGHT, "kiln");   // the body's beat (#2884)
         if (!igniter.is(net.minecraft.world.item.Items.TORCH)) who.use(igniter);
         return true;
     }
@@ -298,14 +326,16 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
         if (stage >= BURNING) return new Step.Wait(burnLeft);
         restage();
         int need = need(), min = FuelTable.kilnMinKindling();
-        Step.Load piece = Step.Load.of("piece",
-                st -> !FuelTable.burnable(st) && KilnRecipes.firing(level, st, false) != null, Cue.of(PotteryRegistry.FIRABLE));
+        int free = 0;
+        for (ItemStack s : pieces) if (s.isEmpty()) free++;
+        Step.Load piece = Step.Load.batchOf("piece",   // every free place in one haul (#2813)
+                st -> !FuelTable.burnable(st) && KilnRecipes.firing(level, st, false) != null, free, Cue.of(PotteryRegistry.FIRABLE));
         if (isEmpty()) return piece;
-        boolean room = false;
-        for (ItemStack s : pieces) room |= s.isEmpty();
+        boolean room = free > 0;
+        ItemStack[] fuels = energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(net.minecraft.world.item.Items.STICK)};
         Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min) ? lightStep()
-                : Step.Load.of("fuel", st -> takesFuel(st, need, min),
-                        energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(net.minecraft.world.item.Items.STICK)});
+                : Step.Load.batchOf("fuel", st -> takesFuel(st, need, min),   // the whole fuel load a haul (#2818)
+                        FireRules.kilnLoad(energy, need, kindling, min, FuelTable.energyOfFirst(fuels)), fuels);
         return stage() == PIECES && !filled() && room ? piece.orElse(fuelOrLight) : fuelOrLight;
     }
 

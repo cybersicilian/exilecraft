@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:grove_of_einhar",
+  "spawners": [
+    {
+      "type": "naturalist:deer",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 8
+    },
+    {
+      "type": "naturalist:hedgehog",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 4
+    }
+  ]
+}

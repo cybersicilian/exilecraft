@@ -33,7 +33,7 @@ final class Claims {
             if (!lapse) {
                 int memory = ix.cultureOf(c.house()).claimMemory();
                 lapse = switch (c.kind()) {
-                    case LOST, MARRIAGE -> age > memory;
+                    case LOST, MARRIAGE, FORGED -> age > memory;
                     case BLOOD -> c.strength() < 3 && age > x.t.bloodLapse();
                     case DE_JURE -> !dejure.contains(key(c.house(), c.on()));
                 };

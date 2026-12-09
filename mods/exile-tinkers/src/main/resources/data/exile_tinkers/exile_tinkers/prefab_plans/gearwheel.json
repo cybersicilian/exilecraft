@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:gearwheel",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:small_blade",
+    "tconstruct:bow_grip"
+  ],
+  "fittings": [
+    {
+      "item": "alloyed:bronze_ingot"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    }
+  ]
+}

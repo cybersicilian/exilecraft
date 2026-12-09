@@ -81,4 +81,33 @@ public final class MachineBoostGameTest {
         if (t.emitted(furnace, MachineBoost.NONE.pollution()) != 2) { h.fail("no boost changed the row"); return; }
         h.succeed();
     }
+
+    /**
+     * The plate comes off with a screwdriver (#2690): anything else takes nothing out; a screwdriver hands back the
+     * shards. The Tinkers screwdriver fills the tag; without Exile Tinkers only the refusal is checked.
+     */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
+    public static void aScrewdriverUnscrewsTheSlot(GameTestHelper h) {
+        MachineBoosts.addAdapter(FURNACES);
+        try {
+            BlockPos pos = new BlockPos(1, 2, 1);
+            h.setBlock(pos, Blocks.FURNACE);
+            BlockEntity be = h.getBlockEntity(pos);
+            MachineBoosts.seat(be, new ItemStack(MachineBoosts.DRIVE_SHARD.get(), 2));
+            MachineBoosts.seat(be, new ItemStack(MachineBoosts.DRIVE_SHARD.get(), 1));
+            List<ItemStack> got = new java.util.ArrayList<>();
+            com.cybersicilian.exile_core.work.Worker who = com.cybersicilian.exile_core.work.Worker.mob(
+                    h.spawn(net.minecraft.world.entity.EntityType.ARMOR_STAND, new BlockPos(2, 2, 1)), s -> 0,
+                    s -> { got.add(s.copy()); return ItemStack.EMPTY; });
+            if (MachineBoosts.unscrew(be, ItemStack.EMPTY, who) || MachineBoosts.get(be).empty()) { h.fail("a bare hand opened the slot"); return; }
+            var drivers = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(MachineBoosts.SCREWDRIVERS);
+            if (drivers.isEmpty() || drivers.get().size() == 0) { h.succeed(); return; }
+            ItemStack driver = new ItemStack(drivers.get().get(0));
+            if (!MachineBoosts.unscrew(be, driver, who) || !MachineBoosts.get(be).empty()) { h.fail("the screwdriver left the slot full"); return; }
+            if (got.stream().mapToInt(ItemStack::getCount).sum() != 2) { h.fail("unscrewing gave " + got); return; }
+            h.succeed();
+        } finally {
+            MachineBoosts.removeAdapter(FURNACES);
+        }
+    }
 }

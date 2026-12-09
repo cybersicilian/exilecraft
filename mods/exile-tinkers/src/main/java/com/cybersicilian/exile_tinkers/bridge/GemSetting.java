@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.bridge;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
@@ -22,8 +23,10 @@ import net.minecraft.world.item.ItemStack;
  * {@code data/exile_tinkers/exile/recipe_rules/gem_setting.json}). It works on any item Apotheosis can socket: Tinkers
  * gear, guns, accessories and jewels. Laid on the clamped item and struck with a hammer:
  * <ul>
- *   <li>a cut gem goes into the first open socket;</li>
- *   <li>a Sigil of Socketing adds a socket, up to {@link #SIGIL_SOCKETS};</li>
+ *   <li>a cut gem goes into the first open socket; with every socket full, a Swap Setting holder ("One-step swap",
+ *       #2421) sets it in place of the last gem, which comes out whole into their inventory;</li>
+ *   <li>a Sigil of Socketing adds a socket, up to {@link #SIGIL_SOCKETS}; a Socketwright (#2421) strikes in one
+ *       more past that cap, once per item;</li>
  *   <li>a Sigil of Withdrawal lifts every gem out whole, at any skill level, into the smith's inventory.</li>
  * </ul>
  * Prying (sneak-use with an empty hand) lifts the last gem: whole from Gemcutting {@link #WHOLE_PRY_LEVEL}, otherwise
@@ -37,6 +40,10 @@ public final class GemSetting implements ItemFitter {
     public static final int WHOLE_PRY_LEVEL = 20;
     /** Sockets a Sigil of Socketing can bring an item to: Apotheosis's own cap (its {@code sigil_add_sockets}). */
     public static final int SIGIL_SOCKETS = 2;
+    /** Gemcutting's Socketwright: one socket past {@link #SIGIL_SOCKETS}. */
+    public static final String SOCKETWRIGHT = "gemcutting.socketwright";
+    /** Gemcutting's Swap Setting: a gem struck onto a full item takes the last gem's place, the old one out whole. */
+    public static final String SWAP_SETTING = "gemcutting.swap_setting";
     /** Gemcutting XP for a gem pried, whole or cracked. */
     static final double XP_PER_PRY = 3.0;
 
@@ -51,12 +58,37 @@ public final class GemSetting implements ItemFitter {
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
-            return SocketHelper.getSockets(held) < SIGIL_SOCKETS;
+            return SocketHelper.getSockets(held) < SIGIL_SOCKETS + 1;   // the last one only for a Socketwright (seat)
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             return SocketHelper.getGems(held).streamValidGems().findAny().isPresent();
         }
-        return cut(fitting) && SocketHelper.canSocketGemInItem(held, fitting);
+        return cut(fitting) && (SocketHelper.canSocketGemInItem(held, fitting) || swappable(held, fitting));   // swap: seat
+    }
+
+    /** Whether, every socket being full, the gem could take the last gem's place (Swap Setting). */
+    static boolean swappable(ItemStack held, ItemStack gem) {
+        return !SocketHelper.hasEmptySockets(held) && lastGem(held) >= 0
+                && SocketHelper.canSocketGemInItem(withoutLast(held), gem);
+    }
+
+    /** The index of the last gem set in the item, or -1 when it has none. */
+    private static int lastGem(ItemStack held) {
+        List<GemInstance> gems = SocketHelper.getGems(held).gems();
+        int last = gems.size() - 1;
+        while (last >= 0 && !gems.get(last).isValid()) {
+            last--;
+        }
+        return last;
+    }
+
+    /** A copy of the item with its last gem's socket emptied. */
+    private static ItemStack withoutLast(ItemStack held) {
+        ItemStack copy = held.copy();
+        List<GemInstance> gems = new ArrayList<>(SocketHelper.getGems(copy).gems());
+        gems.set(lastGem(held), GemInstance.EMPTY);
+        SocketHelper.setGems(copy, new SocketedGems(gems));
+        return copy;
     }
 
     /**
@@ -73,17 +105,28 @@ public final class GemSetting implements ItemFitter {
             return false;
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
+            if (SocketHelper.getSockets(held) >= SIGIL_SOCKETS && !ExileSkills.has(smith, SOCKETWRIGHT)) {
+                return false;
+            }
             SocketHelper.setSockets(held, SocketHelper.getSockets(held) + 1);
         } else if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             SocketHelper.getGems(held).streamValidGems().map(g -> g.gemStack().copy()).toList()
                     .forEach(gem -> give(smith, gem));
             SocketHelper.setGems(held, SocketedGems.EMPTY);
         } else {
-            ItemStack set = SocketHelper.socketGemInItem(held, fitting);
+            boolean swap = !SocketHelper.canSocketGemInItem(held, fitting);
+            if (swap && !ExileSkills.has(smith, SWAP_SETTING)) {
+                return false;
+            }
+            ItemStack old = swap ? SocketHelper.getGems(held).gems().get(lastGem(held)).gemStack().copy() : ItemStack.EMPTY;
+            ItemStack set = SocketHelper.socketGemInItem(swap ? withoutLast(held) : held, fitting);
             if (set.isEmpty()) {
                 return false;
             }
             held.applyComponents(set.getComponentsPatch());
+            if (swap) {
+                give(smith, old);
+            }
             ExileHints.fire(smith, "exile_tinkers:socket", fitting);
         }
         return true;
@@ -92,10 +135,7 @@ public final class GemSetting implements ItemFitter {
     @Override
     public ItemStack unseat(ItemStack held, ServerPlayer smith) {
         List<GemInstance> gems = new ArrayList<>(SocketHelper.getGems(held).gems());
-        int last = gems.size() - 1;
-        while (last >= 0 && !gems.get(last).isValid()) {
-            last--;
-        }
+        int last = lastGem(held);
         if (last < 0) {
             return ItemStack.EMPTY;
         }

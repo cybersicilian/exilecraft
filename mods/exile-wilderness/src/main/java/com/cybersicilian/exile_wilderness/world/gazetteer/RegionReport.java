@@ -49,6 +49,7 @@ public record RegionReport(int x, int z, String name, String kind, String ring, 
             b.writeUtf(t.name()).writeUtf(t.tier()).writeVarInt(t.population()).writeUtf(t.wealth());
             b.writeDouble(t.foodDays()).writeDouble(t.mood()).writeDouble(t.standing());
             b.writeBoolean(t.acquainted()).writeVarInt(t.x()).writeVarInt(t.z());
+            b.writeUtf(t.bans()).writeVarInt(t.fencePays());
         });
         buf.writeVarInt(unseen);
     }
@@ -69,7 +70,7 @@ public record RegionReport(int x, int z, String name, String kind, String ring, 
         List<Water> waters = buf.readList(b -> new Water(b.readEnum(WaterBody.Kind.class), b.readUtf(), b.readVarInt()));
         List<RegionTowns.Town> towns = buf.readList(b -> new RegionTowns.Town(b.readUtf(), b.readUtf(), b.readVarInt(),
                 b.readUtf(), b.readDouble(), b.readDouble(), b.readDouble(), b.readBoolean(),
-                b.readVarInt(), b.readVarInt()));
+                b.readVarInt(), b.readVarInt(), b.readUtf(), b.readVarInt()));
         return new RegionReport(x, z, name, kind, ring, walked, new RegionSurvey(area, low, high, ground), peak, peakY,
                 waters, towns, buf.readVarInt());
     }

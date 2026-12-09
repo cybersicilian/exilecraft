@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "tag": "c:ingots/cast_iron"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_processing_upgrade",
+    "count": 1
+  }
+}

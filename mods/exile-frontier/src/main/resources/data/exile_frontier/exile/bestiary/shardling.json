@@ -1,0 +1,55 @@
+{
+  "entity": "exile_frontier:shardling",
+  "kind": "monster",
+  "act": 2,
+  "level": 150,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "exile_frontier:entities/shardling",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "poison"
+  ],
+  "lore": "exile_frontier.bestiary.shardling.lore",
+  "behaviour": "exile_frontier.bestiary.shardling.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

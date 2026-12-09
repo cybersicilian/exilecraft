@@ -1,0 +1,45 @@
+{
+ "_doc": "The Crane Foreman's own particles (#2079): the steam crane's matter, apart from the Foundry Keeper's iron heat and the Slag Regent's slag. Ram steam, thrown sand, the cutting torch's blue-hearted flame and the scorch it leaves, welding sparks, amber hydraulic spit from a cut hose, black oil, and embers falling from the belly furnace. Each is exile_frontier:crane_foreman/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/crane_foreman/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/crane_foreman.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["crane_foreman"],
+ "particles": {
+  "steam": {
+   "_doc": "A ram's breath: a white billow that hisses out, rises and spreads.",
+   "frames": 4, "pick": "age", "life": [14, 24], "size": [0.18, 0.3], "scale": [0.6, 1.2, 1.6],
+   "alpha": [0.95, 0.7, 0], "gravity": -0.008, "friction": 0.88
+  },
+  "sand": {
+   "_doc": "Sand thrown by a pad or the bucket's bite: dun grains that fall and bounce.",
+   "frames": 3, "pick": "random", "life": [12, 24], "size": [0.04, 0.08], "gravity": 0.035, "friction": 0.96,
+   "collide": true
+  },
+  "flame": {
+   "_doc": "The cutting torch: a blue heart that flares orange at its tips and tears into wisps.",
+   "frames": 4, "pick": "age", "life": [8, 14], "size": [0.1, 0.18], "scale": [0.7, 1.2, 1.5], "alpha": [1, 0.9, 0],
+   "gravity": -0.003, "friction": 0.9, "glow": true
+  },
+  "scorch": {
+   "_doc": "The torch's scorch on the ground: a flat black splash that lingers and fades, seen far, since the sweep's arc is its tell.",
+   "frames": 2, "pick": "random", "life": [30, 50], "size": [0.2, 0.3], "alpha": [0.9, 0.8, 0], "flat": true,
+   "far": true
+  },
+  "spark": {
+   "_doc": "A welding spark off the hook or the ball: a straight gold streak that dies orange.",
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.06, 0.1], "gravity": 0.03, "friction": 0.92, "glow": true
+  },
+  "hose_spit": {
+   "_doc": "Hydraulic fluid spat from a split hose: amber flecks in a spray.",
+   "frames": 3, "pick": "age", "life": [10, 18], "size": [0.05, 0.09], "gravity": 0.035, "friction": 0.95,
+   "collide": true
+  },
+  "oil": {
+   "_doc": "Black oil off the rams and a dropped head: a heavy drop that falls and splashes.",
+   "frames": 4, "pick": "age", "life": [18, 30], "size": [0.05, 0.09], "gravity": 0.04, "friction": 0.97,
+   "collide": true
+  },
+  "furnace_glow": {
+   "_doc": "An ember falling from the open belly furnace, flickering as it drifts down.",
+   "frames": 3, "pick": "flicker", "life": [16, 30], "size": [0.04, 0.07], "gravity": 0.008, "friction": 0.95,
+   "glow": true
+  }
+ }
+}

@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "apothic_enchanting"
-    }
-  ],
   "parent": "exile_core:library/root",
   "display": {
     "icon": {
-      "id": "apothic_enchanting:apothic_enchanting_table"
+      "id": "exile_core:arcana_bench"
     },
     "title": {
       "translate": "exile_core.adv.library.library"
@@ -26,7 +20,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "apothic_enchanting:apothic_enchanting_table|apothic_enchanting:raven_enchanting_table",
+        "match": "exile_core:arcana_bench",
         "count": 1
       }
     },

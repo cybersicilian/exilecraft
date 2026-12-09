@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -165,10 +166,10 @@ class RaidsTest {
     void bandSizeAndTricks() {
         assertEquals(3, RaidDirector.bandSize(RaidDirector.THRESHOLD));
         assertEquals(10, RaidDirector.bandSize(500));
-        List<RaidDirector.Role> ranged = RaidDirector.band(9, Trick.RANGED);
-        assertEquals(3, ranged.stream().filter(r -> r == RaidDirector.Role.RANGED).count());
-        assertEquals(2, RaidDirector.band(9, Trick.SAPPERS).stream().filter(r -> r == RaidDirector.Role.SAPPER).count());
-        assertTrue(RaidDirector.band(6, Trick.FIRE_WARD).stream().allMatch(r -> r == RaidDirector.Role.MELEE));
+        List<RaidRole> ranged = RaidDirector.band(9, Trick.RANGED);
+        assertEquals(3, ranged.stream().filter(r -> r == RaidRole.RANGED).count());
+        assertEquals(2, RaidDirector.band(9, Trick.SAPPERS).stream().filter(r -> r == RaidRole.SAPPER).count());
+        assertTrue(RaidDirector.band(6, Trick.FIRE_WARD).stream().allMatch(r -> r == RaidRole.FIGHTER));
     }
 
     @Test

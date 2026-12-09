@@ -1,0 +1,325 @@
+{
+  "item": {
+    "exile:guns": {
+      "match": {
+        "tags": [
+          "exile_core:weapons/guns"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_fire",
+          "on": "exile:combat/gun_fire",
+          "name": "exile.combat.gun_fire",
+          "priority": 3
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_reload",
+          "on": "exile:combat/gun_reload",
+          "name": "exile.combat.gun_reload"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_chamber",
+          "on": "exile:combat/gun_chamber",
+          "name": "exile.combat.gun_chamber",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_jam",
+          "on": "exile:combat/gun_jam",
+          "name": "exile.combat.gun_jam",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_aim",
+          "when": "exile:combat/gun_aim",
+          "name": "exile.combat.gun_aim",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.gun_reloading",
+          "when": "exile:combat/gun_reloading",
+          "name": "exile.combat.gun_reloading",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_shaky",
+          "when": "exile:combat/aim_shaky",
+          "name": "exile.combat.aim_shaky",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_unsteady",
+          "when": "exile:combat/aim_unsteady",
+          "name": "exile.combat.aim_unsteady",
+          "hold": true
+        }
+      ]
+    },
+    "exile:bows": {
+      "match": {
+        "items": [
+          "minecraft:bow"
+        ],
+        "tags": [
+          "c:tools/bow"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.bow_nock",
+          "on": "exile:combat/bow_nock",
+          "name": "exile.combat.bow_nock"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.bow_loose",
+          "on": "exile:combat/bow_loose",
+          "name": "exile.combat.bow_loose",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.bow_draw",
+          "when": "exile:combat/bow_draw",
+          "name": "exile.combat.bow_draw",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_shaky",
+          "when": "exile:combat/aim_shaky",
+          "name": "exile.combat.aim_shaky",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_unsteady",
+          "when": "exile:combat/aim_unsteady",
+          "name": "exile.combat.aim_unsteady",
+          "hold": true
+        }
+      ]
+    },
+    "exile:crossbows": {
+      "match": {
+        "items": [
+          "minecraft:crossbow"
+        ],
+        "tags": [
+          "c:tools/crossbow"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_latch",
+          "on": "exile:combat/crossbow_latch",
+          "name": "exile.combat.crossbow_latch"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_loose",
+          "on": "exile:combat/crossbow_loose",
+          "name": "exile.combat.crossbow_loose",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.crossbow_crank",
+          "when": "exile:combat/crossbow_crank",
+          "name": "exile.combat.crossbow_crank",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_shaky",
+          "when": "exile:combat/aim_shaky",
+          "name": "exile.combat.aim_shaky",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_unsteady",
+          "when": "exile:combat/aim_unsteady",
+          "name": "exile.combat.aim_unsteady",
+          "hold": true
+        }
+      ]
+    },
+    "exile:throws": {
+      "match": {
+        "items": [
+          "minecraft:trident",
+          "minecraft:snowball",
+          "minecraft:egg",
+          "minecraft:ender_pearl",
+          "minecraft:splash_potion",
+          "minecraft:lingering_potion",
+          "minecraft:wind_charge"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.throw_release",
+          "on": "exile:combat/throw_release",
+          "name": "exile.combat.throw_release",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.throw_flick",
+          "on": "exile:combat/throw_flick",
+          "name": "exile.combat.throw_flick"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.throw_windup",
+          "when": "exile:combat/throw_windup",
+          "name": "exile.combat.throw_windup",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_shaky",
+          "when": "exile:combat/aim_shaky",
+          "name": "exile.combat.aim_shaky",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.aim_unsteady",
+          "when": "exile:combat/aim_unsteady",
+          "name": "exile.combat.aim_unsteady",
+          "hold": true
+        }
+      ]
+    },
+    "exile:shields": {
+      "match": {
+        "items": [
+          "minecraft:shield"
+        ],
+        "tags": [
+          "c:tools/shield"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.shield_brace",
+          "on": "exile:combat/shield_brace",
+          "name": "exile.combat.shield_brace"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.shield_jolt",
+          "on": "exile:combat/shield_jolt",
+          "name": "exile.combat.shield_jolt",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.shield_raised",
+          "when": "exile:combat/shield_raised",
+          "name": "exile.combat.shield_raised",
+          "hold": true
+        }
+      ]
+    },
+    "exile:any_hand": {
+      "match": {
+        "items": [
+          "*"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "triggerable",
+          "id": "exile.combat.spell_windup",
+          "on": "exile:combat/spell_windup",
+          "name": "exile.combat.spell_windup"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.spell_release",
+          "on": "exile:combat/spell_release",
+          "name": "exile.combat.spell_release",
+          "priority": 2
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.spell_charge",
+          "when": "exile:combat/spell_charge",
+          "name": "exile.combat.spell_charge",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.spell_channel",
+          "when": "exile:combat/spell_channel",
+          "name": "exile.combat.spell_channel",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.technique_windup",
+          "on": "exile:combat/technique_windup",
+          "name": "exile.combat.technique_windup"
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.werewolf_transform",
+          "on": "exile:combat/werewolf_transform",
+          "name": "exile.combat.werewolf_transform",
+          "priority": 4
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.werewolf_revert",
+          "on": "exile:combat/werewolf_revert",
+          "name": "exile.combat.werewolf_revert",
+          "priority": 3
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.howl",
+          "on": "exile:combat/howl",
+          "name": "exile.combat.howl",
+          "priority": 3
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.feed_bite",
+          "on": "exile:combat/feed_bite",
+          "name": "exile.combat.feed_bite",
+          "priority": 3
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.werewolf_form",
+          "when": "exile:combat/werewolf_form",
+          "name": "exile.combat.werewolf_form",
+          "hold": true
+        },
+        {
+          "type": "triggerable",
+          "id": "exile.combat.feeding",
+          "when": "exile:combat/feeding",
+          "name": "exile.combat.feeding",
+          "hold": true
+        }
+      ]
+    }
+  }
+}

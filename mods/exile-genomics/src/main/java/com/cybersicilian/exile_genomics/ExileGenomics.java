@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_genomics;
 
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile_core.holder.HolderItem;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.component.DataComponentType;
@@ -24,7 +25,8 @@ import org.slf4j.Logger;
  * Exile Genomics (#54): the one genome for everything you breed, crops first. The genetics itself is pure rules in
  * libs/exile-rules ({@code com.cybersicilian.exile.rules.genome}); this mod puts genes on seeds and planted crops,
  * crosses crops that stand side by side, and reads genes with the Breeder's Loupe. Gene sets are data
- * ({@link GenomeKind}). Design: the design document's "Bees and genetics"; docs/genomics.md.
+ * ({@link GenomeKind}). Seeds of one kind fold into a seed packet, and bees of one species into a bee box: Exile Core
+ * holders that keep each one whole (docs/holders.md). Design: the design document's "Bees and genetics"; docs/genomics.md.
  */
 @Mod(ExileGenomics.MODID)
 public final class ExileGenomics {
@@ -43,22 +45,36 @@ public final class ExileGenomics {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlantedGenes>> PLANTED =
             ATTACHMENTS.register("planted", () -> AttachmentType.builder(PlantedGenes::new)
                     .serialize(PlantedGenes.CODEC, p -> !p.isEmpty()).build());
+    /** Hand-brushed pollen on crops (Farming's Hand Pollination, {@link CropPerks}). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlantedGenes>> HAND_POLLEN =
+            ATTACHMENTS.register("hand_pollen", () -> AttachmentType.builder(PlantedGenes::new)
+                    .serialize(PlantedGenes.CODEC, p -> !p.isEmpty()).build());
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropHarvest>> CROP_HARVEST =
             LOOT_MODIFIERS.register("crop_harvest", () -> CropHarvest.CODEC);
     public static final DeferredItem<BreedersLoupe> BREEDERS_LOUPE = ITEMS.registerItem("breeders_loupe", BreedersLoupe::new);
+    /** Holders (Exile Core): every seed of one kind, and every bee of one species, line by line, genes and all. */
+    public static final DeferredItem<HolderItem> SEED_PACKET = ITEMS.registerItem("seed_packet", HolderItem::new);
+    public static final DeferredItem<HolderItem> BEE_BOX = ITEMS.registerItem("bee_box", HolderItem::new);
 
     public ExileGenomics(IEventBus modBus, ModContainer container) {
         PlantedGenes.type = PLANTED;
+        PlantedGenes.pollen = HAND_POLLEN;
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         LOOT_MODIFIERS.register(modBus);
         ITEMS.register(modBus);
+        PinnedPackets.register(modBus);
         modBus.addListener((DataPackRegistryEvent.NewRegistry e) ->
                 e.dataPackRegistry(GenomeKind.REGISTRY, GenomeKind.CODEC, GenomeKind.CODEC));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BREEDERS_LOUPE);
         });
         CropEvents.init();
+        CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
+        HolderItem.LINE_NOTES.add(com.cybersicilian.exile_genomics.SeedLines::note);   // a holder's lines name their genes
+        BeeGenes.registerKindKey();   // the bee box holds one species
+        PinnedPackets.init();   // a packet pinned by a crop replants it
+        com.cybersicilian.exile_core.greenhouse.GreenhouseHub.install(new GreenhouseBreeding());   // the greenhouse breeds crosses (#2678)
         if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile_genomics.gametest.BeeLoupeGameTest.class));

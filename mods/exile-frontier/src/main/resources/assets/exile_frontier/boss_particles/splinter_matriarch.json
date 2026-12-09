@@ -1,0 +1,51 @@
+{
+ "_doc": "The Splinter Matriarch's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): light glinting off her shardglass spires, her bared core's resonance sputtering, shardglass splinters and bitten-off slivers, silk paying out and torn webs, the lavender glitter that marks where she will strike, her venom and her egg sacs' gel. Each is exile_frontier:splinter_matriarch/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/splinter_matriarch/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/splinter_matriarch.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["splinter_matriarch", "splinterling", "egg_sac", "matriarch_glob", "matriarch_shard"],
+ "particles": {
+  "glint": {
+   "_doc": "Light caught on a shardglass facet: a lit diamond that dims to a speck as it drifts.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 4, "pick": "age", "life": [20, 40], "size": [0.07, 0.11],
+   "friction": 0.91, "gravity": 0.0005, "glow": true
+  },
+  "sputter": {
+   "_doc": "Her bared core's resonance crackling out: a blue fork, a new one every tick, gone in a blink.",
+   "replaces": ["minecraft:electric_spark"],
+   "frames": 3, "pick": "flicker", "life": [4, 9], "size": [0.07, 0.11],
+   "alpha": [1, 1, 0.4], "friction": 0.75, "jitter": 0.03, "glow": true
+  },
+  "shard": {
+   "_doc": "A splinter of her shardglass, lit along one edge; it tumbles and lands.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:amethyst_block\"}"],
+   "frames": 4, "pick": "random", "life": [30, 60], "size": [0.05, 0.1],
+   "gravity": 0.05, "friction": 0.98, "spin": 0.3, "collide": true
+  },
+  "silk": {
+   "_doc": "Silk paying out or a web torn: loose strands and a netted tuft, drifting down and turning.",
+   "replaces": ["minecraft:white_ash"],
+   "frames": 3, "pick": "random", "life": [30, 60], "size": [0.04, 0.07],
+   "gravity": 0.002, "friction": 0.97, "jitter": 0.003, "spin": 0.08
+  },
+  "sliver": {
+   "_doc": "A needle of glass off her fangs or the ground she lands on, flashing as it turns.",
+   "replaces": ["minecraft:crit"],
+   "frames": 3, "pick": "random", "life": [10, 20], "size": [0.03, 0.05],
+   "gravity": 0.03, "friction": 0.95, "spin": 0.3, "glow": true
+  },
+  "glitter": {
+   "_doc": "The lavender glitter of her tells (a pluck's line and curtain, the drop's ring): it hangs where she will strike and fades.",
+   "frames": 3, "pick": "age", "life": [10, 30], "size": [0.08, 0.12],
+   "alpha": [1, 1, 0], "friction": 0.96, "glow": true
+  },
+  "venom": {
+   "_doc": "A drop of her green venom, off a glob in flight, its splash or the patch it leaves.",
+   "frames": 3, "pick": "age", "life": [10, 24], "size": [0.05, 0.08],
+   "gravity": 0.01, "friction": 0.96, "collide": true
+  },
+  "gel": {
+   "_doc": "Clear egg-sac gel, spat out as a sac bursts; it falls and beads.",
+   "frames": 3, "pick": "age", "life": [20, 40], "size": [0.04, 0.07],
+   "pop": [0.05, 0.2], "gravity": 0.03, "friction": 0.98, "collide": true
+  }
+ }
+}

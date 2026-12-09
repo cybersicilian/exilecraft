@@ -1,6 +1,7 @@
 {
   "skill": "logging",
   "area": "settle",
+  "importance": 1,
   "trained_by": "felling trees, bucking logs and clearing stumps by hand, and tapping rubber trees",
   "stations": "None",
   "root": {
@@ -11,12 +12,16 @@
     {
       "stat": "logging.fell_speed",
       "at99": 0.5,
-      "text": "felling and bucking speed"
+      "text": "digging speed with an axe",
+      "kind": "break_speed",
+      "tool": "#minecraft:axes"
     },
     {
       "stat": "logging.logs",
-      "at99": 0.2,
-      "text": "logs"
+      "at99": 0.5,
+      "text": "chance of one more log",
+      "kind": "drops",
+      "blocks": "#minecraft:logs"
     }
   ],
   "unlocks": [
@@ -47,34 +52,60 @@
       "name": "Feller",
       "nodes": [
         {
+          "id": "timber",
+          "name": "Timber!",
+          "text": "shout as a tree goes and animals, townsfolk and friends step out of its way",
+          "level": 5,
+          "needs": "an axe",
+          "how": "Works by itself: when a tree you fell topples, nearby animals, townsfolk and friends step clear."
+        },
+        {
+          "id": "limbing",
+          "name": "Limbing",
+          "text": "a tree you fell sheds its branches as sticks and kindling as it lands",
+          "level": 10,
+          "needs": "an axe",
+          "how": "Fell a tree and its branches drop sticks and kindling as it lands."
+        },
+        {
           "id": "notch",
           "name": "Notch",
           "text": "cut a notch and the tree lands exactly on your mark",
-          "level": 15
+          "level": 15,
+          "needs": "an axe",
+          "how": "Chop a notch on the side of a log and the tree falls that way."
         },
         {
           "id": "crown_drop",
           "name": "Crown Drop",
           "text": "drop a tree's crown first for leaves, fruit and nests",
-          "level": 30
+          "level": 25,
+          "needs": "an axe",
+          "how": "Fell a tree from the top: its crown drops first with leaves, fruit and nests."
         },
         {
           "id": "domino",
           "name": "Domino",
           "text": "a falling tree fells the next one it hits",
-          "level": 50
+          "level": 40,
+          "needs": "an axe",
+          "how": "Works by itself: a tree you fell knocks down the next tree in its path, the way you face."
         },
         {
           "id": "stump_puller",
           "name": "Stump Puller",
           "text": "pull a stump whole, roots and all, for root wood",
-          "level": 70
+          "level": 65,
+          "needs": "a shovel or axe",
+          "how": "Break the top of a stump with a shovel or axe to pull it out whole with its rooty soil; the roots give wood."
         },
         {
           "id": "lumberlord",
           "name": "Lumberlord",
           "text": "giant trees fall in one cut",
-          "level": 90
+          "level": 90,
+          "needs": "an axe",
+          "how": "Chop a giant tree's thick trunk with an axe and it falls in one cut."
         }
       ]
     },
@@ -83,34 +114,60 @@
       "name": "Sawyer",
       "nodes": [
         {
+          "id": "sawdust",
+          "name": "Sawdust",
+          "text": "sawing a log on the sawhorse also gives sawdust",
+          "level": 5,
+          "needs": "a saw",
+          "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
+        },
+        {
+          "id": "froe_work",
+          "name": "Froe Work",
+          "text": "split a log into shingles and fence rails with a froe, no saw needed",
+          "level": 10,
+          "needs": "a froe",
+          "how": "Use a froe on a log to split it into shingles and rails."
+        },
+        {
           "id": "quarter_sawing",
           "name": "Quarter-Sawing",
           "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
-          "level": 15
+          "level": 15,
+          "needs": "a saw",
+          "how": "Pick the grain when you buck a log at the saw; quarter-sawn planks build a new furniture style."
         },
         {
           "id": "bark_stripper",
           "name": "Bark Stripper",
           "text": "bark for tannin and cork",
-          "level": 30
+          "level": 25,
+          "needs": "an axe",
+          "how": "Strip a log to collect its bark for tannin and cork."
         },
         {
           "id": "fine_grain",
           "name": "Fine Grain",
           "text": "hand-sawn planks count as finer furniture material",
-          "level": 50
+          "level": 40,
+          "needs": "a saw",
+          "how": "Works by itself: planks you saw by hand count as finer furniture material."
         },
         {
           "id": "pitch_kiln",
           "name": "Pitch Kiln",
           "text": "turn resin and stumps into pitch and tar for boats and roofs",
-          "level": 70
+          "level": 65,
+          "needs": "a kiln",
+          "how": "Put resin or stumps in a kiln to make pitch and tar."
         },
         {
           "id": "curved_timber",
           "name": "Curved Timber",
           "text": "saw curved beams for hulls, arches and bridges",
-          "level": 90
+          "level": 90,
+          "needs": "a saw",
+          "how": "Saw a log at the saw to cut curved beams."
         }
       ]
     },
@@ -119,34 +176,60 @@
       "name": "Forester",
       "nodes": [
         {
+          "id": "thinning",
+          "name": "Thinning",
+          "text": "fell the weakest trees of a grove and the rest grow faster",
+          "level": 5,
+          "needs": "an axe",
+          "how": "Fell the weakest trees in a grove and the rest grow faster."
+        },
+        {
+          "id": "windbreak",
+          "name": "Windbreak",
+          "text": "a row of trees you plant shelters the crops and houses behind it from wind and storm",
+          "level": 10,
+          "needs": "saplings",
+          "how": "Plant a row of trees to shelter crops and houses behind it."
+        },
+        {
           "id": "seed_pocket",
           "name": "Seed Pocket",
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Break leaves and now and then a seed of a tree from another climate falls out."
         },
         {
           "id": "grove_sense",
           "name": "Grove Sense",
           "text": "shows when a felled grove regrows",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Look at a felled grove to see when it regrows."
         },
         {
           "id": "coppicing",
           "name": "Coppicing",
           "text": "stumps you leave regrow a trunk",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Fell a tree and leave the stump: it regrows a trunk."
         },
         {
           "id": "old_growth",
           "name": "Old Growth",
           "text": "protect a grove and it grows giant trees over the years",
-          "level": 70
+          "level": 65,
+          "needs": "saplings",
+          "how": "Protect a grove and it grows giant trees over the years."
         },
         {
           "id": "living_timber",
           "name": "Living Timber",
           "text": "train a growing sapling into a beam, a bridge or a living wall",
-          "level": 90
+          "level": 90,
+          "needs": "a sapling",
+          "how": "Train a growing sapling into a beam, bridge or living wall."
         }
       ]
     }

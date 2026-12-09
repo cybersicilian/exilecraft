@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -27,17 +30,21 @@ import net.minecraft.world.level.block.state.BlockState;
  * A fired crucible's contents: the metal melted so far (one fluid, in mB) and a charge of pieces still melting.
  * Over a fire it melts one piece at a time. Picked up, it keeps its metal as item data ({@link Molten}).
  */
-public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
+public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell {
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("charge"); }
 
     /** Four ingots' worth. */
     public static final int CAPACITY = 360;
+    /** Hand Crucible (Smithing 5): a charge put in by its holder melts twice as fast (#2421). */
+    public static final String HAND_CRUCIBLE = "smithing.hand_crucible";
 
     @Nullable private ResourceLocation fluid;
     private int amount;
     private ItemStack charge = ItemStack.EMPTY;
     private int progress;
+    /** The charge was put in by a smith with Hand Crucible: it melts twice as fast. */
+    private boolean quick;
 
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
         super(PotteryRegistry.CRUCIBLE_BE.get(), pos, state);
@@ -49,6 +56,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
 
     public ItemStack charge() { return charge; }
 
+    /** How far the piece melting now has gone, 0 to 1 (its renderer shrinks it into the melt). */
+    public float meltShare() {
+        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
+        return m == null || m.ticks() <= 0 ? 0f : Math.min(1f, progress / (float) m.ticks());
+    }
+
     @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount); }
 
     /** Puts as many of the held pieces in as the crucible has room for, once they melt. */
@@ -56,7 +69,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         PotteryTables.Melting m = PotteryTables.melting(stack);
         if (m == null) return;
         if (fluid != null && !fluid.equals(m.fluid())) {
-            Cue.no(player, worldPosition);   // one metal at a time: the molten one in it shows through the top
+            Cue.no(player, worldPosition, Why.FULL);   // one metal at a time: the molten one in it shows through the top
             return;
         }
         if (!charge.isEmpty() && !ItemStack.isSameItemSameComponents(charge, stack)) {
@@ -71,9 +84,48 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         }
         if (charge.isEmpty()) charge = stack.copyWithCount(n);
         else charge.grow(n);
+        quick = ExileSkills.has(player, HAND_CRUCIBLE);
         if (!player.getAbilities().instabuild) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.5f, 1.5f);
         changed();
+    }
+
+    /**
+     * The crucible's next step, for its tell and the process card's strip (#2627): no fire under it, the brass mark at
+     * the spot below; molten metal with nothing left melting, lift it (sneak-use with empty hands); room left, add metal
+     * (more of what is melting, or a first piece). Nothing while it is full and melting.
+     */
+    @Override
+    public @Nullable com.cybersicilian.exile_core.work.Step next() {
+        if (level == null) return null;
+        if (!CrucibleBlock.heated(level, worldPosition))
+            return new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(worldPosition.below()));
+        if (amount > 0 && charge.isEmpty())
+            return new com.cybersicilian.exile_core.work.Step.Stroke("lift", ItemStack::isEmpty, java.util.List.of());
+        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
+        int room = m == null ? CAPACITY - amount : (CAPACITY - amount) / m.amount() - charge.getCount();
+        if (room <= 0) return null;
+        ItemStack ghost = charge.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.RAW_COPPER) : charge.copyWithCount(1);
+        PotteryTables.Melting first = m == null ? PotteryTables.melting(ghost) : null;   // the room in pieces, a haul (#2818)
+        int pieces = m != null ? room : first == null ? 1 : room / first.amount();
+        return com.cybersicilian.exile_core.work.Step.Load.batchOf("charge",
+                s -> PotteryTables.melting(s) != null && (charge.isEmpty() || ItemStack.isSameItemSameComponents(charge, s)),
+                pieces, ghost).oneKind();   // one metal a melt (#2827)
+    }
+
+    /** The sneak-look slip (layer 4): molten metal against room, and pieces still melting. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        out.add(Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.BUCKET, amount + "/" + CAPACITY + " mB"));
+        if (!charge.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, charge.copyWithCount(1), Component.literal("\u00d7" + charge.getCount())));
+        return out;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return amount <= 0 && charge.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.FILL, amount / (double) CAPACITY, charge);
     }
 
     public void status(ServerPlayer player) {
@@ -101,14 +153,17 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         if (c.charge.isEmpty() || level.getGameTime() % 5 != 0 || !CrucibleBlock.heated(level, pos)) return;
         PotteryTables.Melting m = PotteryTables.melting(c.charge);
         if (m == null) return;
-        c.progress += 5;
+        c.progress += c.quick ? 10 : 5;
         if (c.progress < m.ticks()) return;
         if ((c.fluid != null && !c.fluid.equals(m.fluid())) || c.amount + m.amount() > CAPACITY) return;
         c.progress = 0;
         c.fluid = m.fluid();
         c.amount += m.amount();
         c.charge.shrink(1);
-        if (c.charge.isEmpty()) c.charge = ItemStack.EMPTY;
+        if (c.charge.isEmpty()) {
+            c.charge = ItemStack.EMPTY;
+            c.quick = false;
+        }
         level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.5f, 1.2f);
         c.changed();
     }
@@ -149,6 +204,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         }
         if (!charge.isEmpty()) tag.put("charge", charge.save(registries));
         tag.putInt("progress", progress);
+        tag.putBoolean("quick", quick);
     }
 
     @Override
@@ -158,6 +214,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         amount = tag.getInt("amount");
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");
+        quick = tag.getBoolean("quick");
     }
 
     @Override

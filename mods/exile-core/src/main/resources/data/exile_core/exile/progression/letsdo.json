@@ -216,10 +216,10 @@
     },
     {
       "id": "alpinewhispers:arolla_pine_smoker",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1454,18 +1454,12 @@
     {
       "id": "beachparty:coconut",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "beachparty:coconut_block",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "beachparty:coconut_cocktail",
@@ -1486,10 +1480,7 @@
     {
       "id": "beachparty:coconut_open",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "beachparty:cooked_mussel_meat",
@@ -3336,19 +3327,13 @@
     },
     {
       "id": "bloomingnature:dried_black_tea",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "bloomingnature:dried_oolong_tea",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "bloomingnature:dry_bush",
@@ -6285,11 +6270,11 @@
     },
     {
       "id": "brewery:dumplings",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "brewery:fried_chicken",
@@ -6299,10 +6284,7 @@
     {
       "id": "brewery:gingerbread",
       "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "brewery:half_chicken",
@@ -6337,11 +6319,11 @@
     },
     {
       "id": "brewery:mashed_potatoes",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "brewery:netherite_brewingstation",
@@ -13469,10 +13451,7 @@
     {
       "id": "herbalbrews:coffee",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "herbalbrews:coffee_beans",
@@ -13481,11 +13460,8 @@
     },
     {
       "id": "herbalbrews:coffee_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "herbalbrews:coffee_plant",
@@ -13692,18 +13668,12 @@
     {
       "id": "herbalbrews:milk_coffee",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "herbalbrews:milk_coffee_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "herbalbrews:mixed_tea_leaf_block",
@@ -16312,11 +16282,8 @@
     },
     {
       "id": "meadow:wheelbarrow",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:woodcutter",
@@ -16530,9 +16497,7 @@
     {
       "id": "wildernature:brown_mushroom_colony",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "merge"
     },
     {
       "id": "wildernature:bunny_stalker_banner",
@@ -16736,9 +16701,7 @@
     {
       "id": "wildernature:red_mushroom_colony",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "merge"
     },
     {
       "id": "wildernature:rotten_log",
@@ -16965,10 +16928,7 @@
     {
       "id": "wok_and_bowl:pork_dumplings",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:rattan_basket",
@@ -17198,10 +17158,7 @@
     {
       "id": "wok_and_bowl:vegetable_dumplings",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:vegetable_fried_rice",

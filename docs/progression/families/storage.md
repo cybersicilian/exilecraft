@@ -87,6 +87,9 @@ chamber and spatial anchor.
    - Why: the stockpile rule (design "Storage", #76). Blocks always take space somewhere, with Resonium cells from Act 7.
    - Where: an AE2 storage-cell filter mixin in Exile Core `compat`.
    - Done when: in a dev world a 1k cell refuses cobblestone and a 4k cell takes it.
+   - Built (#950): `compat/ae2/Ae2Cells` with `BasicCellRefusesBlocksMixin`; the Resonium cells are the item tag
+     `#exile_core:storage/holds_blocks`; `Ae2BeamGameTest.onlyTheResoniumCellHoldsBlocks` (with `-PwithAe2`). The
+     annihilation plane part stays with #2647.
 2. **Drawers count as stockpiles; chests refuse blocks**
    - What: Core's `StockpileAccess` reads a drawer controller as one stockpile. Chests, vaults and placed backpacks refuse blocks.
    - Why: drawers are the Act 3 stockpile (#76); craft-from-nearby and town storehouses must see them.
@@ -116,12 +119,20 @@ chamber and spatial anchor.
      (#49). Both mods are cut; nothing of Tom's can be crafted or found.
    - Where: Exile Core `compat/ContraptionStores` (a `PackAnimals.addSource` moving-storage source).
    - Docked, AE2 reaches a contraption through Create's portable storage interface and an ME storage bus.
-7. **Starfall craters replace AE2 meteorites**
-   - What: Frontier's crater places sky stone and the press cube, and no budding certus. Then the storage family empties
-     `#ae2:has_meteorites`.
-   - Why: one crater structure (materials.md). Meteorites give early budding certus today, inert before Act 7.
-   - Where: Exile Frontier world generation; `data/ae2/tags/worldgen/biome/has_meteorites.json`.
-   - Done when: no AE2 meteorite generates, and presses come from craters.
+7. **Starfall craters replace AE2 meteorites** (landed 6 Dec 2026 uncompiled, #2490 M16; Ian: "combine them both to
+   serve the same role")
+   - What: one meteorite. The Starfall crater (`exile_frontier:starfall_crater`) is AE2's meteorite structure type under
+     our placement, so it keeps sky stone and the mysterious cube with the inscriber presses; its core is drawn from
+     `#exile_frontier:starfall_core` (Starglass and the fallen materials once #948 registers them; sky stone until then),
+     with no budding certus and no quartz buds. `#ae2:has_meteorites` is emptied, so AE2's own meteorite never places.
+   - Why: one crater structure feeds both AE2's presses and Starglass (#948, #1122). AE2's meteorites gave early budding
+     certus, inert before Act 7.
+   - Where: Exile Core `mixin/compat/ae2/StarfallCoreMixin`; Exile Frontier `worldgen/structure{,_set}/starfall_crater.json`,
+     `tags/worldgen/biome/has_starfall_craters.json`, `tags/block/starfall_core.json` and
+     `data/ae2/tags/worldgen/biome/has_meteorites.json`. AE2's meteorite compass still points at craters (it tracks sky
+     stone, not the structure).
+   - Open: craters stand from world generation, not after the Tolling Ring falls (#2534).
+   - Done when: no AE2 meteorite generates, and presses and Starglass come from craters.
 8. **AE2 P2P: no FE or fluid attunement**
    - What: stop FE and fluid P2P tunnels being attuned by any item with an energy or fluid capability. The tags are
      already emptied.
@@ -210,6 +221,8 @@ chamber and spatial anchor.
    physical stations; only the crafting upgrade stays, sized by `CraftGrid` (#96).
 
 ## Unfinished or unverified
+
+- #76: Recipe gates were restored in the committed data after later rewrites replaced them. The `c:dusts/resonium` tag still includes amethyst as the #1528 stand-in, and drawer trims, Core integration, AE2 cell filtering, drawer styling and in-world verification remain open. The storage generator and later recipe rewrite pipeline disagree; preserve these gates when regenerating.
 
 - No game launch: the AE2 transform `circumstance` fluid form, the Curios slot and entity file shape and the
   Sophisticated `backpack_upgrade` type for the netherite tier are written from the mods' formats, not tested in game.

@@ -115,6 +115,8 @@ Config: none. `neovitae-server.toml` only tunes Spiritus, the crafter and ritual
    What: drop the rituals, Spiritus, arrays, flask and Tabula Vitae chapters (Modonomicon category files are data and
    can be overridden) and point sigil pages at the apparatus. Why: the book teaches cut content. Where:
    `data/neovitae/modonomicon/books/guide/**`, later the Ledger (#45). Done when the book shows only kept content.
+   Done 2026-12-09 (#1366): `tools/progression/generators/vitae/vitae_guide.py` writes the overrides from the ledger's
+   cuts and recipe rules (regen.sh runs it); passing mentions in kept pages are rewritten in one_resonance's lang.
 
 ## Requests to other families
 

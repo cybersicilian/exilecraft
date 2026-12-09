@@ -9,14 +9,19 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -27,6 +32,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BestiaryGameTest {
     private static final ResourceLocation ZOMBIE = BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ZOMBIE);
+    private static final ResourceLocation COW = BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.COW);
+    private static final String WHEAT = BuiltInRegistries.ITEM.getKey(Items.WHEAT).toString();
 
     private BestiaryGameTest() {}
 
@@ -117,6 +124,57 @@ public final class BestiaryGameTest {
         if (!creeper.flees().known().contains("minecraft:cat") || !creeper.hunts().known().contains(Ecology.PEOPLE)
                 || !frog.hunts().known().contains("minecraft:slime")) {
             helper.fail("Creepers hunt you and flee cats, frogs eat slimes, got " + creeper + " and " + frog);
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** #1817: a cow's foods are read off the cow itself (it breeds on wheat, not stone). */
+    @GameTest(template = "empty")
+    public static void dietReadsWhatACreatureEats(GameTestHelper helper) {
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        List<String> foods = Diet.of(cow);
+        cow.discard();
+        if (!foods.contains(WHEAT) || foods.contains(BuiltInRegistries.ITEM.getKey(Items.STONE).toString())) {
+            helper.fail("A cow eats wheat and not stone, got " + foods);
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** #1817: learned foods, counts and first sightings survive a save and load; a fake player learns nothing. */
+    @GameTest(template = "empty")
+    public static void studiesKeepFoodsThroughSaving(GameTestHelper helper) {
+        BestiaryStudies before = new BestiaryStudies();
+        before.add(COW, 3);
+        if (!before.learnFood(COW, WHEAT) || before.learnFood(COW, WHEAT)) {
+            helper.fail("A food is new once, then known");
+            return;
+        }
+        before.noteSeen(COW, "minecraft:plains");
+        BestiaryStudies after = new BestiaryStudies();
+        after.deserializeNBT(helper.getLevel().registryAccess(), before.serializeNBT(helper.getLevel().registryAccess()));
+        if (after.count(COW) != 3 || !after.knowsFood(COW, WHEAT) || after.knowsFood(ZOMBIE, WHEAT)
+                || !"minecraft:plains".equals(after.seenIn(COW))) {
+            helper.fail("Saving lost the studies: count " + after.count(COW) + ", seen in " + after.seenIn(COW));
+            return;
+        }
+        BestiaryNature.readNow(helper.getLevel().getServer());
+        BestiaryEntry page = BestiaryBook.of(COW).orElse(null);
+        // a cow folded under another species' page keys its foods there, so only its own page is checked
+        if (page != null && page.entity().equals(COW.toString())) {
+            List<String> partial = Diet.known(page, after, false), full = Diet.known(page, after, true);
+            if (!partial.equals(List.of(WHEAT)) || !full.containsAll(partial)) {
+                helper.fail("The page should name only the learned wheat until full, got " + partial + " / " + full);
+                return;
+            }
+        }
+        ServerPlayer p = player(helper);
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        Diet.offer(p, cow, new ItemStack(Items.WHEAT));
+        cow.discard();
+        if (Bestiary.studies(p).knowsFood(COW, WHEAT) || Bestiary.studies(p).count(COW) != 0) {
+            helper.fail("A fake player learned a food by offering it");
             return;
         }
         helper.succeed();

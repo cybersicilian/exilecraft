@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_wilderness:chipped/chalk",
+    "#exile_wilderness:chipped/petrified_wood",
+    "exile_wilderness:flinty_chalk",
+    "exile_wilderness:cobbled_petrified_wood",
+    "exile_wilderness:mossy_petrified_wood_bricks"
+  ]
+}

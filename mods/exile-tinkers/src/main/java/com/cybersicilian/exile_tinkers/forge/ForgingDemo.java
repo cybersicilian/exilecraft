@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
@@ -49,7 +48,7 @@ public final class ForgingDemo {
             return 0;
         }
         BlockPos at = player.blockPosition().relative(player.getDirection(), 2);
-        player.serverLevel().setBlockAndUpdate(at, Blocks.ANVIL.defaultBlockState());
+        player.serverLevel().setBlockAndUpdate(at, Forge.IRON_ANVIL.get().defaultBlockState());
         player.serverLevel().setBlockAndUpdate(at.above(), Forge.WORKPIECE.get().defaultBlockState()
                 .setValue(WorkpieceBlock.FACING, player.getDirection().getClockWise()));
         long now = player.serverLevel().getGameTime();

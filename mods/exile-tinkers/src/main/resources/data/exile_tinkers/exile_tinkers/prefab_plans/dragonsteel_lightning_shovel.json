@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:dragonsteel_lightning_shovel",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:pick_head",
+    "tconstruct:tool_handle",
+    "tconstruct:adze_head"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonsteel_lightning_ingot"
+    },
+    {
+      "item": "iceandfire:dragonsteel_lightning_ingot"
+    },
+    {
+      "item": "iceandfire:lightning_dragon_blood"
+    }
+  ]
+}

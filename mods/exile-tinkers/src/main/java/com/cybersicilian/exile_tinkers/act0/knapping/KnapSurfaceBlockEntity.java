@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
@@ -87,8 +90,13 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     /** Sets up a freshly laid surface. */
     void lay(ItemStack stone, KnapTable.Stone row) {
+        lay(stone, row, KnapTable.materialOf(row, stone));
+    }
+
+    /** As {@link #lay(ItemStack, KnapTable.Stone)}, of a material already read ({@link KnapTable#materialOf}). */
+    void lay(ItemStack stone, KnapTable.Stone row, String material) {
         this.source = stone.copyWithCount(1);
-        this.material = row.material();
+        this.material = material;
         this.display = row.display();
         this.chips = KnapGrid.FULL;
         this.pattern = null;
@@ -101,13 +109,13 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     void cycle(ServerPlayer player) {
         List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         if (patterns.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return;
         }
         int current = indexOf(patterns, pattern);
         int next = KnapGrid.next(chips, masks(patterns), current);
         if (next < 0) {
-            Cue.no(player, worldPosition);   // no other head fits the chips left
+            Cue.no(player, worldPosition, Why.DONE);   // no other head fits the chips left
             return;
         }
         choose(patterns.get(next));   // the new head's outline appears on the stone
@@ -124,7 +132,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             // The first chip struck picks the head: the first on the wheel that does not keep it.
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
-                Cue.no(player, worldPosition);
+                Cue.no(player, worldPosition, Why.PLACE);
                 return false;
             }
             chosen = patterns.get(i);
@@ -132,6 +140,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         }
         BlockState look = display.defaultBlockState();
         KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
+        if (strike.outcome() != KnapGrid.Outcome.EMPTY) Beats.beat(player, WorkBeat.STRIKE, "knapping");   // the body's beat (#2884)
         double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
         double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
         double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;
@@ -160,6 +169,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    // graded by its nicks, as a whittled piece is ("Plain, knapped by Ian")
+                    Medium.STONE.stamp(player, head, material, KnapGrid.nicks(strike.chips(), chosen.mask()), true);
                     com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);
@@ -205,9 +216,10 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         sync();
     }
 
-    private static Component headName(@Nullable ResourceLocation id) {
-        return id == null ? Component.empty()
-                : Component.translatable("exile_tinkers.knapping.pattern." + id.getNamespace() + "." + id.getPath());
+    /** The chosen head's own name ("Knife Blade"), for the preview's label; empty before one is chosen. */
+    public Component headName() {
+        return pattern == null ? Component.empty()
+                : Component.translatable("exile_tinkers.knapping.pattern." + pattern.getNamespace() + "." + pattern.getPath());
     }
 
     private static int indexOf(List<KnapTable.Pattern> patterns, @Nullable ResourceLocation id) {
@@ -239,9 +251,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         writeShared(tag);
         tag.putString("Material", material);
-        if (pattern != null) {
-            tag.putString("Pattern", pattern.toString());
-        }
         if (!source.isEmpty()) {
             tag.put("Source", source.save(registries));
         }
@@ -258,9 +267,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         if (tag.contains("Material")) {
             material = tag.getString("Material");
         }
-        if (tag.contains("Pattern")) {
-            pattern = ResourceLocation.tryParse(tag.getString("Pattern"));
-        }
+        pattern = tag.contains("Pattern") ? ResourceLocation.tryParse(tag.getString("Pattern")) : null;
         if (tag.contains("Source")) {
             source = ItemStack.parse(registries, tag.getCompound("Source")).orElse(ItemStack.EMPTY);
         }
@@ -270,6 +277,9 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     private void writeShared(CompoundTag tag) {
         tag.putLong("Chips", chips);
         tag.putLong("PatternMask", patternMask);
+        if (pattern != null) {
+            tag.putString("Pattern", pattern.toString());   // the client names the head over its preview
+        }
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
         target.write(tag);
     }

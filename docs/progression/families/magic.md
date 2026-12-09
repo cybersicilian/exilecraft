@@ -87,13 +87,18 @@ Each: title line, then what, why, where, done when.
    What: CEI's `create_enchantment_industry:experience` is renamed and retextured Liquid Resonance, and its source becomes
    Resonium and the Resonance machines. Why: design.md "What the pack removes"; the amethyst + lapis mixer recipe is a
    stand-in. Where: resource pack (#32), `data/create_enchantment_industry/recipe/mixing/liquid_resonance.json`.
-   Done when Resonium's machine makes it and the stand-in recipe is gone.
+   Done when Resonium's machine makes it and the stand-in recipe is gone. **State** (#121 audit, 2026-12-09): reframed by
+   Ian (2026-12-05, #2387): Experience Lanterns harvest it from what orbs would carry, and 4 Resonance Berries mix it;
+   the name and look are #32. The amethyst + lapis mixer recipe stays as the interim source until Resonium is an item
+   (#948). Ledger row flipped to keep (#2644).
 2. **Blaze Enchanter and Forger through the Tinkers bridge**
    What: their enchantments land as Tinkers modifiers. Why: Apothic Enchanting is automated by CEI through the bridge.
    Where: Exile Tinkers (#81). Done when a belt-fed blaze enchanter applies a bridged modifier to a Tinkers tool.
+   **Done** (#2499): their books become Tinkers modifier crystals at the vise (Exile Tinkers vise/WorktableWork).
 3. **Iron's mana reads Exile Core stats**
    What: `max_mana` and `mana_regen` come from Core stats (gear traits, implants, Resonant Soul). Why: mana is Resonance
    the body holds (Magic tab). Where: Exile Core compat (#81, #19). Done when only Core changes the mana pool.
+   **Done** (#2499): Exile Core compat/irons/IronsResonance; capacity from focus picks and any gear or implant naming it.
 4. **Inscription refuses a school before its act**
    What: the inscription table won't bind a scroll whose school opens after the player's act. Why: loot boss scrolls
    (the Lich's blood spells at Act 4) can reach a player early; casting once is fine, binding is not. Where: Core hook on
@@ -102,23 +107,30 @@ Each: title line, then what, why, where, done when.
 5. **Channeling and Arcana XP from Iron's Spells**
    What: casting trains Channeling; writing scrolls and inscribing trains Arcana. Why: nothing trains them yet
    (docs/wiring.md). Where: Exile Core compat on Iron's cast and inscribe events (#99). Done when each action pays XP.
+   **Done** (#99): IronsSpellcraft.onCast and onInscribe pay through ActXpTable.
 6. **Tomes and foci replace Iron's books and spell wheel**
    What: Field tome, Grimoire, Codex and the wands and staves become Exile Tinkers items (the Tinkers sky, earth, ichor
    and ender staffs are the focus bases, per gear); the three Iron's stand-in books are then cut. Why: Magic tab. Where:
    Exile Tinkers (#89, #38). Done when a tome turns pages by scroll wheel and the stand-ins are cut.
+   **Settled** (#89, #2499): the three Iron's books stay as the tomes (recipes rewritten), the spell wheel is how a
+   tome's pages turn (SpellWheelKitMixin, #340), and Iron's staves are cut for Tinkers foci.
 7. **Retire Iron's alchemist and blood cauldrons**
    What: elixirs, fire ale, caster's tea, ice venom and blood vials become Exile Core draughts and coatings. Why: one
    brewing system. Where: Exile Core alchemy (#63, PR #87). Done when both cauldrons are cut and nothing needs them.
+   **Settled** (#216, #2499, #2500): the alchemist cauldron is hidden (scroll washing is Core's cauldron); the elixirs,
+   fire ale and caster's tea are cut for draughts and flasks; the blood cauldron stays, the blood vial's only source.
 8. **Arcane essence becomes Resonium salts**
    What: merge `irons_spellbooks:arcane_essence` into Core's Resonium salts. Why: one Resonance reagent. Where: Core
    items (#81), magic ledger. Done when essence is a `merge` row with a working conversion.
+   **Settled** (#2499): essence is kept as Iron's one reagent; folding it waits on Resonium salts as an item (#948).
 9. **Per-spell config by act**
    What: dump Iron's spell ids and write `data/irons_spellbooks/irons_spellbooks_spell_config/<spell>.json` where a spell
    breaks a rule. Why: the content index has no spell ids; nothing was written blind. Where: a dev instance (#3).
-   Done when every spell has a school and act, and rule-breakers are disabled.
+   Done when every spell has a school and act, and rule-breakers are disabled. **Open**: tracked in #2647.
 10. **Iron's lore books in the Ledger**
     What: chronicle, ruined, chained and unchained books and the archevoker logbook log as Ledger lore. Why: guide and
-    lore books live in the Ledger. Where: Exile Core Ledger (#45). Done when reading one logs it.
+    lore books live in the Ledger. Where: Exile Core Ledger (#45). Done when reading one logs it. **Open**: #45 closed
+    with the Ledger's own books; nothing logs Iron's yet. The rows now point at #2647.
 
 ## Requests to other families
 

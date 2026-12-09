@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): earthworms, dug from wet ground after rain (loot_modifiers/earthworms_after_rain). Tide's own bait data gives their speed; this entry says they drown, not burn, so they do nothing in lava.",
+  "item": "fishofthieves:earthworms",
+  "speed_bonus": 1,
+  "luck_bonus": 0
+}

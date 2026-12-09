@@ -61,6 +61,8 @@ public record PlaceSync(Building building, String place, String region, String w
     private static volatile PlaceSync current = EMPTY;
     private static volatile long changedAt;
     private static volatile long arrivedAt;
+    /** Client side: whether the last arrival was onto water alone (a river or lake, the land round it unchanged). */
+    private static volatile boolean waterLed;
     /** Client side: when each name last came into view, so walking a riverbank doesn't pop the river's name each step. */
     private static final Map<String, Long> ARRIVED = new HashMap<>();
     /** The same name pops at most this often. */
@@ -94,22 +96,33 @@ public record PlaceSync(Building building, String place, String region, String w
      * into) that hasn't come into view in the last minute. Leaving a place, back to the one round it, isn't arriving.
      */
     private static boolean arrived(PlaceSync was, PlaceSync now, long t) {
-        boolean any = false;
+        boolean land = false;
+        boolean water = false;
         if (!now.building().none() && now.building().key() != was.building().key()) {
             Long last = ARRIVED.put("building:" + now.building().key(), t);
-            any = last == null || t - last > REPEAT_MS;
+            land = last == null || t - last > REPEAT_MS;
         }
-        for (String name : List.of(now.place(), now.region(), now.water())) {
+        List<String> names = List.of(now.place(), now.region(), now.water());
+        for (int i = 0; i < names.size(); i++) {
+            String name = names.get(i);
             if (name.isEmpty() || name.equals(was.place()) || name.equals(was.region()) || name.equals(was.water())) {
                 continue;
             }
             Long last = ARRIVED.put(name, t);
-            any |= last == null || t - last > REPEAT_MS;
+            boolean fresh = last == null || t - last > REPEAT_MS;
+            if (i == 2) { // the water
+                water |= fresh;
+            } else {
+                land |= fresh;
+            }
         }
         if (ARRIVED.size() > 256) {
             ARRIVED.clear();
         }
-        return any;
+        if (land || water) {
+            waterLed = water && !land; // #2562: stepping onto a river heads the banner with the river's name
+        }
+        return land || water;
     }
 
     /** Client side: the latest sync (EMPTY before the first, or after leaving the overworld). */
@@ -127,10 +140,16 @@ public record PlaceSync(Building building, String place, String region, String w
         return arrivedAt;
     }
 
+    /** Client side: whether the banner's heading is the water: the last arrival was onto a river or lake alone. */
+    public static boolean waterLed() {
+        return waterLed;
+    }
+
     /** Client side: forget it on leaving a world. */
     public static void clear() {
         current = EMPTY;
         arrivedAt = 0;
+        waterLed = false;
         ARRIVED.clear();
     }
 }

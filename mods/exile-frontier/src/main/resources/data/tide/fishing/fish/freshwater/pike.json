@@ -2,13 +2,6 @@
   "bucket": "tide:pike_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/boreal",
-        "#exile_frontier:fishing/frozen"
-      ]
-    },
-    {
       "type": "tide:seasons",
       "seasons": [
         "spring",
@@ -32,6 +25,13 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/boreal",
+        "#exile_frontier:fishing/frozen"
+      ]
     }
   ],
   "display_data": {

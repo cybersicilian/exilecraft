@@ -1,0 +1,39 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "utility",
+  "description": "book.neovitae.guide.utility.blood_lantern.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "neovitae:blood_lantern"
+  },
+  "name": "book.neovitae.guide.utility.blood_lantern.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.utility.blood_lantern.intro.text",
+      "title": "book.neovitae.guide.utility.blood_lantern.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.utility.blood_lantern.warding.text",
+      "title": "book.neovitae.guide.utility.blood_lantern.warding.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 8,
+  "x": 5,
+  "y": 0
+}

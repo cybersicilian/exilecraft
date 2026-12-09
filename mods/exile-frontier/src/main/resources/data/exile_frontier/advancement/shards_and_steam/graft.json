@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:peach_seed"
     }
   ],
   "parent": "exile_frontier:shards_and_steam/root",

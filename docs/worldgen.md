@@ -68,9 +68,13 @@ blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Fr
 ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
 must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
 within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The land round the Foundry out to 192 blocks is the **Grove of Einhar**, a privileged place with a biome of its own,
+the order's old coppice; Frontier builds Einhar's Oak and grave, his lodge, the colliers' hearth and a name stone by
+the Wake Road with the Foundry ([grove-of-einhar.md](grove-of-einhar.md)).
 Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
 2026-12-02).
-The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
+The Descent's landing under the Foundry, in the Undergarden (`foundry/Below`; the Foundry's lore is
+[lore/foundry.md](lore/foundry.md) § Canon), is built a few seconds after first start, once its chunks have generated under
 a ticket, never on the start-up tick (#424).
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
@@ -106,28 +110,57 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   the height being tried instead is further off wherever one hides a y (Tectonic's mountain ridges, a noise with
   `y_scale` 1): on BC2027, `/exile_wilderness drainage bench` found 187 of 1,500 heights different, and over 300 cells
   the plain read 2.3 blocks from the real ground on average (97 at worst) against the cached read's 0.8 (17 at worst,
-  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
-  and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
-  worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
-  the climate's humidity.
+  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of
+  the smooth density, then its value on the noise cells' corners, with the top block where the line between two
+  corners crosses zero, as chunk fill interpolates a cell; #1619: bisecting the point density read about a block low):
+  the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at worst from this
+  pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. A cell's ground is the
+  lowest of a 3 x 3 square of columns over it (the centre read the long way, the rest searched from it), so in jagged
+  peaks the plan stands water where the land's hollows are, not on a column that happened to land on a crag (#1620).
+  Rain is the climate's humidity (at the centre).
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
-- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
-  it has a stream, about 350 km of them on seed 2027's disc. Width grows with the square root of what it carries over
-  `width_area`: a creek about 4 blocks wide at its head, 7 once it carries 40 cells, 14 at 200 (what makes a river),
-  32 at the widest, from about 1,000 (Ian, 2 Dec: "Streams and rivers should be generally wider please; 4 blocks wide
-  ain't nothing. (though small creeks can be that small)"). On seed 2027 about a quarter of the stream cells are under
-  5 wide, where three in five were before. Water deepens with width up to 4 blocks. Width is laid when a chunk carves,
-  so change it before a world is started, or old and new land meet at a seam. A stream's water top is its cell's
-  ground less one, so it runs in a shallow bed; it never rises downstream.
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (8) cells of
+  it has a stream (12 until 1 Dec, about 350 km of them on seed 2027's disc; lowered so the network is as dense as
+  Streams Reflowing's, most small valleys carrying one). Width grows with the square root of what it carries over
+  `width_area` (8, kept equal to `stream_area` so only a headwater is a creek): about 4 blocks at its head, 8 once it
+  carries 40 cells, 18 for a river (200 cells), 32 at the widest, from about 670 cells (Ian, 2 Dec: "Streams and rivers
+  should be generally wider please; 4 blocks wide ain't nothing. (though small creeks can be that small)"; before,
+  1 Dec: "streams should be wider", then "still very unimpressive rivers compared to the streams mod"). A river runs up
+  to five deep. Width is laid when a chunk carves, so change it before a world is started, or old and new land meet
+  at a seam. It never rises downstream.
+- **Course** (`Reach`, `TerrainLattice`). The plan's cells only say where water goes; between them each stretch is
+  fitted to the land, the way the water would find it. The ground is read on an 8-block lattice from the terrain
+  noise (each node searched from its neighbour's answer, a handful of density readings where the land is smooth;
+  tiles of 64 blocks kept in a bounded cache). A stream runs from the midpoint it shares with each cell flowing in to
+  its cell's node, and on to the midpoint it shares with the next: each stretch takes the cheapest way through the
+  low ground of a corridor around the straight line (Dijkstra on a 2-block grid, high ground and straying both
+  costing), smoothed, then winds from side to side (about 3 blocks either way at a head, up to 6; wavelength 26
+  blocks and longer for wider water; less on steep runs; never up the valley's side; `bow` scales it). Its water top
+  follows the ground along the path: level with it (flush with the land), stepping down where the ground does,
+  never rising, kept between the levels its ends are given and ramped into the lower one at no more than a block
+  in two; where the ground rises ahead it cuts through. Where the lattice's ground falls faster than a block in four
+  it is read for itself along the path, 4 blocks either side (the lattice blurs a cliff into an 8-block ramp, so a
+  stream used to step down a notch it cut in the cliff's top): the water holds to the lip and falls from it. Where stretches meet, the water stands as high as the
+  ground there, held between the plan's levels for the cells either side, so both agree. The width wanders a
+  quarter about its trend and narrows to 0.6 down steep runs; the bed is U-shaped (deepest mid-stream, a block at
+  the edges), and a fall of two or more digs a plunge pool up to three deeper below it, half as wide again as the
+  stream under a fall of three or more. Every column still depends
+  only on the plan, the seed and the terrain noise, so neighbouring chunks carve the same stream.
 - **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
   source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
   runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
   turned downstream, and vanilla's own fluid push carries what floats: on the #1579 boot a dropped stick ran 41 blocks
   down a brook in 12 seconds. Sodium asks the same call but has not been looked at in the pack (#1579). A boat is
   pushed the same way; at 4 blocks a brook has room for one, though none has yet been seen afloat on one (#1579).
-  Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay still. This is
-  the look Streams Reflowing gave (judged from its gallery, not its code).
+  Where it steps down a block, the upper water spills over the lower as a sheet of flowing water thinning a level a
+  block, so the surface slopes down the step over seven blocks; a step of two or more falls as a curtain to the
+  lower water (`Spill`). Each sheet block holds the amount vanilla's spreading would give it and flowing water over
+  water never spreads, so none of it moves when the chunk wakes; sheets are worked out over the painted plan, so a
+  spill across a chunk edge matches. A sheet keeps the stream's heading too; a curtain keeps vanilla's downward
+  pull. A stream stands at its planned top over ground a block or two lower, on low levees; where the ground falls
+  further, it falls in. Lakes stay still. This is the look Streams Reflowing gave (judged from its gallery and its
+  config's descriptions, never its code).
 
   On the client it is alive (`client/stream`: `StreamEffects`, `FloatingParticle`, `SprayParticle`; our own sprites,
   drawn by vanilla's rules in `tools/textures/stream_particles.py`). Where water falls, foam spreads on the pool and breaks up as it rides a few blocks down,
@@ -141,9 +174,25 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
   `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
   halves the odds; sounds play at any setting.
-- **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
-  beside it and one more for each block out, up to `tunnel_cover` blocks, so a cut through rising ground opens into a
-  small terraced valley rather than a slot. Never under a tree, into anything built, or where it would let a pond out.
+- **Valley sides** (`Reach.rise`, `Channel.Columns.shapeBanks`, `Banks`). The land out to 12 blocks beyond the water
+  takes its shape from the nearest stretch of it (each stream column's nearest reach sample handed out across the
+  painted box in two raster passes: 25 microseconds a box, where stamping a 12-block skirt round every sample cost
+  1.2 ms): on a straight run the side may stand about a block over the water for each block out (0.85 to
+  1.45, wandering from place to place so it reads as earth, not stairs); through a bend the outside is a cut bank up
+  to two and a half times as steep, and the inside a floodplain level with the water, as wide as the stream's
+  half-width and a block more, before it rises gently. Ground over that is cut down to it, at most `tunnel_cover` (8) blocks by the water and
+  less further out, nothing at 12, so the cut meets the untouched land without a step and higher ground stands over
+  it as a gorge's wall; ground already lower is left as the terrain made it. Never under a tree, into anything
+  built, or where it would let a pond out. The cross-section is the one delvr's MIT-licensed Streams gives its
+  rivers (a reach sloping two a block on a meander's outside and lying flat for several blocks on its inside), read
+  from its source (github.com/delvr/Farseek-Mods); before 1 Dec's second look, only ground steeper than one to two
+  blocks a block was cut, five blocks out, so a stream ran in a ditch.
+- **Shores** (`Shores`). Along wide, slow reaches (five blocks and more, no step near) gravel and sand bars grow in
+  from a bank in places and islands stand mid-stream, the biggest crowned with grass, always with water running
+  between; at a low waterline the bank turns to gravel or
+  coarse dirt in patches; bare dirt from a levee or a cut grows grass again; the banks carry short and tall grass and
+  ferns, sugar cane where it's warm; lily pads float on slow wide water and seagrass grows in pools three deep.
+  Never on a spill; nothing on frozen ground.
 - **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
   over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim. Either
@@ -153,8 +202,18 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
-- **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
-  tunnel with `headroom` of air; less than that, the ground is cut open over it. It comes out where the land falls
+- **Lake shores** (`Channel.lakeAt`, `LakeShores`). Ian, 2026-12-04, of a lake cut square and walled off above a ravine: "your
+  bodies of water have straight edges and are shit". A lake is no longer its cells' 32-block squares: each column
+  blends its four nearest cells (lake 1, dry 0) at a point the seed wanders up to 0.3 of a cell, and is lake from a
+  blend of 0.35, so corners round, edges meander and the footprint reaches a little past the cells; mostly the shore
+  is where the ground rises over the water. Where the land past the footprint is lower than the water, it rises to
+  meet it as a sloped rim (`LakeShores`): the column beside the water level with its top, each block out one to two lower
+  (noise picks the slope), out to 6 blocks and at most 40 blocks of fill, with its own surface block on top. A lake's
+  seal now runs down to the ground (64 at most) instead of hanging 8 blocks. Laid when a chunk carves, so lakes
+  already generated keep their squares.
+- **Underground.** Where a stream's planned top is more than `tunnel_cover` (8; 5 until 1 Dec's second look) blocks
+  below the ground it runs in a tunnel with `headroom` of air; less than that, the ground is cut open over it, a
+  gorge where it is deep. It comes out where the land falls
   below its level again, as a spring in a hillside.
 - **Carving** (`DrainageFeature`, last of the top-layer step in every overworld biome; `Carve`). Each chunk carves its
   own columns from the plan, so neighbours agree across their edge whichever generates first. Reaches are Bezier
@@ -162,9 +221,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
-  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
-  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Rivers** (`Rivers`, `geo/drainage/RiverHeading`). Ian, 2 Dec: "Rivers should ideally have flows". The top two
+  blocks of a river biome's sea-level water are laid as running water too, so a river shows the flowing texture, has the
+  streams' bubbles and leaves, and carries a boat someone steers (#1581). Downstream is the way the land drains there
+  (`Channel.drift`, the four nearest cells blended), bent within about 70 degrees to the heading with the most open
+  water ahead, so it follows the river's own bends. Only the top two, because vanilla's fish and squid spawn only under
+  plain water. Laid as chunks are made, so older chunks keep their plain rivers.
+- **Currents** (`Currents`). Streams and the top of rivers carry what floats in them by their running water. A river's
+  deeper water, and all of it in older chunks, is plain, so there items, mobs, an empty boat and a swimming player are
+  pushed the way the land drains, at `current`. Fish and squid hold; lakes are still.
 - **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
   where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
   the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
@@ -186,10 +251,43 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   (#1619), and solves it in 0.2 s; the reading is 0.8 blocks off the ground on average, 5 at worst. 10,579 stream
   cells (about 340 km) in about 1,270 courses (65 of them rivers), 738 lakes over 8 km² (307 drain underground),
   15,557 wet cells, 1,038 of them under ground.
-- **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
+- **Water life.** Streams and lakes lie in land biomes, so open water there borrows a river biome's fish
+  (`WaterLife`, `SurfaceWater`, `SurfaceWaterFishMixin`; docs/progression/families/fishing.md, "Planned water").
+- **Not yet.** Streams have no river biome of their own for land spawns by water (ducks, frogs); our microbiome pools (kettle
   ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
-  first read is slow (#1619); planned lakes in jagged peaks carve dry, so a planned body is only announced where there
-  is water at hand (#1620).
+  first read is slow (#1619); a planned lake that would carve fewer than two ground-lattice nodes (8 x 8 columns each)
+  under its top gets no name (`Watercourses.CARVED_NODES`, #1620), and a planned body is only announced where there
+  is water at hand.
+
+## Lava
+
+Ian, 2026-12-07: "I'd love it if you added lava streams for volcanoes or other accents as you need". Lava streams ride
+the water's plan (`geo/drainage/LavaPlan`, `LavaChannel`, `world/drainage/Lava`, `LavaCarve`; data in
+`data/exile_wilderness/drainage/lava.json`; JUnit `LavaPlanTest`).
+
+- **Vents.** A cell of the drainage grid that no neighbour stands over, at least `vent_rise` (40) blocks above the sea,
+  whose ground is in a `#exile_wilderness:lava_vents` biome (Terralith's volcanic peaks, volcanic crater and caldera,
+  all in the Outlands), holds a vent `vent_chance` (0.7) of the time, highest first, no two within `vent_spacing` (4)
+  cells. The tag is the hook for other accents: a biome added to it grows vents on its summits.
+- **Flows.** Each vent sends up to `flows` (3) flows down its steepest flanks, each at least two of the eight headings
+  from the others, then down the water's own way to the sea. Lava never climbs. A flow ends **quenched** where the
+  next cell holds water (a stream, lake or the sea), **joined** where it runs into another flow no higher than it, or
+  **cooled** after `min_cells` to `max_cells` (4 to 12) cells or where the way ahead climbs.
+- **Course.** Node to node through its cells as the streams' `Reach`es (low ground, winding at `wind` 0.5 of a
+  stream's swing, stepping down with the land), `min_half_width` 1.2 at the vent widening to 3.2 over `spread` 6 cells,
+  at most `depth` 2 deep on a basalt bed with magma in patches. More than `tunnel_cover` of ground over it makes a lava
+  tube with the streams' headroom. It is running lava (`StreamLavaBlock`: plain lava with the streams' sixteen
+  headings, drawn flowing downhill by `StreamFlowMixin`); where it steps down a block it spills as sheets of 6, 4 and
+  2 (lava thins two a block; `SpillPlan.of(cols, 2)`), and a taller step falls as a curtain, so nothing moves when the
+  chunk wakes. Finite, as every fluid here: a bucket empties it for good.
+- **Front.** Past its last node a flow's front is a tongue (most of the way toward the water that quenched it, half way
+  toward the cell it cooled short of) or a lobe running straight on: two blocks of crust, basalt with blackstone and
+  smooth basalt in patches, obsidian toward water, lumpy. Lava never touches water: a lava column with planned water
+  in it or beside it is crust instead, and any water or air beside the lava is sealed (obsidian against water).
+- **Scorch.** Within `scorch` (4) blocks of the lava, trees and plants are burnt off (lava sets fire to what grows
+  near it), snow melts, the brink is basalt and dirt past it coarse dirt.
+- **Not yet** ([#2728](https://github.com/cybersicilian/exilecraft/issues/2728)): no boot has looked at it; the log line "Lava: N vents send N flows" says how many there are.
+
 
 ## Ores: one table, keyed to the acts
 
@@ -200,8 +298,8 @@ the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fai
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
 **Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
-`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore, only
-in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore over
+the whole map (held to its own rocks, below, and tried that much oftener there), only in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
 with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
@@ -259,6 +357,35 @@ so Nether vents seen from Act 4 are a promise, like the deep diamond below.
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
 
+### Country rock
+
+The stone under a region is one kind (#1775), so its cliffs, riverbeds and boulders match. Each ecoregion (the 640-block
+clumps the biomes share, `RingCells.ecoregionOf`) draws a rock by weight from `country_rock` in Exile Wilderness's
+`rings/overworld.json`. `exile_wilderness:country_rock` (`world/rock/CountryRockFeature`, the first generation step, so
+structures and ores come after) turns plain stone to it from about y 32 up. Below that stone and deepslate stay, so
+cobble and the deep ores do too. A rock whose mod isn't loaded leaves its regions plain stone. Every rock is in
+`#minecraft:base_stone_overworld` and `#minecraft:stone_ore_replaceables` (`everyCountryRockTakesOre`), so every plain
+vein forms in all of them; only the rich deposits are held to rocks (`DEPOSIT_ROCKS` in `datapacks/tools/gen_ores.py`).
+Vanilla's upper granite, diorite and andesite blobs are removed. Against land generated before it (world update 2) the
+rock frays into the old stone over 11 blocks; a chunk already whole is never changed.
+
+| Rock | Weight of 22 | Rich deposits | Gems whose home is that rock |
+|---|---|---|---|
+| Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
+| Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
+| Diorite | 2 | Copper, gold, nickel | none |
+| Andesite | 2 | Copper, redstone | none |
+| Tuff | 2 | Redstone, diamond | none |
+| Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
+| Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
+| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
+| Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
+
+Gem homes are biomes and sites (`docs/progression/gems.json`) and don't move with the country rock: the last column says
+which gems belong to a rock of that kind, not that every region of it has them. Deposits are drawn by the region's rock
+even in old land, where the stone above is still plain.
+
 ## Structures
 
 Three kinds, one look: the rebuilt vanilla structures, our own ruins and landmarks, and other mods' structures brought in line.
@@ -285,7 +412,7 @@ structure's content stays where the ledger put it.
 | Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
 | Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
 | Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
-| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal: a gatehouse over a newel stair to a vault with twelve frames round a lava well, the stronghold's corridor and library chests, the order's record, silverfish in the walls. Three in the Hardlands; eyes of ender fly to the nearest (LandmarkLocate). Strongholds are gone (Ian, 2026-12-01: "Ditch strongholds"; YUNG's Better Strongholds cut). Its guardian (a boss arena; the frames take eyes once it falls, replacing the Wither flag; Ian, 2026-11-29) is still to come | Built (guardian planned) |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal: a gatehouse over a newel stair to a vault with twelve frames round a lava well, the stronghold's corridor and library chests, the order's record, silverfish in the walls. Three in the Hardlands; eyes of ender fly to the nearest (LandmarkLocate). Strongholds are gone (Ian, 2026-12-01: "Ditch strongholds"; YUNG's Better Strongholds cut). Its guardian (a boss arena; the frames take eyes once it falls, replacing the Wither flag; Ian, 2026-11-29) is still to come; the frames' lock is built (`SealedGateLock`, #1543) and waits for the Wither until a guardian is named in `#exile_frontier:sealed_gate_guardians` | Built (guardian planned) |
 | Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
 | Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
@@ -312,7 +439,8 @@ calls in docs/progression/DESIGN-CALLS.md "structure loot by place"). Rerun it a
 lives in them would start in every ring, by spawn too. `data/exile_wilderness/rings/structures.json` gives such a
 structure its minimum ring, and `RingStructures` (a `tryGenerateStructure` hook, like Frontier's Foundry clearing)
 refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monument (Hardlands) and Conduit Ruin
-(Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
+(Settling), Trek's Sunken City (Frontier), and the adopted story structures (#158): ancient cities and ocean
+monuments, vanilla's and YUNG's (Hardlands, Acts 5 and 6), and trial chambers (Frontier, Act 3). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
 under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
 overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
 strongholds switched off (a random spread at frequency 0, so no ring positions are computed; the Sealed Gate replaces them), End cities on Nullscape's spacing 26 and separation 18, and Trek's
@@ -354,6 +482,71 @@ Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
 
+### Structure motifs: misused blocks become real decor
+
+Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
+actual decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Every structure piece, from any mod and from ours, is rewritten as it is placed:
+after its own processors, before its blocks are set (#1864; a stage of Exile Core's `PieceStages` on `StructureTemplate.processBlockInfos`
+since #1869, Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
+one-for-one swaps by mod stay with #602.
+
+| Motif (`id`) | What the builder placed | What stands instead | Hits (2026-12-02 scan) |
+|---|---|---|---|
+| Railing (`railing`) | An open trapdoor on a floor, its panel over a drop: loft edges, stairwells, galleries, flat roofs | Macaw's balcony rail of the trapdoor's wood, railed on that side (`mcwstairs:{wood}_balcony`) | 2,217 |
+| Shutter (`shutter`) | An open trapdoor flat against a wall, beside glass, a pane, bars or a Macaw's window | Macaw's shutter of its wood, folded back and hinged on the window's side (`mcwwindows:{wood}_shutter`) | 1,428 |
+| Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
+| Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
+| Log strap (`log_strap`) | A flat, straight rail lying on a log (#1451); curved and sloped rails stay rails | An Exile Wilderness log strap | 309 |
+| Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
+| Chair (`chair`, #1865) | A lone stair with no arms and no stair beside it, its open side drawn up to a Handcrafted table (one the `table` motif made or the template's own) | Handcrafted chair of the stairs' wood, facing the table | not in the scan; counted at the next one |
+| Planter (`planter`, #1865) | A block of soil (dirt, grass, farmland) against a wall, boxed in by open trapdoors hugging its open sides; not soil over soil (a bed in the ground), nothing solid on it | Supplementaries' flower box hung on the wall (`face=wall`), the flower or sapling that grew on the soil moved into its middle slot; other plants on the soil and the trapdoors go | 313 |
+| Edge railing (`edge_railing`, #1865) | An open trapdoor one high on a solid floor, its panel facing out of the piece (what lies past it is the next piece's), no wall at its back | The same balcony rail as `railing`: a rail is an upright panel, so it is never worse than the trapdoor whatever the neighbour places | 1,289 |
+| Shelf (`shelf`, #1865) | A row of one to four shut top-half trapdoors with air under them, a wall on one side only that goes on solid and unglazed below, nothing solid over them and a floor within three blocks under | Dusty Decorations' large shelf of the trapdoors' wood (a chiselled variant of Handcrafted's shelf), its back to the wall | part of 5,970 shut top-half trapdoors over air; counted at the next scan |
+
+- **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
+  and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
+  hidden. A modded wood uses Every Compat's copy (`everycomp:hc/{ns}/{wood}_table`, `mws` for Macaw's Stairs, `mcw`
+  for Windows). A wood with no such piece (iron and copper trapdoors, a wood Every Compat skips) keeps its trapdoor:
+  `WoodPieces` (Exile Core `world/decor/`) only answers with blocks the registry holds.
+- **How it reads a piece.** `PieceView` (Exile Core `world/structure/`) holds the piece's blocks in world facing and
+  turns each rewrite back to template facing, so a block that does not rotate itself (a balcony's sides, a table's
+  shape) still stands right in a rotated or mirrored piece. It is the one view of a piece: Exile Core's structure
+  rewrites and then the motifs run over it as stages (`PieceStages`, one mixin), and the piece is written once at the
+  end (#1869). Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
+  placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
+  scene keeps the player's own blocks.
+- **A motif can't crash world generation.** If one throws, the piece keeps its own mod's blocks and the error is
+  logged once per motif (`exile_wilderness/motifs`). A null replacement is ignored (`PieceView.put`). Before this, a
+  curved rail on a log handed the piece a null block and crashed the integrated server on the opening cutscene
+  (2026-12-03).
+- **Left alone, on purpose (#1865 settled each).** Wall panelling (open trapdoors flat on a wall, no window: 10,410)
+  is a texture use, and no decor block does its job. Shutters swung out square to the wall (78): too few to read, and
+  Macaw's shutter has no swung-out state. Ceiling, awning and lintel trapdoors (top-half rows under a ceiling, over a
+  door or a window, or with no floor in reach; ceiling-hung: 2,870) stay: the pack's awnings are cloth, not a
+  trapdoor's wood. L-shaped stair couches and rows longer than 4: Handcrafted's couch corners need the row's turn read
+  both ways, and a long row is a bench or a stand. Fence-gate counters (shut trapdoor over a fence gate: 381): the
+  counter is already a fence gate and a lid, and no kept counter is a single block of any wood. Iron and copper
+  trapdoor railings stay: the pack has no metal balcony. Edge trapdoors stacked two high or with a wall at their back
+  are panelling and stay; tracks on anything but logs stay. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
+  stair), ceilings (solid over more than a quarter of the group), lone rows beside a wall (shelves, awnings), and
+  iron and copper trapdoors (no slab of their own). A floor cut by a piece's edge is judged on the part in each piece.
+- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, chairs
+  next (so they find the tables made), then planters, railings, shutters and edge railings, then log straps and
+  shelves, and floors judge only the shut trapdoors no other motif took.
+- **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
+  own blocks.
+- **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
+  one: Ian's #602 call, "Any kept decor can appear in any ring, and players can take it."
+- **Our own builders use real furniture too.** Ian, 2026-12-07, of the Wake Lodge's stair benches, trapdoor table and
+  barrel nightstands: "you're not properly using furniture in your structure." The motifs only rewrite templates, so a
+  structure built in code never gets them: it furnishes through its decor palette (`exile/decor_palettes/*.json`,
+  `WakeFittings`, `FoundryFurnish`, `pl.decor`), where a stair, slab, fence, trapdoor or barrel stands only as the
+  vanilla fallback for a run without the decor mods. A run of tables or benches is joined after it is placed
+  (`join`), since builders set blocks without neighbour updates. The lodge now has Handcrafted fancy beds,
+  nightstands, a joined table and dining benches; the Foundry archive's reader's stool and reading tables are
+  Handcrafted chairs and tables.
+
 ## Storytelling through the world
 
 Ian, 2026-11-28: the world itself should tell the story, and lore books scattered through it are logged in the
@@ -368,7 +561,7 @@ is the order the story is learned:
 | Along the pylon lines (Acts 0 to 1) | Pylons get less ruined as they near the centre; survey posts with charts that mark the line | The old order ran a network, and it all led to one place |
 | Tuning towers and the first craters (Act 1) | Broken bell frames; a fresh crater after the Tolling Ring falls, with a survey post that saw an old one | Why bells, why stars, what Resonance is |
 | Verdigris ruins and workshops (Acts 2 to 3) | Gearwork seized mid-task, tools laid down, a workshop log stopping mid-sentence | The order didn't fall in battle; their machines failed them |
-| The Sunken Foundry (Act 4) | The order's last great work, sunk on purpose, its furnaces cut into the Nether | What they were reaching for, and what they were hiding from |
+| The Sunken Foundry (Act 4) | The order's last great work, sunk on purpose, its furnaces cut down through the Undergarden into the Nether ([lore/foundry.md](lore/foundry.md)) | What they were reaching for, and what they were hiding from |
 | The deep and the Nether (Acts 5 to 7) | Sealed vaults with archive shelves; fortress altars | The Hollow Star, named for the first time |
 
 Environmental details follow the lore voice rule: nothing is mysterious for its own sake, and every detail could be
@@ -423,7 +616,13 @@ Villages use the landmark machinery instead of jigsaw templates. That gives them
 variety, generated names and discovery record as landmarks:
 
 - **Placement.** `LandmarkPlacement` with copies per ring by size (see "Settlement pattern"). Nothing generates past
-  the world border. Vanilla's `minecraft:villages` set is switched off once ours generate.
+  the world border. Vanilla's `minecraft:villages` set and Terralith's `rare_village` are switched off (#2698):
+  `tools/worldgen/structure_spread.py` writes them at frequency 0 from its `SWITCHED_OFF` table (Nova's village sets
+  were already cut). So are Additional Structures' villager houses and Explorify's dark forest settlements (#2743):
+  their houses hold vanilla villagers, each of whom would found a stray Commons town. The settlement structures join `#minecraft:village`
+  (`datapacks/exile-world/data/minecraft/tags/worldgen/structure/village.json`), so discovery names them, the map
+  lays them on its settlement layer and a founded town takes the same name. To bring vanilla villages back, drop
+  the sets from `SWITCHED_OFF` and rerun the script.
 - **Freeform layout.** A well or market square at the heart, then short lanes that follow the slope, with houses set
   along them at irregular angles and gaps. No grid and no two the same. Each house is built from the kit (walls,
   roofs, door, bed, light, furniture rows), so it passes Core's `HomeScore` on day one. The town hall holds the Town
@@ -441,6 +640,80 @@ variety, generated names and discovery record as landmarks:
 **How we build pieces.** In code, from one kit of parts per climate set (`LandmarkKind` builders), so a style change
 is one edit. Each house type ships with a room-scanner game test.
 
+### Settlements on the town layouts
+
+**2026-12-07 (Ian: "start building out all of this content on top of the Millénaire work"; #131 on #2508).** The
+settlement builder is the Millénaire adaptation's, not a separate kit: a settlement is a town layout
+(`data/exile_command/command_town_layouts/`, 32 converted) started the way Kinniken's villages start, then grown by the
+town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
+
+- **`SettlementStructure`** (`exile_command:settlement`, field `size`: steading, hamlet or hub; `culture`, default
+  settler; `min_radius`/`max_radius`; `act`, default 1). At the chunk's middle it draws a layout for the culture that
+  suits the biome (`Blueprints.layoutFor`) and gives up over ocean, river or beach.
+- **`TownPlan`** lays out the first buildings from ground heights alone: the layout's `centre` (its hall) at the
+  middle, then a street (#2804): a narrow road from the hall's door out (up to 56 blocks), bending round rises with a
+  knot every 8 blocks as a walked road does (`StreetLine`, #2816), and the `start`
+  buildings on lots beside it, nearest the hall first, fronts to the street, as growth places houses by a road
+  (`Sites.edges`, `Sites.beside`). A hub whose street is full opens a cross street (#2808): square across it past
+  its last house, up to 28 blocks each way, the street running on to meet it, and its later buildings line that. A
+  building with no lot by a street spirals out from the hall with seeded gaps,
+  facing it. None overlap or stand on a street, all on ground that rises and falls no more than 5 and is dry; a
+  building that finds no ground is left for growth. Each street is cut back to its last house, worn into the ground
+  as a dirt path as its chunks generate (`StreetPiece`, grass and soil only, by the trail rule Commons shares,
+  `Trodden`, #2808, #2816), and `SettlementFounding` draws it as the town's road district for the road gang to pave.
+  A cavern town's street wears into its chamber's floor instead, its rock smooth to the polished form (#2816), or,
+  on a floor already polished (the Undergarden's polished depthrock), laid in the rock's bricks (#2826); it is drawn
+  as the town's road too, and the town's growth, new streets and road gang read its chamber's floor, not the surface
+  above (`LiveGround`, #2826). Once every drawn road of a town is lined, growth opens the next street off one, drawn
+  with its first house (`StreetGrowth`, #2816). A
+  steading is one homestead (a start building with beds), a hamlet is the hall and two start buildings, a hub is the
+  hall, every start building and three core ones. No hall ground, no settlement.
+- **`SettlementPiece`**, one per building: cuts the earth over the floor, fills hollows under it, sets the first
+  stage's plan, and on the hall puts Commons' Town Ledger on Millénaire's first sign point.
+- **`SettlementFounding`**: when a start's chunk first loads, Commons founds the town at the hall, named by the place
+  (`PlaceNamer`), or the start joins a town already within reach. `TownBuilds` records each building as a finished
+  site of its blueprint and the town's layout as the settlement's, so growth carries on from there. Settlers come for
+  the beds (a steading 2, a hamlet 5, a hub 10 at most), the first taking the trades the buildings house
+  (`VillagerConversion.settle`).
+- **Only settlements and villages found towns** (#2744). A settler founds its town where it stands, and a villager
+  inside a `#minecraft:village` structure or a faction capital founds one as before. A villager placed anywhere
+  else (a tavern's keeper, a camp's or a fort's captive) founds none: it goes on the nearest town's books as a
+  hireling or trader, takes no bedroom there and keeps to where it stood (`VillagerConversion.townSite`). Its day
+  is kept at the post (#2746): work sites and beds within 24 blocks of it, the market hour at home, no hall, haunt,
+  yard errand or migration (`FolkDay.POST_REACH`, `TownspersonEntity.keepsPost`). In a dimension with no town yet it
+  is held by `PostKeepers` and goes on the books of the first town founded there.
+
+Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/settlement_*.json`, globe spread):
+steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the
+Outlands (1,200 to 7,800). Each candidate is kept only where it lands on dry, fairly level land, so the land is
+denser than the grid's empty cells suggest. Vanilla, Terralith, Nova and Trek villages no longer generate (#2698, 94a5d038;
+Ian, 2026-12-08: "let's also get rid of vanilla villages as well"); the settlements carry the `#minecraft:village` tag
+instead. A vanilla villager met anywhere else (a Trek castle, an outpost cage) founds no town: it joins the nearest
+town's books (#2744). The boot check is #2697.
+
+**Paths (#2699).** A generated settlement is an ordinary Commons town, so `TownLinks` joins it as any town:
+inside a realm, by the realm's roads to its capital whatever the distance (Legends `realm/RealmRoads` reads the town's
+land); outside one, by reach only (Ian's card, 2026-12-05), a trail within 320 blocks for a hamlet-sized town and a
+road within 640 once both ends are villages. Every trail now wears a dirt footpath one block wide along its planned
+route (Commons `world/RoadWorks.wear`, `Transport.Link.worn`), so a steading near a town has a path you can see
+before anyone builds a road; a road later paves over it.
+
+**Cavern settlements (#2661, docs/cavern-towns.md).** The same structure with `"site": "cavern"` stands on a cave
+floor in the deepslate (`CavernPiece`): the first cave floor going down from y -8 to -48 with 40 blocks of rock over
+it, or, with no cave there, a depth the seed picks. Its buildings are planned on level ground at that floor; a
+chamber is cut round them (3 blocks of open floor round the footprints, 3 of air over the tallest, a cobbled deepslate
+floor, walls and roof sealed where water or lava would come in, lanterns round the edge), and a spiral stair round a
+polished deepslate post climbs from the chamber's west side to the ground, a lantern on top: the mouth. Cavern
+steadings stand from the Settling ring out on a 640-block grid, cavern hamlets from the Frontier out on 2,048; no
+overworld cavern hubs (the Undergarden's are #2662). The site is scored (`CavernSite`, 2026-12-08): water, a crossing
+(three passages meeting or a spannable chasm) and shelter (a mineshaft, ancient city, trial chamber or cave ruin near),
+one for a steading, two for a hamlet, on the best of five cave floors round the placement point; a start within 6
+chunks of another settlement set is dropped, and at founding a cavern hall in a standing town's column is refused.
+Paths to a cavern town end at its mouth (`RoadWorks.gate`). The Undergarden's towns (#2662, 2026-12-08): steadings,
+hamlets and hubs on their own sets under the layer's roof (`cavern.ceiling`, no stair), a hub carving a ~120-block
+hall (`HubHollow`), each peopled from the deep species by its site (`DeepPeoples`) and lit by lamps the local sun
+turns up and down (`LampDay`); docs/cavern-towns.md § Undergarden towns as built.
+
 ### Settlement pattern
 
 Ian (2026-11-29): "primitive, almost-post-apocalyptic settlement patterns; though I'd like a few larger than others
@@ -448,16 +721,29 @@ to act as naturally growing hubs." People live scattered in small holdouts, and 
 settlement needs comes together have grown into hubs. Size is a parameter of the one settlement builder, not three
 builders.
 
+**Cavern towns** (Ian, 2026-12-07, by card) are the same builder with a second site kind, `cavern`: holdouts in the
+overworld's deep caves and towns and hubs in the Undergarden, peopled by the deep species and built for going down
+([cavern-towns.md](cavern-towns.md), #2661-#2663).
+
 | Size | People at start | Look | Per ring (10,000-block world; tune on the tour) |
 |---|---|---|---|
 | Steading | 1 to 2 | One patched house or a squat in a ruin, a garden plot, a fence of scrap and stakes | Wake 8, Settling 12, Frontier 12, Hardlands 8, Outlands 4 |
 | Hamlet | 3 to 5 | A few huts round a well inside a palisade, a shared stockpile | Wake 2, Settling 3, Frontier 3, Hardlands 2, Outlands 1 |
 | Hub | 6 to 10 | Built into an Artificer ruin: market square, town hall, mill, smithy, a builder's yard, derelict houses and open plots | Wake 0, Settling 1, Frontier 1, Hardlands 1, Outlands 0 |
 
-- **Sited for a reason.** A settlement scores candidate spots for water (river, lake, an old well), a crossing (ford
-  or narrows) and shelter (a ruin to build into), and takes the best one near its placement point. Steadings need
-  one, hamlets two, hubs all three; a hub always sits on a ruin. Spacing: hubs at least 2,500 apart, hamlets 600,
-  steadings 250.
+- **Sited for a reason.** A settlement scores five spots (its placement point and four 32 blocks out) for water, a
+  crossing and shelter, and takes the dry spot meeting the most, the nearer on a tie. Steadings need one, hamlets two,
+  hubs all three; a hub always has its ruin. The spots, the needs, the pick and the ruin check are one shared scorer
+  (`role/growth/SiteScore`, #2756) that both site kinds feed. Cavern sites read them in the rock (`CavernSite`, above). Surface sites
+  (`role/growth/SurfaceSite`, #2752) read the ground from generation noise, one column read per point and kept:
+  **water** is a stream, river, lake or the sea's shore within 20 blocks (the noise's standing water named by biome,
+  and the drainage plan's streams, rivers and lakes through Core's `WaterPlan`, since the plan's water is painted
+  after structures are placed); a **crossing** is a stream to ford, a river whose far bank is in reach (dry again 40
+  blocks out: narrows to bridge), or a pass (on a 20-block ring, level ground two ways through and ground 8 or more
+  higher on two sides); **shelter** is a ruin set (the structure's `surface.shelter_from`: Create's ruins, Explorify's,
+  trail ruins, Nova's ruins, Goety's monastery) that may place within `shelter_chunks` (4; 6 for hubs), read from the
+  sets' spreads by the seed. Roads are laid after settlements, so a road crossing doesn't count; an old well isn't read
+  either. Spacing: hubs at least 2,500 apart, hamlets 600, steadings 250.
 - **Primitive and post-collapse.** Palisades of stakes and scrap, lean-tos against old walls, roofs patched with
   salvaged copper sheet, leaded glass only where it was pulled from a ruin. Steadings look nearly abandoned; hubs look
   lived in but still mended, never new.
@@ -633,8 +919,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
   the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
   (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
-  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the Aether, Otherside and biter dimension
-  10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the biter dimension (the hive, a globe
+  layer reached by the Outlands' burrows, docs/globe.md § Burrows) 5,009, the Aether and Otherside 10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
   content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
   8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
   2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out
@@ -644,9 +930,11 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border?" prompt is pre-answered in the shipped client config, since its Yes resizes the border to 40,000.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
   inside the border on every seed. Other mods' structures sparse enough to miss the disc are given the same placement
-  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, Mowzie's
-  Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
-  border is #158's job.
+  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, trial
+  chambers, woodland mansions, Mowzie's Monastery, Umvuthana Grove and Wrought Chamber) keep their own spread, thinned
+  on the ball: each expects some hundreds of attempts inside the disc (`structure_spread.json`), and none needs a
+  biome missing from the rings. Strongholds are gone (the Sealed Gate is a landmark). The ones that live in oceans or
+  caves are held to their act's ring (below, #158).
 - **Structure spread** (Ian, 2026-12-01: "better distribution for mods structures"). Mods tuned their spacing for
   endless worlds. `tools/worldgen/structure_spread.py` reads every structure set the pack ships, works out the annulus
   each may stand in (its rings, the Foundry clearing, its dimension's disc less 128 blocks) and the placement attempts
@@ -821,9 +1109,26 @@ drawn from the seed, and every player sees the same map.
     `settlementNamesNow`, which answer from the cache or queue the work.
 
   Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
-  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "Sedge Fells", "Yarrow Vale" and "Rowan Fells" in the
-  Wake; "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
+  kilometre: sea, coast, range, fells (high, open ground; the Ledger says "Uplands"), snowfield, waste, marsh, vale (a
+  river runs through it), wood, hills (rolling ground that is not high) or downs. Its name is drawn in the voice of its
+  ring: "Sedge Moor", "Yarrow Vale" and "Rowan Knolls" in the Wake;
+  "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
+  - *Fells only on open heights* (Ian, 2026-12-04: "Why are so many places named Fells? Let's improve the naming
+    scheme for places"). Fells used to take any land region 45 blocks above the sea or with 60 blocks of relief, ahead
+    of vales, woods and downs, so most hilly country came out fells, and half the Settler fells forms said Fell or
+    Fells. Now high ground is fells only where it is open (wooded, a forest; cut by a river, a vale), relief alone
+    makes hills ("Ash Knolls", "Rowan Howes"), and the Settler fells forms are eight upland words with one Fell
+    (Moor, Heights, Tops, Uplands, High ..., Rigg, Heath). A voice keeps each kind word to one form. Existing worlds
+    keep the names their register holds; a region the terrain now reads as another kind is named afresh.
+    `RegionsTest.reliefAloneIsHillsNotFells`; the globe tool mirrors it (`tools/globe/js/geography.js`).
+  - *Wide voices* (Ian, 2026-12-04: "continue to expand diversity"). Every kind, water, peak and town has six to ten
+    forms in the Settler voice (160 forms to 258), which names nearly all of the Wake and the Settling; Starwatch (68
+    to 116) and Artificer (63 to 107) got more forms too, and name their own towns now ("Seleth Rest", "Castra Velium",
+    "Pons Aurex") where they borrowed Settler's. A form is mostly one voice's own, so a shared ending isn't drawn twice
+    as often. On the globe tool's seed 20261201, distinct endings went from 71 to 97 of 141 regions, 33 to 50 of 77
+    peaks and 22 to 36 of 58 towns, and no region ending is used more than 6 times. Neighbouring regions are not
+    steered apart: with this many forms a repeat next door is about one in nine.
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
@@ -838,6 +1143,14 @@ drawn from the seed, and every player sees the same map.
     A region keeps its first stem unless an earlier region (a lower site slot within two, in its ring or either next
     to it) drew the same first; then it draws again (`Regions.stem`). It stays a pure function of the key; names
     far apart can still repeat.
+- **Privileged places** (Ian, 2026-12-02: the Foundry's surroundings "should be it's own privileged location -
+  "Grove of Einhar""). A fixed, authored place that outranks the generated geography, the same in every world:
+  `data/exile_wilderness/geography/privileged.json` (`geo/Privileged`, `world/places/PrivilegedPlaces`). Its name is
+  reserved in the register (`privileged:<id>`) before anything is drawn, so no generated place takes it; inside it the
+  location tag and maps name it where the region would be, it is recorded and credited like a region (kind
+  `privileged/<kind>`, no Exploration XP), and landmarks inside nest under it; its biome, if set, is laid over every
+  land column within its radius by the ring layer. The Grove of Einhar round the Foundry is the first
+  ([grove-of-einhar.md](grove-of-einhar.md)).
 - **Islands and lands** (Ian, 2026-12-01: "landmasses as well need their distinct names too"). A landmass is one
   connected run of dry ground; only the sea parts it, so rivers and shores don't cut an island in two
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
@@ -870,7 +1183,7 @@ drawn from the seed, and every player sees the same map.
     Fells", "Harrowling Knott Observatory", "Hedge House on Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
-    "Stronghold on Sedge Fells", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    "Stronghold on Sedge Moor", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
   - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
     word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy
@@ -943,8 +1256,10 @@ drawn from the seed, and every player sees the same map.
 - Always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"; until then only
   while you carried one), a strip across the top of the screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
-- Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
-  brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
+- Under it, the location banner names where you are, innermost first, with the region and the water beneath; for a few
+  seconds after a name changes, it also says who discovered the place first. It is the level-up banners' dusk band
+  (`DuskBanner`, Ian 2026-12-02), with the place's pip as its emblem (a house, a landmark's diamond, a compass needle for
+  a region), and it plays in when you arrive; a name that changes while it shows settles in afresh.
   The server sends it as a `PlaceSync` payload when it changes.
 - In a building (Ian, 2026-12-02: "When you're in a building, it should show what the building is and who owns it as
   part of the location"), the tag names it first, with its owner beneath ("Tavern", "Owner: Baker of Ashford"), then the
@@ -985,15 +1300,37 @@ filled map is the survey map (#239). The plan and what's left is #520.
   record when settlements are named (#131).
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
 - **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
-  - Drop filled maps on it to bind them in, and paper or empty maps for blank sheets.
+  - It fills itself: nothing needs feeding to it (no paper, #2245). Filled maps carried loose go into it by themselves,
+    except those in either hand and locked ones (kept for walls). Those show on a Bind strip in the open atlas's
+    top-left corner: click one, or Bind all (`client/AtlasBinding`, `world/atlas/AtlasBind`, #2270).
+  - The first one is found on Gepetto, a corpse slumped against the Wake Library's wall west of the door, over the
+    open grave he was dug from, its earth heaped beside it, by a cairn whose dressed stone is cut "Gepetto, Loyal Father"
+    and in Urun under it, *Gepetto lurshel oda* (`WakeLibrary.gepetto`, `cairn_gepetto` in tools/urun/grove.py,
+    `carving/CarvedStoneBlock`, #2270). He carries an atlas, his rations gone off (stale bread, spoiling mutton, Rot, by the loot function
+    `exile_core:spoil`), a few coins, a ratty rag doll and a folded note from his child Silvie, *Onrot vahayo ummak* ("Keep
+    safe, daddy"), which unfolds in the hands like every letter and note (`cue/client/LetterScreen`, #2272). He is
+    `exile_frontier:looted_corpse` (loot `chests/wake_corpse`): each player searches him for their own atlas, as Lootr
+    keeps chests (`corpse/LootedCorpseBlockEntity`). Any structure can lay such a corpse with `LootedCorpseBlock.place`.
   - It works anywhere in your inventory, best in its own Curios slot (`atlas`).
-  - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
+  - Carried, it draws the map you're on, starts a new map when you walk off every map it has (up to 512), and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
+  - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
+    list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
+    rings it on the plate, or points to it from the edge; clicking brings it to the middle.
+  - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+  - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
+    Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
+    the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
+    map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
+    hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
+    Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
   your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+  It is the pack's one minimap: MineTorio's is cut (Ian, 2026-12-03; Exile Compat's `minetorio.NoMinimapMixin`), and
+  so is the key to its full map screen, M (Ian, 2026-12-04; `minetorio.CutKeysMixin`).
 - **Checking it:** the Lens tour `atlas`.
 - **Not yet** (#520):
   - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
@@ -1014,6 +1351,7 @@ through minutes of the drainage read. Exile Core's `world/prep/WorldPrep` makes 
 | 0 | Opening the world | `ServerAboutToStartEvent` (`PrepLifecycle`) | no |
 | 10 | Laying out the rings | `RingInstaller` | no |
 | 20 | Opening the other dimensions | each level's `LevelEvent.Load` (its name as the detail) | no |
+| 25 | The ages before the Wake | Exile Legends `RealmHistory`: the land survey, then the simulation's centuries | regions read, then years |
 | 30 | Preparing the spawn area | `prepareLevels` (`mixin/world/PrepareLevelsMixin`) | the screen's own chunk count |
 | 35 | Reading the land for rivers and lakes | `Drainage` | cells |
 | 50 | Waking the world's systems | `ServerStartedEvent`, highest to lowest | no |
@@ -1029,7 +1367,20 @@ in small type "Step n of N" with the clock, the mod the server thread is in righ
 the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
 sides, so a dedicated server's start is measured too. A new world's first spawn is the Foundry's centre
 (`FoundryWorld.createSpawn`), so the spawn area is the Foundry's own ground, and in singleplayer the Foundry's chunks
-load together under a region ticket instead of one by one. MineTorio's starting patches and crude oil, which read
+load together under a region ticket instead of one by one.
+
+**The ages before the Wake** (2026-12-06, a new world measured 183 s, 171 s of it this stage): almost all of it is the
+land survey (Wilderness `RealmSurveyor`, every region's terrain read through `TerrainHeight` and `LevelTerrain`). Four
+things keep it short. The sweep reads each new region's terrain (its probes and its peak's climb, `Regions.draft`) on
+the survey's threads, and only names them on its own, in order (`Regions.build(Draft, ...)`), where it used to read
+every region's terrain on that one thread; the names come out the same. `TerrainHeight` keeps its answers by column (`ColumnCache`, 16 MiB at most) and each thread keeps
+its last four noise cells open, so a column beside one already read costs the interpolation, not a new fill of the
+noise (`NoiseColumn.moveTo`; the answers are the ones a fresh column gives). A world still owed its history keeps the
+lands it read in its save (`RealmData.surveyed`, versioned by `RealmHistory.SURVEY`: bump it when the survey changes),
+so a start the simulation could not finish does not read the map again. And the simulation module takes a spec up to
+512 KiB (a full globe's lands came to 159 KB, over the old 64 KiB cap, so every such world was refused its history and
+read the map again at each start). The log gives `Land survey: ... the sweep N s, reading the regions N s`, so the
+slower part shows. MineTorio's starting patches and crude oil, which read
 their ground one chunk at a time after the start (about 20 s), are cut (Exile Compat's
 `minetorio.NoStartingPatchesMixin`; its ore patches were already off, factory-sim).
 

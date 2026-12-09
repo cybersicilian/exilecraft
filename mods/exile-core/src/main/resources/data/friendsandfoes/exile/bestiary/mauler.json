@@ -2,7 +2,7 @@
   "entity": "friendsandfoes:mauler",
   "kind": "monster",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#c:is_savanna",
     "#c:is_badlands"

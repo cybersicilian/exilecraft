@@ -35,11 +35,15 @@ import org.jetbrains.annotations.Nullable;
  * right when the first part was laid: the tool lies pointing away from them, and a blow's side is read across it.
  * Use it with a part to lay that part beside the others, with a hammer to strike the joint, with an empty hand to
  * turn to another tool the parts make; sneak-use it with an empty hand to take the parts back. Breaking it drops them.
+ * A soft mallet ({@link #SOFT_MALLETS}, #2690) trues a seated head before it is driven ({@link AssemblyBlockEntity#tap}).
  */
 public class AssemblyBlock extends BaseEntityBlock {
     public static final MapCodec<AssemblyBlock> CODEC = simpleCodec(AssemblyBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 3, 15);
+    /** Soft mallets ({@code #exile_core:tools/soft_mallets}; the Tinkers soft mallet, #2333). */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> SOFT_MALLETS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "tools/soft_mallets"));
 
     public AssemblyBlock(Properties properties) {
         super(properties);
@@ -81,7 +85,8 @@ public class AssemblyBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Forge.HAMMERS) && !(level.getBlockEntity(pos) instanceof AssemblyBlockEntity laid
+        boolean mallet = stack.is(SOFT_MALLETS);
+        if (!mallet && !stack.is(Forge.HAMMERS) && !(level.getBlockEntity(pos) instanceof AssemblyBlockEntity laid
                 && ToolPlans.canLay(stack, laid.parts()))) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -89,7 +94,11 @@ public class AssemblyBlock extends BaseEntityBlock {
             return ItemInteractionResult.SUCCESS;
         }
         if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof AssemblyBlockEntity bench) {
-            if (stack.is(Forge.HAMMERS)) {
+            if (mallet) {
+                if (bench.tap(server)) {
+                    WorkpieceBlock.wear(server, hand, stack);
+                }
+            } else if (stack.is(Forge.HAMMERS)) {
                 if (bench.strike(server, offset(state, pos, hit.getLocation()), level.getGameTime())) {
                     WorkpieceBlock.wear(server, hand, stack);
                 }

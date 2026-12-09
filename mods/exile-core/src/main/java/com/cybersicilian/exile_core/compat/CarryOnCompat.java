@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.CarryWeight;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.carry.Carrying;
@@ -36,7 +37,9 @@ import tschipp.carryon.common.carry.PickupHandler;
  *   <li><b>Set-down</b>: at least {@link CarryWeight#MIN_MOVE} blocks from the lift pays Construction XP by class,
  *       once (the carry data is cleared with the block).</li>
  * </ul>
- * Entities stay off, and the blacklist lives in {@code pack/config/carryon-common.toml}.
+ * Entities stay off, and the blacklist lives in {@code pack/config/carryon-common.toml}. A block whose sneak-use is a
+ * verb of its own ({@code #exile:sneak_use}: knapping, clay forming, a cauldron's tip-out...) is never lifted: Core
+ * puts that tag in Carry On's own {@code carryon:block_blacklist}, so the click reaches the block (#1867).
  */
 final class CarryOnCompat {
     private static final String FROM = "exile_carry_from", WEIGHT = "exile_carry_weight";
@@ -72,7 +75,7 @@ final class CarryOnCompat {
         }
         e.setCanceled(true);
         refused = true;
-        Cue.no(p, e.getPos());
+        Cue.no(p, e.getPos(), Why.UNSKILLED);
     }
 
     private static void afterCarryOn(RightClickBlock e) {

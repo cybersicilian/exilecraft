@@ -35,7 +35,7 @@ final class WakeGrove {
     private static final ResourceKey<ConfiguredFeature<?, ?>> OAK = species("oak");
     private static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH = species("birch");
     private static final int PAD = 6;
-    private static final int[][] TREES = {{-3, -2}, {3, -1}, {-2, 3}, {3, 3}};
+    private static final int[][] TREES = {{-3, -2}, {3, -1}, {-4, 3}, {3, 3}}; // off the Wake Road (|x| <= 2)
 
     private WakeGrove() {
     }

@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:dread_queen",
+  "kind": "boss",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.dread_queen.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_queen.behaviour"
+}

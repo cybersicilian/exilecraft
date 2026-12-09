@@ -110,7 +110,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.SUCCESS;
         }
-        if (piece.add(server, stack, now)) {
+        if (piece.add(server, stack, now) || piece.fold(server, stack, now)) {
             return ItemInteractionResult.SUCCESS;
         }
         piece.glance(server, now);
@@ -154,6 +154,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
             }
         }
         super.onRemove(state, level, pos, newState, moved);
+        if (!state.is(newState.getBlock())) SmithyPanel.refresh(level, pos.below());   // the piece is off: the anvil's plate (#2589)
     }
 
     @Override

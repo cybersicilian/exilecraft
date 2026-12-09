@@ -50,11 +50,6 @@
           "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:gold_backpack",
-          "weight": 2
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/tin",
           "expand": true,
@@ -85,11 +80,6 @@
           "name": "c:ingots/electrum",
           "expand": true,
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:gold_backpack",
-          "weight": 2
         },
         {
           "type": "minecraft:tag",
@@ -124,11 +114,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:gold_backpack",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
           "weight": 2
         },
@@ -158,13 +143,9 @@
           "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:gold_backpack",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:magnet_upgrade",
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true,
           "weight": 2
         },
         {

@@ -1,0 +1,103 @@
+package com.cybersicilian.exile_core.multiblock.form;
+
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile_core.ExileCore;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+/**
+ * Energy faces on formed machines' cells (#2332), the FE twin of {@link FormedItemFaces}: wires, cables and Create
+ * Crafts & Additions' connectors reach a formed machine's power part. One provider answers for every formed cell: it
+ * finds the cell's machine and part and asks the {@link Face} its behaviour registered; null where the behaviour has
+ * none, so other providers still answer. {@link Charge} is the usual face: FE kept in the machine's own data. Server
+ * side only.
+ */
+public final class FormedEnergyFaces {
+    /** A machine's energy face at one of its parts, or null where that part has none. Read the machine's data fresh. */
+    @FunctionalInterface
+    public interface Face {
+        @Nullable IEnergyStorage at(FormedMasterBlockEntity m, ServerLevel level, String part);
+    }
+
+    private static final Map<FormedBehaviour, Face> FACES = new ConcurrentHashMap<>();
+
+    private FormedEnergyFaces() {}
+
+    /** Gives {@code behaviour}'s machines energy faces; call at common setup. */
+    public static void register(FormedBehaviour behaviour, Face face) {
+        FACES.put(behaviour, face);
+    }
+
+    /** Registers the provider on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void capabilities(RegisterCapabilitiesEvent e) {
+            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, FormRegistry.PART_BE.get(), (be, side) -> at(be.getLevel(), be.getBlockPos()));
+            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, FormRegistry.MASTER_BE.get(), (be, side) -> at(be.getLevel(), be.getBlockPos()));
+        }
+    }
+
+    @Nullable
+    static IEnergyStorage at(@Nullable Level level, BlockPos pos) {
+        if (FACES.isEmpty() || !(level instanceof ServerLevel server)) return null;
+        FormedMasterBlockEntity m = FormedParts.master(level, pos).orElse(null);
+        if (m == null) return null;
+        Face face = FormBehaviours.of(m.definition()).map(FACES::get).orElse(null);
+        if (face == null) return null;
+        BlockPos o = pos.subtract(m.controllerPos());
+        String part = m.knownLayout().flatMap(l -> l.partAt(o.getX(), o.getY(), o.getZ())).map(FormLayout.PartCell::part).orElse("");
+        return part.isEmpty() ? null : face.at(m, server, part);
+    }
+
+    /**
+     * FE kept in a formed machine's data under {@code key}, up to {@code capacity}: it only receives, at most
+     * {@code maxIn} a call, and the behaviour spends it with {@link #spend}. Saved with the machine.
+     */
+    public record Charge(FormedMachine m, String key, int capacity, int maxIn) implements IEnergyStorage {
+        public static int stored(FormedMachine m, String key) {
+            return Math.max(0, m.data().getInt(key));
+        }
+
+        /** Spends {@code fe} if the charge covers it; false (and nothing spent) when it doesn't. */
+        public static boolean spend(FormedMachine m, String key, int fe) {
+            int have = stored(m, key);
+            if (have < fe) return false;
+            m.data().putInt(key, have - fe);
+            m.changed();
+            return true;
+        }
+
+        @Override
+        public int receiveEnergy(int toReceive, boolean simulate) {
+            int have = stored(m, key);
+            int take = Math.max(0, Math.min(Math.min(toReceive, maxIn), capacity - have));
+            if (!simulate && take > 0) {
+                m.data().putInt(key, have + take);
+                m.changed();
+            }
+            return take;
+        }
+
+        @Override public int extractEnergy(int toExtract, boolean simulate) { return 0; }
+
+        @Override public int getEnergyStored() { return stored(m, key); }
+
+        @Override public int getMaxEnergyStored() { return capacity; }
+
+        @Override public boolean canExtract() { return false; }
+
+        @Override public boolean canReceive() { return true; }
+    }
+}

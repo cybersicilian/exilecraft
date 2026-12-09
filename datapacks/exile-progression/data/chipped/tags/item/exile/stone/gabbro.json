@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "dndecor:gabbro",
+      "required": false
+    },
+    {
+      "id": "dndecor:cut_gabbro",
+      "required": false
+    },
+    {
+      "id": "dndecor:polished_cut_gabbro",
+      "required": false
+    },
+    {
+      "id": "dndecor:cut_gabbro_bricks",
+      "required": false
+    },
+    {
+      "id": "dndecor:small_gabbro_bricks",
+      "required": false
+    },
+    {
+      "id": "dndecor:layered_gabbro",
+      "required": false
+    },
+    {
+      "id": "dndecor:gabbro_pillar",
+      "required": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "The atlas, map ink and the compass bar (Exile Wilderness, #520, docs/worldgen.md 'Maps and the atlas'). Carrying an atlas with blank sheets and a compass: the atlas starts a map where you stand and draws it, the minimap shows it at the bottom right, and the compass bar and location tag sit at the top. Then a map from the atlas in hand, looking down, for the contours, borders and names; then off the first map's edge, where the atlas starts the next one. The log's 'Places:' lines show discoveries and their Exploration XP.",
+  "_comment": "The atlas, map ink and the compass bar (Exile Wilderness, #520, docs/worldgen.md 'Maps and the atlas'). Carrying an atlas (it fills itself, #2245) and a compass: the atlas starts a map where you stand and draws it, the minimap shows it at the bottom right, and the compass bar and location tag sit at the top. Then a map from the atlas in hand, looking down, for the contours, borders and names; then off the first map's edge, where the atlas starts the next one. The log's 'Places:' lines show discoveries and their Exploration XP.",
   "hud": true,
   "render_distance": 12,
   "wait_ticks": 200,
@@ -11,7 +11,7 @@
     "time set 6000",
     "weather clear",
     "clear @s",
-    "give @s exile_wilderness:atlas[exile_wilderness:atlas={maps:[],paper:16,scale:1}]",
+    "give @s exile_wilderness:atlas",
     "item replace entity @s hotbar.8 with minecraft:compass"
   ],
   "stops": [

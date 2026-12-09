@@ -1,9 +1,19 @@
 {
   "arborix": "Cursoravis equestris",
   "ignathos": "Pyrornis xylophagus",
+  "ignathos_part": "Pyrornis xylophagus",
+  "ignathos_tail": "Pyrornis xylophagus",
   "kobeko": "Venatorculus fidus",
   "leivekilth": "Cryodobenus alatus",
+  "leivekilth_part": "Cryodobenus alatus",
+  "leivekilth_tail": "Cryodobenus alatus",
   "rakoth": "Petroceras fodiens",
+  "rakoth_part": "Petroceras fodiens",
+  "rakoth_tail": "Petroceras fodiens",
   "rhyza": "Chimaerofelis velata",
-  "skrythe": "Sonodrakon fremens"
+  "rhyza_part": "Chimaerofelis velata",
+  "rhyza_tail": "Chimaerofelis velata",
+  "skrythe": "Sonodrakon fremens",
+  "skrythe_part": "Sonodrakon fremens",
+  "skrythe_tail": "Sonodrakon fremens"
 }

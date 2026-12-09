@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_core:block/crystal_wood_crafting_stump"
+    },
+    "facing=east": {
+      "model": "exile_core:block/crystal_wood_crafting_stump",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_core:block/crystal_wood_crafting_stump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_core:block/crystal_wood_crafting_stump",
+      "y": 270
+    }
+  }
+}

@@ -289,7 +289,7 @@ MOBS = {
 SPECIAL = {"helmet_crab": "Armor shard drop removed (knightmetal stays a stronghold material).", "giant_miner": "Giant pickaxe drop now a giant cobblestone.",
            "armored_giant": "Giant sword drop now giant obsidian.", "quest_ram": "Reward emerald and diamond blocks now silver coins.",
            "maze_slime": "Charm drop removed."}
-BAND = {4: "22-30", 5: "30-38", 6: "38-46", 7: "46-55"}
+BAND = {4: "220-300", 5: "300-380", 6: "380-460", 7: "460-550"}
 for act, ms in MOBS.items():
     for m in ms:
         R("mob:twilightforest:" + m, act, "hook", kind="mob", rep="Bestiary entry (Exile Core #19)",

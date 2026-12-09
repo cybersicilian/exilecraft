@@ -39,6 +39,7 @@ public final class SkillActsWaveTwoGameTest {
     public static void milkingTrainsHusbandry(GameTestHelper helper) {
         Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
         cow.setNoAi(true);
+        com.cybersicilian.exile_core.food.husbandry.Livestock.ate(cow);   // an unfed cow gives no milk (#2357)
         gains(helper, "sk_milker", Skill.HUSBANDRY, 1, p -> {
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
             p.interactOn(cow, InteractionHand.MAIN_HAND);

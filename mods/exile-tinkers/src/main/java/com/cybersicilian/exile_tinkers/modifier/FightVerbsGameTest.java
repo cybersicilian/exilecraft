@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_tinkers.modifier;
 
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.mojang.authlib.GameProfile;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +15,7 @@ import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.entity.SculkSensorBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -82,14 +86,17 @@ public final class FightVerbsGameTest {
     @GameTest(template = "empty", batch = "exile_tinkers_hushed_quiet", timeoutTicks = 300)
     public static void aHushedKillSendsNoVibration(GameTestHelper helper) {
         BlockPos sensor = new BlockPos(3, 1, 0);
+        // The test asks what the sensor heard, not whether it woke: other noise near the kill (a drop landing, a step)
+        // may wake it, but never the kill's own wound or death cry.
         sculkKill(helper, true, sensor)
-                .thenExecuteAfter(50, () -> {
-                    helper.assertTrue(!awake(helper, sensor), "the sensor never woke");
-                    // Then a plain death cry at the same spot, to show the sensor was listening all along.
-                    helper.getLevel().gameEvent(GameEvent.ENTITY_DIE, helper.absoluteVec(new Vec3(0.5, 1, 0.5)),
-                            GameEvent.Context.of((Entity) null));
-                })
-                .thenWaitUntil(() -> helper.assertTrue(awake(helper, sensor), "the sensor still hears other deaths"))
+                .thenExecuteAfter(50, () -> helper.assertFalse(heardTheKill(helper, sensor),
+                        "the sensor heard the hushed kill (" + probe(helper, sensor) + ")"))
+                .thenWaitUntil(() -> helper.assertFalse(awake(helper, sensor), "the sensor settles (" + probe(helper, sensor) + ")"))
+                // Then a plain death cry at the same spot, to show the sensor was listening all along.
+                .thenExecute(() -> helper.getLevel().gameEvent(GameEvent.ENTITY_DIE, helper.absoluteVec(new Vec3(0.5, 1, 0.5)),
+                        GameEvent.Context.of((Entity) null)))
+                .thenWaitUntil(() -> helper.assertTrue(awake(helper, sensor) && lastFrequency(helper, sensor) == DEATH_CRY,
+                        "the sensor still hears other deaths (" + probe(helper, sensor) + ")"))
                 .thenSucceed();
     }
 
@@ -97,19 +104,45 @@ public final class FightVerbsGameTest {
     public static void anUnhushedKillIsHeard(GameTestHelper helper) {
         BlockPos sensor = new BlockPos(3, 1, 0);
         sculkKill(helper, false, sensor)
-                .thenWaitUntil(() -> helper.assertTrue(awake(helper, sensor), "the sensor hears the kill"))
+                .thenWaitUntil(() -> helper.assertTrue(heardTheKill(helper, sensor),
+                        "the sensor hears the kill (" + probe(helper, sensor) + ")"))
                 .thenSucceed();
     }
+
+    /** Vanilla's vibration frequencies for {@code entity_damage} and {@code entity_die} (VibrationSystem). */
+    private static final int WOUND = 7, DEATH_CRY = 15;
 
     private static boolean awake(GameTestHelper helper, BlockPos sensor) {
         return helper.getBlockState(sensor).is(Blocks.SCULK_SENSOR)
                 && SculkSensorBlock.getPhase(helper.getBlockState(sensor)) != SculkSensorPhase.INACTIVE;
     }
 
+    /** The frequency of the last vibration the sensor took, 0 before its first; -1 when there is no sensor. */
+    private static int lastFrequency(GameTestHelper helper, BlockPos sensor) {
+        return helper.getLevel().getBlockEntity(helper.absolutePos(sensor)) instanceof SculkSensorBlockEntity s
+                ? s.getLastVibrationFrequency() : -1;
+    }
+
+    /** Whether the last thing the sensor took was the kill's wound or death cry. */
+    private static boolean heardTheKill(GameTestHelper helper, BlockPos sensor) {
+        int f = lastFrequency(helper, sensor);
+        return f == WOUND || f == DEATH_CRY;
+    }
+
+    /** What the sensor is doing, for failure messages. */
+    private static String probe(GameTestHelper helper, BlockPos sensor) {
+        BlockState state = helper.getBlockState(sensor);
+        return state.is(Blocks.SCULK_SENSOR)
+                ? "phase " + SculkSensorBlock.getPhase(state) + ", last frequency " + lastFrequency(helper, sensor)
+                : "no sensor: " + state;
+    }
+
     /**
      * Whether the sensor can take a vibration now. Vanilla's sculk sensor holds a vibration until the 3x3 chunks
      * round it tick ({@code requiresAdjacentChunksToBeTicking}); a GameTest forces only its own chunks, and in a run's
-     * first batch on a loaded machine the neighbours can take longer than the test's timeout to load (#1149).
+     * first batch on a loaded machine the neighbours can take longer than the test's timeout to load (#1149). A forced
+     * chunk's neighbours block-tick but the ring past them doesn't, so when the sensor, three blocks east of the
+     * one-block template, falls in the next chunk, it would never listen: {@link #forceRound} forces its 3x3.
      */
     private static boolean listening(GameTestHelper helper, BlockPos sensor) {
         ServerLevel level = helper.getLevel();
@@ -124,6 +157,27 @@ public final class FightVerbsGameTest {
             }
         }
         return true;
+    }
+
+    /** A ticket of this test's own, so letting go of it never unloads another test's chunks (#2565). */
+    private static final TicketType<ChunkPos> SENSOR_ROUND = TicketType.create("exile_tinkers_sensor_round",
+            Comparator.comparingLong(ChunkPos::toLong));
+    /** Ticket distance: level 30 on the sensor's chunk and 31 on the ring round it, so all 3x3 tick entities. */
+    private static final int ROUND = 3;
+
+    /**
+     * Keeps the 3x3 chunks round the sensor ticking for the test with a region ticket of its own, and drops that ticket
+     * when the test ends. It used to force them with {@code setChunkForced} and unforce them at the end, but a forced
+     * chunk is a flag, not a count: this test is alone in its batch, so its end starts the next batch, whose templates
+     * (laid on in the same grid, right past this one) are forced first and only then does the end's cleanup run. The
+     * unforce took those chunks from under defaultBatch's tests, which then waited for their chunks for ever, neither
+     * starting nor timing out (#2565).
+     */
+    private static void forceRound(GameTestHelper helper, BlockPos sensor) {
+        ServerLevel level = helper.getLevel();
+        ChunkPos c = new ChunkPos(helper.absolutePos(sensor));
+        level.getChunkSource().addRegionTicket(SENSOR_ROUND, c, ROUND, c, true);
+        TestEnd.then(helper, () -> level.getChunkSource().removeRegionTicket(SENSOR_ROUND, c, ROUND, c, true));
     }
 
     /**
@@ -142,10 +196,13 @@ public final class FightVerbsGameTest {
             ToolStack.from(blade).addModifier(Hushed.HUSHED, 1);
             helper.assertTrue(Hushed.hushed(blade), "the blade is hushed");
         }
+        forceRound(helper, sensor);
         long placedAt = helper.getTick() + 10;
         return helper.startSequence()
                 .thenExecuteAfter(10, () -> helper.setBlock(sensor, Blocks.SCULK_SENSOR))
                 .thenWaitUntil(() -> helper.assertTrue(listening(helper, sensor), "the sensor's chunks tick"))
+                // Idle when the blow lands, so the kill (not earlier noise) is what it can take next.
+                .thenWaitUntil(() -> helper.assertFalse(awake(helper, sensor), "the sensor is idle before the kill (" + probe(helper, sensor) + ")"))
                 .thenExecuteAfter(4, () -> {
                     ExileTinkers.LOGGER.info("Sculk sensor listening {} ticks after it was set (hushed: {})",
                             helper.getTick() - placedAt - 4, hushed);

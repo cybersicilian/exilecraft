@@ -1,0 +1,13 @@
+name = "Confluence: Otherworld"
+filename = "ConfluenceOtherworld-neoforge-1.2.13+1.21.1-261123.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9kp7blvl/versions/RCgvfo2f/ConfluenceOtherworld-neoforge-1.2.13%2B1.21.1-261123.jar"
+hash-format = "sha512"
+hash = "6273cc56ffefc668fee385ac3df65ae697ba7e964b9b0665bae21055f1d16b479ffc1853eb10e7c8a55b65a1d946110f98e4eb59ff5ecf9583d320b394a8b1bd"
+
+[update]
+[update.modrinth]
+mod-id = "9kp7blvl"
+version = "RCgvfo2f"

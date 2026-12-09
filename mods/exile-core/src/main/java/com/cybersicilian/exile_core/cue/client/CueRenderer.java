@@ -26,10 +26,21 @@ import org.joml.Matrix4f;
  * Both face the camera, are small (under half a block) and gone in about two seconds; nothing is drawn on the HUD.
  */
 public final class CueRenderer {
-    static final long WANT_MS = 1800, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
+    static final long WANT_MS = 1800, NAMED_MS = 3000, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
     static final int MAX_LIVE = 6;
 
-    record Live(Cue.Show show, long born) {}
+    static final long SETTLE_MS = 350;
+
+    /**
+     * A cue on screen: {@code born} drives the pop-in, rise and item cycle; {@code seen} is the last time the server
+     * sent it, which keeps it alive; the needle settles from {@code from} toward the value it was last sent.
+     */
+    record Live(Cue.Show show, long born, long seen, float from) {
+        /** The needle's share now: settling from where it stood toward the value last sent. */
+        float needle(long now) { return Mth.lerp(Mth.clamp((now - seen) / (float) SETTLE_MS, 0f, 1f), from, show.value()); }
+
+        long life() { return show.kind() == 2 ? GLANCE_MS : show.named() ? NAMED_MS : WANT_MS; }
+    }
 
     static final List<Live> LIVE = new ArrayList<>();
     /** When the calorie bar should stop shuddering (read by the food HUD). */
@@ -53,7 +64,7 @@ public final class CueRenderer {
                                 s.at().y + 0.45, s.at().z + (Math.random() - 0.5) * 0.4, 0, 0.01, 0);
                     }
                 }
-                if (s.kind() != 1) return;
+                if (s.kind() == 4 || s.kind() == 0 && s.reason() == null) return;
             }
             case 3 -> {
                 shudderUntil = now + 900;
@@ -61,9 +72,17 @@ public final class CueRenderer {
             }
             default -> {}
         }
-        // one cue per spot: a newer look at the same block replaces the old one
-        LIVE.removeIf(l -> l.show.at().distanceToSqr(s.at()) < 0.25);
-        LIVE.add(new Live(s, now));
+        // one cue per spot: a newer look at the same block replaces the old one. Held use repeats every 4 ticks, so a
+        // repeat of the same kind still on screen carries on (no pop-in, the needle moves on from where it stood)
+        // instead of popping in and sweeping up from zero each time.
+        Live carried = null;
+        for (Iterator<Live> it = LIVE.iterator(); it.hasNext(); ) {
+            Live l = it.next();
+            if (l.show.at().distanceToSqr(s.at()) >= 0.25) continue;
+            if (l.show.kind() == s.kind() && l.show.reason() == null && s.reason() == null && now - l.seen < l.life()) carried = l;
+            it.remove();
+        }
+        LIVE.add(carried == null ? new Live(s, now, now, 0f) : new Live(s, carried.born, now, carried.needle(now)));
         while (LIVE.size() > MAX_LIVE) LIVE.remove(0);
     }
 
@@ -79,28 +98,32 @@ public final class CueRenderer {
         for (Iterator<Live> it = LIVE.iterator(); it.hasNext(); ) {
             Live l = it.next();
             Cue.Show s = l.show;
-            long life = s.kind() == 2 ? GLANCE_MS : WANT_MS;
-            long age = now - l.born;
-            if (age > life) {
+            long life = l.life();
+            long age = now - l.born, since = now - l.seen;
+            if (since > life) {
                 it.remove();
                 continue;
             }
-            // pop in, hold, shrink away
-            float scale = age < POP_MS ? age / (float) POP_MS : age > life - POP_MS * 2 ? (life - age) / (POP_MS * 2f) : 1f;
+            // pop in, hold while it keeps being sent, shrink away once it stops
+            float scale = age < POP_MS ? age / (float) POP_MS : since > life - POP_MS * 2 ? (life - since) / (POP_MS * 2f) : 1f;
             scale = Mth.clamp(scale, 0f, 1f);
             float rise = Math.min(1f, age / 500f) * 0.15f;
             pose.pushPose();
             pose.translate(s.at().x - c.x, s.at().y - c.y + 0.75 + rise, s.at().z - c.z);
             pose.mulPose(cam.rotation());   // face the camera
             pose.scale(scale, scale, scale);
-            if (s.kind() == 1 || s.kind() == 5) ghost(pose, buffers, mc, s.items(), age);
-            else dial(pose, buffers, mc, s, age);
+            if (s.reason() != null) WhyMark.draw(pose, buffers, mc, s, age);
+            else if (s.kind() == 1 || s.kind() == 5) ghost(pose, buffers, mc, s.items(), age);
+            else dial(pose, buffers, mc, s, age, l.needle(now));
             pose.popPose();
         }
         buffers.endBatch();
     }
 
-    /** A ghost of what's wanted, cycling through the options, gently bobbing. */
+    /**
+     * A ghost of what's wanted, cycling through the options, gently bobbing; a ghost sent with a count over one (a
+     * hauler's fetch, #2818) carries it at its lower right, as an item's count sits in a slot.
+     */
     static void ghost(PoseStack pose, MultiBufferSource buffers, Minecraft mc, List<ItemStack> items, long age) {
         if (items.isEmpty()) return;
         ItemStack stack = items.get((int) (age / CYCLE_MS) % items.size());
@@ -109,15 +132,27 @@ public final class CueRenderer {
         pose.scale(0.42f, 0.42f, 0.42f);
         mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT,
                 OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, 0);
+        if (stack.getCount() > 1) {
+            pose.pushPose();
+            pose.translate(0.2f, -0.2f, 0.05f);
+            pose.scale(0.05f, -0.05f, 0.05f);   // font units, y down, as a name tag is drawn
+            mc.font.drawInBatch(String.valueOf(stack.getCount()), 0, 0, 0xFFFFFFFF, true, pose.last().pose(), buffers,
+                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            pose.popPose();
+        }
     }
 
     static final int RIM = 0xFFB8913E, FACE = 0xFF2A1E12;
     static final int TICKS = 16;
 
     /** The brass dial: a dark face, a ring of ticks lit up to the share in the measure's tint, the held thing inside. */
-    static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age) {
-        // the needle sweeps up to its value over the first third of a second, like a gauge settling
-        float shown = s.value() * Mth.clamp(age / 350f, 0f, 1f);
+    static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age, float shown) {
+        dial(pose, buffers, mc, s.tint(), s.items(), age, shown);
+    }
+
+    /** The dial for any reading: a click glance, a tell at rest (TellRenderer), a machine's plate (MachinePlate). */
+    public static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, int tint, List<ItemStack> items, long age, float shown) {
+        // the needle settles on its value over a third of a second, like a gauge (Live.needle)
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());
         Matrix4f m = pose.last().pose();
         // three bands that never overlap (no z-fighting): the face, the ring of ticks, the brass rim
@@ -129,11 +164,11 @@ public final class CueRenderer {
         for (int i = 0; i < TICKS; i++) {
             float a0 = i / (float) TICKS, a1 = (i + 1) / (float) TICKS;
             ring(v, m, r0, r1, FACE, a0, a0 + gap, 1);
-            ring(v, m, r0, r1, i < lit ? s.tint() : 0xFF4A3A28, a0 + gap, a1 - gap, 3);
+            ring(v, m, r0, r1, i < lit ? tint : 0xFF4A3A28, a0 + gap, a1 - gap, 3);
             ring(v, m, r0, r1, FACE, a1 - gap, a1, 1);
         }
-        if (!s.items().isEmpty()) {
-            ItemStack stack = s.items().get((int) (age / CYCLE_MS) % s.items().size());
+        if (!items.isEmpty()) {
+            ItemStack stack = items.get((int) (age / CYCLE_MS) % items.size());
             pose.pushPose();
             pose.translate(0, 0, 0.02f);   // local +z faces the camera
             pose.scale(0.17f, 0.17f, 0.17f);
@@ -144,7 +179,7 @@ public final class CueRenderer {
     }
 
     /** A flat annulus from {@code inner} to {@code outer}, between turns {@code from} and {@code to} (0 at the top, clockwise). */
-    static void ring(VertexConsumer v, Matrix4f m, float inner, float outer, int argb, float from, float to, int steps) {
+    public static void ring(VertexConsumer v, Matrix4f m, float inner, float outer, int argb, float from, float to, int steps) {
         float a = (argb >>> 24) / 255f, r = (argb >> 16 & 0xFF) / 255f, g = (argb >> 8 & 0xFF) / 255f, b = (argb & 0xFF) / 255f;
         for (int i = 0; i < steps; i++) {
             float t0 = Mth.lerp(i / (float) steps, from, to) * Mth.TWO_PI;

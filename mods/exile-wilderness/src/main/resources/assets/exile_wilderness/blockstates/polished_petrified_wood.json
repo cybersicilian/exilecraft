@@ -1,0 +1,15 @@
+{
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "particle": "exile_wilderness:block/polished_petrified_wood",
+    "empty": "exile_wilderness:block/polished_petrified_wood_ctm/empty",
+    "horizontal": "exile_wilderness:block/polished_petrified_wood_ctm/horizontal",
+    "vertical": "exile_wilderness:block/polished_petrified_wood_ctm/vertical",
+    "center": "exile_wilderness:block/polished_petrified_wood_ctm/center"
+  },
+  "variants": {
+    "": {
+      "model": "exile_wilderness:block/polished_petrified_wood"
+    }
+  }
+}

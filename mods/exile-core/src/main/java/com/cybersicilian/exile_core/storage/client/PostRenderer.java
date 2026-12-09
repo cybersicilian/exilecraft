@@ -1,13 +1,11 @@
 package com.cybersicilian.exile_core.storage.client;
 
-import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.storage.StickPostBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.List;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -16,7 +14,6 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -34,17 +31,9 @@ import net.minecraft.world.phys.AABB;
  * geometry fetches its buffer right before drawing and never holds it across another type.
  */
 public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEntity> {
-    static final ResourceLocation ROPE = tex("stockpile_rope");
-    private static final ResourceLocation WOOD = tex("tally_frame"), SLATE = tex("tally_slate"),
-            CHALK = tex("tally_chalk"), FLOOR = tex("stockpile_floor");
+    private static final ResourceLocation WOOD = CordonMesh.tex("tally_frame"), SLATE = CordonMesh.tex("tally_slate"),
+            CHALK = CordonMesh.tex("tally_chalk");
 
-    /** Our stockpile art (tools/textures/stockpile.py). */
-    private static ResourceLocation tex(String name) {
-        return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/entity/" + name + ".png");
-    }
-
-    /** Rope height above the post's floor (the post is 13/16 tall) and its half-thickness. */
-    private static final float ROPE_Y = 0.75f, ROPE_W = 0.04f;
     /** Slate units: 1/120 of a block, about a sign's text pixel. */
     private static final float PX = 1 / 120f;
     private static final int CHALK_INK = 0xFFE6E2D6, FLOOR_ALPHA = 150;
@@ -64,10 +53,12 @@ public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEnt
         BlockPos p = be.getBlockPos();
         List<StickPostBlockEntity.Rope> ropes = be.ropes();
         if (!ropes.isEmpty()) {
-            VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(ROPE));
+            VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(CordonMesh.ROPE));
+            float y = CordonMesh.ROPE_Y;
             for (StickPostBlockEntity.Rope r : ropes) {
                 if (r.to().asLong() < p.asLong()) continue;   // the other end draws it
-                rope(vc, pose.last(), level, p, 0.5f, 0.5f, r.to().getX() - p.getX() + 0.5f, r.to().getZ() - p.getZ() + 0.5f);
+                CordonMesh.span(vc, pose.last(), level, p.getX(), p.getY(), p.getZ(), 0.5f, y, 0.5f,
+                        r.to().getX() - p.getX() + 0.5f, y, r.to().getZ() - p.getZ() + 0.5f, 0xFFFFFF, 255);
             }
         }
         AABB ground = be.ground();
@@ -77,64 +68,18 @@ public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEnt
         }
     }
 
-    // --- rope -------------------------------------------------------------------------------------------------
-
-    /** One sagging span of rope from (ax, az) to (bx, bz), both at rope height, in the post's local space. */
-    private static void rope(VertexConsumer vc, PoseStack.Pose pose, Level level, BlockPos o, float ax, float az, float bx, float bz) {
-        float dx = bx - ax, dz = bz - az, len = Mth.sqrt(dx * dx + dz * dz);
-        if (len < 1.0e-3f) return;
-        int n = Math.max(2, Mth.ceil(len * 3));
-        float sag = Math.min(0.3f, 0.04f * len);
-        float nx = -dz / len, nz = dx / len;              // horizontal, across the span
-        float px = nx * ROPE_W, pz = nz * ROPE_W;
-        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < n; i++) {
-            float t0 = i / (float) n, t1 = (i + 1) / (float) n;
-            float sx = ax + dx * t0, sz = az + dz * t0, sy = ROPE_Y - sag * 4 * t0 * (1 - t0);
-            float ex = ax + dx * t1, ez = az + dz * t1, ey = ROPE_Y - sag * 4 * t1 * (1 - t1);
-            at.set(o.getX() + Mth.floor((sx + ex) / 2), o.getY() + Mth.floor((sy + ey) / 2), o.getZ() + Mth.floor((sz + ez) / 2));
-            int light = LevelRenderer.getLightColor(level, at);
-            // Upright ribbon.
-            v(vc, pose, sx, sy - ROPE_W, sz, 0, 0, 255, light, nx, 0, nz);
-            v(vc, pose, ex, ey - ROPE_W, ez, 0, 1, 255, light, nx, 0, nz);
-            v(vc, pose, ex, ey + ROPE_W, ez, 1, 1, 255, light, nx, 0, nz);
-            v(vc, pose, sx, sy + ROPE_W, sz, 1, 0, 255, light, nx, 0, nz);
-            // Flat ribbon.
-            v(vc, pose, sx - px, sy, sz - pz, 0, 0, 255, light, 0, 1, 0);
-            v(vc, pose, ex - px, ey, ez - pz, 0, 1, 255, light, 0, 1, 0);
-            v(vc, pose, ex + px, ey, ez + pz, 1, 1, 255, light, 0, 1, 0);
-            v(vc, pose, sx + px, sy, sz + pz, 1, 0, 255, light, 0, 1, 0);
-        }
-    }
-
-    private static void v(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v, int alpha,
-                          int light, float nx, float ny, float nz) {
-        vc.addVertex(pose, x, y, z).setColor(255, 255, 255, alpha).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light).setNormal(pose, nx, ny, nz);
-    }
-
     // --- floor ------------------------------------------------------------------------------------------------
 
     /** Trodden earth over each ground cell that stands on something, just above the floor. */
     private static void floor(PoseStack pose, MultiBufferSource buffers, Level level, BlockPos o, AABB ground) {
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(FLOOR));
-        PoseStack.Pose last = pose.last();
-        BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
-        int y = o.getY();
-        float fy = 0.02f;
-        for (int x = (int) ground.minX; x < (int) ground.maxX; x++) {
-            for (int z = (int) ground.minZ; z < (int) ground.maxZ; z++) {
-                cell.set(x, y - 1, z);
-                if (level.getBlockState(cell).isAir()) continue;
-                cell.set(x, y, z);
-                int light = LevelRenderer.getLightColor(level, cell);
-                float x0 = x - o.getX(), z0 = z - o.getZ();
-                v(vc, last, x0, fy, z0, 0, 0, FLOOR_ALPHA, light, 0, 1, 0);
-                v(vc, last, x0, fy, z0 + 1, 0, 1, FLOOR_ALPHA, light, 0, 1, 0);
-                v(vc, last, x0 + 1, fy, z0 + 1, 1, 1, FLOOR_ALPHA, light, 0, 1, 0);
-                v(vc, last, x0 + 1, fy, z0, 1, 0, FLOOR_ALPHA, light, 0, 1, 0);
-            }
-        }
+        CordonMesh.floor(buffers.getBuffer(RenderType.entityTranslucent(CordonMesh.FLOOR)), pose.last(), level,
+                o.getX(), o.getY(), o.getZ(), (int) ground.minX, (int) ground.minZ, (int) ground.maxX, (int) ground.maxZ,
+                o.getY(), FLOOR_ALPHA);
+    }
+
+    private static void v(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v, int alpha,
+                          int light, float nx, float ny, float nz) {
+        CordonMesh.vertex(vc, pose, x, y, z, u, v, 0xFFFFFF, alpha, light, nx, ny, nz);
     }
 
     // --- the tally slate --------------------------------------------------------------------------------------

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.act0.client;
 
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapSurfaceBlockEntity;
+import com.cybersicilian.exile_tinkers.forge.client.PixelCells;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -19,7 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Draws a knapping surface: a thin bed of the stone, the chips still on it as little blocks of that stone, and,
- * once a head is chosen, its outline as a pale line around the chips the head keeps, and the finished head itself
+ * once a head is chosen, its outline as a line around the chips the head keeps (charcoal on pale stone or bone, chalk on
+ * the rest: {@link PixelCells#inkFor}), and the finished head itself
  * turning above the stone ({@link TargetGhost}), so it is plain what is being knapped.
  *
  * <p>A struck chip flies (Ian, 2026-11-29: skeuomorphic actions are animated): the renderer remembers the chips it
@@ -31,11 +33,6 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
     /** The bed under the chips and the chips' own height. */
     private static final float BED = 0.5F / 16.0F;
     private static final float CHIP = 1.5F / 16.0F;
-    /** Outline colour: Act 0's warm off-white, half see-through. */
-    private static final int R = 240;
-    private static final int G = 228;
-    private static final int B = 200;
-    private static final int A = 200;
     /** How long a struck chip is drawn flying off, in ticks. */
     private static final float FLY_TICKS = 8.0F;
 
@@ -90,11 +87,12 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
 
         long mask = surface.patternMask();
         if (mask != 0) {
-            outline(pose, buffers.getBuffer(RenderType.lines()), mask, BED + CHIP + 0.004F);
+            outline(pose, buffers.getBuffer(RenderType.lines()), mask, BED + CHIP + 0.004F,
+                    PixelCells.inkFor(surface.display()));
         }
         if (surface.getLevel() != null) {
-            TargetGhost.render(surface.target(), BED + CHIP, partialTick, surface.getLevel(), pose, buffers, light,
-                    overlay);
+            TargetGhost.render(surface.target(), surface.headName(), surface.getBlockPos(), BED + CHIP, partialTick,
+                    surface.getLevel(), pose, buffers, light, overlay);
         }
     }
 
@@ -154,7 +152,7 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
     }
 
     /** Lines along every edge between a kept cell and a struck one (or the grid's border). */
-    private static void outline(PoseStack pose, VertexConsumer lines, long mask, float h) {
+    private static void outline(PoseStack pose, VertexConsumer lines, long mask, float h, int ink) {
         PoseStack.Pose last = pose.last();
         for (int y = 0; y < KnapGrid.SIZE; y++) {
             for (int x = 0; x < KnapGrid.SIZE; x++) {
@@ -166,29 +164,18 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
                 float z0 = y * CELL;
                 float z1 = z0 + CELL;
                 if (!KnapGrid.has(mask, x, y - 1)) {
-                    line(lines, last, x0, h, z0, x1, h, z0);
+                    PixelCells.line(lines, last, ink, x0, h, z0, x1, h, z0);
                 }
                 if (!KnapGrid.has(mask, x, y + 1)) {
-                    line(lines, last, x0, h, z1, x1, h, z1);
+                    PixelCells.line(lines, last, ink, x0, h, z1, x1, h, z1);
                 }
                 if (!KnapGrid.has(mask, x - 1, y)) {
-                    line(lines, last, x0, h, z0, x0, h, z1);
+                    PixelCells.line(lines, last, ink, x0, h, z0, x0, h, z1);
                 }
                 if (!KnapGrid.has(mask, x + 1, y)) {
-                    line(lines, last, x1, h, z0, x1, h, z1);
+                    PixelCells.line(lines, last, ink, x1, h, z0, x1, h, z1);
                 }
             }
         }
-    }
-
-    private static void line(VertexConsumer lines, PoseStack.Pose pose, float ax, float ay, float az,
-                             float bx, float by, float bz) {
-        float nx = bx - ax;
-        float nz = bz - az;
-        float len = (float) Math.sqrt(nx * nx + nz * nz);
-        nx /= len;
-        nz /= len;
-        lines.addVertex(pose, ax, ay, az).setColor(R, G, B, A).setNormal(pose, nx, 0.0F, nz);
-        lines.addVertex(pose, bx, by, bz).setColor(R, G, B, A).setNormal(pose, nx, 0.0F, nz);
     }
 }

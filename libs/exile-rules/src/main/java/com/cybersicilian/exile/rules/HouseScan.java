@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Finds a whole house: the room you start in, and every enclosed room reached from it through a door (Design tab:
@@ -38,8 +39,14 @@ public final class HouseScan {
 
     private HouseScan() {}
 
-    public static House scan(BlockGrid grid, Pos start, int maxVolume) {
-        RoomScan.Room first = RoomScan.scan(grid, start, maxVolume);
+    public static House scan(BlockGrid grid, Pos start, int maxVolume) { return scan(grid, start, maxVolume, p -> true); }
+
+    /**
+     * As {@link #scan(BlockGrid, Pos, int)}, each room filled {@code within} a bound ({@link RoomScan#scan(BlockGrid, Pos,
+     * int, Predicate)}): an opening on the bound is tried like a door, and the far side, out of bounds, makes it a front door.
+     */
+    public static House scan(BlockGrid grid, Pos start, int maxVolume, Predicate<Pos> within) {
+        RoomScan.Room first = RoomScan.scan(grid, start, maxVolume, within);
         if (!first.enclosed()) return new House(List.of(), List.of());
         List<RoomScan.Room> rooms = new ArrayList<>();
         Set<Pos> inside = new HashSet<>();
@@ -60,7 +67,7 @@ public final class HouseScan {
                     if (outdoors.contains(seed)) { front.add(door); continue; }
                     if (grid.kind(seed.x(), seed.y(), seed.z()) != BlockGrid.Kind.OPEN) continue;
                     if (rooms.size() >= MAX_ROOMS) continue;
-                    RoomScan.Room next = RoomScan.scan(grid, seed, maxVolume);
+                    RoomScan.Room next = RoomScan.scan(grid, seed, maxVolume, within);
                     if (!next.enclosed()) {
                         outdoors.addAll(next.interior());
                         front.add(door);

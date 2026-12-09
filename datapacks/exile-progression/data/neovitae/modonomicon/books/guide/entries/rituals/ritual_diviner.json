@@ -1,0 +1,120 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "rituals",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "rituals/ritual_stones"
+  },
+  "description": "book.neovitae.guide.rituals.ritual_diviner.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "neovitae:ritual_diviner"
+  },
+  "name": "book.neovitae.guide.rituals.ritual_diviner.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_diviner.intro.text",
+      "title": "book.neovitae.guide.rituals.ritual_diviner.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_diviner.direction.text",
+      "title": "",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ritual_diviner",
+      "text": "book.neovitae.guide.rituals.ritual_diviner.crafting.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_diviner.clearing.text",
+      "title": "",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ritual_diviner_tenebrae",
+      "text": "book.neovitae.guide.rituals.ritual_diviner.tenebrae_crafting.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ritual_diviner_deus",
+      "text": "book.neovitae.guide.rituals.ritual_diviner.deus_crafting.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "neovitae:ara_vitae_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ara_vitae/deus_tool",
+      "text": "book.neovitae.guide.rituals.ritual_diviner.deus_tool.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_diviner.inscription_tools.text",
+      "title": "book.neovitae.guide.rituals.ritual_diviner.inscription_tools.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "rituals/ritual_stones",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 2,
+  "x": -2,
+  "y": -5,
+  "load_condition": {
+    "type": "modonomicon:false"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "exile_legends:rhev_boul", "required": false }
+  ]
+}

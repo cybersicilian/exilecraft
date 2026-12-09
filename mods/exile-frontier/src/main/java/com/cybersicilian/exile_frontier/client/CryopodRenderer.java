@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -76,7 +77,7 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
         pose.mulPose(Axis.YP.rotationDegrees(open * SWING_DEGREES));
         pose.translate(-2.0 / 16.0, 0.0, -1.0 / 16.0);
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(),
-                buffers.getBuffer(RenderType.translucent()), null, door, 1.0F, 1.0F, 1.0F, light,
+                buffers.getBuffer(Sheets.translucentCullBlockSheet()), null, door, 1.0F, 1.0F, 1.0F, light,
                 OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
         pose.popPose();
     }

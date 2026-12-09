@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_core:block/brass_machine_core"
+    }
+  }
+}

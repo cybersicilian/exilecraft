@@ -7,7 +7,7 @@ Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over the 60 KB file
 Sensible defaults for the content side of the bible's "The grid". Source of truth: `tools/progression/big_recipes/<mod>.json`;
 `tools/progression/big_recipes.py` writes the data pack and ledger, and `--check --index DIR` holds them to the rules.
 
-1. **Key items only: 89 items in 22 tech mods.** That covers machines, multiblock controllers, gear parts (quickfiring
+1. **Key items only: 116 recipes in 24 spec files** (`tools/progression/big_recipes/`, counted 2026-12-06). That covers machines, multiblock controllers, gear parts (quickfiring
    mechanism, drill head, nozzle) and vanilla's beacon, conduit and respawn anchor. Decor, storage blocks, cables, buses,
    cells, intermediates, addons, machine cores and stat-tier upgrades (implant tables 2-5) keep their 3x3.
 2. **Rings follow the item's ledger act**: Acts 2-4 use ring 4 (workbench), 5-7 ring 5 (engineering bench), and 8+

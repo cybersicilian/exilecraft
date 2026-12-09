@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.goal.Stuck;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
@@ -18,14 +20,24 @@ import net.minecraft.world.phys.Vec3;
  */
 public abstract class Work {
     protected final PathfinderMob mob;
+    /** What the town's alarm asks of the unit now (#1922), set by {@code RoleGoal} before each {@link #find}. */
+    protected Alarm.Duty duty = Alarm.Duty.USUAL;
     private BlockPos walkingTo;
     private int repath;
     /** What the unit held before the work put something in its hand, given back when the work ends. */
     private ItemStack before = ItemStack.EMPTY;
     private boolean holding;
+    /** The stuck watch on the walk (#2508, after Millénaire's stuck delay and recovery). */
+    private final Stuck stuck = new Stuck(com.cybersicilian.exile.rules.work.goal.WorkGoal.STUCK_TICKS);
+    /** Set when the walk gave up on {@link #walkingTo}: the target is out of reach. */
+    private boolean lost;
 
     protected Work(PathfinderMob mob) {
         this.mob = mob;
+    }
+
+    public void duty(Alarm.Duty duty) {
+        this.duty = duty;
     }
 
     /** Looks for work; true starts it. */
@@ -37,6 +49,8 @@ public abstract class Work {
     /** Called when the work ends for any reason: put back what is carried. */
     public void stop() {
         walkingTo = null;
+        stuck.reset();
+        lost = false;
         mob.getNavigation().stop();
         if (holding) mob.setItemSlot(EquipmentSlot.MAINHAND, before);
         before = ItemStack.EMPTY;
@@ -61,12 +75,52 @@ public abstract class Work {
         return Task.IDLE;
     }
 
+    /** Ticks without getting nearer before the walk tries to recover; a goal sets its own. */
+    protected void stuckAfter(int ticks) {
+        stuck.limit(ticks);
+    }
+
+    /** True once the walk gave up on its target (no nearer after a fresh path and a hop); cleared by a new target. */
+    protected boolean lost() {
+        return lost;
+    }
+
+    /** Whether a stuck walk may hop beside its target when no player is near to see it (Millénaire's jump). */
+    protected boolean hops() {
+        return false;
+    }
+
     /** Walks toward {@code to}; true once within {@code reach} blocks of its centre. */
     protected boolean walk(BlockPos to, double reach) {
         Vec3 c = Vec3.atBottomCenterOf(to);
+        if (!to.equals(walkingTo)) {
+            stuck.reset();
+            lost = false;
+        }
         if (mob.distanceToSqr(c) <= reach * reach) {
             mob.getNavigation().stop();
+            stuck.reset();
             return true;
+        }
+        switch (stuck.travel(mob.level().getGameTime(), Math.sqrt(mob.distanceToSqr(c)))) {
+            case GOING -> { }
+            case REPATH -> repath = 0;
+            case HOP -> {
+                if (!hops()) repath = 0;
+                else if (!hop(to)) lost = true;
+            }
+            case GIVE_UP -> {
+                if (hops()) lost = true;
+                else {      // roles without the watch keep re-pathing, as they always did
+                    repath = 0;
+                    stuck.reset();
+                }
+            }
+        }
+        if (lost) {
+            mob.getNavigation().stop();
+            walkingTo = to;
+            return false;
         }
         if (!to.equals(walkingTo) || --repath <= 0 || mob.getNavigation().isDone()) {
             mob.getNavigation().moveTo(c.x, c.y, c.z, 0.9);
@@ -77,9 +131,30 @@ public abstract class Work {
         return false;
     }
 
+    /** Puts the unit on a free spot beside {@code to} if no player is near either end; true if it hopped. */
+    private boolean hop(BlockPos to) {
+        net.minecraft.world.level.Level level = mob.level();
+        if (level.getNearestPlayer(mob, 32) != null) return false;
+        if (level.getNearestPlayer(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 32, false) != null) return false;
+        for (BlockPos p : BlockPos.betweenClosed(to.offset(-1, -1, -1), to.offset(1, 1, 1))) {
+            if (level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)
+                    && level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                    && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) {
+                mob.getNavigation().stop();
+                mob.teleportTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Hostiles within {@code r} blocks; the town's own units (an enlisted Deep One is an {@code Enemy}) are not. */
     public static List<Mob> hostiles(PathfinderMob mob, double r) {
-        AABB box = mob.getBoundingBox().inflate(r);
-        return mob.level().getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive() && !Roles.unit(e));
+        return hostiles(mob.level(), mob.getBoundingBox().inflate(r));
+    }
+
+    /** Hostiles inside {@code box}. */
+    public static List<Mob> hostiles(net.minecraft.world.level.Level level, AABB box) {
+        return level.getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive() && !Roles.unit(e));
     }
 }

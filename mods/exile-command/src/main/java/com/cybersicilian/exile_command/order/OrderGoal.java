@@ -99,7 +99,12 @@ public final class OrderGoal extends Goal {
                 else combat.walk(order.post());
                 yield false;
             }
-            case HOLD -> combat.hold(order.post(), order.stance());
+            case HOLD -> {
+                boolean busy = combat.hold(order.post(), order.stance());
+                // A drawn formation's slot (#2619): at rest on it, turn the way the shape faces.
+                if (!busy && order.aim().isPresent() && combat.near(order.post(), 1.5)) combat.face(order.post(), order.aim().get());
+                yield busy;
+            }
             case ATTACK -> {
                 Entity t = order.target().map(((ServerLevel) mob.level())::getEntity).orElse(null);
                 if (t instanceof LivingEntity living && living.isAlive()) {

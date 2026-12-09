@@ -32,7 +32,7 @@ instead of 240 kW.
 
 Kept per job: **wire** IE's LV and MV coils and connectors (CA's connectors, festive spool and redstone relay cut 2026-11-30, #1044, IE call 4a; CA's spools stay as the coil part in its machines); **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
 Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **lamps and fittings** Advanced
-Electricity; **solar** Oritech's big solar panel (Act 8, late-tech; New Age left the pack, #1106); **wind** Create's windmill bearing into a CA alternator;
+Electricity; **solar** Oritech's big solar panel (Act 8, late-tech; New Age left the pack, #1106); **wind** the formed tower mill (docs/windmills.md; Create's windmill bearing kept as its windshaft, turning only in a formed mill) into a CA alternator;
 **liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's
 uranium reactor (late-tech); **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
 diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's renewable feed is Diesel's biodiesel; **asphalt** Diesel's (bound with Oritech heavy oil);

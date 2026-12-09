@@ -1,6 +1,8 @@
 {
   "skill": "channeling",
   "area": "fight",
+  "importance": 1,
+  "foundation": "arcana",
   "trained_by": "casting with staves, wands, tomes and spellcraft circles",
   "stations": "None",
   "root": {
@@ -11,12 +13,14 @@
     {
       "stat": "channeling.spell_damage",
       "at99": 0.5,
-      "text": "spell damage"
+      "text": "spell damage",
+      "kind": "custom"
     },
     {
       "stat": "channeling.cast_speed",
       "at99": 0.3,
-      "text": "cast speed"
+      "text": "cast speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -39,34 +43,60 @@
       "name": "Evoker",
       "nodes": [
         {
+          "id": "spillover",
+          "name": "Spillover",
+          "text": "your spells leave their element on the blocks they hit: fire burns, frost glazes, water pools",
+          "level": 5,
+          "needs": "a staff, wand or tome",
+          "how": "Cast a spell at a block: its element lands there (fire burns, frost glazes, water pools)."
+        },
+        {
+          "id": "quiet_casting",
+          "name": "Quiet Casting",
+          "text": "your spells make no sound, so foes can't hear where they came from",
+          "level": 10,
+          "needs": "a staff, wand or tome",
+          "how": "Works by itself: your casts make no sound foes can hear."
+        },
+        {
           "id": "overtone",
           "name": "Overtone",
           "text": "spell hits wound a chosen limb",
-          "level": 15
+          "level": 15,
+          "needs": "a staff, wand or tome",
+          "how": "Aim a spell at a limb and its hit wounds that limb."
         },
         {
           "id": "echo",
           "name": "Echo",
           "text": "a bolt jumps to a second target",
-          "level": 30
+          "level": 25,
+          "needs": "a staff, wand or tome",
+          "how": "Cast a bolt: it jumps to a second target near the first."
         },
         {
           "id": "bank_shot",
           "name": "Bank Shot",
           "text": "bolts bounce off walls",
-          "level": 50
+          "level": 40,
+          "needs": "a staff, wand or tome",
+          "how": "Cast a bolt at a wall: it bounces off once."
         },
         {
           "id": "spell_fusion",
           "name": "Spell Fusion",
           "text": "cast two spells together as one",
-          "level": 70
+          "level": 65,
+          "needs": "a wand or staff with two spells",
+          "how": "Cast two spells together as one."
         },
         {
           "id": "beam",
           "name": "Beam",
           "text": "hold a staff's cast past full to release it as a beam",
-          "level": 90
+          "level": 90,
+          "needs": "a staff",
+          "how": "Hold a staff's cast past full charge to release it as a beam."
         }
       ]
     },
@@ -75,34 +105,60 @@
       "name": "Battlemage",
       "nodes": [
         {
+          "id": "close_quarters",
+          "name": "Close Quarters",
+          "text": "a spell cast at a foe within 3 blocks can't miss",
+          "level": 5,
+          "needs": "a staff, wand or tome",
+          "how": "Cast a spell at a foe within 3 blocks and it can't miss."
+        },
+        {
+          "id": "mana_skin",
+          "name": "Mana Skin",
+          "text": "while your mana is full, the first blow on you in a fight takes mana, not health",
+          "level": 10,
+          "needs": "a staff, wand or tome",
+          "how": "Works by itself: with full mana, the first blow in a fight takes mana, not health."
+        },
+        {
           "id": "spellblade",
           "name": "Spellblade",
           "text": "melee hits charge the wand in your off hand",
-          "level": 15
+          "level": 15,
+          "needs": "a melee weapon and a wand in your off hand",
+          "how": "Hit a foe in melee to charge the wand in your off hand."
         },
         {
           "id": "staff_parry",
           "name": "Staff Parry",
           "text": "block with a staff",
-          "level": 30
+          "level": 25,
+          "needs": "a staff",
+          "how": "Hold a staff drawn (keep use held down): a blow from in front is parried, as a shield blocks it."
         },
         {
           "id": "plated_casting",
           "name": "Plated Casting",
           "text": "heavy armour doesn't slow your casts",
-          "level": 50
+          "level": 40,
+          "needs": "heavy armour",
+          "how": "Works by itself: heavy armour no longer slows your casts."
         },
         {
           "id": "rune_strike",
           "name": "Rune Strike",
           "text": "a melee hit releases the spell you hold ready",
-          "level": 70
+          "level": 65,
+          "needs": "a melee weapon and a spell held ready",
+          "how": "Hit a foe in melee to release the spell you hold ready."
         },
         {
           "id": "storm_within",
           "name": "Storm Within",
           "text": "cast mid-roll",
-          "level": 90
+          "level": 90,
+          "needs": "a staff, wand or tome",
+          "how": "Cast while rolling."
         }
       ]
     },
@@ -111,34 +167,60 @@
       "name": "Spellwright",
       "nodes": [
         {
+          "id": "cut_the_deck",
+          "name": "Cut the Deck",
+          "text": "sneak-use a wand to cut its deck back to the first card",
+          "level": 5,
+          "needs": "a wand or staff",
+          "how": "Crouch and use your wand: its deck turns back to the first card, without casting."
+        },
+        {
+          "id": "trade_cards",
+          "name": "Trade Cards",
+          "text": "hand a card from your wand into a friend's wand within reach",
+          "level": 10,
+          "needs": "a wand, and a party member holding one",
+          "how": "Use your wand on a party member: its last card goes into the wand they hold."
+        },
+        {
           "id": "palm",
           "name": "Palm",
           "text": "tap to skip a wand's next card and hold it for a later cast",
-          "level": 15
+          "level": 15,
+          "needs": "a wand",
+          "how": "Tap to skip a wand's next card and hold it for a later cast."
         },
         {
           "id": "next_card",
           "name": "Next Card",
           "text": "see the cards left in a wand's deck and the one coming up",
-          "level": 30
+          "level": 25,
+          "needs": "a wand",
+          "how": "Works by itself: hold a wand and the cards left in its deck show over your hands, the next one first."
         },
         {
           "id": "field_shuffle",
           "name": "Field Shuffle",
           "text": "reorder a wand's deck at any campfire or bed, without the Arcana bench",
-          "level": 50
+          "level": 40,
+          "needs": "a wand or staff, and a campfire or bed",
+          "how": "Within four blocks of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
         },
         {
           "id": "reprise",
           "name": "Reprise",
           "text": "when a deck runs out, its last card casts once more for free",
-          "level": 70
+          "level": 65,
+          "needs": "a wand or staff",
+          "how": "Works by itself: the cast that empties a wand's deck goes off a second time, free."
         },
         {
           "id": "grand_deck",
           "name": "Grand Deck",
           "text": "a staff's full charge plays its whole deck at once",
-          "level": 90
+          "level": 90,
+          "needs": "a staff",
+          "how": "Fully charge a staff to play its whole deck at once."
         }
       ]
     }

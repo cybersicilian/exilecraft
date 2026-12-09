@@ -2,7 +2,7 @@
   "entity": "exile_frontier:orrery_planet",
   "kind": "monster",
   "act": 5,
-  "level": 45,
+  "level": 450,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/orrery_planet",
   "weaknesses": ["ranged"],

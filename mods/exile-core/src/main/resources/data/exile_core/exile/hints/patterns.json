@@ -1,0 +1,13 @@
+{
+  "_note": "Learned patterns (#2570): told once, the first pattern a player learns and the first time a crafter of theirs refuses one.",
+  "pattern_learned": {
+    "trigger": "exile_core:pattern_learned",
+    "match": "*",
+    "text": "exile_core.hint.pattern_learned"
+  },
+  "pattern_unknown": {
+    "trigger": "exile_core:pattern_unknown",
+    "match": "*",
+    "text": "exile_core.hint.pattern_unknown"
+  }
+}

@@ -1,9 +1,15 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.food.GrownWhere;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
@@ -23,6 +29,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.joml.Vector3f;
 
 /**
@@ -69,7 +76,7 @@ final class StumpWork {
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), want)) continue;
             if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
-            if (RecipeRack.layout(h.value(), stump.grid()) == null) continue;
+            if (RecipeRack.layout(h.value(), stump) == null) continue;
             int rank = (supplied(level, h.value(), held) ? 2 : 0)
                     + (StationAssignments.INSTANCE.owns(stump.station(), h, level.registryAccess()) ? 1 : 0);
             if (rank > bestRank) {
@@ -93,6 +100,44 @@ final class StumpWork {
         return true;
     }
 
+    /**
+     * The grid's cells once a town has readied the station for {@code order} (#2800): the fewest cells inlaid so a recipe
+     * making it that this station may make fits, one whose every ingredient {@code from} (the in crate's sample) is
+     * preferred. A shaped recipe gets its w x h rectangle at the grid's corner (bread's row of three on the starting 2x2
+     * is one cell more), a shapeless one cells nearest the corner until each ingredient has one. Nothing past the
+     * station's cap is inlaid, and a grid the recipe already fits is left as it is.
+     */
+    long inlaidFor(ServerLevel level, ItemStack order, ItemStack from) {
+        CraftGrid g = stump.grid();
+        if (order.isEmpty() || stump.kind().tray()) return g.bits();
+        CraftingRecipe best = null;
+        int bestRank = -1;
+        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), order)) continue;
+            if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
+            boolean fromSample = !from.isEmpty() && RecipeRack.ingredients(h.value()).stream().allMatch(i -> i.test(from));
+            int rank = (fromSample ? 2 : 0) + (StationAssignments.INSTANCE.owns(stump.station(), h, level.registryAccess()) ? 1 : 0);
+            if (rank > bestRank) {
+                best = h.value();
+                bestRank = rank;
+            }
+        }
+        if (best == null || RecipeRack.layout(best, stump) != null) return g.bits();
+        if (best instanceof ShapedRecipe shaped) {
+            // row by row from the corner: each new cell touches one owned before it
+            for (int r = 0; r < shaped.getHeight(); r++) for (int c = 0; c < shaped.getWidth(); c++) g.buy(r, c);
+        } else {
+            int n = RecipeRack.ingredients(best).size();
+            while (g.size() < n) {
+                List<int[]> next = g.buyable();
+                if (next.isEmpty()) break;
+                int[] cell = next.stream().min(java.util.Comparator.comparingInt((int[] p) -> CraftGrid.ringOf(p[0], p[1]))).orElseThrow();
+                g.buy(cell[0], cell[1]);
+            }
+        }
+        return g.bits();
+    }
+
     Step next() {
         ServerLevel level = level();
         if (level == null) return new Step.Blocked(List.of());
@@ -105,11 +150,14 @@ final class StumpWork {
         List<Integer> missing = set.missing();
         if (missing.isEmpty()) return Step.Stroke.bareHanded();
         List<ItemStack> ghosts = new ArrayList<>();
+        List<Step.Need> batch = new ArrayList<>();   // each cell's ingredient on its own, for the hauler (#2809)
         for (int k : missing) {
             ItemStack[] any = set.ings.get(k).getItems();
-            if (any.length > 0) ghosts.add(any[0].copyWithCount(1));
+            ItemStack ghost = any.length > 0 ? any[0].copyWithCount(1) : ItemStack.EMPTY;
+            if (!ghost.isEmpty()) ghosts.add(ghost);
+            batch.add(new Step.Need(set.takes(k), ghost, 1));
         }
-        return new Step.Load("ingredient", s -> set.cellFor(s) >= 0, ghosts, Optional.empty());
+        return new Step.Load("ingredient", s -> set.cellFor(s) >= 0, ghosts, Optional.empty(), batch);
     }
 
     /** Lays one of {@code held} on the cell its ingredient goes on. */
@@ -122,7 +170,9 @@ final class StumpWork {
         int k = set.fits() ? set.cellFor(held) : -1;
         if (k < 0) return false;
         int[] cell = set.cells.get(k);
-        stump.setItem(cell[0], cell[1], held.copyWithCount(1));
+        ItemStack here = stump.item(cell[0], cell[1]);
+        if (here.isEmpty()) stump.setItem(cell[0], cell[1], held.copyWithCount(1));
+        else here.grow(1);   // a tray place holds every unit of its ingredient
         if (who.spends()) held.shrink(1);
         stump.sound(SoundEvents.WOOD_HIT, 0.6f, 1.4f);
         stump.changed();
@@ -134,12 +184,17 @@ final class StumpWork {
         ServerLevel level = level();
         if (level == null || !Worktop.get(level, pos(), MADE).isEmpty()) return false;
         Optional<RecipeHolder<CraftingRecipe>> target = target(level);
-        CraftingStumpBlockEntity.Layout layout = stump.layout();
-        RecipeHolder<CraftingRecipe> h = stump.match(layout);
-        if (target.isEmpty() || h == null || !h.id().equals(target.get().id())) return false;
+        CraftingStumpBlockEntity.Match m = stump.matchNow();
+        if (target.isEmpty() || m == null || !m.holder().id().equals(target.get().id())) return false;
+        CraftingStumpBlockEntity.Layout layout = m.layout();
+        RecipeHolder<CraftingRecipe> h = m.holder();
+        if (m.fit() != null) {
+            if (m.fit().self()) return false;   // an upgrade in place is a player's to make
+            if (!TrayWork.workerStroke(stump, m.fit())) return true;   // a stroke of the work, the set not done yet
+        }
         RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
         if (rule != null && !rule.allows(who.level(rule.skill()))) {
-            who.cue(p -> Cue.no(p, pos()));
+            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             return false;
         }
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
@@ -147,11 +202,13 @@ final class StumpWork {
         if (rule != null && rule.reach(who.level(rule.skill())).botches(level.random.nextDouble())) {
             // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
             stump.spend(layout, h, who::receive, false);
-            who.cue(p -> Cue.no(p, pos()));
+            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             stump.changed();
             return true;
         }
-        stump.spend(layout, h, who::receive, false);
+        List<ItemStack> consumed = stump.spend(layout, h, who::receive, false).consumed();
+        GrownWhere.carry(out, consumed);   // tainted ingredients taint it, as at a player's craft (#2456, #2811)
+        LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797, #2811)
         // a Cooking station's dish is stamped with its batch day (and, by a player, a grade)
         Skill trains = StationAssignments.INSTANCE.station(stump.station()).skill();
         if (trains == Skill.COOKING && FoodStacks.food(out) != null) {
@@ -159,10 +216,21 @@ final class StumpWork {
             Cooking.dishCooked(cook, out, level, null);
         }
         Worktop.place(level, pos(), MADE, out, MADE_AT);
+        beat(who, stump.kind());   // the body's beat (#2884)
         stump.sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         stump.crafted(out);
         stump.changed();
         return true;
+    }
+
+    /**
+     * The beat a craft at this kind of station shows (#2884): the prep table kneads, the arcana bench writes, and the
+     * stump and joinery benches tap the joint home with a mallet.
+     */
+    static void beat(Worker who, StationKind kind) {
+        if (kind == StationKind.PREP_TABLE) Beats.beat(who, WorkBeat.KNEAD, "kitchen");
+        else if (kind == StationKind.ARCANA_BENCH) Beats.beat(who, WorkBeat.INSCRIBE, "arcana");
+        else Beats.beat(who, WorkBeat.TAP, "joinery");
     }
 
     ItemStack take() {
@@ -182,14 +250,26 @@ final class StumpWork {
 
     /** One set of a recipe against the grid: the cells each ingredient goes on, and what lies there now. */
     private final class Lay {
-        final List<Ingredient> ings;
+        List<Ingredient> ings;
         final List<int[]> cells;
         /** A checked recipe's ingredients all take the first kind laid, as the rack lays them ({@code prefer}). */
         @Nullable final ItemStack prefer;
 
         Lay(CraftingRecipe recipe) {
             ings = RecipeRack.ingredients(recipe);
-            List<int[]> laid = RecipeRack.layout(recipe, stump.grid());
+            List<int[]> laid = RecipeRack.layout(recipe, stump);
+            if (laid != null && stump.kind().tray()) {
+                // a tray: the station standing in for itself is nobody's to lay; alike units share a place
+                List<Ingredient> keep = new ArrayList<>();
+                List<int[]> at = new ArrayList<>();
+                for (int k = 0; k < laid.size(); k++) {
+                    if (laid.get(k)[0] < 0) continue;
+                    keep.add(ings.get(k));
+                    at.add(laid.get(k));
+                }
+                ings = keep;
+                laid = at;
+            }
             cells = laid == null ? List.of() : laid;
             ItemStack first = cells.isEmpty() ? ItemStack.EMPTY : at(0);
             prefer = RecipeRack.checked(recipe) && !first.isEmpty() ? first : null;
@@ -204,7 +284,7 @@ final class StumpWork {
             return s -> ing.test(s) && (prefer == null || !ing.test(prefer) || ItemStack.isSameItemSameComponents(s, prefer));
         }
 
-        /** True when everything on the grid is one of this set's ingredients on its own cell. */
+        /** True when everything on the grid is one of this set's ingredients on its own cell (a tray place: as many as share it). */
         boolean fits() {
             if (cells.size() != ings.size()) return false;
             for (int r = 0; r < stump.size(); r++) {
@@ -212,10 +292,17 @@ final class StumpWork {
                     ItemStack here = stump.item(r, c);
                     if (here.isEmpty()) continue;
                     int k = indexOf(r, c);
-                    if (k < 0 || here.getCount() != 1 || !takes(k).test(here)) return false;
+                    if (k < 0 || here.getCount() > sharing(r, c) || !takes(k).test(here)) return false;
                 }
             }
             return true;
+        }
+
+        /** How many of the set's units lie on this cell: 1 on a grid, all alike units on a tray place. */
+        private int sharing(int r, int c) {
+            int n = 0;
+            for (int[] cell : cells) if (cell[0] == r && cell[1] == c) n++;
+            return n;
         }
 
         private int indexOf(int r, int c) {
@@ -223,9 +310,15 @@ final class StumpWork {
             return -1;
         }
 
+        /** The units not laid yet: on a cell shared by n units holding m, the last n - m of them. */
         List<Integer> missing() {
             List<Integer> out = new ArrayList<>();
-            for (int k = 0; k < cells.size(); k++) if (at(k).isEmpty()) out.add(k);
+            java.util.Map<Integer, Integer> seen = new java.util.HashMap<>();
+            for (int k = 0; k < cells.size(); k++) {
+                int key = cells.get(k)[0] * stump.size() + cells.get(k)[1];
+                int before = seen.merge(key, 1, Integer::sum) - 1;
+                if (at(k).getCount() <= before) out.add(k);
+            }
             return out;
         }
 

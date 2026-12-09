@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:the_obliterator",
   "kind": "boss",
   "act": 8,
-  "level": 65,
+  "level": 650,
   "habitat": [
     "legendary_monsters:space_station"
   ],

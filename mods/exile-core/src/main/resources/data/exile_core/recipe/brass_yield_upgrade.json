@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_yield_upgrade",
+    "count": 1
+  }
+}

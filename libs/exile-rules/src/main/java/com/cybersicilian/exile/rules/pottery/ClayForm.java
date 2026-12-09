@@ -88,20 +88,29 @@ public final class ClayForm {
         return Add.ADDED;
     }
 
+    /** The layer of the top voxel in column (x, z): the one a pinch there takes. -1 when the column is empty. */
+    public int top(int x, int z) {
+        if (!inGrid(x, z)) return -1;
+        for (int y = MAX_LAYERS - 1; y >= 0; y--) if ((layers[y] & bit(x, z)) != 0) return y;
+        return -1;
+    }
+
+    /** The layer an add at column (x, z) would lay clay on (the working layer, if that cell is free), else -1. */
+    public int addLayer(ClayPattern pattern, int x, int z) {
+        int y = pattern == null ? -1 : workingLayer(pattern);
+        return y >= 0 && inGrid(x, z) && (layers[y] & bit(x, z)) == 0 ? y : -1;
+    }
+
     /**
      * Pinches away the top voxel of column (x, z); the clay goes back to the bank. Returns the layer it came from,
      * or -1 when the column is empty.
      */
     public int pinch(int x, int z) {
-        if (!inGrid(x, z)) return -1;
-        for (int y = MAX_LAYERS - 1; y >= 0; y--) {
-            if ((layers[y] & bit(x, z)) != 0) {
-                layers[y] &= ~bit(x, z);
-                banked++;
-                return y;
-            }
-        }
-        return -1;
+        int y = top(x, z);
+        if (y < 0) return -1;
+        layers[y] &= ~bit(x, z);
+        banked++;
+        return y;
     }
 
     /** The height in layers of the work's outline: the working layer and everything laid below it, at least 1. */

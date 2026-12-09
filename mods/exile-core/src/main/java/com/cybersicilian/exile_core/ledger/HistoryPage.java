@@ -16,6 +16,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -30,6 +32,8 @@ public record HistoryPage(long first, long now, List<Timeline.Year> here, List<T
     public static final String KEY = "history";
     /** The newest rows sent for each of here and everywhere; the tallies count them all. */
     static final int ROWS = 160;
+    /** Server: each player's chosen years {from, to}; rows are sent for those years only, so deep years can be asked for. */
+    private static final Map<UUID, long[]> CHOSEN = new ConcurrentHashMap<>();
     public static final HistoryPage EMPTY = new HistoryPage(0, 0, List.of(), List.of(), List.of());
     /** Client: the page from the last Ledger the server sent. */
     public static HistoryPage latest = EMPTY;
@@ -38,6 +42,19 @@ public record HistoryPage(long first, long now, List<Timeline.Year> here, List<T
     public record Row(long year, String line, EventSort sort, boolean here, boolean trail, int x, int z) {
         public boolean known() { return !line.isEmpty(); }
     }
+
+    /** The chosen years, "from,to"; anything else clears them. */
+    public static void choose(ServerPlayer p, String arg) {
+        String[] s = arg.split(",");
+        try {
+            long a = Long.parseLong(s[0].trim()), b = Long.parseLong(s[1].trim());
+            CHOSEN.put(p.getUUID(), new long[] {Math.min(a, b), Math.max(a, b)});
+        } catch (RuntimeException e) {
+            CHOSEN.remove(p.getUUID());
+        }
+    }
+
+    public static void forget(UUID id) { CHOSEN.remove(id); }
 
     private record Found(Event event, long year, boolean here, boolean known) {}
 
@@ -60,7 +77,9 @@ public record HistoryPage(long first, long now, List<Timeline.Year> here, List<T
         found.sort(Comparator.comparingLong((Found f) -> f.event().dated()).reversed());
         ListTag rows = new ListTag();
         int[] left = {ROWS, ROWS};
+        long[] chosen = CHOSEN.get(p.getUUID());
         for (Found f : found) {
+            if (chosen != null && (f.year() < chosen[0] || f.year() > chosen[1])) continue;
             if (left[f.here() ? 0 : 1]-- <= 0) continue;
             Event e = f.event();
             CompoundTag t = new CompoundTag();

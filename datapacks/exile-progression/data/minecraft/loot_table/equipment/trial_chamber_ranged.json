@@ -1,6 +1,0 @@
-{
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 3. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
-  "type": "minecraft:equipment",
-  "pools": [],
-  "random_sequence": "minecraft:equipment/trial_chamber_ranged"
-}

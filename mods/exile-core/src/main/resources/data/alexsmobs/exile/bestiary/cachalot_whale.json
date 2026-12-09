@@ -2,7 +2,7 @@
   "entity": "alexsmobs:cachalot_whale",
   "kind": "creature",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "#c:is_deep_ocean"
   ],

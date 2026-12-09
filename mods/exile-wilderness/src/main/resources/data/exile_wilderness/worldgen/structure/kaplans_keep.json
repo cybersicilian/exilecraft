@@ -1,0 +1,7 @@
+{
+  "type": "exile_wilderness:kaplans_keep",
+  "biomes": "#exile_wilderness:has_structure/kaplans_keep",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

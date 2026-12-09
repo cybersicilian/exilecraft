@@ -1,0 +1,92 @@
+{
+  "body": {
+    "material": "rat_fur"
+  },
+  "belly": {
+    "material": "rat_belly"
+  },
+  "chest": {
+    "material": "rat_fur"
+  },
+  "breast": {
+    "material": "rat_belly"
+  },
+  "head": {
+    "material": "rat_fur"
+  },
+  "chin": {
+    "material": "rat_belly"
+  },
+  "ear_l": {
+    "material": "rat_fur"
+  },
+  "ear_r": {
+    "material": "rat_fur"
+  },
+  "ear_inner_l": {
+    "material": "rat_skin"
+  },
+  "ear_inner_r": {
+    "material": "rat_skin"
+  },
+  "eye_l": {
+    "material": "ink"
+  },
+  "eye_r": {
+    "material": "ink"
+  },
+  "nose": {
+    "material": "rat_skin"
+  },
+  "teeth": {
+    "material": "rat_tooth"
+  },
+  "whisker_l": {
+    "material": "rat_belly"
+  },
+  "whisker_r": {
+    "material": "rat_belly"
+  },
+  "leg_front_l": {
+    "material": "rat_fur"
+  },
+  "leg_front_r": {
+    "material": "rat_fur"
+  },
+  "paw_front_l": {
+    "material": "rat_skin"
+  },
+  "paw_front_r": {
+    "material": "rat_skin"
+  },
+  "leg_hind_l": {
+    "material": "rat_fur"
+  },
+  "leg_hind_r": {
+    "material": "rat_fur"
+  },
+  "inner_hind_l": {
+    "material": "rat_belly"
+  },
+  "inner_hind_r": {
+    "material": "rat_belly"
+  },
+  "foot_hind_l": {
+    "material": "rat_skin"
+  },
+  "foot_hind_r": {
+    "material": "rat_skin"
+  },
+  "tail_1": {
+    "material": "rat_skin"
+  },
+  "tail_2": {
+    "material": "rat_skin"
+  },
+  "tail_3": {
+    "material": "rat_skin"
+  },
+  "tail_4": {
+    "material": "rat_skin"
+  }
+}

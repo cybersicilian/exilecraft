@@ -1,24 +1,37 @@
 {
-  "_doc": "W1 The Wake (docs/score-and-scenes.md), on a player's first login, anchored at their pod facing out of its door. It opens in the player's own eyes in the dark pod (the pod's blindness, a fade from black, frost on the glass that clears as the cycle vents), then after the door unseals (tick 46) the camera leaves the pod, looks along the hall's walls of pods, and turns back to the player standing in their open pod. Its music cue (F02, exile_core:music.f02) goes into cues once the track is registered.",
-  "length": 300,
-  "letterbox": {"in": 20, "out": 25},
+  "_doc": "W1 The Wake (docs/score-and-scenes.md), on a character's first wake, anchored at their pod facing out of its door. F02 starts on the first frame and plays on after the scene to its end (the music director lets it finish before the Wake Hall's own loop). It opens in the player's own eyes in the dark pod: a slow fade from black, ice ticking on the glass as the frost clears, the door unsealing (tick 46) and swinging open while they are still inside. Then the camera leaves the pod, drifts along the hall's walls of pods and lingers on the empty ones while a lamp fails, hears something old creak somewhere in the hall, and comes back to the player standing in their open pod. The Caretaker is sent limping to their pod as it starts (CryoWake) and greets them once the scene hands over.",
+  "length": 440,
+  "letterbox": {"in": 30, "out": 40},
   "clip": false,
   "seen": 0,
   "track": [
     {"t": 0,   "eye": true},
-    {"t": 56,  "pos": [0, 1.75, 0.45], "look": [0, 1.55, 8], "cut": true},
-    {"t": 110, "pos": [0.3, 2.6, 3.0],  "look": [0, 1.6, 9]},
-    {"t": 170, "pos": [-1.5, 3.4, 5.0], "look": [6, 1.8, 6], "fov": 1.08},
-    {"t": 230, "pos": [1.5, 3.4, 5.5],  "look": [-6, 1.8, 7], "fov": 1.08},
-    {"t": 272, "pos": [0, 2.5, 2.6],    "look": [0, 1.1, 0]},
-    {"t": 300, "pos": [0, 2.1, 1.7],    "look": [0, 1.3, 0]}
+    {"t": 84,  "pos": [0, 1.7, 0.45],   "look": [0, 1.5, 8], "cut": true},
+    {"t": 150, "pos": [0.3, 2.4, 2.6],  "look": [0, 1.6, 9]},
+    {"t": 215, "pos": [-1.2, 3.2, 4.6], "look": [6, 1.6, 6],   "fov": 1.08},
+    {"t": 262, "pos": [-1.0, 3.0, 5.0], "look": [6, 1.4, 7.5], "fov": 1.0},
+    {"t": 318, "pos": [1.5, 3.4, 5.5],  "look": [-6, 1.8, 7],  "fov": 1.08},
+    {"t": 352, "pos": [1.3, 3.2, 5.7],  "look": [-6, 1.6, 8],  "fov": 1.04},
+    {"t": 402, "pos": [0, 2.4, 3.0],    "look": [0, 1.2, 0]},
+    {"t": 440, "pos": [0, 2.0, 2.0],    "look": [0, 1.4, 0]}
   ],
   "black": [
     {"t": 0,  "from": 1, "to": 1, "length": 0},
-    {"t": 10, "from": 1, "to": 0, "length": 30}
+    {"t": 14, "from": 1, "to": 0, "length": 50}
   ],
   "frost": [
     {"t": 0,  "from": 1, "to": 1, "length": 0},
-    {"t": 22, "from": 1, "to": 0, "length": 40}
+    {"t": 24, "from": 1, "to": 0, "length": 56}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "exile_core:music.f02", "music": true},
+    {"t": 30,  "sound": "minecraft:block.glass.step", "at": "anchor", "source": "blocks", "volume": 0.35, "pitch": 1.9},
+    {"t": 39,  "sound": "minecraft:block.glass.step", "at": "anchor", "source": "blocks", "volume": 0.3,  "pitch": 1.7},
+    {"t": 53,  "sound": "minecraft:block.glass.step", "at": "anchor", "source": "blocks", "volume": 0.25, "pitch": 2.0},
+    {"t": 196, "card": "exile_frontier.scene.wake.card", "under": "exile_frontier.scene.wake.card.under", "length": 110},
+    {"t": 238, "sound": "minecraft:block.copper_bulb.turn_off", "source": "blocks", "volume": 0.5, "pitch": 0.8},
+    {"t": 244, "sound": "minecraft:block.copper_bulb.turn_on",  "source": "blocks", "volume": 0.4, "pitch": 0.8},
+    {"t": 251, "sound": "minecraft:block.copper_bulb.turn_off", "source": "blocks", "volume": 0.5, "pitch": 0.75},
+    {"t": 330, "sound": "exile_frontier:entity.caretaker.creak", "source": "neutral", "volume": 0.3, "pitch": 0.6}
   ]
 }

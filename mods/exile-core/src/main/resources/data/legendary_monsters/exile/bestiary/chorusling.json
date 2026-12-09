@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:chorusling",
   "kind": "monster",
   "act": 8,
-  "level": 65,
+  "level": 650,
   "habitat": [
     "minecraft:end_highlands",
     "minecraft:end_midlands",

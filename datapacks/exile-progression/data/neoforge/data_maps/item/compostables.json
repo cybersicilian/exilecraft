@@ -33,6 +33,384 @@
     },
     "ars_nouveau:lava_lily": {
       "chance": 0.65
+    },
+    "pamhc2crops:amaranthitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:amaranthseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:arrowrootitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:arrowrootseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:artichokeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:artichokeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:broccoliitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:broccoliseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:brusselsproutitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:brusselsproutseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:candleberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:candleberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:caulifloweritem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:cauliflowerseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:celeryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:celeryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:chickpeaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:chickpeaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:elderberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:elderberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:huckleberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:huckleberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:jicamaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:jicamaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:juniperberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:juniperberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:kaleitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:kaleseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:kohlrabiitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:kohlrabiseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:leekitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:leekseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:lentilitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:lentilseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:milletitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:milletseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:mulberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:mulberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:mustardseedsitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:mustardseedsseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:okraitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:okraseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:parsnipitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:parsnipseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:peasitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:peasseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:quinoaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:quinoaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:radishitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:radishseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:rhubarbitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:rhubarbseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:rutabagaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:rutabagaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:ryeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:ryeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:scallionitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:scallionseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:sesameseedsitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:sesameseedsseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:soybeanitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:soybeanseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:spiceleafitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:spiceleafseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:spinachitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:spinachseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:taroitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:taroseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:tomatilloitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:tomatilloseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:turnipitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:turnipseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:waterchestnutitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:waterchestnutseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:whitemushroomitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:whitemushroomseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:wintersquashitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:wintersquashseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:zucchiniitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:zucchiniseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:blackberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:blackberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:raspberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:raspberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2trees:apricotitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:plumitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:grapefruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:limeitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:rambutanitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:gooseberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:candlenutitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:nutmegitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:oliveitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:pawpawitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:soursopitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:guavaitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:papayaitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:starfruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:tamarinditem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:jackfruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:breadfruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:dragonfruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:passionfruititem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:peppercornitem": {
+      "chance": 0.65
+    },
+    "pamhc2trees:vanillabeanitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:alfalfaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:alfalfaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:sunchokeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:sunchokeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:chiaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:chiaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:wolfberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:wolfberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:yuccaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:yuccaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:cloudberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:cloudberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:aloeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:aloeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:calabashitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:calabashseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:sorghumitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:sorghumseeditem": {
+      "chance": 0.3
+    },
+    "exile_wilderness:passion_fruit_cutting": {
+      "chance": 0.3
+    },
+    "exile_wilderness:pepper_cutting": {
+      "chance": 0.3
+    },
+    "exile_wilderness:vanilla_cutting": {
+      "chance": 0.3
     }
   }
 }

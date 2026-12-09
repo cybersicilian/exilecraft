@@ -1,0 +1,18 @@
+{
+  "entity": "goety:redstone_golem",
+  "kind": "creature",
+  "act": 5,
+  "level": 250,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades",
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.redstone_golem",
+  "behaviour": "exile_core.bestiary.goety.redstone_golem.behaviour"
+}

@@ -41,7 +41,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/table"
+          "exile_core:landfall/table",
+          "exile_frontier:tolling_ring/coke"
         ],
         "any": false
       }

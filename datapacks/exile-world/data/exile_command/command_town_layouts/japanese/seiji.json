@@ -1,0 +1,111 @@
+{
+ "style": "japanese",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_taiga",
+  "minecraft:cherry_grove"
+ ],
+ "never": [
+  "japanesefort",
+  "japanesefarmbig",
+  "japaneseshintoshrine"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:japanese/japanesepalace",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneselmh",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesefarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesegrove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesefishery",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepeasanth",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepeasanth",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneseinn",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepagoda",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesecrafter",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesesamuraih",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesequarry",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneseforge",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneselookout",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesekitchen",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/bath",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesearchive",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesezen",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesemarket",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesearmyforge",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/well",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/chickenfarm",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/squidfarm",
+   "tier": "secondary"
+  }
+ ]
+}

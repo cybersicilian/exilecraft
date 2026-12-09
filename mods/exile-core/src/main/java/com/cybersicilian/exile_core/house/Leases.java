@@ -37,13 +37,51 @@ public final class Leases {
         HouseData.Lease old = data.lease(tenant);
         String dim = level.dimension().location().toString();
         long today = OthersBeds.today(level);
-        long left = old != null && old.dimension().equals(dim) && old.bed().equals(bed) ? old.until() : 0;
+        boolean same = old != null && old.dimension().equals(dim) && old.bed().equals(bed);
+        long left = same ? old.until() : 0;
         long until = BedRights.leaseUntil(left, today, days);
-        data.leases().values().removeIf(l -> !l.runs(today));
+        if (old != null && !same) unspawn(player, old);   // the room they gave up is no longer their spawn (#2765)
+        // Other tenants' lapsed leases stay until each is next online ({@link #lapse}), so their spawn can be cleared too;
+        // the map holds one lease a character at most.
         data.lease(tenant, new HouseData.Lease(dim, bed.immutable(), until));
         RoomScan.Room room = RoomScan.scan(new LevelBlockGrid(level), OthersBeds.pos(bed), RoomScan.DEFAULT_MAX_VOLUME);
         if (room.enclosed()) Houses.trace(player, level, List.of(room));
         return until - today + 1;
+    }
+
+    /**
+     * Ends a lapsed lease (#2765): a bed slept in while rented set the player's spawn there, and when the lease runs out
+     * the bed is let to others again, so it is no longer their spawn (they wake at the world's spawn until they sleep in
+     * a bed of their own or rent again). Drops the lapsed lease from the record. Run at login and every few seconds for
+     * those online ({@link Houses}). True when it cleared their spawn.
+     */
+    public static boolean lapse(ServerPlayer player) {
+        HouseData data = HouseData.get(player.server);
+        UUID tenant = Characters.id(player);
+        HouseData.Lease l = data.lease(tenant);
+        if (l == null || l.runs(OthersBeds.today(player.serverLevel()))) return false;
+        data.leases().remove(tenant);
+        data.setDirty();
+        HouseData.House home = data.of(tenant);
+        boolean ownBed = home != null && !home.lodging && l.dimension().equals(home.dimension) && home.bed != null
+                && home.bed.distManhattan(l.bed()) <= 1;   // the building became theirs since: their bed, their spawn
+        if (ownBed || !unspawn(player, l)) return false;
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("exile_core.house.lease_lapsed"), false);
+        return true;
+    }
+
+    /** Every online player's {@link #lapse}. */
+    static void lapseAll(net.minecraft.server.MinecraftServer server) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) lapse(p);
+    }
+
+    /** Clears the player's spawn if it is the lease's bed (either half). */
+    private static boolean unspawn(ServerPlayer player, HouseData.Lease l) {
+        BlockPos spawn = player.getRespawnPosition();
+        if (spawn == null || !l.dimension().equals(player.getRespawnDimension().location().toString())
+                || spawn.distManhattan(l.bed()) > 1) return false;
+        player.setRespawnPosition(net.minecraft.world.level.Level.OVERWORLD, null, 0, false, false);
+        return true;
     }
 
     /** Whether the bed's room may be let: in someone else's building, no townsperson sleeps in it and no one rents it. */
@@ -55,6 +93,14 @@ public final class Leases {
     /** Whether the building isn't a player's: the only kind a room is worth renting in. */
     public static boolean someoneElses(ServerPlayer player, ServerLevel level, BlockPos at, HouseScan.House house) {
         return OthersBeds.theirs(level, at, house, player);
+    }
+
+    /**
+     * Whether the building is the town's or the world's to let (#2789): a bed the world was made with or a town laid
+     * stands in it, or it is a lived-in structure. A player's building, anyone's, is not.
+     */
+    public static boolean townsOwn(ServerLevel level, BlockPos at, HouseScan.House house) {
+        return OthersBeds.theirs(level, at, house, null);
     }
 
     /** Whether a lease of this character's runs on the bed's room, the house's first. */

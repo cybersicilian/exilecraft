@@ -59,20 +59,6 @@
           "weight": 15
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "lilis_lucky_lures:soaked_bag",
-          "type": "minecraft:item",
-          "weight": 15
-        },
-        {
           "name": "minecraft:diamond",
           "type": "minecraft:item",
           "weight": 2
@@ -91,11 +77,6 @@
           "name": "minecraft:iron_ingot",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "name": "lilis_lucky_lures:dynamite",
-          "type": "minecraft:item",
-          "weight": 8
         },
         {
           "name": "minecraft:gold_ingot",
@@ -125,34 +106,6 @@
           "name": "minecraft:prismarine_shard",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "damage": {
-                "max": 0.8,
-                "min": 0.1
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "lilis_lucky_lures:spear",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "functions": [
-            {
-              "damage": {
-                "max": 0.8,
-                "min": 0.4
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "lilis_lucky_lures:anglers_hat",
-          "type": "minecraft:item",
-          "weight": 4
         },
         {
           "functions": [

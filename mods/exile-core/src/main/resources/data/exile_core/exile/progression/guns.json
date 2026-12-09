@@ -110,9 +110,8 @@
     },
     {
       "id": "cgs:frag_grenade",
-      "act": 3,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "cgs:gatling",
@@ -545,7 +544,7 @@
     },
     {
       "id": "irons_artifice:bullet_box",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -574,7 +573,7 @@
     },
     {
       "id": "irons_artifice:enchanted_bullet_modifier",
-      "act": 2,
+      "act": 3,
       "change": "recipe",
       "station": "exile:workbench"
     },
@@ -784,7 +783,7 @@
     },
     {
       "id": "irons_artifice:wind_chamber_modifier",
-      "act": 2,
+      "act": 3,
       "change": "recipe",
       "station": "exile:workbench"
     },

@@ -1,6 +1,7 @@
 {
   "skill": "husbandry",
   "area": "settle",
+  "importance": 2,
   "trained_by": "herding, breeding, milking and shearing livestock, and keeping bees",
   "stations": "None",
   "root": {
@@ -10,13 +11,16 @@
   "bonuses": [
     {
       "stat": "husbandry.yield",
-      "at99": 0.25,
-      "text": "animal yield"
+      "at99": 0.5,
+      "text": "chance of one more drop from livestock",
+      "kind": "drops",
+      "mobs": "#exile_core:livestock"
     },
     {
       "stat": "husbandry.breeding",
-      "at99": 0.2,
-      "text": "breeding success"
+      "at99": 0.3,
+      "text": "chance a breeding brings twins",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -54,31 +58,41 @@
           "id": "gentle_touch",
           "name": "Gentle Touch",
           "text": "lead animals without a lead",
-          "level": 15
+          "level": 5,
+          "needs": "an animal",
+          "how": "Lead animals by hand; right-click one to walk it along without a lead."
         },
         {
           "id": "milking_parlour",
           "name": "Milking Parlour",
           "text": "dairy animals line up for a Create milking machine",
-          "level": 30
+          "level": 25,
+          "needs": "a dairy animal and a milking machine",
+          "how": "Works by itself: dairy animals line up for a milking machine."
         },
         {
           "id": "rotational_grazing",
           "name": "Rotational Grazing",
           "text": "animals graze a field and fertilise it as they go",
-          "level": 50
+          "level": 40,
+          "needs": "livestock",
+          "how": "Works by itself: livestock near you manure the field as they graze, feeding crops beside them and greening bare dirt."
         },
         {
           "id": "training",
           "name": "Training",
           "text": "teach a dog to herd or guard, and a horse to come when whistled",
-          "level": 70
+          "level": 65,
+          "needs": "a dog or a horse and a whistle",
+          "how": "Teach a dog to herd or guard, and a horse to come when whistled."
         },
         {
           "id": "drover",
           "name": "Drover",
           "text": "drive a herd cross-country to market or another town",
-          "level": 90
+          "level": 90,
+          "needs": "a herd",
+          "how": "Drive a herd cross-country to a market or another town."
         }
       ]
     },
@@ -89,32 +103,42 @@
         {
           "id": "smoker",
           "name": "Smoker",
-          "text": "calm a hive to take honey without stings",
-          "level": 15
+          "text": "bees never turn on you unless you hit one",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: bees never turn on you unless you hit one."
         },
         {
           "id": "swarm_calling",
           "name": "Swarm Calling",
           "text": "split a hive into a new colony when you choose",
-          "level": 30
+          "level": 25,
+          "needs": "a hive",
+          "how": "Split a hive into a new colony when you choose."
         },
         {
           "id": "hive_reading",
           "name": "Hive Reading",
           "text": "hear what a hive lacks: an old queen, the wrong climate, missing flowers",
-          "level": 50
+          "level": 40,
+          "needs": "a hive",
+          "how": "Look at a hive to hear what it lacks: an old queen, the wrong climate, or missing flowers."
         },
         {
           "id": "pollination_routes",
           "name": "Pollination Routes",
           "text": "bees you keep pollinate crops in range",
-          "level": 70
+          "level": 65,
+          "needs": "hives near you",
+          "how": "Works by itself: bees from hives near you pollinate the crops around their hive."
         },
         {
           "id": "true_queen",
           "name": "True Queen",
           "text": "a true-breeding queen you keep passes her line on without a drone",
-          "level": 90
+          "level": 90,
+          "needs": "a hive",
+          "how": "Works by itself: a true-breeding queen you keep passes her line on without a drone."
         }
       ]
     },
@@ -126,31 +150,41 @@
           "id": "pedigree",
           "name": "Pedigree",
           "text": "animals you breed carry a three-generation card",
-          "level": 15
+          "level": 5,
+          "needs": "animals you breed",
+          "how": "Works by itself: animals you breed carry a card showing three generations."
         },
         {
           "id": "crossbreed",
           "name": "Crossbreed",
           "text": "cross two breeds into a new line",
-          "level": 30
+          "level": 25,
+          "needs": "two animals of different breeds",
+          "how": "Breed two animals of different breeds to get a new line."
         },
         {
           "id": "draft_line",
           "name": "Draft Line",
           "text": "breed horses and oxen strong enough to pull carts and contraptions",
-          "level": 50
+          "level": 40,
+          "needs": "horses or oxen",
+          "how": "Breed horses and oxen strong enough to pull carts and contraptions."
         },
         {
           "id": "hardy_line",
           "name": "Hardy Line",
           "text": "a line bred in one climate lives there through winter without a barn",
-          "level": 70
+          "level": 65,
+          "needs": "a line bred in one climate",
+          "how": "Works by itself: a line bred in one climate lives there through winter without a barn."
         },
         {
           "id": "wild_blood",
           "name": "Wild Blood",
           "text": "cross a tame line with a wild animal for a breed with a wild trait",
-          "level": 90
+          "level": 90,
+          "needs": "a tame animal and a wild one",
+          "how": "Cross a tame animal with a wild one for a breed with a wild trait."
         }
       ]
     }

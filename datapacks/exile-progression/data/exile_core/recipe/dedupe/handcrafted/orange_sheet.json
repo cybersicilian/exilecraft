@@ -1,0 +1,20 @@
+{
+  "_comment": "#2231: replaces handcrafted:orange_sheet, which took the same items as another mod's recipe.",
+  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:orange_carpet"
+    },
+    {
+      "item": "minecraft:orange_carpet"
+    },
+    {
+      "item": "minecraft:orange_carpet"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "handcrafted:orange_sheet"
+  }
+}

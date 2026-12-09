@@ -6,8 +6,8 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
 
 /**
- * Smash, tolling, cling, uplift, aegis, thunderstrike, shatter, broadhead, displace and the depth verbs (wrecking,
- * burrowing, abyssal sight, echolocation) are static modifiers; the rest are data in
+ * Smash, tolling, cling, uplift, unmoored, aegis, thunderstrike, shatter, broadhead, displace and the depth verbs
+ * (wrecking, burrowing, abyssal sight, echolocation) are static modifiers; the rest are data in
  * {@code data/exile_tinkers/tinkering/modifiers} and only declared here so a missing file is logged.
  */
 public final class TinkersModifiers {
@@ -17,6 +17,8 @@ public final class TinkersModifiers {
     public static final ModifierId CLING = new ModifierId(ExileTinkers.id("cling"));
     /** Gravitite's trait: full hits throw the target up (#633). */
     public static final ModifierId UPLIFT = new ModifierId(ExileTinkers.id("uplift"));
+    /** Moonhorn's trait, the Selenarch's drop (Act 9, #2290): half again the damage on a target off the ground. */
+    public static final ModifierId UNMOORED = new ModifierId(ExileTinkers.id("unmoored"));
     /** Immersive Armors' divine set: a hit glances off, then the ward recharges (docs/gear/immersive-armors.md). */
     public static final ModifierId AEGIS = new ModifierId(ExileTinkers.id("aegis"));
     /** Wither on hit; on armor, attackers wither and the wearer shrugs off Wither I (R3, #541; Immersive Armors' wither set). */
@@ -33,6 +35,8 @@ public final class TinkersModifiers {
      * shard's Hushed is a data modifier read by {@link Hushed}. */
     public static final ModifierId BROADHEAD = new ModifierId(ExileTinkers.id("broadhead"));
     public static final ModifierId DISPLACE = new ModifierId(ExileTinkers.id("displace"));
+    /** Starsteel's trait, the Act 7 fight verb (#934): a full swing spends the mana bar to strike through armour. */
+    public static final ModifierId RESONANT = new ModifierId(ExileTinkers.id("resonant"));
     /** The depth drops' verbs (#347): heavyweight's Wrecking, corrodent teeth's Burrowing, abyssal amethyst's Abyssal
      * Sight and sculk bone's Echolocation are code; shadow silk's Shrouded and resonarium's Sonic Ward are data read by
      * {@link Shrouded} and {@link SonicWard}. */
@@ -55,6 +59,14 @@ public final class TinkersModifiers {
     public static final ModifierId MARKING = new ModifierId(ExileTinkers.id("marking"));
     public static final ModifierId CALL = new ModifierId(ExileTinkers.id("call"));
     public static final ModifierId SONG = new ModifierId(ExileTinkers.id("song"));
+    /** The flail's born verb (#2488): hold use to whirl the head round you. */
+    public static final ModifierId WHIRLING = new ModifierId(ExileTinkers.id("whirling"));
+    /** The Thrummother's Dissonant drop (#2651): below a quarter of your health, hostile mobs near you freeze. */
+    public static final ModifierId PIPING = new ModifierId(ExileTinkers.id("piping"));
+    /** The Ooze Regent's Dissonant drop (#2732): the fifth gel-coated hit in 4 seconds roots a mob. */
+    public static final ModifierId GUMMED = new ModifierId(ExileTinkers.id("gummed"));
+    /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
+    public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -73,11 +85,13 @@ public final class TinkersModifiers {
         event.registerStatic(TOLLING, new TollingModifier());
         event.registerStatic(CLING, new ClingModifier());
         event.registerStatic(UPLIFT, new UpliftModifier());
+        event.registerStatic(UNMOORED, new UnmooredModifier());
         event.registerStatic(AEGIS, new AegisModifier());
         event.registerStatic(THUNDERSTRIKE, new ThunderstrikeModifier());
         event.registerStatic(SHATTER, new ShatterModifier());
         event.registerStatic(BROADHEAD, new BroadheadModifier());
         event.registerStatic(DISPLACE, new DisplaceModifier());
+        event.registerStatic(RESONANT, new ResonantModifier());
         event.registerStatic(WRECKING, new WreckingModifier());
         event.registerStatic(BURROWING, new BurrowingModifier());
         event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());
@@ -89,10 +103,14 @@ public final class TinkersModifiers {
         event.registerStatic(MARKING, new com.cybersicilian.exile_tinkers.classtools.MarkingModifier());
         event.registerStatic(CALL, new com.cybersicilian.exile_tinkers.classtools.CallModifier());
         event.registerStatic(SONG, new com.cybersicilian.exile_tinkers.classtools.SongModifier());
+        event.registerStatic(WHIRLING, new com.cybersicilian.exile_tinkers.classtools.WhirlingModifier());
+        event.registerStatic(PIPING, new PipingModifier());
+        event.registerStatic(GUMMED, new GummedModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }
         event.registerExpected(SOCKET);
+        event.registerExpected(CURED_BINDING);
         event.registerExpected(ROTBANE);
         event.registerExpected(HOMEGROUND);
         event.registerExpected(SLAGCUTTER);
@@ -110,6 +128,8 @@ public final class TinkersModifiers {
         event.registerExpected(GunHats.BANDOLIER);
         event.registerExpected(GunHats.OPENING_SHOT);
         event.registerExpected(Conduction.LIGHTNING_ROD);
+        event.registerExpected(GoggleLens.GOGGLES);   // #2503
+        event.registerExpected(Spectralibur.SPECTRALIBUR);   // #2503
         RARITIES.forEach(event::registerExpected);
     }
 

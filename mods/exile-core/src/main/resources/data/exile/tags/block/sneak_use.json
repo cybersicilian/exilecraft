@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:clay_forming",
+    "exile_core:crucible",
+    "exile_core:cauldron",
+    "exile_core:clay_cauldron",
+    "exile_core:chemists_bench"
+  ]
+}

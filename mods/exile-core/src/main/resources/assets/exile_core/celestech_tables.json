@@ -1,0 +1,28 @@
+{
+  "_comment": "CelesTech's code-side tables held to Acts 8-9 (#941; docs/progression/DESIGN-CALLS.md § CelesTech missions and build costs (#941)). Read once from Exile Core's jar by both sides (compat/celestech/CelestechTables), so the Launch Platform's screen names the same returns the server delivers. mission_returns: CelesTech's asteroid mineral (Mineria.Mineral, lower case) -> the item a mission brings home in its place; only End and asteroid materials of Acts 8-9, nothing a map drops below them. pack_materials: a CelesTech id in a multiblock's build or tier cost (structure loader, tier upgrades) -> the pack's survivor, for ids merged or cut away (Almost Unified's picks; the vanilla piston and cauldron).",
+  "mission_returns": {
+    "hierro": "oritech:raw_platinum",
+    "pentlandita": "oritech:raw_platinum",
+    "oro": "oritech:raw_platinum",
+    "resto_netherita": "oritech:raw_platinum",
+    "cobre": "rocketnautics:raw_titanium",
+    "espodumena": "celestech:spodumene",
+    "carbon": "celestech:carbonaceous_chondrite",
+    "cuarzo": "celestech:carbonaceous_chondrite",
+    "hielo": "celestech:presolar_grain",
+    "hielo_compacto": "celestech:presolar_grain",
+    "diamante": "celestech:presolar_grain",
+    "polvo_estelar": "celestech:presolar_grain"
+  },
+  "pack_materials": {
+    "celestech:steel_ingot": "alloyed:steel_ingot",
+    "celestech:invar_ingot": "alloyed:steel_ingot",
+    "celestech:steel_plate": "alloyed:steel_sheet",
+    "celestech:titanium_ingot": "chemlib:titanium_ingot",
+    "celestech:titanium_plate": "chemlib:titanium_plate",
+    "celestech:silicon": "ae2:silicon",
+    "celestech:superconductor": "oritech:superconductor",
+    "minecraft:piston": "create:mechanical_piston",
+    "minecraft:cauldron": "exile_core:cauldron"
+  }
+}

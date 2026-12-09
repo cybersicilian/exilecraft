@@ -1,0 +1,17 @@
+{
+  "values": [
+    "exile_core:pear_crate",
+    "exile_core:peach_crate",
+    "exile_core:hawthorn_crate",
+    "exile_core:lychee_crate",
+    "exile_core:mango_crate",
+    "exile_core:mangosteen_crate",
+    "exile_core:durian_crate",
+    "exile_core:bayberry_crate",
+    "exile_core:fig_crate",
+    "exile_core:olive_crate",
+    "exile_core:pawpaw_crate",
+    "exile_core:guava_crate",
+    "exile_core:starfruit_crate"
+  ]
+}

@@ -29,12 +29,17 @@ import net.neoforged.neoforge.items.IItemHandler;
  * {@link Vessels#IN_WORLD}.
  *
  * <p>Renderers attach to block entity types before tags load, so each vessel's type is named in {@link #TYPES}; a
- * type that already has a renderer (the mod's own) must not be listed.
+ * type that already has a renderer (the mod's own, as Farm & Charm's stove has) must not be listed.
  */
 public final class VesselRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     /** The block entity types drawn; a missing mod's are skipped. */
-    static final List<ResourceLocation> TYPES = List.of(ResourceLocation.fromNamespaceAndPath("farmersdelight", "cooking_pot"));
-    private static final float HEIGHT = 0.85f, RADIUS = 0.2f, SCALE = 0.28f;
+    static final List<ResourceLocation> TYPES = List.of(
+            ResourceLocation.fromNamespaceAndPath("farmersdelight", "cooking_pot"),
+            ResourceLocation.fromNamespaceAndPath("brewinandchewin", "keg"),
+            ResourceLocation.fromNamespaceAndPath("vinery", "fermentation_barrel"),
+            ResourceLocation.fromNamespaceAndPath("herbalbrews", "tea_kettle"));
+    /** The ring floats at least this high, and this far over a taller vessel's top (a keg or barrel fills its block). */
+    private static final float HEIGHT = 0.85f, CLEAR = 0.2f, RADIUS = 0.2f, SCALE = 0.28f;
     private final ItemRenderer items;
 
     private VesselRenderer(BlockEntityRendererProvider.Context ctx) { this.items = ctx.getItemRenderer(); }
@@ -61,11 +66,13 @@ public final class VesselRenderer<T extends BlockEntity> implements BlockEntityR
             if (!s.isEmpty() && top.insertItem(i, s.copyWithCount(1), true).isEmpty()) held.add(s);
         }
         float t = level.getGameTime() + partialTick;
+        float shapeTop = (float) be.getBlockState().getShape(level, be.getBlockPos()).max(Direction.Axis.Y);
+        float height = Math.max(HEIGHT, shapeTop + CLEAR);
         int seed = (int) be.getBlockPos().asLong();
         for (int i = 0; i < held.size(); i++) {
             float a = (float) (2 * Math.PI * i / held.size()) + t / 40f, r = held.size() == 1 ? 0 : RADIUS;
             pose.pushPose();
-            pose.translate(0.5f + r * (float) Math.cos(a), HEIGHT + 0.03f * (float) Math.sin(t / 10f + i),
+            pose.translate(0.5f + r * (float) Math.cos(a), height + 0.03f * (float) Math.sin(t / 10f + i),
                     0.5f + r * (float) Math.sin(a));
             pose.mulPose(Axis.YP.rotationDegrees(t * 2f + i * 60f));
             pose.scale(SCALE, SCALE, SCALE);

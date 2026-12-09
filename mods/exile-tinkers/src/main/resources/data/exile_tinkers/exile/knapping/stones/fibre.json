@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:carving_stock/fibre",
+  "medium": "cut",
+  "material": "*",
+  "display": "minecraft:white_wool",
+  "knappable": true
+}

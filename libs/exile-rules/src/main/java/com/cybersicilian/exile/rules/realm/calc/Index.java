@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.model.Seat;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
@@ -18,9 +19,11 @@ import com.cybersicilian.exile.rules.realm.world.WorldView;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -41,6 +44,7 @@ public final class Index {
     private final Map<Integer, List<Person>> children = new HashMap<>();
     private final Map<Integer, List<TownView>> towns = new HashMap<>();
     private final Map<Integer, List<Person>> members = new HashMap<>();
+    private final Set<Integer> seated = new HashSet<>();
     private final Map<Integer, Long> power = new HashMap<>();
     private final Map<Integer, Long> own = new HashMap<>();
     private final Map<Integer, List<LandId>> lands = new HashMap<>();
@@ -73,7 +77,11 @@ public final class Index {
         Comparator<Person> eldest = Comparator.comparingInt(Person::bornTurn).thenComparing(Person::id);
         children.values().forEach(l -> l.sort(eldest));
         for (TownView t : w.towns()) towns.computeIfAbsent(t.land().v(), k -> new ArrayList<>()).add(t);
+        for (Seat x : s.seats()) seated.add(x.person().v());
     }
+
+    /** Whether a player's character stands for this person (docs/plans/ck3-layer.md). */
+    public boolean seated(PersonId p) { return seated.contains(p.v()); }
 
     public Relations rel() {
         if (relations == null) relations = new Relations(this);

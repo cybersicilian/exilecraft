@@ -22,14 +22,20 @@ import net.minecraft.world.level.levelgen.blending.Blender;
  * the interpolated noise, the aquifer and ore veins as the settings say, and no structure reshaping the ground (as in
  * the generator's own column scan). For probes that ask a few columns (TerrainHeight, the world map's underground).
  * Reading top-down is cheapest. Pure in the seed, from any thread; one column per thread, closed after use.
+ *
+ * <p>Opening one fills its whole noise cell (cellWidth² columns, every cell up the height), the dear part; {@link #moveTo}
+ * then reads any other column of that cell for only the interpolation, with the same answers a column opened there gives.
  */
 public final class NoiseColumn implements AutoCloseable {
     private final Column column;
     private final BlockState defaultBlock;
-    private final int x;
-    private final int z;
-    private final double fx;
-    private final double fz;
+    private final int cellWidth;
+    private final int cellX;
+    private final int cellZ;
+    private int x;
+    private int z;
+    private double fx;
+    private double fz;
     private final int cellHeight;
     private final int cellMinY;
     private final int cellsY;
@@ -38,17 +44,15 @@ public final class NoiseColumn implements AutoCloseable {
     public NoiseColumn(RandomState random, NoiseGeneratorSettings settings, Aquifer.FluidPicker fluids,
                        LevelHeightAccessor heights, int x, int z) {
         NoiseSettings ns = settings.noiseSettings().clampToHeightAccessor(heights);
-        int cellWidth = ns.getCellWidth();
+        this.cellWidth = ns.getCellWidth();
+        this.cellX = Math.floorDiv(x, cellWidth);
+        this.cellZ = Math.floorDiv(z, cellWidth);
         this.cellHeight = ns.getCellHeight();
         this.cellMinY = Mth.floorDiv(ns.minY(), cellHeight);
         this.cellsY = Math.max(0, Mth.floorDiv(ns.height(), cellHeight));
-        this.x = x;
-        this.z = z;
-        this.fx = (double) Math.floorMod(x, cellWidth) / cellWidth;
-        this.fz = (double) Math.floorMod(z, cellWidth) / cellWidth;
+        moveTo(x, z);
         this.defaultBlock = settings.defaultBlock();
-        this.column = new Column(random, Math.floorDiv(x, cellWidth) * cellWidth, Math.floorDiv(z, cellWidth) * cellWidth,
-                ns, settings, fluids);
+        this.column = new Column(random, cellX * cellWidth, cellZ * cellWidth, ns, settings, fluids);
         column.initializeForFirstCellX();
         column.advanceCellX(0);
     }
@@ -64,6 +68,22 @@ public final class NoiseColumn implements AutoCloseable {
         Aquifer.FluidStatus sea = new Aquifer.FluidStatus(settings.seaLevel(), settings.defaultFluid());
         int below = Math.min(-54, settings.seaLevel());
         return (bx, by, bz) -> by < below ? lava : sea;
+    }
+
+    /** Whether the column at (x, z) lies in this one's noise cell, so {@link #moveTo} can read it. */
+    public boolean holds(int x, int z) {
+        return Math.floorDiv(x, cellWidth) == cellX && Math.floorDiv(z, cellWidth) == cellZ;
+    }
+
+    /** Reads the column at (x, z) from now on; it must lie in this one's noise cell ({@link #holds}). */
+    public void moveTo(int x, int z) {
+        if (!holds(x, z)) {
+            throw new IllegalArgumentException("column " + x + ", " + z + " lies outside the noise cell " + cellX + ", " + cellZ);
+        }
+        this.x = x;
+        this.z = z;
+        this.fx = (double) Math.floorMod(x, cellWidth) / cellWidth;
+        this.fz = (double) Math.floorMod(z, cellWidth) / cellWidth;
     }
 
     /** The lowest y the noise fills. */

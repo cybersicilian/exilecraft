@@ -1,0 +1,22 @@
+package com.cybersicilian.exile_core.multiblock.form;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * The strike (#2298): a forming tool used on a block that isn't formed yet tries to form the frame around it. A use
+ * on a formed cell is the block's own ({@link FormedBlock#useItemOn}), so the tool reaches the machine like any item.
+ * A block that belongs to no frame passes, so another mod's hammer still does its own work.
+ */
+public final class FormEvents {
+    private FormEvents() {}
+
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !FormService.isTool(e.getItemStack())) return;
+        if (FormedParts.isFormed(level.getBlockState(e.getPos()))) return;
+        if (FormService.strike(level, e.getPos(), e.getEntity(), e.getItemStack()) == FormService.Outcome.NONE) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+}

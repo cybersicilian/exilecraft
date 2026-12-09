@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:sea_serpent",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "#iceandfire:entity_gen/sea_serpent"
+  ],
+  "drops": "iceandfire:entities/sea_serpent",
+  "lore": "exile_core.bestiary.iceandfire.sea_serpent.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.sea_serpent.behaviour"
+}

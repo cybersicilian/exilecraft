@@ -1,0 +1,12 @@
+{
+  "stats": {
+    "exile_tinkers:shaft": {
+      "cast_delay": 9,
+      "spread": 3.5
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 20,
+      "burn": 0.7
+    }
+  }
+}

@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.data;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.event.GiantTrees;
 import com.cybersicilian.exile_core.event.PlacedBlocks;
 import com.cybersicilian.exile_core.house.OthersBeds;
-import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
+import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.function.Supplier;
+import java.util.stream.LongStream;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -18,13 +21,32 @@ public final class ExileAttachments {
     public static final Supplier<AttachmentType<PlayerData>> PLAYER =
             TYPES.register("player", () -> AttachmentType.serializable(PlayerData::new).copyOnDeath().build());
 
+    /** Per character: skill XP the party's rubber band holds, by skill id, until there is room ({@code company.Band}). */
+    public static final Supplier<AttachmentType<java.util.Map<String, Long>>> XP_CACHE =
+            TYPES.register("xp_cache", com.cybersicilian.exile_core.company.Band::type);
+
     /** Per chunk: blocks players placed that would pay work XP when broken ({@link PlacedBlocks}, #81). */
     public static final Supplier<AttachmentType<Long2IntOpenHashMap>> PLACED_BLOCKS =
             TYPES.register("placed_blocks", PlacedBlocks::type);
 
     /** Per chunk: where its beds stood when it was made and where townsfolk sleep ({@link OthersBeds}). */
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> OTHERS_BEDS =
-            TYPES.register("others_beds", OthersBeds::type);
+            TYPES.register("others_beds", ExileAttachments::longMap);
+
+    /** Per chunk: giant trees whose trunk stands there, not yet felled ({@link GiantTrees}, #71). */
+    public static final Supplier<AttachmentType<Long2LongOpenHashMap>> GIANT_TREES =
+            TYPES.register("giant_trees", ExileAttachments::longMap);
+
+    /** A chunk's map of block position to a long, saved as flat pairs and only when it holds an entry. */
+    public static AttachmentType<Long2LongOpenHashMap> longMap() {
+        Codec<Long2LongOpenHashMap> codec = Codec.LONG_STREAM.xmap(s -> {
+            Long2LongOpenHashMap m = new Long2LongOpenHashMap();
+            long[] a = s.toArray();
+            for (int i = 0; i + 1 < a.length; i += 2) m.put(a[i], a[i + 1]);
+            return m;
+        }, m -> m.long2LongEntrySet().stream().flatMapToLong(e -> LongStream.of(e.getLongKey(), e.getLongValue())));
+        return AttachmentType.builder(() -> new Long2LongOpenHashMap()).serialize(codec, m -> !m.isEmpty()).build();
+    }
 
     private ExileAttachments() {}
 }

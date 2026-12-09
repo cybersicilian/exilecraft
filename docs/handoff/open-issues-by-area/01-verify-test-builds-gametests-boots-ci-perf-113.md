@@ -1,0 +1,150 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## Verify & test (builds, GameTests, boots, CI, perf) (113)
+
+- #2479 World creation: the land survey took 171 s, then the sim refused its 159 KB spec
+- #2458 GameTests on main, 2026-12-06: 10 Core and 3 Tinkers required tests fail
+- #2427 Rooms (#1751): client checks: a Jev picture verdict at 512×288, the multi-floor plan and cutaway, the Realtor's paid showing
+- #2389 Bonus skill levels: see affixes and Rhev's knacks in a client
+- #2339 Sawhorse and crank sawmill: block art, GameTests and in-game check
+- #2330 Coaches: a carter and cart at each stop, shut roads, player-charted roads, client check
+- #2275 Emporium: see it in a client (door, room, intro, prices)
+- #2261 Tick and frame leftovers from the 4 Dec perf review (own code + small third-party)
+- #2256 CI runs no JUnit, cargo test or generator checks
+- #2246 Carts like Eco: check controls, weighed holds and load piles in a client
+- #2224 Look kit: see carved parts, the 20 new hairstyles and physiques in a client
+- #2222 Stockpile roping guide: check the held rope, span preview and cordage badge in a client
+- #2209 conlang scripts: show a generated script in the game (sign or book), seen in a client
+- #2165 Reworked boss fights: GameTests and a trials balance pass
+- #2159 Passives rework: see the data-read passives work in a client
+- #2157 See the Archivist's closed cell and his first-sight scene (S7) in a client
+- #2150 Vanity expansion: first look in a client (side columns, row eyes, 109 new clothes, cloak cuts)
+- #2147 GameTests for built hand-work with none: clay forming, knapping, WorldBoard picks, factory, Town Ledger and stall
+- #2144 Jade panel squashed to a sliver at the clay cauldron; check the look-at panel in a client `bug`
+- #2137 Grove of Einhar lore and Urun: see it in a client
+- #2136 Crafting stations: joinery follow-ups (tray art, powered strikes, ledger, client check)
+- #2103 See in a client: H calls back a block's how-to card; cauldron liquid as its fluid; empty pot names no brew
+- #2092 Run the Slag Regent's jump-smash GameTests (RegentLeapGameTest)
+- #2090 Frontier GameTests: boss entities never tick in the 19:00 run (every boss test fails fast) `bug`
+- #2073 Vohr Ym Terat combos: bake the six link clips, check the strings and count in game, GameTest them
+- #2069 Vohr Ym Terat: Dissonant encore, Hollow counter, GameTests and a client check
+- #2051 Splinterling as a PartedMob: wire SplinterlingParts, then see cracks and wounds in a client
+- #2040 Boss omens: see them in a client (wake, summon, idle, reset, redstone, item icons)
+- #2011 Superskills: verify Recovered superskill build and GameTests
+- #2010 Superskills: verify Hard Hat Create damage in the pack
+- #2009 Superskills: verify Pre-superskills save migration
+- #2008 Superskills: verify Skills page client acceptance
+- #2002 Ziggurat GameTest: a failed step crashes the GameTest server (NPE on who[1])
+- #1995 Legends GameTests: 19 of 53 fail in the dev run (factions not loaded, shared leader bar, terrain)
+- #1978 Characters: verify new account creation and first Wake Hall scene
+- #1966 Boss looks: see the Slag Regent and the Gale Orrery in a client
+- #1963 See the Stellar Cannon and the Vigil in a client
+- #1959 Explosives: see the thirteen charges and their casings in a client
+- #1955 Alchemy and kitchen multiblock stations: in-game test with the kits (bench as the apothecary's hub)
+- #1947 Crime above the town: run the dungeon and hunter GameTests, and see warrants, the dungeon, hunters and stars in a client
+- #1945 Command Post: run the alarm and prep list GameTests and look in a client
+- #1938 Defence: run RoleGameTest and tune the raider role goals
+- #1931 Buff tray: verify inventory modes and effects in client
+- #1930 Command Post: the plan table (built): walls planned from the post, raised from the stores; see it in a client
+- #1929 Defence: the muster reads the walls (built): run its GameTests and see a herald name roles
+- #1928 Townsfolk: word gets around (built): kin and friends hear what your character did; see it in a client
+- #1897 Grove of Einhar: walk it on a new world and run its GameTest
+- #1891 Sunken Foundry: look at the vibrancy pass in a client (every level, the three modelled blocks)
+- #1889 Sunken Foundry on superflat: its labyrinth shell and the hall's column stand bare above the land
+- #1880 Townsfolk, bench and HUD render costs left from the 2 Dec FPS review
+- #1879 regen.sh --check fails on main: check_foods --species finds 128 flora species feeding fewer than two systems
+- #1875 Butterfly net on every critter: run CritterNetGameTest and see it in a client
+- #1850 Client check: town NPC hair and clothing overlays
+- #1817 Bestiary: look at foods learned by offering them, and test it
+- #1816 Level-up banners and skill XP rows: look at them in a client
+- #1812 Join-chat warnings: verify Alex's Caves biomes generate; CSC notice, voice chat macOS
+- #1807 Short tooltips: see folded cards in a client; long lines left
+- #1802 Species bodies: see them in a client, and fit cloaks, held items and Coilkin's legs
+- #1800 Resistances: see them in a client, then balance
+- #1799 See the character's look and chosen name on every surface in a client; the third-party names still left
+- #1798 The location tag names the building you are in and its owner: see it in a client
+- #1795 The inventory panel shrinks to its open rows: see it in a client
+- #1787 Heirlooms: RealmHistoryTest's per-seed 20-80 kept check is fragile like the ruins one was
+- #1769 The dusk look: what is left to see in a client
+- #1763 The coin turret's GameTest fails: it draws no coin from the chest
+- #1760 Act 0 without a crafting grid: run the stump GameTests and look at it in a client
+- #1741 The Caretaker in the Wake Hall: look at it in a client
+- #1736 Playtest: no static trees left, and the new Dynamic Trees densities (#812, #1375)
+- #1722 Skald: a quest scripting language with a TypeScript compiler (Java and TypeScript) and Curve validation (epic)
+- #1688 Local sky: boot and look check (sun, moon, stars, sleep, shaders, CelesTech)
+- #1672 Welkin summits and life: look in a client (cairns, storm-watches, names, spawns, cost)
+- #1653 Slot sharing by ecoregion: boot, export, audit and tune
+- #1635 Floating islands: look at minor and major islands in a client and tune (one game slot)
+- #1611 Exile Portals: Iris recompiles its whole pipeline on every dimension change (2-3 s freeze on crossing)
+- #1588 Dev pack client: Seamless Loading Screen's mixin fails without a refmap
+- #1587 GameTests: skip the maple sap tap without its mods; unique log per run
+- #1579 Drainage: boot check, timings and tuning in a real world
+- #1568 World updates: a check that fails when new worldgen ships without a world update
+- #1521 Wake Hall library and placeable books: check in a client and run their GameTests
+- #1520 Systema: re-run the creature audit with --log after the next full pack boot
+- #1506 Boot sweep: run the checks of the 103 issues commented "needs a boot" on 1 Dec
+- #1492 Client crash: MoreCulling NPE meshing minecraft:sculk_vein (thisShape null)
+- #1469 Monster Expansion port: boot, GameTests and regen
+- #1460 Cosy Critters: in-world checks (ambient birds, moths, spiders; fps; config load)
+- #1450 G1 flags for the near-full 8 GB heap: A/B before players get them (no full GCs, but medians fell to ~50 fps)
+- #1414 Pack boot: Exile Core leaves have no items (174 IW/Every Compat errors); fork-only Oritech laser recipes
+- #1394 Client allocation leftovers from the 1 Dec FPS pass: Quark event wrappers, Curios lookups, Sable particles
+- #1368 Small holes to verify: lures, mana tea, insanium, bee staff, wildcard keeps
+- #1361 Mixin's class data and eager entity renderers: ModernFix options to try once boots resume (#1358)
+- #1354 First playtest of the everything (test) profile: report what breaks
+- #1342 Foxfire Hollows: boot check (biome frequency, Spore Cow spawns, glowworms, spore air)
+- #1333 Remaining tick costs from the 30 Nov FPS profile: Snow Under Trees, Enhanced Celestials spawns, Sable, client tickers
+- #1332 Measure the 30 Nov FPS pass and cap Ultra on Retina screens
+- #1323 Look at the Wake Hall's Specimen Glass and Reckoning Board in a client
+- #1308 Twilight Forest with Dynamic Trees: check structures and the dark forest canopy in playtest (#812) `question`
+- #1297 Pack fails to load on main: cut-id pruning leaves ids unregistered that 9 mods' own code reaches `bug`
+- #1261 See the biome icons in the Ledger's Found lines in a client
+- #1254 Boot check: Enhanced Celestials 2 lunar events load (moons, quiet nights, loot cut)
+- #1251 Progression on advancements: in-game check at a boot
+- #1249 Laser grid: look at the mirror, receiver and beam in-world at the next client boot
+- #1248 Laser grid: a real AE2 spatial transfer GameTest, and a sturdier spatial IO mixin target
+- #1225 Manifold and Satiscraftory: first dev-client check of rendering, screens and worldgen
+- #1149 Exile Tinkers GameTest anUnhushedKillIsHeard fails all three attempts
+- #1138 Check the accessory slot list and worn-shield blocking in a client
+- #1122 Elements by flame: the flame test, element firsts, Chart fill-in and Resonium glimpsed at Act 1
+- #1100 Graphics profiles: measure fps per profile and check the Video Settings page in a client (after #1047)
+- #1016 Exile Genomics: in-world check at the next boot
+- #983 Rockhounding: assay kit - acid fizz test and streak plate identify minerals
+- #714 Factory buildings: GameTests for forming, ports and the controller's storage
+- #712 Factory buildings: in-game checks at the #632 boot
+- #672 Playtest checklist: pack 0.2.0 in a client
+- #300 Forging: client playtest and feel pass (zones on the anvil, glow, strike swing, tongs)
+- #79 Jev judge: free-text fields, contest re-asks, one budget, live endpoint check
+
+## Perks & skills (29)
+
+- #2421 Perks: every perk in play, with its Needs and How on the tooltip (running tally)
+- #2384 Perk icons: near-repeat objects across skills, and a few muddy 16 px fits
+- #2252 Character rules vs docs: branch levels, flaw buy-off, perk budget, draft pool
+- #2233 Perk ladder: give the new perks their verbs in code
+- #2232 Perks and feats must outnumber twice level 999 (about 800 more)
+- #2223 Perk ladder: two new perks per branch so every branch holds seven (5, 10, 15, 25, 40, 65, 90)
+- #2143 Observation: perk verbs and a second XP source past level 33
+- #2141 Precision: branch perk verbs and icons
+- #2120 Navigation and Self Awareness: give the ten branch perks their verbs
+- #2104 Social and Overachiever: perk and unlock verbs
+- #1961 The Vigil's acolytes and revenants: passive dead who go up with the Cannon's shot
+- #1904 Townsfolk: Gossip skill perks in play
+- #1837 Wave 9 skills: verbs for the 70 perks of Resilience, the affinities, Jumping, Sneaking, Sprinting and Recovery
+- #1821 Odd-jobs perk verbs: the niche skills and Lich, Vampire, Werewolf trees (#98)
+- #1819 Make perk verbs: Smithing, Engineering, Arcana, Alchemy, Cooking, Construction, Tailoring, Gemcutting, Enchanting, Gunsmithing, Chemistry (#98)
+- #1818 Settle perk verbs: the rest after the first batch (#98)
+- #1553 Crime perks that wait on Legends: factions, sieges, artifacts and camps (#1501)
+- #1552 Crime perks that wait on new items: Firebomb, Fuse Trail, Plunder Sack (#1501)
+- #1501 Niche skills wave 5 (crime): build the 16
+- #1454 Celestisynth weapons as Tinkers prefabs: plans, born skill traits, ledger
+- #1411 Advancements: nine new skill trade tabs
+- #1015 Exile Genomics: wire the Farming skill's breeding perks and unlocks
+- #1008 Niche skills: 9 wait on systems not built yet or in Exile Commons
+- #915 30-skill XP sources, second wave: the mod hooks #548 left out
+- #848 Butchery: the Butchery perk as the gate, and carcasses for the pack's other game animals
+- #609 Superb Warfare perks as gun modifiers at the gunsmith's vise
+- #520 The atlas: vanilla maps as the survey map (ink, names, auto-continue, minimap, drawing by skill)
+- #265 Exile Core: single-kind inventory slots from Exploration and Construction perks
+- #45 Lore books: logged in the Ledger, treatises raise skills, placed through the world
+

@@ -1,0 +1,157 @@
+package com.cybersicilian.exile_commons.law.fence;
+
+import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_commons.world.TownShopGameTest;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.pickpocket.LiftedMark;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.shop.ShopValues;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.mojang.authlib.GameProfile;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MerchantMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Stolen goods and the fence (docs/crime/stores.md): an honest herder turns away grain bearing an owner's mark, and the
+ * town's fence buys it for less than the herder pays for clean grain; at Pickpocketing 99 the fence pays more for it
+ * (#1447). The shop fixture is {@link TownShopGameTest#shop}.
+ */
+@GameTestHolder(ExileCommons.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class FenceGameTest {
+    private static final GameProfile SELLER =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-0000000fe7c1"), "fence_test");
+    private static final GameProfile THIEF =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-0000000fe7c2"), "fence_thief");
+    /** Where the fence stands, beside the fixture's herder. */
+    private static final BlockPos FENCE_AT = new BlockPos(3, 2, 1);
+    private static final int GRAIN = 16;
+
+    private FenceGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void anHonestShopRefusesStolenGoodsAndAFenceBuysThemForLess(GameTestHelper helper) {
+        TownShopGameTest.Shop1 s = TownShopGameTest.shop(helper, "butcher");
+        ServerPlayer p = seller(helper, SELLER);
+        ItemStack clean = new ItemStack(grain(), GRAIN), marked = marked(clean);
+        s.entity().setTradingPlayer(p);
+        MerchantMenu honest = new MerchantMenu(1, p.getInventory(), s.entity());
+        p.containerMenu = honest;
+        try {
+            long fair = ShopValues.quote(p, honest, clean).map(ShopValues.Quote::copper).orElse(0L);
+            ItemStack offered = marked.copy();
+            if (fair <= 0) helper.fail("The herder should buy clean grain");
+            else if (ShopValues.quote(p, honest, marked).isPresent() || !ShopValues.refuses(p, honest, marked))
+                helper.fail("The herder quoted grain bearing an owner's mark");
+            else if (ShopValues.sell(p, honest, offered) != 0 || offered.getCount() != GRAIN)
+                helper.fail("The herder bought grain bearing an owner's mark");
+            else fenceBuys(helper, s, p, marked, clean, fair);
+        } finally {
+            s.entity().setTradingPlayer(null);
+            p.containerMenu = p.inventoryMenu;
+        }
+    }
+
+    /** The town's fence quotes the marked grain under {@code fair}, won't touch clean grain, and pays its quote. */
+    private static void fenceBuys(GameTestHelper helper, TownShopGameTest.Shop1 s, ServerPlayer p, ItemStack marked,
+            ItemStack clean, long fair) {
+        TownspersonEntity fence = fence(helper, s);
+        UUID town = s.town().settlement.id;
+        MerchantMenu window = new MerchantMenu(2, p.getInventory(), fence);
+        p.containerMenu = window;
+        FenceSale.begin(p, window, fence.getUUID(), town);
+        long pays = ShopValues.quote(p, window, marked).map(ShopValues.Quote::copper).orElse(0L);
+        long before = Purse.balance(p) + TownShopGameTest.coinsIn(p);
+        ItemStack sold = marked.copy();
+        long got = ShopValues.sell(p, window, sold);
+        long gained = Purse.balance(p) + TownShopGameTest.coinsIn(p) - before;
+        if (!Fences.fenceIn(helper.getLevel(), town).equals(Optional.of(fence.getUUID())))
+            helper.fail("fenceIn didn't name the town's fence");
+        else if (pays <= 0 || pays >= fair) helper.fail("The fence should pay less than the herder's " + fair + "c, quoted " + pays);
+        else if (ShopValues.quote(p, window, clean).isPresent()) helper.fail("The fence quoted clean grain");
+        else if (got != pays || !sold.isEmpty() || gained != pays)
+            helper.fail("The fence quoted " + pays + "c, paid " + got + "c (purse up " + gained + "c), " + sold.getCount() + " left");
+        else helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aFencePaysMoreForLiftedGoodsAtPickpocketing99(GameTestHelper helper) {
+        TownShopGameTest.shop(helper, "butcher");
+        ServerPlayer p = seller(helper, THIEF);
+        Optional<Skill> pickpocketing = Skill.byId("pickpocketing");
+        if (pickpocketing.isEmpty()) {
+            helper.fail("The pack has no Pickpocketing skill");
+            return;
+        }
+        Progress progress = ExileXp.of(p).progress();
+        long had = progress.xp(pickpocketing.get());
+        ItemStack marked = marked(new ItemStack(grain(), GRAIN));
+        try {
+            progress.restoreXp(pickpocketing.get(), 0);
+            long plain = FenceSale.price(p, marked);
+            progress.restoreXp(pickpocketing.get(), XpCurve.xpForLevel(99));
+            long lifted = FenceSale.price(p, marked), honest = FenceSale.honest(p, marked);
+            if (ExileSkills.bonus(p, "pickpocketing.lifted_items_sell") <= 0)
+                helper.fail("Pickpocketing 99 gave no lifted-goods bonus");
+            else if (plain <= 0 || lifted <= plain || lifted > honest)
+                helper.fail("At Pickpocketing 99 the fence paid " + lifted + "c against " + plain + "c (honest " + honest + "c)");
+            else helper.succeed();
+        } finally {
+            progress.restoreXp(pickpocketing.get(), had);
+        }
+    }
+
+    private static ServerPlayer seller(GameTestHelper helper, GameProfile profile) {
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), profile);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.getInventory().clearContent();
+        p.setData(Purse.COPPER, 0L);
+        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(FENCE_AT.east(1)));
+        p.moveTo(at.x, at.y, at.z);
+        return p;
+    }
+
+    /** A fence living in the fixture's town, standing at {@code FENCE_AT}. */
+    private static TownspersonEntity fence(GameTestHelper helper, TownShopGameTest.Shop1 s) {
+        ServerLevel level = helper.getLevel();
+        Townsperson person = new Townsperson(UUID.randomUUID(), Fences.ID);
+        s.town().settlement.people.add(person);
+        TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
+        e.setUUID(person.id);
+        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(FENCE_AT));
+        e.moveTo(at.x, at.y, at.z, 0F, 0F);
+        e.setNoAi(true);
+        level.addFreshEntity(e);
+        return e;
+    }
+
+    private static ItemStack marked(ItemStack clean) {
+        ItemStack stack = clean.copy();
+        stack.set(LiftedMark.TYPE.get(), new LiftedMark(UUID.randomUUID(), "Test Mark"));
+        return stack;
+    }
+
+    private static Item grain() {
+        return TownShop.goods("grain").orElseThrow(() -> new IllegalStateException("no item for grain"));
+    }
+}

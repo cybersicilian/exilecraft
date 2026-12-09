@@ -6,6 +6,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 /**
  * Registers the one implant system (design bible: Body, movement and implants): the attachment, Core's example
  * implants and the implant frame, the definition table, the settings file, events and the take-off command. CelesTech's
- * implants and Oritech's augments join through {@link ImplantTable} data, not through code here.
+ * implants sit in CelesTech's own zones and are scaled by Core's part health ({@link CelestechImplants}).
  */
 public final class ImplantInit {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -55,6 +56,7 @@ public final class ImplantInit {
             e.accept(IMPLANT_FRAME.get());
         });
         NeoForge.EVENT_BUS.register(new ImplantEvents());
+        if (ModList.get().isLoaded("celestech")) CelestechImplants.init();   // its implants on Core's body (#939)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ImplantTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> ImplantCommand.register(e.getDispatcher()));
     }

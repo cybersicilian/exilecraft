@@ -105,12 +105,20 @@ final class FoundryLabyrinth {
         this.seed = seed;
         this.top = top;
         int l = maxLayers;
-        while (l > 2 && floorOf(l - 1) - 4 < level.getMinBuildHeight() + 1) {
+        while (l > 2 && top < lowestTop(level.getMinBuildHeight(), l)) {
             l--;
         }
         this.layers = l;
         this.styleFor = styleFor;
         this.themeFor = themeFor;
+    }
+
+    /**
+     * The lowest top of the stone block that still holds {@code layers} layers, the last one's floor four blocks over
+     * the world's floor at {@code minBuild} ({@link #floorOf}).
+     */
+    static int lowestTop(int minBuild, int layers) {
+        return minBuild + 1 + 4 + 10 + LAYER * (layers - 1);
     }
 
     /** The first (top) layer's floor: the entry room under the main stair. */
@@ -220,6 +228,7 @@ final class FoundryLabyrinth {
                 }
             }
         }
+        carver.runnels(new FoundryAccents(b));
         b.addHall(new FoundryBuilder.Hall(entry.cx - entry.hx, entry.f + 1, entry.cz - entry.hz,
                 entry.cx + entry.hx, entry.f + entry.h, entry.cz + entry.hz));
         ExileFrontier.LOG.info("Foundry labyrinth: {} rooms on {} layers, Descent at {} {} {}", rooms.size(), layers,

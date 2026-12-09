@@ -1,0 +1,7 @@
+{
+  "_comment": "Sewage for the reclaimer (#2349, soil/reclaimer): each settles into water (properties.reclaimer.water_per_sewage) and a unit of solids.",
+  "replace": false,
+  "values": [
+    "exile_core:night_soil"
+  ]
+}

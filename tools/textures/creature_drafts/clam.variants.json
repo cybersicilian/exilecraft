@@ -1,0 +1,10 @@
+{
+  "brown": {
+    "swap": {}
+  },
+  "white": {
+    "swap": {
+      "clam_shell": "clam_shell_white"
+    }
+  }
+}

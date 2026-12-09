@@ -11,7 +11,8 @@ our own, so the global feature order stays acyclic (#199). Its ground comes from
 in the last step, not a surface rule. Landforms reuse the microbiomes' feature (#503). Trees are Dynamic Trees'
 (exile-core trees/exile_core/world_gen/default.json). Writes biomes, features, tags, spawn modifiers, lang and the Lens
 tour `ring-biomes`. Also writes the ring biomes' own blocks' resources (RingBlocks): Blackmoss Fen peat (#1708), its
-model, loot, tags, lang and slow-fuel burn time; its texture is tools/textures/designs_rings.py's.
+model, loot, tags, lang and slow-fuel burn time; its texture is tools/textures/designs_rings.py's. Stonewood Barrens
+petrified trunks (#1711): the family is tools/textures/blockdata.py's, the trunks and the heart's specimen are here.
 """
 import json
 import pathlib
@@ -106,6 +107,23 @@ def trees(name, configured, sapling, rarity):
         {"type": "minecraft:biome"}])
 
 
+def column(name, layers, count):
+    """Standing columns (vanilla block_column) of (height, block) layers from the ground up, `count` per chunk where
+    the ground is solid: the Barrens' petrified trunks. A column cut short by something overhead loses its top."""
+    w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:block_column", "config": {
+        "direction": "up", "prioritize_tip": False,
+        "allowed_placement": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+        "layers": [{"height": span(h), "provider": one(b)} for h, b in layers]}})
+    return placed(name, i(name), [
+        {"type": "minecraft:count", "count": span(count)}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0},
+        {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR"},
+        {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
+            {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+            {"type": "minecraft:solid", "offset": [0, -1, 0]}]}},
+        {"type": "minecraft:biome"}])
+
+
 def flowers(name, provider, tries, count):
     feature = {"feature": {"type": "minecraft:simple_block", "config": {"to_place": provider}},
                "placement": [{"type": "minecraft:block_predicate_filter",
@@ -170,7 +188,8 @@ biome("fogwood", "Fogwood", "settling", "taiga", "taiga", 0.3, 0.9,
       drop=["flower_default", "patch_sugar_cane", "patch_pumpkin"],
       add={VEGETAL: [landform("fogwood_deadfall", 6, shape="log", radius=(4, 7), height=(1, 2),
                               body=mix(spruce_log=4, dark_oak_log=1), inner=one("moss_block"), inner_chance=0.2,
-                              dressing=mix(moss_carpet=5, brown_mushroom=1, fern=1), dressing_chance=0.5,
+                              dressing=mix(moss_carpet=5, brown_mushroom=1, fern=1, exile_wilderness__sulphur_shelf=2),
+                              dressing_chance=0.5,
                               critters=["alexsmobs:banana_slug", "spawn:snail"], critter_chance=0.35)],
            TOP: [ground("fogwood_ground", "fogwood",
                         [layer(patches(1660, "podzol", "grass_block", "moss_block", "grass_block", "podzol"), 1)])]},
@@ -179,7 +198,7 @@ biome("fogwood", "Fogwood", "settling", "taiga", "taiga", 0.3, 0.9,
       tags=["minecraft:is_taiga", "c:is_taiga", "c:is_tree/coniferous", "c:is_wet/overworld",
             "minecraft:has_structure/mineshaft", f"{NS}:dense_fog"])
 
-biome("banded_scarps", "Banded Scarps", "frontier", "badlands", "badlands", 1.4, 0.1,
+biome("banded_scarps", "Banded Scarps", "frontier", "savanna_plateau", "badlands", 1.4, 0.1,
       {"grass_color": 0xA8A060, "foliage_color": 0x9E9A5A, "sky": 0x8AB4E6},
       drop=["patch_sugar_cane_badlands", "patch_pumpkin", "patch_cactus_decorated"],
       add={TOP: [ground("scarps_ground", "banded_scarps", [layer(patches(1661, "coarse_dirt", "gravel", "coarse_dirt"), 1)],
@@ -192,7 +211,7 @@ biome("banded_scarps", "Banded Scarps", "frontier", "badlands", "badlands", 1.4,
       tags=["c:is_badlands", "minecraft:is_badlands", "c:is_dry/overworld", "c:is_hot/overworld"],
       precipitation=False)
 
-biome("saltcrust_flats", "Saltcrust Flats", "frontier", "desert", "desert", 1.8, 0.0,
+biome("saltcrust_flats", "Saltcrust Flats", "frontier", "terralith:steppe", "desert", 0.8, 0.0,
       {"water": 0xC9A3A0, "water_fog": 0x7A5A58, "grass_color": 0xA9AE8A, "foliage_color": 0x9CA38A, "sky": 0x9EC4EA},
       drop=["desert_well", "flower_default", "patch_grass_badlands", "patch_sugar_cane_desert", "patch_pumpkin",
             "patch_cactus_desert", "fossil_upper"],
@@ -204,7 +223,7 @@ biome("saltcrust_flats", "Saltcrust Flats", "frontier", "desert", "desert", 1.8,
       creatures=[mob("minecraft:rabbit", 4, 1, 2)],
       mods={"alexsmobs": [mob("alexsmobs:jerboa", 8, 1, 3)],
             "naturalist": [mob("naturalist:desert_scorpion", 4, 1, 1)]},
-      tags=["c:is_desert", "c:is_dry/overworld", "c:is_hot/overworld"], precipitation=False)
+      tags=["c:is_desert", "c:is_dry/overworld", "c:is_temperate/overworld"], precipitation=False)
 
 biome("sinkwater_karst", "Sinkwater Karst", "frontier", "jungle", "jungle", 0.9, 0.9,
       {"water": 0x2FC2B8, "water_fog": 0x0E4E4A, "grass_color": 0x59B04A, "foliage_color": 0x3EA035},
@@ -220,7 +239,7 @@ biome("sinkwater_karst", "Sinkwater Karst", "frontier", "jungle", "jungle", 0.9,
             "minecraft:has_structure/mineshaft"],
       water=[mob("minecraft:tropical_fish", 6, 2, 4)])
 
-biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0.0,
+biome("stormglass_erg", "Stormglass Erg", "frontier", "savanna_plateau", "desert", 1.2, 0.0,
       {"sky": 0x7F8C9B, "fog": 0xA8A49A, "grass_color": 0xBFB78A, "foliage_color": 0xAEA77A},
       drop=["desert_well", "flower_default", "patch_grass_badlands", "patch_sugar_cane_desert", "patch_pumpkin",
             "patch_cactus_desert", "brown_mushroom_normal", "red_mushroom_normal"],
@@ -228,9 +247,10 @@ biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0
                         clear=True)]},
       creatures=[mob("minecraft:rabbit", 3, 1, 2)],
       mods={"alexsmobs": [mob("alexsmobs:roadrunner", 6, 1, 2), mob("alexsmobs:emu", 6, 2, 4)]},
-      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld"], precipitation=False)
+      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld",
+            "exile_wilderness:lightning_prone"], precipitation=False)
 
-biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "snowy_plains", 0.0, 0.6,
+biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "taiga", "snowy_plains", 0.2, 0.6,
       {"water": 0x3FA3A0, "water_fog": 0x103838, "grass_color": 0x6FA35A, "foliage_color": 0x5E9A4E, "fog": 0xD6DEE2},
       drop=["trees_snowy", "flower_default", "patch_sugar_cane", "patch_pumpkin"],
       # After the freeze pass, so the springs' thaw and open water last (as the warm spring microbiome).
@@ -243,7 +263,7 @@ biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "s
             "minecraft:has_structure/mineshaft"],
       water=[mob("minecraft:salmon", 4, 1, 3)])
 
-biome("tusk_steppe", "Tusk Steppe", "hardlands", "snowy_plains", "snowy_plains", 0.2, 0.2,
+biome("tusk_steppe", "Tusk Steppe", "hardlands", "terralith:steppe", "snowy_plains", 0.2, 0.2,
       {"grass_color": 0xB8B072, "foliage_color": 0xA8A068, "sky": 0x84ACE4},
       drop=["trees_snowy", "flower_default", "patch_sugar_cane", "patch_pumpkin"],
       add={VEGETAL: [scatter("steppe_grass", "patch_grass", 12), scatter("steppe_tall_grass", "patch_tall_grass", 3)]},
@@ -254,10 +274,16 @@ biome("tusk_steppe", "Tusk Steppe", "hardlands", "snowy_plains", "snowy_plains",
 biome("stonewood_barrens", "Stonewood Barrens", "outlands", "wooded_badlands", "wooded_badlands", 1.6, 0.0,
       {"grass_color": 0xA89060, "foliage_color": 0x9E8458, "sky": 0x9AAFD2},
       drop=["trees_badlands", "patch_sugar_cane_badlands", "patch_pumpkin", "patch_cactus_decorated"],
+      # After the ground, so the trunks stand on it (#1711): standing trunks with a heart a block or two up, and
+      # fallen ones broken into rounds, a heart now and then where the stone shows opal.
       add={TOP: [ground("barrens_ground", "stonewood_barrens",
                         [layer(patches(1662, "coarse_dirt", "red_sand", "coarse_dirt"), 1), layer("red_sandstone", 2)],
                         strata=(40, 3, [("orange_terracotta", 3), ("white_terracotta", 1), ("terracotta", 2),
-                                        ("red_terracotta", 2), ("light_gray_terracotta", 1), ("yellow_terracotta", 1)]))]},
+                                        ("red_terracotta", 2), ("light_gray_terracotta", 1), ("yellow_terracotta", 1)])),
+                 column("petrified_trunk", [((0, 1), i("petrified_log")), (1, i("petrified_heart")),
+                                            ((1, 4), i("petrified_log"))], (0, 2)),
+                 landform("petrified_deadfall", 4, shape="log", radius=(3, 6), height=(1, 2),
+                          body=one(i("petrified_log")), inner=one(i("petrified_heart")), inner_chance=0.04)]},
       creatures=[mob("minecraft:armadillo", 4, 1, 2)],
       mods={"naturalist": [mob("naturalist:vulture", 4, 1, 2), mob("naturalist:lizard", 6, 1, 2)]},
       tags=["c:is_badlands", "minecraft:is_badlands", "c:is_plateau", "c:is_dry/overworld", "c:is_hot/overworld"],
@@ -284,6 +310,18 @@ FUELS = ROOT / "data/neoforge/data_maps/item/furnace_fuels.json"
 fuels = json.loads(FUELS.read_text()) if FUELS.exists() else {"replace": False, "values": {}}
 fuels["values"][i("peat")] = {"burn_time": PEAT_BURN}
 w("data/neoforge/data_maps/item/furnace_fuels.json", fuels)
+
+# Petrified wood (#1711): the family's blocks and recipes are tools/textures/blockdata.py's (families.json
+# "petrified_wood"). Here: the heart's specimen. Breaking a trunk's heart with a pick can give agate's rough stone,
+# the geode nodule (Exile Core rockhounding, #315; docs/progression/gems.json), or opal's, the rough opal (#2063): the
+# 0.5 chance split, opal the rarer. Each row rolls on its own, so now and then a heart gives both.
+merge_tag("block", f"{NS}:petrified_hearts", [i("petrified_heart")])
+w(f"data/{NS}/exile/specimens/stonewood.json", {
+    "_note": "Stonewood Barrens (#1711, Exile Core rockhound/SpecimenTable): the heart of a petrified trunk, broken "
+             "with a pick, can give a specimen. Only worldgen places a heart, and Silk Touch gives the plain log, so "
+             "each heart rolls once. Generated by tools/gen_ring_biomes.py.",
+    "exile_core:geode_nodule": {"in": f"#{NS}:petrified_hearts", "chance": 0.35, "xp": 30},
+    "exile_core:rough_opal": {"in": f"#{NS}:petrified_hearts", "chance": 0.15, "xp": 60}})
 
 w(f"data/{NS}/tags/worldgen/biome/dense_fog.json", {"_comment": (
     "Biomes whose fog closes in (#1713, docs/biomes.md: the Fogwood's fog is its colour and distance, nothing else): "

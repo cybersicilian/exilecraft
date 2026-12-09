@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:sky_isles",
+  "spawners": [
+    {
+      "type": "exile_wilderness:skyjelly",
+      "weight": 8,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "green": {
+    "swap": {}
+  },
+  "brown": {
+    "swap": {
+      "lizard_coat": "lizard_brown_coat",
+      "lizard_throat": "lizard_tan_throat",
+      "lizard_marks": "lizard_brown_marks",
+      "lizard_tail_band": "lizard_brown_marks",
+      "lizard_tail_base": "lizard_brown_coat"
+    }
+  },
+  "beardie": {
+    "swap": {
+      "lizard_coat": "lizard_beardie_coat",
+      "lizard_throat": "lizard_tan_throat",
+      "lizard_marks": "lizard_brown_coat",
+      "lizard_tail_band": "lizard_brown_coat",
+      "lizard_tail_base": "lizard_beardie_coat"
+    }
+  },
+  "leopard_gecko": {
+    "swap": {
+      "lizard_coat": "lizard_gecko_coat",
+      "lizard_throat": "lizard_gecko_throat",
+      "lizard_marks": "lizard_gecko_spots",
+      "lizard_tail_band": "lizard_gecko_spots",
+      "lizard_tail_base": "lizard_gecko_tail"
+    }
+  }
+}

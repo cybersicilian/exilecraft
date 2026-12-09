@@ -1,0 +1,9 @@
+{
+  "_comment": "Voltaic machines that take FE from the pack's grid (compat/voltaic/VoltaicFe, #2889): Nuclear Science's kept radiochemistry machines (docs/progression/nuclear-science.md).",
+  "replace": false,
+  "values": [
+    { "id": "nuclearscience:chemicalextractor", "required": false },
+    { "id": "nuclearscience:radioactiveprocessor", "required": false },
+    { "id": "nuclearscience:falloutscrubber", "required": false }
+  ]
+}

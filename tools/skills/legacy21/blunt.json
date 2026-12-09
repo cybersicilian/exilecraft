@@ -59,7 +59,7 @@
         {
           "id": "shatter",
           "name": "Shatter",
-          "text": "shields break",
+          "text": "a blunt blow on a raised shield cracks it by a quarter of its durability and drops its guard",
           "level": 70
         },
         {

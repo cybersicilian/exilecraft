@@ -2,7 +2,7 @@
   "entity": "aether:sun_spirit",
   "kind": "boss",
   "act": 7,
-  "level": 60,
+  "level": 600,
   "habitat": [
     "aether:gold_dungeon"
   ],

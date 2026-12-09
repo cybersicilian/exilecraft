@@ -1,8 +1,27 @@
 # The Thrummother
 
 **Rung / act / level band:** Act 2 side boss beside the Splinter Matriarch (not a ladder gate; #53 answers), level
-band 12-20, fought at level 18. **Fight:** 2 to 3 minutes, 2 phases (Dissonant adds a third). **Status:** drafted
-(#53).
+band 12-20, fought at level 18. **Fight:** 2 to 3 minutes, 2 phases (Dissonant adds a third). **Status:** slice 1
+built, not yet compiled or seen in a game (2026-12-07, `boss/thrummother/`): the dance, charge and double charge,
+Thrum, Pipe with guard drones, Fan, the Swarming's coat, reset, loot and a GameTest; the spawn egg wakes her anywhere
+and the danced spoke is drawn on the floor. Slice 2 (#2581, 2026-12-07, also uncompiled): the curtain
+(`ThrumCurtains`, shown by `ThrumCurtainEntity`) turning, reversing on a pipe, its gaps and a strike's peel, dances kept
+2 spokes clear of it, the Fan aimed behind it; the Swarming's honey round band 4 and the curtain standing on spoke 0
+(`ThrumFlood`, a state of the dial with honey's slow and no jump until the chamber's wax exists); Dissonant's Cluster
+(second curtain, band 3's outer half); Hollow's lean (`ThrumHabits`); the 20-tick big-hit grace; the glow by alpha; and
+GameTests 4, 8 and 9. The Royal Chamber (#2580, 2026-12-07, uncompiled): `RoyalChamber` lays the dial, pillars,
+pots, dome lights, the Sealed Royal Comb and the south tunnel, placed rarely in jungle climates by
+`RoyalChamberFeature` (standing alone until the Waxen Hollow, #53); the Uncapping Knife opens the comb, which hums 60
+ticks and lets her out; `ThrumChamber` carries the smoke (dances, stings, darts and the curtain keep out of it; the Fan
+puts pots out), the Swarming's covered lights, honeyed wax (her honey and the charge's wall patches), the soft-wax door
+(Hollow's can't be broken), the arena blocks' no-mining rule and the wax-over of placed blocks; a reset sends her back
+into the comb; GameTests 2, 5 and 6 (`ThrumChamberGameTest`). Block and knife art are vanilla stand-ins. Still to
+come: her own sounds, particles and curtain renderer (issues from #2581). The heat ball and Piping (#2651, 2026-12-07,
+uncompiled): `ThrumHeat` alternates heat and strike dances in Dissonant's third phase and balls the player nearest the
+landing (`ThrumHeatBallEntity`, 4 hits or smoke break it, `thrum_heat` damage never scaled, 27.5% at most), the Fan
+waits while a ball is up; a Dissonant kill drops a Queen's Pipe, which sets Piping (`exile_tinkers:piping`) in a
+helmet. Model, skin and
+clips drafted with ChatGPT and `thrummother_clips.py`.
 **Signature verb:** read her dance. The spoke she waggles along and the number of buzzes she makes say where the swarm
 will land, a second or more before the landing shows.
 
@@ -352,8 +371,8 @@ All under `exile_frontier:entity.thrummother.*` unless noted.
   - `HabitTracker`: a per-player record of the habits Hollow counters read.
   The Ring, Regent, Keeper and Orrery could move onto these later.
 - **Numbers (first draft, set in playtest):**
-  - Health 520 for four players at Standard, which sits between the built Ring (320) and Keeper (900). That is 160
-    solo and 1,000 for eight through `BossScaling`.
+  - Health: solo base 160, so 520 for four players at Standard (x3.25) and 1,000 for eight through `BossScaling`; the
+    four-player figure sits between the Ring's old 320 and the Keeper (900).
   - For six or more players, a dance splits the swarm into two strikes, one run after the other.
   - Armor 4.
   - The rest stays as in the tables.

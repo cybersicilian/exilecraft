@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,6 +40,12 @@ public final class LevelBlockGrid implements BlockGrid {
 
     public LevelBlockGrid(Level level) { this.level = level; }
 
+    /** Blocks with a block entity that close a wall though their shape is open (a sealed belt, #2392); none by default. */
+    private static volatile BiPredicate<Level, BlockPos> seal = (level, pos) -> false;
+
+    /** Called by a compat that seals (Create's belt bodies), so this class names no mod. */
+    public static void installSeal(BiPredicate<Level, BlockPos> sealing) { seal = seal.or(sealing); }
+
     private BlockState at(int x, int y, int z) { return level.getBlockState(cursor.set(x, y, z)); }
 
     @Override
@@ -46,6 +53,7 @@ public final class LevelBlockGrid implements BlockGrid {
         BlockState s = at(x, y, z);
         if (s.getBlock() instanceof DoorBlock || hatch(s, x, y, z)) return Kind.DOOR;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
+        if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
         // decoration (a Chipped variant) is wall too, scored as the shell's detail work (#921).

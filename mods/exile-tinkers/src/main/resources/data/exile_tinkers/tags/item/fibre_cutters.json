@@ -10,6 +10,22 @@
     {
       "id": "#c:tools/knife",
       "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sword",
+      "required": false
     }
   ]
 }

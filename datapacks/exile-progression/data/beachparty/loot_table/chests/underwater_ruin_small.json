@@ -10,21 +10,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:overgrown_disc"
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
@@ -37,6 +22,18 @@
         {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -51,12 +48,6 @@
           "weight": 5
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
-          "weight": 1
-        },
-        {
           "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 1
@@ -105,6 +96,11 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1
         },
         {
@@ -123,8 +119,9 @@
           "name": "beachparty:palm_sprout"
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 1
         },
         {
@@ -140,17 +137,17 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:beach_ball"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
+          "name": "c:ingots/copper",
           "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
             {
@@ -165,7 +162,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "weight": 1
         }
@@ -211,21 +208,6 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:overgrown_disc"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/zinc",
           "expand": true,
@@ -240,6 +222,18 @@
         {
           "type": "minecraft:tag",
           "name": "c:ingots/tin",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -255,12 +249,6 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/brass",
-          "expand": true,
-          "weight": 1
-        },
-        {
-          "type": "minecraft:tag",
           "name": "c:ingots/iron",
           "expand": true,
           "weight": 1
@@ -310,6 +298,12 @@
         {
           "type": "minecraft:tag",
           "name": "c:ingots/iron",
+          "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
           "expand": true,
           "weight": 1
         },
@@ -329,9 +323,10 @@
           "name": "beachparty:palm_sprout"
         },
         {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:radio"
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true,
+          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -346,12 +341,13 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:beach_ball"
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true,
+          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -370,7 +366,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/zinc",
+          "name": "c:ingots/iron",
           "expand": true,
           "weight": 1
         }
@@ -551,7 +547,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",
@@ -780,7 +776,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",
@@ -1034,7 +1030,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",

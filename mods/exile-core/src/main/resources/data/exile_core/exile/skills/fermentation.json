@@ -1,9 +1,11 @@
 {
   "skill": "fermentation",
   "area": "odd",
+  "importance": 3,
+  "foundation": "farming",
   "discovered": "New skill: Fermentation. You've taught yeast to work for you. It does not know.",
   "trained_by": "finishing batches in kegs and wine barrels",
-  "stations": "None",
+  "stations": "Keg",
   "root": {
     "name": "Fermentation",
     "text": "Free: names Fermentation as a skill you're working at and opens its branch"
@@ -12,12 +14,9 @@
     {
       "stat": "fermentation.keg_speed",
       "at99": 0.3,
-      "text": "keg speed"
-    },
-    {
-      "stat": "fermentation.batches_spoiled",
-      "at99": 0.3,
-      "text": "fewer batches spoiled"
+      "text": "keg speed",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +46,41 @@
           "id": "skim",
           "name": "Skim",
           "text": "lift a spoiling batch out before it sours the keg",
-          "level": 15
+          "level": 5,
+          "needs": "a keg or wine barrel",
+          "how": "Right-click a spoiling keg to lift the batch out before it sours."
         },
         {
           "id": "cellar_sense",
           "name": "Cellar Sense",
           "text": "see which room in your home suits each kind of ferment",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Look at a keg to see which room suits its ferment."
         },
         {
           "id": "blend",
           "name": "Blend",
           "text": "mix two finished batches of one kind into one that carries both effects",
-          "level": 50
+          "level": 40,
+          "needs": "two finished batches of one kind",
+          "how": "Mix two finished batches of one kind in a keg to carry both effects."
         },
         {
           "id": "bottle_conditioning",
           "name": "Bottle Conditioning",
           "text": "bottles you fill keep improving on the shelf for a week",
-          "level": 70
+          "level": 65,
+          "needs": "bottles",
+          "how": "Fill bottles from a batch and they keep improving on the shelf for a week."
         },
         {
           "id": "house_style",
           "name": "House Style",
           "text": "a tavern you sell to asks for your batches by name, as a standing order",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Sell batches to a tavern and it asks for yours by name as a standing order."
         }
       ]
     }

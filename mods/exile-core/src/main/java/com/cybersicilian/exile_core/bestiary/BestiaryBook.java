@@ -36,6 +36,9 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
     private static final Gson GSON = new GsonBuilder().create();
     private static final FileToIdConverter SPECIES = FileToIdConverter.json("exile/taxonomy/species");
     private static volatile Map<ResourceLocation, BestiaryEntry> entries = Map.of(), forms = Map.of();
+    /** The genus table, {@code exile/taxonomy/genera.json}: the ranks above each genus. */
+    private static final ResourceLocation GENERA = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "exile/taxonomy/genera.json");
+    private static volatile Systema systema = new Systema(Map.of(), Map.of());
 
     public static final BestiaryBook INSTANCE = new BestiaryBook();
 
@@ -91,7 +94,8 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Taxonomy {} can't be read: {}", file, e.getMessage());
             }
         });
-        Systema systema = Systema.parse("{}", files);
+        Systema systema = Systema.parse(genera(manager), files);
+        BestiaryBook.systema = systema;
         Set<String> pages = loaded.keySet().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
         Map<ResourceLocation, BestiaryEntry> out = new HashMap<>();
         for (String id : systema.species().keySet()) {
@@ -101,6 +105,21 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
         }
         return Map.copyOf(out);
     }
+
+    /** The genus table's text, or an empty table when it is missing or unreadable. */
+    private static String genera(ResourceManager manager) {
+        return manager.getResource(GENERA).map(res -> {
+            try (BufferedReader in = res.openAsReader()) {
+                return in.lines().collect(Collectors.joining("\n"));
+            } catch (IOException e) {
+                ExileCore.LOGGER.error("Taxonomy {} can't be read: {}", GENERA, e.getMessage());
+                return "{}";
+            }
+        }).orElse("{}");
+    }
+
+    /** The server's Systema: every creature's name and the ranks above its genus (a specimen case reads families). */
+    public static Systema systema() { return systema; }
 
     /** The page a creature's studies count for: its own, else its species'. */
     public static Optional<BestiaryEntry> of(ResourceLocation entity) {

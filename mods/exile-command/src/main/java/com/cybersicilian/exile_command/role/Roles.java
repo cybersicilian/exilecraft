@@ -93,14 +93,27 @@ public final class Roles {
         if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.hire(level, mob, station, employer);
     }
 
-    /** The station a worker works, if it has one. */
+    /**
+     * Hires a unit as a district hand (#2465, a WORK order on district ground): its role becomes DISTRICT, it works the
+     * district holding {@code spot} whatever its trade, and a townsperson goes on its town's books for the daily wage,
+     * paid from the Work Crates beside {@code pay} (the district's in crate).
+     */
+    public static void hireForDistrict(PathfinderMob mob, BlockPos spot, BlockPos pay, UUID employer) {
+        mob.removeData(CommandRegistries.ORDER);
+        set(mob, RoleKind.DISTRICT);
+        mob.setData(CommandRegistries.STATION, spot.immutable());
+        if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.hire(level, mob, pay, employer);
+    }
+
+    /** The station a worker works (or the district ground a hired district hand was put on), if it has one. */
     public static Optional<BlockPos> station(PathfinderMob mob) {
         return mob.hasData(CommandRegistries.STATION) ? Optional.of(mob.getData(CommandRegistries.STATION)) : Optional.empty();
     }
 
     /** Takes a worker off its station: it goes back to its default role. Anyone else keeps theirs. */
     public static void unassign(PathfinderMob mob) {
-        if (role(mob) != RoleKind.WORKER) return;
+        RoleKind role = role(mob);
+        if (role != RoleKind.WORKER && !(role == RoleKind.DISTRICT && mob.hasData(CommandRegistries.STATION))) return;
         if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.release(level, mob);
         mob.removeData(CommandRegistries.STATION);
         mob.removeData(CommandRegistries.ROLE);

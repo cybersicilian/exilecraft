@@ -12,8 +12,8 @@
   "depth": 0.7,
   "level": {
     "type": "minecraft:uniform",
-    "min_inclusive": 330,
-    "max_inclusive": 480
+    "min_inclusive": 340,
+    "max_inclusive": 500
   },
   "floor": 304,
   "ceiling": 620,
@@ -32,12 +32,75 @@
       "max_inclusive": 6
     },
     "spill": true,
-    "bed": {"Name": "minecraft:clay"}
+    "bed": {
+      "Name": "minecraft:clay"
+    }
   },
   "satellites": {
     "type": "minecraft:uniform",
     "min_inclusive": 0,
     "max_inclusive": 2
+  },
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/sky_aerie",
+    "buildings": [
+      {
+        "kind": "boathouse",
+        "weight": 1
+      },
+      {
+        "kind": "drowned_dome",
+        "weight": 1
+      }
+    ]
+  },
+  "bridges": 0.5,
+  "palette": {
+    "top": {
+      "Name": "minecraft:grass_block"
+    },
+    "filler": {
+      "Name": "minecraft:dirt"
+    },
+    "body": {
+      "Name": "minecraft:stone"
+    },
+    "strata": [
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:andesite"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    "overgrown": true,
+    "wild": [
+      {
+        "Name": "exile_wilderness:cloudcotton",
+        "Properties": {
+          "age": "7"
+        }
+      },
+      {
+        "Name": "exile_wilderness:sunmelon",
+        "Properties": {
+          "age": "7"
+        }
+      }
+    ]
   },
   "biome": "exile_wilderness:sky_isle"
 }

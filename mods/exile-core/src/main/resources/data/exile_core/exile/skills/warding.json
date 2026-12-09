@@ -1,6 +1,7 @@
 {
   "skill": "warding",
   "area": "fight",
+  "importance": 2,
   "trained_by": "healing, warding and shielding allies, and treating wounds",
   "stations": "None",
   "root": {
@@ -11,12 +12,16 @@
     {
       "stat": "warding.healing",
       "at99": 0.5,
-      "text": "healing"
+      "text": "power of healing and holy spells",
+      "kind": "attribute",
+      "attribute": "irons_spellbooks:holy_spell_power"
     },
     {
       "stat": "warding.ward_strength",
-      "at99": 0.3,
-      "text": "ward strength"
+      "at99": 0.2,
+      "text": "less harm to allies within 8 blocks of you",
+      "kind": "harm",
+      "to": "allies"
     }
   ],
   "unlocks": [
@@ -46,31 +51,41 @@
           "id": "radiance",
           "name": "Radiance",
           "text": "bolts that hit a foe mend allies near it",
-          "level": 15
+          "level": 5,
+          "needs": "a bolt spell",
+          "how": "Hit a foe with a bolt and allies near it mend."
         },
         {
           "id": "soothe",
           "name": "Soothe",
-          "text": "a heal calms an ally's Resonance-sickness hallucinations for a while",
-          "level": 30
+          "text": "a heal calms an ally's Resonance-sickness hallucinations for five minutes and eases the sickness a minute",
+          "level": 25,
+          "needs": "a healing spell, a bandage or a splint",
+          "how": "Heal a party member who is Resonance-sick, with a healing spell or a bandage or splint, to stop their hallucinations for five minutes."
         },
         {
           "id": "triage",
           "name": "Triage",
           "text": "see allies' limb health through walls",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you see allies' limb health through walls."
         },
         {
           "id": "lifeline",
           "name": "Lifeline",
           "text": "link to one ally, and damage past half their health splits with you",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Link to one ally; damage past half their health splits with you."
         },
         {
           "id": "rekindle",
           "name": "Rekindle",
           "text": "raise a downed ally once a fight",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Raise a downed ally once a fight."
         }
       ]
     },
@@ -82,31 +97,41 @@
           "id": "aegis_ward",
           "name": "Aegis Ward",
           "text": "shield an ally's limb against its next hit",
-          "level": 15
+          "level": 5,
+          "needs": "a ward spell",
+          "how": "Ward an ally's limb to take its next hit."
         },
         {
           "id": "threshold",
           "name": "Threshold",
           "text": "ward a doorway so hostiles can't pass while you hold it",
-          "level": 30
+          "level": 25,
+          "needs": "a door",
+          "how": "Sneak and use an empty hand on a door to ward it; while you stay near, hostiles can't pass."
         },
         {
           "id": "spell_ward",
           "name": "Spell Ward",
           "text": "a ward on an ally takes the next spell that hits them",
-          "level": 50
+          "level": 40,
+          "needs": "a ward spell",
+          "how": "Ward an ally; it takes the next spell that hits them."
         },
         {
           "id": "warded_rest",
           "name": "Warded Rest",
           "text": "allies who sleep in a room you warded wake with one injury healed",
-          "level": 70
+          "level": 65,
+          "needs": "a bed near a door you warded",
+          "how": "Ward a room's door; allies who sleep the night there wake with their worst injury healed."
         },
         {
           "id": "sanctuary",
           "name": "Sanctuary",
           "text": "once a fight, for ten seconds no ally within six blocks drops below one heart",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a fight, no ally within six blocks drops below one heart for ten seconds."
         }
       ]
     },
@@ -118,31 +143,41 @@
           "id": "tourniquet",
           "name": "Tourniquet",
           "text": "stop a limb's bleeding yourself",
-          "level": 15
+          "level": 5,
+          "needs": "bandage",
+          "how": "Use a bandage on a bleeding limb of your own."
         },
         {
           "id": "splint_self",
           "name": "Splint Self",
           "text": "splint your own broken limb",
-          "level": 30
+          "level": 25,
+          "needs": "a splint",
+          "how": "Your own splint goes on in half the time."
         },
         {
           "id": "second_breath",
           "name": "Second Breath",
           "text": "you can't be killed outright from above half health",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you can't be killed outright from above half health."
         },
         {
           "id": "field_surgeon",
           "name": "Field Surgeon",
           "text": "treat allies' limbs",
-          "level": 70
+          "level": 65,
+          "needs": "a bandage or splint",
+          "how": "Dress an ally's limb and a second limb of theirs is dressed too."
         },
         {
           "id": "last_stand",
           "name": "Last Stand",
           "text": "at near-zero torso health, a few seconds of immunity, once a fight",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: at near-zero torso health you get a few seconds of immunity, once a fight."
         }
       ]
     }

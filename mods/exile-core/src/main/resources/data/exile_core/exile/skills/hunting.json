@@ -1,6 +1,7 @@
 {
   "skill": "hunting",
   "area": "settle",
+  "importance": 2,
   "trained_by": "tracking and killing game, field-dressing kills and mounting trophies",
   "stations": "None",
   "root": {
@@ -10,13 +11,17 @@
   "bonuses": [
     {
       "stat": "hunting.yield",
-      "at99": 0.3,
-      "text": "hide and meat from game"
+      "at99": 0.5,
+      "text": "chance of one more hide or cut from a beast you kill",
+      "kind": "drops",
+      "mobs": "#exile_core:pelted"
     },
     {
       "stat": "hunting.notice",
-      "at99": 0.3,
-      "text": "game notices you later"
+      "at99": 0.4,
+      "text": "less distance wild beasts notice you from",
+      "kind": "unseen",
+      "by": "#exile_core:pelted"
     }
   ],
   "unlocks": [
@@ -50,31 +55,41 @@
           "id": "spoor",
           "name": "Spoor",
           "text": "game leaves tracks you can follow on any ground",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: game leaves tracks you can follow on any ground."
         },
         {
           "id": "blood_trail",
           "name": "Blood Trail",
           "text": "a wounded animal leaves a trail",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: hurt animals within 32 blocks leave a blood trail only you can see."
         },
         {
           "id": "bedding_grounds",
           "name": "Bedding Grounds",
           "text": "see where a species sleeps, and when",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you see where a species sleeps, and when."
         },
         {
           "id": "quarry_sign",
           "name": "Quarry Sign",
           "text": "once you've found one print of a bestiary creature, its tracks show on your map",
-          "level": 70
+          "level": 65,
+          "needs": "a map",
+          "how": "Find a print of a bestiary creature and its tracks show on your map."
         },
         {
           "id": "legendary_game",
           "name": "Legendary Game",
           "text": "each biome's legendary animal leaves signs you can follow",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: each biome's legendary animal leaves signs you can follow."
         }
       ]
     },
@@ -85,32 +100,42 @@
         {
           "id": "wind_sense",
           "name": "Wind Sense",
-          "text": "see the wind; game downwind can't smell you",
-          "level": 15
+          "text": "see the wind; game you are downwind of can't smell you",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: outdoors you see the wind drift past, and game you approach from downwind can't smell you."
         },
         {
           "id": "hide",
           "name": "Hide",
           "text": "a placed blind hides you from game",
-          "level": 30
+          "level": 25,
+          "needs": "leaves for a blind",
+          "how": "Crouch with leaves on three sides of your head, a blind you place or a thicket, and game can't see you."
         },
         {
           "id": "still_hunt",
           "name": "Still Hunt",
           "text": "standing still, you vanish from game",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: after standing still for 2 seconds, animals can't see you."
         },
         {
           "id": "clean_kill",
           "name": "Clean Kill",
-          "text": "a kill on an unaware animal is instant and spoils nothing",
-          "level": 70
+          "text": "a blow on an unhurt animal that isn't after you kills it at once",
+          "level": 65,
+          "needs": "",
+          "how": "Hit an unhurt animal that isn't after you and it dies at once."
         },
         {
           "id": "apex",
           "name": "Apex",
           "text": "predators take you for one of their own and never strike first",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: predators won't target you until you hurt one."
         }
       ]
     },
@@ -122,31 +147,41 @@
           "id": "field_dressing",
           "name": "Field Dressing",
           "text": "dress a kill on the spot for a better hide",
-          "level": 15
+          "level": 5,
+          "needs": "a knife",
+          "how": "Kill game with a knife in hand to dress it on the spot: its pelt always comes away."
         },
         {
           "id": "mount",
           "name": "Mount",
           "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
-          "level": 30
+          "level": 25,
+          "needs": "a knife and a carpentry bench",
+          "how": "Dress any game animal for the drop its trophy needs at the carpentry bench."
         },
         {
           "id": "trophy_score",
           "name": "Trophy Score",
           "text": "the Ledger scores each trophy, and the mount shows it",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: the Ledger scores each trophy, and the mount shows it."
         },
         {
           "id": "hunting_lodge",
           "name": "Hunting Lodge",
           "text": "a room of mounted trophies is a room type for the home score",
-          "level": 70
+          "level": 65,
+          "needs": "mounted trophies",
+          "how": "Mount trophies in a room to make it a hunting lodge for the home score."
         },
         {
           "id": "bounty",
           "name": "Bounty",
           "text": "townsfolk post bounties on dangerous animals near town, and pay you for them",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: townsfolk post bounties on dangerous animals near town, and pay you for them."
         }
       ]
     }

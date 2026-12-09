@@ -1712,7 +1712,10 @@
     {
       "id": "chemlib:chlorine_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:chromium",
@@ -2374,7 +2377,10 @@
     {
       "id": "chemlib:hydrogen_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:hydrogen_sulfide",
@@ -2680,10 +2686,10 @@
     },
     {
       "id": "chemlib:lead_oxide_dust",
-      "act": 2,
+      "act": 7,
       "change": "keep",
       "skill": "chemistry",
-      "level": 1,
+      "level": 46,
       "station": "exile_core:cupel_hearth"
     },
     {
@@ -3135,11 +3141,6 @@
       "change": "hide"
     },
     {
-      "id": "chemlib:neptunium",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "chemlib:nickel",
       "act": 7,
       "change": "hide"
@@ -3276,8 +3277,11 @@
     },
     {
       "id": "chemlib:nitric_acid",
-      "act": 0,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:nitric_acid_bucket",
@@ -3365,7 +3369,10 @@
     {
       "id": "chemlib:oxygen_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:palladium",
@@ -3410,7 +3417,7 @@
     {
       "id": "chemlib:periodic_table",
       "act": 0,
-      "change": "hook"
+      "change": "hide"
     },
     {
       "id": "chemlib:phosphate",
@@ -3613,8 +3620,11 @@
     },
     {
       "id": "chemlib:potassium_nitrate_dust",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:potassium_nugget",
@@ -4137,7 +4147,10 @@
     {
       "id": "chemlib:sodium_hydroxide_dust",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:sodium_ingot",
@@ -4316,7 +4329,7 @@
     },
     {
       "id": "chemlib:sulfur_dust",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {

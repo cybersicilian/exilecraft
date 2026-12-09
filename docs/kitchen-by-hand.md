@@ -30,11 +30,11 @@ of appliances you can see and use.
 | Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); chili, cinnamon or ginger to spice mix, the Act 2 curries' seasoning (#1373) |
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
 | Make cheese | Expanded Delight's cheese cask | Expanded Delight | The kitchen's `dairy`: milk in, a wheel out by hand; the one cheese maker (DESIGN-CALLS food item 4 cut Meadow's cheese form for it; #1384) |
-| Cure meat with salt | Larder | **Core gap** | Issue |
+| Cure meat with salt | **Larder** | Core | Built (#706, [food-systems.md](food-systems.md) § The slice): salted cuts hang on four hooks and cure after three cool days |
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
-| Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | Menus: go in-world by the vessel rule (#498) |
+| Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | By hand, no menus (#498, #2561) |
 | Keep cold | Ice box, then cold room | **Core gap** | #84 |
 
 ## The Prep Table
@@ -84,6 +84,41 @@ Built so far: the pot is used by hand (#704, `HandFed`); its inputs float over i
 vessel's block entity type) and, on the fire, an empty hand with nothing finished to take stirs it (`Vessels.stirs`,
 `Cue.stirred`, #1097). The tag is `exile_core:kitchen/in_world_vessels`. Off the fire, the empty hand takes the last
 ingredient back instead, so taking back means lifting the pot off the heat.
+
+The keg (#498), Vinery's fermentation barrel, HerbalBrews' tea kettle (both looks) and Farm & Charm's stove (#2561) are
+used by hand the same way (`KegHandUseMixin`, `FermentationBarrelHandUseMixin`, `TeaKettleHandUseMixin`,
+`StoveHandUseMixin`); the Let's Do vessels get their item handlers from `WorldlyVessels`. Each lays a held item in
+through the faces its own rules allow: the barrel through the face used, then the other (juice and bottles on top,
+other ingredients from a side); the stove fuel through the side first, anything else through the top first. The keg,
+barrel and kettle show their inputs floating over them; the stove draws its own. Using the keg also shows its warmth as
+a dial (`KegTemperature`, frigid to hot), the one thing its screen showed. Limits: the barrel and kettle keep
+ingredients once laid in (their rules give back only the finished goods), so a wrong one comes back only by breaking the
+vessel; each has a how-to card (`process_steps.json`, the food family in `exile_processes`).
+
+## Table effects
+
+Every complex dish gives its diner a table effect, a work verb no brew gives, for its minutes (ten by default); a cooked
+dish gives it once its cook has Cooking 60 (`Cuisine.tableEffect`). Twelve verbs (`food/TableEffects.java`). The first
+six follow what the dish is called (`dish_stats.EFFECT_WORDS`); the other six follow its kitchen (#2191,
+`dish_stats.CUISINE_EFFECTS`), so every complex dish of that kitchen gives its verb.
+
+| Verb | What it does | Given by |
+| --- | --- | --- |
+| Steady Hands (`steady_hands`) | No wobble in the forging game | Dough, noodles, rice, pies, cakes, bread |
+| Green Thumb (`green_thumb`) | Replant as you harvest | Any dish no other rule names |
+| Taut Line (`taut_line`) | A bite never gets away | Fish and seafood |
+| Warm Belly (`warm_belly`) | No chill from weather | Soups, stews, curries, porridge |
+| Sure Foot (`sure_foot`) | No slipping on ice or mud | Meat dishes |
+| Keen Nose (`keen_nose`) | Smell forage and truffles nearby | Mushrooms, cheese, offal |
+| Stone Brow (`stone_brow`) | Falling blocks and dripstone don't hurt | Cave kitchens: Miner's Delight, Alex's Caves, Alex's Caves Delight |
+| Grave Blood (`grave_blood`) | Wither doesn't take hold | Goety's Delight |
+| Sea Legs (`sea_legs`) | You never get dizzy or seasick (no nausea) | Ocean's Delight, Aquamirae, Crabber's Delight |
+| Bee Friend (`bee_friend`) | Bees never turn on you: take a hive without smoke | Bakery, Create Confectionery, Create Crafts & Additions |
+| Thorn Walk (`thorn_walk`) | Berry bushes, cacti and thorns don't hurt | Twilight Delight, the Twilight Forest, Fruits Delight |
+| Strong Gut (`strong_gut`) | Spoiled and raw food don't make you sick | Brewin' and Chewin', Wok and Bowl, Ube's Delight |
+
+The cuisine verbs act in `food/TableVerbs.java`. `refine_foods.py --effects` names the effect of every complex dish that
+lacks one or carries another than its kitchen's; `--check` fails on either.
 
 ## What is reusable
 

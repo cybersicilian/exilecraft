@@ -23,16 +23,51 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * Selling and bartering at the shop counter ({@link ShopCounter}). The client moves goods on and off the counter,
  * sells it (or one stack straight from the inventory), and asks for quotes: what the merchant pays for each stack
- * in the inventory and on the counter, and which are market goods. Quotes come from the server because prices do
- * (town markets, {@link ShopValues}).
+ * in the inventory and on the counter, and which are market goods or marked goods this merchant turns away. Quotes
+ * come from the server because prices do (town markets, {@link ShopValues}).
  */
 public final class CounterTrade {
-    /** Quote kinds: the merchant won't buy it, buys it, or it's a market good (privileged). */
-    public static final byte NONE = 0, BUYS = 1, MARKET = 2;
+    /**
+     * Quote kinds: the merchant won't buy it, buys it, it's a market good (privileged), or it bears an owner's mark and
+     * this is an honest merchant ({@link ShopValues#refuses}: only a fence buys it).
+     */
+    public static final byte NONE = 0, BUYS = 1, MARKET = 2, MARKED = 3;
     /** Quotes cover menu slots 3 to 47: the inventory, then the counter. */
     public static final int QUOTED = 45, FIRST_QUOTED = 3;
 
     private CounterTrade() {}
+
+    /**
+     * Whose counter this is, told what was dealt over it (#2508): a town mod's townsfolk move their regard by the
+     * deal's worth and keep goods given to them. The first party that {@link #keeps} a window answers for it.
+     */
+    public interface Party {
+        boolean keeps(ServerPlayer p, MerchantMenu m);
+
+        /** The counter (or one stack) sold for {@code copper}, offers and market buyers together. */
+        void sold(ServerPlayer p, MerchantMenu m, long copper);
+
+        /** A stack given for nothing, worth {@code worth} at the merchant's quote: keep what fits (shrinking it). */
+        void given(ServerPlayer p, MerchantMenu m, ItemStack stack, long worth);
+    }
+
+    private static final java.util.List<Party> PARTIES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** Server thread only: true while the counter sells, so an offer's own trade hook leaves the regard to {@link Party#sold}. */
+    private static boolean counting;
+
+    public static void answer(Party party) {
+        PARTIES.add(java.util.Objects.requireNonNull(party));
+    }
+
+    /** Whether the counter is selling right now (an offer trade within it is part of a counter deal). */
+    public static boolean counting() {
+        return counting;
+    }
+
+    static Optional<Party> party(ServerPlayer p, MerchantMenu m) {
+        for (Party party : PARTIES) if (party.keeps(p, m)) return Optional.of(party);
+        return Optional.empty();
+    }
 
     /** Client to server: shift-click: an inventory stack onto the counter, or a counter stack back. */
     public record Move(int slot) implements CustomPacketPayload {
@@ -49,6 +84,15 @@ public final class CounterTrade {
         public static final Type<Settle> TYPE = new Type<>(id("counter_settle"));
         public static final StreamCodec<FriendlyByteBuf, Settle> CODEC =
                 StreamCodec.of((b, s) -> b.writeBoolean(s.sell), b -> new Settle(b.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client to server: give what's on the counter for nothing (a donation: regard, never coin). */
+    public record Donate() implements CustomPacketPayload {
+        public static final Type<Donate> TYPE = new Type<>(id("counter_donate"));
+        public static final StreamCodec<FriendlyByteBuf, Donate> CODEC = StreamCodec.unit(new Donate());
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -115,6 +159,9 @@ public final class CounterTrade {
                 .playToServer(Settle.TYPE, Settle.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) menu(p).ifPresent(m -> settle(p, m, msg.sell));
                 }))
+                .playToServer(Donate.TYPE, Donate.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) menu(p).ifPresent(m -> donate(p, m));
+                }))
                 .playToServer(SellNow.TYPE, SellNow.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) menu(p).ifPresent(m -> sellNow(p, m, msg.slot));
                 }))
@@ -138,6 +185,7 @@ public final class CounterTrade {
         Slot from = m.getSlot(slot);
         if (!from.hasItem()) return;
         if (isInventory(slot)) {
+            if (ShopValues.refuses(p, m, from.getItem())) ShopValues.refused(p, from.getItem());
             from.set(((SimpleContainer) ShopCounter.of(m)).addItem(from.getItem().copy()));
         } else if (ShopCounter.isCounter(slot)) {
             ItemStack s = from.getItem().copy();
@@ -150,7 +198,7 @@ public final class CounterTrade {
     /** Sells the counter (what won't sell stays on it), or gives it all back. */
     public static long settle(ServerPlayer p, MerchantMenu m, boolean sell) {
         long paid = 0;
-        if (sell) paid = sellCounter(p, m);
+        if (sell) paid = dealt(p, m, () -> sellCounter(p, m));
         else ShopCounter.giveBack(p, ShopCounter.of(m));
         after(p, m, paid);
         return paid;
@@ -161,10 +209,50 @@ public final class CounterTrade {
         if (!isInventory(slot)) return 0;
         Slot s = m.getSlot(slot);
         ItemStack stack = s.getItem().copy();
-        long paid = ShopValues.sell(p, m, stack);
+        long paid = dealt(p, m, () -> ShopValues.sell(p, m, stack));
         s.set(stack);
         after(p, m, paid);
         return paid;
+    }
+
+    /** A counter sale, told to the window's party once for its whole worth. */
+    private static long dealt(ServerPlayer p, MerchantMenu m, java.util.function.LongSupplier sale) {
+        boolean outer = counting;
+        counting = true;
+        long paid;
+        try {
+            paid = sale.getAsLong();
+        } finally {
+            counting = outer;
+        }
+        long worth = paid;
+        if (worth > 0 && !outer) party(p, m).ifPresent(party -> party.sold(p, m, worth));
+        return worth;
+    }
+
+    /**
+     * Gives the counter's goods for nothing (Millénaire's donation, #2508): each stack the merchant would buy goes to
+     * its party at its quote, what it won't keep stays on the counter. Nothing moves in a window no party keeps, or
+     * for marked goods.
+     */
+    public static long donate(ServerPlayer p, MerchantMenu m) {
+        Optional<Party> party = party(p, m);
+        if (party.isEmpty()) return 0;
+        Container counter = ShopCounter.of(m);
+        long given = 0;
+        for (int i = 0; i < counter.getContainerSize(); i++) {
+            ItemStack s = counter.getItem(i).copy();
+            if (s.isEmpty() || ShopPrice.marked(s) || Purse.value(s) > 0) continue;
+            long worth = ShopValues.quote(p, m, s).map(ShopValues.Quote::copper).orElse(0L);
+            if (worth <= 0) continue;
+            int before = s.getCount();
+            party.get().given(p, m, s, worth);
+            given += worth * (before - s.getCount()) / before;
+            counter.setItem(i, s);
+        }
+        m.broadcastChanges();
+        sendQuotes(p, m);
+        return given;
     }
 
     static long sellCounter(ServerPlayer p, MerchantMenu m) {
@@ -199,7 +287,7 @@ public final class CounterTrade {
             credit += ShopValues.quote(p, m, counter.getItem(i)).map(ShopValues.Quote::copper).orElse(0L);
         }
         if (!ShopPrice.affordable(offer, p.getInventory(), Purse.balance(p) + credit)) return false;
-        sellCounter(p, m);
+        dealt(p, m, () -> sellCounter(p, m));
         return true;
     }
 
@@ -219,9 +307,10 @@ public final class CounterTrade {
         for (int i = 0; i < QUOTED; i++) {
             int slot = FIRST_QUOTED + i;
             if (slot >= m.slots.size()) break;
-            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, m.getSlot(slot).getItem());
+            ItemStack stack = m.getSlot(slot).getItem();
+            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, stack);
             copper[i] = q.map(ShopValues.Quote::copper).orElse(0L);
-            kind[i] = q.isEmpty() ? NONE : q.get().market() ? MARKET : BUYS;
+            kind[i] = q.isPresent() ? q.get().market() ? MARKET : BUYS : ShopValues.refuses(p, m, stack) ? MARKED : NONE;
         }
         ToClient.send(p, new Quotes(m.containerId, copper, kind));
     }

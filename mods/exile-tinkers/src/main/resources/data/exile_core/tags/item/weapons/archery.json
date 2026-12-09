@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#exile_tinkers:artefacts/crossbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    }
+  ]
+}

@@ -3,13 +3,15 @@
   "first_work_crate": {
     "trigger": "place",
     "match": "exile_core:work_crate",
-    "text": "exile_core.hint.first_work_crate"
+    "text": "exile_core.hint.first_work_crate",
+    "tooltip": true
   },
   "first_command_post_work": {
     "trigger": "place",
     "match": "exile_command:command_post",
     "text": "exile_core.hint.first_command_post_work",
-    "order": 1
+    "order": 1,
+    "tooltip": true
   },
   "recipe_skill": {
     "trigger": "exile_core:recipe_skill",

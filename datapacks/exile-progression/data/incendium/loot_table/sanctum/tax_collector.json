@@ -87,7 +87,7 @@
           ]
         },
         {
-          "name": "minecraft:enchanting_table",
+          "name": "exile_core:arcana_bench",
           "type": "minecraft:item",
           "weight": 1
         },

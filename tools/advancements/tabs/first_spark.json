@@ -3,9 +3,19 @@
   "mod": "exile_frontier",
   "act": 3,
   "title": "First Spark",
-  "description": "Current on the wires, drawers that keep count, a pool of light, and the monument emptied.",
+  "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and empty the Monument.",
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
+  "signature": {
+    "node": "overhead",
+    "type": "transmission",
+    "challenge": "Power leaves the building it is made in: an alternator turns rotation into current, and wire on posts carries it to another building.",
+    "keystones": [
+      "createaddition:alternator",
+      "immersiveengineering:connector_lv",
+      "immersiveengineering:wirecoil_copper"
+    ]
+  },
   "nodes": {
     "splinter_core": {
       "pillar": "fight",
@@ -15,11 +25,12 @@
       ],
       "icon": "exile_frontier:splinter_core",
       "title": "The Splinter Core",
-      "description": "She left a core that hums on one note, and splinters of glass that part silk like water.",
+      "description": "The Splinter Matriarch drops it. Pick it up where she fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:splinter_core"
+          "match": "exile_frontier:splinter_core",
+          "say": "The Splinter Core"
         }
       ]
     },
@@ -31,16 +42,18 @@
       "frame": "goal",
       "icon": "createaddition:capacitor",
       "title": "First Spark",
-      "description": "Copper and zinc plates with paper between them hold a bite of lightning. Strung on a wire, it might push something down the line.",
+      "description": "Make a Capacitor (a copper sheet, a zinc sheet, paper and a redstone torch) and place an LV Wire Connector (a copper ingot and 4 terracotta, at the Workbench).",
       "criteria": [
         {
           "kind": "have",
-          "match": "createaddition:capacitor"
+          "match": "createaddition:capacitor",
+          "say": "A capacitor"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "immersiveengineering:connector_lv"
+          "match": "immersiveengineering:connector_lv",
+          "say": "Place an LV wire connector"
         }
       ],
       "flags": [
@@ -51,13 +64,14 @@
       "pillar": "power",
       "parent": "spark",
       "icon": "exile_core:red_wire",
-      "title": "Coloured wires",
-      "description": "One wire carries one current. Sheathed and coloured, several could run side by side without crossing, each to its own machine.",
+      "title": "Energy Wires",
+      "description": "5 conduit binder, 2 copper wire, a dye and a lead plate make 8 energy wire. Each colour carries its own current. Binder is clay, gravel and sand, smelted.",
       "criteria": [
         {
           "kind": "have",
           "match": "#exile_core:energy_wires",
-          "count": 16
+          "count": 16,
+          "say": "16 energy wires"
         }
       ]
     },
@@ -66,17 +80,19 @@
       "parent": "spark",
       "required": false,
       "icon": "createdieselgenerators:burner",
-      "title": "Burning oil",
-      "description": "Seeds pressed hard give up an oil that burns slow and steady. A burner fed on it wouldn't need a hand on the coal.",
+      "title": "Plant Oil Burner",
+      "description": "Press seeds in a basin for plant oil (100 mB a seed) and bucket it. Build a Burner at the Workbench: it runs on oil instead of coal.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "createdieselgenerators:burner"
+          "match": "createdieselgenerators:burner",
+          "say": "Place a burner"
         },
         {
           "kind": "have",
-          "match": "createdieselgenerators:plant_oil_bucket"
+          "match": "createdieselgenerators:plant_oil_bucket",
+          "say": "A bucket of plant oil"
         }
       ]
     },
@@ -87,11 +103,12 @@
       "required": true,
       "icon": "alloyed:bronze_ingot",
       "title": "Bronze",
-      "description": "Copper alone is soft. With tin in the melt it would hold an edge and ring when struck. Something in the Verdigris Wilds is waiting for a bronze part.",
+      "description": "Mine tin stone at y -16 to 80, in stone but not deepslate, and smelt it. In a heated mixer, 3 copper and 1 tin make 4 bronze ingots.",
       "criteria": [
         {
           "kind": "have",
-          "match": "alloyed:bronze_ingot"
+          "match": "alloyed:bronze_ingot",
+          "say": "A bronze ingot"
         }
       ]
     },
@@ -100,12 +117,13 @@
       "parent": "spark",
       "required": true,
       "icon": "exile_core:conduit_facade",
-      "title": "Hidden in the walls",
-      "description": "Wire across the floor is a trip waiting to happen. A facade wears the look of any block over the run behind it.",
+      "title": "Conduit Facade",
+      "description": "8 conduit binder in a ring make a facade. It hides a wire run in the wall behind the look of a block.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:conduit_facade"
+          "match": "exile_core:conduit_facade",
+          "say": "A conduit facade"
         }
       ]
     },
@@ -114,18 +132,20 @@
       "parent": "spark",
       "required": true,
       "icon": "computercraft:computer_normal",
-      "title": "A thinking box",
-      "description": "Wires carry power; they could carry instructions too. A machine that follows a written program, and a screen to read it from.",
+      "title": "Computer",
+      "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "computercraft:computer_normal"
+          "match": "computercraft:computer_normal",
+          "say": "Place a computer"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "computercraft:monitor_normal"
+          "match": "computercraft:monitor_normal",
+          "say": "Place a monitor"
         }
       ]
     },
@@ -137,11 +157,12 @@
       "frame": "goal",
       "icon": "storagedrawers:oak_full_drawers_1",
       "title": "Drawers",
-      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold.",
+      "description": "Planks, a chest and resonium (an amethyst shard will do) make a drawer. It shows what it holds and how many.",
       "criteria": [
         {
           "kind": "have",
-          "match": "storagedrawers:*_full_drawers_1"
+          "match": "storagedrawers:*_full_drawers_1",
+          "say": "A drawer"
         }
       ]
     },
@@ -150,13 +171,14 @@
       "parent": "drawers",
       "frame": "goal",
       "icon": "storagedrawers:controller",
-      "title": "One face for every drawer",
-      "description": "A wall of drawers is still a wall to walk along. A controller among them would take what I hand it and put it where it goes.",
+      "title": "Drawer Controller",
+      "description": "6 stone, 2 brass ingots, a drawer, a precision mechanism and 2 resonium, at the Workbench. Set it among your drawers: hand it items and it files them.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "storagedrawers:controller"
+          "match": "storagedrawers:controller",
+          "say": "Place a drawer controller"
         }
       ]
     },
@@ -164,19 +186,32 @@
       "pillar": "power",
       "parent": "wiring",
       "icon": "immersiveengineering:wirecoil_copper",
-      "title": "Between buildings",
-      "description": "Wire inside a wall is one thing. Strung high on treated posts it carries the spark across the yard to the next roof.",
+      "title": "Power Across the Yard",
+      "description": "An Alternator (neodymium magnets, copper spools, graphite) turned by your engine makes current. String LV wire coils on treated-wood posts to a machine in another building.",
       "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:alternator",
+          "say": "Place an alternator"
+        },
         {
           "kind": "have",
           "match": "immersiveengineering:wirecoil_copper",
-          "count": 8
+          "count": 8,
+          "say": "8 LV wire coils"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "immersiveengineering:treated_post"
+          "match": "immersiveengineering:treated_post",
+          "say": "Place a wooden post"
         }
+      ],
+      "frame": "challenge",
+      "after": [
+        "spark",
+        "magnet"
       ]
     },
     "wheels": {
@@ -184,18 +219,20 @@
       "parent": "spark",
       "required": true,
       "icon": "simulated:steering_wheel",
-      "title": "On wheels",
-      "description": "Contraptions stay where I build them. Something that pulls a whole build loose and lets me steer it would carry a workshop wherever I need one.",
+      "title": "On Wheels",
+      "description": "Build a contraption with a Physics Assembler and a Steering Wheel on it, and it comes loose from the ground and drives where you steer.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "simulated:physics_assembler"
+          "match": "simulated:physics_assembler",
+          "say": "Place a physics assembler"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "simulated:steering_wheel"
+          "match": "simulated:steering_wheel",
+          "say": "Place a steering wheel"
         }
       ]
     },
@@ -204,31 +241,34 @@
       "parent": "bronze",
       "required": false,
       "icon": "createbigcannons:solid_shot",
-      "title": "Big guns",
-      "description": "A musket stops a man. A barrel cast thick enough, on a mount that turns, would stop a wall.",
+      "title": "Cannon",
+      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab).",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "createbigcannons:cannon_mount"
+          "match": "createbigcannons:cannon_mount",
+          "say": "Place a cannon mount"
         },
         {
           "kind": "have",
-          "match": "createbigcannons:solid_shot"
+          "match": "createbigcannons:solid_shot",
+          "say": "Solid shot"
         }
       ]
     },
     "magnet": {
       "pillar": "make",
       "parent": "wheels",
-      "required": false,
+      "required": true,
       "icon": "alexscaves:scarlet_magnet",
-      "title": "Push and pull",
-      "description": "Red pulls, blue pushes. Set in a frame, the magnets move iron without a shaft or a gear between them.",
+      "title": "Magnets",
+      "description": "Bring raw neodymium up from the Magnetic Caves, make it into ingots with iron, and make a magnet at the Workbench. Red ones pull, blue ones push.",
       "criteria": [
         {
           "kind": "have",
-          "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet"
+          "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet",
+          "say": "A magnet"
         }
       ]
     },
@@ -238,12 +278,13 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:blue_ice",
-      "title": "The frozen sea",
-      "description": "Out past the ice there are ships frozen in place, and things living in their holds that didn't drown.",
+      "title": "The Ice Maze",
+      "description": "Past the frozen ocean lies a maze of ice and frozen ships. Kill something living in it: a Maw, a Shellback, a Spinefish or a Scuttler.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "aquamirae:maw|aquamirae:shellback|aquamirae:spinefish|aquamirae:scuttler"
+          "match": "aquamirae:maw|aquamirae:shellback|aquamirae:spinefish|aquamirae:scuttler",
+          "say": "Kill an Ice Maze creature"
         }
       ]
     },
@@ -253,11 +294,12 @@
       "required": false,
       "icon": "minecraft:wind_charge",
       "title": "Cumulonimbus",
-      "description": "The temple on the peak is wrapped in its own weather. The storm in it has a shape, and it knows I'm there.",
+      "description": "It lives in the Cloudy Temple on high peaks. An Eye of Air (2 feathers, 2 silver ingots, an ender pearl) finds the way.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "legendary_monsters:cloud_golem"
+          "match": "legendary_monsters:cloud_golem",
+          "say": "Kill Cumulonimbus"
         }
       ]
     },
@@ -266,12 +308,13 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:cobweb",
-      "title": "Mother of the brood",
-      "description": "The webs in that den are thick as rope, and something the size of a cart is sitting in the middle of them.",
+      "title": "The Brood Mother",
+      "description": "She waits in a spider den under a great haunted tree.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "goety:brood_mother"
+          "match": "goety:brood_mother",
+          "say": "Kill the Brood Mother"
         }
       ]
     },
@@ -283,17 +326,19 @@
       "frame": "goal",
       "required": true,
       "icon": "create:spout",
-      "title": "A kitchen that runs itself",
-      "description": "A mixer stirs, a spout pours, a belt carries the cups away. One kitchen like this could feed a town.",
+      "title": "Machine Kitchen",
+      "description": "Place a Spout. Mix 2 sugar and water in a heated mixer for caramel and spout it into a bucket, or mix fruit, milk and caramel into milk tea and spout it into a cup.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:spout"
+          "match": "create:spout",
+          "say": "Place a spout"
         },
         {
           "kind": "have",
-          "match": "createcafe:*tea*|create_confectionery:*_bucket"
+          "match": "createcafe:*tea*|create_confectionery:*_bucket",
+          "say": "Caramel or milk tea"
         }
       ]
     },
@@ -302,13 +347,14 @@
       "parent": "machine_kitchen",
       "required": false,
       "icon": "complicated_bees:comb",
-      "title": "Weather in a box",
-      "description": "The bees want it warmer, wetter, stranger than it is here. A bronze hive with its own climate gives them what they want.",
+      "title": "Mellarium",
+      "description": "Build a Mellarium, a bronze hive with its own climate, so bees that want somewhere warmer, wetter or stranger will work for you.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "complicated_bees:mellarium_*"
+          "match": "complicated_bees:mellarium_*",
+          "say": "Place a mellarium block"
         }
       ]
     },
@@ -320,12 +366,13 @@
       "frame": "goal",
       "required": true,
       "icon": "ars_nouveau:novice_spell_book",
-      "title": "Words of my own",
-      "description": "Other people's spells come written down. Glyphs learned one at a time, strung into a sentence, make a spell nobody else has.",
+      "title": "Novice Spell Book",
+      "description": "At the Arcana Bench (Arcana 15): a book, 2 source gems, leather, a gold ingot and common ink. A source gem is an amethyst shard left in a mana pool at 5,000 mana; an Endoflame burning fuel fills it via a spreader.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:novice_spell_book"
+          "match": "ars_nouveau:novice_spell_book",
+          "say": "A novice spell book"
         }
       ]
     },
@@ -334,12 +381,13 @@
       "parent": "novice",
       "required": false,
       "icon": "exile_core:resonance_cell",
-      "title": "Stored resonance",
-      "description": "A flask wound with electrum holds a charge of my own mana, the way a jar holds water. A golem runs on one until it's dry.",
+      "title": "Resonance Cell",
+      "description": "A flask body between 2 electrum nuggets (gold and silver mixed). It holds a charge of your mana; a golem runs on one until it is dry.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:resonance_cell"
+          "match": "exile_core:resonance_cell",
+          "say": "A resonance cell"
         }
       ]
     },
@@ -347,13 +395,14 @@
       "pillar": "store",
       "parent": "drawers",
       "icon": "create:item_vault",
-      "title": "Room for everything",
-      "description": "Drawers are for the things I reach for. For the rest, a big iron vault that a funnel can fill.",
+      "title": "Item Vault",
+      "description": "An iron sheet, a barrel and an iron ingot make a vault. Vaults set side by side join into one store that a funnel or chute can fill.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:item_vault"
+          "match": "create:item_vault",
+          "say": "Place an item vault"
         }
       ]
     },
@@ -362,8 +411,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:mossy_cobblestone",
-      "title": "Under the vines",
-      "description": "Mossy stone in the jungle, stairs going down, and every third step a trap that still works.",
+      "title": "Jungle Temple",
+      "description": "Find a mossy temple in the jungle and go down its stairs. Mind the traps.",
       "criteria": [
         {
           "kind": "raw",
@@ -380,7 +429,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Enter a jungle temple"
         }
       ]
     },
@@ -390,12 +440,13 @@
       "required": false,
       "hidden": true,
       "icon": "alexscaves:scarlet_neodymium_ingot",
-      "title": "Where iron floats",
-      "description": "Down here, iron tugs at my belt. Red and blue stone hum against each other, and loose metal hangs in the air.",
+      "title": "Magnetic Caves",
+      "description": "Go down into the Magnetic Caves, where loose iron floats and red and blue stone pull at each other.",
       "criteria": [
         {
           "kind": "biome",
-          "match": "alexscaves:magnetic_caves"
+          "match": "alexscaves:magnetic_caves",
+          "say": "Enter the Magnetic Caves"
         }
       ]
     },
@@ -407,12 +458,32 @@
       "frame": "challenge",
       "icon": "minecraft:prismarine_shard",
       "title": "The Monument",
-      "description": "Out past the shelf there's a temple under the water, watched by grey fish with one eye. Three old ones keep it, and every one of them makes my hands slow.",
+      "description": "Find an ocean monument and kill its three Elder Guardians. Kills by friends within 48 blocks count.",
       "criteria": [
         {
           "kind": "kill",
           "match": "minecraft:elder_guardian",
-          "count": 3
+          "count": 3,
+          "say": "Kill 3 Elder Guardians"
+        }
+      ]
+    },
+    "drive_pulley": {
+      "pillar": "make",
+      "parent": "wiring",
+      "required": false,
+      "exists": [
+        "exile_core:drive_pulley"
+      ],
+      "icon": "exile_core:drive_pulley",
+      "title": "Drive Pulley",
+      "description": "Brass sheets, copper spools and an andesite casing make it. Wrench it onto a belt's end with it in your off hand; a wire runs the belt, a signal of 0-15 sets its speed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:drive_pulley",
+          "say": "Fit a drive pulley to a belt"
         }
       ]
     },
@@ -427,6 +498,7 @@
         "computer",
         "drawers",
         "drawer_controller",
+        "magnet",
         "overhead",
         "wheels",
         "machine_kitchen",
@@ -440,11 +512,12 @@
       ],
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Mossback Engine",
-      "description": "The moss-grown boulder in the sunken shrine is a machine, curled up asleep. Fit the frame on the plinth with cogs, a shaft and bronze, crank it, and it uncurls.",
+      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:mossback_engine"
+          "match": "exile_frontier:mossback_engine",
+          "say": "Kill the Mossback Engine"
         }
       ]
     }

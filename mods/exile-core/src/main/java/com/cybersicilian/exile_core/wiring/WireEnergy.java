@@ -2,10 +2,14 @@ package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
@@ -16,6 +20,10 @@ import org.jetbrains.annotations.Nullable;
  * (insert or both), taking turns so every machine gets its share. Each connection moves at most
  * {@link Wiring#RATE} FE a tick. The wires hold nothing. A redstone signal into the tile stops it taking energy in,
  * a breaker in the line.
+ *
+ * <p>Capability lookups go through NeoForge's {@link BlockCapabilityCache} on the server: one per own face and one per
+ * network end, kept until the wire network changes ({@link WireGrid#version}) and invalidated by NeoForge when the
+ * block there changes. Before, every transfer looked each storage up twice (simulate, then real) (#2261 item 4).
  */
 final class WireEnergy {
     private final WireBundleBlockEntity be;
@@ -25,18 +33,24 @@ final class WireEnergy {
     @SuppressWarnings("unchecked")
     private final List<WireGrid.End>[] cached = new List[4];
     private final int[] turn = new int[4];
+    @SuppressWarnings("unchecked")
+    private final BlockCapabilityCache<IEnergyStorage, Direction>[] own = new BlockCapabilityCache[6];
+    private final Map<WireGrid.End, BlockCapabilityCache<IEnergyStorage, Direction>> far = new HashMap<>();
+    private int capsAt = -1;
 
     WireEnergy(WireBundleBlockEntity be) { this.be = be; }
 
     /** One tick: pull from every block connection that gives energy into the wire. */
     void pull() {
         Level level = be.getLevel();
-        if (level == null || breaker(level)) return;
+        if (level == null) return;
         WireLook look = be.look();
+        // most bundles take no energy from any block: say so before the breaker's six signal reads (FPS pass, 4 Dec)
+        if (!extractsAnywhere(look) || breaker(level)) return;
         for (WireColour c : WireColour.values()) {
             for (Direction d : Direction.values()) {
                 if (!look.toBlock(c, d) || !be.mode(c, d).extracts()) continue;
-                IEnergyStorage src = neighbour(level, be.getBlockPos(), d);
+                IEnergyStorage src = own(level, d);
                 if (src == null || !src.canExtract()) continue;
                 int offer = src.extractEnergy(budget(level, c, d), true);
                 if (offer <= 0) continue;
@@ -55,6 +69,15 @@ final class WireEnergy {
             if (look.toBlock(c, side) && be.mode(c, side).extracts()) return new Face(side);
         }
         return null;
+    }
+
+    private boolean extractsAnywhere(WireLook look) {
+        for (WireColour c : WireColour.values()) {
+            for (Direction d : Direction.values()) {
+                if (look.toBlock(c, d) && be.mode(c, d).extracts()) return true;
+            }
+        }
+        return false;
     }
 
     private boolean breaker(Level level) { return level.hasNeighborSignal(be.getBlockPos()); }
@@ -78,7 +101,7 @@ final class WireEnergy {
         for (int i = 0; i < ends.size() && left > 0; i++) {
             WireGrid.End e = ends.get((start + i) % ends.size());
             if (e.side() == from && e.wire().equals(be.getBlockPos())) continue;
-            IEnergyStorage to = neighbour(level, e.wire(), e.side());
+            IEnergyStorage to = far(level, e);
             if (to != null && to.canReceive()) left -= to.receiveEnergy(left, simulate);
         }
         if (!simulate) turn[c.ordinal()]++;
@@ -92,6 +115,43 @@ final class WireEnergy {
             cachedAt[i] = WireGrid.version();
         }
         return cached[i];
+    }
+
+    /** The storage on this tile's side {@code d}. */
+    private @Nullable IEnergyStorage own(Level level, Direction d) {
+        if (!(level instanceof ServerLevel server)) return neighbour(level, be.getBlockPos(), d);
+        freshCaps();
+        BlockCapabilityCache<IEnergyStorage, Direction> cache = own[d.get3DDataValue()];
+        if (cache == null) {
+            cache = cacheAt(server, be.getBlockPos().relative(d), d.getOpposite());
+            own[d.get3DDataValue()] = cache;
+        }
+        return cache.getCapability();
+    }
+
+    /** The storage at a network end, possibly on another tile. */
+    private @Nullable IEnergyStorage far(Level level, WireGrid.End e) {
+        if (!(level instanceof ServerLevel server)) return neighbour(level, e.wire(), e.side());
+        freshCaps();
+        BlockCapabilityCache<IEnergyStorage, Direction> cache = far.get(e);
+        if (cache == null) {
+            cache = cacheAt(server, e.block(), e.side().getOpposite());
+            far.put(e, cache);
+        }
+        return cache.getCapability();
+    }
+
+    /** Drops every kept lookup once the wire network has changed; NeoForge holds the dropped caches weakly. */
+    private void freshCaps() {
+        if (capsAt == WireGrid.version()) return;
+        capsAt = WireGrid.version();
+        Arrays.fill(own, null);
+        far.clear();
+    }
+
+    private BlockCapabilityCache<IEnergyStorage, Direction> cacheAt(ServerLevel level, BlockPos pos, Direction side) {
+        return BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, pos, side, () -> !be.isRemoved(),
+                () -> {});
     }
 
     private static @Nullable IEnergyStorage neighbour(Level level, BlockPos wire, Direction side) {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -58,7 +59,7 @@ public final class InvasionGameTest {
         UUID run = UUID.randomUUID();
         BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
         Mob m = InvasionSpawner.spawn(helper.getLevel(), at,
-                new InvasionDefinition.Group("minecraft:pillager", 1, 1, InvasionDefinition.Role.FIGHTER), run);
+                new InvasionDefinition.Group("minecraft:pillager", 1, 1, RaidRole.FIGHTER), run);
         if (m == null) throw new net.minecraft.gametest.framework.GameTestAssertException("a pillager should spawn");
         if (!run.equals(m.getPersistentData().getUUID(InvasionSpawner.TAG))) helper.fail("not tagged with its run");
         if (!m.isPersistenceRequired()) helper.fail("an invader should not despawn");
@@ -66,7 +67,7 @@ public final class InvasionGameTest {
                 .anyMatch(g -> g.getGoal() instanceof NearestAttackableTargetGoal<?>);
         if (!hunts) helper.fail("an invader should look for townspeople");
         Mob none = InvasionSpawner.spawn(helper.getLevel(), at,
-                new InvasionDefinition.Group("minecraft:not_a_mob", 1, 1, InvasionDefinition.Role.FIGHTER), run);
+                new InvasionDefinition.Group("minecraft:not_a_mob", 1, 1, RaidRole.FIGHTER), run);
         if (none != null) helper.fail("an unknown entity id should spawn nothing");
         m.discard();
         helper.succeed();

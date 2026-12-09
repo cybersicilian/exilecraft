@@ -18,11 +18,16 @@ ALL = ((0, 0, 64, 64),)
 # For each place clothes are worn in: the bones whose base boxes are a shell of cloth and those whose overlay is a layer
 # over it, and the part of the texture that leaves for the garment's own boxes. WornMesh.java has the same bones.
 _LOWER = ("body", "right_leg", "left_leg")
-SHELL = {"head": ("head",), "chest": ("body", "right_arm", "left_arm"), "legs": _LOWER, "feet": _LOWER[1:]}
-OVER = {"head": ("head",), "chest": BONES[1:], "legs": _LOWER, "feet": _LOWER[1:]}
+_ARM_BONES = ("right_arm", "left_arm")
+SHELL = {"head": ("head",), "chest": ("body", *_ARM_BONES), "legs": _LOWER, "feet": _LOWER[1:],
+         "face": ("head",), "neck": ("body",), "hands": _ARM_BONES, "waist": _LOWER}
+OVER = {"head": ("head",), "chest": BONES[1:], "legs": _LOWER, "feet": _LOWER[1:],
+        "face": ("head",), "neck": ("body",), "hands": _ARM_BONES, "waist": _LOWER}
 _HEAD_ROWS = (0, 0, 64, 16)
 _NO_ARMS = (_HEAD_ROWS, (40, 16, 24, 16), (40, 32, 24, 16), (32, 48, 32, 16))
-FREE = {"head": ((0, 16, 64, 48),), "chest": (_HEAD_ROWS, (0, 16, 16, 16), (16, 48, 16, 16)), "legs": _NO_ARMS, "feet": _NO_ARMS}
+FREE = {"head": ((0, 16, 64, 48),), "chest": (_HEAD_ROWS, (0, 16, 16, 16), (16, 48, 16, 16)), "legs": _NO_ARMS, "feet": _NO_ARMS,
+        "face": ((0, 16, 64, 48),), "neck": (_HEAD_ROWS, (0, 16, 16, 32), (40, 16, 24, 32), (0, 48, 64, 16)),
+        "hands": (_HEAD_ROWS, (0, 16, 40, 32), (0, 48, 32, 16)), "waist": _NO_ARMS}
 
 
 @dataclass
@@ -35,6 +40,7 @@ class Cube:
     pivot: tuple[float, float, float] = (0, 0, 0)
     turn: tuple[float, float, float] = (0, 0, 0)  # degrees about x, y, z
     sway: float = 0  # degrees it swings idly about the pivot
+    stride: float | None = None  # walks as a leg would, this far (turns, 0..1) into the step: WornMesh.stride
 
     def json(self) -> dict:
         out = {"bone": self.bone, "at": list(self.at), "size": list(self.size), "uv": list(self.uv)}
@@ -43,6 +49,8 @@ class Cube:
                 out[k] = list(getattr(self, k))
         if self.sway:
             out["sway"] = self.sway
+        if self.stride is not None:
+            out["stride"] = self.stride
         return out
 
 
@@ -89,7 +97,7 @@ class Shape:
                 paint(L, box)
         else:
             u, v = like.uv
-        c = Cube(bone, tuple(at), tuple(size), (u, v), **{k: tuple(x) if k != "sway" else x for k, x in kw.items()})
+        c = Cube(bone, tuple(at), tuple(size), (u, v), **{k: tuple(x) if k not in ("sway", "stride") else x for k, x in kw.items()})
         self.cubes.append(c)
         return c
 

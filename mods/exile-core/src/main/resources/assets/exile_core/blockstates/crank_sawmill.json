@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,loaded=false": {
+      "model": "exile_core:block/crank_sawmill"
+    },
+    "facing=north,loaded=true": {
+      "model": "exile_core:block/crank_sawmill_loaded"
+    },
+    "facing=east,loaded=false": {
+      "model": "exile_core:block/crank_sawmill",
+      "y": 90
+    },
+    "facing=east,loaded=true": {
+      "model": "exile_core:block/crank_sawmill_loaded",
+      "y": 90
+    },
+    "facing=south,loaded=false": {
+      "model": "exile_core:block/crank_sawmill",
+      "y": 180
+    },
+    "facing=south,loaded=true": {
+      "model": "exile_core:block/crank_sawmill_loaded",
+      "y": 180
+    },
+    "facing=west,loaded=false": {
+      "model": "exile_core:block/crank_sawmill",
+      "y": 270
+    },
+    "facing=west,loaded=true": {
+      "model": "exile_core:block/crank_sawmill_loaded",
+      "y": 270
+    }
+  }
+}

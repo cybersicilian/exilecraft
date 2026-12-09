@@ -1,0 +1,91 @@
+{
+  "_comment": "The reclaimer (#2349; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the Moon loop. Its verb: reclaim waste, sewage and scraps, into fertiliser, soil and water for the Hydroponic Bay. On a footing (S): a glass settling tank (T, 2x2x2) where sewage settles, its clear water drawn off into a kept Create fluid tank at its foot (W); a composter drum (D, 2x2x2 composters) where the solids rot down; and a press (M, a Create mechanical press) over the outlet (O, a kept barrel) where they are pressed into fertiliser or soil. The waste goes in at the inlet (I, a kept barrel): night soil (sewage, #exile_core:sewage), scraps (#exile_core:digester_feed, or anything that composts, at its compost chance) and the biogas digester's sludge (bone meal). The iron valve (V, the controller) is the control part: its plate shows the solids, the water and the next pass, and opens the panel (Press: fertiliser or soil). The figures and items are properties.reclaimer. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "V",
+  "layers": [
+    [
+      "SSSSS",
+      "SSSSS",
+      "SSSSS"
+    ],
+    [
+      "TTDDF",
+      "TTDDO",
+      "WIFVF"
+    ],
+    [
+      "TTDDF",
+      "TTDDM",
+      "     "
+    ]
+  ],
+  "keys": {
+    "S": [
+      "minecraft:smooth_stone",
+      "minecraft:polished_andesite",
+      "minecraft:stone_bricks",
+      "create:industrial_iron_block"
+    ],
+    "T": [
+      "minecraft:glass",
+      "create:framed_glass",
+      "#c:glass_blocks"
+    ],
+    "D": "minecraft:composter",
+    "F": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "V": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "M": "create:mechanical_press",
+    "W": "create:fluid_tank",
+    "I": "minecraft:barrel",
+    "O": "minecraft:barrel"
+  },
+  "form": {
+    "keep": [
+      "W",
+      "I",
+      "O"
+    ],
+    "parts": {
+      "V": "valve",
+      "S": "footing",
+      "T": "tank",
+      "D": "drum",
+      "F": "frame",
+      "M": "press",
+      "W": "water",
+      "I": "inlet",
+      "O": "outlet"
+    },
+    "control": {
+      "part": "valve",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  },
+  "properties": {
+    "reclaimer": {
+      "water": "minecraft:water",
+      "water_per_sewage": 250,
+      "load": 64,
+      "sludge": "minecraft:bone_meal",
+      "fertiliser": {
+        "item": "createbiomass:mechanical_fertilizer",
+        "solids": 2,
+        "sludge": 1
+      },
+      "soil": {
+        "item": "farmersdelight:rich_soil",
+        "solids": 8,
+        "sludge": 0
+      }
+    }
+  }
+}

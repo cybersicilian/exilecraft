@@ -1,0 +1,6 @@
+{
+  "takes": "#exile_core:holder/specimen_tray",
+  "key": "specimen",
+  "capacity": 24,
+  "fold_at": 2
+}

@@ -19,8 +19,11 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
     installed into Exile Core's `ExileServices.cropTraits()` (Core's `FieldWater` asks them for frost and dry fields).
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
-  - `gametest/CropGenomicsGameTest`: the hooks in a real level.
-- **Art**: `tools/textures/genomics_items.py` draws the loupe.
+  - Seed packets and bee boxes are holders (docs/holders.md): the items in `ExileGenomics`, their data in
+    `data/exile_genomics/exile_core/holder/`, `SeedLines` (the loupe's note on each packet line) and
+    `BeeGenes.species` (the bee box's kind). `PinnedPackets` and `client/PinRenderer`: packets pinned on fence posts.
+  - `gametest/CropGenomicsGameTest`: the hooks in a real level; `gametest/SeedPacketGameTest`: packets keep seeds whole.
+- **Art**: `tools/textures/item_drafts.py` draws the loupe.
 
 ## How it plays
 
@@ -56,8 +59,56 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **Not for resource crops.** Mystical Agriculture's and Agradditions' crops carry no genes (`exclude_namespaces`),
   so genes never multiply ore essence. Torchflowers carry none (`#exile_genomics:no_genes`).
 
+## Seed packets
+
+Ian, 2026-12-07: "once you have multiple seeds of the same type, they auto-consolidate into a 'seed packet' which
+acts as a storage just for that type of seed", "seed packets, of course, should be conscientious of preserving
+genetics and other properties", and "then we can have better seed-specific storage later on". Bred seeds rarely
+stack, so a few harvests used to fill the inventory with one kind of seed.
+
+- **Forms by itself.** When one kind in `#exile_genomics:packetable` (`#c:seeds`, `#minecraft:saplings`,
+  `#dynamictrees:seeds`) stands in two or more stacks in your inventory, they fold into one packet in the first
+  stack's slot (every half second, server side, never while something is on the cursor). One stack alone stays loose.
+  Seeds you pick up go straight into a packet of their kind. Nothing crafts a packet; an emptied packet is gone.
+- **Keeps every seed whole.** A packet holds lines: each line is every seed with the same item and the same
+  components (genome, the anvil's line name, anything another mod put there). A seed taken out or planted is exactly
+  the seed that went in.
+- **Plants.** Use it on the ground and it plants one seed of the selected line. The real seed sits in your hand for
+  that moment and does the planting, so the genome hook, Dynamic Trees seeds and saplings all work as they would
+  loose. Sneak-use in the air steps to the next line; the name above the hotbar says "Packet of Wheat Seeds (2 of 5)".
+- **In screens**, like a bundle: click a seed of its kind onto the packet (or the packet onto the seed) to put it
+  in; right-click the packet with an empty hand to take a stack of the selected line out.
+- **Reads at a glance.** The packet shows its selected seed in its window and how many it holds; the tooltip lists the
+  lines with counts and, with a Breeder's Loupe carried, what each line's genes show ("Bountiful, Brisk", "Wild
+  type", "Unbred" for a landrace not yet planted). The loupe reads a packet in the other hand as its selected seed.
+- **Holds four stacks** of its kind (1,024 seeds at the pack's x4 stacks); past that the next stacks wait loose and
+  fold into a second packet.
+- **Pinned on a fence post** (sneak-use the packet on the post's top), it replants every ripe crop of its kind within
+  4 blocks from its selected line: a replanting harvester's crop takes the pinned genes, a broken crop is planted
+  again from the packet.
+
+- **In a greenhouse's chests** (#2751), a packet's lines are offered on the breeding hub's Recipe band like loose
+  seed, and the courier takes one seed of a picked line out of the packet (loose seed first), leaving the packet in
+  its slot. What the hub sets back in a chest (a parent it could not plant, the harvest) goes back onto its line in a
+  packet that already holds that line, as far as the packet has room (#2795); a seed of a line no packet holds goes in
+  loose, and the hub never opens a new line in a packet for it. Before it carries the harvest away, the hub counts that
+  packet room as well as loose room (#2799, `HubStores.roomForFolding`), so chests with every slot taken still take a
+  harvest whose line a packet holds; it waits with "chests full" only when packet and loose room together fall short.
+
+The seed packet is the first holder: the same core gives the bee box (one bee species, read with the loupe), the
+creel, brew bandolier, critter jar, specimen tray and letter bundle, and hangs carried holders at the belt
+(docs/holders.md). Known limits: a recipe or a composter doesn't reach into a packet (take the seeds out first);
+only your own rows are folded, not a worn backpack's; the sprite is vanilla paper until its own is drawn. Issues under
+Next.
+
 ## Next
 
+- #2712 holders: the in-game check (uncompiled when they landed)
+- #2684 a seed library: storage made for seeds, past the packet
+- #2685 the holders' own sprites (seed packet, bee box, pin among them)
+- #2686 holders with composting, feeding, recipes and the worn backpack
+- #2713 farmhands replant from pinned packets
+- #2715 bees in a bee box are still discovered
 - #1012 the Ledger's Breeding page (odds before you plant)
 - #1013 crop mutations (new crops from crosses, with the bad-luck floor)
 - #1014 a flavor gene that feeds dish quality

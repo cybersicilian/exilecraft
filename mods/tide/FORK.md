@@ -119,6 +119,34 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     a place, or null for the seasons mod's own. `SeasonsCompat.getSeason(level, pos)` asks it first, for the hook, the
     unattended line and fish spawning. Exile Core sends the local season (docs/sky.md, #1786).
 
+14. **Traps roll with no rod.** `UnattendedCatch.roll` with no `TOOL` in its `LootParams` is a trap's roll: no bait is
+    needed or used and no bait luck is added, the rest as change 10 (the angler's gates, the spot's tables and season).
+    Exile Core's fish weir (#2354, #2598) uses it; a rod's line without bait still catches nothing.
+
+15. **Live bait from other mods.** `CatchGates` also takes `"bait"` (`Function<ItemStack, int[]>`: {speed, luck,
+    lavaproof 0/1}, or null) and `"bait_left"` (`Function<ItemStack, ItemStack>`). `BaitUtils.getBaitData` asks the
+    gate for a stack Tide's bait data doesn't know, so one item can bait by what it holds (Exile Core's netted critter,
+    by its critter, #2188). In lava a gate bait that isn't lavaproof burns: its speed and luck come off the hook there
+    (`TideFishingHook`). A spent bait gives back what `"bait_left"` returns (the empty net).
+
+16. **Fish spawn in hill water.** Upstream's water fish spawned only at or below sea level, which left Exile
+    Wilderness's planned streams and lakes in the hills empty. `TideFishEntity.checkWaterFishSpawnRules` now also
+    takes a spot above sea level when it is surface water (`inSurfaceWater`: the water over it reaches open air that
+    the sky lights, within 16 blocks), so a pool in a cave above sea level stays empty, and any water block overhead
+    counts (a stream's running water is Exile Wilderness's own `StreamWaterBlock`, not `Blocks.WATER`; a waterlogged
+    block still does not). Which fish come still follows each fish's conditions. Exile Wilderness's `WaterLife` lends
+    the streams and lakes, which lie in land biomes, a river biome's spawn list.
+
+17. **Crates and the echo by angler.** `CatchGates` also takes `"crate_weight"` (`ToDoubleFunction<Player>`), a factor
+    on every crate's bite weight for that angler's hook (`CrateData.weight`), and `"sees_hook"` (`Predicate<Player>`):
+    an angler it says yes to learns what bit, as the echo rod shows it (`TideFishingHook`). Exile Core sends both from
+    alchemy's wrecker's and sounding draughts (#86).
+
+18. **Readings drawn elsewhere.** `FishingInfoOverlay` leaves out the plain text line of any informational item
+    tagged `#tide:gauged`. Exile Core fills the tag (the pocket watch and depth meter, #1174) and draws those readings
+    as rows of its HUD plate whenever one is carried anywhere, so they are not shown twice. A reading with more to say
+    than the row (not plain text: the depth meter's hazard band, change 12) keeps its line.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

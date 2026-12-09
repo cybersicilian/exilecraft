@@ -202,6 +202,21 @@
         ]
       ]
     },
+    "stormbloom": {
+      "items": [
+        "exile_core:stormbloom_bloom"
+      ],
+      "path": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0.5
+        ]
+      ]
+    },
     "yarrow": {
       "items": [
         "minecraft:oxeye_daisy"
@@ -331,7 +346,7 @@
     },
     "starmoss": {
       "items": [
-        "minecraft:moss_carpet"
+        "exile_wilderness:starmoss"
       ],
       "path": [
         [
@@ -346,6 +361,8 @@
     },
     "blind_cave_fish_eye": {
       "items": [
+        "tide:cave_crawler",
+        "tide:dripstone_darter",
         "minecraft:tropical_fish"
       ],
       "path": [
@@ -380,6 +397,7 @@
     },
     "eel_slime": {
       "items": [
+        "tide:cave_eel",
         "spawn:mucus",
         "minecraft:slime_ball"
       ],
@@ -411,6 +429,8 @@
     },
     "lava_eel_fire_oil": {
       "items": [
+        "tide:magma_mackerel",
+        "tide:ember_koi",
         "minecraft:magma_cream"
       ],
       "path": [
@@ -692,7 +712,7 @@
     },
     "earthworm": {
       "items": [
-        "minecraft:wheat_seeds"
+        "fishofthieves:earthworms"
       ],
       "path": [
         [

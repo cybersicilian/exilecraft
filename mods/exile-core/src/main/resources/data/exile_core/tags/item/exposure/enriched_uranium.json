@@ -1,0 +1,30 @@
+{
+  "_comment": "Carried items that dose at the low rate (exile/exposure/nuclear.json, #2523). Depleted uranium stays out: it is barely active. RBMK fuel rods of reactor grade (MEU, ThMEU, MOX) dose at this rate fresh or spent, by kind not by burnup (#2805); breeder rods (U-238, Th-232) stay out like depleted uranium.",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:reactor_grade_uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:reactor_grade_uranium",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_meu",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_thmeu",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_mox",
+      "required": false
+    }
+  ]
+}

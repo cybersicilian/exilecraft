@@ -1,0 +1,20 @@
+Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./nest_raw.png in this folder. Do not write code to draw it.
+
+The picture: a 3 by 3 sheet of nine square Minecraft-style block textures on a flat pure magenta (#FF00FF) background, each texture a filled square of the same size, evenly spaced with a wide magenta gap between them, nothing overlapping, no labels, no text, no borders round the sheet.
+
+Style: vanilla Minecraft 16x16 block textures, drawn as large crisp flat square pixels (each texture exactly 16 pixels across and 16 down), 5 to 7 flat shades per material, light from the top left, clumpy hand-placed pixels, no gradients, no dithering, no blur, no outline round the square, the texture runs to all four edges of its square. Warm, slightly muted, earthy colours. Original designs, not copies of any game's bee nest or beehive.
+
+The subject: a wild bee nest dug into the ground, a lump of honeycomb wrapped in a papery shell of chewed plant fibre, mud and dark resin. Two materials only, kept clearly apart:
+- the SHELL: warm grey-brown and tan, papery and earthy;
+- the WAX: very pale neutral cream-white wax, lighter than everything else (it will be tinted in game, so keep it almost colourless).
+
+Each row is one complete design, its three squares in this order: the TOP face, the SIDE face, the BOTTOM face.
+
+Row 1:
+1 TOP: the shell torn open on top, showing hexagonal honeycomb cells in pale wax filling most of the square; some cells capped flat, some open with a dark centre; a ragged rim of shell round the edge.
+2 SIDE: overlapping scalloped bands of papery shell in horizontal layers, each band's lower edge curling into a dark shadow line; one round dark entrance hole low in the middle with a thick lip of pale wax round it; two or three short drips of pale wax.
+3 BOTTOM: packed mud and plant fibre, darker than the side, with a few thin pale roots.
+
+Row 2: the same three faces drawn another way: the shell as coarse woven fibre and mud daubs rather than scallops; the top's comb in a few large uneven cells; the entrance hole on the side a small dark oval with a wax rim.
+
+Row 3: the same three faces drawn a third way: the shell as stacked layers of dark resin-brown and tan like a cut through papery wasp-nest paper but rougher; the top a ring of shell round a central patch of capped pale wax comb; the side's entrance a dark slot with wax lips, and pale wax seams between the layers.

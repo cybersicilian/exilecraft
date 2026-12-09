@@ -1,0 +1,6 @@
+{
+  "_comment": "Talking a witness out of their report (docs/crime/talk.md), fired by Exile Commons law/talk/Witness on success only. Level is the gravest crime's severity (1 trespass to 5 murder), so graver crimes train more.",
+  "exile_commons:talk_bribe": { "skill": "bribery", "xp": 4, "per_level": 4 },
+  "exile_commons:talk_threaten": { "skill": "intimidation", "xp": 4, "per_level": 4 },
+  "exile_commons:talk_lie": { "skill": "lying", "xp": 4, "per_level": 5 }
+}

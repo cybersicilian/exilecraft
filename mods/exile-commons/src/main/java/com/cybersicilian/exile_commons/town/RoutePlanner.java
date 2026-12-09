@@ -47,6 +47,11 @@ public final class RoutePlanner {
     static final int BEND_RISE = 3;
     /** Most cells expanded before giving up on a route (the caller falls back to a straight line). */
     static final int MAX_EXPANDED = 60_000;
+    /**
+     * Water crossed in one stretch longer than this, in blocks, is open sea (#1950): wider than any river a plank
+     * bridge spans, so the link is a sea lane that boats carry and nobody paves.
+     */
+    public static final int SEA_SPAN = 48;
 
     private RoutePlanner() {
     }
@@ -70,6 +75,22 @@ public final class RoutePlanner {
         for (int i = 1; i < cells.size() - 1; i++) points.add(new double[] {g.blockX(cells.get(i)[0]), g.blockZ(cells.get(i)[1])});
         points.add(new double[] {bx, bz});
         return resample(chaikin(meander(chaikin(points), terrain, seed)));
+    }
+
+    /**
+     * Does the route cross open sea: more than {@link #SEA_SPAN} blocks of water in one stretch, counted along it
+     * between route points that are both over water? Reads the ground once per route point.
+     */
+    public static boolean crossesSea(Route route, Terrain terrain) {
+        double run = 0;
+        boolean wet = terrain.water(route.x(0), route.z(0));
+        for (int i = 1; i < route.size(); i++) {
+            boolean here = terrain.water(route.x(i), route.z(i));
+            run = wet && here ? run + Math.hypot(route.x(i) - route.x(i - 1), route.z(i) - route.z(i - 1)) : 0;
+            if (run > SEA_SPAN) return true;
+            wet = here;
+        }
+        return false;
     }
 
     private static List<int[]> search(Grid g, int sx, int sz, int gx, int gz) {

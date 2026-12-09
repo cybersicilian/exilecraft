@@ -1,0 +1,20 @@
+{
+  "_comment": "Cavern hamlets (#2661, docs/cavern-towns.md § Where they stand): one or two per ring from the Frontier out (min_radius 3000 on the structure), on a 2,048-block grid, kept clear of surface hubs. No overworld cavern hubs: those are the Undergarden's (#2662).",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_cavern_hamlet",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 128,
+    "separation": 40,
+    "salt": 131020105,
+    "globe": "minecraft:overworld",
+    "exclusion_zone": {
+      "other_set": "exile_command:settlement_hubs",
+      "chunk_count": 10
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:normal_stone"
+    }
+  },
+  "result": {
+    "id": "tconstruct:helmet_plating_dummy",
+    "count": 1
+  }
+}

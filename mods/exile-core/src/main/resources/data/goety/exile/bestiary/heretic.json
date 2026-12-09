@@ -2,7 +2,7 @@
   "entity": "goety:heretic",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:black_assembly",
     "goety:ruined_monastery"

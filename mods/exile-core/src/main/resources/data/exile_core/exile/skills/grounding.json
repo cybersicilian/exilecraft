@@ -1,0 +1,86 @@
+{
+  "skill": "grounding",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Grounding. Congratulations, you are part of the circuit.",
+  "trained_by": "lightning, shocks and live wires you live through",
+  "stations": "None",
+  "root": {
+    "name": "Grounding",
+    "text": "Free: names Grounding as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "grounding.lightning_harm",
+      "at99": 0.45,
+      "text": "less lightning harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Tingle: every ten seconds, one hit of lightning harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Earth Wire: allies within 4 blocks take a quarter less lightning harm"
+    },
+    {
+      "level": 70,
+      "text": "Breaker: at under a quarter of your health, lightning can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Faraday: storms and live wires can't hurt you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "current",
+      "name": "Current",
+      "nodes": [
+        {
+          "id": "rubber_soles",
+          "name": "Rubber Soles",
+          "text": "a shock can't slow you",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a shock can't slow you."
+        },
+        {
+          "id": "jump_start",
+          "name": "Jump Start",
+          "text": "touch a stopped machine after a shock and it runs for a minute",
+          "level": 25,
+          "needs": "a stopped machine",
+          "how": "Touch a stopped machine after a shock and it runs for a minute."
+        },
+        {
+          "id": "arc",
+          "name": "Arc",
+          "text": "half of a shock you take jumps to the nearest foe",
+          "level": 40,
+          "needs": "a foe nearby",
+          "how": "Works by itself: half of a shock you take jumps to the nearest foe."
+        },
+        {
+          "id": "lightning_rod",
+          "name": "Lightning Rod",
+          "text": "hold up a metal blade in a storm and the next strike comes to you",
+          "level": 65,
+          "needs": "a metal blade",
+          "how": "Hold up a metal blade in a storm; the next strike comes to you."
+        },
+        {
+          "id": "overload",
+          "name": "Overload",
+          "text": "a foe that shocks you is shocked back",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a foe that shocks you is shocked back."
+        }
+      ]
+    }
+  ]
+}

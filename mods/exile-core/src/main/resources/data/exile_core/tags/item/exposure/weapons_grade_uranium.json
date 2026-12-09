@@ -1,0 +1,18 @@
+{
+  "_comment": "Carried items that dose at the high rate (exile/exposure/nuclear.json, #2523). The bred HEU-233 rod is weapons-grade uranium-233 (#2805).",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:weapons_grade_uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:weapons_grade_uranium",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_heu233",
+      "required": false
+    }
+  ]
+}

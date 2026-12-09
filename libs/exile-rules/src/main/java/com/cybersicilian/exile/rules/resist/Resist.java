@@ -24,6 +24,9 @@ public enum Resist {
 
     public static Optional<Resist> byId(String id) { return Arrays.stream(values()).filter(r -> r.id().equals(id)).findFirst(); }
 
+    /** Whether its place doses whoever stays in it with a sickness. */
+    public boolean dosed() { return dose != null; }
+
     /** What resists a sickness's dose, if anything does. */
     public static Optional<Resist> against(Sickness s) { return Arrays.stream(values()).filter(r -> r.dose == s).findFirst(); }
 }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {"id": "apotheosis:gem", "required": false},
+    "exile_core:pyrite_cube",
+    "exile_core:quartz_point",
+    "exile_core:malachite",
+    "exile_core:geode_nodule",
+    "exile_core:fossil",
+    "exile_core:beryl_crystal",
+    "exile_core:rough_opal"
+  ]
+}

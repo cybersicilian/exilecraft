@@ -39,6 +39,8 @@ public final class RoadsInit {
         game.addListener(RoadsManager::onServerTick);
         game.addListener(RoadsManager::onJoin);
         game.addListener(MerchantCircuits::onJoin);
+        game.addListener(CaravanRoads::onServerTick);   // the economy database's caravans as carters (#2212)
+        game.addListener(CaravanRoads::onJoin);
     }
 
     static EntityType<TravelerEntity> walkerType(Traveler.Role role) {

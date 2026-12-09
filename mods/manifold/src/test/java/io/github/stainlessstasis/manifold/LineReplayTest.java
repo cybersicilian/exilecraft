@@ -40,6 +40,32 @@ class LineReplayTest {
     }
 
     @Test
+    void transferPreservesFractionalInputsAndOutputs() {
+        FakeEngine uninterrupted = new FakeEngine(new double[] {10}, new double[] {10});
+        FakeEngine transferred = new FakeEngine(new double[] {10}, new double[] {10});
+        LineReplay original = press(), before = press(), after = press();
+        original.step(7, uninterrupted);
+        before.step(7, transferred);
+        after.restore(before.remainders());
+        original.step(13, uninterrupted);
+        after.step(13, transferred);
+        assertArrayEquals(uninterrupted.stock, transferred.stock, TOLERANCE);
+        assertArrayEquals(uninterrupted.given, transferred.given, TOLERANCE);
+        assertEquals(1, transferred.given[0], TOLERANCE);
+    }
+
+    @Test
+    void invalidTransferCannotChangeExistingRemainders() {
+        LineReplay line = press();
+        line.step(7, new FakeEngine(new double[] {10}, new double[] {10}));
+        var before = line.remainders();
+        assertThrows(IllegalArgumentException.class, () -> line.restore(
+                new LineReplay.Remainders(new double[] {0.1}, new double[] {Double.NaN})));
+        assertArrayEquals(before.stock(), line.remainders().stock(), TOLERANCE);
+        assertArrayEquals(before.credit(), line.remainders().credit(), TOLERANCE);
+    }
+
+    @Test
     void aFullySuppliedLineRunsTheWholeStep() {
         FakeEngine engine = new FakeEngine(new double[] {64}, new double[] {64});
         assertEquals(20, press().step(20, engine), TOLERANCE);

@@ -17,6 +17,10 @@
         "tint": "#684a38"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]
@@ -60,6 +64,26 @@
        {
         "texture": "exile_core:textures/entity/clothes/hood.png",
         "tint": "#aeaea0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "bounty_hunter": {
+   "outfits": [
+    {
+     "part": "refugee"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/kettle",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/kettle.png"
        }
       ]
      }

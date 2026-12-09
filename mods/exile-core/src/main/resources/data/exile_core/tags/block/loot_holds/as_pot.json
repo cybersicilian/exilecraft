@@ -1,0 +1,65 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:crypt_urn",
+      "required": false
+    },
+    {
+      "id": "goety:stash_urn",
+      "required": false
+    },
+    {
+      "id": "undergarden:depthrock_pot",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomslate_pot",
+      "required": false
+    },
+    {
+      "id": "supplementaries:urn",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:urn",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:amphore",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:vase",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:square_pot",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:black_urn",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:black_amphore",
+      "required": false
+    },
+    {
+      "id": "handcrafted:terracotta_thick_pot",
+      "required": false
+    },
+    {
+      "id": "handcrafted:terracotta_wide_pot",
+      "required": false
+    },
+    {
+      "id": "handcrafted:terracotta_thin_pot",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:ceramic_pot",
+      "required": false
+    }
+  ]
+}

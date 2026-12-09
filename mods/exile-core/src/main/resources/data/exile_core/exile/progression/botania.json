@@ -372,10 +372,10 @@
     },
     {
       "id": "botania:blackstone_petal_apothecary",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "arcana",
-      "level": 15
+      "level": 22
     },
     {
       "id": "botania:blaze_mesh",
@@ -2090,7 +2090,7 @@
     },
     {
       "id": "botania:extrapolated_bucket",
-      "act": 6,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -3278,7 +3278,7 @@
     {
       "id": "botania:lexica_botania",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "botania:lexica_botania_elven",
@@ -4646,10 +4646,10 @@
     },
     {
       "id": "botania:nether_brick_petal_apothecary",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "arcana",
-      "level": 15
+      "level": 22
     },
     {
       "id": "botania:nightshade_motif",
@@ -5831,10 +5831,10 @@
     },
     {
       "id": "botania:red_nether_brick_petal_apothecary",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "arcana",
-      "level": 15
+      "level": 22
     },
     {
       "id": "botania:red_pavement",
@@ -7152,7 +7152,7 @@
     },
     {
       "id": "botania:the_spectator",
-      "act": 3,
+      "act": 4,
       "change": "recipe"
     },
     {

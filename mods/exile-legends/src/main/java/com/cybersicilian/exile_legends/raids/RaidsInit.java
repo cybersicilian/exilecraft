@@ -76,9 +76,12 @@ public final class RaidsInit {
         game.addListener(ForceHabits::onServerTick);
         game.addListener(RaidManager::onDeath);
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
-        com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidManager::inLeaderCamp);
+        com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidLairs::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
-        game.addListener(RaidManager::onIncomingDamage);
+        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.register(game); // roles on any mob, and the shields (#1906)
+        // A sapper's every dig is heard by the listening drums near it (#1907).
+        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.onDig(
+                (level, at, sapper) -> com.cybersicilian.exile_core.defense.ListeningDrums.hear(level, at));
         game.addListener(RaidManager::onJoin);
         // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).
         game.addListener((AddReloadListenerEvent e) -> e.addListener(InvasionDefinitions.INSTANCE));
@@ -87,6 +90,11 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
+        // Outriders scout a town's roads before its invasion is heralded (#2185).
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onServerTick);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onDeath);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onJoin);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onStopping);
         // The Long Toll: a loud enough toll at a town at night calls a summoned invasion, and ends its climb (#1171).
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onSound);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onStopping);

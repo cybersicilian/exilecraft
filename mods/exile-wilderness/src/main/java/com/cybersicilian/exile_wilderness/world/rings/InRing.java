@@ -35,8 +35,15 @@ public record InRing(List<String> rings, boolean whenNone) implements LootItemCo
     public static final DeferredHolder<LootItemConditionType, LootItemConditionType> TYPE =
             TYPES.register("ring", () -> new LootItemConditionType(CODEC));
 
+    private static final net.minecraft.resources.ResourceLocation WELKIN =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "welkin");
+
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
+        // Mob levels follow the rings (#2474): Core asks which ring a creature stands in.
+        // The Welkin stands over the overworld at the same x and z, so it reads the overworld's rings.
+        com.cybersicilian.exile_core.api.ExileServices.installRings((level, pos) -> ringAt(
+                level.dimension().location().equals(WELKIN) ? level.getServer().overworld() : level, Vec3.atCenterOf(pos)));
     }
 
     @Override

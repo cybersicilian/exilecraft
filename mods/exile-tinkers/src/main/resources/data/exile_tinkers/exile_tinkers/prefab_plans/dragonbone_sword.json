@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:dragonbone_sword",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonbone"
+    },
+    {
+      "item": "iceandfire:dragonbone"
+    },
+    {
+      "item": "iceandfire:dragonscales"
+    }
+  ]
+}

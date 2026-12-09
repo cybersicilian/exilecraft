@@ -1,0 +1,145 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "science",
+  "processes": {
+    "lab": {
+      "act": 0,
+      "skill": "chemistry",
+      "blocks": [
+        "exile_core:chemists_bench",
+        "exile_core:leaching_tub",
+        "exile_core:roasting_hearth",
+        "exile_core:retort",
+        "exile_core:cupel_hearth"
+      ],
+      "hint": "exile_core.hint.process.workshop_table",
+      "kit": "lab",
+      "out": [
+        "chemlib:potassium_nitrate_dust"
+      ],
+      "feeds": [
+        "cauldron",
+        "arcana",
+        "defence"
+      ],
+      "steps": 4,
+      "lit": {
+        "blocked": 2,
+        "load:ingredients": 2,
+        "stroke": 3,
+        "take": 4
+      },
+      "icons": [
+        "exile_core:retort",
+        "exile_core:chemists_bench",
+        "exile_core:paddle",
+        "chemlib:potassium_nitrate_dust"
+      ],
+      "tests": [
+        "LabGameTest",
+        "ChemistryReagentsGameTest"
+      ],
+      "hub": "lab"
+    },
+    "flame_test": {
+      "act": 0,
+      "skill": "chemistry",
+      "blocks": [
+        "#exile_core:workshop/lab/hearth"
+      ],
+      "hint": "exile_core.hint.process.flame_test",
+      "kit": "lab",
+      "feeds": [
+        "cauldron"
+      ],
+      "steps": 3,
+      "icons": [
+        "minecraft:campfire",
+        "chemlib:copper_dust",
+        "exile_core:cupel_hearth"
+      ],
+      "tests": [
+        "ElementChartGameTest"
+      ],
+      "hub": "lab"
+    },
+    "cauldron": {
+      "act": 0,
+      "skill": "alchemy",
+      "blocks": [
+        "exile_core:cauldron",
+        "exile_core:clay_cauldron"
+      ],
+      "hint": "exile_core.hint.process.iron_cauldron",
+      "kit": "alchemy",
+      "feeds": [
+        "apothecary"
+      ],
+      "steps": 5,
+      "lit": {
+        "load:water": 1,
+        "load:ingredient": 2,
+        "stroke": 3,
+        "stroke:bellows": 4,
+        "take": 5
+      },
+      "icons": [
+        "minecraft:water_bucket",
+        "minecraft:nether_wart",
+        "exile_core:paddle",
+        "exile_core:bellows",
+        "minecraft:glass_bottle"
+      ],
+      "tests": [
+        "AlchemyVerbsGameTest",
+        "AlchemyDepthGameTest",
+        "AlchemyBaseFillGameTest"
+      ],
+      "hub": "apothecary"
+    },
+    "apothecary": {
+      "act": 0,
+      "skill": "alchemy",
+      "blocks": [
+        "exile_core:alchemy_bench"
+      ],
+      "hint": "exile_core.hint.process.alchemy_bench",
+      "kit": "apothecary",
+      "steps": 5,
+      "icons": [
+        "exile_core:cauldron",
+        "exile_core:alchemy_bench",
+        "exile_core:recipe_card",
+        "minecraft:potion",
+        "minecraft:glass_bottle"
+      ],
+      "tests": [
+        "ApothecaryGameTest",
+        "RememberedBrewsGameTest",
+        "ApothecaryHubGameTest",
+        "ApothecaryFanGameTest"
+      ],
+      "hub": "apothecary"
+    },
+    "arcana": {
+      "act": 1,
+      "skill": "arcana",
+      "blocks": [
+        "exile_core:arcana_bench"
+      ],
+      "hint": "exile_core.hint.process.bench",
+      "kit": "lab",
+      "steps": 3,
+      "icons": [
+        "minecraft:candle",
+        "exile_core:recipe_card",
+        "exile_core:arcana_bench"
+      ],
+      "tests": [
+        "ArcanaStudyGameTest",
+        "LogicCardWritingGameTest"
+      ],
+      "hub": "arcana"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:kaplans_keep",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1733270417,
+    "inner_radius": 0,
+    "outer_radius": 0,
+    "count": 1,
+    "guaranteed_within": 100000,
+    "min_spacing": 100000
+  }
+}

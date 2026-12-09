@@ -21,29 +21,32 @@ public final class AlchemyPlayers {
 
     public static int level(ServerPlayer p) { return ExileXp.of(p).level(Skill.ALCHEMY); }
 
-    /** Whether the player has taken a perk node (e.g. "alchemy.wide_nodes"). */
+    /** Whether the player has taken a perk node (e.g. "alchemy.steady_paddle"). */
     public static boolean hasPerk(ServerPlayer p, String nodeId) { return ExileSkills.has(p, nodeId); }
 
-    /** Who is steering, with Alchemy's flat bonuses read now and fixed for the brew (#744). */
+    /**
+     * Who is steering, with Alchemy's flat bonuses read now and fixed for the brew (#744), and the Cauldron perks
+     * Curdle Ward and Dead Centre (#2421).
+     */
     public static AlchemySkill.Brewer brewer(ServerPlayer p) {
-        return new AlchemySkill.Brewer(level(p), hasPerk(p, "alchemy.steady_paddle"), hasPerk(p, "alchemy.wide_nodes"),
+        return new AlchemySkill.Brewer(level(p), hasPerk(p, "alchemy.steady_paddle"),
                 hasPerk(p, "alchemy.compound_lore"), ExileSkills.bonus(p, "alchemy.catch_radius"),
-                ExileSkills.bonus(p, "alchemy.brew_strength"));
+                ExileSkills.bonus(p, "alchemy.brew_strength"), hasPerk(p, "alchemy.curdle_ward"),
+                hasPerk(p, "alchemy.dead_centre"));
     }
 
-    /** Vials one brew fills: three, six with Deep Pot. */
-    public static int vialsPerBrew(ServerPlayer p) {
-        return hasPerk(p, "alchemy.deep_pot") ? AlchemyEffects.CFG.deepPotVials() : AlchemyEffects.CFG.vialsPerBrew();
-    }
+    /** Vials one brew fills. */
+    public static int vialsPerBrew(ServerPlayer p) { return AlchemyEffects.CFG.vialsPerBrew(); }
 
-    /** A new flask's charges (the Hedge chemist background adds one once backgrounds are stored). */
+    /** A new flask's charges. */
     public static int flaskCharges(ServerPlayer p, int base) { return Math.max(1, base); }
 
     public static int finishingSlots(ServerPlayer p) {
         return AlchemySkill.finishingSlots(level(p), hasPerk(p, "alchemy.fourth_finish"));
     }
 
-    public static boolean cleanSeal(ServerPlayer p) { return hasPerk(p, "alchemy.clean_seal"); }
+    /** Volatile Mastery (Finisher, 70): splash and lingering forms this alchemist finishes keep full strength. */
+    public static boolean volatileMastery(ServerPlayer p) { return hasPerk(p, "alchemy.volatile_mastery"); }
 
     public static AlchemyTables.Salt saltById(String id) { return AlchemyTables.salt(id); }
 

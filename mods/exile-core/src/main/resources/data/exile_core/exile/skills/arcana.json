@@ -1,6 +1,7 @@
 {
   "skill": "arcana",
   "area": "make",
+  "importance": 1,
   "trained_by": "running Resonance machines, growing focus crystals, writing spell pages and spellcraft circles",
   "stations": "Arcana bench, inscription table",
   "root": {
@@ -11,12 +12,16 @@
     {
       "stat": "arcana.resonance_output",
       "at99": 0.3,
-      "text": "output of Resonance Coils you build"
+      "text": "output of Resonance Coils you build",
+      "kind": "custom"
     },
     {
       "stat": "arcana.crystal_yield",
-      "at99": 0.3,
-      "text": "chance of one more shard from a crystal cluster you break"
+      "at99": 0.5,
+      "text": "chance of one more shard from a crystal cluster",
+      "kind": "drops",
+      "blocks": "#c:clusters",
+      "no_silk": true
     }
   ],
   "unlocks": [
@@ -58,31 +63,57 @@
           "id": "ink_charging",
           "name": "Ink Charging",
           "text": "charge ink in a Resonance machine to write spell pages",
-          "level": 15
+          "level": 5,
+          "needs": "ink and a Resonance machine",
+          "how": "Put ink in a Resonance machine to charge it, then write spell pages with it."
+        },
+        {
+          "id": "palimpsest",
+          "name": "Palimpsest",
+          "text": "scrape a spell page you wrote back to a blank and write it again",
+          "level": 10,
+          "needs": "a spell page you wrote, at the inscription table",
+          "how": "Put your own written page in the inscription table to scrape it blank."
+        },
+        {
+          "id": "illumination",
+          "name": "Illumination",
+          "text": "a gilded page set on a lectern counts as decor and lights the room",
+          "level": 15,
+          "needs": "a gilded page on a lectern",
+          "how": "Set a gilded page on a lectern."
         },
         {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a page you own onto a blank",
-          "level": 30
+          "level": 25,
+          "needs": "a page you own and a blank page",
+          "how": "Put your page and a blank at the inscription table to copy it."
         },
         {
           "id": "scrolls",
           "name": "Scrolls",
           "text": "write a page as a one-use scroll anyone can read",
-          "level": 50
+          "level": 40,
+          "needs": "a spell page, at the inscription table",
+          "how": "Write a page as a scroll at the inscription table."
         },
         {
           "id": "focus_cutting",
           "name": "Focus Cutting",
           "text": "recut a focus crystal to change its spell's shape (bolt, cone or ring)",
-          "level": 70
+          "level": 65,
+          "needs": "a focus crystal, at the Arcana bench",
+          "how": "Recut a focus crystal at the Arcana bench and pick bolt, cone or ring."
         },
         {
           "id": "living_tome",
           "name": "Living Tome",
           "text": "a tome casts its next page by itself when you're struck",
-          "level": 90
+          "level": 90,
+          "needs": "a spellbook in your hand",
+          "how": "Works by itself: when you are struck while holding a spellbook, it casts its next page at your attacker, from your mana. Then it rests for 5 seconds."
         }
       ]
     },
@@ -93,32 +124,58 @@
         {
           "id": "hum",
           "name": "Hum",
-          "text": "Resonance machines show their output",
-          "level": 15
+          "text": "a Resonance Coil shows how full its power store is",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: within five blocks of a Resonance Coil, a gauge over it shows how full its power store is."
+        },
+        {
+          "id": "tingle",
+          "name": "Tingle",
+          "text": "you feel Resonance sickness coming while there's still time to step away",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself: when Resonance sickness is close to setting in, you hear a low chime and see a purple shimmer. Step away from Resonance machines then."
+        },
+        {
+          "id": "hand_tuning",
+          "name": "Hand Tuning",
+          "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step",
+          "level": 15,
+          "needs": "an empty hand",
+          "how": "Right-click a Resonance machine with an empty hand to nudge its charge up; crouch to nudge it down."
         },
         {
           "id": "grounding",
           "name": "Grounding",
-          "text": "discharge Resonance sickness into a grounding rod",
-          "level": 30
+          "text": "stand by a lightning rod and it draws Resonance sickness out of you",
+          "level": 25,
+          "needs": "a lightning rod",
+          "how": "Stand within two blocks of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
         },
         {
           "id": "resonant_coupling",
           "name": "Resonant Coupling",
           "text": "link two Resonance machines to share a charge",
-          "level": 50
+          "level": 40,
+          "needs": "two Resonance Coils and an empty hand",
+          "how": "Right-click one Resonance Coil, then another within 16 blocks, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
         },
         {
           "id": "charged_strike",
           "name": "Charged Strike",
-          "text": "charge a Tinkers tool so its next blow releases stored Resonance",
-          "level": 70
+          "text": "charge a weapon at a Resonance Coil so its next blow releases the stored Resonance",
+          "level": 65,
+          "needs": "a melee weapon and a Resonance Coil with power in it",
+          "how": "Right-click a Resonance Coil holding a melee weapon. The weapon glints while charged; your next hit with it deals 6 more damage and spends the charge."
         },
         {
           "id": "resonant_soul",
           "name": "Resonant Soul",
-          "text": "standing near your Resonance machines restores mana",
-          "level": 90
+          "text": "standing near a Resonance machine restores mana",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: within five blocks of a Resonance machine (an enchanting table, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
         }
       ]
     },
@@ -127,34 +184,60 @@
       "name": "Crystalwright",
       "nodes": [
         {
+          "id": "pick_early",
+          "name": "Pick Early",
+          "text": "break a crystal bud before it's grown and it gives a shard for each stage it reached",
+          "level": 5,
+          "needs": "a crystal bud, such as amethyst",
+          "how": "Break a crystal bud before it becomes a cluster: a small bud gives 1 shard, a medium 2, a large 3."
+        },
+        {
+          "id": "shard_shot",
+          "name": "Shard Shot",
+          "text": "throw a chip of crystal and it bursts with a pinch of its school's spell",
+          "level": 10,
+          "needs": "a crystal chip",
+          "how": "Throw a crystal chip."
+        },
+        {
           "id": "seed_shard",
           "name": "Seed Shard",
           "text": "grow a new crystal from a chip of one you own",
-          "level": 15
+          "level": 15,
+          "needs": "a crystal chip",
+          "how": "Plant a crystal chip on a growing bed to grow a new crystal."
         },
         {
           "id": "second_fusion",
           "name": "Second Fusion",
           "text": "a crystal you grow takes two fused cards",
-          "level": 30
+          "level": 25,
+          "needs": "a growing crystal and two fusion cards",
+          "how": "Fuse two cards into a crystal as it grows."
         },
         {
           "id": "twinned_growth",
           "name": "Twinned Growth",
           "text": "grow two crystals in one Resonance cycle",
-          "level": 50
+          "level": 40,
+          "needs": "a Resonance machine",
+          "how": "Works by itself: a Resonance cycle grows two crystals instead of one."
         },
         {
           "id": "flaw_reading",
           "name": "Flaw Reading",
           "text": "see a crystal's slots, draw and flaws before it finishes growing",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Look at a growing crystal to see its slots, draw and flaws."
         },
         {
           "id": "bichrome",
           "name": "Bichrome",
           "text": "grow a crystal of two schools; its casts bank marks in both",
-          "level": 90
+          "level": 90,
+          "needs": "two crystals of different schools",
+          "how": "Fuse two crystals of different schools while growing one."
         }
       ]
     }

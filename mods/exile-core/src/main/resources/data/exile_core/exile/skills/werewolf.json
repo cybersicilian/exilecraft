@@ -1,6 +1,7 @@
 {
   "skill": "werewolf",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Werewolf. The moon has your number now.",
   "trained_by": "turning at the full moon, and killing as a werewolf",
   "stations": "None",
@@ -12,7 +13,8 @@
     {
       "stat": "werewolf.beast_damage",
       "at99": 0.5,
-      "text": "damage in beast shape"
+      "text": "damage in beast shape",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "scent_trail",
           "name": "Scent Trail",
           "text": "the last creature you hit leaves a trail of tracks you can follow",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the last creature you hit leaves tracks you can follow."
         },
         {
           "id": "pounce",
           "name": "Pounce",
           "text": "a sprinting jump onto a foe lands as a strike",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Sprint and jump onto a foe to land a strike."
         },
         {
           "id": "hamstring",
           "name": "Hamstring",
           "text": "a bite from behind leaves a foe limping",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Bite a foe from behind to leave it limping."
         },
         {
           "id": "run_them_down",
           "name": "Run Them Down",
           "text": "in beast shape, a fleeing creature can't outrun you",
-          "level": 70
+          "level": 65,
+          "needs": "beast shape",
+          "how": "Works by itself: in beast shape, a fleeing creature cannot outrun you."
         },
         {
           "id": "apex",
           "name": "Apex",
           "text": "in beast shape, creatures below your level flee rather than fight",
-          "level": 90
+          "level": 90,
+          "needs": "beast shape",
+          "how": "Works by itself: in beast shape, creatures below your level flee."
         }
       ]
     },
@@ -78,31 +90,41 @@
           "id": "wolf_kin",
           "name": "Wolf Kin",
           "text": "wild wolves never turn on you, and follow you a while",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: wild wolves never turn on you and follow you a while."
         },
         {
           "id": "alphas_call",
           "name": "Alpha's Call",
           "text": "your bite marks a foe, and your tamed wolves all go for it",
-          "level": 30
+          "level": 25,
+          "needs": "tamed wolves",
+          "how": "Bite a foe to mark it and your tamed wolves all go for it."
         },
         {
           "id": "moonsworn",
           "name": "Moonsworn",
           "text": "pass the curse to a willing friend: they crouch to accept your bite",
-          "level": 50
+          "level": 40,
+          "needs": "a willing friend",
+          "how": "Bite a willing friend who crouches to accept it, passing on the curse."
         },
         {
           "id": "pack_tactics",
           "name": "Pack Tactics",
           "text": "each wolf or werewolf fighting beside you makes your bites land harder",
-          "level": 70
+          "level": 65,
+          "needs": "a wolf or werewolf beside you",
+          "how": "Works by itself: each wolf or werewolf fighting beside you makes your bites land harder."
         },
         {
           "id": "lord_of_the_hunt",
           "name": "Lord of the Hunt",
           "text": "the wolves you lead take on your beast shape's strength",
-          "level": 90
+          "level": 90,
+          "needs": "tamed wolves",
+          "how": "Works by itself: wolves you lead take on your beast shape's strength."
         }
       ]
     },
@@ -114,31 +136,41 @@
           "id": "claws",
           "name": "Claws",
           "text": "in beast shape, your bare hands cut like a blade",
-          "level": 15
+          "level": 5,
+          "needs": "beast shape",
+          "how": "Works by itself: in beast shape, your bare hands cut like a blade."
         },
         {
           "id": "shrug_off",
           "name": "Shrug Off",
           "text": "in beast shape, poison and bleeding wear off fast",
-          "level": 30
+          "level": 25,
+          "needs": "beast shape",
+          "how": "Works by itself: in beast shape, poison and bleeding wear off fast."
         },
         {
           "id": "moonlit_mending",
           "name": "Moonlit Mending",
           "text": "in beast shape, wounds close while you stand in moonlight",
-          "level": 50
+          "level": 40,
+          "needs": "beast shape",
+          "how": "Works by itself: in beast shape, wounds close while you stand in moonlight."
         },
         {
           "id": "silverscar",
           "name": "Silverscar",
           "text": "a silver wound you survive scars over, and silver stops biting harder",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Survive a silver wound and it scars over, so silver bites less."
         },
         {
           "id": "undying_beast",
           "name": "Undying Beast",
           "text": "once a night, a killing blow in beast shape leaves you standing",
-          "level": 90
+          "level": 90,
+          "needs": "beast shape",
+          "how": "Works by itself: once a night, a killing blow in beast shape leaves you standing."
         }
       ]
     }

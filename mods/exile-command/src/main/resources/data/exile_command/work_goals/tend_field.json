@@ -1,0 +1,11 @@
+{
+  "handler": "sow",
+  "trades": [
+    "farmer"
+  ],
+  "priority": 120,
+  "priority_random": 10,
+  "tool": "hoe",
+  "max_per_place": 3,
+  "icon": "minecraft:wheat"
+}

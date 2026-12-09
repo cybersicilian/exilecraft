@@ -12,7 +12,11 @@ import java.util.UUID;
  * carries more and loses less. Roads are Via Romana roads (Ian, 1 Dec 2026): the world glue (RoadWorks) lays them
  * along {@link Link#route} as {@link Link#nextBlock()} advances and charts the finished road so players can travel
  * it, and a road a player charts between two towns counts as theirs ({@link #charted}). Towns no longer lay
- * minecart rails. This class decides what gets built, how fast, and what it costs.
+ * minecart rails. A realm road ({@link Link#trunk}, Ian, 2026-12-03) joins two towns of one realm on the way to its
+ * capital ({@code world/TownRealms}): it opens and is built whatever its length, and once a road it carries trade the
+ * whole way. A link whose route crosses open sea ({@link Link#sea}, #1950) is a sea lane: no road or rails are laid
+ * over the water, and boats carry it ({@link Kind#RIVER}) from the day both towns could lay a road, docks or no. This
+ * class decides what gets built, how fast, and what it costs.
  */
 public final class Transport {
     /** A kind of link, from worst to best. */
@@ -53,6 +57,8 @@ public final class Transport {
 
     /** One link between two towns, possibly still being built. */
     public static final class Link {
+        public static final int NO_HEIGHT = Integer.MIN_VALUE;
+        public static final long NO_SIGN = Long.MIN_VALUE;
         public final UUID a;
         public final UUID b;
         /** Path length in blocks (from the world glue's path finder). */
@@ -67,13 +73,41 @@ public final class Transport {
         public Route route;
         /** Route points whose road blocks are in the world (the glue lays only in loaded chunks, so gaps fill later). */
         public final java.util.BitSet paved = new java.util.BitSet();
+        /** Route points a trail has worn to a footpath (#2699): one block of dirt path, before any road is laid. */
+        public final java.util.BitSet worn = new java.util.BitSet();
         /** The finished road is charted as a Via Romana road, with a signpost at each town. */
         public boolean charted;
+        /**
+         * Ground height at each route point, read while its chunk was loaded (paving, or a pass that found it loaded);
+         * {@link #NO_HEIGHT} where unread. A road is charted from these, so neither end need be loaded with the other.
+         */
+        public int[] heights;
+        /** The signposts at town a's and town b's ends (packed block positions), or {@link #NO_SIGN}. */
+        public long signA = NO_SIGN;
+        public long signB = NO_SIGN;
+        /**
+         * A realm road: town b feeds town a on the way to their realm's capital ({@code world/TownRealms}). Built
+         * whatever its length, from town a outward, and in range the whole way once it is a road.
+         */
+        public boolean trunk;
+        /**
+         * The route crosses open sea ({@code RoutePlanner.crossesSea}, #1950): a sea lane, which boats carry and no
+         * builder paves. Set when the route is surveyed ({@link #surveyed}); a road a player charts is never one.
+         */
+        public boolean sea;
+        /** The route has been read for open sea, so {@link #sea} holds. */
+        public boolean surveyed;
         /**
          * The tab between the two towns: copper town b owes town a for staples sent on credit (negative when a owes
          * b). Paid down from the debtor's treasury before each day's trade (economy.trade.TownTrade, #1422).
          */
         public long owed;
+        /**
+         * How much longer the ground makes the way than the flat, 1 or more, and whether it climbs over the snow line
+         * ({@link #relief}, #2206). Read with the survey; the economy's caravans go by them.
+         */
+        public double terrain = 1;
+        public boolean pass;
 
         public Link(UUID a, UUID b, int length) {
             this.a = a;
@@ -90,9 +124,14 @@ public final class Transport {
             return building == null ? 1 : Math.min(1, laid / length);
         }
 
-        /** Does this link carry trade and migrants at all? */
+        /** Does this link carry trade and migrants at all? A realm road does once it is a road. */
         public boolean inRange() {
-            return length <= built.range;
+            return length <= built.range || (trunk && built.ordinal() >= Kind.ROAD.ordinal());
+        }
+
+        /** Can a link of this kind span it? Any kind can span a realm road. */
+        boolean spans(Kind k) {
+            return trunk || length <= k.range;
         }
     }
 
@@ -102,9 +141,13 @@ public final class Transport {
             if (k == Kind.RIVER && !riverConnects) {
                 return false;
             }
+            return grown(k) && (k.feature == null || (featuresA.contains(k.feature) && featuresB.contains(k.feature)));
+        }
+
+        /** Are both towns big enough, and the act far enough on, for this kind (buildings aside)? */
+        boolean grown(Kind k) {
             Tier low = tierA.ordinal() < tierB.ordinal() ? tierA : tierB;
-            return low.ordinal() >= k.minTier.ordinal() && act >= k.minAct
-                    && (k.feature == null || (featuresA.contains(k.feature) && featuresB.contains(k.feature)));
+            return low.ordinal() >= k.minTier.ordinal() && act >= k.minAct;
         }
     }
 
@@ -123,6 +166,28 @@ public final class Transport {
         return link.length <= best(link, ends).range ? link : null;
     }
 
+    /**
+     * A realm road from town {@code from} to {@code toward}, the town it feeds on the way to the realm's capital,
+     * {@code straight} blocks apart: opened whatever the distance, as a worn trail that {@link #day} builds up from
+     * {@code toward}'s end.
+     */
+    public static Link trunk(UUID toward, UUID from, double straight) {
+        Link link = new Link(toward, from, (int) Math.round(straight * DETOUR));
+        link.trunk = true;
+        return link;
+    }
+
+    /**
+     * A realm road the realm no longer wants that nothing was ever done on: no road begun, no tab between the towns,
+     * and too far apart for any kind the towns could have to open it by reach. It can be dropped.
+     */
+    public static boolean idle(Link link, Ends ends) {
+        if (link.trunk || link.built != Kind.TRAIL || link.building != null || link.owed != 0 || link.charted) {
+            return false;
+        }
+        return link.length > best(link, ends).range;
+    }
+
     /** One day on a link: plan the best kind the ends now allow, and let town a's builders lay it from its market. */
     public static double day(Link link, Ends ends, int builders, Market market) {
         plan(link, ends);
@@ -133,7 +198,7 @@ public final class Transport {
     public static Kind best(Link link, Ends ends) {
         Kind best = link.built;
         for (Kind k : Kind.values()) {
-            if (k.ordinal() > best.ordinal() && ends.allows(k) && link.length <= k.range) {
+            if (k.ordinal() > best.ordinal() && allows(link, ends, k) && link.spans(k)) {
                 best = k;
             }
         }
@@ -141,10 +206,23 @@ public final class Transport {
     }
 
     /**
+     * Can the towns have this kind on this link? Over open sea only boats (#1950): no road or rails are laid over the
+     * water, and a sea lane needs no dock, since a boat puts in at any shore.
+     */
+    private static boolean allows(Link link, Ends ends, Kind k) {
+        if (!link.sea) return ends.allows(k);
+        return k == Kind.RIVER && ends.grown(k);
+    }
+
+    /**
      * Daily planning: start building the best kind the towns can now have. Kinds that need no building
      * (a river with docks at both ends) open at once.
      */
     public static void plan(Link link, Ends ends) {
+        if (link.sea && link.building != null) { // found to cross open sea: the builders stop (#1950)
+            link.building = null;
+            link.laid = 0;
+        }
         Kind target = best(link, ends);
         if (target == link.built || target == link.building) {
             return;
@@ -196,12 +274,51 @@ public final class Transport {
     public static void charted(Link link, Route route) {
         link.route = route;
         link.charted = true;
+        link.sea = false; // the player's road is on the ground, whatever it crosses
+        link.surveyed = true;
         link.paved.set(0, route.size());
         if (link.built.ordinal() < Kind.ROAD.ordinal()) link.built = Kind.ROAD;
         if (link.building != null && link.building.ordinal() <= Kind.ROAD.ordinal()) {
             link.building = null;
             link.laid = 0;
         }
+    }
+
+    /** Extra way per block climbed or descended per block walked; the most the ground can cost; the snow line. */
+    public static final double CLIMB_COST = 4;
+    public static final double TERRAIN_MAX = 3;
+    public static final int SNOW_LINE = 256;
+
+    /** A route's ground: how much longer it makes the way than the flat, and whether it crosses the snow line. */
+    public record Relief(double terrain, boolean pass) {
+        public static final Relief FLAT = new Relief(1, false);
+    }
+
+    /**
+     * The relief of {@code route} given the ground height at each of its points ({@link Link#NO_HEIGHT} where
+     * unknown, skipped): 1 plus {@link #CLIMB_COST} times the height gained and lost per block walked, at most
+     * {@link #TERRAIN_MAX} (#2206). A road rising one block in eight takes half as long again; the flat costs nothing.
+     */
+    public static Relief relief(Route route, int[] heights) {
+        if (route == null || heights == null || heights.length != route.size()) return Relief.FLAT;
+        double climbed = 0, walked = 0;
+        boolean pass = false;
+        for (int i = 0; i < heights.length; i++) {
+            if (heights[i] == Link.NO_HEIGHT) continue;
+            pass |= heights[i] >= SNOW_LINE;
+            if (i == 0 || heights[i - 1] == Link.NO_HEIGHT) continue;
+            climbed += Math.abs(heights[i] - heights[i - 1]);
+            walked += Math.hypot(route.x(i) - route.x(i - 1), route.z(i) - route.z(i - 1));
+        }
+        double terrain = walked <= 0 ? 1 : Math.min(TERRAIN_MAX, 1 + CLIMB_COST * climbed / walked);
+        return new Relief(terrain, pass);
+    }
+
+    /** Sets a link's {@link Link#terrain} and {@link Link#pass} from the ground heights along its route. */
+    public static void relieve(Link link, int[] heights) {
+        Relief r = relief(link.route, heights);
+        link.terrain = r.terrain();
+        link.pass = r.pass();
     }
 
     // Trade along a link, priced and tolled, is economy.trade.TownTrade (#1422).

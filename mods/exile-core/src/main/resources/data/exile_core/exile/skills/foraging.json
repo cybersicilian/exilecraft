@@ -1,6 +1,7 @@
 {
   "skill": "foraging",
   "area": "settle",
+  "importance": 2,
   "trained_by": "picking wild plants, herbs, mushrooms and berries, and netting critters",
   "stations": "None",
   "root": {
@@ -10,13 +11,17 @@
   "bonuses": [
     {
       "stat": "foraging.yield",
-      "at99": 0.3,
-      "text": "forage"
+      "at99": 0.5,
+      "text": "chance of one more of what you forage",
+      "kind": "drops",
+      "blocks": "trains"
     },
     {
       "stat": "foraging.net_catch",
       "at99": 0.3,
-      "text": "net catch chance"
+      "text": "net catch chance",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -50,31 +55,41 @@
           "id": "season_sense",
           "name": "Season Sense",
           "text": "the Ledger shows which wild plants are in season, and where",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Open the Ledger to see which wild plants are in season, and where."
         },
         {
           "id": "forage_patch",
           "name": "Forage Patch",
           "text": "a patch you mark shows on your map with its regrowth",
-          "level": 30
+          "level": 25,
+          "needs": "a map",
+          "how": "Mark a patch of wild plants to show it on your map with its regrowth."
         },
         {
           "id": "wild_cutting",
           "name": "Wild Cutting",
           "text": "take a cutting from a wild plant and grow it at home",
-          "level": 50
+          "level": 40,
+          "needs": "shears",
+          "how": "Use shears on a wild plant to take a cutting and grow it at home."
         },
         {
           "id": "wild_seed",
           "name": "Wild Seed",
           "text": "wild crops you forage drop seed of a fresh line for Farming's Breeder",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: wild crops you forage drop seed of a fresh line for the breeder."
         },
         {
           "id": "rare_find",
           "name": "Rare Find",
           "text": "each biome's rarest herb shows itself to you once a day",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, each biome's rarest herb shows itself to you."
         }
       ]
     },
@@ -86,31 +101,41 @@
           "id": "net_sweep",
           "name": "Net Sweep",
           "text": "one swing of the net catches every critter in a small arc",
-          "level": 15
+          "level": 5,
+          "needs": "a bug net",
+          "how": "Net a critter with spare empty nets in your pack: every critter within 3 blocks in front is caught too."
         },
         {
           "id": "critter_lure",
           "name": "Critter Lure",
           "text": "a bait jar that draws a biome's critters at night",
-          "level": 30
+          "level": 25,
+          "needs": "a bait jar",
+          "how": "Set a bait jar at night to draw a biome's critters."
         },
         {
           "id": "terrarium",
           "name": "Terrarium",
           "text": "a planted terrarium keeps several critters alive together, as decor",
-          "level": 50
+          "level": 40,
+          "needs": "a planted terrarium",
+          "how": "Plant a terrarium and put several critters in it as decor."
         },
         {
           "id": "glowkeeper",
           "name": "Glowkeeper",
           "text": "fireflies and glow critters in jars light a room",
-          "level": 70
+          "level": 65,
+          "needs": "a jar",
+          "how": "Keep fireflies and glow critters in jars to light a room."
         },
         {
           "id": "collector",
           "name": "Collector",
           "text": "a biome's full set of critters on display counts as a museum exhibit",
-          "level": 90
+          "level": 90,
+          "needs": "a display",
+          "how": "Display a biome's full set of critters to make a museum exhibit."
         }
       ]
     },
@@ -122,31 +147,41 @@
           "id": "bark_tan",
           "name": "Bark Tan",
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
-          "level": 15
+          "level": 5,
+          "needs": "a tanning rack",
+          "how": "Strip bark from wild trees and use it at the tanning rack instead of alum."
         },
         {
           "id": "wild_fibre",
           "name": "Wild Fibre",
           "text": "nettle and reed spin into cordage at the loom",
-          "level": 30
+          "level": 25,
+          "needs": "a loom",
+          "how": "Spin nettle and reed into cordage at the loom."
         },
         {
           "id": "poultice",
           "name": "Poultice",
           "text": "chew herbs into a field poultice that treats a limb",
-          "level": 50
+          "level": 40,
+          "needs": "herbs",
+          "how": "Crouch and use a herb to chew it into a poultice that dresses your worst wound."
         },
         {
           "id": "tinder",
           "name": "Tinder",
           "text": "find tinder anywhere and start a fire in the rain",
-          "level": 70
+          "level": 65,
+          "needs": "a bow drill",
+          "how": "Works by itself: your bow drill catches in the rain as in the dry."
         },
         {
           "id": "off_the_land",
           "name": "Off the Land",
           "text": "foraged food counts as cooked for meal variety",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: raw fruit, berries and vegetables count as cooked dishes for meal variety."
         }
       ]
     }

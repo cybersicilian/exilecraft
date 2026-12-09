@@ -28,6 +28,7 @@
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
     "exile_core:warped_crate",
+    "#exile_core:fruit_wood_crates",
     "#exile_core:pack_wood_crates",
     {
       "id": "farmersdelight:oak_cabinet",
@@ -79,6 +80,13 @@
     "exile_core:weapon_rack",
     "exile_core:armour_rack",
     "exile_core:brew_shelf",
-    "exile_core:set_down_brews"
+    "exile_core:set_down_brews",
+    "exile_core:workbench",
+    "exile_core:engineering_bench",
+    "exile_core:grand_assembly_table",
+    "exile_core:arcana_bench",
+    "exile_core:cooks_table",
+    "exile_core:chemists_bench",
+    "exile_core:alchemy_bench"
   ]
 }

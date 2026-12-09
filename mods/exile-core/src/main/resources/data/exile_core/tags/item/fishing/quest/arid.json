@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "tide:carp",
+      "required": false
+    },
+    {
+      "id": "tide:mooneye",
+      "required": false
+    },
+    {
+      "id": "tide:sand_tiger_shark",
+      "required": false
+    },
+    {
+      "id": "tide:sturgeon",
+      "required": false
+    }
+  ]
+}

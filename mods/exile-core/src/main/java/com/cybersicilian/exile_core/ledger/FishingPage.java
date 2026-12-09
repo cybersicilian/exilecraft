@@ -1,64 +1,110 @@
 package com.cybersicilian.exile_core.ledger;
 
-import com.cybersicilian.exile.rules.FishingHours;
 import com.cybersicilian.exile.rules.FishingRules.Water;
+import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
+import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.bestiary.BestiaryBook;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.CritterBait;
+import com.cybersicilian.exile_core.fishing.FishBook;
+import com.cybersicilian.exile_core.fishing.FishRecords;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.Fishing;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import java.io.Reader;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Item;
 
 /**
- * The Ledger's Fishing page (#350), in place of Tide's fishing journal (a screen, off in the pack): every species the
- * player has caught (the {@code catch:<item>} firsts that {@link Fishing} records), each with its water, and which
- * waters the Fishing level has opened. With the Tide Reader node (Deepwater, Fishing 30) each catch also shows its
- * best hours, weather and moon, read from Tide's fish data ({@code data/<ns>/fishing/fish/}) as JSON, so Core names no
- * Tide class. Sent inside the Ledger's pages under {@code "fishing"}; the client keeps the last one in {@link #latest}.
+ * The Ledger's fish gallery (#350, #2709), in place of Tide's fishing journal (a screen, off in the pack): every species
+ * the player has caught (the {@code catch:<item>} firsts that {@link Fishing} records) out of every fish a line can bring
+ * up ({@link FishBook}), each with its water, its Bestiary page and how far that is studied (a catch is a study), its
+ * scientific name once the page shows it, the angler's best length against the species record, and which waters the
+ * Fishing level has opened. With the Tide Reader node (Deepwater, Fishing 30) each catch also shows its best hours,
+ * weather and moon. Every bait and what it does (Tide's bait and live critters, #2188) is listed too, and the nearest
+ * town Angler's fish of the day with its water and hours (#1182). Sent inside the Ledger's pages under {@code "fishing"};
+ * the client keeps the last one in {@link #latest}.
  */
-public record FishingPage(List<Caught> caught, List<WaterLine> waters, boolean reader) {
-    /** One species: its item id, its water id, and (with the Tide Reader) hours, weather and moon, or "". */
-    public record Caught(String item, String water, String hours, String weather, String moon) {}
+public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters, boolean reader, List<BaitLine> baits, Ask ask) {
+    /**
+     * One species caught.
+     *
+     * @param creature the creature it is (drawn on its plate), or "" when it has none
+     * @param page   the Bestiary page its catches study (its species' page), or "" when it has none
+     * @param stage  the stage that page has reached; {@code stages} how many it has
+     * @param named  whether the page shows its scientific name yet
+     * @param best   the angler's longest in cm, or 0; {@code record} the species' record in cm, or 0
+     */
+    public record Caught(String item, String water, String creature, String page, int stage, int stages, boolean named, double best, double record,
+                         String hours, String weather, String moon) {}
 
     /** One water: its id, the Fishing level that opens it, the node it also needs (or ""), whether it is open. */
     public record WaterLine(String water, int level, String perk, boolean open) {}
 
+    /** One bait: an item, or a critter in a net ({@code critter}); its bite speed and luck levels; whether it works in lava. */
+    public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava) {}
+
+    /**
+     * The fish a town's Angler wants today (#1182): its item id ("" when no Angler is near), its water and hours, the
+     * town, and whether this player has already brought it today.
+     */
+    public record Ask(String item, String water, String hours, String town, boolean done) {
+        public static final Ask NONE = new Ask("", "", "", "", false);
+    }
+
+    /** What an Angler near a player asks today: the fish, the town's name, whether it was brought. Set by Exile Commons. */
+    public record Wanted(Item fish, String town, boolean done) {}
+
+    /** Exile Commons installs its Anglers here; without it no fish is asked for. */
+    public static volatile java.util.function.Function<ServerPlayer, java.util.Optional<Wanted>> anglers = p -> java.util.Optional.empty();
+
     static final String KEY = "fishing", FIRST = "catch:", READER = "fishing.tide_reader";
-    public static final FishingPage EMPTY = new FishingPage(List.of(), List.of(), false);
+    public static final FishingPage EMPTY = new FishingPage(List.of(), 0, List.of(), false, List.of(), Ask.NONE);
     /** Client: the page from the last Ledger the server sent. */
     public static FishingPage latest = EMPTY;
 
-    private static ResourceManager seenManager;
-    private static Map<Item, String[]> conditions = Map.of();
-
     public static CompoundTag write(ServerPlayer player) {
         boolean reader = ExileSkills.has(player, READER);
-        Map<Item, String[]> when = reader ? conditions(player.server.getResourceManager()) : Map.of();
+        Map<Item, FishBook.Fish> book = FishBook.all(player.server);
+        Set<Item> every = new HashSet<>(book.keySet());
         ListTag caught = new ListTag();
         for (String first : ExileXp.of(player).progress().firsts().stream().filter(f -> f.startsWith(FIRST)).sorted().toList()) {
             ResourceLocation id = ResourceLocation.tryParse(first.substring(FIRST.length()));
             if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) continue;
             Item item = BuiltInRegistries.ITEM.get(id);
-            String[] w = when.getOrDefault(item, new String[] {"", "", ""});
+            every.add(item);
+            FishBook.Fish fish = book.get(item);
             CompoundTag c = new CompoundTag();
             c.putString("item", id.toString());
             c.putString("water", Fishing.waterOf(item.builtInRegistryHolder()).id());
-            c.putString("hours", w[0]);
-            c.putString("weather", w[1]);
-            c.putString("moon", w[2]);
+            if (fish != null && fish.creature() != null) c.putString("creature", fish.creature().toString());
+            BestiaryEntry page = fish == null || fish.creature() == null ? null : BestiaryBook.of(fish.creature()).orElse(null);
+            if (page != null) {
+                ResourceLocation entity = ResourceLocation.parse(page.entity());
+                c.putString("page", page.entity());
+                c.putInt("stage", Bestiary.stage(player, entity));
+                c.putInt("stages", page.stages().size());
+                c.putBoolean("named", Bestiary.revealed(player, entity).contains(Field.TAXON));
+            }
+            c.putDouble("best", FishRecords.of(player).best(id));
+            if (fish != null) {
+                c.putDouble("record", fish.recordCm());
+                if (reader) {
+                    c.putString("hours", fish.hours());
+                    c.putString("weather", fish.weather());
+                    c.putString("moon", fish.moon());
+                }
+            }
             caught.add(c);
         }
         ListTag waters = new ListTag();
@@ -72,8 +118,45 @@ public record FishingPage(List<Caught> caught, List<WaterLine> waters, boolean r
         }
         CompoundTag t = new CompoundTag();
         t.put("caught", caught);
+        t.putInt("total", every.size());
         t.put("waters", waters);
         t.putBoolean("reader", reader);
+        t.put("baits", baits(player));
+        anglers.apply(player).ifPresent(w -> {
+            CompoundTag a = new CompoundTag();
+            a.putString("item", BuiltInRegistries.ITEM.getKey(w.fish()).toString());
+            a.putString("water", Fishing.waterOf(w.fish().builtInRegistryHolder()).id());
+            a.putString("hours", FishBook.of(player.server, w.fish()).map(FishBook.Fish::hours).orElse(""));
+            a.putString("town", w.town());
+            a.putBoolean("done", w.done());
+            t.put("ask", a);
+        });
+        return t;
+    }
+
+    /** Every bait whose item or critter is in the game: Tide's own and the live ones ({@link CritterBait}). */
+    private static ListTag baits(ServerPlayer player) {
+        Map<ResourceLocation, CritterBait.Bait> items = new TreeMap<>(CritterBait.tide(player.server.getResourceManager()));
+        Map<ResourceLocation, CritterBait.Bait> live = CritterBait.byItem();
+        live.forEach(items::putIfAbsent);
+        ListTag out = new ListTag();
+        items.forEach((id, b) -> {
+            boolean lava = live.containsKey(id) ? live.get(id).lavaproof() : b.lavaproof();
+            if (BuiltInRegistries.ITEM.containsKey(id)) out.add(bait(new BaitLine(id.toString(), false, b.speed(), b.luck(), lava)));
+        });
+        new TreeMap<>(CritterBait.byCritter()).forEach((id, b) -> {
+            if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) out.add(bait(new BaitLine(id.toString(), true, b.speed(), b.luck(), b.lavaproof())));
+        });
+        return out;
+    }
+
+    private static CompoundTag bait(BaitLine b) {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", b.id());
+        t.putBoolean("critter", b.critter());
+        t.putInt("speed", b.speed());
+        t.putInt("luck", b.luck());
+        t.putBoolean("lava", b.lava());
         return t;
     }
 
@@ -81,7 +164,8 @@ public record FishingPage(List<Caught> caught, List<WaterLine> waters, boolean r
         List<Caught> caught = new ArrayList<>();
         for (Tag x : t.getList("caught", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
-            caught.add(new Caught(c.getString("item"), c.getString("water"), c.getString("hours"), c.getString("weather"),
+            caught.add(new Caught(c.getString("item"), c.getString("water"), c.getString("creature"), c.getString("page"), c.getInt("stage"), c.getInt("stages"),
+                    c.getBoolean("named"), c.getDouble("best"), c.getDouble("record"), c.getString("hours"), c.getString("weather"),
                     c.getString("moon")));
         }
         List<WaterLine> waters = new ArrayList<>();
@@ -89,41 +173,14 @@ public record FishingPage(List<Caught> caught, List<WaterLine> waters, boolean r
             CompoundTag w = (CompoundTag) x;
             waters.add(new WaterLine(w.getString("water"), w.getInt("level"), w.getString("perk"), w.getBoolean("open")));
         }
-        return new FishingPage(caught, waters, t.getBoolean("reader"));
-    }
-
-    /** Fish item -> {hours, weather, moon} from Tide's fish files; rebuilt when the server's data reloads. */
-    private static synchronized Map<Item, String[]> conditions(ResourceManager manager) {
-        if (manager == seenManager) return conditions;
-        Map<Item, String[]> out = new HashMap<>();
-        manager.listResources("fishing/fish", rl -> rl.getPath().endsWith(".json")).forEach((rl, res) -> {
-            try (Reader r = res.openAsReader()) {
-                JsonObject fish = JsonParser.parseReader(r).getAsJsonObject();
-                ResourceLocation id = ResourceLocation.tryParse(fish.get("fish").getAsString());
-                if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return;
-                out.put(BuiltInRegistries.ITEM.get(id), when(fish));
-            } catch (Exception e) {
-                // A file Tide itself would reject; the page just shows no hours for it.
-            }
-        });
-        seenManager = manager;
-        conditions = out;
-        return out;
-    }
-
-    private static String[] when(JsonObject fish) {
-        List<FishingHours.Span> spans = new ArrayList<>();
-        List<String> weather = new ArrayList<>(), moon = new ArrayList<>();
-        if (fish.has("conditions")) for (JsonElement e : fish.getAsJsonArray("conditions")) {
-            JsonObject c = e.getAsJsonObject();
-            switch (c.get("type").getAsString()) {
-                case "tide:time_of_day" -> c.getAsJsonArray("ranges").forEach(r -> spans.add(new FishingHours.Span(
-                        r.getAsJsonObject().get("min").getAsInt(), r.getAsJsonObject().get("max").getAsInt())));
-                case "tide:weather" -> c.getAsJsonArray("types").forEach(w -> weather.add(w.getAsString()));
-                case "tide:moon_phase" -> c.getAsJsonArray("any_of").forEach(m -> moon.add(m.getAsString()));
-                default -> {}
-            }
+        List<BaitLine> baits = new ArrayList<>();
+        for (Tag x : t.getList("baits", Tag.TAG_COMPOUND)) {
+            CompoundTag b = (CompoundTag) x;
+            baits.add(new BaitLine(b.getString("id"), b.getBoolean("critter"), b.getInt("speed"), b.getInt("luck"), b.getBoolean("lava")));
         }
-        return new String[] {FishingHours.clock(spans), String.join(",", weather), String.join(",", moon)};
+        CompoundTag a = t.getCompound("ask");
+        Ask ask = a.getString("item").isEmpty() ? Ask.NONE
+                : new Ask(a.getString("item"), a.getString("water"), a.getString("hours"), a.getString("town"), a.getBoolean("done"));
+        return new FishingPage(caught, t.getInt("total"), waters, t.getBoolean("reader"), baits, ask);
     }
 }

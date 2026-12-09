@@ -6,7 +6,11 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": ["exile_wilderness:welkin", "exile_wilderness:sky_isle"],
+  "biomes": [
+    "exile_wilderness:welkin",
+    "exile_wilderness:sky_isle",
+    "exile_wilderness:gale_isle"
+  ],
   "spawners": [
     {
       "type": "alexsmobs:bald_eagle",

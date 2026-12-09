@@ -1,0 +1,99 @@
+# Holders
+
+Ian, 2026-12-07. First, seed packets: seeds of one kind "auto-consolidate into a 'seed packet' which acts as a storage
+just for that type of seed", "conscientious of preserving genetics and other properties". Then, asked which other
+systems of that kind to build diegetically: "I like all of these suggestions". A holder is a container for one kind
+of thing. It forms by itself, keeps every item exactly as it was, and shows what it holds. All holders share one core
+in Exile Core. Each holder is a data file plus a sprite.
+
+## The holders
+
+| Holder | Item | Holds one... | Kind key | Use | Holds |
+| --- | --- | --- | --- | --- | --- |
+| Seed packet | `exile_genomics:seed_packet` | seed or sapling (`#exile_genomics:packetable`) | item | plants the selected line | 4 stacks |
+| Bee box | `exile_genomics:bee_box` | bee species (princess, drone, queen) | `bee_species` | none; the loupe reads the selected bee | 64 |
+| Creel | `exile_core:creel` | fish species (`#minecraft:fishes`) | item | eats the selected fish | 64 |
+| Brew bandolier | `exile_core:brew_bandolier` | brew family: flask, draught or coating, by base and effects | `brew` | drinks, throws or coats, through the brew's own checks | 8 |
+| Critter jar | `exile_core:critter_jar` | critter: netted, by creature; bottled butterflies, by species | `critter` | releases the selected critter | 12 |
+| Specimen tray | `exile_core:specimen_tray` | gem (by gem id) or mineral specimen | `specimen` | sets a specimen out on display | 24 |
+| Letter bundle | `exile_core:letter_bundle` | sender's letters (written books by author) | `book_author` | opens the selected letter | 32 |
+
+There is **no map case**. Exile Wilderness's atlas (`exile_wilderness:atlas`) already gathers loose maps and opens
+them, so a map case would be a second item for the same job (rule 1). The Tide fish satchel stays cut; the creel does
+its job.
+
+## How every holder works
+
+- **It forms by itself.** When one kind a holder takes stands in two or more stacks in your own 36 slots
+  (`fold_at`), they fold into one holder, made in the first stack's slot. The check runs every half second on the
+  server and never while something is on the cursor. One stack alone stays loose, since it already takes one slot.
+  Later stacks join the holder. When a holder is full, the next stacks wait loose until there are two of them again.
+  Nothing crafts a holder, and an emptied one is gone.
+- **Picked-up things join it** (`pickup`, on for all but letters).
+- **Every item stays whole.** A holder sorts its items into lines. A line is every item that is the same item with
+  the same components: a seed's genome, a fish's length and food stamp, a brew's grades and charges, a critter's saved
+  creature, a gem's purity, a letter's pages. An item taken out, or used, is exactly the item that went in.
+- **Use.** Using the holder uses the selected item. The item itself does it: it sits in your hand for that moment,
+  so every rule it has when loose still applies. A timed use such as drinking or eating starts only if the item's own
+  use agrees, so a flask with no charges and a draught past your tolerance are still refused. The holder is then used
+  for the item's time, and the item finishes it. Whatever the use leaves behind goes back into the holder if it is
+  the same kind (a flask with one charge less), otherwise into your inventory (a bottle, the empty butterfly net).
+  Written books are opened on the client, as a held book is.
+- **Sneak-use in the air** steps to the next line. The name above the hotbar shows which one, e.g. "Packet of Wheat
+  Seeds (2 of 5)".
+- **In a screen** it works like a bundle: click something of its kind onto the holder (or the holder onto it) to put
+  it in; right-click the holder with an empty hand to take a stack of the selected line out.
+- **Reading it.** The holder draws its selected item at half size in its window and shows how many it holds where a
+  stack shows its count. The tooltip lists the lines with their counts. With a Breeder's Loupe carried, seed lines say
+  what their genes show, e.g. "Bountiful, Brisk", "Wild type", or "Unbred" for a seed never planted. The loupe also
+  reads a holder in the other hand as its selected seed or bee.
+- **On the belt.** The first three kinds of holder you carry hang at your waist, hotbar first: right hip, left hip,
+  then the small of the back. They are drawn from the body after the species body has shaped it, and they sway as you
+  walk. There's no slot. The server sends each player's belt (which holder items they carry, not what is in them) to
+  everyone who can see them.
+
+## Pinned packets
+
+Sneak-use a seed packet on the top of a fence post to pin it there. It then replants every ripe crop of its kind
+within 4 blocks (one up or down) from its selected line, and pays one seed each time.
+
+- **A replanting harvester** (RightClickHarvest, Create): the crop left standing takes the pinned line's genes, and
+  the seed the harvester took back drops beside it.
+- **A broken crop:** the pinned line's seed is planted in the empty farmland.
+- **Taking it back:** right-click the pin with an empty hand; breaking the pin drops the packet.
+- **Farmhands** should call `PinnedPackets.draw` (#2713).
+
+## Where it lives
+
+- **Core**, `mods/exile-core/src/main/java/com/cybersicilian/exile_core/holder/`:
+  - `HolderLines`: the contents data component `exile_core:holder` (kind, lines, selected, capacity).
+  - `HolderType`: the datapack registry `exile_core:holder` (`data/<ns>/exile_core/holder/<item>.json`), with
+    `takes`, `key`, `capacity` or `capacity_stacks`, `fold_at`, `pickup`, `use`.
+  - `KindKeys`: what counts as one kind. Built in: `item`, `potion`, `brew`, `critter`, `specimen`, `book_author`,
+    `component:<id>`. Other mods register their own: Genomics registers `bee_species`.
+  - `HolderItem`: the one item class every holder is.
+  - `Holders`: registration, folding, pickup, and Core's holders.
+  - `BeltSync`: the belt payload.
+  - `client/HolderClient`: the decorator and the letter reader.
+  - `client/HolderBelt`: the waist layer.
+  - `HolderGameTest`.
+- **Genomics:**
+  - the seed packet and bee box items (`ExileGenomics`);
+  - `SeedLines`: the loupe's line notes;
+  - `BeeGenes.species`: the bee box's key;
+  - `PinnedPackets`: the block, block entity and replant rule;
+  - `client/PinRenderer`;
+  - `gametest/SeedPacketGameTest`.
+- **Tags:** `#exile_core:holder/<name>` for Core's holders; `#exile_genomics:packetable` and `#exile_genomics:bee_box`.
+- **A new holder:** register a `HolderItem` in any mod, add its data file, its tag, a lang name and a `.of` name
+  ("Creel of %s"), and its sprite. If no built-in key fits, register a key with `KindKeys.register`.
+
+## Limits and what's next
+
+- Sprites are vanilla stand-ins (#2685).
+- A recipe, the composter or feeding an animal doesn't reach into a holder; only your own 36 slots fold, not a worn
+  backpack's (#2686).
+- The critter jar shows the item icon, not the live critter; the terrarium is #2714 (with #1181, #1480).
+- Bees in a box are not discovered by their inventory tick (#2715).
+- Nothing is compiled or booted yet; the check is #2712.
+- A seed library, storage made for seeds beyond the packet, is #2684.

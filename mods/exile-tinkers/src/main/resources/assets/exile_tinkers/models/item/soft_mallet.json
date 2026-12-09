@@ -1,0 +1,18 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "head": "exile_tinkers:item/tool/soft_mallet/head",
+    "handle": "exile_tinkers:item/tool/soft_mallet/handle"
+  },
+  "parts": [
+    {
+      "name": "head",
+      "index": 0
+    },
+    {
+      "name": "handle",
+      "index": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "item": "exile_tinkers:damper_crossbow",
+  "act": 5,
+  "archetype": "ranged",
+  "source": "buy",
+  "seller": "exile_legends:emporium",
+  "price": 3800
+}

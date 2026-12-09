@@ -13,7 +13,8 @@
   "combo": "exile_core:combo/gps",
   "parts": [
     "tide:pocket_watch",
-    "tide:depth_meter"
+    "tide:depth_meter",
+    "exile_core:brass_compass"
   ],
   "cost": [
     {

@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:gale_rider",
+  "kind": "monster",
+  "act": 5,
+  "level": 400,
+  "habitat": ["minecraft:overworld", "exile_wilderness:welkin"],
+  "drops": "exile_frontier:entities/gale_rider",
+  "weaknesses": ["piercing", "ranged"],
+  "resistances": ["lightning", "fall"],
+  "lore": "exile_frontier.bestiary.gale_rider.lore",
+  "behaviour": "exile_frontier.bestiary.gale_rider.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 3, "reveals": ["habitat", "level", "health"]},
+    {"at": 6, "reveals": ["drops"]},
+    {"at": 10, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 15, "reveals": ["lore"]}
+  ]
+}

@@ -52,6 +52,12 @@
     "exile_frontier:keepers_crucible",
     "exile_frontier:glimmer_crystal",
     "exile_frontier:glyph_tile",
-    "exile_frontier:trial_plate"
+    "exile_frontier:trial_plate",
+    "exile_frontier:depleted_resonance_crystal",
+    "exile_frontier:depleted_resonance_cluster",
+    "exile_frontier:bell_mould",
+    "exile_frontier:casting_ladle",
+    "exile_frontier:bell_spout",
+    "exile_frontier:bell_jack"
   ]
 }

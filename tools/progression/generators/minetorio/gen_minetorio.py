@@ -32,7 +32,7 @@ BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("mineto
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 NS = "minetorio"
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75}
-BAND = {3: "20-28", 4: "28-36", 5: "36-45", 6: "45-55", 7: "55-65", 8: "65-75"}
+BAND = {3: "200-280", 4: "280-360", 5: "360-450", 6: "450-550", 7: "550-650", 8: "650-750"}
 PRINCIPLE = "README § Principles (many roads, each distinct)"
 
 # --- cut: the pack already has a road from the same lens with the same verb (families/factory-sim.md, "Cut") -------

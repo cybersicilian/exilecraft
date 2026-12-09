@@ -27,10 +27,20 @@ public final class LevelTerrain implements Terrain {
     private static final TagKey<Biome> MOUNTAIN = c("is_mountain");
     private static final TagKey<Biome> FOREST = c("is_forest");
 
+    private static final Ground[] GROUND = Ground.values();
+    /**
+     * Tiles of ground held at most: 4096 × 4 KiB = 16 MiB, most of the map at once. A biome read costs a full climate
+     * sample (on the sphere, through the ring, Lithostitched, Blueprint and Biolith layers), and the region survey and
+     * place index read the same quarts many times over (river scans step 2 blocks on a 4-block grid; neighbouring border
+     * scans overlap): uncached it held a new world's history for over eight minutes (2026-12-04).
+     */
+    private static final int TILES = 4096;
+
     private final ChunkGenerator generator;
     private final RandomState random;
     private final TerrainHeight heights;
     private final Map<Holder<Biome>, Ground> grounds = new ConcurrentHashMap<>();
+    private final QuartCache quarts = new QuartCache(TILES, this::read);
 
     LevelTerrain(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
         this.generator = generator;
@@ -40,8 +50,13 @@ public final class LevelTerrain implements Terrain {
 
     @Override
     public Ground ground(int x, int z) {
-        Holder<Biome> b = generator.getBiomeSource().getNoiseBiome(x >> 2, seaLevel() >> 2, z >> 2, random.sampler());
-        return grounds.computeIfAbsent(b, LevelTerrain::classify);
+        return GROUND[quarts.at(x >> 2, z >> 2)];
+    }
+
+    /** The ground of the biome at a quart, uncached: a full climate read through every biome-source layer. */
+    private int read(int qx, int qz) {
+        Holder<Biome> b = generator.getBiomeSource().getNoiseBiome(qx, seaLevel() >> 2, qz, random.sampler());
+        return grounds.computeIfAbsent(b, LevelTerrain::classify).ordinal();
     }
 
     @Override

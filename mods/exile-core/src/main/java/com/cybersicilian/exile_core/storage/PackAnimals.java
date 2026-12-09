@@ -2,12 +2,18 @@ package com.cybersicilian.exile_core.storage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
+import com.cybersicilian.exile_core.vehicle.Vehicles;
+import net.minecraft.world.entity.Leashable;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.Container;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -28,7 +34,9 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
  * {@code compat.ContraptionStores}) count wherever the contraption stands, riding or parked.
  */
 public final class PackAnimals {
-    private static final ResourceLocation SUPPLY_CART = ResourceLocation.fromNamespaceAndPath("astikorcartsredux", "supply_cart");
+    /** Carts and barrows whose own inventory counts as nearby storage: AstikorCarts' supply and hand carts, the wheelbarrow. */
+    public static final TagKey<EntityType<?>> MOBILE_STORAGE =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("exile_core", "mobile_storage"));
     public record MobileStorage(Entity entity, IItemHandler handler) {}
 
     /** Another kind of moving storage: adds what stands in {@code box} to {@code out}. Called on the server only. */
@@ -69,18 +77,53 @@ public final class PackAnimals {
         return out;
     }
 
-    /** Pack animals, supply carts and the {@link #addSource} kinds, with their position for the nearby-search highlight. */
+    /** Pack animals, {@link #MOBILE_STORAGE} carts and the {@link #addSource} kinds, with their position for the nearby-search highlight. */
     public static List<MobileStorage> mobileStorage(Level level, BlockPos min, BlockPos max) {
         List<MobileStorage> out = new ArrayList<>();
         for (AbstractChestedHorse animal : near(level, min, max)) out.add(new MobileStorage(animal, packs(animal)));
         if (!level.isClientSide()) {
             AABB box = AABB.encapsulatingFullBlocks(min, max);
             for (Entity entity : level.getEntities((Entity) null, box,
-                    e -> e.isAlive() && SUPPLY_CART.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())))) {
+                    e -> e.isAlive() && e.getType().is(MOBILE_STORAGE))) {
                 if (entity instanceof Container inventory) out.add(new MobileStorage(entity, new InvWrapper(inventory)));
             }
             for (Source source : SOURCES) source.collect(level, box, out);
         }
         return out;
+    }
+
+    /** Blocks out a led beast or boat is looked for: a lead snaps past ten. */
+    public static final double LEAD_REACH = 10;
+
+    /**
+     * The storage that travels with {@code p} (#1940): what they ride and what that rides (a chested mount, a chest
+     * boat or minecart, a contraption's seat), what they lead on a lead, and the carts they or any of those draw.
+     */
+    public static List<MobileStorage> hauled(Player p) {
+        List<Entity> with = new ArrayList<>();
+        for (Entity v = p.getVehicle(); v != null; v = v.getVehicle()) with.add(v);
+        with.addAll(p.level().getEntities(p, p.getBoundingBox().inflate(LEAD_REACH),
+                e -> e instanceof Leashable led && led.getLeashHolder() == p && !with.contains(e)));
+        List<Entity> drawers = new ArrayList<>(with);
+        drawers.add(p);
+        for (Entity drawer : drawers) Vehicles.drawing(drawer).filter(c -> !with.contains(c)).ifPresent(with::add);
+        List<MobileStorage> out = new ArrayList<>();
+        for (Entity e : with) storage(e).ifPresent(out::add);
+        return out;
+    }
+
+    /**
+     * One entity's moving storage: a pack animal's packs, any container entity (chest boats, chest minecarts, carts),
+     * or what an {@link #addSource} kind reads for it (a contraption's stores); empty for the rest.
+     */
+    public static Optional<MobileStorage> storage(Entity e) {
+        if (e instanceof AbstractChestedHorse animal) {
+            return carries(animal) ? Optional.of(new MobileStorage(animal, packs(animal))) : Optional.empty();
+        }
+        if (e instanceof Container inventory) return Optional.of(new MobileStorage(e, new InvWrapper(inventory)));
+        if (e.level().isClientSide()) return Optional.empty();
+        List<MobileStorage> found = new ArrayList<>();
+        for (Source source : SOURCES) source.collect(e.level(), e.getBoundingBox(), found);
+        return found.stream().filter(m -> m.entity() == e).findFirst();
     }
 }

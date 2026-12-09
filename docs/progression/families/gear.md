@@ -48,7 +48,7 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
   weapon attributes for 14 Tinkers weapons (`tconstruct/weapon_attributes/`).
 - **minecraft**: 61 vanilla gear recipes removed (every tool, weapon and armor, netherite smithing, bow, crossbow,
   shield and its decoration, mace, fishing rod, shears, flint and steel, arrow, spectral and tipped arrows, turtle shell).
-- **apotheosis / apothic_spawners**: vanilla-gear smithing upgrades and salvaging, potion charms, the book, every spawner
+- **apotheosis / apothic_spawners** (Apothic Spawners dropped 2026-12-08: structures place no spawners): vanilla-gear smithing upgrades and salvaging, potion charms, the book, every spawner
   rune and spawner modifier removed; 96 affix loot entries and 36 wanderer trades disabled (vanilla and Twilight gear,
   emerald trades); boss dungeon, rogue spawner and tome tower chests rewritten (no gear, diamonds or emeralds; coins,
   iron, gold, gem dust, rarity materials, books); the unstable spawner gives nothing.
@@ -64,7 +64,7 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
 
 Configs: `pack/config/tconstruct-common.toml` (no starting book, no gravel-to-flint, no cheap netherite, no trader ancient
 tools, no ingotless alloys), `pack/config/apotheosis/apotheosis.cfg` (manual world tiers off),
-`pack/config/apothic_spawners.cfg` (silk level -1), `pack/config/create-stuff-additions.toml` (its enchantments and drone
+`pack/config/create-stuff-additions.toml` (its enchantments and drone
 modules off), `pack/config/ftbultimine-server.snbt` (3 blocks until the Mining hook, tool required, no log stripping or
 crop harvesting), `pack/config/firstaid-server.toml` (#80: head not fatal, no sleep heal, max health unscaled and
 uncapped, injury debuffs off).
@@ -109,7 +109,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      spawn with Tinkers builds; enchantments to modifiers (Eterna tier, Quanta bonus slot or curse; Mending,
      Life-Mending and Capturing map to nothing; Twilight's fire_react, chill_aura, renewal and destruction too); gems to
      socket modifiers.
-   - Why: 96 affix loot entries are off and trial-chamber equipment tables are empty, so nothing rolls gear today.
+   - Why: 96 affix loot entries were off and trial-chamber equipment tables were empty, so nothing rolled gear.
    - Where: `mods/exile-tinkers` (#6).
    - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
    - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
@@ -118,8 +118,10 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). 2026-12-01: spawn armour too (zombies, skeletons and
      piglins wear the Tinkers piece, with the same tier table as loot, `vanilla_armor.json`). Bows, tridents and
      crossbows stay vanilla in mobs' hands (their AI checks the vanilla item), but they never drop
-     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`). Open:
-     trial-chamber tables, the Eterna/Quanta mapping.
+     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`).
+     2026-12-02: the trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; the vanilla
+     tables stand and `tools/progression/scrub_gear_loot.py` rebuilds their swords and armour as Tinkers builds, as
+     for every other table. Open: the Eterna/Quanta mapping (#1836).
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
@@ -183,7 +185,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
     - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
       `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done
       when: First Aid's medicines are hidden and Core's draughts heal parts.
-    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts.
+    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts. Tracked in #1796 (2026-12-02); `overlayMode = OFF` ships in `pack/config/firstaid-client.toml`.
 12. **Foundry stone breaker for Tinkers area tools**
     - What: Tinkers AOE tools (sledge, excavator) respect the foundry-stone breaker rule; Ultimine is excluded by tag
       already. Why: #65. Where: Core or Exile Tinkers break event. Done when: a sledge can't 3x3 foundry stone.

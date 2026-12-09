@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "handcrafted:acacia_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:bamboo_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:birch_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:dark_oak_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_desk",
+      "required": false
+    }
+  ]
+}

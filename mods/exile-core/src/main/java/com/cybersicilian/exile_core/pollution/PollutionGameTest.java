@@ -1,36 +1,49 @@
 package com.cybersicilian.exile_core.pollution;
 
+import com.cybersicilian.exile.rules.world.AirMix.Compound;
+import com.cybersicilian.exile.rules.world.AirMix.Mix;
 import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The pollution loop end to end: emitters raise a chunk's air, scrubbers lower it, with steps forced by the test. */
+/**
+ * The pollution loop end to end: emitters raise a chunk's air, scrubbers lower it, with steps forced by the test. The
+ * campfire stands in for every emitter (the vanilla furnaces are cut; tools/pollution/emitters.csv, #2490 M19).
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class PollutionGameTest {
     private PollutionGameTest() {}
 
     @GameTest(template = "empty")
-    public static void litFurnaceRaisesAir(GameTestHelper helper) {
+    public static void litCampfireRaisesAir(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
         PollutionService svc = PollutionService.INSTANCE;
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
         double before = svc.airAt(level, at);
         for (int i = 0; i < 3; i++) svc.step(level);
         double after = svc.airAt(level, at);
@@ -39,21 +52,21 @@ public final class PollutionGameTest {
                 + " chunkTracked " + svc.isTracked(level, at);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
         if (after <= before) {
-            helper.fail("A lit furnace did not raise the air: " + before + " -> " + after + why);
+            helper.fail("A lit campfire did not raise the air: " + before + " -> " + after + why);
             return;
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void coldFurnaceDoesNotPollute(GameTestHelper helper) {
+    public static void coldCampfireDoesNotPollute(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE.defaultBlockState());
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
         double emitted = PollutionService.INSTANCE.emission(level).getOrDefault(net.minecraft.world.level.ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4), 0.0);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
         if (emitted > 0) {
-            helper.fail("An unlit furnace emitted " + emitted);
+            helper.fail("An unlit campfire emitted " + emitted);
             return;
         }
         helper.succeed();
@@ -76,6 +89,134 @@ public final class PollutionGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /**
+     * Smoke follows what is worked (#977): roasting pyrite fills the chunk with sulphur dioxide (and the arsenic pyrite
+     * carries), and charcoal smoke is soot and carbon dioxide with no sulphur. The chunk's air and mix are put back.
+     */
+    /**
+     * Crops read the soot in the air, not the whole of it (#2639): heavy air that is all sulphur dioxide leaves crops at
+     * full pace, and the same air as soot slows them to the curve's floor. The chunk's air and mix are put back.
+     */
+    @GameTest(template = "empty")
+    public static void sootSlowsCropsSulphurDoesNot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        long chunk = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        double heavy = PollutionTable.INSTANCE.effects().heavy();
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, heavy, Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 1.0)));
+        double sulphurous = PollutionService.INSTANCE.cropGrowth(level, at);
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, heavy, Mix.of(Map.of(Compound.SOOT, 1.0)));
+        double sooty = PollutionService.INSTANCE.cropGrowth(level, at);
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(sulphurous >= 1.0, "sulphur dioxide alone does not slow crops (growth " + sulphurous + ")");
+        helper.assertTrue(Math.abs(sooty - PollutionTable.INSTANCE.effects().minCropGrowth()) < 1e-6,
+                "heavy soot slows them to the floor (growth " + sooty + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void roastingIsSulphurousAndCharcoalSooty(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        long chunk = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        data.set(Map.of());
+        data.setMix(Map.of());
+        Item pyrite = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "pyrite_cube"));
+        data.add(chunk, 30, AirMixes.INSTANCE.worked(List.of(new ItemStack(pyrite))));
+        Map<Compound, Double> roast = data.shares(chunk);
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, 30, AirMixes.INSTANCE.worked(List.of(new ItemStack(Items.CHARCOAL))));
+        Map<Compound, Double> charcoal = data.shares(chunk);
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(roast.getOrDefault(Compound.SULPHUR_DIOXIDE, 0.0) > 0.5, "roasting pyrite is mostly sulphur dioxide: " + roast);
+        helper.assertTrue(roast.getOrDefault(Compound.ARSENIC, 0.0) > 0, "and carries pyrite's arsenic: " + roast);
+        helper.assertTrue(charcoal.getOrDefault(Compound.SOOT, 0.0) > 0.3 && !charcoal.containsKey(Compound.SULPHUR_DIOXIDE),
+                "charcoal smoke is sooty with no sulphur: " + charcoal);
+        helper.succeed();
+    }
+
+    /**
+     * A scrubber turns the sulphur dioxide it takes into sulphuric acid (#977, #266), and a hopper can take it out. The
+     * scrubbing keeps the air's mix. Skipped without ChemLib's acid.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void scrubberMakesAcidFromSulphur(GameTestHelper helper) {
+        if (ScrubberBlockEntity.acidItem() == null) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        BlockPos rel = new BlockPos(1, 1, 1), at = helper.absolutePos(rel);
+        long chunk = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionService svc = PollutionService.INSTANCE;
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        Mix roast = Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 0.8, Compound.CARBON_DIOXIDE, 0.2));
+        svc.addAir(level, at, 300, roast);
+        helper.setBlock(rel, PollutionRegistry.SCRUBBER.get().defaultBlockState());
+        for (int i = 0; i < 10; i++) svc.step(level);
+        double so2 = data.shares(chunk).getOrDefault(Compound.SULPHUR_DIOXIDE, 0.0);
+        int acid = level.getBlockEntity(at) instanceof ScrubberBlockEntity s ? s.acid() : -1;
+        IItemHandler out = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
+        ItemStack taken = out == null ? ItemStack.EMPTY : out.extractItem(0, 1, false);
+        helper.setBlock(rel, Blocks.AIR.defaultBlockState());
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(acid >= 1, "ten steps of scrubbing sulphurous air made acid (got " + acid + ")");
+        helper.assertTrue(taken.is(ScrubberBlockEntity.acidItem()), "a hopper takes the acid out");
+        helper.assertTrue(Math.abs(so2 - 0.8) < 0.05, "scrubbing keeps the air's mix (sulphur dioxide " + so2 + ")");
+        helper.succeed();
+    }
+
+    /**
+     * Moving air keeps its makeup (#2640, the factory's vent): mercury-heavy air moved to another chunk arrives as the
+     * same mix, the source is left clean, and the cumulative total doesn't move.
+     */
+    @GameTest(template = "empty")
+    public static void movedAirKeepsItsMakeup(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos from = helper.absolutePos(new BlockPos(1, 1, 1)), to = from.offset(64, 0, 0);
+        long src = ChunkPos.asLong(from.getX() >> 4, from.getZ() >> 4), dst = ChunkPos.asLong(to.getX() >> 4, to.getZ() >> 4);
+        PollutionService svc = PollutionService.INSTANCE;
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        data.add(src, -1e9);
+        data.add(dst, -1e9);
+        svc.addAir(level, from, 200, Mix.of(Map.of(Compound.MERCURY, 0.6, Compound.SOOT, 0.4)));
+        double before = data.cumulative();
+        double moved = svc.move(level, from, level, to, 1e9);
+        double left = data.at(src), arrived = data.at(dst), hg = data.shares(dst).getOrDefault(Compound.MERCURY, 0.0);
+        double after = data.cumulative();
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(Math.abs(moved - 200) < 1e-6 && left == 0, "all the air moved (" + moved + ", " + left + " left)");
+        helper.assertTrue(Math.abs(arrived - 200) < 1e-6, "it arrived whole (" + arrived + ")");
+        helper.assertTrue(Math.abs(hg - 0.6) < 1e-6, "it kept its mercury share (" + hg + ")");
+        helper.assertTrue(after == before, "a move emits nothing new");
+        helper.succeed();
+    }
+
+    private static Map<Compound, Map<Long, Double>> copy(Map<Compound, Map<Long, Double>> mix) {
+        Map<Compound, Map<Long, Double>> out = new EnumMap<>(Compound.class);
+        mix.forEach((c, m) -> out.put(c, new HashMap<>(m)));
+        return out;
     }
 
     /**

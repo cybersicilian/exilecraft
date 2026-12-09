@@ -39,12 +39,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ClayFormingBlock extends BaseEntityBlock {
     public static final MapCodec<ClayFormingBlock> CODEC = simpleCodec(ClayFormingBlock::new);
-    /** One voxel is 2 px: 8 across, 8 layers to a block. */
-    private static final VoxelShape[] SHAPES = new VoxelShape[ClayPattern.MAX_LAYERS + 1];
-
-    static {
-        for (int i = 0; i <= ClayPattern.MAX_LAYERS; i++) SHAPES[i] = box(0, 0, 0, 16, Math.max(1, i * 2), 16);
-    }
+    /** Before the block entity is there: a thin pad. One voxel is 2 px: 8 across, 8 layers to a block. */
+    private static final VoxelShape PAD = box(0, 0, 0, 16, 1, 16);
 
     public ClayFormingBlock(Properties props) { super(props); }
 
@@ -59,10 +55,7 @@ public class ClayFormingBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        if (level.getBlockEntity(pos) instanceof ClayFormingBlockEntity be) {
-            return SHAPES[Mth.clamp(be.outlineLayers(), 1, ClayPattern.MAX_LAYERS)];
-        }
-        return SHAPES[1];
+        return level.getBlockEntity(pos) instanceof ClayFormingBlockEntity be ? be.aimShape() : PAD;
     }
 
     @Override
@@ -143,7 +136,7 @@ public class ClayFormingBlock extends BaseEntityBlock {
     }
 
     /** The voxel column (x, z) under the point aimed at, nudged into the block from the face hit. */
-    static int[] column(BlockHitResult hit, BlockPos pos) {
+    public static int[] column(BlockHitResult hit, BlockPos pos) {
         Vec3 n = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
         Vec3 p = hit.getLocation().subtract(n.scale(0.01));
         int x = Mth.clamp(Mth.floor((p.x - pos.getX()) * ClayPattern.SIZE), 0, ClayPattern.SIZE - 1);

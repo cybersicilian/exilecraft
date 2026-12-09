@@ -1,0 +1,105 @@
+{
+  "format_version": 2,
+  "items": {
+    "cgs:flintlock": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:revolver": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:shotgun": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:gatling": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:nailgun": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:blazegun": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:launcher": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:launcher_auto": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:item_launcher": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "cgs:ballistazooka": {
+      "animations": {
+        "pose": "exile.combat.gun_held"
+      }
+    },
+    "minecraft:bow": {
+      "animations": {
+        "useitem": "exile.combat.bow_draw"
+      }
+    },
+    "minecraft:crossbow": {
+      "animations": {
+        "crossbow": "exile.combat.crossbow_crank"
+      }
+    },
+    "minecraft:trident": {
+      "animations": {
+        "trident": "exile.combat.throw_windup"
+      }
+    },
+    "minecraft:shield": {
+      "animations": {
+        "shield_pose": "exile.combat.shield_raised"
+      }
+    },
+    "minecraft:snowball": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    },
+    "minecraft:egg": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    },
+    "minecraft:ender_pearl": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    },
+    "minecraft:splash_potion": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    },
+    "minecraft:lingering_potion": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    },
+    "minecraft:wind_charge": {
+      "animations": {
+        "throwable": "exile.combat.throw_flick"
+      }
+    }
+  }
+}

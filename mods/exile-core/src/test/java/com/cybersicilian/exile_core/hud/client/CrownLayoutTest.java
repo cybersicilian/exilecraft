@@ -26,16 +26,29 @@ class CrownLayoutTest {
             assertTrue(CrownLayout.bigY(h) + CrownLayout.BIG_H < CrownLayout.thinY(h));
             assertTrue(CrownLayout.thinY(h) + CrownLayout.THIN_H < h - 22);
             assertTrue(CrownLayout.rowY(h, 0) + HudGlyph.SIZE < CrownLayout.bigY(h));
-            assertTrue(CrownLayout.skillY(h) + CrownLayout.SKILL_ICON < CrownLayout.bigY(h));
         }
     }
 
     @Test
-    void secondaryRowsKeepClearOfTheSkillLine() {
+    void eachVitalsGlyphStandsClearOfItsBarTheOtherGlyphAndTheHotbar() {
         for (int[] win : WINDOWS) {
-            int skillEnd = CrownLayout.skillX(win[0]) + CrownLayout.SKILL_ICON + CrownLayout.SKILL_GAP + CrownLayout.SKILL_W;
-            assertTrue(CrownLayout.rowLineX(win[0], true) + CrownLayout.ROW_W < CrownLayout.skillX(win[0]));
-            assertTrue(CrownLayout.rowLineX(win[0], false) > skillEnd);
+            int w = win[0], h = win[1], mid = w / 2;
+            int left = CrownLayout.vitalX(w, true), right = CrownLayout.vitalX(w, false);
+            assertEquals(mid - left, right + CrownLayout.VITAL_W - mid);
+            // A bar's frame reaches a pixel past it; a glyph's shadow a pixel right and down.
+            assertTrue(CrownLayout.rowGlyphX(w, true) + HudGlyph.SIZE + 1 <= left - 1);
+            assertTrue(right + CrownLayout.VITAL_W + 1 < CrownLayout.rowGlyphX(w, false));
+            int big = CrownLayout.vitalGlyphY(h, true), thin = CrownLayout.vitalGlyphY(h, false);
+            assertTrue(big + HudGlyph.SIZE + 1 <= thin);
+            assertTrue(thin + HudGlyph.SIZE <= h - 22);
+            assertTrue(CrownLayout.rowY(h, 0) + HudGlyph.SIZE + 1 < big);
+        }
+    }
+
+    @Test
+    void secondaryRowsKeepClearOfEachOther() {
+        for (int[] win : WINDOWS) {
+            assertTrue(CrownLayout.rowLineX(win[0], true) + CrownLayout.ROW_W < CrownLayout.rowLineX(win[0], false));
             assertTrue(CrownLayout.rowLineX(win[0], false) + CrownLayout.ROW_W < CrownLayout.rowGlyphX(win[0], false));
         }
     }

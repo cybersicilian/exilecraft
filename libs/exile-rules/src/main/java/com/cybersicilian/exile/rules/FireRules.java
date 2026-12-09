@@ -57,6 +57,16 @@ public final class FireRules {
     }
 
     /**
+     * How many pieces a kiln's next fuel load wants, so a hauler brings them in one trip (#2818): with the energy met,
+     * the kindling it still lacks; else enough fuel worth {@code unitEnergy} a piece to meet {@code need}. At least 1.
+     */
+    public static int kilnLoad(int energy, int need, int kindling, int minKindling, int unitEnergy) {
+        if (energy >= need) return Math.max(1, Math.max(1, minKindling) - kindling);
+        if (unitEnergy <= 0) return 1;
+        return Math.max(1, (int) (((long) need - energy + unitEnergy - 1) / unitEnergy));
+    }
+
+    /**
      * The pit kiln's fill stage: 0 nothing in yet, 1 under half, 2 half or more (or full without kindling), 3 ready.
      * The four stages map onto the kiln's existing models (pieces, grass, sticks, fuelled).
      */

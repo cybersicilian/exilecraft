@@ -2,7 +2,7 @@
   "entity": "deeperdarker:stalker",
   "kind": "boss",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "deeperdarker:ancient_temple"
   ],

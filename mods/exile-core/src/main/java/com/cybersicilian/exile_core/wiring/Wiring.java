@@ -112,6 +112,7 @@ public final class Wiring {
         if (!FMLEnvironment.production) modBus.addListener(TestBatteries::register);
         modBus.addListener(Wiring::creativeTabs);
         NeoForge.EVENT_BUS.addListener(WireWrench::onUse);
+        NeoForge.EVENT_BUS.addListener(WireCutters::onUse);   // strands come out with the wire cutters (#2690)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.wiring.client.WiringClient.init(modBus);
     }
 

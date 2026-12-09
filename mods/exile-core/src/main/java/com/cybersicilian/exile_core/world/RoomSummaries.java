@@ -35,10 +35,16 @@ public final class RoomSummaries {
      * first open cell beside it, above first. Null when no cell beside it is open.
      */
     public static RoomSummary around(Level level, BlockPos pos) {
+        RoomScan.Room room = roomAround(level, pos, RoomScan.DEFAULT_MAX_VOLUME);
+        return room == null ? null : of(level, room);
+    }
+
+    /** The scanned room around {@code pos}, found as {@link #around} finds it, up to {@code maxVolume}; null when none is open. */
+    public static RoomScan.Room roomAround(Level level, BlockPos pos, int maxVolume) {
         LevelBlockGrid grid = new LevelBlockGrid(level);
         BlockPos start = openCellAt(grid, pos);
         if (start == null) return null;
-        return of(level, RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()), RoomScan.DEFAULT_MAX_VOLUME));
+        return RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()), maxVolume);
     }
 
     private static BlockPos openCellAt(LevelBlockGrid grid, BlockPos pos) {
@@ -84,6 +90,6 @@ public final class RoomSummaries {
         }
         int light = room.interior().isEmpty() ? 0 : (int) (lightSum / room.interior().size());
         return new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
-                room.doors().size(), crops, climate.effects(room, crops));
+                room.doorCount(), crops, climate.effects(room, crops));
     }
 }

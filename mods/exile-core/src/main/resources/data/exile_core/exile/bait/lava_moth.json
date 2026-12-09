@@ -1,0 +1,8 @@
+{
+  "_comment": "Live bait (#2188): the lava moth in Bok's fireproof net is the one critter that baits a hook in lava; a spent one leaves the net.",
+  "item": "butterflies:fireproof_butterfly_net_lava",
+  "speed_bonus": 1,
+  "luck_bonus": 1,
+  "lavaproof": true,
+  "leaves": "butterflies:fireproof_butterfly_net"
+}

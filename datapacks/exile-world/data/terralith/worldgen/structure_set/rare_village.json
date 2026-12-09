@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 232.9 attempts on the ball at spacing 46: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): the generated settlements (exile_command:settlement_*) stand instead (#131, #2698). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -17,15 +17,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 1798451114,
     "spacing": 46,
     "separation": 18,
-    "exclusion_zone": {
-      "other_set": "minecraft:villages",
-      "chunk_count": 8
-    },
-    "globe": "minecraft:overworld"
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:Terralith_1.21.1_v2.6.2_Neoforge.jar",

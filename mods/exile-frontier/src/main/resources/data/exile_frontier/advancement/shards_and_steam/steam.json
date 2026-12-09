@@ -16,9 +16,9 @@
     "description": {
       "translate": "exile_frontier.adv.shards_and_steam.steam.desc"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
@@ -42,7 +42,7 @@
       "conditions": {
         "trigger": "place",
         "match": "create:steam_engine",
-        "count": 1
+        "count": 2
       }
     },
     "after": {
@@ -50,7 +50,8 @@
       "conditions": {
         "advancements": [
           "exile_frontier:shards_and_steam/bellbronze",
-          "exile_frontier:shards_and_steam/precision"
+          "exile_frontier:shards_and_steam/precision",
+          "exile_frontier:shards_and_steam/grey_metals"
         ],
         "any": false
       }

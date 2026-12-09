@@ -1,5 +1,15 @@
 {
   "gui.celestech.fluidos.causa.apagada": "Switched off. Use the switch on the left, or the power control in Settings.",
   "gui.celestech.generador.pista.parado": "Stopped by power or by the switch.",
-  "gui.celestech.os.ajustes.redstone": "POWER CONTROL"
+  "gui.celestech.os.ajustes.redstone": "POWER CONTROL",
+  "block.celestech.stellar_cannon": "Portable Stellar Cannon",
+  "contenedor.celestech.canon": "Portable Stellar Cannon",
+  "mensaje.celestech.canon.sin_estructura": "The Portable Stellar Cannon is not formed: use the Holotablet on the controller to project its blueprint",
+  "gui.celestech.canon.titulo": "PORTABLE STELLAR CANNON",
+  "hud.celestech.camara.canon": "PORTABLE STELLAR CANNON - FIRE CONTROL OPTIC",
+  "jei.celestech.canon": "Portable Stellar Cannon",
+  "jei.celestech.nota.canon": "The Portable Stellar Cannon, aimed with the stellar tablet, breaks apart a star of this type: it gives its stellar matter (the amount varies) and, if it has one, its signature material.",
+  "celestech.configuration.canon": "Portable Stellar Cannon",
+  "celestech.configuration.canon.tooltip": "Portable Stellar Cannon: breaks up a star with a beam and gives stellar matter",
+  "mision.celestech.estrella_deshecha.desc": "Put the loaded tablet in the portable stellar cannon and hold the beam until the star breaks apart."
 }

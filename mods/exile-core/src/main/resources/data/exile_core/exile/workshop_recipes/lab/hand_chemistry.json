@@ -1,5 +1,5 @@
 {
-  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Saltpeter, alum and salt keep their own sources (rule 1); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
+  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Alum and salt keep their own sources (rule 1); saltpeter is made here, from night soil and potash (#1651); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
   "exile_core:lab/potash": {
     "result": {
       "item": "chemlib:potassium_carbonate_dust",
@@ -23,6 +23,34 @@
       "chemistry.quick_leach": "half_time"
     },
     "xp": 3
+  },
+  "exile_core:lab/saltpeter": {
+    "_note": "The nitre bed (#1651): rotted night soil's nitrates leached in the tub's water, potash added so potassium nitrate crystallises as the liquor dries over the fire. The pack's one saltpeter is ChemLib's (#c:dusts/saltpeter); Create's crushing of dirt (TFMG) is the Act 1 road.",
+    "result": {
+      "item": "chemlib:potassium_nitrate_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_core:night_soil",
+        "count": 2
+      },
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 25,
+    "calories": 15,
+    "first_xp": 30,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 4
   },
   "exile_core:lab/tannin": {
     "result": {
@@ -242,7 +270,8 @@
     "first_xp": 40,
     "smoke": 3,
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   },
@@ -271,7 +300,10 @@
     "seconds": 30,
     "calories": 20,
     "first_xp": 40,
-    "xp": 8
+    "xp": 8,
+    "perks": {
+      "chemistry.double_distil": "one_more"
+    }
   },
   "exile_core:lab/silver": {
     "result": {
@@ -333,7 +365,8 @@
     "first_xp": 40,
     "smoke": 2,
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   },
@@ -365,7 +398,42 @@
       }
     ],
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
+    },
+    "xp": 6
+  },
+  "exile_core:lab/aqua_fortis": {
+    "result": {
+      "item": "chemlib:nitric_acid",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:dusts/saltpeter"
+      },
+      {
+        "item": "chemlib:iron_ii_sulfate_dust"
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "byproducts": [
+      {
+        "item": "chemlib:iron_oxide_dust",
+        "count": 1
+      }
+    ],
+    "first_xp": 40,
+    "smoke": 4,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   }

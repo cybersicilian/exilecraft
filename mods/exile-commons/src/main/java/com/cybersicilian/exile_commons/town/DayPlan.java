@@ -29,6 +29,27 @@ public final class DayPlan {
         return Phase.WAKE;
     }
 
+    /**
+     * The day time (ticks, 0 = sunrise) at which vanilla's clock shows this time of day (its celestial angle: 0 noon,
+     * 0.5 midnight), so a town on a clock of its own ({@code TownClock}: the local sun, a cavern's lamp-day) keeps the
+     * same plan as one on the world clock. Inverts vanilla's {@code DimensionType.timeOfDay} smoothing by bisection.
+     */
+    public static long dayTicks(double timeOfDay) {
+        double t = timeOfDay - Math.floor(timeOfDay), lo = 0, hi = 1;
+        for (int i = 0; i < 40; i++) {
+            double mid = (lo + hi) / 2;
+            if ((mid * 2 + 0.5 - Math.cos(mid * Math.PI) / 2) / 3 < t) lo = mid;
+            else hi = mid;
+        }
+        return Math.floorMod(Math.round(((lo + hi) / 2 + 0.25) * 24000), 24000L);
+    }
+
+    /** Whether vanilla calls this time of day night, in clear weather: its sky darkness ({@code skyDarken}) 4 or more. */
+    public static boolean dark(double timeOfDay) {
+        double sun = Math.max(-0.25, Math.min(0.25, Math.cos(timeOfDay * 2 * Math.PI)));
+        return (int) ((1 - (0.5 + 2 * sun)) * 11) >= 4;
+    }
+
     /** A person's own offset, from -MAX_OFFSET to MAX_OFFSET ticks. */
     public static int offset(UUID id) {
         return (int) Math.floorMod(id.getLeastSignificantBits() ^ (id.getMostSignificantBits() >>> 17), 2L * MAX_OFFSET + 1)

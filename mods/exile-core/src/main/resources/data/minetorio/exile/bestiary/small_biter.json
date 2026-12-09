@@ -2,7 +2,7 @@
   "entity": "minetorio:small_biter",
   "kind": "monster",
   "act": 3,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:overworld",
     "minetorio:biter_dimension"

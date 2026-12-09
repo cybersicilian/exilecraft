@@ -1,6 +1,7 @@
 {
   "skill": "gunnery",
   "area": "fight",
+  "importance": 2,
   "trained_by": "fighting with guns",
   "stations": "None",
   "root": {
@@ -11,12 +12,15 @@
     {
       "stat": "gunnery.damage",
       "at99": 0.5,
-      "text": "gun damage"
+      "text": "gun damage",
+      "kind": "custom"
     },
     {
-      "stat": "gunnery.reload_speed",
+      "stat": "gunnery.velocity",
       "at99": 0.3,
-      "text": "reload speed"
+      "text": "muzzle speed: your rounds drop less and reach farther",
+      "kind": "launch",
+      "shots": "#exile_core:projectiles/guns"
     }
   ],
   "unlocks": [
@@ -42,31 +46,41 @@
           "id": "snap_shot",
           "name": "Snap Shot",
           "text": "fire the instant you draw a pistol from the hotbar",
-          "level": 15
+          "level": 5,
+          "needs": "a pistol on the hotbar",
+          "how": "Draw a pistol from the hotbar and it fires at once."
         },
         {
           "id": "fan_the_hammer",
           "name": "Fan the Hammer",
           "text": "a revolver empties its cylinder in one wide burst",
-          "level": 30
+          "level": 25,
+          "needs": "a revolver",
+          "how": "Use the revolver; it empties its cylinder in one wide burst."
         },
         {
           "id": "two_guns",
           "name": "Two Guns",
-          "text": "a pistol in each hand, fired in turn",
-          "level": 50
+          "text": "fire a gun in each hand; without this, the off-hand gun won't fire beside another",
+          "level": 40,
+          "needs": "a gun in each hand",
+          "how": "Hold a gun in each hand and fire; both fire. Without the perk, the off-hand gun refuses while the main hand holds a gun."
         },
         {
           "id": "point_blank",
           "name": "Point Blank",
           "text": "a shot at arm's length staggers",
-          "level": 70
+          "level": 65,
+          "needs": "a gun",
+          "how": "Shoot a foe at arm's length to stagger it."
         },
         {
           "id": "last_round",
           "name": "Last Round",
           "text": "a sidearm kill loads one round back into it",
-          "level": 90
+          "level": 90,
+          "needs": "a sidearm",
+          "how": "Kill a foe with a sidearm and it loads one round back."
         }
       ]
     },
@@ -78,31 +92,41 @@
           "id": "rest",
           "name": "Rest",
           "text": "rest the barrel on a block for no sway and no recoil",
-          "level": 15
+          "level": 5,
+          "needs": "a gun and a block to rest on",
+          "how": "Crouch against a block with a gun to rest the barrel for no sway and no recoil."
         },
         {
           "id": "windage",
           "name": "Windage",
           "text": "the sight shows how the wind will push your round",
-          "level": 30
+          "level": 25,
+          "needs": "a gun with a sight",
+          "how": "Works by itself: your sight shows how the wind will push the round."
         },
         {
           "id": "crippling_shot",
           "name": "Crippling Shot",
           "text": "a leg hit drops a foe to a crawl",
-          "level": 50
+          "level": 40,
+          "needs": "a gun",
+          "how": "Shoot a foe in the leg to drop it to a crawl."
         },
         {
           "id": "through_and_through",
           "name": "Through and Through",
           "text": "a round passes through wood, glass and leaves",
-          "level": 70
+          "level": 65,
+          "needs": "a gun",
+          "how": "Works by itself: your rounds pass through wood, glass and leaves."
         },
         {
           "id": "one_shot",
           "name": "One Shot",
           "text": "a rested, fully aimed shot kills an unaware foe below your level outright (never a boss)",
-          "level": 90
+          "level": 90,
+          "needs": "a gun",
+          "how": "Fully aim a rested shot at an unaware foe below your level to kill it outright."
         }
       ]
     },
@@ -113,32 +137,42 @@
         {
           "id": "hip_brace",
           "name": "Hip Brace",
-          "text": "fire heavy guns while walking",
-          "level": 15
+          "text": "heavy guns fired while walking or sprinting keep standing aim, not 8 degrees of stray",
+          "level": 5,
+          "needs": "a heavy gun: gatling, launcher, ballistazooka or blazegun",
+          "how": "Works by itself: fire a heavy gun on the move and it aims as if you stood still. Without it, each shot on the move strays about 8 degrees."
         },
         {
           "id": "spin_up",
           "name": "Spin-Up",
           "text": "a gatling stays spun for a few seconds after you let go",
-          "level": 30
+          "level": 25,
+          "needs": "a gatling gun",
+          "how": "Works by itself: a gatling stays spun for a few seconds after you let go."
         },
         {
           "id": "suppress",
           "name": "Suppress",
           "text": "foes under sustained fire won't advance toward you",
-          "level": 50
+          "level": 40,
+          "needs": "a gun",
+          "how": "Keep firing at foes; they won't advance toward you."
         },
         {
           "id": "shell_shock",
           "name": "Shell Shock",
           "text": "a launcher's blast deafens foes, and they lose track of you",
-          "level": 70
+          "level": 65,
+          "needs": "a launcher",
+          "how": "Fire a launcher; the blast deafens foes and they lose track of you."
         },
         {
           "id": "backblast",
           "name": "Backblast",
           "text": "a launcher's recoil throws you back, and the blast behind you knocks foes down",
-          "level": 90
+          "level": 90,
+          "needs": "a launcher",
+          "how": "Fire a launcher; recoil throws you back and the blast behind you knocks foes down."
         }
       ]
     }

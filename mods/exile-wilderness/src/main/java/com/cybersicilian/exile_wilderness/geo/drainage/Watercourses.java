@@ -15,13 +15,20 @@ import java.util.Set;
  *   At every fork the branch that gathers the most rain keeps the course; the others are courses of their own that end
  *   there. A course that has gathered {@code riverArea} cells of rain by its end is a river, the rest streams.</li>
  *   <li>A <b>lake</b> is one connected run of cells under the same lake top that the carving floods. Water the terrain
- *   already had (sea-level water shut in by land) is left to the place index's own trace.</li>
+ *   already had (sea-level water shut in by land) is left to the place index's own trace, and a run the carving would
+ *   barely wet (fewer than {@link #CARVED_NODES} lattice nodes of its footprint under its top, as in jagged peaks where
+ *   the plan's cells saw a basin the ground doesn't have) gets no name, so the map never shows a dry lake (#1620).</li>
  * </ul>
  * A course's id is its last cell, a lake's its first cell in grid order, so ids and names depend only on the plan.
  * Pure: no Minecraft types.
  */
 public final class Watercourses {
     public static final int NONE = -1;
+    /**
+     * Ground-lattice nodes (each 8 x 8 columns) of a lake's footprint that must lie under its top for it to be named:
+     * fewer, and the carving fills a puddle at most.
+     */
+    public static final int CARVED_NODES = 2;
     /** Points along a course or over a lake, this many blocks apart. */
     public static final int STEP = 16;
 
@@ -44,6 +51,7 @@ public final class Watercourses {
     private final int[] lake;
     /** The cell upstream that keeps a cell's course (its main branch), or NONE at the source. */
     private final int[] upstream;
+    private final int lakeCount;
 
     private Watercourses(Channel channel, double riverArea, int[] course, int[] lake, int[] upstream) {
         this.channel = channel;
@@ -53,6 +61,16 @@ public final class Watercourses {
         this.course = course;
         this.lake = lake;
         this.upstream = upstream;
+        int named = 0;
+        for (int c = 0; c < lake.length; c++) {
+            named += lake[c] == c ? 1 : 0;
+        }
+        this.lakeCount = named;
+    }
+
+    /** How many lakes carry a name: the plan's lakes less the terrain's own water and the runs too small to carve. */
+    public int lakeCount() {
+        return lakeCount;
     }
 
     public static Watercourses of(Channel channel, double riverArea) {
@@ -98,7 +116,7 @@ public final class Watercourses {
                 course[path[k]] = end;
             }
         }
-        return new Watercourses(channel, riverArea, course, lakes(plan), upstream);
+        return new Watercourses(channel, riverArea, course, lakes(channel), upstream);
     }
 
     /** True where the plan runs a stream: wet, and not still water in a lake. */
@@ -110,8 +128,11 @@ public final class Watercourses {
         return plan.lake(c) != DrainagePlan.DRY && plan.grid().top(c) < plan.lake(c);
     }
 
-    /** Each flooded cell's lake id, NONE for the rest and for water the terrain already had. */
-    private static int[] lakes(DrainagePlan plan) {
+    /**
+     * Each flooded cell's lake id, NONE for the rest, for water the terrain already had and for runs too small to carve.
+     */
+    private static int[] lakes(Channel channel) {
+        DrainagePlan plan = channel.plan();
         DrainageGrid g = plan.grid();
         int n = g.cells();
         int[] lake = new int[n];
@@ -126,13 +147,41 @@ public final class Watercourses {
             for (int k : run) {
                 own &= !g.water(k);
             }
-            if (own) {
+            if (own && carves(channel, run)) {
                 for (int k : run) {
                     lake[k] = c;
                 }
             }
         }
         return lake;
+    }
+
+    /**
+     * True when at least {@link #CARVED_NODES} ground-lattice nodes inside the run's shore lie under its top, so the
+     * carving fills real water there. Stops at the count: a real lake reads a node or two of the lattice, and only a
+     * dry run in rough land reads its whole footprint (nodes the channel's fitting reads anyway, then keeps).
+     */
+    private static boolean carves(Channel channel, int[] run) {
+        DrainagePlan plan = channel.plan();
+        DrainageGrid g = plan.grid();
+        int per = Math.max(1, g.cell() / TerrainLattice.STEP);
+        int wet = 0;
+        for (int c : run) {
+            int top = plan.lake(c);
+            int x0 = g.origin() + g.col(c) * g.cell();
+            int z0 = g.origin() + g.row(c) * g.cell();
+            for (int b = 0; b < per; b++) {
+                for (int a = 0; a < per; a++) {
+                    int x = x0 + a * TerrainLattice.STEP + TerrainLattice.STEP / 2;
+                    int z = z0 + b * TerrainLattice.STEP + TerrainLattice.STEP / 2;
+                    if (channel.lakeAt(x, z) != DrainagePlan.DRY && channel.groundNode(x, z) < top
+                            && ++wet >= CARVED_NODES) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /** The flooded cells joined to start under the same lake top. */
@@ -195,8 +244,9 @@ public final class Watercourses {
                 }
                 int k = cols.index(x + dx, z + dz);
                 Ref r = null;
-                if (cols.level[k] != DrainagePlan.DRY && cols.owner[k] >= 0 && course[cols.owner[k]] != NONE) {
-                    r = courseRef(course[cols.owner[k]]);
+                int run = cols.level[k] == DrainagePlan.DRY ? NONE : courseOf(cols.owner[k]);
+                if (run != NONE) {
+                    r = courseRef(run);
                 } else if (cols.lake[k] != DrainagePlan.DRY) {
                     int c = channel.cellAt(x + dx, z + dz);
                     r = c >= 0 && lake[c] != NONE ? new Ref(Kind.LAKE, lake[c]) : null;
@@ -208,6 +258,22 @@ public final class Watercourses {
             }
         }
         return best;
+    }
+
+    /**
+     * The course a painted column's water belongs to, NONE when none. A reach flowing into a cell is owned by the cell
+     * upstream; when that cell has no course (a lake's outlet: wet, but still water at its own level), the water is
+     * already the downstream cell's stream, so it takes that cell's course rather than going unnamed (#2562).
+     */
+    private int courseOf(int owner) {
+        if (owner < 0) {
+            return NONE;
+        }
+        if (course[owner] != NONE) {
+            return course[owner];
+        }
+        int down = plan.parent(owner);
+        return down >= 0 ? course[down] : NONE;
     }
 
     /** The nearest body of a kind within radius of (x, z), by its cells' nodes; null when there is none. */

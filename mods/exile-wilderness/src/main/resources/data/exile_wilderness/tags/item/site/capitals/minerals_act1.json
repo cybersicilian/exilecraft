@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "exile_core:alum",
+      "required": false
+    },
+    {
+      "id": "exile_core:beryl_crystal",
+      "required": false
+    },
+    {
+      "id": "exile_core:geode_nodule",
+      "required": false
+    },
+    {
+      "id": "exile_core:malachite",
+      "required": false
+    },
+    {
+      "id": "exile_core:pyrite_cube",
+      "required": false
+    },
+    {
+      "id": "exile_core:quartz_point",
+      "required": false
+    },
+    {
+      "id": "exile_core:rock_salt",
+      "required": false
+    },
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    }
+  ]
+}

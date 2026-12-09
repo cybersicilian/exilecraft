@@ -20,6 +20,14 @@ public interface CrimeAccess {
     /** Who owns the block at {@code pos} (a townsperson, a settlement, a house), so taking from it is a crime. */
     Optional<UUID> ownerOf(ServerLevel level, BlockPos pos);
 
+    /**
+     * The owner's name as players see it (a townsperson's name, a town's), for the look-at panel and container screens
+     * (docs/crime/README.md step 1). Empty when the owner has no name to show.
+     */
+    default Optional<net.minecraft.network.chat.Component> ownerName(ServerLevel level, UUID owner) {
+        return Optional.empty();
+    }
+
     /** Until the law is installed: nothing is owned and reports go nowhere. */
     CrimeAccess NONE = new CrimeAccess() {
         public void report(ServerLevel level, BlockPos pos, Crime crime, List<UUID> witnesses) {}

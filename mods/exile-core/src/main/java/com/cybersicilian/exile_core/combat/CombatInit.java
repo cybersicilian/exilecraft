@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
  * Wires gear-asks-for-skill (the wield config, table, held-weapon checks and the GameTest), the max-health ceiling,
- * party scaling and the per-player boss shares.
+ * party scaling (bosses, and ordinary mobs by players near at spawn) and the per-player boss shares.
  */
 public final class CombatInit {
     private CombatInit() {}
@@ -16,9 +16,11 @@ public final class CombatInit {
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, CombatConfig.SPEC, "exile_core-combat.toml");
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(WieldGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(PartyMobsGameTest.class));
         NeoForge.EVENT_BUS.register(new Wielding());
         HealthCeiling.lift();
         NeoForge.EVENT_BUS.addListener(PartyScaling::onIncomingDamage);
+        PartyMobs.init();
         BossShares.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(WieldTable.INSTANCE));
     }

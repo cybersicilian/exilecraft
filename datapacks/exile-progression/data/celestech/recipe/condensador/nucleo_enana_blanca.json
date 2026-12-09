@@ -1,0 +1,36 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "enana_blanca"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 8,
+      "item": "celestech:degenerate_matter"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 500,
+      "tag": "c:helium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "enana_blanca"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 900,
+  "type": "celestech:condensador"
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "defaults": {
+    "better_combat": {
+      "enabled": true,
+      "transition_seconds": 0.1,
+      "locomotion_retain": 0.35,
+      "animations": {
+        "bettercombat:one_handed_slash_horizontal_right": {
+          "clip": "exile.combat.melee_slash_right",
+          "impact_time": 0.32
+        },
+        "bettercombat:one_handed_slash_horizontal_left": {
+          "clip": "exile.combat.melee_slash_left",
+          "impact_time": 0.32
+        },
+        "bettercombat:one_handed_stab": {
+          "clip": "exile.combat.melee_stab",
+          "impact_time": 0.28
+        },
+        "bettercombat:two_handed_slash_vertical_right": {
+          "clip": "exile.combat.melee_overhead",
+          "impact_time": 0.45
+        },
+        "bettercombat:one_handed_slam": {
+          "clip": "exile.combat.melee_overhead",
+          "impact_time": 0.45
+        }
+      }
+    }
+  }
+}

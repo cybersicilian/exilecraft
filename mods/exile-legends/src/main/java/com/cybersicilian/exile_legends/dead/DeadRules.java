@@ -20,12 +20,12 @@ public final class DeadRules {
 
     /** Buried on time if laid to rest within the grace days. */
     public static boolean onTime(Departed d, long day) {
-        return day - d.diedDay <= GRACE_DAYS;
+        return day - d.bodyDay() <= GRACE_DAYS;
     }
 
     /** Unburied past the grace days: their shade may walk. */
     public static boolean restless(Departed d, long day) {
-        return !d.buried() && day - d.diedDay > GRACE_DAYS;
+        return !d.buried() && !d.risen && day - d.bodyDay() > GRACE_DAYS;
     }
 
     public static boolean townHasRestless(Collection<Departed> dead, UUID town, long day) {

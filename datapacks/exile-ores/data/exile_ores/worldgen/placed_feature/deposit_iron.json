@@ -9,7 +9,7 @@
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 64
+      "chance": 17
     },
     {
       "type": "minecraft:in_square"
@@ -21,6 +21,14 @@
     {
       "type": "exile_wilderness:ring",
       "from": "frontier"
+    },
+    {
+      "type": "exile_wilderness:country_rock",
+      "rocks": [
+        "minecraft:stone",
+        "minecraft:smooth_basalt",
+        "bloomingnature:cragstone"
+      ]
     },
     {
       "type": "minecraft:biome"

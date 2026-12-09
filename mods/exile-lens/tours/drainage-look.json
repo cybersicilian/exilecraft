@@ -1,5 +1,5 @@
 {
-  "_comment": "Running water and names up close (docs/worldgen.md, Water; #1582): from points in each ring, right over the nearest stream looking down, /exile_wilderness drainage here (the water laid below and its heading, the stream's name); a boat and a stick dropped on a stream, their positions read twice to see them drift. Run: ./gradlew :exile-wilderness:jar :exile-lens:runClient -PlensTour=drainage-look.",
+  "_comment": "Running water and names up close (docs/worldgen.md, Water; #1582): from points in each ring, right over the nearest stream looking down, /exile_wilderness drainage here (the water laid below and its heading, the stream's name); from beside a stream, looking along it at its banks, spills and falls; from further off and higher, a stream's valley, the nearest river's and the nearest steep run's falls; a boat and a stick dropped on a stream, their positions read twice to see them drift. Run: ./gradlew :exile-wilderness:jar :exile-lens:runClient -PlensTour=drainage-look.",
   "render_distance": 12,
   "wait_ticks": 200,
   "setup": [
@@ -17,6 +17,18 @@
     {"name": "above-w6600", "commands": ["tp @s -6600 200 0", "exile_wilderness drainage nearest stream above", "exile_wilderness drainage here"]},
     {"name": "above-n8900", "commands": ["tp @s 0 200 -8900", "exile_wilderness drainage nearest stream above", "exile_wilderness drainage here"]},
     {"name": "low-e2100", "commands": ["tp @s 2100 200 0", "exile_wilderness drainage nearest stream tp", "tp @s ^ ^ ^16"]},
+    {"name": "side-centre", "commands": ["tp @s 0 200 0", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-e2100", "commands": ["tp @s 2100 200 0", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-s4200", "commands": ["tp @s 0 200 4200", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-w6600", "commands": ["tp @s -6600 200 0", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-n8900", "commands": ["tp @s 0 200 -8900", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-e1200", "commands": ["tp @s 1200 200 600", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "side-s2600", "commands": ["tp @s -500 200 2600", "exile_wilderness drainage nearest stream tp", "tp @s ~-9 ~7 ~-9 facing ~ ~-1 ~"]},
+    {"name": "wide-centre", "commands": ["tp @s 0 200 0", "exile_wilderness drainage nearest stream tp", "tp @s ~-22 ~16 ~-22 facing ~ ~-2 ~"]},
+    {"name": "river-e2100", "commands": ["tp @s 2100 200 0", "exile_wilderness drainage nearest river tp", "tp @s ~-22 ~14 ~-22 facing ~ ~-2 ~"]},
+    {"name": "river-s4200", "commands": ["tp @s 0 200 4200", "exile_wilderness drainage nearest river tp", "tp @s ~-22 ~14 ~-22 facing ~ ~-2 ~"]},
+    {"name": "fall-centre", "commands": ["tp @s 0 200 0", "exile_wilderness drainage nearest fall tp", "tp @s ~-14 ~6 ~-14 facing ~ ~-4 ~"]},
+    {"name": "fall-w6600", "commands": ["tp @s -6600 200 0", "exile_wilderness drainage nearest fall tp", "tp @s ~-14 ~6 ~-14 facing ~ ~-4 ~"]},
     {"name": "drift-start", "commands": [
       "tp @s 2100 200 0", "exile_wilderness drainage nearest stream above",
       "execute at @s run summon minecraft:boat ~ ~-8 ~",

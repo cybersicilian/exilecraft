@@ -1,0 +1,11 @@
+{
+  "kind": "delivery",
+  "with": "person",
+  "days": 6,
+  "days_of_use": 2,
+  "below": 0.6,
+  "min_regard": 5,
+  "reward": { "pay": 1.2, "regard": 4 },
+  "penalty": 4,
+  "tags": { "done": ["errands:carried_for_town"], "failed": ["errands:let_town_down"] }
+}

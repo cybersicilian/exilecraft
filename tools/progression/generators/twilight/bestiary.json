@@ -514,7 +514,7 @@
   },
   "twilightforest:naga": {
     "kind": "boss",
-    "level": 26,
+    "level": 260,
     "habitat": [
       "twilightforest:naga_courtyard"
     ],
@@ -523,7 +523,7 @@
   },
   "twilightforest:lich": {
     "kind": "boss",
-    "level": 30,
+    "level": 300,
     "habitat": [
       "twilightforest:lich_tower"
     ],
@@ -532,7 +532,7 @@
   },
   "twilightforest:minoshroom": {
     "kind": "boss",
-    "level": 32,
+    "level": 320,
     "habitat": [
       "twilightforest:labyrinth"
     ],
@@ -541,7 +541,7 @@
   },
   "twilightforest:hydra": {
     "kind": "boss",
-    "level": 36,
+    "level": 360,
     "habitat": [
       "twilightforest:hydra_lair"
     ],
@@ -550,7 +550,7 @@
   },
   "twilightforest:knight_phantom": {
     "kind": "boss",
-    "level": 36,
+    "level": 360,
     "habitat": [
       "twilightforest:knight_stronghold"
     ],
@@ -559,7 +559,7 @@
   },
   "twilightforest:ur_ghast": {
     "kind": "boss",
-    "level": 42,
+    "level": 420,
     "habitat": [
       "twilightforest:dark_tower"
     ],
@@ -568,7 +568,7 @@
   },
   "twilightforest:alpha_yeti": {
     "kind": "boss",
-    "level": 40,
+    "level": 400,
     "habitat": [
       "twilightforest:yeti_cave"
     ],
@@ -577,7 +577,7 @@
   },
   "twilightforest:snow_queen": {
     "kind": "boss",
-    "level": 46,
+    "level": 460,
     "habitat": [
       "twilightforest:aurora_palace"
     ],

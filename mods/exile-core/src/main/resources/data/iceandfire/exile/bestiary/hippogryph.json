@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:hippogryph",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "#iceandfire:entity_gen/hippogryph"
+  ],
+  "drops": "iceandfire:entities/hippogryph",
+  "lore": "exile_core.bestiary.iceandfire.hippogryph.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.hippogryph.behaviour"
+}

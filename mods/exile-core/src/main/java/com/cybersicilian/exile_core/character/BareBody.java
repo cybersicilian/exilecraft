@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.storage.InventoryLock;
+import com.cybersicilian.exile_core.vanity.Vanity;
 import java.util.Map;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -11,7 +13,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Bodies some armour doesn't fit (docs/characters.md): a species with the verb {@code bare_chest} (and so on) can't
  * wear anything in that slot. The slots themselves refuse it (inventory.BodySlots, mixin.elytra.ArmorSlotElytraMixin);
- * a piece put on any other way comes off again within a second and goes back in the pack.
+ * a piece put on any other way comes off again within a second and goes back in the pack. The vanity place over that
+ * slot is barred the same way (Vanity.barred): not offered, drawn as nothing, and emptied back into the pack.
  */
 public final class BareBody {
     private static final Map<EquipmentSlot, String> VERBS = Map.of(EquipmentSlot.HEAD, "bare_head",
@@ -26,6 +29,7 @@ public final class BareBody {
     }
 
     static void tick(ServerPlayer p) {
+        Vanity.shed(p);
         if (p.isCreative()) return;
         boolean off = false;
         for (EquipmentSlot slot : VERBS.keySet()) {
@@ -37,6 +41,6 @@ public final class BareBody {
         }
         if (!off) return;
         InventoryLock.evict(p);
-        Cue.no(p);
+        Cue.no(p, Why.TURNED);
     }
 }

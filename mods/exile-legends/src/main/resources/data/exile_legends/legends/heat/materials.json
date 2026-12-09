@@ -1,6 +1,6 @@
 {
-  "_comment": "STUB heat table for heat/HeatEvents.java. Rows are a block id or #block tag with ignite_c and/or melt_c in degrees C; first match wins; 'never': true means heat never touches it. Fire is taken as 600 C and lava as 1000 C. Metals only run beside lava, ice and snow (melt_c <= 0) thaw only indoors. Materials as data (#52) replaces this table through HeatEvents.install.",
-  "sources": { "fire": 600, "lava": 1000 },
+  "_comment": "The heat table for heat/HeatEvents.java (a data pack can replace it). Rows are a block id or #block tag with ignite_c and/or melt_c in degrees C; first match wins; 'never': true means heat never touches it. Sources: fire 600 C, lava 1000 C, and a hearth (a campfire or furnace as it lights, on its side walls) 260 C, so hay by a stove catches and a plank wall does not. Metals only run beside lava, ice and snow (melt_c <= 0) thaw only in a closed warm room. Materials as data (#52) closed without block heat points, so this file is the table; HeatEvents.install can still take a lookup.",
+  "sources": { "fire": 600, "lava": 1000, "hearth": 260 },
   "materials": [
     { "match": "#exile_frontier:foundry_stone", "never": true },
     { "match": "#minecraft:logs", "ignite_c": 300 },

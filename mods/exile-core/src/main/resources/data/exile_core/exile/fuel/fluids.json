@@ -1,0 +1,11 @@
+{
+  "_comment": "Liquid and gas fuels by energy (#2502, #35, README rule 7: one fuel table): megajoules per bucket (1000 mB), by fluid id or #tag, first match wins. An engine burns a fuel at its power over this energy (FluidFuel in libs/exile-rules: one stress unit is 10 W), so Diesel Generators' engines read their burn rate from here, not from their fuel_type files (EngineBurnRateMixin); those files still set speed and strength. A fluid named here that no engine takes burns nowhere. Methane (#2601) is the biogas digester's gas: ChemLib's, tagged #c:methane, given a Diesel Generators fuel type of its own (data/exile_core/createdieselgenerators/fuel_type/methane.json); its burn_rate there is Diesel Generators' usual 0.05 and is overridden from here, which MethaneEngineGameTest checks. Figures are agent defaults on the ledger's scale (DESIGN-CALLS.md, Fluid fuel table).",
+  "fluids": {
+    "oritech:still_diesel": 24,
+    "#c:diesel": 24,
+    "#c:biodiesel": 18,
+    "#c:ethanol": 12,
+    "#c:plantoil": 10,
+    "#c:methane": 9
+  }
+}

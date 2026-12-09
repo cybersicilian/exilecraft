@@ -1,0 +1,94 @@
+{
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/major_sky_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 20,
+    "max_inclusive": 30
+  },
+  "depth": 0.75,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 340,
+    "max_inclusive": 480
+  },
+  "floor": 304,
+  "ceiling": 620,
+  "clearance": 16,
+  "lake": {
+    "chance": 1.0,
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0.3,
+      "max_exclusive": 0.45
+    },
+    "offset": 0.2,
+    "depth": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "spill": true,
+    "bed": {
+      "Name": "minecraft:mud"
+    }
+  },
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/sky_aerie",
+    "buildings": [
+      {
+        "kind": "boathouse",
+        "weight": 3
+      },
+      {
+        "kind": "drowned_dome",
+        "weight": 1
+      }
+    ]
+  },
+  "satellites": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 0,
+    "max_inclusive": 2
+  },
+  "bridges": 0.5,
+  "palette": {
+    "top": {
+      "Name": "minecraft:moss_block"
+    },
+    "filler": {
+      "Name": "minecraft:mud"
+    },
+    "body": {
+      "Name": "minecraft:stone"
+    },
+    "strata": [
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:tuff"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    "overgrown": true,
+    "wild": [
+      {
+        "Name": "exile_wilderness:cloudcotton",
+        "Properties": {
+          "age": "7"
+        }
+      }
+    ]
+  },
+  "biome": "exile_wilderness:sky_fen"
+}

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.pickpocket.PickpocketRules.Mark;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class PickpocketRulesTest {
@@ -63,6 +64,15 @@ class PickpocketRulesTest {
         assertTrue(caught(1, 0, 0.6));
         assertFalse(caught(1, 0, 0.7));
         assertTrue(catchChance(0, 99) >= FLOOR);
+    }
+
+    @Test
+    void aCleanLiftMustSlipPastTheMarkAndEveryoneWhoSees() {
+        assertEquals(0.95, cleanChance(0, List.of(), 0), 1e-9);
+        assertEquals(0.35, cleanChance(1, List.of(), 0), 1e-9);
+        assertEquals(0.95 * 0.35, cleanChance(0, List.of(1.0), 0), 1e-9);
+        assertEquals(0.80 * 0.80 * 0.80, cleanChance(1, List.of(1.0, 1.0), 99), 1e-9);
+        assertTrue(cleanChance(0.5, List.of(0.5), 60) > cleanChance(0.5, List.of(0.5), 10));
     }
 
     @Test

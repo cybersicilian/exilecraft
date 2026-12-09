@@ -50,6 +50,18 @@ class DrawGridTest {
     }
 
     @Test
+    void aCastBlankStartsFurtherAlongAndStillFinishesClean() {
+        DrawGrid.Work w = DrawGrid.Work.cast(PICK, 9, 3);
+        assertEquals(24, w.metal().count());
+        assertTrue(PICK.and(w.metal()).equals(w.metal()));
+        assertEquals(16 + DrawGrid.SLACK, w.reserve());
+        assertEquals(6, w.minBlows());
+        assertFalse(w.started());
+        DrawGrid.Work done = draw(w);
+        assertTrue(done.missing().isEmpty());
+    }
+
+    @Test
     void aBlowInsideTheLinePushesMetalTowardIt() {
         DrawGrid.Work w = laid();
         DrawGrid.Blow b = DrawGrid.blow(w, 14, 11, DrawGrid.Temp.WORKING);

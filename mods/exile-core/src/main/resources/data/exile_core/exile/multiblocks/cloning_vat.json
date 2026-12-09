@@ -1,0 +1,74 @@
+{
+  "_comment": "The cloning vat (#2360; docs/multiblocks.md \u00a7 Mekanism and Industrial Foregoing, formed): Act 10, the IF mob duplicator through genomics. Its verb: grow a creature from a genome. A glass vat (G) round a two-high cell of air (I) on a quartz frame (F), 3x3 and 3 high: the gene reader (R, west side) takes a sample (a netted critter or a sampled gene swab: use it on the reader, an empty hand takes it out); the feed barrel (O, kept, east side) holds #exile_core:clone_feed; the vat's door (D, kept, front) lets the grown creature out; the laser port (L, the controller) in the middle of the roof, where an Enderic Laser aims its beam (compat/FormedBeams); the plate (P, front of the roof) is the control part. Livestock and critters only, never bosses or townsfolk. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "L",
+  "layers": [
+    [
+      "FFF",
+      "RIO",
+      "FDF"
+    ],
+    [
+      "GGG",
+      "GIG",
+      "GDG"
+    ],
+    [
+      "FFF",
+      "FLF",
+      "FPF"
+    ]
+  ],
+  "keys": {
+    "F": [
+      "minecraft:smooth_quartz",
+      "minecraft:quartz_block",
+      "minecraft:quartz_bricks"
+    ],
+    "P": [
+      "minecraft:smooth_quartz",
+      "minecraft:quartz_block",
+      "minecraft:quartz_bricks"
+    ],
+    "L": [
+      "minecraft:smooth_quartz",
+      "minecraft:quartz_block",
+      "minecraft:quartz_bricks"
+    ],
+    "G": [
+      "minecraft:glass",
+      "#c:glass_blocks"
+    ],
+    "R": [
+      "minecraft:observer"
+    ],
+    "O": "minecraft:barrel",
+    "D": [
+      "minecraft:iron_door",
+      "#minecraft:doors"
+    ],
+    "I": "air"
+  },
+  "form": {
+    "keep": [
+      "O",
+      "D"
+    ],
+    "parts": {
+      "L": "port",
+      "R": "reader",
+      "O": "feed",
+      "D": "door",
+      "G": "vat",
+      "P": "plate",
+      "F": "frame"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

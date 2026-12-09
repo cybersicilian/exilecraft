@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 
 /** The Ledger's pen: how its pages write text, headers and bars, and draw a perk's icon. Shared by its page classes. */
 public final class LedgerInk {
@@ -65,17 +66,68 @@ public final class LedgerInk {
 
     /** A bar drawn with the pen: an inked outline with open corners, its fill hatched. */
     public static void bar(GuiGraphics g, int x, int y, int w, int h, float f, int colour) {
-        g.fill(x + 1, y, x + w - 1, y + 1, FADED);
-        g.fill(x + 1, y + h - 1, x + w - 1, y + h, FADED);
-        g.fill(x, y + 1, x + 1, y + h - 1, FADED);
-        g.fill(x + w - 1, y + 1, x + w, y + h - 1, FADED);
+        outline(g, x, y, w, h, FADED);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER_SHADE);
         int fill = Math.round((w - 2) * Math.max(0, Math.min(1, f)));
         if (fill <= 0) return;
-        g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, colour);
-        if (h < 5) return;
+        hatched(g, x + 1, y + 1, fill, h - 2, colour);
+    }
+
+    /** A box drawn with the pen: four strokes that leave its corners open. */
+    public static void outline(GuiGraphics g, int x, int y, int w, int h, int colour) {
+        g.fill(x + 1, y, x + w - 1, y + 1, colour);
+        g.fill(x + 1, y + h - 1, x + w - 1, y + h, colour);
+        g.fill(x, y + 1, x + 1, y + h - 1, colour);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, colour);
+    }
+
+    /** An area filled in with the pen: the colour laid down and hatched over, as a bar's fill is. */
+    public static void hatched(GuiGraphics g, int x, int y, int w, int h, int colour) {
+        if (w <= 0 || h <= 0) return;
+        g.fill(x, y, x + w, y + h, colour);
+        if (h < 3 || w < 2) return;
         RenderSystem.enableBlend();
-        g.blitSprite(LedgerScreen.sprite("hatch"), x + 1, y + 1, fill, h - 2);
+        g.blitSprite(LedgerScreen.sprite("hatch"), x, y, w, h);
+    }
+
+    /** The faint blue rule under each line of a diary's paper, and its red margin rule. */
+    static final int RULE = 0x2A3A5A8A, MARGIN_RULE = 0x50A03A2A;
+
+    /**
+     * Ruled paper down a column {@code w} wide: a faint rule under each of {@code rows} lines {@code line} apart, and the
+     * red margin rule {@code margin} in, where a line's mark is drawn. The Diary's, History's and Places' paper.
+     */
+    static void ruled(GuiGraphics g, int x, int y0, int w, int rows, int line, int margin) {
+        for (int i = 1; i <= rows; i++) g.fill(x, y0 + i * line - 1, x + w, y0 + i * line, RULE);
+        g.fill(x + margin - 4, y0 - 4, x + margin - 3, y0 + rows * line + 4, MARGIN_RULE);
+    }
+
+    /** A heading on ruled paper: red ink, underlined with a pen stroke on the rule beneath it. */
+    static void dated(GuiGraphics g, Font font, FormattedCharSequence c, int x, int y, int line) {
+        g.drawString(font, c, x, y + 1, RED_INK, false);
+        g.fill(x, y + line - 1, x + font.width(c), y + line, 0x998A2A1A);
+    }
+
+    /**
+     * A small mark drawn with the pen from rows of {@code #} and {@code .}, centred on ({@code cx}, {@code cy}): a map's
+     * glyph, a margin's mark.
+     */
+    static void glyph(GuiGraphics g, String[] rows, int cx, int cy, int colour) {
+        int x0 = cx - rows[0].length() / 2, y0 = cy - rows.length / 2;
+        for (int r = 0; r < rows.length; r++) {
+            for (int i = 0; i < rows[r].length(); i++) {
+                if (rows[r].charAt(i) == '#') g.fill(x0 + i, y0 + r, x0 + i + 1, y0 + r + 1, colour);
+            }
+        }
+    }
+
+    /** An item drawn half size, a margin's mark (8 px). */
+    static void smallItem(GuiGraphics g, ItemStack item, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.5f, 0.5f, 1f);
+        g.renderItem(item, 0, 0);
+        g.pose().popPose();
     }
 
     /** A slip of paper pasted to the page, {@code on} when it is the chosen one. */
@@ -116,6 +168,26 @@ public final class LedgerInk {
 
     /** A perk ({@code <skill>.<node>}) or a boon. */
     public static void perk(GuiGraphics g, String id, int x, int y) { icon(g, "perk/" + id.replace('.', '/'), x, y); }
+
+    /**
+     * A perk not found yet: its icon's shape in flat dark ink, none of its colours. One still without its own sprite
+     * shows its skill's shape instead.
+     */
+    static void silhouette(GuiGraphics g, String id, int x, int y) {
+        String path = "perk/" + id.replace('.', '/');
+        if (!has(ResourceLocation.fromNamespaceAndPath("exile_core", path))) path = "ledger/skill/" + id.substring(0, Math.max(0, id.indexOf('.')));
+        RenderSystem.enableBlend();
+        g.setColor(0.10f, 0.07f, 0.04f, 0.6f);
+        icon(g, path, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** An item not reached yet: its shape in the same flat dark ink as a locked perk. */
+    static void silhouette(GuiGraphics g, ItemStack item, int x, int y) {
+        g.setColor(0.12f, 0.09f, 0.06f, 1f);
+        g.renderFakeItem(item, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
 
     static void unlock(GuiGraphics g, Skill skill, int level, int x, int y) { icon(g, "unlock/" + skill.id() + "/" + level, x, y); }
 

@@ -1,0 +1,23 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "blade": "exile_tinkers:item/tool/file/blade",
+    "ferrule": "exile_tinkers:item/tool/file/ferrule",
+    "handle": "exile_tinkers:item/tool/file/handle"
+  },
+  "parts": [
+    {
+      "name": "blade",
+      "index": 0
+    },
+    {
+      "name": "ferrule",
+      "index": 1
+    },
+    {
+      "name": "handle",
+      "index": 2
+    }
+  ]
+}

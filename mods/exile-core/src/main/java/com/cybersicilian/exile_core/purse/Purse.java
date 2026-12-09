@@ -20,6 +20,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
@@ -28,6 +29,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -38,12 +40,17 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * The coin purse (Ian, 2026-11-29): coins live on the player, not in inventory slots. Coins picked up off the
- * ground go straight in, and coins left in the main inventory (not the hotbar) are swept in, so the purse holds one
+ * ground go straight in, coins shift-clicked out of a container go straight in (Ian, 2026-12-07; {@link #quickMove}),
+ * and coins left in the main inventory (not the hotbar) are swept in, so the purse holds one
  * amount in copper and the four coins convert on their own (100 of one make one of the next, {@link Coins}).
  * The inventory and every container screen show it as a leather purse beside the window; clicking a coin there takes
  * it out as a physical item (for a trade window, a chest, the Town Ledger or a coin pile), and clicking the purse with
  * coins on the cursor puts them back. On death the purse spills half its value, rounded up, as coin items with the
  * rest of the drops, so a gravestone keeps them with the inventory.
+ *
+ * <p>Creative players pay no coin costs (Ian, 2026-12-02): {@link #pay} and {@link #take} succeed and take nothing,
+ * and {@link #spendable} has no limit, as vanilla's anvil skips its XP cost in creative. Operators add coins with
+ * {@code /exile coins add} ({@link PurseCommand}).
  *
  * <p>Coins are whatever is in {@code #exile_core:coins/<copper|silver|gold|diamond>}; Exile Commons fills those
  * tags with its four coins, so Core never names another mod's items.
@@ -120,6 +127,7 @@ public final class Purse {
                 .playToServer(Deposit.TYPE, Deposit.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) depositCarried(p);
                 })));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> PurseCommand.register(e.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(Purse::pickup);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Purse::drops);
         NeoForge.EVENT_BUS.addListener(Purse::tick);
@@ -155,8 +163,35 @@ public final class Purse {
         sync(player);
     }
 
-    /** Takes coins (in copper) from the purse; false, and nothing taken, when it holds too little. */
+    /** Creative players pay no coin costs: their payments succeed and take nothing. Either side. */
+    public static boolean free(Player player) {
+        return player.getAbilities().instabuild;
+    }
+
+    /** What a creative player can spend: no limit, kept well below overflow when other money is added to it. */
+    public static final long UNLIMITED = Long.MAX_VALUE / 4;
+
+    /** What the purse can spend in copper: its balance, or {@link #UNLIMITED} for a creative player. */
+    public static long spendable(Player player) {
+        return free(player) ? UNLIMITED : balance(player);
+    }
+
+    /**
+     * Takes coins (in copper) from the purse to spend them; false, and nothing taken, when it holds too little. A
+     * creative player spends without the purse going down.
+     */
     public static boolean take(ServerPlayer player, long copper) {
+        if (copper < 0) return false;
+        return free(player) || remove(player, copper);
+    }
+
+    /** Gives back a payment {@link #pay} or {@link #take} made; nothing for a creative player, who paid nothing. */
+    public static void refund(ServerPlayer player, long copper) {
+        if (!free(player)) add(player, copper);
+    }
+
+    /** Moves coins (in copper) out of the purse, creative or not; false, and nothing moved, when it holds too little. */
+    private static boolean remove(ServerPlayer player, long copper) {
         long have = balance(player);
         if (copper < 0 || have < copper) return false;
         player.setData(COPPER, have - copper);
@@ -166,16 +201,16 @@ public final class Purse {
 
     /**
      * Pays a price in copper from the purse, then from loose coins in the inventory; change goes back into the
-     * purse. False, and nothing taken, when the player can't cover it.
+     * purse. False, and nothing taken, when the player can't cover it. Free for a creative player.
      */
     public static boolean pay(ServerPlayer player, long copper) {
-        if (copper <= 0) return true;
+        if (copper <= 0 || free(player)) return true;
         long loose = looseValue(player.getInventory());
         if (balance(player) + loose < copper) return false;
         if (balance(player) < copper) {
             add(player, sweep(player.getInventory(), 0));
         }
-        return take(player, copper);
+        return remove(player, copper);
     }
 
     /** What one item of this stack is worth in copper, or 0 for anything that isn't a coin or that the purse refuses. */
@@ -200,6 +235,17 @@ public final class Purse {
     public static ItemStack coin(Kind kind, int count) {
         for (Holder<Item> h : BuiltInRegistries.ITEM.getTagOrEmpty(kind.tag)) return new ItemStack(h, count);
         return ItemStack.EMPTY;
+    }
+
+    /** "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets), "0g" when empty. */
+    public static String format(long copper) {
+        Coins.Purse p = Coins.split(copper);
+        StringBuilder sb = new StringBuilder();
+        if (p.diamond() > 0) sb.append(p.diamond()).append("d ");
+        if (p.sapphire() > 0) sb.append(p.sapphire()).append("s ");
+        if (p.topaz() > 0) sb.append(p.topaz()).append("t ");
+        if (p.garnet() > 0 || sb.isEmpty()) sb.append(p.garnet()).append("g");
+        return sb.toString().trim();
     }
 
     /** An amount in copper as the fewest coin stacks, largest first. */
@@ -234,9 +280,40 @@ public final class Purse {
         int count = stack.getCount();
         player.take(entity, count);
         entity.discard();
+        clink(player);
+        add(player, each * count);
+    }
+
+    /**
+     * Shift-clicking these beads goes to the purse: they sit in a slot outside the player's own inventory (a chest,
+     * a backpack, a crafting grid, a trade window's output) and can be taken. Either side, so the client skips
+     * vanilla's move too.
+     */
+    public static boolean quickMovable(Player player, Slot slot) {
+        return !player.isSpectator() && !(slot.container instanceof Inventory)
+                && value(slot.getItem()) > 0 && slot.mayPickup(player);
+    }
+
+    /**
+     * Takes the beads in a {@link #quickMovable} slot into the purse. A result slot (a trade that pays in beads)
+     * refills after each take, so it repeats while beads keep coming, as vanilla's shift-click repeats a trade.
+     */
+    public static void quickMove(ServerPlayer player, Slot slot) {
+        long found = 0;
+        for (int i = 0; i < 64 && quickMovable(player, slot); i++) {
+            ItemStack taken = slot.safeTake(slot.getItem().getCount(), Integer.MAX_VALUE, player);
+            if (taken.isEmpty()) break;
+            found += value(taken) * taken.getCount();
+        }
+        if (found <= 0) return;
+        clink(player);
+        add(player, found);
+        player.containerMenu.broadcastChanges();
+    }
+
+    private static void clink(ServerPlayer player) {
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHAIN_STEP,
                 SoundSource.PLAYERS, 0.4F, 1.6F + player.getRandom().nextFloat() * 0.3F);
-        add(player, each * count);
     }
 
     /** On death, half the purse (rounded up) spills as coins with the rest of the drops. */
@@ -292,7 +369,7 @@ public final class Purse {
         if (!carried.isEmpty() && !ItemStack.isSameItemSameComponents(carried, coin)) return;
         int room = coin.getMaxStackSize() - carried.getCount();
         int n = (int) Math.min(Math.min(count, room), balance(player) / kind.value);
-        if (n <= 0 || !take(player, n * kind.value)) return;
+        if (n <= 0 || !remove(player, n * kind.value)) return;
         if (carried.isEmpty()) {
             coin.setCount(n);
             menu.setCarried(coin);

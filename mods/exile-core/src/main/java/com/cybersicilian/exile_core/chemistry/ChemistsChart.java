@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.alchemy.Vec2;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.workshop.ApplianceBlockEntity;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
@@ -60,6 +61,7 @@ public final class ChemistsChart {
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ElementChartData.INSTANCE));
         NeoForge.EVENT_BUS.addListener(ChemistsChart::onUse);
+        HydroactiveMetals.init();   // alkali metals burn or burst when wet (#2768)
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % POLL == 0) checkFirsts(sp);
         });
@@ -90,7 +92,7 @@ public final class ChemistsChart {
     /** Holds {@code entry}'s item to the hearth's flame; empty when the hearth is cold. */
     static Optional<ElementChart.Flame> test(ServerPlayer p, ServerLevel level, BlockPos hearth, ElementChartData.Entry entry) {
         if (!lit(level, hearth)) {
-            Cue.no(p, hearth);
+            Cue.no(p, hearth, Why.HEAT);
             Cue.mark(p, hearth.below());   // where a fire would go
             return Optional.empty();
         }

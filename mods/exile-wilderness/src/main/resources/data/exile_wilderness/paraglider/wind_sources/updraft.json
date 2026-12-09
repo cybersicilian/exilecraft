@@ -1,0 +1,7 @@
+{
+  "conditions": {
+    "block": [
+      "exile_wilderness:updraft"
+    ]
+  }
+}

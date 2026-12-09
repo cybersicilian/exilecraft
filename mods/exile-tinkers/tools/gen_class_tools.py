@@ -24,31 +24,35 @@ CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources")
 NS = "exile_tinkers"
 
 T = "tconstruct:"
+# The whip's own combo: a sideways lash each way, then an overhead crack (it used to thrust like a rapier).
+WHIP_SWING = {"attributes": {"attack_range": 4.5, "category": "whip", "attacks": [
+    {"hitbox": shape, "damage_multiplier": 1, "angle": angle, "upswing": 0.5, "animation": f"bettercombat:{anim}",
+     "swing_sound": {"id": "bettercombat:rapier_slash"}}
+    for shape, angle, anim in (("HORIZONTAL_PLANE", 90, "one_handed_swipe_horizontal_right"),
+                               ("HORIZONTAL_PLANE", 90, "one_handed_slash_horizontal_left"),
+                               ("FORWARD_BOX", 0, "one_handed_slam"))]}}
+SWINGS = {"spear": "spear", "warhammer": "hammer"}  # the two tools defined outside TOOLS, with their presets
 # name: (parts [(tinkers part, model texture name)], base stats, traits, layout slots, extra)
 TOOLS: dict[str, dict] = {
     "sling": {
         "parts": [("bowstring", "cord"), ("bow_grip", "pouch")],
         "stats": {"projectile_damage": 2.0, "velocity": 1.0, "accuracy": 0.75, "draw_speed": 1.0},
         "traits": ["exile_tinkers:slinging"], "act": 0, "skill": "archery", "melee": False, "ranged": True,
-        "name": "Sling", "desc": "A cord and pouch. Hold use to whirl it and let go to loose a stone (a loose rock or cobblestone) "
-        "from your ammo slot or bag; the longer the whirl, the harder it flies. Stones that hit a block can be "
-        "picked up again. Trains Archery.",
+        "name": "Sling", "desc": "Hold use to whirl, let go to loose a stone; longer flies harder. Trains Archery.",
     },
     "quarterstaff": {
         "parts": [("tool_binding", "top"), ("tool_binding", "bottom"), ("tool_handle", "haft")],
         "stats": {"attack_damage": 2.0, "attack_speed": 1.6, "block_amount": 10.0},
         "traits": ["tconstruct:blocking"], "act": 0, "skill": "warrior", "melee": True, "kind": "blunt",
         "bettercombat": {"parent": "bettercombat:battlestaff"},
-        "name": "Quarterstaff", "desc": "A shod haft for both hands. Quick strikes from either end, and hold use "
-        "to parry. Trains Warrior (blunt).",
+        "name": "Quarterstaff", "desc": "Quick two-handed strikes; hold use to parry. Trains Warrior (blunt).",
     },
     "mace": {
         "parts": [("hammer_head", "head"), ("tool_handle", "handle")],
         "stats": {"attack_damage": 4.0, "attack_speed": 0.9},
         "traits": ["exile_tinkers:denting"], "act": 1, "skill": "warrior", "melee": True, "kind": "blunt",
         "bettercombat": {"parent": "bettercombat:mace"},
-        "name": "Mace", "desc": "A flanged head on a short haft, one-handed. A full hit dents the foe's armour, so "
-        "the next blows land harder. Trains Warrior (blunt).",
+        "name": "Mace", "desc": "One-handed. A full hit dents armour, so the next lands harder. Trains Warrior (blunt).",
     },
     "throwing_knife": {
         "parts": [("small_blade", "blade"), ("bow_grip", "grip")],
@@ -70,21 +74,18 @@ TOOLS: dict[str, dict] = {
         "parts": [("bowstring", "lash"), ("tool_handle", "handle"), ("tool_binding", "binding")],
         "stats": {"attack_damage": 2.0, "attack_speed": 1.3},
         "traits": ["tconstruct:reach", "exile_tinkers:marking"], "act": 1, "skill": "summoning", "melee": True,
-        "kind": "whips", "bettercombat": {"parent": "bettercombat:rapier", "attributes": {"attack_range": 4.5}},
-        "name": "Whip", "desc": "A lash on a stiff handle that reaches further than a blade. Its crack marks a foe: "
-        "everything you own nearby (constructs, tamed beasts) turns on it, and it glows a while. Trains Summoning.",
+        "kind": "whips", "bettercombat": WHIP_SWING,
+        "name": "Whip", "desc": "Long reach. Its crack marks a foe for your constructs and tamed beasts. Trains Summoning.",
     },
     "brass_horn": {
-        "parts": [("round_plate", "bell"), ("tool_binding", "reed")],
+        "parts": [("adze_head", "bell"), ("tool_binding", "reed")],
         "stats": {}, "traits": ["exile_tinkers:call"], "act": 1, "skill": "performance", "melee": False,
-        "name": "Brass Horn", "desc": "A call. One blast rallies everyone in earshot (Strength for ten seconds), then "
-        "the horn rests. Trains Performance, more for a bigger audience.",
+        "name": "Brass Horn", "desc": "Strength for all in earshot for ten seconds, then it rests. Trains Performance.",
     },
     "lute": {
         "parts": [("large_plate", "body"), ("bowstring", "strings")],
         "stats": {}, "traits": ["exile_tinkers:song"], "act": 4, "skill": "performance", "melee": False,
-        "name": "Lute", "desc": "A held song. While you keep playing, everyone in earshot mends; stop and it fades. "
-        "Trains Performance, more for a bigger audience.",
+        "name": "Lute", "desc": "All in earshot mend while you play. Trains Performance.",
     },
 }
 MODIFIERS = {
@@ -109,8 +110,8 @@ def tag_add(path: str, ids: list[str]) -> None:
     data = json.load(open(full)) if os.path.exists(full) else {"values": []}
     if full in out:
         data = out[full]
-    for i in ids:
-        if i not in data["values"]:
+    for i in ids:  # an entry may be {"id": ..., "required": false}: the same id, already present
+        if i not in (v["id"] if isinstance(v, dict) else v for v in data["values"]):
             data["values"].append(i)
     put(full, data)
 
@@ -161,7 +162,8 @@ def build() -> None:
             tag_add(f"{RES}/data/tconstruct/tags/item/modifiable/{t}.json", [tid])
         if "kind" in spec:
             tag_add(f"{CORE}/data/exile_core/tags/item/weapons/{spec['kind']}.json", [tid])
-    for tool in ("spear", "warhammer"):  # built nowhere until now: neither had a tool-building recipe
+    for tool, preset in SWINGS.items():  # built nowhere until now: neither had a tool-building recipe
+        put(f"{RES}/data/{NS}/weapon_attributes/{tool}.json", {"parent": f"bettercombat:{preset}"})
         put(f"{RES}/data/{NS}/recipe/tools/building/{tool}.json", {"type": "tconstruct:tool_building", "result": f"{NS}:{tool}"})
     tag_add(f"{RES}/data/tconstruct/tags/item/modifiable/melee/parry.json", [f"{NS}:quarterstaff"])
     tag_add(f"{RES}/data/{NS}/tags/item/sling_stones.json", [f"#{NS}:loose_rocks", "#c:cobblestones/normal"])
