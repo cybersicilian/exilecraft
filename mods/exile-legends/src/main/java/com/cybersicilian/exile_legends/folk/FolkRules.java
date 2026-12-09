@@ -211,7 +211,8 @@ public final class FolkRules {
         for (int i = 0; i < here.size(); i++) {
             for (int j = i + 1; j < here.size(); j++) {
                 if (here.get(i).isChild(s.day) || here.get(j).isChild(s.day)) continue; // children make no ties yet (#674)
-                TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r);
+                boolean home = around.housemates().test(here.get(i).id, here.get(j).id);
+                TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r, home);
                 if (t != null) formed.add(t);
             }
         }
@@ -246,7 +247,7 @@ public final class FolkRules {
     }
 
     private static TieFormed maybeTie(Townsperson pa, Townsperson pb, Map<UUID, Folk> folk, TraitBook book,
-                                      Map<String, Profession> jobs, long day, Random r) {
+                                      Map<String, Profession> jobs, long day, Random r, boolean home) {
         Folk a = folk.get(pa.id), b = folk.get(pb.id);
         double roll = r.nextDouble();
         Optional<Tie> existing = a.tie(b.id);
@@ -271,11 +272,12 @@ public final class FolkRules {
                 }
             }
         }
+        boolean together = sameWork || home;   // a shared trade or a shared house: they see each other daily
         boolean clash = a.traits.stream().anyMatch(x -> b.traits.stream().anyMatch(y -> clashes(book, x, y)));
         if (clash) {
-            return roll < (sameWork ? 0.06 : 0.015) ? tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day) : null;
+            return roll < (together ? 0.06 : 0.015) ? tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day) : null;
         }
-        double chance = (sameWork ? 0.08 : 0.02) * (1 + warmth(a, book) + warmth(b, book));
+        double chance = (together ? 0.08 : 0.02) * (1 + warmth(a, book) + warmth(b, book));
         chance = Math.max(0, Math.min(0.3, chance));
         return roll < chance ? tie(a, b, Tie.Kind.FRIEND, Tie.Kind.FRIEND, day) : null;
     }
