@@ -116,6 +116,39 @@ look in game: the first-person `hold`/`when` keys and camera-kick fields (wiki s
 names `pose`, `useitem`, `throwable`, and the Better Combat ids. The "Better Combat pack attacks" setting (Automatic,
 On, Off, F7 Features) has no documented config file, so the pack leaves it at Automatic, which takes our block.
 
+## Lane 4: moving and living (written unbuilt, 2026-12-09, #2886)
+
+Written by `tools/anim/living_clips.py`, which also checks every clip on the look kit's four bodies: tall (Jotnar,
+scale 1.25), short (Pipkin, 0.5), tailed (Kobold: body pitch 30° at most, so the tail clears the ground and the seat) and
+legless (Coilkin, Mantlefolk: every clip reads from the upper body, since no legs are drawn). Rotations only, no hand
+brought into the face (a big-headed build swallows it). Moves can't hear `exile:` names, so third person comes from
+Moves' own riding, seat, climbing and swimming actions and the emote wheel, which everyone sees. Our held states
+(carrying, a barrow, a rope, a pod) are local conditions until #2893 gives them a shared state.
+
+| What | Fired by | First person (Punchy!, `exile_living_*`) | Third person (Moves, `exile.living.*`) |
+|---|---|---|---|
+| Boats and rafts | Moves `passenger_state` (`minecraft:*boat`, `*raft`) | none | `row_rest`, rowing `row` |
+| Cart bench (supply, animal cart) | Moves `passenger_state`, camera pulled back to show the cart | none | `cart_bench`, `cart_bench_jolt` |
+| Horses, donkeys, mules, camels, llamas | Moves `mount_state` | none | `saddle_rest`, `saddle` |
+| Seats (`*:seat`, `*:chair`, `*:bench`, `*:stool`) | Moves `sitting_state` | none | `seat`, idle `seat_breathe` |
+| Ladders, vines, ropes | Moves `climbing` (vertical_delta clock) | `rope_grab` on `living/rope_grab` (rope = `#exile:living/ropes`) | `climbing`, hand over hand |
+| Swimming, treading water | Moves `swimming` | `splash_in` on entering | `swim_surface`, `swim_under`, `treading` |
+| Wheelbarrow, hand cart | `CartControls` use (`living/take_hold`, sneak-use `living/tip_barrow`); held `living/pushing_barrow`, `pulling_cart`, `hauling_heavy` (load ≥ ½) | `take_hold`, `tip_barrow` + camera kicks | Moves' walk (#2893) |
+| Carrying (Carry On) | held `living/carrying`, `carrying_heavy` (Core's weight class, or a creature); `living/lift`, `set_down` | `lift`, `set_down` + kicks | Moves' walk (#2893) |
+| Sleeping, Wake Hall pod | held `living/sleeping`, `in_pod` (`exile_frontier:cryopod`); `living/wake`, `pod_step_out` | `wake`, `pod_step_out` | vanilla poses |
+| Riding in general | `living/mount`, `living/dismount`, held `riding_mount`, `riding_cart`, `in_boat`, `rowing`, `sitting` | none | as above |
+| Greetings (Companies: fellows, houses) | the emote wheel (C) | none | `wave`, `bow`, `salute`, `hand_on_heart`, `beckon`, `cheer`, `shrug`, `point` |
+
+Faces (`faces/looks/exile_*`): `exile_greet`, `exile_proud`, `exile_focus`, `exile_strain`, `exile_drowsy`, `exile_doze`
+for the beats, and the species' eyes `exile_eyes_slit` / `round` / `bar` / `beady` over shapes `exile_slit`,
+`exile_round`, `exile_bar`, `exile_beady` (grids for the 2x1, 2x2 and 3x2 eyes the look kit paints on face row 4, where
+Moves' finder reads them). Which species wears which eyes needs a per-player face pick the adapter doesn't make yet.
+
+Camera: `pack/config/punchy_moves/camera.json`: framed a little nearer the middle and further back than Moves'
+defaults (`horizontal` 0.95, `vertical` 0, `depth` 3.2), so a Jotnar or a cart fits; orbit has no settings (B).
+Code: `anim/client/LivingMoves` (client tick, edge-only calls), `compat/client/CarryOnPeek`,
+`compat/astikor/client/DrawnPeek` (every half second, behind `ModList`).
+
 ## Lanes
 
 | Lane | Owns | Issue |

@@ -581,6 +581,10 @@ file = "config/petrolsparts-server.toml"
 hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
 
 [[files]]
+file = "config/punchy_moves/camera.json"
+hash = "aaf041e8e850e89e7b90a6c4287fbac49bb9caaef644b993eca5c96df8633aa7"
+
+[[files]]
 file = "config/quark-common.toml"
 hash = "abe831eff923acbdb5050da91d04e1fc8a56ef16e778be811baae5aa29b55e8b"
 

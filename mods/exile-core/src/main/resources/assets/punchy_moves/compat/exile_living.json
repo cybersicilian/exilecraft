@@ -1,0 +1,120 @@
+{
+  "format_version": 2,
+  "defaults": {
+    "animations": {
+      "passenger_state": [
+        {
+          "entities": [
+            "minecraft:*boat",
+            "minecraft:*raft"
+          ],
+          "pose": "exile.living.row_rest",
+          "moving": "exile.living.row"
+        },
+        {
+          "entities": [
+            "astikorcartsredux:supply_cart",
+            "astikorcartsredux:animal_cart"
+          ],
+          "pose": "exile.living.cart_bench",
+          "moving": "exile.living.cart_bench_jolt",
+          "camera": {
+            "horizontal": 0.9,
+            "vertical": 0.1,
+            "depth": 4.2,
+            "fov": 70,
+            "response": 4
+          }
+        }
+      ],
+      "mount_state": {
+        "entities": [
+          "minecraft:horse",
+          "minecraft:donkey",
+          "minecraft:mule",
+          "minecraft:camel",
+          "minecraft:llama",
+          "minecraft:trader_llama",
+          "minecraft:skeleton_horse",
+          "minecraft:zombie_horse"
+        ],
+        "pose": "exile.living.saddle_rest",
+        "moving": "exile.living.saddle"
+      },
+      "sitting_state": [
+        {
+          "entities": [
+            "*:seat",
+            "*:chair",
+            "*:bench",
+            "*:stool"
+          ],
+          "pose": "exile.living.seat",
+          "idle": "exile.living.seat_breathe"
+        }
+      ],
+      "climbing": {
+        "clip": "exile.living.climbing",
+        "timer_effect": "vertical_delta"
+      },
+      "swimming": {
+        "surface": "exile.living.swim_surface",
+        "underwater": "exile.living.swim_under",
+        "vertical": "exile.living.treading"
+      }
+    }
+  },
+  "emotes": {
+    "menu_key": "C",
+    "entries": [
+      {
+        "id": "exile_wave",
+        "display_name": "Wave",
+        "animation": "exile.living.wave",
+        "face": "exile_greet"
+      },
+      {
+        "id": "exile_bow",
+        "display_name": "Bow",
+        "animation": "exile.living.bow",
+        "face": "happy"
+      },
+      {
+        "id": "exile_salute",
+        "display_name": "Salute",
+        "animation": "exile.living.salute",
+        "face": "exile_proud"
+      },
+      {
+        "id": "exile_hand_on_heart",
+        "display_name": "Hand on heart",
+        "animation": "exile.living.hand_on_heart",
+        "face": "exile_greet"
+      },
+      {
+        "id": "exile_beckon",
+        "display_name": "Beckon",
+        "animation": "exile.living.beckon",
+        "face": "happy"
+      },
+      {
+        "id": "exile_cheer",
+        "display_name": "Cheer",
+        "animation": "exile.living.cheer",
+        "face": "exile_greet"
+      },
+      {
+        "id": "exile_shrug",
+        "display_name": "Shrug",
+        "animation": "exile.living.shrug",
+        "face": "happy"
+      },
+      {
+        "id": "exile_point",
+        "display_name": "Point",
+        "animation": "exile.living.point",
+        "face": "happy"
+      }
+    ]
+  }
+}
