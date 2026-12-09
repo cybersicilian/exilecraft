@@ -521,6 +521,10 @@ file = "config/jade/jade.json"
 hash = "6a07113fcc2396926c856189a6c414686faf2900966d0d779e2934dd49d4f647"
 
 [[files]]
+file = "config/jei/client/default/jei-client.ini"
+hash = "7d9643583144020e77a1ca21af12358e3b453a202509159ab41f7ecd7b59f914"
+
+[[files]]
 file = "config/legendary_monsters-common.toml"
 hash = "ee05a06e6361dba3a44a547fba0ca084c5a2fcfa6a282c5a5747af00945db303"
 
