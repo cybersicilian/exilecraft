@@ -2043,6 +2043,157 @@
         "bone_ash"
       ]
     },
+    "brimstone_fumigant": {
+      "kind": "draught",
+      "instant": "fumigate",
+      "act": 0,
+      "ingredients": [
+        "sulfur",
+        "wood_ash"
+      ]
+    },
+    "potash_wash": {
+      "kind": "draught",
+      "instant": "fireproof",
+      "act": 0,
+      "ingredients": [
+        "potash",
+        "rainleaf"
+      ]
+    },
+    "charcoal_draught": {
+      "kind": "draught",
+      "seconds": 600,
+      "custom": true,
+      "act": 0,
+      "ingredients": [
+        "charcoal",
+        "yarrow",
+        "egg",
+        "grain"
+      ]
+    },
+    "vitriol_flask": {
+      "kind": "draught",
+      "instant": "dissolve",
+      "act": 1,
+      "ingredients": [
+        "green_vitriol",
+        "pitcher_plant_fluid",
+        "coal"
+      ]
+    },
+    "phosphor_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "phosphorus",
+        "glow_berries",
+        "apple",
+        "sugar"
+      ]
+    },
+    "verdigris_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "custom": true
+      },
+      "act": 3,
+      "ingredients": [
+        "verdigris",
+        "scorpion_venom"
+      ]
+    },
+    "leaden_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "custom": true
+      },
+      "act": 2,
+      "ingredients": [
+        "litharge",
+        "meadowsweet"
+      ]
+    },
+    "flare": {
+      "kind": "draught",
+      "instant": "flare",
+      "act": 1,
+      "ingredients": [
+        "firework_star",
+        "ember_pepper"
+      ]
+    },
+    "salt_wash": {
+      "kind": "draught",
+      "instant": "salt_wash",
+      "act": 2,
+      "ingredients": [
+        "chime_lily",
+        "yarrow",
+        "bone_ash"
+      ]
+    },
+    "crocus_tonic": {
+      "kind": "draught",
+      "instant": "crocus",
+      "act": 2,
+      "ingredients": [
+        "autumn_crocus",
+        "honey",
+        "iodine"
+      ]
+    },
+    "pinch_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "custom": true
+      },
+      "act": 1,
+      "ingredients": [
+        "crab_claw",
+        "spider_silk",
+        "magnetite_dust"
+      ]
+    },
+    "slide_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "penguin_feather",
+        "frostspine",
+        "magnetite_dust"
+      ]
+    },
+    "cool_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "mint",
+        "agave",
+        "magnetite_dust"
+      ]
+    },
+    "sinking_draught": {
+      "kind": "draught",
+      "instant": "sink",
+      "act": 5,
+      "ingredients": [
+        "earthworm",
+        "truffle",
+        "silver_dust",
+        "sugar"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

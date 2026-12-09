@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alchemy_more  # noqa: E402  the second wave of brews and the extra bases
 import alchemy_hexalia  # noqa: E402  Hexalia's herbs and its brews' effects (wave 1201-c)
 import alchemy_place  # noqa: E402  3D placement and the route checks
+import alchemy_reagents  # noqa: E402  a brew for every Act 0-2 reagent (#2190)
 
 OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
@@ -291,6 +292,8 @@ WAVE1 = set(E)  # the first roster: its nodes stay where players learned them; o
 alchemy_more.add(eff, ING)
 SETTLED = set(E)  # every node placed before the Hexalia wave keeps its spot; that wave settles around them
 alchemy_hexalia.add(eff, ING, set(E))
+HEXALIA = set(E)  # the Hexalia wave keeps its spots too; the reagent wave (#2190) settles around it
+alchemy_reagents.add(eff, ING, set(E))
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
@@ -404,7 +407,7 @@ def curdles_for(m):
 
 
 pos, chosen = {}, {}
-order = sorted(E, key=lambda i: (i not in SETTLED, E[i]["act"], list(E).index(i)))
+order = sorted(E, key=lambda i: (i not in SETTLED, i not in HEXALIA, E[i]["act"], list(E).index(i)))
 groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
           "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
 for ids in groups.values():
@@ -530,6 +533,8 @@ for i in E:
 
 ings = {}
 for i, (items, legs, el, name) in ING.items():
+    if i in alchemy_reagents.SIDE:  # defined by its own side file in alchemy_ingredients/
+        continue
     o = dict(items=items, path=roster_path(i))
     if el:
         o["element"] = el
@@ -550,6 +555,10 @@ for i, e in E.items():
     o["act"] = e["act"]
     o["ingredients"] = keys_of(i)
     effects[i] = o
+# Every reagent the lab makes by Act 2 keys at least one brew (#2190, README rule 11: every material has its role).
+_used = {k for i in E for k in keys_of(i)}
+_idle = sorted(r for r, a in REAGENT_ACT.items() if a <= 2 and r not in _used)
+assert not _idle, ("Act 0-2 reagents no brew uses", _idle)
 effects["sludge"] = dict(kind="draught", act=0, sludge=True, ingredients=[])
 write("alchemy_effects/roster.json", dict(
     _comment="Alchemy tab roster: what each brewed effect does. mob_effect and attribute effects work now; custom effects are recorded on the player for their own system to read (see AlchemyEffects.level).",

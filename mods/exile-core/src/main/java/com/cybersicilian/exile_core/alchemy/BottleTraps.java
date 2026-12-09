@@ -120,6 +120,7 @@ public final class BottleTraps {
         double r = AlchemyEffects.SPLASH_RADIUS * stats.radiusMult();
         level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 30, r / 2, 0.2, r / 2, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SPLASH_POTION_BREAK, SoundSource.BLOCKS, 1f, 1f);
+        ReagentBrews.splash(level, at, null, brew, null);   // a fumigant or potash wash on a hook pours where it bursts (#2190)
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r))) {
             AlchemyEffects.apply(target, brew, true);
         }

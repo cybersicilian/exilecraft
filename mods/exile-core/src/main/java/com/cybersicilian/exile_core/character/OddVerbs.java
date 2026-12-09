@@ -89,7 +89,7 @@ public final class OddVerbs {
 
     static void tick(ServerPlayer p) {
         if (has(p, IDLE_MENDING)) idle(p);
-        if (has(p, OVERHEATS) && inHotCountry(p)) CharacterVerbs.sap(p, true);
+        if (has(p, OVERHEATS) && inHotCountry(p) && !com.cybersicilian.exile_core.alchemy.ReagentDraughts.cool(p)) CharacterVerbs.sap(p, true);
         if (has(p, PLAY_DEAD) && playingDead(p)) {
             for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(DEAD_WATCH), m -> m.getTarget() == p)) {
                 if (!m.getType().is(Tags.EntityTypes.BOSSES)) m.setTarget(null);

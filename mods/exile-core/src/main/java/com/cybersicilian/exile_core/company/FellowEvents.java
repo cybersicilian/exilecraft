@@ -155,6 +155,10 @@ final class FellowEvents {
                 for (ServerPlayer o : Fellows.awake(server, c)) {
                     if (o != p && o.level() == p.level() && !o.isSpectator()) marks.add(new CompanyNet.Mark(Characters.name(o), o.getX(), o.getZ(),
                             headcount ? o.getHealth() / Math.max(1, o.getMaxHealth()) : CompanyNet.Mark.NO_HEALTH));
+                    // a member's flare (the alchemy Flare, #2190) stands on everyone's bar for two minutes, the thrower's own too
+                    for (var f : com.cybersicilian.exile_core.alchemy.ReagentBrews.flares(p.serverLevel(), o.getUUID())) {
+                        marks.add(new CompanyNet.Mark("\u2726 " + Characters.name(o), f.x(), f.z(), CompanyNet.Mark.NO_HEALTH));
+                    }
                 }
             });
             if (marks.isEmpty() && !MARKED.contains(p.getUUID())) continue;

@@ -7,6 +7,11 @@ import com.cybersicilian.exile_core.alchemy.KeystoneHerbBlock.Herb;
 import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +20,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** #1310: keystone herbs open only at their moment, a picked flower gives its bloom, and coaxing opens one now. */
+/**
+ * #1310: keystone herbs open only at their moment, a picked flower gives its bloom, and coaxing opens one now. #2190: the
+ * dirt herbs grow in planters and flower boxes.
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class KeystoneHerbGameTest {
@@ -51,6 +59,24 @@ public final class KeystoneHerbGameTest {
         } finally {
             level.setDayTime(time);
         }
+        h.succeed();
+    }
+
+    /** Planters and flower boxes ({@code #exile_core:herb_planters}, whichever of their mods are loaded) hold a sunwort. */
+    @GameTest(template = "empty")
+    public static void sunwortGrowsInAPlanter(GameTestHelper h) {
+        TagKey<Block> planters = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "herb_planters"));
+        Block sunwort = AlchemyRegistry.HERBS.get(Herb.SUNWORT).get();
+        int tried = 0;
+        for (var holder : BuiltInRegistries.BLOCK.getTagOrEmpty(planters)) {
+            h.setBlock(HERB.below(), holder.value());
+            h.assertTrue(sunwort.defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(HERB)),
+                    "a sunwort grows on " + BuiltInRegistries.BLOCK.getKey(holder.value()));
+            tried++;
+        }
+        h.setBlock(HERB.below(), Blocks.STONE);
+        h.assertFalse(sunwort.defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(HERB)), "but not on bare stone");
+        ExileCore.LOGGER.info("sunwortGrowsInAPlanter: {} planter kinds loaded", tried);
         h.succeed();
     }
 

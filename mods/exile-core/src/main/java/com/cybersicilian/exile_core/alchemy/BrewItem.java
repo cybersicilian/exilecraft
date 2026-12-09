@@ -36,6 +36,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -112,7 +113,7 @@ public class BrewItem extends Item {
     }
 
     static boolean coatable(ItemStack weapon) {
-        return !weapon.isEmpty() && (weapon.isDamageableItem() || weapon.is(ItemTags.ARROWS))
+        return !weapon.isEmpty() && (weapon.isDamageableItem() || weapon.is(ItemTags.ARROWS) || ProjectileCoatings.launcher(weapon))
                 && !(weapon.getItem() instanceof BrewItem);
     }
 
@@ -160,6 +161,9 @@ public class BrewItem extends Item {
                 KeystoneHerbBlock.coax(level, BlockPos.containing(at), (int) Math.ceil(r) + 1);
             }
         }
+        // the reagent wave's place verbs act where it breaks (#2190): fumigate, fireproof, dissolve the struck block...
+        ReagentBrews.splash(level, at, hit instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK ? b.getBlockPos() : null,
+                brew, player);
         if (stats.lingering()) {
             List<MobEffectInstance> effects = new ArrayList<>();
             for (AlchemyComponents.BrewEffect e : brew.effects()) {
