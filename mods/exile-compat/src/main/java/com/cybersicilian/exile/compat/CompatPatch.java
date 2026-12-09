@@ -280,7 +280,14 @@ public enum CompatPatch {
      * No fast travel on Via Romana: its signposts no longer warp, and the server drops warp requests (Ian, 2026-12-05);
      * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
      */
-    VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA);
+    VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA),
+    /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
+    COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
+            "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
+            Mods.HANDCRAFTED),
+    COMPACT_BENCHES_CREATE("BenchContraptionMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, "create"),
+    COMPACT_BENCHES_CARRY_ON("BenchCarryOnMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, "carryon"),
+    COMPACT_BENCHES_SABLE("BenchSablePlotMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, Mods.SABLE);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -302,6 +309,7 @@ public enum CompatPatch {
     }
 
     public boolean active() {
+        if (name().startsWith("COMPACT_BENCHES") && !Boolean.getBoolean("exile.compactBenches")) return false;
         if (this == UNLOAD_AUDIT && !Boolean.getBoolean(CutAudit.PROPERTY)) return false;
         LoadingModList mods = LoadingModList.get();
         return mods != null && requiredMods.stream().allMatch(id -> mods.getModFileById(id) != null);
@@ -356,6 +364,9 @@ public enum CompatPatch {
         public static final String GRAVESTONE = "gravestone";
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
+
+        public static final String EVERY_COMPAT = "everycomp";
+        public static final String HANDCRAFTED = "handcrafted";
 
         private Mods() {
         }

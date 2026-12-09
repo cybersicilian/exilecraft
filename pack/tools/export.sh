@@ -8,6 +8,7 @@
 # The Oritech fork is not shipped yet: the pack pins upstream Oritech (pack/mods/oritech.pw.toml).
 #
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
+#   EVERYCOMP_CLIENT_SNAPSHOT / EVERYCOMP_SERVER_SNAPSHOT seed a matching offline cache for that side.
 #   SKIP_SHADERS=1 keep pack/shaderpacks/ExileLantern.zip as committed (else shaders/build.py build rewrites it)
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz
@@ -40,7 +41,19 @@ for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
 done
 
 (cd "$ROOT/pack" && packwiz refresh && packwiz modrinth export -o "$STAGE/pack.mrpack")
-(cd "$STAGE" && zip -qr pack.mrpack overrides/mods overrides/moonlight-global-datapacks)
+LAYERS=(overrides/mods overrides/moonlight-global-datapacks)
+for side in client server; do
+  if [ "$side" = client ]; then
+    snapshot="${EVERYCOMP_CLIENT_SNAPSHOT:-}"
+  else
+    snapshot="${EVERYCOMP_SERVER_SNAPSHOT:-}"
+  fi
+  [ -n "$snapshot" ] || continue
+  python3 "$ROOT/pack/tools/everycompat-cache.py" seed "$snapshot" "$STAGE/$side-overrides" \
+    --side "$side" --mrpack "$STAGE/pack.mrpack" --overrides "$STAGE/overrides" --inputs "$ROOT/pack"
+  LAYERS+=("$side-overrides")
+done
+(cd "$STAGE" && zip -qr pack.mrpack "${LAYERS[@]}")
 mkdir -p "$(dirname "$OUT")"
 mv "$STAGE/pack.mrpack" "$OUT"
 echo "$OUT"

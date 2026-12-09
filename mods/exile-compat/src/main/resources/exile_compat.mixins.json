@@ -6,6 +6,15 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SableIdlePhysicsMixin",
+    "benches.BenchBlockMixin",
+    "benches.BenchCarryOnMixin",
+    "benches.BenchChunkReadMixin",
+    "benches.BenchChunkStateMixin",
+    "benches.BenchContraptionMixin",
+    "benches.BenchSablePlotMixin",
+    "benches.BenchStateMixin",
+    "benches.BenchStructureMixin",
+    "benches.EveryCompatBenchFactoryMixin",
     "sable.BlockPropertiesOnceMixin",
     "numismatics.CoinAccessor",
     "numismatics.CoinMixin",
@@ -58,6 +67,7 @@
     "viaromana.ServerWarpOffMixin"
   ],
   "client": [
+    "benches.BenchModelsMixin",
     "weather2.LeafColorMixin",
     "moreculling.LazyCullShapesMixin",
     "seamless.LeaveScreenshotMixin",

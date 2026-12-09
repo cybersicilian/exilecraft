@@ -91,6 +91,8 @@ var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
 }
 
 dependencies {
+    // Handcrafted v4.0.3, pinned in pack/mods. The bench pilot retains its API and art from the installed mod.
+    compileOnly 'maven.modrinth:pJmCFF0p:JfqnpP2Z'
     // Only compiled against: the pack ships Sable itself (version as in pack/mods/).
     sableJar "maven.modrinth:sable:${sable_version}"
     compileOnly "maven.modrinth:sable:${sable_version}"
