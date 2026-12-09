@@ -15,6 +15,14 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
+| farmersdelight | kaleidoscope_cookery | 9 | `kaleidoscope_cookery:stuffed_dough_food` |
+| exile_core | ae2 | 4 | `#c:gems/certus_quartz`, `ae2:charged_certus_quartz_crystal` |
+| exile_core | neovitae | 4 | `neovitae:blood_stained_glass`, `neovitae:bloodstone_brick`, `neovitae:tabula_animata` |
+| exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
+| exile_core | ars_nouveau | 3 | `ars_nouveau:glyph_dispel`, `ars_nouveau:purple_archwood_log` |
+| chemlib | oritech | 3 | `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
+| createcafe | farm_and_charm | 3 | `#c:foods/strawberry`, `#c:fruits/strawberries`, `#neoforge:fruits/strawberry` |
+| goety | tconstruct | 3 | `tconstruct:tinkers_anvil` |
 
 ## Excluded
 
