@@ -40,5 +40,11 @@
     "value": 3,
     "room": "any",
     "act": 1
+  },
+  "exile_core:specimen_case": {
+    "category": "trophy",
+    "value": 5,
+    "room": "museum",
+    "act": 0
   }
 }

@@ -2,13 +2,6 @@
   "bucket": "tide:sturgeon_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#minecraft:is_river",
-        "#exile_frontier:fishing/redwood"
-      ]
-    },
-    {
       "type": "tide:seasons",
       "seasons": [
         "fall",
@@ -31,6 +24,22 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:either",
+      "a": {
+        "type": "tide:found_in",
+        "biomes": [
+          "#minecraft:is_river",
+          "#exile_frontier:fishing/redwood"
+        ]
+      },
+      "b": {
+        "type": "tide:fluid_volume",
+        "min": 500,
+        "radius": 6,
+        "depth": 5
+      }
     }
   ],
   "display_data": {

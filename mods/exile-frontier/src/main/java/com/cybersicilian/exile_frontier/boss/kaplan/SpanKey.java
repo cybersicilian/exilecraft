@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -134,7 +134,7 @@ public class SpanKey extends Entity {
         if (taken >= health) {
             Vec3 at = position().add(0, HEIGHT / 2, 0);
             level.sendParticles(FX.get("iron_chip"), at.x, at.y, at.z, 24, 0.25, 0.3, 0.25, 0.2);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F);
+            BossSound.play(level, at, "entity.kaplan.key_pull", 2.0F, 0.6F);
             discard();
             if (him != null) him.bays().keyPulled(level, bay, corner);
         }
@@ -143,7 +143,7 @@ public class SpanKey extends Entity {
     private void spark(ServerLevel level, boolean wider) {
         Vec3 at = position().add(0, HEIGHT / 2, 0);
         level.sendParticles(FX.get("iron_chip"), at.x, at.y, at.z, wider ? 14 : 4, 0.2, 0.25, 0.2, 0.12);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_HIT, SoundSource.HOSTILE, wider ? 1.6F : 0.9F,
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.key_crack", SoundSource.HOSTILE, wider ? 1.6F : 0.9F,
                 0.7F + 0.12F * crack());
     }
 

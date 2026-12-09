@@ -1,0 +1,75 @@
+# name: Vigil
+# Vigil (data/exile_core/exile/tongues/starwatch.json), written by the Starwatch. The game coins each of its words
+# from the Starwatch naming culture's sounds (naming/cultures/starwatch.json, given_female's phonetic part without its
+# endings); this list is a sample coined from the same sounds, so its script (#2213) has every letter the game's
+# Vigil can write. th is one sound; the vowel pairs are written letter by letter.
+# sounds: {"onsets": {"l": 3, "s": 3, "th": 2, "n": 2, "m": 2, "v": 2, "r": 2, "c": 1, "y": 1, "f": 1, "h": 0.5}, "nuclei": {"a": 3, "e": 3, "i": 3, "ae": 2, "ai": 1, "ei": 1, "y": 1, "ia": 1, "o": 1, "ou": 0.5, "au": 0.5}, "codas": {"l": 3, "n": 3, "r": 2, "s": 2, "th": 2}, "onset_chance": 0.7, "coda_chance": 0.3}
+# script.digraphs: th
+[nouns]
+king = themia
+god = rae
+stone = thanou
+fire = lese
+water = ivi
+house = vithai
+road = meireil
+star = reyei
+night = yimath
+word = cili
+order = eisain
+bell = saice
+furnace = siyasi
+gear = thaisas
+metal = lele
+brass = neli
+iron = farau
+hand = naelya
+tool = vemeth
+work = isa
+sky = li
+sun = hae
+moon = ethaer
+eye = ir
+watch = rethmai
+light = yenil
+year = hivy
+hall = yinles
+gate = iarrar
+book = aeleil
+name = sale
+death = ryvai
+law = yal
+oath = ainyth
+[verbs]
+build = yseil
+see = si
+keep = herail
+fall = thailci
+make = ilmae
+cast = etha
+turn = ase
+count = semy
+know = thisau
+speak = isyth
+write = fifath
+wait = cisi
+rise = seli
+burn = sianlae
+guard = aileil
+[adjectives]
+old = mi
+dark = siathith
+great = malai
+holy = aithith
+true = some
+high = visi
+deep = cacaeth
+bright = iasys
+cold = nole
+silent = inrai
+[pronouns]
+i = au
+you = eil
+we = liath
+they = enrith
+it = a

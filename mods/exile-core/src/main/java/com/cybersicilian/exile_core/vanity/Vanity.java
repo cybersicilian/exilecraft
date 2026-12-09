@@ -98,6 +98,9 @@ public final class Vanity {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(VanityHidePayload.TYPE, VanityHidePayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) msg.apply(p);
+                }))
+                .playToServer(VanityOutfitPayload.TYPE, VanityOutfitPayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) msg.apply(p);
                 })));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(VanityPayload.TYPE, VanityPayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> msg.apply(ctx.player()))));
@@ -107,6 +110,10 @@ public final class Vanity {
                 ToClient.send(watcher, VanityPayload.of(target));
             }
         });
+        // The owner's own hidden rows and outfit tab, for a client whose player is new (a join, a respawn, a new dimension).
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> sendOwn(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> sendOwn(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> sendOwn(e.getEntity()));
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.client.VanityClient.init(modBus);
     }
 
@@ -231,6 +238,22 @@ public final class Vanity {
     public static void toggle(ServerPlayer player, Place p) {
         player.getData(ITEMS.get()).toggle(p);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, VanityPayload.of(player));
+    }
+
+    /**
+     * Wears outfit {@code outfit} (#2152): the worn one is put away whole and that one comes out, in one click, as
+     * everyone sees it. Anything it holds that the body can't wear now goes back to the bag ({@link #shed}).
+     */
+    public static void wearOutfit(ServerPlayer player, int outfit) {
+        if (!player.getData(ITEMS.get()).wearOutfit(outfit)) return;
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, VanityPayload.of(player));
+        player.inventoryMenu.broadcastChanges();
+        player.containerMenu.broadcastChanges();
+        shed(player);
+    }
+
+    private static void sendOwn(Player p) {
+        if (p instanceof ServerPlayer sp) ToClient.send(sp, VanityPayload.of(sp));
     }
 
     /** Puts {@code stack} in a vanity place, as everyone sees it; returns what was there. */

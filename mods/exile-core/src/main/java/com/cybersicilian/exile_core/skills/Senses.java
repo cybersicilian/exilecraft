@@ -32,6 +32,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class Senses {
     public static final String NAVIGATION = "navigation", SELF_AWARENESS = "self_awareness", PRECISION = "precision";
     public static final ResourceLocation NAVIGATE = act("navigate"), HURT = act("hurt"), WINDED = act("winded");
+    /**
+     * Self Awareness's Inner Ear perks the HUD acts on itself ({@code hud.client.InnerEar}; known there through
+     * {@link FightSync}). Steady Breathing and Last Reserves are the server's, in {@code stamina/Stamina}.
+     */
+    public static final String GUT_FEELING = "self_awareness.gut_feeling", PINS_AND_NEEDLES = "self_awareness.pins_and_needles",
+            BODY_CLOCK = "self_awareness.body_clock";
     /** The most damage one hit counts for: a fall into the void teaches no more than a bad fall. */
     static final int HURT_CAP = 20;
 

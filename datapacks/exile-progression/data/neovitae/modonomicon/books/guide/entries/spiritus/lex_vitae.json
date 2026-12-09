@@ -1,0 +1,87 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "spiritus",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "spiritus/sentient_tools"
+  },
+  "description": "book.neovitae.guide.spiritus.lex_vitae.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "neovitae:lex_vitae"
+  },
+  "name": "book.neovitae.guide.spiritus.lex_vitae.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.lex_vitae.intro.text",
+      "title": "book.neovitae.guide.spiritus.lex_vitae.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.lex_vitae.beam.text",
+      "title": "book.neovitae.guide.spiritus.lex_vitae.beam.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.lex_vitae.modes.text",
+      "title": "book.neovitae.guide.spiritus.lex_vitae.modes.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.lex_vitae.felling.text",
+      "title": "book.neovitae.guide.spiritus.lex_vitae.felling.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.spiritus.lex_vitae.growth.text",
+      "title": "book.neovitae.guide.spiritus.lex_vitae.growth.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "spiritus/sentient_tools",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 11,
+  "x": -2,
+  "y": -1,
+  "load_condition": {
+    "type": "modonomicon:false"
+  }
+}

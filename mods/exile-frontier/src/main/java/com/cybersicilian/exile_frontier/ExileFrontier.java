@@ -52,6 +52,8 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
+        com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.register(modBus); // the desert's sand-swimmer (#2183)
+        com.cybersicilian.exile_frontier.dissonance.Shardlings.register(modBus); // the shardling and variant flags (#2182)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
@@ -87,6 +89,9 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
         com.cybersicilian.exile_frontier.boss.BossCallTable.register(); // /exile boss <id>, sky and all (#2695)
+        // Observation's Weak Spot reads which part of a parted mob or boss breaks first (#2143).
+        com.cybersicilian.exile_core.skills.ObservationPerks.weakSpots(e -> e instanceof com.cybersicilian.exile_frontier.boss.parts.Parted parted
+                ? java.util.Optional.ofNullable(parted.weakSpot()) : java.util.Optional.empty());
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.AttackDirector.class);
         for (Class<?> zigguratEvents : com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.EVENTS) {

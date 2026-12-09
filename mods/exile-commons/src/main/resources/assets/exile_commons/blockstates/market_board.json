@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_commons:block/market_board"
+    }
+  }
+}

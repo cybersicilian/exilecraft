@@ -19,7 +19,9 @@ import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -61,6 +63,7 @@ final class CreationScreen extends Screen implements CoversWorld {
     private final List<PaperList> lists = new ArrayList<>();
     private EditBox name;
     private Button wake, next;
+    private Checkbox pattern;
     /** The entry under the mouse, written out in a tooltip: kind and id ("species:human"), or null. */
     private String focus;
     private boolean turning;
@@ -115,6 +118,12 @@ final class CreationScreen extends Screen implements CoversWorld {
             draft.rollAll();
             name.setValue(draft.name);
         }).bounds(MARGIN + (draft.view.first() ? 0 : 76), by, 80, 20).build());
+        // One pattern (docs/characters.md § One-pattern sleepers): this sleeper's first death is final. The box has no
+        // label of its own (a checkbox writes white, unreadable on paper); render writes it in ink beside the box.
+        pattern = addRenderableWidget(Checkbox.builder(Component.empty(), font)
+                .pos(MARGIN + (draft.view.first() ? 0 : 76) + 86, by + 1).selected(draft.onePattern)
+                .onValueChange((box, on) -> draft.onePattern = on)
+                .tooltip(Tooltip.create(Component.translatable("exile_core.creation.one_pattern_text"))).build());
         wake = addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.wake"), b -> send())
                 .bounds(width - MARGIN - 90, by, 90, 20).build());
         next = addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.next"), b -> turnTo(next(page)))
@@ -260,6 +269,8 @@ final class CreationScreen extends Screen implements CoversWorld {
             String why = Component.translatable("exile_core.creation.problem." + problem).getString();
             g.drawString(font, why, wake.getX() + wake.getWidth() - font.width(why), height - 42, RED_INK, false);
         }
+        g.drawString(font, Component.translatable("exile_core.creation.one_pattern"), pattern.getX() + pattern.getWidth() + 4,
+                pattern.getY() + 5, draft.onePattern ? RED_INK : FADED, false);
         super.render(g, mx, my, pt);
         if (focus != null) tooltip(g, focus, mx, my);
     }

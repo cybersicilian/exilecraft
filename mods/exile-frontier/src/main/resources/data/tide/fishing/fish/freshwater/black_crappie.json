@@ -3,13 +3,6 @@
   "bucket": "tide:black_crappie_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/temperate",
-        "#exile_frontier:fishing/boreal"
-      ]
-    },
-    {
       "type": "tide:freshwater"
     },
     {
@@ -25,6 +18,13 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/temperate",
+        "#exile_frontier:fishing/boreal"
+      ]
     }
   ],
   "display_data": {

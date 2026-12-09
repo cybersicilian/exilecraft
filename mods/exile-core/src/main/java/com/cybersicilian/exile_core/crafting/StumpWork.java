@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -214,10 +216,21 @@ final class StumpWork {
             Cooking.dishCooked(cook, out, level, null);
         }
         Worktop.place(level, pos(), MADE, out, MADE_AT);
+        beat(who, stump.kind());   // the body's beat (#2884)
         stump.sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         stump.crafted(out);
         stump.changed();
         return true;
+    }
+
+    /**
+     * The beat a craft at this kind of station shows (#2884): the prep table kneads, the arcana bench writes, and the
+     * stump and joinery benches tap the joint home with a mallet.
+     */
+    static void beat(Worker who, StationKind kind) {
+        if (kind == StationKind.PREP_TABLE) Beats.beat(who, WorkBeat.KNEAD, "kitchen");
+        else if (kind == StationKind.ARCANA_BENCH) Beats.beat(who, WorkBeat.INSCRIBE, "arcana");
+        else Beats.beat(who, WorkBeat.TAP, "joinery");
     }
 
     ItemStack take() {

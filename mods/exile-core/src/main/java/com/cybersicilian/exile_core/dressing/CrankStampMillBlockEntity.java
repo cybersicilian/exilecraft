@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.dressing;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -121,6 +123,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             return false;
         }
         turns++;
+        Beats.beat(who, WorkBeat.CRANK, "dressing");   // the body's beat (#2884)
         setChanged();
         ItemStack crushed = OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL);
         sl.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + 0.3f * turns / Dressing.CRANK_STAMP_MILL.strokes());

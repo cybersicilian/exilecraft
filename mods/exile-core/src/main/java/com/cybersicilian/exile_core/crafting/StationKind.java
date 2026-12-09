@@ -57,10 +57,16 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
     public static final StationKind WORKBENCH = add("workbench", 4, 14, 14, BENCH, true, BENCH_SHELF, false);
     public static final StationKind ENGINEERING_BENCH = add("engineering_bench", 5, 14, 15, BENCH, true, BENCH_SHELF, false);
     public static final StationKind GRAND_ASSEMBLY_TABLE = add("grand_assembly_table", 6, 14, 15, BENCH, true, BENCH_SHELF, false);
-    /** The kitchen's prep table: the stump's 3x3 on a butcher's block, for dishes only (not a general station). */
-    public static final StationKind PREP_TABLE = add("prep_table", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), false, null, false);
-    /** The Arcana study's table (#1499, #1185): a 3x3 bench for magic's grid recipes only (not a general station). */
-    public static final StationKind ARCANA_BENCH = add("arcana_bench", 3, 14, 12, BENCH, false, BENCH_SHELF, false);
+    /**
+     * The kitchen's prep table, for dishes only (not a general station): a parts tray on a butcher's block, its places
+     * (4 to 12, a 4-wide tray) from the kitchen's ladder (#2129, exile/station_ladders/kitchen.json).
+     */
+    public static final StationKind PREP_TABLE = add("prep_table", 4, 12, 14, Block.box(1, 0, 1, 15, 12, 15), false, null, true);
+    /**
+     * The Arcana study's table (#1499, #1185), for magic's recipes only (not a general station): a parts tray, its places
+     * (4 to 12) from the Arcana ladder (#2130, exile/station_ladders/arcana.json).
+     */
+    public static final StationKind ARCANA_BENCH = add("arcana_bench", 4, 14, 14, BENCH, false, BENCH_SHELF, true);
 
     private static StationKind add(String path, int cap, float topPx, float spanPx, VoxelShape shape, boolean general,
                                    @Nullable Shelf.Layout shelf, boolean tray) {

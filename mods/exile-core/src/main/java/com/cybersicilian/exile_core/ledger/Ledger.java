@@ -265,7 +265,7 @@ public final class Ledger {
             }
             case LEGENDARY -> {
                 Skill s = Skill.byId(arg).orElse(null);
-                ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
+                ok = s != null && com.cybersicilian.exile_core.skills.Overachiever.makeLegendary(player, s);   // Teacher's Pet, Encore
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         SkillTable.name(arg));
             }

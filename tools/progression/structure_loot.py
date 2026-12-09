@@ -316,7 +316,30 @@ def post_passes(index):
     return after
 
 
+def bad_args(argv):
+    """The first argument main() can't read, or None. --only takes the rest of the line (#2846)."""
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--only":
+            return None if i + 1 < len(argv) else a
+        if a in ("--run", "--index"):
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                return a
+            i += 2
+        elif a == "--check":
+            i += 1
+        else:
+            return a
+    return None
+
+
 def main(argv):
+    wrong = bad_args(argv)
+    if wrong is not None:
+        print(__doc__.split("\n\n")[1].strip(), file=sys.stderr)  # the usage line
+        print(f"structure_loot.py: unknown or incomplete argument {wrong!r}; nothing written", file=sys.stderr)
+        return 2
     run = argv[argv.index("--run") + 1] if "--run" in argv else PACK_RUN
     check = "--check" in argv
     if "--index" in argv:

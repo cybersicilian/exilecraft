@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
@@ -207,6 +209,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         DrawGrid.Blow blow = DrawGrid.blow(work.draw(), x, y, heat);
         work = work.with(blow.work());
         ring(blow.mark(), x, y, temp);
+        Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         if (work.draw().done()) {
             finish(player, metal, part.get(), work, anvil.get());
             return Strike.DONE;

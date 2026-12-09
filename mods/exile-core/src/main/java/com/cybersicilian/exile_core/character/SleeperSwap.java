@@ -109,6 +109,23 @@ final class SleeperSwap {
         return body;
     }
 
+    /**
+     * Empties a body in place to a newborn's, as a fresh swap does but with no sleeper put to sleep: for a one-pattern
+     * sleeper whose death ended it ({@link Sleepers#patternLost}). The account's own attachments stay; its
+     * advancements and recipes go.
+     */
+    static void newborn(ServerPlayer p) throws IOException {
+        MinecraftServer server = p.getServer();
+        Map<AttachmentType<?>, Object> kept = keepAccountWide(p);
+        List<ResourceLocation> knew = knownRecipes(p);
+        clear(p);
+        restoreAccountWide(p, kept);
+        java.nio.file.Files.deleteIfExists(SleeperStore.liveAdvancements(server, p.getUUID()));
+        p.getAdvancements().reload(server.getAdvancements());
+        if (!knew.isEmpty()) p.connection.send(new ClientboundRecipePacket(ClientboundRecipePacket.State.REMOVE,
+                knew, List.of(), p.getRecipeBook().getBookSettings()));
+    }
+
     private static List<ResourceLocation> knownRecipes(ServerPlayer p) {
         List<ResourceLocation> out = new ArrayList<>();
         for (Tag t : p.getRecipeBook().toNbt().getList("recipes", Tag.TAG_STRING)) {

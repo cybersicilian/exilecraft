@@ -1,0 +1,42 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.gun_held": {
+   "animation_length": 2.0,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.00": [
+       -16.8,
+       0.0,
+       0.0
+      ],
+      "2.00": [
+       -16.8,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "left_arm": {
+     "rotation": {
+      "0.00": [
+       -13.2,
+       10.8,
+       0.0
+      ],
+      "2.00": [
+       -13.2,
+       10.8,
+       0.0
+      ]
+     }
+    }
+   },
+   "loop": true,
+   "timeline": {
+    "0.0": "use_keyframes_v2;"
+   }
+  }
+ }
+}

@@ -1,6 +1,16 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.ThermalShock;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
+import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
+import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.foundry.KeepersHallCools;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -36,7 +46,7 @@ final class KeeperDeath {
         Vec3 at = keeper.position();
         if (t == 1) { // quenched: its last white heat, and the steam bursts off it
             level.sendParticles(FoundryKeeperEntity.FX.get("steam"), at.x, at.y + 2.0, at.z, 60, 1.0, 1.4, 1.0, 0.06);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 4.0F, 0.5F);
+            BossSound.play(level, at, "entity.foundry_keeper.quench", 4.0F, 0.5F);
             BossImpact.shake(level, at, 20.0, 0.35F, 10);
         }
         if (t < COOLS && t % 3 == 0) {
@@ -77,5 +87,33 @@ final class KeeperDeath {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_DESTROY, SoundSource.HOSTILE, 3.0F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 3.0F, 0.7F);
+    }
+
+    /**
+     * What its fall does to the Foundry (moved here from {@link FoundryKeeperEntity#die}, #2164): it sets
+     * {@link FoundryKeeperEntity#FLAG}, its hall goes cold (#1893), every Keeper's Seal breaks (the Deep level and the
+     * lower stair open), and the Archivist's chains break with it.
+     */
+    static void fell(FoundryKeeperEntity keeper, ServerLevel server) {
+        FoundryData town = FoundryData.get(server.getServer());
+        town.setFlag(FoundryKeeperEntity.FLAG);
+        KeepersHallCools.begin(server.getServer()); // its hall goes cold (#1893)
+        Resonance.bossFell(server.getServer());
+        // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
+        for (BlockPos seal : town.takeSeals()) {
+            if (server.getBlockState(seal).is(FrontierRegistries.KEEPER_SEAL.get())) {
+                FoundryBarrierBlock.open(server, seal, FrontierRegistries.KEEPER_SEAL.get());
+            }
+        }
+        // The Archivist's chains break with the Keeper; he'll move into town once there's a room.
+        server.getEntitiesOfClass(TownspersonEntity.class, keeper.getBoundingBox().inflate(64.0),
+                r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))
+                .forEach(r -> {
+                    // The captive's own going, not the Keeper's matter: vanilla's poof.
+                    server.sendParticles(ParticleTypes.CLOUD, r.getX(), r.getY() + 1, r.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
+                    r.discard();
+                });
+        server.getServer().getPlayerList().broadcastSystemMessage(
+                Component.translatable("exile_frontier.boss.foundry_keeper.defeated"), false);
     }
 }

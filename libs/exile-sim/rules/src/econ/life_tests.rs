@@ -123,7 +123,7 @@ fn caravans_take_the_road_and_arrive_later() {
     let mut w = world(vec![a, place(buyer, vec![])]);
     w.places[0].town.uses.insert("grain".into(), 10.0);
     let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
-    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0] });
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false });
     let r = advance(&mut w, SLICE);
     assert!(!r.sent.is_empty(), "a caravan set out at dawn");
     assert_eq!(r.sent[0].arrives, 10_000);
@@ -141,7 +141,7 @@ fn a_caravan_robbed_on_the_road_delivers_what_is_left() {
     let mut w = world(vec![a, place(buyer, vec![])]);
     w.places[0].town.uses.insert("grain".into(), 10.0);
     let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
-    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0] });
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false });
     let r = advance(&mut w, SLICE);
     let sent = r.sent[0].cargo;
     assert!(sent > 3.0);
@@ -203,4 +203,42 @@ fn a_smith_works_a_step_file() {
     advance(&mut w, DAY_TICKS);
     assert_eq!(w.places[0].town.stock("horseshoes"), 12.0, "three ingots, three takes of four");
     assert_eq!(w.places[0].people[0].task.step, Step::Wait, "out of iron: waiting at the forge");
+}
+
+/// Two towns a 1,500-block road apart, the first with grain the second wants (#2206).
+fn grain_road(route: impl FnOnce(&mut Route)) -> World {
+    let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
+    let mut buyer = town(1, 1_000, &[]);
+    buyer.uses.insert("grain".into(), 10.0);
+    let mut w = world(vec![a, place(buyer, vec![])]);
+    w.places[0].town.uses.insert("grain".into(), 10.0);
+    let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
+    let mut r = Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false };
+    route(&mut r);
+    w.routes.push(r);
+    w
+}
+
+#[test]
+fn a_hilly_road_takes_longer_than_a_flat_one() {
+    let flat = advance(&mut grain_road(|_| {}), SLICE);
+    let hilly = advance(&mut grain_road(|r| r.terrain = 1.6), SLICE);
+    assert_eq!(flat.sent[0].arrives, 10_000);
+    assert_eq!(hilly.sent[0].arrives, 16_000, "the climbs cost the caravan the time");
+    let river = advance(&mut grain_road(|r| { r.terrain = 1.6; r.way = season::Way::River; }), SLICE);
+    assert_eq!(river.sent[0].arrives, 10_000, "a boat doesn't climb the hills beside its river");
+}
+
+#[test]
+fn winter_slows_a_road_and_a_frozen_river_sends_nothing() {
+    let winter = |w: &mut World| w.places.iter_mut().for_each(|p| p.town.month = Some(10));
+    let mut road = grain_road(|_| {});
+    winter(&mut road);
+    assert_eq!(advance(&mut road, SLICE).sent[0].arrives, 13_334, "a road at three-quarters pace");
+    let mut river = grain_road(|r| r.way = season::Way::River);
+    winter(&mut river);
+    assert!(advance(&mut river, SLICE).sent.is_empty(), "the river is frozen");
+    let mut pass = grain_road(|r| r.pass = true);
+    winter(&mut pass);
+    assert!(advance(&mut pass, SLICE).sent.is_empty(), "the pass is snowed in");
 }

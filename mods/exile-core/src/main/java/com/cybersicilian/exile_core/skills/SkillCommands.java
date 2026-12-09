@@ -134,7 +134,7 @@ public final class SkillCommands {
     static int legendary(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Skill s = skill(c);
-        boolean ok = SkillTable.constellation(s).map(con -> ExileXp.of(p).progress().makeLegendary(s, con)).orElse(false);
+        boolean ok = Overachiever.makeLegendary(p, s);
         say(c, ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary", SkillTable.name(s.id()));
         return ok ? 1 : 0;
     }

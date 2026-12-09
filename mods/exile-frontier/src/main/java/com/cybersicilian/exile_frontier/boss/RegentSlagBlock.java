@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -103,7 +103,8 @@ public class RegentSlagBlock extends Block {
             level.setBlock(pos, state.setValue(AGE, age + 1), Block.UPDATE_CLIENTS);
             level.scheduleTick(pos, this, LASTS[age + 1]);
             if (age + 1 == CRUST) {
-                level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 0.6F);
+                level.playSound(null, pos, BossSound.event("entity.slag_regent.slag_hiss"), SoundSource.BLOCKS, 0.5F,
+                        0.6F);
                 level.sendParticles(FX.get("fume"), pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, 4, 0.3, 0.05, 0.3, 0.01);
             }
             return;
@@ -119,7 +120,8 @@ public class RegentSlagBlock extends Block {
         if (level.isClientSide || age >= CRUST || !(entity instanceof LivingEntity living) || entity.fireImmune()
                 || entity instanceof BossPartEntity || entity.getY() > pos.getY() + WADE) return;
         if (living.hurt(burn(level, pos), BURN[age]) && level instanceof ServerLevel server) {
-            server.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.LAVA_EXTINGUISH,
+            server.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                    BossSound.event("entity.slag_regent.slag_hiss"),
                     SoundSource.HOSTILE, 0.5F, 1.4F + server.random.nextFloat() * 0.3F);
             server.sendParticles(FX.get("fume"), entity.getX(), entity.getY() + 0.1, entity.getZ(), 3, 0.2, 0.05, 0.2, 0.01);
             server.sendParticles(FX.get("cinder"), entity.getX(), entity.getY() + 0.2, entity.getZ(), 4, 0.25, 0.1, 0.25, 0.02);
@@ -149,7 +151,8 @@ public class RegentSlagBlock extends Block {
         if (age == 0 && random.nextInt(3) == 0) level.addParticle(FX.get("spatter"), x, y, z, 0.0, 0.08, 0.0);
         if (random.nextInt(2 + age) == 0) level.addParticle(FX.get("cinder"), x, y, z, 0.0, 0.03, 0.0);
         if (random.nextInt(age == 0 ? 6 : 14) == 0) {
-            level.playLocalSound(x, y, z, age == 0 ? SoundEvents.LAVA_POP : SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,
+            String hiss = age == 0 ? "entity.slag_regent.slag_pop" : "entity.slag_regent.slag_hiss";
+            level.playLocalSound(x, y, z, BossSound.event(hiss), SoundSource.BLOCKS,
                     0.25F, 0.8F + random.nextFloat() * 0.6F, false);
         }
     }

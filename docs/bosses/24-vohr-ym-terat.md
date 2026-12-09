@@ -316,7 +316,9 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
 
 ## Sound
 
-Under `exile_frontier:entity.vohr_ym_terat.*` (vanilla stand-ins in slice 1, named in the clips' effects):
+Under `exile_frontier:entity.vohr_ym_terat.*` (#2070). Her clips' effects, her reveal and her code name only these
+events; each still stands in for one vanilla sound in `sounds.json` (marked "Stand-in") until its own `.ogg` is made,
+and the swap touches `sounds.json` alone. Her theme is B23 (`docs/music.md`), pushed from the reveal's first frame.
 
 | Event | What it sounds like |
 | --- | --- |
@@ -329,6 +331,15 @@ Under `exile_frontier:entity.vohr_ym_terat.*` (vanilla stand-ins in slice 1, nam
 | `lights_out` | a theatre's hush; every flame guttering at once; a single clap |
 | `great_reap` | a scythe drawn round a full circle, then silence |
 | `death` | a curtain falling, a mask ringing on stone |
+
+The rest of her events, each with its stand-in today: `snap` (bone breaking: the elbow the wrong way), `draw` (riptide:
+the scythe raised), `whet` (grindstone), `sweep` (a sweep: each cut), `stomp` (mace on the ground), `spike_catch`
+(trident return), `gutter` and `snuff` (candle out; anchor depleting: the flames, then every light), `clap` (a
+knockback hit), `great_reap_rush` (wither shot: the air after the circle), `music_box` (chime: her bow and her
+death), `strings_cut` (bamboo falling), `toll` (bell resonating: the summon and the stamp), `swirl` (phantom flap:
+the costume in the reveal), `mask` (the mask breaking or falling), `spike_snap`, `arm_snap`, `blade_shear` (her parts
+breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` stands in with the cave ambience,
+`unpaid` and `music_box` with a chime, `fare` with a chain placed, `death` with wool falling.
 
 ## Build plan
 

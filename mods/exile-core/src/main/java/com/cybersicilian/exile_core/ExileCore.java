@@ -195,6 +195,7 @@ public final class ExileCore {
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
+        game.register(new com.cybersicilian.exile_core.gear.KitSwap());   // kit swap at an armour stand, #2192
         game.register(new com.cybersicilian.exile_core.gear.NoArmor());
         game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
@@ -317,6 +318,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.GlidePerks.init();   // Gliding: Barrel Roll, Strafe, Dive Bomb, Slipstream (#2421)
         com.cybersicilian.exile_core.skills.TrickPerks.init();   // Gentle Touch, Boomerang Brim, Finale, Tip Over (#2421)
         com.cybersicilian.exile_core.skills.SkinPerks.init();   // Wash Off, Hard Head, Glow, Hear It Tick (#2421)
+        com.cybersicilian.exile_core.skills.SocialUnlocks.init();   // Social's unlocks and Warm Welcome (#2104)
+        com.cybersicilian.exile_core.skills.Overachiever.init();   // Valedictorian's mark on the tab list (#2104)
         com.cybersicilian.exile_core.skills.SocialFieldPerks.init();   // Tag Team, Never Alone, Arcane Mending, Hold Your Nose, Litter Pick, Trench Legs (#2421)
         com.cybersicilian.exile_core.skills.SensePerks.init();   // Gossan, Clay Nose, Geode Sense, Nose for It, Light Fingers (#2421)
         com.cybersicilian.exile_core.skills.HandfulPerks.init();   // Bulk Deal, Gold Standard, Molt, Dirty Fighting, Window Work (#2421)

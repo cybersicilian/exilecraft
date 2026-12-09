@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.stoneworks;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stone;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -233,6 +235,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             return false;
         }
         turns++;
+        Beats.beat(who, WorkBeat.CRANK, "masonry");   // the body's beat (#2884)
         setChanged();
         ItemStack made = product();
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.3f * turns / Stone.CRANK_STONE_SAW.strokes());

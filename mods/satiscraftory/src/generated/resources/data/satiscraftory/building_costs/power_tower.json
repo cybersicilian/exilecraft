@@ -1,0 +1,9 @@
+{
+  "buildingItemId": "satiscraftory:power_tower",
+  "inputs": [
+    {
+      "amount": 1,
+      "itemId": "satiscraftory:power_tower"
+    }
+  ]
+}

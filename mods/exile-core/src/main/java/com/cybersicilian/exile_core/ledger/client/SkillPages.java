@@ -185,7 +185,7 @@ final class SkillPages {
         y += 20;
         LedgerView.SkillPage top = chosen == null ? null : c.view().skill(chosen);
         if (top != null) {
-            c.text(tr("skill_level", top.level(), num(top.xp() - top.from()), num(top.to() - top.from())), x, y, INK);
+            c.text(levelLine(top), x, y, INK);
             c.right(tr("perks_taken", top.taken()).getString(), x + w(), y, FADED);
             LedgerInk.bar(c.g(), x, y + 10, w(), 4, top.fraction(), RESONANT);
             c.hot().add(x, c.top(), w(), 35, () -> open.accept(top.skill()), about(top));
@@ -252,9 +252,18 @@ final class SkillPages {
         return tip;
     }
 
+    /**
+     * The level and the XP toward the next; at 99, the XP past it when the server sends any (Overachiever's Show-Off,
+     * #2104), else the level alone.
+     */
+    static Component levelLine(LedgerView.SkillPage p) {
+        if (p.to() > p.from()) return tr("skill_level", p.level(), num(p.xp() - p.from()), num(p.to() - p.from()));
+        return p.xp() > p.from() ? tr("skill_past", p.level(), num(p.xp() - p.from())) : tr("skill_max", p.level());
+    }
+
     /** Level, XP, how it trains, and its bonuses now. Returns the next y. */
     private static int summary(LedgerCtx c, LedgerView.SkillPage p, int x, int y) {
-        LedgerInk.text(c.g(), c.font(), tr("skill_level", p.level(), num(p.xp() - p.from()), num(p.to() - p.from())), x, y, INK);
+        LedgerInk.text(c.g(), c.font(), levelLine(p), x, y, INK);
         y += 10;
         LedgerInk.bar(c.g(), x, y, w(), 4, p.fraction(), RESONANT);
         y += 8;

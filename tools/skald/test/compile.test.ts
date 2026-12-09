@@ -8,6 +8,7 @@ import { realm } from "../src/vocab/realm.ts";
 
 const sample = await Bun.file(new URL("../samples/heirlooms.skald", import.meta.url)).text();
 const patchText = await Bun.file(new URL("../samples/frostmarch.patch.skald", import.meta.url)).text();
+const delve = await Bun.file(new URL("../samples/delve.skald", import.meta.url)).text();
 
 function build(source: string): Compiled {
   return compile(source, [realm]);
@@ -152,6 +153,23 @@ describe("checks", () => {
     expect(errors(sample.replace("    road keep\n", "   road keep\n"))).toEqual(["25: indentation must be a multiple of 2 spaces"]);
     expect(errors(sample.replace("      heirloom prize\n", "      xp 100\n"))[0]).toStartWith("28: `xp` is not allowed here");
     expect(errors(sample.replace("use exile.realm", "use exile.nowhere"))).toEqual(["1: no vocabulary `exile.nowhere` is known"]);
+  });
+});
+
+describe("dialogue tags (#2121)", () => {
+  test("the delve sample keys a line off `player.tag` and compiles clean", () => {
+    expect(build(delve).diagnostics).toEqual([]);
+    expect(pkg(delve).facts.find((f) => f.words[0] === "player.tag")?.words).toEqual(["player.tag", "undying|faithful"]);
+  });
+
+  test("a tag gate must name tags the table has, in TagGate's form", () => {
+    expect(errors(delve.replace("player.tag undying|faithful", "player.tag undying|wizardly"))).toEqual([
+      "21: `wizardly` is no dialogue tag (exile/characters/dialogue_tags.json)",
+    ]);
+    expect(errors(delve.replace("player.tag undying|faithful", "player.tag soldier !notorious"))).toEqual([]);
+    expect(errors(delve.replace("player.tag undying|faithful", "player.tag Soldier"))[0]).toStartWith("21: `Soldier` is not a tag gate term");
+    expect(errors(delve.replace("player.tag undying|faithful", "player.tag")))
+      .toEqual(["21: write `player.tag <gate>`, as `player.tag soldier` or `player.tag mage|zealot !notorious`"]);
   });
 });
 

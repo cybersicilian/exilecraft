@@ -74,7 +74,9 @@ world plan ─▶ history (realm rules, DF-style) ─▶ site ledger, frozen
 **How they work together.** Select before generating: where an answer can come from a closed list (arc shape, want,
 wound, voice), Jev picks it and the writer only phrases it. The writer works from a **fact sheet** (the cast, the
 sites, the events with their ids, dates in the Reckoning of the Fall ([calendar.md](calendar.md)), the teller and
-their voice). It returns text plus a claim list, each claim naming the fact id it rests on. The check has two passes.
+their voice, and, for a piece meant for one player, that character's dialogue tags with their names, from
+`CharacterTags.given`, so a letter or a questline can address their kind and calling and offer a reply only to some,
+gated and labelled as talk is: docs/characters.md § Dialogue tags, #2121). It returns text plus a claim list, each claim naming the fact id it rests on. The check has two passes.
 Code resolves every id, name, number and date; a miss is rejected with no model call. Then Jev gets one question per
 claim, all of a piece's claims in one request, and the piece is kept when every claim is "supports" at 0.8 or higher
 (TypeSafe's citation-check pattern).

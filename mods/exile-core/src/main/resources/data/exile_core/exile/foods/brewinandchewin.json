@@ -232,7 +232,7 @@
     "vitamins": 16,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:pizza_slice": {
     "calories": 600,
@@ -242,7 +242,7 @@
     "vitamins": 4,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands",
+    "table_effect": "strong_gut",
     "variety": "pizza_slice"
   },
   "brewinandchewin:quiche": {
@@ -253,7 +253,7 @@
     "vitamins": 12,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "sure_foot"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:quiche_slice": {
     "calories": 500,
@@ -263,7 +263,7 @@
     "vitamins": 3,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "sure_foot",
+    "table_effect": "strong_gut",
     "variety": "quiche_slice"
   },
   "brewinandchewin:ham_and_cheese_sandwich": {
@@ -292,7 +292,7 @@
     "vitamins": 6,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "taut_line"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:creamy_onion_soup": {
     "calories": 550,
@@ -311,7 +311,7 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:horror_lasagna": {
     "calories": 1100,
@@ -321,7 +321,7 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "keen_nose"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:fiery_fondue": {
     "calories": 900,
@@ -331,7 +331,7 @@
     "vitamins": 6,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "strong_gut"
   },
   "brewinandchewin:fiery_fondue_pot": {
     "calories": 3600,
@@ -341,6 +341,6 @@
     "vitamins": 24,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "green_thumb"
+    "table_effect": "strong_gut"
   }
 }

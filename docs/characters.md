@@ -89,6 +89,18 @@ copies and resyncs its data through the clone and respawn events it already hand
 lay down. Disk work comes first, so a failed write leaves the awake body untouched. `SleeperWokeEvent` fires after
 every wake and every new character, for mods that keep per-character state.
 
+### One-pattern sleepers
+
+A box on the creation sheet's bottom row, **One pattern**, off by default (Ian, 4 Dec 2026, by card: per character,
+not a server mode; Terraria's hardcore characters; #2193). A one-pattern sleeper's first death is final: the grave
+keeps what it carried as for anyone, and the Chronicle writes a major line (`pattern_lost`) in place of the usual
+death. On the respawn the pods don't rebuild it (`OnePattern`, `Sleepers.patternLost`): it leaves the register, its
+files are deleted, and the body is emptied to a newborn's (`SleeperSwap.newborn`: items, attachments, advancements and
+recipes go; the account's own attachments stay) and waits in the pod for the creation sheet, as at a first login.
+Deaths something takes back (a Grimalkin's life, a totem) don't count. The account's other sleepers and everyone else
+on the server are untouched. The flag lives on `CharacterData` (`one_pattern`, and `pattern_lost` between the death
+and the respawn, so a relog on the death screen still ends it); `Characters.onePattern(player)` reads it.
+
 ## The creation sheet
 
 Laid out as a party-RPG character creator (Ian, 1 Dec 2026: "more baldur's gate 3 esque", #1704). Page tabs across
@@ -742,7 +754,7 @@ term the character carries.
 `fact(player, "tag:<line>")` answers a talk fact, for dialogue trees' `if`/`unless`; `label(player, line, text)` and
 `labelByFacts(player, facts, text)` put the tag in front of a reply. Dialogue trees (`exile/dialogue/*.json`, #2118) take `tag:<test>` as
 a fact in `if` and `unless`, and label the answer it opens: the Caretaker offers a Tradesfolk "[Tradesfolk] Hold still. I
-can mend that." and a Wrought "[Wrought] The artificers made my people too." Skald quests and the Exile AI writer are #2121. Tags are read fresh each time, so a flaw bought off
+can mend that." and a Wrought "[Wrought] The artificers made my people too." Skald quests read them as the fact `player.tag <gate>` (`when player.tag soldier`), which `CharacterTags.test` answers; the compiler checks each gate names tags in the table (`tools/skald/src/vocab/realm.ts`, #2121). The Exile AI writer's fact sheet carries the reader's tags when it is built (#1656). Tags are read fresh each time, so a flaw bought off
 or a boon woken later shows at once.
 
 `python3 tools/skills/check_traits.py` checks the table against the species, groups, backgrounds, boons and flaws, that

@@ -473,8 +473,6 @@ S.update({
                                               ('dots', 8, ['20e0e0', 'e020e0', '40f0f0'], 0, 11)]},
     'fishofthieves:tropical_island': {'land': ('island', 3, 12, 10, 12, 15), 'layers': 'sand', 'water': (12, 'warm'),
                                       'feats': [T('palm', [5, 11], 1.0, 'F', 'jungle'), ('rocks', ['8a6a3a', '6a4a2a'], [8], 1)]},
-    'streamsreflowing:stream': {'land': ('canyon', 11, 14, 5, 10), 'water': (12, 'river'),
-                                'feats': [T('round', [2], 0.8), ('reeds', 2), ('tufts', 3)]},
 })
 S.update(_undergarden())
 

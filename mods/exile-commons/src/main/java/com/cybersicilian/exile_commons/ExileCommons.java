@@ -41,11 +41,13 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
         com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)
         com.cybersicilian.exile_commons.world.TownShop.init();   // counter gifts and deals (#2508), everyday errands (#2279)
+        com.cybersicilian.exile_commons.world.Humblebrag.init();   // townsfolk who see you work a skill at 99 (#2104)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
         modBus.addListener(com.cybersicilian.exile_commons.world.Coaches::register);   // coaches between towns
+        modBus.addListener(com.cybersicilian.exile_commons.world.MarketBoard::register);   // the market board's prices (#2123)
         modBus.addListener(com.cybersicilian.exile_commons.resident.LodgingNetwork::register); // a lodger's board of towns
         com.cybersicilian.exile_commons.resident.Lodgings.init();   // rescued residents lodge until placed (2026-12-06)
         com.cybersicilian.exile_commons.world.Coaches.init();   // a town road's signpost is a coach stop (2026-12-05)

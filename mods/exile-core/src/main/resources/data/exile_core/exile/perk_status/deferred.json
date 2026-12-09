@@ -210,8 +210,6 @@
   "hitchhiking": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "hoarding": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "hosting": "no verb yet; the odd-jobs area's follow-up (#1821)",
-  "social": "a bonus skill's perks: its XP source and party XP bonus act (skills/Social), its Company branch waits (#2104)",
-  "overachiever": "a bonus skill's perks: its XP past 99 and Legendary bonus act (skills/Overachiever), its Extra Credit branch waits (#2104)",
   "hugging": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "hydrology": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "improvised_armour": "no verb yet; the odd-jobs area's follow-up (#1821)",
@@ -241,7 +239,6 @@
   "programming": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "property": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "pyrotechnics": "no verb yet; the odd-jobs area's follow-up (#1821)",
-  "reading.photographic_memory": "needs a Ledger page of books read: each book's pages kept per character when first read, and a page in the Ledger to look them up (#2421)",
   "riding": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "rummaging": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "running_away": "no verb yet; the odd-jobs area's follow-up (#1821)",
@@ -323,9 +320,5 @@
   "jumping": "no verb yet; wave 9 (#1837)",
   "sneaking": "no verb yet; wave 9 (#1837)",
   "sprinting": "no verb yet; wave 9 (#1837)",
-  "recovery": "no verb yet; wave 9 (#1837)",
-  "observation.tells": "needs a signal when an ordinary creature starts a blow (bosses telegraph theirs; ordinary mobs give none), sent to the looker's panel (#2421)",
-  "observation.weak_spot": "needs the parts system read on the look-at panel: which of a creature's breakable parts breaks first (PartedMob), sent with the look (#2421)",
-  "precision": "no verb yet; the niche skills' follow-up (#1821)",
-  "self_awareness": "no verb yet; the niche skills' follow-up; the vitals that read finer with the skill already act (#1821)"
+  "recovery": "no verb yet; wave 9 (#1837)"
 }

@@ -229,6 +229,132 @@
       "skill": "chemistry",
       "level": 55,
       "station": "exile_core:leaching_tub"
+    },
+    {
+      "id": "nuclearscience:celldeuterium",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55
+    },
+    {
+      "id": "nuclearscience:cellempty",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55
+    },
+    {
+      "id": "nuclearscience:cellheavywater",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55
+    },
+    {
+      "id": "nuclearscience:chemicalextractor",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55
+    },
+    {
+      "id": "nuclearscience:decontaminationfoam",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55,
+      "station": "exile_core:retort"
+    },
+    {
+      "id": "nuclearscience:falloutscrubber",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 60
+    },
+    {
+      "id": "nuclearscience:geigercounter",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "nuclearscience:iodinesolution",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 40
+    },
+    {
+      "id": "nuclearscience:iodinetablet",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 40
+    },
+    {
+      "id": "nuclearscience:irradiatedblockgrass",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:irradiatedblockpetrifiedwood",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:irradiatedblocksoil",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:plutonium239",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "nuclearscience:radiationshieldingbase",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:radiationshieldingdoor",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:radiationshieldingglass",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:radiationshieldingtrapdoor",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "nuclearscience:radioactiveprocessor",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 60
+    },
+    {
+      "id": "nuclearscience:thorianitedust",
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 60
+    },
+    {
+      "id": "nuclearscience:uraniumhexafluoride",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "nuclearscience:yellowcake",
+      "act": 0,
+      "change": "merge"
     }
   ]
 }

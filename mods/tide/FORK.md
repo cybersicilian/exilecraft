@@ -129,6 +129,13 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     by its critter, #2188). In lava a gate bait that isn't lavaproof burns: its speed and luck come off the hook there
     (`TideFishingHook`). A spent bait gives back what `"bait_left"` returns (the empty net).
 
+16. **Fish spawn in hill water.** Upstream's water fish spawned only at or below sea level, which left Exile
+    Wilderness's planned streams and lakes in the hills empty. `TideFishEntity.checkWaterFishSpawnRules` now also
+    takes a spot above sea level when it is surface water (`inSurfaceWater`: the water over it reaches open air that
+    the sky lights, within 16 blocks), so a pool in a cave above sea level stays empty. Which fish come still follows
+    each fish's conditions. Exile Frontier's biome modifiers (`neoforge/biome_modifier/fresh_spawns/`, from
+    `tools/fishing/gen_frontier_fish.py`) add Tide's river fish to the land biomes those streams and lakes run through.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.stock;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Rung;
 import com.cybersicilian.exile.rules.work.Stock;
@@ -148,6 +150,7 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         if (piece.isEmpty() || MetalStock.files(piece)) return false;
         ItemStack made = MetalStock.at(MetalStock.rolled(level, piece), Stock.DRAWING);
         level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.8f, 0.6f);
+        Beats.beat(who, WorkBeat.PULL, "smithy");   // the body's beat (#2884)
         return work(level, pos, piece, made, Stock.DRAWING, ItemStack.EMPTY, who);
     }
 
@@ -156,6 +159,7 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         ItemStack piece = Worktop.get(level, pos, PIECE);
         if (!MetalStock.files(piece)) return false;
         level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
+        Beats.beat(who, WorkBeat.FILE, "smithy");   // the body's beat (#2884)
         level.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3, 0.1, 0.02, 0.1, 0.05);
         return work(level, pos, piece, MetalStock.at(MetalStock.filed(piece), Stock.FILING), Stock.FILING, file, who);
     }

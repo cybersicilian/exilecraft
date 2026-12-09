@@ -313,7 +313,7 @@ supplementaries,supplementaries:cage*,Cage,block,1,Iron and iron bars at the for
 supplementaries,supplementaries:pedestal,Pedestal,block,0,Stone bricks at the masonry table,exile:masonry_table,construction,1,config,config,,Display surface. End-crystal enchanting power off (crystal_enchanting 0)
 supplementaries,supplementaries:item_shelf,Item shelf,block,-,Cut (wave 3): one wall shelf,,,,cut,config,handcrafted:oak_shelf,Handcrafted owns furniture; its shelves hold items for Commons' counters (#26)
 supplementaries,supplementaries:book_pile*,Book piles,block,0,Books placed on the ground,,,,keep,none,,
-supplementaries,supplementaries:notice_board,Notice board,block,0,Paper and planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"The surface for Commons' jobs, deeds and requests (#28, #38)"
+supplementaries,supplementaries:notice_board,Notice board,block,-,Cut: see replaced_by,,,,cut,datapack,exile_legends:notice_board,"Rule 1, #1365/#2146: one town notice board, Legends' world board of the town's asks; this one was decor only (no code read it)"
 supplementaries,supplementaries:blackboard,Blackboard,block,0,"Cobbled deepslate, a wooden slab and chalk at the carpentry bench",exile:carpentry_bench,construction,1,recipe,datapack,,"Recipe: cobbled deepslate (#c:cobblestones/deepslate) instead of blackstone, so the chalk-on-slate surface is Act 0 (#38)"
 supplementaries,supplementaries:way_sign*,Way signs,block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Road signs placed by players; the random worldgen signposts are off. Candidate surface for Commons' road links (#29)
 supplementaries,supplementaries:clock_block,Clock block,block,2,A clock (gold) and planks,exile:carpentry_bench,construction,10,keep,none,,Kept as decor though it sits in the redstone section: it shows the time in the world
@@ -374,7 +374,7 @@ supplementaries,supplementaries:blaze_rod,Placed blaze rod,block,4,A blaze rod p
 supplementaries,supplementaries:breeze_rod,Placed breeze rod,block,3,A breeze rod placed,,,,hide,datapack,,Kept: placed form of minecraft:breeze_rod (trial chambers); hidden from EMI
 supplementaries,supplementaries:gunpowder,Gunpowder trail,block,0,Gunpowder placed on the ground,,,,hide,datapack,,"Kept: a lit fuse line, the placed form of minecraft:gunpowder; hidden from EMI"
 supplementaries,supplementaries:antique_ink,Antique ink,item,0,Fishing treasure,,,,keep,none,,Ages books and maps (decor)
-supplementaries,supplementaries:altimeter,Depth meter,item,1,Copper and redstone at the survey desk,exile:survey_desk,exploration,5,keep,none,,A survey tool: shows your depth (Exploration)
+supplementaries,supplementaries:altimeter,Depth meter,item,1,Merged into tide:depth_meter,,,,merge,datapack,tide:depth_meter,"Rule 1 (#1364): the same depth readout twice. Tide's depth meter is the pack's: the fish finder and the GPS combination take it, it already took Terra Curio's, and it is the survey's depth instrument (exile_core:survey/depth). Supplementaries' recipe is off"
 supplementaries,supplementaries:speedometer*,Speedometer,item,-,Cut (wave 3): one speedometer,,,,cut,datapack,create:speedometer,No recipe in 4.1.4; hidden. Create's gauge is the pack's speed meter
 supplementaries,supplementaries:quiver*,Quiver,item,1,Leather at the loom,exile:loom,tailoring,5,keep,none,,Holds arrows for Tinkers bows (Curios). Gear family to confirm
 supplementaries,supplementaries:rope_arrow,Rope arrow,item,0,An arrow and rope,exile:workbench,archery,1,keep,none,,

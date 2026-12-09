@@ -1,6 +1,30 @@
 {
   "values": [
     {
+      "id": "alexscaves:radgill",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_blue",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_green",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_pink",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_red",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_yellow",
+      "required": false
+    },
+    {
       "id": "tide:abyss_angler",
       "required": false
     },
@@ -62,6 +86,10 @@
     },
     {
       "id": "tide:shadow_snapper",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_gwibling",
       "required": false
     }
   ]

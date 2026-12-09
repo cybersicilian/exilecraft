@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
@@ -11,8 +12,6 @@ import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -52,7 +51,8 @@ final class VohrBody {
                     BossParts.Zone.breaks("left_forearm", 1.0F, ARM_SHARE, 0.0F),
                     BossParts.Zone.breaks("left_shin", 1.0F, LEG_SHARE, 0.0F),
                     BossParts.Zone.breaks("right_shin", 1.0F, LEG_SHARE, 0.0F)),
-            Blocks.QUARTZ_BLOCK.defaultBlockState(), SoundEvents.CALCITE_HIT, SoundEvents.AMETHYST_CLUSTER_BREAK);
+            Blocks.QUARTZ_BLOCK.defaultBlockState(), BossSound.event("entity.vohr_ym_terat.hit"),
+            BossSound.event("entity.vohr_ym_terat.part_break"));
     /**
      * Losing the blade, the spike or her left forearm makes her reel (Limbs); the blade takes only its reach. Pierce
      * needs both the spike and the hand that throws it, so either loss ends it ({@link #canPierce}); Limbs' moves list
@@ -80,10 +80,10 @@ final class VohrBody {
         level.sendParticles(VohrShadow.FX.get("glint"), at.x, at.y, at.z, 24, 0.4, 0.4, 0.4, 0.12);
         level.sendParticles(VohrShadow.FX.get("ink"), at.x, at.y, at.z, 16, 0.3, 0.3, 0.3, 0.05);
         switch (zone) {
-            case "mask" -> level.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.0F, 1.6F);
-            case "spike" -> level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 3.0F, 0.6F);
-            case "left_forearm" -> level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_BREAK, SoundSource.HOSTILE, 3.0F, 0.7F);
-            default -> level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.0F, 1.5F);
+            case "mask" -> BossSound.play(level, at, "entity.vohr_ym_terat.mask", 3.0F, 1.6F);
+            case "spike" -> BossSound.play(level, at, "entity.vohr_ym_terat.spike_snap", 3.0F, 0.6F);
+            case "left_forearm" -> BossSound.play(level, at, "entity.vohr_ym_terat.arm_snap", 3.0F, 0.7F);
+            default -> BossSound.play(level, at, "entity.vohr_ym_terat.blade_shear", 2.0F, 1.5F);
         }
     }
 

@@ -170,6 +170,22 @@ class DraftTest {
     }
 
     @Test
+    void teachersPetRestartsAtTwentyAndEncoreKeepsTheHighestPerk() {
+        Progress p = new Progress();
+        p.addXp(Skill.MINING, XpCurve.xpForLevel(99));
+        p.restorePerk("mining.p1");
+        p.restorePerk("mining.p2");
+        p.restorePerk("mining.h1");
+        p.restoreDrafts(p.draftsEarned(), 0);
+        assertEquals("mining.p2", p.encorePerk(MINING), "p2 sits at 25, above p1 and h1 at 5");
+        assertTrue(p.makeLegendary(Skill.MINING, MINING, 20, true));
+        assertEquals(20, p.level(Skill.MINING));
+        assertTrue(p.has("mining.p2"), "Encore keeps it");
+        assertFalse(p.has("mining.p1"));
+        assertEquals(1, p.draftsPending(), "the two others back as one offer; the kept one is not refunded");
+    }
+
+    @Test
     void theFlawCostsAWholeOffer() {
         Progress p = atLevel(2);
         Background smith = new Background("smiths_apprentice", "Smith's apprentice", Background.Group.TRADE,

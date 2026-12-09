@@ -150,9 +150,11 @@ final class FellowEvents {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Optional<Company> party = Fellows.party(p);
             List<CompanyNet.Mark> marks = new ArrayList<>();
+            boolean headcount = com.cybersicilian.exile_core.skills.Social.headcount(p);   // Social 20: their health too (#2104)
             party.ifPresent(c -> {
                 for (ServerPlayer o : Fellows.awake(server, c)) {
-                    if (o != p && o.level() == p.level() && !o.isSpectator()) marks.add(new CompanyNet.Mark(Characters.name(o), o.getX(), o.getZ()));
+                    if (o != p && o.level() == p.level() && !o.isSpectator()) marks.add(new CompanyNet.Mark(Characters.name(o), o.getX(), o.getZ(),
+                            headcount ? o.getHealth() / Math.max(1, o.getMaxHealth()) : CompanyNet.Mark.NO_HEALTH));
                 }
             });
             if (marks.isEmpty() && !MARKED.contains(p.getUUID())) continue;

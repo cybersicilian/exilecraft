@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile_living_take_hold": {
+      "animation_length": 0.4,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0": [
+              -40,
+              0,
+              4
+            ],
+            "0.4": [
+              -25,
+              0,
+              4
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0": [
+              -40,
+              0,
+              -4
+            ],
+            "0.4": [
+              -25,
+              0,
+              -4
+            ]
+          }
+        }
+      }
+    }
+  }
+}

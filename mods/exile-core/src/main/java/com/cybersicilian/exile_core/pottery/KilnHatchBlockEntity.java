@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.FACING;
 import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 
@@ -262,6 +264,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
     public boolean ignite(Worker who, ItemStack igniter) {
         if (lit() || !light(who)) return false;
+        Beats.beat(who, WorkBeat.LIGHT, "kiln");   // the body's beat (#2884)
         if (!igniter.is(Items.TORCH)) who.use(igniter);
         return true;
     }

@@ -95,6 +95,31 @@ a dial (`KegTemperature`, frigid to hot), the one thing its screen showed. Limit
 ingredients once laid in (their rules give back only the finished goods), so a wrong one comes back only by breaking the
 vessel; each has a how-to card (`process_steps.json`, the food family in `exile_processes`).
 
+## Table effects
+
+Every complex dish gives its diner a table effect, a work verb no brew gives, for its minutes (ten by default); a cooked
+dish gives it once its cook has Cooking 60 (`Cuisine.tableEffect`). Twelve verbs (`food/TableEffects.java`). The first
+six follow what the dish is called (`dish_stats.EFFECT_WORDS`); the other six follow its kitchen (#2191,
+`dish_stats.CUISINE_EFFECTS`), so every complex dish of that kitchen gives its verb.
+
+| Verb | What it does | Given by |
+| --- | --- | --- |
+| Steady Hands (`steady_hands`) | No wobble in the forging game | Dough, noodles, rice, pies, cakes, bread |
+| Green Thumb (`green_thumb`) | Replant as you harvest | Any dish no other rule names |
+| Taut Line (`taut_line`) | A bite never gets away | Fish and seafood |
+| Warm Belly (`warm_belly`) | No chill from weather | Soups, stews, curries, porridge |
+| Sure Foot (`sure_foot`) | No slipping on ice or mud | Meat dishes |
+| Keen Nose (`keen_nose`) | Smell forage and truffles nearby | Mushrooms, cheese, offal |
+| Stone Brow (`stone_brow`) | Falling blocks and dripstone don't hurt | Cave kitchens: Miner's Delight, Alex's Caves, Alex's Caves Delight |
+| Grave Blood (`grave_blood`) | Wither doesn't take hold | Goety's Delight |
+| Sea Legs (`sea_legs`) | You never get dizzy or seasick (no nausea) | Ocean's Delight, Aquamirae, Crabber's Delight |
+| Bee Friend (`bee_friend`) | Bees never turn on you: take a hive without smoke | Bakery, Create Confectionery, Create Crafts & Additions |
+| Thorn Walk (`thorn_walk`) | Berry bushes, cacti and thorns don't hurt | Twilight Delight, the Twilight Forest, Fruits Delight |
+| Strong Gut (`strong_gut`) | Spoiled and raw food don't make you sick | Brewin' and Chewin', Wok and Bowl, Ube's Delight |
+
+The cuisine verbs act in `food/TableVerbs.java`. `refine_foods.py --effects` names the effect of every complex dish that
+lacks one or carries another than its kitchen's; `--check` fails on either.
+
 ## What is reusable
 
 - `output_food_tiers` lets any station claim recipes by what they make, with no per-recipe lists.

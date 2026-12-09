@@ -41,13 +41,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *   <li><b>Read Aloud</b>: while you read a sign, a book on a lectern, or for half a minute after opening a held book,
  *       players within 8 blocks read it at your Reading level ({@link Lend}).</li>
  *   <li><b>Squint</b>: sneaking, a sign reads as if you stood half as far (client, {@code LegibleText}).</li>
+ *   <li><b>Photographic Memory</b>: a written book you read, held or on a lectern, is kept in the Ledger's library,
+ *       which opens it again without the book ({@code lore.LoreBooks#remember}).</li>
  *   <li><b>Fine Hand</b>: a book you write and sign is marked with your hand, and reads whole to everyone.</li>
  * </ul>
- * Photographic Memory (a book looked up in the Ledger) waits in perk_status/deferred.json.
  */
 public final class ReadingPerks {
     public static final String BOOKMARK = "reading.bookmark", READ_ALOUD = "reading.read_aloud", SQUINT = "reading.squint",
-            FINE_HAND = "reading.fine_hand";
+            FINE_HAND = "reading.fine_hand", PHOTOGRAPHIC_MEMORY = "reading.photographic_memory";
     /** Keys on a book's custom data: the bookmarked page, and the Fine Hand mark. */
     public static final String BOOKMARK_KEY = "exile_bookmark", FINE_HAND_KEY = "exile_fine_hand";
     static final double ALOUD = 8, SIGN_REACH = 24;
@@ -116,10 +117,17 @@ public final class ReadingPerks {
         }
     }
 
-    /** Read Aloud: a held book opened. */
+    /** Read Aloud and Photographic Memory: a held book opened. */
     private static void onUseItem(PlayerInteractEvent.RightClickItem e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getItemStack().is(Items.WRITTEN_BOOK) && NicheActs.real(p)
-                && ExileSkills.has(p, READ_ALOUD)) lend(p, null, BOOK_LEND);
+        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getItemStack().is(Items.WRITTEN_BOOK) || !NicheActs.real(p)) return;
+        if (ExileSkills.has(p, READ_ALOUD)) lend(p, null, BOOK_LEND);
+        remember(p, e.getItemStack());
+    }
+
+    /** Photographic Memory: the library keeps this written book. */
+    static void remember(ServerPlayer p, ItemStack book) {
+        WrittenBookContent content = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
+        if (content != null && ExileSkills.has(p, PHOTOGRAPHIC_MEMORY)) com.cybersicilian.exile_core.lore.LoreBooks.remember(p, content);
     }
 
     /** Once a second: Read Aloud for a sign looked at or a lectern read; Fine Hand marks books just signed. */
@@ -133,6 +141,7 @@ public final class ReadingPerks {
             }
         }
         if (ExileSkills.has(p, FINE_HAND)) markOwnBooks(p);
+        if (p.containerMenu instanceof LecternMenu lectern) remember(p, lectern.getBook());
     }
 
     /** The sign this player looks at within {@link #SIGN_REACH}, or null. */

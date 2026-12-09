@@ -1,0 +1,58 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.gun_reloading": {
+   "animation_length": 0.8,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.00": [
+       -40,
+       0,
+       -20
+      ],
+      "0.80": [
+       -40,
+       0,
+       -20
+      ]
+     }
+    },
+    "left_arm": {
+     "rotation": {
+      "0.00": [
+       -50,
+       30,
+       0
+      ],
+      "0.40": [
+       -62,
+       38,
+       0
+      ],
+      "0.80": [
+       -50,
+       30,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.00": [
+       18,
+       0,
+       0
+      ],
+      "0.80": [
+       18,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  }
+ }
+}

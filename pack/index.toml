@@ -5,6 +5,10 @@ file = "config/CSC/config.toml"
 hash = "85b24724c2336e62ebc1d64ad03fc1715486be1ce79ad4a373f483db95d64464"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "1493bfc64ea5a6204f76f8cb8b2715ca27a09e4e09b4a75f55c932d116d0d577"
+
+[[files]]
 file = "config/Weather2/Misc.toml"
 hash = "65d11feb50651d48d1aeb4f4c519ed1f2ec3ed190b632a9afea7a6bbf2bb3562"
 
@@ -95,10 +99,6 @@ hash = "5b899963981adc55f31bc157cad15caca13089e29ff66605f3dab0e4ef2e64dc"
 [[files]]
 file = "config/apotheosis/apotheosis.cfg"
 hash = "5108926f12383eda9a1bfb05af62e0413e5531712be22187f92daf1d7e7816ba"
-
-[[files]]
-file = "config/apothic_spawners.cfg"
-hash = "89c7d8a0931ba344eefb4f464d2910bcf79e8a13cdc1323cb96d649b28076687"
 
 [[files]]
 file = "config/appleskin-client.toml"
@@ -310,11 +310,11 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "f14a5b6c664a85f85f3f3d5fe68e78503396e3c11b050b66948531b2981d72e3"
+hash = "f0e7bc139d6afc568692f5947c2054d2dd89fe8f854ec5273ec270713ddc3cb7"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "c402465b389607f17ecd45b44d5aef66a3750cef2d1c435189aaf81b667715b8"
+hash = "34672d78e03cd11c7093dd6a7660bafadbb578de2ac8cde33aa834b61ee2254c"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -358,7 +358,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "6b3ce00eec84b91bbce0d1ff6458e039997476531c34101e3d28d0ef7b5bba82"
+hash = "1da49c718973cc01947a9bad05111d7ba64830fa6839c901d4f0657b78b94ed4"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -447,6 +447,10 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 [[files]]
 file = "config/firstaid-server.toml"
 hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
+
+[[files]]
+file = "config/fml.toml"
+hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
@@ -585,6 +589,10 @@ file = "config/petrolsparts-server.toml"
 hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
 
 [[files]]
+file = "config/punchy_moves/camera.json"
+hash = "aaf041e8e850e89e7b90a6c4287fbac49bb9caaef644b993eca5c96df8633aa7"
+
+[[files]]
 file = "config/quark-common.toml"
 hash = "abe831eff923acbdb5050da91d04e1fc8a56ef16e778be811baae5aa29b55e8b"
 
@@ -690,11 +698,15 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
 [[files]]
 file = "config/via_romana.json"
-hash = "aa1f630c8b968d95dd256aaa164c837b4b6252dad68c0053e28f245ba63149a0"
+hash = "c09af36ec7378a0eed9627fb43be7e1276cfbb747312303d807ca020d30152c3"
 
 [[files]]
 file = "config/vinery-common.toml"
 hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
+
+[[files]]
+file = "config/voltaic-common.toml"
+hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
 
 [[files]]
 file = "config/wildernature-common.toml"
@@ -817,11 +829,6 @@ metafile = true
 [[files]]
 file = "mods/apothic-enchanting.pw.toml"
 hash = "0d3ca07f510b7674932be8e109f394ab23aa4cd1aee04020ea0d509a0d1dd619"
-metafile = true
-
-[[files]]
-file = "mods/apothic-spawners.pw.toml"
-hash = "e3cf8a1207e85580723e384bf59688be26b80373b49c1d64972528cdc0dcac6d"
 metafile = true
 
 [[files]]
@@ -1000,6 +1007,11 @@ hash = "22d9510588b081cf9905f6549d24bc11012aa8d9c7d38a8619ab9db5ccb7b9a8"
 metafile = true
 
 [[files]]
+file = "mods/burnt-basic.pw.toml"
+hash = "a8621a014d410e07a69a99e2a27570c0f48438cd7c6c5a0d666134f4fbea8b4f"
+metafile = true
+
+[[files]]
 file = "mods/carry-on.pw.toml"
 hash = "838dbcb90c93bab58691e82c95045bd97c3e096e3a2680a00cf063e56ce35ce3"
 metafile = true
@@ -1092,6 +1104,11 @@ metafile = true
 [[files]]
 file = "mods/configurable.pw.toml"
 hash = "dcd40eb17aefa2335e200f44114967260f5b5bc3dbae4e426c19dabcc89a6019"
+metafile = true
+
+[[files]]
+file = "mods/confluence.pw.toml"
+hash = "92a386185d98a3425a02acf3cbc1740f4f38f53a06de3032d684071951970419"
 metafile = true
 
 [[files]]
@@ -1450,8 +1467,18 @@ hash = "063634f47239896738fe3c27d33e3449f6f69cdef4400e2852240b2acf5fdfab"
 metafile = true
 
 [[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "891ba2b03af05a2d03a969edea12c3c868f177dc2deff8ea322dc0ce66345ae3"
+metafile = true
+
+[[files]]
 file = "mods/distracting-trims.pw.toml"
 hash = "c12a627fb7bf649507836e8f5760a781cdaa521649330f976c24b72186720eb9"
+metafile = true
+
+[[files]]
+file = "mods/dive-in.pw.toml"
+hash = "8723d56f6966e8fa4f71d3309df4c26b33eda2e81c5714df8c0e7605da50cc05"
 metafile = true
 
 [[files]]
@@ -1532,6 +1559,11 @@ metafile = true
 [[files]]
 file = "mods/effortless-building.pw.toml"
 hash = "acca756841ee5e088eaec9474758e402247965f3adf6d7ccd612bb715aa836c9"
+metafile = true
+
+[[files]]
+file = "mods/electrodynamics.pw.toml"
+hash = "2453863dd789ca832b6c13cfb72d06a78acf90aafc72a76868054a76f5bcaca4"
 metafile = true
 
 [[files]]
@@ -2150,6 +2182,11 @@ hash = "5c4078f8ff8f2ec7aeba3e6b4066a9a67e0d57be42afe16871fd32f0c4429347"
 metafile = true
 
 [[files]]
+file = "mods/mielons-the-sift.pw.toml"
+hash = "1875a28f3eacac18546973d081e0ce0c0e6ce20cb81f75744916aa793ccd0d9e"
+metafile = true
+
+[[files]]
 file = "mods/miners-delight.pw.toml"
 hash = "13481133d139f134bd3407983e29f86df835ff66bacb013d9d43e14f155241f4"
 metafile = true
@@ -2250,11 +2287,6 @@ hash = "b3e831b3e4d6ddbf23806b0fec6087eca264af1ebc04e747c89024972aaa8607"
 metafile = true
 
 [[files]]
-file = "mods/not-enough-animations.pw.toml"
-hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
-metafile = true
-
-[[files]]
 file = "mods/not-enough-glyphs.pw.toml"
 hash = "f10d0014dc1418e1e2a8766ea65d9ffb21b1f9ab9873db82610b543371ebb03b"
 metafile = true
@@ -2262,6 +2294,11 @@ metafile = true
 [[files]]
 file = "mods/ntgl.pw.toml"
 hash = "b98f1d866865c6bf8ee30d1642bfb82cc09bb1946787c1dc7dfa632a3da2fbdb"
+metafile = true
+
+[[files]]
+file = "mods/nuclear-science.pw.toml"
+hash = "4e264c4458ca5fae86158d104ebc3cfe11b5d060b3babaf127cb34fcf4dc5cf3"
 metafile = true
 
 [[files]]
@@ -2395,6 +2432,16 @@ hash = "c99c5bac469e8d6ece5aae80f08635e3bbb8367f0c586b6288573c725faefe69"
 metafile = true
 
 [[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "0c6ddeecfb1073bef5dd81477f4162928e1a528511a8dc31f4d63d0a36b9a512"
+metafile = true
+
+[[files]]
+file = "mods/punchymoves.pw.toml"
+hash = "ef25cc966ce6a0a94be0554f88f0b0a29f8922903bc44503174aed613a41739f"
+metafile = true
+
+[[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
 metafile = true
@@ -2457,6 +2504,11 @@ metafile = true
 [[files]]
 file = "mods/seamless-loading-screen.pw.toml"
 hash = "1d8cade30558d813a56021bbad054063b9d9f184896e596bd6517186b687b1e2"
+metafile = true
+
+[[files]]
+file = "mods/seamless-ores.pw.toml"
+hash = "cfe211a9864dd5009274fc97bb38a06720f8de25183066a385b49e4f0aa41b67"
 metafile = true
 
 [[files]]
@@ -2605,6 +2657,11 @@ hash = "e9516367cf0cd25ceb121d9a72a9dcdd3e4a756c1fe1e45082d6622132a76399"
 metafile = true
 
 [[files]]
+file = "mods/the-roads-more-travelled.pw.toml"
+hash = "f65b4e90302b592586700eb2b2aa23026f1a785b22f1835b1457593f2d020a4f"
+metafile = true
+
+[[files]]
 file = "mods/the-twilight-forest.pw.toml"
 hash = "9088f93a00bc3242f0239a7115bdcbc4480e19c6120f5396fb3af27d77abda3e"
 metafile = true
@@ -2660,6 +2717,11 @@ hash = "ba468b0e9e8ff229fdbaa7fc1efc6f43236cdafe7570b0ba2b51874ddbc1880b"
 metafile = true
 
 [[files]]
+file = "mods/vampirism.pw.toml"
+hash = "2561e6b42014863c3576a63022977b2a1de408f98ee6ec1c7bf9ab11321430fa"
+metafile = true
+
+[[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
 metafile = true
@@ -2670,6 +2732,11 @@ hash = "84ee5161f2e8c3a50c976ee94f900025de6f0b7bcb88999462f44ff2f9bb5d79"
 metafile = true
 
 [[files]]
+file = "mods/voltaic.pw.toml"
+hash = "c53530f7b5d08bc99c2399898456bd254e92aa6f4f7cbedc8f287ebd821beb77"
+metafile = true
+
+[[files]]
 file = "mods/weaponmaster.pw.toml"
 hash = "6910872a2662cdc05acd0c3fb435855fe171c69629b68b2e72f69695e2428d4b"
 metafile = true
@@ -2677,6 +2744,11 @@ metafile = true
 [[files]]
 file = "mods/weather-storms-tornadoes.pw.toml"
 hash = "54d07601a6be738af7115e07b29d75de786b5ffdc98681a383d6c66f1bd6a6c9"
+metafile = true
+
+[[files]]
+file = "mods/werewolves.pw.toml"
+hash = "e60cb37ec5b9d07ec09e2963d57cc7b50627968456fdbf0fc4cd5ec3cf72712b"
 metafile = true
 
 [[files]]
@@ -2747,6 +2819,11 @@ metafile = true
 [[files]]
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fluid-foolish.pw.toml"
+hash = "34310e2f6a23826bbfd594f157ba8dfa2d9b2baeb1c1e85bf1f959ad0f559b7b"
 metafile = true
 
 [[files]]

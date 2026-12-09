@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
  * Where a wound-up sweep will pass, marked on the ground for everyone while it winds up: a band of arc round the boss
  * (its inner and outer edges) and two bars that start at the arc's ends and close on its middle as the blow lands, the
  * way a pair of jaws claps shut. A player reads both where is safe (inside the inner edge, past the outer one, or behind
- * the arc) and how long they have. Server particles, drawn at {@code centre}'s height.
+ * the arc) and how long they have. Server particles, each on the ground under it near {@code centre}'s height.
  *
  * @param centre where the sweep turns about, on the ground (the boss's feet)
  * @param yaw the facing the arc is centred on, in degrees (Minecraft's yRot)
@@ -54,6 +54,7 @@ public record GroundArc(Vec3 centre, float yaw, double inner, double outer, doub
         double sin = Math.sin(angle);
         double x = (ahead.x * cos - ahead.z * sin) * radius;
         double z = (ahead.x * sin + ahead.z * cos) * radius;
-        level.sendParticles(particle, centre.x + x, centre.y + 0.1, centre.z + z, 1, 0.0, 0.0, 0.0, 0.0);
+        double y = GroundTell.surface(level, centre.x + x, centre.y, centre.z + z) + 0.1;
+        level.sendParticles(particle, centre.x + x, y, centre.z + z, 1, 0.0, 0.0, 0.0, 0.0);
     }
 }

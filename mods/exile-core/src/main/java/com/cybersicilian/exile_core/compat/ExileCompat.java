@@ -72,7 +72,10 @@ public final class ExileCompat {
             CuriosAccessories.init();
             CuriosPool.init();
             com.cybersicilian.exile_core.compat.curios.CuriosShield.init(modBus);
+            com.cybersicilian.exile_core.compat.curios.CuriosKit.init();   // kit swap at an armour stand, #2192
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.gear.KitSwapGameTest.class));
         }
         if (mods.isLoaded("mysticalagriculture")) {   // the crops register through MA's plugin scan (compat/mysticalagriculture)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
@@ -108,6 +111,7 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.movement.ParCoolTraining.init(game);   // moves train Agility (#1377)
         }
         if (mods.isLoaded("paraglider")) com.cybersicilian.exile_core.compat.movement.GliderGusts.init(game);   // #654
+        if (mods.isLoaded("effortlessbuilding")) com.cybersicilian.exile_core.compat.effortless.EffortlessCaps.init(modBus, game);   // #2186
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);

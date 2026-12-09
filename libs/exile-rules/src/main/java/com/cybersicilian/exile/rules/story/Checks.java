@@ -8,7 +8,8 @@ import java.util.stream.Stream;
 
 /**
  * What every planned questline must satisfy before anyone sees it (docs/exile-ai.md § Checks): one to seven
- * undertakings; two or more endings, each by a different verb and between them two approaches; every reference in
+ * undertakings, besides an order line's authored beats (one per act band, #2111); a step's choice two or more endings
+ * by different verbs; two or more endings, each by a different verb and between them two approaches; every reference in
  * the ledger; every objective one the server can test (a living person to talk to, a town to defend, an heirloom to
  * recover); a living patron; titles of a house, or Reeve of a town.
  */
@@ -18,8 +19,17 @@ public final class Checks {
 
     public static List<String> check(Questline q, StoryWorld w) {
         List<String> bad = new ArrayList<>();
-        int n = q.undertakings().size();
+        int beats = (int) q.undertakings().stream().filter(u -> u.beat() == Beat.ORDER).count();
+        int n = q.undertakings().size() - beats;
         if (n < 1 || n > 7) bad.add(n + " undertakings");
+        if (beats > OrderBeats.BANDS.size()) bad.add(beats + " order beats");
+        for (Undertaking u : q.undertakings()) {
+            if (u.choice().isEmpty()) continue;
+            if (u.choice().size() < 2) bad.add(u.key() + ": a choice of one");
+            if (u.choice().stream().map(Ending::verb).distinct().count() != u.choice().size()) {
+                bad.add(u.key() + ": two choices share a verb");
+            }
+        }
         if (q.endings().size() < 2) bad.add(q.endings().size() + " endings");
         if (q.endings().stream().map(Ending::verb).distinct().count() != q.endings().size()) {
             bad.add("two endings share a verb");
@@ -34,7 +44,7 @@ public final class Checks {
             if (q.role(Role.FALLEN).filter(o.target()::equals).isPresent()) bad.add("the fallen as a target");
         });
         Stream.concat(q.undertakings().stream().flatMap(u -> u.rewards().stream()),
-                q.endings().stream().flatMap(e -> e.rewards().stream())).forEach(r -> {
+                q.allEndings().stream().flatMap(e -> e.rewards().stream())).forEach(r -> {
             if (r instanceof Reward.Title t && !(t.rank() == Reward.Title.Rank.REEVE
                     ? t.of() instanceof Ref.TownRef : t.of() instanceof Ref.HouseRef)) {
                 bad.add(t.rank() + " of " + t.of());
@@ -77,7 +87,7 @@ public final class Checks {
     private static Stream<Objective> objectives(Questline q) {
         return Stream.concat(
                 q.undertakings().stream().flatMap(u -> u.stages().stream()).flatMap(s -> s.objectives().stream()),
-                q.endings().stream().flatMap(e -> e.objectives().stream()));
+                q.allEndings().stream().flatMap(e -> e.objectives().stream()));
     }
 
     static boolean fits(Objective o, StoryWorld w) {

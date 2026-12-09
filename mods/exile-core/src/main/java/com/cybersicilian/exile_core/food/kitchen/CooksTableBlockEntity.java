@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.part.Shows;
 import com.cybersicilian.exile_core.storage.Shelf;
 import com.cybersicilian.exile_core.storage.TableShelf;
@@ -379,7 +381,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     public boolean stroke(Worker who, ItemStack tool) {
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         Optional<WorkshopRecipes.Recipe> order = order(kitchen);
-        return order.isPresent() && startable(order.get(), kitchen) && start(who, order.get());
+        return Beats.on(order.isPresent() && startable(order.get(), kitchen) && start(who, order.get()),
+                who, WorkBeat.STIR, "kitchen");   // the body's beat (#2884)
     }
 
     @Override

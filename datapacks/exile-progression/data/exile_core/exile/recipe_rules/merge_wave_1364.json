@@ -1,0 +1,13 @@
+{
+  "_comment": "The rule-1 merge wave of the 2026-11-30 content pass (#1364): each id here made an item the ledger merges into its twin or cuts, where rewriting it to make the owner would only copy a recipe the owner already has. HerbalBrews' kettle coffee and milk coffee are Create Cafe's iced coffees (its coffee_beans override stays for merge_item.py and is dropped here); Brewery's gingerbread is Create Confectionery's; Naturalist's crab meat is Quark's crab leg, which Quark cooks itself; HAPI's creature net is the cut capture net's job (jars and cages); Supplementaries' altimeter is Tide's depth meter.",
+  "remove": [
+    "farm_and_charm:stove/gingerbread",
+    "hapi:creature_net",
+    "herbalbrews:kettle_brewing/coffee",
+    "herbalbrews:kettle_brewing/milk_coffee",
+    "naturalist:cooked_crab_meat",
+    "naturalist:cooked_crab_meat_from_campfire_cooking",
+    "naturalist:cooked_crab_meat_from_smoking",
+    "supplementaries:altimeter"
+  ]
+}

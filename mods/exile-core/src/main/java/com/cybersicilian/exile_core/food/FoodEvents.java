@@ -89,6 +89,7 @@ public final class FoodEvents {
 
         PlayerData data = ExileXp.of(player);
         data.calories().eat(food.calories());
+        com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());   // Social 45 (#2104)
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
         Tastes.Taste taste = Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
         data.stomach().eat(food, Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));

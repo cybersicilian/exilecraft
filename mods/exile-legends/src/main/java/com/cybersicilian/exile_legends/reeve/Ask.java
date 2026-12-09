@@ -22,6 +22,8 @@ public final class Ask {
     public int delivered;
     /** Who brought how much, for relief (an ordinary ask thanks whoever finishes it). */
     public final Map<UUID, Integer> givers = new LinkedHashMap<>();
+    /** Characters who took it on at the board (#2146): the quest tracker follows it for them until it closes. */
+    public final java.util.Set<UUID> takers = new java.util.LinkedHashSet<>();
 
     public Ask(String id, UUID town, String commodity, int amount, long posted, long due) {
         this(id, town, commodity, amount, posted, due, null);

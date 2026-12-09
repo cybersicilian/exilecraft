@@ -164,7 +164,10 @@ Scripts 9 to 13 px tall keep the one 1:1 font: at most a line and a half, and ha
 - The game spells in a generated script with `Script.generated(json)` (exile-rules `names/GeneratedScript.java`),
   a port of `spell` held to it by `parity.py`'s fixtures (`GeneratedScriptTest`; rerun `parity.py` after changing
   the speller). `script.py SPEC --install mods/exile-core/src/main/resources` ships a script: its fonts and
-  `data/exile_core/scripts/<name>.json`. Generated Urun is installed; no sign or book uses it yet (#2156). The
+  `data/exile_core/scripts/<name>.json`. Generated Urun is installed but unused (Urun keeps its hand-made runes). The
+  Cant and Vigil (`examples/cant.txt`, `examples/vigil.txt`, coined from their naming cultures' sounds) are installed
+  and named by their tongue files' `script`: a book or letter in either writes the words its reader does not know in
+  the script's line font (Core `tongue/client/TongueScripts`, `TongueText.written`; #2209, #2213). The
   game does not read glyphs back; only Python does.
 - Bases above twenty have no figures; `build` refuses them.
 - The game's speller writes every kind. A logographic script's `script.json` also carries `logo`: its phonetic

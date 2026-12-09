@@ -1,0 +1,73 @@
+{
+  "rules": [
+    {
+      "id": "exile:hands/tool_kinds",
+      "requires_mods": [
+        "tconstruct"
+      ],
+      "kind": [
+        {
+          "as": "PICKAXE",
+          "items": [
+            "tconstruct:pickaxe",
+            "tconstruct:sledge_hammer",
+            "tconstruct:vein_hammer",
+            "tconstruct:pickadze",
+            "tconstruct:war_pick"
+          ]
+        },
+        {
+          "as": "AXE",
+          "items": [
+            "tconstruct:hand_axe",
+            "tconstruct:broad_axe",
+            "tconstruct:minotaur_axe"
+          ]
+        },
+        {
+          "as": "SHOVEL",
+          "items": [
+            "tconstruct:mattock",
+            "tconstruct:excavator",
+            "tconstruct:melting_pan"
+          ]
+        },
+        {
+          "as": "HOE",
+          "items": [
+            "tconstruct:kama",
+            "tconstruct:scythe"
+          ]
+        },
+        {
+          "as": "SWORD",
+          "items": [
+            "tconstruct:sword",
+            "tconstruct:dagger",
+            "tconstruct:cleaver",
+            "tconstruct:swasher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exile:hands/food_kinds",
+      "kind": [
+        {
+          "as": "FOOD",
+          "items": [
+            "exile_core:flask",
+            "exile_core:draught"
+          ]
+        },
+        {
+          "as": "FOOD",
+          "tags": [
+            "c:foods",
+            "c:drinks"
+          ]
+        }
+      ]
+    }
+  ]
+}

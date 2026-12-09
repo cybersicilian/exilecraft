@@ -12,9 +12,11 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Dresses a carved stream's shores so they read as water that has run there a long time: gravel and sand bars along
@@ -48,7 +50,10 @@ final class Shores {
                     if (sheet.amount()[k] == 0) {
                         water(level, cols, sheet, toBank, k, x, z, m);
                     }
-                } else if (cols.lake[k] == DrainagePlan.DRY && toWater[k] <= 2) {
+                    continue;
+                }
+                tidy(level, cols, x, z, m);
+                if (cols.lake[k] == DrainagePlan.DRY && toWater[k] <= 2) {
                     bank(level, toWater[k], x, z, m);
                 }
             }
@@ -166,6 +171,52 @@ final class Shores {
         } else if (roll < 0.5 && level.getBlockState(m.set(x, top + 2, z)).isAir()) {
             DoublePlantBlock.placeAt(level, Blocks.TALL_GRASS.defaultBlockState(), m.set(x, top + 1, z), 2);
         }
+    }
+
+    /**
+     * A shore takes its water's climate (#2218): within two blocks of planned water, a cactus stays only where the
+     * water's own biome is dry, and a snow layer only where it is cold enough to snow at the water. A biome edge (or
+     * the height a lake's rim was raised to) had left cactus and snow on the sand of a warm swamp's lake.
+     */
+    private static void tidy(WorldGenLevel level, Channel.Columns cols, int x, int z, BlockPos.MutableBlockPos m) {
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+        BlockState s = level.getBlockState(m.set(x, y, z));
+        boolean cactus = s.is(Blocks.CACTUS);
+        if (!cactus && !s.is(Blocks.SNOW)) {
+            return;
+        }
+        int water = nearestWater(cols, x, z);
+        if (water < 0) {
+            return;
+        }
+        int wx = water % cols.w + cols.x0, wz = water / cols.w + cols.z0;
+        int top = cols.lake[water] != DrainagePlan.DRY ? cols.lake[water] : cols.level[water];
+        Biome biome = level.getBiome(m.set(wx, top, wz)).value();
+        if (cactus && biome.hasPrecipitation()) {
+            for (; level.getBlockState(m.set(x, y, z)).is(Blocks.CACTUS); y--) {
+                level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            }
+        } else if (!cactus && !biome.coldEnoughToSnow(m.set(wx, top, wz))) {
+            level.setBlock(m.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+        }
+    }
+
+    /** The nearest planned water column (lake or stream, its own first) within two blocks, nearest ring first, or -1. */
+    private static int nearestWater(Channel.Columns cols, int x, int z) {
+        for (int r = 0; r <= 2; r++) {
+            for (int oz = -r; oz <= r; oz++) {
+                for (int ox = -r; ox <= r; ox++) {
+                    if (Math.max(Math.abs(ox), Math.abs(oz)) != r) {
+                        continue;
+                    }
+                    int k = cols.index(x + ox, z + oz);
+                    if (k >= 0 && (cols.level[k] != DrainagePlan.DRY || cols.lake[k] != DrainagePlan.DRY)) {
+                        return k;
+                    }
+                }
+            }
+        }
+        return -1;
     }
 
     private static boolean besideWater(WorldGenLevel level, int x, int y, int z, BlockPos.MutableBlockPos m) {

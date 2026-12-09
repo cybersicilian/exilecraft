@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -137,6 +139,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
         joint = Fitting.strike(joint, Fitting.Side.of(offset), sway, steady);
+        Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         ServerLevel server = (ServerLevel) level;
         Vec3 at = Vec3.atCenterOf(worldPosition).add(0, -0.4, 0);
         if (seating) {

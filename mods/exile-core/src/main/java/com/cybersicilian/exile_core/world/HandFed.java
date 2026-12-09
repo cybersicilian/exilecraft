@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,6 +61,7 @@ public final class HandFed {
         ItemStack taken = take(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN), false, false);
         if (taken.isEmpty() && stir && !take(top, true, true).isEmpty()) {
             if (level instanceof ServerLevel server) Cue.stirred(server, pos);
+            Beats.beat(player, WorkBeat.STIR, "kitchen");   // the body's beat (#2884)
             return true;
         }
         if (taken.isEmpty()) taken = take(top, true, false);

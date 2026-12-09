@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:sand_swimmer_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:sand_swimmer",
+      "weight": 20,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

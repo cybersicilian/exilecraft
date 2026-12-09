@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "pamhc2crops:raspberryitem"
+    },
+    {
+      "item": "fruitsdelight:blueberry"
+    },
+    {
+      "item": "pamhc2crops:blackberryitem"
+    },
+    {
+      "item": "twilightforest:maloberry"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "twilightforest:berry_medley"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

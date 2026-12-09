@@ -9,7 +9,9 @@ import net.minecraft.server.level.ServerPlayer;
  * (no slipping on ice or mud) or {@code keen_nose} (smell forage and truffles nearby), is recorded on the diner when
  * eaten. The systems each effect changes read it here: green_thumb in HarvestEvents, warm_belly in WeatherHazards,
  * keen_nose in {@link KeenNose}, taut_line in {@link TautLine}, steady_hands in Exile Tinkers' assembly, sure_foot
- * in {@link SureFoot} (synced to the client for ice friction, #827).
+ * in {@link SureFoot} (synced to the client for ice friction, #827). Those six follow what a dish is called; the six
+ * cuisine verbs (#2191: stone_brow, grave_blood, sea_legs, bee_friend, thorn_walk, strong_gut) follow its kitchen and
+ * act in {@link TableVerbs}. docs/kitchen-by-hand.md § Table effects lists all twelve.
  */
 public final class TableEffects {
     public static final String STEADY_HANDS = "steady_hands";
@@ -18,6 +20,12 @@ public final class TableEffects {
     public static final String WARM_BELLY = "warm_belly";
     public static final String SURE_FOOT = "sure_foot";
     public static final String KEEN_NOSE = "keen_nose";
+    public static final String STONE_BROW = "stone_brow";
+    public static final String GRAVE_BLOOD = "grave_blood";
+    public static final String SEA_LEGS = "sea_legs";
+    public static final String BEE_FRIEND = "bee_friend";
+    public static final String THORN_WALK = "thorn_walk";
+    public static final String STRONG_GUT = "strong_gut";
 
     private TableEffects() {}
 

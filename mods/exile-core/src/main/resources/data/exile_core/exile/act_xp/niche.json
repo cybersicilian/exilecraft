@@ -52,6 +52,7 @@
   "exile_core:fire_clay": { "skill": "pottery", "xp": 2, "per_level": 1 },
   "exile_core:hoard": { "skill": "hoarding", "xp": 6, "per_level": 3 },
   "exile_core:curate": { "skill": "curating", "xp": 5 },
+  "exile_core:insect_collection": { "skill": "curating", "xp": 10, "per_level": 5 },
   "exile_core:implants": { "skill": "cybernetics", "xp": 2, "per_level": 2 },
   "exile_core:learn_history": { "skill": "history", "xp": 3, "per_level": 1 },
   "exile_core:glimpse_history": { "skill": "history", "xp": 2 },

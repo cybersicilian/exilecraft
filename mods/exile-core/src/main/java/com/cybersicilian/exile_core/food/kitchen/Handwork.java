@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
+import com.cybersicilian.exile_core.crafting.tier.StationTiers;
+import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
@@ -39,7 +43,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The cook's hand tools at work (food tab: Intermediates; Ian 2026-11-29: kneading and rolling, grinding, made
- * diegetic). An ingredient lies on a prep table cell; using a tool on that cell is one stroke, and after the recipe's
+ * diegetic). An ingredient lies on a place of the prep table's tray; using a tool on it is one stroke, and after the recipe's
  * strokes the ingredient turns into its worked form in place: dough under a rolling pin becomes crust or pasta, wheat
  * under a pestle becomes flour. Each finished piece spends calories, trains Cooking (stamped like any dish when it is
  * food) and wears the tool. Recipes are data, {@code data/<ns>/exile/handwork/*.json}, keyed by any id:
@@ -125,11 +129,12 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
         if (r == null) return false;
         ServerLevel level = player.serverLevel();
         BlockPos pos = station.getBlockPos();
-        long key = pos.asLong() * 31 + row * 3L + col;
+        long key = pos.asLong() * 64 + (long) row * station.size() + col;   // a tray place (#2129) as a cell
         Map<Long, Progress> mine = INSTANCE.working.computeIfAbsent(player.getUUID(), k -> new HashMap<>());
         Progress p = mine.get(key);
         int done = (p != null && p.recipe().equals(r.id()) ? p.strokes() : 0) + 1;
         stroke(level, pos, on, r);
+        Beats.beat(player, beat(r), "kitchen");   // the body's beat (#2884)
         if (done < r.strokes()) {
             mine.put(key, new Progress(r.id(), done));
             Cue.glance(player, pos, Cue.Gauge.PROGRESS, done / (double) r.strokes(), new ItemStack(r.output(), r.count()));
@@ -142,7 +147,10 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
         }
         ItemStack made = new ItemStack(r.output(), r.count());
         com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(made, java.util.List.of(on));   // a hot piece stays hot (#2797)
-        if (FoodStacks.food(made) != null) Cooking.dishCooked(player, made, level, r.xp());
+        if (FoodStacks.food(made) != null) {
+            int cap = StationTiers.gradeCap(level, pos, station.station(), player, ExileFood.CFG.maxGrade());   // the kitchen's tier (#2129)
+            Cooking.dishCooked(player, made, level, r.xp(), Math.min(Cooking.rollGrade(player), cap), Cooking.baseLevel(player));
+        }
         else ExileXp.award(player, Skill.COOKING, r.xp());
         ItemStack rest = on.copy();
         rest.shrink(1);
@@ -157,6 +165,14 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
     }
 
     /** What everyone nearby sees and hears of a stroke: the ingredient's crumbs and the tool's sound. */
+    /** The motion a handwork tool makes (#2884): the pestle grinds, a blade cuts, a pin or bare hands knead. */
+    static WorkBeat beat(Recipe r) {
+        String tool = r.tool().location().getPath();
+        if (tool.endsWith("mortar") || tool.contains("pestle")) return WorkBeat.GRIND;
+        if (tool.contains("knife") || tool.contains("blade") || tool.contains("cleaver")) return WorkBeat.CUT;
+        return WorkBeat.KNEAD;
+    }
+
     private static void stroke(ServerLevel level, BlockPos pos, ItemStack on, Recipe r) {
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, on.copyWithCount(1)),
                 pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 4, 0.15, 0.02, 0.15, 0.02);

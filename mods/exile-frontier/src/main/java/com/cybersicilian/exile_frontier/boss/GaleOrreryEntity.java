@@ -2,19 +2,12 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Lee;
 import com.cybersicilian.exile_core.world.weather.Sky;
-import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
-import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import net.minecraft.nbt.CompoundTag;
@@ -22,31 +15,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -139,27 +122,18 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     private static final RawAnimation CRACKLE = RawAnimation.begin().thenLoop("animation.gale_orrery.crackle");
     static final int TELEGRAPH_TICKS = 20;
     static final int STRIKE_TELEGRAPH_TICKS = 30;
-    /** Hollow: ticks a player may stand still on the ground before a gust is aimed at them. */
-    private static final int STILL_TICKS = 60;
-    private static final int AIMED_TELEGRAPH_TICKS = 15;
     /** What its lulls let through: blows land this much harder while it sags low ({@link OrreryCourse#settle}). */
     private static final float SETTLED = 1.25F;
 
-    private int gustTimer;
     private int fadeTicks;
-    /** The horizontal direction the next sweeping gust blows, chosen when its telegraph starts. */
-    private Vec3 gustDir = new Vec3(1, 0, 0);
-    /** Hollow: how long each player has stood still on the ground, and where. */
-    private final Map<UUID, Integer> stillFor = new HashMap<>();
-    private final Map<UUID, Vec3> lastSeenAt = new HashMap<>();
-    /** Hollow: gusts aimed at one player, ticks until each lands. */
-    private final Map<UUID, Integer> aimed = new HashMap<>();
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     /** Client: the tick each cue last arrived (by id less {@link #GUST_WINDUP_CUE}). */
     private final int[] cueTicks = IntStream.generate(() -> -1000).limit(CLIPS.length).toArray();
     /** Server: the vane lance (#2043). */
     private final OrreryLance lance = new OrreryLance(this);
+    /** Server: its gusts, the shove, lee and the Hollow's aimed gust. */
+    private final OrreryGusts gusts = new OrreryGusts(this);
     /** Server: its flight, its moves and their strings, its planets, its storm and its death. */
     private final OrreryCourse course = new OrreryCourse(this);
     private final OrreryBlows blows = new OrreryBlows(this);
@@ -169,150 +143,48 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     private final OrrerySyzygy syzygy = new OrrerySyzygy(this);
     private final OrreryCombos combos = new OrreryCombos(this);
     private final OrreryDeath death = new OrreryDeath(this);
-    /**
-     * Client: the vane's yaw and dip, this tick and last, and how fast each swings: a damped spring toward
-     * {@link #VANE} and {@link #VANE_DIP}, so it overshoots and wobbles, swaying in the wind between tells (#2043).
-     */
-    private float vane = -90.0F;
-    private float vaneBefore = -90.0F;
-    private float vaneSpin;
-    private float dip;
-    private float dipBefore;
-    private float dipSpin;
+    /** Client: the vane on its spring toward {@link #VANE} and {@link #VANE_DIP} (#2043). */
+    private final OrreryVane vaneSpring = new OrreryVane();
     private int lancedAt = -1000;
 
-    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (#1953, after the Regent's, #890).
-    /** The gale ring's slabs, which carry the gusts; each broken one takes its share of every gust's strength. */
-    private static final List<String> SLABS = List.of("segment_0", "segment_1", "segment_2", "segment_3", "segment_4",
-            "segment_5", "segment_6", "segment_7");
-    /** The arm planets, in their look order (0 the green, 1 the blue with its moon, as {@link OrreryPlanetEntity}). */
-    private static final List<String> PLANETS = List.of("planet_a", "planet_b");
+    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (#1953, after the Regent's, #890),
+    // specified and answered in OrreryBody.
     /** The weathervane: broken off, the Orrery has no lance and its gusts' tell is the wind alone. */
     static final String VANE_PART = "vane";
     /** The storm glass at its heart: once it shatters the storm runs loose ({@link LooseStormEntity}), striking on its own. */
     static final String GLASS = "glass";
     /** Every zone that is drawn gone once broken ({@code BossWear}): the glass, slabs, planets and ring segments. */
-    public static final List<String> WORN = Stream.of(List.of(GLASS, VANE_PART), SLABS, PLANETS, OrreryRings.ALL)
-            .flatMap(List::stream).toList();
-    /** What's left of a gust with every slab gone. */
-    private static final double BARE_GUST = 0.4;
-    /**
-     * Its body as hitboxes: the storm glass a weak spot (1.5) that shatters at 6% of its health taken, letting the storm
-     * loose and leaving the clockwork's heart bare (2.0); the gale ring's eight brass slabs, hard (0.6), each breaking off
-     * at 2.5% of its health taken; the two arm planets (0.8), knocked off at 5% each, before half health, so they
-     * never fly loose; the plumb bob, plain, the target low enough for a blade; the weathervane (0.8), snapped off at
-     * 3%; the gimbal's eight gilt segments and the
-     * tracks' eight wire quarters, hard (0.6) but fine, snapping at 2% and 1.5%.
-     */
-    private static final BossParts.Spec PARTS = new BossParts.Spec(
-            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gale_orrery"), 1.0F,
-            hitboxes(), zones(), Blocks.RAW_GOLD_BLOCK.defaultBlockState(), SoundEvents.ANVIL_LAND, SoundEvents.ANVIL_DESTROY);
-
-    private static List<BossParts.Hitbox> hitboxes() {
-        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of(GLASS), BossParts.Hitbox.of("bob"),
-                BossParts.Hitbox.of(VANE_PART)));
-        for (String bone : SLABS) out.add(BossParts.Hitbox.of(bone));
-        for (String bone : PLANETS) out.add(BossParts.Hitbox.of(bone));
-        for (String bone : OrreryRings.ALL) out.add(BossParts.Hitbox.of(bone));
-        return out;
-    }
-
-    private static List<BossParts.Zone> zones() {
-        List<BossParts.Zone> out = new ArrayList<>(List.of(
-                BossParts.Zone.breaks(GLASS, 1.5F, 0.06F, 2.0F).chips(Blocks.GLASS.defaultBlockState()),
-                BossParts.Zone.weak("bob", 1.0F), BossParts.Zone.breaks(VANE_PART, 0.8F, 0.03F, 0.0F)));
-        for (String bone : SLABS) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.025F, 0.0F));
-        for (String bone : PLANETS) out.add(BossParts.Zone.breaks(bone, 0.8F, 0.05F, 0.0F));
-        for (String bone : OrreryRings.GIMBAL) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.02F, 0.0F));
-        for (List<String> track : OrreryRings.TRACKS) {
-            for (String bone : track) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.015F, 0.0F));
-        }
-        return out;
-    }
+    public static final List<String> WORN = Stream.of(List.of(GLASS, VANE_PART), OrreryBody.SLABS, OrreryBody.PLANETS,
+            OrreryRings.ALL).flatMap(List::stream).toList();
+    /** Server: its body's breaks, the loose storm and the planets flying loose. */
+    private final OrreryBody body = new OrreryBody(this);
 
     @Override
     protected BossParts.Spec partSpec() {
-        return PARTS;
+        return OrreryBody.SPEC;
     }
 
-    /**
-     * A slab tears off on a gasp of wind; a planet snaps off its arm; the glass bursts and the storm spills out; a gimbal
-     * segment snaps with a ring of chain, a track's wire with a twang.
-     */
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
-        if (!(level() instanceof ServerLevel level)) return;
-        if (GLASS.equals(zone)) {
-            level.sendParticles(FX.get("stormcloud"), at.x, at.y, at.z, 60, 1.2, 1.2, 1.2, 0.25);
-            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 50, 1.0, 1.0, 1.0, 0.4);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4.0F, 0.6F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.0F, 1.6F);
-            letStormLoose(level, at);
-        } else if (SLABS.contains(zone)) {
-            level.sendParticles(FX.get("gale"), at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.15);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.PHANTOM_SWOOP, SoundSource.HOSTILE, 2.0F, 1.5F);
-        } else if (PLANETS.contains(zone)) {
-            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0F, 1.4F);
-        } else if (VANE_PART.equals(zone)) {
-            unlockVane(); // a lance it was aiming goes with it (OrreryLance checks the vane as it would fly)
-            level.sendParticles(FX.get("cog"), at.x, at.y, at.z, 16, 0.6, 0.3, 0.6, 0.1);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 2.0F, 1.5F);
-        } else if (OrreryRings.GIMBAL.contains(zone)) {
-            level.sendParticles(FX.get("filings"), at.x, at.y, at.z, 10, 0.4, 0.2, 0.4, 0.05);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2.0F, 1.6F);
-        } else if (OrreryRings.ALL.contains(zone)) {
-            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 8, 0.4, 0.1, 0.4, 0.1);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIPWIRE_DETACH, SoundSource.HOSTILE, 2.0F, 0.8F);
-        }
+        if (level() instanceof ServerLevel level) body.broken(level, zone, at);
     }
 
-    /**
-     * A planet still on its arm that runs onto a broken quarter of its track derails: it leaves the arm and flies loose
-     * there and then, the release's planet come early.
-     */
+    /** A planet on its arm that runs onto a broken quarter of its track flies loose ({@link OrreryBody#derail}). */
     void derail(ServerLevel level) {
-        int look = OrreryRings.derailing(this, PLANETS);
-        if (look < 0) return;
-        Vec3 at = OrreryRings.at(this, PLANETS.get(look), 0);
-        if (at == null) return;
-        parts().shatter(PLANETS.get(look), true); // off its arm, not broken: it flies on
-        level.sendParticles(FX.get("static"), at.x, at.y, at.z, 30, 0.5, 0.3, 0.5, 0.3);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.GRINDSTONE_USE, SoundSource.HOSTILE, 2.5F, 1.3F);
-        loosePlanet(level, look, at, getTarget());
+        body.derail(level);
     }
 
-    /**
-     * The storm out of the broken glass, drifting over the fight on its own (Ian, 2026-12-03: "The storm should run loose
-     * when the glass is broken"). It is never saved, so an Orrery whose glass is broken lets it out again when it has none.
-     */
-    private void letStormLoose(ServerLevel level, Vec3 at) {
-        LooseStormEntity storm = FrontierRegistries.LOOSE_STORM.get().create(level);
-        if (storm != null) {
-            storm.loose(this, at);
-            level.addFreshEntity(storm);
-        }
-    }
-
-    private boolean stormLoose() {
-        return !level().getEntitiesOfClass(LooseStormEntity.class, getBoundingBox().inflate(96.0), s -> s.from(this)).isEmpty();
-    }
-
-    /** Each gust's strength left: all of it with the ring whole, {@link #BARE_GUST} with every slab broken. */
+    /** Each gust's strength left, by the slabs still on its gale ring ({@link OrreryBody#gustShare}). */
     double gustShare() {
-        long whole = SLABS.stream().filter(s -> !parts().broken(s)).count();
-        return BARE_GUST + (1.0 - BARE_GUST) * whole / SLABS.size();
+        return body.gustShare();
     }
 
     /** A save from before parts (or mid-fight) past the release has its planets loose, so their hitboxes don't return. */
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (phase() >= 2) {
-            for (String planet : PLANETS) parts().shatter(planet, true);
-        }
+        if (phase() >= 2) body.planetsGone();
     }
-    // End of Parts.
 
     public GaleOrreryEntity(EntityType<? extends GaleOrreryEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
@@ -350,33 +222,19 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (level().isClientSide) swingVane();
     }
 
-    /**
-     * Client: the vane swings on a damped spring toward its bearing, overshooting and wobbling. Between tells it sways
-     * in the wind; through a gust's tell it settles on the bearing (inside the tell's second); aiming a lance it locks
-     * on, stiff and still.
-     */
+    /** Client: the vane swings on its spring toward its bearing ({@link OrreryVane#swing}). */
     private void swingVane() {
-        boolean aiming = lanceLit();
-        float sway = aiming ? 0.0F : (gustTold() ? 0.25F : 1.0F) * (7.0F * Mth.sin(tickCount * 0.09F + getId())
-                + 4.0F * Mth.sin(tickCount * 0.23F + getId() * 2.0F) + 2.0F * Mth.sin(tickCount * 0.61F));
-        float stiff = aiming ? 0.3F : 0.15F;
-        float damp = aiming ? 0.7F : 0.3F;
-        vaneSpin += Mth.wrapDegrees(entityData.get(VANE) + sway - vane) * stiff - vaneSpin * damp;
-        vaneBefore = vane;
-        vane += vaneSpin;
-        dipSpin += (entityData.get(VANE_DIP) - dip) * 0.2F - dipSpin * 0.5F;
-        dipBefore = dip;
-        dip += dipSpin;
+        vaneSpring.swing(entityData.get(VANE), entityData.get(VANE_DIP), lanceLit(), gustTold(), tickCount, getId());
     }
 
     /** Client: the weathervane's world yaw, where the next gust will shove (or the last one did, or the lance aims). */
     public float vaneYaw(float partialTick) {
-        return Mth.rotLerp(partialTick, vaneBefore, vane);
+        return vaneSpring.yaw(partialTick);
     }
 
     /** Client: how far below level the vane's head dips, in degrees (it aims down a lance's line). */
     public float vaneDip(float partialTick) {
-        return Mth.lerp(partialTick, dipBefore, dip);
+        return vaneSpring.dip(partialTick);
     }
 
     /** Client: the vane's arrowhead is lit, from locking on for a lance until the bolt flies. */
@@ -389,6 +247,11 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         entityData.set(VANE, OrreryLance.yaw(dir));
         entityData.set(VANE_DIP, OrreryLance.dip(dir));
         level().broadcastEntityEvent(this, LANCE_CUE);
+    }
+
+    /** Server: the vane settles on the coming gust's bearing (world yaw, degrees) as its tell starts. */
+    void pointVane(float yaw) {
+        entityData.set(VANE, yaw);
     }
 
     /** Server: the lance has flown (or the vane is gone): it levels out. */
@@ -457,7 +320,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (id >= GUST_WINDUP_CUE && id <= SETTLE_CUE) {
             triggerAnim("action", CLIPS[id - GUST_WINDUP_CUE]);
             cueTicks[id - GUST_WINDUP_CUE] = tickCount;
-            if (id == GUST_CUE) vaneSpin += 25.0F; // the gust spins it round, and the spring brings it back
+            if (id == GUST_CUE) vaneSpring.kick(25.0F); // the gust spins it round, and the spring brings it back
             return;
         }
         if (id == EntityEvent.DEATH) {
@@ -510,7 +373,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (to == 2) {
             playSound(SoundEvents.BEACON_ACTIVATE, 4.0F, 0.6F);
             cue(RELEASE_CUE);
-            windup(RELEASE_TICKS, () -> spawnPlanets(level, getTarget()));
+            windup(RELEASE_TICKS, () -> body.spawnPlanets(level, getTarget()));
             reel(RELEASE_TICKS + 16);
             BossImpact.shake(level, position(), 32.0, 0.55F, 20);
         } else if (to == 3) {
@@ -580,8 +443,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             return;
         }
         fadeTicks = 0;
-        if (tickCount % 40 == 0 && parts().broken(GLASS) && !stormLoose()) {
-            letStormLoose(level, position().add(0.0, 2.25, 0.0)); // from the glass, after a reload
+        if (tickCount % 40 == 0 && parts().broken(GLASS) && !body.stormLoose()) {
+            body.letStormLoose(level, position().add(0.0, 2.25, 0.0)); // from the glass, after a reload
         }
 
         LivingEntity target = getTarget();
@@ -601,12 +464,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             setPhase(3);
         }
 
-        int period = switch (phase()) {
-            case 1 -> 80;
-            case 2 -> 70;
-            default -> 60;
-        };
-        boolean gustTold = gustTimer > period - TELEGRAPH_TICKS;
+        int period = gusts.period();
+        boolean gustTold = gusts.told(period);
 
         // Its moves: strings of them (OrreryCombos), its great strike (OrrerySyzygy) and its planets' sweep, in the
         // gusts' quiet. A move that carries it (the pass, the downdraft's drop) moves it itself; otherwise its course
@@ -621,34 +480,14 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             combos.pressure(level, target);
         }
 
-        gustTimer++;
-        if (gustTimer == period - TELEGRAPH_TICKS && (lance.aiming(now) || engaged(now))) {
-            gustTimer -= 5; // the vane is on a lance, or a string is under way: gusts blow between strings
-        } else if (gustTimer == period - TELEGRAPH_TICKS && !director.admit(null, now, TELEGRAPH_TICKS)) {
-            gustTimer -= 10; // two tells already in the air: try again half a second later
-        } else if (gustTimer == period - TELEGRAPH_TICKS) {
-            double a = random.nextDouble() * Math.PI * 2.0;
-            gustDir = new Vec3(Math.cos(a), 0, Math.sin(a));
-            entityData.set(VANE, (float) (Mth.atan2(-gustDir.x, gustDir.z) * Mth.RAD_TO_DEG));
-            cue(GUST_WINDUP_CUE);
-            playSound(SoundEvents.ELYTRA_FLYING, 3.0F, 1.4F);
-        }
-        if (gustTimer > period - TELEGRAPH_TICKS && gustTimer < period && gustTimer % 4 == 0) {
-            telegraphGust(level, period - gustTimer);
-        }
-        if (gustTimer >= period) {
-            cue(GUST_CUE);
-            gust(level);
-            gustTimer = 0;
-        }
-        lance.tick(level, gustTimer, period - TELEGRAPH_TICKS);
+        gusts.tick(level, now, period); // the gust clock, then the vane lance
 
         if (phase() >= 3) {
             storm.called(level);
         }
         storm.tick(level);
         if (Resonance.hollow(level.getServer())) {
-            punishStillness(level);
+            gusts.punishStillness(level);
         }
     }
 
@@ -723,151 +562,9 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
                 p -> !p.isCreative() && !p.isSpectator());
     }
 
-    /**
-     * A stream of wind through each player along the coming gust's direction, so you can see which way to lean; none
-     * through anyone who will stand in a gimbal gap's still air when it lands, {@code ahead} ticks from now.
-     */
-    private void telegraphGust(ServerLevel level, int ahead) {
-        for (Player p : playersInReach()) {
-            if (OrreryRings.inCalm(this, p, ahead)) continue;
-            for (int i = -3; i <= 3; i++) {
-                double x = p.getX() - gustDir.x * 4.0 + gustDir.z * i * 0.6;
-                double z = p.getZ() - gustDir.z * 4.0 - gustDir.x * i * 0.6;
-                // Count 0 makes the offsets a velocity, so the particles stream the way the gust will blow.
-                level.sendParticles(FX.get("gale"), x, p.getY() + 0.3 + (i & 1) * 0.6, z, 0,
-                        gustDir.x, 0.0, gustDir.z, 0.5);
-            }
-        }
-        level.sendParticles(FX.get("gale"), getX(), getY() + 1.0, getZ(), 6, 1.5, 0.5, 1.5, 0.02);
-    }
-
-    /** The sweeping gust: shoves everyone in reach along {@link #gustDir}, but for anyone in a gimbal gap's still air. */
-    private void gust(ServerLevel level) {
-        playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.5F);
-        double strength = (phase() == 1 ? 1.4 : 1.8) * gustShare();
-        for (Player p : playersInReach()) {
-            if (OrreryRings.inCalm(this, p, 0)) continue;
-            shove(level, p, gustDir, strength, false);
-        }
-    }
-
-    /**
-     * Pushes one player along {@code dir}. Crouching on the ground braces against most of it, unless the gust ignores
-     * bracing; lee shelters from nearly all of it; weight (knockback resistance) takes off its share.
-     */
-    private void shove(ServerLevel level, Player p, Vec3 dir, double strength, boolean ignoresBrace) {
-        double share = shoveShare(p, dir, ignoresBrace);
-        if (share <= 0.0) {
-            return;
-        }
-        double s = strength * share;
-        p.setDeltaMovement(p.getDeltaMovement().add(dir.x * s, 0.35 * share, dir.z * s)); // the lift falls with the shove
-        if (p instanceof ServerPlayer) {
-            p.hurtMarked = true; // makes the server send the new motion to the player's client
-        }
-        level.sendParticles(FX.get("gale"), p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
-        level.sendParticles(FX.get("gale"), p.getX(), p.getY() + 0.5, p.getZ(), 0, dir.x, 0.1, dir.z, 0.8);
-    }
-
-    /** The share of a gust along {@code dir} that reaches {@code p}: bracing, lee and weight, by the {@link Lee} rule. */
-    double shoveShare(Player p, Vec3 dir, boolean ignoresBrace) {
-        double weight = p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-        return Lee.shove(p.onGround() && p.isShiftKeyDown(), inLee(p, dir), ignoresBrace, weight);
-    }
-
-    /**
-     * Whether {@code p} is in lee of a wind blowing along {@code dir}: a ray from their chest, {@link Lee#RAY} blocks
-     * upwind, meets a solid block or a body big enough to stand behind (a planet, the Orrery, a contraption, a servant,
-     * another player). Items, orbs and projectiles don't count.
-     */
-    boolean inLee(Player p, Vec3 dir) {
-        Vec3 from = p.position().add(0, p.getBbHeight() * 0.6, 0);
-        Vec3 to = from.subtract(dir.normalize().scale(Lee.RAY));
-        if (level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType()
-                == HitResult.Type.BLOCK) {
-            return true;
-        }
-        for (Entity e : level().getEntities(p, new AABB(from, to).inflate(1.0), GaleOrreryEntity::shelters)) {
-            if (e.getBoundingBox().clip(from, to).isPresent()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean shelters(Entity e) {
-        return !(e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof Projectile) && !e.isSpectator()
-                && e.getBbWidth() >= 0.5F;
-    }
-
-    /** Hollow: a player who braces still on the ground for three seconds gets a gust aimed straight at them. */
-    private void punishStillness(ServerLevel level) {
-        List<Player> players = playersInReach();
-        for (Player p : players) {
-            UUID id = p.getUUID();
-            Vec3 last = lastSeenAt.put(id, p.position());
-            boolean still = p.onGround() && last != null && last.distanceToSqr(p.position()) < 0.0025;
-            int ticks = still ? stillFor.getOrDefault(id, 0) + 1 : 0;
-            if (ticks >= STILL_TICKS && !aimed.containsKey(id)) {
-                aimed.put(id, AIMED_TELEGRAPH_TICKS);
-                playSound(SoundEvents.PHANTOM_FLAP, 3.0F, 0.6F);
-                ticks = 0;
-            }
-            stillFor.put(id, ticks);
-        }
-        for (Iterator<Map.Entry<UUID, Integer>> it = aimed.entrySet().iterator(); it.hasNext(); ) {
-            Map.Entry<UUID, Integer> e = it.next();
-            Player p = players.stream().filter(q -> q.getUUID().equals(e.getKey())).findFirst().orElse(null);
-            if (p == null) {
-                it.remove();
-                continue;
-            }
-            Vec3 at = p.position().subtract(position());
-            Vec3 dir = new Vec3(at.x, 0, at.z);
-            dir = dir.lengthSqr() < 1.0E-4 ? gustDir : dir.normalize();
-            int left = e.getValue() - 1;
-            if (left <= 0) {
-                it.remove();
-                // Aimed gusts ignore the brace, that is the point of them; lee still shelters.
-                shove(level, p, dir, 2.0 * gustShare(), true);
-                playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.7F);
-            } else {
-                e.setValue(left);
-                // A line of wind from the Orrery down to the player it has picked out.
-                for (int i = 0; i < 8; i++) {
-                    Vec3 point = position().add(p.position().subtract(position()).scale(i / 8.0));
-                    level.sendParticles(FX.get("gale"), point.x, point.y + 1.0, point.z, 1, 0.1, 0.1, 0.1, 0.0);
-                }
-            }
-        }
-        if (tickCount % 200 == 0) {
-            // Forget players who have left the fight.
-            stillFor.keySet().removeIf(id -> players.stream().noneMatch(p -> p.getUUID().equals(id)));
-            lastSeenAt.keySet().retainAll(stillFor.keySet());
-        }
-    }
-
-    /** The release: the planets still on their arms fly loose (one broken off earlier stays gone), arms and hitboxes bare. */
-    private void spawnPlanets(ServerLevel level, @Nullable LivingEntity target) {
-        List<Integer> loose = new ArrayList<>();
-        for (int look = 0; look < PLANETS.size(); look++) {
-            if (!parts().broken(PLANETS.get(look))) loose.add(look);
-            parts().shatter(PLANETS.get(look), true);
-        }
-        for (int i = 0; i < loose.size(); i++) {
-            double a = i * Math.PI * 2.0 / loose.size();
-            loosePlanet(level, loose.get(i), position().add(Math.cos(a) * 4.5, 0.0, Math.sin(a) * 4.5), target);
-        }
-    }
-
-    /** Planet {@code look} flying loose from {@code at}, its orbit round the Orrery taken up from there. */
-    private void loosePlanet(ServerLevel level, int look, Vec3 at, @Nullable LivingEntity target) {
-        OrreryPlanetEntity planet = FrontierRegistries.ORRERY_PLANET.get().create(level);
-        if (planet == null) return;
-        planet.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
-        planet.setOrbit(this, Math.atan2(at.z - getZ(), at.x - getX()), look);
-        planet.setTarget(target);
-        level.addFreshEntity(planet);
+    /** Its gusts: the shove, bracing and lee, for tests. */
+    OrreryGusts gusts() {
+        return gusts;
     }
 
     @Override

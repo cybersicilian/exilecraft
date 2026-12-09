@@ -1,0 +1,11 @@
+# Pack defaults (#2889, docs/progression/nuclear-science.md). Voltaic is a hidden library under Nuclear Science.
+# Radiation is Exile Core's (RadiationDose) and HBM's land contamination; Voltaic's own system and ore radiation are
+# off. FE reaches the kept machines through Exile Core's bridge (compat/voltaic, #exile_core:fe_bridged), so
+# allowExternalPowerSources stays at its default.
+
+[common]
+	dispenseGuidebook = false
+
+[radiation]
+	radiationSystemEnabled = false
+	oresEmitRadiation = false
