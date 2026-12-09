@@ -60,6 +60,7 @@
     "weathering.SkyTickRainMixin",
     "paraglider.StillFanWindMixin",
     "effortless.EffortlessCapsMixin",
+    "firstaid.KnockdownNoticeMixin",
     "weathering.RustRainMixin",
     "weathering.FrostRainMixin",
     "weathering.IcicleRainMixin",

@@ -1752,5 +1752,7 @@
   "modifier.exile_tinkers.fold_damascus": "Damascus",
   "modifier.exile_tinkers.fold_damascus.flavor": "Watered steel",
   "modifier.exile_tinkers.fold_damascus.description": "Two steels folded together: 10% more durability and 5% more damage.",
-  "exile_tinkers.hint.press_pattern_unknown": "Your press can't make this part yet. Forge it by hand on an anvil once, in this metal, first."
+  "exile_tinkers.hint.press_pattern_unknown": "Your press can't make this part yet. Forge it by hand on an anvil once, in this metal, first.",
+  "item.exile_tinkers.gun_barrel_sand_cast": "Barrel Sand Cast",
+  "item.exile_tinkers.gun_barrel_cast": "Barrel Cast"
 }

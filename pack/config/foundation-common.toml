@@ -1,0 +1,6 @@
+# [Let's Do] Foundation: only the keys the pack changes; NeoForge fills in every other key.
+# No step-by-step tips at the top of the screen when a character spawns in (Ian, 2026-12-09); the pack teaches with
+# its own process cards.
+
+["Info Tooltips"]
+	showTutorials = false

@@ -79,6 +79,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.foundry.AscentDoorway.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);

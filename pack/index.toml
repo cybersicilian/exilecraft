@@ -41,6 +41,10 @@ file = "config/accdelight.json"
 hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
 
 [[files]]
+file = "config/additionalstructures-client.toml"
+hash = "e3ab9abddb6cd6383ba955c1282b22f15f015856ffe8ef0e51d3ebdbe0e2cfa7"
+
+[[files]]
 file = "config/ae2-common.toml"
 hash = "648d1c6310078caf18ec7975a0cace3b61c507b8d451fe446ab239f88b5e1f8e"
 
@@ -159,6 +163,10 @@ hash = "4de314ad2e648a74bee0045399a29e202135db643256b00662a5409d9adeca05"
 [[files]]
 file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
+
+[[files]]
+file = "config/ascended_quark-common.toml"
+hash = "5cc3101b9f2ff8c701c8bc34d1ba8acb8d8df6ba7fa69e0df9196e96a9ce15bc"
 
 [[files]]
 file = "config/betteradvancements-client.toml"
@@ -451,6 +459,10 @@ hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 [[files]]
 file = "config/fml.toml"
 hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
+
+[[files]]
+file = "config/foundation-common.toml"
+hash = "569e7c945788d2df34314f45dccd3c4f90c9f2246e3717e2efc40fc316ffa4dd"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"

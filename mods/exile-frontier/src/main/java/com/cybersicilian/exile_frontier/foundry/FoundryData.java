@@ -30,6 +30,8 @@ public final class FoundryData extends SavedData {
     private ResourceKey<Level> landingDimension = Level.NETHER;
     /** Whether the Descent's floor is open (a see-through drop into the layer below) rather than the gate. */
     private boolean descentOpen;
+    /** Whether the landing's Ascent gate is a see-through doorway back up (opened with the floor, or on load). */
+    private boolean ascentOpen;
     /** Keeper's Seal blocks still standing, broken when the Keeper falls. */
     private final java.util.List<Long> seals = new java.util.ArrayList<>();
     /** The Foundry's vertical extent, for its spawns. */
@@ -138,6 +140,17 @@ public final class FoundryData extends SavedData {
         }
     }
 
+    public boolean ascentOpen() {
+        return ascentOpen;
+    }
+
+    public void setAscentOpen(boolean open) {
+        if (ascentOpen != open) {
+            ascentOpen = open;
+            setDirty();
+        }
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag flagTag = new ListTag();
@@ -149,6 +162,7 @@ public final class FoundryData extends SavedData {
         tag.putLong("Landing", landing);
         tag.putString("LandingDimension", landingDimension.location().toString());
         tag.putBoolean("DescentOpen", descentOpen);
+        tag.putBoolean("AscentOpen", ascentOpen);
         tag.putLongArray("Seals", seals.stream().mapToLong(Long::longValue).toArray());
         tag.putInt("FoundryTop", foundryTop);
         tag.putInt("FoundryBottom", foundryBottom);
@@ -174,6 +188,7 @@ public final class FoundryData extends SavedData {
             }
         }
         data.descentOpen = tag.getBoolean("DescentOpen");
+        data.ascentOpen = tag.getBoolean("AscentOpen");
         for (long seal : tag.getLongArray("Seals")) {
             data.seals.add(seal);
         }
