@@ -6,14 +6,22 @@ import static com.cybersicilian.exile_command.role.RoleGameTest.floor;
 import static com.cybersicilian.exile_command.role.RoleGameTest.person;
 import static com.cybersicilian.exile_command.role.RoleGameTest.town;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
@@ -23,11 +31,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Menders and the post's repair panel against real stores (#898, #899) and fire as damage (#900). Each test mends a
+ * Menders and the post's repair panel against real stores (#898, #899), fire as damage (#900), and a player's own
+ * repair in a battle training Siegecraft (#915). Each test mends a
  * block no other test uses, so a mender from a neighbouring test can't fill its gap or empty its barrel.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -42,6 +53,58 @@ public final class MenderGameTest {
         Zombie z = h.spawn(EntityType.ZOMBIE, at.east());
         h.getLevel().destroyBlock(h.absolutePos(at), false, z);
         z.discard();
+    }
+
+    /**
+     * #915: a player putting back a broken wall block while the town is at battle trains Siegecraft, once; the same at
+     * peace, or a different block, pays nothing.
+     */
+    @GameTest(template = "field")
+    public static void repairingInABattleTrainsSiegecraft(GameTestHelper h) {
+        floor(h);
+        town(h, "Breachford");
+        ServerLevel level = h.getLevel();
+        BlockPos wall = new BlockPos(3, 1, 9), other = new BlockPos(5, 1, 9), calm = new BlockPos(7, 1, 9);
+        broken(h, wall, Blocks.CRACKED_STONE_BRICKS);
+        broken(h, other, Blocks.CRACKED_STONE_BRICKS);
+        broken(h, calm, Blocks.CRACKED_STONE_BRICKS);
+        DamageLedger ledger = DamageLedger.get(level);
+        GapBook.Gap gap = ledger.at(h.absolutePos(wall)).orElse(null);
+        if (gap == null) {
+            h.fail("the broken wall should be in the ledger");
+            return;
+        }
+        UUID town = Alarms.town(level, h.absolutePos(wall));
+        if (DamageHooks.repairsInBattle(level, gap, Blocks.CRACKED_STONE_BRICKS.defaultBlockState())) h.fail("at peace a repair is no raid's");
+        Alarms.set(level, town, Alarm.State.BATTLE);
+        ServerPlayer p = MockPlayers.join(h, "sapper");
+        try {
+            if (!DamageHooks.repairsInBattle(level, gap, Blocks.CRACKED_STONE_BRICKS.defaultBlockState())) h.fail("the same block in battle is a repair");
+            if (DamageHooks.repairsInBattle(level, gap, Blocks.OAK_PLANKS.defaultBlockState())) h.fail("another block is no repair");
+            long before = ExileXp.of(p).xp(Skill.SIEGECRAFT);
+            place(h, p, wall, Blocks.CRACKED_STONE_BRICKS);
+            long once = ExileXp.of(p).xp(Skill.SIEGECRAFT);
+            if (once <= before) h.fail("putting the wall back in battle should train Siegecraft");
+            if (ledger.at(h.absolutePos(wall)).isPresent()) h.fail("the repair should be struck off the ledger");
+            place(h, p, wall, Blocks.CRACKED_STONE_BRICKS);
+            place(h, p, other, Blocks.OAK_PLANKS);
+            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once) h.fail("a repair pays once, and another block pays nothing");
+            Alarms.set(level, town, Alarm.State.PEACE);
+            place(h, p, calm, Blocks.CRACKED_STONE_BRICKS);
+            if (ExileXp.of(p).xp(Skill.SIEGECRAFT) != once) h.fail("a repair at peace pays nothing");
+            h.succeed();
+        } finally {
+            Alarms.set(level, town, Alarm.State.PEACE);
+            MockPlayers.leave(p);
+        }
+    }
+
+    /** The player sets {@code block} at {@code at} and the place event fires, as a hand placing it would. */
+    private static void place(GameTestHelper h, ServerPlayer p, BlockPos at, Block block) {
+        BlockPos abs = h.absolutePos(at);
+        BlockSnapshot snap = BlockSnapshot.create(h.getLevel().dimension(), h.getLevel(), abs);
+        h.getLevel().setBlockAndUpdate(abs, block.defaultBlockState());
+        DamageHooks.onPlace(new BlockEvent.EntityPlaceEvent(snap, h.getLevel().getBlockState(abs.below()), p));
     }
 
     /** #898: the mender walks to the barrel for the block before it carries it to the gap. */
