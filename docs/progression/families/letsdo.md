@@ -220,9 +220,13 @@ the dishes). The rest, each with a `merge` (or `cut`) row; nothing is booted:
 Refiled, not merged: **Brewery's dumplings and mashed potatoes are Act 1 kitchen rows** (Farmer's Delight's pot and
 Farm & Charm's mincer make them), not Act 0 carpentry-bench ones.
 
-Still not merges: the dumplings, the dog food and the salad (above); Rustic Delight's pancake stacks (its own six
-flavours; DESIGN-CALLS letsdo 1). Kaleidoscope's dumpling (stuffed dough in its stockpot) and Wok and Bowl's pork and
-vegetable dumplings were not settled here: #2888.
+Still not merges: Brewery's potato dumplings, the dog food and the salad (above); Rustic Delight's pancake stacks (its
+own six flavours; DESIGN-CALLS letsdo 1).
+
+Settled 9 Dec (#2888): **Wok and Bowl's pork and vegetable dumplings and Kaleidoscope's dumpling merge into Farmer's
+Delight's.** Their routes stay and make the owner: `wok_and_bowl:exile/steaming/*_dumplings` (Kaleidoscope's steamer)
+and `kaleidoscope_cookery:stockpot/dumpling_count_1..9` now give `farmersdelight:dumplings`, so the raw dumplings and
+stuffed dough keep a use. The three food rows are gone; `naturalist:entities/ray` drops Quark's crab leg like the crab.
 
 ## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
 

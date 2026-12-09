@@ -16928,10 +16928,7 @@
     {
       "id": "wok_and_bowl:pork_dumplings",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:rattan_basket",
@@ -17161,10 +17158,7 @@
     {
       "id": "wok_and_bowl:vegetable_dumplings",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:vegetable_fried_rice",

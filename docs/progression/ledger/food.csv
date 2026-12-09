@@ -1140,7 +1140,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:dongpo_pork,Dongpo Pork,item,2,"Act 2 
 kaleidoscope_cookery,kaleidoscope_cookery:donkey_burger,Donkey Burger,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:dough_drop_soup,Dough Drop Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:dried_tea_leaves,Dried Tea Leaves,item,3,"Act 3 kitchen, Cooking 15 (bamboo_tray)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:dumpling,Dumpling,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
+kaleidoscope_cookery,kaleidoscope_cookery:dumpling,Dumpling,item,3,Merged into farmersdelight:dumplings,,,,merge,datapack,farmersdelight:dumplings,"Rule 1 (#2888): stuffed dough boiled in the stockpot is Farmer's Delight's dumplings; the stockpot recipes make those. Stuffed dough keeps its own uses (baozi, samsa, meat pie, shengjian mantou)"
 kaleidoscope_cookery,kaleidoscope_cookery:egg,,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
 kaleidoscope_cookery,kaleidoscope_cookery:egg_fried_rice,Egg Fried Rice,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:eight_immortals_table,Eight Immortals Table,item,2,"Act 2 kitchen, Cooking 10 (crafting_shaped)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines

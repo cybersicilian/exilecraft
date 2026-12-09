@@ -33698,6 +33698,10 @@
       "required": false
     },
     {
+      "id": "kaleidoscope_cookery:dumpling",
+      "required": false
+    },
+    {
       "id": "kaleidoscope_cookery:farmer_boots",
       "required": false
     },
@@ -47154,6 +47158,22 @@
       "required": false
     },
     {
+      "id": "nuclearscience:geigercounter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:plutonium239",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:uraniumhexafluoride",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:yellowcake",
+      "required": false
+    },
+    {
       "id": "numismatics:bevel",
       "required": false
     },
@@ -55818,6 +55838,10 @@
       "required": false
     },
     {
+      "id": "supplementaries:notice_board",
+      "required": false
+    },
+    {
       "id": "supplementaries:ominous_flag",
       "required": false
     },
@@ -62942,6 +62966,10 @@
       "required": false
     },
     {
+      "id": "wok_and_bowl:pork_dumplings",
+      "required": false
+    },
+    {
       "id": "wok_and_bowl:rice",
       "required": false
     },
@@ -62959,6 +62987,10 @@
     },
     {
       "id": "wok_and_bowl:rice_crop",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:vegetable_dumplings",
       "required": false
     },
     {

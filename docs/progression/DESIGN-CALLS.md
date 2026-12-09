@@ -10519,4 +10519,10 @@ to overrule. Not booted.
   halve); **one dried black and oolong tea, HerbalBrews'**; **one gingerbread, Create Confectionery's**; **one crab
   meat, Quark's crab leg** (Naturalist's crab has no spawn); **one mushroom colony, Farmer's Delight's**.
 - **Brewery's dumplings and mashed potatoes are Act 1 kitchen dishes** (the pot and the mincer make them), not
-  carpentry-bench rows. Kaleidoscope's and Wok and Bowl's dumplings wait for #2888.
+  carpentry-bench rows.
+- **One dumpling, Farmer's Delight's** (#2888, 9 Dec): Wok and Bowl's pork and vegetable dumplings and Kaleidoscope's
+  dumpling merge into it. Their routes stay and now make Farmer's Delight's: the raw dumplings steam into it in
+  Kaleidoscope's steamer, and stuffed dough boils into it in the stockpot. That keeps three ways to one plate (the
+  hand routes beside Delightful Creators' assembly) and leaves no intermediate without a use; stuffed dough also makes
+  baozi, samsa, meat pie and shengjian mantou. Alternative: switch the steamer and stockpot routes off and cut the raw
+  dumplings. Brewery's potato dumplings stay their own plate (#1590).

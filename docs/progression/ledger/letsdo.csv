@@ -2208,7 +2208,7 @@ wok_and_bowl,wok_and_bowl:ingredient_cubby,Ingredient Cubby,block,2,"Act 2 kitch
 wok_and_bowl,wok_and_bowl:mixed_stir_fry,Mixed Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:noodle_bowl,Noodle Bowl,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:paper_lantern,Paper Lantern,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,2,Merged into farmersdelight:dumplings,,,,merge,datapack,farmersdelight:dumplings,"Rule 1 (#2888): dough and filling, steamed, is Farmer's Delight's dumplings. The raw pork dumplings steam into those in Kaleidoscope's steamer (wok_and_bowl:exile/steaming/pork_dumplings); the food row is gone"
 wok_and_bowl,wok_and_bowl:rattan_basket,Rattan Basket,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_block,Rattan Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_branch,Rattan Branch,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2216,10 +2216,10 @@ wok_and_bowl,wok_and_bowl:rattan_cane,Rattan Cane,item,2,"Act 2 kitchen, Cooking
 wok_and_bowl,wok_and_bowl:rattan_chair,Rattan Chair,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_mat,Rattan Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_table,Rattan Table,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,"paced: wok. Verb: steam into Farmer's Delight's dumplings (#2888), the hand route beside Delightful Creators' assembly"
 wok_and_bowl,wok_and_bowl:raw_savory_bun,Raw Savory Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,"paced: wok. Verb: steam into Farmer's Delight's dumplings (#2888), the mushroom filling"
 wok_and_bowl,wok_and_bowl:rice,Rice,item,0,Merged into farmersdelight:rice,,,,merge,datapack,farmersdelight:rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_bag,Rice Bag,block,0,Merged into farmersdelight:rice_bag,,,,merge,datapack,farmersdelight:rice_bag,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,Merged into culturaldelights:rice_ball,,,,merge,datapack,culturaldelights:rice_ball,Rule 1 (#1590): the same plate twice (rice wrapped in kelp); Cultural Delights' adds the salmon and berry filling. Its board recipe and food row are gone; nothing took it
@@ -2239,7 +2239,7 @@ wok_and_bowl,wok_and_bowl:sweet_bun,Sweet Bun,item,2,"Act 2 kitchen, Cooking 10"
 wok_and_bowl,wok_and_bowl:sweet_rice_cake,Sweet Rice Cake,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:tatami_block,Tatami Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:tatami_mat,Tatami Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,2,Merged into farmersdelight:dumplings,,,,merge,datapack,farmersdelight:dumplings,"Rule 1 (#2888): Farmer's Delight's dumplings take meat or mushroom already. The raw vegetable dumplings steam into those in Kaleidoscope's steamer (wok_and_bowl:exile/steaming/vegetable_dumplings); the food row is gone"
 wok_and_bowl,wok_and_bowl:vegetable_fried_rice,Vegetable Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:wild_rice,Wild Rice,block,0,Merged into farmersdelight:wild_rice,,,,merge,datapack,farmersdelight:wild_rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:wok,Wok,block,-,Cut,,,,cut,datapack,kaleidoscope_cookery:pot,Ian: Kaleidoscope's in-world wok is the one wok; Wok & Bowl's stir-fries are Kaleidoscope wok recipes now

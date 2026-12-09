@@ -106,15 +106,6 @@
     "group": "cooked",
     "table_effect": "strong_gut"
   },
-  "wok_and_bowl:pork_dumplings": {
-    "calories": 300,
-    "carbs": 5,
-    "protein": 6,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "cooked"
-  },
   "wok_and_bowl:raw_pork_dumplings": {
     "calories": 300,
     "carbs": 5,
@@ -227,15 +218,6 @@
     "vitamins": 0,
     "tier": "cooked",
     "group": "bread"
-  },
-  "wok_and_bowl:vegetable_dumplings": {
-    "calories": 140,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 0,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
   },
   "wok_and_bowl:vegetable_fried_rice": {
     "calories": 370,
