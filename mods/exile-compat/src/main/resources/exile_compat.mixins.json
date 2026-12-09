@@ -48,6 +48,7 @@
     "parcoolxsable.MethodLookupCacheMixin",
     "ironsspellbooks.CurioEquippedCacheMixin",
     "minetorio.NoStartingPatchesMixin",
+    "minetorio.CircuitRelaysMixin",
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",
     "gravestone.GraveNameMixin",
