@@ -162,6 +162,9 @@ Every road is an ending. Its goals come first, and its last goal is the ending's
 - **Vocabulary.** A vocabulary file declares the facts, triggers, verbs, cues, roles, deeds and rewards a package may
   use, with their types. The pack's is `exile.realm`, checked against the Java enums by a test, so the language core
   knows nothing about exilecraft and can serve another game or project.
+  Until P1 a vocabulary checks only the facts it names: `exile.realm` has `player.tag <gate>` (#2121), yes when
+  the character passes a dialogue-tag gate (`soldier`, `mage|zealot !notorious`; `CharacterTags.test`), and an
+  unknown tag is a compile error.
 
 ## Patches: localized modifications
 

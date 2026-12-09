@@ -2553,8 +2553,8 @@
     },
     {
       "id": "hapi:creature_net",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hybrid_birds:albatross_spawn_egg",
@@ -3042,7 +3042,7 @@
     {
       "id": "naturalist:cooked_crab_meat",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:cooked_drumstick",
@@ -3092,7 +3092,7 @@
     {
       "id": "naturalist:crab_meat",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:crab_spawn_egg",

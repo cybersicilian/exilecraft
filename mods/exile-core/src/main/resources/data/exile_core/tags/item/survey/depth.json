@@ -1,6 +1,8 @@
 {
   "values": [
-    { "id": "tide:depth_meter", "required": false },
-    { "id": "supplementaries:altimeter", "required": false }
+    {
+      "id": "tide:depth_meter",
+      "required": false
+    }
   ]
 }

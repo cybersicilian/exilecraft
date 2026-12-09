@@ -109,7 +109,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "beachparty:coconut",
+          "name": "crabbersdelight:coconut",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -295,7 +295,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "beachparty:coconut",
+          "name": "crabbersdelight:coconut",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -479,7 +479,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "beachparty:coconut",
+          "name": "crabbersdelight:coconut",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -686,7 +686,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "beachparty:coconut",
+          "name": "crabbersdelight:coconut",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -918,7 +918,7 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "beachparty:coconut",
+          "name": "crabbersdelight:coconut",
           "functions": [
             {
               "function": "minecraft:set_count",

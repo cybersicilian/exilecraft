@@ -1,0 +1,59 @@
+{
+  "_note": "The kitchen's ladder (docs/crafting-stations.md § Kitchen, #2129). The prep table is a parts tray (6 places at tier 1, so every Act 0 grid dish, up to the stuffed cod's six kinds, stays at tier 1): the makings lie a stack per place along its back edge, a dish is read as a bill of materials and worked with strokes from the side, and the cook's hand tools (rolling pin, mortar, knife) work a place as they worked a cell. Every tier is the same block; the room around it is the machine. Tier 2 wants a fire or stove touching it in its own kitchen; tier 3 the Cook's Table in that room; tier 4 an oven, a cold store (#84) and a smoker (Let's Do Smoker's smoking station, #2409; the smokehouse of #1402 is that station). The tier caps the grade a dish made here is stamped at (Plain 1, Fine 2, Superior 3, the full kitchen no cap). Parts are kinds of the workshop domain kitchen (tags exile_core:workshop/kitchen/<kind>, which point at the Cook's Table's own exile_core:kitchen/<kind> tags); the workroom is exile_core:workroom/kitchen.",
+  "domain": "kitchen",
+  "tiers": [
+    {
+      "station": "exile_core:prep_table",
+      "act": 0,
+      "skill": "cooking",
+      "level": 0,
+      "places": 6,
+      "grade": "plain",
+      "units_per_stroke": 2,
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:prep_table",
+      "act": 1,
+      "skill": "cooking",
+      "level": 15,
+      "places": 9,
+      "grade": "fine",
+      "units_per_stroke": 3,
+      "parts": [
+        "fire"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:prep_table",
+      "act": 2,
+      "skill": "cooking",
+      "level": 35,
+      "places": 12,
+      "grade": "superior",
+      "units_per_stroke": 6,
+      "parts": [
+        "cooks_table",
+        "fire"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:prep_table",
+      "act": 4,
+      "skill": "cooking",
+      "level": 60,
+      "places": 16,
+      "grade": "masterwork",
+      "units_per_stroke": 12,
+      "parts": [
+        "oven",
+        "cold",
+        "smoker"
+      ],
+      "workroom": true
+    }
+  ]
+}

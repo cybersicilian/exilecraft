@@ -187,11 +187,11 @@ beachparty,beachparty:beachparty_banner,Completionist Banner: §eBeachparty,bloc
 beachparty,beachparty:beachparty_wall_banner,Beachparty Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 beachparty,beachparty:bikini,Bikini,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 beachparty,beachparty:cocoa_cocktail,Cocoa Cocktail,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,Verb: mixing cocktails; drinks served as items
-beachparty,beachparty:coconut,Coconut,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-beachparty,beachparty:coconut_block,Coconut Block,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+beachparty,beachparty:coconut,Coconut,item,0,Merged into crabbersdelight:coconut,,,,merge,datapack,crabbersdelight:coconut,"Rule 1 (#1364): the same coconut twice. Crabber's is the pack's (cut into halves, bottled or pressed into milk; the palm's leaves drop it). Beachparty's hanging coconut and a thrown coconut give Crabber's now (loot follows the merge)"
+beachparty,beachparty:coconut_block,Coconut Block,block,0,Merged into crabbersdelight:coconut,,,,merge,datapack,crabbersdelight:coconut,Rule 1 (#1364): the placed form of the merged coconut; its block loot gives Crabber's coconut
 beachparty,beachparty:coconut_cocktail,Coconut Cocktail,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,Verb: mixing cocktails; drinks served as items
 beachparty,beachparty:coconut_hanging,Coconut Hanging,item,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: beach-party
-beachparty,beachparty:coconut_open,Open Coconut,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+beachparty,beachparty:coconut_open,Open Coconut,item,0,Merged into crabbersdelight:coconut_halve,,,,merge,datapack,crabbersdelight:coconut_halve,Rule 1 (#1364): an opened coconut twice. Crabber's halve (a coconut on the cutting board) is the pack's; the palm bar's coconut cocktail takes it
 beachparty,beachparty:cooked_mussel_meat,Cooked Mussel Meat,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:crocs,Crocs,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 beachparty,beachparty:floaty_boat,Floaty Boat,item,-,Cut,,,,cut,datapack,minecraft:oak_boat,Pool toys that are boats or float aids: boats do the job
@@ -428,8 +428,8 @@ bloomingnature,bloomingnature:cypress_window,Cypress Window,block,0,"Act 0 carpe
 bloomingnature,bloomingnature:cypress_wood,Cypress Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:daphne,Daphne,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:desert_lily,Desert Lily,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:dried_black_tea,Dried Black Tea,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:dried_oolong_tea,Dried Oolong Tea,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:dried_black_tea,Dried Black Tea,item,1,Merged into herbalbrews:dried_black_tea,,,,merge,datapack,herbalbrews:dried_black_tea,Rule 1 (#1364): HerbalBrews owns steeping (DESIGN-CALLS letsdo 7). No recipe made or took Blooming Nature's; loot follows the merge
+bloomingnature,bloomingnature:dried_oolong_tea,Dried Oolong Tea,item,1,Merged into herbalbrews:dried_oolong_tea,,,,merge,datapack,herbalbrews:dried_oolong_tea,Rule 1 (#1364): HerbalBrews owns steeping (DESIGN-CALLS letsdo 7). No recipe made or took Blooming Nature's; loot follows the merge
 bloomingnature,bloomingnature:dry_bush,Dry Bush,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:dry_bush_tall,Tall Dry Bush,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:dry_grass,Dry Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -808,14 +808,14 @@ brewery,brewery:dried_barley,Dried Barley,block,1,"Act 1 fields, Farming 5; dryi
 brewery,brewery:dried_corn,Dried Corn,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
 brewery,brewery:dried_oat,Dried Oat,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
 brewery,brewery:dried_wheat,Dried Wheat,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
-brewery,brewery:dumplings,Dumplings,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+brewery,brewery:dumplings,Dumplings,block,1,Cooking pot: mashed potatoes and cabbage,exile:kitchen,cooking,5,keep,none,,"Refiled (#1364): made in Farmer's Delight's pot (farm_and_charm:exile/pot_cooking/dumplings), not at the carpentry bench. Not Farmer's Delight's dumplings: potato dumplings, a different plate (#1590)"
 brewery,brewery:fried_chicken,Fried Chicken,block,3,Merged into rusticdelight:fried_chicken,,,,merge,datapack,rusticdelight:fried_chicken,"Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row; fried in oil and batter). Brewery's pot recipe is gone; nothing took it, and the Booze that dropped it is cut"
-brewery,brewery:gingerbread,Gingerbread,block,3,"Act 3 carpentry bench, Construction 15",exile:carpentry_bench,construction,15,keep,none,,paced: material-acts
+brewery,brewery:gingerbread,Gingerbread,block,3,Merged into create_confectionery:gingerbread,,,,merge,datapack,create_confectionery:gingerbread,Rule 1 (#1364): the same gingerbread twice. Create Confectionery's is the pack's (a food row; its gingerbread blocks and man). Farm and Charm's stove bake is off; nothing took Brewery's
 brewery,brewery:half_chicken,Half Chicken,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:hops,Hops,item,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
 brewery,brewery:hops_crop,Hops,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:hops_crop_body,Hops Crop Body,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:mashed_potatoes,Mashed Potatoes,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+brewery,brewery:mashed_potatoes,Mashed Potatoes,block,1,Mincer: a baked potato,exile:kitchen,cooking,5,keep,none,,"Refiled (#1364): Farm and Charm's mincer (Act 1) makes it, not the carpentry bench; Brewery's dumplings take it"
 brewery,brewery:netherite_brewingstation,Netherite Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)
 brewery,brewery:patterned_carpet,Patterned Carpet,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:patterned_carpet_block,Patterned Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -1730,9 +1730,9 @@ herbalbrews,herbalbrews:black_tea,Black Tea,item,1,"Act 1 kitchen, Cooking 5",ex
 herbalbrews,herbalbrews:black_tea_block,Black Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:black_tea_leaf_block,Black Tea Leaf Block,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:cauldron,Brewing Cauldron,block,-,Cut,,,,cut,datapack,exile:alchemy_bench,Potion flasks belong to Alchemy (#63)
-herbalbrews,herbalbrews:coffee,Coffee,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: material-acts
+herbalbrews,herbalbrews:coffee,Coffee,item,3,Merged into createcafe:iced_coffee,,,,merge,datapack,createcafe:iced_coffee,Rule 1 (#1364): Create Cafe owns coffee (DESIGN-CALLS letsdo 7; its beans and crop were already merged). The kettle's coffee recipe is off (recipe_rules/merge_wave_1364.json); its Deeprush effect goes with it
 herbalbrews,herbalbrews:coffee_beans,Coffee Beans,item,0,Merged into createcafe:coffee_beans,,,,merge,datapack,createcafe:coffee_beans,Recipes off; recipes that took it take the pack's item
-herbalbrews,herbalbrews:coffee_block,Coffee,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+herbalbrews,herbalbrews:coffee_block,Coffee,block,3,Merged into createcafe:iced_coffee,,,,merge,datapack,createcafe:iced_coffee,Rule 1 (#1364): the placed cup of the merged coffee
 herbalbrews,herbalbrews:coffee_plant,Coffee Beans,block,-,Cut,,,,cut,datapack,createcafe:coffee_seeds,One coffee: Create Cafe's crop
 herbalbrews,herbalbrews:copper_tea_kettle,Copper Tea Kettle,block,1,"A look of the Tea Kettle: made from it at a Chipped bench (tinkering table), Construction 5",chipped:tinkering_table,construction,5,recipe,datapack,,"verb: a look of herbalbrews:tea_kettle, the one kettle: the same block and kettle_brewing recipes; Chipped group herbalbrews:kettle_looks; its own recipe is off (rule 1, #1384)"
 herbalbrews,herbalbrews:dried_black_tea,Dried Black Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1762,8 +1762,8 @@ herbalbrews,herbalbrews:lavender,Lavender,block,1,"Act 1 kitchen, Cooking 5",exi
 herbalbrews,herbalbrews:lavender_blossom,Lavender Blossom,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:lavender_tea,Lavender Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:lavender_tea_block,Lavender Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-herbalbrews,herbalbrews:milk_coffee,Milk Coffee,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: material-acts
-herbalbrews,herbalbrews:milk_coffee_block,Milk Coffee,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+herbalbrews,herbalbrews:milk_coffee,Milk Coffee,item,3,Merged into createcafe:iced_coffee_milk,,,,merge,datapack,createcafe:iced_coffee_milk,Rule 1 (#1364): Create Cafe owns coffee; its iced coffee with milk is the milk coffee. The kettle recipe is off
+herbalbrews,herbalbrews:milk_coffee_block,Milk Coffee,block,3,Merged into createcafe:iced_coffee_milk,,,,merge,datapack,createcafe:iced_coffee_milk,Rule 1 (#1364): the placed cup of the merged milk coffee
 herbalbrews,herbalbrews:mixed_tea_leaf_block,Mixed Tea Leaf Block,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:oolong_tea,Oolong Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:oolong_tea_block,Oolong Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -2140,7 +2140,7 @@ wildernature,wildernature:bison_trophy,Bison Trophy,block,-,Cut,,,,cut,datapack,
 wildernature,wildernature:blunderbuss,Blunderbuss,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
 wildernature,wildernature:boar_spawn_egg,Boar Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:bounty_board,Bounty Board,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
-wildernature,wildernature:brown_mushroom_colony,Brown Mushroom Colony,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:brown_mushroom_colony,Brown Mushroom Colony,block,0,Merged into farmersdelight:brown_mushroom_colony,,,,merge,datapack,farmersdelight:brown_mushroom_colony,"Rule 1 (#1364): the same colony twice. Farmer's Delight's is the pack's (the wild seed source, Farming XP). No recipe made or took Wilder Nature's; a placed one breaks into Farmer's Delight's"
 wildernature,wildernature:bunny_stalker_banner,Bunny-Stalker Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:bunny_stalker_wall_banner,Bunny-Stalker Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:burrow,Burrow,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
@@ -2176,7 +2176,7 @@ wildernature,wildernature:minisheep_spawn_egg,Minisheep Spawn Egg,item,0,Creativ
 wildernature,wildernature:pathfinders_call,Pathfinder's Call,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:provision_request,Provision Request,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:raccoon_spawn_egg,Raccoon Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
-wildernature,wildernature:red_mushroom_colony,Red Mushroom Colony,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:red_mushroom_colony,Red Mushroom Colony,block,0,Merged into farmersdelight:red_mushroom_colony,,,,merge,datapack,farmersdelight:red_mushroom_colony,"Rule 1 (#1364): the same colony twice. Farmer's Delight's is the pack's (the wild seed source, Farming XP). No recipe made or took Wilder Nature's; a placed one breaks into Farmer's Delight's"
 wildernature,wildernature:rotten_log,Termite-Eaten Log,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:scorpion_spawn_egg,Scorpion Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:squirrel_spawn_egg,Squirrel Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
@@ -2208,7 +2208,7 @@ wok_and_bowl,wok_and_bowl:ingredient_cubby,Ingredient Cubby,block,2,"Act 2 kitch
 wok_and_bowl,wok_and_bowl:mixed_stir_fry,Mixed Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:noodle_bowl,Noodle Bowl,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:paper_lantern,Paper Lantern,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,2,Merged into farmersdelight:dumplings,,,,merge,datapack,farmersdelight:dumplings,"Rule 1 (#2888): dough and filling, steamed, is Farmer's Delight's dumplings. The raw pork dumplings steam into those in Kaleidoscope's steamer (wok_and_bowl:exile/steaming/pork_dumplings); the food row is gone"
 wok_and_bowl,wok_and_bowl:rattan_basket,Rattan Basket,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_block,Rattan Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_branch,Rattan Branch,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2216,10 +2216,10 @@ wok_and_bowl,wok_and_bowl:rattan_cane,Rattan Cane,item,2,"Act 2 kitchen, Cooking
 wok_and_bowl,wok_and_bowl:rattan_chair,Rattan Chair,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_mat,Rattan Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rattan_table,Rattan Table,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,"paced: wok. Verb: steam into Farmer's Delight's dumplings (#2888), the hand route beside Delightful Creators' assembly"
 wok_and_bowl,wok_and_bowl:raw_savory_bun,Raw Savory Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,"paced: wok. Verb: steam into Farmer's Delight's dumplings (#2888), the mushroom filling"
 wok_and_bowl,wok_and_bowl:rice,Rice,item,0,Merged into farmersdelight:rice,,,,merge,datapack,farmersdelight:rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_bag,Rice Bag,block,0,Merged into farmersdelight:rice_bag,,,,merge,datapack,farmersdelight:rice_bag,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,Merged into culturaldelights:rice_ball,,,,merge,datapack,culturaldelights:rice_ball,Rule 1 (#1590): the same plate twice (rice wrapped in kelp); Cultural Delights' adds the salmon and berry filling. Its board recipe and food row are gone; nothing took it
@@ -2239,7 +2239,7 @@ wok_and_bowl,wok_and_bowl:sweet_bun,Sweet Bun,item,2,"Act 2 kitchen, Cooking 10"
 wok_and_bowl,wok_and_bowl:sweet_rice_cake,Sweet Rice Cake,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:tatami_block,Tatami Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:tatami_mat,Tatami Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,2,Merged into farmersdelight:dumplings,,,,merge,datapack,farmersdelight:dumplings,"Rule 1 (#2888): Farmer's Delight's dumplings take meat or mushroom already. The raw vegetable dumplings steam into those in Kaleidoscope's steamer (wok_and_bowl:exile/steaming/vegetable_dumplings); the food row is gone"
 wok_and_bowl,wok_and_bowl:vegetable_fried_rice,Vegetable Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:wild_rice,Wild Rice,block,0,Merged into farmersdelight:wild_rice,,,,merge,datapack,farmersdelight:wild_rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:wok,Wok,block,-,Cut,,,,cut,datapack,kaleidoscope_cookery:pot,Ian: Kaleidoscope's in-world wok is the one wok; Wok & Bowl's stir-fries are Kaleidoscope wok recipes now

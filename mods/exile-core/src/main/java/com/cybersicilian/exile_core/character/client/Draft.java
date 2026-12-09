@@ -282,7 +282,16 @@ final class Draft {
         if (Naming.clean(name).isEmpty()) return "name";
         if (pointsLeft() < 0) return "points";
         if (!look.wellFormed()) return "look";
+        // The server's own checks (Creation.problem) that the picks above don't already rule out: a sheet it refuses
+        // comes back as a fresh creation screen, so the sheet says so here first instead of losing every pick.
+        if (!Garment.PLACES.containsAll(clothes.keySet()) || !clothes.values().stream().allMatch(Garment::wellFormed)) return "clothes";
+        if (boons.size() > view.maxBoons() || boons.stream().anyMatch(b -> !known(view.feats(), b) || "background".equals(closed(true, b)))) return "boon";
+        if (flaws.size() > view.maxFlaws() || flaws.stream().anyMatch(f -> !known(view.flaws(), f) || !open(f))) return "flaw";
         return null;
+    }
+
+    private static boolean known(List<Line> lines, String id) {
+        return lines.stream().anyMatch(l -> l.id().equals(id));
     }
 
     Sheet sheet() {

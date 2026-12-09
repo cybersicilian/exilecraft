@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.station.StationLadder;
 import com.cybersicilian.exile.rules.station.StationTier;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.food.Cooking;
+import com.cybersicilian.exile_core.food.ExileFood;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +55,15 @@ final class TierWork {
     static ItemStack extra(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out, double roll) {
         if (out.getMaxStackSize() <= 1) return ItemStack.EMPTY;
         return roll < StationLadder.extraChance(grade(player, be)) ? out.copyWithCount(1) : ItemStack.EMPTY;
+    }
+
+    /**
+     * A dish made here (the prep table): stamped and trained as at any cooking station, its grade the cook's roll capped
+     * by the tier the kitchen stands at (#2129: "the tier raises the grade cap").
+     */
+    static void cookDish(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out) {
+        int cap = StationTiers.gradeCap(be.getLevel(), be.getBlockPos(), be.station(), player, ExileFood.CFG.maxGrade());
+        Cooking.dishCooked(player, out, be.getLevel(), null, Math.min(Cooking.rollGrade(player), cap), Cooking.baseLevel(player));
     }
 
     static Optional<StationTiers.Standing> standing(CraftingStumpBlockEntity be) {

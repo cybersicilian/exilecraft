@@ -341,11 +341,11 @@ r('neovitae:stone_tile_path', 'Stone Tile Path', 'block', 6, "planks or stone; b
 r('neovitae:wood_tile_path', 'Wood Tile Path', 'block', 5, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 5 (#2512)')
 r('neovitae:worn_stone_tile_path', 'Worn Stone Tile Path', 'block', 7, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 7 (#2512)')
 r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 1, "book + redstone", "keep", station="exile:workbench", mech="none",
-  notes="Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below); paced: material-acts-2")
+  notes="Guide books stay until the Ledger (#45); vitae_guide.py drops its pages on cut content (#1366); paced: material-acts-2")
 r(n("guide_book_open"), "Scriptura Vitae (open model)", "item", 0, "model id", "hide")
 r(n("book"), "Book model", "item", 0, "model id", "hide")
-r("mechanic:guide_book_chapters", "Scriptura Vitae chapters on cut content", "mechanic", 0, "-", "hook", mech="core-hook",
-  rep="The Ledger (#45)", notes="Modonomicon category files could be overridden to drop the rituals, Spiritus, arrays and Tabula Vitae chapters")
+r("mechanic:guide_book_chapters", "Scriptura Vitae chapters on cut content", "mechanic", "-", "removed", "cut", mech="datapack",
+  rep="The Ledger (#45)", notes="vitae_guide.py overrides the book: every entry, page and chapter on cut content goes (#1366)")
 
 # ============================================================ Modonomicon
 r("mechanic:modonomicon_books", "Modonomicon book engine", "mechanic", 0, "-", "keep", mech="none", mod=MD,

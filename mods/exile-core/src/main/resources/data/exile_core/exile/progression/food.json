@@ -24474,10 +24474,7 @@
     {
       "id": "kaleidoscope_cookery:dumpling",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "kaleidoscope_cookery:egg",

@@ -56,7 +56,7 @@
     "pamhc2crops:greengrapeseeditem": "vinery:white_grape_seeds",
     "pamhc2crops:guaranaitem": "createcafe:coffee_beans",
     "pamhc2crops:guaranaseeditem": "createcafe:coffee_seeds",
-    "pamhc2crops:hotcoffeeitem": "herbalbrews:coffee",
+    "pamhc2crops:hotcoffeeitem": "createcafe:iced_coffee",
     "pamhc2crops:hotnettleteaitem": "farm_and_charm:nettle_tea",
     "pamhc2crops:juteitem": "supplementaries:flax",
     "pamhc2crops:juteseeditem": "supplementaries:flax_seeds",

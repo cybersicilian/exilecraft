@@ -78,7 +78,9 @@ Ian's card: "Local sun drives the game".
   getting into bed. Monster spawning reads the sun over the very block. Anything asked outside a tick gets the world
   clock, the prime meridian's sun ([#1689](https://github.com/cybersicilian/exilecraft/issues/1689) moves our own
   night systems over).
-- **Sleep** opens by your local night. When everyone sleeping is asleep, the clock runs on to the last sleeper's own
+- **Sleep** opens by your local night. Half the players in a dimension asleep skip the night: a new world starts with
+  `playersSleepingPercentage` at 50 (`sky/SleepShare`, in place of Morpheus, Ian 2026-12-09; vanilla's default is 100,
+  and `/gamerule` still changes it). When enough are asleep, the clock runs on to the last sleeper's own
   morning: the sun as high as vanilla's at waking (12.4°), or its highest that day if it climbs no higher, at most a
   day. A sleeper in a polar night sleeps one day round. Asleep by day (through a storm), you wake the morning after the
   night to come, as in vanilla.

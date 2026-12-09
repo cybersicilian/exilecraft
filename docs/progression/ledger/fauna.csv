@@ -368,8 +368,8 @@ naturalist,naturalist:blobfish,Blobfish,item,0,"None: Naturalist's blobfish has 
 naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Alex's Mobs' blobfish at a campfire, smoker or furnace",,,,keep,none,,"Food row in foods/naturalist.json (200 kcal). Cooked from Alex's blobfish now that Naturalist's own is merged into it (#1403), so the deep-ocean catch has a plate"
 naturalist,naturalist:clam_meat,Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:clam,
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:cooked_clam,
-naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
-naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+naturalist,naturalist:crab_meat,Crab Meat,item,0,Merged into quark:crab_leg,,,,merge,datapack,quark:crab_leg,"Rule 1 (#1364): crab meat twice. Naturalist's crab has had no spawn since #426 (Friends and Foes' and Quark's crabs are the pack's), so only a spawn egg's crab dropped it; that drop is Quark's leg now. Its three cooking recipes are off (recipe_rules/merge_wave_1364.json)"
+naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,Merged into quark:cooked_crab_leg,,,,merge,datapack,quark:cooked_crab_leg,Rule 1 (#1364): the cooked form of the merged crab meat; its cooking recipes are off. Its food row in foods/naturalist.json is dropped
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
@@ -422,7 +422,7 @@ crittersandcompanions,crittersandcompanions:silk_cocoon,Silk Cocoon,item,1,Lush 
 crittersandcompanions,crittersandcompanions:silk_lead,Silk Lead,item,1,Workbench: silk,,,,keep,none,,
 crittersandcompanions,crittersandcompanions:snail_slime_bottle,Snail Slime Bottle,item,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
 hybrid_birds,hybrid_birds:*_egg,Bird eggs,item,0,Laid by the bird; thrown to hatch,,,,keep,none,,Hybrid Birds' egg tag takes #c:eggs
-hapi,hapi:creature_net,Creature Net,item,0,Workbench,,,,keep,none,,HAPI's net; check it does not do the capture net's job twice
+hapi,hapi:creature_net,Creature Net,item,-,One catching verb,,,,cut,datapack,supplementaries:cage,"Rule 1 (#1364): a net that carries a creature and lets it go elsewhere, the cut capture net's job (fauna: critters go in jars and cages; livestock walks on a lead). Its recipe is off"
 hybrid_birds,hybrid_birds:duck,Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:raw_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
 hybrid_birds,hybrid_birds:cooked_duck,Cooked Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:cooked_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
 hybrid_birds,hybrid_birds:goose,Goose,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (260 kcal)

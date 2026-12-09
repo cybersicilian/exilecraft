@@ -10528,6 +10528,31 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
 3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
 
+## The content pass's merge wave (#1364)
+
+Pairs the 30 Nov content pass found doing one job one way. Most were already one (#1403, #1590); the rest are below,
+each a ledger row (details in `families/letsdo.md` § "The content pass's merge wave"). Defaults applied; each is a line
+to overrule. Not booted.
+
+- **Coffee is Create Cafe's, drinks included.** HerbalBrews' kettle coffee and milk coffee merge into Create Cafe's
+  iced coffee and iced coffee with milk; the kettle keeps its teas. The Deeprush effect goes with them. Alternative:
+  keep the kettle coffee as the hot drink and only the beans shared (#1590's call).
+- **HAPI's creature net is cut**: carrying a creature in hand is the capture net's job, cut for jars and cages
+  (livestock walks on a lead).
+- **Tide's depth meter is the one depth instrument**: Supplementaries' altimeter merges into it, leaves the survey's
+  depth tag, and its recipe is off. Tide's keeps its own recipe (iron, a stick, redstone), not the survey desk.
+- **One coconut, Crabber's** (Beachparty's coconut and its open coconut, which the palm bar's cocktail now takes as a
+  halve); **one dried black and oolong tea, HerbalBrews'**; **one gingerbread, Create Confectionery's**; **one crab
+  meat, Quark's crab leg** (Naturalist's crab has no spawn); **one mushroom colony, Farmer's Delight's**.
+- **Brewery's dumplings and mashed potatoes are Act 1 kitchen dishes** (the pot and the mincer make them), not
+  carpentry-bench rows.
+- **One dumpling, Farmer's Delight's** (#2888, 9 Dec): Wok and Bowl's pork and vegetable dumplings and Kaleidoscope's
+  dumpling merge into it. Their routes stay and now make Farmer's Delight's: the raw dumplings steam into it in
+  Kaleidoscope's steamer, and stuffed dough boils into it in the stockpot. That keeps three ways to one plate (the
+  hand routes beside Delightful Creators' assembly) and leaves no intermediate without a use; stuffed dough also makes
+  baozi, samsa, meat pie and shengjian mantou. Alternative: switch the steamer and stockpot routes off and cut the raw
+  dumplings. Brewery's potato dumplings stay their own plate (#1590).
+
 ## Flowing Fluids cut (2026-12-09, Ian, #2894-#2896 closed)
 
 Ian, of Flowing Fluids: "ooh we like this too", then, once its cost was laid out: "let's go ahead and ditch it". It can only exempt whole fluids, so holding our drainage streams took hooks into its internals; it also brought a second bucket measure (eighths beside our mB), stopped the Welkin's falls ending in the air, and multiplies every waterloggable block's states by eight against the 8 GB cap. Cut the same day, before any build. Water stays finite as before (docs/worldgen.md, "Fluids are finite"). Revisit only with a finite-water mod that can leave chosen blocks alone.
@@ -10665,3 +10690,43 @@ Defaults under README rule 10; Ian can overrule any.
   heard word can still be learned by its sound. Words known or guessed stay in plain letters, as before.
 - **Urun names no script.** It keeps its hand-made runes on its stones and posts (Ian's card, 2026-12-04); the
   generated Urun script stays installed and unused.
+
+## Three mods asked for (2026-12-09): Jump Over Fences, Morpheus, Drippy Early Loading Module
+
+1. **Jump Over Fences** is already in (1.6.1, the newest NeoForge 1.21.1 build), gated at Agility 10 (#670). No change.
+2. **Morpheus: out, its job kept (Ian's card).** No 1.21.1 build (last 1.16.5, 2021, ARR). Vanilla's
+   `playersSleepingPercentage` counts sleepers and shows "X/Y sleeping"; Local Sky's wake runs after that check. Exile
+   Core's `sky/SleepShare` starts a new world at 50 (Morpheus's default); existing worlds keep theirs, and `/gamerule`
+   still changes it.
+3. **Drippy Early Loading Module: skipped (Ian's card, "Keep ours").** It is a second startup-window provider; the pack's
+   own `mods/exile-earlywindow` (#2869) stays the one.
+
+
+## Kitchen and Arcana ladders on the tray (#2129, #2130, 2026-12-09)
+
+1. **Both are trays now, one block each.** The prep table and the Arcana bench are parts trays (4 wide, up to 16
+   places), worked with strokes; every tier is the same block, and the room around it is the machine. No new desk or
+   observatory block: Arcana tier 3 is a writing desk touching the bench (Iron's inscription table or scroll forge, Ars'
+   scribe's table, by tag), tier 4 Ars' ritual brazier (the pack's one ritual system) as the observatory's circle.
+   The observatory's open sky and night or moon-phase workings, and the wand's deck on the tray (#1518), wait.
+2. **Kitchen tier 1 holds six places, not four.** The stuffed cod (Act 0) has six kinds; four places would push it to
+   tier 2 at Act 1 and break the guard that Act 0 dishes stay where they are. The ladder is 6, 9, 12, 16.
+3. **Kitchen tier 3 is the Cook's Table and a fire** in the kitchen, not "two appliance kinds": a cooking pot would
+   bring the apothecary's cauldrons (in `kitchen/pot`) and spoil the room.
+4. **Arcana tier 2 asks Arcana 15, not 25,** the novice spell book's level: its five kinds need six places, and 25
+   would make it botch for a mage at the level the ledger gives it.
+5. **The tier caps a dish's grade** at the prep table, by set or by hand tool: grade 1 at tier 1, 2, 3, no cap in the
+   full kitchen (`StationTiers.Standing.gradeCap`).
+6. **No step file for a tray.** A tray craft's steps follow from the recipe and the ladder (lay each unit, strike as
+   many times as `units_per_stroke` gives, take), both plain data the simulation reads; the hand tools' strokes are
+   `exile/handwork`.
+
+## Scriptura Vitae: pruned to kept content, not hidden (#1366, 2026-12-09)
+
+1. **The guide stays and loses what the pack cut.** `tools/progression/generators/vitae/vitae_guide.py` overrides the
+   Modonomicon book from the ledger's cuts and the recipe rules: 217 of 229 entries and the Rituals, Spiritus and
+   Tabula Vitae chapters go; 12 entries stay (altar, slates, sigils, Demon Realm, lantern, bucket, lexicon). Hiding the
+   whole book like Mystical Agriculture's waits for the Ledger's lore books (#45), as the ledger row already said.
+2. **A kept entry that mentions cut content in passing is rewritten, not dropped:** one_resonance's lang override
+   now says slates and the lantern are steeped in a Mana Pool, the Divination Sigil is made at the Enchanting
+   Apparatus, tier 4 capstones are platinum blocks, and the "Alchemy Arrays" chapter is called "Sigils".

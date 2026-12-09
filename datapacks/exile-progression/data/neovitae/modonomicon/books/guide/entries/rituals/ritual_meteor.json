@@ -1,0 +1,82 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "rituals",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "rituals/activation_crystals"
+  },
+  "description": "book.neovitae.guide.rituals.ritual_meteor.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:fire_charge"
+  },
+  "name": "book.neovitae.guide.rituals.ritual_meteor.name",
+  "pages": [
+    {
+      "type": "modonomicon:multiblock",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "multiblock_id": "ritual/meteor",
+      "multiblock_name": "Ritual of Meteo",
+      "show_visualize_button": true,
+      "text": "book.neovitae.guide.rituals.ritual_meteor.multiblock.text"
+    },
+    {
+      "type": "neovitae:ritual_info",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "text": "[#](8B0000)Activation Cost:[#]() 250,000 EV\\\n[#](8B0000)Crystal:[#]() Awakened Activation Crystal\\\n\\\n[#](8B0000)Rune Requirements:[#]()\\\n  12x Fire Ritual Stone\\\n  16x Tenebrae Ritual Stone\\\n  8x Earth Ritual Stone\\\n  [#](8B0000)Total:[#]() 36 runes",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_meteor.info.text",
+      "title": "book.neovitae.guide.rituals.ritual_meteor.info.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.ritual_meteor.offerings.text",
+      "title": "book.neovitae.guide.rituals.ritual_meteor.offerings.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:meteor_catalog",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "title": "book.neovitae.guide.rituals.ritual_meteor.catalog.title"
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "rituals/activation_crystals",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 34,
+  "x": -1,
+  "y": 3,
+  "load_condition": {
+    "type": "modonomicon:false"
+  }
+}

@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.cue.client.CueRenderer;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
+import com.cybersicilian.exile_core.hud.client.InnerEar;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -84,12 +85,14 @@ public final class FoodClient {
     /**
      * Calories, the plate's bottom vital bar. Too tired for that (a cue), the bar shudders; empty (no
      * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
+     * Self Awareness's Gut Feeling pulses it from a minute before it turns red ({@link InnerEar#gutFeeling}).
      */
     static HudGauge.Reading calories(LocalPlayer player, long now) {
         float fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19f);
         int colour = fraction < 0.10f ? 0xFFB03A2E : fraction < 0.25f ? 0xFFD08A2E : 0xFFD9B44A;
+        boolean gut = InnerEar.gutFeeling(fraction, now);
         HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
-                : fraction <= 0 ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
+                : fraction <= 0 || gut ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
         return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
     }
 }
