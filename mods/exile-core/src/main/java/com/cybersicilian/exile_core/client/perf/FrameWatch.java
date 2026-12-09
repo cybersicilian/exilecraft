@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Writes the render thread's stack to the log when a frame stalls, so a menu that "wedges" names what holds it: a frame
@@ -12,13 +13,20 @@ import net.neoforged.neoforge.common.NeoForge;
  * a frame a second on purpose, by Dynamic FPS), is reported once, then every {@link #AGAIN_MS} while it lasts (a few
  * times at most), and its whole length when it ends. A watcher thread reads the stack; the render thread only stamps
  * the time each frame starts.
+ *
+ * <p>A slow menu can also be a frame rate held low, not a stalled frame: Dynamic FPS draws one frame a second when it
+ * believes the window is unfocused. So every {@link #RATE_MS} a rate under {@link #LOW_FPS} is logged with the game's
+ * idea of focus beside the window system's ({@code glfwGetWindowAttrib}, read on the render thread as macOS requires).
  */
 public final class FrameWatch {
     private static final long STALL_MS = 1500, AGAIN_MS = 5000, TICK_MS = 250;
-    private static final int MOST_REPORTS = 6, DEPTH = 45;
+    private static final int MOST_REPORTS = 6, DEPTH = 45, LOW_FPS = 15;
+    private static final long RATE_MS = 10_000;
 
     private static volatile long frameAt;
     private static volatile Thread render;
+    private static long rateFrom;
+    private static int frames;
 
     private FrameWatch() {}
 
@@ -26,6 +34,7 @@ public final class FrameWatch {
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> {
             if (render == null) start(Thread.currentThread());
             frameAt = System.nanoTime();
+            rate(frameAt);
         });
     }
 
@@ -63,6 +72,27 @@ public final class FrameWatch {
                 nextReport = ms + AGAIN_MS;
             }
         }
+    }
+
+    /** Counts frames on the render thread; a window of {@link #RATE_MS} under {@link #LOW_FPS} is logged. */
+    private static void rate(long now) {
+        frames++;
+        if (rateFrom == 0) rateFrom = now;
+        long ms = (now - rateFrom) / 1_000_000;
+        if (ms < RATE_MS) return;
+        float fps = frames * 1000f / ms;
+        if (fps < LOW_FPS) {
+            Minecraft mc = Minecraft.getInstance();
+            long w = mc.getWindow().getWindow();
+            boolean focused = GLFW.glfwGetWindowAttrib(w, GLFW.GLFW_FOCUSED) != 0, hovered = GLFW.glfwGetWindowAttrib(w, GLFW.GLFW_HOVERED) != 0;
+            Screen screen = mc.screen;
+            if (focused || hovered || mc.isWindowActive())   // someone is at the window: not a game left in the background
+                ExileCore.LOGGER.warn("Low frame rate: {} fps over {} s (game focused {}, window focused {}, hovered {}, screen {})",
+                        String.format("%.1f", fps), ms / 1000, mc.isWindowActive(), focused, hovered,
+                        screen == null ? "none" : screen.getClass().getName());
+        }
+        rateFrom = now;
+        frames = 0;
     }
 
     private static void report(long ms) {
