@@ -1,0 +1,23 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "shaft": "exile_tinkers:item/tool/screwdriver/shaft",
+    "ferrule": "exile_tinkers:item/tool/screwdriver/ferrule",
+    "handle": "exile_tinkers:item/tool/screwdriver/handle"
+  },
+  "parts": [
+    {
+      "name": "shaft",
+      "index": 0
+    },
+    {
+      "name": "ferrule",
+      "index": 1
+    },
+    {
+      "name": "handle",
+      "index": 2
+    }
+  ]
+}

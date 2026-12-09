@@ -43,13 +43,17 @@ carry the energy.
 - Make two or more takes, keep the best, and extend it if it ends early. Pick takes that **end cleanly**, without a
   fade, so loops can be cut.
 - **Append the group's house tail** (next section) to every Style, word for word.
+- **On Suno v6** (the score's model, rule 6): use Advanced mode. It has no Instrumental switch, so every Style starts
+  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV;
+  when its WAV won't prepare, the M4A (Opus, about 140 kbps) will do, noted as the cue sheet's `source`, until a WAV
+  replaces it.
 - Default Shape for an ambient track: `[Intro] [Theme] [Breakdown] [Theme] [Outro]`. For a boss:
   `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`. For an ambient bed:
   `[Intro] [Drift] [Drift] [Outro]`.
 
 ## Keeping it consistent
 
-Ninety-five tracks made over weeks, maybe by more than one person, have to sound like one score. These rules are how.
+A hundred tracks made over weeks, maybe by more than one person, have to sound like one score. These rules are how.
 
 **1. This file is the source of truth.** Change a prompt here first, then regenerate. A prompt tweaked only in Suno is
 lost the next time someone regenerates, and the score drifts.
@@ -117,7 +121,8 @@ take.
 
 **10. Mastering, the same for all.** Download the lossless file where the plan allows. `tools/music/cut.py` does the
 rest identically for every track:
-- integrated loudness matched to vanilla's music (measured once, written in the script); beds 10 LU below it; stings
+- integrated loudness matched to vanilla's music (-18 LUFS, the median of its 1.21.1 tracks, measured once and written
+  in the script); beds 10 LU below it; stings
   at music level; true peak at most -1 dBTP;
 - 48 kHz stereo OGG Vorbis, quality 5;
 - loops closed with a two-beat crossfade at the loop point, ends cut on the beat with no fade.
@@ -134,7 +139,7 @@ terms current when you start). The pack is private, but the tracks are still the
 
 ## The track list
 
-95 tracks in eight groups. **Pri** is when it is needed: **1** for the first sessions (Acts 0 to 2), **2** for Acts 3 to
+100 tracks in eight groups. **Pri** is when it is needed: **1** for the first sessions (Acts 0 to 2), **2** for Acts 3 to
 6, **3** for Acts 7 to 10. Length is the target for one take. *Disc* means it is also a biome music disc (#1181): the
 recorder takes it in its biome.
 
@@ -207,8 +212,17 @@ One general track per ring for vanilla and Terralith biomes in it, and one for e
 |---|---|---|---|---|---|
 | S01 | Tuning Tower | The order's half-buried tuning towers | 1 | 2:30 | Toll |
 | S02 | Stopped Mid-Sentence | The order's seized workshops (Act 3) | 2 | 2:30 | |
-| S03 | The Sunken Foundry | The Sunken Foundry and the Archive | 2 | 3:00 | |
+| S03 | The Sunken Foundry | The Foundry's stair and the Archive | 1 | 3:00 | Toll; the Foundry's note |
 | S04 | Starwatch | Starwatch observatories (End and Moon) | 3 | 3:00 | Toll |
+| S05 | The Keeper's Floor | The Keeper's Hall while the Keeper sleeps | 1 | 2:30 | the Foundry's note |
+| S06 | The Warders' Cells | The labyrinth's top layer, the prison (Act 4) | 2 | 2:30 | the Foundry's note |
+| S07 | The Pouring Floors | The labyrinth's two forge layers (Act 4) | 2 | 3:00 | the Foundry's note |
+| S08 | Where the Note Was Kept | The labyrinth's deep layer (Act 5) | 2 | 3:00 | Draw; the Foundry's note |
+| S09 | The Descent | The Descent's room and the drop to the Nether | 2 | 1:30 | Toll, all four notes; the Foundry's note |
+
+**The Foundry suite** (F02, S03, S05 to S09, B06; Ian, 2026-12-02: "a specific soundtrack" for the Sunken Foundry). The order tuned every bell to the Foundry's note, so every track in the Foundry holds it: a low D under the music, like the hum a great bell keeps after it is struck. Each level has its own piece, and the instruments climb as you go down, from Act 0's dulcimer in the Wake Hall to Act 4's anvils and choir on the pouring floors and Act 5's orchestra in the deep. The note wavers in the deep, where the Resonance was let in, and at the Descent it sinks a step to C, the Nether's key (D01). Each level's piece loops while you are on it (a Place layer, "Wiring" below); the Keeper's fight is B06. The suite is
+made ahead of the anchors (rule 4), because Ian asked for it first: S03 is its anchor until F01 is approved, and then
+its Toll tracks (F02, S03, S09) are remade by cover from F01 (rule 5) and the rest judged against it.
 
 ### D: Dimensions and the Reaches
 
@@ -247,9 +261,9 @@ needs nothing new.
 | B10 | The Wither | 7 | 3 | 3:00 | A tithe counted down |
 | B11 | The Ender Dragon | 8 | 3 | 3:30 | A heave, a sea shanty in the sky |
 | B12 | The Gleam Consort | 9 side | 3 | 2:30 | Muffled, swallowed |
-| B13 | The Siege Loom | 9 | 3 | 3:00 | A punched-card rhythm |
-| B14 | The Cannon Walker | 9 | 3 | 3:00 | Volleys and the gap between them |
-| B15 | The Drill Abbot | 9 | 3 | 3:00 | Plainchant over a drill |
+| B13 | The Sapper Leviathan | 9 | 3 | 3:00 | Chains and stretching bronze |
+| B14 | The Crane Foreman | 9 | 3 | 3:00 | Tool-arms in turn |
+| B15 | The Iron Harrier | 9 | 3 | 3:00 | Wings and a stoop |
 | B16 | The Escapement | Reach | 3 | 3:30 | Ticking; time stops |
 | B17 | The Crucible Wyrm | Reach | 3 | 3:30 | A long ride, rising and diving |
 | B18 | The Arc Tyrant | Reach | 3 | 3:30 | Charge building to a stroke |
@@ -257,6 +271,8 @@ needs nothing new.
 | B20 | The Hollow Star | Finale | 3 | 5:00 | Toll against Draw; four phases |
 | B21 | The Echoes | Afterlight | 3 | 3:30 | The Toll remembered, out of order |
 | B22 | The Archon | Afterlight | 3 | 4:00 | The title theme as a march, sung |
+| B23 | Vohr Ym Terat | 9 side | 3 | 3:00 | A danse macabre on a music box that winds down |
+| B24 | Kaplan | Core (Act 10) | 3 | 3:30 | A giant's march at 80 bpm: timber groaning, chains, a forge breathing |
 
 ### A: Ambient beds
 
@@ -294,7 +310,7 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Shape: `[Intro: one distant bell, three notes] [Theme: dulcimer takes the motif] [Swell: strings] [Bridge: a bell swell played backwards, cut short] [Outro: lone bell]`
 
 **F02 The Wake Hall**
-- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, soft hum of old machinery, felt piano playing a three-note falling bell motif slowly that never resolves, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
+- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, a low D held under it like the hum of a great bell, felt piano playing a three-note falling bell motif slowly that never resolves, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
 - Exclude: `vocals, drums, EDM`
 
 **F03 Iteration** (sting)
@@ -531,13 +547,38 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `instrumental, eerie mechanical ambient, 66 bpm, F minor, clockwork ticking that slows and stops, analogue synth pad, music box that winds down, abandoned workshop, tools left on the bench`
 - Exclude: `vocals, EDM`
 
-**S03 The Sunken Foundry**
-- Style: `instrumental, industrial orchestral, 78 bpm, C minor, low male choir humming, anvils, distant furnace roar, low brass, cold iron halls flooded with heat below, secrets in an archive`
-- Exclude: `vocals with words, EDM`
+**S03 The Sunken Foundry** (the stair and the Archive; remade ambient, Ian 2026-12-02: "I want more ambient music")
+- Style: `instrumental, dark ambient, 60 bpm, D minor, a low D drone held throughout like the hum of a great bell, slow swelling string pads, tubular bells ringing out far below and fading, sparse hammered dulcimer notes with long silences between them, soft euphonium breaths, candlelit stillness, an archive kept in perfect order, the four-note falling bell motif once on a distant tower bell`
+- Exclude: `vocals, drums, drum kit, percussion, upbeat`
+- Shape: `[Intro: the low hum alone] [Drift: strings and far bells] [Bell: four falling notes, far away] [Drift: a few dulcimer notes] [Outro: the hum alone]`
 
 **S04 Starwatch** (observatories)
 - Style: `instrumental, astronomical ambient, 64 bpm, E lydian, celesta and harp arpeggios, slow strings, a brass gear turning, the four-note bell motif on glass chimes, mapping the sky`
 - Exclude: `vocals, drums`
+
+**S05 The Keeper's Floor** (the Keeper's Hall, before the fight)
+- Style: `instrumental, industrial chamber orchestral, 80 bpm, D minor, a low D pedal like a great bell's hum, anvils struck slow and even like a sleeping heart, warm low brass and euphonium chords, shimmering high strings for the heat in the floor channels, a march held back, a great working hall waiting for its master`
+- Exclude: `vocals, risers`
+- Shape: `[Intro: one anvil, the hum] [Theme: low brass] [Build: the march almost starts] [Break: anvil alone] [Theme] [Outro]`
+
+**S06 The Warders' Cells** (the labyrinth's prison layer)
+- Style: `instrumental, dark chamber ambient, 66 bpm, D minor, a low D drone, low male choir humming without words, plucked cello and a soft frame drum, a cracked handbell rung out of tune now and then, iron and patience, lantern light down long corridors, uneasy but alive`
+- Exclude: `vocals with words, drum kit`
+
+**S07 The Pouring Floors** (the labyrinth's forge layers)
+- Style: `instrumental, industrial orchestral, 96 bpm, D minor, anvils and hammers in interlocking rhythm, driving low brass riffs, tremolo strings glowing like molten metal, male choir humming, tubular bells on the downbeats, the low D pedal always under it, the pride and danger of a great pour, vivid and hot`
+- Exclude: `vocals with words, dubstep`
+- Shape: `[Intro: hammers find the rhythm] [Theme: low brass riff] [Pour: choir and tubular bells] [Break: hammers alone] [Theme] [Outro: one bell, the hum]`
+
+**S08 Where the Note Was Kept** (the labyrinth's deep layer)
+- Style: `instrumental, eerie orchestral ambient, 60 bpm, D minor, glass harmonica and tuned crystal bowls slowly drifting out of tune, the low D hum wavering as if something pulls at it, a bell played backwards that swells and stops dead, twice, hushed strings, a full orchestra held to a whisper, cold blue light, beautiful and wrong`
+- Exclude: `vocals, drums`
+- Shape: `[Intro: crystal bowls] [Drift] [Draw: a reversed bell, cut short] [Drift] [Draw] [Outro: the hum, steadied]`
+
+**S09 The Descent** (the Descent's room and the drop)
+- Style: `instrumental, cinematic orchestral, 84 bpm, D minor, a long falling figure in low strings and brass, timpani rolls, the four-note falling bell motif (D, A, G, D) on low brass, heat rising, the low D pedal sinks a step to C at the end, into the furnace below`
+- Exclude: `vocals, EDM, risers`
+- Shape: `[Intro: the hum] [Fall: strings and brass descend] [Toll: low brass, four notes] [End: the pedal sinks to C, hard stop]`
 
 ### D: Dimensions and the Reaches
 
@@ -613,7 +654,7 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Exclude: `vocals, EDM drops`
 
 **B06 The Foundry Keeper**
-- Style: `instrumental, industrial boss battle, 140 bpm, C minor, anvil percussion, low brass, male choir chanting without words, rising heat in the strings, sudden hiss of steam, a cast-iron furnace walking on legs`
+- Style: `instrumental, industrial boss battle, 140 bpm, C minor, anvil percussion, low brass, male choir chanting without words, rising heat in the strings, sudden muted brass blasts like venting steam, a cast-iron furnace walking on legs`
 - Exclude: `vocals with words, EDM`
 
 **B07 The Slag Regent**
@@ -641,16 +682,16 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `instrumental, eerie boss battle, 126 bpm, B minor, music sounds swallowed and muffled then bursts clear, glass harmonica, slow heavy bass, a violet gel cube under a veil, rescue a friend`
 - Exclude: `vocals, EDM`
 
-**B13 The Siege Loom**
-- Style: `instrumental, mechanical boss battle, 142 bpm, F# minor, a punched-card rhythm in clicks and gaps, weaving string ostinato, brass marching, space synth bass, a war engine reading its pattern`
+**B13 The Sapper Leviathan**
+- Style: `instrumental, mechanical boss battle, 142 bpm, F# minor, a dragging chain rhythm, grinding bronze rings, low brass swells that stretch and snap, space synth bass, a giant armoured worm lunging`
 - Exclude: `vocals, EDM`
 
-**B14 The Cannon Walker**
-- Style: `instrumental, war boss battle, 130 bpm, D minor, volleys of brass and snare fire, then tense gaps, marching snare, heavy timpani, space synth pads, a tall heron-legged gun deck firing`
+**B14 The Crane Foreman**
+- Style: `instrumental, war boss battle, 130 bpm, D minor, clanking tool-arm percussion, hydraulic hisses, brass stabs in turn, heavy timpani, space synth pads, a crane with five tool-arms working`
 - Exclude: `vocals, EDM`
 
-**B15 The Drill Abbot**
-- Style: `instrumental, dark boss battle, 128 bpm, A phrygian, monks' plainchant hum, a grinding drill drone, pipe organ, war drums, a hooded machine monk tunnelling under you`
+**B15 The Iron Harrier**
+- Style: `instrumental, dark boss battle, 128 bpm, A phrygian, wing-beat pulses, a rising wind drone, brass dives, taut strings, war drums, an iron ornithopter circling then stooping`
 - Exclude: `vocals with words, EDM`
 
 **B16 The Escapement**
@@ -682,6 +723,17 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `epic final boss, 132 bpm, D minor, the title melody as a grand march, full orchestra and choir, tower bells, pulse synths, a scholar who wants to ring every star down, majestic and terrifying, ends on a single bell`
 - Exclude: `EDM, rock, pop`
 - Lyrics: `[Intro: bell] [March: choir "ah"] [Build] [Choir: "oh"] [Climax: full] [Outro: single bell]`
+
+**B23 Vohr Ym Terat**
+- Style: `instrumental, gothic boss battle, 90 bpm, B minor, a danse macabre waltz led by a music box and harpsichord, pizzicato strings, theatre organ, low brass swells, a lone wordless soprano, the music holds its breath before every strike, stretched and uncanny, a masked white dancer of death with a scythe`
+- Exclude: `vocals with words, EDM, rock`
+- Shape: `[Intro: music box, four bars] [Act 1: waltz] [Lights out: silence, one clap] [Act 2: full waltz, faster] [Outro: the music box winds down and stops]`
+
+**B24 Kaplan** (#2200; keeps his reveal's clock: 80 bpm, the scene's 17 beats are the intro)
+- Style: `instrumental, epic boss battle, 80 bpm, C minor, a slow giant's march, low brass and timpani, a forge's bellows breathing in the rhythm, iron chains rattled as percussion, groaning timber, a deep male choir humming, heavy and inevitable, the Lieutenant of Einhar rising in his burning keep`
+- Exclude: `vocals with words, EDM, rock`
+- Shape: `[Intro: bellows and chains, ten beats, a hit on beat 10] [Rise: two beats, timber groaning] [March: full] [Break: the chains alone] [March: higher, choir] [Outro: one forge breath]`
+- The cut: the intro's first ten beats under the reveal's close shots, its hit on beat 10 (the card's stamp), the march from beat 12 (he rises); the theme starts with the reveal's first frame.
 
 ### A: Ambient beds
 
@@ -738,8 +790,11 @@ Shape. Extend a take until it passes four minutes; the cutter closes the loop.
 
 ## Wiring
 
-Nothing plays custom music yet, and no music mod is in the pack. Exile Core's music director plays all of it
-([score-and-scenes.md](score-and-scenes.md) "The music director"); the issues are linked from `HANDOFF.md`.
+No music mod is in the pack. Exile Core's music director plays all of it ([score-and-scenes.md](score-and-scenes.md)
+"The music director"); the issues are linked from `HANDOFF.md`. Its first slice is in (#1256): server code pushes a
+track onto a player's layer and pops it (`ExileMusic.push`/`pop`), and the client plays the top layer's track, looped,
+with the layers' hand-overs and the breath after (`music/client/MusicDirector`). A track with no sound file yet plays
+nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets and ducking are still to come.
 
 - **Files.** Each track as cut by `tools/music/cut.py` (rules 9 to 11 above), under the owning mod's
   `assets/<mod>/sounds/music/`, with `"stream": true` in `sounds.json`, and its cue sheet in
@@ -749,6 +804,11 @@ Nothing plays custom music yet, and no music mod is in the pack. Exile Core's mu
   the dimension. Beds follow the ring and the time of day.
 - **Towns, events, structures (T, S, A11).** Exile Core's AREA trigger (#1169), the room scanner's home and the event
   code push a Place or Event layer.
+- **The Foundry suite.** Exile Frontier knows the Foundry's levels (`FoundryData`: the Wake Hall, the stair and Archive,
+  the Keeper's Hall, each labyrinth layer by its theme, the Descent's room) and pushes a Place layer by the level you
+  stand on: F02, S03, S05, S06, S07 (both forge layers), S08, S09. The Keeper's fight pushes B06 over it. Once the
+  Keeper has fallen its hall holds silence (`ExileMusic.SILENCE`, a Place track that plays nothing and keeps vanilla's
+  music off) instead of S05, so the hall's cooling is heard alone (#2832).
 - **Bosses (B).** The FrontierBoss primitive's `music` field; its synced PHASE picks the section. The vanilla reworks
   (Warden, Wither, Dragon) push it through their mixins.
 - **Stings and scene cues (F).** The pod respawn, `Resonance.bossFell`, and each scene's timeline.

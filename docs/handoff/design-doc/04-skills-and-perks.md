@@ -18,7 +18,7 @@ Node names are placeholders to tune in playtests.
 Three systems decide what you can do. Each answers one question, and none re-gates another:
 
 - **Research: do you know it?** The Ledger's one tech tree, filled by studying and tearing down items, unlocks recipes. It never asks for a skill level.
-- **Skill level: how well and how big?** Levels set the grid rings at the skill's stations, and ranges such as Ultimine, vein sense and the survey map. They also set the base quality and the flat bonus. A skill level never unlocks a recipe by itself.
+- **Skill level: how well and how big?** Levels set the grid rings at the skill's stations, and ranges such as Ultimine, vein sense and the survey map. They also set the base quality and the flat bonus. A skill level never unlocks a recipe by itself, with one exception: a `recipe_skills` file can hold a recipe back until a level (Tide's `tide:obsidian_from_fragments` waits for Fishing 46).
 - **Perks: how do you specialise?** Each skill has a perk constellation. Perk points come from your character level, so you choose which skills to specialise in.
 
 The act sits underneath all three: it decides which materials exist for you. A level-60 Smith still can't forge Nether alloys before Act 4.
@@ -51,11 +51,15 @@ Implants and augments write stats, never skill levels.
 
 **One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 999 (Ian, 1 Dec 2026). It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
 
-**Discovery first (Ian, 2026-11-29).** Players never see the skill list or the perk trees. A skill is written into the Ledger the first time it gains XP (a background's head start counts), with its level, its bonuses now and the unlocks already reached; the perks you kept or glimpsed are listed on its page. Everything below is the hidden rulebook, not a screen.
+**Discovery first (Ian, 2026-11-29).** Players never see the skill list or the perk trees. A skill is written into the Ledger the first time it gains XP (a background's head start counts), with its level, its bonuses now and the unlocks already reached; its page shows every perk of its branches, a row per branch: the ones you kept or glimpsed by their icons, the rest as silhouettes over the skill level they need, their names hidden until dealt (Ian, 2026-12-04: "Locked perks should be silhouetted and show what level"). Everything below is the hidden rulebook, not a screen.
 
-**Each character level deals a draft** (`libs/exile-rules` `Draft`, the Ledger's Growth page, `/exile draft`): the three stat boosts, Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) and Focus (+10 mana and a little more Resonance capacity), and up to three perks or feats you are eligible for (always three when three are eligible). You keep two, any two. Perk and feat cards are drawn by weight: one nobody in the world has kept yet weighs 4×, one you were never dealt 2×, both 8×, so the draft leans toward what is still undiscovered. An offer stays on the table until chosen, and several levels' offers queue.
+**Each character level deals a draft** (`libs/exile-rules` `Draft`, the Ledger's Growth page, `/exile draft`): the three stat boosts, Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) and Focus (+10 mana and a little more Resonance capacity), and up to three perks or feats you are eligible for (always three when three are eligible). You keep two: one stat raise, then another stat raise or one perk or feat (Ian, 2026-12-04), so every level raises a stat. Both raises may go to the same stat (Ian, 2026-12-04): on the Growth page a stat card cycles once, twice, then off, and each mount at the foot puts its pick back. Raises have no cap but tell less as one stat stacks up: the nth is worth √(100 / (100 + n)) of the first, so the 100th gives 0.71, the 300th 0.5 and the 1,000th 0.3 (`Attribute.worth`); difficulty scaling answers the rest. Perks, feats and knacks together must outnumber twice level 999 so a player can always take one (`tools/skills/check_pool.py`, #2232). Perk and feat cards are drawn by weight: one nobody in the world has kept yet weighs 4×, one you were never dealt 2×, both 8×, so the draft leans toward what is still undiscovered. An offer stays on the table until chosen, and several levels' offers queue.
 
-**Feats are dealt from level 10.** A feat is a verb that belongs to no one skill. A feat can turn up in a draft while you hold fewer than one per ten character levels, so a whole game still holds about ten, from a list of about twenty:
+**Feats are dealt from level 2.** A feat is a verb that belongs to no one skill. The first feat opens at character level 2 and one more every ten levels after (10, 20, 30...); a feat can turn up in a draft while you hold fewer than that (Ian, 2026-12-04: "more level up options as well at lower levels too until players can start choosing perks").
+
+**Knacks fill the early offers.** Before a skill reaches its first perks (level 5 since 2026-12-04, 15 before), an offer had only the three stat boosts. Knacks are small feats (`exile/feats/knacks.json`, marked `"knack": true`; levers in `exile/characters/knacks.json`, code in `character/KnackVerbs`) that fill whichever of an offer's three perk-and-feat slots too few perks and feats leave empty, so they show up at early levels and in later dry spells, and a perk or feat is never pushed out by one. They don't use the feat allowance and are never creation boons. Knacks: Ember Soles (magma and hot ground never burn your feet), Soft Tread (crouch-walk nearly as fast as you walk), Pincushion (crouch to pull out the arrows stuck in you, and keep them), Steady Gaze (Endermen don't mind your stare), Gravewarden (your blows set the undead alight), Spider Kin (spiders never attack unless you strike first), Unwithering (withering never hurts you), and since #2220: Goat Kin (a goat's ram neither hurts nor throws you), Slime Kin (slimes and magma cubes leave you be unless struck), Polar Kin (polar bears likewise), Puffer-Proof (a pufferfish never stings or poisons you), Spit-Shy (llama spit never lands), Fang Dancer (evoker fangs never bite), Clear-Sighted (the Darkness never dims your sight), Tireless (mining fatigue never takes hold) and Frostproof (powder snow's cold never hurts you): sixteen. Like feats, no knack repeats a perk.
+
+The feats list (each also some background's boon):
 
 | Feat | What you can do |
 | --- | --- |
@@ -92,6 +96,10 @@ Implants and augments write stats, never skill levels.
 
 Separate from perks, every skill's raw level gives a flat bonus to its own work, as Ian asked. Everyone at the same level gets the same bonus. These grow a little each level and reach the figures below at 99. They are the only numbers a skill raises:
 
+> **Superseded, 3 Dec 2026:** the bonuses were reworked; their rules, figures by importance rank and every row are in
+> [docs/progression/passives.md](../../progression/passives.md), and `tools/skills/passives.json` is the source. The
+> table below is the second draft's, kept for its history.
+
 | Skill | Bonus at 99 (grows evenly from level 1) |
 | --- | --- |
 | Mining | +50% digging speed; +20% ore from hand mining |
@@ -120,7 +128,7 @@ The fixed unlocks in the next section are on top of these: ranges, tools, moves,
 
 Each skill has one hidden constellation: a root (the skill itself, never dealt) and three branches of five. It decides only what a draft may deal.
 
-- **Branch nodes** can be dealt once the node before them is kept and the skill reaches 15, 30, 50, 70 or 90. A branch's first node needs only the level.
+- **Branch nodes** can be dealt once the node before them is kept and the skill reaches the node's level. A branch holds seven perks at skill levels 5, 10, 15, 25, 40, 65 and 90 (Ian, 2026-12-04: "reshuffle and organize perks so there are perks at 5, 10, 15, 25, 40, 75, 90", then "65, not 75"). Branches not yet given their two new perks keep five, at 5, 25, 40, 65 and 90. `tools/skills/ladder.py` sets every level by a node's place; new perks and any reordering live in `tools/skills/ladder_perks.json`, highest-importance skills first ([#2223](https://github.com/cybersicilian/exilecraft/issues/2223)). A branch's first node needs only the level. A background's or origin's head-start skills start at 5, so their first perks can be dealt from the first level-up.
 - **Capstones** sit at the end of each branch at skill 90. You can hold all three if the draft deals them, but picks are scarce, so few do.
 - **Icons.** Every skill, perk, boon, level unlock and passive bonus has a 16x16 icon of its own (#740), at `textures/gui/sprites/` `ledger/skill/<skill>`, `perk/<skill>/<node>`, `perk/<boon>`, `unlock/<skill>/<level>` and `bonus/<skill>/<stat>`. `tools/skills/skill_icons.py` draws them all; give a new one a line in `tools/skills/icons/tables/` and run it (`--check` fails on one missing, shared or stale).
 - **What perks do.** Every perk is a new verb: something you can now do, build, see or choose. A perk is never only a bigger number. It never unlocks a recipe (research does that) or a grid ring (skill level does that).
@@ -183,7 +191,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Mining
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Prospector | Tap Test: knock on stone to hear ore or a cave behind it | Assayer: ore tooltips show grade | Dowsing: shows fluid pockets in surveyed land | Vein Map: veins you've surveyed appear on your map with their size | Heartstone: find a vein's heart, one block that drops a crystal of that ore, cut as a gem |
 | Delver | Lamp Hook: a helmet lamp slot | Cave Sense: pings caves and air pockets within 16 blocks | Gas Nose: warns of firedamp and toxic pockets | Dust Mask: work in mining dust without lung sickness | Stoneheart: see in the dark underground |
@@ -191,7 +199,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Logging
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Feller | Notch: cut a notch and the tree lands exactly on your mark | Crown Drop: drop a tree's crown first for leaves, fruit and nests | Domino: a falling tree fells the next one it hits | Stump Puller: pull a stump whole, roots and all, for root wood | Lumberlord: giant trees fall in one cut |
 | Sawyer | Quarter-Sawing: choose the grain as you buck; quarter-sawn planks build a new furniture style | Bark Stripper: bark for tannin and cork | Fine Grain: hand-sawn planks count as finer furniture material | Pitch Kiln: turn resin and stumps into pitch and tar for boats and roofs | Curved Timber: saw curved beams for hulls, arches and bridges |
@@ -199,7 +207,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Farming
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting: neighbouring crop pairs keep pests off each other | Cover Crops: sow clover or beans that put nitrogen back as they grow | Cold Frames: glass frames let one row grow out of season | Hot Compost: a compost heap that heats a greenhouse | Terracing: cut hillside terraces that hold water and grow paddy crops anywhere |
 | Breeder | Backcross: return a hybrid to a parent line in one generation | Hand Pollination: choose which flowers pollinate each other | Mutation Sense: the Ledger shows one more mutation condition | Swarm Calling: split a hive into a new colony when you choose | Geneweaver: lock one gene so crosses can never lose it |
@@ -207,7 +215,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Fishing
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Angler | Fly Casting: cast to a spot you can see and choose which fish to target | Lure Making: tie lures that need no bait | Trophy Mounts: mount a catch as furniture that counts for room value | Night Lines: set lines overnight and check them in the morning | Legend Seeker: legendary fish leave signs you can track on the map |
 | Netter | Cast Net: throw a net over a school of small fish | Salvage Hook: fish up anything dropped or lost in water, your own things included | Fish Traps: passive traps, which thin the local stock before Act 7 | Clean Gut: every fish also gives fish meal and oil | (Fleetmaster dropped, #1154; level 90 open) |
@@ -215,7 +223,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Exploration
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Surveyor | Triangulate: sight a far landmark and pin it on the map without walking there | Contour: the map shows heights | Core Samples: drill a sample that shows the rock layers beneath you | Star Reader: the night sky shows nearby structures | Cartographer Royal: map a whole region from a high point |
 | Scholar | Field Sketch: sketch a creature from a distance without it noticing | Field Notes: weaknesses show at stage 2 | Naturalist: species habitats appear on the map | Monster Lore: a studied creature's next attack is telegraphed | Calls and Lures: craft a call that brings a studied creature to you |
@@ -223,7 +231,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Trade
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Haggler | Sharp Eye: see a fair price on every tooltip | Barter: trade goods for goods without coin | Hard Bargain: a second haggle per deal | Fence: sell broken and salvaged goods | Master Trader: any merchant buys any kind of goods |
 | Diplomat | Warm Greeting: first meetings start a step warmer | Persuade: talk a refusal of service into a yes, once a day | Patron: townsfolk you've helped bring you their requests first | Mediator: settle disputes between townsfolk for standing | Beloved: no townsperson ever refuses you service |
@@ -231,7 +239,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Smithing
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Bladesmith | Forge Welding: weld two metals into one part, such as a steel edge on an iron body | Edge Sense: the shaping game shows its sweet spot | Damascus: folding can add a trait | Differential Hardening: harden only the edge, and the part gains a second trait | Maker's Mark: sign your work; marked gear can be traced and called back to you |
 | Armourer | Field Rivets: repair armour in the field with rivets | Articulation: armour joints that never block parkour moves | Layering: mail under plate stacks protection | Tempered Shell: tempered armour resists armour break | Bulwark: armour you make gets one more modifier slot |
@@ -239,7 +247,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Engineering
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Mechanic | Hand Crank: run a small Create machine by hand when power fails | Field Repair: wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed | Overclock: one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress | Tolerances: mechanical crafters can make Smithing-grade parts | Clockmaker: build clockwork automatons that each do one task |
 | Electrician | Hot Work: rewire live lines without shutting them down | Logic: more gates per wiring block | Substations: link distant grids through one transformer | Insulation: no shocks from live lines | Lightning Tamer: lightning rods that charge your batteries in storms |
@@ -247,7 +255,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Arcana
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Enchanter | Eterna Sense: see enchanting stats in the world | Bridgework: choose which modifier an enchantment becomes | Socketwright: add one gem socket to an item, once | Arcane Mending: enchanted gear repairs itself slowly | Runesmith: inscribe a rune that fuses two enchantments into a new effect |
 | Scribe | Ink Charging: charge ink in a Resonance machine to write spell pages | Copyist: copy a page you own onto a blank | Scrolls: write a page as a one-use scroll anyone can read | Focus Cutting: recut a focus crystal to change its spell's shape (bolt, cone or ring) | Living Tome: a tome casts its next page by itself when you're struck |
@@ -255,7 +263,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Alchemy
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Steersman | Steady Paddle: stirring moves the marker in finer steps | Counter-stir: stir an ingredient's path backwards | Salt Sense: the cauldron previews where a pinch of salt will turn the marker | Curdle Ward: the first curdle patch crossed in a brew doesn't spoil it | Dead Centre: any landing in a node's inner ring counts as perfect |
 | Brewer | Mother Liquor: keep a brew's dregs to start the next batch of the same brew | Compound Lore: four effects per brew instead of three | Cask Ageing: age a draught in a cask; it gains a minor side effect you choose | Essences: distil one ingredient into an essence that moves the marker without side drift | Grand Alchemist: drink two flask effects at once |
@@ -263,7 +271,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Cooking
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Hearth | Butchery: break a carcass into cuts, each its own ingredient | Seasoning: season a dish to suit one diner's favourite foods | Signature Dish: invent a named dish of your own; you choose its table effect | Remedy Cook: dishes that splint, settle or warm a hurt limb | Master Chef: dishes carry two table effects |
 | Cellar | Curing Chamber: cure hams and cheeses into aged goods that improve with time | Clamp Storage: keep roots in field clamps outdoors | Live Cultures: keep yeast, sourdough and vinegar mothers that make new ferments | Canner: can whole meals, keeping their table effects | Larder Lord: food in your storehouse never passes Good |
@@ -271,7 +279,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Construction
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Carpenter | Joinery: furniture without nails, which can be lifted and moved whole | Mouldings: carve profiles into wood for new block shapes | Heirloom: one piece per room counts double | Fine Work: furniture keeps its value when moved | Master Builder: design your own furniture pieces from parts |
 | Mason | Dry Stone: mortarless walls that drain and never crack | Arches: arches and vaults that span gaps without supports | Murder Holes: defensive features that raiders have to deal with | Breach Mender: repairs in your town are free | Bastion: walls you laid repair themselves overnight |
@@ -279,7 +287,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Tailoring
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Weaver | Patterns: patterned cloth that counts as a new decor style | Upholstery: restyle furniture without rebuilding it | Tapestry: decor counts as one more variety category | Dye Vats: dye blocks and cloth in place, in the world | Resonant Weave: cloth woven with Resonium thread holds a rune or a coating |
 | Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: the better saddles, pack harness and draught harness for mounts and pack animals (anyone crafts a plain saddle) | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
@@ -287,7 +295,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Agility
 
-| Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Runner | Vault: hop low walls and fences mid-sprint | Pace Setter: a steady jog that spends no stamina | Kick Off: kick off a wall or a foe to change direction in the air | Ledge Catch: grab a ledge as you fall past it | Windrunner: air dashes cost no stamina while you sprint |
 | Climber | Rope Climb: climb ropes and chains | Chimney: climb between two walls | Ledge Hang: hang without stamina | Shimmy: move sideways along any edge while hanging | Mountaineer: climb any natural stone face |
@@ -295,7 +303,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 ### Combat skills
 
-| Skill | Branch | 15 | 30 | 50 | 70 | 90 capstone |
+| Skill | Branch | 5 | 25 | 40 | 65 | 90 capstone |
 | --- | --- | --- | --- | --- | --- | --- |
 | Blades | Duelist | Riposte: a parry opens a free strike | Footwork: a sidestep leaves an afterimage foes swing at | Disarm: parries can disarm | Perfect Parry: a perfect parry stuns | Swordsaint: parries reflect projectiles |
 | Blades | Reaver | Cleave: hits strike a second target | Bleed: cuts bleed | Chain: a kill carries you straight into the next target | Execution: finish a staggered foe with a takedown | Whirlwind: a spinning attack |
@@ -327,7 +335,7 @@ You pick one background when you arrive at Landfall. Each gives:
 - one good trait;
 - one flaw.
 
-Both traits are recorded on your character, like Skyrim's standing stones. You can buy off the flaw later for 3 perk points.
+Both traits are recorded on your character, like Skyrim's standing stones. You can buy off the flaw later for one whole level-up offer (both its picks, the three perk points of the first draft; `Draft.FLAW_BUYOFF_DRAFTS`).
 
 | Background | Head start | Good trait | Flaw |
 | --- | --- | --- | --- |

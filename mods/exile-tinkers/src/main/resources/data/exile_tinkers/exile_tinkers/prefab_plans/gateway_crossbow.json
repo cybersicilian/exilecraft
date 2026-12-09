@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:gateway_crossbow",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "exile_wilderness:enderite_ingot"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ]
+}

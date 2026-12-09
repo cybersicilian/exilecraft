@@ -46,7 +46,8 @@ public final class BreedersLoupe extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack loupe = player.getItemInHand(hand);
-        ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        ItemStack other = com.cybersicilian.exile_core.holder.HolderItem.itemOf(   // a holder reads as its selected seed or bee
+                player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND));
         if (BeeGenes.isBee(other)) {   // a Complicated Bees bee (#804)
             if (player instanceof ServerPlayer p) BeeGenes.lines(other, ExileSkills.level(p, Skill.FARMING))
                     .ifPresent(lines -> tell(p, other.getHoverName(), lines));

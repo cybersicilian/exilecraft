@@ -28,6 +28,11 @@ public final class PostRules {
         return ModList.get().isLoaded("exile_commons") ? CommonsPosts.problem(level, post) : Optional.empty();
     }
 
+    /** Whether Exile Commons, which keeps towns and their districts, is loaded. */
+    public static boolean commons() {
+        return ModList.get().isLoaded("exile_commons");
+    }
+
     /** The ground this post may act on: its town's, with Exile Commons, else everywhere in range. */
     public static Territory territory(ServerLevel level, BlockPos post) {
         return ModList.get().isLoaded("exile_commons") ? CommonsPosts.territory(level, post).orElse(Territory.EVERYWHERE)

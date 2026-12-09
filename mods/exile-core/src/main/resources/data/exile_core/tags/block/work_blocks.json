@@ -1,13 +1,16 @@
 {
   "values": [
     "minecraft:crafting_table",
-    "minecraft:smithing_table",
-    "#minecraft:anvil",
+    {
+      "id": "exile_tinkers:iron_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinkers_anvil",
+      "required": false
+    },
     "minecraft:loom",
     "minecraft:stonecutter",
-    "minecraft:grindstone",
-    "minecraft:fletching_table",
-    "minecraft:cartography_table",
     "minecraft:composter",
     "#minecraft:cauldrons",
     {

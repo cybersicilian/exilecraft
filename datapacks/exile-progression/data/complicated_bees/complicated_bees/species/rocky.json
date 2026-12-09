@@ -1,0 +1,73 @@
+{
+  "color": "7e7e7e",
+  "default_chromosome": {
+    "complicated_bees:active_time": {
+      "data": "nocturnal",
+      "dominant": 1
+    },
+    "complicated_bees:cave_dwelling": {
+      "data": 1,
+      "dominant": 1
+    },
+    "complicated_bees:effect": {
+      "data": "INVALID",
+      "dominant": 1
+    },
+    "complicated_bees:fertility": {
+      "data": 2,
+      "dominant": 1
+    },
+    "complicated_bees:flower": {
+      "data": "complicated_bees:lush_cave",
+      "dominant": 1
+    },
+    "complicated_bees:humidity": {
+      "data": "normal",
+      "dominant": 1,
+      "tolerance": "NONE"
+    },
+    "complicated_bees:lifespan": {
+      "data": "shortest",
+      "dominant": 1
+    },
+    "complicated_bees:productivity": {
+      "data": "slowest",
+      "dominant": 1
+    },
+    "complicated_bees:species": {
+      "data": "complicated_bees:invalid",
+      "dominant": 1
+    },
+    "complicated_bees:temperature": {
+      "data": "normal",
+      "dominant": 1,
+      "tolerance": "NONE"
+    },
+    "complicated_bees:territory": {
+      "data": [
+        4,
+        2
+      ],
+      "dominant": 1
+    },
+    "complicated_bees:weatherproof": {
+      "data": 0,
+      "dominant": 1
+    }
+  },
+  "models": [
+    "complicated_bees:bee/gray_drone",
+    "complicated_bees:bee/gray_princess",
+    "complicated_bees:bee/gray_queen"
+  ],
+  "nest_color": "a8698a",
+  "products": [
+    {
+      "chance": 0.35,
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:rocky"
+      },
+      "item": "complicated_bees:comb"
+    }
+  ]
+}

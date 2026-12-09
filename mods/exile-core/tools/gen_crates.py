@@ -310,8 +310,15 @@ def main() -> int:
             for rel, text in own_files(wood).items():
                 os.makedirs(os.path.dirname(os.path.join(RES, rel)), exist_ok=True)
                 open(os.path.join(RES, rel), "w").write(text)
-    for c in cs:
+    issued, absent = issued_ids(), []
+    for c in list(cs):
         img = planks_texture(assets, c["planks"])
+        if img is None and assets.blockstate(c["planks"]) is None and c["id"] not in issued:
+            # no jar in --mods has its planks (the mod is in the pack but not downloaded here): skip it this run, it
+            # joins when the jar is present; a crate already registered never drops out, so that still fails (#2771)
+            absent.append(c["planks"])
+            cs.remove(c)
+            continue
         if img is None:
             missing.append(c["planks"])
             continue
@@ -320,6 +327,8 @@ def main() -> int:
     if missing:
         print("no planks texture found for:", ", ".join(missing), file=sys.stderr)
         return 1
+    if absent:
+        print("skipped, no jar in --mods has their planks:", ", ".join(absent), file=sys.stderr)
     write_json(os.path.join(D, "tags/block", TAG + ".json"),
                {"replace": False, "values": [f"exile_core:{c['id']}_crate" for c in cs]})
     write_java(cs)

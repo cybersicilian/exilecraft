@@ -38,7 +38,20 @@
       "by": [
         "create:logistics"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Store a harvest in bulk: a timber grain silo, formed with a hammer, holds one grain by the thousand, sealed from rot, read on a gauge outside.",
+          "materials": [],
+          "gate": "A 5x5 tower 5 to 9 high with a roof hatch and a base chute, struck with any hammer",
+          "by": [
+            "exile_core:food",
+            "exile_core:stockpiles"
+          ],
+          "status": "wired",
+          "issue": "#2355"
+        }
+      ]
     },
     "3": {
       "verb": "Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches.",
@@ -75,7 +88,7 @@
       "status": "built"
     },
     "6": {
-      "verb": "Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3.", "materials": [], "gate": "The Warden", "by": ["sophisticatedbackpacks:backpacks"], "status": "designed", "issue": "#1589", "notes": "Echo shards are the act's material; a lean verb for stockpiles, drawers or vaults is owed."},
+      "verb": "Find by ear: ask the listening shelf for an item, and every store within 32 blocks that holds it answers with a sculk vibration, a click and sculk souls. It points, never fetches.", "materials": ["echo shard"], "gate": "The Warden", "by": ["exile_core:stockpiles"], "status": "built", "issue": "#1589", "notes": "storage/nearby/ListeningShelfBlock on nearby storage's search; ListeningShelfGameTest. Not yet compiled or booted (2026-12-06). Remote opening stays the Ender chest's Act 8 verb. Stand-in vanilla textures until its art."},
     "7": {
       "verb": "Network and autocraft: an ME network on fluix and silicon processors indexes every store and crafts what you ask for.",
       "materials": [

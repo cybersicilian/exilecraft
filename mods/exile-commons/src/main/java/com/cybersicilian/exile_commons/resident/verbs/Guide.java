@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
+import com.cybersicilian.exile_commons.world.RefusalNotes;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -21,7 +22,7 @@ final class Guide implements Verb {
             SettlementData.Refusal r = refusals.get(0);
             String town = data.town(r.town()).map(t -> t.settlement.name).orElse("Town");
             return Component.translatable("exile_commons.verb.guide.step", Component.literal(town + " — service"),
-                    Component.literal(r.objective()));
+                    Component.translatable("exile_commons.refusal.waiting_for", RefusalNotes.waitingFor(c.player().server, r)));
         }
         return Progress.next(c.player()).map(next -> {
             if (!next.icon().isEmpty()) Cue.show(c.player(), c.entity().blockPosition().above(2), next.icon().copy());

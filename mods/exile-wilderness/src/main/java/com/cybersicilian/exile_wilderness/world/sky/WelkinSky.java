@@ -57,6 +57,9 @@ public final class WelkinSky implements Sky.Source {
         INSTANCE.seconds = 0;
     }
 
+    /** The thunderheads now (for {@link SeaStorms}, which shows them to players). */
+    List<CloudSea.Cell> cells() { return cells; }
+
     @Override
     public boolean precipitating(Level level, BlockPos pos) { return false; }
 

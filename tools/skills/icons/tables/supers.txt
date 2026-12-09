@@ -8,6 +8,7 @@ builders_reach=brick_pair+right taken_down_whole=door+check built_to_last=house+
 b:learning=crest~a:copper+up
 20=crest~a:copper+hammer.mid+plus.br 45=crest~a:copper+hammer.mid+two.br 70=crest~a:copper+hammer.mid+three.br 99=crest~a:copper+hammer.mid+star.br
 absorbed=tongs+mask in_the_swing=tongs+haste full_workshop=tongs+people
+mend_in_passing=tongs+heart off_the_bench=tongs+coin offcuts=tongs+link left_to_set=rack+clock
 [collector] crest~a:ergot+gem.mid
 b:learning=crest~a:ergot+up
 20=crest~a:ergot+gem.mid+plus.br 45=crest~a:ergot+gem.mid+two.br 70=crest~a:ergot+gem.mid+three.br 99=crest~a:ergot+gem.mid+star.br
@@ -16,6 +17,7 @@ eye_for_it=gem+eye clear_the_shelves=crate+burst handle_with_care=crate+heart
 b:learning=crest~a:garnet+up
 20=crest~a:garnet+sword.mid+plus.br 45=crest~a:garnet+sword.mid+two.br 70=crest~a:garnet+sword.mid+three.br 99=crest~a:garnet+sword.mid+star.br
 change_of_hands=crossed_swords+swap rout=crossed_swords+skull master_at_arms=medal+sword
+hot_swap=crossed_swords+right shake_it_off=crossed_swords+swirl scrapper=clenched_fist+sword reprisal=round_shield+sword
 [criminal] crest~a:blackened_iron+mask.mid
 b:learning=crest~a:blackened_iron+up
 20=crest~a:blackened_iron+mask.mid+plus.br 45=crest~a:blackened_iron+mask.mid+two.br 70=crest~a:blackened_iron+mask.mid+three.br 99=crest~a:blackened_iron+mask.mid+star.br
@@ -24,10 +26,12 @@ soft_latch=door+mask cut_and_run=runner+mask nobody_saw=eye+mask
 b:learning=crest~a:iron+up
 20=crest~a:iron+gear.mid+plus.br 45=crest~a:iron+gear.mid+two.br 70=crest~a:iron+gear.mid+three.br 99=crest~a:iron+gear.mid+star.br
 hard_hat=helm+gear straight_in_the_bin=crate+loop controlled_blast=dynamite+lock
+grinding_gears=brass_gear+alert lockout=tag+lock spoil_heap=backpack+no tailings=dust+pick
 [magic] crest~a:resonance+spark.mid
 b:learning=crest~a:resonance+up
 20=crest~a:resonance+spark.mid+plus.br 45=crest~a:resonance+spark.mid+two.br 70=crest~a:resonance+spark.mid+three.br 99=crest~a:resonance+spark.mid+star.br
 backlash=spell_staff+left unbind=spell_staff+no steal_blessing=spell_staff+hand
+prickle=spell_staff+alert fine_print=scroll+magnify shed=footprints+venom counterspell=spell_staff+sword
 [naturalist] crest~a:foliage+leaf.mid
 b:learning=crest~a:foliage+up
 20=crest~a:foliage+leaf.mid+plus.br 45=crest~a:foliage+leaf.mid+two.br 70=crest~a:foliage+leaf.mid+three.br 99=crest~a:foliage+leaf.mid+star.br

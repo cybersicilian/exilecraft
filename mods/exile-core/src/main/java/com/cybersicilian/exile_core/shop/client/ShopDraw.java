@@ -73,6 +73,27 @@ final class ShopDraw {
         g.pose().popPose();
     }
 
+    /** An open hand, palm out, five wide and six high: the owner's mark on stolen goods. */
+    private static final String[] HAND = {".#.#.", "####.", "#####", "####.", ".###.", ".###."};
+    private static final int HAND_RED = 0xFFD8342C, HAND_EDGE = 0xFF2A0C0A;
+
+    /** The red hand at (x, y), its top-left, drawn over items (a slot's corner): goods that bear an owner's mark. */
+    static void redHand(GuiGraphics g, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        for (int r = 0; r < HAND.length; r++) {
+            for (int c = 0; c < HAND[r].length(); c++) {
+                if (HAND[r].charAt(c) == '#') g.fill(x + c - 1, y + r - 1, x + c + 2, y + r + 2, HAND_EDGE);
+            }
+        }
+        for (int r = 0; r < HAND.length; r++) {
+            for (int c = 0; c < HAND[r].length(); c++) {
+                if (HAND[r].charAt(c) == '#') g.fill(x + c, y + r, x + c + 1, y + r + 1, HAND_RED);
+            }
+        }
+        g.pose().popPose();
+    }
+
     private static long[] units(long copper) {
         Coins.Purse p = Coins.split(copper);
         return new long[] {p.diamond(), p.sapphire(), p.topaz(), p.garnet()};

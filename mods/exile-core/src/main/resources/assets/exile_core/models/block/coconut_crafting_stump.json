@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "fishofthieves:block/coconut_log",
+    "end": "fishofthieves:block/coconut_log_top"
+  }
+}

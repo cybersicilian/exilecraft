@@ -394,13 +394,13 @@
     "via_romana": {
       "name": "Via Romana",
       "subsystems": {
-        "roads": {"name": "Charted roads, signpost fast travel and the road map", "pillar": "move", "act": 1,
-          "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map, link signposts, and fast-travel between them only along roads; towns' own roads are charted onto it and traders walk them.",
+        "roads": {"name": "Charted roads, coach stops and the road map", "pillar": "move", "act": 1,
+          "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map; towns' own roads are charted onto it, traders walk them, and a town road's signpost is a coach stop (a fare to any town the roads reach, Ian 2026-12-05: no fast travel by sign).",
           "leaf": "A travel network: it moves players along roads; no recipe takes it.",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "exile:survey_desk"},
             {"from": "exile_core:skills", "via": "gate", "what": "Exploration 5"},
-            {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)"}
+            {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"}
           ]}
       }
     }

@@ -18,8 +18,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * A world's link to its simulation (libs/exile-sim/module): one thread that does the asking, and a game side that never
@@ -75,10 +78,18 @@ public final class SimClient implements SimService, AutoCloseable {
     private static final long MAX_WAIT_MS = 60_000;
     /** Looks at an unmoving history before asking for it again. */
     private static final int STALLED = 10;
+    /**
+     * Times an unmoving history is asked for again before the client gives it up as refused: a module that fails the
+     * same season every time (a panic rolls the slice back) would otherwise hold the world's start forever. The world
+     * then goes on without it and asks again at its next start, where a fixed module picks the history up.
+     */
+    private static final int KICKS = 6;
 
     private final Wires wires;
     private final Consumer<String> log;
     private final long retryMs;
+    /** The server's key for its database's gate (#1773), or blank. */
+    private final Supplier<String> key;
     private final Thread worker;
 
     // Shared, under this.
@@ -93,6 +104,12 @@ public final class SimClient implements SimService, AutoCloseable {
     private Status status;
     private RealmState records;
     private boolean closed;
+    /**
+     * Something was asked since the worker last looked (a spec, a report, a look). The worker reads what to do, then talks
+     * to the database unlocked, then sleeps: a notify in between would be lost and it would sleep through the ask, so
+     * the ask is kept here until a sleep sees it.
+     */
+    private boolean poked;
 
     // The worker's own.
     private SimWire wire;
@@ -100,11 +117,18 @@ public final class SimClient implements SimService, AutoCloseable {
     private boolean opened;
     private int progress = -1;
     private int unmoved;
+    /** Times the history was asked for again since it last moved. */
+    private int kicks;
 
     public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs) {
+        this(wires, save, log, retryMs, () -> System.getenv("EXILE_SIM_KEY"));
+    }
+
+    public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs, Supplier<String> key) {
         this.wires = wires;
         this.log = log;
         this.retryMs = retryMs;
+        this.key = key;
         token = save.token();
         taken = save.taken();
         outbox = new ArrayList<>(save.outbox());
@@ -121,7 +145,7 @@ public final class SimClient implements SimService, AutoCloseable {
     public synchronized void make(Spec s) {
         if (taken >= 0 || spec != null) return;
         spec = s;
-        notifyAll();
+        poke();
     }
 
     @Override
@@ -145,6 +169,16 @@ public final class SimClient implements SimService, AutoCloseable {
     }
 
     @Override
+    public synchronized void turn(EconomyReport r) {
+        Map<String, Object> o = new LinkedHashMap<>();
+        o.put("economy", r.economy());
+        o.put("lands", new TreeMap<>(r.lands()));
+        o.put("near", new ArrayList<>(new TreeSet<>(r.near())));
+        if (!r.companies().isEmpty()) o.put("companies", Tree.encode(r.companies()));   // players' houses (#2309)
+        report(new Pending.Turn(turn() + 1, Json.write(o)));
+    }
+
+    @Override
     public synchronized int turn() {
         int t = taken;
         for (Pending p : outbox) if (p instanceof Pending.Turn x) t = x.turn();
@@ -156,7 +190,7 @@ public final class SimClient implements SimService, AutoCloseable {
         if (status.state() != State.LIVE) return CompletableFuture.completedFuture(List.of());
         Look l = new Look(from, to, new CompletableFuture<>());
         looks.add(l);
-        notifyAll();
+        poke();
         return l.answer();
     }
 
@@ -195,7 +229,7 @@ public final class SimClient implements SimService, AutoCloseable {
     private synchronized void report(Pending p) {
         if (taken < 0) return;
         outbox.add(p);
-        notifyAll();
+        poke();
     }
 
     private synchronized Arrived take() {
@@ -248,9 +282,16 @@ public final class SimClient implements SimService, AutoCloseable {
         }
     }
 
-    /** Sleeps; a new report cuts an idle sleep short. False once closed. */
+    /** Wakes the worker, or keeps its next sleep from starting. */
+    private synchronized void poke() {
+        poked = true;
+        notifyAll();
+    }
+
+    /** Sleeps; a new ask cuts an idle sleep short, and one made while the worker was busy skips it. False once closed. */
     private synchronized boolean sleep(long ms) {
-        boolean more = opened && status.state() == State.LIVE && (sent < outbox.size() || !looks.isEmpty());
+        boolean more = poked || opened && status.state() == State.LIVE && (sent < outbox.size() || !looks.isEmpty());
+        poked = false;
         try {
             if (!closed && ms > 0 && !more) wait(ms == Long.MAX_VALUE ? 0 : ms);
         } catch (InterruptedException e) {
@@ -322,6 +363,7 @@ public final class SimClient implements SimService, AutoCloseable {
         if (row.isEmpty()) {
             if (at >= 0) throw new Refused("the ledger has no such world");
             if (asked == null) return Long.MAX_VALUE;
+            admit();
             done(wire.call("create_world", List.of(NAME, json(asked))));
             return 0;
         }
@@ -330,9 +372,15 @@ public final class SimClient implements SimService, AutoCloseable {
         int until = (int) number(row.get(), "until");
         if (turn < until) {
             unmoved = turn == progress ? unmoved + 1 : 0;
+            if (turn != progress) kicks = 0;
             progress = turn;
             if (unmoved >= STALLED && asked != null) {
                 unmoved = 0;
+                if (++kicks > KICKS) {
+                    throw new Refused("the history stands still at season " + turn + " of " + until
+                            + "; the module fails there every time (read the database's logs)");
+                }
+                admit();
                 done(wire.call("create_world", List.of(NAME, json(asked))));
             }
             synchronized (this) {
@@ -374,6 +422,15 @@ public final class SimClient implements SimService, AutoCloseable {
         }
         out.sort(Comparator.comparingInt(Past::turn));
         return out;
+    }
+
+    /**
+     * Shows the server's key before making a world (#1773): the database lets in only identities that know it. The key
+     * comes from the server (its environment or its key file), never from config or the pack; with none, nothing is sent.
+     */
+    private void admit() throws IOException, Refused {
+        String k = key.get();
+        if (k != null && !k.isBlank()) done(wire.call("admit", List.of(k.strip())));
     }
 
     private static void done(SimWire.Answer a) throws Refused {

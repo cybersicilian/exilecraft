@@ -264,7 +264,7 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "taut_line"
+    "table_effect": "sea_legs"
   },
   "crabbersdelight:clam_chowder": {
     "calories": 800,
@@ -274,7 +274,7 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "sea_legs"
   },
   "crabbersdelight:bisque": {
     "calories": 1000,
@@ -284,6 +284,6 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "taut_line"
+    "table_effect": "sea_legs"
   }
 }

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.power;
 
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.units.ElectricHeat;
 import com.cybersicilian.exile.rules.units.ElectricHeat.Heat;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -30,7 +32,8 @@ import org.jetbrains.annotations.Nullable;
  * With no user it draws nothing and goes cold.
  */
 @KeepsState.Exempt("Its buffer and beam charge are a second of current in passing; it has no settings.")
-public class ElectricHeaterBlockEntity extends BlockEntity {
+public class ElectricHeaterBlockEntity extends BlockEntity implements Moves {
+    private final PartState parts = new PartState(1);
     private int stored;
     private boolean used;
     private int lookIn;
@@ -47,6 +50,19 @@ public class ElectricHeaterBlockEntity extends BlockEntity {
 
     static void serverTick(Level level, BlockPos pos, BlockState state, ElectricHeaterBlockEntity be) {
         if (level instanceof ServerLevel sl) be.tick(sl);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The coil's heat: cold, red, white. */
+    @Override
+    public float want(int part) {
+        return switch (getBlockState().getValue(ElectricHeater.HEAT)) {
+            case SEETHING -> 1;
+            case KINDLED, FADING -> 0.5f;
+            default -> 0;
+        };
     }
 
     /** One tick: look for a user now and then, pay for the heat, show it. Public for the GameTest. */

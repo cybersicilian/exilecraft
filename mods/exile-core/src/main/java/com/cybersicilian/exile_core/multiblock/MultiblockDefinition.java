@@ -33,13 +33,36 @@ import net.minecraft.util.GsonHelper;
  *     "rack": { "blocks": "exile_core:storehouse_rack", "max": 8 }   // "max" omitted: no cap
  *   },
  *   "recheck_ticks": 100,                    // how often a controller re-reads its shape (optional)
+ *   "upgrades": { "slots": 4, "act": 1 },    // machine upgrades (optional; every structure takes them): base slots,
+ *                                            // and the core grade when no core block stands in the frame
  *   "properties": { }                        // anything the controller itself reads, e.g. the storehouse's "storehouse" block
  * }</pre>
  * Controllers (subclasses of {@link MultiblockControllerBlockEntity}) name their definition by id; other mods add
  * structures with data alone.
  */
-public record MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties) {
+public record MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties,
+                                   UpgradeSpec upgrades) {
     public static final int DEFAULT_RECHECK_TICKS = 100;
+
+    /**
+     * How a structure takes machine upgrades (Ian, 2026-12-05: every multiblock does, on Oritech's model; docs/plans/
+     * multiblock-upgrades.md): {@code slots} base slots against its outside, and {@code act}, the core grade it has
+     * when no core block from the upgrade table stands in its frame.
+     */
+    public record UpgradeSpec(int slots, int act) {
+        public static final UpgradeSpec DEFAULT = new UpgradeSpec(4, 1);
+
+        static UpgradeSpec parse(JsonObject root) {
+            if (!root.has("upgrades")) return DEFAULT;
+            JsonObject o = GsonHelper.getAsJsonObject(root, "upgrades");
+            return new UpgradeSpec(Math.max(0, GsonHelper.getAsInt(o, "slots", DEFAULT.slots())),
+                    Math.max(0, Math.min(10, GsonHelper.getAsInt(o, "act", DEFAULT.act()))));
+        }
+    }
+
+    public MultiblockDefinition(ResourceLocation id, MultiblockPattern pattern, int recheckTicks, JsonObject properties) {
+        this(id, pattern, recheckTicks, properties, UpgradeSpec.DEFAULT);
+    }
 
     /** How far (in blocks, any axis) any rotation of the pattern reaches from the controller. */
     public int reach() {
@@ -88,7 +111,8 @@ public record MultiblockDefinition(ResourceLocation id, MultiblockPattern patter
 
         int recheck = Math.max(1, GsonHelper.getAsInt(root, "recheck_ticks", DEFAULT_RECHECK_TICKS));
         JsonObject props = root.has("properties") ? GsonHelper.getAsJsonObject(root, "properties") : new JsonObject();
-        return new MultiblockDefinition(id, new MultiblockPattern(layers, controller.charAt(0), keys, slots, addons), recheck, props);
+        return new MultiblockDefinition(id, new MultiblockPattern(layers, controller.charAt(0), keys, slots, addons), recheck, props,
+                UpgradeSpec.parse(root));
     }
 
     private static List<BlockMatcher> matchers(JsonElement e) {

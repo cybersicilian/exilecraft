@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "celestech:gas_tank_2", "required": false }
+  ]
+}

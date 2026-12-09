@@ -1,0 +1,23 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "jaws": "exile_tinkers:item/tool/wire_cutters/jaws",
+    "pivot": "exile_tinkers:item/tool/wire_cutters/pivot",
+    "handles": "exile_tinkers:item/tool/wire_cutters/handles"
+  },
+  "parts": [
+    {
+      "name": "jaws",
+      "index": 0
+    },
+    {
+      "name": "pivot",
+      "index": 1
+    },
+    {
+      "name": "handles",
+      "index": 2
+    }
+  ]
+}

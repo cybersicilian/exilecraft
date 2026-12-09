@@ -28,6 +28,17 @@ public final class LineReplay {
     private final double[] supply;
     private final double[] room;
 
+    /** Fractional matter already taken and made, respectively; these are part of a line's conserved state. */
+    public record Remainders(double[] stock, double[] credit) {
+        public Remainders {
+            stock = stock.clone();
+            credit = credit.clone();
+        }
+
+        @Override public double[] stock() { return stock.clone(); }
+        @Override public double[] credit() { return credit.clone(); }
+    }
+
     /**
      * @param takesPerTick what the line was measured taking from the engine, per input
      * @param wholeIn      which inputs are matter, moving in whole units (items, mB)
@@ -46,6 +57,27 @@ public final class LineReplay {
         this.credit = new double[gives.length];
         this.supply = new double[takes.length];
         this.room = new double[gives.length];
+    }
+
+    /** Capture the fractions along with the rates and external stores when transferring or saving a replay. */
+    public Remainders remainders() { return new Remainders(stock, credit); }
+
+    /** Restore only a compatible, valid snapshot; never partially change a running replay. */
+    public void restore(Remainders state) {
+        double[] savedStock = state.stock(), savedCredit = state.credit();
+        validateRemainders(savedStock, wholeIn);
+        validateRemainders(savedCredit, wholeOut);
+        System.arraycopy(savedStock, 0, stock, 0, stock.length);
+        System.arraycopy(savedCredit, 0, credit, 0, credit.length);
+    }
+
+    private static void validateRemainders(double[] values, boolean[] whole) {
+        if (values.length != whole.length) throw new IllegalArgumentException("remainder count does not match");
+        for (int i = 0; i < values.length; i++) {
+            if (!Double.isFinite(values[i]) || values[i] < 0 || values[i] >= 1 || (!whole[i] && values[i] != 0)) {
+                throw new IllegalArgumentException("invalid replay remainder");
+            }
+        }
     }
 
     /**

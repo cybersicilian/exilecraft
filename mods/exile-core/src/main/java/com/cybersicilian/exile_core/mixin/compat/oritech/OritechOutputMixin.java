@@ -21,14 +21,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class OritechOutputMixin {
     @Inject(method = "getCraftingResults", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$echoResults(CallbackInfoReturnable<List<ItemStack>> cir) {
-        if (MachineBoosts.get((BlockEntity) (Object) this).echo()) cir.setReturnValue(MachineBoosts.doubled(cir.getReturnValue()));
+        if (sure((BlockEntity) (Object) this)) cir.setReturnValue(MachineBoosts.doubled(cir.getReturnValue()));
     }
 
     @Inject(method = "canAddToSlot(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z",
             at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$echoRoom(ItemStack input, ItemStack slot, CallbackInfoReturnable<Boolean> cir) {
-        if (slot.isEmpty() || !MachineBoosts.get((BlockEntity) (Object) this).echo()) return;
+        if (slot.isEmpty() || !sure((BlockEntity) (Object) this)) return;
         int out = input.getCount() * (int) MachineBoost.ECHO_OUTPUT;
         cir.setReturnValue(slot.is(input.getItem()) && slot.getCount() + out <= slot.getMaxStackSize());
+    }
+
+    /** A sure extra output (an echo core, read as one upgrade reading, #2490 M2) doubles every craft. */
+    private static boolean sure(BlockEntity be) {
+        return com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(be).yield() >= 1;
     }
 }

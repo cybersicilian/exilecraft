@@ -19,6 +19,10 @@ public record HudGlyph(int[] rows) {
     public static final HudGlyph WAND = of("...##", "...##", "..#..", ".#...", "#....");      // a wand, its tip lit
     public static final HudGlyph SADDLE = of("#...#", "##.##", "#####", ".###.", ".#.#.");   // a saddle
     public static final HudGlyph LEAP = of("..#..", ".###.", "#####", "..#..", "..#..");     // up
+    // Carried instruments (survey/client/InstrumentGauges, #1174).
+    public static final HudGlyph NEEDLE = of("..#..", ".###.", "..#..", "..#..", ".#.#.");   // a compass needle, north up
+    public static final HudGlyph DIAL = of(".###.", "#.#.#", "#.###", "#...#", ".###.");     // a watch face, two hands
+    public static final HudGlyph SOUNDING = of("#####", "..#..", "..#..", ".###.", "..#..");  // a plumb line under the surface
     // Controls on the inventory (ui/client/KitButton).
     public static final HudGlyph SORT = of("#####", ".....", "###..", ".....", "#....");     // rows, longest first
     public static final HudGlyph EMPTY_GRID = of("#.#.#", ".....", "#.#.#", "..#..", ".###.");   // cells, then down

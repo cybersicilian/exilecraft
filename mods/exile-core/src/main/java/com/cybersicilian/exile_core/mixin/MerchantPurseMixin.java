@@ -34,7 +34,7 @@ abstract class MerchantPurseMixin {
         ItemStack in = tradeContainer.getItem(paymentSlot);
         if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(in, want)) return;
         int need = Math.min(cost.count(), want.getMaxStackSize()) - in.getCount();
-        int n = (int) Math.min(need, Purse.balance(player) / each);
+        int n = (int) Math.min(need, Purse.spendable(player) / each);   // creative: free (Purse#free)
         if (n <= 0 || !Purse.take(player, n * each)) return;
         if (in.isEmpty()) tradeContainer.setItem(paymentSlot, want.copyWithCount(n));
         else in.grow(n);

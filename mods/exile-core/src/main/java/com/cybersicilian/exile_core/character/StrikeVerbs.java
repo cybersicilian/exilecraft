@@ -9,6 +9,7 @@ import static com.cybersicilian.exile_core.character.CharacterVerbs.UNNOTICED;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.skills.SkillEffects;
 import java.util.HashMap;
 import java.util.Map;
@@ -143,6 +144,13 @@ final class StrikeVerbs {
 
     /** Sneak and an empty hand used at nothing: a breath, or a blink. */
     private void gesture(ServerPlayer p) {
+        com.cybersicilian.exile_core.skills.StormPerks.clap(p, InteractionHand.MAIN_HAND);   // Thunderclap: checks its own storm and perk
+        com.cybersicilian.exile_core.skills.QuirkPerks.spit(p);   // Spit It Out: checks its own poison and perk
+        com.cybersicilian.exile_core.skills.SeedSpitting.spit(p);   // a seed spat: checks its own seeds and level
+        com.cybersicilian.exile_core.skills.LichSouls.storm(p);   // Soul Storm: checks its own form, souls and perk
+        com.cybersicilian.exile_core.skills.VampirePerks.gesture(p);   // Crimson Lash, Blood Ward: check their own form and perks
+        com.cybersicilian.exile_core.skills.WardBonds.tourniquet(p);   // Tourniquet: checks its own bleeding and perk
+        com.cybersicilian.exile_core.skills.HandyPerks.blow(p);   // Blow It Back: checks its own cloud and perk
         if (poised(p, InteractionHand.MAIN_HAND, BREATH)) breathe(p);
         else if (p.isAlive() && !p.isSpectator() && poised(p, InteractionHand.MAIN_HAND, PeopleVerbs.BLINK)) PeopleVerbs.blink(p);
     }
@@ -150,7 +158,9 @@ final class StrikeVerbs {
     /** Client: sneak and use an empty hand at nothing. */
     @SubscribeEvent
     public void onUseNothing(PlayerInteractEvent.RightClickEmpty e) {
-        if (poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
+        // Thunderclap, Spit It Out, Soul Storm, Crimson Lash, Blood Ward: the server knows the perks, so every bare crouch-use goes
+        boolean bare = e.getHand() == InteractionHand.MAIN_HAND && e.getEntity().isSecondaryUseActive() && e.getEntity().getMainHandItem().isEmpty();
+        if (bare || poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
     }
 
     /** Sneak and use an empty hand on a creature breathes at it instead of handling it. */
@@ -165,7 +175,7 @@ final class StrikeVerbs {
     private void breathe(ServerPlayer p) {
         if (!p.isAlive() || p.isSpectator() || !poised(p, InteractionHand.MAIN_HAND, BREATH)) return;
         if (!ready(p, BREATH) || p.isUnderWater()) {
-            Cue.no(p);
+            Cue.no(p, p.isUnderWater() ? Why.WET : Why.TIME);
             Cue.motes(p.serverLevel(), p.getEyePosition(), ParticleTypes.SMOKE, 3, 0.1);
             return;
         }

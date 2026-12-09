@@ -9,7 +9,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -86,10 +85,11 @@ public final class DepthVerbsGameTest {
             boolean inside = x == 1 && z == 1 && (y == 1 || y == 2);
             helper.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : Blocks.STONE);
         }
-        ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 1, 1));
+        // Players, not armour stands: the visibility hook reads worn gear for players only (a14c706f, #2261).
+        TestPlayers.TestPlayer stand = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1))), "shroud_dark");
         stand.setItemSlot(EquipmentSlot.HEAD, armour(helper, Shrouded.SHROUDED));
         helper.setBlock(new BlockPos(3, 1, 4), Blocks.GLOWSTONE);
-        ArmorStand lit = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(4, 1, 4));
+        TestPlayers.TestPlayer lit = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 4))), "shroud_lit");
         lit.setItemSlot(EquipmentSlot.HEAD, armour(helper, Shrouded.SHROUDED));
         helper.succeedWhen(() -> {
             helper.assertTrue(Shrouded.hidden(stand), "in the dark box, the shroud hides");

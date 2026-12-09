@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:prickly_pear_cactus",
+      "required": false
+    }
+  ]
+}

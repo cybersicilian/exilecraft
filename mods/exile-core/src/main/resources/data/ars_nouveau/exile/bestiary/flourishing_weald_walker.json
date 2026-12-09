@@ -2,7 +2,7 @@
   "entity": "ars_nouveau:flourishing_weald_walker",
   "kind": "creature",
   "act": 5,
-  "level": 25,
+  "level": 250,
   "habitat": [
     "ars_nouveau:archwood_forest"
   ],

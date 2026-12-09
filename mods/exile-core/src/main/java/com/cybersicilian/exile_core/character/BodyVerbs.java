@@ -14,6 +14,7 @@ import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.alchemy.BrewItem;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.List;
 import net.minecraft.core.Holder;
@@ -97,7 +98,7 @@ final class BodyVerbs {
         if (e instanceof EntityTeleportEvent.TeleportCommand || e instanceof EntityTeleportEvent.SpreadPlayersCommand) return;
         if (!(e.getEntity() instanceof ServerPlayer p) || !Characters.has(p, SET_PACE)) return;
         e.setCanceled(true);
-        Cue.no(p);
+        Cue.no(p, Why.TURNED);
     }
 
     /** A dry throat takes no brew: the bottle knocks at the lips. */
@@ -105,7 +106,7 @@ final class BodyVerbs {
     public void onDrink(LivingEntityUseItemEvent.Start e) {
         if (!(e.getEntity() instanceof Player p) || !Characters.has(p, DRY) || !brew(e.getItem())) return;
         e.setCanceled(true);
-        if (p instanceof ServerPlayer sp) Cue.no(sp);
+        if (p instanceof ServerPlayer sp) Cue.no(sp, Why.TURNED);
     }
 
     private static boolean brew(ItemStack stack) {

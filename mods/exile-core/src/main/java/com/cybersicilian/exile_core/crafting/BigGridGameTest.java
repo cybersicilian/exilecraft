@@ -45,28 +45,7 @@ public final class BigGridGameTest {
         h.succeed();
     }
 
-    /** A ring 4 cell asks for the station's skill at 20 (#723): a new player is refused, a creative one is not. */
-    @GameTest(template = "stockpile_ground")
-    public static void ringFourAsksForSkill(GameTestHelper h) {
-        BlockPos pos = new BlockPos(3, 1, 3);
-        h.setBlock(pos, CraftingRegistry.STATIONS.get(StationKind.WORKBENCH).get());
-        if (!(h.getBlockEntity(pos) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no workbench entity");
-        net.minecraft.server.level.ServerPlayer p = com.cybersicilian.exile_core.api.MockPlayers.join(h, "apprentice");
-        try {
-            p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
-            bench.buy(p, 2, 0);   // ring 3, so ring 4 can touch it
-            if (!bench.owns(2, 0)) throw new GameTestAssertException("a creative player inlays a ring 3 cell");
-            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-            bench.buy(p, 3, 0);
-            if (bench.owns(3, 0)) throw new GameTestAssertException("a ring 4 cell must refuse a player below Construction 20");
-            p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
-            bench.buy(p, 3, 0);
-            if (!bench.owns(3, 0)) throw new GameTestAssertException("a creative player inlays a ring 4 cell");
-            h.succeed();
-        } finally {
-            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
-        }
-    }
+    // A ring 4 cell's tier and skill: BenchTierGameTest.aRingFourCellWaitsForItsTier (it needs the workroom).
 
     /** An n x n recipe of sticks around a plank: the shape is what's tested, not the items. */
     private static GridShapedRecipe parse(GameTestHelper h, int n) {

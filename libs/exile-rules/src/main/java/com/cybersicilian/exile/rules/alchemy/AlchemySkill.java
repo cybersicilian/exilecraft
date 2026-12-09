@@ -2,17 +2,13 @@ package com.cybersicilian.exile.rules.alchemy;
 
 /**
  * How the Alchemy skill shows up at the cauldron (Skills and perks tab, Alchemy unlocks; Alchemy tab, "The Alchemy
- * skill"): fog rings clear at 1, 20, 45 and 70; the cauldron previews a ground ingredient's path at 10; nodes catch
- * the marker from 25% farther at 30; finishing slots at 1, 45 and 85; one grade stronger and a fourth draught at
+ * skill"): fog rings clear at 1, 20, 45 and 70; the cauldron previews a ground ingredient's path at 10; finishing
+ * slots at 1, 45 and 85; one grade stronger and a fourth draught at
  * 60; a dead-centre landing makes a masterwork at 99.
  */
 public final class AlchemySkill {
     public static final int[] FOG_RING_LEVELS = {1, 20, 45, 70};
     public static final int PATH_PREVIEW_LEVEL = 10;
-    public static final int WIDER_CATCH_LEVEL = 30;
-    public static final double WIDER_CATCH_BONUS = 0.25;
-    /** The Steersman branch's Wide Nodes perk: another 25%. */
-    public static final double WIDE_NODES_BONUS = 0.25;
     public static final int[] FINISH_SLOT_LEVELS = {1, 45, 85};
     public static final int GRADE_BONUS_LEVEL = 60;
     public static final int MASTERWORK_LEVEL = 99;
@@ -29,11 +25,6 @@ public final class AlchemySkill {
     }
 
     public static boolean previewsPath(int level) { return level >= PATH_PREVIEW_LEVEL; }
-
-    /** Multiplier on every node's catch radius. */
-    public static double catchMultiplier(int level, boolean wideNodes) {
-        return 1 + (level >= WIDER_CATCH_LEVEL ? WIDER_CATCH_BONUS : 0) + (wideNodes ? WIDE_NODES_BONUS : 0);
-    }
 
     /** Finishing slots on a vial; the Finisher capstone adds a fourth. */
     public static int finishingSlots(int level, boolean finisherCapstone) {
@@ -55,27 +46,35 @@ public final class AlchemySkill {
     }
 
     /**
-     * Who is steering: the skill level, the perks that change steering (Steersman: Steady Paddle, Wide Nodes;
-     * Brewer: Compound Lore) and the two flat bonuses of Alchemy level (#744): {@code catchBonus}
-     * ({@code alchemy.catch_radius}) widens every node's catch, {@code strength} ({@code alchemy.brew_strength})
+     * Who is steering: the skill level, the perks that change steering (Steersman: Steady Paddle; Brewer: Compound
+     * Lore) and the two flat bonuses of Alchemy level (#744): {@code catchBonus} ({@code alchemy.catch_radius}, up to
+     * +50% at 99) widens every node's catch, the only thing that does (#98: it replaced a step at level 30), {@code strength} ({@code alchemy.brew_strength})
      * grades each landing as if it fell that share nearer the node's centre and makes the brew last that share longer
-     * ({@link #lasting}). Fixed for a brew so a replay of its steps gives the same result.
+     * ({@link #lasting}). Two Cauldron perks (#2421): {@code curdleWard} (Curdle Ward) lets the brew pass through the
+     * first curdle patch it enters unspoiled, and {@code wideCentre} (Dead Centre) grades any landing inside a node's
+     * dead-centre ring as perfect. Fixed for a brew so a replay of its steps gives the same result.
      */
-    public record Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore, double catchBonus,
-                         double strength) {
+    public record Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus,
+                         double strength, boolean curdleWard, boolean wideCentre) {
         public Brewer {
             catchBonus = Math.max(0, catchBonus);
             strength = Math.max(0, Math.min(1, strength));
         }
 
-        /** No flat bonuses: a brewer from before #744, or a test's. */
-        public Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore) {
-            this(level, steadyPaddle, wideNodes, compoundLore, 0, 0);
+        /** Without the Cauldron perks. */
+        public Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus, double strength) {
+            this(level, steadyPaddle, compoundLore, catchBonus, strength, false, false);
         }
 
-        public static Brewer of(int level) { return new Brewer(level, false, false, false); }
+        /** No flat bonuses: a brewer from before #744, or a test's. */
+        public Brewer(int level, boolean steadyPaddle, boolean compoundLore) {
+            this(level, steadyPaddle, compoundLore, 0, 0);
+        }
 
-        public double catchMultiplier() { return AlchemySkill.catchMultiplier(level, wideNodes) + catchBonus; }
+        public static Brewer of(int level) { return new Brewer(level, false, false); }
+
+        /** Multiplier on every node's catch radius. */
+        public double catchMultiplier() { return 1 + catchBonus; }
 
         /** The accuracy a landing grades at: {@code strength} of the way from where it fell to the dead centre. */
         public double gradeAccuracy(double accuracy) { return accuracy + strength * (1 - accuracy); }

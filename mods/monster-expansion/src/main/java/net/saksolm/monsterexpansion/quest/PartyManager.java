@@ -33,7 +33,7 @@ public class PartyManager {
          leader.sendSystemMessage(Component.literal("You can't invite yourself."));
          return false;
       } else if (partyByMember.containsKey(targetId)) {
-         leader.sendSystemMessage(Component.literal(target.getName().getString() + " is already in a party."));
+         leader.sendSystemMessage(Component.literal(target.getDisplayName().getString() + " is already in a party."));
          return false;
       } else {
          Party party = partyByMember.get(leaderId);
@@ -51,8 +51,8 @@ public class PartyManager {
          } else {
             partyByInvitee.put(targetId, party);
             inviteExpiry.put(targetId, currentTick + 1200);
-            leader.sendSystemMessage(Component.literal("Invite sent to " + target.getName().getString() + "."));
-            target.sendSystemMessage(Component.literal(leader.getName().getString() + " invited you to a party. Type /quest party accept to join."));
+            leader.sendSystemMessage(Component.literal("Invite sent to " + target.getDisplayName().getString() + "."));
+            target.sendSystemMessage(Component.literal(leader.getDisplayName().getString() + " invited you to a party. Type /quest party accept to join."));
             return true;
          }
       }
@@ -84,7 +84,7 @@ public class PartyManager {
          partyByMember.put(playerId, party);
          partyByInvitee.remove(playerId);
          inviteExpiry.remove(playerId);
-         String joinMsg = player.getName().getString() + " joined the party.";
+         String joinMsg = player.getDisplayName().getString() + " joined the party.";
 
          for (UUID memberId : party.getMemberIds()) {
             ServerPlayer member = player.getServer().getPlayerList().getPlayer(memberId);
@@ -111,7 +111,7 @@ public class PartyManager {
             party.removeMember(playerId);
             partyByMember.remove(playerId);
             player.sendSystemMessage(Component.literal("You left the party."));
-            String msg = player.getName().getString() + " left the party.";
+            String msg = player.getDisplayName().getString() + " left the party.";
 
             for (UUID memberId : party.getMemberIds()) {
                ServerPlayer member = server.getPlayerList().getPlayer(memberId);
@@ -142,7 +142,7 @@ public class PartyManager {
          } else {
             party.removeMember(playerId);
             partyByMember.remove(playerId);
-            String msg = player.getName().getString() + " disconnected and left the party.";
+            String msg = player.getDisplayName().getString() + " disconnected and left the party.";
 
             for (UUID memberId : party.getMemberIds()) {
                ServerPlayer member = server.getPlayerList().getPlayer(memberId);

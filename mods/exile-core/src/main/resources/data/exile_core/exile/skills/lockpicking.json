@@ -1,6 +1,7 @@
 {
   "skill": "lockpicking",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Lockpicking. Every door is a suggestion.",
   "trained_by": "picking townsfolk's locks, more for harder ones",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "lockpicking.steady_hand",
       "at99": 0.6,
-      "text": "more lifts before the tension wrench slips"
+      "text": "more lifts before the tension wrench slips",
+      "kind": "custom"
     },
     {
       "stat": "lockpicking.light_touch",
       "at99": 0.8,
-      "text": "pins overset less often"
+      "text": "pins overset less often",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "quiet_pick",
           "name": "Quiet Pick",
           "text": "only those half as near notice you picking",
-          "level": 15
+          "level": 5,
+          "needs": "a lockpick",
+          "how": "Pick a lock: only those within half the usual distance notice you."
         },
         {
           "id": "deft_wrench",
           "name": "Deft Wrench",
           "text": "three more lifts before the tension wrench slips, on every lock",
-          "level": 30
+          "level": 25,
+          "needs": "a lockpick",
+          "how": "Works by itself: picking any lock, the tension wrench holds three more lifts."
         },
         {
           "id": "second_wind",
           "name": "Second Wind",
           "text": "the first time the pins drop on a lock, your pick doesn't wear",
-          "level": 50
+          "level": 40,
+          "needs": "a lockpick",
+          "how": "Pick a lock: the first time the pins drop, the pick doesn't wear."
         },
         {
           "id": "feather_touch",
           "name": "Feather Touch",
           "text": "a pin that doesn't bind costs no tension",
-          "level": 70
+          "level": 65,
+          "needs": "a lockpick",
+          "how": "Pick a lock: a pin that doesn't bind costs no tension."
         },
         {
           "id": "slip_through",
           "name": "Slip Through",
           "text": "stepping through a door you picked is no trespass",
-          "level": 90
+          "level": 90,
+          "needs": "a lockpick",
+          "how": "Pick a locked door, gate or trapdoor and step through: it isn't trespass."
         }
       ]
     }

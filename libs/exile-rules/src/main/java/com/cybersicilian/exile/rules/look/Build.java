@@ -8,11 +8,18 @@ package com.cybersicilian.exile.rules.look;
 public record Build(Scale head, Scale body, Scale arms, Scale legs) {
     public record Scale(float x, float y, float z) {
         public static final Scale ONE = new Scale(1, 1, 1);
+
+        public Scale times(Scale o) { return new Scale(x * o.x, y * o.y, z * o.z); }
     }
 
     public static final Build HUMAN = new Build(Scale.ONE, Scale.ONE, Scale.ONE, Scale.ONE);
     public static final float SOLES = 24;
     private static final float LIMB = 12, HEAD = 8, HALF_CHEST = 4, HALF_HIPS = 1.9f, ARM_TOP = 2, ARM_INNER = 1;
+
+    /** This build with each part's scale multiplied by {@code o}'s: a physique on a species. */
+    public Build times(Build o) {
+        return o.equals(HUMAN) ? this : new Build(head.times(o.head), body.times(o.body), arms.times(o.arms), legs.times(o.legs));
+    }
 
     /** Where the legs hang from. */
     public float hips() { return SOLES - LIMB * legs.y(); }

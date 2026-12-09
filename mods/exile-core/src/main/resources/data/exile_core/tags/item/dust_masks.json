@@ -1,0 +1,6 @@
+{
+  "_comment": "Counts against mining dust only (exile/exposure/core.json): respirators, and Mining's Dust Mask perk (SettlePerks, #98).",
+  "values": [
+    "#exile_core:respirators"
+  ]
+}

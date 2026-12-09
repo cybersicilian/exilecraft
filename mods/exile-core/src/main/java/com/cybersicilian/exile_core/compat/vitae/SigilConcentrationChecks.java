@@ -71,6 +71,18 @@ public final class SigilConcentrationChecks {
         h.succeed();
     }
 
+    /**
+     * #99: syphons the bar pays train Channeling (StationXpGameTest runs it as a real player; needs Iron's bar). Ten
+     * 40 LP syphons, 16 XP before multipliers: one alone (1.6) can carry as a fraction and show no gain yet.
+     */
+    public static void syphon(ServerPlayer p) {
+        SpellBody body = Spellcraft.body();
+        for (int i = 0; i < 10; i++) {
+            body.addMana(p, body.maxMana(p));
+            expectTrue(SigilBodyBar.pay(p, AnimaTicket.create(40)) != null, "the bar paid the sigil");
+        }
+    }
+
     private static ItemStack sigil(String id) {
         Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
         expectTrue(item instanceof IActivatable, id + " is a sigil that switches on");

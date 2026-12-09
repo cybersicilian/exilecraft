@@ -1,14 +1,18 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.work.DayHire;
 import com.cybersicilian.exile.rules.work.Wages;
+import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Employment;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.StockpileAccess;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
+import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.WorkMark;
@@ -230,6 +234,84 @@ public final class Payroll {
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(person) <= VIEW * VIEW) Cue.want(p, at, CommonsRegistries.coin(Coins.Kind.GARNET));
         }
+    }
+
+    // --- hired for the day (#2508, after Millenaire's hired villagers; rules in DayHire) ---
+
+    /** What hiring {@code hand} for a day comes to for {@code player}: the hand's wage and the player's share of it. */
+    public record DayWage(long wage, long playerPays, boolean guard) {}
+
+    /** The day wage {@code hand} asks of {@code player}; empty for someone who can't be hired (a child, a station hand). */
+    public static Optional<DayWage> dayWage(ServerPlayer player, TownspersonEntity hand) {
+        return booked(player.serverLevel(), hand).filter(b -> hireable(b, hand)).map(b -> {
+            boolean guard = hand.isGuard();
+            long wage = DayHire.wage(b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods),
+                    Market.priceLevel(), guard);
+            boolean member = b.town.member(player);
+            return new DayWage(wage, DayHire.playerShare(wage, member), guard);
+        });
+    }
+
+    private static boolean hireable(Booked b, TownspersonEntity hand) {
+        return !hand.isBaby() && !b.person.isChild(b.town.settlement.day) && !b.person.employed() && !b.person.isSpecialist();
+    }
+
+    /** {@code hand}'s contract now, if they are hired and the day isn't over. */
+    public static Optional<DayHire.Contract> contract(ServerLevel level, Entity hand) {
+        long now = HiredHands.now(level.getServer());
+        return Optional.ofNullable(HiredHands.get(level.getServer()).contracts.get(hand.getUUID())).filter(c -> !c.over(now));
+    }
+
+    /** Why {@code player} can't hire or extend {@code hand} now, or empty when the day's wage was paid and they serve. */
+    public static Optional<String> hireForDay(ServerPlayer player, TownspersonEntity hand) {
+        ServerLevel level = player.serverLevel();
+        UUID me = Characters.id(player);
+        HiredHands hands = HiredHands.get(level.getServer());
+        long now = HiredHands.now(level.getServer());
+        DayHire.Contract current = hands.contracts.get(hand.getUUID());
+        if (!DayHire.free(current, me, now)) return Optional.of("taken");
+        Optional<Booked> b = booked(level, hand).filter(x -> hireable(x, hand));
+        Optional<DayWage> w = dayWage(player, hand);
+        if (b.isEmpty() || w.isEmpty()) return Optional.of("not_for_hire");
+        Booked x = b.get();
+        // A member's town covers the rest from its treasury, as far as the treasury goes; the player pays what it can't.
+        long townPays = Math.min(w.get().wage() - w.get().playerPays(), Math.max(0, x.town.settlement.market.treasury()));
+        if (!Purse.pay(player, w.get().wage() - townPays)) return Optional.of("short");
+        x.town.settlement.market.addTreasury(-townPays);
+        x.person.purse += w.get().wage();   // the wage is the hand's own coin (docs/economy.md § Purses)
+        boolean extending = current != null && !current.over(now);
+        hands.contracts.put(hand.getUUID(), extending ? current.extended() : DayHire.hire(me, now));
+        hands.setDirty();
+        x.data.setDirty();
+        return Optional.empty();
+    }
+
+    /** Lets {@code player}'s hand go before their day is over; nothing is paid back. */
+    public static boolean releaseHand(ServerPlayer player, TownspersonEntity hand) {
+        HiredHands hands = HiredHands.get(player.getServer());
+        DayHire.Contract c = hands.contracts.get(hand.getUUID());
+        if (c == null || !c.employer().equals(Characters.id(player))) return false;
+        hands.contracts.remove(hand.getUUID());
+        hands.setDirty();
+        HiredHands.goHome(hand);
+        return true;
+    }
+
+    /** Sets the stance of every hand {@code player} hired within {@link DayHire#STANCE_REACH}; how many heard it. */
+    public static int stance(ServerPlayer player, boolean aggressive) {
+        HiredHands hands = HiredHands.get(player.getServer());
+        UUID me = Characters.id(player);
+        int heard = 0;
+        for (TownspersonEntity t : player.serverLevel().getEntitiesOfClass(TownspersonEntity.class,
+                player.getBoundingBox().inflate(DayHire.STANCE_REACH))) {
+            DayHire.Contract c = hands.contracts.get(t.getUUID());
+            if (c == null || !c.employer().equals(me)) continue;
+            hands.contracts.put(t.getUUID(), c.stance(aggressive));
+            if (!aggressive) t.setTarget(null);
+            heard++;
+        }
+        if (heard > 0) hands.setDirty();
+        return heard;
     }
 
     private record Booked(SettlementData data, SettlementData.Town town, Townsperson person) {}

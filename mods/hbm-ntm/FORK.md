@@ -1,0 +1,136 @@
+# HBM's Nuclear Tech, ported to NeoForge 1.21.1 for Exilecraft
+
+**Upstream:** HBM's Nuclear Tech Mod by HbMinecraft and contributors, https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT,
+branch `master` at `d45f58741d68ded0e52e318e28ae4dfe67004535` (2026-12-02, "Merge pull request #3535", the head when the
+port plan read it on 2026-12-06). Forge 1.7.10 only. Tracking issue: cybersicilian/exilecraft#2492; the plan is
+[docs/plans/hbm-port.md](../../docs/plans/hbm-port.md).
+
+**Licence:** LGPL-3.0-only (the upstream README: "licensed under the GNU Lesser General Public License version 3", no
+"or later"). `LICENSE` is the GPL-3.0 text and `LICENSE.LESSER` the LGPL-3.0 text, both copied unchanged from the
+upstream commit above; the LGPL is written as extra permissions on the GPL, so the two travel together, and the jar
+carries both (`LICENSE_hbm`, `LICENSE.LESSER_hbm`). Upstream's copyright and notices are kept. This is a modified
+version (GPL-3.0 § 5a, which the LGPL carries): every change is listed below with its date, and the git history of
+`mods/hbm-ntm/` holds each one. The source is public in this repository, which is how every player who gets the jar
+can get it (plan § 3, point 3); if the exilecraft repository ever goes private, this folder moves to a public
+repository first.
+
+**The boundary (plan § 3, point 4).** The port is its own mod and its own jar. Exile Core may depend on it; it never
+depends on Exile Core or any other pack code. It talks to the pack only through data: tags, recipes in other mods'
+formats behind `mod_loaded` conditions, and Exile Core's own data files that name the port's items (which live in
+Exile Core, not here). Later slices add small interfaces declared here that Exile Core implements at runtime
+(`ContaminationSink`, `ReactorUpgrades`, `ReactorCrew`, `StrikeGuard`).
+
+## What was ported
+
+Nothing is translated line for line: upstream's 1.7.10 item, fluid and recipe systems have no 1.21.1 counterpart, so
+each kept piece is rewritten on NeoForge, with the upstream class named as its reference.
+
+### Slice 1 (2026-12-08, #2523): the module and enrichment
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `hbm:yellowcake` | `ModItems.powder_yellowcake` | one plain item |
+| `hbm:fluorspar` | `ModItems.fluorite` | a powder; the fluorite mineral is the pack's gem (`exile_tinkers:single/fluorite`), crushed by Create |
+| `hbm:reactor_grade_uranium`, `hbm:weapons_grade_uranium`, `hbm:depleted_uranium` | `billet_uranium_fuel`, `billet_u235`, `ingot_u238` and kin | three grades as plain items; natural uranium is ChemLib's (one item per element) |
+| fluids `hbm:uranium_hexafluoride`, `hbm:reactor_grade_uranium_hexafluoride`, `hbm:weapons_grade_uranium_hexafluoride` | `inventory.fluid.Fluids.UF6` | NeoForge fluids, no world block, sealed buckets (`SealedBucketItem`); UF6 split by grade so a cascade pipes |
+| fluid `hbm:hydrogen_fluoride` | none (upstream fluorinates with fluorite directly) | new for the pack's chemistry: the fluorine carrier, distilled from fluorspar and sulfuric acid and recovered at deconversion |
+| `UraniumGrade` | the gas centrifuge's enrichment steps (`MachineGasCent`, `TileEntityMachineGasCent`) | the grade ladder only; the machine is not ported |
+| `data/hbm/recipe/centrifuge/*` | `GasCentrifugeRecipes` | the cascade as `oritech:centrifuge_fluid` recipes for Oritech's centrifuge (DESIGN-CALLS § "HBM slice 1", call 1) |
+
+**Not here, and where it is:** leaching, HF distillation, fluorination and deconversion are workshop recipes at the
+Chemist's lab (`mods/exile-core/.../exile/workshop_recipes/lab/nuclear.json`); carried radiation is an Exile Core
+exposure row (`exile/exposure/nuclear.json`, trigger `carried`); Oritech's pellets take reactor-grade uranium through
+the progression data pack (`datapacks/exile-progression/data/oritech/recipe/assembler/uranpellet*.json`). Ledger
+rows: `docs/progression/ledger/nuclear.csv`.
+
+### Slice 3 (2026-12-08, #2525): the RBMK
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `rbmk/sim/RbmkSim`, `Rod`, `RodSpec`, `ColumnState` | `TileEntityRBMKBase`, `TileEntityRBMKRod`, `ItemRBMKRod`, `RBMKNeutronHandler` | a pure grid sim: rod burn, xenon, core-to-hull diffusion, four neutron streams of range 5, moderators, reflectors, absorbers, heat flow and passive cooling, upstream constants. One block per column |
+| `rbmk/sim/RodSpec` | `ModItems.rbmk_fuel_*` | five rods: MEU, ThMEU, MOX, Ra-226Be and Po-210Be sources; upstream stats |
+| `rbmk/sim/ColumnType`, `ColumnBlock`, `ColumnBlockEntity` | `RBMKRod`, `RBMKControl(Auto)`, `RBMKModerator`, `RBMKReflector`, `RBMKAbsorber`, `RBMKBoiler`, `RBMKOutgasser`, `RBMKStorage`, `RBMKBlank` | ten columns; the boiler heats a Create fluid tank instead of upstream's steam fluids |
+| `rbmk/LidBlock` | `RBMKBase` lid states | a lid block you load through; a column without its lid leaks contamination |
+| `rbmk/ControlBlocks`, `DisplayBlock` | `TileEntityRBMKConsole`, `RBMKAZ5`, `RBMKKeypad`, `RBMKDisplay` | a world panel of separate blocks (lever of four notches, AZ-5, heat gauge, four-key band keypad) instead of the console GUI |
+| `rbmk/CoolingTower` | `MachineCoolingTower` | drain-only water return of the boilers' condensate |
+| `rbmk/Meltdown` | `TileEntityRBMKBase.meltdown`, `spawnDebris` | local: lids flung as debris, columns to debris, the console wrecked, an entity-only blast, contamination through `ContaminationSink` (SPILL) |
+| `rbmk/Outgassing` | `RBMKOutgasserRecipes` | lithium to `hbm:tritium_cell`, bismuth to ChemLib's polonium |
+| `api/ReactorUpgrades`, `api/ReactorCrew` | none | seams Exile Core fills: upgrades as a `Boost`, Engineering XP and refusal cues |
+| `data/hbm/exile/multiblocks/rbmk_3..19` | none | the reactor as an Exile Core formed machine, written by `tools/multiblocks/rbmk.py` |
+
+**Not here, and where it is:** forming, the panel, the upgrades read and the Engineering 55 gate are Exile Core's
+(`compat/hbm/HbmRbmk`, `HbmReactorUpgrades`, `HbmReactorCrew`); the Create boiler heater is registered from
+`compat/create/CreateBoilers` only when Create is loaded (Create is an optional dependency, compile-only). Not
+The process cards and the build XP are Exile Core data (`exile/hints/hbm_rbmk.json`, `exile/machine_xp/hbm.json`).
+The one exception to "Core's data lives in Core": the multiblock definitions are the port's own data in Core's format
+(`data/hbm/exile/multiblocks/`), as slice 1 ships Oritech's recipe format, so the machine ids are `hbm:rbmk_<n>`;
+nothing reads them without Exile Core. Not
+ported: the crane and autoloader (#2774), ReaSim and the RBMK steam tank. Upstream's deep columns
+and free-shaped grids are declined (#2776): columns are one block under the lid and grids square, a rectangular core
+being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and rectangles (#2776)").
+
+### Slice 4 (2026-12-08, #2526): the back of the fuel cycle
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `cycle/Reprocessing`, `cycle/Purex` (`hbm:purex`) | `MachinePUREX`, `TileEntityMachinePUREX`, `PUREXRecipes` | one block on the FE grid, no GUI: use a spent RBMK rod (75% burnt, cold) and nitric acid on it, take the products with an empty hand or a hopper. Yields per kept rod (MEU, ThMEU, MOX); plutonium is the `#c:dusts/plutonium` member (Oritech's dust, else ChemLib's), uranium ChemLib's ingot |
+| `cycle/DrumRules`, `cycle/WasteDrum` (`hbm:waste_drum`), `hbm:nuclear_waste` | `WasteDrum`, `TileEntityWasteDrum` | upstream cooled drums by the water blocks around them; kept, as one water face per 4 units of decay heat (lazy half-life, 20 days). Dry for 5 minutes, or broken, it spills through `ContaminationSink` (SPILL). Waste never comes out. `StorageDrum` is not ported |
+| `cycle/PileRules`, `cycle/Pile` (`hbm:pile_channel`), `hbm:pile_control_rod`, `hbm:irradiated_uranium` | `pile/` (`BlockGraphiteDrilled`, `TileEntityPileFuel`, `TileEntityPileSource`), `MachineReactorBreeding` | one drilled-graphite channel block whose top shows what it holds (natural uranium, a Ra-226Be source rod, a control rod); deterministic rays along the six axes through graphite instead of upstream's random rays; control rods are in unless powered. NTM's breeding reactor merges in (plan keep row 7); the pile's lithium and detector rods are not ported (the outgasser makes tritium) |
+| `cycle/RtgDecay`, `cycle/Rtg` (`hbm:rtg`, `hbm:rtg_pellet`), `hbm:plutonium_238` | `MachineRTG`, `ItemRTGPellet` | a pellet carries its age (`hbm:pellet_made`, game time) and halves every 2 in-game years; FE out to every face. Pu-238 comes from neptunium in the RBMK outgasser (`rbmk/Outgassing`), the real route; upstream's other pellets (Po-210, Sr-90, Am-241 and the invented ones) are cut |
+| `rbmk/Outgassing` | `RBMKOutgasserRecipes` | a third recipe: neptunium to plutonium-238 |
+| `recipe/rbmk/fuel_mox.json` | | the MOX rod takes `#c:dusts/plutonium` (the merged plutonium) instead of ChemLib's hidden element item |
+
+**Not here, and where it is:** the radiation of drums, RTGs and carried waste is Exile Core data (`exile/exposure/fuel_cycle.json`, tags `exposure/fuel_cycle`, `exposure/fission_products`); the process cards are `exile/hints/hbm_cycle.json`; the pile's plutonium is parted out at the Chemist's lab with no power (`exile/workshop_recipes/lab/reprocessing.json`, the bismuth phosphate process). Breeder rods in the RBMK follow.
+
+### Breeder rods (2026-12-08, #2775)
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `rbmk/sim/RodSpec` `U238`, `TH232` (`hbm:rbmk_fuel_u238`, `hbm:rbmk_fuel_th232`) | none (upstream breeds in its separate breeding reactor) | breeder rods for the fuel column: they burn nothing and send nothing on; every neutron caught counts toward a dose of 5e7 (times the yield upgrade), and a fully bred rod comes out (`Rod.takenOut`, on take or drop) as a fresh MOX or HEU-233 rod. Thorium breeds on slow neutrons only |
+| `rbmk/sim/RodSpec` `HEU233` (`hbm:rbmk_fuel_heu233`) | `ModItems.rbmk_fuel_heu233` | bred only (no recipe); linear burn, stats after upstream |
+| `rbmk/sim/RbmkSim.burn`, `Rod.breed` | `ItemRBMKRod.burn` | a breeder's tick: capture heat, no out-flux |
+| `recipe/rbmk/breeder_u238.json`, `breeder_th232.json` | | 4 steel and 2 depleted uranium, or 2 `#c:ingots/thorium` |
+
+### Cut from upstream (plan § 2)
+
+Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
+every ore block and its worldgen, invented materials, and NTM's own fluid, hazard and pollution systems.
+
+## Placeholder art (#2761)
+
+These sprites are flat swatches with a magenta-and-black checker in the top-left corner, made so the items render.
+They are not art; each is redrawn to [docs/sprite-style.md](../../docs/sprite-style.md):
+
+- `src/main/resources/assets/hbm/textures/item/yellowcake.png`
+- `src/main/resources/assets/hbm/textures/item/fluorspar.png`
+- `src/main/resources/assets/hbm/textures/item/reactor_grade_uranium.png`
+- `src/main/resources/assets/hbm/textures/item/weapons_grade_uranium.png`
+- `src/main/resources/assets/hbm/textures/item/depleted_uranium.png`
+
+The buckets use NeoForge's fluid-container model and need no sprite.
+
+The RBMK's (#2525) are placeholders of the same kind, redrawn under #2773: every `textures/block/rbmk_*.png`
+(columns, lid, shield, cooling tower, debris, panel side, console, AZ-5, gauge and keypad fronts, the lever's five
+notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.png`; the panels use the vanilla
+`orientable` model.
+
+Slice 4's (#2526) are the same kind, redrawn under #2783: `textures/block/purex.png`, `purex_top.png`,
+`waste_drum_side.png`, `waste_drum_top.png`, `rtg.png`, `rtg_top.png`, `pile_channel_side.png`,
+`pile_channel_{empty,fuel,bred,source,control}.png`, and `textures/item/nuclear_waste.png`, `irradiated_uranium.png`,
+`plutonium_238.png`, `rtg_pellet.png`, `pile_control_rod.png`.
+
+## Build and test
+
+One ModDevGradle project in the house pattern of `mods/clay-soldiers` (Java 21, NeoForge 21.1.267, Parchment
+2024.11.17); a member of the root build (`settings.gradle`), so `./gradlew buildMods` builds it and `build` copies the
+jar to `dist/hbm.jar` for `pack/tools/export.sh`. Under the monolith rule (AGENTS.md) build through
+`tools/game-slot/build.py :hbm-ntm:build`, and only when Ian asks.
+
+GameTests: `CycleGameTest` (slice 4) checks PUREX's yields, a drum's spill, pile breeding and RTG output. `EnrichmentGameTest` walks the centrifuge cascade from natural to weapons grade. Without Oritech it checks
+the grade ladder only; with `-PwithOritech=<path to mods/oritech/neoforge/build/libs/*.jar>` it walks the loaded
+recipes. Run tasks go through the game slot (`tools/game-slot/`).
+
+## Updating from upstream
+
+Upstream is a different Minecraft version, so there is no merge: read the upstream class named in the table above
+for a changed mechanic and carry the change over by hand, then record it here with its date and the upstream commit.

@@ -1,0 +1,17 @@
+{
+  "ingredients": [
+    {
+      "item": "crabbersdelight:coconut_halve"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "id": "beachparty:coconut_cocktail"
+  },
+  "type": "beachparty:palm_bar_mixing"
+}

@@ -1,0 +1,78 @@
+{
+  "_comment": "The biogas digester (#2356; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill era. Its verb: rot manure, scraps and sludge into methane (a gas held as a fluid) for burners and engines. A sealed iron tank (C: industrial iron or iron blocks; iron is the pack's container metal, material-roles.md), 3x3 and 4 high, with a hollow core (I). Its working parts are kept real blocks, so hoppers, funnels and pipes reach them: the feed hatch (H, a barrel on the roof), the gas dome (D, a Create fluid tank on the roof) and the sludge outlet (O, a barrel at the foot). The valve (V, the controller, front at eye height) is the control part: its plate shows load, gas and the next digestion, and opens the panel. What it eats is the composter's table plus #exile_core:digester_feed; properties.digester sets the gas, the mB per unit and the sludge item. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "V",
+  "layers": [
+    [
+      "CCC",
+      "CCC",
+      "COC"
+    ],
+    [
+      "CCC",
+      "CIC",
+      "CVC"
+    ],
+    [
+      "CCC",
+      "CIC",
+      "CCC"
+    ],
+    [
+      "CHC",
+      "CDC",
+      "CCC"
+    ]
+  ],
+  "keys": {
+    "C": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron",
+      "create:copper_casing"
+    ],
+    "V": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "H": [
+      "minecraft:barrel"
+    ],
+    "O": [
+      "minecraft:barrel"
+    ],
+    "D": [
+      "create:fluid_tank"
+    ],
+    "I": "any"
+  },
+  "form": {
+    "keep": [
+      "H",
+      "O",
+      "D"
+    ],
+    "parts": {
+      "V": "valve",
+      "C": "tank",
+      "H": "hatch",
+      "O": "outlet",
+      "D": "dome"
+    },
+    "control": {
+      "part": "valve",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 4
+  },
+  "properties": {
+    "digester": {
+      "gas_bucket": "chemlib:methane_bucket",
+      "gas_per_unit": 250,
+      "units_per_sludge": 4,
+      "sludge": "minecraft:bone_meal"
+    }
+  }
+}

@@ -6,6 +6,15 @@
   "description": "I have stood above the sky and on the Moon, and I know where the stars come from.",
   "icon": "minecraft:firework_rocket",
   "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
+  "signature": {
+    "node": "rocket",
+    "type": "life_support",
+    "challenge": "Go where the world kills you: a rocket must lift you out of the air, and air you carry must keep you breathing on the far side.",
+    "keystones": [
+      "rocketnautics:rocket_thruster",
+      "celestech:implante_sellado_hermetico_1"
+    ]
+  },
   "nodes": {
     "dragons_breath": {
       "pillar": "fight",
@@ -123,7 +132,7 @@
     },
     "rocket": {
       "pillar": "move",
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "rocketnautics:rocket_thruster",
       "title": "A crewed rocket",
       "description": "The little rockets fly blind. One big enough to sit in, with thrust enough to leave the sky, would take me with it.",
@@ -143,7 +152,7 @@
       ],
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
-      "description": "The stars that fell came from somewhere. A rocket strong enough, a suit that holds air, and I could go and look.",
+      "description": "The stars that fell came from somewhere. A rocket strong enough and air I carry with me (a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught), and I could go and look.",
       "criteria": [
         {
           "kind": "raw",
@@ -244,23 +253,6 @@
         }
       ]
     },
-    "space_suit": {
-      "pillar": "survive",
-      "parent": "rocket",
-      "icon": "rocketnautics:space_helmet",
-      "title": "Dressed for vacuum",
-      "description": "There's no air up there and nothing to hold me down. A sealed helmet and boots that grip metal would let me step outside.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "rocketnautics:space_helmet"
-        },
-        {
-          "kind": "have",
-          "match": "rocketnautics:copper_anchor_boots"
-        }
-      ]
-    },
     "implant": {
       "pillar": "survive",
       "parent": "orbit",
@@ -328,7 +320,7 @@
         }
       ]
     },
-    "siege_loom": {
+    "sapper_leviathan": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -342,24 +334,23 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:loom_core"
+        "exile_frontier:leviathan_core"
       ],
-      "icon": "minecraft:loom",
-      "title": "The Siege Loom",
-      "description": "Under the Stonewood Barrens a loom the size of a bridge-crane waits in its hangar. A card punched for it, set in the reader, and it starts to weave.",
+      "icon": "minecraft:chain",
+      "title": "The Sapper Leviathan",
+      "description": "Chained in its stall under the Stonewood Barrens, a worm in bronze rings sleeps hungry. Roll a gorging cask down the feed chute, and it rises. Draw its strike to full stretch.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:siege_loom"
+          "match": "exile_frontier:sapper_leviathan"
         }
       ]
     },
-    "cannon_walker": {
+    "crane_foreman": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -373,24 +364,23 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:walker_core"
+        "exile_frontier:foreman_core"
       ],
-      "icon": "minecraft:fire_charge",
-      "title": "The Cannon Walker",
-      "description": "At the Erg's edge a gun deck on heron legs stands in its hangar. A ranging charge fired on its proving range, and it walks out to answer.",
+      "icon": "minecraft:iron_block",
+      "title": "The Crane Foreman",
+      "description": "At the Erg's edge a crane with five tool-arms keeps its yard. Hang a work order on the tally board, and it crawls out to take the job.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:cannon_walker"
+          "match": "exile_frontier:crane_foreman"
         }
       ]
     },
-    "drill_abbot": {
+    "iron_harrier": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -404,20 +394,19 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:abbot_core"
+        "exile_frontier:harrier_core"
       ],
-      "icon": "create:mechanical_drill",
-      "title": "The Drill Abbot",
-      "description": "Forty blocks under the Tusk Steppe a hooded drill keeps its cloister. A tally chain laid in the lectern, and it bores up through the deck.",
+      "icon": "minecraft:feather",
+      "title": "The Iron Harrier",
+      "description": "Under the Tusk Steppe an iron ornithopter roosts at the top of a launch shaft. Swing a lure from the falconer's post, and it stoops.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:drill_abbot"
+          "match": "exile_frontier:iron_harrier"
         }
       ]
     }

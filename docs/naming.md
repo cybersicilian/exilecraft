@@ -47,7 +47,7 @@ Ian (2026-12-01): "improve the namer to do more fantasy and unique names that al
   that read as fantasy because they are real (Witchridge, Wyrmcote, Drakeford, Barrowthorn); Starwatch liquid
   (Thirluin, Ysolde); Artificer clipped Latin (Severane, Octavant); Hollowed hard stops (Blightgorr, Drearmire).
 - **`place`** is a settlement or landmark: the Settlers' by landform and trade (Kestrelhythe, Widowthorpe), the
-  others' a land word. Always one word, because `FamilyRules` reads the last word of "of Ashford" as a family name.
+  others' a land word. Always one word, so it reads as a word in town and on the map.
 - Most draws are compounds of hand-picked beginnings and endings (thousands of them); a fifth or so are order-3 Markov
   words, a few come off the hand-written list. Nothing is coined sound by sound: sampled, those read as junk
   (Yyvythcara). Beginnings end in consonants so no vowels pile up.
@@ -70,7 +70,9 @@ Ian (2026-12-01): "improve the namer to do more fantasy and unique names that al
   first reload the jar's copy answers, so any thread can draw a name.
 - Users: `FolkTraits` (townsfolk, population `townsfolk`), `MerchantCircuits` (`merchants`), `RaidManager` (raid
   chiefs, `raiders`), `FoundingRecord` (`order` and `survivors`; the order's posts and towers take Artificer place
-  names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`). Exile Wilderness's
+  names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`), read from the custom,
+  not the name's shape (#2516): `Peoples.named` says which words the form's `{family}` tokens drew (empty for "of
+  {place}" or two given names), a townsperson keeps it (`Folk.family`), and the child's name is drawn with it fixed. Exile Wilderness's
   `LandmarkNames` names a landmark's founder and keeper in the landmark's culture (`compose(culture, "person")`, drawn
   from the landmark's seed), and Exile Commons' `TownNames` falls back to the Settler `place` part for a town the
   world's geography doesn't name (#1541). One naming table serves the whole pack; Wilderness's `voices.json` holds

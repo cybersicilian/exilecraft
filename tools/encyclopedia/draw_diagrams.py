@@ -33,7 +33,7 @@ def path(d, cls="dg-ln"):
 
 # 1. progression map: eleven acts, four Reaches, one finale
 # Names and Ages from the Acts table (docs/progression/README.md); level bands stay here.
-BANDS = ["1–5", "5–12", "12–20", "20–28", "28–36", "36–45", "45–55", "55–65", "65–75", "75–85", "85–100"]
+BANDS = ["1–50", "50–120", "120–200", "200–280", "280–360", "360–450", "450–550", "550–650", "650–750", "750–850", "850–999"]
 ACTS = declared_acts()
 acts = [(str(a.act), a.short_name, a.age, BANDS[a.act]) for a in ACTS[:10]]
 b = [t(240, 26, "The ladder: one boss ends each act, and its core opens the next act's tech", "dg-cap")]

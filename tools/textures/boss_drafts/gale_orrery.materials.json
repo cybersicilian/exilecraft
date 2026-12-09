@@ -1,0 +1,315 @@
+{
+ "glass": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "storm": {
+  "material": "storm_cloud",
+  "finish": [
+   "lightning"
+  ]
+ },
+ "lightning": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "cap_bottom": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "cap_top": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "stem": {
+  "material": "brass",
+  "finish": []
+ },
+ "segment_0": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_1": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_2": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_3": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_4": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_5": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_6": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "segment_7": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "gale_edges": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "orbit": {
+  "material": "brass",
+  "finish": []
+ },
+ "planet_a": {
+  "material": "verdigris",
+  "finish": ["lightning"]
+ },
+ "planet_b": {
+  "material": "cobalt",
+  "finish": ["lightning"]
+ },
+ "planet_b_band": {
+  "material": "brass",
+  "finish": ["stripe"]
+ },
+ "vane": {
+  "material": "brass",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "pearl": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bob_chain": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "bob_weight": {
+  "material": "brass",
+  "finish": [
+   "verdigris"
+  ]
+ },
+ "ring_jewels": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "gimbal": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "ring_axle": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_spin": {
+  "material": "brass",
+  "finish": ["stripe"]
+ },
+ "orbit_spin_b": {
+  "material": "brass",
+  "finish": ["stripe"]
+ },
+ "moon": {
+  "material": "silver",
+  "finish": ["frost"]
+ },
+ "compass": {
+  "material": "gold",
+  "finish": []
+ },
+ "planet_a_crack1": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_a_crack2": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_b_crack1": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_b_crack2": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "glass_crack1": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "glass_crack2": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "glass_stump": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "gimbal_0": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_1": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_2": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_3": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_4": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_5": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_6": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "gimbal_7": {
+  "material": "gold",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "orbit_a_0": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_a_1": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_a_2": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_a_3": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_b_0": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_b_1": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_b_2": {
+  "material": "brass",
+  "finish": []
+ },
+ "orbit_b_3": {
+  "material": "brass",
+  "finish": []
+ },
+ "bolts": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "crawlers": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "flicks": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "rain": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "vane_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ }
+}

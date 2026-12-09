@@ -40,6 +40,14 @@ public final class RichnessMap {
         return rich.size() > limit ? rich.subList(0, limit) : rich;
     }
 
+    /**
+     * A chunk's count as a scan that reads presence only reports it (#2370): {@link #UNKNOWN} and 0 as they are, any
+     * ore as 1. Every chunk with the ore then shades alike and none stands out as rich (1 is under {@link #RICH_FLOOR}).
+     */
+    public static int presence(int count) {
+        return count > 0 ? 1 : count;
+    }
+
     /** A chunk's shade: {@link #UNKNOWN} unloaded, 0 no ore, up to SHADES - 1 for the richest. */
     public static int shade(int count, int max) {
         if (count < 0) return UNKNOWN;

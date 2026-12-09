@@ -1,0 +1,642 @@
+{
+ "close": [
+  {
+   "n": 1079,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Ian cut sculk muffling: docs/progression/design-calls-acts-5-10.md:69 'Sculk muffling (#1079): cut'; commit 93305639."
+  },
+  {
+   "n": 1263,
+   "kind": "superseded",
+   "by": [
+    1758
+   ],
+   "confidence": "high",
+   "evidence": "EMI removed from pack/mods; Ledger is the recipe viewer (#1758, HANDOFF a987aa48)."
+  },
+  {
+   "n": 562,
+   "kind": "superseded",
+   "by": [
+    2292,
+    2293,
+    2295
+   ],
+   "confidence": "high",
+   "evidence": "#2292/#2293/#2295 each say 'split out of #562'; the parent carries no remaining work."
+  },
+  {
+   "n": 671,
+   "kind": "done",
+   "by": [
+    2474
+   ],
+   "confidence": "high",
+   "evidence": "MobLevels writes exile_core:level at spawn (c089690c); place-first bands landed in #2474 (closed, 06ff36d8). Levels-to-999 tracked by #1835."
+  },
+  {
+   "n": 740,
+   "kind": "done",
+   "by": [
+    2247
+   ],
+   "confidence": "high",
+   "evidence": "1,242 perk sprites in assets; #2247 'all 1,194 skill perks' closed."
+  },
+  {
+   "n": 1589,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Listening shelf landed cc740c6b; recipe/listening_shelf.json present."
+  },
+  {
+   "n": 1734,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "overworld.json ring_growth: 3 per Ian's 2026-12-02 call (52f30e34)."
+  },
+  {
+   "n": 2255,
+   "kind": "done",
+   "by": [
+    2480
+   ],
+   "confidence": "high",
+   "evidence": "tools yardstick.py landed c61599dd (on origin/main); owed columns moved to #2480."
+  },
+  {
+   "n": 1724,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "All five History/Linguistics perks live with GameTests (5e5a9e98); perk-tally shows them live."
+  },
+  {
+   "n": 1430,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "pickpocket/ package on main (libs/exile-rules .../pickpocket); all five perks live."
+  },
+  {
+   "n": 1082,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Still cut (#762); tincture from Diesel ethanol (996b5af3); recipe cards repeat in heated Create basin (f6e03e86, 2026-12-06)."
+  },
+  {
+   "n": 1731,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "pack/tools/export.sh lines 37-43 mirror the datapacks into the export."
+  },
+  {
+   "n": 1264,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Handcrafted kept whole for every wood (Ian 1 Dec consistency rule, comment in everycomp-hazardous.toml); Diagonal Fences not in pack/mods."
+  },
+  {
+   "n": 547,
+   "kind": "done",
+   "by": [
+    548
+   ],
+   "confidence": "medium",
+   "evidence": "#548 closed: 30 skills in data, docs/skills/perk-trees-30.md."
+  },
+  {
+   "n": 98,
+   "kind": "superseded",
+   "by": [
+    2421,
+    1818,
+    1819,
+    1820,
+    1821
+   ],
+   "confidence": "high",
+   "evidence": "#2421 is the perk tracker with area children #1818-#1821; no exile/perk_status/deferred.json entry cites #98."
+  },
+  {
+   "n": 916,
+   "kind": "superseded",
+   "by": [
+    2421
+   ],
+   "confidence": "medium",
+   "evidence": "Perk parts now under #2421 and area issues; only 9 tools/skills/passives.json rows still cite #916 (re-point them)."
+  },
+  {
+   "n": 1001,
+   "kind": "superseded",
+   "by": [
+    2421
+   ],
+   "confidence": "medium",
+   "evidence": "Same as #916: 33 passives.json rows cite #1001; work owned by #2421 and area issues (re-point rows first)."
+  },
+  {
+   "n": 1824,
+   "kind": "superseded",
+   "by": [
+    2232,
+    2252
+   ],
+   "confidence": "medium",
+   "evidence": "240-stat cap replaced by the no-cap Draft (diminishing raises, 20530c72); pool target now in #2232."
+  },
+  {
+   "n": 1092,
+   "kind": "superseded",
+   "by": [
+    2291,
+    2285,
+    2371
+   ],
+   "confidence": "medium",
+   "evidence": "Uses rows-per-level pacing; pacing now counts verbs per level (#2371 closed, pacing.py)."
+  },
+  {
+   "n": 1380,
+   "kind": "superseded",
+   "by": [
+    2291,
+    2285,
+    2371
+   ],
+   "confidence": "medium",
+   "evidence": "Rows-per-level metric retired by #2371; per-act work in #2285/#2291."
+  },
+  {
+   "n": 1389,
+   "kind": "superseded",
+   "by": [
+    2291,
+    2285,
+    2371
+   ],
+   "confidence": "medium",
+   "evidence": "Rows-per-level metric retired; its 'move content' remedy contradicts 'add content, never move it' (docs/plans/strategy.md:47, design-calls-acts-5-10.md:10)."
+  },
+  {
+   "n": 2359,
+   "kind": "done",
+   "by": [
+    2382,
+    2385,
+    1075,
+    2348,
+    2381
+   ],
+   "confidence": "medium",
+   "evidence": "Design written in docs/food-late.md with Ian's answers; pieces tracked (#2382, #2385 closed; #1075, #2348, #2381 open)."
+  },
+  {
+   "n": 805,
+   "kind": "duplicate",
+   "by": [
+    1012
+   ],
+   "confidence": "medium",
+   "evidence": "Both are the Ledger Breeding page over one genome; keep #1012."
+  },
+  {
+   "n": 1147,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Satiscraftory lane belts cut (docs/progression/design-calls-belt-power.md:28, docs/plans/strategy.md:66); Resource Nodes cut."
+  },
+  {
+   "n": 1385,
+   "kind": "superseded",
+   "by": [
+    2404,
+    2383,
+    2386,
+    2419
+   ],
+   "confidence": "medium",
+   "evidence": "Ian's 2026-12-01 card: stat tiers stay; lane-belt rows cut and replaced by #2383/#2386/#2419; chip grades belong to #2404."
+  },
+  {
+   "n": 20,
+   "kind": "superseded",
+   "by": [
+    700,
+    1758,
+    1862
+   ],
+   "confidence": "medium",
+   "evidence": "Ian 2026-12-03 'the crafting grid can still be used'; work lives in #700, #2129-#2135, #1758, #1862."
+  },
+  {
+   "n": 700,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "exile_core:shaped used in 123 recipe files; tiered benches landed da45d9c3."
+  },
+  {
+   "n": 51,
+   "kind": "superseded",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Ledger is a key-opened journal (LibraryPage, HomePage, skill pages); HousingLedgerItem gone."
+  },
+  {
+   "n": 52,
+   "kind": "superseded",
+   "by": [
+    2331,
+    2336,
+    2340,
+    2343,
+    2410,
+    934
+   ],
+   "confidence": "medium",
+   "evidence": "Processing now in #2331/#2336/#2340/#2343; anvil question moved to #2410; metals to #934."
+  },
+  {
+   "n": 1081,
+   "kind": "superseded",
+   "by": [
+    2286
+   ],
+   "confidence": "medium",
+   "evidence": "Reach redraft #2286 (pending Ian's picks) opens one build issue per Reach."
+  },
+  {
+   "n": 1076,
+   "kind": "superseded",
+   "by": [
+    2286
+   ],
+   "confidence": "medium",
+   "evidence": "Same as #1081: folded into #2286 Reach redraft."
+  },
+  {
+   "n": 1165,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1151,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1118,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1343,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1240,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1171,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1170,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 628,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1320,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 329,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 890,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). Ring on boss/parts"
+  },
+  {
+   "n": 262,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). company/ FellowEvents"
+  },
+  {
+   "n": 1862,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1417,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 2387,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 2376,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1951,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 2338,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  },
+  {
+   "n": 1896,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Code on main; only an in-world/GameTest check remains (Ian runs tests himself). "
+  }
+ ],
+ "improvements": [
+  {
+   "title": "Perk pool outruns live verbs",
+   "issues": [
+    2223,
+    2232,
+    1824,
+    2252,
+    2421
+   ],
+   "code": [
+    "docs/skills/perk-tally.md",
+    "tools/skills/perk_budget.py",
+    "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/Draft.java"
+   ],
+   "problem": "1,194 perks with 290 live; #2223 adds ~450 and #2232 ~800 more; perk_budget.py still asserts the 240 cap the no-cap Draft (20530c72) removed.",
+   "proposal": "Freeze pool growth until each new perk ships with its verb; recount the target under the no-cap Draft; fix perk_budget.py; close #1824.",
+   "size": "large"
+  },
+  {
+   "title": "One perk tracker",
+   "issues": [
+    98,
+    916,
+    1001,
+    1818,
+    1819,
+    1820,
+    1821,
+    1837,
+    2233,
+    1904,
+    1015,
+    2104,
+    2120,
+    2141,
+    2143,
+    2421
+   ],
+   "code": [
+    "exile/perk_status/deferred.json",
+    "tools/skills/passives.json"
+   ],
+   "problem": "Perk work is spread over ~16 issues; 42 passive rows point at superseded #916/#1001.",
+   "proposal": "#2421 the single tracker with area children; re-point passives.json rows to #2421 children; close #98/#916/#1001.",
+   "size": "medium"
+  },
+  {
+   "title": "One greenhouse ladder",
+   "issues": [
+    2381,
+    872,
+    1075,
+    2348
+   ],
+   "code": [
+    "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/Greenhouse.java",
+    "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/GrowRoom.java",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/world/GrowRooms.java",
+    "docs/food-late.md"
+   ],
+   "problem": "Greenhouse (#2381, built), GrowRoom, Simple Greenhouses trial (#872) and a separate Hydroponic Bay multiblock (#2348) overlap; DESIGN-CALLS:1171 says hydroponics merges into sealed-room greenhouses.",
+   "proposal": "One sealed-room greenhouse ladder; Hydroponic Bay becomes an upgrade part; cut the #872 trial.",
+   "size": "medium"
+  },
+  {
+   "title": "CelesTech chips as Act 8-10 grades",
+   "issues": [
+    2404,
+    2406,
+    1385
+   ],
+   "code": [
+    "mods/exile-core/src/main/resources/data/exile_core/exile/machine_upgrades/oritech.json",
+    "docs/plans/multiblock-upgrades.md"
+   ],
+   "problem": "Chips are a second upgrade system beside Oritech-style multiblock upgrades; oritech.json has no chip grades.",
+   "proposal": "Fold chips into the same six upgrade kinds as the Act 8-10 grades in grades.json.",
+   "size": "medium"
+  },
+  {
+   "title": "Ore-processing overlaps (Act 6 plants, Act 9 tungsten)",
+   "issues": [
+    2340,
+    2336,
+    2331,
+    2343,
+    1080,
+    52
+   ],
+   "code": [
+    "docs/progression/processing-ladders.md"
+   ],
+   "problem": "#2340's purification (x3) and injection (x4) plants are both Act 6 stat tiers; #1080 sintering and #2343 dissolving both claim tungsten/aluminium.",
+   "proposal": "One Act 6 gas-wash plant (or x4 to Act 7); dissolving extracts dust/alumina, sintering makes carbide; one ore-ladder table.",
+   "size": "medium"
+  },
+  {
+   "title": "Hook rows citing closed issues",
+   "issues": [
+    1349,
+    349,
+    382,
+    81,
+    63,
+    1326,
+    6,
+    51,
+    520
+   ],
+   "code": [
+    "docs/progression/ledger/*.csv",
+    "docs/progression/ledger/vanilla.csv"
+   ],
+   "problem": "118 of 552 hook rows cite only closed issues; map/compass rows cite #51 while the atlas (#520) is the survey map.",
+   "proposal": "Add a check_holes/build.py rule: every hook row cites an open issue; re-point the 118 rows.",
+   "size": "small"
+  },
+  {
+   "title": "One notice board with typed asks",
+   "issues": [
+    1365,
+    1177,
+    1427,
+    2279
+   ],
+   "code": [
+    "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/crime/Bounty.java"
+   ],
+   "problem": "Two notice-board mods, reeve's-board bounties, bounty posters on 'the law's board' and errands are separate surfaces.",
+   "proposal": "One board block taking typed asks (bounty, errand, commission); hide the second mod's board.",
+   "size": "medium"
+  },
+  {
+   "title": "Stone dressing on the mason table",
+   "issues": [
+    2335,
+    2411,
+    2358
+   ],
+   "code": [],
+   "problem": "#2335 banker duplicates the mason table that already hosts stonecutting.",
+   "proposal": "Chisel works on the mason table; drop the banker block.",
+   "size": "small"
+  },
+  {
+   "title": "Tinkers metal coverage",
+   "issues": [
+    934,
+    1827,
+    1371,
+    1386,
+    2482
+   ],
+   "code": [
+    "docs/progression/material-roles.md"
+   ],
+   "problem": "#1827 (every metal) conflicts with #1371 (only metals with a gear role) and #1386 (tin is plating); no tin/zinc/brass/cast-iron material exists.",
+   "proposal": "Add a gear column to material-roles.md; fold #1827 into #934.",
+   "size": "medium"
+  },
+  {
+   "title": "Boss and item issues written against retired designs",
+   "issues": [
+    2074,
+    2094,
+    260,
+    2254,
+    2080,
+    2379,
+    1552
+   ],
+   "code": [
+    "docs/bosses/README.md",
+    "docs/bosses/25-concord-engine.md"
+   ],
+   "problem": "#2074/#2094 use the old Act 9 trio, #260 old node ids, #2254 bullet 2 duplicates #2080, #2379 cites #2386 for #2377, #1552 assumes a cut still for ethanol.",
+   "proposal": "Rewrite or refile each against current designs (Diesel ethanol, new trio).",
+   "size": "small"
+  },
+  {
+   "title": "Smokehouse is the kitchen's smoker rung",
+   "issues": [
+    2129,
+    1402
+   ],
+   "code": [],
+   "problem": "#2129 kitchen tier 4 names a smoker (vanilla work blocks all cut); #1402 Act 5 smokehouse does the same job.",
+   "proposal": "Make the smokehouse the kitchen's smoking rung; drop the smoker from #2129.",
+   "size": "small"
+  },
+  {
+   "title": "Verification-only issues into one play-check list",
+   "issues": [
+    1165,
+    1151,
+    1118,
+    1343,
+    1240,
+    1171,
+    1170,
+    628,
+    1320,
+    329,
+    890,
+    262,
+    1862,
+    1417,
+    2387,
+    2376,
+    1951,
+    2338,
+    1896,
+    2228
+   ],
+   "code": [],
+   "problem": "~19 issues are code-complete, waiting only on an in-world check Ian runs himself.",
+   "proposal": "Close them into one play-check checklist like #2228.",
+   "size": "medium"
+  }
+ ]
+}

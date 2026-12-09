@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+import carve
 from bake import COMMONS, CORE, FRONTIER, LEGENDS, png
 from folk import WIKI_FACES
 from preview import Scene
@@ -94,14 +95,19 @@ class Files:
         scene.top = 16 * scale
         scene.skin(self.skin(look, slim), slim)
         crowned = any(g.get("covers") for _, g in wears)
-        for slot, part, _, img in self.picked(look, slim):
-            if img:
-                cubes = self.cubes(part["shape"]["id"], slim)
-                if crowned and slot == "hair":
-                    cubes = [c for c in cubes if c["bone"] != "head" or c["at"][1] >= CROWN_Y]
-                scene.worn(img, cubes, slim)
-        for place, g in wears:
-            scene.worn(self.layers(g["layers"], slim, None, "ffffff"), self.cubes(g["shape"], slim), slim, place)
+        firm = {s["id"]: s.get("firm", 0) for s in self.kit["slots"]}
+        drawn = [(firm.get(slot, 0), img, self.cubes(part["shape"]["id"], slim), slot)
+                 for slot, part, _, img in self.picked(look, slim) if img]
+        worn = [(carve.CLOTHES, g, self.cubes(g["shape"], slim), place) for place, g in wears]
+        # each is cut round the firmer parts and garments worn with it (carve.py, WornMesh.java)
+        def around(f: int) -> list[dict]:
+            return [c for f2, _, cs, _ in drawn + worn if 0 < f < f2 for c in cs]
+        for f, img, cubes, slot in drawn:
+            if crowned and slot == "hair":
+                cubes = [c for c in cubes if c["bone"] != "head" or c["at"][1] >= CROWN_Y]
+            scene.worn(img, cubes, slim, around=around(f))
+        for f, g, cubes, place in worn:
+            scene.worn(self.layers(g["layers"], slim, None, "ffffff"), cubes, slim, place, around=around(f))
         return scene.image()
 
     def species(self) -> dict[str, Image.Image]:
@@ -173,9 +179,9 @@ def _wears(person: dict) -> list[tuple[str, dict]]:
 
 
 def _specialists(f: Files):
-    from folk import PEOPLE
-    for k, p in PEOPLE.items():
-        yield k, f.looks["people"][f"exile_frontier:{k}"], p.female
+    from folk import everyone
+    for k, p in everyone().items():
+        yield k, f.looks["people"][k], p.female
 
 
 def faces(files: dict[Path, bytes]) -> dict[Path, bytes]:
@@ -186,7 +192,7 @@ def faces(files: dict[Path, bytes]) -> dict[Path, bytes]:
         skin = f.skin(person["look"], female)
         for img in head:
             skin.alpha_composite(img, (0, 0))
-        out[WIKI_FACES / f"exile_frontier/{k}.png"] = png(skin)
+        out[WIKI_FACES / f"{k.replace(':', '/')}.png"] = png(skin)
     return out
 
 
@@ -203,7 +209,7 @@ def review(path: Path, files: dict[Path, bytes]):
         for slim in (True, False):
             items.append((village, *f.dressed(rng, "smith" if village in ("snow", "taiga") else "tailor", slim, village), slim))
     for k, person, female in _specialists(f):
-        items.append((k, person["look"], _wears(person), female))
+        items.append((k.split(":")[-1], person["look"], _wears(person), female))
     cols, w, h = 12, 98, 174
     sheet = Image.new("RGBA", (cols * w, (len(items) + cols - 1) // cols * h), (92, 96, 102, 255))
     d = ImageDraw.Draw(sheet)

@@ -1,0 +1,66 @@
+{
+  "_note": "Electrolysis at the Chemist's lab (#2294; docs/progression/ages.md: the Electric Age's new process, Act 3). The bronze cell splits a compound with current from the first FE wire: needs electrolysis (the cell) and power (its wire covers a tick of its draw). Gases are ChemLib's, carried in buckets until the cell pours into a tank. CelesTech's PEM electrolyzer (Act 8) is the faster tier of the same splits (DESIGN-CALLS design call 7). Water gives hydrogen and oxygen, two to one by volume as in the real cell; brine gives chlorine, lye (sodium hydroxide) and hydrogen, the chlor-alkali cell.",
+  "exile_core:lab/electrolyse_water": {
+    "result": {
+      "item": "chemlib:hydrogen_bucket",
+      "count": 1
+    },
+    "byproducts": [
+      {
+        "item": "chemlib:oxygen_bucket",
+        "count": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:water_bucket"
+      },
+      {
+        "item": "minecraft:bucket"
+      }
+    ],
+    "needs": [
+      "electrolysis",
+      "power"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 5,
+    "first_xp": 40,
+    "xp": 4
+  },
+  "exile_core:lab/electrolyse_brine": {
+    "result": {
+      "item": "chemlib:chlorine_bucket",
+      "count": 1
+    },
+    "byproducts": [
+      {
+        "item": "chemlib:sodium_hydroxide_dust",
+        "count": 1
+      },
+      {
+        "item": "chemlib:hydrogen_bucket",
+        "count": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "exile_core:brine_bucket"
+      },
+      {
+        "item": "minecraft:bucket",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "electrolysis",
+      "power"
+    ],
+    "ring": 3,
+    "seconds": 40,
+    "calories": 5,
+    "first_xp": 40,
+    "xp": 5
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    }
+  ],
+  "loot_table": "exile_core:gameplay/fishing/bomb_fish",
+  "quality": 1.0,
+  "weight": 2.0
+}

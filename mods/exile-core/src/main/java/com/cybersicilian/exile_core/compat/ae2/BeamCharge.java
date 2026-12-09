@@ -56,8 +56,17 @@ public final class BeamCharge {
 
     /** Has the Enderic Laser fill {@code block}'s charge up to {@code capacity}. False when Oritech is absent. */
     public static boolean registerSink(Block block, long capacity) {
+        return registerSink(block, (be, fe) -> fill(be, fe, capacity));
+    }
+
+    /**
+     * Hands the Enderic Laser's beam on {@code block} to {@code sink}, which says per block entity how much FE it took
+     * (0: none, the beam is held but nothing stored). For a block that serves many machines and must choose by the one
+     * it is, as the formed master does by definition ({@code compat/FormedBeams}, #2609). The fork's
+     * {@code BeamSinks} keeps one sink a block. False when Oritech is absent.
+     */
+    public static boolean registerSink(Block block, ToLongBiFunction<BlockEntity, Long> sink) {
         if (!ModList.get().isLoaded("oritech")) return false;
-        ToLongBiFunction<BlockEntity, Long> sink = (be, fe) -> fill(be, fe, capacity);
         try {
             Class.forName(SINKS).getMethod("register", Block.class, ToLongBiFunction.class).invoke(null, block, sink);
             return true;

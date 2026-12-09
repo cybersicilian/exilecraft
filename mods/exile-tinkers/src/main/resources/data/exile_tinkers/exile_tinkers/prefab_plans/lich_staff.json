@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:lich_staff",
+  "act": 6,
+  "skill": "arcana",
+  "parts": [
+    "exile_tinkers:focus_crystal",
+    "exile_tinkers:wand_shaft",
+    "exile_tinkers:wand_binding"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "iceandfire:dread_shard"
+    }
+  ]
+}

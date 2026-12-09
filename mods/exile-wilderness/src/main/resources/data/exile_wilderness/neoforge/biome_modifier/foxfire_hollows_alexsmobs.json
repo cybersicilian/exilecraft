@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "#c:is_mushroom",
+  "spawners": [
+    {
+      "type": "alexsmobs:bunfungus",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 4
+    },
+    {
+      "type": "alexsmobs:mungus",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 6
+    }
+  ]
+}

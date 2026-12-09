@@ -168,7 +168,10 @@ final class BodyPage {
         if (k.drainsStamina) at = does(does, c, (gg, ix, iy) -> gg.blitSprite(LedgerScreen.sprite("stat/stamina"), ix + 1, iy + 1, 16, 16), "stamina", at, y);
         if (k.slowsHealing) does(does, c, (gg, ix, iy) -> gg.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/withered_full"), ix + 4, iy + 4, 9, 9), "healing", at, y);
         c.hot().add(x, y, w(), 19, null, does);
-        g.renderItem(new ItemStack(cure(k.cure)), x + 1, y + 19);
+        ItemStack cure = new ItemStack(cure(k.cure));
+        g.renderItem(cure, x + 1, y + 19);
+        if (k.cure != Sickness.Cure.TOWN_HEALER)   // a thing you make: one click to what makes it (#2554); a healer is found, not made
+            c.hot().add(x, y + 19, 18, 18, LedgerRecipes.making(cure), List.of(cure.getHoverName(), LedgerRecipes.makingTip()));
         int under = LedgerInk.wrap(g, c.font(), tr("cure." + k.cure.name().toLowerCase(Locale.ROOT)), x + 22, y + 23, w() - 22, FADED);
         y = Math.max(y + 37, under + 2);
         g.fill(x, y, x + w(), y + 1, PAPER_EDGE);

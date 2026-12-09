@@ -1,0 +1,55 @@
+{
+  "entity": "exile_frontier:gel_cork",
+  "kind": "monster",
+  "act": 1,
+  "level": 100,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "exile_frontier:entities/gel_cork",
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_frontier.bestiary.gel_cork.lore",
+  "behaviour": "exile_frontier.bestiary.gel_cork.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

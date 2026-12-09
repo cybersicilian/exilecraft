@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:asurine",
+      "required": false
+    },
+    {
+      "id": "create:cut_asurine",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_asurine",
+      "required": false
+    },
+    {
+      "id": "create:cut_asurine_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_asurine_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_asurine",
+      "required": false
+    },
+    {
+      "id": "create:asurine_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:asurine_tiles",
+      "required": false
+    }
+  ]
+}

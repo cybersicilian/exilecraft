@@ -79,13 +79,17 @@ public final class SkillActs {
         ActXpTable.award((ServerPlayer) e.getSource().getEntity(), HUNT, type(animal), 0);
     }
 
-    /** A hostile your minion killed pays you, wherever you are; the subject is the minion's type. */
+    /**
+     * A hostile your minion killed pays you, wherever you are; the subject is the minion's type. The level gap applies
+     * as for a weapon's hit (#99): a foe far below your Summoning pays little.
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onMinionKill(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof Enemy)) return;
         Entity killer = e.getSource().getEntity();
         ServerPlayer owner = minionOwner(killer);
-        if (owner != null) ActXpTable.award(owner, MINION_KILL, type(killer), 0);
+        if (owner != null) ActXpTable.award(owner, MINION_KILL, type(killer), 0, s -> com.cybersicilian.exile.rules.SkillRules
+                .levelGapFactor(MobLevels.of(e.getEntity(), owner, s), com.cybersicilian.exile_core.data.ExileXp.of(owner).level(s)));
     }
 
     /**
@@ -117,7 +121,19 @@ public final class SkillActs {
     public void onMilk(PlayerInteractEvent.EntityInteract e) {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || !e.getItemStack().is(Items.BUCKET)) return;
         if (!(e.getTarget() instanceof Cow || e.getTarget() instanceof Goat) || ((Animal) e.getTarget()).isBaby()) return;
-        if (NicheActs.rationed(e.getEntity(), "milk", MILK_GAP)) ActXpTable.award((ServerPlayer) e.getEntity(), MILK, type(e.getTarget()), 0);
+        // Livestock milks these itself, only when fed, and pays through milked(): at the same priority it may run after us.
+        if (e.getItemStack().is(com.cybersicilian.exile_core.food.husbandry.Livestock.PAILS)
+                && e.getTarget().getType().is(com.cybersicilian.exile_core.food.husbandry.Livestock.MILKED)) return;
+        milked(e.getEntity(), (Animal) e.getTarget());
+    }
+
+    /**
+     * Pays a milking. Husbandry's own milking ({@code food.husbandry.Livestock}, #2357) cancels the interact and milks
+     * the animal itself, so {@link #onMilk} never sees it: Livestock calls this once the pail is filled.
+     */
+    public static void milked(Player player, Animal animal) {
+        if (!real(player) || animal.isBaby()) return;
+        if (NicheActs.rationed(player, "milk", MILK_GAP)) ActXpTable.award((ServerPlayer) player, MILK, type(animal), 0);
     }
 
     /** A hunt trophy (head or banner) set up as a block: the first of each species pays. */
@@ -151,11 +167,15 @@ public final class SkillActs {
         ActXpTable.award(p, HORN, BuiltInRegistries.ITEM.getKey(held.getItem()), Math.min(HORN_MAX_FOES, foes));
     }
 
-    /** A charge you lit (TNT, a blasting charge on a fuse) going off. */
+    /** A charge you lit (TNT, a thrown charge, a bomb rabbit you strapped) going off. */
     @SubscribeEvent
     public void onExplosion(ExplosionEvent.Start e) {
-        if (e.getLevel().isClientSide() || !(e.getExplosion().getDirectSourceEntity() instanceof PrimedTnt tnt)) return;
-        if (real(tnt.getOwner())) ActXpTable.award((ServerPlayer) tnt.getOwner(), CHARGE, type(tnt), 0);
+        if (e.getLevel().isClientSide()) return;
+        Entity charge = e.getExplosion().getDirectSourceEntity();
+        if (!(charge instanceof PrimedTnt || charge instanceof com.cybersicilian.exile_core.explosive.ThrownCharge
+                || charge instanceof com.cybersicilian.exile_core.explosive.BombRabbit)) return;
+        Entity owner = e.getExplosion().getIndirectSourceEntity();
+        if (real(owner)) ActXpTable.award((ServerPlayer) owner, CHARGE, type(charge), 0);
     }
 
     /** Called by the enchanting mixin when a player enchants at a table, for {@code levels} levels. */

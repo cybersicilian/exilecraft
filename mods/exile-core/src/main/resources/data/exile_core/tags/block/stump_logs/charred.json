@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "immersive_weathering:charred_log",
+      "required": false
+    }
+  ]
+}

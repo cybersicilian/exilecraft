@@ -28,7 +28,8 @@
       "conditions": {
         "advancements": [
           "exile_core:landfall/fire",
-          "exile_core:landfall/keep"
+          "exile_core:landfall/keep",
+          "exile_core:landfall/inlay"
         ],
         "any": false
       }

@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:knapping_stock/hard_blocks",
+  "medium": "stone",
+  "material": "*",
+  "display": "minecraft:end_stone",
+  "knappable": true
+}

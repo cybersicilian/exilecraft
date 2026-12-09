@@ -775,18 +775,18 @@
     },
     {
       "id": "crabbersdelight:bucket_of_clam_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "crabbersdelight:bucket_of_clawster_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -796,10 +796,10 @@
     },
     {
       "id": "crabbersdelight:bucket_of_shrimp_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -980,10 +980,10 @@
     },
     {
       "id": "create_integrated_farming:roost",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "farming",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -1000,6 +1000,16 @@
       "id": "create_integrated_farming:vanillabackport_chicken_roost_warm",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:creel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fish_weir",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "exile_core:lure",
@@ -2121,10 +2131,10 @@
     },
     {
       "id": "tide:abyss_angler",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:abyss_angler_bucket",
@@ -2217,10 +2227,10 @@
     },
     {
       "id": "tide:anglerfish",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:anglerfish_bucket",
@@ -2320,10 +2330,10 @@
     },
     {
       "id": "tide:bedrock_tetra",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:bedrock_tetra_bucket",
@@ -2510,10 +2520,10 @@
     },
     {
       "id": "tide:cave_crawler",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:cave_crawler_bucket",
@@ -2527,10 +2537,10 @@
     },
     {
       "id": "tide:cave_eel",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:cave_eel_bucket",
@@ -2544,10 +2554,10 @@
     },
     {
       "id": "tide:chasm_eel",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:chasm_eel_bucket",
@@ -2561,7 +2571,7 @@
     },
     {
       "id": "tide:chorus_bobber",
-      "act": 0,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -2622,7 +2632,7 @@
     {
       "id": "tide:copper_line",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:crimson_fangjaw",
@@ -2648,10 +2658,10 @@
     },
     {
       "id": "tide:crystal_shrimp",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:crystal_shrimp_bucket",
@@ -2665,10 +2675,10 @@
     },
     {
       "id": "tide:crystalline_carp",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:crystalline_carp_bucket",
@@ -2721,10 +2731,10 @@
     },
     {
       "id": "tide:deep_grouper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:deep_grouper_bucket",
@@ -2760,7 +2770,7 @@
     },
     {
       "id": "tide:diamond_bobber",
-      "act": 0,
+      "act": 6,
       "change": "keep"
     },
     {
@@ -2770,8 +2780,8 @@
     },
     {
       "id": "tide:diamond_line",
-      "act": 5,
-      "change": "hook"
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "tide:dragon_fish",
@@ -2797,10 +2807,10 @@
     },
     {
       "id": "tide:dripstone_darter",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:dripstone_darter_bucket",
@@ -2836,7 +2846,7 @@
     },
     {
       "id": "tide:echo_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -2846,10 +2856,10 @@
     },
     {
       "id": "tide:echo_snapper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:echo_snapper_bucket",
@@ -2897,7 +2907,7 @@
     },
     {
       "id": "tide:enchanted_golden_apple_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -2969,7 +2979,7 @@
     {
       "id": "tide:fiery_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:fish_bone",
@@ -2985,7 +2995,7 @@
     },
     {
       "id": "tide:fish_finder",
-      "act": 1,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -3005,8 +3015,8 @@
     },
     {
       "id": "tide:fishing_hook",
-      "act": 0,
-      "change": "hook"
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "tide:fishing_journal",
@@ -3016,7 +3026,7 @@
     {
       "id": "tide:fishing_line",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:fishy_note",
@@ -3059,10 +3069,10 @@
     },
     {
       "id": "tide:gilded_minnow",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:gilded_minnow_bucket",
@@ -3076,10 +3086,10 @@
     },
     {
       "id": "tide:glowfish",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:glowfish_bucket",
@@ -3093,12 +3103,12 @@
     },
     {
       "id": "tide:golden_apple_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "tide:golden_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3108,8 +3118,8 @@
     },
     {
       "id": "tide:golden_line",
-      "act": 1,
-      "change": "hook"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tide:grassy_bobber",
@@ -3170,7 +3180,7 @@
     },
     {
       "id": "tide:heart_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3220,7 +3230,7 @@
     },
     {
       "id": "tide:iron_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3231,14 +3241,14 @@
     {
       "id": "tide:iron_line",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:iron_tetra",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:iron_tetra_bucket",
@@ -3274,10 +3284,10 @@
     },
     {
       "id": "tide:lapis_lanternfish",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:lapis_lanternfish_bucket",
@@ -3317,7 +3327,7 @@
     {
       "id": "tide:lavaproof_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:lichen_bobber",
@@ -3349,10 +3359,10 @@
     },
     {
       "id": "tide:luminescent_jellyfish",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:luminescent_jellyfish_bucket",
@@ -3366,7 +3376,7 @@
     },
     {
       "id": "tide:lunar_calendar",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3542,7 +3552,7 @@
     },
     {
       "id": "tide:nautilus_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3581,7 +3591,7 @@
     },
     {
       "id": "tide:netherite_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -3658,7 +3668,7 @@
     },
     {
       "id": "tide:pearl_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3681,7 +3691,7 @@
     {
       "id": "tide:permafrost_hook",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:pike",
@@ -3724,7 +3734,7 @@
     },
     {
       "id": "tide:pocket_watch",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3869,10 +3879,10 @@
     },
     {
       "id": "tide:shadow_snapper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:shadow_snapper_bucket",
@@ -4114,7 +4124,7 @@
     {
       "id": "tide:twilight_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:uranias_pisces",
@@ -4175,7 +4185,7 @@
     {
       "id": "tide:void_hook",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:voidseeker",
@@ -4274,10 +4284,10 @@
     },
     {
       "id": "tide:windbass",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:windbass_bucket",

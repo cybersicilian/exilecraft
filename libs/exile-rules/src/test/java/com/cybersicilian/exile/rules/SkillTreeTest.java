@@ -46,9 +46,21 @@ class SkillTreeTest {
     }
 
     @Test
-    void aSuperskillGainsAThird() {
-        assertEquals(100, SkillTree.share(300), 1e-9);
-        assertEquals(0, SkillTree.share(-5), 1e-9);
+    void aSuperskillReaches99WhenEverySkillUnderItDoes() {
+        Progress p = at(Skill.WARRIOR, 99);
+        p.restoreXp(Skill.ARCHERY, XpCurve.xpForLevel(99));
+        p.restoreXp(Skill.THROWING, XpCurve.xpForLevel(99) - 3);
+        TREE.settle(p, COMBAT);
+        assertEquals(98, p.level(COMBAT));
+        p.addXp(Skill.THROWING, 3);
+        Progress.Gain g = TREE.settle(p, COMBAT);
+        assertEquals(List.of(99), g.skillLevels());
+        assertEquals(99, p.level(COMBAT));
+        assertFalse(p.canMakeLegendary(COMBAT), "nothing but its skills raises or resets it");
+        p.restoreLegendary(Skill.WARRIOR, 1);
+        p.restoreXp(Skill.WARRIOR, XpCurve.xpForLevel(15));
+        TREE.settle(p, COMBAT);
+        assertEquals(99, p.level(COMBAT), "a Legendary skill still counts as 99");
     }
 
     @Test
@@ -59,25 +71,22 @@ class SkillTreeTest {
         assertEquals(15, SkillTree.startLevel(70));
         assertEquals(20, SkillTree.startLevel(99));
         Progress p = at(COMBAT, 45);
+        double before = p.characterXp();
         assertTrue(TREE.headStart(p, Skill.ARCHERY));
         assertEquals(10, p.level(Skill.ARCHERY));
-        assertEquals(0, p.characterXp(), 1e-9);
+        assertEquals(before, p.characterXp(), 1e-9);
         assertFalse(TREE.headStart(p, Skill.ARCHERY), "already found");
         assertFalse(TREE.headStart(p, Skill.FARMING), "its superskill is new too");
         assertFalse(TREE.headStart(p, Skill.MINING), "under no superskill");
     }
 
     @Test
-    void anOldCharacterIsSeededOnce() {
+    void anOldCharactersSuperskillsFollowItsSkills() {
         Progress p = at(Skill.WARRIOR, 30);
         p.restoreXp(Skill.ARCHERY, 300);
+        p.restoreXp(COMBAT, 1_000_000);
         TREE.seed(p);
-        long seeded = p.xp(COMBAT);
-        assertEquals((XpCurve.xpForLevel(30) + 300) / 3, seeded);
+        assertEquals((XpCurve.xpForLevel(30) + 300) / 3, p.xp(COMBAT));
         assertEquals(0, p.xp(LAND));
-        assertEquals(0, p.characterXp(), 1e-9);
-        p.addXp(Skill.WARRIOR, 5000);
-        TREE.seed(p);
-        assertEquals(seeded, p.xp(COMBAT));
     }
 }

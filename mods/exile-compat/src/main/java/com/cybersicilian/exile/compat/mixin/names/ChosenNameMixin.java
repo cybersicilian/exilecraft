@@ -23,7 +23,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
         "alabaster.crabbersdelight.common.item.MessageBottleItem",
         "net.satisfy.candlelight.client.gui.handler.LetterGuiHandler",
         "net.satisfy.candlelight.core.block.TypewriterBlock",
-        "de.theidler.create_mobile_packages.entities.robo_entity.RoboEntity"
+        "de.theidler.create_mobile_packages.entities.robo_entity.RoboEntity",
+        "com.breakinblocks.neovitae.common.item.TeleposerFocusItem",
+        "com.breakinblocks.neovitae.common.item.ItemArcaneScribeTool",
+        "com.breakinblocks.neovitae.common.block.DemonLanternBlock",
+        "vazkii.botania.common.item.relic.RelicImpl"
 }, remap = false)
 public abstract class ChosenNameMixin {
     @Redirect(method = "*", require = 0, expect = 0, at = @At(value = "INVOKE", remap = false,

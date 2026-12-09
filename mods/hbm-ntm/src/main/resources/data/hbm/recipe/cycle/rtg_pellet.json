@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:plutonium_238"
+    },
+    {
+      "item": "hbm:plutonium_238"
+    },
+    {
+      "item": "hbm:plutonium_238"
+    },
+    {
+      "tag": "c:ingots/lead"
+    }
+  ],
+  "result": {
+    "id": "hbm:rtg_pellet",
+    "count": 1
+  }
+}

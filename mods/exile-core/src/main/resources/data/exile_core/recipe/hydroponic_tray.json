@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:hydroponic_tray",
+    "count": 2
+  }
+}

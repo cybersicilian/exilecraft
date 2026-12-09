@@ -643,7 +643,7 @@
     },
     {
       "id": "alexsmobs:mungal_spores",
-      "act": 7,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -703,7 +703,7 @@
     },
     {
       "id": "alexsmobs:pupfish_locator",
-      "act": 1,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "crittersandcompanions:diamond_dragonfly_armor",
-      "act": 0,
+      "act": 6,
       "change": "gate"
     },
     {
@@ -1718,7 +1718,7 @@
     },
     {
       "id": "crittersandcompanions:gold_dragonfly_armor",
-      "act": 0,
+      "act": 2,
       "change": "gate"
     },
     {
@@ -1728,7 +1728,7 @@
     },
     {
       "id": "crittersandcompanions:iron_dragonfly_armor",
-      "act": 0,
+      "act": 1,
       "change": "gate"
     },
     {
@@ -1763,7 +1763,7 @@
     },
     {
       "id": "crittersandcompanions:netherite_dragonfly_armor",
-      "act": 0,
+      "act": 6,
       "change": "gate"
     },
     {
@@ -1893,7 +1893,7 @@
     },
     {
       "id": "duckling:holiday_fruit_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2207,6 +2207,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:rhev_boul",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_scp:breach",
       "act": 3,
       "change": "hide"
@@ -2243,12 +2248,12 @@
     },
     {
       "id": "friendsandfoes:acacia_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "friendsandfoes:bamboo_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2273,7 +2278,7 @@
     },
     {
       "id": "friendsandfoes:cherry_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2303,12 +2308,12 @@
     },
     {
       "id": "friendsandfoes:crimson_beehive",
-      "act": 0,
+      "act": 4,
       "change": "keep"
     },
     {
       "id": "friendsandfoes:dark_oak_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2338,12 +2343,12 @@
     },
     {
       "id": "friendsandfoes:jungle_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "friendsandfoes:mangrove_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2408,7 +2413,7 @@
     },
     {
       "id": "friendsandfoes:spruce_beehive",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2428,7 +2433,7 @@
     },
     {
       "id": "friendsandfoes:warped_beehive",
-      "act": 0,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -2548,8 +2553,8 @@
     },
     {
       "id": "hapi:creature_net",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hybrid_birds:albatross_spawn_egg",
@@ -3037,7 +3042,7 @@
     {
       "id": "naturalist:cooked_crab_meat",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:cooked_drumstick",
@@ -3087,7 +3092,7 @@
     {
       "id": "naturalist:crab_meat",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:crab_spawn_egg",
@@ -3242,7 +3247,7 @@
     {
       "id": "naturalist:hide",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "naturalist:hippo_spawn_egg",
@@ -5226,7 +5231,7 @@
     },
     {
       "id": "spawn:rotten_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -6098,7 +6103,7 @@
     {
       "id": "species:spectralibur",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "species:spectralibur_0",

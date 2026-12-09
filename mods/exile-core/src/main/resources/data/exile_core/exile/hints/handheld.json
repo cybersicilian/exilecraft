@@ -1,0 +1,8 @@
+{
+  "_note": "How-to cards for tools worked in the hands, with no block of their own (docs/feedback.md, \"How a process is taught\"): the card stands before the learner.",
+  "mortar": {
+    "trigger": "exile_core:mortar",
+    "text": "exile_core.hint.process.mortar",
+    "tooltip": true
+  }
+}

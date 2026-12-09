@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_command:block/alarm_bell"
+    },
+    "facing=east": {
+      "model": "exile_command:block/alarm_bell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_command:block/alarm_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_command:block/alarm_bell",
+      "y": 270
+    }
+  }
+}

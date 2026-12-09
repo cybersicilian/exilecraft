@@ -1,6 +1,7 @@
 {
   "skill": "tax_evasion",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Tax Evasion. The crown sends its regards.",
   "trained_by": "carrying taxable cargo around toll posts, and paying short on tithes",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "tax_evasion.tolls_tithes_pay",
       "at99": 0.3,
-      "text": "less tolls and tithes you pay"
-    },
-    {
-      "stat": "tax_evasion.chance_toll_dodge",
-      "at99": 0.3,
-      "text": "less chance a toll dodge is seen"
+      "text": "less tolls and tithes you pay",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "small_change",
           "name": "Small Change",
           "text": "a toll keeper lets you through at half if you look poor: no armour",
-          "level": 15
+          "level": 5,
+          "needs": "no armour",
+          "how": "Wearing no armour, a toll post charges you half."
         },
         {
           "id": "cash_only",
           "name": "Cash Only",
           "text": "a trade paid coin in hand skips a market's fee",
-          "level": 30
+          "level": 25,
+          "needs": "coins",
+          "how": "Pay a trade in coin in hand to skip a market's fee."
         },
         {
           "id": "charitable_foundation",
           "name": "Charitable Foundation",
           "text": "gifts to a Starwatch chapterhouse come off your tithe",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Give gifts to a Starwatch chapterhouse and they come off your tithe."
         },
         {
           "id": "cooked_books",
           "name": "Cooked Books",
           "text": "the steward's books never show your shortfall",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: the steward's books never show your shortfall."
         },
         {
           "id": "bankruptcy",
           "name": "Bankruptcy",
           "text": "once a year, wipe every fine and debt you owe one holding, at the price of a mark there",
-          "level": 90
+          "level": 90,
+          "needs": "a guard",
+          "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
         }
       ]
     }

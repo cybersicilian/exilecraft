@@ -1,0 +1,295 @@
+package com.cybersicilian.exile_frontier.boss.kaplan;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.Mode;
+import com.cybersicilian.exile_frontier.boss.kaplan.SpanBays.Bay;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+
+/**
+ * Kaplan's floor, headless (docs/bosses/23-kaplan.md, Build plan, GameTests): a Span of five oak bays is laid on the
+ * test's flat ground and he kneels on its King's Bay, held still (no strides, no blows) so each rule is seen alone. A bay
+ * falls {@link SpanBays#CREAK} ticks after its last key; one foot's bay brings him low and both feet's make a Fall;
+ * weapons stop at his line; a Fall at the line ends the phase and one above it costs {@link KaplanEntity#FALL_COST} and
+ * stops at the line; the Climb re-lays every gap but the one he fell through; and a fall that would leave fewer than
+ * two bays re-lays the oldest gap.
+ *
+ * <p>Each test is a batch of its own (a Span is 31 by 67 blocks) and waits for what it needs rather than counting
+ * ticks where it can. He, his keys, the player, the laid timber and the held chunks ({@link ChunkHold}) are cleared when it ends.
+ */
+@GameTestHolder(ExileFrontier.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class KaplanGameTest {
+    private KaplanGameTest() {
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "kaplan_creak")
+    public static void aBayFallsAfterItsLastKey(GameTestHelper helper) {
+        Span span = Span.open(helper, "creak");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenWaitUntil(() -> helper.assertTrue(span.keys(0).size() == KaplanArena.KEYS,
+                        "bay 0 has " + span.keys(0).size() + " keys"))
+                .thenExecute(() -> {
+                    List<SpanKey> keys = span.keys(0);
+                    keys.get(0).hurt(span.blow(), keys.get(0).health(span.him) * 0.5F);
+                    helper.assertTrue(keys.get(0).crack() > 0 && !keys.get(0).isRemoved(),
+                            "half a key's health: crack " + keys.get(0).crack());
+                    for (SpanKey k : keys) k.hurt(span.blow(), k.health(span.him));
+                    helper.assertTrue(span.bays().state(0) == Bay.CREAKING, "bay 0 is " + span.bays().state(0));
+                    helper.assertTrue(span.deck(0), "bay 0's deck went before its creak");
+                })
+                .thenIdle(SpanBays.CREAK + 2)
+                .thenExecute(() -> {
+                    helper.assertTrue(span.bays().state(0) == Bay.FALLEN, "bay 0 is " + span.bays().state(0));
+                    helper.assertFalse(span.deck(0), "bay 0's deck is still there");
+                    helper.assertTrue(span.him.mode() == Mode.STAND, "he stood off bay 0 but is " + span.him.mode());
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "kaplan_low")
+    public static void oneFootsBayBringsHimLow(GameTestHelper helper) {
+        Span span = Span.open(helper, "low");
+        float[] taken = new float[2];
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenExecute(() -> {
+                    KaplanEntity him = span.him;
+                    him.stride().set(span.arena, 1, 2);
+                    float before = him.getHealth();
+                    span.bays().fall(span.level, 1);
+                    helper.assertTrue(him.mode() == Mode.LOW, "one foot's bay fell and he is " + him.mode());
+                    span.near(before - him.getHealth(), him.getMaxHealth() * KaplanEntity.LOW_COST, "brought low cost");
+                    taken[0] = span.strike();
+                })
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    KaplanStride stride = span.him.stride();
+                    helper.assertTrue(stride.left() == 2 && stride.right() == 2,
+                            "hauled out onto bay 2, but stands on " + stride.left() + " and " + stride.right());
+                    taken[1] = span.strike();
+                    span.near(taken[0] / Math.max(0.01F, taken[1]), KaplanEntity.LOW_TAKEN, "brought low, blows x");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500, batch = "kaplan_fall")
+    public static void bothFeetsBayIsAFall(GameTestHelper helper) {
+        Span span = Span.open(helper, "fall");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenExecute(() -> {
+                    KaplanEntity him = span.him;
+                    him.stride().set(span.arena, 2, 2);
+                    float before = him.getHealth();
+                    span.bays().fall(span.level, 2);
+                    helper.assertTrue(him.mode() == Mode.FALLEN, "both feet's bay fell and he is " + him.mode());
+                    span.near(before - him.getHealth(), him.getMaxHealth() * KaplanEntity.FALL_COST, "a Fall's cost");
+                    helper.assertTrue(him.phase() == 1, "a Fall above the line ended phase 1");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    KaplanStride stride = span.him.stride();
+                    helper.assertTrue(span.bays().state(2) == Bay.FALLEN, "the bay he fell through was re-laid");
+                    helper.assertTrue(span.bays().standing(stride.left()) && span.bays().standing(stride.right()),
+                            "he climbed back onto bays " + stride.left() + " and " + stride.right());
+                    helper.assertTrue(span.him.phase() == 1, "he climbed into phase " + span.him.phase());
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "kaplan_line")
+    public static void weaponsStopAtTheLine(GameTestHelper helper) {
+        Span span = Span.open(helper, "line");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenExecute(() -> {
+                    KaplanEntity him = span.him;
+                    span.hit(him.getMaxHealth());
+                    span.near(him.getHealth(), him.line(), "a killing blow left him");
+                    helper.assertTrue(him.unbowed(), "at his line he is not Unbowed");
+                    float at = him.getHealth();
+                    span.hit(100.0F);
+                    helper.assertTrue(him.getHealth() == at, "an Unbowed hit took " + (at - him.getHealth()));
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500, batch = "kaplan_phase")
+    public static void aFallAtTheLineEndsThePhase(GameTestHelper helper) {
+        Span span = Span.open(helper, "phase");
+        float[] line = new float[1];
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenExecute(() -> {
+                    KaplanEntity him = span.him;
+                    span.bays().fall(span.level, 0);
+                    him.stride().set(span.arena, 3, 3);
+                    span.hit(him.getMaxHealth());
+                    line[0] = him.getHealth();
+                    span.bays().fall(span.level, 3);
+                    helper.assertTrue(him.phase() == 2, "a Fall at the line left him in phase " + him.phase());
+                    helper.assertTrue(him.getHealth() == line[0], "a Fall at the line cost him health");
+                    helper.assertFalse(him.unbowed(), "a new phase opened Unbowed");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    helper.assertTrue(span.bays().state(0) == Bay.STANDING, "the Climb left bay 0 " + span.bays().state(0));
+                    helper.assertTrue(span.deck(0), "the Climb re-laid bay 0 but its deck isn't there");
+                    helper.assertTrue(span.keys(0).size() == KaplanArena.KEYS, "re-laid bay 0 has "
+                            + span.keys(0).size() + " keys");
+                    helper.assertTrue(span.bays().state(3) == Bay.FALLEN, "the bay he fell through was re-laid");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "kaplan_stuck")
+    public static void neverFewerThanTwoBays(GameTestHelper helper) {
+        Span span = Span.open(helper, "stuck");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertFalse(span.him.revealing(), "he is still revealing"))
+                .thenExecute(() -> {
+                    for (int b = 0; b < 3; b++) span.bays().fall(span.level, b);
+                    helper.assertTrue(span.bays().state(0) == Bay.FALLEN, "with two bays standing, bay 0 is "
+                            + span.bays().state(0));
+                    span.bays().fall(span.level, 3);
+                    helper.assertTrue(span.bays().state(0) == Bay.RELAYING,
+                            "one bay left, and the oldest gap is " + span.bays().state(0));
+                    helper.assertTrue(span.bays().count() >= SpanBays.LEAST, "fewer than two bays to stand on");
+                })
+                .thenIdle(SpanBays.RELAY + 2)
+                .thenExecute(() -> {
+                    helper.assertTrue(span.bays().state(0) == Bay.STANDING, "bay 0 is " + span.bays().state(0));
+                    helper.assertTrue(span.deck(0), "bay 0 was re-laid but its deck isn't there");
+                })
+                .thenSucceed();
+    }
+
+    /** A Span laid on the test's ground, him kneeling on its King's Bay, and a player beside it on the floor. */
+    private record Span(GameTestHelper helper, ServerLevel level, KaplanArena arena, KaplanEntity him, TestPlayer player) {
+        private static final BlockState DECK = Blocks.OAK_PLANKS.defaultBlockState();
+        private static final BlockState BEARER = Blocks.OAK_LOG.defaultBlockState()
+                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+
+        static Span open(GameTestHelper helper, String name) {
+            ServerLevel level = helper.getLevel();
+            BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+            // The Span runs 5 to 71 blocks north of its origin: this puts the test's spot under its middle bays.
+            KaplanArena arena = new KaplanArena(at.offset(0, 0, 40));
+            ChunkHold hold = hold(level, arena);
+            lay(level, arena, DECK, BEARER);
+            KaplanEntity him = FrontierRegistries.KAPLAN.get().create(level);
+            helper.assertTrue(him != null, "no Kaplan made");
+            him.moveTo(arena.x(), arena.walkY(), arena.bayZ(KaplanArena.KINGS_BAY), 0.0F, 0.0F);
+            level.addFreshEntity(him);
+            him.settle(level, arena);
+            him.still = true;
+            // Beside the Span, on the fight floor (so he never resets), and off it (so he only wakes when told).
+            TestPlayer player = TestPlayers.spawn(helper,
+                    new Vec3(arena.x() + KaplanArena.SPAN_HALF + 6, arena.walkY(), arena.bayZ(2)), name + "_player");
+            AABB around = arena.overSpan().inflate(8.0, 60.0, 8.0);
+            TestEnd.then(helper, () -> {
+                level.getEntitiesOfClass(KaplanEntity.class, around).forEach(Entity::discard);
+                level.getEntitiesOfClass(SpanKey.class, around).forEach(Entity::discard);
+                TestPlayers.remove(player);
+                BlockState air = Blocks.AIR.defaultBlockState();
+                lay(level, arena, air, air);
+                hold.release();
+            });
+            return new Span(helper, level, arena, him, player);
+        }
+
+        SpanBays bays() {
+            return him.bays();
+        }
+
+        List<SpanKey> keys(int bay) {
+            return level.getEntitiesOfClass(SpanKey.class, arena.overBay(bay).inflate(2.0),
+                    k -> k.heldBy(him) && k.bay() == bay && !k.isRemoved());
+        }
+
+        DamageSource blow() {
+            return player.damageSources().playerAttack(player);
+        }
+
+        /** A hit of {@code amount} past his armor and his hurt cooldown. */
+        void hit(float amount) {
+            him.invulnerableTime = 0;
+            him.hurt(him.damageSources().magic(), amount);
+        }
+
+        /** What a 10-point hit past his armor took. */
+        float strike() {
+            float before = him.getHealth();
+            hit(10.0F);
+            return before - him.getHealth();
+        }
+
+        /** Whether bay i's deck is there, read across its middle row. */
+        boolean deck(int bay) {
+            int z = arena.origin().getZ() + KaplanArena.bayNorth(bay) + KaplanArena.BAY / 2;
+            for (int dx : new int[] {-KaplanArena.SPAN_HALF, 0, KaplanArena.SPAN_HALF}) {
+                BlockPos p = new BlockPos(arena.origin().getX() + dx, arena.origin().getY() + KaplanArena.DECK, z);
+                if (!level.getBlockState(p).is(Blocks.OAK_PLANKS)) return false;
+            }
+            return true;
+        }
+
+        void near(float got, float want, String what) {
+            helper.assertTrue(Math.abs(got - want) <= Math.max(0.5F, Math.abs(want) * 0.02F),
+                    what + ": " + got + ", not " + want);
+        }
+
+        /** Lays each bay's deck and bearers (or clears them, with air). */
+        private static void lay(ServerLevel level, KaplanArena arena, BlockState deck, BlockState bearer) {
+            for (int b = 0; b < KaplanArena.BAYS; b++) {
+                var box = arena.bayBox(b);
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    for (int x = box.minX(); x <= box.maxX(); x++) {
+                        level.setBlock(new BlockPos(x, box.maxY(), z), deck, Block.UPDATE_CLIENTS);
+                    }
+                    for (int bx : KaplanArena.BEARERS) {
+                        level.setBlock(new BlockPos(arena.origin().getX() + bx, box.minY(), z), bearer,
+                                Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
+        }
+
+        /** Holds the Span's chunks, with 8 blocks to spare on each side, for the test. */
+        private static ChunkHold hold(ServerLevel level, KaplanArena arena) {
+            BlockPos o = arena.origin();
+            ChunkPos from = new ChunkPos(o.offset(-KaplanArena.SPAN_HALF - 8, 0, KaplanArena.bayNorth(KaplanArena.KINGS_BAY) - 4));
+            ChunkPos to = new ChunkPos(o.offset(KaplanArena.SPAN_HALF + 8, 0, 2));
+            return ChunkHold.box(level, from, to);
+        }
+    }
+}

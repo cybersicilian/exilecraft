@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (finite discs): 4.6 placement attempts expected in its area at spacing 64, so 5 guaranteed copies spread evenly over 150 to 1,122 blocks. Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (finite discs): 4.6 placement attempts expected in its area at spacing 64, so 5 guaranteed copies spread evenly over 150 to 1,124 blocks. Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -17,9 +17,9 @@
     "salt": 513238798,
     "spread": "even",
     "inner_radius": 150,
-    "outer_radius": 1122,
+    "outer_radius": 1124,
     "count": 5,
-    "guaranteed_within": 1250,
+    "guaranteed_within": 1252,
     "min_spacing": 528,
     "steer_radius": 32,
     "preferred_biomes": [

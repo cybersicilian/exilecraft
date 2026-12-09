@@ -379,7 +379,7 @@ def main():
         if path in JOBS:
             new["pools"] = new.get("pools", []) + copy.deepcopy(JOBS[path])
         if path.startswith("equipment/"):
-            new = {"type": "minecraft:equipment", "pools": []}
+            continue  # mob gear: scrub_gear_loot.py rebuilds its swords and armour as Tinkers builds (#145)
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
             new["pools"] = new.get("pools", []) + coin_pools(act)
         if new == base:

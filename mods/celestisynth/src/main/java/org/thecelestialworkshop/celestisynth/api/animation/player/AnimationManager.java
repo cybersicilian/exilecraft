@@ -30,22 +30,22 @@ public class AnimationManager {
         CSNetworkManager.sendToServer(new SetAnimationPacket(layerIndex, animation.animationId()));
     }
 
-    public static void playAnimation(@Nullable KeyframeAnimation animation, ModifierLayer<IAnimation> layer) {
+    public static void playAnimation(@Nullable KeyframeAnimation animation, @Nullable ModifierLayer<IAnimation> layer) {
+        // Layers come only from CSAnimator.layer, so a layer that's there is one of ours.
+        if (layer == null) return;
         boolean isFirstPersonModelLoaded = ModList.get().isLoaded("firstpersonmod");
 
         if (animation == null) {
             layer.setAnimation(null);
         } else {
-            if (CSAnimator.animationData.containsValue(layer) || CSAnimator.otherAnimationData.containsValue(layer) || CSAnimator.mirroredAnimationData.containsValue(layer)) {
-                //AbstractFadeModifier fade = AbstractFadeModifier.standardFadeIn(0, Ease.CONSTANT);
-                layer.setAnimation(new KeyframeAnimationPlayer(animation)
-                        .setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL)
-                        .setFirstPersonConfiguration(new FirstPersonConfiguration()
-                                .setShowRightArm(!isFirstPersonModelLoaded && CSConfigManager.CLIENT.showRightArmOnAnimate.get()).setShowRightItem(!isFirstPersonModelLoaded)
-                                .setShowLeftArm(!isFirstPersonModelLoaded && CSConfigManager.CLIENT.showLeftArmOnAnimate.get()).setShowLeftItem(!isFirstPersonModelLoaded)
-                        )
-                );
-            }
+            //AbstractFadeModifier fade = AbstractFadeModifier.standardFadeIn(0, Ease.CONSTANT);
+            layer.setAnimation(new KeyframeAnimationPlayer(animation)
+                    .setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL)
+                    .setFirstPersonConfiguration(new FirstPersonConfiguration()
+                            .setShowRightArm(!isFirstPersonModelLoaded && CSConfigManager.CLIENT.showRightArmOnAnimate.get()).setShowRightItem(!isFirstPersonModelLoaded)
+                            .setShowLeftArm(!isFirstPersonModelLoaded && CSConfigManager.CLIENT.showLeftArmOnAnimate.get()).setShowLeftItem(!isFirstPersonModelLoaded)
+                    )
+            );
         }
     }
 }

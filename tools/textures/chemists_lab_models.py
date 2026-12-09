@@ -68,9 +68,9 @@ def bench() -> dict:
             rot=("z", 22.5, [4.5, 15, 3.5])),
         box([10, 14, 10], [14, 17, 14], {"sides": ("ware", [6, 0, 10, 3]), "up": ("ware", [6, 3, 10, 7])}),
         box([11, 17, 11], [13, 19, 13], {"sides": ("ware", [10, 0, 12, 2]), "up": ("ware", [10, 2, 12, 4])}),
-        # on the shelf: a jar under a linen cover, a crock of potash crystals
-        box([3, 4, 9], [7, 8, 13], {"sides": ("ware", [0, 8, 4, 12]), "up": ("ware", [4, 8, 8, 12])}),
-        box([9, 4, 3], [13, 7, 7], {"sides": ("ware", [0, 12, 4, 15]), "up": ("ware", [4, 12, 8, 16])}),
+        # the shelf's step behind the bottom board (#1863), as the grid benches': what is kept there is drawn where it
+        # stands (WorkshopTableBlockEntity's Shelf), so no jars are baked onto it
+        box([2, 4, 8], [14, 6, 14], {"sides": ("wood", [2, 1, 14, 3]), "up": ("boards", [2, 8, 14, 14])}),
     ])
 
 

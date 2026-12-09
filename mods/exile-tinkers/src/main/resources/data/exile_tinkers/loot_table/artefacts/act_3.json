@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/verdigris_blade"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/mossback_longbow"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/rooted_staff"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/burrowers_horn"
+        }
+      ]
+    }
+  ]
+}

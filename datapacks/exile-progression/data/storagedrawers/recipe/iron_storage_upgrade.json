@@ -8,10 +8,13 @@
     },
     "X": {
       "item": "storagedrawers:upgrade_template"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
     }
   },
   "pattern": [
-    "///",
+    "/R/",
     "#X#",
     "///"
   ],

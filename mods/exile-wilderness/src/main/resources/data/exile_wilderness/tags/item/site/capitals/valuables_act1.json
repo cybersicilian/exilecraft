@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_core:beryl_crystal",
+      "required": false
+    },
+    {
+      "id": "exile_core:gilt",
+      "required": false
+    },
+    {
+      "id": "exile_core:quartz_point",
+      "required": false
+    },
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    },
+    {
+      "id": "minecraft:name_tag",
+      "required": false
+    },
+    {
+      "id": "minecraft:nautilus_shell",
+      "required": false
+    }
+  ]
+}

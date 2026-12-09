@@ -4,8 +4,21 @@ One simulation runs every factory in the pack (Ian, 2026-11-30: "I do want all t
 engine ideally"). Machines, belts, nodes, power, pollution and research are state in one engine. A block in the
 world is a view of that state, not its owner, so a factory keeps working while nobody is near it.
 
-**Coming** (Ian, 2026-12-02): whole lines nobody is near move to SpacetimeDB at their measured rates; live lines and
-the measured clock stay here ([spacetime.md](spacetime.md), phase 5, [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)).
+**Moving to SpacetimeDB** (Ian, 2026-12-02 and 2026-12-04): whole lines nobody is near (Satiscraftory's miners, belts,
+machines, containers and burners) run in the economy's database, `exilecraft-economy`, at their measured rates; live
+lines and the measured clock stay here ([spacetime.md](spacetime.md), phase 5, [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)).
+
+- **Landed: the database side.**
+  - The rules crate's `factory` (`libs/exile-sim/rules/src/factory.rs`) holds a line as **stores** (what one place
+    holds of one good: a container slot, a lane's contents, the grid's energy) and **stages** (one component as
+    measured, taking and giving so much a tick). It replays them by `LineReplay`'s rules: limited by inputs, whole
+    goods carrying their fractions, energy exact.
+  - The reducers `factory_hand(name, seq, hand)` and `factory_take(name, line, seq)` refuse a stale number, so a line
+    is never run in both places.
+  - The clock runs held lines with the world, and the economy page lists them live.
+  - A made-up sample line, `libs/exile-sim/view/factory-sample.json`, runs in the sample world.
+- **Still to do: the game side.** Lines as data with measured rates (#2214), suspending a line and writing its stores
+  back (#2215), and the hand-over and take-back themselves (#2216).
 
 The engine is **Manifold**, the engine half of Satiscraftory (StainlessStasis; the engine is MIT, Satiscraftory
 GPLv3), ported from Minecraft 26.1.2 to NeoForge 1.21.1 and widened from Satiscraftory's own blocks to the whole pack.

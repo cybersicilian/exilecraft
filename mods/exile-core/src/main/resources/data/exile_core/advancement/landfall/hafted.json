@@ -23,14 +23,6 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "tconstruct:tinker_station",
-        "count": 1
-      }
-    },
-    "c1": {
       "trigger": "exile_core:holding",
       "conditions": {
         "match": "tconstruct:dagger",
@@ -50,9 +42,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

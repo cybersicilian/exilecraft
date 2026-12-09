@@ -33,9 +33,9 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/loom_core",
-          "exile_frontier:hollow_star/walker_core",
-          "exile_frontier:hollow_star/abbot_core"
+          "exile_frontier:hollow_star/leviathan_core",
+          "exile_frontier:hollow_star/foreman_core",
+          "exile_frontier:hollow_star/harrier_core"
         ],
         "any": false
       }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_legends.raids.Eruption;
 import com.cybersicilian.exile_legends.raids.Eruptions;
@@ -181,6 +182,7 @@ final class InvasionSpawner {
 
     /** With nobody to fight, walk on the target till within {@code stop} blocks (the centre's square; a machine's foot). */
     static void march(Mob m, BlockPos center, double stop) {
+        if (RaiderRoles.marching(m)) return; // its role's goals march it (#1906)
         if (m.getTarget() != null || !m.getNavigation().isDone()) return;
         if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= stop * stop) return;
         m.getNavigation().moveTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 1.0);
@@ -191,6 +193,7 @@ final class InvasionSpawner {
      * (doors, planks, glass; never stone). Obeys mob griefing.
      */
     static void breach(ServerLevel level, Mob m, BlockPos center) {
+        if (RaiderRoles.marching(m)) return; // a breacher with its role breaks in its own goal (#1906)
         if (m.getTarget() != null || !m.getNavigation().isDone()) return;
         if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= 8 * 8) return;
         if (!EventHooks.canEntityGrief(level, m)) return;

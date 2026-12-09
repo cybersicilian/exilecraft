@@ -1,0 +1,132 @@
+package com.cybersicilian.exile_core.ledger.client;
+
+import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
+
+import com.cybersicilian.exile.rules.company.Company.Kind;
+import com.cybersicilian.exile.rules.company.Company.Rank;
+import com.cybersicilian.exile_core.company.CompanyNet.Verb;
+import com.cybersicilian.exile_core.company.CompanyView;
+import com.cybersicilian.exile_core.company.client.CompanyClient;
+import com.cybersicilian.exile_core.company.client.HouseNameScreen;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BannerItem;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * The Ledger's Company page (docs/companies.md): the party on the left, the house on the right, each a roll of its
+ * members (name, level, rank) with what you may do under it. Click a member to act on them; slips do the rest.
+ */
+final class CompanySpread {
+    private static final int ROW = 13, SLIP_H = 16;
+    /** The member picked on each roll, by kind. */
+    private static @Nullable UUID party, house;
+
+    private CompanySpread() {}
+
+    static Component tr(String key, Object... args) { return Component.translatable("exile_core.company." + key, args); }
+
+    static void draw(LedgerCtx c) {
+        CompanyView v = CompanyClient.view();
+        side(c, c.lx(), Kind.PARTY, v.party(), v);
+        side(c, c.rx(), Kind.HOUSE, v.house(), v);
+    }
+
+    private static void side(LedgerCtx c, int x, Kind kind, @Nullable CompanyView.Roll roll, CompanyView v) {
+        int y = c.top();
+        if (roll == null) {
+            c.header(tr(kind == Kind.PARTY ? "party" : "house"), x, y);
+            y = c.wrap(tr(kind == Kind.PARTY ? "party.none" : "house.none", key()), x, y + 20, FADED) + 6;
+            if (kind == Kind.HOUSE) {
+                boolean banner = holdsBanner();
+                y = slip(c, x, y, tr("house.found"), banner, tr(banner ? "house.found_tip" : "house.found_need"),
+                        () -> Minecraft.getInstance().setScreen(new HouseNameScreen(Verb.FOUND, "")));
+            }
+            return;
+        }
+        Component title = kind == Kind.PARTY ? tr("party") : Component.literal(roll.name());
+        c.header(title, x, y);
+        int bannerY = y - 2;
+        roll.banner().ifPresent(b -> c.g().renderItem(CompanyClient.banner(b), x + w() - 16, bannerY));
+        y += 20;
+        @Nullable UUID picked = kind == Kind.PARTY ? party : house;
+        for (CompanyView.Row r : roll.rows()) {
+            if (y + ROW > c.bottom() - 40) break;
+            boolean on = r.character().equals(picked);
+            if (on) c.g().fill(x - 2, y - 2, x + w(), y + ROW - 3, 0x332A1A0A);
+            c.text(Component.literal(c.font().plainSubstrByWidth(r.name(), w() - 70)), x, y, r.awake() ? INK : FADED);
+            c.right(rank(r.rank()).getString(), x + w() - 28, y, r.rank() == Rank.MEMBER ? FADED : GOLD);
+            c.right(Integer.toString(r.level()), x + w(), y, INK);
+            UUID id = r.character();
+            c.hot().add(x - 2, y - 2, w() + 2, ROW, () -> pick(kind, on ? null : id),
+                    List.of(Component.literal(r.name()), tr(r.awake() ? "awake" : "asleep"), tr("level", r.level())));
+            y += ROW;
+        }
+        if (kind == Kind.PARTY && v.ceiling() > 0) y = c.wrap(tr("band.ceiling", v.ceiling()), x, y + 4, FADED);
+        if (kind == Kind.PARTY && v.cached() > 0) y = c.wrap(tr("band.cached", v.cached()), x, y + 2, RESONANT);
+        verbs(c, x, Math.max(y + 6, c.bottom() - 38), kind, roll, picked);
+    }
+
+    /** The slips under a roll: for the member picked (rank allowing), then the company's own. */
+    private static void verbs(LedgerCtx c, int x, int y, Kind kind, CompanyView.Roll roll, @Nullable UUID picked) {
+        int at = x;
+        CompanyView.Row target = picked == null ? null
+                : roll.rows().stream().filter(r -> r.character().equals(picked)).findFirst().orElse(null);
+        UUID me = CompanyClient.view().self();
+        if (target != null && roll.leads() && !target.character().equals(me)) {
+            boolean lead = kind == Kind.PARTY || target.rank() == Rank.OFFICER;
+            at = inline(c, at, y, tr(lead ? "verb.hand_lead" : "verb.raise"), () -> act(kind, Verb.PROMOTE, picked));
+            if (target.rank() == Rank.OFFICER) at = inline(c, at, y, tr("verb.lower"), () -> act(kind, Verb.DEMOTE, picked));
+        }
+        if (target != null && roll.mine().above(target.rank()) && roll.mine() != Rank.MEMBER) {
+            at = inline(c, at, y, tr("verb.expel"), () -> act(kind, Verb.EXPEL, picked));
+        }
+        y += SLIP_H + 3;
+        at = x;
+        at = inline(c, at, y, tr("verb.leave"), () -> act(kind, Verb.LEAVE, null));
+        if (kind == Kind.HOUSE && roll.leads()) {
+            at = inline(c, at, y, tr("verb.restyle"), () -> Minecraft.getInstance().setScreen(new HouseNameScreen(Verb.RESTYLE, roll.name())));
+            inline(c, at, y, tr("verb.disband"), () -> act(kind, Verb.DISBAND, null));
+        }
+    }
+
+    private static void act(Kind kind, Verb verb, @Nullable UUID target) {
+        CompanyClient.act(kind, verb, target, "");
+        pick(kind, null);
+    }
+
+    private static void pick(Kind kind, @Nullable UUID id) {
+        if (kind == Kind.PARTY) party = id;
+        else house = id;
+    }
+
+    /** A paper slip with {@code label} at {@code x, y}; returns where the next one goes. */
+    private static int inline(LedgerCtx c, int x, int y, Component label, Runnable click) {
+        int bw = c.font().width(label) + 12;
+        LedgerInk.slip(c.g(), x, y, bw, SLIP_H, true);
+        c.text(label, x + 6, y + 4, INK);
+        c.hot().add(x, y, bw, SLIP_H, click, List.of(label));
+        return x + bw + 4;
+    }
+
+    /** A slip on a line of its own, lit when it may be used, with its tooltip; returns the line under it. */
+    private static int slip(LedgerCtx c, int x, int y, Component label, boolean on, Component tip, Runnable click) {
+        int bw = c.font().width(label) + 12;
+        LedgerInk.slip(c.g(), x, y, bw, SLIP_H, on);
+        c.text(label, x + 6, y + 4, on ? INK : FADED);
+        c.hot().add(x, y, bw, SLIP_H, on ? click : null, List.of(tip));
+        return y + SLIP_H + 4;
+    }
+
+    private static Component rank(Rank r) { return tr("rank." + r.name().toLowerCase(java.util.Locale.ROOT)); }
+
+    private static boolean holdsBanner() {
+        var p = Minecraft.getInstance().player;
+        return p != null && (p.getMainHandItem().getItem() instanceof BannerItem || p.getOffhandItem().getItem() instanceof BannerItem);
+    }
+
+    private static Component key() { return LedgerClient.OPEN.getTranslatedKeyMessage(); }
+}

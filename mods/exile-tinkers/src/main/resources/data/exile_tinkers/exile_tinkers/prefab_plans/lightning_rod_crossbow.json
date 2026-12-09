@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:lightning_rod_crossbow",
+  "act": 10,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "celestech:iridium_plate"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    }
+  ]
+}

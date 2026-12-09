@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile.living.treading": {
+      "animation_length": 1,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0": [
+              -40,
+              0,
+              25
+            ],
+            "0.5": [
+              -40,
+              0,
+              45
+            ],
+            "1": [
+              -40,
+              0,
+              25
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0": [
+              -40,
+              0,
+              -25
+            ],
+            "0.5": [
+              -40,
+              0,
+              -45
+            ],
+            "1": [
+              -40,
+              0,
+              -25
+            ]
+          }
+        }
+      },
+      "loop": true
+    }
+  }
+}

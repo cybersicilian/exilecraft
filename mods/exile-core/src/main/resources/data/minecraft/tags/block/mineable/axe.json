@@ -16,6 +16,7 @@
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
     "exile_core:warped_crate",
+    "#exile_core:fruit_wood_crates",
     "#exile_core:pack_wood_crates",
     "exile_core:stockpile_stake",
     "exile_core:stick_post",
@@ -33,6 +34,16 @@
     "exile_core:arcana_bench",
     "exile_core:work_crate",
     "exile_core:chemists_bench",
-    "exile_core:leaching_tub"
+    "exile_core:leaching_tub",
+    "exile_core:listening_drum",
+    "exile_core:bound_chest",
+    "exile_core:listening_shelf",
+    "exile_core:sawhorse",
+    "exile_core:crank_sawmill",
+    "exile_core:larder",
+    "exile_core:rocker_box",
+    "exile_core:crank_stamp_mill",
+    "exile_core:crank_stone_saw",
+    "exile_core:drawing_bench"
   ]
 }

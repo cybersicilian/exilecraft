@@ -11,10 +11,10 @@
     },
     {
       "id": "twilightforest:acacia_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -357,18 +357,18 @@
     },
     {
       "id": "twilightforest:bamboo_banister",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "twilightforest:bamboo_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -425,7 +425,7 @@
     {
       "id": "twilightforest:blackberry",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 22
     },
@@ -526,7 +526,7 @@
       "id": "twilightforest:bold_stone_pillar",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:borer_essence",
@@ -919,10 +919,10 @@
     },
     {
       "id": "twilightforest:cherry_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -1038,31 +1038,31 @@
       "id": "twilightforest:cracked_etched_nagastone",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:cracked_mazestone",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:cracked_nagastone_pillar",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:cracked_nagastone_stairs_left",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:cracked_nagastone_stairs_right",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:cracked_towerwood",
@@ -1094,10 +1094,10 @@
     },
     {
       "id": "twilightforest:crimson_drying_rack",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -1129,7 +1129,7 @@
       "id": "twilightforest:cut_mazestone",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:damaged_keepsake_casket",
@@ -1239,10 +1239,10 @@
     },
     {
       "id": "twilightforest:dark_oak_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1346,7 +1346,7 @@
       "id": "twilightforest:decorative_mazestone",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:deer_spawn_egg",
@@ -1446,7 +1446,7 @@
       "id": "twilightforest:etched_nagastone",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:exanimate_essence",
@@ -2062,25 +2062,25 @@
       "id": "twilightforest:hollow_canopy_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_canopy_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_canopy_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_canopy_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_cherry_log",
@@ -2126,25 +2126,25 @@
       "id": "twilightforest:hollow_dark_log",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_dark_log_climbable",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_dark_log_horizontal",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_dark_log_vertical",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_dark_oak_log",
@@ -2210,25 +2210,25 @@
       "id": "twilightforest:hollow_mining_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_mining_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_mining_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_mining_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_oak_log",
@@ -2259,25 +2259,25 @@
       "id": "twilightforest:hollow_sorting_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_sorting_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_sorting_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_sorting_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_spruce_log",
@@ -2303,73 +2303,73 @@
       "id": "twilightforest:hollow_time_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_time_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_time_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_time_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_transformation_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_transformation_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_transformation_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_transformation_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_twilight_oak_log",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_twilight_oak_log_climbable",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_twilight_oak_log_horizontal",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_twilight_oak_log_vertical",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:hollow_vangrove_log",
@@ -2811,10 +2811,10 @@
     },
     {
       "id": "twilightforest:jungle_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -3401,7 +3401,7 @@
       "id": "twilightforest:maze_wafer",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mazebreaker_pickaxe",
@@ -3412,25 +3412,25 @@
       "id": "twilightforest:mazestone",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mazestone_border",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mazestone_brick",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mazestone_mosaic",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:meef_jerky",
@@ -3780,31 +3780,31 @@
       "id": "twilightforest:mossy_etched_nagastone",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mossy_mazestone",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mossy_nagastone_pillar",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mossy_nagastone_stairs_left",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mossy_nagastone_stairs_right",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:mossy_towerwood",
@@ -3959,31 +3959,31 @@
       "id": "twilightforest:nagastone",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:nagastone_head",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:nagastone_pillar",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:nagastone_stairs_left",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:nagastone_stairs_right",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:oak_banister",
@@ -4459,7 +4459,7 @@
     {
       "id": "twilightforest:raspberry",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 22
     },
@@ -4891,7 +4891,7 @@
       "id": "twilightforest:spiral_bricks",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:spruce_banister",
@@ -4903,10 +4903,10 @@
     },
     {
       "id": "twilightforest:spruce_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -5315,19 +5315,19 @@
       "id": "twilightforest:terrorcotta_arcs",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:terrorcotta_curves",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:terrorcotta_lines",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:thick_castle_brick",
@@ -6092,13 +6092,13 @@
       "id": "twilightforest:twisted_stone",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:twisted_stone_pillar",
       "act": 0,
       "change": "keep",
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "twilightforest:uberous_soil",
@@ -6173,10 +6173,10 @@
     },
     {
       "id": "twilightforest:vangrove_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -6189,10 +6189,10 @@
     },
     {
       "id": "twilightforest:venison_jerky",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 22,
       "station": "twilightforest:oak_drying_rack"
     },
     {
@@ -6220,10 +6220,10 @@
     },
     {
       "id": "twilightforest:warped_drying_rack",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile_core:crafting_stump"
     },
     {

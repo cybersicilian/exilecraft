@@ -1,0 +1,86 @@
+{
+  "skill": "deep_breaths",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Deep Breaths. The air here is mostly other things. You are learning which.",
+  "trained_by": "sandstorm grit, smoke, dust and choking you live through",
+  "stations": "None",
+  "root": {
+    "name": "Deep Breaths",
+    "text": "Free: names Deep Breaths as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "deep_breaths.foul_air_harm",
+      "at99": 0.45,
+      "text": "less foul air harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Cough: every ten seconds, one hit of foul air harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Clear a Space: allies within 4 blocks take a quarter less foul air harm"
+    },
+    {
+      "level": 70,
+      "text": "Second Wind: at under a quarter of your health, foul air can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Iron Lungs: foul air can't hurt you, and lung sickness can't set in"
+    }
+  ],
+  "branches": [
+    {
+      "id": "lungs",
+      "name": "Lungs",
+      "nodes": [
+        {
+          "id": "wet_rag",
+          "name": "Wet Rag",
+          "text": "a cloth held to your mouth keeps dust out",
+          "level": 5,
+          "needs": "a cloth",
+          "how": "Hold a bandage, wool or a rag in either hand: no lung sickness from dust or smoke while you do."
+        },
+        {
+          "id": "smoke_sight",
+          "name": "Smoke Sight",
+          "text": "you see through smoke",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you see through smoke."
+        },
+        {
+          "id": "fan_it_out",
+          "name": "Fan It Out",
+          "text": "swing to blow smoke or gas out of the way",
+          "level": 40,
+          "needs": "",
+          "how": "Swing at smoke or gas to blow it out of the way."
+        },
+        {
+          "id": "share_a_breath",
+          "name": "Share a Breath",
+          "text": "use an empty hand on a choking ally to clear their lungs",
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Use an empty hand on a choking ally to clear their lungs."
+        },
+        {
+          "id": "blow_it_back",
+          "name": "Blow It Back",
+          "text": "breathe a cloud you stand in at a foe",
+          "level": 90,
+          "needs": "",
+          "how": "Breathe out in a cloud you stand in and it goes at a foe."
+        }
+      ]
+    }
+  ]
+}

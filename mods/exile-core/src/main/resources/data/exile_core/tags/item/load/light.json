@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:planks",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    {
+      "id": "#c:chests/wooden",
+      "required": false
+    },
+    {
+      "id": "#c:barrels/wooden",
+      "required": false
+    },
+    "minecraft:hay_block"
+  ]
+}

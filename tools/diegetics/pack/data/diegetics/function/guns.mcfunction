@@ -4,6 +4,7 @@ give @s exile_tinkers:gun_barrel[custom_data={Material:"tconstruct:iron"}]
 give @s exile_tinkers:gun_lock[custom_data={Material:"tconstruct:iron"}]
 give @s exile_tinkers:gun_stock[custom_data={Material:"tconstruct:wood"}]
 give @s exile_tinkers:gunsmith_vise
+give @s tconstruct:sledge_hammer
 give @s irons_artifice:hair_trigger_modifier
 give @s irons_artifice:scope_attachment_modifier
 give @s apotheosis:sigil_of_socketing 2

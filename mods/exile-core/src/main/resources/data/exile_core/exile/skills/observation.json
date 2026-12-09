@@ -1,0 +1,85 @@
+{
+  "skill": "observation",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Observation. You looked at a thing. Really looked. Gold star.",
+  "trained_by": "looking at kinds of things you've never looked at, and watching a better hand work a station",
+  "stations": "None",
+  "root": {
+    "name": "Observation",
+    "text": "Free: names Observation as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "observation.skill_needed_read",
+      "at99": 0.3,
+      "text": "less skill needed to read the look-at panel"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Sizing Up: a creature's health, armour and owner, a crop's growth and the right tool show on the look-at panel"
+    },
+    {
+      "level": 45,
+      "text": "Glance: what a chest, furnace, tank or hive holds, and a creature's effects and growth, show on the panel"
+    },
+    {
+      "level": 70,
+      "text": "Read the Works: a machine's progress, charge and redstone, and an animal's breeding and stats, show on the panel"
+    },
+    {
+      "level": 99,
+      "text": "Eagle Eye: every line on the look-at panel shows, whatever your trades"
+    }
+  ],
+  "branches": [
+    {
+      "id": "keen_eye",
+      "name": "Keen Eye",
+      "nodes": [
+        {
+          "id": "field_notes",
+          "name": "Field Notes",
+          "text": "a first look at a creature writes where you saw it into its Bestiary page",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the first look at a creature notes where you saw it, on its Bestiary page."
+        },
+        {
+          "id": "tells",
+          "name": "Tells",
+          "text": "a creature about to strike at you shows a red mark on the panel",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a creature about to strike at you shows a red mark on the panel."
+        },
+        {
+          "id": "weak_spot",
+          "name": "Weak Spot",
+          "text": "the panel names the part of a creature that breaks first",
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: the panel names the part of a creature that breaks first."
+        },
+        {
+          "id": "appraiser",
+          "name": "Appraiser",
+          "text": "the panel shows what an item on display or in a frame would fetch in coin",
+          "level": 65,
+          "needs": "",
+          "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
+        },
+        {
+          "id": "long_look",
+          "name": "Long Look",
+          "text": "the look-at panel reaches twice as far",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: when nothing is near enough, the look-at panel reaches twice as far."
+        }
+      ]
+    }
+  ]
+}

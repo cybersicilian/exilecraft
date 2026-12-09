@@ -20,7 +20,7 @@ public final class ZigguratPlan {
     static final int BASE_OUTER = 34;
     static final int TERRACE_STEP = 3;
     /** Monster level at the foot (the bottom of Act 3's band, the Frontier ring) and at the apex. */
-    public static final int FOOT_LEVEL = 20, APEX_LEVEL = 100;
+    public static final int FOOT_LEVEL = 200, APEX_LEVEL = com.cybersicilian.exile.rules.Scaling.MAX_LEVEL;
 
     private ZigguratPlan() {
     }

@@ -19,5 +19,8 @@
   "manifold.recipe_menu.outputs": "Outputs",
   "manifold.recipe_menu.duration": "%s per craft",
   "manifold.recipe_menu.ingredient_rate": "x%s (%s/min)",
-  "manifold.recipe_menu.change_recipe": "Change Recipe"
+  "manifold.recipe_menu.change_recipe": "Change Recipe",
+
+  "manifold.search.hint": "Search (Ctrl+F)",
+  "manifold.search.none": "Nothing matches"
 }

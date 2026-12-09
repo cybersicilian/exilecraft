@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "garnished:ungarnished_cashew",
+      "required": false
+    }
+  ]
+}

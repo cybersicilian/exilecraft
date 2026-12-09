@@ -44,6 +44,7 @@ import org.jetbrains.annotations.Nullable;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.energy.EnergyApi;
+import rearth.oritech.api.laser.BeamWork;
 import rearth.oritech.api.laser.LaserBeams;
 import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
 import net.minecraft.world.damagesource.DamageSource;
@@ -183,6 +184,12 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         for (var bounce : path.bounces())
             if (world.getBlockEntity(bounce.mirror()) instanceof LaserMirrorBlockEntity mirror) mirror.light(time, bounce.next());
         if (time % 10 == 0) burnCrossing(world, path);
+        // pack change 15 (#1345): an item in the beam's path takes this tick's FE first; the beam goes on to its target, lit
+        if (BeamWork.work(world, LaserBeams.points(world, laserHead, currentTarget, path, range), energyRequiredToFire()) > 0) {
+            energyStorage.amount -= energyRequiredToFire();
+            lastFiredAt = time;
+            return;
+        }
         
         var targetBlockPos = path.target();
         if (targetBlockPos == null) {   // the beam leaves into open air: it still shines, and still costs

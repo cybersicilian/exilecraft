@@ -36,11 +36,26 @@ public final class ExileCommons {
         CommonsRegistries.register(modBus);
         com.cybersicilian.exile_commons.world.WorkSitePois.register(modBus); // core trades' sites on Exile Core's blocks
         com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
+        com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.TownLessons()); // paid lessons (docs/station-work.md)
+        com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.HireTalk()); // hire for a day (#2508)
+        com.cybersicilian.exile_commons.world.RefusalNotes.init(); // refusals as Ledger objectives (#26)
+        com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
+        com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)
+        com.cybersicilian.exile_commons.world.TownShop.init();   // counter gifts and deals (#2508), everyday errands (#2279)
+        com.cybersicilian.exile_commons.world.Humblebrag.init();   // townsfolk who see you work a skill at 99 (#2104)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        modBus.addListener(com.cybersicilian.exile_commons.world.Coaches::register);   // coaches between towns
+        modBus.addListener(com.cybersicilian.exile_commons.world.MarketBoard::register);   // the market board's prices (#2123)
+        modBus.addListener(com.cybersicilian.exile_commons.resident.LodgingNetwork::register); // a lodger's board of towns
+        com.cybersicilian.exile_commons.resident.Lodgings.init();   // rescued residents lodge until placed (2026-12-06)
+        com.cybersicilian.exile_commons.world.Coaches.init();   // a town road's signpost is a coach stop (2026-12-05)
+        com.cybersicilian.exile_commons.world.CoachYard.init();   // a carter and a hitched cart by each stop (#2330)
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
+        com.cybersicilian.exile_commons.resident.verbs.Verbs.installAnglers();   // the Ledger's Fish page shows the Angler's ask (#1182)
+        com.cybersicilian.exile_commons.room.CommonsRoomFacts.init();      // what a town room opens, on the room card (#2454)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
@@ -50,6 +65,7 @@ public final class ExileCommons {
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(com.cybersicilian.exile_commons.world.TaggedTalk.Table.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
         if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();
@@ -59,13 +75,16 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.register(DailyTick.class);
         com.cybersicilian.exile_commons.world.ResidentBodies.init(NeoForge.EVENT_BUS); // specialists in other mods' bodies (#1281)
         com.cybersicilian.exile_commons.world.TrophyWard.init();
+        com.cybersicilian.exile_commons.world.TownMarks.init();   // quest and shop marks over townsfolk (#1811)
         com.cybersicilian.exile_commons.world.TownBuildings.init();   // whose building you stand in, for the location tag
         com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
+        com.cybersicilian.exile_commons.law.LawInit.init(modBus);   // crime and law: heat, the watch, fences, talk (#1427)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
         com.cybersicilian.exile_commons.town.Relationship.firstImpression = (person, player) -> Characters.regard(   // prejudice
                 net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), player,
                 com.cybersicilian.exile_commons.town.Relationship.people.apply(person));
+        com.cybersicilian.exile_commons.world.TownFolk.init();   // townsfolk species, home settlements, own kind
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));

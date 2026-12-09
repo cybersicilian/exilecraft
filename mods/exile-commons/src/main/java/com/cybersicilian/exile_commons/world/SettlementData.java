@@ -48,15 +48,59 @@ public final class SettlementData extends SavedData {
         public long waresDay;
         /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
         public String village = "";
+        /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
+        @javax.annotation.Nullable public UUID charteredBy;
+        /**
+         * Whether {@code player}'s character counts as one of the town's own (#2516): the character who chartered it, or
+         * a member of their house (docs/companies.md), so a house shares the town its charter holder raised. A town
+         * nobody chartered has no player members.
+         */
+        public boolean member(net.minecraft.server.level.ServerPlayer player) {
+            if (charteredBy == null) return false;
+            return charteredBy.equals(com.cybersicilian.exile_core.character.Characters.id(player))
+                    || com.cybersicilian.exile_core.company.Fellows.housemate(player, charteredBy);
+        }
+
         /** The fixture (Trading Post) of the town's Market Hall, or null ({@link MarketHalls}). */
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */
         @javax.annotation.Nullable public BlockPos tavern;
+        /** The districts painted from the Command Post (#2442). */
+        public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
+        /**
+         * Where the town's typed rooms lie, as the last room ledger found them (#2440: the post's town layer), each
+         * with its floor's box and whether it is a free bedroom. Not saved: the next ledger rebuilds it.
+         */
+        public volatile java.util.List<PlacedRoom> placedRooms = java.util.List.of();
+
+        /** A typed room's interior box ({@code min..max}), its type id, and whether it is a bedroom nobody sleeps in. */
+        public record PlacedRoom(String type, BlockPos min, BlockPos max, boolean freeBed) {}
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
             this.dimension = dimension;
             this.center = center;
+        }
+
+        /**
+         * Where visitors set down (D6 follow-up, #2464): the middle of the town's biggest commercial district, else its
+         * centre. Travelling merchants stand here and arriving caravans unload here. Only x and z mean anything.
+         */
+        public BlockPos square() {
+            return districts.largest(com.cybersicilian.exile.rules.district.DistrictKind.COMMERCIAL).map(d -> {
+                int[] m = d.cells.middle();
+                return new BlockPos(m[0], center.getY(), m[1]);
+            }).orElse(center);
+        }
+
+        /** Where the town is entered: its centre, or a cavern town's mouth ({@link RoadWorks#gate}, #2661). */
+        public BlockPos gate() {
+            return RoadWorks.gate.apply(this);
+        }
+
+        /** How many blocks under its way in the town's hall stands: a cavern town's depth (#2753); 0 on the ground. */
+        public int below() {
+            return Math.max(0, gate().getY() - center.getY());
         }
 
         /** Restocks every specialist's wares on a new settlement day. */
@@ -111,6 +155,7 @@ public final class SettlementData extends SavedData {
         for (Town t : towns.values()) {
             money = Math.addExact(money, t.settlement.market.treasury());
             for (long v : t.accounts.values()) money = Math.addExact(money, v);
+            for (var p : t.settlement.people) money = Math.addExact(money, p.purse); // townsfolk's own coin
             demand += t.settlement.population()
                     * com.cybersicilian.exile_commons.economy.PriceLevel.dailySpend(goods, t.settlement.tier) * holdDays;
         }
@@ -175,6 +220,7 @@ public final class SettlementData extends SavedData {
         towns.put(s.id, t);
         setDirty();
         TrophyWard.mountHanging(level, t); // trophies already hanging ward the new town (#367)
+        PostKeepers.claim(level, t); // the dimension's first town takes on the post keepers who had none (#2746)
         return t;
     }
 
@@ -376,6 +422,7 @@ public final class SettlementData extends SavedData {
         tag.putLong("center", t.center.asLong());
         if (!t.village.isEmpty()) tag.putString("village", t.village);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
+        if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
@@ -422,6 +469,15 @@ public final class SettlementData extends SavedData {
         ListTag exhibited = new ListTag();
         s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
         tag.put("exhibited", exhibited);
+        ListTag folk = new ListTag();
+        s.folk.forEach(f -> {
+            CompoundTag ft = new CompoundTag();
+            ft.putString("species", f.species());
+            ft.putInt("percent", f.percent());
+            folk.add(ft);
+        });
+        tag.put("folk", folk);
+        if (!t.districts.all().isEmpty()) tag.put("districts", com.cybersicilian.exile_commons.town.TownDistricts.save(t.districts));
         return tag;
     }
 
@@ -447,6 +503,7 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         t.village = tag.getString("village");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
+        if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
@@ -466,6 +523,11 @@ public final class SettlementData extends SavedData {
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
         for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
+        for (Tag f : tag.getList("folk", Tag.TAG_COMPOUND)) {
+            CompoundTag ft = (CompoundTag) f;
+            s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));
+        }
+        com.cybersicilian.exile_commons.town.TownDistricts.load(tag.getList("districts", Tag.TAG_COMPOUND), t.districts);
         return t;
     }
 
@@ -474,13 +536,16 @@ public final class SettlementData extends SavedData {
         CompoundTag pt = new CompoundTag();
         pt.putUUID("id", p.id);
         if (p.specialist != null) pt.putString("specialist", p.specialist);
+        if (!p.species.isEmpty()) pt.putString("species", p.species);
         if (p.profession != null) pt.putString("profession", p.profession);
         pt.putBoolean("spawnPending", p.spawnPending);
         pt.putBoolean("housed", p.housed);
         if (p.founder) pt.putBoolean("founder", true);
         pt.putDouble("homeValue", p.homeValue);
+        if (p.purse > 0) pt.putLong("purse", p.purse);
         if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
         if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
+        if (p.post != null) pt.putLong("post", p.post);
         pt.putDouble("food", p.needs.food);
         pt.putDouble("home", p.needs.home);
         pt.putDouble("work", p.needs.work);
@@ -499,13 +564,16 @@ public final class SettlementData extends SavedData {
 
     public static Townsperson loadPerson(CompoundTag pt) {
         Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
+        p.species = pt.getString("species");
         p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
         p.spawnPending = pt.getBoolean("spawnPending");
         p.housed = pt.getBoolean("housed");
         p.founder = pt.getBoolean("founder");
         p.homeValue = pt.getDouble("homeValue");
+        p.purse = pt.getLong("purse");
         p.grownOn = pt.getLong("grownOn");
         p.ownsBedroom = !pt.getBoolean("sharesRoom");
+        p.post = pt.contains("post") ? pt.getLong("post") : null;
         p.needs.food = pt.getDouble("food");
         p.needs.home = pt.getDouble("home");
         p.needs.work = pt.getDouble("work");

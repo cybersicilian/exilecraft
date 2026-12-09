@@ -46,6 +46,14 @@ class ReadingsTest {
     }
 
     @Test
+    void deadReckoningKeepsTheLastFixForAMinuteOnly() {
+        assertTrue(Readings.keepsFix(true, 100, 100 + Readings.KEPT_FIX_TICKS));
+        assertFalse(Readings.keepsFix(true, 100, 101 + Readings.KEPT_FIX_TICKS));
+        assertFalse(Readings.keepsFix(false, 100, 150), "without the perk a fix goes with the sky");
+        assertFalse(Readings.keepsFix(true, 100, 50), "a fix from the future (a new world's clock) is no fix");
+    }
+
+    @Test
     void theClockIsNoonAtZero() {
         assertEquals("12:00", Readings.clock(0));
         assertEquals("00:00", Readings.clock(0.5));

@@ -1,6 +1,7 @@
 {
   "skill": "storm_chasing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Storm Chasing. Standing in a thunderstorm on purpose. Bold.",
   "trained_by": "standing out in thunderstorms, more for lightning close by",
   "stations": "None",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "storm_chasing.lightning_damage",
-      "at99": 0.5,
-      "text": "less lightning damage"
-    },
-    {
       "stat": "storm_chasing.movement_speed_storms",
       "at99": 0.3,
-      "text": "movement speed in storms"
+      "text": "movement speed in rain and storms",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "storm"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +48,41 @@
           "id": "rain_dance",
           "name": "Rain Dance",
           "text": "crouch-jump in the rain and it keeps raining over you a while longer",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Crouch-jump in the rain and it keeps raining over you a while longer."
         },
         {
           "id": "charged_up",
           "name": "Charged Up",
           "text": "a creeper near a strike you called turns charged",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a creeper near a strike you called turns charged."
         },
         {
           "id": "static",
           "name": "Static",
           "text": "in a storm, your touch staggers a foe",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: in a storm, your touch staggers a foe."
         },
         {
           "id": "eye_of_the_storm",
           "name": "Eye of the Storm",
           "text": "lightning never lands within 8 blocks of you unless you call it",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: lightning never lands within 8 blocks of you unless you call it."
         },
         {
           "id": "thunderclap",
           "name": "Thunderclap",
           "text": "once a storm, call a strike down on the block you look at",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a storm, call a strike down on the block you look at."
         }
       ]
     }

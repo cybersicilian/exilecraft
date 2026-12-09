@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +25,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,17 +33,21 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -49,9 +56,13 @@ public final class LoreBooks {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
     public static final Supplier<Item> BOOK = ITEMS.register("lore_book", () -> new BookItem(new Item.Properties().stacksTo(1)));
+    /** A folded note: a lore book of the {@code note} kind on one small sheet, read unfolding like a letter. */
+    public static final Supplier<Item> NOTE = ITEMS.register("note", () -> new BookItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<AttachmentType<Library>> LIBRARY = ATTACHMENTS.register("library", () -> AttachmentType.serializable(Library::new).copyOnDeath().build());
     private static final Map<ResourceLocation, Definition> DEFINITIONS = new LinkedHashMap<>();
-    private static final Set<String> KINDS = Set.of("journal", "letter", "field_notes", "treatise");
+    /** Books a world writes as it runs (Exile Legends' Founding Record), by the source that set them, beside the pack's. */
+    private static final Map<String, Map<ResourceLocation, Definition>> WORLD = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Set<String> KINDS = Set.of("journal", "letter", "note", "field_notes", "treatise");
     private LoreBooks() {}
 
     public record Definition(ResourceLocation id, String kind, String title, String author, int act, List<String> text, Skill skill, ResourceLocation entity, String tongue) {}
@@ -60,6 +71,51 @@ public final class LoreBooks {
         ITEMS.register(bus);
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new Table()));
+        NeoForge.EVENT_BUS.addListener(LoreBooks::readOnLectern);
+    }
+
+    /** A lore book standing on a lectern (a structure's, #1546) is read where it stands, not opened as a blank book. */
+    private static void readOnLectern(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer player)) return;
+        if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof LecternBlockEntity lectern) || !isLoreBook(lectern.getBook())) return;
+        if (read(player, bookOf(lectern.getBook()))) { e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS); }
+    }
+
+    /**
+     * Sets the books one source wrote for this world ({@code source} names it, "exile_legends:record"), replacing what it
+     * set before; an empty list clears them. They read, log and reopen as the data-pack books do. Server thread.
+     */
+    public static void worldBooks(String source, java.util.Collection<Definition> books) {
+        Map<ResourceLocation, Definition> byId = new LinkedHashMap<>();
+        for (Definition d : books) if (KINDS.contains(d.kind()) && !d.text().isEmpty()) byId.put(d.id(), d);
+        if (byId.isEmpty()) WORLD.remove(source);
+        else WORLD.put(source, Map.copyOf(byId));
+    }
+
+    /** A pack book by id, else a world's. */
+    private static Definition definition(ResourceLocation key) {
+        if (key == null) return null;
+        Definition d = DEFINITIONS.get(key);
+        if (d != null) return d;
+        for (Map<ResourceLocation, Definition> books : WORLD.values()) if ((d = books.get(key)) != null) return d;
+        return null;
+    }
+
+    /** A copy of a book to put in the world: a folded note for a letter or note, else a bound lore book. */
+    public static ItemStack copy(Definition def) {
+        boolean sheet = def.kind().equals("letter") || def.kind().equals("note");
+        ItemStack stack = new ItemStack(sheet ? NOTE.get() : BOOK.get());
+        CompoundTag tag = new CompoundTag();
+        tag.putString("book", def.id().toString());
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return stack;
+    }
+
+    private static boolean isLoreBook(ItemStack stack) { return stack.is(BOOK.get()) || stack.is(NOTE.get()); }
+
+    /** The book id a lore book or note carries ({@code custom_data.book}). */
+    private static String bookOf(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("book");
     }
 
     private static final class Table extends SimpleJsonResourceReloadListener {
@@ -92,7 +148,16 @@ public final class LoreBooks {
             CompoundTag at = new CompoundTag();
             at.putString("dimension", player.level().dimension().location().toString());
             at.putInt("x", player.blockPosition().getX()); at.putInt("y", player.blockPosition().getY()); at.putInt("z", player.blockPosition().getZ());
+            at.putLong("day", player.level().getDayTime() / 24000L);   // the same day the Ledger's places keep
             entries.put(id, at); return true;
+        }
+        /** A written book, kept whole: its title, author and pages with where it was first read. */
+        boolean recordWritten(String id, ServerPlayer player, String title, String author, List<String> pages) {
+            if (!record(id, player)) return false;
+            CompoundTag at = entries.getCompound(id);
+            at.putString("title", title); at.putString("author", author);
+            ListTag text = new ListTag(); for (String page : pages) text.add(StringTag.valueOf(page)); at.put("text", text);
+            return true;
         }
         @Override public CompoundTag serializeNBT(HolderLookup.Provider provider) { return entries.copy(); }
         @Override public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) { entries = tag.copy(); }
@@ -101,39 +166,99 @@ public final class LoreBooks {
     /** Reading a physical copy records the first location and applies its reward once. */
     public static boolean read(ServerPlayer player, String id) {
         ResourceLocation key = ResourceLocation.tryParse(id);
-        Definition def = key == null ? null : DEFINITIONS.get(key);
+        Definition def = definition(key);
         if (def == null) return false;
         Library library = player.getData(LIBRARY);
         if (library.record(key.toString(), player)) {
             if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
             if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
-            if (def.kind().equals("journal") || def.kind().equals("letter")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
+            if (def.kind().equals("journal") || def.kind().equals("letter") || def.kind().equals("note")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
             Ledger.noted(player);
         }
         show(player, def);
         return true;
     }
 
+    /** Photographic Memory (Reading, #2140): a written book's library id starts so, then a hash of what it says. */
+    public static final String WRITTEN = "written/";
+
+    /** Photographic Memory: keeps a written book this player reads, so the Ledger's library can open it again. */
+    public static void remember(ServerPlayer player, WrittenBookContent book) {
+        String title = book.title().raw(), author = book.author();
+        List<String> pages = book.pages().stream().map(page -> page.raw().getString()).toList();
+        String id = WRITTEN + Integer.toHexString(Objects.hash(title, author, pages));
+        if (player.getData(LIBRARY).recordWritten(id, player, title, author, pages)) Ledger.noted(player);
+    }
+
+    /** A remembered written book reopened from the Ledger, while the reader still has Photographic Memory. */
+    private static boolean openWritten(ServerPlayer player, String id) {
+        Library library = player.getData(LIBRARY);
+        if (!library.has(id) || !com.cybersicilian.exile_core.skills.ExileSkills.has(player,
+                com.cybersicilian.exile_core.reading.ReadingPerks.PHOTOGRAPHIC_MEMORY)) return false;
+        CompoundTag e = library.entries.getCompound(id);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(e.getString("title"))); lines.add(Component.literal("by " + e.getString("author")));
+        ListTag text = e.getList("text", Tag.TAG_STRING);
+        for (int i = 0; i < text.size(); i++) lines.add(Component.literal(text.getString(i)));
+        Words.read(player, lines);
+        return true;
+    }
+
     /** Reopening is restricted to books this player has actually read. */
     public static boolean open(ServerPlayer player, String id) {
+        if (id.startsWith(WRITTEN)) return openWritten(player, id);
         ResourceLocation key = ResourceLocation.tryParse(id);
-        Definition def = key == null ? null : DEFINITIONS.get(key);
+        Definition def = definition(key);
         if (def == null || !player.getData(LIBRARY).has(key.toString())) return false;
         show(player, def); return true;
     }
     private static void show(ServerPlayer player, Definition def) {
+        if (def.kind().equals("letter") || def.kind().equals("note")) {   // a sheet: the writing alone, unfolding
+            List<Component> body = new ArrayList<>();
+            for (String page : def.text()) body.add(Component.literal(page));
+            Words.read(player, body, Hearing.page(player, def.tongue(), def.id().toString()), 0, true);
+            return;
+        }
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(def.title())); lines.add(Component.literal("by " + def.author()));
         for (String page : def.text()) lines.add(Component.literal(page));
         // a title and author read in any tongue; the pages are in their own (docs/languages.md)
         Words.read(player, lines, Hearing.page(player, def.tongue(), def.id().toString()), 2);
     }
+    /**
+     * Where each lore book this player has read was found, as a Ledger place of kind {@code book} (#45), so the Places
+     * map and gazetteer mark it. Written books kept by Photographic Memory are left out: they were read, not found.
+     */
+    public static List<LedgerPlaces.Place> places(ServerPlayer player) {
+        List<LedgerPlaces.Place> out = new ArrayList<>();
+        Library library = player.getData(LIBRARY);
+        for (String id : library.entries.getAllKeys()) {
+            ResourceLocation key = ResourceLocation.tryParse(id);
+            Definition def = definition(key);
+            if (def == null) continue;
+            CompoundTag at = library.entries.getCompound(id);
+            out.add(new LedgerPlaces.Place(def.title(), BOOK_PLACE, "", at.getInt("x"), at.getInt("y"), at.getInt("z"),
+                    at.getLong("day"), 0, at.getString("dimension")));
+        }
+        return out;
+    }
+
+    /** The place kind a found book is filed under on the Ledger's Places page. */
+    public static final String BOOK_PLACE = "book";
+
     public static ListTag writeLibrary(ServerPlayer player) {
         ListTag result = new ListTag();
         Library library = player.getData(LIBRARY);
         for (String id : library.entries.getAllKeys()) {
+            if (id.startsWith(WRITTEN)) {   // a remembered written book: its own title and author, the pages left home
+                CompoundTag row = library.entries.getCompound(id).copy();
+                row.remove("text");
+                row.putString("id", id); row.putString("kind", "written");
+                result.add(row);
+                continue;
+            }
             ResourceLocation key = ResourceLocation.tryParse(id);
-            Definition def = key == null ? null : DEFINITIONS.get(key);
+            Definition def = definition(key);
             if (def == null) continue;
             CompoundTag row = library.entries.getCompound(id).copy();
             row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());
@@ -148,8 +273,7 @@ public final class LoreBooks {
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player instanceof ServerPlayer server) {
-                CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-                if (!read(server, data.copyTag().getString("book"))) return InteractionResultHolder.fail(stack);
+                if (!read(server, bookOf(stack))) return InteractionResultHolder.fail(stack);
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }

@@ -1,0 +1,159 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.house.Houses;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.block.BedBlock;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * The body's own clock (#2421): eating, fasting, falling and lying down.
+ * <ul>
+ *   <li><b>Fasting's Break Fast</b>: the first meal after a whole day without one knits every limb.</li>
+ *   <li><b>Fasting's Light on Your Feet</b>: while you're hungry (a quarter of your calories or less) you jump higher
+ *       and falls hurt half as much.</li>
+ *   <li><b>Fasting's Hollow</b>: while you're hungry, creatures that hunt by scent (wolves, foxes, bears, hoglins) can't
+ *       take you as their mark, unless you've hurt them.</li>
+ *   <li><b>Falling's Walk It Off</b>: for a minute after a fall hurts you, every second you walk knits a little.</li>
+ *   <li><b>Falling's Cannonball</b>: dropping 8 blocks or more into water throws it out: fires within 3 blocks go out
+ *       and the foes there are soaked and slowed.</li>
+ *   <li><b>Napping's Catnap</b>: lying down in a bed by day (the bed refuses sleep, the rest still counts) knits limbs,
+ *       once every five minutes.</li>
+ *   <li><b>Napping's Well Rested</b>: waking from a night in your home's bed gives five minutes of quicker work (Haste).</li>
+ * </ul>
+ */
+public final class RestPerks {
+    public static final String BREAK_FAST = "fasting.break_fast", LIGHT_FEET = "fasting.light_on_your_feet",
+            WALK_IT_OFF = "falling.walk_it_off", CANNONBALL = "falling.cannonball", CATNAP = "napping.catnap",
+            WELL_RESTED = "napping.well_rested", HOLLOW = "fasting.hollow";
+    /** Hollow: creatures that hunt by scent (entity tag {@code exile_core:hunts_by_scent}). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> SCENT = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.cybersicilian.exile_core.ExileCore.MODID, "hunts_by_scent"));
+    static final String KEY = "exile_rest";
+    /** Break Fast: a whole day without a meal (ticks). */
+    static final long FAST = 24000;
+    /** Light on Your Feet: hungry at this share of calories or less. */
+    static final double HUNGRY = 0.25;
+    /** Walk It Off: how long after the fall (ticks) and what a walked second knits. */
+    static final long WALK_WINDOW = 1200;
+    static final float WALK_KNIT = 0.5F;
+    /** Cannonball: the drop that counts and the splash's reach. */
+    static final float DROP = 8;
+    static final double SPLASH = 3;
+    /** Catnap: what it knits and how often. */
+    static final float NAP_KNIT = 6;
+    static final long NAP_GAP = 6000;
+    /** Well Rested: the morning's Haste (ticks). */
+    static final int MORNING = 6000;
+
+    private RestPerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(RestPerks::onEat);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onFall);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onBed);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onWake);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onScent);
+    }
+
+    private static CompoundTag data(ServerPlayer p) {
+        CompoundTag root = p.getPersistentData();
+        if (!root.contains(KEY)) root.put(KEY, new CompoundTag());
+        return root.getCompound(KEY);
+    }
+
+    private static void onEat(LivingEntityUseItemEvent.Finish e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || FoodStacks.food(e.getItem()) == null) return;
+        CompoundTag d = data(p);
+        long now = p.level().getGameTime(), last = d.getLong("ate");
+        d.putLong("ate", now);
+        if (last > 0 && now - last >= FAST && NicheActs.real(p) && ExileSkills.has(p, BREAK_FAST)) {
+            ExileBody.knit(p, 1000F);
+            p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getY(1.2), p.getZ(), 4, 0.3, 0.2, 0.3, 0);
+        }
+    }
+
+    private static boolean hungry(ServerPlayer p) {
+        return ExileXp.of(p).calories().fraction() <= HUNGRY;
+    }
+
+    private static void onFall(LivingFallEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (hungry(p) && ExileSkills.has(p, LIGHT_FEET)) e.setDamageMultiplier(e.getDamageMultiplier() * 0.5F);
+        if (e.getDistance() > 3 && ExileSkills.has(p, WALK_IT_OFF)) data(p).putLong("fell", p.level().getGameTime());
+    }
+
+    private static void onTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        CompoundTag d = data(p);
+        // Cannonball: the tick the faller meets the water
+        boolean wet = p.isInWater();
+        if (wet && !d.getBoolean("wet") && d.getFloat("drop") >= DROP && ExileSkills.has(p, CANNONBALL)) splash(p);
+        d.putBoolean("wet", wet);
+        d.putFloat("drop", p.fallDistance);
+        if (p.tickCount % 20 != 0) return;
+        long now = p.level().getGameTime();
+        // Walk It Off: a second's walking on the ground within the minute after the fall
+        if (now - d.getLong("fell") < WALK_WINDOW && p.onGround() && p.walkDist - d.getFloat("walked") > 1) ExileBody.knit(p, WALK_KNIT);
+        d.putFloat("walked", p.walkDist);
+        // Light on Your Feet: a light jump while hungry
+        if (hungry(p) && ExileSkills.has(p, LIGHT_FEET)) {
+            p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 0, true, false, true));
+        }
+    }
+
+    private static void splash(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        level.sendParticles(ParticleTypes.SPLASH, p.getX(), p.getY() + 0.5, p.getZ(), 60, 1.5, 0.5, 1.5, 0.4);
+        level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.2F, 0.7F);
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SPLASH), e -> e != p)) {
+            near.clearFire();
+            if (near instanceof Enemy) near.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
+        }
+        p.clearFire();
+    }
+
+    /** Catnap: a daytime lie-down; the bed's own refusal still shows. */
+    private static void onBed(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel().getBlockState(e.getPos()).getBlock() instanceof BedBlock)) return;
+        if (!p.level().isDay() || p.isShiftKeyDown() || !NicheActs.real(p) || !ExileSkills.has(p, CATNAP)) return;
+        CompoundTag d = data(p);
+        long now = p.level().getGameTime();
+        if (now - d.getLong("napped") < NAP_GAP) return;
+        d.putLong("napped", now);
+        ExileBody.knit(p, NAP_KNIT);
+        p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY(1), p.getZ(), 5, 0.4, 0.3, 0.4, 0);
+    }
+
+    /** Well Rested: a full night in your home's bed. */
+    private static void onWake(PlayerWakeUpEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.wakeImmediately() || !NicheActs.real(p)) return;
+        boolean home = p.getSleepingPos().map(bed -> Houses.isHomeBed(p.serverLevel(), bed)).orElse(false);
+        if (home && ExileSkills.has(p, WELL_RESTED)) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, MORNING, 0));
+    }
+
+    /** Hollow: a scent hunter loses a hungry player it hasn't been hurt by. */
+    private static void onScent(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && e.getEntity().getType().is(SCENT)
+                && e.getEntity().getLastHurtByMob() != p && NicheActs.real(p) && hungry(p) && ExileSkills.has(p, HOLLOW)) e.setCanceled(true);
+    }
+}

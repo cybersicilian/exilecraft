@@ -1,12 +1,16 @@
-//! The world simulation's database (docs/spacetime.md). Many worlds share it, each owned by the identity that made it,
-//! and only that identity can read or change it: the tables are private and the views show a caller its own rows. The
-//! rules are `exile-sim-rules`; here are only rows, who may write them, and when.
+//! A server's world database (docs/spacetime.md): one per game server, named `exile-<uuid>`, holding its worlds'
+//! history and politics (here) and their economy (`econ`). Each world is owned by the identity that made it, and only
+//! that identity can read or change its history: those tables are private and the views show a caller its own rows.
+//! The rules are `exile-sim-rules`; here are only rows, who may write them, and when.
 
+mod contract;
+mod econ;
 mod rows;
 mod sim;
+mod towns;
 
-use rows::{Deed, Ground, Ledger, Season, Slice, World};
-use rows::{deed, ground, ledger, ledger__view, season, season__view, slice, world, world__view};
+use rows::{Admitted, Deed, Gate, Ground, Ledger, Season, Slice, World};
+use rows::{admitted, deed, gate, ground, ledger, ledger__view, season, season__view, slice, world, world__view};
 use sim::{Act, Report, Sim, Spec};
 use spacetimedb::{ReducerContext, Table, TimeDuration, ViewContext, reducer, view};
 
@@ -16,6 +20,65 @@ const SLICE: i32 = 8;
 const KEPT: i32 = 8;
 /// Most seasons one look at the chronicle may ask for.
 const LOOK: i32 = 400;
+
+/// Most worlds one identity may make, and the largest spec, so nobody spends the database on one caller (#1773).
+/// A full globe's lands came to 159 KB on 2026-12-06, so 64 KiB refused every real world its history; 512 KiB leaves
+/// room for a larger map and still bounds what one caller stores (8 worlds × 512 KiB).
+const WORLDS_EACH: usize = 8;
+const SPEC_BYTES: usize = 512 * 1024;
+
+/// Sets the key a server shows to make worlds (#1773). The first caller keeps the gate; only it may change the key
+/// after. Whoever publishes the database sets it straight away; until then the gate stands open, as on a local server.
+#[reducer]
+pub fn set_gate(ctx: &ReducerContext, key: String) -> Result<(), String> {
+    if key.len() < 16 {
+        return Err("a key needs at least 16 characters".into());
+    }
+    match ctx.db.gate().id().find(0) {
+        Some(g) if g.keeper != ctx.sender() => Err("the gate is someone else's".into()),
+        Some(g) => {
+            ctx.db.gate().id().update(Gate { key, ..g });
+            Ok(())
+        }
+        None => {
+            ctx.db.gate().insert(Gate { id: 0, key, keeper: ctx.sender() });
+            Ok(())
+        }
+    }
+}
+
+/// Lets the caller make worlds, when it shows the gate's key (from the server's `EXILE_SIM_KEY`, never the pack).
+#[reducer]
+pub fn admit(ctx: &ReducerContext, key: String) -> Result<(), String> {
+    match ctx.db.gate().id().find(0) {
+        Some(g) if g.key != key => Err("wrong key".into()),
+        _ => {
+            if ctx.db.admitted().who().find(ctx.sender()).is_none() {
+                ctx.db.admitted().insert(Admitted { who: ctx.sender() });
+            }
+            Ok(())
+        }
+    }
+}
+
+/// Whether the caller may make a world here, of either kind: always until the gate is set, then only once admitted.
+pub(crate) fn let_in(ctx: &ReducerContext) -> Result<(), String> {
+    if ctx.db.gate().id().find(0).is_some() && ctx.db.admitted().who().find(ctx.sender()).is_none() {
+        return Err("not admitted: show the server's key with admit".into());
+    }
+    Ok(())
+}
+
+fn may_make(ctx: &ReducerContext, spec: &str) -> Result<(), String> {
+    let_in(ctx)?;
+    if spec.len() > SPEC_BYTES {
+        return Err(format!("a spec of {} bytes is over {SPEC_BYTES}", spec.len()));
+    }
+    if ctx.db.world().owner().filter(ctx.sender()).count() >= WORLDS_EACH {
+        return Err(format!("{WORLDS_EACH} worlds is the most one identity may make"));
+    }
+    Ok(())
+}
 
 /// Makes a world and starts its history. The same name again goes on with the one there is.
 #[reducer]
@@ -27,6 +90,7 @@ pub fn create_world(ctx: &ReducerContext, name: String, spec: String) -> Result<
         }
         return Ok(());
     }
+    may_make(ctx, &spec)?;
     let spec: Spec = parse("spec", &spec)?;
     let sim = Sim::genesis(&spec)?;
     let w = ctx.db.world().insert(World {
@@ -117,8 +181,9 @@ pub fn do_deed(ctx: &ReducerContext, world: u64, id: String, act: String) -> Res
     Ok(())
 }
 
-/// One season, to `turn`, on the towns the game reports (the rules' own stand-in towns when `report` is empty). Then
-/// the season's events are the ones shown. The same turn again only shows them again.
+/// One season, to `turn`, on the towns the game reports (the rules' own stand-in towns when `report` is empty), or on
+/// the economy's towns when the report names an economy (`towns`). Then the season's events are the ones shown. The
+/// same turn again only shows them again.
 #[reducer]
 pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Result<(), String> {
     let mut w = made(ctx, world)?;
@@ -130,22 +195,29 @@ pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Resu
     if turn != w.turn + 1 {
         return Err(format!("the ledger is at turn {}, so {turn} is not next", w.turn));
     }
-    let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
     let mut acts = vec![];
     for d in ctx.db.deed().by_turn().filter((w.id, w.turn)) {
         acts.push(parse::<Act>("deed", &d.act)?);
     }
     let mut sim = read(ctx, &w)?;
-    let events = sim.live(report, acts)?;
+    let events = if towns::on_economy(&report) {
+        // The sim core's own towns: the economy's rows, in the lands the game names (#1845).
+        // An economy not (yet) in this database turns on the stand-ins alone, as before, rather than stall the realm.
+        let r: towns::EconomyReport = parse("economy report", &report)?;
+        let held = towns::held(ctx, &r).unwrap_or_default();
+        sim.on_economy(&held, r.companies, acts)?
+    } else {
+        let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
+        sim.live(report, acts)?
+    };
     w.turn = sim.turn();
     ctx.db.season().insert(Season { id: 0, world: w.id, turn: w.turn, events });
     write(ctx, &w, &sim);
     for l in ctx.db.ledger().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {
         ctx.db.ledger().id().delete(l.id);
     }
-    for d in ctx.db.deed().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {
-        ctx.db.deed().id().delete(d.id);
-    }
+    // Deeds also serve as durable idempotency receipts. Keep them beyond the ledger's rewind window;
+    // otherwise a delayed retry can be applied again after the corresponding snapshot is pruned.
     w.show(turn, turn);
     ctx.db.world().id().update(w);
     Ok(())

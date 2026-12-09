@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
@@ -19,6 +20,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,9 +39,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Names on maps: an overworld map in your hand is lettered with the geography it covers (regions, seas, islands and
- * lands, peaks, rivers and lakes) and the villages and landmarks you have found on it. A name goes on only once the map has been drawn
- * where it stands, so a map is lettered as it fills in. The labels are map decorations (drawn by
- * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again.
+ * lands, peaks, rivers and lakes, and privileged places such as the Grove of Einhar) and the villages and landmarks
+ * you have found on it. A name goes on only once the map has been drawn where it stands, so a map is lettered as it
+ * fills in. The labels are map decorations (drawn by
+ * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again. A map of
+ * another dimension (the Undergarden's) has no geography to letter, only the finds made in that dimension, in its own
+ * x and z (#2760): an Undergarden town at its hall.
  */
 public final class PlaceMaps {
     public static final DeferredRegister<MapDecorationType> TYPES = DeferredRegister.create(Registries.MAP_DECORATION_TYPE, ExileWilderness.MODID);
@@ -47,6 +52,8 @@ public final class PlaceMaps {
     /** What a label names; each has its own decoration type, so the client letters it in its own style. */
     public enum Label {
         REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark"),
+        /** A town below the ground (#2753), marked at its way in: a cave mouth over a stair, its depth after its name. */
+        CAVERN("cavern"),
         /** An island or land: lettered across it when it is big enough to read at the map's scale. */
         LAND("label"),
         /** A named landform you have found (a tor, a crater lake): small, the name alone. */
@@ -88,54 +95,59 @@ public final class PlaceMaps {
         if (player.tickCount % 40 != 25) {
             return;
         }
-        Geography g = Places.of(player.server.overworld());
-        if (g == null) {
-            return;
-        }
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             MapId id = stack.is(Items.FILLED_MAP) ? stack.get(DataComponents.MAP_ID) : null;
             MapItemSavedData data = id == null ? null : MapItem.getSavedData(id, player.level());
-            if (data != null && data.dimension.equals(Level.OVERWORLD)) {
-                letter(player, g, id, data);
+            if (data != null) {
+                letter(player, id, data);
             }
         }
     }
 
     /**
      * Maps in the hotbar keep drawing as you walk, as one in hand does (vanilla draws only the held one). Each draws a
-     * sixteenth of its columns a tick, as vanilla's does, so a hotbar of maps costs what holding them would.
+     * sixteenth of its columns per update, as vanilla's does. One carried map is drawn a tick, in turn, and only one whose
+     * area you stand in or near (FPS pass, 4 Dec: a hotbar of maps drew every one of them every tick, each pixel through
+     * the map inking), so a hotbar of maps costs what holding one would.
      */
     private static void drawCarried(ServerPlayer player) {
         Inventory inv = player.getInventory();
-        for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
+        int size = Inventory.getSelectionSize();
+        for (int k = 0; k < size; k++) {
+            int slot = (player.tickCount + k) % size;
             ItemStack stack = inv.getItem(slot);
             if (slot == inv.selected || !(stack.getItem() instanceof MapItem map)) {
                 continue;
             }
             MapItemSavedData data = MapItem.getSavedData(stack, player.level());
-            if (data != null && !data.locked && data.dimension.equals(player.level().dimension())) {
+            if (data != null && !data.locked && data.dimension.equals(player.level().dimension()) && within(data, player)) {
                 map.update(player.level(), player, data);
+                return;
             }
         }
     }
 
-    /** Letters one map (the atlas's maps come here too): its geography once worked out, and the holder's finds. */
-    public static void letter(ServerPlayer player, MapId id, MapItemSavedData data) {
-        Geography g = Places.of(player.server.overworld());
-        if (g != null && data.dimension.equals(Level.OVERWORLD)) {
-            letter(player, g, id, data);
-        }
+    /** Whether the player stands within a map's area or the reach it draws round them (vanilla's 128 / scale). */
+    private static boolean within(MapItemSavedData data, ServerPlayer player) {
+        int scale = 1 << data.scale;
+        double reach = 64.0 * scale + 128.0;
+        return Math.abs(player.getX() - data.centerX) <= reach && Math.abs(player.getZ() - data.centerZ) <= reach;
     }
 
-    private static void letter(ServerPlayer player, Geography g, MapId id, MapItemSavedData data) {
+    /**
+     * Letters one map (the atlas's maps come here too): an overworld map's geography once worked out, and the holder's
+     * finds in the map's own dimension (#2760).
+     */
+    public static void letter(ServerPlayer player, MapId id, MapItemSavedData data) {
+        Geography g = data.dimension.equals(Level.OVERWORLD) ? Places.of(player.server.overworld()) : null;
         int size = 128 << data.scale;
         int cx = data.centerX;
         int cz = data.centerZ;
         if (GEOGRAPHY.size() > 512) {
             GEOGRAPHY.clear();
         }
-        List<Placed> geo = GEOGRAPHY.computeIfAbsent(id.id() + "@" + cx + "," + cz + "," + data.scale,
+        List<Placed> geo = g == null ? List.of() : GEOGRAPHY.computeIfAbsent(id.id() + "@" + cx + "," + cz + "," + data.scale,
                 k -> CompletableFuture.supplyAsync(() -> geography(g, cx, cz, size), Places.work())
                         .exceptionally(t -> {
                             ExileWilderness.LOGGER.warn("Places: couldn't letter map {}", id.id(), t);
@@ -146,7 +158,7 @@ public final class PlaceMaps {
         }
         List<Placed> all = new ArrayList<>(geo);
         if (Survey.layers(player).contains(Layer.STRUCTURES)) { // the sites wait for the sextant
-            all.addAll(found(player, cx, cz, size));
+            all.addAll(found(player, data.dimension, cx, cz, size));
         }
         ServerLevel level = player.serverLevel();
         for (Placed p : all) {
@@ -172,10 +184,21 @@ public final class PlaceMaps {
                 out.add(new Placed(ExileWilderness.MODID + ":peak/" + r.key().id(), Label.PEAK, p.name(), p.x(), p.z()));
             }
         }
+        // The privileged places (docs/grove-of-einhar.md) are lettered like regions, over the generated region they sit in.
+        for (Privileged p : PrivilegedPlaces.places()) {
+            if (inside(cx, cz, half, p.x(), p.z())) {
+                out.add(new Placed(ExileWilderness.MODID + ":privileged/" + p.id(), Label.REGION, p.name(), p.x(), p.z()));
+            }
+        }
         if (regions == 0) { // a map smaller than a region: name the one it's in, in its middle
-            Region r = g.regionAt(cx, cz);
-            out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
-                    r.kind().water() ? Label.SEA : Label.REGION, r.title(), cx, cz));
+            Privileged held = PrivilegedPlaces.at(cx, cz).orElse(null);
+            if (held == null) {
+                Region r = g.regionAt(cx, cz);
+                out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
+                        r.kind().water() ? Label.SEA : Label.REGION, r.title(), cx, cz));
+            } else if (!inside(cx, cz, half, held.x(), held.z())) {
+                out.add(new Placed(ExileWilderness.MODID + ":privileged/" + held.id(), Label.REGION, held.name(), cx, cz));
+            }
         }
         // Land big enough to read: a hundredth of the map's area or more, its middle on the map.
         double mapKm2 = (double) size * size / 1e6;
@@ -207,20 +230,23 @@ public final class PlaceMaps {
         return out;
     }
 
-    /** The villages, landmarks and named landforms this player has found on the map. */
-    private static List<Placed> found(ServerPlayer player, int cx, int cz, int size) {
+    /** The villages, landmarks and named landforms this player has found on the map, in the map's dimension. */
+    static List<Placed> found(ServerPlayer player, ResourceKey<Level> dimension, int cx, int cz, int size) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
+            if (!LandmarkDiscovery.in(e, dimension)) {
+                continue;
+            }
+            Label l = !"village".equals(e.getString("kind")) ? Label.LANDMARK : e.getInt("below") > 0 ? Label.CAVERN : Label.VILLAGE;
             add(out, key, l, e, cx, cz, size);
         }
         // Regions, rivers, lakes and peaks are lettered from the geography itself; landforms only once found.
         CompoundTag land = player.getPersistentData().getCompound(PlaceDiscovery.KEY);
         for (String key : land.getAllKeys()) {
             CompoundTag e = land.getCompound(key);
-            if (e.getString("kind").startsWith("site/")) {
+            if (e.getString("kind").startsWith("site/") && LandmarkDiscovery.in(e, dimension)) {
                 add(out, key, Label.SITE, e, cx, cz, size);
             }
         }
@@ -231,8 +257,13 @@ public final class PlaceMaps {
         int x = e.getInt("x");
         int z = e.getInt("z");
         if (inside(cx, cz, size / 2, x, z)) {
-            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name"), x, z));
+            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name") + depth(e.getInt("below")), x, z));
         }
+    }
+
+    /** A place below the ground carries its depth after its name, a figure under a down arrow ("Hollowmere ↓54"); "" on the ground. */
+    static String depth(int below) {
+        return below > 0 ? " \u2193" + below : "";
     }
 
     static boolean inside(int cx, int cz, int half, int x, int z) {

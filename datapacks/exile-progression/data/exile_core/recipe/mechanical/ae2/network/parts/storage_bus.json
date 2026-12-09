@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "ae2:interface"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "p": {
+      "item": "create:mechanical_piston"
+    }
+  },
+  "pattern": [
+    "SpIpS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:storage_bus"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

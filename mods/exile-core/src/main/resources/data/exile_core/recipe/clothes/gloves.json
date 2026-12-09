@@ -1,0 +1,20 @@
+{
+  "type": "exile_core:shaped_colour",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "C C"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:clothes/gloves",
+    "count": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "_doc": "The Thrummother's own particles (#2652, #2657): the hive's matter. Her swarm's bees, flakes of comb wax, the Starfall shard's glint in her comb, the workers that wax over a block placed in her chamber, a heat ball's glowing bees (#2651) and honey's glisten on the dial. Each is exile_frontier:thrummother/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/thrummother/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/thrummother.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["thrummother", "thrummother_drone"],
+ "particles": {
+  "swarm": {
+   "_doc": "One bee of her swarm: a dark-striped dot with a glassy wing, darting, gone in a second.",
+   "frames": 3, "pick": "flicker", "life": [10, 22], "size": [0.05, 0.08], "friction": 0.86, "jitter": 0.04,
+   "far": true
+  },
+  "wax": {
+   "_doc": "A flake of comb wax off her back or a broken pillar cell: pale, tumbling down.",
+   "frames": 2, "pick": "random", "life": [16, 28], "size": [0.05, 0.09], "gravity": 0.03, "friction": 0.95,
+   "spin": 0.2, "collide": true
+  },
+  "glint": {
+   "_doc": "The shard in her comb catching the light: a gold star that flares and fades.",
+   "frames": 3, "pick": "age", "life": [6, 12], "size": [0.08, 0.14], "alpha": [1, 1, 0], "glow": true
+  },
+  "worker": {
+   "_doc": "A worker waxing over a block placed in the chamber: it crawls on the block, wings twitching, and stays.",
+   "frames": 2, "pick": "flicker", "life": [18, 30], "size": [0.05, 0.07], "friction": 0.6, "jitter": 0.01
+  },
+  "heat": {
+   "_doc": "A bee of a heat ball: glowing orange, buzzing in place round its victim.",
+   "frames": 3, "pick": "flicker", "life": [8, 14], "size": [0.05, 0.08], "friction": 0.8, "jitter": 0.03,
+   "glow": true
+  },
+  "honey": {
+   "_doc": "Honey's glisten on the floor: a flat amber shine that comes and goes.",
+   "frames": 2, "pick": "random", "life": [20, 40], "size": [0.12, 0.2], "alpha": [0, 0.9, 0], "flat": true
+  }
+ }
+}

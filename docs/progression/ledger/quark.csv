@@ -1,11 +1,47 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 quark,quark:*_slab,Slabs (wood slab model ids),block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Lang ids of vanilla slabs Quark retextures
 quark,quark:*_vertical_slab,Vertical slabs,block,0,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,1,keep,none,,"Vertical Slabs module; act raised below for Nether, End and metal materials"
+quark,quark:acacia_vertical_slab,Acacia Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:bamboo_mosaic_vertical_slab,Bamboo Mosaic Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:bamboo_vertical_slab,Bamboo Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:cherry_vertical_slab,Cherry Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:dark_oak_vertical_slab,Dark Oak Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:jungle_vertical_slab,Jungle Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:mangrove_vertical_slab,Mangrove Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
+quark,quark:spruce_vertical_slab,Spruce Vertical Slab,block,1,"Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table",exile:masonry_table,construction,5,keep,none,,Split from quark:*_vertical_slab: its materials open at Act 1 (#2512)
 quark,quark:vertical_*_planks,Vertical planks,block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Coverage (#1403): one vertical planks per wood across the pack: Chipped's for the 11 vanilla woods (Quark's merge into them, below), Quark's own for ancient, azalea and blossom, and Every Compat's copies of Quark's for 50 modded woods"
+quark,quark:vertical_azalea_planks,Vertical Azalea Planks,block,1,Planks at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:vertical_*_planks: its materials open at Act 1 (#2512)
 quark,quark:*_bookshelf,Variant bookshelves,block,0,Planks and books at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Room furniture (furniture/quark.json, shelf, study). Not in #c:bookshelves or #minecraft:enchantment_power_provider yet: requested"
+quark,quark:acacia_bookshelf,Acacia Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:bamboo_bookshelf,Bamboo Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:cherry_bookshelf,Cherry Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:dark_oak_bookshelf,Dark Oak Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:jungle_bookshelf,Jungle Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:mangrove_bookshelf,Mangrove Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
+quark,quark:spruce_bookshelf,Spruce Bookshelf,block,1,Planks and books at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_bookshelf: its materials open at Act 1 (#2512)
 quark,quark:*_ladder,Variant ladders,block,0,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
+quark,quark:acacia_ladder,Acacia Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:bamboo_ladder,Bamboo Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:cherry_ladder,Cherry Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:dark_oak_ladder,Dark Oak Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:jungle_ladder,Jungle Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:mangrove_ladder,Mangrove Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
+quark,quark:spruce_ladder,Spruce Ladder,block,1,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:*_ladder: its materials open at Act 1 (#2512)
 quark,quark:*_hedge,Hedges,block,0,Leaves and a log at the workbench,exile:workbench,construction,1,keep,none,,"Coverage (#1403): the pack's one hedge (Macaw's are hidden for every leaf): Quark's 16 for vanilla's and its own leaves, and Every Compat makes one for each modded leaf it detects (98 on 1 Dec). Bookshelves, ladders, hollow logs and vertical slabs are likewise whole for the 11 vanilla woods plus Quark's three, with Every Compat's copies for 42 to 50 modded woods"
+quark,quark:acacia_hedge,Acacia Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
+quark,quark:cherry_hedge,Cherry Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
+quark,quark:dark_oak_hedge,Dark Oak Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
+quark,quark:jungle_hedge,Jungle Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
+quark,quark:mangrove_hedge,Mangrove Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
+quark,quark:spruce_hedge,Spruce Leaf Hedge,block,1,Leaves and a log at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*_hedge: its materials open at Act 1 (#2512)
 quark,quark:hollow_*,Hollow logs,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family"
+quark,quark:hollow_acacia_log,Hollow Acacia Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_ancient_log,Hollow Ashen Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_cherry_log,Hollow Cherry Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_dark_oak_log,Hollow Dark Oak Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_jungle_log,Hollow Jungle Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_mangrove_log,Hollow Mangrove Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
+quark,quark:hollow_spruce_log,Hollow Spruce Log,block,1,Logs at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from quark:hollow_*: its materials open at Act 1 (#2512)
 quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace (vanilla family),exile:masonry_table,construction,1,keep,none,,"Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace"
 quark,quark:*_stool,Stools,block,0,Wool and a wooden slab at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Seat furniture; Handcrafted has no stools
 quark,quark:potted_*,Potted plants,block,0,A flower pot and the plant,exile:workbench,construction,1,keep,none,,
@@ -13,11 +49,12 @@ quark,quark:*_shingles*,Shingles,block,0,Fired terracotta at the masonry table,e
 quark,quark:shingles*,Shingles,block,0,Fired terracotta at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:*framed_glass*,Framed glass,block,1,Glass and iron at the workbench,exile:workbench,construction,5,keep,none,,Leaded glass for survivor and artificer builds
 quark,quark:*_shard,Glass shards,item,0,Broken glass drops shards (Glass Shard tweak),,,,keep,none,,"Shards remake glass: finite, nothing new"
-quark,quark:clear_shard,Clear shard,item,0,Broken glass,,,,keep,none,,
+quark,quark:clear_shard,Clear shard,item,1,Broken glass,,,,keep,none,,paced: material-acts-2
 quark,quark:dirty_*,Dirty glass,block,0,Found in ruins; soap cleans it,,,,keep,none,,Soap cleaning is the one soap (Supplementaries)
 quark,quark:*_frame_*,Dyed and glass item frames,block,0,Item frame and dye or glass pane at the workbench,exile:workbench,construction,1,keep,none,,
 quark,quark:extra/*,"Model variants (frames, pipe flare, totem)",item,0,Not items in play: render models,,,,keep,none,,Lang-only model ids
 quark,quark:*glass_item_frame,Glass item frames,item,0,Item frame and a glass pane at the workbench,exile:workbench,construction,1,keep,none,,"A see-through display surface (shop shelves, #26)"
+quark,quark:glowing_glass_item_frame,Glow Glass Item Frame,item,1,Item frame and a glass pane at the workbench,exile:workbench,construction,5,keep,none,,Split from quark:*glass_item_frame: its materials open at Act 1 (#2512)
 quark,quark:dyed_*item_frame,Dyed item frames,item,0,Item frame and dye,exile:workbench,construction,1,keep,none,,
 quark,quark:andesite_*,Andesite building blocks,block,0,Andesite at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
 quark,quark:diorite_*,Diorite building blocks,block,0,Diorite at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
@@ -30,11 +67,11 @@ quark,quark:mossy_cobblestone_*,Mossy cobblestone building blocks,block,0,Mossy 
 quark,quark:stone_*,Stone building blocks,block,0,Stone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
 quark,quark:smooth_stone_*,Smooth stone building blocks,block,0,Smooth stone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
 quark,quark:sandstone_*,Sandstone building blocks,block,0,Sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
-quark,quark:red_sandstone_*,Red sandstone building blocks,block,0,Red sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
+quark,quark:red_sandstone_*,Red sandstone building blocks,block,1,Red sandstone at the masonry table,exile:masonry_table,construction,5,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs); raised: its materials open at Act 1 (#2512)"
 quark,quark:cut_sandstone_*,Cut sandstone building blocks,block,0,Cut sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
-quark,quark:cut_red_sandstone_*,Cut red sandstone building blocks,block,0,Cut red sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
+quark,quark:cut_red_sandstone_*,Cut red sandstone building blocks,block,1,Cut red sandstone at the masonry table,exile:masonry_table,construction,5,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs); raised: its materials open at Act 1 (#2512)"
 quark,quark:smooth_sandstone_*,Smooth sandstone building blocks,block,0,Smooth sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
-quark,quark:smooth_red_sandstone_*,Smooth red sandstone building blocks,block,0,Smooth red sandstone at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
+quark,quark:smooth_red_sandstone_*,Smooth red sandstone building blocks,block,1,Smooth red sandstone at the masonry table,exile:masonry_table,construction,5,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs); raised: its materials open at Act 1 (#2512)"
 quark,quark:dirt_*,Dirt building blocks,block,0,Dirt at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
 quark,quark:brick_*,Brick building blocks,block,0,Brick at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
 quark,quark:mud_brick_*,Mud brick building blocks,block,0,Mud brick at the masonry table,exile:masonry_table,construction,1,keep,none,,"Quark stone variants (bricks, pillars, chiseled, slabs, stairs, walls, vertical slabs)"
@@ -46,14 +83,14 @@ quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace 
 quark,quark:polished_*,Polished stones,block,0,The stone at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:chiseled_*,Chiseled bricks,block,0,The bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:*_pillar,Pillars,block,0,The stone at the masonry table,exile:masonry_table,construction,1,keep,none,,
-quark,quark:mud_*,Mud lattice and pillar,block,0,Mud bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
+quark,quark:mud_*,Mud lattice and pillar,block,1,Mud bricks at the masonry table,exile:masonry_table,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
 quark,quark:sturdy_stone,Sturdy stone,block,0,Cobblestone at the masonry table,exile:masonry_table,construction,1,keep,none,,Blast-resistant cobble
 quark,quark:midori_*,Midori blocks,block,0,Moss paste at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:moss_paste,Moss paste,item,0,Moss at the workbench,exile:workbench,,,keep,none,,
 quark,quark:thatch*,Thatch,block,0,Wheat at the workbench,exile:workbench,construction,1,keep,none,,Survivor roofs (worldgen look). Mowzie's thatch_block is a second thatch: bosses family
-quark,quark:paper_*,Paper lanterns and walls,block,0,Paper and bamboo at the workbench,exile:workbench,construction,1,keep,none,,Japanese Palette
-quark,quark:paper_lantern,Paper lantern,block,0,"Paper, bamboo and a torch at the workbench",exile:workbench,construction,1,recipe,datapack,,"Recipe: torch instead of glowstone dust (glowstone is Nether, Act 4); data/quark/recipe/building/crafting/paper_lantern.json"
-quark,quark:bamboo_mat*,Bamboo mats,block,0,Bamboo at the workbench,exile:workbench,construction,1,keep,none,,
+quark,quark:paper_*,Paper lanterns and walls,block,1,Paper and bamboo at the workbench,exile:workbench,construction,5,keep,none,,Japanese Palette; raised: its materials open at Act 1 (#2512)
+quark,quark:paper_lantern,Paper lantern,block,1,"Paper, bamboo and a torch at the workbench",exile:workbench,construction,5,recipe,datapack,,"Recipe: torch instead of glowstone dust (glowstone is Nether, Act 4); data/quark/recipe/building/crafting/paper_lantern.json; paced: material-acts-2"
+quark,quark:bamboo_mat*,Bamboo mats,block,1,Bamboo at the workbench,exile:workbench,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
 quark,quark:cut_vine,Cut vine,block,0,Shear vines,,,,keep,none,,
 quark,quark:water_pink_petals,Petals on water,block,0,Pink petals placed on water,,,,keep,none,,
 quark,quark:jasper*,Jasper family,block,0,"Mined in the badlands, where world generation places it; the masonry table cuts it",exile:masonry_table,construction,1,worldgen,datapack,,"Stone family (#c:stones, base_stone_overworld). Quark no longer places it (Cluster Count 0); exile-ores places blobs in #minecraft:is_badlands, y 32-128 (#949)"
@@ -111,7 +148,7 @@ quark,quark:cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper,ex
 quark,quark:*cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper (weathering and waxed siblings),exile:masonry_table,construction,1,keep,none,,
 quark,quark:*_crate,Crop crates,block,0,Nine of the crop at the workbench,exile:workbench,construction,1,keep,none,,Compressed Blocks: crops stored as placeable blocks in stockpiles. Food family asked whether crates age like their crop (#84)
 quark,quark:golden_*_crate,Golden crop crates,block,2,Golden apples or carrots (gold),exile:workbench,construction,10,keep,none,,
-quark,quark:*_sack,Crop sacks,block,0,Nine of the item at the workbench,exile:workbench,construction,1,keep,none,,
+quark,quark:*_sack,Crop sacks,block,1,Nine of the item at the workbench,exile:workbench,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
 quark,quark:nether_wart_sack,Nether wart sack,block,4,Nether wart,exile:workbench,construction,22,keep,none,,
 quark,quark:gunpowder_sack,Gunpowder sack,block,0,Gunpowder,exile:workbench,construction,1,keep,none,,
 quark,quark:charcoal_block,Block of charcoal,block,0,Nine charcoal,exile:workbench,construction,1,retag,none,,#c:storage_blocks/charcoal; fuel 16000 ticks like the coal block (Quark default kept); fuel table owner to confirm
@@ -127,9 +164,13 @@ quark,quark:stone_brick_lamp,Quark stone brick lamp,block,-,Cut: one lamp family
 quark,quark:*corundum*,"Corundum crystals, panes and lamps",block,2,"Mined from crystal pockets world generation places, one colour per climate; clusters grow on the blocks",exile:workbench,construction,10,worldgen,datapack,,"exile-ores (#949), y 0-48: red badlands, orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black swamp. Quark's own placement stays off (dimensions list empty). A decor crystal for rockhounding; nothing in the pack uses alumina (materials.md)"
 quark,quark:*_boat,Boats and chest boats of Quark woods,item,0,Planks at the carpentry bench (same as the vanilla boat),exile:carpentry_bench,construction,1,keep,none,,Wood family members; act raised to the wood's act below
 quark,quark:azalea_*,Azalea wood family,block,0,Azalea trees (Quark replaces the azalea tree log); the carpentry bench,exile:carpentry_bench,logging,1,keep,none,,"Wood family: logs, planks, stairs, slab, fence, gate, door, trapdoor, button, plate, signs, boat. Every Compat completes other mods' sets"
+quark,quark:azalea_hanging_sign,Azalea Hanging Sign,block,1,Azalea trees (Quark replaces the azalea tree log); the carpentry bench,exile:carpentry_bench,logging,5,keep,none,,Split from quark:azalea_*: its materials open at Act 1 (#2512)
+quark,quark:azalea_hedge,Azalea Leaf Hedge,block,1,Azalea trees (Quark replaces the azalea tree log); the carpentry bench,exile:carpentry_bench,logging,5,keep,none,,Split from quark:azalea_*: its materials open at Act 1 (#2512)
 quark,quark:stripped_azalea_*,Stripped azalea,block,0,Azalea logs,exile:carpentry_bench,logging,1,keep,none,,
 quark,quark:flowering_azalea_*,Flowering azalea hedge and carpet,block,0,Flowering azalea leaves,exile:workbench,construction,1,keep,none,,
+quark,quark:flowering_azalea_hedge,Flowering Azalea Leaf Hedge,block,1,Flowering azalea leaves,exile:workbench,construction,5,keep,none,,Split from quark:flowering_azalea_*: its materials open at Act 1 (#2512)
 quark,quark:blossom_*,Blossom (trumpet) wood family,block,0,Blossom trees (dtquark grows them as Dynamic Trees); the carpentry bench,exile:carpentry_bench,logging,1,keep,none,,Wood family. Tree placement is the nature family's (dtquark)
+quark,quark:blossom_hanging_sign,Trumpet Hanging Sign,block,1,Blossom trees (dtquark grows them as Dynamic Trees); the carpentry bench,exile:carpentry_bench,logging,5,keep,none,,Split from quark:blossom_*: its materials open at Act 1 (#2512)
 quark,quark:stripped_blossom_*,Stripped blossom,block,0,Blossom logs,exile:carpentry_bench,logging,1,keep,none,,
 quark,quark:*_blossom_*,"Blossom leaves, saplings, hedges and carpets",block,0,Blossom trees by biome,exile:workbench,logging,1,keep,none,,
 quark,quark:ancient_*,Ancient (ashen) wood family,block,1,Ancient saplings from sniffers (dtquark seeds); the carpentry bench,exile:carpentry_bench,logging,5,keep,none,,Wood family. Ancient fruit no longer gives vanilla XP
@@ -162,12 +203,12 @@ quark,quark:crab_bucket*,Crab bucket,item,0,Catch a crab in a water bucket,,,,ke
 quark,quark:axolotl_bucket_*,Axolotl bucket variants,item,0,Vanilla axolotl bucket (Buckets Show Inhabitants model ids),,,,keep,none,,
 quark,quark:tropical_fish_bucket_*,Tropical fish bucket variants,item,0,Vanilla tropical fish bucket (model ids),,,,keep,none,,
 quark,quark:*_spawn_egg,Quark spawn eggs,item,0,Creative only,,,,hide,none,,Spawn eggs are creative only; hidden from EMI
-quark,quark:ender_watcher,Ender watcher,block,1,"Redstone, an ender eye and obsidian",exile:workbench,engineering,5,hook,core-hook,wiring (#22),"Redstone sensor: stays until Terraria-style wiring lands, then cut or rebuilt as a wiring sensor"
-quark,quark:redstone_randomizer,Redstone randomizer,block,1,"Redstone torch, prismarine crystals and stone",exile:workbench,engineering,5,hook,core-hook,wiring (#22),Wiring will need a random gate: this is the candidate model
-quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exile:workbench,engineering,22,hook,core-hook,wiring (#22),Player-only plate
-quark,quark:iron_button,Iron button,block,1,Iron and a wooden button,exile:workbench,engineering,5,hook,core-hook,wiring (#22),
-quark,quark:gold_button,Gold button,block,2,Gold and a wooden button,exile:workbench,engineering,10,hook,core-hook,wiring (#22),
-quark,quark:gravisand,Gravisand,block,1,Sand and an ender pearl,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Falls when powered
+quark,quark:ender_watcher,Ender watcher,block,1,"Redstone, an ender eye and obsidian",exile:workbench,engineering,5,hook,core-hook,wiring (#22),"Redstone sensor: stays until Terraria-style wiring lands, then cut or rebuilt as a wiring sensor. Tracked: #2498."
+quark,quark:redstone_randomizer,Redstone randomizer,block,1,"Redstone torch, prismarine crystals and stone",exile:workbench,engineering,5,hook,core-hook,wiring (#22),Wiring will need a random gate: this is the candidate model. Tracked: #2498.
+quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exile:workbench,engineering,22,hook,core-hook,wiring (#22),Player-only plate. Tracked: #2498.
+quark,quark:iron_button,Iron button,block,1,Iron and a wooden button,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Tracked: #2498.
+quark,quark:gold_button,Gold button,block,2,Gold and a wooden button,exile:workbench,engineering,10,hook,core-hook,wiring (#22),Tracked: #2498.
+quark,quark:gravisand,Gravisand,block,1,Sand and an ender pearl,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Falls when powered. Tracked: #2498.
 quark,quark:weather_sensor,Weather sensor,block,1,Redstone sensor,exile:workbench,engineering,5,hide,none,wiring (#22),No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 quark,quark:*_chest,Variant chests,block,-,Cut,,,,cut,config,minecraft:chest,"Variant Chests off; chests hold items, stockpiles hold blocks (#16)"
 quark,quark:trapped_*,Variant trapped chests,block,-,Cut,,,,cut,config,minecraft:trapped_chest,
@@ -272,7 +313,7 @@ supplementaries,supplementaries:cage*,Cage,block,1,Iron and iron bars at the for
 supplementaries,supplementaries:pedestal,Pedestal,block,0,Stone bricks at the masonry table,exile:masonry_table,construction,1,config,config,,Display surface. End-crystal enchanting power off (crystal_enchanting 0)
 supplementaries,supplementaries:item_shelf,Item shelf,block,-,Cut (wave 3): one wall shelf,,,,cut,config,handcrafted:oak_shelf,Handcrafted owns furniture; its shelves hold items for Commons' counters (#26)
 supplementaries,supplementaries:book_pile*,Book piles,block,0,Books placed on the ground,,,,keep,none,,
-supplementaries,supplementaries:notice_board,Notice board,block,0,Paper and planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"The surface for Commons' jobs, deeds and requests (#28, #38)"
+supplementaries,supplementaries:notice_board,Notice board,block,-,Cut: see replaced_by,,,,cut,datapack,exile_legends:notice_board,"Rule 1, #1365/#2146: one town notice board, Legends' world board of the town's asks; this one was decor only (no code read it)"
 supplementaries,supplementaries:blackboard,Blackboard,block,0,"Cobbled deepslate, a wooden slab and chalk at the carpentry bench",exile:carpentry_bench,construction,1,recipe,datapack,,"Recipe: cobbled deepslate (#c:cobblestones/deepslate) instead of blackstone, so the chalk-on-slate surface is Act 0 (#38)"
 supplementaries,supplementaries:way_sign*,Way signs,block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Road signs placed by players; the random worldgen signposts are off. Candidate surface for Commons' road links (#29)
 supplementaries,supplementaries:clock_block,Clock block,block,2,A clock (gold) and planks,exile:carpentry_bench,construction,10,keep,none,,Kept as decor though it sits in the redstone section: it shows the time in the world
@@ -286,6 +327,9 @@ supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
 supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
+supplementaries,supplementaries:sconce,Sconce,block,1,An iron nugget and a torch at the forge,exile:forge,smithing,5,keep,none,,Split from supplementaries:*sconce*: its materials open at Act 1 (#2512)
+supplementaries,supplementaries:sconce_glow,Glowlight Sconce,block,1,An iron nugget and a torch at the forge,exile:forge,smithing,5,keep,none,,Split from supplementaries:*sconce*: its materials open at Act 1 (#2512)
+supplementaries,supplementaries:sconce_green,Cupric Sconce,block,1,An iron nugget and a torch at the forge,exile:forge,smithing,5,keep,none,,Split from supplementaries:*sconce*: its materials open at Act 1 (#2512)
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*ender*,Ender sconces and lights,block,8,Ender (End),exile:forge,smithing,55,keep,none,,
 supplementaries,supplementaries:*nether_brass*,Nether brass sconces,block,4,Nether,exile:forge,smithing,22,keep,none,,
@@ -304,7 +348,7 @@ supplementaries,supplementaries:deepslate_lamp,Deepslate lamp,block,0,Deepslate 
 supplementaries,supplementaries:end_stone_lamp,End stone lamp,block,8,End stone and an end rod,exile:masonry_table,construction,55,keep,none,,
 supplementaries,supplementaries:redstone_lantern,Redstone lantern,block,1,Iron nugget and a redstone torch,exile:forge,smithing,5,keep,none,,"A lamp, not a circuit part: kept as decor"
 supplementaries,supplementaries:lapis_bricks*,Lapis bricks,block,3,Lapis,exile:masonry_table,construction,15,keep,none,,
-supplementaries,supplementaries:checker*,Checker blocks,block,0,Cobblestone and blackstone,exile:masonry_table,construction,1,keep,none,,Needs blackstone (Act 4) by its recipe; left as is (decor)
+supplementaries,supplementaries:checker*,Checker blocks,block,4,Cobblestone and blackstone,exile:masonry_table,construction,22,keep,none,,Needs blackstone (Act 4) by its recipe; raised: its materials open at Act 4 (#2512)
 supplementaries,supplementaries:ash*,"Ash, ash bricks",block,0,Ash falls from burnt wood and burning mobs; ash bricks are fired ash,exile:masonry_table,construction,1,keep,none,,Wood ash (#c:dusts/ash) is the in-world source of potash and lye: materials asked to make lye from it
 supplementaries,supplementaries:ashen_basalt,Ashen basalt,block,4,Basalt deltas (worldgen kept),,,,keep,none,,
 supplementaries,supplementaries:daub*,Daub and frames,block,0,Clay and straw,exile:carpentry_bench,construction,1,keep,none,,Wattle and daub: survivor villages
@@ -330,11 +374,11 @@ supplementaries,supplementaries:blaze_rod,Placed blaze rod,block,4,A blaze rod p
 supplementaries,supplementaries:breeze_rod,Placed breeze rod,block,3,A breeze rod placed,,,,hide,datapack,,Kept: placed form of minecraft:breeze_rod (trial chambers); hidden from EMI
 supplementaries,supplementaries:gunpowder,Gunpowder trail,block,0,Gunpowder placed on the ground,,,,hide,datapack,,"Kept: a lit fuse line, the placed form of minecraft:gunpowder; hidden from EMI"
 supplementaries,supplementaries:antique_ink,Antique ink,item,0,Fishing treasure,,,,keep,none,,Ages books and maps (decor)
-supplementaries,supplementaries:altimeter,Depth meter,item,1,Copper and redstone at the survey desk,exile:survey_desk,exploration,5,keep,none,,A survey tool: shows your depth (Exploration)
+supplementaries,supplementaries:altimeter,Depth meter,item,1,Merged into tide:depth_meter,,,,merge,datapack,tide:depth_meter,"Rule 1 (#1364): the same depth readout twice. Tide's depth meter is the pack's: the fish finder and the GPS combination take it, it already took Terra Curio's, and it is the survey's depth instrument (exile_core:survey/depth). Supplementaries' recipe is off"
 supplementaries,supplementaries:speedometer*,Speedometer,item,-,Cut (wave 3): one speedometer,,,,cut,datapack,create:speedometer,No recipe in 4.1.4; hidden. Create's gauge is the pack's speed meter
 supplementaries,supplementaries:quiver*,Quiver,item,1,Leather at the loom,exile:loom,tailoring,5,keep,none,,Holds arrows for Tinkers bows (Curios). Gear family to confirm
 supplementaries,supplementaries:rope_arrow,Rope arrow,item,0,An arrow and rope,exile:workbench,archery,1,keep,none,,
-supplementaries,supplementaries:flute,Flute,item,0,Bamboo,exile:carpentry_bench,,,keep,none,,Calls pets home
+supplementaries,supplementaries:flute,Flute,item,1,Bamboo,exile:carpentry_bench,,,keep,none,,Calls pets home; paced: material-acts-2
 supplementaries,supplementaries:bubble_*,Bubble blower,item,1,Iron and soap,exile:workbench,,,keep,none,,Temporary bubble blocks: a building aid
 supplementaries,supplementaries:soap,Soap (the one soap),item,1,"Lye (Act 1), fat and water at the alchemy bench",exile:alchemy_bench,alchemy,5,recipe,datapack,,"Recipe: water, two lye (#c:dusts/potassium_hydroxide) and pork fat (#c:foods/raw_pork). One way: lye makes soap, nothing makes lye from soap. Cleans dyed blocks, maps and dirty glass; hygiene (#16, #21)"
 supplementaries,supplementaries:soap_*,Soap block and soapy water,block,1,Soap,exile:alchemy_bench,alchemy,5,keep,none,,

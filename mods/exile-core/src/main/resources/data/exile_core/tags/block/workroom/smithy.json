@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "tconstruct:tinkers_anvil", "required": false },
+    { "id": "exile_tinkers:steel_anvil", "required": false },
+    { "id": "exile_tinkers:gunsmith_vise", "required": false },
+    { "id": "exile_tinkers:assembly", "required": false }
+  ]
+}

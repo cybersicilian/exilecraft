@@ -1,0 +1,269 @@
+{
+ "model": "thrummother_drone",
+ "fps": 20,
+ "springs": {},
+ "clips": {
+  "idle": {
+   "length": 0.2,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ],
+      "drone_body": {
+       "position": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "ease": "linear",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       -45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       45
+      ],
+      "drone_body": {
+       "position": [
+        0,
+        0.4,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "linear",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ],
+      "drone_body": {
+       "position": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "dart_windup": {
+   "length": 0.6,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ]
+     }
+    },
+    {
+     "t": 0.3,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       -45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       45
+      ],
+      "drone_body": [
+       -25,
+       0,
+       0
+      ],
+      "drone_abdomen": [
+       -35,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ],
+      "drone_body": [
+       -30,
+       0,
+       0
+      ],
+      "drone_abdomen": [
+       -45,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "dart": {
+   "length": 0.4,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ],
+      "drone_body": [
+       -30,
+       0,
+       0
+      ],
+      "drone_abdomen": [
+       -45,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.1,
+     "ease": "out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       -45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       45
+      ],
+      "drone_body": [
+       15,
+       0,
+       0
+      ],
+      "drone_abdomen": [
+       40,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       45
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       -45
+      ]
+     }
+    }
+   ]
+  },
+  "death": {
+   "length": 1.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "ease": "in_out",
+     "pose": {
+      "drone_wing_l": [
+       0,
+       0,
+       -20
+      ],
+      "drone_wing_r": [
+       0,
+       0,
+       20
+      ],
+      "drone_body": [
+       0,
+       0,
+       180
+      ],
+      "drone_root": {
+       "position": [
+        0,
+        -2,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

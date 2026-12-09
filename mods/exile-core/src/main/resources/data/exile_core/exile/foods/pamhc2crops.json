@@ -1,0 +1,632 @@
+{
+  "pamhc2crops:alfalfaitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:aloeitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:amaranthitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:arrowrootitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:artichokeitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:bakedarrowrootitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedcassavaitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedjicamaitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedparsnipitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedrutabagaitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedsunchokeitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedtaroitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedturnipitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:bakedwaterchestnutitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:blackberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:broccoliitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:brusselsproutitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:calabashitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:candleberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:caulifloweritem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:celeryitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:chiaitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:chickpeaitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:cloudberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:elderberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:hotteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2crops:huckleberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:jicamaitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:juniperberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:kaleitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:kohlrabiitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:leekitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:lentilitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:milletitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:mulberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:mustardseedsitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:okraitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:parsnipitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:peasitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:quinoaitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:radishitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:raspberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:rhubarbitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:roastedgarlicitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedkohlrabiitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedleekitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedmushroomitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedonionitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedpeanutitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedradishitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedrhubarbitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:roastedscallionitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2crops:rutabagaitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:ryeitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:scallionitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:sesameseedsitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:sorghumitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:soybeanitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "pamhc2crops:spiceleafitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:spinachitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:sunchokeitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:taroitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:tomatilloitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:turnipitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:waterchestnutitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:whitemushroomitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:wintersquashitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:wolfberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:yuccaitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:zucchiniitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  }
+}

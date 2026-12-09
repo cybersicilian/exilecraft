@@ -58,6 +58,16 @@ class BedRightsTest {
     }
 
     @Test
+    void aBedTheWorldMadeIsNotSleptInForThat() {
+        HouseScan.House h = house(HouseTest.twoRooms());
+        Map<Pos, Long> made = Map.of(BED, BedRights.ALWAYS);
+        assertFalse(BedRights.slept(BedRights.firstRoom(h), BED, made, 10), "an inn's free bed is free to let");
+        Map<Pos, Long> nights = Map.of(BED, BedRights.ALWAYS, new Pos(2, 2, 2), 12L);
+        assertTrue(BedRights.slept(BedRights.firstRoom(h), BED, nights, 10), "a night kept beside it holds its room");
+        assertTrue(BedRights.worldMade(h, BED, nights), "the nights don't unmake the world's bed");
+    }
+
+    @Test
     void aLeaseHoldsForItsRoomAndRunsOn() {
         java.util.Set<Pos> room = BedRights.firstRoom(house(HouseTest.twoRooms()));
         assertTrue(BedRights.inRoom(room, BED, new Pos(4, 1, 4)), "the bed moved across the rented room");

@@ -453,10 +453,10 @@
     },
     {
       "id": "createaddition:alternator",
-      "act": 5,
+      "act": 3,
       "change": "recipe",
       "skill": "engineering",
-      "level": 30,
+      "level": 15,
       "station": "create:mechanical_crafter"
     },
     {
@@ -611,10 +611,10 @@
     },
     {
       "id": "createaddition:electric_motor",
-      "act": 5,
+      "act": 3,
       "change": "recipe",
       "skill": "engineering",
-      "level": 30,
+      "level": 15,
       "station": "create:mechanical_crafter"
     },
     {
@@ -672,10 +672,10 @@
     },
     {
       "id": "createaddition:electrum_spool",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "smithing",
-      "level": 10,
+      "level": 15,
       "station": "create:mechanical_mixer"
     },
     {
@@ -706,10 +706,10 @@
     },
     {
       "id": "createaddition:gold_spool",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 10,
+      "level": 15,
       "station": "createaddition:rolling_mill"
     },
     {
@@ -869,7 +869,7 @@
     {
       "id": "createbiomass:mechanical_fertilizer",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "farming",
       "level": 5,
       "station": "create:mechanical_mixer"
@@ -1757,6 +1757,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:electrolysis_cell",
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:geothermal_vent",
       "act": 7,
       "change": "keep"
@@ -1778,10 +1786,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2150,7 +2158,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:flare_stack",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -2158,7 +2166,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:flare_stack_pipe",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -2405,10 +2413,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:power_meter",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2668,10 +2676,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transfer_switch",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {

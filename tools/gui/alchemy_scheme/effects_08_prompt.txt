@@ -1,0 +1,24 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./effects_08.png in the current directory and stop. Do not write code to draw it.
+
+The image: a sprite sheet of Minecraft-style pixel-art SYMBOLS for an alchemist's brews, as if each were a 12x12 pixel icon drawn by Mojang and enlarged with hard square pixels. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no letters, no numbers, no text, no frames, no circles or badges behind them, no drop shadows. 5 columns by 4 rows, every symbol centred in its own equal cell and filling about 70% of it, none touching a neighbour. Each symbol is one bold, simple, readable object with a strong silhouette that reads at 12 pixels, a one-pixel dark outline in the darkest shade of its own colour (never pure black), light from the top left, 3 or 4 clear shades per colour, at most three colours, one bright accent. No gradients, no dithering, no noise, no blur. No magenta or pink in any symbol (use rose or coral red for anything pink).
+Symbols, left to right, top to bottom:
+1 a green branch hanging with two red fruits;
+2 a tiny bonsai tree in a clay pot;
+3 two twigs bound together with a twist of twine, a leaf sprouting;
+4 a cut tree stump with rings on its top;
+5 a log with its bark peeled back, pale wood showing;
+6 a stem of blue-purple wolfsbane flowers;
+7 two white fangs with a drop of red blood;
+8 a half sun rising with short golden rays;
+9 a black spider with red eyes;
+10 a small brown deer leaping;
+11 a gecko clinging upside down, seen from above;
+12 a green-black ender eye;
+13 an orange eye with a molten lava iris;
+14 a red drop on a white fang;
+15 an iron gauntlet with a red gem;
+16 a pale screaming face;
+17 a black wither rose;
+18 a yellow and black wasp stinger;
+19 a yellow sun over a green running leaf;
+20 a grey gravestone with green moss and a flower;

@@ -1,18 +1,21 @@
 package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile.rules.world.AirEvolution;
+import com.cybersicilian.exile.rules.world.AirMix;
+import com.cybersicilian.exile.rules.world.AirMix.Compound;
+import com.cybersicilian.exile.rules.world.AirMix.Mix;
 import com.cybersicilian.exile.rules.world.AirModel;
-import com.cybersicilian.exile.rules.factory.MachineBoost;
 import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.api.PollutionAccess;
-import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.LongToDoubleFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -34,6 +37,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * last sampled rate, or the table's default if it was never sampled. Heavy air withers leaves the same way, by a few
  * random columns per chunk and step ({@link #wither}), and nests found in the same block entity pass blight and creep
  * ({@link NestBlight}).
+ *
+ * <p>Compounds (#977): each emitter's air is split by its block's mix ({@link AirMixes}) and every compound is stepped
+ * beside the total ({@link AirMix}); scrubbers and the land take from each compound by its share, and a scrubber turns
+ * the sulphur dioxide it takes into acid ({@link ScrubberBlockEntity#caught}).</p>
  */
 public final class PollutionService implements PollutionAccess {
     public static final PollutionService INSTANCE = new PollutionService();
@@ -84,30 +91,52 @@ public final class PollutionService implements PollutionAccess {
 
     /** The air each chunk's emitters add in one step (negative where scrubbers win). */
     public Map<Long, Double> emission(ServerLevel level) {
-        return scan(level, null);
+        return scan(level, null).total();
     }
+
+    /** One scan's findings: net air per chunk, each compound's emission, what scrubbers take, and the scrubbers. */
+    private record Scan(Map<Long, Double> total, Map<Compound, Map<Long, Double>> emitted, Map<Long, Double> scrubbed,
+                        List<Catch> scrubbers) {}
+
+    /** A scrubber and the air it takes per step. */
+    private record Catch(ScrubberBlockEntity scrubber, double perStep) {}
 
     /**
      * One pass over the ticking chunks' block entities: the air their emitters add this step, and (into {@code nests},
      * when given) where the table's nests stand, so blight and creep cost no second scan.
      */
-    private Map<Long, Double> scan(ServerLevel level, @javax.annotation.Nullable List<BlockPos> nests) {
+    private Scan scan(ServerLevel level, @javax.annotation.Nullable List<BlockPos> nests) {
         PollutionTable table = PollutionTable.INSTANCE;
         AirModel.Params p = table.model();
-        Map<Long, Double> out = new HashMap<>();
+        Map<Long, Double> out = new HashMap<>(), scrubbed = new HashMap<>();
+        Map<Compound, Map<Long, Double>> emitted = new EnumMap<>(Compound.class);
+        List<Catch> scrubbers = new ArrayList<>();
+        Scan scan = new Scan(out, emitted, scrubbed, scrubbers);
         Map<Long, LevelChunk> chunks = loaded.get(level.dimension());
-        if (chunks == null) return out;
+        if (chunks == null) return scan;
         boolean findNests = nests != null && table.hasNests();
         for (Map.Entry<Long, LevelChunk> c : chunks.entrySet()) {
             if (!level.shouldTickBlocksAt(c.getKey())) continue;
             for (BlockEntity be : c.getValue().getBlockEntities().values()) {
-                PollutionTable.Row row = table.rowFor(be.getBlockState());
-                MachineBoost boost = MachineBoosts.get(be);   // a seated shard or core scales the smoke (#1116)
-                if (row != null || !boost.empty()) out.merge(c.getKey(), p.perStep(table.emitted(row, boost.pollution())), Double::sum);
+                PollutionTable.Row row = table.rowFor(be);
+                // Smoke follows draw: a seated shard or core, or Overclock, scales it (#1116, #2490 M2).
+                var upgrades = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(be);
+                if (row != null || upgrades.count() > 0) {
+                    double a = p.perStep(table.emitted(row, upgrades.draw()));
+                    out.merge(c.getKey(), a, Double::sum);
+                    if (a > 0) {
+                        long k = c.getKey();
+                        AirMix.split(a, AirMixes.INSTANCE.smoke(be))
+                                .forEach((cmp, v) -> emitted.computeIfAbsent(cmp, x -> new HashMap<>()).merge(k, v, Double::sum));
+                    } else if (a < 0) {
+                        scrubbed.merge(c.getKey(), -a, Double::sum);
+                        if (be instanceof ScrubberBlockEntity s) scrubbers.add(new Catch(s, -a));
+                    }
+                }
                 if (findNests && table.nest(be.getBlockState()) != null) nests.add(be.getBlockPos());
             }
         }
-        return out;
+        return scan;
     }
 
     /**
@@ -118,11 +147,16 @@ public final class PollutionService implements PollutionAccess {
         PollutionData data = PollutionData.get(level);
         AirModel.Params p = PollutionTable.INSTANCE.model();
         List<BlockPos> nests = new ArrayList<>();
-        Map<Long, Double> emitted = scan(level, nests);
+        Scan scan = scan(level, nests);
         found.put(level.dimension(), List.copyOf(nests));
-        data.addCumulative(AirEvolution.emitted(emitted));
-        Map<Long, Double> next = AirModel.step(data.air(), emitted, k -> p.perStep(landRate(level, k)), p);
-        Map<Long, Double> rates = land.get(level.dimension());
+        data.addCumulative(AirEvolution.emitted(scan.total()));
+        Map<Long, Double> landMemo = new HashMap<>();
+        LongToDoubleFunction land = k -> landMemo.computeIfAbsent(k, key -> p.perStep(landRate(level, key)));
+        Map<Long, Double> next = AirModel.step(data.air(), scan.total(), land, p);
+        for (Catch c : scan.scrubbers())   // by the shares before the step, as the compounds are scrubbed
+            c.scrubber().caught(c.perStep() * data.shares(chunk(c.scrubber().getBlockPos())).getOrDefault(Compound.SULPHUR_DIOXIDE, 0.0));
+        data.setMix(AirMix.step(data.mix(), scan.emitted(), scan.scrubbed(), land, p));
+        Map<Long, Double> rates = this.land.get(level.dimension());   // the field, not the step's land function
         if (rates != null) rates.keySet().retainAll(next.keySet());
         data.set(next);
         wither(level, next);
@@ -201,14 +235,59 @@ public final class PollutionService implements PollutionAccess {
     }
 
     @Override
-    public double cropGrowth(Level level, BlockPos pos) { return PollutionTable.INSTANCE.effects().cropGrowth(airAt(level, pos)); }
+    public double cropGrowth(Level level, BlockPos pos) {
+        return PollutionTable.INSTANCE.effects().cropGrowth(compoundAt(level, pos, Compound.SOOT)); // soot shades and coats leaves (#2639)
+    }
+
+    /**
+     * How much of one compound the air at {@code pos} holds (#2639): the chunk's air times that compound's share. Air
+     * kept before compounds were (no mix) reads as the fallback mix.
+     */
+    public double compoundAt(Level level, BlockPos pos, Compound c) {
+        if (!(level instanceof ServerLevel sl)) return 0;
+        PollutionData data = PollutionData.get(sl);
+        long at = chunk(pos);
+        double total = data.at(at);
+        if (total <= 0) return 0;
+        Map<Compound, Double> shares = data.shares(at);
+        double share = shares.isEmpty() ? AirMixes.INSTANCE.fallback().shares().getOrDefault(c, 0.0) : shares.getOrDefault(c, 0.0);
+        return total * share;
+    }
 
     @Override
     public void addAir(Level level, BlockPos pos, double amount) {
+        addAir(level, pos, amount, AirMixes.INSTANCE.fallback());
+    }
+
+    /** Adds air of a known makeup at {@code pos} now (negative scrubs by shares), counted into the cumulative total. */
+    public void addAir(Level level, BlockPos pos, double amount, Mix makeup) {
         if (!(level instanceof ServerLevel sl)) return;
         PollutionData data = PollutionData.get(sl);
-        data.add(chunk(pos), amount);
+        data.add(chunk(pos), amount, makeup);
         data.addCumulative(amount);
+    }
+
+    /**
+     * Moves up to {@code amount} of air from {@code src}'s chunk in {@code from} to {@code dst}'s chunk in {@code to}
+     * (a factory venting its room, #2640), keeping its makeup: the source's shares go with it (air with none on record
+     * goes as the default mix). Nothing new is emitted, so the cumulative total doesn't move. Returns the air moved.
+     */
+    public double move(Level from, BlockPos src, Level to, BlockPos dst, double amount) {
+        if (!(from instanceof ServerLevel a) || !(to instanceof ServerLevel b) || amount <= 0) return 0;
+        PollutionData in = PollutionData.get(a);
+        long at = chunk(src);
+        double moved = Math.min(amount, in.at(at));
+        if (moved <= 0) return 0;
+        Map<Compound, Double> shares = in.shares(at);
+        Mix makeup = shares.isEmpty() ? AirMixes.INSTANCE.fallback() : Mix.of(shares);
+        in.add(at, -moved);
+        PollutionData.get(b).add(chunk(dst), moved, makeup);
+        return moved;
+    }
+
+    /** Each compound's share of the air in {@code pos}'s chunk (#977); empty where it has none on record. */
+    public Map<Compound, Double> shares(Level level, BlockPos pos) {
+        return level instanceof ServerLevel sl ? PollutionData.get(sl).shares(chunk(pos)) : Map.of();
     }
 
     @Override
@@ -241,7 +320,7 @@ public final class PollutionService implements PollutionAccess {
         double rate = 0;
         if (c != null) {
             for (BlockEntity be : c.getBlockEntities().values()) {
-                PollutionTable.Row row = PollutionTable.INSTANCE.rowFor(be.getBlockState());
+                PollutionTable.Row row = PollutionTable.INSTANCE.rowFor(be);
                 if (row != null && row.perMinute() > rate) {
                     rate = row.perMinute();
                     best = be.getBlockPos();

@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:conch_sling",
+  "act": 0,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:bow_grip"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ]
+}

@@ -33,6 +33,22 @@ class TurretsTest {
     }
 
     @Test
+    void priorityPicksFliersOrTheStrongestOrTheNearest() {
+        Candidate raider = new Candidate(12, 0, 0, true, true, false, 20);
+        Candidate bat = new Candidate(9, 4, 0, false, true, true, 6);
+        Candidate ogre = new Candidate(14, 0, 0, false, true, false, 80);
+        Candidate near = new Candidate(3, 0, 0, false, true, false, 10);
+        List<Candidate> c = List.of(raider, bat, ogre, near);
+        assertEquals(0, Turrets.pick(c, 16, Turrets.Priority.RAIDERS));
+        assertEquals(1, Turrets.pick(c, 16, Turrets.Priority.FLIERS));
+        assertEquals(2, Turrets.pick(c, 16, Turrets.Priority.STRONGEST));
+        assertEquals(3, Turrets.pick(c, 16, Turrets.Priority.NEAREST));
+        // With no flier in reach, fliers-first falls back to raiders first.
+        assertEquals(0, Turrets.pick(List.of(raider, ogre, near), 16, Turrets.Priority.FLIERS));
+        assertEquals(Turrets.Priority.RAIDERS, Turrets.Priority.STRONGEST.next());
+    }
+
+    @Test
     void yawFollowsMinecraftsConvention() {
         assertEquals(0f, Turrets.aim(0, 0, 10, 3, 0).yaw(), 1e-4);      // +Z (south)
         assertEquals(90f, Turrets.aim(-10, 0, 0, 3, 0).yaw(), 1e-4);    // -X (west)

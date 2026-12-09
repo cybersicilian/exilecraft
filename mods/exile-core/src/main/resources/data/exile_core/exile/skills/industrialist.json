@@ -1,6 +1,7 @@
 {
   "skill": "industrialist",
   "area": "super",
+  "importance": 1,
   "discovered": "New skill: Industrialist. The noise is how you know it works.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -41,7 +42,8 @@
     {
       "stat": "industrialist.learning",
       "at99": 0.25,
-      "text": "Industrialist skills train faster"
+      "text": "Industrialist skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -68,22 +70,60 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "grinding_gears",
+          "name": "Grinding Gears",
+          "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: when a machine within 32 blocks stalls under too much load, you hear it grind to a stop from where it stands."
+        },
+        {
+          "id": "lockout",
+          "name": "Lockout",
+          "text": "tag a machine and nobody but you can work it or take it down until you take the tag off",
+          "level": 10,
+          "needs": "a name tag",
+          "how": "Crouch and use a name tag on a machine to hang it there; nobody else can work it or break it. Crouch with an empty hand to take the tag back."
+        },
+        {
           "id": "hard_hat",
           "name": "Hard Hat",
           "text": "falling blocks and moving machinery never hurt you",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: falling blocks and moving machinery never hurt you."
+        },
+        {
+          "id": "spoil_heap",
+          "name": "Spoil Heap",
+          "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand",
+          "level": 25,
+          "needs": "a digging tool",
+          "how": "Works by itself: stone, gravel and dirt you dig pile at your feet instead of your pack; crouch over the heap to gather it."
         },
         {
           "id": "straight_in_the_bin",
           "name": "Straight in the Bin",
-          "text": "stand on a container and what you break goes into it",
-          "level": 50
+          "text": "what you break goes into the store you stand on: items into a chest, blocks into a stockpile",
+          "level": 40,
+          "needs": "a container under your feet",
+          "how": "Stand on a chest or other container and break blocks; their drops go into it."
+        },
+        {
+          "id": "tailings",
+          "name": "Tailings",
+          "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements",
+          "level": 65,
+          "needs": "a digging tool",
+          "how": "Works by itself: what you mine, fell or strip leaves a trace dust."
         },
         {
           "id": "controlled_blast",
           "name": "Controlled Blast",
           "text": "blasts within 16 blocks of you never break machines or containers, or the goods lying about",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: blasts within 16 blocks of you spare machines, containers and goods lying about."
         }
       ]
     }

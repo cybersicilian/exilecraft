@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.vermin;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.FoodStamp;
@@ -15,8 +16,8 @@ import net.minecraft.world.phys.AABB;
 /**
  * What a rat does to food it reaches. Exile Core keeps freshness as a batch day on the stack (FoodStamp), so a rat
  * ages a stamped stack by {@link VerminRules#SPOIL_DAYS}; a stack with no stamp has no freshness to take, so the rat
- * eats one item instead. Stockpiles (Core's StockpileAccess) are not live yet (#16), so stores are containers and
- * food lying on the ground.
+ * eats one item instead. Stores are containers, stockpile cells (Core's StockpileAccess, where the rat eats one
+ * item) and food lying on the ground.
  */
 public final class VerminFood {
     private VerminFood() {}
@@ -36,6 +37,10 @@ public final class VerminFood {
                 c.setChanged();
                 return true;
             }
+        }
+        // a stockpile cell: piles hold bare items with no freshness to take, so the rat eats one
+        if (!(be instanceof Container) && !ExileServices.stockpiles().take(level, pos, pos, VerminFood::isFood, 1, false).isEmpty()) {
+            return true;
         }
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5), e -> isFood(e.getItem()))) {
             ItemStack stack = item.getItem().copy();

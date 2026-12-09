@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.Locale;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,7 +23,7 @@ final class BuyCritters implements Verb {
         String key = c.tally(false);
         if (c.used(key) >= Math.max(1, c.spec().perDay())) return Component.translatable("exile_commons.verb.buy_critters.full");
         if (!Verbs.payFromTreasury(c, Verbs.price(c, c.spec().copper()))) {
-            Cue.no(c.player(), c.entity());
+            Cue.no(c.player(), c.entity(), Why.EMPTY);
             return Component.translatable("exile_commons.verb.buy_critters.broke");
         }
         c.use(key);

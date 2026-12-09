@@ -16,7 +16,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * The Cook's Table's view of its kitchen (food tab: Building a kitchen), the {@link WorkshopScanner} with the
  * {@code kitchen/} prefix: a block is an appliance when it is in {@code exile_core:kitchen/appliances}; its kinds are
  * the {@code exile_core:kitchen/<kind>} tags it is in (oven, stove, pot, prep, storage, ...), so Farmer's Delight,
- * Create and our own blocks join by tag alone. An appliance in no kind tag is a counter.
+ * Create and our own blocks join by tag alone, when they touch the table, touch one that does, or stand in its room. An
+ * appliance in no kind tag is a counter.
  */
 public final class KitchenScanner {
     static final String PREFIX = "kitchen/";

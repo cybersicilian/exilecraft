@@ -63,11 +63,13 @@ public final class Words {
      * Server to client: open a parchment with these lines (the client lays them out into pages). Those from {@code from}
      * on are in {@code heard}'s tongue; a title and its author before them are in ours.
      */
-    public record Read(List<Component> lines, Heard heard, int from) implements CustomPacketPayload {
+    public record Read(List<Component> lines, Heard heard, int from, boolean sheet) implements CustomPacketPayload {
         public static final Type<Read> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "read"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Read> CODEC = StreamCodec.composite(
                 ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list(MAX_LINES)), Read::lines,
-                Heard.CODEC, Read::heard, ByteBufCodecs.VAR_INT, Read::from, Read::new);
+                Heard.CODEC, Read::heard, ByteBufCodecs.VAR_INT, Read::from, ByteBufCodecs.BOOL, Read::sheet, Read::new);
+
+        public Read(List<Component> lines, Heard heard, int from) { this(lines, heard, from, false); }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -107,10 +109,18 @@ public final class Words {
 
     /** A document whose lines from {@code from} on are in another tongue. */
     public static void read(ServerPlayer player, List<? extends Component> lines, Heard heard, int from) {
+        read(player, lines, heard, from, false);
+    }
+
+    /**
+     * The same; with {@code sheet}, a letter or note: one folded sheet that unfolds in the player's hands, Skyrim's
+     * way ({@code cue.client.LetterScreen}, #2272), rather than a book's pages.
+     */
+    public static void read(ServerPlayer player, List<? extends Component> lines, Heard heard, int from, boolean sheet) {
         if (lines.isEmpty()) return;
         List<Component> out = new ArrayList<>(lines.subList(0, Math.min(lines.size(), MAX_LINES)));
-        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.6f, 1.0f);
-        ToClient.send(player, new Read(out, heard, from));
+        player.playNotifySound(sheet ? SoundEvents.BOOK_PUT : SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.6f, sheet ? 1.3f : 1.0f);
+        ToClient.send(player, new Read(out, heard, from, sheet));
     }
 
     public static void read(ServerPlayer player, Component... lines) { read(player, List.of(lines)); }

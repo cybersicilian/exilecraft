@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Night soil: what going leaves (Design tab: Climate, soil and living things, manure restores the soil). Spread on a
  * crop it works as half a bone meal (each use has {@link #STRENGTH} odds of a growth step, through vanilla's bone meal
- * so other mods' hooks still fire); in a composter it is a sure layer. When the soil's N-P-K lands, it becomes a
- * nitrogen and phosphorus source there.
+ * so other mods' hooks still fire); in a composter it is a sure layer. It is also a nitrogen and phosphorus source for
+ * the soil under the crop (#2501: {@code soil/SoilFertility}, amounts in {@code data/exile_core/exile/soil/default.json}).
  */
 public final class NightSoilItem extends Item {
     static final double STRENGTH = 0.5;

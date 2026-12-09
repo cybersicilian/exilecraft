@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:bell_rope_lash",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    {
+      "item": "exile_frontier:bell_shard"
+    },
+    {
+      "item": "minecraft:lead"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 2,
+      "tag": "c:dusts/ilmenite"
+    },
+    {
+      "count": 1,
+      "tag": "minecraft:coals"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 100,
+      "tag": "c:argon"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "count": 1,
+        "id": "celestech:titanium_ingot"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:plasma_arc_furnace"
+}

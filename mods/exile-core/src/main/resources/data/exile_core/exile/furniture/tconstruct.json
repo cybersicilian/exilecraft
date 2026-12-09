@@ -24,10 +24,10 @@
     "act": 1
   },
   "tconstruct:tinkers_anvil": {
-    "category": "workbench",
+    "category": "anvil",
     "value": 8,
     "room": "workshop",
-    "act": 3
+    "act": 1
   },
   "tconstruct:scorched_anvil": {
     "category": "workbench",

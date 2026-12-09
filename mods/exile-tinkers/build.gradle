@@ -154,11 +154,17 @@ dependencies {
     // root build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly project(':exile-frontier')
     localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
+    // And Exile Ramps (its Wake Road's cart ramps), or the GameTest server stops at mod loading.
+    localRuntime project(':exile-ramps')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
     // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
     compileOnly project(':exile-commons')
     localRuntime project(':exile-commons')
     localRuntime project(':exile-core')
+    // And Monster Expansion (boss/parts, #890).
+    localRuntime project(':monster-expansion')
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
     // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the root build.
     if (project.hasProperty('withTide')) {

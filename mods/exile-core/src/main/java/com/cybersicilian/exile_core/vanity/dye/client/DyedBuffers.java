@@ -51,7 +51,11 @@ public final class DyedBuffers implements MultiBufferSource {
      * when {@code wearer} is a player with a dye in that row. Pair with {@link #end}.
      */
     public static MultiBufferSource begin(MultiBufferSource buffer, PoseStack pose, LivingEntity wearer, EquipmentSlot slot) {
-        Place row = Place.over(slot);
+        return begin(buffer, pose, wearer, Place.over(slot));
+    }
+
+    /** {@link #begin(MultiBufferSource, PoseStack, LivingEntity, EquipmentSlot)} for a vanity row by place (none: undyed). */
+    public static MultiBufferSource begin(MultiBufferSource buffer, PoseStack pose, LivingEntity wearer, Place row) {
         MultiBufferSource dyed = row == null ? buffer : wrap(buffer, pose, wearer, row, BODY_BOTTOM, BODY_TOP);
         if (dyed != buffer) {
             CapturedBuffers.swap(dyed);

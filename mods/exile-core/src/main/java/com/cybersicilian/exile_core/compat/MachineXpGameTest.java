@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import java.util.ArrayList;
@@ -60,5 +61,15 @@ public final class MachineXpGameTest {
             MachineXpTable.INSTANCE.override(STAND_IN, replaced);
             MockPlayers.leave(player);
         }
+    }
+
+    /** A machine's first run of a recipe {@code recipe_skills} names trains that skill, else Engineering (#99). */
+    @GameTest(template = "empty")
+    public static void aFirstRunTrainsTheRecipesSkill(GameTestHelper helper) {
+        helper.assertTrue(MachineBuilding.skillOf(ResourceLocation.fromNamespaceAndPath("create", "milling/wool")) == Skill.TAILORING,
+                "milling wool is spinning: Tailoring");
+        helper.assertTrue(MachineBuilding.skillOf(ResourceLocation.fromNamespaceAndPath("create", "pressing/iron_ingot")) == Skill.ENGINEERING,
+                "any other machine recipe: Engineering");
+        helper.succeed();
     }
 }

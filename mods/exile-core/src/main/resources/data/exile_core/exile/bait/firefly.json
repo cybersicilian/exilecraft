@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): a netted firefly glows on the hook; fish come faster and the better ones notice.",
+  "entity": "naturalist:firefly",
+  "speed_bonus": 1,
+  "luck_bonus": 1
+}

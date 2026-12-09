@@ -129,8 +129,11 @@ Materials tab "Smithing"). No menu: heat, strike and quench where the metal is. 
    Masterwork's socket is never taken back). A graded part shows its grade in the slot (`forge/client/PartGradeMarks`:
    one dark mark Rough, one light Fine, two Superior, three gold Masterwork).
 
-The steel anvil (`SteelAnvilBlock`) has no menu and doesn't fall; recipe like the vanilla anvil's from steel blocks
-and ingots (`recipe/forging/steel_anvil.json`); placeholder textures from `tools/gen_forging.py`.
+The anvil is Tinkers' anvil, named for its metal ("Iron Anvil", "Steel Anvil"; Ian's card 2026-12-06, #2558): three
+blocks of one forging metal over seared stone (the datapack's `tables/tinkers_anvil_material`, material tag
+`exile_tinkers:anvil_metals`). It works any metal no harder than its own: `anvils.json`'s `tier_from_metal` row reads the
+anvil's material (`forge/AnvilMetal`) and takes that metal row's `anvil`. The old iron and steel anvils
+(`SteelAnvilBlock`) are retired, with no recipe; placed ones still forge at tiers 1 and 2.
 
 Test: `./gradlew :exile-tinkers:runGameTestServer` runs `forge/ForgeGameTest` (a steel head heated on lava, struck on
 a steel anvil, quenched and tempered, and the pickaxe built from it carrying its grade and temper; cold copper on a
@@ -172,8 +175,8 @@ folders; one line in `ExileTinkers` calls `Act0.register`.
   with fibre), `exile_tinkers:bark` (Tinkers' `stripping`, and `exile_tinkers:kindling`: broken, it burns as fuel),
   `exile_tinkers:rawhide` (`exile_tinkers:shrink_tight`: used wet it wears half as fast; #212).
   Cordage joins `#exile_core:cordage`, so it ties the bow drill, stakes and basket. The dagger needs no binding,
-  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Placeholder textures:
-  `tools/gen_binding_textures.py`.
+  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Textures:
+  `tools/textures/layered_drafts.py`.
 - **Gates**: the part builder's recipe now needs an iron ingot (Act 1); vanilla wooden and stone tool recipes are
   removed. Redwood logs count as Tinkers wood and leave redwood planks.
 - **`TinkersParts.part(ResourceLocation part, String material)`**: builds a Tinkers part of a material (used by

@@ -1,0 +1,68 @@
+{
+ "style": "norman",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_forest",
+  "#c:is_birch_forest"
+ ],
+ "never": [
+  "armoury",
+  "tavern",
+  "alchemyworkshop",
+  "fountain"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:norman/abbey",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:norman/lumbermanhut",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/farm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/cattlefarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/carpenterhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/glassblower",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/presbytery",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/quarry",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/quarry",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/lumbermanhut",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/weaverhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/watchtower",
+   "tier": "secondary"
+  }
+ ]
+}

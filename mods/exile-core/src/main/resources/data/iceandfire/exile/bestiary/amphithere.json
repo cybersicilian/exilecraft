@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:amphithere",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "#iceandfire:entity_gen/amphithere"
+  ],
+  "drops": "iceandfire:entities/amphithere",
+  "lore": "exile_core.bestiary.iceandfire.amphithere.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.amphithere.behaviour"
+}

@@ -38,6 +38,27 @@ public final class BeeGenes {
         return BEE_ITEM != null && BEE_ITEM.isInstance(stack.getItem());
     }
 
+    /**
+     * The bee box holds one species (docs/holders.md): its kind key {@code bee_species} is the species a bee shows
+     * (its primary chromosome), so a species' princesses, drones and queens share a box, each line kept whole.
+     */
+    public static void registerKindKey() {
+        com.cybersicilian.exile_core.holder.KindKeys.register("bee_species", BeeGenes::species);
+    }
+
+    /** The species the bee shows, as text; empty when it is no bee or has none. */
+    public static String species(ItemStack bee) {
+        if (!isBee(bee) || GENOME == null || PRIMARY == null || GENES == null || VALUE == null) return "";
+        try {
+            Object genome = GENOME.invoke(bee);
+            Object gene = genome == null ? null : genes(PRIMARY.invoke(genome)).get(SPECIES);
+            Object value = gene == null ? null : VALUE.invoke(gene);
+            return value == null ? "" : value.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     /** The bee's reading at {@code farming}: species first, then each gene; empty when it is no bee or has no genome. */
     public static Optional<List<Component>> lines(ItemStack bee, int farming) {
         if (!isBee(bee) || GENOME == null || PRIMARY == null || SECONDARY == null || GENES == null || VALUE == null || NAME == null)

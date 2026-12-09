@@ -1,0 +1,38 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:annihilation_core"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "p": {
+      "item": "create:mechanical_piston"
+    }
+  },
+  "pattern": [
+    "S A S",
+    " pMp "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:import_bus"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

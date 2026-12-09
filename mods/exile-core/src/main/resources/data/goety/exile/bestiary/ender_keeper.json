@@ -2,7 +2,7 @@
   "entity": "goety:ender_keeper",
   "kind": "boss",
   "act": 8,
-  "level": 60,
+  "level": 600,
   "habitat": [
     "goety:final_terminal"
   ],

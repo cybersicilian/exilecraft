@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.measure.Measure;
+import com.cybersicilian.exile_core.measure.Measures;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -47,7 +51,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * salt-water biome) leaves salt; fresh water leaves only a trace. Right-click to scrape the salt out. No block
  * entity: the pan's water, salt and source live in its block state, and it works on random ticks.
  */
-public final class SaltPanBlock extends Block {
+public final class SaltPanBlock extends Block implements Tell.Source {
     public static final MapCodec<SaltPanBlock> CODEC = simpleCodec(SaltPanBlock::new);
     public static final IntegerProperty WATER = IntegerProperty.create("water", 0, CampRules.PAN_WATER);
     public static final IntegerProperty SALT = IntegerProperty.create("salt", 0, CampRules.PAN_SALT_MAX);
@@ -126,12 +130,13 @@ public final class SaltPanBlock extends Block {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Items.WATER_BUCKET)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // a pan takes a whole bucket of water, of any bucket kind; a part-full one is refused (Measure)
+        if (!Measure.holds(stack, Fluids.WATER) || Measure.part(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (state.getValue(WATER) > 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
+            if (!Measures.pourBucket(player, hand, Fluids.WATER)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             // A bucket filled nearby: seawater when the pan stands in a salt-water biome.
             level.setBlock(pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, pos)), Block.UPDATE_ALL);
-            if (!player.getAbilities().instabuild) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
@@ -163,5 +168,13 @@ public final class SaltPanBlock extends Block {
             Block.popResource(level, pos, new ItemStack(saltItem(), state.getValue(SALT)));
         }
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the pan shows its water, or asks for a bucket when dry, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        int water = level.getBlockState(pos).getValue(WATER);
+        if (water == 0) return Tell.Reading.of(null, com.cybersicilian.exile_core.work.Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET)));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER));
     }
 }

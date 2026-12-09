@@ -14,15 +14,23 @@
     },
     "tconstruct:head": {
       "durability": 1300,
-      "melee_attack": 3.5,
+      "melee_attack": 10.5,
       "mining_speed": 8.0,
       "mining_tier": "minecraft:netherite"
     },
     "tconstruct:limb": {
       "accuracy": 0.05,
-      "draw_speed": -0.05,
+      "draw_speed": 0.05,
       "durability": 1300,
-      "velocity": 0.15
+      "velocity": 0.3
+    },
+    "exile_tinkers:shaft": {
+      "cast_delay": 9,
+      "spread": 1.5
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 20,
+      "burn": 0.7
     }
   }
 }

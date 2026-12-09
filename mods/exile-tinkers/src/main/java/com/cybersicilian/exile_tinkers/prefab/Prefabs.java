@@ -4,6 +4,7 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.assembly.ToolPlans;
 import com.cybersicilian.exile_tinkers.look.Looks;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.vessel.VesselItem;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -66,15 +67,21 @@ public final class Prefabs {
         }
     }
 
-    /** One prefab tool or weapon, {@code exile_tinkers:<name>}, a bow when {@code bow}. */
-    public record Tool(String name, boolean bow) {
+    /** What item a prefab tool is: a plain Tinkers tool, a bow, or a staff that casts a deck ({@code vessel/}). */
+    public enum Kind { TOOL, BOW, STAFF }
+
+    /** One prefab tool or weapon, {@code exile_tinkers:<name>}, of {@code kind}. */
+    public record Tool(String name, Kind kind) {
+        Tool(String name) {
+            this(name, Kind.TOOL);
+        }
     }
 
     private static final Map<ArmorItem.Type, String> HOOD = slots("hood", "mantle", "bindings", "footwraps");
 
     /**
      * Immersive Armors' sets carried on as prefabs, Meadow's cut fur set (#1363, {@code modifier/FurLining}), and
-     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models. Each gimmick is a trait the pieces are born
+     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models, and Ice and Fire's (#2496). Each gimmick is a trait the pieces are born
      * with.
      */
     public static final List<Set> SETS = List.of(
@@ -84,15 +91,75 @@ public final class Prefabs {
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),
             Set.worn("moonweave", "hexalia", prefixed("moonweave", HOOD)),
             Set.worn("bogshade", "hexalia", Map.of(ArmorItem.Type.BOOTS, "bogshade_boots")),
-            Set.worn("ghostveil", "hexalia", Map.of(ArmorItem.Type.CHESTPLATE, "ghostveil")));
+            Set.worn("ghostveil", "hexalia", Map.of(ArmorItem.Type.CHESTPLATE, "ghostveil")),
+            // Ice and Fire's gear (#2496, tools/gen_iceandfire_prefabs.py), wearing its own models; one set per colour
+            iaf("dragonsteel_fire", "dragonsteel_fire_%s"), iaf("dragonsteel_ice", "dragonsteel_ice_%s"),
+            // scale sets take any colour of scale; they wear one colour's pieces, red dragon and blue sea serpent (#2566)
+            iaf("dragonsteel_lightning", "dragonsteel_lightning_%s"), iaf("dragonscale", "dragon_%s", "armor_red_%s"),
+            iaf("sea_serpent", "sea_serpent_%s", "tide_blue_%s"), iaf("deathworm_red", "deathworm_red_%s"),
+            iaf("deathworm_white", "deathworm_white_%s"), iaf("deathworm_yellow", "deathworm_yellow_%s"),
+            iaf("troll_leather_forest", "forest_troll_leather_%s"), iaf("troll_leather_frost", "frost_troll_leather_%s"),
+            iaf("troll_leather_mountain", "mountain_troll_leather_%s"));
 
     /**
      * Prefab tools and weapons; the definition of the same name holds parts, stats, slots and born traits. Hexalia's
      * (#1497) draw with its own item models.
      */
-    public static final List<Tool> TOOLS = List.of(new Tool("athame", false), new Tool("briar_sickle", false),
-            new Tool("kelpweave_blade", false), new Tool("cinderhew", false), new Tool("rootshaper", false),
-            new Tool("thornbow", true));
+    public static final List<Tool> TOOLS = Stream.concat(
+            Stream.of(new Tool("athame"), new Tool("briar_sickle"), new Tool("kelpweave_blade"),
+                    new Tool("cinderhew"), new Tool("rootshaper"), new Tool("thornbow", Kind.BOW),
+                    // Ice and Fire's bow and staffs (#2496): the staffs are vessels, two-handed, casting a laid deck
+                    new Tool("dragonbone_bow", Kind.BOW), new Tool("lich_staff", Kind.STAFF),
+                    new Tool("dread_queen_staff", Kind.STAFF)),
+            Stream.of("dragonsteel_fire_sword",
+                    "dragonsteel_fire_axe",
+                    "dragonsteel_fire_pickaxe",
+                    "dragonsteel_fire_shovel",
+                    "dragonsteel_fire_hoe",
+                    "dragonsteel_ice_sword",
+                    "dragonsteel_ice_axe",
+                    "dragonsteel_ice_pickaxe",
+                    "dragonsteel_ice_shovel",
+                    "dragonsteel_ice_hoe",
+                    "dragonsteel_lightning_sword",
+                    "dragonsteel_lightning_axe",
+                    "dragonsteel_lightning_pickaxe",
+                    "dragonsteel_lightning_shovel",
+                    "dragonsteel_lightning_hoe",
+                    "dragonbone_sword",
+                    "dragonbone_sword_fire",
+                    "dragonbone_sword_ice",
+                    "dragonbone_sword_lightning",
+                    "dragonbone_pickaxe",
+                    "dragonbone_axe",
+                    "dragonbone_shovel",
+                    "dragonbone_hoe",
+                    "deathworm_gauntlet_red",
+                    "deathworm_gauntlet_white",
+                    "deathworm_gauntlet_yellow",
+                    "stymphalian_bird_dagger",
+                    "hippogryph_sword",
+                    "amphithere_macuahuitl",
+                    "ghost_sword",
+                    "tide_trident",
+                    "dread_sword",
+                    "dread_knight_sword",
+                    "dread_queen_sword",
+                    "troll_weapon_axe",
+                    "troll_weapon_hammer",
+                    "troll_weapon_column",
+                    "troll_weapon_trunk").map(Tool::new)).toList();
+
+    /**
+     * Prefab tools whose source item has no baked model but is drawn by its mod's own item renderer (its model's parent
+     * is {@code builtin/entity}): ours inherits that model and is drawn as the source item ({@code look/client/HeldAs}).
+     * Ice and Fire's death worm gauntlets and tide trident (#2496).
+     */
+    public static final Map<String, ResourceLocation> HELD_AS = Map.of(
+            "deathworm_gauntlet_red", iafId("deathworm_gauntlet_red"),
+            "deathworm_gauntlet_white", iafId("deathworm_gauntlet_white"),
+            "deathworm_gauntlet_yellow", iafId("deathworm_gauntlet_yellow"),
+            "tide_trident", iafId("tide_trident"));
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
     private static final List<DeferredItem<? extends Item>> ITEMS_MADE = new ArrayList<>();
@@ -100,9 +167,13 @@ public final class Prefabs {
     static {
         for (Tool tool : TOOLS) {
             ToolDefinition definition = ToolDefinition.create(ExileTinkers.id(tool.name()));
-            ITEMS_MADE.add(ITEMS.register(tool.name(), () -> tool.bow()
-                    ? new ModifiableBowItem(new Item.Properties().stacksTo(1), definition)
-                    : new ModifiableItem(new Item.Properties().stacksTo(1), definition)));
+            ITEMS_MADE.add(ITEMS.<Item>register(tool.name(), () -> switch (tool.kind()) {
+                case BOW -> new ModifiableBowItem(new Item.Properties().stacksTo(1), definition);
+                case STAFF -> new VesselItem(new Item.Properties().stacksTo(1), definition, true);
+                case TOOL -> HELD_AS.containsKey(tool.name())
+                        ? new HeldAsItem(new Item.Properties().stacksTo(1), definition)
+                        : new ModifiableItem(new Item.Properties().stacksTo(1), definition);
+            }));
         }
         for (Set set : SETS) {
             // No slot types: each piece below makes its own definition, and create(id, sound) alone would also make
@@ -123,6 +194,7 @@ public final class Prefabs {
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
         ToolPlans.register(PrefabPlans.INSTANCE);
+        com.cybersicilian.exile_tinkers.artefact.ArtefactPlans.register();   // crafted, found and bought Artefacts (#2485)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PrefabPlans.INSTANCE));
         modBus.addListener(Prefabs::creativeTab);
         for (Set set : SETS) {
@@ -146,6 +218,21 @@ public final class Prefabs {
         out.put(ArmorItem.Type.LEGGINGS, legs);
         out.put(ArmorItem.Type.BOOTS, feet);
         return out;
+    }
+
+    /** An Ice and Fire armour set: its four pieces are named {@code pattern} with the slot name in place of %s. */
+    private static Set iaf(String set, String pattern) {
+        return iaf(set, pattern, pattern);
+    }
+
+    /** As {@link #iaf(String, String)}, each piece wearing the Ice and Fire item {@code look} names (%s the slot). */
+    private static Set iaf(String set, String pattern, String look) {
+        return new Set(set, Stream.of(ModifiableArmorMaterial.ARMOR_TYPES).map(t -> new Piece(
+                pattern.formatted(t.getName()), t, iafId(look.formatted(t.getName())))).toList());
+    }
+
+    private static ResourceLocation iafId(String path) {
+        return ResourceLocation.fromNamespaceAndPath("iceandfire", path);
     }
 
     private static Map<ArmorItem.Type, String> prefixed(String set, Map<ArmorItem.Type, String> pieces) {

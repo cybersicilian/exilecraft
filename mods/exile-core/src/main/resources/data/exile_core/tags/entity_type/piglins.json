@@ -1,0 +1,8 @@
+{
+  "_comment": "Piglins that barter: Bartering's calm (docs/progression/passives.md).",
+  "replace": false,
+  "values": [
+    "minecraft:piglin",
+    "minecraft:piglin_brute"
+  ]
+}

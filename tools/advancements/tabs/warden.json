@@ -6,6 +6,17 @@
   "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
   "icon": "minecraft:sculk_shrieker",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
+  "signature": {
+    "node": "excavator",
+    "type": "prospecting",
+    "challenge": "Find what you can't see before you commit: a core sample reads the vein under your feet, then the bucket wheel works it dry.",
+    "keystones": [
+      "immersiveengineering:sample_drill",
+      "immersiveengineering:coresample",
+      "immersiveengineering:excavator",
+      "immersiveengineering:bucket_wheel"
+    ]
+  },
   "nodes": {
     "cinderite": {
       "pillar": "fight",
@@ -271,10 +282,29 @@
         }
       ]
     },
+    "rich_ground": {
+      "pillar": "explore",
+      "parent": "core_sample",
+      "required": false,
+      "icon": "satiscraftory:resource_scanner",
+      "title": "How much is down there",
+      "description": "Until now the scanner only told me what lay under each chunk. With a miner's eye behind it, it shows how much, and where the deposit sits.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "satiscraftory:resource_scanner"
+        },
+        {
+          "kind": "skill",
+          "skill": "mining",
+          "level": 45
+        }
+      ]
+    },
     "excavator": {
       "pillar": "make",
       "parent": "core_sample",
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "immersiveengineering:bucket_wheel",
       "title": "The bucket wheel",
       "description": "A steel wheel of buckets as tall as a house, turning over the vein the core found. It digs until the vein runs dry.",
@@ -282,6 +312,38 @@
         {
           "kind": "have",
           "match": "immersiveengineering:bucket_wheel"
+        }
+      ],
+      "after": [
+        "core_sample"
+      ]
+    },
+    "delver_home": {
+      "pillar": "settle",
+      "parent": "warden_falls",
+      "required": false,
+      "icon": "minecraft:filled_map",
+      "title": "The Delver's charts",
+      "description": "The man they kept bound in the city walked out once the Warden fell. He has a room in a town now, and for coin he draws me the way to the next city.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:charted",
+          "say": "Buy a chart from the Delver"
+        }
+      ]
+    },
+    "listening_shelf": {
+      "pillar": "store",
+      "parent": "echo_shards",
+      "required": false,
+      "icon": "exile_core:listening_shelf",
+      "title": "A shelf that listens",
+      "description": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:listening_shelf"
         }
       ]
     },

@@ -2,7 +2,9 @@
   "order": 21,
   "result": "tconstruct:tool_binding",
   "media": [
-    "bone"
+    "wood",
+    "bone",
+    "cut"
   ],
   "pattern": [
     "................",

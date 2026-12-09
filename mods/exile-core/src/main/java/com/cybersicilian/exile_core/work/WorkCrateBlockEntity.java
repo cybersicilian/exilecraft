@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.work;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -34,10 +38,14 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
  * {@link #worker()}.
  */
 @KeepsState.Exempt("Contents spill when it breaks; the lid's mark is the block state and resets to in.")
-public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
+public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyContainer, MenuProvider, Moves {
+    public static final int LID = 0, MARK = 1;
     public static final int SLOTS = 9;
     private static final int[] ALL = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
+    private final PartState parts = new PartState(2);
+    /** Players with it open: the lid stands open while there are any. */
+    private int open;
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private final IItemHandlerModifiable worker = new InvWrapper(this) {
         // The worker puts things into any crate (an out crate's output, an in crate's leftovers) wherever it stands.
@@ -54,6 +62,29 @@ public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyCo
 
     public WorkMark mark() {
         return getBlockState().getValue(WorkCrateBlock.MARK);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public float want(int part) { return part == MARK ? mark() == WorkMark.OUT ? 1 : 0 : parts.target(part); }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public void startOpen(Player player) {
+        if (!player.isSpectator() && open++ == 0) parts.set(this, LID, 1);
+    }
+
+    @Override
+    public void stopOpen(Player player) {
+        if (!player.isSpectator() && --open <= 0) {
+            open = 0;
+            parts.set(this, LID, 0);
+            if (level != null) level.playSound(null, worldPosition, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.5f, 1.1f);
+        }
     }
 
     /** Every slot, with none of automation's rules: what a station's worker takes from and puts into. */
@@ -142,9 +173,20 @@ public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyCo
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
 
+    /**
+     * A chest screen of one row, take-only away from a station (#2568). Clicks, drags and number-key swaps into it go
+     * through {@code Slot.mayPlace}, which {@code SlotItemsOnlyMixin} answers from {@link #canPlaceItem}; a shift-click
+     * merges into a matching stack without asking {@code mayPlace}, so it is refused here.
+     */
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
-        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, this, 1);
+        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, this, 1) {
+            @Override
+            public ItemStack quickMoveStack(Player who, int index) {
+                if (index >= SLOTS && !touchesStation()) return ItemStack.EMPTY;
+                return super.quickMoveStack(who, index);
+            }
+        };
     }
 
     // --- saving ------------------------------------------------------------------------------------------------

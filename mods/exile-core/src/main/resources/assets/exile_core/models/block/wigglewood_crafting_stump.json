@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "undergarden:block/wigglewood_log_side",
+    "end": "undergarden:block/wigglewood_log_end"
+  }
+}

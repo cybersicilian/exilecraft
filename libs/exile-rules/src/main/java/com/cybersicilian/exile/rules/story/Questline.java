@@ -38,23 +38,34 @@ public record Questline(String id, Archetype archetype, Optional<Archetype> wrap
         return cast.stream().filter(c -> c.role() == r).map(Cast::ref).findFirst();
     }
 
-    /** Every ledger reference the questline makes: its cast, objectives, deeds and rewards. */
+    /** Every ledger reference the questline makes: its cast, objectives, deeds and rewards, its steps' choices too. */
     public List<Ref> refs() {
         TreeSet<Ref> all = new TreeSet<>();
         cast.forEach(c -> all.add(c.ref()));
         undertakings.forEach(u -> {
             u.stages().forEach(s -> s.objectives().forEach(o -> add(all, o)));
             u.rewards().forEach(r -> add(all, r));
+            u.choice().forEach(e -> add(all, e));
         });
-        endings.forEach(e -> {
-            e.objectives().forEach(o -> add(all, o));
-            e.deeds().forEach(d -> {
-                all.add(d.subject());
-                d.object().ifPresent(all::add);
-            });
-            e.rewards().forEach(r -> add(all, r));
-        });
+        endings.forEach(e -> add(all, e));
         return new ArrayList<>(all);
+    }
+
+    /** Every ending, the steps' choices first in order, then the questline's own. */
+    public List<Ending> allEndings() {
+        List<Ending> out = new ArrayList<>();
+        undertakings.forEach(u -> out.addAll(u.choice()));
+        out.addAll(endings);
+        return out;
+    }
+
+    private static void add(TreeSet<Ref> all, Ending e) {
+        e.objectives().forEach(o -> add(all, o));
+        e.deeds().forEach(d -> {
+            all.add(d.subject());
+            d.object().ifPresent(all::add);
+        });
+        e.rewards().forEach(r -> add(all, r));
     }
 
     private static void add(TreeSet<Ref> all, Objective o) {

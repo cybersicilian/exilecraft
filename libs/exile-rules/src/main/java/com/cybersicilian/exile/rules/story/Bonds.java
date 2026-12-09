@@ -40,8 +40,14 @@ public final class Bonds {
     private enum Effect { WARM, SWORN, COLD }
 
     public static Result after(UUID player, List<Bond> ties, String questline, Ending e, StoryWorld w) {
+        return after(player, ties, questline, e.key(), e.deeds(), e.rewards(), w);
+    }
+
+    /** The same for an event's reply (#1698), which lands as an ending does: {@code chosen} is its key. */
+    public static Result after(UUID player, List<Bond> ties, String story, String chosen, List<Deed> done,
+                               List<Reward> terms, StoryWorld w) {
         Map<Integer, Effect> effects = new TreeMap<>();
-        for (Reward r : e.rewards()) {
+        for (Reward r : terms) {
             switch (r) {
                 case Reward.Standing s -> ruler(w, s.with().id())
                         .ifPresent(p -> mark(effects, p, s.gained() ? Effect.WARM : Effect.COLD));
@@ -51,7 +57,7 @@ public final class Bonds {
                 default -> { }
             }
         }
-        for (Deed d : e.deeds()) {
+        for (Deed d : done) {
             if (d.kind() == Deed.Kind.FIGURE_SLAIN && d.subject() instanceof Ref.PersonRef slain) {
                 effects.remove(slain.id().v());
                 Adapt.successor(slain.id(), w).filter(k -> playable(w, k)).ifPresent(k -> mark(effects, k, Effect.COLD));
@@ -59,7 +65,7 @@ public final class Bonds {
         }
         Map<Integer, Bond> next = new TreeMap<>();
         ties.forEach(b -> next.put(b.other().v(), b));
-        List<Deed> deeds = new ArrayList<>(e.deeds());
+        List<Deed> deeds = new ArrayList<>(done);
         effects.forEach((id, fx) -> {
             Optional<Bond> old = Optional.ofNullable(next.get(id));
             Optional<Kind> k = step(old.map(Bond::kind), fx);
@@ -68,7 +74,7 @@ public final class Bonds {
             }
             if (k.isEmpty()) next.remove(id);
             else if (old.isEmpty() || old.get().kind() != k.get()) {
-                next.put(id, new Bond(player, new PersonId(id), k.get(), questline, e.key(), w.turn()));
+                next.put(id, new Bond(player, new PersonId(id), k.get(), story, chosen, w.turn()));
             }
         });
         return new Result(next.values().stream().sorted(Comparator.comparingInt(b -> b.other().v())).toList(), deeds);

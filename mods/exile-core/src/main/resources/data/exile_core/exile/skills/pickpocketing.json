@@ -1,6 +1,7 @@
 {
   "skill": "pickpocketing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Pickpocketing. What's theirs is yours. Briefly.",
   "trained_by": "lifting items from townsfolk unseen",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "pickpocketing.grudge_caught",
       "at99": 0.5,
-      "text": "less grudge when caught"
+      "text": "less grudge when caught",
+      "kind": "custom"
     },
     {
       "stat": "pickpocketing.lifted_items_sell",
       "at99": 0.2,
-      "text": "lifted items sell for more"
+      "text": "lifted items sell for more",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "bump",
           "name": "Bump",
           "text": "bump into a mark and lift while you apologise",
-          "level": 15
+          "level": 5,
+          "needs": "an empty hand",
+          "how": "Crouch and right-click a townsperson with an empty hand, from any side, for a quick lift."
         },
         {
           "id": "clean_hands",
           "name": "Clean Hands",
           "text": "a lifted item loses its owner's mark, so nobody can tell it was theirs",
-          "level": 30
+          "level": 25,
+          "needs": "an empty hand",
+          "how": "Lift an item and it carries no mark of its owner."
         },
         {
           "id": "pocket_a_mob",
           "name": "Pocket a Mob",
           "text": "lift what a living hostile carries: a skeleton's arrows, a zombie's held item",
-          "level": 50
+          "level": 40,
+          "needs": "an empty hand",
+          "how": "Crouch behind a hostile and right-click with an empty hand to open its pockets."
         },
         {
           "id": "innocent_face",
           "name": "Innocent Face",
           "text": "once a day, caught, you talk your way out with no grudge",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: once a day, when you are caught pickpocketing, you talk your way out with no grudge."
         },
         {
           "id": "reverse_pickpocket",
           "name": "Reverse Pickpocket",
           "text": "slip a lit bomb into a foe's pocket",
-          "level": 90
+          "level": 90,
+          "needs": "a lit bomb in your hotbar",
+          "how": "Crouch behind a hostile or boss and slip the bomb into its pocket."
         }
       ]
     }

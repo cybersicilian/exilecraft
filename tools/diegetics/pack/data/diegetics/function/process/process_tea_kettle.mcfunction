@@ -1,0 +1,11 @@
+# exile_core:process_tea_kettle: pour water in, then dried green tea and a glass bottle one by one, wait, then take the green tea bare-handed; no screen opens
+# Written by tools/diegetics/gen_processes.py from processes.json; edit that, not this.
+gamemode creative @s
+execute if entity @s[y_rotation=-45..45] rotated 0 0 run function diegetics:process/setup/process_tea_kettle
+execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:process/setup/process_tea_kettle
+execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/process_tea_kettle
+execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/process_tea_kettle
+give @s minecraft:water_bucket
+give @s herbalbrews:dried_green_tea 2
+give @s minecraft:glass_bottle 2
+tellraw @s [{"text": "process_tea_kettle: ", "color": "aqua"}, {"text": "pour water in, then dried green tea and a glass bottle one by one, wait, then take the green tea bare-handed; no screen opens", "color": "gray"}]

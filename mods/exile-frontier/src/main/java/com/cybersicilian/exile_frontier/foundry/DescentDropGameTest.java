@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -101,7 +102,7 @@ public final class DescentDropGameTest {
         // Immersive Portals holds an entity up at a portal whose far side isn't loaded; in a world the player looking
         // in loads it, here nobody does, so load the shaft's top as they would.
         ChunkPos shaftTop = new ChunkPos(DescentDrop.column(landing));
-        below.setChunkForced(shaftTop.x, shaftTop.z, true);
+        ChunkHold shaft = ChunkHold.around(below, shaftTop, 0).untilEnd(helper);
         Pig pig = EntityType.PIG.create(overworld);
         pig.moveTo(gate.getX() + 0.5, gate.getY() + 1.5, gate.getZ() + 0.5);
         overworld.addFreshEntity(pig);
@@ -123,7 +124,7 @@ public final class DescentDropGameTest {
                     "pig not carried through: at " + pig.position() + ", removed " + pig.getRemovalReason()
                             + ", entity ticking " + overworld.isPositionEntityTicking(pig.blockPosition()));
             portals.forEach(Entity::discard);
-            below.setChunkForced(shaftTop.x, shaftTop.z, false);
+            shaft.release();
             town.setDescentOpen(false);
         });
     }

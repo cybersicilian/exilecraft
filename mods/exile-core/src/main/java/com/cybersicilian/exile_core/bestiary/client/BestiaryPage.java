@@ -13,6 +13,7 @@ import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack.Unlock;
 import com.cybersicilian.exile.rules.bestiary.Taxon;
 import com.cybersicilian.exile.rules.bestiary.Variants;
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.BestiaryView.Page;
@@ -27,6 +28,7 @@ import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
+import com.cybersicilian.exile_core.skills.Senses;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -46,6 +48,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.effect.MobEffects;
@@ -76,7 +79,7 @@ public final class BestiaryPage {
 
     /** How wide the list of creatures is; the page takes the rest. */
     public static final int LIST = 118;
-    private static final int GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
+    private static final int HABIT_LINES = 3, GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
     private static final StudyInk STUDY = new StudyInk("bestiary");
     private static final Map<String, ItemLike> KINDS = new LinkedHashMap<>();
 
@@ -90,6 +93,8 @@ public final class BestiaryPage {
 
     public final ListSearch<Page> search = new ListSearch<>(BestiaryPage::words);
     private String selected;
+    /** Whether the selected creature's species is to be unfolded on the next draw ({@link #show}). */
+    private boolean reveal;
     private BestiaryView sorted;
     private List<Page> pages = List.of(), nested = List.of();
     private List<Group<Page>> groups = List.of();
@@ -118,6 +123,10 @@ public final class BestiaryPage {
         Page open = pages.stream().filter(p -> p.entity().equals(selected)).findFirst()
                 .orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
         list(g, font, kept, search.active() ? 0 : view.unstudied(), open, lx, y, bottom, hot);
+        if (reveal) {   // after the list, which has grouped what is kept: its species unfolds from the next frame
+            reveal = false;
+            if (open.entity().equals(selected)) select(open);
+        }
         page(g, font, view, open, lx + LIST + GUTTER, x1, top, bottom, hot, links);
     }
 
@@ -175,6 +184,13 @@ public final class BestiaryPage {
         search.scroll().arrows(g, font, x, bottom - 9, rows, hot);
     }
 
+    /** Opens a creature's page from elsewhere in the Ledger (the fish gallery's link): the search cleared, its species unfolded. */
+    public void show(String entity) {
+        search.find("");
+        selected = entity;
+        reveal = true;
+    }
+
     /** Opens a creature's page, and its species in the list. */
     private void select(Page p) {
         selected = p.entity();
@@ -194,13 +210,15 @@ public final class BestiaryPage {
 
     private void page(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int x1, int top, int bottom, Hot hot, Links links) {
         int w = x1 - x;
+        plates.studied(view);   // each sketch washed in watercolour as far as its creature is studied
         title(g, font, p, x, x1, top, hot);
         STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 
         int half = (w - 10) / 2;
-        List<FormattedCharSequence> habits = lines(font, habits(p), half), lore = lines(font, lore(p), half);
-        // the plates take what the words leave
         int traits = BestiaryEcology.traitsHeight(font, p, half), eco = BestiaryEcology.rowHeight(p);
+        // the words take no more than the smallest plates leave, the rest of a paragraph on hover (#1412); the plates take what the words leave
+        int most = Math.max(2, (bottom - top - 49 - 96 - STRIP_H - 2 * GAP - eco - 2) / font.lineHeight);
+        List<FormattedCharSequence> habits = clip(font, habits(p), half, HABIT_LINES), lore = clip(font, lore(p), half, most);
         int under = traits + (p.shows(Field.BEHAVIOUR) ? habits.size() * font.lineHeight : WORDS_H) + 2, words = Math.max(under + 18 + font.lineHeight, lore.size() * font.lineHeight) + 2;
         int y = top + 49, plateH = Math.max(96, Math.min(PLATE_MOST, bottom - y - STRIP_H - 2 * GAP - words - eco));
         int a = (w - GAP) * 66 / 100, cx = x + a + GAP, foot = y + plateH + GAP, poses = w * 34 / 100, bx = x + poses + GAP, b = w * 20 / 100, fx = bx + b + GAP;
@@ -231,10 +249,10 @@ public final class BestiaryPage {
         drops(g, font, p, fx, foot + 25, x1, hot);
 
         BestiaryEcology.traits(g, font, view, p, x, ty, half, search::find, hot);
-        if (frame(g, font, p, Field.BEHAVIOUR, x, ty + traits, half, WORDS_H, hot, false)) text(g, font, habits, x, ty + traits);
+        if (frame(g, font, p, Field.BEHAVIOUR, x, ty + traits, half, WORDS_H, hot, false)) text(g, font, habits, habits(p), x, ty + traits, half, hot);
         uses.row(g, p, model, links, x, ty + under, x + half, hot);
         BestiaryUses.neighbours(g, font, view, p, x, ty + under + 19, x + half, this::select, hot);
-        if (frame(g, font, p, Field.LORE, rx, ty, half, WORDS_H, hot, false)) text(g, font, lore, rx, ty);
+        if (frame(g, font, p, Field.LORE, rx, ty, half, WORDS_H, hot, false)) text(g, font, lore, lore(p), rx, ty, half, hot);
         if (eco > 0) BestiaryEcology.row(g, font, view, p, x, ey, x1, this::select, hot);
     }
 
@@ -247,22 +265,42 @@ public final class BestiaryPage {
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, name(p), 0, 0, INK, false);
         g.pose().popPose();
+        track(g, p, x + Math.round(font.width(name(p)) * 1.25f) + 5, top + 2, hot);
         TaxonTooltips.systema().taxon(p.entity()).filter(t -> p.shows(Field.TAXON)).ifPresent(t ->
                 LedgerInk.text(g, font, Component.literal(t.toString()).withStyle(ChatFormatting.ITALIC), x, top + 13, FADED));
         MutableComponent kind = tr("bestiary.kind." + p.kind());
-        if (p.shows(Field.LEVEL)) kind.append(", ").append(tr("bestiary.level", p.level()));
         LedgerInk.right(g, font, kind.getString(), x1, top + 1, FADED);
+        if (p.shows(Field.LEVEL)) levelPips(g, font, p, x1 - font.width(kind) - 3, top, hot);
         int fx = x1;
         if (p.armour() > 0) fx = figure(g, font, p.armour(), fx, top + 12, "hud/armor_full", hot, "bestiary.armour");
         if (p.damage() > 0) {
             fx = number(g, font, p.damage(), fx, top + 12);
             TextureAtlasSprite blow = Minecraft.getInstance().getMobEffectTextures().get(MobEffects.DAMAGE_BOOST);
             g.blit(fx - 11, top + 11, 0, 10, 10, blow);
-            hot.add(fx - 11, top + 11, 24, 10, null, List.of(tr("bestiary.damage", p.damage())));
+            hot.add(fx - 11, top + 11, 24, 10, null, List.of(tr("bestiary.damage", read(p.damage()))));
             fx -= 17;
         }
         if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
         g.fill(x, top + 23, x1, top + 24, PAPER_EDGE);
+    }
+
+    /** The eye by the name: track the creature in the world ({@link BestiaryTrack}), or let it go (#2555). */
+    private static void track(GuiGraphics g, Page p, int x, int y, Hot hot) {
+        boolean on = BestiaryTrack.tracked(p.entity());
+        BestiaryTrack.icon(g, x, y, on ? GOLD : FADED);
+        hot.add(x - 2, y - 2, 11, 9, () -> BestiaryTrack.toggle(p.entity()), List.of(tr(on ? "bestiary.untrack" : "bestiary.track")));
+    }
+
+    /**
+     * The level against yours as skull pips ending at {@code x1} (#2475, {@link com.cybersicilian.exile.rules.LevelGap}):
+     * grey below your band, white on it, yellow a band above, red two or more; the level shows on hover.
+     */
+    private static void levelPips(GuiGraphics g, Font font, Page p, int x1, int top, Hot hot) {
+        var read = com.cybersicilian.exile.rules.LevelGap.Read.values()[Math.max(0, Math.min(3, p.read()))];
+        ResourceLocation pip = com.cybersicilian.exile_core.combat.LevelPips.sprite(read);
+        int x = x1 - read.pips * 9;
+        for (int i = 0; i < read.pips; i++) g.blitSprite(pip, x + i * 9, top + 1, 8, 8);
+        hot.add(x, top, read.pips * 9, 10, null, List.of(tr("bestiary.level", p.level())));
     }
 
     /** A vanilla icon and its figure, right-aligned at {@code x1}; returns the next one's right edge. */
@@ -270,12 +308,12 @@ public final class BestiaryPage {
         int x = number(g, font, n, x1, y) - 11;
         if (sprite.startsWith("hud/heart")) g.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/container"), x, y - 1, 9, 9);
         g.blitSprite(ResourceLocation.withDefaultNamespace(sprite), x, y - 1, 9, 9);
-        hot.add(x, y - 1, x1 - x, 10, null, List.of(tr(tip, n)));
+        hot.add(x, y - 1, x1 - x, 10, null, List.of(tr(tip, read(n))));
         return x - 6;
     }
 
     private static int number(GuiGraphics g, Font font, int n, int x1, int y) {
-        String s = Integer.toString(n);
+        String s = read(n);
         LedgerInk.right(g, font, s, x1, y, INK);
         return x1 - font.width(s);
     }
@@ -336,7 +374,7 @@ public final class BestiaryPage {
         }
         g.hLine(x0 - 4, x + w - 5, ground, FADED);
         float room = w - 14, used = (across + yourW + 0.6f) * s, left = x0 + 2 + Math.max(0, (room - used) / 2);
-        if (you != null) plates.add("you", you, x + 2, y + 2, w - 4, h - 4, left + yourW * s / 2, ground, s, BestiaryPlates.FRONT);
+        if (you != null) plates.add(BestiaryPlates.YOU, you, x + 2, y + 2, w - 4, h - 4, left + yourW * s / 2, ground, s, BestiaryPlates.FRONT);
         plates.add(p.entity(), model, x + 2, y + 2, w - 4, h - 4, left + (yourW + 0.6f + across / 2 - (drawn.x0() + drawn.x1()) / 2) * s, ground - under * s, s, BestiaryPlates.FRONT);
         Component caption = tr("bestiary.size", round(tall), round(wide));
         LedgerInk.text(g, font, caption, x + (w - font.width(caption)) / 2, y + h - 11, FADED);
@@ -419,9 +457,13 @@ public final class BestiaryPage {
         }
     }
 
+    /** A drop's chance as a share, at your Precision (#2142): a tenth of a percent below 10%, whole above. */
     private static String percent(double chance) {
-        return (chance < 0.0995 ? round((float) (chance * 100)) : Long.toString(Math.round(chance * 100))) + "%";
+        return Figures.read(chance * 100, chance < 0.0995 ? 1 : 0, false, Senses.precision()) + "%";
     }
+
+    /** A creature's health, armour or blow as you read it, at your Precision (#2142). */
+    private static String read(int n) { return Figures.read(n, 0, false, Senses.precision()); }
 
     private static List<Component> habits(Page p) {
         return p.shows(Field.BEHAVIOUR) ? List.of(Component.translatable(p.behaviour())) : List.of();
@@ -434,12 +476,20 @@ public final class BestiaryPage {
         return List.of(Component.translatable(Language.getInstance().has(account) ? account : p.lore()));
     }
 
-    private static List<FormattedCharSequence> lines(Font font, List<Component> paragraphs, int w) {
-        return paragraphs.stream().flatMap(c -> font.split(c, w).stream()).toList();
+    /** The paragraphs folded at {@code w}, no more than {@code most} lines; a cut one ends in an ellipsis. */
+    private static List<FormattedCharSequence> clip(Font font, List<Component> paragraphs, int w, int most) {
+        List<FormattedCharSequence> all = paragraphs.stream().flatMap(c -> font.split(c, w).stream()).toList();
+        if (all.size() <= most) return all;
+        List<FormattedCharSequence> out = new ArrayList<>(all.subList(0, most));
+        out.set(most - 1, FormattedCharSequence.composite(out.get(most - 1), FormattedCharSequence.forward("…", Style.EMPTY)));
+        return out;
     }
 
-    private static void text(GuiGraphics g, Font font, List<FormattedCharSequence> lines, int x, int y) {
+    /** Writes the lines; when they were cut short, the whole paragraph is their tooltip. */
+    private static void text(GuiGraphics g, Font font, List<FormattedCharSequence> lines, List<Component> whole, int x, int y, int w, Hot hot) {
         for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), x, y + i * font.lineHeight, INK, false);
+        int all = whole.stream().mapToInt(c -> font.split(c, w).size()).sum();
+        if (all > lines.size()) hot.add(x, y, w, lines.size() * font.lineHeight, null, whole);
     }
 
     // ---- Names -------------------------------------------------------------------------------------------------

@@ -69,4 +69,15 @@ public final class Readings {
     public static int minutes(double timeOfDay) {
         return Math.floorMod((int) Math.floor((timeOfDay + 0.5) * 1440), 1440);
     }
+
+    /** Dead Reckoning (Precision): game ticks a fix is kept after the sky closes, one minute. */
+    public static final long KEPT_FIX_TICKS = 1_200;
+
+    /**
+     * Whether a fix last taken at {@code fixedAt} still shows at {@code now}: only with Dead Reckoning, never before it
+     * was taken, and no longer than {@link #KEPT_FIX_TICKS}.
+     */
+    public static boolean keepsFix(boolean deadReckoning, long fixedAt, long now) {
+        return deadReckoning && now >= fixedAt && now - fixedAt <= KEPT_FIX_TICKS;
+    }
 }

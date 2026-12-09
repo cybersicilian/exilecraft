@@ -1,0 +1,68 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.hands.pick_mine": {
+   "animation_length": 0.55,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       -20,
+       0,
+       0
+      ],
+      "0.22": {
+       "post": [
+        -150,
+        10,
+        5
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.36": {
+       "post": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.55": {
+       "post": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeOutCubic"
+      }
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.22": [
+       -4,
+       6,
+       0
+      ],
+      "0.36": [
+       5,
+       -4,
+       0
+      ],
+      "0.55": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  }
+ }
+}

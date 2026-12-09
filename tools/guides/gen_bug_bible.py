@@ -46,11 +46,11 @@ INTRO = [
      "Every small thing that flies, crawls or hops, and how to keep it: the net, the bottle, the jar and the cage. "
      "The second half lists where each one lives.\n\nFor whoever caught the first one"),
     ("The Net",
-     "Sticks and string make a butterfly net. Swing it at a butterfly or moth and the net holds it. A full net "
-     "can set it free again, or go into a bottle or onto a scroll."),
+     "Sticks and string make a butterfly net. Swing it at any critter and the net holds it. Use a full net to "
+     "free it, or to put it in the jar, cage or bucket in your other hand. A netted butterfly can be bottled or pinned."),
     ("Nets and Fire",
-     "Lava moths burn an ordinary net. Craft the net with magma cream first to make it fireproof, and carry it "
-     "whenever you hunt in the Nether."),
+     "Lava moths, and any critter that doesn't burn, burn an ordinary net. Craft the net with magma cream first "
+     "to make it fireproof, and carry it whenever you hunt in the Nether."),
     ("Bottles",
      "A full net and a glass bottle make a bottled butterfly. A caterpillar, picked up by hand, and a bottle make "
      "a bottled caterpillar. Bottles count as decor in a home, more than an empty jar."),

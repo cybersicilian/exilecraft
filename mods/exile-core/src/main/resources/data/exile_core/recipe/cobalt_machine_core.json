@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/cobalt"
+    },
+    "C": {
+      "item": "exile_core:bronze_machine_core"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_machine_core",
+    "count": 1
+  }
+}

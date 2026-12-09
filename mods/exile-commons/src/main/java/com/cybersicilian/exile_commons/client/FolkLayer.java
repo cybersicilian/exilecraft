@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.client;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
+import com.cybersicilian.exile_core.character.client.Legless;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.look.client.WornMesh;
@@ -31,6 +32,8 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
 
     /** The overlays each layer's texture paints: shared by everyone who wears it, whatever its colour. */
     private static final Map<Overlay, WornMesh> OVERLAYS = new HashMap<>();
+    /** Each garment place's fit, read once rather than upper-cased and looked up per garment per frame (#1880). */
+    private static final Map<String, WornMesh.Fit> FITS = new HashMap<>();
 
     FolkLayer(FolkRenderer<T> renderer) {
         super(renderer);
@@ -74,12 +77,15 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
             for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay);
         }
         for (LookKit.Worn w : d.shapes()) {
-            Shapes.mesh(w.shape(), slim).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
                     hatted && w.slot().equals(HAIR), light, overlay));
         }
+        boolean legless = Legless.of(d.shapes());
         for (Looks.Garb g : d.look().wears()) {
+            WornMesh.Fit fit = FITS.computeIfAbsent(g.place(), place -> WornMesh.Fit.valueOf(place.toUpperCase(Locale.ROOT)));
+            if (legless && Legless.bare(fit)) continue;   // no trousers or shoes on a tail
             Layers look = g.layers(slim);
-            Shapes.garment(g.shape(), WornMesh.Fit.valueOf(g.place().toUpperCase(Locale.ROOT)), look, slim)
+            Shapes.garment(g.shape(), fit, look, slim, LookKit.around(LookKit.garment(g.shape()), d.shapes()))
                     .ifPresent(mesh -> mesh.draw(pose, out(buffers, e, look), model, age, walk, false, light, overlay));
         }
     }

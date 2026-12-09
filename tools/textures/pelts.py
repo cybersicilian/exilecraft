@@ -8,7 +8,8 @@ shade over the body (the skin lies over a slight hump), clumpy fur noise, rims i
 - The tinted rug and the pelt item are drawn in three layers, as a spawn egg is: `base` (grey fur, tinted with the
   species' egg background), `markings` (grey, tinted with the egg's spots: a dorsal saddle and blotches) and
   `details` (untinted: eyes, nose, claws; on the pelt, the rolled leather underside). One drawing serves every
-  species, coloured by HuntBanners' method.
+  species, coloured by HuntBanners' method. The pelt item's layers come from a draft (layered_drafts.py) while its
+  table names them.
 - The big five (Ian's call) have rugs of their own, each told apart by what a hunter knows it by, not by colour
   alone: the tiger's transverse black stripes and white muzzle; the snow leopard's open rosettes and long thick tail;
   the gorilla's long arms, black hair and silver saddle; the elephant's flared ears, trunk, tusks and wrinkled grey
@@ -31,6 +32,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pixel_style import N, Canvas, clumps  # noqa: E402
+from item_drafts import drawn  # noqa: E402
 from sprite_kit import ascii_canvas, dome_shade, mask_of, review_sheet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -310,7 +312,8 @@ def outputs() -> dict[Path, Image.Image]:
     rug = layers(TINTED, 9001)
     pelt = layers(PELT_ITEM, 9011, item=True)
     blk, itm = ASSETS / "block", ASSETS / "item"
-    return {
+    drafts = drawn()  # the item's layers, while layered_drafts.py draws them
+    out = {
         blk / "pelt_rug_base.png": rug["base"],
         blk / "pelt_rug_markings.png": rug["markings"],
         blk / "pelt_rug_details.png": rug["details"],
@@ -323,6 +326,7 @@ def outputs() -> dict[Path, Image.Image]:
         itm / "pelt_markings.png": pelt["markings"],
         itm / "pelt_details.png": pelt["details"],
     }
+    return {p: im for p, im in out.items() if f"exile_core:{p.relative_to(ASSETS).with_suffix('')}" not in drafts}
 
 
 def tinted(layers3: list[Image.Image], bg: int, spots: int) -> Image.Image:
@@ -359,7 +363,7 @@ def main() -> int:
     if a.sheet:
         blk, itm = ASSETS / "block", ASSETS / "item"
         rug = [out[blk / f"pelt_rug_{k}.png"] for k in ("base", "markings", "details")]
-        pel = [out[itm / f"pelt_{k}.png"] for k in ("base", "markings", "details")]
+        pel = [Image.open(itm / f"pelt_{k}.png").convert("RGBA") for k in ("base", "markings", "details")]
         # Egg colours: a wolf-ish grey/brown, Alex's seal-ish, and a red/black.
         eggs = [(0xD7D3D3, 0xCEAF96), (0x5D5148, 0x9E8B7C), (0xB02E26, 0x1D1D21)]
         rows = [("tinted rug", [(f"egg{i}", tinted(rug, *e)) for i, e in enumerate(eggs)]),

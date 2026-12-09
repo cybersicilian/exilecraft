@@ -1,6 +1,7 @@
 {
   "skill": "seed_spitting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Seed Spitting. Disgusting. Accurate, but disgusting.",
   "trained_by": "spitting seeds after eating fruit",
   "stations": "None",
@@ -12,12 +13,8 @@
     {
       "stat": "seed_spitting.spit_range",
       "at99": 0.5,
-      "text": "spit range"
-    },
-    {
-      "stat": "seed_spitting.chance_spat_seed",
-      "at99": 0.3,
-      "text": "chance a spat seed takes root"
+      "text": "spit range",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "trick_shot",
           "name": "Trick Shot",
           "text": "a seed ricochets off one block",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a seed you spit bounces off the first block it hits, once."
         },
         {
           "id": "peashooter",
           "name": "Peashooter",
           "text": "a reed or bamboo in hand doubles your spit's range",
-          "level": 30
+          "level": 25,
+          "needs": "a reed or bamboo",
+          "how": "Hold a reed or bamboo, sneak and use it: the seed goes twice as far."
         },
         {
           "id": "seed_bomb",
           "name": "Seed Bomb",
           "text": "spit a mouthful on bare dirt and it all sprouts as grass and flowers",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
         },
         {
           "id": "sticky_pit",
           "name": "Sticky Pit",
           "text": "a pit that hits a foe slows it",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a seed that hits a foe slows it for 3 seconds."
         },
         {
           "id": "seedstorm",
           "name": "Seedstorm",
           "text": "once a day, spit a storm of seeds that pelts every foe in front of you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
         }
       ]
     }

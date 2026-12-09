@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "top": "exile_core:block/breaker_top",
-    "bottom": "exile_core:block/breaker_bottom",
-    "side": "exile_core:block/breaker_side",
-    "front": "exile_core:block/breaker_front_tripped"
-  }
-}

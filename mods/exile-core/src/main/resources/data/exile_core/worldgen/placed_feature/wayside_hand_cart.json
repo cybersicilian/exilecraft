@@ -1,0 +1,26 @@
+{
+  "_comment": "Replaces mvs:cart (a cart of planks and trapdoors, spacing 34 chunks): a real hand cart with its loot.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "feature": "exile_core:wayside_hand_cart",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 1150
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

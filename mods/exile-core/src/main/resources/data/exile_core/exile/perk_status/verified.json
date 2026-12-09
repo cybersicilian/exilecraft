@@ -1,0 +1,4 @@
+{
+ "_doc": "Live perk nodes someone has seen work in a game: node id -> where it was seen (a date and the checklist issue). Read by tools/skills/check_perks.py (#2421, #2490). Add a line when a play check on #2489 or an area checklist passes.",
+ "verified": {}
+}

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -115,7 +116,7 @@ public final class DimensionLocks extends SimpleJsonResourceReloadListener {
         Long last = lastCue.get(player.getUUID());
         if (last != null && now - last < CUE_INTERVAL_TICKS) return;
         lastCue.put(player.getUUID(), now);
-        if (lock.shows() == Items.AIR) Cue.no(player);
+        if (lock.shows() == Items.AIR) Cue.no(player, Why.UNSKILLED);
         else Cue.want(player, player.getEyePosition(), new ItemStack(lock.shows()));
     }
 }

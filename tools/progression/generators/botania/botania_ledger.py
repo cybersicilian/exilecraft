@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 sys.path.insert(0, os.path.join(REPO, "tools/progression"))
 from ledger_rows import emit, render  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import hook_issues  # noqa: E402
 OUT = os.path.join(REPO, "docs/progression/ledger/botania.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
@@ -161,6 +163,10 @@ r("petal_apothecary", "Petal Apothecary", "block", 3, "cobblestone, petals, Reso
   skill="arcana", notes="Grows garden flowers from petals; making flowers in it trains Arcana")
 r("*_petal_apothecary", "Petal apothecary stone variants", "block", 3, "its stone, petals, Resonium", "recipe", skill="arcana",
   notes="Metamorphic variants wait for their stone (Act 4)")
+# #2512: ids this glob places whose materials open later (act_audit.py --globs)
+r('botania:blackstone_petal_apothecary', 'Blackstone Petal Apothecary', 'block', 4, 'its stone, petals, Resonium', 'recipe', skill='arcana', level='22', mech='datapack', notes='Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)')
+r('botania:nether_brick_petal_apothecary', 'Nether Brick Petal Apothecary', 'block', 4, 'its stone, petals, Resonium', 'recipe', skill='arcana', level='22', mech='datapack', notes='Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)')
+r('botania:red_nether_brick_petal_apothecary', 'Red Nether Brick Petal Apothecary', 'block', 4, 'its stone, petals, Resonium', 'recipe', skill='arcana', level='22', mech='datapack', notes='Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)')
 for stone in ["cataclasite", "fuchsite", "gneiss", "lunite", "mycelite", "rosy_talc", "solite", "talc"]:
     r(f"{stone}_petal_apothecary", f"{stone.replace('_', ' ').capitalize()} petal apothecary", "block", 4, f"{stone.replace('_', ' ')} (Act 4), petals, Resonium",
       "recipe", skill="arcana")
@@ -344,7 +350,7 @@ r("biscuit_of_totality", "Biscuit of Totality", "item", 3, "a cookie in a pool",
 r("phantom_ink", "Phantom Ink", "item", 3, "a mana pearl and dye", "keep", notes="verb: applied: hides a block's face (code)")
 r("cosmetic_*", "Cosmetic overrides (31)", "item", 3, "petals and mana string", "keep", notes="Looks only, attach to accessories")
 r("manaseer_monocle", "Manaseer Monocle", "item", 4, "managlass, manasteel, gold", "keep", notes="Shows mana in blocks")
-r("the_spectator", "The Spectator", "item", 3, "iron, an ender eye, amethyst (was emerald)", "recipe", notes="Finds items in nearby containers")
+r("the_spectator", "The Spectator", "item", 4, "iron, an ender eye, amethyst (was emerald)", "recipe", notes="Finds items in nearby containers; paced: material-acts-2")
 r("trinket_case*", "Trinket Case", "item", 4, "manasteel, a chest, gold", "keep", notes="Opens the trinket slots")
 r("ring_of_correction", "Ring of Correction", "item", 4, "manasteel and clay", "keep", notes="Swaps to the right tool")
 r("cirrus_amulet", "Cirrus Amulet", "item", 4, "manasteel, air and autumn runes", "keep", skill="agility", notes="Double jump")
@@ -353,7 +359,7 @@ r("third_eye", "Third Eye", "item", 6, "mana diamond, ender eye, earth rune", "k
 r("hand_of_ender", "Hand of Ender", "item", 4, "an ender chest and a mana pearl", "keep", notes="Opens your ender chest anywhere; pickpocket off")
 r("worldshapers_sextant", "Worldshaper's Sextant", "item", 4, "manasteel and twigs", "keep", skill="construction", notes="Draws circles to build by")
 r("slime_in_a_bottle*", "Slime in a Bottle", "item", 6, "elementium, alfglass, slime ball", "keep", notes="Slime chunk detector")
-r("extrapolated_bucket", "Extrapolated Bucket", "item", 6, "elementium and ender essence", "keep", notes="Unverified: the jar has no description; in #c:buckets/extrapolating")
+r("extrapolated_bucket", "Extrapolated Bucket", "item", 8, "elementium and ender essence", "keep", notes="Unverified: the jar has no description; in #c:buckets/extrapolating; paced: material-acts-2")
 r("cacophonium", "Cacophonium", "item", 3, "copper and a note block", "keep")
 r("mana_lens", "Mana Lens", "item", 4, "manasteel and glass", "keep", notes="Lenses shape the carrier's bursts")
 for k, nm, a, g in [("velocity", "Velocity", 4, "air rune"), ("potency", "Potency", 4, "fire rune"), ("resistance", "Resistance", 4, "earth rune"),
@@ -518,4 +524,4 @@ r("recipe:botania:dye_*", "Petal to dye", "recipe", 0, "a petal", "keep", mech="
 
 
 if __name__ == "__main__":
-    sys.exit(emit(OUT, render(COLS, ROWS), f"botania_ledger.py ({len(ROWS)} rows)"))
+    sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, ROWS), OUT), f"botania_ledger.py ({len(ROWS)} rows)"))

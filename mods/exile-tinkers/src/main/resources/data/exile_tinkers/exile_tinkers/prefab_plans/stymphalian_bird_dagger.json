@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:stymphalian_bird_dagger",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:stymphalian_bird_feather"
+    },
+    {
+      "item": "iceandfire:stymphalian_bird_feather"
+    }
+  ]
+}

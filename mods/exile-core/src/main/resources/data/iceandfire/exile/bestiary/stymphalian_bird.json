@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:stymphalian_bird",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "#iceandfire:entity_gen/stymphalian_bird"
+  ],
+  "drops": "iceandfire:entities/stymphalian_bird",
+  "lore": "exile_core.bestiary.iceandfire.stymphalian_bird.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.stymphalian_bird.behaviour"
+}

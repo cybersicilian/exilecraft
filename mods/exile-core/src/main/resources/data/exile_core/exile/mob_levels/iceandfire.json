@@ -1,0 +1,18 @@
+{
+  "_comment": "Ice and Fire's places by act (docs/progression/ledger/dragons.csv, #2497): the same bands as the ledger's mob rows. Dragon caves hold young dragons (Act 5), roosts the elders (Act 8). Per-creature bands are in ledger.json.",
+  "bands": [
+    { "structure": "iceandfire:pixie_village", "levels": [120, 200] },
+    { "structure": "iceandfire:graveyard", "levels": [200, 280] },
+    { "structure": "iceandfire:mausoleum", "levels": [280, 360] },
+    { "structure": "iceandfire:siren_island", "levels": [280, 360] },
+    { "structure": "iceandfire:fire_dragon_cave", "levels": [360, 450] },
+    { "structure": "iceandfire:ice_dragon_cave", "levels": [360, 450] },
+    { "structure": "iceandfire:lightning_dragon_cave", "levels": [360, 450] },
+    { "structure": "iceandfire:cyclops_cave", "levels": [360, 450] },
+    { "structure": "iceandfire:gorgon_temple", "levels": [360, 450] },
+    { "structure": "iceandfire:hydra_cave", "levels": [360, 450] },
+    { "structure": "iceandfire:fire_dragon_roost", "levels": [650, 750] },
+    { "structure": "iceandfire:ice_dragon_roost", "levels": [650, 750] },
+    { "structure": "iceandfire:lightning_dragon_roost", "levels": [650, 750] }
+  ]
+}

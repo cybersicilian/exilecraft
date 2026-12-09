@@ -2,7 +2,7 @@
   "entity": "goety:hostile_redstone_monstrosity",
   "kind": "boss",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "goety:ominous_blacksmith"
   ],

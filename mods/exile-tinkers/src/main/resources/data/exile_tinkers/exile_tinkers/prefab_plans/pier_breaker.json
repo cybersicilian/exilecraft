@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:pier_breaker",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:hammer_head",
+    "tconstruct:tool_handle",
+    "tconstruct:large_plate",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "alloyed:bronze_ingot"
+    },
+    {
+      "item": "alloyed:bronze_ingot"
+    },
+    {
+      "item": "alexscaves:heavyweight"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.neoforged.bus.api.IEventBus;
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class Shop {
     /** The most trades one shift-click makes. */
     public static final int BATCH = 64;
-    static final int PAY_A = 0, PAY_B = 1, RESULT = 2;
+    static final int PAY_A = 0, PAY_B = 1, RESULT = 2, FIRST_INV = 3, INV_SLOTS = 36;
 
     private Shop() {}
 
@@ -88,18 +90,23 @@ public final class Shop {
         int made = 0;
         while (made < (batch ? BATCH : 1) && !offer.isOutOfStock()) {
             returnPayment(player, m);
-            m.tryMoveItems(index);
+            fill(m, offer);
             topUp(player, m, PAY_A, offer.getCostA());
             topUp(player, m, PAY_B, offer.getCostB());
             ItemStack ready = out.getItem();
             if (ready.isEmpty()) break;
             if (made > 0 && Purse.value(ready) == 0 && !fits(player.getInventory(), ready)) break;
+            if (Artefacts.refuses(player.server, ready)) {   // made by someone else since it was listed (#2485)
+                offer.setToOutOfStock();
+                break;
+            }
             ItemStack taken = out.remove(ready.getCount());
             out.onTake(player, taken);
             give(player, taken);
             made++;
         }
         returnPayment(player, m);
+        if (made > 0) Artefacts.sweep(player);   // a bought Artefact is claimed as it lands
         if (made > 0) {
             player.playNotifySound(SoundEvents.CHAIN_STEP, SoundSource.PLAYERS, 0.6F, 1.5F + player.getRandom().nextFloat() * 0.3F);
             sendUses(player, m);
@@ -118,6 +125,30 @@ public final class Shop {
     }
 
     /**
+     * Fills the payment slots from the inventory as vanilla's {@link MerchantMenu#tryMoveItems} does, but never with
+     * marked goods ({@link ShopPrice#marked}): stolen goods don't pay an honest merchant, as sales or as barter.
+     */
+    static void fill(MerchantMenu m, MerchantOffer offer) {
+        fill(m, PAY_A, offer.getItemCostA());
+        offer.getItemCostB().ifPresent(cost -> fill(m, PAY_B, cost));
+    }
+
+    private static void fill(MerchantMenu m, int slot, ItemCost cost) {
+        Slot pay = m.getSlot(slot);
+        for (int i = FIRST_INV; i < FIRST_INV + INV_SLOTS; i++) {
+            ItemStack s = m.getSlot(i).getItem();
+            if (s.isEmpty() || !cost.test(s) || ShopPrice.marked(s)) continue;
+            ItemStack in = pay.getItem();
+            if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(s, in)) continue;
+            int max = s.getMaxStackSize(), moved = Math.min(max - in.getCount(), s.getCount());
+            ItemStack next = s.copyWithCount(in.getCount() + moved);
+            s.shrink(moved);
+            pay.set(next);
+            if (next.getCount() >= max) break;
+        }
+    }
+
+    /**
      * The purse fill pays an offer's base price; demand and reputation move the real price ({@link
      * MerchantOffer#getCostA()}), so coins short of it come from the purse too.
      */
@@ -128,7 +159,7 @@ public final class Shop {
         ItemStack in = pay.getItem();
         if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(in, price)) return;
         int short_ = Math.min(price.getCount(), price.getMaxStackSize()) - in.getCount();
-        if (short_ <= 0 || Purse.balance(player) < short_ * each || !Purse.take(player, short_ * each)) return;
+        if (short_ <= 0 || Purse.spendable(player) < short_ * each || !Purse.take(player, short_ * each)) return;
         pay.set(in.isEmpty() ? price.copyWithCount(short_) : in.copyWithCount(in.getCount() + short_));
     }
 

@@ -1,0 +1,137 @@
+{
+ "style": "byzantines",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_plains",
+  "#c:is_savanna"
+ ],
+ "never": [
+  "olivetree",
+  "olivepress",
+  "inn",
+  "market",
+  "archives",
+  "windmill",
+  "farm",
+  "wheatfield",
+  "carrotfield"
+ ],
+ "max_constructions": 2,
+ "slots": [
+  {
+   "blueprint": "exile_command:byzantines/kastron",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:byzantines/pinegrove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/acaciagrove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/woodcutter",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/sheepfarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/architect",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/fishfarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/mine",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/sandpit",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/smelter",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/workshop",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/cross",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:byzantines/chapel",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/workerhouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/mason",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/woodcutter",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/dressmaker",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/toolsmith",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/watchtower",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/taverna",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/vineyard",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/garden",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:byzantines/silkfarm",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:byzantines/presbytery",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:byzantines/watchtower",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:byzantines/vineyard",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:byzantines/pergola",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:byzantines/cross",
+   "tier": "secondary"
+  }
+ ]
+}

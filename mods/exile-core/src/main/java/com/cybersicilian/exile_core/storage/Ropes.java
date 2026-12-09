@@ -2,11 +2,13 @@ package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -29,7 +31,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -50,7 +54,8 @@ public final class Ropes {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
     private static final Supplier<AttachmentType<GlobalPos>> HOLDING = ATTACHMENTS.register("held_rope",
             () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)).serialize(GlobalPos.CODEC).build());
-    private static final int TELL_RADIUS = 16;
+    /** How near another player must be to be told of a held rope (each client draws it only where its post is loaded). */
+    private static final int SEEN_RADIUS = 64;
 
     private Ropes() {}
 
@@ -80,40 +85,40 @@ public final class Ropes {
 
         if (from == null) {
             if (here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-                Cue.no(player, pos);
+                Cue.no(player, pos, Why.FULL);
                 return;
             }
-            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
+            hold(player, level, pos);
             level.playSound(null, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.6f, 1.3f);   // knotted on, paying out
             return;
         }
         BlockPos a = from.getBlockPos();
         if (a.equals(pos)) {
-            player.removeData(HOLDING);
+            letGo(player);
             level.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
             return;
         }
         int dx = Math.abs(a.getX() - pos.getX()), dz = Math.abs(a.getZ() - pos.getZ());
         if (a.getY() != pos.getY()) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.PLACE);
             return;
         }
         if (dx > reach || dz > reach) {
-            Cue.no(player, pos);   // the rope won't reach (Construction lets it run longer)
+            Cue.no(player, pos, Why.PLACE);   // the rope won't reach (Construction lets it run longer)
             return;
         }
         if (from.ropeTo(pos) != null) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.DONE);
             return;
         }
         if (from.ropes().size() >= StickPostBlockEntity.MAX_ROPES || here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.FULL);
             return;
         }
         int cost = StockpileSizeTable.INSTANCE.cordageFor(Math.sqrt((double) dx * dx + (double) dz * dz));
         Item used = player.getItemInHand(hand).getItem();
         if (!player.getAbilities().instabuild) {
-            int have = count(player.getInventory());
+            int have = cordageIn(player.getInventory());
             if (have < cost) {
                 Cue.want(player, pos, Cue.of(StockpileRegistry.CORDAGE));
                 return;
@@ -126,14 +131,57 @@ public final class Ropes {
 
         List<BlockPos> loop = loop(level, a, pos);
         if (loop == null) {
-            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
+            hold(player, level, pos);
             return;
         }
-        player.removeData(HOLDING);
+        letGo(player);
         close(player, level, loop, size);
     }
 
-    private static int count(Inventory inv) {
+    // --- the rope in hand -------------------------------------------------------------------------------------
+
+    private static void hold(ServerPlayer player, ServerLevel level, BlockPos post) {
+        player.setData(HOLDING, GlobalPos.of(level.dimension(), post.immutable()));
+        syncHeld(player);
+    }
+
+    private static void letGo(ServerPlayer player) {
+        player.removeData(HOLDING);
+        syncHeld(player);
+    }
+
+    /** The rope a player holds, as the client draws it: none when it is tied in another dimension. */
+    private static StockpilePayloads.HeldRope heldRope(ServerPlayer player) {
+        GlobalPos held = player.getExistingDataOrNull(HOLDING);
+        BlockPos post = held != null && held.dimension().equals(player.level().dimension()) ? held.pos() : null;
+        return new StockpilePayloads.HeldRope(player.getId(), post, sizeFor(player).maxSide());
+    }
+
+    /** Tells the holder and the players near them, so the rope is drawn from its post into the holder's hand. */
+    private static void syncHeld(ServerPlayer player) {
+        StockpilePayloads.HeldRope msg = heldRope(player);
+        ToClient.send(player, msg);
+        for (ServerPlayer near : player.serverLevel().players()) {
+            if (near != player && near.distanceToSqr(player) < SEEN_RADIUS * SEEN_RADIUS) ToClient.send(near, msg);
+        }
+    }
+
+    /** Keeps clients' held ropes true across a login, a change of dimension, and players coming into sight. */
+    static void listen() {
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp && sp.getExistingDataOrNull(HOLDING) != null) syncHeld(sp);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp && sp.getExistingDataOrNull(HOLDING) != null) syncHeld(sp);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.StartTracking e) -> {
+            if (e.getTarget() instanceof ServerPlayer held && e.getEntity() instanceof ServerPlayer watcher
+                    && held.getExistingDataOrNull(HOLDING) != null) ToClient.send(watcher, heldRope(held));
+        });
+    }
+
+    /** How much cordage of any kind the inventory holds. */
+    public static int cordageIn(Inventory inv) {
         int n = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
@@ -163,7 +211,7 @@ public final class Ropes {
 
     /** The posts of the closed loop through the new rope a-b, in order from a, or null when the ropes do not close. */
     @Nullable
-    static List<BlockPos> loop(Level level, BlockPos a, BlockPos b) {
+    public static List<BlockPos> loop(Level level, BlockPos a, BlockPos b) {
         List<BlockPos> chain = new ArrayList<>(List.of(a, b));
         BlockPos prev = a, cur = b;
         for (int step = 0; step < 16; step++) {
@@ -186,39 +234,48 @@ public final class Ropes {
         return null;
     }
 
-    /** A loop has closed: make it a stockpile if it is four posts at the corners of a rectangle that fits. */
-    private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, Stockpiles.Size size) {
-        if (loop.size() != 4) {
-            refuse(player, loop);
-            return;
-        }
+    /** The corners of a rectangle of posts on one level: x0 < x1 and z0 < z1. */
+    public record Corners(int x0, int z0, int x1, int z1, int y) {
+        /** Ground inside the posts, east-west. */
+        public int width() { return x1 - x0 - 1; }
+
+        /** Ground inside the posts, north-south. */
+        public int depth() { return z1 - z0 - 1; }
+
+        /** Whether a stockpile this size is within {@code maxSide} each way. */
+        public boolean fits(int maxSide) { return width() <= maxSide && depth() <= maxSide; }
+    }
+
+    /**
+     * The rectangle a closed loop of posts stands at the corners of, or null when it is not four posts, each side running
+     * along one axis, with at least one block of ground between them each way. The server's rule for closing a stockpile,
+     * and the roping guide's preview of it.
+     */
+    @Nullable
+    public static Corners rectangle(List<BlockPos> loop) {
+        if (loop.size() != 4) return null;
         Set<Integer> xs = new HashSet<>(), zs = new HashSet<>();
         for (int i = 0; i < 4; i++) {
             BlockPos p = loop.get(i), q = loop.get((i + 1) % 4);
             xs.add(p.getX());
             zs.add(p.getZ());
             // Each side runs along one axis: exactly one of x and z changes.
-            if ((p.getX() != q.getX()) == (p.getZ() != q.getZ())) {
-                refuse(player, loop);
-                return;
-            }
+            if ((p.getX() != q.getX()) == (p.getZ() != q.getZ())) return null;
         }
-        if (xs.size() != 2 || zs.size() != 2) {
+        if (xs.size() != 2 || zs.size() != 2) return null;
+        Corners c = new Corners(xs.stream().min(Integer::compare).orElseThrow(), zs.stream().min(Integer::compare).orElseThrow(),
+                xs.stream().max(Integer::compare).orElseThrow(), zs.stream().max(Integer::compare).orElseThrow(), loop.get(0).getY());
+        return c.width() < 1 || c.depth() < 1 ? null : c;
+    }
+
+    /** A loop has closed: make it a stockpile if it is four posts at the corners of a rectangle that fits. */
+    private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, Stockpiles.Size size) {
+        Corners c = rectangle(loop);
+        if (c == null || !c.fits(size.maxSide())) {
             refuse(player, loop);
             return;
         }
-        int x0 = xs.stream().min(Integer::compare).orElseThrow(), x1 = xs.stream().max(Integer::compare).orElseThrow();
-        int z0 = zs.stream().min(Integer::compare).orElseThrow(), z1 = zs.stream().max(Integer::compare).orElseThrow();
-        int y = loop.get(0).getY();
-        int w = x1 - x0 - 1, d = z1 - z0 - 1;
-        if (w < 1 || d < 1) {
-            refuse(player, loop);
-            return;
-        }
-        if (w > size.maxSide() || d > size.maxSide()) {
-            refuse(player, loop);
-            return;
-        }
+        int x0 = c.x0(), x1 = c.x1(), z0 = c.z0(), z1 = c.z1(), y = c.y();
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = Stockpiles.Area.inside(new Pos(x0, y, z0), new Pos(x1, y, z1), size.maxHeight());
         if (!data.touching(new BlockPos(area.minX(), y, area.minZ()), new BlockPos(area.maxX(), area.topY(), area.maxZ())).isEmpty()) {
@@ -229,7 +286,8 @@ public final class Ropes {
         Stockpiles.Area live = StockpileWatcher.recompute(level, area);
         level.playSound(null, new BlockPos(x0, y, z0), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 0.8f);
         Cue.done(level, new BlockPos(x0, y, z0));   // the floor and the tally slate appear on the corner post
-        ExileHints.fire(player, "stockpile", "exile_core:stockpile");
+        ExileHints.fire(player, "stockpile", "exile_core:stockpile",
+                com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(new BlockPos(x0, y, z0)), new BlockPos(x0, y, z0)));
     }
 
     // --- cutting and breaking ---------------------------------------------------------------------------------
@@ -289,6 +347,6 @@ public final class Ropes {
     /** A loop that won't make a stockpile: dust puffs at each of its posts, and the knock. */
     private static void refuse(ServerPlayer player, List<BlockPos> loop) {
         for (BlockPos p : loop) Cue.mark(player, p);
-        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1));
+        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1), Why.PLACE);
     }
 }

@@ -21,7 +21,9 @@ import java.util.function.ToDoubleFunction;
  * below target) and values the good more than the seller does. Goods go one unit at a time, so each unit walks both
  * prices: the seller's rises as its stock falls, the buyer's falls as its stock fills. The price is the midpoint of
  * the seller's ask and what an arriving unit is worth to the buyer, both at Commons' prices ({@link Market#price}).
- * The seller pays the toll out of the price, so a toll above half the gap stops the trade. The link's cargo a day
+ * The seller pays the toll out of the price, so a toll above half the gap stops the trade. Each way along a link has
+ * its own {@link Terms}, set by the {@link Law} on the roads (a realm's tolls, an embargo that shuts the way; R2, R3,
+ * {@code realm.trade.TradeLaw} in the rules). The link's cargo a day
  * ({@link Transport.Kind#cargoPerDay}) is shared by both directions and every good, and the best gap goes first.
  * Part of each unit is lost on the way ({@link Transport.Kind#loss}).
  *
@@ -44,18 +46,48 @@ public final class TownTrade {
     }
 
     /**
-     * The link's terms today: copper per unit shipped and the treasury that keeps it. A realm's toll law (R2) sets
-     * these; a road no realm tolls is {@link #FREE}.
+     * The terms one way along a link today: whether goods may go at all, the toll on each unit (copper, plus a share
+     * of its price in permille) and the treasury that keeps it. A realm's law on the roads sets these; a road no realm
+     * tolls is {@link #FREE}, a shut one {@link #CLOSED}.
      */
-    public record Terms(long tollPerUnit, Treasury keeper) {
-        public static final Terms FREE = new Terms(0, null);
+    public record Terms(boolean open, long tollPerUnit, int tollPermille, Treasury keeper) {
+        public static final Terms FREE = new Terms(true, 0, 0, null);
+        public static final Terms CLOSED = new Terms(false, 0, 0, null);
 
         public Terms {
-            if (tollPerUnit < 0 || (tollPerUnit > 0 && keeper == null)) {
-                throw new IllegalArgumentException("a toll needs a keeper and can't be negative");
+            if (tollPerUnit < 0 || tollPermille < 0 || tollPermille > 1000) {
+                throw new IllegalArgumentException("a toll can't be negative or more than the price");
+            }
+            if ((tollPerUnit > 0 || tollPermille > 0) && keeper == null) {
+                throw new IllegalArgumentException("a toll needs a keeper");
             }
         }
+
+        /** An open road with a flat toll per unit. */
+        public Terms(long tollPerUnit, Treasury keeper) {
+            this(true, tollPerUnit, 0, keeper);
+        }
+
+        /**
+         * What one unit sold at {@code price} owes, in thousandths of a copper: the flat toll and the share. A day's
+         * shares add up along each way and are paid in whole coppers, so a cheap staple's toll is not rounded away.
+         */
+        public long tollMilli(long price) {
+            return tollPerUnit * 1000 + price * tollPermille;
+        }
     }
+
+    /** The law on the roads: the terms for goods going from {@code seller}'s town to {@code buyer}'s. */
+    @FunctionalInterface
+    public interface Law {
+        /** Every road free, as before any realm tolls one. */
+        Law FREE = (seller, buyer) -> Terms.FREE;
+
+        Terms terms(Stall seller, Stall buyer);
+    }
+
+    /** The law the daily step trades under: free until a realm's law is set ({@link #setLaw}). */
+    private static volatile Law current = Law.FREE;
 
     /**
      * One good that went one way along a link today: units sent, units that arrived, the price, the part of it put on
@@ -68,11 +100,31 @@ public final class TownTrade {
     private TownTrade() {
     }
 
-    /** Trades along one link for a day. Returns what moved, one row per seller and good, in the order first sent. */
+    /** The law on the roads today. */
+    public static Law law() {
+        return current;
+    }
+
+    /** Sets the law on the roads (the realms' glue sets it while a world is open, and {@link Law#FREE} after). */
+    public static void setLaw(Law next) {
+        current = Objects.requireNonNull(next);
+    }
+
+    /** Trades along one link for a day under the same terms both ways. */
     public static List<Shipment> haul(Transport.Link link, Stall a, Stall b, CommodityRegistry goods, Terms terms) {
+        return haul(link, a, b, goods, (seller, buyer) -> terms);
+    }
+
+    /**
+     * Trades along one link for a day under {@code law}, asked once for each way. Returns what moved, one row per
+     * seller and good, in the order first sent. A shut way sends nothing, but an old tab is still paid along it.
+     */
+    public static List<Shipment> haul(Transport.Link link, Stall a, Stall b, CommodityRegistry goods, Law law) {
         if (!link.inRange()) {
             return List.of();
         }
+        Way ab = new Way(law.terms(a, b));
+        Way ba = new Way(law.terms(b, a));
         payTab(link, a, b);
         double keep = 1 - link.built.loss;
         int cargo = (int) Math.floor(link.built.cargoPerDay);
@@ -80,16 +132,16 @@ public final class TownTrade {
         for (int unit = 0; unit < cargo; unit++) {
             Offer best = null;
             for (Commodity c : goods.all()) {
-                best = better(best, offer(c, a, b, keep, terms));
-                best = better(best, offer(c, b, a, keep, terms));
+                best = better(best, offer(c, a, b, keep, ab));
+                best = better(best, offer(c, b, a, keep, ba));
             }
             if (best == null) {
                 break;
             }
             Offer sold = best;
-            settle(link, sold, keep, terms);
+            long toll = settle(link, sold, keep);
             tallies.computeIfAbsent(sold.seller.id + ">" + sold.good.id(),
-                    k -> new Tally(sold.seller.id, sold.buyer.id, sold.good.id())).add(keep, sold, terms.tollPerUnit());
+                    k -> new Tally(sold.seller.id, sold.buyer.id, sold.good.id())).add(keep, sold, toll);
         }
         List<Shipment> out = new ArrayList<>(tallies.size());
         for (Tally t : tallies.values()) {
@@ -126,15 +178,39 @@ public final class TownTrade {
         throw new IllegalArgumentException("stall " + id + " is not at either end of this link");
     }
 
+    /** One way along a link today: its terms, and the toll owed along it so far (thousandths) and paid (coppers). */
+    private static final class Way {
+        final Terms terms;
+        long owedMilli;
+        long paid;
+
+        Way(Terms terms) {
+            this.terms = terms;
+        }
+
+        /** Adds one unit's toll and returns the whole coppers now due. */
+        long take(long unitMilli) {
+            owedMilli += unitMilli;
+            long due = owedMilli / 1000 - paid;
+            paid += due;
+            return due;
+        }
+    }
+
     /**
      * One unit of a good on offer from seller to buyer: the gap is what it is worth to the buyer over the ask; on
-     * credit when the buyer can't pay it in coin.
+     * credit when the buyer can't pay it in coin; the way it goes and the toll it owes (thousandths of a copper).
      */
-    private record Offer(Commodity good, Stall seller, Stall buyer, long price, long gap, boolean credit) {
+    private record Offer(Commodity good, Stall seller, Stall buyer, long price, long gap, boolean credit, Way way,
+                         long tollMilli) {
     }
 
     /** The unit the seller would sell and the buyer would buy, or null when either side says no. */
-    private static Offer offer(Commodity c, Stall seller, Stall buyer, double keep, Terms terms) {
+    private static Offer offer(Commodity c, Stall seller, Stall buyer, double keep, Way way) {
+        Terms terms = way.terms;
+        if (!terms.open()) {
+            return null; // the way is shut
+        }
         double sellerTarget = seller.target.applyAsDouble(c);
         double buyerTarget = buyer.target.applyAsDouble(c);
         double sellerStock = seller.market.stock(c.id());
@@ -147,14 +223,15 @@ public final class TownTrade {
         long ask = seller.market.price(c, sellerTarget);
         long worth = (long) Math.floor(buyer.market.price(c, buyerTarget) * keep);
         long price = (ask + worth) / 2;
-        if (worth <= ask || price - terms.tollPerUnit() < ask) {
+        long tollMilli = terms.tollMilli(price);
+        if (worth <= ask || price * 1000 - tollMilli < ask * 1000) {
             return null; // no gap worth the road
         }
         boolean credit = price > buyer.market.treasury();
-        if (credit && (!onCredit(c) || seller.market.treasury() < terms.tollPerUnit())) {
+        if (credit && (!onCredit(c) || seller.market.treasury() < Math.ceilDiv(tollMilli, 1000))) {
             return null; // the buyer can't pay, and this good isn't one a neighbour sends on the tab
         }
-        return new Offer(c, seller, buyer, price, worth - ask, credit);
+        return new Offer(c, seller, buyer, price, worth - ask, credit, way, tollMilli);
     }
 
     /** The wider gap wins; ties keep the first found, so the order of goods and ends breaks them. */
@@ -162,19 +239,22 @@ public final class TownTrade {
         return next != null && (best == null || next.gap > best.gap) ? next : best;
     }
 
-    private static void settle(Transport.Link link, Offer o, double keep, Terms terms) {
+    /** Moves one unit and its coin; returns the toll paid on it in whole coppers. */
+    private static long settle(Transport.Link link, Offer o, double keep) {
+        long toll = o.way.take(o.tollMilli);
         o.seller.market.addStock(o.good.id(), -1);
         o.buyer.market.addStock(o.good.id(), keep);
         if (o.credit) {
             link.owed += o.seller.id.equals(link.a) ? o.price : -o.price;
-            o.seller.market.addTreasury(-terms.tollPerUnit());
+            o.seller.market.addTreasury(-toll);
         } else {
             o.buyer.market.addTreasury(-o.price);
-            o.seller.market.addTreasury(o.price - terms.tollPerUnit());
+            o.seller.market.addTreasury(o.price - toll);
         }
-        if (terms.tollPerUnit() > 0) {
-            terms.keeper().addTreasury(terms.tollPerUnit());
+        if (toll > 0) {
+            o.way.terms.keeper().addTreasury(toll);
         }
+        return toll;
     }
 
     private static final class Tally {
@@ -193,12 +273,12 @@ public final class TownTrade {
             this.good = good;
         }
 
-        void add(double keep, Offer o, long tollPerUnit) {
+        void add(double keep, Offer o, long tollPaid) {
             units++;
             received += keep;
             paid += o.price;
             owed += o.credit ? o.price : 0;
-            toll += tollPerUnit;
+            toll += tollPaid;
         }
     }
 }

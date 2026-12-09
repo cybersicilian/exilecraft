@@ -23,22 +23,118 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:ender_dragon/nether_star": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/nether_star",
-          "exile_frontier:ender_dragon/beacon",
-          "exile_frontier:ender_dragon/geiger",
-          "exile_frontier:ender_dragon/essence_seeds",
-          "exile_frontier:ender_dragon/network",
-          "exile_frontier:ender_dragon/storage_bus",
-          "exile_frontier:ender_dragon/autocraft",
-          "exile_frontier:ender_dragon/requester",
-          "exile_frontier:ender_dragon/bulk_cell",
-          "exile_frontier:ender_dragon/cannon_interface",
-          "exile_frontier:ender_dragon/eyes",
-          "exile_frontier:ender_dragon/stronghold",
+          "exile_frontier:ender_dragon/nether_star"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/beacon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/beacon"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/geiger": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/geiger"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/essence_seeds": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/essence_seeds"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/network": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/network"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/storage_bus": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/storage_bus"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/autocraft": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/autocraft"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/requester": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/requester"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/bulk_cell": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/bulk_cell"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/cannon_interface": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/cannon_interface"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/eyes": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/eyes"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/stronghold": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/stronghold"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:ender_dragon/the_end": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:ender_dragon/the_end"
         ],
         "any": false
@@ -50,7 +146,43 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:ender_dragon/nether_star"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/beacon"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/geiger"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/essence_seeds"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/network"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/storage_bus"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/autocraft"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/requester"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/bulk_cell"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/cannon_interface"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/eyes"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/stronghold"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/the_end"
     ]
   ]
 }

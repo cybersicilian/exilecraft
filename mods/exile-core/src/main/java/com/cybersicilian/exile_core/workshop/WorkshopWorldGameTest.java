@@ -93,6 +93,9 @@ public final class WorkshopWorldGameTest {
         lab.make(p);
         Batch b = tub(helper).batch();
         helper.assertTrue(b != null && b.ticksLeft() == PLAIN_TICKS, "left alone it takes " + PLAIN_TICKS + " ticks, got " + (b == null ? -1 : b.ticksLeft()));
+        helper.assertTrue(b.carrying() && !tub(helper).stroke(Worker.of(p), ItemStack.EMPTY), "a batch still carried over takes no stroke (#2669)");
+        while (b.carrying()) b.tick();   // the courier sets it down: the work starts in full
+        helper.assertTrue(b.ticksLeft() == PLAIN_TICKS, "the carry took nothing off the work, got " + b.ticksLeft());
         tub(helper).stroke(Worker.of(p), ItemStack.EMPTY);
         helper.assertTrue(b.ticksLeft() == PLAIN_TICKS - 10, "a bare-handed stroke takes 5% off, got " + b.ticksLeft());
         tub(helper).stroke(Worker.of(p), new ItemStack(AlchemyRegistry.PADDLE.get()));

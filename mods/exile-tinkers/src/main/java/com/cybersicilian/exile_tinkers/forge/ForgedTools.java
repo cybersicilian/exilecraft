@@ -8,6 +8,7 @@ import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
@@ -24,7 +25,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * ({@code assembly/}), from its fit: {@link ToolGrade}. The grade becomes a modifier
  * ({@code exile_tinkers:quality_<grade>}; Plain adds none; a Masterwork also gets a socket), the first forged steel
  * part's temper another ({@code exile_tinkers:temper_<colour>}), and a loose or askew fit a third that only shows on
- * the tool ({@code exile_tinkers:fit_loose}, {@code fit_askew}). The modifiers are data
+ * the tool ({@code exile_tinkers:fit_loose}, {@code fit_askew}), and the first folded part's trait a fourth
+ * ({@code exile_tinkers:fold_<id>}, {@link Folds}). The modifiers are data
  * ({@code tinkering/modifiers/}): stat multipliers, and extra modifier slots for the better grades, which is how
  * quality reaches the Apotheosis bridge's slots. Each also draws on the tool ({@code tinkering/modifiers.json} in the
  * assets), so the grade can be seen.
@@ -98,10 +100,14 @@ public final class ForgedTools {
         PartGrades.record(tool, parts, fit);
         ForgeQuality quality = grade(parts, fit);
         Optional<Temper> temper = Optional.empty();
+        Optional<ResourceLocation> fold = Optional.empty();
         for (ItemStack part : parts) {
             Forged forged = part.isEmpty() ? null : part.get(Forge.FORGED.get());
             if (forged != null && temper.isEmpty()) {
                 temper = forged.temper();
+            }
+            if (forged != null && fold.isEmpty()) {
+                fold = forged.fold();
             }
         }
         if (quality != ForgeQuality.PLAIN) {
@@ -111,6 +117,7 @@ public final class ForgedTools {
             }
         }
         temper.ifPresent(t -> add(tool, temperModifier(t)));
+        fold.ifPresent(f -> add(tool, Folds.modifier(f)));   // the first folded part's trait (#302)
         fit.flatMap(ForgedTools::fitModifier).ifPresent(look -> add(tool, look));
         return true;
     }

@@ -7,13 +7,19 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import com.cybersicilian.exile_core.ask.Asks;
+import java.util.Collection;
+import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The reeve's asks (Living world, idea 9): the Notice Board and the daily reeve and asks. */
+/** The reeve's asks (Living world, idea 9): the Notice Board, its world board's messages, and the daily reeve and asks. */
 public final class ReeveInit {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileLegends.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
@@ -30,6 +36,24 @@ public final class ReeveInit {
         ITEMS.register(modBus);
         modBus.addListener(ReeveInit::creativeTab);
         TownEvents.register(ReeveHooks.INSTANCE);
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
+                        () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))
+                .playToServer(NoticePayloads.Pick.TYPE, NoticePayloads.Pick.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) NoticeBoard.pick(sp, m);
+                })));
+        // Asks taken on at a board follow their takers in the quest tracker; the reeve's "!" is TalkInit's.
+        Asks.register(new Asks.Source() {
+            @Override
+            public Collection<com.cybersicilian.exile.rules.ask.Ask> of(ServerPlayer player, Entity giver) {
+                return List.of();
+            }
+
+            @Override
+            public Collection<Asks.Held> held(ServerPlayer player) {
+                return NoticeBoard.held(player);
+            }
+        });
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent e) {

@@ -2,7 +2,7 @@
   "entity": "goety:malghast",
   "kind": "boss",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:nether_wastes"
   ],

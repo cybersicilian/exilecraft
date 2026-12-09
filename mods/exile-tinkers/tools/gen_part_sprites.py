@@ -16,6 +16,7 @@ import os
 import sys
 import zipfile
 
+import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,21 +36,63 @@ for size in ("", "large/"):
         BASES[f"tool/warhammer/{size}{part}"] = stat
 for part, stat in class_tool_art.STATS.items():  # the class tools (#542)
     BASES[f"tool/{part}"] = stat
+for part, stat in (("saw/blade", "head"), ("saw/handle", "handle"),  # craft tools (processing-ladders.md, #2333)
+                   ("file/blade", "head"), ("file/ferrule", "binding"), ("file/handle", "handle"),
+                   ("wire_cutters/jaws", "head"), ("wire_cutters/pivot", "binding"), ("wire_cutters/handles", "handle"),
+                   ("screwdriver/shaft", "head"), ("screwdriver/ferrule", "binding"), ("screwdriver/handle", "handle"),
+                   ("chisel/blade", "head"), ("chisel/ferrule", "binding"), ("chisel/handle", "handle"),  # #2689
+                   ("soft_mallet/head", "head"), ("soft_mallet/handle", "handle")):
+    BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat
+for tool in ("wand", "staff"):  # vessels (#736): a crystal of a crystal material, a shaft and binding of the usual
+    for part, stat in (("crystal", "crystal"), ("shaft", "handle"), ("binding", "binding")):
+        BASES[f"tool/{tool}/{part}"] = stat
+for part, stat in (("focus_crystal", "crystal"), ("wand_shaft", "handle"), ("wand_binding", "binding")):
+    BASES[f"tool/parts/{part}"] = stat
+OWN_STATS = {"crystal"}  # our own stat types: drawn only for the materials that list them
 
 
-def palette(info: dict) -> list[str] | None:
+def takes(stat: str, stats: set[str] | None) -> bool:
+    """Whether a material supporting `stats` (None: all of Tinkers') gets a part of `stat`."""
+    return stat in stats if stats is not None else stat not in OWN_STATS
+
+
+# A material's recolouring: Tinkers' usual 7-stop RGB ramp (list, at STOPS), or any other stops as ARGB (dict).
+Ramp = list[str] | dict[int, str]
+# Tinkers draws a tool that has no materials (the Tinker Station's layout buttons) in this material: a dark
+# silhouette. Every part needs it, or the button shows black squares (#2545).
+UNKNOWN = "tconstruct_unknown"
+# Tinkers keeps a string whole in that silhouette, its light greys dark grey rather than gone (read off its longbow).
+UNKNOWN_STRING = {178: "FF000000", 216: "FF222222"}
+
+
+def palette(info: dict) -> Ramp | None:
     t = info.get("generator", {}).get("transformer", {})
     cm = t.get("color_mapping", {})
     if t.get("type") != "tconstruct:recolor_sprite" or cm.get("type") != "tconstruct:grey_to_color":
         return None
-    pal = {int(k): v[-6:] for k, v in cm["palette"].items()}
-    return [pal[s] for s in STOPS] if all(s in pal for s in STOPS) else None
+    pal = {int(k): v for k, v in cm["palette"].items()}
+    if all(s in pal for s in STOPS):
+        return [pal[s][-6:] for s in STOPS]
+    return {s: c.rjust(8, "F") for s, c in pal.items()}
 
 
-def materials(jar_path: str) -> list[tuple[str, list[str], set[str] | None]]:
-    """(suffix, 7-stop ramp, supported stat types or None for all) for every grey-to-colour material."""
+def recolour_stops(img: Image.Image, stops: dict[int, str]) -> Image.Image:
+    """Tinkers' grey-to-colour over arbitrary ARGB stops (clamped at the ends); the colour's alpha scales the pixel's."""
+    a = np.asarray(img.convert("RGBA")).astype(float)
+    grey = a[..., :3].mean(-1)
+    keys = sorted(stops)
+    argb = np.array([[int(stops[k][i:i + 2], 16) for i in (0, 2, 4, 6)] for k in keys], float)
+    out = np.empty_like(a)
+    for ch in range(3):
+        out[..., ch] = np.interp(grey, keys, argb[:, ch + 1])
+    out[..., 3] = a[..., 3] * np.interp(grey, keys, argb[:, 0]) / 255
+    return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
+
+
+def materials(jar_path: str) -> list[tuple[str, Ramp, set[str] | None]]:
+    """(suffix, recolouring, supported stat types or None for all) for every grey-to-colour material."""
     found = []
     with zipfile.ZipFile(jar_path) as z:
         for n in sorted(z.namelist()):
@@ -60,13 +103,16 @@ def materials(jar_path: str) -> list[tuple[str, list[str], set[str] | None]]:
                     info = json.load(open(ours))
                 ramp = palette(info)
                 if ramp:
+                    suffix = "tconstruct_" + os.path.basename(n)[:-5]
                     stats = {s.split(":")[1] for s in info["generator"].get("supported_stats", [])} or None
-                    found.append(("tconstruct_" + os.path.basename(n)[:-5], ramp, stats))
+                    found.append((suffix, ramp, set(BASES.values()) if suffix == UNKNOWN else stats))
     own = os.path.join(RES, "exile_tinkers/tinkering/materials")
     for f in sorted(os.listdir(own)):
-        ramp = palette(json.load(open(os.path.join(own, f))))
-        if ramp:
-            found.append(("exile_tinkers_" + f[:-5], ramp, None))
+        info = json.load(open(os.path.join(own, f)))
+        ramp = palette(info)
+        if ramp:  # ours draw every part, but a material only of our own stat types (a crystal) only those
+            listed = {s.split(":")[1] for s in info["generator"].get("supported_stats", [])}
+            found.append(("exile_tinkers_" + f[:-5], ramp, listed if listed and listed <= OWN_STATS else None))
     return found
 
 
@@ -79,9 +125,11 @@ def outputs(jar_path: str) -> dict[str, bytes]:
             continue
         img = Image.open(path)
         for suffix, ramp, stats in mats:
-            if stats is None or stat in stats:
+            if takes(stat, stats):
+                if suffix == UNKNOWN and stat == "bowstring":
+                    ramp = UNKNOWN_STRING
                 buf = io.BytesIO()
-                recolour(img, ramp).save(buf, "PNG")
+                (recolour(img, ramp) if isinstance(ramp, list) else recolour_stops(img, ramp)).save(buf, "PNG")
                 out[f"{base}_{suffix}.png"] = buf.getvalue()
     return out
 

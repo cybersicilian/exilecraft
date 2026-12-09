@@ -1,6 +1,7 @@
 {
   "skill": "mining",
   "area": "settle",
+  "importance": 1,
   "trained_by": "breaking ore and stone by hand, and prospecting",
   "stations": "None",
   "root": {
@@ -11,12 +12,25 @@
     {
       "stat": "mining.dig_speed",
       "at99": 0.5,
-      "text": "digging speed"
+      "text": "digging speed with a pickaxe",
+      "kind": "break_speed",
+      "tool": "#minecraft:pickaxes"
     },
     {
       "stat": "mining.hand_ore",
-      "at99": 0.2,
-      "text": "ore from hand mining"
+      "at99": 0.5,
+      "text": "chance of one more ore from a block you break",
+      "kind": "drops",
+      "blocks": "#c:ores",
+      "no_silk": true
+    },
+    {
+      "stat": "mining.underwater",
+      "at99": 1.0,
+      "text": "digging speed underwater",
+      "kind": "attribute",
+      "attribute": "minecraft:player.submerged_mining_speed",
+      "per": 4
     }
   ],
   "unlocks": [
@@ -38,7 +52,7 @@
     },
     {
       "level": 45,
-      "text": "the prospector's pick reads a vein's size; Ultimine 16"
+      "text": "the prospector's pick and the resource scanner read a vein's size; Ultimine 16"
     },
     {
       "level": 60,
@@ -63,34 +77,60 @@
       "name": "Prospector",
       "nodes": [
         {
+          "id": "float",
+          "name": "Float",
+          "text": "pick up a loose stone on the surface and you know which ores lie under that ground",
+          "level": 5,
+          "needs": "",
+          "how": "Pick up a loose rock and the ores under that ground show over it."
+        },
+        {
+          "id": "gossan",
+          "name": "Gossan",
+          "text": "rust-stained ground over a buried vein shows to you as a stain on the grass",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself: rust-stained ground over a buried vein shows as a stain on the grass."
+        },
+        {
           "id": "tap_test",
           "name": "Tap Test",
           "text": "knock on stone to hear ore or a cave behind it",
-          "level": 15
+          "level": 15,
+          "needs": "an empty hand",
+          "how": "Crouch and hit stone with an empty hand: a ring means ore behind it, a hollow knock a cave."
         },
         {
           "id": "assayer",
           "name": "Assayer",
           "text": "ore tooltips show grade",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: ore tooltips show grade."
         },
         {
           "id": "dowsing",
           "name": "Dowsing",
           "text": "shows fluid pockets in surveyed land",
-          "level": 50
+          "level": 40,
+          "needs": "a loose rock",
+          "how": "Pick up a loose rock: a bucket over it shows each water or lava pocket under that ground, and the nearest drips from where it lies."
         },
         {
           "id": "vein_map",
           "name": "Vein Map",
           "text": "veins you've surveyed appear on your map with their size",
-          "level": 70
+          "level": 65,
+          "needs": "a map",
+          "how": "Works by itself: veins you've surveyed appear on your map with their size."
         },
         {
           "id": "lodestar",
           "name": "Lodestar",
           "text": "your Vein Map marks where the act's next ore is likely to lie in land you haven't surveyed",
-          "level": 90
+          "level": 90,
+          "needs": "a map",
+          "how": "Works by itself: your vein map marks where the act's next ore is likely in unsurveyed land."
         }
       ]
     },
@@ -99,34 +139,60 @@
       "name": "Delver",
       "nodes": [
         {
+          "id": "way_back",
+          "name": "Way Back",
+          "text": "underground, your footsteps leave faint marks only you see for ten minutes, so you can follow them back out",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: walk underground and your own footsteps glow faintly behind you for ten minutes."
+        },
+        {
+          "id": "pebble_drop",
+          "name": "Pebble Drop",
+          "text": "throw a stone down a shaft and its clatter tells you how far down the floor is",
+          "level": 10,
+          "needs": "a stone",
+          "how": "Throw a stone down a shaft to hear how far down the floor is."
+        },
+        {
           "id": "lamp_hook",
           "name": "Lamp Hook",
           "text": "a helmet lamp slot",
-          "level": 15
+          "level": 15,
+          "needs": "a helmet lamp",
+          "how": "Wear a helmet and fit a lamp in its slot."
         },
         {
           "id": "cave_sense",
           "name": "Cave Sense",
           "text": "pings caves and air pockets within 16 blocks",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: caves and air pockets within 16 blocks ping."
         },
         {
           "id": "gas_nose",
           "name": "Gas Nose",
           "text": "warns of firedamp and toxic pockets",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you are warned of firedamp and toxic pockets."
         },
         {
           "id": "dust_mask",
           "name": "Dust Mask",
           "text": "work in mining dust without lung sickness",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: whenever you work in mining dust."
         },
         {
           "id": "stoneheart",
           "name": "Stoneheart",
           "text": "see in the dark underground",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: whenever you are underground, out of the sky's reach and below sea level."
         }
       ]
     },
@@ -135,34 +201,60 @@
       "name": "Hewer",
       "nodes": [
         {
+          "id": "stone_stairs",
+          "name": "Stone Stairs",
+          "text": "sneak as you dig downward and you cut a stair as you go",
+          "level": 5,
+          "needs": "a pickaxe",
+          "how": "Crouch and mine the stone ahead at your feet: it cuts a step down with headroom."
+        },
+        {
+          "id": "shoring",
+          "name": "Shoring",
+          "text": "a log you set under a cut ceiling stops the loose stone above it from falling",
+          "level": 10,
+          "needs": "a log",
+          "how": "Set a log upright under a ceiling; loose stone and gravel up to three blocks above it, two to each side, stays up when you cut beneath it."
+        },
+        {
           "id": "tunneler",
           "name": "Tunneler",
           "text": "one swing cuts a 1x2 passage through soft stone",
-          "level": 15
+          "level": 15,
+          "needs": "a tool that can mine the stone",
+          "how": "Break soft stone at foot or head height and the block above or below goes too."
         },
         {
           "id": "clean_break",
           "name": "Clean Break",
           "text": "mined stone comes out as cut blocks, ready to build with",
-          "level": 30
+          "level": 25,
+          "needs": "a pickaxe",
+          "how": "Works by itself: stone you mine drops as cut stone bricks instead of rubble."
         },
         {
           "id": "vein_chaser",
           "name": "Vein Chaser",
-          "text": "Ultimine follows a vein through stone",
-          "level": 50
+          "text": "crouch-mine an ore and the vein follows through stone",
+          "level": 40,
+          "needs": "a pickaxe",
+          "how": "Crouch and mine an ore with a pickaxe: the rest of the vein comes out too, even with a block of rock between pieces."
         },
         {
           "id": "blast_charges",
           "name": "Blast Charges",
           "text": "break a 3x3x3 at once, for calories and wear",
-          "level": 70
+          "level": 65,
+          "needs": "a charge and a pickaxe",
+          "how": "Mine rock with a pickaxe and a charge in your off hand: the 3x3x3 round it breaks at once, for calories and tool wear."
         },
         {
           "id": "survey_stakes",
           "name": "Survey Stakes",
           "text": "stake out an area and Ultimine clears it as one long job while you do other things",
-          "level": 90
+          "level": 90,
+          "needs": "survey stakes and a pickaxe",
+          "how": "Stake out an area and let multi-block mining clear it as one long job."
         }
       ]
     }

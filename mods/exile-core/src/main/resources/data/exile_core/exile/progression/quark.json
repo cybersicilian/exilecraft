@@ -671,10 +671,10 @@
     },
     {
       "id": "quark:acacia_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -684,18 +684,18 @@
     },
     {
       "id": "quark:acacia_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:acacia_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -718,10 +718,10 @@
     },
     {
       "id": "quark:acacia_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -1088,18 +1088,18 @@
     },
     {
       "id": "quark:azalea_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "quark:azalea_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1220,10 +1220,10 @@
     },
     {
       "id": "quark:bamboo_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1233,34 +1233,34 @@
     },
     {
       "id": "quark:bamboo_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "quark:bamboo_mat",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:bamboo_mat_carpet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:bamboo_mosaic_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -1278,10 +1278,10 @@
     },
     {
       "id": "quark:bamboo_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -1291,10 +1291,10 @@
     },
     {
       "id": "quark:berry_sack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -1598,10 +1598,10 @@
     },
     {
       "id": "quark:blossom_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2121,10 +2121,10 @@
     },
     {
       "id": "quark:cherry_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2134,18 +2134,18 @@
     },
     {
       "id": "quark:cherry_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:cherry_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2168,10 +2168,10 @@
     },
     {
       "id": "quark:cherry_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -2281,7 +2281,7 @@
     },
     {
       "id": "quark:clear_shard",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2355,10 +2355,10 @@
     },
     {
       "id": "quark:cocoa_beans_sack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -2469,18 +2469,18 @@
     },
     {
       "id": "quark:cut_red_sandstone_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:cut_red_sandstone_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -2607,10 +2607,10 @@
     },
     {
       "id": "quark:dark_oak_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2620,18 +2620,18 @@
     },
     {
       "id": "quark:dark_oak_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:dark_oak_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2654,10 +2654,10 @@
     },
     {
       "id": "quark:dark_oak_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -3077,10 +3077,10 @@
     },
     {
       "id": "quark:flowering_azalea_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -3159,18 +3159,18 @@
     },
     {
       "id": "quark:glowberry_sack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:glowing_glass_item_frame",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -3494,18 +3494,18 @@
     },
     {
       "id": "quark:hollow_acacia_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "quark:hollow_ancient_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3534,10 +3534,10 @@
     },
     {
       "id": "quark:hollow_cherry_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3550,26 +3550,26 @@
     },
     {
       "id": "quark:hollow_dark_oak_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "quark:hollow_jungle_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "quark:hollow_mangrove_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3582,10 +3582,10 @@
     },
     {
       "id": "quark:hollow_spruce_log",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3792,10 +3792,10 @@
     },
     {
       "id": "quark:jungle_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3805,18 +3805,18 @@
     },
     {
       "id": "quark:jungle_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:jungle_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3839,10 +3839,10 @@
     },
     {
       "id": "quark:jungle_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -4349,10 +4349,10 @@
     },
     {
       "id": "quark:mangrove_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -4362,18 +4362,18 @@
     },
     {
       "id": "quark:mangrove_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:mangrove_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -4388,10 +4388,10 @@
     },
     {
       "id": "quark:mangrove_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -4524,18 +4524,18 @@
     },
     {
       "id": "quark:mud_brick_lattice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:mud_brick_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -4980,42 +4980,42 @@
     },
     {
       "id": "quark:paper_lantern",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:paper_lantern_sakura",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:paper_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:paper_wall_big",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:paper_wall_sakura",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -6159,58 +6159,58 @@
     },
     {
       "id": "quark:red_sandstone_bricks",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_bricks_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_bricks_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_bricks_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_bricks_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_sandstone_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -6547,18 +6547,18 @@
     },
     {
       "id": "quark:smooth_red_sandstone_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:smooth_red_sandstone_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -6712,10 +6712,10 @@
     },
     {
       "id": "quark:spruce_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6725,18 +6725,18 @@
     },
     {
       "id": "quark:spruce_hedge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "quark:spruce_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6759,10 +6759,10 @@
     },
     {
       "id": "quark:spruce_vertical_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -7340,10 +7340,10 @@
     },
     {
       "id": "quark:vertical_azalea_planks",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -7904,10 +7904,7 @@
     {
       "id": "supplementaries:altimeter",
       "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "change": "merge"
     },
     {
       "id": "supplementaries:antique_ink",
@@ -8787,26 +8784,26 @@
     },
     {
       "id": "supplementaries:checker_block",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "supplementaries:checker_slab",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "supplementaries:checker_vertical_slab",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -9201,7 +9198,7 @@
     },
     {
       "id": "supplementaries:flute",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:carpentry_bench"
     },
@@ -9510,11 +9507,8 @@
     },
     {
       "id": "supplementaries:notice_board",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:ominous_flag",
@@ -9865,10 +9859,10 @@
     },
     {
       "id": "supplementaries:sconce",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 1,
+      "level": 5,
       "station": "exile:forge"
     },
     {
@@ -9889,18 +9883,18 @@
     },
     {
       "id": "supplementaries:sconce_glow",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 1,
+      "level": 5,
       "station": "exile:forge"
     },
     {
       "id": "supplementaries:sconce_green",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 1,
+      "level": 5,
       "station": "exile:forge"
     },
     {

@@ -5,14 +5,22 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LootCategoryMixin",
+    "AffixLootBuildMixin",
     "ToolBuildingRecipeMixin",
     "IronsModifierMenuMixin",
     "AlloyingModuleMixin",
-    "FurLinedFreezeMixin"
+    "FuelUpgradesMixin",
+    "HeaterUpgradesMixin",
+    "FurLinedFreezeMixin",
+    "AnvilIronDefaultMixin",
+    "AnchorBootsMixin",
+    "CastBlankMixin"
   ],
   "client": [
     "client.ArmorLookLayerMixin",
-    "client.ModifierIconManagerAccessor"
+    "client.ModifierIconManagerAccessor",
+    "client.TinkerStationLayoutsMixin",
+    "client.SlotButtonHoverMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_wilderness:block/starfruit_slab"
+    },
+    "type=top": {
+      "model": "exile_wilderness:block/starfruit_slab_top"
+    },
+    "type=double": {
+      "model": "exile_wilderness:block/starfruit_planks"
+    }
+  }
+}

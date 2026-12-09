@@ -1,0 +1,31 @@
+{
+  "_comment": "#2523 (docs/plans/hbm-port.md \u00a7 2 keep row 3): Oritech's reactor fuel takes reactor-grade uranium from the centrifuge cascade, not the atomic forge's uranium gem (cut). Counts as upstream.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hbm"
+    }
+  ],
+  "type": "oritech:assembler",
+  "ingredients": [
+    {
+      "item": "hbm:reactor_grade_uranium"
+    },
+    {
+      "item": "hbm:reactor_grade_uranium"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "item": "oritech:adamant_ingot"
+    }
+  ],
+  "results": [
+    {
+      "count": 3,
+      "id": "oritech:uranium_pellet"
+    }
+  ],
+  "time": 96
+}

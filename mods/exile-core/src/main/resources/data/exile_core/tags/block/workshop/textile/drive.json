@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "create:shaft", "required": false },
+    { "id": "create:cogwheel", "required": false },
+    { "id": "create:large_cogwheel", "required": false },
+    { "id": "create:gearbox", "required": false },
+    { "id": "create:encased_chain_drive", "required": false }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/fruit/hanging_age2",
+  "textures": {
+    "fruit": "pamhc2trees:item/limeitem"
+  }
+}

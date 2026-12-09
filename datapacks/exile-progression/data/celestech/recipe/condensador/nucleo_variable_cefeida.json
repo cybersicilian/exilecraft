@@ -1,0 +1,44 @@
+{
+  "energia": 250,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "variable_cefeida"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 3,
+      "item": "celestech:stardust"
+    },
+    {
+      "count": 1,
+      "item": "celestech:pulsing_crystal"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 3000,
+      "fluid": "celestech:enriched_gas"
+    },
+    {
+      "amount": 2000,
+      "tag": "c:helium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "variable_cefeida"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:condensador"
+}

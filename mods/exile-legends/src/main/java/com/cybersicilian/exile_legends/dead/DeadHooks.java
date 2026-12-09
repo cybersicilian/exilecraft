@@ -2,10 +2,13 @@ package com.cybersicilian.exile_legends.dead;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.Risen;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.family.FamilyData;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
@@ -32,9 +35,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * The dead glue (Living world, idea 4). A townsperson's death drops a coffin holding their name, grieves their
  * ties and goes in the Chronicle. A coffin set down in town with a headstone beside it buries them; carving the stone
- * eases grief. Left unburied past the grace days, a shade walks the town at night and the town feels less safe.
+ * eases grief. One a zombie killed rises instead ({@link Risen}): the coffin waits until they fall, and a cure brings
+ * them home. Left unburied past the grace days, a shade walks the town at night and the town feels less safe.
  */
-public final class DeadHooks implements TownEvents.Listener {
+public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
     public static final DeadHooks INSTANCE = new DeadHooks();
     /** Shades are looked for every this many ticks (30 seconds), not every tick. */
     static final int SHADE_CHECK_TICKS = 600;
@@ -58,6 +62,8 @@ public final class DeadHooks implements TownEvents.Listener {
         Departed departed = new Departed(p.id, s.id, name, day, how);
         departed.specialist = p.specialist == null ? "" : p.specialist;
         departed.trade = p.profession == null ? "" : p.profession;
+        departed.species = p.species == null ? "" : p.species;
+        departed.risen = Risen.rising(p.id);
         data.dead.put(p.id, departed);
         data.setDirty();
         FolkData folk = FolkData.get(server);
@@ -67,13 +73,48 @@ public final class DeadHooks implements TownEvents.Listener {
         if (town.isEmpty()) return;
         Towns.chronicle(server, town.get(), "townsperson_died", Map.of("who", name, "town", s.name, "how", how),
                 List.of(p.id), true);
+        if (departed.risen) return;
         ServerLevel level = Towns.level(server, town.get());
         BlockPos at = FolkHooks.deathPos != null ? FolkHooks.deathPos : town.get().center.above();
+        dropCoffin(level, at, p.id, name);
+    }
+
+    private static void dropCoffin(ServerLevel level, BlockPos at, UUID id, String name) {
         ItemEntity coffin = new ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5,
-                CoffinBlock.stackFor(p.id, name));
+                CoffinBlock.stackFor(id, name));
         coffin.setUnlimitedLifetime();
         coffin.setInvulnerable(true);
         level.addFreshEntity(coffin);
+    }
+
+    @Override
+    public void fell(ServerLevel level, BlockPos at, UUID id) {
+        DeadData data = DeadData.get(level.getServer());
+        Departed d = data.dead.get(id);
+        if (d == null || !d.risen) return;
+        d.risen = false;
+        d.fellDay = Towns.day(level.getServer());
+        data.setDirty();
+        dropCoffin(level, at, id, d.name);
+    }
+
+    @Override
+    public void cured(ServerLevel level, Settlement s, Townsperson p) {
+        MinecraftServer server = level.getServer();
+        DeadData data = DeadData.get(server);
+        Departed d = data.dead.remove(p.id);
+        data.setDirty();
+        FamilyData family = FamilyData.get(server);
+        family.tree.get(p.id).ifPresent(m -> m.died = -1);
+        family.setDirty();
+        Folk f = FolkHooks.ensure(server, s, p);
+        if (d != null && !d.name.equals(f.name)) {
+            f.name = d.name;
+            f.family = "";   // a fresh record's family was drawn for another name; the old one's isn't known (#2516)
+        }
+        FolkData.get(server).setDirty();
+        Towns.town(server, s).ifPresent(t -> Towns.chronicle(server, t, "townsperson_cured",
+                Map.of("who", f.name, "town", s.name), List.of(p.id), true));
     }
 
     @Override
@@ -134,7 +175,7 @@ public final class DeadHooks implements TownEvents.Listener {
         if (d == null || d.buried()) return;
         Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, at);
         if (town.isEmpty()) {
-            if (by instanceof ServerPlayer sp) Cue.no(sp, at);   // only a town's ground takes its dead
+            if (by instanceof ServerPlayer sp) Cue.no(sp, at, Why.PLACE);   // only a town's ground takes its dead
             return;
         }
         long day = Towns.day(server);

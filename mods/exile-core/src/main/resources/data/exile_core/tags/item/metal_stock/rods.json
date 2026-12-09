@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#c:rods/all_metal", "required": false },
+    { "id": "#c:rods/iron", "required": false },
+    { "id": "#c:rods/copper", "required": false },
+    { "id": "#c:rods/gold", "required": false },
+    { "id": "#c:rods/brass", "required": false },
+    { "id": "#c:rods/electrum", "required": false },
+    { "id": "#c:rods/steel", "required": false },
+    { "id": "#c:rods/aluminum", "required": false }
+  ]
+}

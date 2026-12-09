@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_overworld",
+  "features": "exile_core:wayside_hand_cart",
+  "step": "top_layer_modification"
+}

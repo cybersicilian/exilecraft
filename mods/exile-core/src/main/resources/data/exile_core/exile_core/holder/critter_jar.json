@@ -1,0 +1,6 @@
+{
+  "takes": "#exile_core:holder/critter_jar",
+  "key": "critter",
+  "capacity": 12,
+  "fold_at": 2
+}

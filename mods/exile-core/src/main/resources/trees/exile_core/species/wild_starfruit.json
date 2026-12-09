@@ -1,0 +1,18 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "family": "exile_core:starfruit",
+  "leaves_properties": "exile_core:starfruit",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "lang_overrides": {
+    "species": "Wild Star Fruit",
+    "seed": "Wild Star Fruit Seed"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "preferred_climate": "tropical",
+  "climate_tolerance": 0.4
+}

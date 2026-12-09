@@ -1,0 +1,100 @@
+{
+ "style": "indian",
+ "id": "fort_a_forge",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [
+  "weaponsmith"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "armoury"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "armoury"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/fort_a_forge/a_0",
+     "size": [
+      30,
+      19,
+      40
+     ],
+     "priority": 800,
+     "move_in": 15,
+     "ground": -4,
+     "beds": 3,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "stall",
+       "pos": [
+        21,
+        11,
+        9
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        22,
+        11,
+        3
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        23,
+        11,
+        5
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        25,
+        11,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        25,
+        11,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        20,
+        13,
+        6
+       ],
+       "facing": "west"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sub_of": "fort"
+}

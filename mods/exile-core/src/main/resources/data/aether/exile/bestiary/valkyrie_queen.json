@@ -2,7 +2,7 @@
   "entity": "aether:valkyrie_queen",
   "kind": "boss",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "aether:silver_dungeon"
   ],

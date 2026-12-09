@@ -1,0 +1,167 @@
+package com.cybersicilian.exile_core.mine;
+
+import com.cybersicilian.exile.rules.world.MineAir;
+import com.cybersicilian.exile.rules.world.MineAir.Canary;
+import com.cybersicilian.exile.rules.world.MineAir.Pocket;
+import com.cybersicilian.exile.rules.world.MineAir.Rules;
+import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The deep mine (#321) in a sealed stone working built inside the 7x8x7 room: gas found at mine time, the canary
+ * falling quiet, a torch setting firedamp off, an opening to the sky sweeping it out, and a timber prop holding a wide
+ * roof that otherwise falls. The depth line is moved above the room, so the working counts as deep wherever the test
+ * runs. Nothing here waits on a tick: every check is the mine-time read itself.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class DeepMineGameTest {
+    private DeepMineGameTest() {}
+
+    /** The face, in the middle of the working. */
+    private static final BlockPos FACE = new BlockPos(3, 2, 3);
+
+    /** Stone all round the room's 5x2x5 middle (floor at 1, roof at 4), so no air reaches the sky. */
+    private static void seal(GameTestHelper h) {
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= 6; z++) {
+                for (int y = 1; y <= 4; y++) {
+                    boolean inside = x > 0 && x < 6 && z > 0 && z < 6 && y > 1 && y < 4;
+                    h.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR.defaultBlockState() : Blocks.STONE.defaultBlockState());
+                }
+            }
+        }
+    }
+
+    /** The world's rules with the depth line above the test, so the room is deep. */
+    private static Rules deep(GameTestHelper h) {
+        return MineAirData.withDepthLine(MineAirData.INSTANCE.rules(), h.absolutePos(FACE).getY() + 64);
+    }
+
+    /** Mines {@code times} coal seam faces at {@link #FACE}: the pocket after the last. */
+    private static Pocket gas(GameTestHelper h, Rules r, int times) {
+        ServerLevel level = h.getLevel();
+        BlockPos face = h.absolutePos(FACE);
+        GasPockets.get(level).set(level, face, Pocket.EMPTY);
+        Pocket p = Pocket.EMPTY;
+        for (int i = 0; i < times; i++) p = MineGas.sample(level, face, Blocks.COAL_ORE.defaultBlockState(), r);
+        return p;
+    }
+
+    @GameTest(template = "room7")
+    public static void sealedSeamGathersFiredamp(GameTestHelper h) {
+        seal(h);
+        Rules r = deep(h);
+        Pocket p = gas(h, r, 1);
+        h.assertTrue(p.methane() >= r.seamMethane(), "a coal face in still air lets out firedamp: " + p);
+        h.assertTrue(p.blackdamp() > 0, "deep rock in still air gathers blackdamp: " + p);
+        Pocket read = GasPockets.get(h.getLevel()).at(h.getLevel(), h.absolutePos(FACE));
+        h.assertTrue(read.methane() > 0, "the pocket is kept with the level: " + read);
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void canaryFallsQuiet(GameTestHelper h) {
+        seal(h);
+        Rules r = deep(h);
+        h.assertTrue(MineAir.canary(Pocket.EMPTY, r) == Canary.SINGS, "a canary sings in good air");
+        Pocket p = gas(h, r, 2);
+        h.assertTrue(MineAir.canary(p, r) == Canary.QUIET, "two coal faces in still air quiet the canary: " + p);
+        CompoundTag cage = new CompoundTag(), mob = new CompoundTag(), data = new CompoundTag();
+        data.putString("id", "naturalist:canary");
+        ListTag list = new ListTag();
+        list.add(data);
+        mob.put("entities", list);
+        cage.put("MobHolder", mob);
+        boolean naturalist = ModList.get().isLoaded("naturalist");
+        h.assertTrue(Canaries.holds(cage) == naturalist, "a cage holding Naturalist's canary is read as one");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void torchSetsFiredampOff(GameTestHelper h) {
+        seal(h);
+        Rules r = deep(h);
+        Pocket p = gas(h, r, (int) Math.ceil(r.explodeAt() / r.seamMethane()) + 1);
+        h.assertTrue(MineAir.explodes(p, r), "enough coal faces make the working explosive: " + p);
+        ServerLevel level = h.getLevel();
+        BlockPos torch = new BlockPos(1, 2, 1);
+        h.setBlock(torch, Blocks.TORCH.defaultBlockState());
+        ServerPlayer miner = h.makeMockServerPlayerInLevel();
+        miner.setGameMode(GameType.SURVIVAL);
+        h.assertTrue(MineGas.flameAt(level, miner, h.absolutePos(FACE)) != null, "the torch is found within reach");
+        MineGas.ignite(level, h.absolutePos(FACE), MineGas.flameAt(level, miner, h.absolutePos(FACE)), p, r);
+        h.assertTrue(GasPockets.get(level).at(level, h.absolutePos(FACE)).empty(), "the blast spends the pocket");
+        h.assertTrue(!h.getBlockState(torch).is(Blocks.TORCH), "the blast takes the torch");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void skyOpeningSweepsGasOut(GameTestHelper h) {
+        seal(h);
+        Rules r = deep(h);
+        Pocket p = gas(h, r, 2);
+        h.assertTrue(p.methane() > 0, "the sealed working holds gas: " + p);
+        h.setBlock(new BlockPos(3, 4, 3), Blocks.AIR.defaultBlockState());
+        ServerLevel level = h.getLevel();
+        Pocket after = MineGas.sample(level, h.absolutePos(FACE), Blocks.STONE.defaultBlockState(), r);
+        h.assertTrue(after.empty(), "air from the sky sweeps the working clean at the next face: " + after);
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void wideRoofFallsUnpropped(GameTestHelper h) {
+        seal(h);
+        ServerLevel level = h.getLevel();
+        BlockPos face = h.absolutePos(FACE);
+        BlockPos roof = CaveIns.roofOver(level, face);
+        h.assertTrue(roof != null, "the stone roof is found over the face");
+        int span = CaveIns.span(level, face, roof);
+        h.assertTrue(span >= MineAirData.INSTANCE.rules().caveSpan(), "the 5-wide room is a wide span: " + span);
+        h.assertTrue(CaveIns.collapse(level, face, roof, MineAirData.INSTANCE.rules()) > 0, "an unpropped wide roof falls");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void timberPropHoldsTheRoof(GameTestHelper h) {
+        seal(h);
+        BlockState log = Blocks.OAK_LOG.defaultBlockState();
+        h.setBlock(new BlockPos(2, 2, 3), log);
+        h.setBlock(new BlockPos(2, 3, 3), log);
+        ServerLevel level = h.getLevel();
+        BlockPos face = h.absolutePos(FACE);
+        BlockPos roof = CaveIns.roofOver(level, face);
+        h.assertTrue(roof != null, "the stone roof is found over the face");
+        h.assertTrue(CaveIns.collapse(level, face, roof, MineAirData.INSTANCE.rules()) == 0, "a prop under the roof holds it");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 4, 3)).is(Blocks.STONE), "the roof over the face still stands");
+        h.succeed();
+    }
+
+    /** A torch carried in hand is a naked flame at the face, as one set down is. */
+    @GameTest(template = "room7")
+    public static void heldTorchIsANakedFlame(GameTestHelper h) {
+        seal(h);
+        Rules r = deep(h);
+        Pocket p = gas(h, r, (int) Math.ceil(r.explodeAt() / r.seamMethane()) + 1);
+        ServerLevel level = h.getLevel();
+        ServerPlayer miner = h.makeMockServerPlayerInLevel();
+        miner.setGameMode(GameType.SURVIVAL);
+        miner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(Blocks.TORCH));
+        BlockPos face = h.absolutePos(FACE);
+        h.assertTrue(MineAir.explodes(p, r) && MineGas.flameAt(level, miner, face) != null, "a held torch is a naked flame");
+        h.succeed();
+    }
+}

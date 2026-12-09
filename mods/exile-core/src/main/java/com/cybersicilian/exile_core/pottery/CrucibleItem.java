@@ -22,6 +22,7 @@ public class CrucibleItem extends BlockItem {
         if (m != null) {
             tooltip.add(Component.translatable("exile_core.pottery.crucible.tooltip", Molten.fluidName(m.fluid()), m.amount(),
                     CrucibleBlockEntity.CAPACITY).withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.translatable("exile_core.pottery.crucible.tooltip_pour").withStyle(ChatFormatting.GRAY));
         } else {
             tooltip.add(Component.translatable("exile_core.pottery.crucible.tooltip_empty").withStyle(ChatFormatting.GRAY));
         }

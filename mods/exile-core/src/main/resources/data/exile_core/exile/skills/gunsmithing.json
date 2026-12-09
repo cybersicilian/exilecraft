@@ -1,6 +1,8 @@
 {
   "skill": "gunsmithing",
   "area": "make",
+  "importance": 2,
+  "foundation": "smithing",
   "trained_by": "drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns",
   "stations": "Assembly bench, gunsmith's vise",
   "root": {
@@ -11,12 +13,9 @@
     {
       "stat": "gunsmithing.quality",
       "at99": 2,
-      "text": "quality grades on gun parts"
-    },
-    {
-      "stat": "gunsmithing.wear",
-      "at99": 0.3,
-      "text": "less wear per shot"
+      "text": "quality grades on gun parts",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -50,31 +49,41 @@
           "id": "choke_bore",
           "name": "Choke Bore",
           "text": "cut a scattergun barrel for a tight or wide spread",
-          "level": 15
+          "level": 5,
+          "needs": "a scattergun barrel",
+          "how": "Cut a scattergun barrel at the assembly bench for a tight or wide spread."
         },
         {
           "id": "swivel_mount",
           "name": "Swivel Mount",
           "text": "fit a long gun to a cart, boat or wall",
-          "level": 30
+          "level": 25,
+          "needs": "a long gun",
+          "how": "Fit a long gun to a cart, boat or wall."
         },
         {
           "id": "twin_barrel",
           "name": "Twin Barrel",
           "text": "a gun with two barrels fires both at once or in turn",
-          "level": 50
+          "level": 40,
+          "needs": "a gun with two barrels",
+          "how": "Fire a double-barrelled gun to shoot both barrels or one after the other."
         },
         {
           "id": "suppressor",
           "name": "Suppressor",
-          "text": "a baffled muzzle, so shots make no sound or flash",
-          "level": 70
+          "text": "pack a gun's muzzle with felt baffles, so its shots are hushed, show no flash and draw no mobs",
+          "level": 65,
+          "needs": "wool and a gun (not a launcher)",
+          "how": "Right-click wool onto a gun in your pack to baffle its muzzle for good."
         },
         {
           "id": "hand_cannon",
           "name": "Hand Cannon",
           "text": "build a one-shot shoulder piece from a cannon blank that fires Create Big Cannons shells",
-          "level": 90
+          "level": 90,
+          "needs": "a cannon blank",
+          "how": "Build a shoulder piece from a cannon blank to fire cannon shells once."
         }
       ]
     },
@@ -85,32 +94,42 @@
         {
           "id": "percussion_lock",
           "name": "Percussion Lock",
-          "text": "convert a flintlock to caps, which don't misfire in rain",
-          "level": 15
+          "text": "your flintlocks fire on caps, which don't misfire in rain or water",
+          "level": 5,
+          "needs": "a flintlock gun",
+          "how": "Works by itself: a wet flintlock often misfires, but never in your hands."
         },
         {
           "id": "clockwork_feed",
           "name": "Clockwork Feed",
           "text": "a wound clockwork chambers each round by itself",
-          "level": 30
+          "level": 25,
+          "needs": "a wound gun",
+          "how": "Wind a clockwork gun and it chambers each round by itself."
         },
         {
           "id": "safety_catch",
           "name": "Safety Catch",
           "text": "a gun you build can't hit an ally",
-          "level": 50
+          "level": 40,
+          "needs": "a gun you built",
+          "how": "Works by itself: a gun you build cannot hit an ally."
         },
         {
           "id": "field_strip",
           "name": "Field Strip",
           "text": "swap a fitting anywhere, without the vise",
-          "level": 70
+          "level": 65,
+          "needs": "a gun",
+          "how": "In your inventory, right-click a fitting onto a gun to seat it, or right-click the gun with an empty hand to take its last fitting out."
         },
         {
           "id": "many_lock",
           "name": "Many-Lock",
           "text": "a gun with two locks takes two kinds of round and switches with a tap",
-          "level": 90
+          "level": 90,
+          "needs": "a gun with two locks",
+          "how": "Tap to switch between the two kinds of round a two-lock gun takes."
         }
       ]
     },
@@ -122,31 +141,41 @@
           "id": "paper_cartridges",
           "name": "Paper Cartridges",
           "text": "wrap powder and ball together, a step less per reload",
-          "level": 15
+          "level": 5,
+          "needs": "powder and ball",
+          "how": "Wrap powder and ball into a paper cartridge to reload a step faster."
         },
         {
           "id": "metal_rounds",
           "name": "Metal Rounds",
           "text": "rounds cast of a Tinkers metal take its trait",
-          "level": 30
+          "level": 25,
+          "needs": "a metal",
+          "how": "Cast rounds of a metal to give them its trait."
         },
         {
           "id": "loads",
           "name": "Loads",
           "text": "choose a light charge (quiet, short) or a heavy one (far, more wear)",
-          "level": 50
+          "level": 40,
+          "needs": "powder and a gun",
+          "how": "Choose a light charge or a heavy one when you load."
         },
         {
           "id": "coated_rounds",
           "name": "Coated Rounds",
           "text": "rounds take an alchemy coating, as arrows do",
-          "level": 70
+          "level": 65,
+          "needs": "a round and an alchemy coating",
+          "how": "Coat rounds with an alchemy coating as you would an arrow."
         },
         {
           "id": "resonant_rounds",
           "name": "Resonant Rounds",
           "text": "rounds charged in a Resonance machine cast a spell card on hit",
-          "level": 90
+          "level": 90,
+          "needs": "rounds and a Resonance machine",
+          "how": "Charge rounds in a Resonance machine so they cast a spell card on hit."
         }
       ]
     }

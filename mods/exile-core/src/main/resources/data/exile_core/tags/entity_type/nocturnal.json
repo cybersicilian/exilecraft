@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:fox",
+    {"id": "naturalist:rat", "required": false},
+    {"id": "naturalist:hedgehog", "required": false},
+    {"id": "naturalist:firefly", "required": false},
+    {"id": "naturalist:mole", "required": false},
+    {"id": "naturalist:lion", "required": false},
+    {"id": "naturalist:hippo", "required": false},
+    {"id": "alexsmobs:raccoon", "required": false},
+    {"id": "alexsmobs:skunk", "required": false},
+    {"id": "alexsmobs:tasmanian_devil", "required": false},
+    {"id": "alexsmobs:maned_wolf", "required": false},
+    {"id": "wildernature:raccoon", "required": false},
+    {"id": "wildernature:hedgehog", "required": false}
+  ]
+}

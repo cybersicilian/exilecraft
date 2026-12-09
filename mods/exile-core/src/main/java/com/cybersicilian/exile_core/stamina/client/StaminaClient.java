@@ -1,15 +1,14 @@
 package com.cybersicilian.exile_core.stamina.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.client.SprintGate;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.stamina.Stamina;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -23,10 +22,7 @@ public final class StaminaClient {
     public static void init() {
         HudPlate.vital(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stamina"),
                 HudPlate.ORDER_STAMINA, StaminaClient::read);
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
-            LocalPlayer player = Minecraft.getInstance().player;
-            if (player != null && !Stamina.canSprint(player)) player.setSprinting(false);
-        });
+        SprintGate.add(p -> !Stamina.canSprint(p));
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.LeftClickEmpty e) -> {
             if (Stamina.ClientState.get().enabled() && !e.getEntity().isCreative() && !e.getEntity().isSpectator()) {
                 PacketDistributor.sendToServer(new Stamina.Miss());

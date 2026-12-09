@@ -1,0 +1,41 @@
+{
+  "name": "Gemcutter",
+  "order": 26,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:amethyst_shard",
+      "minecraft:diamond",
+      "minecraft:emerald"
+    ]
+  },
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.gemcutter.greet.1",
+      "exile_frontier.gemcutter.greet.2",
+      "exile_frontier.gemcutter.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 4,
+      "copper": 60
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 4,
+      "copper": 30
+    }
+  ],
+  "likes": [
+    "mason",
+    "exile_frontier:delver"
+  ],
+  "dislikes": [
+    "exile_frontier:hexer"
+  ]
+}

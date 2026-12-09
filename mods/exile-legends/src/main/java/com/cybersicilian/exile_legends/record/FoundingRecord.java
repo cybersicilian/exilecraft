@@ -212,6 +212,11 @@ public final class FoundingRecord {
         }
         for (int year = YEARS - 1; year >= 2; year--) year(year);
         ensureEachHappened();
+        // Canon (docs/grove-of-einhar.md): the last woodward was buried under his first oak in the autumn of year 59.
+        // A fixed day, drawn from no dice, so every seed's own history stays as it was.
+        int seasonDays = CALENDAR.monthsPerSeason() * CALENDAR.daysPerMonth();
+        eventOn(CALENDAR.yearStart(Reckonings.WAKE_YEAR - 2) + 2L * seasonDays + seasonDays / 2, "record_einhar_buried",
+                List.of(), foundry, Map.of("place", "Grove of Einhar"), true);
         List<Figure> order = living(1, Faction.ORDER);
         for (Figure f : order) f.wentToFoundry = true;
         event(1, 3, "record_foundry_sealed", ids(order), foundry, Map.of("count", String.valueOf(order.size())), true);

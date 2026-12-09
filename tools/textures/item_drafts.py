@@ -29,8 +29,10 @@ SHEETS: dict = json.loads((DRAFTS / "sheets.json").read_text())
 
 
 def drawn() -> set[str]:
-    """Every texture this script owns, as <namespace>:<path under textures>."""
-    return {name for s in SHEETS.values() for cell in s["cells"] for name in cell}
+    """Every texture this script or layered_drafts.py owns, as <namespace>:<path under textures>."""
+    layered = json.loads((HERE / "layered_drafts.json").read_text())
+    return {name for s in SHEETS.values() for cell in s["cells"] for name in cell} | {
+        name for s in layered.values() for cell in s["cells"].values() for e in cell for name in e["textures"]}
 
 
 def path(name: str) -> Path:
@@ -38,9 +40,17 @@ def path(name: str) -> Path:
     ns, rest = name.split(":")
     found = [p for tree in ("src", "common/src") for p in
              ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}/textures/{rest}.png")]
+    if not found:  # a new texture goes to the one mod whose resources hold its namespace
+        found = [p / f"textures/{rest}.png" for tree in ("src", "common/src") for p in
+                 ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}")]
     if len(found) != 1:
         raise SystemExit(f"{name}: {len(found)} files")
     return found[0]
+
+
+def colours(ramps: list) -> list[np.ndarray]:
+    """Ramps by palette name, or given as their own shades."""
+    return [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps]
 
 
 def sprites() -> dict[str, Image.Image]:
@@ -51,7 +61,8 @@ def sprites() -> dict[str, Image.Image]:
             for name, ramps in wanted.items():  # a later sheet's drawing replaces an earlier one's
                 if part is None:
                     raise SystemExit(f"{sheet}: no drawing for {name}")
-                out[name] = fit(part, [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps])
+                snap, paint = (ramps["snap"], ramps["paint"]) if isinstance(ramps, dict) else (ramps, None)
+                out[name] = fit(part, colours(snap), paint and colours(paint))
     return out
 
 

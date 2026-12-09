@@ -1,6 +1,7 @@
 {
   "skill": "spelunking",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Spelunking. It's dark down here, and frankly that's on you.",
   "trained_by": "moving through pitch-dark caves",
   "stations": "None",
@@ -11,13 +12,23 @@
   "bonuses": [
     {
       "stat": "spelunking.movement_speed_dark",
-      "at99": 0.3,
-      "text": "movement speed in the dark"
+      "at99": 0.25,
+      "text": "movement speed in dark places underground",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "dark",
+        "underground"
+      ]
     },
     {
       "stat": "spelunking.stamina_spent_crawling",
-      "at99": 0.3,
-      "text": "less stamina spent crawling"
+      "at99": 0.6,
+      "text": "less stamina spent while you crawl",
+      "kind": "stamina",
+      "when": [
+        "crawling"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +58,41 @@
           "id": "glow_smear",
           "name": "Glow Smear",
           "text": "rub glow lichen on a wall as a lasting trail mark",
-          "level": 15
+          "level": 5,
+          "needs": "glow lichen",
+          "how": "Rub glow lichen on a wall to leave a lasting trail mark."
         },
         {
           "id": "cave_ears",
           "name": "Cave Ears",
           "text": "hear water and lava moving behind the walls, and where",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you hear water and lava moving behind the walls, and where."
         },
         {
           "id": "stalactite_drop",
           "name": "Stalactite Drop",
           "text": "strike pointed dripstone and it falls where you look",
-          "level": 50
+          "level": 40,
+          "needs": "pointed dripstone",
+          "how": "Strike pointed dripstone and it falls where you look."
         },
         {
           "id": "cave_in",
           "name": "Cave-In",
           "text": "strike a gravel or sand ceiling and all of it comes down on whatever is below",
-          "level": 70
+          "level": 65,
+          "needs": "gravel or sand above",
+          "how": "Strike a gravel or sand ceiling and all of it comes down on what is below."
         },
         {
           "id": "deep_dweller",
           "name": "Deep Dweller",
           "text": "in total darkness, hostiles can't see you beyond 4 blocks",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: in total darkness, hostiles can't see you beyond 4 blocks."
         }
       ]
     }

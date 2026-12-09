@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:petrified_log"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:polished_petrified_wood",
+    "count": 4
+  }
+}

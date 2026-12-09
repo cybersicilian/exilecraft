@@ -1,0 +1,36 @@
+{
+  "only_if_loaded": "pamhc2trees",
+  "family": "exile_core:lychee",
+  "leaves_properties": "exile_core:rambutan",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "pamhc2trees:rambutan_sapling",
+  "lang_overrides": {
+    "species": "Rambutan Tree",
+    "seed": "Rambutan Graft"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "climate_tolerance": 0.4,
+  "preferred_climate": "tropical",
+  "fruits": [
+    "exile_core:rambutan"
+  ],
+  "features": [
+    {
+      "name": "fruit",
+      "properties": {
+        "fruit": "exile_core:rambutan"
+      }
+    }
+  ],
+  "seasonal_offsets": {
+    "fruiting": {
+      "temperate": 0.0,
+      "cold": 0.0
+    }
+  }
+}

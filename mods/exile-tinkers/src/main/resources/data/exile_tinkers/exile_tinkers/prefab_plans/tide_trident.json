@@ -1,0 +1,19 @@
+{
+  "output": "exile_tinkers:tide_trident",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:sea_serpent_fang"
+    },
+    {
+      "item": "iceandfire:sea_serpent_fang"
+    }
+  ]
+}

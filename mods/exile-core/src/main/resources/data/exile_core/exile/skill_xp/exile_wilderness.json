@@ -45,6 +45,44 @@
       "skill": "foraging",
       "xp": 1,
       "calories": 2
+    },
+    "exile_wilderness:sulphur_shelf": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1
+    },
+    "exile_wilderness:redwood_log": {
+      "skill": "logging",
+      "xp": 0,
+      "calories": 3
+    },
+    "exile_wilderness:redwood_wood": {
+      "skill": "logging",
+      "xp": 0,
+      "calories": 3
+    },
+    "exile_wilderness:stripped_redwood_log": {
+      "skill": "logging",
+      "xp": 0,
+      "calories": 3
+    },
+    "exile_wilderness:stripped_redwood_wood": {
+      "skill": "logging",
+      "xp": 0,
+      "calories": 3
+    },
+    "exile_wilderness:redwood_heartwood": {
+      "skill": "logging",
+      "xp": 0,
+      "calories": 3
+    },
+    "exile_wilderness:wild_garden": {
+      "skill": "farming",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "ripe": "true"
+      }
     }
   }
 }

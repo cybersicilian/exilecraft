@@ -65,10 +65,16 @@ public final class ActXpTable extends SimpleJsonResourceReloadListener {
 
     /** Pays one act at {@code level} (a spell's level, 0 when it has none); returns the XP given. */
     public static long award(ServerPlayer player, ResourceLocation act, @Nullable ResourceLocation subject, int level) {
+        return award(player, act, subject, level, s -> 1);
+    }
+
+    /** As {@link #award}, each skill's XP times {@code scale} of it (a kill's level gap for that skill, say). */
+    public static long award(ServerPlayer player, ResourceLocation act, @Nullable ResourceLocation subject, int level,
+            java.util.function.ToDoubleFunction<Skill> scale) {
         Act a = of(act, subject);
         if (a == null || a.at(level) <= 0) return 0;
         long given = 0;
-        for (Skill s : a.skills()) given += ExileXp.award(player, s, a.at(level));
+        for (Skill s : a.skills()) given += ExileXp.award(player, s, a.at(level) * scale.applyAsDouble(s));
         return given;
     }
 }

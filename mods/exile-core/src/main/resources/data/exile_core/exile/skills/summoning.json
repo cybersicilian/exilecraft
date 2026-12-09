@@ -1,6 +1,8 @@
 {
   "skill": "summoning",
   "area": "fight",
+  "importance": 2,
+  "foundation": "arcana",
   "trained_by": "fighting with constructs, whips, sentries and clay soldiers",
   "stations": "None",
   "root": {
@@ -11,12 +13,14 @@
     {
       "stat": "summoning.construct_damage",
       "at99": 0.5,
-      "text": "construct damage"
+      "text": "construct damage",
+      "kind": "custom"
     },
     {
       "stat": "summoning.construct_hold",
       "at99": 0.3,
-      "text": "constructs hold together longer"
+      "text": "constructs hold together longer",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -50,31 +54,41 @@
           "id": "whistle",
           "name": "Whistle",
           "text": "send, hold or recall your constructs",
-          "level": 15
+          "level": 5,
+          "needs": "a goat horn",
+          "how": "Blow a goat horn: look at a spot to send your constructs there, crouch to hold them where they stand, or look up to recall them."
         },
         {
           "id": "formation",
           "name": "Formation",
           "text": "constructs guard a point you mark",
-          "level": 30
+          "level": 25,
+          "needs": "a whip",
+          "how": "Sneak and use a whip on a block; your constructs go and guard that spot."
         },
         {
           "id": "baton_mark",
           "name": "Baton Mark",
           "text": "a whip's tag turns every construct on one target",
-          "level": 50
+          "level": 40,
+          "needs": "a whip",
+          "how": "Tag a target with your whip to turn every construct on it."
         },
         {
           "id": "swap",
           "name": "Swap",
           "text": "trade places with one of your constructs",
-          "level": 70
+          "level": 65,
+          "needs": "a construct",
+          "how": "Trade places with one of your constructs."
         },
         {
           "id": "orchestra",
           "name": "Orchestra",
           "text": "your constructs fuse into one large construct for a while",
-          "level": 90
+          "level": 90,
+          "needs": "your constructs",
+          "how": "Fuse your constructs into one large construct for a while."
         }
       ]
     },
@@ -86,31 +100,41 @@
           "id": "rewind",
           "name": "Rewind",
           "text": "a broken construct rewinds into your hand instead of being lost",
-          "level": 15
+          "level": 5,
+          "needs": "a construct",
+          "how": "Works by itself: a broken construct rewinds into your hand instead of being lost."
         },
         {
           "id": "custom_chassis",
           "name": "Custom Chassis",
           "text": "choose a construct's head (scout, brawler or carrier)",
-          "level": 30
+          "level": 25,
+          "needs": "a construct",
+          "how": "Choose a construct's head: scout, brawler or carrier."
         },
         {
           "id": "spotter",
           "name": "Spotter",
-          "text": "constructs pin the foes they see on your map",
-          "level": 50
+          "text": "foes your constructs see glow through walls",
+          "level": 40,
+          "needs": "your constructs",
+          "how": "Works by itself: foes your constructs can see glow through walls."
         },
         {
           "id": "salvage",
           "name": "Salvage",
           "text": "constructs gather loot after a fight",
-          "level": 70
+          "level": 65,
+          "needs": "your constructs",
+          "how": "Works by itself: constructs gather loot after a fight."
         },
         {
           "id": "familiar",
           "name": "Familiar",
           "text": "one construct stays out between fights and learns one trick you teach it",
-          "level": 90
+          "level": 90,
+          "needs": "a construct",
+          "how": "Keep one construct out between fights and teach it one trick."
         }
       ]
     },
@@ -122,31 +146,41 @@
           "id": "pack_up",
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
-          "level": 15
+          "level": 5,
+          "needs": "a placed sentry",
+          "how": "Pick a placed sentry up whole, deck and all."
         },
         {
           "id": "tripline",
           "name": "Tripline",
           "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
-          "level": 30
+          "level": 25,
+          "needs": "a sentry and a tripwire",
+          "how": "Wire a sentry to a tripwire; it fires only when the wire is crossed."
         },
         {
           "id": "relay",
           "name": "Relay",
           "text": "two sentries in sight of each other share targets",
-          "level": 50
+          "level": 40,
+          "needs": "two sentries",
+          "how": "Works by itself: two sentries in sight of each other share targets."
         },
         {
           "id": "carried_post",
           "name": "Carried Post",
           "text": "mount a sentry on a construct, which carries it",
-          "level": 70
+          "level": 65,
+          "needs": "a sentry and a construct",
+          "how": "Mount a sentry on a construct; the construct carries it."
         },
         {
           "id": "standing_guard",
           "name": "Standing Guard",
           "text": "your sentries stay out when you leave and hold the spot until you return",
-          "level": 90
+          "level": 90,
+          "needs": "your sentries",
+          "how": "Works by itself: your sentries stay out when you leave and hold the spot until you return."
         }
       ]
     }

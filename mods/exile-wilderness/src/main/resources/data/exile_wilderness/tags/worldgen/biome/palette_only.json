@@ -1,5 +1,5 @@
 {
-  "_comment": "Palette-only biomes (#1654, docs/biome-expansion.md \u00a7 3): each is registered in Exile Wilderness's TerraBlender region at a climate point nothing reaches (world/PaletteOnly), so it is a possible biome (feature order and structure checks cover it) but the climate map never returns it. Only the ring layer's slot sharing places it, on the ground of the biome its rings/overworld.json slot_sharing.like row names; list it in a ring as well. Adding a biome is its biome JSON, a row here, its like row and its ring entry.",
+  "_comment": "Palette-only biomes (#1654, docs/biome-expansion.md \u00a7 3): each is registered in Exile Wilderness's TerraBlender region at a climate point nothing reaches (world/PaletteOnly), so it is a possible biome (feature order and structure checks cover it) but the climate map never returns it. Only the ring layer's slot sharing places it, on the ground of the biome its rings/overworld.json slot_sharing.like row names; list it in a ring as well. Adding a biome is its biome JSON, a row here, its like row and its ring entry. The four TerraBlender swap biomes (redwood grove, Sedgemere, Chalk Downs, Hazel Coppice) are listed too (#71): under Terralith their swapped slots never reach the climate map, so they were ghosts; here they are possible, and their like rows place them.",
   "values": [
     "exile_wilderness:blackmoss_fen",
     "exile_wilderness:heathmoor",
@@ -11,6 +11,11 @@
     "exile_wilderness:smokewater_hollows",
     "exile_wilderness:tusk_steppe",
     "exile_wilderness:stonewood_barrens",
-    "exile_wilderness:barrier_reef"
+    "exile_wilderness:barrier_reef",
+    "exile_wilderness:redwood_grove",
+    "exile_wilderness:sedgemere",
+    "exile_wilderness:chalk_downs",
+    "exile_wilderness:hazel_coppice",
+    "exile_wilderness:grove_of_einhar"
   ]
 }

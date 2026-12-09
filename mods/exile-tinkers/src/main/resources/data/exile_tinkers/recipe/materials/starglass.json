@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "c:gems/starglass"
+  },
+  "material": "exile_tinkers:starglass",
+  "needed": 1,
+  "value": 1
+}

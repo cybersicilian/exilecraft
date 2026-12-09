@@ -5,8 +5,9 @@ theirs on the stack, so each one needs a weapon_attributes file or it swings as 
 
     python3 tools/progression/check_weapon_animations.py [--index IDX]
 
-Reads the content index's Tinkers melee tags (tconstruct:modifiable/melee/*) and the repo's weapon_attributes. A tool
-that mines, tills or shoots is not a melee weapon: it is listed in NOT_WEAPONS with its reason. Exits 1 when a weapon
+Reads the Tinkers modifiable tags of the content index and of the repo (so prefabs added since the index was built
+count) and the repo's weapon_attributes. A tool that mines, tills or shoots is not a melee weapon: it is listed in
+NOT_WEAPONS with its reason, or is tagged ranged or harvest and not melee/primary or melee/sword. Exits 1 when a weapon
 has no swing, or a swing names a preset Better Combat does not ship.
 """
 import argparse, glob, json, os, sys
@@ -21,6 +22,7 @@ NOT_WEAPONS = {  # mining and field tools keep vanilla's swing; bows and crossbo
 }
 ROOTS = ["datapacks/exile-progression/data", *sorted(
     os.path.relpath(p, REPO) for p in glob.glob(os.path.join(REPO, "mods/*/src/main/resources/data")))]
+MODIFIABLE = "tconstruct:item/modifiable/"
 PRESETS = set("anchor axe battlestaff claw claymore coral_blade cutlass dagger double_axe fist glaive halberd hammer "
               "heavy_axe katana lance mace pickaxe rapier scythe sickle soul_knife spear staff sword trident twin_blade "
               "vanilla_mace wand".split())
@@ -30,8 +32,15 @@ def weapons(index):
     tags = {}
     for f in glob.glob(os.path.join(index, "*.json")):
         for k, v in (json.load(open(f)).get("tags") or {}).items():
-            if k.startswith("tconstruct:item/modifiable/melee"):
+            if k.startswith(MODIFIABLE):
                 tags.setdefault(k, set()).update(x if isinstance(x, str) else x.get("id", "") for x in v)
+    for r in ROOTS:  # the repo's own tags too, so weapons added since the index was built are checked
+        for f in glob.glob(os.path.join(REPO, r, "*/tags/item/**/*.json"), recursive=True):
+            ns, path = os.path.relpath(f, os.path.join(REPO, r)).split(os.sep, 1)
+            k = f"{ns}:item/{path[len('tags/item/'):-5]}"
+            if k.startswith(MODIFIABLE) or k.startswith(f"{ns}:item/artefacts/"):
+                tags.setdefault(k, set()).update(
+                    x if isinstance(x, str) else x.get("id", "") for x in json.load(open(f)).get("values", []))
 
     def members(name, seen=()):
         for x in tags.get(name, ()):
@@ -41,7 +50,11 @@ def weapons(index):
                     yield from members(sub, (*seen, sub))
             else:
                 yield x
-    return {w for w in members("tconstruct:item/modifiable/melee/weapon")} - NOT_WEAPONS
+    def of(*names):
+        return {w for n in names for w in members(MODIFIABLE + n)}
+    # a bow, crossbow or mining tool that is only tagged a weapon (it can hit) keeps its own pose or vanilla's swing
+    other_use = of("ranged", "harvest") - of("melee/primary", "melee/sword")
+    return of("melee/weapon") - NOT_WEAPONS - other_use
 
 
 def main():

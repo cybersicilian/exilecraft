@@ -1,0 +1,40 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile.living.wave": {
+      "animation_length": 1.4,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0": [
+              -170,
+              0,
+              -10
+            ],
+            "0.35": [
+              -170,
+              0,
+              20
+            ],
+            "0.7": [
+              -170,
+              0,
+              -10
+            ],
+            "1.05": [
+              -170,
+              0,
+              20
+            ],
+            "1.4": [
+              -170,
+              0,
+              -10
+            ]
+          }
+        }
+      },
+      "face": "exile_greet"
+    }
+  }
+}

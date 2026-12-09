@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.capital;
 
+import com.cybersicilian.exile_core.world.rewrite.LootHolds;
 import com.cybersicilian.exile_wilderness.city.CityPlan;
 import com.cybersicilian.exile_wilderness.city.CityPlan.Building;
 import com.cybersicilian.exile_wilderness.city.CityPlan.Fit;
@@ -56,8 +57,11 @@ final class CityInterior {
                 if (f.part() != null) {
                     s = CityCanvas.with(s, "part", f.part());
                 }
-                c.set(f.x(), y, f.z(), s);
                 String table = f.loot() != null ? f.loot() : "chest".equals(f.role()) ? b.kind().loot() : null;
+                if (table != null) {
+                    s = LootHolds.forLoot(s); // loot only in what Lootr makes per-player
+                }
+                c.set(f.x(), y, f.z(), s);
                 if (table != null) {
                     RandomizableContainer.setBlockEntityLootTable(c.level, rnd, c.world(f.x(), y, f.z()),
                             ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(table)));

@@ -342,7 +342,7 @@ for t, lt in sorted(ISS["loot_tables"].items()):
 
 # ---------------------------------------------------------------- Create: Enchantment Industry
 CEI_OFF = """compacting/experience_block compacting/experience_cake_base compacting/infested_stone crushing/infested_cobblestone
-crafting/blazes_enchanting_handbook crafting/experience_lantern crafting/super_experience_block crafting/super_experience_nugget
+crafting/blazes_enchanting_handbook crafting/super_experience_block crafting/super_experience_nugget
 cutting/experience_cake_slice cutting/farmersdelight/experience_cake_slice emptying/experience_bottle filling/experience_bottle
 filling/experience_cake grinding/create_sa/heap_of_experience grinding/experience_block grinding/experience_nugget
 grinding/super_experience_block grinding/super_experience_nugget item_application/experience_hatch pressing/enchanting_template

@@ -1,0 +1,12 @@
+{
+  "entity": "iceandfire:dread_lich",
+  "kind": "boss",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "drops": "iceandfire:entities/dread_lich",
+  "lore": "exile_core.bestiary.iceandfire.dread_lich.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_lich.behaviour"
+}

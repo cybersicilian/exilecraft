@@ -66,6 +66,7 @@ than the plain part across the board (rule 2). The verbs are the houses' and the
 | Quenchbore | barrel | Foundry Keeper | x1.3 damage; held down it runs hot, faster and wilder | It glows before it bites. |
 | Damper | stock | Slag Regent | Hurt: barely kicks, reloads in half the time, often spares the round | Choke the draught, and breathe. |
 | Leeward | lock | Gale Orrery | Rounds barely drop and throw you back; in the air they split and seek | Find the lee. |
+| Rimshot | barrel | Selenarch | Rounds throw the target back twice as far | Make it fall farther. |
 
 Every relic echoes its boss's signature verb (jump the toll and stay down; quench it; choke the draught; find the lee).
 Later bosses get theirs as they are built ([#729](https://github.com/cybersicilian/exilecraft/issues/729)).

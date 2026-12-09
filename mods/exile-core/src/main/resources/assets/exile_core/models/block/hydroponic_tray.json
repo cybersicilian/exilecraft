@@ -1,0 +1,8 @@
+{
+  "_comment": "Placeholder (#2348): farmland's 15-pixel shape over existing vanilla textures until the tray's own art and model are drawn.",
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "minecraft:block/smooth_stone",
+    "top": "minecraft:block/light_gray_concrete"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "skill": "riding",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Riding. The horse did most of the work, but sure.",
   "trained_by": "distance ridden on a living mount",
   "stations": "None",
@@ -12,12 +13,10 @@
     {
       "stat": "riding.mount_speed",
       "at99": 0.2,
-      "text": "mount speed"
-    },
-    {
-      "stat": "riding.mounts_tire_slower",
-      "at99": 0.3,
-      "text": "mounts tire slower"
+      "text": "speed of the mount you ride",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "on": "mount"
     }
   ],
   "unlocks": [
@@ -47,31 +46,41 @@
           "id": "read_the_horse",
           "name": "Read the Horse",
           "text": "see a horse's speed, jump and temper before taming it",
-          "level": 15
+          "level": 5,
+          "needs": "a horse",
+          "how": "Look at a horse to see its speed, jump and temper before taming it."
         },
         {
           "id": "string",
           "name": "String",
           "text": "lead three mounts in a line",
-          "level": 30
+          "level": 25,
+          "needs": "three mounts and leads",
+          "how": "Lead three mounts in a line."
         },
         {
           "id": "gallop",
           "name": "Gallop",
           "text": "double-tap forward for a burst that tires your mount",
-          "level": 50
+          "level": 40,
+          "needs": "a mount",
+          "how": "Double-tap forward on a mount for a burst of speed that tires it."
         },
         {
           "id": "ride_down",
           "name": "Ride Down",
           "text": "a galloping mount tramples small foes",
-          "level": 70
+          "level": 65,
+          "needs": "a mount",
+          "how": "Gallop into small foes to trample them."
         },
         {
           "id": "bond",
           "name": "Bond",
           "text": "your mount is downed instead of killed while you ride it, and limps home",
-          "level": 90
+          "level": 90,
+          "needs": "a mount",
+          "how": "Works by itself: your mount is downed instead of killed while you ride it, and limps home."
         }
       ]
     }

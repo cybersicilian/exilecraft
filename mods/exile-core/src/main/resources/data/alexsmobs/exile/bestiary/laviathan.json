@@ -2,7 +2,7 @@
   "entity": "alexsmobs:laviathan",
   "kind": "creature",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:the_nether"
   ],

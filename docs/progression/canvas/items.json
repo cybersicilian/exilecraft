@@ -1,0 +1,3122 @@
+[
+ {
+  "id": "380ad1c8-f513-4812-9e15-fc44461bf9e7",
+  "kind": "text",
+  "x": 80,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT"
+ },
+ {
+  "id": "9ea2a23d-902d-4c7e-9999-366301564155",
+  "kind": "text",
+  "x": 80,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "BOSS"
+ },
+ {
+  "id": "3d9d27b3-09b9-42ad-a181-295f52e38128",
+  "kind": "text",
+  "x": 80,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "OPENS WITH"
+ },
+ {
+  "id": "6a93eb3e-5cb3-416c-91c4-23994f382ca7",
+  "kind": "text",
+  "x": 80,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MATERIALS AND TIERS"
+ },
+ {
+  "id": "1f9a4029-59f5-426b-a5cf-7b7d3833c841",
+  "kind": "text",
+  "x": 80,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "SURVIVE: VERB"
+ },
+ {
+  "id": "eef3d725-603a-46b4-aad9-d7b56dfe1614",
+  "kind": "text",
+  "x": 80,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "SURVIVE: PARTS"
+ },
+ {
+  "id": "13555b30-69e0-408d-91dc-8bb3d3cdb7cf",
+  "kind": "text",
+  "x": 80,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "SETTLE: VERB"
+ },
+ {
+  "id": "0acff8ea-f344-4508-a2bc-a62a4aa20546",
+  "kind": "text",
+  "x": 80,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "SETTLE: PARTS"
+ },
+ {
+  "id": "c8ee0826-3242-4ce5-aed2-5e8191cdfd34",
+  "kind": "text",
+  "x": 80,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "BUILD: VERB"
+ },
+ {
+  "id": "a329ba87-fb8b-4294-ba6e-ff5a2465b3b2",
+  "kind": "text",
+  "x": 80,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "BUILD: PARTS"
+ },
+ {
+  "id": "f58ab028-ad47-4b84-a780-76f7bf8c6d49",
+  "kind": "text",
+  "x": 80,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MAKE: VERB"
+ },
+ {
+  "id": "d81c9e31-10b2-49d0-80ff-10fa0ed162f6",
+  "kind": "text",
+  "x": 80,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MAKE: PARTS"
+ },
+ {
+  "id": "1a0bdae6-e061-4aa4-8ad2-84e5b8312d97",
+  "kind": "text",
+  "x": 80,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "POWER: VERB"
+ },
+ {
+  "id": "785279ef-6b15-4d11-bbf6-c03be1f97e39",
+  "kind": "text",
+  "x": 80,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "POWER: PARTS"
+ },
+ {
+  "id": "4212fc24-b595-4eb7-8e38-2d9d3b1c6c57",
+  "kind": "text",
+  "x": 80,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "STORE: VERB"
+ },
+ {
+  "id": "0112fbe6-da32-40a6-9804-5ae85118f3d8",
+  "kind": "text",
+  "x": 80,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "STORE: PARTS"
+ },
+ {
+  "id": "e495fe63-2d76-46dd-bceb-27340e389fb2",
+  "kind": "text",
+  "x": 80,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MOVE: VERB"
+ },
+ {
+  "id": "dd949eb9-3b52-4f4c-9816-575a4bebe81b",
+  "kind": "text",
+  "x": 80,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MOVE: PARTS"
+ },
+ {
+  "id": "dfa76aa6-b39c-4313-ab0e-8c37a9874a7e",
+  "kind": "text",
+  "x": 80,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MAGIC: VERB"
+ },
+ {
+  "id": "0d638517-c6d0-41f5-a613-e74d32913322",
+  "kind": "text",
+  "x": 80,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "MAGIC: PARTS"
+ },
+ {
+  "id": "3aef5b1e-f76b-4ab0-bd83-e93ca073d933",
+  "kind": "text",
+  "x": 80,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "FIGHT: VERB"
+ },
+ {
+  "id": "1a4e97b9-0ec0-4e37-a95f-505a148fcd5e",
+  "kind": "text",
+  "x": 80,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "FIGHT: PARTS"
+ },
+ {
+  "id": "ecc74ef1-7248-48fb-8161-2cc06d8a68e9",
+  "kind": "text",
+  "x": 80,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "EXPLORE: VERB"
+ },
+ {
+  "id": "0dd71775-f768-48ea-b0b9-858c172653ef",
+  "kind": "text",
+  "x": 80,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "EXPLORE: PARTS"
+ },
+ {
+  "id": "1fd4c3bf-50be-47ac-a994-7a7fd774dd1a",
+  "kind": "sticky",
+  "x": 320,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 0 · Landfall · Copper Age · skill 1–5"
+ },
+ {
+  "id": "0ee0a55f-3ab8-42a6-a1b0-2ca743ed0edf",
+  "kind": "sticky",
+  "x": 320,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no boss"
+ },
+ {
+  "id": "3d79357c-ae3b-490d-98a1-1b3e33e2f481",
+  "kind": "sticky",
+  "x": 320,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: start"
+ },
+ {
+  "id": "55b339ff-7b2c-4ae6-82fa-baf320f03438",
+  "kind": "sticky",
+  "x": 320,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "stone, flint, wood, copper, clay, andesite alloy · power Create rotation · heat Fire · store Stockpiles"
+ },
+ {
+  "id": "f91f468d-e392-4966-9048-8c985e55af50",
+  "kind": "sticky",
+  "x": 320,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Keep a body alive: calories and a stomach to fill, food that spoils, and a climate from season, biome and altitude that shelter and a charcoal fire answer."
+ },
+ {
+  "id": "6e11912c-2d13-4fbf-a30b-b050484cd711",
+  "kind": "sticky",
+  "x": 320,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "32 new: Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea, Skills (21), Body: calories, stomach, continence, sickness, adrenaline, Food: calories and spoilage, The Ledger, Hints, Backgrounds and starter kits, Climate, Vermin, seeps and h…"
+ },
+ {
+  "id": "7c94b1d5-50c7-463f-aabc-b0dbbb4f789d",
+  "kind": "sticky",
+  "x": 320,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Make a home: an enclosed, lit, furnished room scores as a home, and the fields, trees and hives around it are yours to tend, fed with bone meal."
+ },
+ {
+  "id": "5e521ced-b082-4d22-8fb7-a2a7edde0235",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "23 new: Hats and hat bags, Rooms and home score, Market and the four coins, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabb…"
+ },
+ {
+  "id": "fb730401-20cf-41f0-80db-0b900591a14c",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build by hand: fired clay bricks, timber and glass windows shaped at the masonry table and carpentry bench, furniture that scores a room, and every block's looks at a Chipped bench."
+ },
+ {
+  "id": "01437679-1235-4b9c-91a9-4813721a5faa",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "48 new: Schematics: schematic table, schematicannon, wand of symmetry, Building palette and furniture: cut stone, windows, copper roofing, industrial iron, metal doors, bars, scaffolding, seats, table cloths, toolboxes, Encased parts, machines and pipes in ev…"
+ },
+ {
+  "id": "39532620-dd36-408e-9f7a-109a074858a9",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Make by hand: form wet clay into vessels and moulds, fire them in the pit kiln, and pour the first copper into the fired moulds before any machine."
+ },
+ {
+  "id": "af4b65f9-7e9c-487c-919d-c4e623dfd9f1",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "12 new: Stations, Fire and heat levels, Clay forming, kiln firing, mould casting, Congruency, The Chemist's lab: bench, leaching tub, roasting hearth and retort, The factory simulation engine and its two clocks, Rock salt, Herbcraft, Elements, compounds and t…"
+ },
+ {
+  "id": "cc4b7791-9257-481d-a246-16d078951c26",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Turn shafts: water wheels, windmills and the hand crank drive Create's andesite-alloy shafts and cogs, and charcoal gives the first Fire heat."
+ },
+ {
+  "id": "cc7c0991-181a-41ef-bb02-04098254801b",
+  "kind": "sticky",
+  "x": 320,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Rotation: andesite alloy, shafts, cogs, gearboxes, water wheels, windmills, hand crank, Gearboxes, clutches, shear pins, brakes, crank wheels, kinetic bridge, kinetic battery, Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gea…"
+ },
+ {
+  "id": "a4ee3a45-7cd1-4d2d-a5e7-a95b0e0972b9",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Mark a stockpile: four stick posts roped together make a floor where blocks pile as real blocks, and fired clay crocks keep food slower to spoil."
+ },
+ {
+  "id": "bdd9d05e-1ede-4faf-813e-343c471831ea",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Item logistics: belts, chutes, funnels, tunnels, depots, mechanical arm, ejectors, filters, Fluid vessel, inventory bridge, item silo, Racks and the brew shelf, Stockpiles, Cabinets, baskets and crop crates, Crop crates and sacks"
+ },
+ {
+  "id": "a8918720-a6bc-47c6-a899-dde8229db810",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Glide: the paraglider carries you down from a height and climbs on updrafts from fires, kilns and fans, spending the shared stamina wheel; roads speed walking and ParCool's rolls and ledge climbs start."
+ },
+ {
+  "id": "2a3b647a-0b62-4e42-87c9-6d59aa7088b6",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "8 new: Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters, Faster walking on roads, Parkour moves, grappling hook, ziplines, Paraglider, Updrafts, One stamina wheel, Riding, hitching and the Copper H…"
+ },
+ {
+  "id": "6aef3e32-0ee6-4673-823f-841e3885de2d",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass."
+ },
+ {
+  "id": "6aadcfcc-4e77-448b-9cd0-19c957598b38",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Mystical flowers and petals"
+ },
+ {
+  "id": "f3192bc7-464c-444d-8f40-df66628bba51",
+  "kind": "sticky",
+  "x": 320,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build your own weapon from parts: knap a flint edge, shape a stone head, bind it to a wood handle with cordage, and swing it in Better Combat's patterns; hide travelers' armor never slows you."
+ },
+ {
+  "id": "09ca729a-994a-4d2c-aa0c-07760c9d343f",
+  "kind": "sticky",
+  "x": 320,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "13 new: Bestiary, Pack tool types and modifiers, Act 0 tools, The assembly bench: tools, prefabs and looks, Ender Zoology hostiles, Biome creepers, Eight mythic mobs, Tool building: part builder and tinker station, Travelers', plate and slime armour, Directio…"
+ },
+ {
+  "id": "07e85f53-44ba-4b9a-8925-f4283dbb20d6",
+  "kind": "sticky",
+  "x": 320,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Range the rings: the overworld's biomes, Create ruins and per-player loot, in a finite world whose sources run dry so you have to move on."
+ },
+ {
+  "id": "387f98ed-8a5b-467f-9243-ddf52fd52d2d",
+  "kind": "sticky",
+  "x": 320,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "42 new: Archwood forest, sourceberries and magebloom, Terrain shape, Overworld biomes, Create ruins and treasure maps, Per-player chests, Bridges over creeks, rivers and canyons, Small ruins and dungeons, Moog's Voyager Structures, Chalk marks on any face, Se…"
+ },
+ {
+  "id": "efdcba7e-07b3-450c-92c7-be96b0c4b27a",
+  "kind": "sticky",
+  "x": 560,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 1 · The Tolling Ring · Brass Age · skill 5–12"
+ },
+ {
+  "id": "52753442-ba73-4b90-a77c-24cf4427164b",
+  "kind": "sticky",
+  "x": 560,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Tolling Ring (built): Be off the ground on the beat: jump the toll, stay down for the Hush · side: The Ooze Regent"
+ },
+ {
+  "id": "5eb3246e-fe83-4748-890e-583ce5d67643",
+  "kind": "sticky",
+  "x": 560,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: The wheel turns (Act 0's capstone: the first water wheel and millstone)"
+ },
+ {
+  "id": "f2767ea3-9c14-4ae8-b09e-78b819f7d3fd",
+  "kind": "sticky",
+  "x": 560,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) · power Create rotation · heat Hot (coke) · store Bigger stockpiles"
+ },
+ {
+  "id": "09d392e0-d0ec-4779-9fbb-62c0ddf0d11a",
+  "kind": "sticky",
+  "x": 560,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ #404 Cook on a stove: pot, skillet and stove over the one heat ladder turn raw crops and cuts into stews, soups and pies."
+ },
+ {
+  "id": "2fa72b3b-4a74-4613-945d-10b7be31821f",
+  "kind": "sticky",
+  "x": 560,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "14 new: The keg, ferments and cheese, Honey and chocolate cakes, Milkshakes, World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven, Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles, The 1.20 finds' kitchen, The gril…"
+ },
+ {
+  "id": "dc891e3a-d9f7-4fb9-b634-b654047f33f2",
+  "kind": "sticky",
+  "x": 560,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Found a town: towns grow from the rooms you build, named residents move in, and hired townsfolk work your hand stations for a wage."
+ },
+ {
+  "id": "cffee6d8-b1ba-499c-b765-ee38f2bde077",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "10 new: Sprinkler and diluted bone meal, Station workers and Work Crates, Settlements and townspeople, Town folk, Folk traits, graves and the dead, The Calling and the reeve's asks, The Command Post, Ribbit villages and the Ribbits, The feeding trough, Cucumb…"
+ },
+ {
+  "id": "2b0bde6b-5648-48fc-9d40-ad571dadd097",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Pour concrete: limestone burned to cement, mixed to liquid concrete, poured from a bucket or spout and left to set; rebar concrete and cinder block."
+ },
+ {
+  "id": "4f7c4beb-ad4c-4e9f-a4cb-de7059990576",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "15 new: Pattern schematics, Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor, The ornament catalogue: the Decobench and the Decomposer, Light strings, bunting and garlands, Wardrobes, book…"
+ },
+ {
+  "id": "4c67dc1b-7005-411a-a007-c315ed593da3",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Process by rotation: Create's press, crusher, fan and heated mixer turn ore and stock into sheets and brass, the rolling mill draws copper into wire and spools, and the smeltery casts heavy bodies in cast iron."
+ },
+ {
+  "id": "70b94273-3477-4553-823d-38864cb267cd",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "17 new: Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0), Fan freezing, sanding and ending; dye fluids; fluid hatch, Eight extra Create recipes, Rolling mill: rods, wires and spools, F…"
+ },
+ {
+  "id": "ace0243c-6afd-48a5-95c5-e868fcd05556",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Raise the heat to Hot: coke from the coke oven burns hot enough to melt iron, and fireclay linings hold that heat in furnaces, kilns and the coal-fired burner."
+ },
+ {
+  "id": "c059883a-5dc4-4de4-86ff-9a07a00d1081",
+  "kind": "sticky",
+  "x": 560,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links, Linked buttons and levers, dashboard, sequenced pulse generator, Biomass powder, bio-pellets, mec…"
+ },
+ {
+  "id": "f8faf8a3-573c-4aca-ab58-37ba98cac55b",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ #404 Wear a pack: a backpack on iron hardware, worn on the back, whose upgrades pick up, filter and restock as you walk."
+ },
+ {
+  "id": "2f0d5a06-bbec-42db-ad4f-3dcf2718cf51",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Fluids: pipes, pumps, tanks, valves, spout, item drain, hose pulley, Worn backpacks and upgrades"
+ },
+ {
+  "id": "d7ab2f94-6ca8-4552-8efe-0ab4e32623f6",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Harness animals: a saddled horse stays where you leave it, and supply carts, plows and seed drills hitch behind a draft animal."
+ },
+ {
+  "id": "0822d4b4-02da-43f9-8589-b191cd2437fd",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: Cards, card press and reader, tickets, portable whistle, Kobeko companion and Arborix mount, Charted roads, signpost fast travel and the road map"
+ },
+ {
+  "id": "772d6b4e-afdd-46a4-8f49-5a8f4d4c99d6",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #736 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
+ },
+ {
+  "id": "f3a1b2c6-8a20-41b2-b164-db8af52ef88b",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: Alchemy: cauldron, flasks, draughts, Spells, schools, the mana bar and the three tomes, Inscription table, scroll forge and the ink ladder"
+ },
+ {
+  "id": "9d75c833-1acc-4de8-aded-f6170162b45d",
+  "kind": "sticky",
+  "x": 560,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Ring the foe: the Tolling Ring falls to a jump on the beat, and its bellbronze rings on every hit, striking the enemies beside your target (Tolling). The smeltery casts iron tools (the plain baseline), cheap, heavy cast-iron plate and slimesteel whose overs…"
+ },
+ {
+  "id": "fb0501be-5813-4fd7-9943-f722647eb26e",
+  "kind": "sticky",
+  "x": 560,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "18 new: Artifacts, Terraria's accessories (the 24 with a verb of their own), The warband, Metal, humanoid and dog golems, the Golem Workbench and upgrades, Naga, Grottol, Lantern, Foliaath, Elokosa, The Nautilus Golem, Act bosses, Apotheosis bridge, Biome end…"
+ },
+ {
+  "id": "7cf24ae5-a964-474f-a30d-bb2760878b83",
+  "kind": "sticky",
+  "x": 560,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Find fallen stars: Starfall craters of sky stone hold Starglass and the inscriber presses, while dungeons and mineshafts open under every ring."
+ },
+ {
+  "id": "d16afdd3-8c91-4843-9a3d-f13d97de53ba",
+  "kind": "sticky",
+  "x": 560,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "11 new: Dungeons, Mineshafts, Overworld structures, Trek's structures (on trial), Taverns, Hollowed hideouts, ruins, shrines and keyed forts, The Scorched Caves, the fairy fountain and five structures, Cassiterite, echo ore and enderite ore, Resource scanner,…"
+ },
+ {
+  "id": "efd99094-b550-40bd-a6c8-4648c631ba06",
+  "kind": "sticky",
+  "x": 800,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 2 · Splinter Matriarch · Silver Age · skill 12–20"
+ },
+ {
+  "id": "48aa26cc-b53c-4c40-87a2-73113f53a677",
+  "kind": "sticky",
+  "x": 800,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Splinter Matriarch (drafted (#13)): Unstring her: snap web pegs to choose her lanes, snap her strand to drop her · side: The Thrummother"
+ },
+ {
+  "id": "0bd3b245-e963-42da-8fb1-3a34c72fff78",
+  "kind": "sticky",
+  "x": 800,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: Bellbronze and the Tuned Core (the Tolling Ring's drop)"
+ },
+ {
+  "id": "5f31a8a9-797c-4a82-99e1-edd57225a0f7",
+  "kind": "sticky",
+  "x": 800,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Shardglass, lead, silver, rose gold, electrum · power · heat · store"
+ },
+ {
+  "id": "4937e9a0-27bb-454b-93c8-ae7770615353",
+  "kind": "sticky",
+  "x": 800,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Set a feast: placed pies, roasts and pastas carry a table effect (steady hands, green thumb, taut line) for everyone who eats."
+ },
+ {
+  "id": "386c4b46-0a84-4c1b-a793-63f39880aee9",
+  "kind": "sticky",
+  "x": 800,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Complex dishes and feasts, Juicer, casks, jams, cheese and dishes, The wok, stockpot, steamer, teapot and rice bowls, The fermentation barrel, wine and its ageing, cellar furniture, Cave cuisine from Alex's Caves, Stir-fries, rice, broths and cured mea…"
+ },
+ {
+  "id": "52efac1b-e76b-437d-9d1d-a4b2b114bbf1",
+  "kind": "sticky",
+  "x": 800,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Hold an outpost: a deed keeps a far claim's chunks loaded for as long as the town pays its upkeep."
+ },
+ {
+  "id": "364c86e3-780f-4161-8e9b-8956f142afd1",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "7 new: Vendors and Salepoints, Bank Terminal, cards and the Blaze Banker, Chunk keeping and Outpost Deeds, Roads, peddlers and pilgrims, Fish tanks, Apiary, frames and upgrades, The Trading Post"
+ },
+ {
+  "id": "3106078c-575c-4a50-9d81-f1bd2c7e04b2",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Copy a carving: the bit printer reproduces a chiseled design from the bits you supply, so a carved detail repeats across a build."
+ },
+ {
+  "id": "e9c4f191-3de2-4eb4-a61d-235989a9314c",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Build gun"
+ },
+ {
+  "id": "0fa42879-8651-4c40-be62-f26005a04ce7",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1078 Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step."
+ },
+ {
+  "id": "d7a46a86-10ca-466e-97fa-e1956dcd7ba3",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Mechanical cobblestone generator, Combs, wax, honey, propolis, royal jelly, silk"
+ },
+ {
+  "id": "ce24b311-c74d-4770-b160-3a38935549c3",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Raise steam: a boiler of copper Create tanks over a burner drives steam engines, the first big rotation, and the kinetic battery stores rotation for later."
+ },
+ {
+  "id": "aae2aa45-dedd-4eee-a2a2-93e8cf97f056",
+  "kind": "sticky",
+  "x": 800,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Steam engines, boilers and whistles"
+ },
+ {
+  "id": "34d8a2c0-9127-4a04-ba98-674faa14d6ff",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Pick and place: the mechanical arm moves items between containers and machines in its reach, and the weighted ejector throws them across a gap."
+ },
+ {
+  "id": "41559c99-ee2b-484c-8ca6-3ea67ae85a50",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "76c9097f-4015-448b-aac5-bb34c9e0dfd7",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Fly a tamed beast: a subterranodon hatched and tamed from the Primordial Caves flies you, two acts before any other flight."
+ },
+ {
+  "id": "13f18bd2-15a9-4305-95b1-f2ee6b45060e",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Andesite and Brass Depositors"
+ },
+ {
+  "id": "49be0a2d-6a5d-419a-8ddd-e195b25edf58",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #736 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poison."
+ },
+ {
+  "id": "bfb2cccb-ea0d-4d66-b988-9f9c7126941a",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Ward rings and loot charms, Iron's elixirs and tinctures (loot stand-ins)"
+ },
+ {
+  "id": "577e303d-0dde-4cda-ba05-f447578668d4",
+  "kind": "sticky",
+  "x": 800,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Choose a head for the foe: silver banes the undead, a lead head's mass throws a foe back, rose gold brings luck on drops, an emerald adds its modifier, and a gold trim on any armour keeps piglins calm."
+ },
+ {
+  "id": "51f522f1-8fc8-411b-829e-c59430839cf9",
+  "kind": "sticky",
+  "x": 800,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Sixteen side bosses in thirteen structures, Cave mobs and the six bosses, Raids and wanderers, Gold trims calm piglins, The illificer and gun-wielding illagers, Large monsters, hitzones and severed parts"
+ },
+ {
+  "id": "5e632b6b-0115-4593-9783-8728684d1fb9",
+  "kind": "sticky",
+  "x": 800,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Go deep by map: cave tablets become maps to Alex's Caves, where depth is progression, starting with the Primordial Caves."
+ },
+ {
+  "id": "8cb6942a-9906-463f-9fd9-b2f34c77530a",
+  "kind": "sticky",
+  "x": 800,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: The six cave biomes and their structures, Islands, tide pools, seagrass meadows and the volcano, Iron's structures and their mages"
+ },
+ {
+  "id": "58c9eb52-237a-499b-a61b-c022fa313fb0",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 3 · Mossback Engine · Electric Age · skill 20–28"
+ },
+ {
+  "id": "ba08032e-f10b-402a-a3ea-8e96f0ffc718",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Mossback Engine (drafted (#13)): Lead its roll: mow the cogvines and break it on the piers"
+ },
+ {
+  "id": "76308451-b845-4f3b-bcca-6425af9e4318",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Splinter Core (the Splinter Matriarch's drop)"
+ },
+ {
+  "id": "c42e32d9-807f-4dcd-b2e9-02acb67a9706",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Verdigris, bronze, Resonium (refined), amethyst bronze · power First electricity (Crafts & Additions) · heat · store Storehouses, Create vaults, Storage Drawers"
+ },
+ {
+  "id": "2aba36b4-47af-4cd8-9aab-a7cf2bab2476",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town."
+ },
+ {
+  "id": "22b13e97-dc38-4299-80c1-e8d897f726d8",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "5 new: Farmer's Delight by Create: soup fluids, assembled dishes, the mechanical cutter, Create nut kitchen: cracking, garnish, glazes, pastries, Chocolate, caramel and sweets, Coffee, boba, milk teas and iced coffees, Fine dining and table settings"
+ },
+ {
+  "id": "7c5ac8eb-4f8f-4867-9c9c-c4b61fd398e2",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Set the climate yourself: the bronze mellarium's temperature, humidity and mutation units let a breeder dial what a hive needs instead of finding it."
+ },
+ {
+  "id": "a38f715d-6b7f-497e-a3a2-0b01620994d4",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Mellarium (the alveary) and the bee sorter"
+ },
+ {
+  "id": "16c19795-3505-442e-9e3a-02fa50d8ad57",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Hide the works in the walls: a facade takes any block's look over a wire, conduit or pipe, so machinery runs inside finished rooms."
+ },
+ {
+  "id": "3f1e789e-980d-42f3-b1a5-408981cbbb3b",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Living stones, woods and glass, Animatronics and Display Link reading, Conduit facades (plain, transparent, hardened), Gingerbread, chocolate and candy-cane blocks"
+ },
+ {
+  "id": "7281e47d-9bdb-4ba1-ad84-df9ab0ee687a",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper."
+ },
+ {
+  "id": "7a4e7958-525c-407d-92ea-25f44c86aa39",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "5 new: Computers, monitors, disks, printers, speakers and pocket computers, Networking cable, wired and wireless modems, redstone relay, peripherals, Neodymium magnets, cave materials and gadgets, Printer, Bronze and steel"
+ },
+ {
+  "id": "bfc8b478-4f67-491a-8cb6-a8171479258f",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Make electricity: the alternator turns rotation into FE through copper coils and graphite brushes, energy wires carry it inside a building and overhead LV wire on treated-wood posts carries it between buildings."
+ },
+ {
+  "id": "c4e3b01a-d91a-40c3-bec3-3289e769f7c6",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil, Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence, Liquid-fuel burner, bulk fermenter, Energy wires: red, blue,…"
+ },
+ {
+  "id": "4ee9c66f-7af4-4da2-8dce-336e12432d67",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches."
+ },
+ {
+  "id": "023d45c1-6d58-4bce-906e-50c29cb42231",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Item vaults, Shipping containers, Industrial containers, Drawers, controllers and upgrades"
+ },
+ {
+  "id": "3df7174f-6a96-4ad6-9ecf-9ccec6be5c85",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build your own vehicle: the physics assembler turns a Create build into a rigid body that wheels drive over land and propellers push over water, with bronze for the fittings that face the weather."
+ },
+ {
+  "id": "a2f0ca77-6edb-4fe1-90ab-3187cb83afad",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "8 new: Parkour on ships, Hypertubes: riding powered tubes, Ballast stones, Physics sub-levels, Physics assembler, engine, steering and running gear, Propellers and propeller bearings, Wheels, tires and suspension, Bodies tilt with a ship's deck"
+ },
+ {
+  "id": "38bbebd0-a464-4051-8185-ee3407209c0d",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Compose your own spells: Ars glyphs learned at the scribe's table become sentences in the novice book, paid in the Resonance the world now yields: refined Resonium, Botania's generating flowers, and Liquid Resonance down Create pipes, which also charges rar…"
+ },
+ {
+  "id": "b9d1a6e3-dadc-4ff3-9fd2-b087bd4c617e",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "14 new: More glyphs for the same books: filters, propagators, Trail, Feed, Ride, contingencies, Spells on contraptions: turrets, jars and braziers that ride, Glyph spellcraft: spell books, the scribe's table, turrets and runes, Source gems, Source jars and so…"
+ },
+ {
+  "id": "00175784-fd6d-4c41-bdbd-a242dfdbbee5",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1073 Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight."
+ },
+ {
+  "id": "59a5733d-6c8a-4e98-82ba-6500c55c35b5",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "7 new: Wilden dens and the Wilden Chimera, Biters, spitters, worms and their nests, Gun, flamethrower, laser and artillery turrets, Nailgun, gatling, blazegun, launcher, grenades, Cannons, mounts, breeches, autocannons, Shot, shells, powder charges and fuzes,…"
+ },
+ {
+  "id": "7e980679-b39e-46ab-bc84-e0c87a443e31",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Raid the frozen sea: the Ice Maze's pirate ships and outposts in the deep frozen oceans, reached by the first powered boats."
+ },
+ {
+  "id": "0a241f3d-0f2e-4e44-8427-afe18707a786",
+  "kind": "sticky",
+  "x": 1040,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Jungle temples, Desert wells and decorations, Ocean monuments, The Ice Maze"
+ },
+ {
+  "id": "0b839859-c4ad-4d9a-8f5d-3dc2e88eb09a",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 4 · Foundry Keeper · Steel Age · skill 28–36"
+ },
+ {
+  "id": "170a242c-9d4f-4f6d-8437-03b52bc08b90",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Foundry Keeper (built): Quench it: lure it white-hot under a sluice"
+ },
+ {
+  "id": "27128e32-2ff5-402d-9ea4-f668b1ad11b3",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Gearwork Heart (the Mossback Engine's drop)"
+ },
+ {
+  "id": "9b457349-cdfe-44c3-b1ae-f87e5f8c4082",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Nether metals, steel, Scorchsteel, obsidian, blaze heat · power · heat Blazing (a blaze) · store Create logistics"
+ },
+ {
+  "id": "35811df9-12d5-40ab-926a-c018fdce90ae",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora."
+ },
+ {
+  "id": "0043da67-55f0-47d9-ae0c-458e8a8442a5",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Nether and End cuisine, The Twilight Forest's larder"
+ },
+ {
+  "id": "3f4e1f1c-9cce-4b0f-9e3c-3edcb3e0ecbb",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market."
+ },
+ {
+  "id": "97cbbc43-193b-4d2b-a940-e12805af34b1",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The Stoneborn"
+ },
+ {
+  "id": "db3fe5d8-0d67-4f40-ac2c-d6e759a732ba",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build blast-proof: obsidian-hardened facades and plates stand through explosions, so a wall can face a siege or a cannon."
+ },
+ {
+  "id": "55d2ccca-3403-4e14-a096-f34a91147449",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Turtles, Twilight woods and stone decor"
+ },
+ {
+  "id": "0dfac829-0e47-46d4-b752-17a4a23c3c7d",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Make steel in a blast furnace: a brick multiblock reduces iron with coke into the pack's one steel, the metal of every part under load from here on."
+ },
+ {
+  "id": "071a84fb-4d4e-4355-8188-2d35078315df",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "7 new: Manasteel, runes, terrasteel and elementium, Colour tier: advanced computers, monitors, pocket computers and turtles; the ender modem, The foundry, alloying and the Nether metals, Coke oven and blast furnace, Blaze Enchanter, Blaze Forger and the Apoth…"
+ },
+ {
+  "id": "2afaf2ba-c08e-48bf-a458-364057b2b715",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Reach Blazing heat: a captured blaze in the burner superheats basins, boilers and the foundry, the heat steel, cobalt and the Nether alloys need."
+ },
+ {
+  "id": "0c6d91b5-7f95-4e8d-a26d-5414a7b4f0f7",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: High voltage: steel pylons, transformers, HV battery, Combinators, circuit wire, display panel and speaker"
+ },
+ {
+  "id": "30e13cea-2dd4-4014-a538-597c6137cfbf",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Order by address: packagers box items, frogports and postboxes send them to an address, and stock tickers request what a base is short of."
+ },
+ {
+  "id": "0e5fdabc-834f-4fb9-9326-d2f79923b09a",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Package logistics: packagers, frogports, postboxes, stock links and tickers, factory gauges, Robo bees, bee and drone ports, mobile packager, portable stock ticker"
+ },
+ {
+  "id": "9ab97489-b2c4-4a1d-a909-2461280dfe67",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Leave the ground in a built craft: hot-air envelopes over the burner and copycat wings lift a vehicle, a cockpit flies it, and the hover pack's steel air tank lifts a builder."
+ },
+ {
+  "id": "4a6b364d-61fb-4b4c-baf4-8c77845527b9",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "8 new: Thrusters, Copycat wings, Lidar, converter, hush kit, Gyroscopes, servos and the cockpit, Hover pack, Vehicle sensors and linked receivers, Hot-air envelopes and the burner, Borehead bearing and rock-cutting wheel"
+ },
+ {
+  "id": "2ce41d57-92af-4aae-a32f-08e7092b506c",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Assemble around a core: the enchanting apparatus rings a reagent with up to eight pedestal items (Botania's runes, manasteel charms, Ars' advanced pieces), and a rogdorium block under a mana pool turns infusion into purifying. Fire opens with the Nether."
+ },
+ {
+  "id": "be7459b6-2822-4dcf-9443-851f97bee9ec",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: Wixie's Enchanting Apparatus: the apparatus automated, The enchanting apparatus, Accessories"
+ },
+ {
+  "id": "5d90174c-bc84-44cd-a4d7-1f061b7bfe36",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manast…"
+ },
+ {
+  "id": "49d0de14-c5be-4fc8-b55a-cb0cefa92e29",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: Wroughtnaut, Frostmaw, Umvuthi, the Sculptor, The boss ladder: Naga to Snow Queen, Mortar, rocket battery, TOW, CIWS, Wave-Force tower"
+ },
+ {
+  "id": "2176272f-8e07-45a4-99b6-23a161bdce31",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst."
+ },
+ {
+  "id": "db3b2972-9692-4584-9172-4a7fe0021990",
+  "kind": "sticky",
+  "x": 1280,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "8 new: The reworked Nether and its structures, A 256-high Nether, Nether fortresses, The radar, Catacombs, Piglin Manors, the Citadel and their mobs, The dimension, its biomes and structures, The Undergarden, The Nether"
+ },
+ {
+  "id": "3182808b-80ac-46e4-96ea-6499486147b5",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 5 · Overworld bosses · Alloy Age · skill 36–45"
+ },
+ {
+  "id": "81d00323-b24c-408b-b356-cb4743be50f1",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust"
+ },
+ {
+  "id": "6319ac3a-8f60-4621-b117-cffa56e52801",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop)"
+ },
+ {
+  "id": "f3454894-e65c-4204-a180-939db444d051",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "cobalt, Nether alloys, netherite, manyullyn, hepatizon · power · heat · store"
+ },
+ {
+  "id": "b4676cfa-5edd-4d91-80b4-42f76b85fb1e",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Chill a room without ice: placed icestone cools its room's climate band and never melts, so a home or larder in hot country stays cold."
+ },
+ {
+  "id": "9dae5f8c-d9bd-48da-8b34-960a8a3d7e57",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Torches and lanterns go out in the Aether, The necromancer's kitchen and its altar feasts"
+ },
+ {
+  "id": "92a53681-446b-4a3f-924e-a5d48cbe81a7",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #29 Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads."
+ },
+ {
+  "id": "9ed3e94d-5505-4b68-b02a-f6cc336fcb46",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "9c2d474a-b7cc-45f2-be63-ee4bbe3db5ca",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there."
+ },
+ {
+  "id": "2b20704a-0ef1-4602-8f16-fa1c72c83c4b",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Quark's block families in Aether materials, Skyroot, holystone, aerogel, quicksoil, dungeon stone, Wood sets, stone palettes, braziers, thrones and plushies, Train doors, windows, steps and casings, Pilots, grab rails, steps, metro casings and windows,…"
+ },
+ {
+  "id": "b9aa25ba-ba77-4ce1-b244-0d93a5a5d344",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Upgrade in place: netherite, alloyed from ancient debris and gold at Blazing heat, upgrades a thing you already own (a Tinkers tool's netherite modifier, the bulk cell, the sightshelf) instead of replacing it."
+ },
+ {
+  "id": "e0e9df71-4f43-4eca-a420-7a7358b64c9d",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Zanite, gravitite, ambrosium, golden amber, icestone"
+ },
+ {
+  "id": "03bb7d80-9008-4c22-911a-5443862dcfb1",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Burn where fire won't: in the Aether every flame is snuffed, so ambrosium is the one light and fuel there (ambrosium torches, the Incubator)."
+ },
+ {
+  "id": "9c006e4f-9812-4c71-88ec-8955ee5c1d5e",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "18ab14f2-b780-4419-ada0-13f1f08986ad",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Run freight on a timetable: trains load and unload their vaults at stations on their own, so goods move between bases without you."
+ },
+ {
+  "id": "4f31ad6b-7034-4b18-81d4-4d748f0ae93c",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "ffedb376-7851-4345-a262-cab1b02b0064",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Run trains: laid track, stations, signals and schedules carry freight and riders between towns, on fuel the trains burn."
+ },
+ {
+  "id": "9fbc1f12-2b64-407b-abcf-03711ff9282a",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "8 new: Moas and the Incubator; flying cows, phygs, sheepuff, Trains: track, stations, signals, bogeys, controls, schedules, Traveller's gear, Tracks, switches, gauges, fuel tanks, conductors, handcar, Bogey styles, Timetables, route search and passenger displ…"
+ },
+ {
+  "id": "39f7c33b-3989-44c0-a8a6-9c38413ec037",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and is the chain's one metal."
+ },
+ {
+  "id": "6935dd02-a4d7-4c0c-9748-6b17cddc46d8",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Ritual brazier and tablets, Servants: summon foci, the Dark Wand, binding and conversion, The dark altar and pedestals, Goety's spells: 102 foci cast from the Dark Wand, and the lich form, The Ara Vitae: blood altar, tiers, orbs and spikes, Sigils (hel…"
+ },
+ {
+  "id": "b94d4583-2d87-42ab-92a6-3a145bd21062",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at hom…"
+ },
+ {
+  "id": "5ed9e2f3-2661-45de-80e2-ff8035b6941b",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "6 new: Bronze, silver and gold dungeons: the Slider, the Valkyrie Queen, the Sun Spirit, Combat drone capsules, The Wildfire, The Vizier, Skull Lord, Crone, Heresiarch, Apostle and Ender Keeper, The Dead King and Echo of Tyros, The catacombs and the Forgotten"
+ },
+ {
+  "id": "6215a2df-a500-4079-bc2d-5351d8a04b82",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Climb to the sky world: the Aether's floating islands, reached by a glowstone frame lit with water, where falling off is the hazard."
+ },
+ {
+  "id": "847b901a-ea66-4649-9a5e-f42ea37b4802",
+  "kind": "sticky",
+  "x": 1520,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: The dimension: islands, aerclouds and its surface, The Meridian Observatory and the Aether outposts, Crypts, graveyards, keeps, shrines and the Final Terminal"
+ },
+ {
+  "id": "1afba612-d5e3-456c-a1e8-18cc1a571bec",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 6 · The Warden · Echo Age · skill 45–55"
+ },
+ {
+  "id": "c7f888c6-8ccb-4a58-957a-877c57ca103b",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Warden (new (vanilla rework)): Pass the noise: choose who is loud and who is silent"
+ },
+ {
+  "id": "65f79f7f-e7fd-47a4-9fe5-aa3d1abda409",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops)"
+ },
+ {
+  "id": "b934c063-e63c-44ae-b663-8483f110073d",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "echo-bearing ores · power · heat · store"
+ },
+ {
+  "id": "158bbae8-a938-4b75-b3fe-21c8100b6c66",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1079 Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it."
+ },
+ {
+  "id": "839da905-3542-45ee-978f-620a8d4ee62e",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "f348a752-c640-4625-8ece-7b567e98758f",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1074 Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets."
+ },
+ {
+  "id": "24e2186d-56ac-4c51-b6c0-289c0d3fa1e4",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "a13f7055-1ccc-4a14-8cc6-bc4659106b50",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build silent: soundproof glass of glass and sculk stops vibrations, so the Warden and sculk sensors can't hear through a wall."
+ },
+ {
+  "id": "982808eb-4840-41ec-b4f8-91020e009ffc",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "3c90f1e9-5bcc-4bdf-a403-8f1e0235ee22",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry."
+ },
+ {
+  "id": "6b406691-2449-4818-ae0c-cfcb0c6ff27e",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Miner on rich ground, Core samples and the excavator"
+ },
+ {
+  "id": "8d229ee0-b778-43d8-900a-726237cb59cf",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the brass speaker)."
+ },
+ {
+  "id": "3c222c48-c12f-4ad2-a0b6-5dc7f3f77b8b",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Biomass burner, power poles and cable"
+ },
+ {
+  "id": "56ba92b1-0f67-4496-b743-ba57bdf30ede",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1589 Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3."
+ },
+ {
+  "id": "12617566-390c-4628-be99-bfe31ad7d7c5",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Container"
+ },
+ {
+  "id": "77ad569c-9251-40ec-a7d2-8716e77cedfc",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #933 Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps."
+ },
+ {
+  "id": "56e26baf-38ce-4581-88da-b0e79fc0f2fe",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "bde89e8f-5624-4612-886d-5c82251d14f0",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Learn the forbidden school: knowledge fragments from the ancient city's libraries, bound with an echo shard, teach eldritch spells, and echo resonators (Resonium bound in sculk) open Apotheosis's deeper enchanting tiers."
+ },
+ {
+  "id": "18bbdc6e-89ab-4995-9486-10a48286b22d",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass, The eldritch school: knowledge fragments and the eldritch manuscript"
+ },
+ {
+  "id": "6d236ec9-c533-4a3f-a48e-be752d5913df",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1073 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier."
+ },
+ {
+  "id": "3fc61e15-d8c7-47ac-9746-103723ab4920",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The Warden, the Wither and the Ender Dragon"
+ },
+ {
+  "id": "e210a2ac-9b28-41d4-8c09-f333a86ad606",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Pass the Warden: the ancient city's portal, opened with the Heart of the Deep, leads into the Otherside."
+ },
+ {
+  "id": "63a9c40f-7059-43c0-bf5d-21f7dff9910a",
+  "kind": "sticky",
+  "x": 1760,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: The ancient city, overhauled, Vibration mechanism, brass speaker, The Otherside"
+ },
+ {
+  "id": "c798c85c-541a-446c-b4e4-1889f881f995",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 7 · The Wither · Silicon Age · skill 55–65"
+ },
+ {
+  "id": "8d1f86a8-1b1d-4bdd-a737-367f601dabd0",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Wither (new (vanilla rework)): Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post"
+ },
+ {
+  "id": "6392f0f4-bfe3-4b49-9437-73fbbe1a76cd",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Heart of the Deep (the Warden's drop)"
+ },
+ {
+  "id": "9f2d6002-5315-4a70-a425-b8d24529c335",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources · power One FE network on Oritech's cables · heat Source in a sorcerer burner · store AE2 (blocks in Resonium cells)"
+ },
+ {
+  "id": "bd364a0c-a26e-48df-9986-8f44172c8f07",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base."
+ },
+ {
+  "id": "da01c555-dd41-454c-b0fa-a747a3be9774",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "130cf8ec-05e5-46fe-ae2a-3f2206523a46",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be."
+ },
+ {
+  "id": "fd11ed11-0c79-445a-9d9c-76902a401117",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "f66a43f1-58d7-4ed0-a673-db05ce0a2405",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Pave roads: asphalt bound with heavy oil lays the pack's paved road surface, with road lines painted on it."
+ },
+ {
+  "id": "e4ea0e3c-ec94-47a0-a9c5-83e3f92f8a38",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Asphalt"
+ },
+ {
+  "id": "115b2e03-fbf3-416e-b30b-dc065e00bf54",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Process electrically: Oritech's FE machines run the third tier of the ore chain (pulverizer, fragment forge, foundry, centrifuge), the assembler winds nickel coils and motors, quartz is reduced to silicon for processors, and the refinery turns crude into pl…"
+ },
+ {
+  "id": "d6e1be12-125e-46eb-9268-3aff510988db",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "7 new: Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Resource crops, Certus growth and fluix"
+ },
+ {
+  "id": "598fa484-0ef1-4781-8fc2-3c28e55e3609",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Throw power as light: the Enderic Laser turns FE into a beam that mirrors bend across a base to laser-only machines, the third grid, beside diesel engines for the Create floor."
+ },
+ {
+  "id": "2169f1a8-6eda-4134-8481-e11ca71ce706",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "5 new: The Sorcerer Blaze Burner: Source as Create heat, Diesel engine and modular engine, Grid interface, FE generators, cables and storage, Pantographs, tensioning devices, wire coils"
+ },
+ {
+  "id": "d38929be-00da-4bfc-904c-de77bb8c0f2f",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Network and autocraft: an ME network on fluix and silicon processors indexes every store and crafts what you ask for."
+ },
+ {
+  "id": "a45eb33f-b77a-4ab2-acda-d1a3f855d8ac",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Lane belts Mk1-3, splitters and mergers, The ME network: processors, cells, buses, terminals, autocrafting, Precise buses, the quartz blend and the extended machines, ME Requester and its terminals"
+ },
+ {
+  "id": "9341d668-c697-4372-8357-ef418afefdd6",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Travel on grid power: a pantograph's graphite strip draws FE from copper catenary for electric trains, and ion thrusters push a ship on FE with no fuel."
+ },
+ {
+  "id": "8b62fec2-4650-4d54-b76b-99192bcdf186",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "35beff67-254c-49fb-a061-7188e35e0880",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Store Resonance in crystal: a Create spout fills certus with Liquid Resonance, and charged certus is legendary ink, the blood altar's fourth tier, the Sorcerer Blaze Burner's Source engine and the Resonance Coil's charge."
+ },
+ {
+  "id": "90276705-dd93-4fcb-9af6-0838902bc976",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "35cb24a7-6691-4607-9206-5a3352e1c5aa",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #934 Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering."
+ },
+ {
+  "id": "35c87de5-1f26-4a4c-91df-5a7d8ea807e9",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The Wither's fight, reworked"
+ },
+ {
+  "id": "1aab461f-7e2a-48e9-808b-30c84b8da258",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End."
+ },
+ {
+  "id": "38360fb3-80e4-480e-a580-a624365351c7",
+  "kind": "sticky",
+  "x": 2000,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: The Lost Castle, The biter dimension, its gate, the Queen and the Overmind, The Virtual Machine and its pocket world, The Demon Realm and the Mines"
+ },
+ {
+  "id": "4766a9b4-d962-4608-88bd-cae463273c8a",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 8 · The Ender Dragon (Hardmode) · Void Age · skill 65–75"
+ },
+ {
+  "id": "ef927f7b-6643-4b29-9e35-7ab22447d8a1",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Ender Dragon (new (vanilla rework)): Haul it out of the sky: harpoon and winch it down together"
+ },
+ {
+  "id": "0879cc76-4878-445e-b299-f747d117f845",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Nether Star (the Wither's drop)"
+ },
+ {
+  "id": "e9554f8e-9ea5-45ed-9258-1cf3344e729a",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "End and asteroid ores, platinum · power · heat · store"
+ },
+ {
+  "id": "40bb4740-b212-4739-9896-6491de4cf851",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #938 Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it."
+ },
+ {
+  "id": "49206e77-149d-4d1d-aa26-037047a790f2",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Implants"
+ },
+ {
+  "id": "7536915b-97f6-44a2-a489-e61db8b9368f",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Live aboard: End-stone lift holds an airship's altitude without fuel, so a home and its stores travel with you."
+ },
+ {
+  "id": "44423a43-d6fd-48a3-8709-1dac3129d171",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "a8c3e156-fe63-40cd-9484-c62f38a1363f",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Print from the network: the schematicannon draws its blocks from the ME network and autocrafts the ones it lacks."
+ },
+ {
+  "id": "e8004293-b1bf-4918-b47d-6e322cb1b65d",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The Cannon Interface: the schematicannon fed by AE2"
+ },
+ {
+  "id": "cca1f38c-e51b-4bde-9c84-2318211e592c",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts."
+ },
+ {
+  "id": "22679514-01b7-4c96-9ad9-672b4d3ca4cb",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "4 new: Particle accelerator and atomic forge, Deep drill on bedrock resource nodes, Arc furnace, rolling mill and gas works, Titanium ore"
+ },
+ {
+  "id": "de5af105-9509-41d0-a2a0-7b96227b5b44",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #938 Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete."
+ },
+ {
+  "id": "59a1790c-e8a0-4b8b-b048-faaa38f32be7",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Uranium reactor"
+ },
+ {
+  "id": "3aafe222-f628-46c0-adab-ecb29a11f41c",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Keep one store everywhere: every ender chest opens onto the same personal store, and a shulker box carries a full chest whole."
+ },
+ {
+  "id": "905cfa13-2637-4a6b-b957-b3db9daac7e4",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Bulk cell, compression and sky steel"
+ },
+ {
+  "id": "19573d8d-e07a-4c41-92af-773ec503ccab",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Float a base: levitite gives fuel-free lift that holds altitude, so an airship becomes a base that travels."
+ },
+ {
+  "id": "d6a87e17-c8b8-4b7b-8cb1-d73c4edad2eb",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Portal frames and the pocket dimension, Levitite airships"
+ },
+ {
+  "id": "b0965ad8-1b0b-4897-8815-2de84b6038bb",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere."
+ },
+ {
+  "id": "5f505da7-3872-4cb1-9837-d86ad97ecac8",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: The Ender Source Jar: one Source pool everywhere, Retaliate: a spell aimed at your attacker"
+ },
+ {
+  "id": "f0799099-c200-4b06-acab-4cf079cdf74e",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1073 Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights."
+ },
+ {
+  "id": "b59e3c1c-bbe8-46c0-a097-2641ecffb458",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: The Gaia ritual and Gaia Guardian, The Void Worm"
+ },
+ {
+  "id": "7b8e5553-4e3d-483c-aa96-e8dbaeee1de1",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter."
+ },
+ {
+  "id": "40313530-109d-4130-8a31-7044bdde9c1c",
+  "kind": "sticky",
+  "x": 2240,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "5 new: End structures: citadels, spires, crashed ships, shrines, The outer End, The End's main island, Structure assembler, rocket shipyard and asteroid missions, The End"
+ },
+ {
+  "id": "fa695264-a13d-458d-88b0-934a28d0a49b",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 9 · Second wave · Orbital Age · skill 75–85"
+ },
+ {
+  "id": "12f75bfa-34fa-4821-966e-2383a1bd073d",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Siege Loom (new): Edit its pattern: plug the punched card's holes before it is read; The Cannon Walker (new): Get under the guns: cover to cover into its dead zone; The Drill Abbot (new): Dig in: trench the spoil deck so its Undercut stalls in the floor ·…"
+ },
+ {
+  "id": "04aa39d7-6357-4051-a99f-5210283fcfb8",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall"
+ },
+ {
+  "id": "384539c8-0873-4cf5-9486-bc300fb76435",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "space metals, prometheum · power · heat · store Quantum and dimensional storage"
+ },
+ {
+  "id": "fb94f7ba-c249-4c7e-81e8-b9affa967192",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #942 Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit."
+ },
+ {
+  "id": "cd71cf9c-1a69-4f2e-96f9-0b69516f5d2a",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Anchor boots and the space helmet"
+ },
+ {
+  "id": "5324e319-3caf-410e-b2c8-91d8d4445137",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
+ },
+ {
+  "id": "e94cf6b8-f72d-4ca7-8680-17f820be6e2a",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The ward torch"
+ },
+ {
+  "id": "567fb6e6-38ae-4990-8ab9-a68ac2f429c3",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Build bigger on the inside: a factory building's doorway opens onto a whole room in the factory dimension, its ports passing items, fluids and power through the shell."
+ },
+ {
+  "id": "9ff90e59-fe06-4701-ab77-1f419e36d34a",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Factory buildings"
+ },
+ {
+  "id": "9f05965a-ffbd-4da7-8ce8-5c4a3afa14fe",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1080 Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet."
+ },
+ {
+  "id": "fa411bb1-eeee-4497-a48d-9acd4bb2eb22",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Titanium alloy and resilient casing, Insanium and the boss seeds"
+ },
+ {
+  "id": "81f63559-4585-40e1-aac6-a8089b9ac8c8",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power."
+ },
+ {
+  "id": "276e1876-e8cd-48ca-a394-40ddbb124b76",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry"
+ },
+ {
+  "id": "5d753e92-e7cf-42db-b87d-08c80a9d5b32",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world."
+ },
+ {
+  "id": "1cdcf87d-d548-4a9a-92a1-965bcc38d232",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "2 new: Quantum rings, spatial IO and wireless, Wireless and universal terminals"
+ },
+ {
+  "id": "55e54e7a-5b68-4407-aacc-d45418e8d7fa",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "✓ Leave the world: a crewed rocket with a titanium-alloy hull and blast-proof obsidian nozzles flies to orbit and lands on the Moon."
+ },
+ {
+  "id": "4eb6f578-4802-4a46-82b0-ad3a18e6dd52",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "3 new: Spidertron and its remote, Crewed rockets, Every vehicle"
+ },
+ {
+  "id": "4b7b7bb6-5ae7-4146-aeb2-4115172b3336",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #558 Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers."
+ },
+ {
+  "id": "77eaa5fe-c979-41a1-a8ee-581ec6ef52a9",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "51cfb3a9-f488-4acc-862e-26177a521ebe",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #563 Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Forema…"
+ },
+ {
+  "id": "dc3b0403-9d3c-4f38-b69c-20c00a069a78",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Combat drones"
+ },
+ {
+  "id": "2f5ceb7d-d31e-4b21-a3c3-75841270f3c3",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "◐ #943 Land on the Moon: orbit and the Moon's seven biomes, reached by rocket."
+ },
+ {
+  "id": "5d499858-499d-42a3-813c-4d20423ab77e",
+  "kind": "sticky",
+  "x": 2480,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: Orbit and the Moon"
+ },
+ {
+  "id": "4e9fc3d5-1fbe-4591-8b18-c84db9db159c",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "ACT 10 · The final act: the four Reaches and the Dark Realm · Starfire Age · skill 85–100"
+ },
+ {
+  "id": "e7a48b1e-c02e-48b3-b2a4-725fa6e5a3ea",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "The Escapement (new): Walk the stopped moment: move to safety while time is locked; The Crucible Wyrm (new): Ride it: board at a breach, break beads, get off before the dive; The Arc Tyrant (new): Earth its landing: throw the target spire's breaker before the…"
+ },
+ {
+  "id": "d74df8f2-f894-4c4f-8350-bf511c4dde03",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Opens with: the Loom, Walker and Abbot Cores (the three war engines' drops)"
+ },
+ {
+  "id": "e6d67ca8-3928-43a4-858e-410ff5477eea",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium · power · heat Starfire · store"
+ },
+ {
+  "id": "2e6a3de9-6867-4b0f-b241-38fd90653862",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1076 Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes."
+ },
+ {
+  "id": "3f6bfe15-806f-4452-936a-157e83b45e5c",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "3b1109df-16d3-4156-834c-e08c6cca61b8",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1074 Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear."
+ },
+ {
+  "id": "a9f75cdc-c83d-4466-b9ea-a38fab9f24ca",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "47b79380-dbec-4642-aca9-8cb110ab497b",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1076 Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors)."
+ },
+ {
+  "id": "8b4094c6-3383-443c-9cb0-d3bc0b174869",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "6c564e2f-460d-4a04-b90f-90eb45b5c035",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #52 Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens."
+ },
+ {
+  "id": "d95618f1-3194-49aa-ba85-9a060da671de",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "d4792070-3651-4f08-89be-30a530458d25",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #448 Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input."
+ },
+ {
+  "id": "e17b7d47-0409-4703-b28d-f5422ec0e3d2",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array"
+ },
+ {
+  "id": "c4a2e767-b576-42ec-b77e-3f96bcee3217",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1077 Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution."
+ },
+ {
+  "id": "75d2662f-93ec-44c6-82bb-81c10489fc5d",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "354b3712-4837-4677-a907-6922bcf60dcf",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1081 Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them."
+ },
+ {
+  "id": "f20b2e95-2992-443c-9015-7101dfa7b269",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "4f75e136-8b9c-4c2a-8e59-db9e7698d17e",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #558 Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a…"
+ },
+ {
+  "id": "62b767d9-abfc-4bd3-b678-36216c1142e2",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "no new parts"
+ },
+ {
+  "id": "4d13ab37-2c32-472d-9913-bf22ad5d9605",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #564 Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium…"
+ },
+ {
+  "id": "d5465b44-a458-4afa-acb6-af4221d0e4cf",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The Dark Realm and the Hollow Star"
+ },
+ {
+  "id": "f199a88a-b7dc-48fe-87da-fca328c83628",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "○ #1081 Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key."
+ },
+ {
+  "id": "31b92876-c5e6-438f-a53c-55f5e547ede6",
+  "kind": "sticky",
+  "x": 2720,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "1 new: The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism"
+ },
+ {
+  "id": "1b7aad1f-6b63-454b-99fa-0e77336719c9",
+  "kind": "text",
+  "x": 2960,
+  "y": 80,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "IDEAS: drop a note anywhere; its column is its act, its row its pillar"
+ },
+ {
+  "id": "b7fc7138-afc3-4bed-9eab-e707547810a9",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 220,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "e2f58ac0-e073-409a-9d1f-56b1c298a3f1",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 360,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "8e282341-8130-4b93-bd0b-754fa194b3cf",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 500,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "a487682e-5b2e-4920-b1af-cb0481a7b878",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 640,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "be9d97fd-9542-4f55-8dc9-02b723317ebb",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 780,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "831aac2c-2d78-4383-914c-2f384803645a",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 920,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "acc4ada4-035f-4704-841b-a2d9bbaa044a",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1060,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "136b4ac4-b384-400d-940c-02d3912d43d7",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1200,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "c3a93ccb-80fb-479c-9ed0-7edbb5cf9b29",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1340,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "d9562a6b-aaa7-480d-bdc4-256f9a90e37a",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1480,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "3bb961d7-a3c1-4d57-ba96-7267e78f1910",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1620,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "e95ba767-50c6-4364-9f30-04efb9adc32f",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1760,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "bf3d480c-8e55-4de3-81a1-af37df3fc58a",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 1900,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "b41f7862-2276-42db-b567-5c0bd90d7241",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2040,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "7e68d72c-ae66-4054-aeba-584d6e3fc127",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2180,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "b4fbf3e5-ba7b-4682-a77f-1f420beecce4",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2320,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "fbe472b7-7bb2-47f9-aa20-0e44a1543997",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2460,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "90ad2a79-b3c5-4b11-8f71-21f302725659",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2600,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "e9b23daa-f39e-461f-aac1-81bd03d2e82a",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2740,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "92981b53-9dcf-4c01-8d36-d23cead1e4b0",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 2880,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "f7125d27-012b-4c5e-abcf-2f7fb7ea899d",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 3020,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "c86efe74-3e68-40f7-9f69-e70c08f5db75",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 3160,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ },
+ {
+  "id": "0099b563-ade9-48e2-8c92-9f9270ea1a3c",
+  "kind": "sticky",
+  "x": 2960,
+  "y": 3300,
+  "width": 200,
+  "height": 120,
+  "color": "accent",
+  "text": "·"
+ }
+]

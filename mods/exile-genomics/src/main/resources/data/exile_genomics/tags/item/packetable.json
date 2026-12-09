@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#c:seeds",
+    "#minecraft:saplings",
+    {"id": "#dynamictrees:seeds", "required": false}
+  ]
+}

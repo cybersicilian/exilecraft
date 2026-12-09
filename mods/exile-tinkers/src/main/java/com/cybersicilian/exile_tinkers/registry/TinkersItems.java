@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.registry;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.classtools.RepeaterItem;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 
 /**
@@ -43,9 +45,27 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> WHIP = tool("whip");
     public static final DeferredItem<ModifiableItem> BRASS_HORN = tool("brass_horn");
     public static final DeferredItem<ModifiableItem> LUTE = tool("lute");
+    /** Act 7's new forms (#2488): the flail whirls round you, the repeater racks a magazine of bolts on one draw. */
+    public static final DeferredItem<ModifiableItem> FLAIL = tool("flail");
+    public static final ToolDefinition REPEATER_DEFINITION = ToolDefinition.create(ExileTinkers.id("repeater"));
+    public static final DeferredItem<RepeaterItem> REPEATER = ITEMS.register("repeater",
+            () -> new RepeaterItem(new Item.Properties().stacksTo(1), REPEATER_DEFINITION));
+    /** The craft tools (docs/progression/processing-ladders.md): the saw saws logs on the sawhorse. */
+    public static final DeferredItem<ModifiableItem> SAW = tool("saw");
+    /**
+     * The rest of the craft kit (#2333), each in its {@code #exile_core:tools/<verb>} tag: the file threads a rod in the
+     * bench vise, the chisel dresses stone on the mason table; the wire cutters, screwdriver and soft mallet carry
+     * their verbs for the wiring and machine surfaces that take them.
+     */
+    public static final DeferredItem<ModifiableItem> FILE = tool("file");
+    public static final DeferredItem<ModifiableItem> WIRE_CUTTERS = tool("wire_cutters");
+    public static final DeferredItem<ModifiableItem> CHISEL = tool("chisel");
+    public static final DeferredItem<ModifiableItem> SCREWDRIVER = tool("screwdriver");
+    public static final DeferredItem<ModifiableItem> SOFT_MALLET = tool("soft_mallet");
 
-    public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF, MACE,
-            THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE);
+    public static final List<DeferredItem<? extends IModifiable>> TOOLS = List.<DeferredItem<? extends IModifiable>>of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
+            MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FILE, WIRE_CUTTERS, CHISEL, SCREWDRIVER, SOFT_MALLET,
+            FLAIL, REPEATER);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it
@@ -53,12 +73,20 @@ public final class TinkersItems {
      */
     public static final DeferredItem<Item> WING_MEMBRANE = ITEMS.registerSimpleItem("wing_membrane");
 
+    /**
+     * Starsteel (Act 7, #934): steel poured over a Nether Star in a casting basin (the star is used up), eight ingots a
+     * star. It is the Tinkers material whose trait spends the mana bar ({@code exile_tinkers:resonant}).
+     */
+    public static final DeferredItem<Item> STARSTEEL_INGOT = ITEMS.registerSimpleItem("starsteel_ingot");
+
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_tinkers"))
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
+                com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
+                out.accept(STARSTEEL_INGOT.get());
                 com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());

@@ -34,9 +34,188 @@
     "exile_tinkers:quarterstaff",
     "exile_tinkers:mace",
     "exile_tinkers:throwing_knife",
+    "exile_tinkers:saw",
     "exile_tinkers:chakram",
     "exile_tinkers:whip",
     "exile_tinkers:brass_horn",
-    "exile_tinkers:lute"
+    "exile_tinkers:lute",
+    "exile_tinkers:flail",
+    "exile_tinkers:repeater",
+    "exile_tinkers:wand",
+    "exile_tinkers:staff",
+    "exile_tinkers:dragonsteel_fire_sword",
+    "exile_tinkers:dragonsteel_fire_axe",
+    "exile_tinkers:dragonsteel_fire_pickaxe",
+    "exile_tinkers:dragonsteel_fire_shovel",
+    "exile_tinkers:dragonsteel_fire_hoe",
+    "exile_tinkers:dragonsteel_ice_sword",
+    "exile_tinkers:dragonsteel_ice_axe",
+    "exile_tinkers:dragonsteel_ice_pickaxe",
+    "exile_tinkers:dragonsteel_ice_shovel",
+    "exile_tinkers:dragonsteel_ice_hoe",
+    "exile_tinkers:dragonsteel_lightning_sword",
+    "exile_tinkers:dragonsteel_lightning_axe",
+    "exile_tinkers:dragonsteel_lightning_pickaxe",
+    "exile_tinkers:dragonsteel_lightning_shovel",
+    "exile_tinkers:dragonsteel_lightning_hoe",
+    "exile_tinkers:dragonbone_sword",
+    "exile_tinkers:stymphalian_bird_dagger",
+    "exile_tinkers:hippogryph_sword",
+    "exile_tinkers:amphithere_macuahuitl",
+    "exile_tinkers:ghost_sword",
+    "exile_tinkers:tide_trident",
+    "exile_tinkers:dread_sword",
+    "exile_tinkers:dread_knight_sword",
+    "exile_tinkers:dread_queen_sword",
+    "exile_tinkers:troll_weapon_axe",
+    "exile_tinkers:troll_weapon_hammer",
+    "exile_tinkers:troll_weapon_column",
+    "exile_tinkers:troll_weapon_trunk",
+    "exile_tinkers:dragonsteel_fire_helmet",
+    "exile_tinkers:dragonsteel_fire_chestplate",
+    "exile_tinkers:dragonsteel_fire_leggings",
+    "exile_tinkers:dragonsteel_fire_boots",
+    "exile_tinkers:dragonsteel_ice_helmet",
+    "exile_tinkers:dragonsteel_ice_chestplate",
+    "exile_tinkers:dragonsteel_ice_leggings",
+    "exile_tinkers:dragonsteel_ice_boots",
+    "exile_tinkers:dragonsteel_lightning_helmet",
+    "exile_tinkers:dragonsteel_lightning_chestplate",
+    "exile_tinkers:dragonsteel_lightning_leggings",
+    "exile_tinkers:dragonsteel_lightning_boots",
+    "exile_tinkers:dragon_helmet",
+    "exile_tinkers:dragon_chestplate",
+    "exile_tinkers:dragon_leggings",
+    "exile_tinkers:dragon_boots",
+    "exile_tinkers:sea_serpent_helmet",
+    "exile_tinkers:sea_serpent_chestplate",
+    "exile_tinkers:sea_serpent_leggings",
+    "exile_tinkers:sea_serpent_boots",
+    "exile_tinkers:deathworm_red_helmet",
+    "exile_tinkers:deathworm_red_chestplate",
+    "exile_tinkers:deathworm_red_leggings",
+    "exile_tinkers:deathworm_red_boots",
+    "exile_tinkers:deathworm_white_helmet",
+    "exile_tinkers:deathworm_white_chestplate",
+    "exile_tinkers:deathworm_white_leggings",
+    "exile_tinkers:deathworm_white_boots",
+    "exile_tinkers:deathworm_yellow_helmet",
+    "exile_tinkers:deathworm_yellow_chestplate",
+    "exile_tinkers:deathworm_yellow_leggings",
+    "exile_tinkers:deathworm_yellow_boots",
+    "exile_tinkers:forest_troll_leather_helmet",
+    "exile_tinkers:forest_troll_leather_chestplate",
+    "exile_tinkers:forest_troll_leather_leggings",
+    "exile_tinkers:forest_troll_leather_boots",
+    "exile_tinkers:frost_troll_leather_helmet",
+    "exile_tinkers:frost_troll_leather_chestplate",
+    "exile_tinkers:frost_troll_leather_leggings",
+    "exile_tinkers:frost_troll_leather_boots",
+    "exile_tinkers:mountain_troll_leather_helmet",
+    "exile_tinkers:mountain_troll_leather_chestplate",
+    "exile_tinkers:mountain_troll_leather_leggings",
+    "exile_tinkers:mountain_troll_leather_boots",
+    "exile_tinkers:dragonbone_bow",
+    "exile_tinkers:dragonbone_pickaxe",
+    "exile_tinkers:dragonbone_axe",
+    "exile_tinkers:dragonbone_shovel",
+    "exile_tinkers:dragonbone_hoe",
+    "exile_tinkers:dragonbone_sword_fire",
+    "exile_tinkers:dragonbone_sword_ice",
+    "exile_tinkers:dragonbone_sword_lightning",
+    "exile_tinkers:deathworm_gauntlet_red",
+    "exile_tinkers:deathworm_gauntlet_white",
+    "exile_tinkers:deathworm_gauntlet_yellow",
+    "exile_tinkers:lich_staff",
+    "exile_tinkers:dread_queen_staff",
+    {
+      "id": "#exile_tinkers:artefacts/brass_horn",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/chakram",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/crossbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/hand_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/lute",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/mace",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/quarterstaff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sling",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/spear",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/staff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sword",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/throwing_knife",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/wand",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/warhammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/whip",
+      "required": false
+    },
+    "exile_tinkers:file",
+    "exile_tinkers:wire_cutters",
+    "exile_tinkers:chisel",
+    "exile_tinkers:screwdriver",
+    "exile_tinkers:soft_mallet"
   ]
 }

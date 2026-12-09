@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "#mcwfurnitures:kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:oak_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_oak_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:spruce_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_spruce_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:birch_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_birch_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:jungle_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_jungle_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:acacia_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_acacia_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:dark_oak_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_dark_oak_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:mangrove_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_mangrove_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:cherry_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_cherry_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:crimson_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_crimson_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:warped_kitchen_sink", "required": false},
+    {"id": "mcwfurnitures:stripped_warped_kitchen_sink", "required": false}
+  ]
+}

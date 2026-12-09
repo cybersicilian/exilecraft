@@ -2,8 +2,10 @@ package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_commons.world.Risen;
 import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -18,7 +20,7 @@ import net.minecraft.world.entity.monster.ZombieVillager;
  * Zombie villagers are zombie townsfolk: drawn as the townsperson they were, in their trade's clothes and their
  * village's accent, with the skin and the reach of the dead. The entity stays {@code minecraft:zombie_villager}, so
  * every spawn, tag, loot table and mod that names it still means it; cured, it is a villager for a tick and
- * {@code VillagerConversion} makes it a townsperson.
+ * {@code VillagerConversion} makes it a townsperson. One a zombie killed ({@link Risen}) is drawn as themselves.
  */
 public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
     /** The dead's skin and eyes, from the look kit. */
@@ -27,12 +29,22 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
     private static final Map<String, String> TRADES = Map.of("fisherman", "fisher", "leatherworker", "tailor",
             "librarian", "scribe", "aquarist", "fisher", "chef", "cook", "beekeeper", "gardener", "winemaker", "brewer");
 
-    /** The townsperson a zombie was. */
-    private record Was(UUID lookSeed, String outfit, String village) implements Wearer {
+    /**
+     * The townsperson a zombie was. Asked several times a frame for each zombie, so it is worked out once a tick and
+     * kept per zombie (weak keys: an unloaded zombie is dropped; render thread only).
+     */
+    private record Was(UUID lookSeed, String outfit, String village, String species, int tick) implements Wearer {
+        private static final Map<ZombieVillager, Was> SEEN = new WeakHashMap<>();
+
         static Was of(ZombieVillager z) {
+            Was last = SEEN.get(z);
+            if (last != null && last.tick == z.tickCount) return last;
             String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(z.getVillagerData().getProfession()).getPath();
-            return new Was(z.getUUID(), TRADES.getOrDefault(trade, trade),
-                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath());
+            Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
+                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath(),
+                    Risen.species(z.getUUID()).orElse(Looks.HUMAN), z.tickCount);
+            SEEN.put(z, now);
+            return now;
         }
     }
 

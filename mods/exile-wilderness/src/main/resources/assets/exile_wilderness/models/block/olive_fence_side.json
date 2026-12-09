@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "exile_wilderness:block/olive_planks"
+  }
+}

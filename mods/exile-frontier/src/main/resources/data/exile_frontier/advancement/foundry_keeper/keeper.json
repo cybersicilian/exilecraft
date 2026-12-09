@@ -23,23 +23,127 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:foundry_keeper/gearwork_heart": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/gearwork_heart",
-          "exile_frontier:foundry_keeper/sealed_door",
-          "exile_frontier:foundry_keeper/steel",
-          "exile_frontier:foundry_keeper/packager",
-          "exile_frontier:foundry_keeper/frogport",
-          "exile_frontier:foundry_keeper/pylons",
-          "exile_frontier:foundry_keeper/obsidian",
-          "exile_frontier:foundry_keeper/blast_proof",
-          "exile_frontier:foundry_keeper/undergarden",
-          "exile_frontier:foundry_keeper/under_table",
-          "exile_frontier:foundry_keeper/froststeel",
-          "exile_frontier:foundry_keeper/turtle",
-          "exile_frontier:foundry_keeper/hover_pack",
+          "exile_frontier:foundry_keeper/gearwork_heart"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/sealed_door": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/sealed_door"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/steel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/steel"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/packager": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/packager"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/frogport": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/frogport"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/pylons": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/pylons"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/obsidian": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/obsidian"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/blast_proof": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/blast_proof"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/undergarden": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/undergarden"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/under_table": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/under_table"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/froststeel": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/froststeel"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/turtle": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/turtle"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/hover_pack": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/hover_pack"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:foundry_keeper/apparatus": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:foundry_keeper/apparatus"
         ],
         "any": false
@@ -51,7 +155,46 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:foundry_keeper/gearwork_heart"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/sealed_door"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/steel"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/packager"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/frogport"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/pylons"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/obsidian"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/blast_proof"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/undergarden"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/under_table"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/froststeel"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/turtle"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/hover_pack"
+    ],
+    [
+      "after:exile_frontier:foundry_keeper/apparatus"
     ]
   ]
 }

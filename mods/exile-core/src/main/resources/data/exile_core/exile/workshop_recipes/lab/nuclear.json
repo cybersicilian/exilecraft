@@ -1,0 +1,90 @@
+{
+  "_note": "The front of the fuel cycle at the Chemist's lab (#2523; docs/plans/hbm-port.md § 2 keep rows 1-2): Act 8, Chemistry, ring 6. Leach crushed uranium in sulfuric acid to yellowcake; distil hydrogen fluoride off fluorspar and sulfuric acid in the retort (fluorite's reagent use); roast yellowcake in HF on the hearth to uranium hexafluoride. The centrifuge cascade (Oritech's, data in the hbm jar) raises UF6 a grade per pass; deconversion here turns an enriched UF6 back into a solid with hydrogen, and gives the HF back. Items are the port's (mod hbm); every recipe is skipped while it is not installed. Sulfuric acid is Oritech's bucket, the pack's one acid; hydrogen is ChemLib's from the electrolysis cell. Each element named stays in the chain: uranium from the dust, fluorine from fluorspar (CaF2), hydrogen from the acid or the cell.",
+  "exile_core:lab/yellowcake": {
+    "_note": "Acid leach: uranium into solution as uranyl sulfate, precipitated and dried to yellowcake (U3O8). Crushing is Create's or Oritech's.",
+    "result": { "item": "hbm:yellowcake", "count": 2 },
+    "ingredients": [
+      { "tag": "c:dusts/uranium", "count": 2 },
+      { "item": "oritech:still_sulfuric_acid_bucket" }
+    ],
+    "byproducts": [ { "item": "minecraft:bucket", "count": 1 } ],
+    "needs": [ "tub", "heat" ],
+    "ring": 6,
+    "seconds": 40,
+    "calories": 15,
+    "first_xp": 120,
+    "perks": { "chemistry.quick_leach": "half_time" },
+    "xp": 10
+  },
+  "exile_core:lab/hydrogen_fluoride": {
+    "_note": "CaF2 + H2SO4 -> 2 HF + CaSO4: fluorspar warmed in acid, the HF distilled off and caught in the acid's bucket. Fumes: smoke 2.",
+    "result": { "item": "hbm:hydrogen_fluoride_bucket", "count": 1 },
+    "ingredients": [
+      { "tag": "c:dusts/fluorite", "count": 2 },
+      { "item": "oritech:still_sulfuric_acid_bucket" }
+    ],
+    "needs": [ "retort", "heat" ],
+    "ring": 6,
+    "seconds": 40,
+    "calories": 10,
+    "first_xp": 120,
+    "smoke": 2,
+    "perks": { "chemistry.draught_hood": "half_smoke" },
+    "xp": 10
+  },
+  "exile_core:lab/uranium_hexafluoride": {
+    "_note": "Fluorination: yellowcake roasted in HF on the hearth, the UF6 sublimed off into a bucket. Two buckets of HF in, one of UF6 out.",
+    "result": { "item": "hbm:uranium_hexafluoride_bucket", "count": 1 },
+    "ingredients": [
+      { "item": "hbm:yellowcake" },
+      { "item": "hbm:hydrogen_fluoride_bucket", "count": 2 }
+    ],
+    "byproducts": [ { "item": "minecraft:bucket", "count": 1 } ],
+    "needs": [ "hearth", "heat" ],
+    "ring": 6,
+    "seconds": 60,
+    "calories": 15,
+    "first_xp": 150,
+    "smoke": 3,
+    "perks": { "chemistry.draught_hood": "half_smoke" },
+    "xp": 12
+  },
+  "exile_core:lab/reactor_grade_uranium": {
+    "_note": "Deconversion: enriched UF6 reduced with hydrogen in the retort to a solid; the fluorine leaves as HF, caught in the hydrogen's bucket.",
+    "result": { "item": "hbm:reactor_grade_uranium", "count": 1 },
+    "ingredients": [
+      { "item": "hbm:reactor_grade_uranium_hexafluoride_bucket" },
+      { "item": "chemlib:hydrogen_bucket" }
+    ],
+    "byproducts": [
+      { "item": "hbm:hydrogen_fluoride_bucket", "count": 1 },
+      { "item": "minecraft:bucket", "count": 1 }
+    ],
+    "needs": [ "retort", "heat" ],
+    "ring": 6,
+    "seconds": 60,
+    "calories": 15,
+    "first_xp": 150,
+    "smoke": 1,
+    "xp": 12
+  },
+  "exile_core:lab/weapons_grade_uranium": {
+    "_note": "The same deconversion on weapons-grade UF6: the gun-type core's metal (slice 5, #2527).",
+    "result": { "item": "hbm:weapons_grade_uranium", "count": 1 },
+    "ingredients": [
+      { "item": "hbm:weapons_grade_uranium_hexafluoride_bucket" },
+      { "item": "chemlib:hydrogen_bucket" }
+    ],
+    "byproducts": [
+      { "item": "hbm:hydrogen_fluoride_bucket", "count": 1 },
+      { "item": "minecraft:bucket", "count": 1 }
+    ],
+    "needs": [ "retort", "heat" ],
+    "ring": 6,
+    "seconds": 60,
+    "calories": 15,
+    "first_xp": 200,
+    "smoke": 1,
+    "xp": 14
+  }
+}

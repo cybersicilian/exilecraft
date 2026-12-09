@@ -26,8 +26,9 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * The keg used by hand (#498): wheat laid in goes to its inputs, an empty hand takes it back. Let's Do's tea kettle
  * and fermentation barrel through the handlers {@link WorldlyVessels} gives them (#993): one item laid in through the
- * top, the finished goods taken from the bottom. Names every vessel by id only, so each test passes (skips) without its
- * mod; {@code -PwithLetsDo} puts HerbalBrews and Vinery on the GameTest server.
+ * top, the finished goods taken from the bottom; Farm & Charm's stove fed fuel through its side (#2561). Names every
+ * vessel by id only, so each test passes (skips) without its mod; {@code -PwithLetsDo} puts HerbalBrews and Vinery on
+ * the GameTest server (not yet Farm & Charm, so the stove case skips there).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -80,6 +81,60 @@ public final class HandFedGameTest {
     public static void fermentationBarrelTakesAndGivesByHand(GameTestHelper helper) {
         Item bottle = BuiltInRegistries.ITEM.get(ResourceLocation.parse("vinery:wine_bottle"));
         layInAndServe(helper, "vinery:fermentation_barrel", new ItemStack(bottle, 3), 4, 5);
+    }
+
+    /**
+     * Farm & Charm's stove by hand (#2561): coal goes through the side to its firebox (slot 4), wheat through the top to
+     * its first ingredient slot (1); a dish in its output (0) comes out to an empty hand, then the wheat comes back.
+     */
+    @GameTest(template = "empty")
+    public static void stoveTakesFuelBySideAndServes(GameTestHelper helper) {
+        Block stove = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("farm_and_charm:stove"));
+        if (stove == Blocks.AIR) {
+            helper.succeed();
+            return;
+        }
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(3, 3, 3), () -> {
+            BlockPos rel = new BlockPos(1, 2, 1), pos = helper.absolutePos(rel);
+            helper.setBlock(rel, stove);
+            if (!(helper.getLevel().getBlockEntity(pos) instanceof Container inv)) {
+                helper.fail("The stove has no container block entity");
+                return;
+            }
+            ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), BREWER);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COAL, 3));
+            feed(helper, pos, player);
+            if (!inv.getItem(4).is(Items.COAL)) {
+                helper.fail("Coal should go to the stove's firebox (slot 4) through its side");
+                return;
+            }
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 3));
+            feed(helper, pos, player);
+            if (!inv.getItem(1).is(Items.WHEAT)) {
+                helper.fail("Wheat should go to the stove's first ingredient slot (1) through its top");
+                return;
+            }
+            inv.setItem(0, new ItemStack(Items.BREAD));
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            feed(helper, pos, player);
+            if (!player.getMainHandItem().is(Items.BREAD) || !inv.getItem(0).isEmpty()) {
+                helper.fail("An empty hand should take the stove's dish from its output");
+                return;
+            }
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            feed(helper, pos, player);
+            if (!player.getMainHandItem().is(Items.WHEAT)) {
+                helper.fail("With no dish, an empty hand should take the last ingredient back");
+                return;
+            }
+            helper.succeed();
+        });
+    }
+
+    /** Uses the stove as its hook does: fuel through the side first, anything else through the top first. */
+    private static void feed(GameTestHelper helper, BlockPos pos, ServerPlayer player) {
+        HandFed.use(helper.getLevel(), pos, player, InteractionHand.MAIN_HAND, false,
+                HandFed.fuelFirst(player.getMainHandItem(), Direction.NORTH));
     }
 
     private static void layInAndServe(GameTestHelper helper, String vessel, ItemStack held, int inputSlot, int outputSlot) {

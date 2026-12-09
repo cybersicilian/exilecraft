@@ -1,0 +1,351 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.gale_rider",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      8,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        6,
+        -5
+       ],
+       "size": [
+        6,
+        5,
+        10
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      10,
+      -5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        8,
+        -10
+       ],
+       "size": [
+        4,
+        4,
+        5
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "beak",
+     "pivot": [
+      0,
+      9,
+      -10
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        8,
+        -13
+       ],
+       "size": [
+        2,
+        2,
+        3
+       ],
+       "uv": [
+        32,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wings",
+     "pivot": [
+      0,
+      10,
+      -1
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "left_wing",
+     "pivot": [
+      3,
+      10,
+      -1
+     ],
+     "parent": "wings",
+     "cubes": [
+      {
+       "origin": [
+        3,
+        10,
+        -5
+       ],
+       "size": [
+        12,
+        1,
+        8
+       ],
+       "uv": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_tip",
+     "pivot": [
+      15,
+      10,
+      -1
+     ],
+     "parent": "left_wing",
+     "cubes": [
+      {
+       "origin": [
+        15,
+        10,
+        -4
+       ],
+       "size": [
+        8,
+        1,
+        6
+       ],
+       "uv": [
+        0,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_wing",
+     "pivot": [
+      -3,
+      10,
+      -1
+     ],
+     "parent": "wings",
+     "cubes": [
+      {
+       "origin": [
+        -15,
+        10,
+        -5
+       ],
+       "size": [
+        12,
+        1,
+        8
+       ],
+       "uv": [
+        0,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_tip",
+     "pivot": [
+      -15,
+      10,
+      -1
+     ],
+     "parent": "right_wing",
+     "cubes": [
+      {
+       "origin": [
+        -23,
+        10,
+        -4
+       ],
+       "size": [
+        8,
+        1,
+        6
+       ],
+       "uv": [
+        28,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wings_stump",
+     "pivot": [
+      0,
+      10,
+      -1
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        3,
+        9,
+        -2
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        44,
+        24
+       ]
+      },
+      {
+       "origin": [
+        -5,
+        9,
+        -2
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        52,
+        24
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      9,
+      5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        9,
+        5
+       ],
+       "size": [
+        4,
+        1,
+        6
+       ],
+       "uv": [
+        42,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.5,
+      6,
+      1
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        1,
+        3,
+        0
+       ],
+       "size": [
+        1,
+        3,
+        1
+       ],
+       "uv": [
+        52,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.5,
+      6,
+      1
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        3,
+        0
+       ],
+       "size": [
+        1,
+        3,
+        1
+       ],
+       "uv": [
+        56,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

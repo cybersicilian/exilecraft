@@ -1,0 +1,19 @@
+{
+  "id": "s05",
+  "title": "The Keeper's Floor",
+  "suno": "https://suno.com/song/e777202d-7ec6-4acb-9719-80220530aa26",
+  "model": "v6",
+  "take": 2,
+  "date": "2026-12-02",
+  "style_sha": "e9901444",
+  "bpm": 80,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 192.0
+    }
+  ]
+}

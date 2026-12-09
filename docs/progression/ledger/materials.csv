@@ -1,7 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 chemlib,chemlib:*,ChemLib elements and compounds outside the Chemist's Chart set,item,0,not obtainable: hidden so the chart never shows a dead square,,,,hide,datapack,,About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)
 chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:hydrogen_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:magnesium,,item,3,electrolysis of molten salt beside sodium and chlorine (Act 3),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): in rock, leaves and obsidian from Act 0, isolated at Act 3; no item of its own"
@@ -36,7 +36,7 @@ chemlib,chemlib:carbon_dust,,item,0,no recipe makes it in this pack,,,,hide,data
 chemlib,chemlib:nitrogen,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nitrogen_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:oxygen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:oxygen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:oxygen_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:sodium,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:sodium_ingot,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
@@ -54,9 +54,9 @@ chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,dat
 chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:phosphorus_dust,,item,2,"Retort: bone ash, sand and charcoal on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Phosphorus (#1120); fertilizer, matches"
 chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sulfur_dust,,item,0,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 1),,,,keep,none,,canonical form (Almost Unified); paced: material-acts-2
 chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:chlorine_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:chlorine_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium_ingot,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
@@ -181,7 +181,7 @@ chemlib,chemlib:potassium_carbonate_dust,,item,0,Leaching tub: wood ash in water
 chemlib,chemlib:potassium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_hydroxide_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_hydroxide_dust,,item,0,Leaching tub: potash and slaked lime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,Lye (#1120); soap; canonical form (Almost Unified)
 chemlib,chemlib:potassium_nitrate,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_nitrate_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:potassium_nitrate_dust,,item,1,made from potassium_nitrate (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_nitrate_dust,,item,0,"Leaching tub: two night soil and potash over a fire (Chemist's lab); Create crushing of dirt (TFMG, Act 1)",exile_core:leaching_tub,chemistry,1,keep,none,,"The pack's one saltpeter, #c:dusts/saltpeter (#1651). verb: turns the brew hard (45 degrees in the cauldron, alchemy_ingredients); nitrogen on the element chart; black powder, aqua fortis, the nitre cure, Hexalia's air node"
 chemlib,chemlib:calcium_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:calcium_oxide_dust,,item,0,Roasting hearth: calcite or limestone on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Quicklime (#1120); alchemy's quicklime, mortar, soil pH"
 chemlib,chemlib:calcium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -194,7 +194,8 @@ chemlib,chemlib:iodine_dust,,item,2,Retort: kelp ash with green vitriol (Chemist
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
-chemlib,chemlib:lead_oxide_dust,,item,2,"Cupel hearth: lead on bone ash over a fire, with silver (Chemist's lab)",exile_core:cupel_hearth,chemistry,1,keep,none,,"Litharge, the cupel's byproduct (#1120); lead glass"
+chemlib,chemlib:nitric_acid,,item,2,"Retort: saltpeter and green vitriol on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,,"Aqua fortis; dynamite's nitroglycerin (docs/explosives.md), etching"
+chemlib,chemlib:lead_oxide_dust,,item,7,"Cupel hearth: lead on bone ash over a fire, with silver (Chemist's lab)",exile_core:cupel_hearth,chemistry,46,keep,none,,"Litharge, the cupel's byproduct (#1120); lead glass; paced: material-acts-2"
 chemlib,chemlib:iron_disulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -210,7 +211,7 @@ chemlib,chemlib:copper_carbonate_dust,Verdigris (copper carbonate dust),item,3,C
 chemlib,chemlib:sulfuric_acid,,item,3,no recipe makes it in this pack,,,,hide,datapack,oritech:still_sulfuric_acid_bucket,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfuric_acid_bucket,,item,3,one item: oritech:still_sulfuric_acid_bucket,,,,merge,config,oritech:still_sulfuric_acid_bucket,the other mod's item does this job (wave 3)
 chemlib,chemlib:sodium_hydroxide,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sodium_hydroxide_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium_hydroxide_dust,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:arsenic_sulfide,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nickel_sulfide,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nickel_sulfide_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
@@ -220,7 +221,7 @@ chemlib,chemlib:ammonia,,item,7,no recipe makes it in this pack,,,,hide,datapack
 chemlib,chemlib:ammonia_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:ethylene,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:ethylene_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
-chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hook,core-hook,exile_core Chemist's Chart (#34),stays usable until the wall chart lands; then hidden
+chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hide,datapack,exile_core Chemist's Chart (chemistry/ChemistsChart),"the Chart is built (#1122) and its recipe is already removed (recipe_rules/progression/chemlib.json): hidden (#34, #2506)"
 chemlib,mechanic:element_abbreviations,Element symbols on items,mechanic,0,none,,,,keep,none,,chemlib-common.toml default kept: symbols on element items only
 tfmg,tfmg:fire_extinguisher/item,TFMG electrical network and remaining machine parts,item,-,cut: a third electricity system beside Crafts and Additions and the Oritech FE network,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"rule 1; recipes removed; covers cables, motors, generators, circuits, lamps, meters"
 tfmg,tfmg:glass_insulator_segment_model,TFMG electrical network and remaining machine parts,item,-,cut: a third electricity system beside Crafts and Additions and the Oritech FE network,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"rule 1; recipes removed; covers cables, motors, generators, circuits, lamps, meters"
@@ -1000,9 +1001,9 @@ chemlib,recipe:chemlib:mixing/lithium_from_brine,Lithium from brine,recipe,5,cre
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
 chemlib,recipe:chemlib:crushing/spodumene,Crushed spodumene,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
-chemlib,mechanic:resonium_standin,Resonium salts stand-in,hook,3,exile_core:resonium_salts,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:amethyst_shard; remove minecraft:amethyst_shard from the tags when Core registers it; #1528
-chemlib,mechanic:starglass_standin,Starglass stand-in,hook,1,exile_core:starglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:glass; remove minecraft:glass from the tags when Core registers it; #1528
-chemlib,mechanic:shardglass_standin,Shardglass stand-in,hook,2,exile_core:shardglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:tinted_glass; remove minecraft:tinted_glass from the tags when Core registers it; #1528
+chemlib,mechanic:resonium_standin,Resonium salts stand-in,hook,3,exile_core:resonium_salts,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:amethyst_shard; remove minecraft:amethyst_shard from the tags when Core registers it; Tracked: #948.
+chemlib,mechanic:starglass_standin,Starglass stand-in,hook,1,exile_core:starglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:glass; remove minecraft:glass from the tags when Core registers it; Tracked: #948.
+chemlib,mechanic:shardglass_standin,Shardglass stand-in,hook,2,exile_core:shardglass,,,,keep,core-hook,,tags hold the planned Core id plus minecraft:tinted_glass; remove minecraft:tinted_glass from the tags when Core registers it; Built (Frontier registers exile_frontier:shardglass; tinted glass left c:gems/shardglass); flipped from hook (#2647)
 tfmg,recipe:tfmg:dye_blowing/*,"Fan dyeing of TFMG concrete, rebar concrete and caution blocks",recipe,1,encased fan through dye fluid,create:encased_fan,construction,5,recipe,datapack,,frameworks' one colour framework: 9 sets x 16 colours; any colour of a set to any other
 tfmg,recipe:tfmg:splashing/undye/*,Fan splashing clears TFMG concrete colour,recipe,1,encased fan through water,create:encased_fan,,,recipe,datapack,,8 sets with an undyed base
 tfmg,tfmg:concrete_hose,concrete pump,block,-,concrete pump,,,,cut,datapack,pour liquid concrete with a bucket or create:spout,rule 1

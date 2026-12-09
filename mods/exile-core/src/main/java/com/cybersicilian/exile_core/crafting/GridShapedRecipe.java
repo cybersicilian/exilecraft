@@ -20,7 +20,7 @@ import net.minecraft.world.item.crafting.ShapedRecipePattern;
  * station big enough ({@link StationAssignments}, {@link StationKind#forRing}). A vanilla 3x3 menu never matches one
  * bigger than 3x3. Create's mechanical crafters make the same shapes from their own recipe files.
  */
-public final class GridShapedRecipe extends ShapedRecipe {
+public class GridShapedRecipe extends ShapedRecipe {
     public static final int MAX = com.cybersicilian.exile.rules.CraftGrid.MAX;
 
     public GridShapedRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result,
@@ -31,27 +31,38 @@ public final class GridShapedRecipe extends ShapedRecipe {
     @Override
     public RecipeSerializer<?> getSerializer() { return CraftingRegistry.GRID_SHAPED.get(); }
 
-    public static final class Serializer implements RecipeSerializer<GridShapedRecipe> {
-        private static final MapCodec<GridShapedRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                Codec.STRING.optionalFieldOf("group", "").forGetter(ShapedRecipe::getGroup),
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(ShapedRecipe::category),
-                ShapedRecipePattern.MAP_CODEC.forGetter(r -> r.pattern),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.getResultItem(null)),
-                Codec.BOOL.optionalFieldOf("show_notification", true).forGetter(ShapedRecipe::showNotification)
-        ).apply(i, GridShapedRecipe::new));
+    /** How a serializer makes its recipe from the shaped fields: {@code GridShapedRecipe::new} or a subclass's constructor. */
+    @FunctionalInterface
+    public interface Factory<R extends GridShapedRecipe> {
+        R make(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result, boolean showNotification);
+    }
 
-        private static final StreamCodec<RegistryFriendlyByteBuf, GridShapedRecipe> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8, ShapedRecipe::getGroup,
-                CraftingBookCategory.STREAM_CODEC, ShapedRecipe::category,
-                ShapedRecipePattern.STREAM_CODEC, r -> r.pattern,
-                ItemStack.STREAM_CODEC, r -> r.getResultItem(null),
-                ByteBufCodecs.BOOL, ShapedRecipe::showNotification,
-                GridShapedRecipe::new);
+    /** The shaped JSON (vanilla's {@code minecraft:crafting_shaped} fields) for {@code R}, made by {@code factory}. */
+    public static final class Serializer<R extends GridShapedRecipe> implements RecipeSerializer<R> {
+        private final MapCodec<R> codec;
+        private final StreamCodec<RegistryFriendlyByteBuf, R> streamCodec;
+
+        public Serializer(Factory<R> factory) {
+            codec = RecordCodecBuilder.mapCodec(i -> i.group(
+                    Codec.STRING.optionalFieldOf("group", "").forGetter(ShapedRecipe::getGroup),
+                    CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(ShapedRecipe::category),
+                    ShapedRecipePattern.MAP_CODEC.forGetter(r -> r.pattern),
+                    ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.getResultItem(null)),
+                    Codec.BOOL.optionalFieldOf("show_notification", true).forGetter(ShapedRecipe::showNotification)
+            ).apply(i, factory::make));
+            streamCodec = StreamCodec.composite(
+                    ByteBufCodecs.STRING_UTF8, ShapedRecipe::getGroup,
+                    CraftingBookCategory.STREAM_CODEC, ShapedRecipe::category,
+                    ShapedRecipePattern.STREAM_CODEC, r -> r.pattern,
+                    ItemStack.STREAM_CODEC, r -> r.getResultItem(null),
+                    ByteBufCodecs.BOOL, ShapedRecipe::showNotification,
+                    factory::make);
+        }
 
         @Override
-        public MapCodec<GridShapedRecipe> codec() { return CODEC; }
+        public MapCodec<R> codec() { return codec; }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, GridShapedRecipe> streamCodec() { return STREAM_CODEC; }
+        public StreamCodec<RegistryFriendlyByteBuf, R> streamCodec() { return streamCodec; }
     }
 }

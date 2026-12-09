@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_core:sketching_kit",
+      "required": false
+    },
+    {
+      "id": "minecraft:book",
+      "required": false
+    },
+    {
+      "id": "minecraft:writable_book",
+      "required": false
+    }
+  ]
+}

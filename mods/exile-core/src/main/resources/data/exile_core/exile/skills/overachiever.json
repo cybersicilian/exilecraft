@@ -1,0 +1,86 @@
+{
+  "skill": "overachiever",
+  "area": "odd",
+  "discovered": "New skill: Overachiever. Level 99 was more of a suggestion.",
+  "trained_by": "skill XP you earn past level 99 in any other skill",
+  "stations": "None",
+  "root": {
+    "name": "Overachiever",
+    "text": "Free: names Overachiever as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "overachiever.legendary_xp",
+      "at99": 0.1,
+      "text": "more XP in Legendary skills",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Show-Off: a skill page at 99 shows how far past it you've gone"
+    },
+    {
+      "level": 45,
+      "text": "Extra Credit: a treatise read for a skill at 99 gives an Overachiever level instead"
+    },
+    {
+      "level": 70,
+      "text": "Teacher's Pet: a skill you make Legendary starts again at 20 instead of 15"
+    },
+    {
+      "level": 99,
+      "text": "Valedictorian: your name has a gold mark on the tab list"
+    }
+  ],
+  "branches": [
+    {
+      "id": "extra_credit",
+      "name": "Extra Credit",
+      "nodes": [
+        {
+          "id": "humblebrag",
+          "name": "Humblebrag",
+          "text": "townsfolk who see you work a skill at 99 like you more",
+          "level": 5,
+          "needs": "a skill at 99",
+          "how": "Works by itself: townsfolk who see you work a skill at 99 like you more."
+        },
+        {
+          "id": "study_group",
+          "name": "Study Group",
+          "text": "a party member near you trains your skills at 99 10% faster",
+          "level": 25,
+          "needs": "a party member nearby",
+          "how": "Works by itself: a party member near you trains your skills at 99 10% faster."
+        },
+        {
+          "id": "muscle_memory",
+          "name": "Muscle Memory",
+          "text": "tools used for a skill at 99 wear 15% slower",
+          "level": 40,
+          "needs": "a tool used for a skill at 99",
+          "how": "Works by itself: tools used for a skill at 99 wear 15% slower."
+        },
+        {
+          "id": "no_days_off",
+          "name": "No Days Off",
+          "text": "hunger and thirst drop 10% slower while you train a skill at 99",
+          "level": 65,
+          "needs": "a skill at 99",
+          "how": "Works by itself: hunger and thirst drop 10% slower while you train a skill at 99."
+        },
+        {
+          "id": "encore",
+          "name": "Encore",
+          "text": "a skill you make Legendary keeps one of its perks",
+          "level": 90,
+          "needs": "a Legendary skill",
+          "how": "Works by itself: a skill you make Legendary keeps one of its perks."
+        }
+      ]
+    }
+  ],
+  "character_level": false
+}

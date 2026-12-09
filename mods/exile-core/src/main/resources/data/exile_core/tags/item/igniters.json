@@ -1,0 +1,11 @@
+{
+  "_comment": "Fire starters that wear: Firemaking's wear (docs/progression/passives.md).",
+  "replace": false,
+  "values": [
+    "minecraft:flint_and_steel",
+    {
+      "id": "exile_core:bow_drill",
+      "required": false
+    }
+  ]
+}

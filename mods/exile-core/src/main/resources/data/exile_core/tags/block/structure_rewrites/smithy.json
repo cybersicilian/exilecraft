@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:anvil",
+    "minecraft:grindstone",
+    "minecraft:smithing_table",
+    "minecraft:lava",
+    "minecraft:lava_cauldron"
+  ]
+}

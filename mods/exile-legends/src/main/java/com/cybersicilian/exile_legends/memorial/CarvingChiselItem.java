@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.memorial;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.hooks.PlaceNames;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -38,21 +39,21 @@ public class CarvingChiselItem extends Item {
             return InteractionResult.SUCCESS;
         }
         if (memorial.carved()) {
-            Cue.no(player, pos);   // already carved: the words are on its face
+            Cue.no(player, pos, Why.DONE);   // already carved: the words are on its face
             return InteractionResult.CONSUME;
         }
         Chronicle chronicle = ChronicleData.get(level.getServer()).chronicle;
         List<Chronicle.Entry> near = chronicle.near(level.dimension().location().toString(), pos.getX(), pos.getZ(),
                 MemorialCycle.RADIUS, MemorialCycle.CHOICES);
         if (near.isEmpty()) {
-            Cue.no(player, pos);   // nothing has happened near here worth carving
+            Cue.no(player, pos, Why.PLACE);   // nothing has happened near here worth carving
             return InteractionResult.CONSUME;
         }
         List<Long> ids = near.stream().map(Chronicle.Entry::id).toList();
 
         if (player.isSecondaryUseActive()) {
             if (!MemorialCycle.canCarve(ids, memorial.shown())) {
-                Cue.no(player, pos);   // choose a line first (use the chisel without sneaking)
+                Cue.no(player, pos, Why.CHOOSE);   // choose a line first (use the chisel without sneaking)
                 return InteractionResult.CONSUME;
             }
             Optional<Chronicle.Entry> entry = chronicle.byId(memorial.shown());

@@ -39,15 +39,22 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
+        com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
+        com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.bootstrap(); // what grows on the floating islands (docs/sky-life.md)
         // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
         com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
         com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
+        com.cybersicilian.exile_wilderness.block.garden.WildGardens.bootstrap(); // wild gardens to forage (#2494)
+        com.cybersicilian.exile_wilderness.block.orchard.OrchardBlocks.bootstrap(); // HC2 trees' own leaves, trellis vines (#2521)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
@@ -60,14 +67,26 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.particle.WildParticles.register(modBus); // running water's foam, spray, bubbles and drift
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
+        // Switches off a kept mod's own worldgen by namespace: HarvestCraft 2's gardens and trees (#2494).
+        com.cybersicilian.exile_wilderness.world.RemoveNamespaceFeatures.register(modBus);
         com.cybersicilian.exile_wilderness.world.drainage.Drainage.register(modBus); // streams, lakes and their way to the sea
         com.cybersicilian.exile_wilderness.world.landform.LandformSite.register(modBus); // named landform sites (#1038)
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
+        // Ring holds refuse starts through Exile Core's one structure veto (generation, /locate, the world map: #1683).
+        com.cybersicilian.exile_core.world.structure.StructureVetoes.register(
+                com.cybersicilian.exile_wilderness.world.rings.RingStructures::refuses);
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
+        // Template sites: model-made structure templates placed whole (docs/structures-from-models.md, #2262).
+        com.cybersicilian.exile_wilderness.world.site.TemplateSites.register(modBus);
+        // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
+        com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
+        com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
+        // The Stellar Cannon's muzzle at the south pole and the Vigil round it (docs/stellar-cannon.md, #1576).
+        com.cybersicilian.exile_wilderness.world.cannon.StellarCannon.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
@@ -76,6 +95,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
+        com.cybersicilian.exile_core.skills.SocialUnlocks.onWelcome(LandmarkDiscovery::share);   // Social's Warm Welcome (#2104)
         // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);

@@ -2,7 +2,7 @@
   "entity": "species:wraptor",
   "kind": "creature",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:warped_forest",
     "species:wraptor_coop"

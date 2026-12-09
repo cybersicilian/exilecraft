@@ -23,19 +23,109 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:tolling_ring/heat": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/brass",
-          "exile_frontier:tolling_ring/smeltery",
-          "exile_frontier:tolling_ring/crushing",
-          "exile_frontier:tolling_ring/wire",
-          "exile_frontier:tolling_ring/concrete",
-          "exile_frontier:tolling_ring/pipes",
-          "exile_frontier:tolling_ring/stove",
-          "exile_frontier:tolling_ring/market",
-          "exile_frontier:tolling_ring/brew",
+          "exile_frontier:tolling_ring/heat"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/smeltery": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/smeltery"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/coke": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/coke"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/blast": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/blast"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/brass": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/brass"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/wire": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/wire"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/pipes": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/pipes"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/cart": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/cart"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/stove": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/stove"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/market": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/market"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/brew": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/brew"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:tolling_ring/delve": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:tolling_ring/delve"
         ],
         "any": false
@@ -47,7 +137,40 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:tolling_ring/heat"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/smeltery"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/coke"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/blast"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/brass"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/wire"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/pipes"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/cart"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/stove"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/market"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/brew"
+    ],
+    [
+      "after:exile_frontier:tolling_ring/delve"
     ]
   ]
 }

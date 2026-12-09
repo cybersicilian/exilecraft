@@ -1,0 +1,34 @@
+{
+  "firefly_shell": [
+    "1e1612",
+    "2a1d18",
+    "392620",
+    "4c342c",
+    "644239"
+  ],
+  "firefly_shield": [
+    "af3120",
+    "af3221",
+    "c64127",
+    "de5131",
+    "f76c41"
+  ],
+  "firefly_lantern": [
+    "827f20",
+    "c2c933",
+    "d9ec43",
+    "f8fb7a",
+    "fcf99d"
+  ],
+  "firefly_wing": [
+    "a2669d",
+    "b374b0",
+    "c796bd",
+    "d1a9c6"
+  ],
+  "firefly_eye": [
+    "af9280",
+    "b99a87",
+    "ceaf9b"
+  ]
+}

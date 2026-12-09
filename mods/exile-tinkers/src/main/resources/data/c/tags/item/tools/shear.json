@@ -1,5 +1,9 @@
 {
   "values": [
-    "exile_tinkers:briar_sickle"
+    "exile_tinkers:briar_sickle",
+    "exile_tinkers:dragonsteel_fire_hoe",
+    "exile_tinkers:dragonsteel_ice_hoe",
+    "exile_tinkers:dragonsteel_lightning_hoe",
+    "exile_tinkers:dragonbone_hoe"
   ]
 }

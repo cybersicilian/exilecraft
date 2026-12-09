@@ -23,7 +23,8 @@ METALS = {
                    treatment="work_harden"),
     "iron": dict(tag="c:ingots/iron", material="tconstruct:iron", work_temp=900, anvil=1, treatment="hot_work"),
     "steel": dict(tag="c:ingots/steel", material="tconstruct:steel", work_temp=950, anvil=2, treatment="quench",
-                  quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil"]),
+                  quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil",
+                             "exile_tinkers:forge_oil"]),
     # The rest of the Materials tab (#305). Soft metals are worked cold and never temper.
     "rose_gold": dict(tag="c:ingots/rose_gold", material="tconstruct:rose_gold", work_temp=300, cold_work=True,
                       anvil=0, treatment="work_harden"),
@@ -59,6 +60,10 @@ METALS = {
     # Oritech's adamant (#934), Act 7: hot-worked at a seething blaze on the steel anvil, like cobalt.
     "adamant": dict(tag="c:ingots/adamant", material="exile_tinkers:adamant", work_temp=1500, anvil=2,
                     treatment="hot_work"),
+    # Starsteel (#934), Act 7: steel cast over a Nether Star; "quench and temper" (the materials table), so it takes
+    # steel's quench at a seething blaze's heat on the steel anvil.
+    "starsteel": dict(tag="c:ingots/starsteel", material="exile_tinkers:starsteel", work_temp=1500, anvil=2,
+                      treatment="quench", quench_in=["exile_tinkers:water", "exile_tinkers:brine"]),
     # Enderite (#1073), Act 8: Exile Wilderness's outer-End metal, hot-worked at a seething blaze on the steel anvil.
     "enderite": dict(tag="c:ingots/enderite", material="exile_tinkers:enderite", work_temp=1500, anvil=2,
                      treatment="hot_work"),
@@ -69,7 +74,7 @@ NO_ROW = {
     "brass": "casts cleanly; not a Tinkers material in the pack",
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
-    "verdigris alloy, starsteel": "no ingot in the pack yet (#934); rows come with them",
+    "verdigris alloy": "no ingot in the pack yet (#934); its row comes with it",
     "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
     "nickel, energite, biosteel, prometheum": "machine metals, not gear",
 }
@@ -120,11 +125,16 @@ HEAT_SOURCES = [
     {"block": "create:blaze_burner", "state": {"blaze": "seething"}, "heat": "blazing"},
 ]
 
+# The Anvil is Tinkers' anvil, named and tiered by its metal (Ian's card, 2026-12-06): it works any metal no harder
+# than its own, so its tier is its metal's own "anvil" below. The pack's iron and steel anvils are retired into it;
+# their rows stay so placed ones still forge.
 ANVILS = [
     {"blocks": "#exile_tinkers:forging/stone_anvils", "tier": 0, "cap": "plain"},
-    {"blocks": "#minecraft:anvil", "tier": 1},
+    {"blocks": "#exile_tinkers:forging/metal_anvils", "tier": 1, "tier_from_metal": True},
+    {"blocks": "exile_tinkers:iron_anvil", "tier": 1},
     {"blocks": "exile_tinkers:steel_anvil", "tier": 2},
 ]
+METAL_ANVILS = ["tconstruct:tinkers_anvil", "tconstruct:scorched_anvil"]
 
 QUENCH = {
     "water": dict(fluid_tag="minecraft:water", blocks=["minecraft:water_cauldron"], crack_chance=0.15),
@@ -161,10 +171,26 @@ TEMPER = {
              "Quenched after a long wait: 25% more durability, 5% less damage."),
 }
 
+# Folds (#302, Smithing 30): one ingot of a partner folded into a piece before the first blow; the row's id names the
+# pattern the part shows (FoldPattern). With the Damascus perk (Smithing 40) the part carries the trait onto the tool.
+# Mokume-gane (Act 2): copper with silver or gold. Damascus (Act 4): steel with the other Act 4 steels.
+FOLDS = {
+    "mokume_gane": {"metal": "exile_tinkers:copper", "with": ["c:ingots/silver", "c:ingots/gold"]},
+    "damascus": {"metal": "exile_tinkers:steel", "with": ["c:ingots/scorchsteel", "c:ingots/froststeel"]},
+}
+# Fold traits: {stat: multiplier}, extra upgrade slots, name, flavour, description
+FOLD_TRAITS = {
+    "mokume_gane": ({}, 1, "Mokume-gane", "Wood-grain metal",
+                    "Copper folded with silver or gold: one more upgrade slot."),
+    "damascus": ({"tconstruct:durability": 0.10, "tconstruct:attack_damage": 0.05}, 0, "Damascus", "Watered steel",
+                 "Two steels folded together: 10% more durability and 5% more damage."),
+}
+
 LANG = {
     "block.exile_tinkers.workpiece": "Workpiece",
     "block.exile_tinkers.steel_anvil": "Steel Anvil",
     "exile_tinkers.forging.tooltip.heat": "%1$s °C",
+    "exile_tinkers.forging.blank": "%1$s Blank",
     "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
     "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",
     "exile_tinkers.forging.tooltip.temper": "Temper: %1$s",
@@ -235,6 +261,11 @@ def main() -> None:
     for name, row in QUENCH.items():
         write(FORGING / "quench" / f"{name}.json", row)
     write(DATA / "tags" / "block" / "forging" / "stone_anvils.json", {"values": STONE_ANVILS})
+    write(DATA / "tags" / "block" / "forging" / "metal_anvils.json",
+          {"values": [{"id": b, "required": False} for b in METAL_ANVILS]})
+    # Every forging metal makes an Anvil (the Tinkers material the anvil recipe takes, datapack tables/tinkers_anvil_material).
+    write(DATA / "tinkering" / "tags" / "materials" / "anvil_metals.json",
+          {"values": [{"id": row["material"], "required": False} for row in METALS.values()]})
     write(DATA / "tags" / "item" / "forging" / "hammers.json",
           {"values": [v if v.startswith("#") or v.startswith("exile_tinkers") else {"id": v, "required": False}
                       for v in HAMMERS]})
@@ -244,13 +275,21 @@ def main() -> None:
         lang[f"modifier.exile_tinkers.quality_{grade}"] = name
         lang[f"modifier.exile_tinkers.quality_{grade}.flavor"] = flavor
         lang[f"modifier.exile_tinkers.quality_{grade}.description"] = desc
+    for name, row in FOLDS.items():
+        write(FORGING / "folds" / f"{name}.json", row)
+    for fold, (boosts, up, name, flavor, desc) in FOLD_TRAITS.items():
+        write(DATA / "tinkering" / "modifiers" / f"fold_{fold}.json", modifier(boosts, up))
+        lang[f"modifier.exile_tinkers.fold_{fold}"] = name
+        lang[f"modifier.exile_tinkers.fold_{fold}.flavor"] = flavor
+        lang[f"modifier.exile_tinkers.fold_{fold}.description"] = desc
     for temper, (boosts, name, flavor, desc) in TEMPER.items():
         write(DATA / "tinkering" / "modifiers" / f"temper_{temper}.json", modifier(boosts))
         lang[f"modifier.exile_tinkers.temper_{temper}"] = name
         lang[f"modifier.exile_tinkers.temper_{temper}.flavor"] = flavor
         lang[f"modifier.exile_tinkers.temper_{temper}.description"] = desc
 
-    # The steel anvil: vanilla's template_anvil model with our textures, its blockstate rotations, drop and recipe.
+    # The retired steel anvil (placed ones stay): vanilla's template_anvil model with our textures, its blockstate
+    # rotations and drop. No recipe: the Anvil of steel is Tinkers' anvil.
     write(ASSETS / "models" / "block" / "steel_anvil.json",
           {"parent": "minecraft:block/template_anvil",
            "textures": {"particle": "exile_tinkers:block/steel_anvil", "body": "exile_tinkers:block/steel_anvil",
@@ -268,11 +307,6 @@ def main() -> None:
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "exile_tinkers:steel_anvil"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-    write(DATA / "recipe" / "forging" / "steel_anvil.json", {
-        "type": "minecraft:crafting_shaped", "category": "misc",
-        "pattern": ["BBB", " I ", "III"],
-        "key": {"B": {"tag": "c:storage_blocks/steel"}, "I": {"tag": "c:ingots/steel"}},
-        "result": {"id": "exile_tinkers:steel_anvil", "count": 1}})
     write(DATA.parent / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
           merge_tag(DATA.parent / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
                     "exile_tinkers:steel_anvil"))

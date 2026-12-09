@@ -10,7 +10,7 @@
       "tag": "c:ingots/brass"
     },
     "D": {
-      "tag": "c:dusts/redstone"
+      "tag": "c:dusts/resonium"
     },
     "M": {
       "item": "create:precision_mechanism"

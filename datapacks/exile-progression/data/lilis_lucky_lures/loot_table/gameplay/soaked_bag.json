@@ -121,22 +121,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lilis_lucky_lures:spear",
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.2,
-                "max": 0.8
-              },
-              "add": false
-            }
-          ],
-          "weight": 12
-        },
-        {
-          "type": "minecraft:item",
           "name": "tconstruct:plate_helmet",
           "functions": [
             {
@@ -151,22 +135,6 @@
                   "material": "tconstruct:iron"
                 }
               ]
-            }
-          ],
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "lilis_lucky_lures:anglers_hat",
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.4,
-                "max": 0.8
-              },
-              "add": false
             }
           ],
           "weight": 1

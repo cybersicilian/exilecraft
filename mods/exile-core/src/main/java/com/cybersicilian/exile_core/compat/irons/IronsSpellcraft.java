@@ -77,6 +77,11 @@ public final class IronsSpellcraft {
     static void onCast(SpellOnCastEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
             ActXpTable.award(p, CAST, ResourceLocation.tryParse(e.getSpellId()), e.getSpellLevel());
+            // The legion flask (#86): one more summon, on the spells whose level is their count of summons.
+            if (LEGION_SPELLS.contains(e.getSpellId())
+                    && com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, com.cybersicilian.exile_core.alchemy.FieldVerbs.LEGION) > 0) {
+                e.setSpellLevel(e.getSpellLevel() + 1);
+            }
         }
         Optional<School> s = school(e.getSchoolType());
         if (s.isEmpty()) return;
@@ -115,6 +120,8 @@ public final class IronsSpellcraft {
     }
 
     private static final float AIM_RANGE = 32f;
+    /** Iron's spells that summon one creature per spell level (Raise Dead's zombies, Summon Vex's vexes). */
+    private static final Set<String> LEGION_SPELLS = Set.of("irons_spellbooks:raise_dead", "irons_spellbooks:summon_vex");
 
     /** A hit: mana sickness and a divided cast's strength, then the target's stains react with the spell's school. */
     static void onDamage(SpellDamageEvent e) {

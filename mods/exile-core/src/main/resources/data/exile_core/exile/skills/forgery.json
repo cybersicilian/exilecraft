@@ -1,6 +1,7 @@
 {
   "skill": "forgery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
   "trained_by": "forging papers at a writing desk",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "forgery.chance_forgery_passes",
       "at99": 0.3,
-      "text": "chance a forgery passes a check"
-    },
-    {
-      "stat": "forgery.ink_paper_forgery",
-      "at99": 0.5,
-      "text": "less ink and paper per forgery"
+      "text": "chance a forgery passes a check",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "aged_ink",
           "name": "Aged Ink",
           "text": "a forged paper looks years old",
-          "level": 15
+          "level": 5,
+          "needs": "ink and paper",
+          "how": "Works by itself: a forged paper looks years old."
         },
         {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a map or book in one go; lawful",
-          "level": 30
+          "level": 25,
+          "needs": "a map or book and paper",
+          "how": "Copy a map or book in one go; it's lawful."
         },
         {
           "id": "trade_writ",
           "name": "Trade Writ",
           "text": "a forged toll writ lets a caravan you ride with pass free",
-          "level": 50
+          "level": 40,
+          "needs": "a forged toll writ",
+          "how": "Carry a forged toll writ; a caravan you ride with passes free."
         },
         {
           "id": "pin_it_on_them",
           "name": "Pin It on Them",
           "text": "a forged confession moves a mark from you to \"a stranger\"",
-          "level": 70
+          "level": 65,
+          "needs": "a forged confession",
+          "how": "Use a forged confession to move a mark from you to a stranger."
         },
         {
           "id": "masterwork",
           "name": "Masterwork",
           "text": "your forgeries can't be told from the real thing",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: your forgeries can't be told from the real thing."
         }
       ]
     }

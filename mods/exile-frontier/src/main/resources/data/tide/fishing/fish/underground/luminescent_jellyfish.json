@@ -1,0 +1,42 @@
+{
+  "behavior": "darts",
+  "bucket": "tide:luminescent_jellyfish_bucket",
+  "conditions": [
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_wilderness:sky_isles"
+      ]
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "exile_wilderness:welkin"
+      ]
+    },
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    }
+  ],
+  "display_data": {
+    "entity": "tide:luminescent_jellyfish",
+    "x": -0.1,
+    "y": -0.2,
+    "z": -0.05
+  },
+  "fish": "tide:luminescent_jellyfish",
+  "journal_profile": {
+    "description": "journal.description.tide.luminescent_jellyfish",
+    "group": "underground",
+    "rarity": "rare"
+  },
+  "selection_weight": 15.0,
+  "size": {
+    "record_high_cm": 80.0,
+    "typical_high_cm": 50.0,
+    "typical_low_cm": 40.0
+  },
+  "speed": 0.9,
+  "strength": 0.68
+}

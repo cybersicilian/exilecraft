@@ -24,8 +24,8 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * What the player has jotted down about recipes: the things marked, the goals on the Plan, and the way chosen to make
- * each thing. Kept on this client in {@code config/exile_core/recipes.json}, whichever world it is. Client side.
+ * What the player has jotted down about recipes: the things marked, the goals on the Plan, the way chosen to make
+ * each thing, and whether the Plan's shopping list is pinned to the screen (#2555). Kept on this client in {@code config/exile_core/recipes.json}, whichever world it is. Client side.
  */
 public final class Jotter {
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("exile_core/recipes.json");
@@ -43,7 +43,7 @@ public final class Jotter {
     private static final List<Thing> marks = new ArrayList<>(), looked = new ArrayList<>();
     private static final List<Goal> goals = new ArrayList<>();
     private static final Map<String, Way> ways = new LinkedHashMap<>();
-    private static boolean read;
+    private static boolean read, pinned;
     /** Counts every change, for what is worked out from this. */
     private static int edition;
 
@@ -100,6 +100,19 @@ public final class Jotter {
 
     public static long goalFor(Thing t) { return goals().stream().filter(g -> g.thing.key().equals(t.key())).mapToLong(Goal::amount).findFirst().orElse(0); }
 
+    /** Whether what the Plan still lacks is pinned to the screen as a shopping list. */
+    public static boolean pinned() {
+        read();
+        return pinned;
+    }
+
+    public static void pin(boolean on) {
+        read();
+        if (pinned == on) return;
+        pinned = on;
+        changed();
+    }
+
     /** The way chosen to make a thing, or null. */
     @Nullable
     public static Way way(String thing) {
@@ -139,6 +152,7 @@ public final class Jotter {
         json.add("marks", m);
         json.add("goals", g);
         json.add("ways", w);
+        json.addProperty("pinned", pinned);
         try {
             Files.createDirectories(FILE.getParent());
             Files.writeString(FILE, GSON.toJson(json));
@@ -158,6 +172,7 @@ public final class Jotter {
                 Thing t = thing(e.getAsJsonObject());
                 if (t != null) goals.add(new Goal(t, Math.max(1, e.getAsJsonObject().get("amount").getAsLong())));
             }
+            pinned = json.has("pinned") && json.get("pinned").getAsBoolean();
             json.getAsJsonObject("ways").entrySet().forEach(e -> {
                 String[] at = e.getValue().getAsString().split(" ");
                 ways.put(e.getKey(), new Way(ResourceLocation.parse(at[0]), ResourceLocation.parse(at[1])));

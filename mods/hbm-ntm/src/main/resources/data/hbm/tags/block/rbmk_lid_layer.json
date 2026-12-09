@@ -1,0 +1,51 @@
+{
+  "_comment": "Blocks that may stand in an RBMK's lid layer (#2525): lids, a Create tank over a boiler column, machine cores. A column under anything but a lid runs lid-off and leaks.",
+  "replace": false,
+  "values": [
+    "hbm:rbmk_lid",
+    {
+      "id": "create:fluid_tank",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_1",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_2",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_3",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_4",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_5",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_6",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_7",
+      "required": false
+    },
+    {
+      "id": "exile_core:brass_machine_core",
+      "required": false
+    },
+    {
+      "id": "exile_core:bronze_machine_core",
+      "required": false
+    },
+    {
+      "id": "exile_core:cobalt_machine_core",
+      "required": false
+    }
+  ]
+}

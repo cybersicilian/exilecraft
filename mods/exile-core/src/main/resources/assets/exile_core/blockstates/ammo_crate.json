@@ -1,7 +1,8 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/ammo_crate"
-    }
+    "facing=north": {"model": "exile_core:block/ammo_crate"},
+    "facing=east": {"model": "exile_core:block/ammo_crate", "y": 90},
+    "facing=south": {"model": "exile_core:block/ammo_crate", "y": 180},
+    "facing=west": {"model": "exile_core:block/ammo_crate", "y": 270}
   }
 }

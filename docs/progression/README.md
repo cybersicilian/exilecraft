@@ -7,6 +7,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 
 - `ledger/<family>.csv`: the rows, one file per mod family (below).
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
+- `signatures.md`: each act's signature technological challenge and the kind of problem it poses (generated; see § Acts).
 - `DESIGN-CALLS.md`: the calls that need Ian, each with the default we applied (collected from the families); long topics have their own `design-calls-*.md`. The 1 Dec tightening pass's defaults are in [design-calls-tightening-1201.md](design-calls-tightening-1201.md), and its plan and scoreboard in [TIGHTENING.md](TIGHTENING.md).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
 - `map/`: the progression map, one page showing acts, bosses, classes, magic, materials, the matrix's subsystems and links, the weave and a ledger search. `python3 tools/progression/progression_map.py` regenerates its data from the files here (`--check` fails when stale; `build.py --write` writes it too and `build.py --check` fails when it is stale, as CI runs, #1294); serve the folder (`progression-map` in `.claude/launch.json`) to view it. Published: https://claude.ai/artifact/PmKgtEUTLQWFDaAyuYXzqU
@@ -14,7 +15,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `terraria/`: the Terraria audit (2026-11-30, #1183): every boss, biome, event, item family, NPC and mechanic of Terraria and its biggest mods, sorted by the verb it gives against what the pack already has, how the arc lines up with our acts, the narrative fit, and the build list with its issues.
 - `gems.json`: the gem roster (Ian, 2026-12-01: every socket gem is a mineral; the system is [docs/gemstones.md](../gemstones.md)): each gem's home, act, rough, cut and its one verb. `tools/progression/check_gems.py` checks it (one verb per gem, every Apotheosis gem mapped) and writes `gems.md`; CI runs it with `--check`.
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
-- `superskills.md`: the twelve superskills over all 130 skills, their groups and perks; every new skill joins one.
+- `superskills.md`: the twelve superskills over all 149 skills, their groups and perks; every new skill joins one.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
 The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in
@@ -38,6 +39,7 @@ The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsV
 | `mechanism` | no | How the change is made: `datapack`, `config`, `core-hook`, `fork`, `none` |
 | `replaced_by` | for cut/merge | What does the job instead (an id or a system) |
 | `notes` | no | Anything else, short |
+| `slot` | bosses.csv only | A boss's drop manifest, on its `mob:` row: `trophy=…; painting=…; disc=…; dye=…; material=…; artefact=…`, each an item id or `todo #N` (the issue that makes it); only `artefact` may be `none`. Every boss planned in `docs/bosses/` has one; `tools/textures/boss_checks.py --drops` checks the ids, the dye against `dyes.json`, the Artefact against `artefacts.json` and the loot table against the material and trophy (#2518) |
 
 One row can cover many ids with a glob. Use globs for big decorative sets (Chipped, Create Deco, Macaw's), and
 single rows wherever an item has its own place on the ladder.
@@ -73,15 +75,33 @@ the next act, so "Opens with" is the previous act's boss drop. Each boss's summo
 | 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | 38 |
 | 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | 46 |
 | 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | 55 |
-| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
+| 9 | Second wave, then the Selenarch | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md)) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
+
+**Each act has a signature technological challenge** (Ian, 2026-12-05: "Each act should have a signature technological
+challenge", and "Each act in the pacing should require a new type of challenge as well, not just 'get more
+resources'"). One required node of each act tab is the act's signature, framed as a challenge, and each asks a kind of
+problem no earlier act asked: siting (0), combining (1), balancing (2), transmission (3), routing (4), coordination
+(5), prospecting (6), purity (7), recursion (8), life support (9), synthesis (10). [signatures.md](signatures.md) lists
+them (generated by `tools/advancements/signatures.py`, checked by `gen.py`); the calls behind them are in
+[design-calls-signatures.md](design-calls-signatures.md). A new act-defining machine is placed so its keystones open in
+its signature's act (or from the previous boss's drop), never earlier.
+
+**Each age has a new process and a core material** (Ian, 2026-12-05). The core material is a role-table row new in
+that act, with the one verb no other material has; the process is a way of working matter no earlier age had, never a
+stronger machine for an old one: copper and casting (0), brass and alloying (1), silver and cupellation (2), bronze and
+electrolysis (3), steel and heat treatment (4), cobalt and melt alloying (5), echo shard and prospecting (6), silicon
+and printing (7), platinum and collision (8), tungsten and sintering (9), Pyrrhium and fuel-free firing (10). From the
+Echo Age on, the station that brings the process is a multiblock, larger as the ages rise (Ian, 2026-12-05,
+GTNH the model). [ages.md](ages.md) lists them (generated by `tools/progression/ages.py` from `ages.json`, checked by `check_ladder.py`);
+the calls are in [design-calls-ages.md](design-calls-ages.md).
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
 receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). A line built on one grid is upgraded in place, not rebuilt: re-power it, re-feed one part or replace one machine ([design-calls-power-tiers.md](design-calls-power-tiers.md)). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
-Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
-allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
+Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator and
+Liquid Resonance are allowed, rule 5). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
 (newer copy: `/mnt/project-files/art/design/materials.md`).
 
 ## Skills (21) and stations
@@ -126,13 +146,19 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    are reviewed under #1137.
 2. **Verbs, not numbers.** A later tier must bring a new verb, trait or place. Pure stat-tier items (a +1 tier of the
    same machine with bigger numbers only) are cut or merged, or the ledger records the verb that justifies them.
+   Numbers still rise with the tiers (Ian, 2026-12-06: "content and progression [should] span and increase over
+   tiers, much like Terraria's"): each act's gear brings its verb *and* reaches its act's row of the target road in
+   [balance/yardstick.md](balance/yardstick.md). The rule cuts a tier that is only numbers, not numbers that rise.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
    benches, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
    a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
-5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
-   generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
+5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator and Liquid Resonance
+   (liquid XP). Infinite fluids, ore generators, mob farms in a box, item duplicators and free power all wait for Act 7
+   or Hardmode, or are cut. Liquid Resonance is harvested by the Experience Lantern and made from Resonance Berries at
+   Act 3 (Ian, 2026-12-05: "this is actually one form of 'infinite' I'm fine with ahead of act 7"; #2387); the exception is
+   for the fluid only, so the drops of a kill room still wait for Act 7 ([DESIGN-CALLS](DESIGN-CALLS.md#liquid-resonance-is-harvested-and-made-2026-12-05-ian)).
 6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,
    2026-11-30): another mod's gear with a verb no free Tinkers build has. A prefab is still a Tinkers item. It has a
    fixed design, its set's gimmick as a trait, fewer modifier slots, and often the source mod's model. It is built
@@ -319,6 +345,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, parcoolxsable, gravestone, ftbultimine, immersive_armors, distractingtrims; and every tool, weapon and armor item in every other mod |
 | `automata` | modulargolems, clay; Summoning's constructs: Modular Golems and the Clay Soldiers port (`docs/automata.md`); Friends and Foes' tuff golem rides in its file |
 | `late-tech` | oritech, celestech, rocketnautics, cyberspace; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
+| `nuclear` | hbm; HBM's Nuclear Tech, our LGPL-3.0 port in mods/hbm-ntm, trimmed to the fuel cycle, the RBMK, nukes and missiles (docs/plans/hbm-port.md, #2492) |
 | `frameworks` | frameworks, ftblibrary; the shared frameworks every family builds on: fluids, gases, colour (#139) |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme, irons_patreon_lib, hexalia; Hexalia's herbcraft rows ride in magic.csv, written by its wave script (#1497) |
 | `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs, ars_additions, sauce, starbunclemania, ars_elemental; one of the Resonant Art's four mods (`magic-roots.md`) |

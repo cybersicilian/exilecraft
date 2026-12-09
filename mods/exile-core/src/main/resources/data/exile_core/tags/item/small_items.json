@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#c:gems",
+    "#c:nuggets",
+    { "id": "#c:screws", "required": false },
+    { "id": "#c:bolts", "required": false },
+    { "id": "#c:rivets", "required": false },
+    { "id": "#c:springs", "required": false }
+  ]
+}

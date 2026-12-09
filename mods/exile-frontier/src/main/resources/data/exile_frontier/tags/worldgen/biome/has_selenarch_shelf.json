@@ -1,0 +1,8 @@
+{
+  "_comment": "Where the Shelf stands: the Moon's highlands, the old anorthosite crust (docs/bosses/26-selenarch.md), with the maria as a fallback. Rocketnautics' ids, as #exile_frontier:moon_fauna lists them (#2425).",
+  "replace": false,
+  "values": [
+    {"id": "rocketnautics:lunar_highlands", "required": false},
+    {"id": "rocketnautics:lunar_maria", "required": false}
+  ]
+}

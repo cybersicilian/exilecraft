@@ -1,6 +1,7 @@
 {
   "skill": "construction",
   "area": "make",
+  "importance": 1,
   "trained_by": "building and furnishing rooms, repairing breaches, and carrying blocks whole",
   "stations": "Carpentry, masonry",
   "root": {
@@ -10,13 +11,23 @@
   "bonuses": [
     {
       "stat": "construction.furniture_value",
-      "at99": 0.2,
-      "text": "furniture value"
+      "at99": 0.25,
+      "text": "furniture value",
+      "kind": "custom"
     },
     {
       "stat": "construction.material",
       "at99": 0.3,
-      "text": "less material per piece"
+      "text": "less material per piece",
+      "kind": "custom"
+    },
+    {
+      "stat": "construction.reach",
+      "at99": 2,
+      "text": "blocks more reach",
+      "kind": "attribute",
+      "attribute": "minecraft:player.block_interaction_range",
+      "op": "add"
     }
   ],
   "unlocks": [
@@ -57,38 +68,64 @@
         {
           "id": "joinery",
           "name": "Joinery",
-          "text": "furniture without nails, which can be lifted and moved whole; opens your own crafting grid, 2x2",
-          "level": 15,
+          "text": "opens your own crafting grid, 2x2",
+          "level": 5,
           "grants": {
             "hand_grid.ring": 2
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: your own 2x2 crafting grid opens in the inventory."
+        },
+        {
+          "id": "creaky_boards",
+          "name": "Creaky Boards",
+          "text": "boards you lay creak under any foot but yours, so you hear who walks your floors",
+          "level": 10,
+          "needs": "wooden floor boards you laid",
+          "how": "Works by itself: a creak sounds when anyone but you steps on boards you laid."
+        },
+        {
+          "id": "built_ins",
+          "name": "Built-ins",
+          "text": "a cupboard or shelf you build into a wall holds things like a chest and counts as furniture",
+          "level": 15,
+          "needs": "a cupboard or shelf",
+          "how": "Build a cupboard or shelf into a wall; it opens like a chest."
         },
         {
           "id": "mouldings",
           "name": "Mouldings",
           "text": "carve profiles into wood for new block shapes",
-          "level": 30
+          "level": 25,
+          "needs": "a carpentry bench and wood",
+          "how": "Carve a wooden block into a new shape at the carpentry bench."
         },
         {
           "id": "heirloom",
           "name": "Heirloom",
           "text": "one piece per room counts double",
-          "level": 50
+          "level": 40,
+          "needs": "furniture in a room",
+          "how": "Works by itself: the best piece of furniture in each room of your home counts double for its value."
         },
         {
           "id": "fine_work",
           "name": "Fine Work",
-          "text": "furniture keeps its value when moved; your own crafting grid grows to 3x3",
-          "level": 70,
+          "text": "your own crafting grid grows to 3x3",
+          "level": 65,
           "grants": {
             "hand_grid.ring": 1
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: your own crafting grid in the inventory grows to 3x3."
         },
         {
           "id": "master_builder",
           "name": "Master Builder",
           "text": "design your own furniture pieces from parts",
-          "level": 90
+          "level": 90,
+          "needs": "a carpentry bench",
+          "how": "Design a new furniture piece from parts at the carpentry bench."
         }
       ]
     },
@@ -97,34 +134,66 @@
       "name": "Mason",
       "nodes": [
         {
+          "id": "rubble_fill",
+          "name": "Rubble Fill",
+          "text": "a wall with a core of rubble and gravel stands as well as solid stone; a hod slot carries building blocks",
+          "level": 5,
+          "grants": {
+            "kind_slot.hod": 1
+          },
+          "needs": "a wall of stone with rubble and gravel inside",
+          "how": "Works by itself: a stone wall with a rubble core counts as solid. A hod slot opens beside your bag: it holds building blocks only."
+        },
+        {
+          "id": "good_draw",
+          "name": "Good Draw",
+          "text": "a fireplace you build carries its smoke up and out, so it never fills the room",
+          "level": 10,
+          "needs": "a fireplace you built",
+          "how": "Works by itself: a fireplace you build lets its smoke out, so the room never fills."
+        },
+        {
           "id": "dry_stone",
           "name": "Dry Stone",
-          "text": "mortarless walls that drain and never crack",
-          "level": 15
+          "text": "mortarless walls that drain and never crack; a second hod slot",
+          "level": 15,
+          "grants": {
+            "kind_slot.hod": 1
+          },
+          "needs": "stone laid without mortar",
+          "how": "Works by itself: mortarless stone walls you lay drain water and never crack. A second hod slot opens beside your bag."
         },
         {
           "id": "arches",
           "name": "Arches",
           "text": "arches and vaults that span gaps without supports",
-          "level": 30
+          "level": 25,
+          "needs": "stone blocks",
+          "how": "Place an arch or vault over a gap; it needs no supports."
         },
         {
           "id": "murder_holes",
           "name": "Murder Holes",
           "text": "defensive features that raiders have to deal with",
-          "level": 50
+          "level": 40,
+          "needs": "a wall you built",
+          "how": "Build a defensive slot or hole into a wall."
         },
         {
           "id": "breach_mender",
           "name": "Breach Mender",
           "text": "repairs in your town are free",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: repairs to your town's walls cost nothing."
         },
         {
           "id": "bastion",
           "name": "Bastion",
           "text": "walls you laid repair themselves overnight",
-          "level": 90
+          "level": 90,
+          "needs": "walls you laid",
+          "how": "Works by itself: walls you laid mend themselves overnight."
         }
       ]
     },
@@ -133,34 +202,60 @@
       "name": "Glazier",
       "nodes": [
         {
+          "id": "cullet",
+          "name": "Cullet",
+          "text": "broken glass you sweep up melts back into glass",
+          "level": 5,
+          "needs": "broken glass",
+          "how": "Sweep up broken glass and melt it back into glass."
+        },
+        {
+          "id": "one_way_pane",
+          "name": "One-Way Pane",
+          "text": "a pane you silver lets you see out while nobody sees in",
+          "level": 10,
+          "needs": "a glass pane and silver",
+          "how": "Silver a glass pane; you see out while nobody sees in."
+        },
+        {
           "id": "leaded_lights",
           "name": "Leaded Lights",
-          "text": "glazed windows count as windows for room light",
-          "level": 15
+          "text": "glazed windows light your rooms twice as much",
+          "level": 15,
+          "needs": "glazed windows",
+          "how": "Works by itself: each glazed window in your home counts twice when a room's light is read."
         },
         {
           "id": "stained_glass",
           "name": "Stained Glass",
           "text": "glass in a decor style of its own",
-          "level": 30
+          "level": 25,
+          "needs": "glass and dye",
+          "how": "Place stained glass to give a room a decor style of its own."
         },
         {
           "id": "skylights",
           "name": "Skylights",
           "text": "rooms lit by day need no lamps",
-          "level": 50
+          "level": 40,
+          "needs": "glass in the roof, open to the sky",
+          "how": "Works by itself: a room of your home with glass in its roof under open sky counts as fully lit, lamps or none."
         },
         {
           "id": "lamplighter",
           "name": "Lamplighter",
           "text": "lamps on a wire timer that light themselves at dusk",
-          "level": 70
+          "level": 65,
+          "needs": "a lamp and a wire timer",
+          "how": "Wire a lamp to a timer; it lights itself at dusk."
         },
         {
           "id": "grand_hall",
           "name": "Grand Hall",
           "text": "a hall counts toward every resident's home score",
-          "level": 90
+          "level": 90,
+          "needs": "a large hall you built",
+          "how": "Works by itself: a hall you build counts toward every resident's home score."
         }
       ]
     }

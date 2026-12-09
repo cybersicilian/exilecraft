@@ -13,7 +13,9 @@ import com.cybersicilian.exile.rules.realm.world.TownView;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -39,7 +41,35 @@ public interface SimService {
     }
 
     /** The towns as the game has them, for the season that turns on them. */
-    record Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks) {
+    record Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks,
+                  @com.cybersicilian.exile.rules.realm.codec.Tree.Sparse List<com.cybersicilian.exile.rules.realm.world.CompanyView> companies) {
+        public Report {
+            companies = List.copyOf(companies);
+        }
+
+        /** A report without players' companies. */
+        public Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks) {
+            this(towns, ties, shocks, List.of());
+        }
+    }
+
+    /**
+     * A season on the economy's own towns (#1845, docs/spacetime.md § The sim core): the database reads them from the
+     * economy it runs under {@code economy} (the world's name). The game says only which realm land each Commons town
+     * (by id) stands in, and which towns a player is near, so a siege there is fought on-screen.
+     */
+    record EconomyReport(String economy, Map<String, Integer> lands, Set<String> near,
+                         List<com.cybersicilian.exile.rules.realm.world.CompanyView> companies) {
+        public EconomyReport {
+            lands = Map.copyOf(lands);
+            near = Set.copyOf(near);
+            companies = List.copyOf(companies);
+        }
+
+        /** A report without players' companies. */
+        public EconomyReport(String economy, Map<String, Integer> lands, Set<String> near) {
+            this(economy, lands, near, List.of());
+        }
     }
 
     /** The season that led to {@code turn}, and the records after it. */
@@ -76,6 +106,11 @@ public interface SimService {
 
     /** Turns the next season on these towns, or on the rules' own when empty. */
     void turn(Optional<Report> report);
+
+    /** Turns the next season on the economy's towns; where there is no simulation, on the rules' own. */
+    default void turn(EconomyReport report) {
+        turn(Optional.<Report>empty());
+    }
 
     /** The last turn reported, whether or not it has come back yet. */
     int turn();

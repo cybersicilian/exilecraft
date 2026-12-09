@@ -1,0 +1,21 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile.work.take": {
+      "animation_length": 0.5,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.18": [-27.5, 0.0, 0.0],
+            "0.34": [-16.0, 0.0, 0.0],
+            "0.5": [0, 0, 0]
+          }
+        }
+      },
+      "timeline": {
+        "0.0": "use_keyframes_v2;anim_speed_1;"
+      }
+    }
+  }
+}

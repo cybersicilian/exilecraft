@@ -15,11 +15,18 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * The whole map as the realm history's lands (docs/lore-generation.md § At world creation): every named region of dry
  * ground out to the world's edge, with RegionFeatures' features and links, a free site at each feature a people might
  * settle by and one on the region's open ground, and how many people its ground feeds. A pure function of the seed.
+ *
+ * <p>The terrain is read region by region on a pool's threads (RegionFeatures.prepare), the rest on the calling thread in
+ * the regions' order, so the survey is the same on any number of threads.
  *
  * <p>Regions of water are no lands. Lands that touch the same one are joined across it by sea: each harbour to the
  * nearest other, then whatever still stands apart by its nearest shores, so no people is cut off from the rest.
@@ -44,14 +51,54 @@ public final class RealmLands {
         ball = Ball.of(geo.regions().cells());
     }
 
-    /** The lands within {@code radius} blocks of the map's middle. Off the server thread: it reads a lot of terrain. */
-    public static LandSurvey survey(Geography geo, int radius) {
-        return new RealmLands(geo).read(radius);
+    /**
+     * Hears how far a survey has gone: first the sweep (places whose region is found, Geography.regionsWithin), then
+     * the lands (regions read). Called on the pool's threads, in any order.
+     */
+    public interface Progress {
+        Progress NONE = new Progress() {
+            @Override
+            public void found(int done, int total) {
+            }
+
+            @Override
+            public void read(int done, int total) {
+            }
+        };
+
+        void found(int done, int total);
+
+        void read(int done, int total);
     }
 
-    private LandSurvey read(int radius) {
-        List<Region> regions = geo.regionsWithin(0, 0, radius).stream()
-                .filter(r -> !r.kind().water() && !r.key().equals(Regions.BOUNDARY_SEAS) && !features.outline(r.key()).points().isEmpty())
+    /** The lands within {@code radius} blocks of the map's middle, on the calling thread alone. */
+    public static LandSurvey survey(Geography geo, int radius) {
+        return survey(geo, radius, Runnable::run, Progress.NONE);
+    }
+
+    /**
+     * The lands within {@code radius} blocks of the map's middle, each region's terrain read on one of the pool's
+     * threads. Off the server thread: it reads a lot of terrain, and waits for the pool.
+     */
+    public static LandSurvey survey(Geography geo, int radius, Executor pool, Progress progress) {
+        return new RealmLands(geo).read(radius, pool, progress);
+    }
+
+    private LandSurvey read(int radius, Executor pool, Progress progress) {
+        List<Region> land = geo.regionsWithin(0, 0, radius, pool, progress::found).stream()
+                .filter(r -> !r.kind().water() && !r.key().equals(Regions.BOUNDARY_SEAS)).toList();
+        Map<Region.Key, Integer> fed = new ConcurrentHashMap<>();
+        AtomicInteger done = new AtomicInteger();
+        progress.read(0, land.size());
+        CompletableFuture.allOf(land.stream().map(r -> CompletableFuture.runAsync(() -> {
+            if (!features.outline(r.key()).points().isEmpty()) {
+                features.prepare(r.key());
+                fed.put(r.key(), feeds(r));
+            }
+            progress.read(done.incrementAndGet(), land.size());
+        }, pool)).toArray(CompletableFuture[]::new)).join();
+
+        List<Region> regions = land.stream().filter(r -> fed.containsKey(r.key()))
                 .sorted((a, b) -> RegionOutline.ORDER.compare(a.key(), b.key())).toList();
         Map<Region.Key, Integer> index = new HashMap<>();
         for (Region r : regions) {
@@ -89,7 +136,7 @@ public final class RealmLands {
                 }
             }
             String name = names.add(r.title()) ? r.title() : r.title() + " (" + r.key().id() + ")";
-            lands.add(new Land(new LandId(i), r.key().id(), name, r.key().ring(), kind, feeds(r), links.get(i), free, fs));
+            lands.add(new Land(new LandId(i), r.key().id(), name, r.key().ring(), kind, fed.get(r.key()), links.get(i), free, fs));
             middles.add(new Spot(r.x(), r.z()));
             slots.add(at);
         }
@@ -104,7 +151,7 @@ public final class RealmLands {
     private static String kind(RegionKind k) {
         return switch (k) {
             case COAST -> "coast";
-            case RANGE, FELLS -> "ridge";
+            case RANGE, FELLS, HILLS -> "ridge";
             case SNOWFIELD -> "snow";
             case WASTE -> "waste";
             case MARSH -> "marsh";
@@ -113,7 +160,7 @@ public final class RealmLands {
         };
     }
 
-    /** How many people its ground feeds: its area, a kind of ground counting for how well it farms. */
+    /** How many people its ground feeds: its area, a kind of ground counting for how well it farms. Safe on any thread. */
     private int feeds(Region r) {
         RegionSurvey s = RegionSurvey.of(geo.regions().samples(r.key(), geo.terrain()), geo.terrain().seaLevel());
         double good = 0;

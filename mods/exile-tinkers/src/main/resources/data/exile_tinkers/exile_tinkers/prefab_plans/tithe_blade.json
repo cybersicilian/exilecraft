@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:tithe_blade",
+  "act": 7,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "exile_tinkers:starsteel_ingot"
+    },
+    {
+      "item": "minecraft:wither_rose"
+    },
+    {
+      "item": "minecraft:wither_rose"
+    }
+  ]
+}

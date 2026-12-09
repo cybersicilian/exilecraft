@@ -1,0 +1,19 @@
+{
+  "output": "exile_tinkers:troll_weapon_hammer",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:hammer_head",
+    "tconstruct:tough_handle",
+    "tconstruct:large_plate",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:troll_tusk"
+    },
+    {
+      "item": "iceandfire:troll_tusk"
+    }
+  ]
+}

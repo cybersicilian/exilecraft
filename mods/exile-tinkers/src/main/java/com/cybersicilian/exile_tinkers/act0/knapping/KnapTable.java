@@ -25,6 +25,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.Nullable;
+import slimeknights.tconstruct.library.materials.definition.IMaterial;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
+import slimeknights.tconstruct.library.recipe.material.MaterialRecipeCache;
 
 /**
  * Knapping's data, under {@code data/<ns>/exile/knapping/}:
@@ -36,10 +39,14 @@ import org.jetbrains.annotations.Nullable;
  *       {@code media} (optional, default {@code ["stone"]}) are the {@link Medium}s it can be cut from.</li>
  *   <li>{@code stones/<family>.json}: one row per stone family. {@code items} and/or {@code tag} say which items;
  *       {@code knappable} false for a soft stone, which crumbles when laid down; a hard one names the Tinkers
- *       {@code material} its heads are made of and the {@code display} block its chips are drawn with;
+ *       {@code material} its heads are made of ({@value #FROM_ITEM}: each item's own, read from Tinkers' material
+ *       recipes, so one row covers every wood, hide or fibre; #2574) and the {@code display} block its chips are drawn
+ *       with;
  *       {@code hammer_uses} (optional, default {@value #DEFAULT_HAMMER_USES}) is how many strikes one lasts as a
  *       hammerstone ({@link HammerWear}); {@code medium} (optional, default {@code stone}) is {@code wood} for stock
- *       that is whittled or {@code bone} for stock that is carved, with a knife ({@link Medium}).</li>
+ *       that is whittled, {@code bone} for stock that is carved or {@code cut} for soft stock, with a knife
+ *       ({@link Medium}). Stock that is a block (planks, logs, wool, packed ice) is laid only with the medium's tool in
+ *       the other hand, so sneak-placing it still builds ({@code KnapEvents}).</li>
  * </ul>
  * Rows from every namespace merge; a later pack's file of the same id replaces an earlier one.
  */
@@ -77,12 +84,33 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
     /** Strikes a hammerstone takes when its row does not say ({@code #c:cobblestones} and other stand-ins). */
     public static final int DEFAULT_HAMMER_USES = 48;
 
+    /** A row's {@code material} that means "each item's own Tinkers material" ({@link #materialOf}). */
+    public static final String FROM_ITEM = "*";
+
     /** A stone family row; {@code hammerUses} is how many strikes one of it lasts as a hammerstone. */
     public record Stone(ResourceLocation id, List<Item> items, @Nullable TagKey<Item> tag, boolean knappable,
                         String material, Block display, int hammerUses, Medium medium) {
         boolean matches(ItemStack stack) {
             return items.contains(stack.getItem()) || (tag != null && stack.is(tag));
         }
+
+        /** Whether its items each bring their own Tinkers material ({@value KnapTable#FROM_ITEM}). */
+        public boolean fromItem() {
+            return FROM_ITEM.equals(material);
+        }
+    }
+
+    /**
+     * The Tinkers material a piece of this row's stock is made of: the row's own, or, for a {@value #FROM_ITEM} row,
+     * the item's from Tinkers' material recipes ({@code tconstruct:wood#crimson} for crimson planks). Empty when the
+     * item has none.
+     */
+    public static String materialOf(Stone row, ItemStack stack) {
+        if (!row.fromItem()) {
+            return row.material();
+        }
+        MaterialVariantId id = MaterialRecipeCache.getMaterial(stack);
+        return id == null || IMaterial.UNKNOWN_ID.equals(id.getId()) ? "" : id.toString();
     }
 
     private static volatile List<Pattern> patterns = List.of();

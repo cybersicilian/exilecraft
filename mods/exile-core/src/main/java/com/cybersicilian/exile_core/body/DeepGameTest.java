@@ -51,7 +51,7 @@ public final class DeepGameTest {
                 depth - deeper, a.band(), a.underwater());
         AreaExposure.Where w = s.where();
         return new Source(s.sickness(), s.trigger(), s.blocks(), s.radius(), s.amount(), s.underground(), s.protectedBy(),
-                s.protection(), new AreaExposure.Where(w.biomes(), w.dimension(), moved, w.room(), w.breath(), w.sealedVehicles()));
+                s.protection(), new AreaExposure.Where(w.biomes(), w.dimension(), moved, w.room(), w.breath(), w.sealedVehicles()), s.items());
     }
 
     private static ServerPlayer at(GameTestHelper helper, BlockPos rel) {

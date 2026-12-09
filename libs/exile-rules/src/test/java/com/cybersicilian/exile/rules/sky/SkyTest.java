@@ -260,6 +260,17 @@ class SkyTest {
     }
 
     @Test
+    void midnightIsTheLowestSun() {
+        // The prime meridian's equator at an equinox is vanilla's: midnight at 18,000.
+        assertEquals(18000, (6000 + Sky.ticksToMidnight(FALL, 6000, SPRING, 0, 0, 24000)) % 24000, 50);
+        assertEquals(18000, (17000 + Sky.ticksToMidnight(FALL, 17000, SPRING, 0, 0, 24000)) % 24000, 50);
+        // 90° E is a quarter-day ahead: its midnight comes 6,000 ticks sooner by the world clock.
+        assertEquals(12000, (1000 + Sky.ticksToMidnight(FALL, 1000, SPRING, 0, 90, 24000)) % 24000, 50);
+        // A polar summer: the sun never sets, so there is no night to bring.
+        assertEquals(-1, Sky.ticksToMidnight(PLAIN, 0, PLAIN.summerSolstice(), 85, 0, 24000), "polar day");
+    }
+
+    @Test
     void theServersTimeOfDayIsTheViews() {
         for (double lat : new double[]{-70, -12, 0, 33, 66.6, 89}) {
             for (long t = 0; t < 24000; t += 1700) {

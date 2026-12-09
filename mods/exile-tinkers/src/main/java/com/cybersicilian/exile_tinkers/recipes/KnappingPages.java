@@ -18,7 +18,12 @@ import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,17 +46,20 @@ public final class KnappingPages {
         for (KnapTable.Stone stone : KnapTable.stones()) {
             Things items = stoneItems(stone);
             if (items.isEmpty()) continue;
-            if (!stone.medium().carved()) {   // sticks and bones are cut, not struck with
+            if (!stone.medium().carved() && !stone.fromItem()) {   // sticks, bones and gems are cut, not struck with
                 hammers.add(items);
                 registry.page(new Wear(stone, items));
             }
             if (!stone.knappable()) continue;
             registry.maker(KNAPPING, items);
-            for (KnapTable.Pattern p : KnapTable.patterns()) {
-                if (!p.accepts(stone)) continue;
-                ItemStack head = TinkersParts.part(p.result(), stone.material());
-                if (head.isEmpty()) continue;
-                registry.page(new Knap(stone, p, items, Things.of(head)));
+            for (Map.Entry<String, Things> stock : byMaterial(stone, items).entrySet()) {
+                String material = stock.getKey();
+                for (KnapTable.Pattern p : KnapTable.patterns()) {
+                    if (!p.accepts(material, stone.medium())) continue;
+                    ItemStack head = TinkersParts.part(p.result(), material);
+                    if (head.isEmpty()) continue;
+                    registry.page(new Knap(stone, p, stock.getValue(), Things.of(head), stone.fromItem() ? material : ""));
+                }
             }
         }
         Things hammer = hammers.isEmpty() ? Things.EMPTY : Things.any(hammers);
@@ -63,6 +71,29 @@ public final class KnappingPages {
                 .rightInput(Things.of(ItemTags.AXES), true)
                 .output(Things.of(Act0.BARK_STRIP.get()))
                 .build());
+    }
+
+    /**
+     * A row's stock by the Tinkers material it is made of: the whole row as one, or, for a row whose items bring their
+     * own material ({@link KnapTable.Stone#fromItem}), each material with its items (crimson planks apart from oak).
+     */
+    private static Map<String, Things> byMaterial(KnapTable.Stone stone, Things items) {
+        Map<String, Things> out = new LinkedHashMap<>();
+        if (!stone.fromItem()) {
+            out.put(stone.material(), items);
+            return out;
+        }
+        Map<String, List<Things>> grouped = new LinkedHashMap<>();
+        Set<Item> seen = new LinkedHashSet<>(stone.items());
+        if (stone.tag() != null) {
+            BuiltInRegistries.ITEM.getTagOrEmpty(stone.tag()).forEach(h -> seen.add(h.value()));
+        }
+        for (Item item : seen) {
+            String material = KnapTable.materialOf(stone, new ItemStack(item));
+            if (!material.isEmpty()) grouped.computeIfAbsent(material, m -> new ArrayList<>()).add(Things.of(item));
+        }
+        grouped.forEach((m, things) -> out.put(m, things.size() == 1 ? things.get(0) : Things.any(things)));
+        return out;
     }
 
     private static Things stoneItems(KnapTable.Stone stone) {
@@ -118,9 +149,10 @@ public final class KnappingPages {
         private final Things input;
         private final Things output;
 
-        Knap(KnapTable.Stone stone, KnapTable.Pattern pattern, Things input, Things output) {
-            super(KNAPPING, ExileTinkers.id("/knapping/" + pattern.id().getPath() + "/" + stone.id().getPath().replace("stones/", "")),
-                    118, GRID + 8);
+        /** @param material the stock's own material when the row reads it from each item, else empty (one page). */
+        Knap(KnapTable.Stone stone, KnapTable.Pattern pattern, Things input, Things output, String material) {
+            super(KNAPPING, ExileTinkers.id("/knapping/" + pattern.id().getPath() + "/" + stone.id().getPath().replace("stones/", "")
+                    + (material.isEmpty() ? "" : "/" + material.replace(':', '_').replace('#', '_'))), 118, GRID + 8);
             this.stone = stone;
             this.pattern = pattern;
             this.input = input;

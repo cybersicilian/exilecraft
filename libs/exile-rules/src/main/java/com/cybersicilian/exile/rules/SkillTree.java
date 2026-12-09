@@ -13,14 +13,12 @@ import java.util.Set;
 /**
  * Which skills nest under which superskill (Ian, 2 Dec 2026: "superskills" such as Combat, Magic and Criminal that
  * "nest smaller skills together logically" and "also gain XP and have perks", the skills grouped under each). A
- * superskill is a {@link Skill} like any other: it has a level, a flat bonus, fixed unlocks, perks and a Legendary star.
- * Nothing trains it but the skills under it: it gains {@link #SHARE} of all they gain, so one skill alone leads its
- * superskill and several together carry it past any one of them. The tree itself is data (Exile Core's skills table);
+ * superskill is a {@link Skill} with a level, a flat bonus, fixed unlocks and perks. Nothing trains it but the skills
+ * under it: its XP is the average of theirs ({@link #xpOf}), so it reaches 99 exactly when all of them have (Ian, 2 Dec
+ * 2026). It has no Legendary of its own. The tree itself is data (Exile Core's skills table);
  * these are the rules over it.
  */
 public final class SkillTree {
-    /** The share of a nested skill's XP its superskill gains too. */
-    public static final double SHARE = 1 / 3.0;
     /** The superskill levels that raise where a newly found skill under it starts, and those starting levels. */
     static final int[] HEAD_START_AT = {20, 45, 70, 99}, HEAD_STARTS = {5, 10, 15, 20};
 
@@ -106,32 +104,41 @@ public final class SkillTree {
         return start;
     }
 
-    /** What a superskill gained from {@code nestedXp} earned under it. */
-    public static double share(double nestedXp) { return Math.max(0, nestedXp) * SHARE; }
+    /** The XP {@code p}'s superskill has: the average of the skills under it, each counted to 99 and no further. */
+    public long xpOf(Progress p, Skill superskill) {
+        List<Skill> under = under(superskill);
+        long sum = 0;
+        for (Skill s : under) sum += p.counted(s);
+        return under.isEmpty() ? p.xp(superskill) : sum / under.size();
+    }
+
+    /** Brings a superskill to what its skills have come to, and says what that did. */
+    public Progress.Gain settle(Progress p, Skill superskill) { return p.settle(superskill, xpOf(p, superskill)); }
 
     /**
      * Starts a newly found skill at the level its superskill gives it. As with a background's head start, the levels
-     * skipped give no character XP and the superskill no share. False when the skill is already found or starts at 1.
+     * skipped give no character XP until it is at 99. False when the skill is already found or starts at 1.
      */
     public boolean headStart(Progress p, Skill s) {
         Skill above = over(s).orElse(null);
         if (above == null || p.discovered(s)) return false;
         int start = startLevel(p.level(above));
         if (start <= 1) return false;
-        p.restoreXp(s, XpCurve.xpForLevel(start));
+        p.startAt(s, start);
         return true;
     }
 
-    /**
-     * For a character from before superskills (or before a skill moved under one): a superskill with no XP of its own
-     * takes its share of what the skills under it already hold. No character XP, since nothing was gained now.
-     */
+    /** {@link #seed}, for a new character: a superskill its starting skills open above level 1 began there. */
+    public void open(Progress p) {
+        seed(p);
+        for (Superskill s : supers.values()) p.markStart(s.skill());
+    }
+
+    /** Brings every superskill to what its skills have come to, on load. */
     public void seed(Progress p) {
         for (Superskill s : supers.values()) {
-            if (p.xp(s.skill()) > 0) continue;
-            long nested = 0;
-            for (Skill under : s.skills()) nested += p.xp(under);
-            p.restoreXp(s.skill(), (long) Math.floor(share(nested)));
+            long xp = xpOf(p, s.skill());
+            if (xp != p.xp(s.skill())) settle(p, s.skill());
         }
     }
 }

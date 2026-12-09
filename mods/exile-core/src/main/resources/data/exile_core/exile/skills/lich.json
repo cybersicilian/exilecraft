@@ -1,6 +1,7 @@
 {
   "skill": "lich",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Lich. Congratulations on your death.",
   "trained_by": "killing as a lich",
   "stations": "None",
@@ -12,7 +13,8 @@
     {
       "stat": "lich.spell_damage",
       "at99": 0.5,
-      "text": "spell damage"
+      "text": "spell damage",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "grave_calling",
           "name": "Grave Calling",
           "text": "a creature you kill rises once as your servant for a minute",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Kill a creature and it rises once as your servant for a minute."
         },
         {
           "id": "bone_armour",
           "name": "Bone Armour",
           "text": "a servant's death shields you from the next hit",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: when a servant dies, it shields you from the next hit."
         },
         {
           "id": "corpse_burst",
           "name": "Corpse Burst",
           "text": "burst a fallen servant into a blast of bone",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Burst a fallen servant into a blast of bone."
         },
         {
           "id": "legion",
           "name": "Legion",
           "text": "each kill raises two servants instead of one",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: each kill raises two servants instead of one."
         },
         {
           "id": "lord_of_bones",
           "name": "Lord of Bones",
           "text": "your servants stay until they fall",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: your servants stay until they fall."
         }
       ]
     },
@@ -78,31 +90,41 @@
           "id": "reap",
           "name": "Reap",
           "text": "every kill feeds your soul energy",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: every kill feeds your soul energy."
         },
         {
           "id": "soul_lantern",
           "name": "Soul Lantern",
           "text": "the souls you carry light the dark around you",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: the souls you carry light the dark around you."
         },
         {
           "id": "drain",
           "name": "Drain",
           "text": "a spell that hurts a living foe mends you",
-          "level": 50
+          "level": 40,
+          "needs": "a spell",
+          "how": "Hurt a living foe with a spell and it mends you."
         },
         {
           "id": "soul_shield",
           "name": "Soul Shield",
           "text": "spend souls to turn aside a hit",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: when hit, souls you carry are spent to turn the hit aside."
         },
         {
           "id": "soul_storm",
           "name": "Soul Storm",
           "text": "release every soul you carry as a storm around you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Release every soul you carry as a storm around you."
         }
       ]
     },
@@ -114,31 +136,41 @@
           "id": "frightful_presence",
           "name": "Frightful Presence",
           "text": "weaker creatures flee when you come near",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: weaker creatures flee when you come near."
         },
         {
           "id": "chill_touch",
           "name": "Chill Touch",
           "text": "your hits frost a foe, slowing it",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: your hits frost a foe and slow it."
         },
         {
           "id": "withering_gaze",
           "name": "Withering Gaze",
           "text": "a foe you stare down withers",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Stare a foe down and it withers."
         },
         {
           "id": "deaths_door",
           "name": "Death's Door",
           "text": "brought to the edge, you turn to a wraith for a moment and nothing can touch you",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: when brought to the edge, you turn to a wraith for a moment and nothing can touch you."
         },
         {
           "id": "undead_dominion",
           "name": "Undead Dominion",
           "text": "any undead you strike turns and fights for you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: undead you strike turn and fight for you."
         }
       ]
     }

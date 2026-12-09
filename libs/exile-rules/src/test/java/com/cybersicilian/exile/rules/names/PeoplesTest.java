@@ -119,6 +119,38 @@ class PeoplesTest {
         }
     }
 
+    /** The family name is what the form's family tokens drew, read from the custom (#2516), never from the shape. */
+    @Test
+    void aNamedPersonSaysWhichWordsAreTheFamilyName() {
+        Peoples.Heritage starwatch = new Peoples.Heritage(PEOPLES.culture("starwatch").orElseThrow(),
+                PEOPLES.culture("starwatch").orElseThrow());
+        SplittableRandom r = new SplittableRandom(11);
+        int twoGiven = 0, withFamily = 0;
+        for (int i = 0; i < 600; i++) {
+            Peoples.Named n = PEOPLES.named(starwatch, Sex.FEMALE, r, Map.of());
+            if (n.hasFamily()) {
+                withFamily++;
+                assertTrue(n.name().endsWith(" " + n.family()), n.toString());
+            } else if (!n.name().contains(" of ")) {
+                twoGiven++;
+                assertEquals(2, n.name().split(" ").length, "a '{given} {given}' name looks like given and family: " + n);
+            }
+        }
+        assertTrue(twoGiven > 0 && withFamily > 0, twoGiven + " two-given, " + withFamily + " with family");
+
+        Peoples.Heritage settler = new Peoples.Heritage(PEOPLES.culture("settler").orElseThrow(), PEOPLES.culture("settler").orElseThrow());
+        for (int i = 0; i < 600; i++) {
+            Peoples.Named n = PEOPLES.named(settler, Sex.MALE, r, Map.of("family", "Fenn"));
+            if (n.hasFamily()) {
+                assertEquals("Fenn", n.family());
+                assertTrue(n.name().endsWith(" Fenn") && !n.name().contains("Fenn-Fenn"), n.toString());
+            } else {
+                assertTrue(n.name().contains(" of "), n.toString());
+            }
+        }
+        assertEquals(Peoples.Named.NAMELESS, Peoples.EMPTY.named("townsfolk", Sex.ANY, r, Map.of()));
+    }
+
     @Test
     void raidChiefsAreHollowed() {
         SplittableRandom r = new SplittableRandom(9);

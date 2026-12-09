@@ -1,0 +1,1585 @@
+{
+ "_doc": "What each Concord Engine clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it); most of it the three engines' own, their points under their prefixes. Written by concord_engine_rig.py. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "w_muzzle": {
+   "w_barrel": [
+    0,
+    0,
+    -103
+   ]
+  },
+  "w_louvres": {
+   "w_breech": [
+    0,
+    0,
+    6
+   ]
+  },
+  "w_whistle": {
+   "w_whistle": [
+    0,
+    9,
+    0
+   ]
+  },
+  "w_lenses": {
+   "w_rangefinder": [
+    23,
+    0,
+    -5
+   ]
+  },
+  "w_hatch": {
+   "w_breech": [
+    0,
+    9,
+    -2
+   ]
+  },
+  "w_feet": {
+   "w_leg_fl_foot": [
+    0,
+    -5,
+    0
+   ],
+   "w_leg_fr_foot": [
+    0,
+    -5,
+    0
+   ],
+   "w_leg_bl_foot": [
+    0,
+    -5,
+    0
+   ],
+   "w_leg_br_foot": [
+    0,
+    -5,
+    0
+   ]
+  },
+  "w_foot_fl": {
+   "w_leg_fl_foot": [
+    0,
+    -5,
+    0
+   ]
+  },
+  "w_foot_fr": {
+   "w_leg_fr_foot": [
+    0,
+    -5,
+    0
+   ]
+  },
+  "w_foot_bl": {
+   "w_leg_bl_foot": [
+    0,
+    -5,
+    0
+   ]
+  },
+  "w_foot_br": {
+   "w_leg_br_foot": [
+    0,
+    -5,
+    0
+   ]
+  },
+  "a_tip": {
+   "a_bit": [
+    0,
+    0,
+    -34
+   ]
+  },
+  "a_bit": {
+   "a_bit": [
+    0,
+    0,
+    -6
+   ]
+  },
+  "a_lantern": {
+   "a_lantern": [
+    0,
+    0,
+    -4
+   ]
+  },
+  "a_gearbox": {
+   "a_gearbox": [
+    0,
+    0,
+    3
+   ]
+  },
+  "a_treads": {
+   "a_tread_l": [
+    0,
+    -8,
+    0
+   ],
+   "a_tread_r": [
+    0,
+    -8,
+    0
+   ]
+  },
+  "a_tread_ends": {
+   "a_tread_l": [
+    0,
+    -8,
+    -30
+   ],
+   "a_tread_r": [
+    0,
+    -8,
+    -30
+   ]
+  },
+  "a_rear": {
+   "a_hull": [
+    0,
+    -12,
+    30
+   ]
+  },
+  "a_skirts": {
+   "a_skirt_l": [
+    1,
+    -14,
+    0
+   ],
+   "a_skirt_r": [
+    -1,
+    -14,
+    0
+   ]
+  },
+  "a_censer": {
+   "a_censer": [
+    0,
+    -11,
+    0
+   ]
+  },
+  "a_hood": {
+   "a_hood": [
+    0,
+    16,
+    0
+   ]
+  },
+  "l_mouth_l": {
+   "l_sponson_r": [
+    -11,
+    0,
+    0
+   ]
+  },
+  "l_mouth_r": {
+   "l_sponson_l": [
+    11,
+    0,
+    0
+   ]
+  },
+  "l_needles": {
+   "l_needles": [
+    0,
+    -10,
+    0
+   ]
+  },
+  "l_drum": {
+   "l_card_drum": [
+    0,
+    8,
+    0
+   ]
+  },
+  "l_card": {
+   "l_card": [
+    0,
+    -24,
+    0
+   ]
+  },
+  "l_lamps": {
+   "l_jacquard_lamps": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "collar": {
+   "a_collar": [
+    21.5,
+    0,
+    22
+   ]
+  },
+  "kingpin": {
+   "w_kingpin": [
+    0,
+    -23,
+    0
+   ]
+  },
+  "heart": {
+   "heart": [
+    0,
+    0,
+    0
+   ]
+  },
+  "clamps": {
+   "l_clamp_l": [
+    -5,
+    6,
+    -28
+   ],
+   "l_clamp_r": [
+    5,
+    6,
+    -28
+   ]
+  },
+  "hooks": {
+   "l_hoist_0": [
+    0,
+    -139,
+    0
+   ],
+   "l_hoist_1": [
+    0,
+    -139,
+    0
+   ],
+   "l_hoist_2": [
+    0,
+    -139,
+    0
+   ],
+   "l_hoist_3": [
+    0,
+    -139,
+    0
+   ]
+  },
+  "mast": {
+   "l_mast": [
+    0,
+    0,
+    0
+   ]
+  },
+  "jacquard": {
+   "l_jacquard": [
+    0,
+    20,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.comparator.click",
+    "volume": 0.6,
+    "pitch": 1.5,
+    "note": "the lenses tick"
+   },
+   {
+    "t": 3.0,
+    "sound": "minecraft:block.comparator.click",
+    "volume": 0.6,
+    "pitch": 1.3
+   },
+   {
+    "t": [
+     0.0,
+     3.5
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.5,
+    "from": "a_censer",
+    "count": 1,
+    "up": 0.02
+   },
+   {
+    "t": 2.0,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.5,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.95,
+    "sound": "minecraft:block.comparator.click",
+    "volume": 0.8,
+    "pitch": 0.6,
+    "note": "the loop ticks a card"
+   },
+   {
+    "t": 1.0,
+    "particle": "minecraft:end_rod",
+    "from": "l_lamps",
+    "count": 1,
+    "spread": 0.05
+   }
+  ],
+  "walk": [
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 1.6,
+    "pitch": 0.55
+   },
+   {
+    "t": 1.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_fl",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 8,
+    "speed": 0.12
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 1.6,
+    "pitch": 0.55
+   },
+   {
+    "t": 1.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_br",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 8,
+    "speed": 0.12
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 1.6,
+    "pitch": 0.55
+   },
+   {
+    "t": 0.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_fr",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 8,
+    "speed": 0.12
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 1.6,
+    "pitch": 0.55
+   },
+   {
+    "t": 0.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_bl",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 8,
+    "speed": 0.12
+   },
+   {
+    "t": 0.05,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 0.8,
+    "pitch": 0.6,
+    "note": "the hydraulic hiss"
+   },
+   {
+    "t": 1.05,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 0.8,
+    "pitch": 0.62
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.8,
+    "pitch": 0.65
+   }
+  ],
+  "couple": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "it kneels in the cradle"
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the hoists pay out"
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.chain.step",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.6,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.4,
+    "pitch": 0.6,
+    "note": "the Abbot leaves the floor"
+   },
+   {
+    "t": 2.6,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the turret sinks"
+   },
+   {
+    "t": 4.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 3.0,
+    "pitch": 0.5,
+    "note": "the Abbot on the deck"
+   },
+   {
+    "t": 4.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_feet",
+    "ground": 1,
+    "ring": 1.5,
+    "count": 12,
+    "speed": 0.2
+   },
+   {
+    "t": 4.05,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the kingpin drives home"
+   },
+   {
+    "t": 4.25,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.7,
+    "note": "the collar closes"
+   },
+   {
+    "t": 4.25,
+    "particle": "minecraft:cloud",
+    "from": "collar",
+    "count": 6,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 4.9,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the jacquard comes down"
+   },
+   {
+    "t": 6.2,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 6.45,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.65,
+    "note": "the clamps shut"
+   },
+   {
+    "t": 6.45,
+    "particle": "minecraft:cloud",
+    "from": "clamps",
+    "count": 6,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 6.6,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "it rises"
+   },
+   {
+    "t": 7.0,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "the three lights as one"
+   },
+   {
+    "t": 7.0,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 16,
+    "spread": 0.4,
+    "speed": 0.08
+   },
+   {
+    "t": 7.0,
+    "particle": "minecraft:end_rod",
+    "from": "collar",
+    "count": 1
+   },
+   {
+    "t": 7.0,
+    "particle": "minecraft:end_rod",
+    "from": "clamps",
+    "count": 2
+   },
+   {
+    "t": 7.0,
+    "particle": "minecraft:end_rod",
+    "from": "kingpin",
+    "count": 2
+   },
+   {
+    "t": 7.3,
+    "sound": "minecraft:block.note_block.didgeridoo",
+    "volume": 3.0,
+    "pitch": 0.5,
+    "note": "the chant"
+   },
+   {
+    "t": 7.3,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   }
+  ],
+  "lance": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 1.6,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 1.6,
+    "pitch": 0.8
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 1.6,
+    "pitch": 1.2
+   },
+   {
+    "t": [
+     0.5,
+     1.5
+    ],
+    "particle": "minecraft:crit",
+    "every": 0.1,
+    "from": "a_bit",
+    "count": 2,
+    "speed": 0.2,
+    "spread": 0.4
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 1.6,
+    "pitch": 1.2
+   },
+   {
+    "t": 2.1,
+    "sound": "minecraft:block.deepslate.break",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the tip bites"
+   },
+   {
+    "t": 2.1,
+    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "from": "a_tip",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 18,
+    "speed": 0.25,
+    "up": 0.15
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the Walker sinks"
+   }
+  ],
+  "stall": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "it stops dead"
+   },
+   {
+    "t": 0.05,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.05,
+    "particle": "minecraft:large_smoke",
+    "from": "a_tip",
+    "count": 10,
+    "spread": 0.5,
+    "up": 0.1
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the hatch swings open"
+   },
+   {
+    "t": 0.45,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 1.6,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.3,
+    "particle": "minecraft:electric_spark",
+    "from": "a_gearbox",
+    "count": 10,
+    "spread": 0.3,
+    "speed": 0.1
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the collar springs"
+   },
+   {
+    "t": 0.2,
+    "particle": "minecraft:cloud",
+    "from": "collar",
+    "count": 10,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "a coupling goes dark"
+   },
+   {
+    "t": 0.3,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 8,
+    "spread": 0.3,
+    "speed": 0.05
+   }
+  ],
+  "relock_collar": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "treads grinding, rising"
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.4,
+    "pitch": 0.7
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.4,
+    "pitch": 0.9
+   },
+   {
+    "t": [
+     0.0,
+     0.8
+    ],
+    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "every": 0.05,
+    "from": "a_treads",
+    "count": 4,
+    "ground": 1,
+    "speed": 0.25,
+    "up": 0.15
+   },
+   {
+    "t": 0.85,
+    "sound": "minecraft:block.deepslate.break",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "the drill rips free"
+   },
+   {
+    "t": 0.85,
+    "particle": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+    "from": "a_tip",
+    "count": 24,
+    "spread": 0.6,
+    "speed": 0.3,
+    "up": 0.3
+   },
+   {
+    "t": 0.95,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.75,
+    "note": "the collar clanks home"
+   },
+   {
+    "t": 0.95,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "the coupling relights"
+   },
+   {
+    "t": 0.95,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 6,
+    "spread": 0.2,
+    "speed": 0.03
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.6,
+    "pitch": 0.6
+   }
+  ],
+  "kingpin_drop": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the pin lets go"
+   },
+   {
+    "t": 0.0,
+    "particle": "minecraft:cloud",
+    "from": "kingpin",
+    "count": 12,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.45,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.45,
+    "note": "it hits the floor"
+   },
+   {
+    "t": 0.45,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "kingpin",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 12,
+    "speed": 0.15
+   },
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "a coupling goes dark"
+   },
+   {
+    "t": 0.1,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 8,
+    "spread": 0.3,
+    "speed": 0.05
+   }
+  ],
+  "relock_kingpin": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.55
+   },
+   {
+    "t": 0.25,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.5900000000000001
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.63
+   },
+   {
+    "t": 0.5499999999999999,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.67
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.7100000000000001
+   },
+   {
+    "t": 0.85,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.75
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.7,
+    "note": "the kingpin is home"
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "the coupling relights"
+   },
+   {
+    "t": 1.0,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 6,
+    "spread": 0.2,
+    "speed": 0.03
+   }
+  ],
+  "misread": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "grinding gears"
+   },
+   {
+    "t": [
+     0.0,
+     0.6
+    ],
+    "particle": "minecraft:electric_spark",
+    "every": 0.1,
+    "from": "l_drum",
+    "count": 3,
+    "speed": 0.3
+   },
+   {
+    "t": 0.32,
+    "sound": "minecraft:block.tripwire.attach",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the sprung twang"
+   },
+   {
+    "t": 0.4,
+    "particle": "minecraft:large_smoke",
+    "from": "l_needles",
+    "count": 6,
+    "spread": 0.4,
+    "up": 0.03
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the clamps are thrown"
+   },
+   {
+    "t": 0.6,
+    "particle": "minecraft:cloud",
+    "from": "clamps",
+    "count": 10,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "a coupling goes dark"
+   },
+   {
+    "t": 0.7,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 8,
+    "spread": 0.3,
+    "speed": 0.05
+   }
+  ],
+  "relock_clamps": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the jacquard rights"
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.7,
+    "note": "the clamps shut"
+   },
+   {
+    "t": 0.8,
+    "particle": "minecraft:cloud",
+    "from": "clamps",
+    "count": 6,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "the coupling relights"
+   },
+   {
+    "t": 0.8,
+    "particle": "minecraft:end_rod",
+    "from": "heart",
+    "count": 6,
+    "spread": 0.2,
+    "speed": 0.03
+   }
+  ],
+  "bracket": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 4.0,
+    "pitch": 0.5,
+    "note": "the report"
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:item.mace.smash_ground_heavy",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.0,
+    "particle": "minecraft:explosion",
+    "from": "w_muzzle",
+    "count": 2,
+    "spread": 0.3
+   },
+   {
+    "t": 0.0,
+    "particle": "minecraft:flame",
+    "from": "w_muzzle",
+    "count": 20,
+    "speed": 0.25,
+    "spread": 0.3
+   },
+   {
+    "t": 0.05,
+    "particle": "minecraft:large_smoke",
+    "from": "w_muzzle",
+    "count": 16,
+    "speed": 0.1,
+    "spread": 0.5
+   },
+   {
+    "t": 0.05,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_feet",
+    "ground": 1,
+    "ring": 1.5,
+    "count": 10,
+    "speed": 0.2
+   },
+   {
+    "t": [
+     0.2,
+     1.0
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.2,
+    "from": "w_muzzle",
+    "count": 2,
+    "up": 0.04
+   }
+  ],
+  "shuttle_l": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 1.8,
+    "pitch": 0.7,
+    "note": "the lid bangs open"
+   },
+   {
+    "t": [
+     0.3,
+     1.0
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.35,
+    "from": "l_mouth_r",
+    "count": 1,
+    "spread": 0.1
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.0,
+    "pitch": 1.4,
+    "note": "the throw"
+   },
+   {
+    "t": 1.2,
+    "particle": "minecraft:crit",
+    "from": "l_mouth_r",
+    "count": 10,
+    "speed": 0.4,
+    "spread": 0.2
+   },
+   {
+    "t": 1.21,
+    "particle": "minecraft:electric_spark",
+    "from": "l_mouth_r",
+    "count": 8,
+    "speed": 0.3
+   }
+  ],
+  "shuttle_r": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 1.8,
+    "pitch": 0.7,
+    "note": "the lid bangs open"
+   },
+   {
+    "t": [
+     0.3,
+     1.0
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.35,
+    "from": "l_mouth_l",
+    "count": 1,
+    "spread": 0.1
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.0,
+    "pitch": 1.4,
+    "note": "the throw"
+   },
+   {
+    "t": 1.2,
+    "particle": "minecraft:crit",
+    "from": "l_mouth_l",
+    "count": 10,
+    "speed": 0.4,
+    "spread": 0.2
+   },
+   {
+    "t": 1.21,
+    "particle": "minecraft:electric_spark",
+    "from": "l_mouth_l",
+    "count": 8,
+    "speed": 0.3
+   }
+  ],
+  "censer_raise": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "a chain rattle"
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.chain.step",
+    "volume": 2.0,
+    "pitch": 0.7
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.4,
+    "pitch": 0.5,
+    "note": "a rising hiss"
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.8,
+    "pitch": 0.8
+   },
+   {
+    "t": [
+     0.0,
+     1.2
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.1,
+    "from": "a_censer",
+    "count": 2,
+    "up": 0.05
+   },
+   {
+    "t": [
+     0.6,
+     1.2
+    ],
+    "particle": "minecraft:flame",
+    "every": 0.1,
+    "from": "a_censer",
+    "count": 1,
+    "speed": 0.02
+   }
+  ],
+  "censer_sweep": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "a heavy whoosh each quarter turn"
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.0,
+     2.0
+    ],
+    "particle": "minecraft:flame",
+    "every": 0.05,
+    "from": "a_censer",
+    "count": 2,
+    "speed": 0.03
+   },
+   {
+    "t": [
+     0.0,
+     2.0
+    ],
+    "particle": "minecraft:large_smoke",
+    "every": 0.1,
+    "from": "a_censer",
+    "count": 1,
+    "speed": 0.02
+   },
+   {
+    "t": [
+     0.0,
+     2.0
+    ],
+    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "every": 0.1,
+    "from": "a_censer",
+    "count": 2,
+    "speed": 0.1
+   }
+  ],
+  "split": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 3.0,
+    "pitch": 0.5,
+    "note": "the couplings blow"
+   },
+   {
+    "t": 0.1,
+    "particle": "minecraft:cloud",
+    "from": "collar",
+    "count": 16,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.1,
+    "particle": "minecraft:cloud",
+    "from": "clamps",
+    "count": 16,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.1,
+    "particle": "minecraft:cloud",
+    "from": "kingpin",
+    "count": 10,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.1,
+    "particle": "minecraft:cloud",
+    "from": "heart",
+    "count": 20,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the hoists come down"
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.4,
+    "pitch": 0.6,
+    "note": "the jacquard goes up"
+   },
+   {
+    "t": 1.6,
+    "sound": "minecraft:entity.minecart.riding",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the Abbot rolls off"
+   },
+   {
+    "t": 3.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "it lands on the floor"
+   },
+   {
+    "t": 3.0,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "a_treads",
+    "ground": 1,
+    "ring": 2.0,
+    "count": 20,
+    "speed": 0.2
+   },
+   {
+    "t": 3.3,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the turret rises"
+   },
+   {
+    "t": 4.6,
+    "sound": "minecraft:block.note_block.didgeridoo",
+    "volume": 2.0,
+    "pitch": 1.0,
+    "note": "the Walker's whistle"
+   }
+  ],
+  "death": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the collar springs"
+   },
+   {
+    "t": 0.2,
+    "particle": "minecraft:cloud",
+    "from": "collar",
+    "count": 10,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.55,
+    "note": "the clamps"
+   },
+   {
+    "t": 0.7,
+    "particle": "minecraft:cloud",
+    "from": "clamps",
+    "count": 10,
+    "speed": 0.15,
+    "spread": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 2.4,
+    "pitch": 0.45,
+    "note": "the kingpin"
+   },
+   {
+    "t": 1.6,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.45
+   },
+   {
+    "t": 1.4,
+    "sound": "minecraft:block.wood.break",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the card lands"
+   },
+   {
+    "t": 1.6,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the mast gives"
+   },
+   {
+    "t": 2.85,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 2.4,
+    "pitch": 0.6,
+    "note": "the jacquard hits"
+   },
+   {
+    "t": 2.85,
+    "particle": "minecraft:large_smoke",
+    "from": "jacquard",
+    "count": 20,
+    "spread": 1.0,
+    "speed": 0.05
+   },
+   {
+    "t": 3.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "the Abbot topples on the deck"
+   },
+   {
+    "t": 3.4,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "the heart goes out"
+   },
+   {
+    "t": [
+     0.2,
+     4.5
+    ],
+    "particle": "minecraft:large_smoke",
+    "every": 0.3,
+    "from": "heart",
+    "count": 1,
+    "up": 0.05
+   },
+   {
+    "t": 1.3,
+    "sound": "minecraft:block.anvil.destroy",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "a leg gives way"
+   },
+   {
+    "t": 1.7,
+    "sound": "minecraft:entity.ravager.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.7,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_fl",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 10,
+    "speed": 0.15
+   },
+   {
+    "t": 2.3,
+    "sound": "minecraft:block.anvil.destroy",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "a leg gives way"
+   },
+   {
+    "t": 2.7,
+    "sound": "minecraft:entity.ravager.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.7,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_br",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 10,
+    "speed": 0.15
+   },
+   {
+    "t": 3.0,
+    "sound": "minecraft:block.anvil.destroy",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "a leg gives way"
+   },
+   {
+    "t": 3.4,
+    "sound": "minecraft:entity.ravager.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 3.4,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_fr",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 10,
+    "speed": 0.15
+   },
+   {
+    "t": 3.7,
+    "sound": "minecraft:block.anvil.destroy",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "a leg gives way"
+   },
+   {
+    "t": 4.1,
+    "sound": "minecraft:entity.ravager.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 4.1,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_foot_bl",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 10,
+    "speed": 0.15
+   },
+   {
+    "t": 4.2,
+    "sound": "minecraft:item.mace.smash_ground_heavy",
+    "volume": 3.0,
+    "pitch": 0.45,
+    "note": "the deck hits the sand"
+   },
+   {
+    "t": 4.2,
+    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "from": "w_feet",
+    "ground": 1,
+    "ring": 3.0,
+    "count": 30,
+    "speed": 0.3
+   },
+   {
+    "t": 4.8,
+    "sound": "minecraft:block.comparator.click",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "a last misfire click"
+   },
+   {
+    "t": [
+     2.0,
+     4.9
+    ],
+    "particle": "minecraft:smoke",
+    "every": 0.3,
+    "from": "w_louvres",
+    "count": 2,
+    "up": 0.05
+   }
+  ]
+ }
+}

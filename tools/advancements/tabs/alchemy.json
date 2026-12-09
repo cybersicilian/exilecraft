@@ -60,15 +60,17 @@
     "elixir": {
       "parent": "flask",
       "after": [
-        "exile_frontier:shards_and_steam/root"
+        "exile_frontier:first_spark/root"
       ],
-      "icon": "irons_spellbooks:oakskin_elixir",
-      "title": "An elixir",
-      "description": "The spell-folk keep their own brews, thick and faintly glowing. One of theirs would teach me what mine lack.",
+      "icon": "exile_core:flask",
+      "title": "A brew against harm",
+      "description": "Brew a blink draught, a veil draught or a bark flask. Blink steps you clear of a blow, veil hides you, bark takes the edge off hits.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "irons_spellbooks:evasion_elixir|irons_spellbooks:invisibility_elixir|irons_spellbooks:oakskin_elixir"
+          "kind": "hint",
+          "trigger": "exile_core:brew",
+          "match": "blink_draught|veil_draught|bark",
+          "say": "Brew blink, veil or bark"
         }
       ]
     },

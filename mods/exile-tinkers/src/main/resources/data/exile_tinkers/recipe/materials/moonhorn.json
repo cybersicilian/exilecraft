@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:moonhorn"
+  },
+  "material": "exile_tinkers:moonhorn",
+  "needed": 1,
+  "value": 1
+}

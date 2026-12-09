@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.InputStream;
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -12,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,14 +23,17 @@ import org.jetbrains.annotations.Nullable;
  * texture is one draw on one geometry, so nothing depends on draw order: a renderer that reorders draws
  * (ImmediatelyFast's batching draws translucent types last, so a bare body was once painted over its own clothes)
  * draws a baked look the same as vanilla does. Townsfolk (Exile Commons) and sleepers' built looks
- * (docs/characters.md) share it. Each distinct look is baked once, kept while someone wears it and released a minute
- * after it was last drawn; a resource reload drops them all ({@link #clear}).
+ * (docs/characters.md) share it. Each distinct look is baked once, kept while someone wears it and released five
+ * minutes after it was last drawn; a resource reload drops them all ({@link #clear}). A look out of sight isn't drawn,
+ * so a minute was short enough that turning round in a town re-baked everyone behind you in one frame (Exilecraft FPS
+ * pass, 2 Dec). Released ids are given to the next looks baked, so vanilla's render-type caches, which keep one type
+ * per texture id for good, stop growing with every bake.
  */
 public final class LookBaker {
     /** The cutout shader's alpha test (0.1): fainter texels of a layer are discarded, the rest drawn opaque. */
     private static final int CUTOUT_ALPHA = 26;
-    /** Ticks a baked look stays loaded after it was last drawn. */
-    private static final long KEEP_TICKS = 1200;
+    /** Ticks a baked look stays loaded after it was last drawn: five minutes. */
+    private static final long KEEP_TICKS = 6000;
     private static final int SWEEP_EVERY = 200;
     private static final String PREFIX = "look/";
     /** A player-model texture's side. */
@@ -51,14 +56,20 @@ public final class LookBaker {
     /** Each layer texture as read once from the resources (empty when it is missing or unreadable). */
     private static final Map<String, Optional<NativeImage>> PARTS = new HashMap<>();
     private static final Map<String, ResourceLocation> IDS = new HashMap<>();
+    /** Ids of released looks, for the next bakes. */
+    private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();
+    /** New looks a frame may bake for {@link #ready}: a page of cells bakes over a few frames, not in one stall (#2478). */
+    private static final int BAKES_PER_FRAME = 3;
+    private static int bakesLeft = BAKES_PER_FRAME;
     private static long ticks;
     private static int serial;
 
     private LookBaker() {}
 
-    /** Sweeps out looks nobody has drawn for a minute; call once on the client. */
+    /** Sweeps out looks nobody has drawn for five minutes; call once on the client. */
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LookBaker::onTick);
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> bakesLeft = BAKES_PER_FRAME);
     }
 
     /**
@@ -67,6 +78,17 @@ public final class LookBaker {
      */
     public static ResourceLocation texture(Layers look, @Nullable ResourceLocation fallback) {
         return baked(look, fallback).id;
+    }
+
+    /**
+     * Whether {@code look} is baked, or may be baked this frame within its budget (and takes one bake of it). Callers that
+     * can wait a frame (a strip of small cells) ask first and draw a placeholder when it says no; the rest bake at once.
+     */
+    public static boolean ready(Layers look) {
+        if (BAKED.containsKey(look)) return true;
+        if (bakesLeft <= 0) return false;
+        bakesLeft--;
+        return true;
     }
 
     /** The baked image itself, for a mesh cut to it. */
@@ -92,7 +114,8 @@ public final class LookBaker {
                 .orElseGet(() -> new NativeImage(SIZE, SIZE, true));
         base.ifPresent(canvas::copyFrom);
         for (Layers.Layer layer : look.over()) part(layer.texture()).ifPresent(image -> paint(canvas, image, layer.tint()));
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, PREFIX + serial++);
+        ResourceLocation id = FREE.isEmpty() ? ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, PREFIX + serial++)
+                : FREE.poll();
         Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(canvas));
         return new Baked(id, canvas, ticks);
     }
@@ -138,6 +161,7 @@ public final class LookBaker {
     private static void release(Baked baked) {
         if (baked.id.getNamespace().equals(ExileCore.MODID) && baked.id.getPath().startsWith(PREFIX)) {
             Minecraft.getInstance().getTextureManager().release(baked.id);
+            FREE.add(baked.id);
         }
     }
 

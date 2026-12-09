@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "meadow:block/yellow_pine_sapling"
+    "layer0": "exile_core:item/yellow_meadow_pine_seed"
   }
 }

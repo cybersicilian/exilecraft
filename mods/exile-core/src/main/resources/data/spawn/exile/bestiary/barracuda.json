@@ -2,7 +2,7 @@
   "entity": "spawn:barracuda",
   "kind": "creature",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "minecraft:deep_lukewarm_ocean",
     "spawn:deep_warm_ocean"

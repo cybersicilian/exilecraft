@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cinderslime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ironwood",
+      "required": false
+    },
+    {
+      "id": "tconstruct:steeleaf",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightmetal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fiery",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:zanite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:forgotten",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:cinderite",
+      "required": false
+    }
+  ]
+}

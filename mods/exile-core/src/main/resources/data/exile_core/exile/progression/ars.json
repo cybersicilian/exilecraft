@@ -776,10 +776,10 @@
     },
     {
       "id": "ars_nouveau:archwood_chest",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -808,18 +808,18 @@
     },
     {
       "id": "ars_nouveau:archwood_grate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "ars_nouveau:archwood_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2107,10 +2107,10 @@
     },
     {
       "id": "ars_nouveau:item_detector",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "arcana",
-      "level": 5
+      "level": 10
     },
     {
       "id": "ars_nouveau:jar_of_light",
@@ -2649,7 +2649,7 @@
     {
       "id": "ars_nouveau:ritual_gravity",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"
@@ -2678,7 +2678,7 @@
     {
       "id": "ars_nouveau:ritual_restoration",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"
@@ -2686,7 +2686,7 @@
     {
       "id": "ars_nouveau:ritual_sanctuary",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"
@@ -4132,10 +4132,10 @@
     },
     {
       "id": "not_enough_glyphs:glyph_propagate_plane",
-      "act": 5,
+      "act": 6,
       "change": "gate",
       "skill": "arcana",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:scribes_table"
     },
     {

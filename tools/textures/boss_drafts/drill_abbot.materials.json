@@ -1,0 +1,240 @@
+{
+ "root": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "hull": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "skirt_l": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "skirt_r": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "gearbox": {
+  "material": "blackened_iron"
+ },
+ "gear_a": {
+  "material": "brass"
+ },
+ "gear_b": {
+  "material": "brass"
+ },
+ "core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hatch": {
+  "material": "enamel",
+  "finish": [
+   "primer",
+   "rivets"
+  ]
+ },
+ "drill_shaft": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bit": {
+  "material": "chrome"
+ },
+ "bit_flutes": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat"
+  ]
+ },
+ "torso": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "belt": {
+  "material": "brass"
+ },
+ "scapular": {
+  "material": "void_violet"
+ },
+ "mantle": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "hood": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "hood_lining": {
+  "material": "void_violet"
+ },
+ "lantern": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "lens": {
+  "material": "void_violet"
+ },
+ "hopper": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "spoil": {
+  "material": "rusted_iron"
+ },
+ "censer": {
+  "material": "brass"
+ },
+ "censer_slits": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "lb_body": {
+  "material": "engine_bronze"
+ },
+ "lb_roller": {
+  "material": "chrome"
+ },
+ "lb_robe": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "lb_hood": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "lb_eye": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "lb_arm": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "lb_drill": {
+  "material": "chrome"
+ },
+ "tread_l": {
+  "material": "blackened_iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "tread_l_top": {
+  "material": "cast_iron"
+ },
+ "tread_l_bottom": {
+  "material": "cast_iron"
+ },
+ "wheel_l_0": {
+  "material": "chrome"
+ },
+ "wheel_l_1": {
+  "material": "chrome"
+ },
+ "wheel_l_2": {
+  "material": "chrome"
+ },
+ "wheel_l_3": {
+  "material": "chrome"
+ },
+ "arm_l": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "arm_l_fore": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "tread_r": {
+  "material": "blackened_iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "tread_r_top": {
+  "material": "cast_iron"
+ },
+ "tread_r_bottom": {
+  "material": "cast_iron"
+ },
+ "wheel_r_0": {
+  "material": "chrome"
+ },
+ "wheel_r_1": {
+  "material": "chrome"
+ },
+ "wheel_r_2": {
+  "material": "chrome"
+ },
+ "wheel_r_3": {
+  "material": "chrome"
+ },
+ "arm_r": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "arm_r_fore": {
+  "material": "enamel",
+  "finish": [
+   "primer"
+  ]
+ },
+ "chain_0": {
+  "material": "steel"
+ },
+ "chain_1": {
+  "material": "steel"
+ },
+ "chain_2": {
+  "material": "steel"
+ },
+ "chain_3": {
+  "material": "steel"
+ },
+ "chain_4": {
+  "material": "steel"
+ },
+ "chain_5": {
+  "material": "steel"
+ }
+}

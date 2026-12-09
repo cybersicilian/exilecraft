@@ -1,17 +1,20 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.world.capital.CapitalPiece;
 import com.cybersicilian.exile_wilderness.world.capital.CapitalStructure;
 import com.cybersicilian.exile_wilderness.world.places.Discoveries;
 import com.cybersicilian.exile_wilderness.world.places.Places;
+import com.cybersicilian.exile_wilderness.world.places.PrivilegedPlaces;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +23,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -28,11 +32,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Walking into a landmark (ours, or another mod's structure on the adopted list) for the first time rings a low
  * bell, and records it on the player
- * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z}), which is what the map and the
- * Ledger read to mark discovered places.
+ * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z, below?, dim?}), which is what the map and the
+ * Ledger read to mark discovered places. {@value #DIM} is the dimension a place lies in, written only out of the
+ * overworld (#2760): its x, y and z are that dimension's own (the Undergarden's at 1:4 under the globe), so a reader
+ * compares a record only with places in the same dimension ({@link #in}).
  */
 public final class LandmarkDiscovery {
     public static final String KEY = "exile_wilderness:landmarks";
+    /** A record's dimension id; absent in the overworld (#2760). */
+    public static final String DIM = "dim";
 
     private LandmarkDiscovery() {
     }
@@ -41,6 +49,7 @@ public final class LandmarkDiscovery {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 40 != 0) {
             return;
         }
+        RecordDims.place(player); // records from before #2760 get their dimension, once (#2766)
         ServerLevel level = player.serverLevel();
         BlockPos pos = player.blockPosition();
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -77,7 +86,7 @@ public final class LandmarkDiscovery {
         BlockPos at = start.getBoundingBox().getCenter();
         String key = id + "@" + start.getChunkPos().toLong();
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(key)) {
+        if (found(all, key)) {
             return;
         }
         long seed = player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode();
@@ -98,7 +107,7 @@ public final class LandmarkDiscovery {
     /** Records and announces a named place the first time this player stands in it (a landmark, a capital). */
     static void discover(ServerPlayer player, String id, String name, String kind, BlockPos origin, ChunkPos start) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(id)) {
+        if (found(all, id)) {
             return;
         }
         Charting.found(all, start); // a charted entry gives way to the found one
@@ -106,8 +115,42 @@ public final class LandmarkDiscovery {
         announce(player, name, Discoveries.credit(player, id, "landmark", origin, Component.literal("Landmark")));
     }
 
+    /** Whether the record holds {@code key} as found: a charted entry (a book's, or a party's welcome) is not found yet. */
+    static boolean found(CompoundTag all, String key) {
+        return all.contains(key) && !all.getCompound(key).getBoolean("charted");
+    }
+
+    /**
+     * Social's Warm Welcome (Exile Core, #2104): the places {@code host} has on their map that {@code joiner} has not
+     * go onto the joiner's, charted, so the map and compass bar show them and walking in still finds them.
+     */
+    public static void share(ServerPlayer host, ServerPlayer joiner) {
+        CompoundTag from = host.getPersistentData().getCompound(KEY), to = joiner.getPersistentData().getCompound(KEY);
+        boolean any = false;
+        for (String key : from.getAllKeys()) {
+            if (to.contains(key)) {
+                continue;
+            }
+            CompoundTag e = from.getCompound(key).copy();
+            e.putBoolean("charted", true);
+            to.put(key, e);
+            any = true;
+        }
+        if (any) {
+            joiner.getPersistentData().put(KEY, to);
+        }
+    }
+
     /** Records a place on the player under all's key (the map's record): name, kind, position, day. */
     public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at) {
+        record(player, all, key, name, kind, at, 0);
+    }
+
+    /**
+     * As {@link #record}, for a place below the ground: {@code at} is its way in and {@code below} how many blocks
+     * under it the place lies ("below", read by the map's mark and the Ledger, #2753); 0 for a place on the ground.
+     */
+    public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at, int below) {
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
         String in = regionOf(player, at);
@@ -118,7 +161,13 @@ public final class LandmarkDiscovery {
         entry.putInt("x", at.getX());
         entry.putInt("y", at.getY());
         entry.putInt("z", at.getZ());
+        if (below > 0) {
+            entry.putInt("below", below);
+        }
         entry.putLong("day", player.level().getDayTime() / 24000L);
+        if (player.level().dimension() != Level.OVERWORLD) {
+            entry.putString(DIM, player.level().dimension().location().toString());
+        }
         all.put(key, entry);
         player.getPersistentData().put(KEY, all);
     }
@@ -145,7 +194,26 @@ public final class LandmarkDiscovery {
      */
     public static String regionOf(ServerPlayer player, BlockPos at) {
         Geography g = Places.under(player.serverLevel());
-        return g == null ? null : g.regionNow(at.getX(), at.getZ()).map(Region::title).orElse(null);
+        if (g == null) {
+            return null;
+        }
+        // A privileged place stands for the region it lies in (docs/grove-of-einhar.md).
+        return PrivilegedPlaces.at(at.getX(), at.getZ()).map(Privileged::name)
+                .or(() -> g.regionNow(at.getX(), at.getZ()).map(Region::title)).orElse(null);
+    }
+
+    /** Whether a record (of places or landmarks) lies in this dimension: one with no {@value #DIM} lies in the overworld. */
+    public static boolean in(CompoundTag entry, ResourceKey<Level> level) {
+        return entry.contains(DIM) ? entry.getString(DIM).equals(level.location().toString()) : level == Level.OVERWORLD;
+    }
+
+    /**
+     * A village's key in the record and the server's firsts: {@code village@<chunk>} in the overworld, as it always was,
+     * and {@code village@<dimension>@<chunk>} elsewhere, so an Undergarden town never takes the key of an overworld
+     * village in the same chunk of its own map (#2760).
+     */
+    public static String villageKey(ResourceKey<Level> level, ChunkPos start) {
+        return level == Level.OVERWORLD ? "village@" + start.toLong() : "village@" + level.location() + "@" + start.toLong();
     }
 
     /** The key of the found landmark or village the player stands in, innermost first, or null. */
@@ -171,7 +239,7 @@ public final class LandmarkDiscovery {
             }
         }
         StructureStart village = level.structureManager().getStructureWithPieceAt(pos, StructureTags.VILLAGE);
-        String key = village.isValid() ? "village@" + village.getChunkPos().toLong() : null;
+        String key = village.isValid() ? villageKey(level.dimension(), village.getChunkPos()) : null;
         return key != null && all.contains(key) ? key : null;
     }
 

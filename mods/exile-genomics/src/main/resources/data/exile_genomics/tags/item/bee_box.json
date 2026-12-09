@@ -1,0 +1,7 @@
+{
+  "values": [
+    {"id": "complicated_bees:princess", "required": false},
+    {"id": "complicated_bees:drone", "required": false},
+    {"id": "complicated_bees:queen", "required": false}
+  ]
+}

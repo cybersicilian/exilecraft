@@ -21,7 +21,8 @@ read the same elements.
   hidden; the Chart (#34 hook 1) and element-first Arcana XP (#34 hook 2) are unbuilt.
 - Alchemy's chemical reagents are vanilla stand-ins (`alchemy_ingredients/roster.json`): bone meal for bone ash,
   calcite for quicklime, a ghast tear for mercury, an iron nugget for magnetite, a poisonous potato for arsenic. Its four
-  salts are registered (`exile_core:sea_salt`, `rock_salt`, `saltpeter`, `alum`).
+  salts are `exile_core:sea_salt`, `rock_salt`, `alum` and saltpeter, which is ChemLib's potassium nitrate leached from
+  night soil and potash in the lab (`lab/saltpeter`; Core's own saltpeter was merged into it, #1651).
 - Magic meets chemistry first at Resonium (Act 3). Common ink is black dye and redstone in a Create mixer
   (`datapacks/exile-progression/.../mixing/common_ink.json`). Act 2 silver has no source (magic-by-act finding 12).
   The makeup table already reads redstone ore as cinnabar, HgS (`tools/wiki/makeup.json`).

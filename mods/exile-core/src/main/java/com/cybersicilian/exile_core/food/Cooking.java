@@ -62,6 +62,7 @@ public final class Cooking {
     public static ItemStack dishCooked(ServerPlayer cook, ItemStack output, Level level, @Nullable Double baseXp,
                                        int grade, int cookLevel) {
         FoodStacks.stampCooked(output, level, grade, cookLevel);
+        CookingPerks.remedy(cook, output);   // Remedy Cook (#2421)
         Food food = FoodStacks.food(output);
         FoodTier tier = food == null ? FoodTier.RAW : food.tier();
         FoodTable.Entry row = FoodTable.INSTANCE.entry(output.getItem());

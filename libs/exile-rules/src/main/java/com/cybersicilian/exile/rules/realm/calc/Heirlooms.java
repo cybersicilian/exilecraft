@@ -49,14 +49,27 @@ public final class Heirlooms {
      * {@code house} are names as the reader renders them.
      */
     public static ArtifactRequest request(Artifact a, long worldSeed, String maker, String house, int year) {
+        return request(a, worldSeed, maker, house, year, List.of());
+    }
+
+    /** The request with the deeds of its life its epithet may be drawn from (the story's pick, #1658). */
+    public static ArtifactRequest request(Artifact a, long worldSeed, String maker, String house, int year,
+                                          List<ArtifactRequest.LifeEvent> life) {
         long seed = worldSeed * 0x9E3779B97F4A7C15L + a.id().v();
-        return new ArtifactRequest(seed, Optional.of(form(a.form())), main(a).act(), maker, house, year, List.of());
+        return new ArtifactRequest(seed, Optional.of(form(a.form())), main(a).act(), maker, house, year, life);
     }
 
     /** The generated heirloom, its main part of its own material and its other parts from the starter table. */
     public static com.cybersicilian.exile.rules.artifact.Artifact generate(Artifact a, long worldSeed, String maker,
                                                                          String house, int year) {
-        return ArtifactGenerator.generate(request(a, worldSeed, maker, house, year), table(a));
+        return generate(a, worldSeed, maker, house, year, List.of());
+    }
+
+    /** The generated heirloom, its epithet drawn from {@code life} (R9's naming: its most telling deed). */
+    public static com.cybersicilian.exile.rules.artifact.Artifact generate(Artifact a, long worldSeed, String maker,
+                                                                         String house, int year,
+                                                                         List<ArtifactRequest.LifeEvent> life) {
+        return ArtifactGenerator.generate(request(a, worldSeed, maker, house, year, life), table(a));
     }
 
     /** The starter table with this heirloom's material as the only one for its form's main part. */

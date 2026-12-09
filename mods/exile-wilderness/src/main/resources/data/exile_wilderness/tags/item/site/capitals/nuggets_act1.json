@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "chemlib:tin_nugget",
+      "required": false
+    },
+    {
+      "id": "create:brass_nugget",
+      "required": false
+    },
+    {
+      "id": "create:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "create:zinc_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_nugget",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_nugget",
+      "required": false
+    }
+  ]
+}

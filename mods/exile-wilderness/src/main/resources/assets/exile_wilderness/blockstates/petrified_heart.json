@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "exile_wilderness:block/petrified_heart"
+    },
+    "axis=z": {
+      "model": "exile_wilderness:block/petrified_heart",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "exile_wilderness:block/petrified_heart",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

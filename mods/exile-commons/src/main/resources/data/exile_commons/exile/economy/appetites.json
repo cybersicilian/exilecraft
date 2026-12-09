@@ -1,0 +1,49 @@
+{
+  "_comment": "What townsfolk go through a day, by who they are (docs/economy.md § Appetites). Everyone's basket is each commodity's daily_use; a good is a need when it is food, a staple or listed under needs, else a want. Each basket below adds to the day of whoever carries its trait: trade:<profession>, specialist:<id>, species:<id>, tier:<tier>, climate:cold|hot, site:<kind> (a town's site kind: site:cavern, #2663), child. A need is bought at nearly any price and hurts when short; a want halves when its price doubles and pleases when met. Later files add to a trait's basket.",
+  "appetites": {
+    "needs": ["tools"],
+    "baskets": {
+      "child": {"scale": 0.5},
+
+      "tier:village": {"drink": {"want": 0.05}},
+      "tier:town": {"glass": {"want": 0.05}, "furniture": {"want": 0.01}, "books": {"want": 0.005}},
+      "tier:city": {"gems": {"want": 0.005}, "books": {"want": 0.01}, "flasks": {"want": 0.005}},
+
+      "climate:cold": {"fuel": {"need": 0.2}, "hides": {"need": 0.03}, "cloth": {"need": 0.03}},
+      "climate:hot": {"drink": {"want": 0.1}, "salt": {"need": 0.05}},
+
+      "site:cavern": {"grain": {"need": 0.2}, "meat": {"need": 0.1}, "timber": {"need": 0.2}, "cloth": {"need": 0.03}, "fuel": {"need": 0.2}},
+
+      "trade:miner": {"drink": {"want": 0.1}, "meat": {"need": 0.1}},
+      "trade:smith": {"drink": {"want": 0.05}},
+      "trade:toolsmith": {"drink": {"want": 0.05}},
+      "trade:armorer": {"drink": {"want": 0.05}},
+      "trade:weaponsmith": {"drink": {"want": 0.05}},
+      "trade:woodcutter": {"drink": {"want": 0.05}},
+      "trade:cook": {"salt": {"need": 0.05}},
+      "trade:fisher": {"salt": {"need": 0.03}},
+      "trade:hunter": {"salt": {"need": 0.02}},
+      "trade:tailor": {"dyes": {"want": 0.02}},
+      "trade:scribe": {"books": {"want": 0.01}},
+      "trade:cartographer": {"paper": {"want": 0.02}},
+      "trade:cleric": {"books": {"want": 0.01}},
+
+      "species:deep_one": {"fish": {"need": 0.2}, "abyssal_goods": {"want": 0.02}, "salt": {"want": 0.03}},
+      "species:tidekin": {"fish": {"need": 0.15}, "salt": {"need": 0.03}},
+      "species:kobold": {"gems": {"want": 0.01}, "ore": {"want": 0.05}},
+      "species:umvuthana": {"grove_goods": {"want": 0.02}, "meat": {"need": 0.1}, "hides": {"want": 0.03}},
+      "species:wrought": {"fuel": {"need": 0.3}, "ingots": {"need": 0.02}},
+      "species:cinderborn": {"fuel": {"need": 0.3}},
+      "species:smallfolk": {"meals": {"want": 0.2}, "drink": {"want": 0.1}},
+      "species:graven": {"stone": {"want": 0.1}, "tools": {"need": 0.02}},
+      "species:piglin": {"ingots": {"want": 0.03}, "meat": {"need": 0.1}},
+      "species:mosskin": {"produce": {"need": 0.2}},
+      "species:marshling": {"fish": {"need": 0.1}, "produce": {"need": 0.1}},
+      "species:starborn": {"glass": {"want": 0.05}, "books": {"want": 0.01}},
+      "species:runehand": {"books": {"want": 0.02}, "paper": {"want": 0.03}},
+      "species:drakekin": {"meat": {"need": 0.2}, "fuel": {"want": 0.1}},
+      "species:aurochs": {"grain": {"need": 0.3}},
+      "species:grimalkin": {"fish": {"want": 0.1}}
+    }
+  }
+}

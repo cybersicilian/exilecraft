@@ -9,8 +9,8 @@ import java.util.function.Predicate;
  * catch pays.
  *
  * <p>Rule 4 (verbs, not numbers): a level opens a kind of water, not a stat. The levels are the Fishing table's
- * unlocks ({@code data/exile_core/exile/skills/fishing.json}): river and lake fish from the start, sea and deep water
- * at 30, lava at 60, night and storm species at 75, each biome's legendary fish at 99. Void fishing is the Deepwater
+ * unlocks ({@code data/exile_core/exile/skills/fishing.json}): river and lake fish from the start, cave pools at 10, the
+ * Welkin's sky lakes at 20, the sea at 30, lava at 60, night and storm species at 75, each biome's legendary fish at 99. Void fishing is the Deepwater
  * branch's last node, Abyssal ("fish the Reaches' strange fluids"). Below a water's level its fish never bite (another
  * fish or loot does), and a hook cast into lava or the void before then works like a plain hook.
  *
@@ -21,6 +21,8 @@ public final class FishingRules {
     /** The waters a fish comes from, in the order the skill opens them. */
     public enum Water {
         RIVER("river", 1, null, 4),
+        CAVE("cave", 10, null, 6),
+        SKY("sky", 20, null, 7),
         SEA("sea", 30, null, 8),
         LAVA("lava", 60, null, 14),
         NIGHT_STORM("night_storm", 75, null, 18),

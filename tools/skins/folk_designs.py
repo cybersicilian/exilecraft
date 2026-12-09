@@ -460,7 +460,8 @@ TOWNSFOLK = {
     "guard": [("guard", BOTH), ("guard_mail", BOTH)],
 }
 # role -> [(outfit, weights)], Legends
-TRAVELLERS = {r: [(r, BOTH)] for r in ("merchant", "refugee", "pilgrim")}
+TRAVELLERS = {**{r: [(r, BOTH)] for r in ("merchant", "refugee", "pilgrim")},
+              "bounty_hunter": [("refugee", BOTH)]}  # road-worn, under a kettle helm (folk.TRAVELLER_WEARS, #1427)
 
 OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerkin, commoner_smock, commoner_dress,
                                    commoner_kirtle, farmer, herder, fisher, cook, miner, smith, mechanic, builder,

@@ -71,6 +71,7 @@ DENY: tuple[tuple[str, str], ...] = (  # (tag regex, entry regex)
     (r"vegetables/.*nut$", r".*"), (r"seeds/coffee", r".*:coffee_beans"),
     (r"gems/", r"modulargolems:.*"),   # golem upgrades named for a gem: Almost Unified then hid the Diamond Upgrade (#1403)
     (r".*", r"decocraft:.*"),          # ornaments named for the thing they picture (a wall flag turkey is no food)
+    (r"dusts/saltpeter$", r"exile_core:saltpeter"),  # merged into ChemLib's potassium nitrate, the one saltpeter (#1651)
 )
 # New materials a person judged real (from the report's new-material lines): each opens its own c: subtag.
 ADOPT: tuple[tuple[str, str], ...] = (("ingots", "exile_frontier:cinderite_ingot"), ("ingots", "extendedae:entro_ingot"))

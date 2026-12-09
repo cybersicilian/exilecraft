@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The hands-on side of crafting: vanilla's 2x2 hand grid is shut, the crafting stump is worked
- * by using it (top face: the grid; sides: craft, or the recipe-card rack), and the vanilla crafting table no longer
+ * by using it (top face: the grid; sides: craft, or the recipe-card rack; under a bench's top: its shelf), and the vanilla crafting table no longer
  * opens (it is still made on a stump, as a part other recipes ask for). Interactions are claimed here, before
  * item use, so sneak-using a cell with coins in hand reaches the stump.
  */
@@ -43,7 +44,7 @@ public final class CraftingEvents {
         if (state.is(Blocks.CRAFTING_TABLE)) {
             if (sneak && !held.isEmpty()) return; // placing a block against it
             claim(event);
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // the old table is shut; the stump is the bench
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);   // the old table is shut; the stump is the bench
             return;
         }
         if (!(state.getBlock() instanceof CraftingStumpBlock)) return;
@@ -54,8 +55,13 @@ public final class CraftingEvents {
             claim(event);
             if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
             if (stump.justCut()) return;
+            stump.refreshTier();   // the tier its room carries now: a tray's places, a grid's ring
             int r = cell[0], c = cell[1];
-            if (!stump.owns(r, c)) {
+            if (stump.kind().tray() && !stump.owns(r, c)) {
+                // past the tray's places: the bare work surface (what a lower tier left there can be taken back)
+                if (!stump.item(r, c).isEmpty()) stump.take(sp, r, c);
+                else Cue.no(sp, pos, Why.EMPTY);
+            } else if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
                 else stump.showCost(sp, r, c);
             } else if (held.isEmpty()) {
@@ -70,7 +76,13 @@ public final class CraftingEvents {
         if (sneak && !held.isEmpty()) return; // placing a block against the stump's side
         claim(event);
         if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
+        // the bench's slate: an empty hand opens its machine panel (#2556), when it stands on a ladder
+        if (held.isEmpty() && com.cybersicilian.exile_core.part.Part.is(CraftingStumpBlock.PLATE, state, pos, hit.getLocation())
+                && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.open(sp, pos)) return;
+        // under a bench's top: what you hold goes on the shelf, an empty hand takes the stack nearest where you point
+        if (com.cybersicilian.exile_core.storage.TableShelf.use(sp, state, pos, hit.getLocation(), stump.shelf())) return;
         if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate
+        stump.refreshTier();
         if (!stump.result().isEmpty()) stump.craft(sp, sneak);
         else if (sneak && stump.gridEmpty() && stump.last() != null) stump.craft(sp, true); // another batch of the last recipe
         else RecipeRack.open(sp, stump);

@@ -1,0 +1,25 @@
+{
+  "_doc": "R reveal of the Slag Regent (docs/score-and-scenes.md, R), on B07's clock: 136 bpm, 4/4, 16 beats. Anchored at the Regent's feet, z toward the players it turned to face. Its summon clip runs the same 16 beats: bar 1 sunk to the shoulders, the flues shuddering awake one a beat; the hands slam on bar 2's downbeat (the signature sound); bar 3 it stands and its name comes up; the maul smashes the floor on beat 14; a hard cut back on beat 16, where the fight starts.",
+  "clock": "beats", "bpm": 136,
+  "length": 16,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6,
+  "track": [
+    {"t": 0,  "pos": [2.5, 1.4, 15],  "look": [0, 2.2, 0]},
+    {"t": 4,  "pos": [-3.5, 1.0, 10], "look": [0, 2.0, 0]},
+    {"t": 8,  "pos": [-4.5, 0.7, 7],  "look": [0, 3.2, 0], "fov": 0.95},
+    {"t": 12, "pos": [-2.6, 0.5, 5.2], "look": [0, 3.8, 0], "fov": 0.9},
+    {"t": 15, "pos": [-2.2, 0.5, 4.6], "look": [0, 3.6, 0], "fov": 0.88},
+    {"t": 16, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 1, "sound": "minecraft:block.lava.pop", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.6},
+    {"t": 2, "sound": "minecraft:block.lava.pop", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.7},
+    {"t": 3, "sound": "minecraft:block.lava.pop", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.8},
+    {"t": 4, "sound": "minecraft:block.anvil.land", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.45},
+    {"t": 4, "sound": "minecraft:entity.blaze.shoot", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.4},
+    {"t": 8, "card": "entity.exile_frontier.slag_regent", "under": "entity.exile_frontier.slag_regent.epithet", "length": 8},
+    {"t": 14, "sound": "minecraft:entity.generic.explode", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.5},
+    {"t": 14, "sound": "minecraft:block.anvil.land", "at": "anchor", "source": "hostile", "volume": 1.8, "pitch": 0.35}
+  ]
+}

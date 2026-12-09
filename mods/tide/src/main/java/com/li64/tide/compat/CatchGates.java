@@ -17,8 +17,10 @@ import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToDoubleBiFunction;
+import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 
 /**
@@ -44,6 +46,14 @@ import java.util.function.ToIntFunction;
  *   player stands (the pack's Deep), 0 for none; the depth meter shows the highest beside its depth.</li>
  *   <li>{@code "season"} (FORK.md, change 13): a {@code BiFunction<Level, BlockPos, String>}, the season at a place
  *   ({@code spring}, {@code summer}, {@code autumn} or {@code winter}), or null for the seasons mod's own.</li>
+ *   <li>{@code "bait"} (FORK.md, change 15): a {@code Function<ItemStack, int[]>}, bait Tide's own data doesn't know (a
+ *   netted critter): {speed, luck, 1 when it works in lava}, or null when the stack is no bait.</li>
+ *   <li>{@code "bait_left"} (FORK.md, change 15): a {@code Function<ItemStack, ItemStack>}, what one spent bait leaves
+ *   in the angler's hands (a netted critter's empty net), or empty.</li>
+ *   <li>{@code "crate_weight"} (FORK.md, change 17): a {@code ToDoubleFunction<Player>}, a factor on every crate's bite
+ *   weight for this angler's hook (Exile Core's wrecker's draught).</li>
+ *   <li>{@code "sees_hook"} (FORK.md, change 17): a {@code Predicate<Player>}, whether this angler learns what bit, as
+ *   the echo rod shows it (Exile Core's sounding draught).</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -57,6 +67,10 @@ public final class CatchGates {
     public static final String CATCH_ROLLER = "catch_roller";
     public static final String DEPTH_BAND = "depth_band";
     public static final String SEASON = "season";
+    public static final String BAIT = "bait";
+    public static final String BAIT_LEFT = "bait_left";
+    public static final String CRATE_WEIGHT = "crate_weight";
+    public static final String SEES_HOOK = "sees_hook";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -68,6 +82,10 @@ public final class CatchGates {
     private static final List<BiFunction<Level, BlockPos, String>> SEASONS = new CopyOnWriteArrayList<>();
     private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
+    private static final List<Function<ItemStack, int[]>> BAITS = new CopyOnWriteArrayList<>();
+    private static final List<Function<ItemStack, ItemStack>> BAIT_LEFTS = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleFunction<Player>> CRATES = new CopyOnWriteArrayList<>();
+    private static final List<Predicate<Player>> SEES = new CopyOnWriteArrayList<>();
     /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
     private static final ThreadLocal<Player> ANGLER = new ThreadLocal<>();
 
@@ -86,6 +104,22 @@ public final class CatchGates {
         }
         if (method.equals(SEASON) && gate instanceof BiFunction<?, ?, ?> season) {
             SEASONS.add((BiFunction<Level, BlockPos, String>) season);
+            return;
+        }
+        if (method.equals(BAIT) && gate instanceof Function<?, ?> bait) {
+            BAITS.add((Function<ItemStack, int[]>) bait);
+            return;
+        }
+        if (method.equals(BAIT_LEFT) && gate instanceof Function<?, ?> left) {
+            BAIT_LEFTS.add((Function<ItemStack, ItemStack>) left);
+            return;
+        }
+        if (method.equals(CRATE_WEIGHT) && gate instanceof ToDoubleFunction<?> crate) {
+            CRATES.add((ToDoubleFunction<Player>) crate);
+            return;
+        }
+        if (method.equals(SEES_HOOK) && gate instanceof Predicate<?> sees) {
+            SEES.add((Predicate<Player>) sees);
             return;
         }
         if (method.equals(CAST_AIM) && gate instanceof Function<?, ?> aim) {
@@ -160,6 +194,25 @@ public final class CatchGates {
         return ANGLER.get();
     }
 
+    /** Bait another mod knows (FORK.md, change 15): {speed, luck, lavaproof 0 or 1}, or null. */
+    @Nullable
+    public static int[] bait(ItemStack stack) {
+        for (Function<ItemStack, int[]> b : BAITS) {
+            int[] found = b.apply(stack);
+            if (found != null && found.length >= 3) return found;
+        }
+        return null;
+    }
+
+    /** What one spent {@code bait} leaves the angler (FORK.md, change 15); empty with none registered. */
+    public static ItemStack baitLeft(ItemStack bait) {
+        for (Function<ItemStack, ItemStack> l : BAIT_LEFTS) {
+            ItemStack left = l.apply(bait);
+            if (left != null && !left.isEmpty()) return left;
+        }
+        return ItemStack.EMPTY;
+    }
+
     /** Where {@code player}'s cast should land (FORK.md, change 9); null for Tide's own cast. */
     public static @Nullable Vec3 castAim(Player player) {
         for (Function<Player, Vec3> aim : AIM) {
@@ -188,6 +241,21 @@ public final class CatchGates {
         double w = 1;
         for (ToDoubleBiFunction<Player, Item> target : TARGET) w *= target.applyAsDouble(player, fish);
         return w;
+    }
+
+    /** The factor on every crate's bite weight for {@code player}'s hook (FORK.md, change 17); 1 with no player. */
+    public static double crateWeight(@Nullable Player player) {
+        if (player == null) return 1;
+        double w = 1;
+        for (ToDoubleFunction<Player> crate : CRATES) w *= crate.applyAsDouble(player);
+        return w;
+    }
+
+    /** Whether {@code player} learns what bit their hook, as the echo rod shows it (FORK.md, change 17). */
+    public static boolean seesHook(@Nullable Player player) {
+        if (player == null) return false;
+        for (Predicate<Player> sees : SEES) if (sees.test(player)) return true;
+        return false;
     }
 
     private static int sum(List<ToIntFunction<Player>> bonuses, Player player) {

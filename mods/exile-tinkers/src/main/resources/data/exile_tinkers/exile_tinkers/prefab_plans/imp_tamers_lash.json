@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:imp_tamers_lash",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ]
+}

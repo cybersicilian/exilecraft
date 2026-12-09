@@ -78,13 +78,13 @@ have a row here.
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
-| Bronze | 3 | Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
+| Bronze | 3 | The Electric Age's core material ([ages.md](ages.md)). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Lapis | 3 | Ultramarine: the blue pigment of ink (rare ink, scribing); synthetic ultramarine from Act 7 (#1527). Glaze is cobalt's (C12) | magic | ok (C12 applied; its Luck modifier is re-cut in silver, C4 and #1083) |
-| Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
+| Neodymium | 3 | Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles | machine, world | ok (#621) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching): pairs with fiery, which lights them | gear | ok (C5 applied) |
@@ -99,7 +99,7 @@ have a row here.
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
-| Cobalt | 5 | Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12) | gear, world | ok (C12 applied) |
+| Cobalt | 5 | The Alloy Age's core material ([ages.md](ages.md)): the base metal of the Nether alloys (manyullyn, hepatizon). Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12) | gear, world | ok (C12 applied) |
 | Cinderite | 5 | Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337) | gear | ok |
 | Pyrium (Iron's Spellbooks) | 5 | The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc "Flame Still Burns". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only | world | ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait |
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
@@ -151,6 +151,11 @@ have a row here.
 | Platinum | 8 | Catalysts: the surface a reaction runs on and is not used up (electrolyzer cells, condensers, the atomic forge), and so the one metal a body tolerates (implants). Contacts that wear are graphite's (C13) | machine, alchemy | ok (C13 applied; its coin role is gone) |
 | Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
 | Uranium | 8 | Fission fuel | world | ok |
+| Fluorite | 1, 8 | Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2) | alchemy (reagent) | ok |
+| Depleted uranium | 8 | Fertile matrix for plutonium: the enrichment cascade's tails (#2523) are U-238, which becomes and carries plutonium fuel. The RBMK's U-238 breeder rod (2 depleted uranium) catches neutrons of any speed and comes out as a MOX rod; the MOX rod itself is plutonium in a depleted-uranium matrix; PUREX gives a spent MOX rod's depleted uranium back (#2775, #2805, #2763). Thorium breeds the other product (U-233, slow neutrons only); shielding stays lead's and casing steel's | machine | ok |
+| Thorium | 8 | Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel | machine | open: no thorium road (New Age's ore was cut); Ian's call, #2782 |
+| Beryllium | 8-9 | Neutron reflector: it sends neutrons back into a core (the RBMK's reflector columns) and is the (alpha, n) target of the Ra-Be and Po-Be source rods that start a cold core or a pile (#2525, #2526). Its isolation from beryl is Act 9 (materials.csv) | machine | open: the reflector and sources need it at Act 8, before beryl is isolated; #2782 |
+| Zirconium | 8 | Cladding: the tube that stands between fuel and water, transparent to neutrons (fuel rods). Not lead's shielding or steel's casing | machine | designed: no recipe takes it and no road makes it from zircon yet; #2782 |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
 | Overcharged crystal (Oritech) | 8 | The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor | machine | C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate |
 | Lithium | 5-9 | The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15) | machine | ok (C6, C15 applied) |
@@ -159,6 +164,12 @@ have a row here.
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
+| Dragon bone (Ice and Fire) | 5 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496) |
+| Dragon scale (Ice and Fire) | 5 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496) |
+| Sea serpent scale (Ice and Fire) | 5 | Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it | gear | ok (#2496) |
+| Gravewax (Dread Lich) | 6 | Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`) | gear | designed (#2536) |
+| Dreadvelvet (Dread Queen) | 6 | Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`) | gear | designed (#2537) |
+| Moonhorn | 9 | Unmoored: a hit on anything off the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. The Selenarch's drop, its lesson as a trait (`docs/bosses/26-selenarch.md`). Not Heavyweight's Wrecking (shove into a wall), gravitite's Uplift (the launch, which it pays off) or lead's mass; the boss's material, not Act 9's core (tungsten) | gear | ok (#2290) |
 | Titanium, iridium, helium | 9 | Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores | machine | ok (C9 applied) |
 | Starlight crystal (CelesTech) | 9 | Stardust's richest source: one collided with charged certus gives four stardust for the condenser (stellar slag gives one and presolar grain two: three finds of one job, so they have no rows). A space find, never made | machine | C18: 20 tier II and III implants take it as Act 9's gate |
 | Pulsing crystal (CelesTech) | 9 | The pulse of a variable star: the condenser's seed for the Cepheid variable's nebula core, and nothing else. A space find, never made | machine | ok (#1386) |
@@ -522,8 +533,8 @@ or kept from the mods' defaults. Each move keeps the recipe's act on another ing
     Act 0-1 and soul sand is Act 4. They need a token per ring, or a ruling that the ring is the gate.
   - The Flügel Tiara and Goety's flight focus (Prometheum, Act 9). Elementium or gaia with feathers puts free
     flight at Act 8. The Act 9 metal whose role is flight is aluminium.
-  - MineTorio's dimension gate (nickel, Act 7). Non-locality is Prometheum's, which is Act 9, and the gate opens
-    the biter dimension at Act 7. Its nickel is written as field coils, which is nickel's role.
+  - MineTorio's dimension gate (nickel, Act 7). Closed 2026-12-03: the gate is cut, and the biter dimension is
+    reached down the Outlands' burrows (#1952).
   - The apiary (silver, Act 2). Its own Act 2 part is the Shardglass window or the Royal Comb, and neither has an
     item yet (DESIGN-CALLS, nature 3).
   - Satiscraftory's Mk3 lane belt is cut in the same pass (rule 2: a speed tier), so its titanium went with it.
@@ -544,9 +555,9 @@ as an Act 8 part beside its duratium.
 - Recommend (a). Not applied: implants are also where duratium is the gate, which is one of Ian's calls below.
 
 **Ian's calls (asked 2026-12-01, #1386).** Four collisions are his to settle; nothing was changed for them.
-- **Nickel and neodymium, both magnets.** Nickel is an ingredient of 27 things we ship recipes for: Oritech's
+- **Nickel and neodymium, both magnets.** Nickel is an ingredient of 26 things we ship recipes for: Oritech's
   magnetic coil (and through it every motor), the AE2 charger and inscriber, CelesTech's magnetic rolling mill, nine
-  tier I implants, the two extruders, Manifold's four parts, the dimension gate, the pulverizer, the magnetic
+  tier I implants, the two extruders, Manifold's four parts, the pulverizer, the magnetic
   stabilizer, the vent cap, the pantograph and tensioner, the freeze base, energite. Neodymium is in seven: the
   alternator and electric motor (their poles), Alex's Caves' magnetic activator, Iron's Artifice's mechanical
   components, the eyes of moss and magma, a stew.

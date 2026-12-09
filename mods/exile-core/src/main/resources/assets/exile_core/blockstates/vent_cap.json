@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/vent_cap"
-    }
+    "": {"model": "exile_core:block/vent_cap"}
   }
 }

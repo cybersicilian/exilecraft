@@ -24,17 +24,20 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * The heat hook. Event-driven only: {@link BlockEvent.NeighborNotifyEvent} fires whenever a block changes, and the
- * handler returns after one state check unless the changed block is fire or lava (a fire spreading, lava flowing).
- * Then it reads the material table for the six neighbors, and, in a room above freezing (Core's room climate, #436),
- * for ice and snow within {@link #THAW_RADIUS}.
+ * handler returns after one state check unless the changed block is fire or lava (a fire spreading, lava flowing) or
+ * a hearth lighting (a campfire or furnace turning lit, heat on its four side walls). Then it reads the material table
+ * for those neighbors, and, in a closed room above freezing (Core's room scan and climate, #436), for ice and snow
+ * within {@link #THAW_RADIUS}.
  * At most {@link #BUDGET} heat events are handled per level per tick, so a lava lake flowing costs a fixed amount.
  */
 public final class HeatEvents {
@@ -86,7 +89,8 @@ public final class HeatEvents {
     static void neighborNotify(BlockEvent.NeighborNotifyEvent event) {
         BlockState changed = event.getState();
         HeatRules.Source source = changed.is(BlockTags.FIRE) ? HeatRules.Source.FIRE
-                : changed.getFluidState().is(FluidTags.LAVA) ? HeatRules.Source.LAVA : null;
+                : changed.getFluidState().is(FluidTags.LAVA) ? HeatRules.Source.LAVA
+                : hearth(changed) ? HeatRules.Source.HEARTH : null;
         if (source == null || !HeatConfig.enabled() || !(event.getLevel() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
         if (now != budgetTick) {
@@ -98,6 +102,8 @@ public final class HeatEvents {
         HeatTable t = table;
         Boolean warmRoom = null;
         for (Direction d : Direction.values()) {
+            // a hearth heats its side walls: the hay under a signal fire and the flue over a stove stay as they are
+            if (source == HeatRules.Source.HEARTH && d.getAxis() == Direction.Axis.Y) continue;
             BlockPos n = at.relative(d);
             BlockState s = level.getBlockState(n);
             if (s.isAir()) continue;
@@ -105,26 +111,37 @@ public final class HeatEvents {
             if (m == null) continue;
             if (m.thaws() && warmRoom == null) warmRoom = warmRoom(level, at);
             boolean warm = m.thaws() && warmRoom && !level.canSeeSky(n.above());
-            apply(level, n, s, HeatRules.react(m, source, t, warm), d.getOpposite());
+            apply(level, n, s, HeatRules.react(m, source, t, warm), d.getOpposite(), source);
         }
         // Thawing is for heated rooms: a hearth or a lava channel indoors, not a forest fire or a lava lake.
         if (budgetUsed <= THAW_BUDGET && (warmRoom != null ? warmRoom : warmRoom(level, at))) thawAround(level, at, source, t);
     }
 
+    /** A campfire or furnace that is lit: the change that fires the event is it lighting. */
+    private static boolean hearth(BlockState s) {
+        return (s.is(BlockTags.CAMPFIRES) || s.getBlock() instanceof AbstractFurnaceBlock)
+                && s.hasProperty(BlockStateProperties.LIT) && s.getValue(BlockStateProperties.LIT);
+    }
+
     /**
-     * True when the heat is in a closed room whose climate is above freezing (Core's {@link RoomClimates}, the fire
-     * itself counted): one hearth thaws a hut, but a cold room packed with ice stays frozen. Outdoors, never.
+     * True when the heat is in a closed room (Core's room scan: {@link RoomClimates#inRoom}) whose climate is above
+     * freezing, the fire itself counted: one hearth thaws a hut, but a cold room packed with ice stays frozen. Under open
+     * sky it is never a room, so a forest fire costs no scan.
      */
     private static boolean warmRoom(ServerLevel level, BlockPos at) {
         if (level.canSeeSky(at.above())) return false;
-        return RoomClimates.nearby(level, at, false).warmth() != RoomClimate.Warmth.FREEZING;
+        RoomClimate.Reading room = RoomClimates.inRoom(level, at);
+        return room != null && room.warmth() != RoomClimate.Warmth.FREEZING;
     }
 
-    private static void apply(ServerLevel level, BlockPos pos, BlockState state, HeatRules.Reaction r, Direction fromHeat) {
+    private static void apply(ServerLevel level, BlockPos pos, BlockState state, HeatRules.Reaction r, Direction fromHeat,
+                              HeatRules.Source source) {
         switch (r) {
             case IGNITE -> {
-                // Vanilla already burns what it knows is flammable; the table adds the rest.
-                if (state.isFlammable(level, pos, fromHeat) || level.random.nextFloat() > 0.3F) return;
+                // Vanilla already burns what it knows is flammable beside a flame; the table adds the rest. Vanilla
+                // never burns anything from a hearth, so there the table decides it all.
+                boolean vanillaBurns = source != HeatRules.Source.HEARTH && state.isFlammable(level, pos, fromHeat);
+                if (vanillaBurns || level.random.nextFloat() > 0.3F) return;
                 for (Direction d : Direction.values()) {
                     BlockPos side = pos.relative(d);
                     if (level.getBlockState(side).isAir()) {
@@ -168,14 +185,14 @@ public final class HeatEvents {
                 : Blocks.AIR.defaultBlockState());
     }
 
-    /** Loads data/&lt;ns&gt;/legends/heat/*.json: {"sources": {"fire": C, "lava": C}, "materials": [rows]}. */
+    /** Loads data/&lt;ns&gt;/legends/heat/*.json: {"sources": {"fire": C, "lava": C, "hearth": C}, "materials": [rows]}. */
     static final class Loader extends SimpleJsonResourceReloadListener {
         Loader() { super(new Gson(), "legends/heat"); }
 
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             List<HeatTable.Material> rows = new ArrayList<>();
-            double fire = HeatTable.DEFAULT_FIRE_C, lava = HeatTable.DEFAULT_LAVA_C;
+            double fire = HeatTable.DEFAULT_FIRE_C, lava = HeatTable.DEFAULT_LAVA_C, hearth = HeatTable.DEFAULT_HEARTH_C;
             for (JsonElement json : files.values()) {
                 if (!json.isJsonObject()) continue;
                 JsonObject o = json.getAsJsonObject();
@@ -183,6 +200,7 @@ public final class HeatEvents {
                     JsonObject src = o.getAsJsonObject("sources");
                     if (src.has("fire")) fire = src.get("fire").getAsDouble();
                     if (src.has("lava")) lava = src.get("lava").getAsDouble();
+                    if (src.has("hearth")) hearth = src.get("hearth").getAsDouble();
                 }
                 if (!o.has("materials")) continue;
                 for (JsonElement e : o.getAsJsonArray("materials")) {
@@ -197,7 +215,7 @@ public final class HeatEvents {
                     }
                 }
             }
-            table = new HeatTable(rows, fire, lava);
+            table = new HeatTable(rows, fire, lava, hearth);
             CACHE.clear();
         }
     }

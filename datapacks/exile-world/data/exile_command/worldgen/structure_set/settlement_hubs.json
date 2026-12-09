@@ -1,0 +1,16 @@
+{
+  "_comment": "Settlement density (agent default, 2026-12-07, DESIGN-CALLS § Settlements on the town layouts): steadings on a 320-block grid, hamlets 576, hubs 1,440 (outside the Wake and the Outlands), each kept where it lands on dry, fairly level land.",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_hub",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 90,
+    "separation": 30,
+    "salt": 131020103,
+    "globe": "minecraft:overworld"
+  }
+}

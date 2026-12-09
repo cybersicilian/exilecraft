@@ -56,6 +56,12 @@
           "data": {
             "Name": "minecraft:fern"
           }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "exile_wilderness:sulphur_shelf"
+          }
         }
       ]
     },

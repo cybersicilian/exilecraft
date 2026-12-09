@@ -1,0 +1,929 @@
+{
+ "style": "japanese",
+ "id": "japanesepagoda",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "cleric"
+ ],
+ "residents": 1,
+ "town_hall": false,
+ "tags": [
+  "praying",
+  "leisure"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "praying",
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_0",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "leisure",
+       "pos": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        9,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        10,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        3,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        3,
+        5
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_1",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 50,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_2",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 45,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_3",
+     "size": [
+      21,
+      26,
+      21
+     ],
+     "priority": 40,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_4",
+     "size": [
+      21,
+      26,
+      21
+     ],
+     "priority": 35,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/a_5",
+     "size": [
+      21,
+      33,
+      21
+     ],
+     "priority": 30,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  },
+  {
+   "variant": "b",
+   "orientation": 0,
+   "tags": [
+    "praying",
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_0",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "leisure",
+       "pos": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        10,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        3,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        3,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        5,
+        10
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        10,
+        5,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        5,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_1",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 50,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        6,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        6,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        6,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        6,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_2",
+     "size": [
+      21,
+      17,
+      21
+     ],
+     "priority": 45,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        4,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        4,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        8,
+        4,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        12,
+        4,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        4,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        4,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        10,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        10,
+        11
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        10,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_3",
+     "size": [
+      21,
+      26,
+      21
+     ],
+     "priority": 40,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        11,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        11,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        11,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        11,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        16,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        16,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        16,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        16,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_4",
+     "size": [
+      21,
+      26,
+      21
+     ],
+     "priority": 35,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        3,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        8,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        8,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        10,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        10,
+        3,
+        11
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        12,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        12,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        3
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        8
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        17,
+        3,
+        17
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        8,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        8,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        8,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        8,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        8,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        13,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        13,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        13,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        13,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        13,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        13,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japanesepagoda/b_5",
+     "size": [
+      21,
+      33,
+      21
+     ],
+     "priority": 30,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        8,
+        3,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        12,
+        3,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        3,
+        12
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        7,
+        18,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        18,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        18,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        18,
+        7
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        18,
+        13
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        13,
+        18,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        9,
+        21,
+        10
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        10,
+        21,
+        9
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        10,
+        21,
+        11
+       ]
+      },
+      {
+       "kind": "torch",
+       "pos": [
+        11,
+        21,
+        10
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

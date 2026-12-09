@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "exile_core:block/fruit/grapefruit_age0"
+    },
+    "age=1": {
+      "model": "exile_core:block/fruit/grapefruit_age1"
+    },
+    "age=2": {
+      "model": "exile_core:block/fruit/grapefruit_age2"
+    },
+    "age=3": {
+      "model": "exile_core:block/fruit/grapefruit_age3"
+    }
+  }
+}

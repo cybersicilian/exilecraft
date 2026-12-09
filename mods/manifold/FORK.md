@@ -206,6 +206,10 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   Every Manifold block is `requiresCorrectToolForDrops`, so the drops also need `data/minecraft/tags/block/mineable/pickaxe.json`, which lists the eight kept blocks (without it no tool was correct and nothing dropped).
 - **Art (#1260).** `manifold:grid_interface` has its own model (`cube_bottom_top`, no facing) and textures, drawn by `python3 tools/textures/fe_machines.py`: a transformer, two copper coils banded in plastic on a laminated nickel core on the sides, two plastic bushings round copper studs on the top (the terminal face), a riveted steel base. Original, by the pack's pixel rules (`tools/textures/README.md`).
 
+- **Cable spans (#1351).** `PowerLinkable.getMaxCableSpan()` (default `DEFAULT_CABLE_SPAN`, 32) is how far a cable may
+  run from a block; `PowerLinkable.spanBetween` takes the shorter end. Satiscraftory's `CableItem` checks it; its
+  transmission tower answers 128, and Exile Compat reads it as a MineTorio circuit wire's reach from a pole.
+
 ## Known gaps (to check in a dev client)
 
 - The multiblock GUI preview's framing and lighting were set by reasoning, not by eye (TODO in
