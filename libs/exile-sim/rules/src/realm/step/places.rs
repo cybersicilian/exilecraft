@@ -52,7 +52,9 @@ fn realm_roads(x: &mut Ctx) {
         for f in feeder::feeds(std::slice::from_ref(&realm.group), |a, b| f64::from(ix.geo.road_hops(a, b))) {
             for w in ix.geo.way(f.from, f.to).windows(2) {
                 let (lo, hi) = (w[0].min(w[1]), w[0].max(w[1]));
-                let link = ix.geo.land(lo).link(hi).expect("a way runs over links");
+                // A survey can leave a link one way only, and the way may have walked it from the higher land: read it
+                // either way round (it panicked a world's history at season 504, 2026-12-08).
+                let Some(link) = ix.geo.land(lo).link(hi).or_else(|| ix.geo.land(hi).link(lo)) else { continue };
                 let kind = if link.crossing == Crossing::Bridge { SiteKind::Bridge } else { SiteKind::Road };
                 let builder = ix.barony(lo).map_or(&top.culture, |b| &b.culture).clone();
                 let road = Plan { to: Some(hi), ..Plan::new(kind, lo, None, link.feature, builder, None) };

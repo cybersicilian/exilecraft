@@ -78,6 +78,12 @@ public final class SimClient implements SimService, AutoCloseable {
     private static final long MAX_WAIT_MS = 60_000;
     /** Looks at an unmoving history before asking for it again. */
     private static final int STALLED = 10;
+    /**
+     * Times an unmoving history is asked for again before the client gives it up as refused: a module that fails the
+     * same season every time (a panic rolls the slice back) would otherwise hold the world's start forever. The world
+     * then goes on without it and asks again at its next start, where a fixed module picks the history up.
+     */
+    private static final int KICKS = 6;
 
     private final Wires wires;
     private final Consumer<String> log;
@@ -111,6 +117,8 @@ public final class SimClient implements SimService, AutoCloseable {
     private boolean opened;
     private int progress = -1;
     private int unmoved;
+    /** Times the history was asked for again since it last moved. */
+    private int kicks;
 
     public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs) {
         this(wires, save, log, retryMs, () -> System.getenv("EXILE_SIM_KEY"));
@@ -364,9 +372,14 @@ public final class SimClient implements SimService, AutoCloseable {
         int until = (int) number(row.get(), "until");
         if (turn < until) {
             unmoved = turn == progress ? unmoved + 1 : 0;
+            if (turn != progress) kicks = 0;
             progress = turn;
             if (unmoved >= STALLED && asked != null) {
                 unmoved = 0;
+                if (++kicks > KICKS) {
+                    throw new Refused("the history stands still at season " + turn + " of " + until
+                            + "; the module fails there every time (read the database's logs)");
+                }
                 admit();
                 done(wire.call("create_world", List.of(NAME, json(asked))));
             }

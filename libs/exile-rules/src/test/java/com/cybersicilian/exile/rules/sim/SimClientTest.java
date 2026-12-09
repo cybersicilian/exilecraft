@@ -96,6 +96,17 @@ class SimClientTest {
     }
 
     @Test
+    void aHistoryThatNeverMovesIsGivenUpNotWaitedOnForever() {
+        ledger.stuckAt = 2;   // a module that fails the same season every time
+        SimClient c = client(Save.NEW);
+        RealmFixture.Setup f = RealmFixture.setup(1, 12);
+        c.make(new SimService.Spec(f.config(), f.lands(), List.of(), 3, 4, Optional.empty()));
+        until(c, () -> c.status().state() == SimService.State.REFUSED);
+        assertTrue(c.status().why().contains("season 2 of 4"), c.status().why());
+        assertTrue(opened.isEmpty());
+    }
+
+    @Test
     void aWorldIsMadeAndItsSeasonsTurn() {
         SimClient c = made();
         assertEquals("secret", c.save().token());

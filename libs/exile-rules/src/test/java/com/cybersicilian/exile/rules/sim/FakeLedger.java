@@ -30,6 +30,8 @@ final class FakeLedger implements SimWire {
     int turn;
     int until;
     int oldest;
+    /** The season a history stops at, as a module that panics there would leave it; -1 for none. */
+    int stuckAt = -1;
     private int shown = -1;
 
     @Override
@@ -48,7 +50,7 @@ final class FakeLedger implements SimWire {
                 worlds++;
                 until = 4;
                 RealmState s = RealmFixture.setup(1, 12).genesis();
-                for (states.put(0, s); turn < until; ) states.put(++turn, s = Apply.fold(s, List.of()));
+                for (states.put(0, s); turn < until && turn != stuckAt; ) states.put(++turn, s = Apply.fold(s, List.of()));
             }
             case "open" -> {
                 int to = (int) args.get(1);

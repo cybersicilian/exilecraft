@@ -82,7 +82,10 @@ final class Places {
                 for (int i = 0; i + 1 < way.size(); i++) {
                     LandId lo = way.get(i).compareTo(way.get(i + 1)) < 0 ? way.get(i) : way.get(i + 1);
                     LandId hi = lo.equals(way.get(i)) ? way.get(i + 1) : way.get(i);
-                    Land.Link link = ix.geo.land(lo).link(hi).orElseThrow();
+                    // A survey can leave a link one way only, and the way may have walked it from the higher land.
+                    Optional<Land.Link> either = ix.geo.land(lo).link(hi).or(() -> ix.geo.land(hi).link(lo));
+                    if (either.isEmpty()) continue;
+                    Land.Link link = either.get();
                     Site.Plan road = new Site.Plan(link.crossing() == Land.Crossing.BRIDGE ? Site.Kind.BRIDGE
                             : Site.Kind.ROAD, lo, Optional.of(hi), Optional.empty(), link.feature(),
                             ix.barony(lo).map(Holding::culture).orElse(top.culture()), Optional.empty());
