@@ -11019,3 +11019,19 @@ Defaults under README rule 10; Ian can overrule any.
 3. **The canary is Naturalist's, in Supplementaries' cage**, read by name (no build dependency). In hand or within 8 blocks, it sings on about one mined block in three in good air and never in bad (both damps at 3). It does not die: silence is the cue, as the issue asks.
 4. **The Davy lamp is our item, held in either hand** (Act 1, workbench: iron nuggets, iron bars as the gauze, a copper oil cup). Its flame shows the air at the last mined face: tall and blue in firedamp (it hisses as it flares), low in blackdamp. Belt wear waits on Immersive Lanterns' return (#567); it is not in `pack/mods`.
 5. **Cave-ins need a rock roof within 4 blocks over the face, open 5 or more blocks both ways** (the narrower run counts, so a long drift stands). Mining there may (4% at 5 wide, rising to 30%) sift dust and groan, and 3 seconds later drop the roof round the face as gravel, unless a log or wooden fence stands under the roof within 3 blocks by then.
+
+## Conlang relative clauses: relative.place and relative.mark (#2204, 2026-12-09)
+
+1. **Default `relative.place: after`, `relative.mark` none.** A relative clause goes after its noun unless the seed
+   says `before`; the relative pronoun ("who", "whom", "which", or "that" after a noun when no verb of saying or
+   knowing is on its left) is never said. The mark is the complementizer's notation on the clause's edge word (`x+`
+   or `x-` first, `+x` or `-x` last); a bare word is a particle on the side beside the noun. Hesk is the
+   before-example (`-ne` on the clause's last word, a participle-like ending), Lirenna the after-example (the word
+   `ki` opening the clause).
+2. **Where the clause sits.** Before: ahead of every word of its noun's phrase; after: right behind the whole phrase.
+   The host clause resumes at the next verb group after the clause's own, and keeps its own subject, tense and
+   order around the inserted clause. A subject pronoun takes its noun's number and gender ("the queen who was old":
+   old-F).
+3. **Limits left open.** Reading relatives back into English is its own issue; a comma-set clause, a complement
+   inside a relative, two relatives of one clause in an order English doesn't have, and a verb right after the
+   clause's predicate adjective ("the queen who was old slept") are not handled yet.

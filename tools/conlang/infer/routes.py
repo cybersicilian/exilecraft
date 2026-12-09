@@ -158,6 +158,10 @@ ROUTES: tuple[Route, ...] = (
           "long') said as its own word after the object, or inside the object's phrase"),
     Route("wh", _of("wh"), fixed("in_situ", "front"), "examples: a question word ('what did the king build?') "
           "said where its answer would go, or first in its clause", order_only=True),
+    Route("relative", lambda s: ["relative.place"], fixed("after", "before"), "examples: a relative clause ('the "
+          "king who built the hall') said after its noun or before it", order_only=True),
+    Route("relative", lambda s: ["relative.mark"], forms, "examples: a lone word or ending on the edge of a relative "
+          "clause, beside its noun", ending=True),
     Route("plural_with_count", lambda s: ["plural_with_count"], fixed("yes", "no"),
           "examples: a plural ending after a number, or not"),
     Route("pro_drop", lambda s: ["pro_drop"], fixed("yes", "no"), "examples: subject pronouns left out"),
@@ -176,7 +180,7 @@ ROUTES: tuple[Route, ...] = (
 KNOWN_PARTS = {"gender": {"classes", "default", "marks", "endings", "agree", "on_noun"},
                "complement": {"at", "mark"}, "sandhi": {"link", "glide"}, "question": {"word", "at"},
                "numbers": {"base", "digits", "places", "zero", "join"}, "object": {"complement"},
-               "wh": {"at"}}
+               "wh": {"at"}, "relative": {"place", "mark"}}
 
 
 def ending_keys(s: Spec) -> list[str]:

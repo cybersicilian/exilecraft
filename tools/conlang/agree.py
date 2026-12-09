@@ -77,7 +77,7 @@ def person(s3: Logic, s4: Logic, V: Vocab) -> None:
         s3.term([(m,)], ("fin", 0, 1))
     if g["pro_drop"]:  # the ending says who: a subject pronoun before its verb goes unsaid, if a word agrees
         subj = [("pron",), ("subjc",), ("!", "postv"), ("!", "posspron"), ("!", "npand"), ("!", "p_conj"),
-                ("!", "wh")]  # never one of "he and I", nor "who"
+                ("!", "wh"), ("!", "ropen")]  # never one of "he and I", nor "who", nor a relative "that" (unsaid)
         has = [[("cMAIN",)], [("!", "cMAIN"), ("cBM",)]] + \
               [[("!", "cMAIN"), ("!", "cBM")] + [("!", "c" + x.upper()) for x in modal[:i]] + [("c" + m.upper(),)]
                for i, m in enumerate(modal)]

@@ -55,6 +55,7 @@ also loads. Grammar is `# key: value` lines:
 | `object.complement`, `role.complement` | "left the hall empty": the adjective `after` the object as its own word, or in the object's `phrase`; and the case it takes | after, ess (Hesk) | phrase (Urun) |
 | `complement`, `complementizer` | where a clause of saying or knowing goes: `S`, `X`, `O` or `V` puts it inside the main clause just before that part, `end` after it; the complementizer in affix notation, on the clause's last word (`+x`, `-x`) or first (`x+`, `x-`), whether the English says "that" or not | O, +ya | end, none (`sarn.txt`: V, +ke; `lirenna.txt`: ke+) |
 | `wh.at` | a question word English fronts ("what did the king build?", "where did he sleep?"): `in_situ` says it where its answer would go (the object's place, with the object case; a place's), `front` first in its clause. Back into English a question pronoun is fronted again, with do-support (question adverbs don't read back yet) | in_situ | in_situ (`hesk.txt` in situ, `varr.txt` front) |
+| `relative.place`, `relative.mark` | a relative clause ("the king who built the hall", "the hall that the king built"): `after` its noun's phrase or `before` it; the relative pronoun is never said, and the mark, in the complementizer's notation, goes on the clause's first (`x+`, `x-`) or last (`+x`, `-x`) word (a bare word: beside the noun). Not read back into English yet | after, none | after, none (`hesk.txt`: before, -ne; `lirenna.txt`: after, ki) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -67,9 +68,10 @@ are left for you to give.
 
 ## How the network works
 
-Six encoder blocks and a one-head decoder, described in `program.py`: A reads neighbours and word readings, B
+Seven encoder blocks and a one-head decoder, described in `program.py`: A reads neighbours and word readings, B
 finds clause cuts and governors, C places each word (clause, after the verb or not, governor, case), D finds
-phrase heads, E decides each word (root, endings, said or not) and its sort key, F ranks the keys; the decoder
+phrase heads, E decides each word (root, endings, said or not) and its sort key, R gives a relative clause's words
+their noun's key (`relative.py`), F ranks the keys; the decoder
 reads words out by rank. A language's grammar is only which weights are written: the zone order comes from
 `order`, the slot order in a noun phrase from `np` (`keys.py`), the case bearer from `case_on` and the template
 (`program.bearers`), roots from the lexicon. `words.py` spells the result (endings, sandhi, numbers, coining).
@@ -97,6 +99,10 @@ reads words out by rank. A language's grammar is only which weights are written:
   after-placed clause) 2 more lines. A clause starts at "that" with a verb on each side and a new phrase next, or,
   after a verb of saying or knowing (english.REPORT), at a phrase whose noun has a finite verb next ("told him the
   hall would open"). Ranking nests: a clause's words from the complement's place on wait for it.
+- Relative clauses (2026-12-09): Hesk (before its noun, -ne on the clause's last word) 5 lines and Lirenna (after,
+  opened by ki; the pronoun takes its noun's gender) 5 lines. A relative pronoun opens a clause whose words get
+  their own clause and keep a link to the host clause (`relative.py`); the host resumes at the next verb group, and
+  ranking slots the clause before or behind the host noun's phrase (block R copies the noun's sort key).
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -187,7 +193,7 @@ that differ only in endings share one compiled network and are just re-spelled (
 
 ## Not yet expressible (the switches to add next)
 
-Relative-clause placement (#2204), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list: question words (`wh.at`, #2203, 2026-12-09; examples/hesk.txt in situ, varr.txt front); on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
+Reading relative clauses back into English, a relative clause set off by commas, and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list: relative clauses forward (`relative.place`, `relative.mark`, #2204, 2026-12-09; relative.py; examples/hesk.txt before, lirenna.txt after); question words (`wh.at`, #2203, 2026-12-09; examples/hesk.txt in situ, varr.txt front); on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
 
 ## Register (speaker and listener)
 

@@ -3,7 +3,8 @@ spec (spec.py). No training, no fitting: the same program compiles any spec, and
 order, noun-phrase order, where case goes, its copula and modal words, its roots) enter only as which weights are
 written. Ported from the Urun translator (tools/urun/wsp), which it must still match given Urun's spec.
 
-The network is an encoder of six blocks and a one-head decoder. What each block computes, in native units:
+The network is an encoder of seven blocks and a one-head decoder (relative clauses: relative.py, which adds a few
+heads and terms to A-D, block R between E and F, and two counts to F). What each block computes, in native units:
 
   A  read the neighbours   heads: previous token, next token.  MLP: word readings (is this "cut" a verb or a
                            noun? "near" an adjective or a preposition?), from the word's classes and its neighbours.
@@ -31,6 +32,7 @@ import numpy as np
 
 from nn import DT, Block, HeadBuilder, Layout, Logic, Model
 from keys import build_order, key_size, slots_of
+import relative as rel
 from spec import PERSONS
 from tokens import ASPECTS, DEFS, DERIVS, EVIDS, LEX, MORPH, P, SLOTS, TENSES, Token, Vocab
 
@@ -87,6 +89,8 @@ def layout(V: Vocab) -> Layout:
                     ("pn", len(PERSONS)), ("cpn", len(PERSONS)), ("spn", len(PERSONS)), ("o_pn", len(PERSONS)), ("key", key_size(V.spec)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P)):
         L.add(name, n)
+    rel.add_layout(L, len(V.spec.gender_classes()))
+    rel.add_key_layout(L, key_size(V.spec))
     return L
 
 
@@ -118,7 +122,7 @@ def embed(L: Layout, V: Vocab, toks: list[Token]) -> np.ndarray:
     return x
 
 
-BOS_MEMBERS = {"open", "iopen", "vgopen", "gin", "gout", "hf", "ginn"}  # sets that hold BOS already (it opens the first clause)
+BOS_MEMBERS = {"open", "iopen", "vgopen", "gin", "gout", "hf", "ginn", "rev"}  # sets that hold BOS already (it opens the first clause)
 
 
 def nearest(L: Layout, name: str, member: str, where: str) -> HeadBuilder:
@@ -140,7 +144,7 @@ def block_a(L: Layout) -> Block:
     prev = routes(HeadBuilder(L, "prev").bilinear("pos_oh", "pos_oh", table("prev", B)),
                   "bos>p_bos art>p_art det>p_det can_adj>p_adj num>p_num m_gen>p_gen posspron>p_poss pron>p_pron "
                   "name>p_name casep>p_casep postp>p_postp to>p_to time>p_time pos_oh>prevpos that_w>p_that conj>p_conj "
-                  "comma>p_comma be_pres>p_be be_past>p_be be_base>p_be")
+                  "comma>p_comma be_pres>p_be be_past>p_be be_base>p_be " + rel.A_PREV)
     nxt = routes(HeadBuilder(L, "next").bilinear("pos_oh", "pos_oh", table("next", B)),
                  "be_pres>n_be be_past>n_be be_base>n_be and>n_and can_noun>n_noun can_adj>n_adj slotword>n_slot "
                  "name>n_name num>n_num close>n_close art>n_art det>n_det posspron>n_poss pron>n_pron "
@@ -210,6 +214,7 @@ def block_a(L: Layout) -> Block:
              ("!", "drop_there"), ("!", "demo")], ("R_adv", 0, 1))
     s3.term([("R_v",)], ("vg", 0, 1))
     s3.term([("auxany",)], ("vg", 0, 1))
+    rel.a_terms(s1, s3)
     return Block("A", [prev.build(), nxt.build(), prev2.build()], [s1.build(), s2.build(), s3.build()])
 
 
@@ -228,6 +233,7 @@ def block_b(L: Layout, V: Vocab) -> Block:
     s1.term([("joinconj",), ("lv",), ("rv",)], ("open", 0, 1))
     s1.term([("comma",), ("lv",), ("rv",)], ("open", 0, 1))
     complement_cuts(s1)
+    rel.b_open(s1)
     s2 = Logic(L)
     s2.term([("R_p",), ("!", "open"), ("!", "leadc")], ("R_pf", 0, 1))
     s2.term([("conj",), ("!", "R_p"), ("!", "demo"), ("!", "pron")], ("conjw", 0, 1))
@@ -261,9 +267,11 @@ def block_b(L: Layout, V: Vocab) -> Block:
     for c in V.cases[1:]:  # "of" gives its case (the possessor's) like any case-preposition
         s3.term([("of",), ("case_of", C(c))], ("gc", C(c), 1))
         s3.term([("R_pf",), ("case_of", C(c))], ("gc", C(c), 1))
-    s2.term([("open",), ("!", "copen")], ("iopen", 0, 1))  # a clause of its own, not one said or known
-    question_words(s2)
-    return Block("B", [left.build(), right.build(), ahead.build(), nxt.build()], [s1.build(), s2.build(), s3.build()])
+    s2.term([("open",), ("!", "copen"), ("!", "ropen")], ("iopen", 0, 1))  # a clause of its own, not one said,
+    question_words(s2)                                                        # known or relative
+    rel.b_terms(s2, s3)
+    heads = [left.build(), right.build(), ahead.build(), nxt.build(), rel.b_head(L, nearest).build()]
+    return Block("B", heads, [s1.build(), s2.build(), s3.build()])
 
 
 def question_words(s2: Logic) -> None:
@@ -291,16 +299,18 @@ def complement_cuts(s1: Logic) -> None:
         outs = [("open", 0, 1), ("copen", 0, 1), ("cmpw", 0, 1)]
         # "that" read as a pronoun ("that the") or a determiner ("that John") is neither
         outs += [("m_det", 0, -1)] if f == "n_name" else [("R_n", 0, -1)]
-        s1.term(lits, outs)
+        for not_rel in ([("!", "rcand")], [("rcand",), ("lrep",)]):  # "the hall that the king built" is relative
+            s1.term(lits + not_rel, outs)
     s1.term([("npst",), ("lrep",), ("nn_isn",), ("nn_fin",), ("!", "p_that"), ("!", "p_conj"), ("!", "p_comma"),
-             ("!", "bos")],
+             ("!", "bos"), ("!", "rcand")],
             [("open", 0, 1), ("copen", 0, 1)])
 
 
 def block_c(L: Layout) -> Block:
-    clause = nearest(L, "clause", "open", "upto").route("pos_oh", "clause_oh").route("copen", "incomp")
+    clause = nearest(L, "clause", "open", "upto").const("ropen", -B).route("pos_oh", "clause_oh") \
+        .route("copen", "incomp")  # a relative clause's words are moved to theirs below (relative.c_terms)
     root = nearest(L, "root_clause", "iopen", "upto").route("pos_oh", "root_oh")  # the clause a complement is in
-    hosts = nearest(L, "next_clause", "open", "after").route("copen", "hosts")    # a complement follows this clause
+    hosts = nearest(L, "next_clause", "open", "after").const("ropen", -B).route("copen", "hosts")  # a complement follows
     postv = nearest(L, "verb_seen", "vgopen", "before").route("vmark", "postv")
     outer = routes(nearest(L, "outer_governor", "gout", "before"), "R_pf>z_pp vg>z_obj")
     inner = nearest(L, "inner_governor", "gin", "before").route("gc", "gcase")
@@ -310,9 +320,10 @@ def block_c(L: Layout) -> Block:
     s1 = Logic(L)
     s1.term([("nx_and",), ("!", "nx_open")], ("npand", 0, 1))
     for a in range(P):
-        s1.term([("clause_oh", a), ("!", "bos")], ("clause_r", a, 1))
         s1.term([("root_oh", a), ("!", "bos")], ("root_r", a, 1))
-    return Block("C", [h.build() for h in (clause, postv, outer, inner, ofh, after_n, nxt, root, hosts)], [s1.build()])
+    rel.c_terms(s1)
+    heads = (clause, postv, outer, inner, ofh, after_n, nxt, root, hosts, rel.c_head(L, nearest))
+    return Block("C", [h.build() for h in heads], [s1.build()])
 
 
 def block_d(L: Layout, V: Vocab) -> Block:
@@ -329,7 +340,7 @@ def block_d(L: Layout, V: Vocab) -> Block:
         s1.term([("head_oh", a), ("art",), ("!", "bos")], ("hR_oh", a, 1))
     # who could be the clause's subject: a noun or pronoun outside a place phrase and an of-phrase. A pronoun has
     # its person from the embedding; a noun is third person, plural when it is or when "and" joins it to another.
-    s1.term([("R_n",), ("!", "z_pp"), ("!", "inof"), ("!", "whobj")], ("subjc", 0, 1))
+    s1.term([("R_n",), ("!", "z_pp"), ("!", "inof"), ("!", "whobj"), ("!", "ropo")], ("subjc", 0, 1))
     s1.term([("R_n",), ("z_pp",), ("after_n",), ("!", "postv"), ("!", "inof")], ("subjc", 0, 1))  # "in the hall the queen"
     third = [("R_n",), ("!", "pron"), ("!", "demo")]
     s1.term(third + [("m_pl",), ("!", "npand")], ("pn", PERSONS.index("3pl"), 1))
@@ -340,7 +351,8 @@ def block_d(L: Layout, V: Vocab) -> Block:
             s1.term([("pron",), ("n_two",), ("pn", PERSONS.index(k))], [("pn", PERSONS.index(k), -1),
                                                                          ("pn", PERSONS.index(du), 1)])
     conj = nearest(L, "conjunct", "R_n", "after").route("pn", "cpn")  # the noun or pronoun after "and"
-    return Block("D", [head.build(), inof.build(), conj.build()], [s0.build(), s1.build()])
+    rel.d_terms(s1, len(V.spec.gender_classes()))
+    return Block("D", [head.build(), inof.build(), conj.build(), rel.d_head(L).build()], [s0.build(), s1.build()])
 
 
 def object_complement(L: Layout, V: Vocab) -> Logic:

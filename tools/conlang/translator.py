@@ -11,13 +11,14 @@ from progress import Bar
 from keys import FIELDS, block_f, decoder
 from nn import DT, Model
 from program import block_a, block_b, block_c, block_d, block_e, embed, layout
+from relative import block_r
 from spec import PERSONS, Spec
 from tokens import ASPECTS, DEFS, DERIVS, EVIDS, P, TENSES, Vocab, sentences
 
 
 def compile_spec(s: Spec) -> tuple[Model, Vocab]:
     """Writes every weight; a progress bar shows each stage (there is no training: this is the whole build)."""
-    with Bar(f"writing {s.name}", 9) as bar:
+    with Bar(f"writing {s.name}", 10) as bar:
         V = Vocab.build(s)
         bar.step("vocabulary")
         L = layout(V)
@@ -25,7 +26,8 @@ def compile_spec(s: Spec) -> tuple[Model, Vocab]:
         blocks = []
         for name, make in (("A neighbours", lambda: block_a(L)), ("B clauses", lambda: block_b(L, V)),
                            ("C places", lambda: block_c(L)), ("D phrase heads", lambda: block_d(L, V)),
-                           ("E decisions", lambda: block_e(L, V)), ("F ranking", lambda: block_f(L, s))):
+                           ("E decisions", lambda: block_e(L, V)), ("R relative hosts", lambda: block_r(L)),
+                           ("F ranking", lambda: block_f(L, s))):
             blocks.append(make())
             bar.step("block " + name)
         dec = decoder(L)
@@ -72,7 +74,8 @@ def run(model: Model, V: Vocab, text: str, trace: dict | None = None) -> list[tu
                             definite=pick(f["def"], DEFS), gender=pick(f["gen"], s.gender_classes()),
                             agree=f["agr"][0] > 0.5, person=pick(f["pn"], PERSONS), cfirst=f["cfirst"][0] > 0.5,
                             clast=f["clast"][0] > 0.5, aspect=pick(f["asp"], ASPECTS),
-                            evidence=pick(f["evid"], EVIDS), dual=f["du"][0] > 0.5)
+                            evidence=pick(f["evid"], EVIDS), dual=f["du"][0] > 0.5,
+                            rfirst=f["rfirst"][0] > 0.5, rlast=f["rlast"][0] > 0.5)
         if ws and ws[0][0]:
             ws[0] = (ws[0][0][0].upper() + ws[0][0][1:], ws[0][1])
         out += ws

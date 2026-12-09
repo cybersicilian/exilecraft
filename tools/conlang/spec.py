@@ -53,6 +53,8 @@ DEFAULT_GRAMMAR = {
     "aspect": {"progressive": "", "perfect": ""}, "evidential": {"direct": "", "inferred": "", "reported": ""},
     "object": {"complement": "after"},  # "left the hazel long": the adjective after the object, or in its phrase
     "wh": {"at": "in_situ"},  # "what did the king build?": the question word where its answer goes, or first
+    "relative": {"place": "after", "mark": ""},  # "the king who built the hall": the clause after or before its
+    # noun; the relative pronoun is dropped, the clause marked by `mark` on its edge word (a word, an ending or none)
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
@@ -240,6 +242,15 @@ class Spec:
             return "", ""
         return ("affix", v) if re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v) else ("word", v)
 
+    def relative_mark(self) -> str:
+        """relative.mark in affix notation: x+ or x- on the relative clause's first word, +x or -x on its last. A bare
+        word is a particle on the edge beside the noun: before the clause's first word when the clause follows its
+        noun (after), after its last when it goes before (before)."""
+        m = self.g["relative"]["mark"]
+        if not m or m[0] in "+-" or m[-1] in "+-":
+            return m
+        return m + "+" if self.g["relative"]["place"] == "after" else "+" + m
+
     def np_template(self) -> list[str]:
         """The noun-phrase order with an `art` place when an article is a word: where `np` puts it, or else beside
         det on det's far side from the noun ("all the kings", "kings the all")."""
@@ -376,6 +387,12 @@ def validate(s: Spec) -> None:
     if g["wh"].get("at") not in ("in_situ", "front") or set(g["wh"]) - {"at"}:
         raise ValueError(f"wh.at: in_situ (the question word where its answer would go) or front (first in its "
                          f"clause), not {g['wh'].get('at')!r}")
+    rl = g["relative"]
+    if rl.get("place") not in ("after", "before") or set(rl) - {"place", "mark"} or \
+            not re.fullmatch(r"|-\S+|\S+-|\+\S+|\S+\+|[^\s+-]+", rl.get("mark", "")):
+        raise ValueError(f"relative.place: after or before (the clause after or before its noun), not "
+                         f"{rl.get('place')!r}; relative.mark: a word, an ending as -x, x-, +x or x+, or none, not "
+                         f"{rl.get('mark')!r}")
     for group, names in (("aspect", ASPECTS), ("evidential", EVIDENTIALS)):
         for k, v in g[group].items():
             if k not in names or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
