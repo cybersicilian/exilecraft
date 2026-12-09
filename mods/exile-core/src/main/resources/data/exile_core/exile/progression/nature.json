@@ -9497,6 +9497,36 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:loose_coal",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_copper",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_emerald",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_iron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_tin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_zinc",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:lychee_branch",
       "act": 0,
       "change": "hide"
