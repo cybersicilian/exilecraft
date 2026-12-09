@@ -78,7 +78,6 @@ All lines that say only "run its GameTests" are in the tables below with an empt
 | ☐ | [#1493](https://github.com/cybersicilian/exilecraft/issues/1493) | Create: Molten Metals, 30 metals |
 | ☐ | [#1050](https://github.com/cybersicilian/exilecraft/issues/1050) | Create Propulsion and Clay Soldiers |
 | ☐ | [#2691](https://github.com/cybersicilian/exilecraft/issues/2691) | Chunk generation pass: measure and check identical terrain |
-| ☐ | [#2683](https://github.com/cybersicilian/exilecraft/issues/2683) | Quest tracker: client check |
 
 
 # Every open check on #2489, by area
