@@ -10633,3 +10633,35 @@ port its files for our mods rather than ship the jar. Defaults under README rule
 - **Placed by our world.** Koi and the C&C river clam also in the temperate, warm and wet regions (ponds and slow
   streams); flying fish in warm seas and the barrier reef; bluefish also in the Boundary Seas; the Undergarden's
   gwibling is a cave fish for the Fishing gates (Fishing 10), not open water.
+
+## Inner Ear and Keen Eye verbs: what "about to strike" and "breaks first" mean (#2120, #2143; 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **Pins and Needles takes the flicker from everyone else.** Vanilla flickers every status badge in its last ten
+  seconds; with that left on, the perk would add nothing. Now a badge holds still to its end unless you hold Pins and
+  Needles, which gives back the ten-second flicker (`mixin/EffectEndFlickerMixin`). The inventory's buff tray still
+  shows each time.
+- **Gut Feeling's minute is measured, not looked up.** The client times the calories bar's steps down and pulses it
+  once the next drop into the red (under 10%, where stamina comes back at half speed) is under a minute away, so
+  sprinting brings the warning on sooner. No new packet.
+- **Body Clock reads the local sun:** gold at noon, amber at dawn and dusk, blue at night; nothing in a world with a
+  fixed sky. A waiting level-up draft still turns the diamond red over it.
+- **A Tell is a creature after you and ready:** its target is you and you are in its melee reach, or it is drawing a
+  bow or the like at you, or it is a creeper swelling. Ordinary mobs have no wind-up of their own, so this is the
+  honest signal; bosses keep their own telegraphs. The mark is a red crossed-swords glyph on the panel, no words.
+- **Weak Spot is the unbroken part with the least health left once its hitzone multiplies a blow**, read from the
+  synced crack levels of Exile Frontier's parted mobs and bosses. A creature with no breakable parts shows nothing.
+  Part names are their model ids made plain ("left_shin": Left shin) until a lang key `exile_core.part.<id>` names one.
+
+## Cant and Vigil scripts in their books (2026-12-09, #2209, #2213)
+
+- **The Cant and Vigil each have a generated script**, from `tools/conlang/examples/cant.txt` and `vigil.txt`: sample
+  words coined from the Artificer and Starwatch naming cultures' sounds, the same sounds the game coins their words
+  from, so every word the game writes in either is in the script's letters. Kind and look are what the sounds chose
+  (both abugidas, brushed); only the digraph is set (`qu` for the Cant, `th` for Vigil).
+- **Scripts are for writing, not speech.** A tongue's file names its `script`; a book or letter in it writes the words
+  the reader doesn't know in that script's half-size line font. Speech bubbles keep those words in our letters, so a
+  heard word can still be learned by its sound. Words known or guessed stay in plain letters, as before.
+- **Urun names no script.** It keeps its hand-made runes on its stones and posts (Ian's card, 2026-12-04); the
+  generated Urun script stays installed and unused.

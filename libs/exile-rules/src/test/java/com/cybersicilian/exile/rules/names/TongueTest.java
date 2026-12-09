@@ -102,6 +102,29 @@ class TongueTest {
         assertEquals(Tongue.Sense.FOREIGN, t.hear("wildfire", rank - 0.2, 0.1).getFirst().sense());
     }
 
+    /** A tongue's books are written in its script (#2209, #2213): every word it coins must be in the script's letters. */
+    @Test
+    void aTongueWithAScriptWritesEveryWordInIt() throws IOException {
+        int scripted = 0;
+        for (Tongue t : TONGUES.values()) {
+            if (t.script().isEmpty()) continue;
+            scripted++;
+            String json = Files.readString(DIR.resolve("../../scripts/" + t.script() + ".json"));
+            Script s = Script.generated(json);
+            java.util.Set<String> chars = new java.util.HashSet<>(List.of(" "));
+            for (Object u : GeneratedScript.list(GeneratedScript.map(com.cybersicilian.exile.rules.judge.Json.parse(json), "script").get("units"), "units")) {
+                chars.add(GeneratedScript.chr(GeneratedScript.map(u, "a unit").get("char")));
+            }
+            for (String w : LINE.split("\\W+")) {
+                String spelled = s.spell(t.word(w));
+                spelled.codePoints().forEach(c -> assertTrue(chars.contains(Character.toString(c)),
+                        t.id() + ": " + t.word(w) + " spells " + Character.toString(c) + ", which " + t.script() + " lacks"));
+            }
+        }
+        assertEquals(2, scripted, "the Cant and Vigil are written in their scripts; Urun keeps its runes");
+        assertTrue(TONGUES.get("urun").script().isEmpty());
+    }
+
     @Test
     void eitherRoadLeadsAllTheWay() {
         assertEquals(0, Fluency.known(1, 0, 0));

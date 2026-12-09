@@ -1,5 +1,6 @@
 {
   "name": "Vigil",
+  "script": "vigil",
   "culture": "starwatch",
   "cultures": [
     "starwatch"
