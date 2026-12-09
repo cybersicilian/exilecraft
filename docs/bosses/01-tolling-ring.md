@@ -392,6 +392,9 @@ has the generator pattern), placeholders are vanilla `BELL_BLOCK` and `BELL_RESO
 | `line_contract` | A grinding chord as the toll line moves in |
 | `stroke`, `the_hour` | The tenor's stroke, lower than any toll; the Hour, all bells and the tenor at once |
 | `star_fall` | A distant whistle, and a far thump about 3 seconds later |
+| `drop_iron` | The drop's slam into the floor, iron on stone (stand-in anvil landing, #2163) |
+| `crash_iron`, `hoop_crack` | The crash's iron when it falls dead; its hoop cracking at the joints (stand-ins: anvil landing, anvil breaking) |
+| `swoop_rush` | The swoop's dive, a rush of air through the bells (stand-in phantom swoop, in the clip's effects) |
 
 ## Build plan
 

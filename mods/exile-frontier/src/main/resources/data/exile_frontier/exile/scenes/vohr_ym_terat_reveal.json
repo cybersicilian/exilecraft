@@ -13,14 +13,14 @@
     {"t": 12, "eye": true, "cut": true}
   ],
   "cues": [
-    {"t": 0,   "sound": "minecraft:block.chain.place", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 1.8},
-    {"t": 0.5, "sound": "minecraft:block.bell.resonate", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
-    {"t": 3.8, "sound": "minecraft:block.chain.hit", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.5},
-    {"t": 4.8, "sound": "minecraft:block.chain.hit", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.45},
-    {"t": 5.7, "sound": "minecraft:block.chain.hit", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.4},
-    {"t": 6,   "sound": "minecraft:entity.phantom.flap", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 0,   "sound": "exile_frontier:entity.vohr_ym_terat.fare", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 1.8},
+    {"t": 0.5, "sound": "exile_frontier:entity.vohr_ym_terat.toll", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 3.8, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 4.8, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.45},
+    {"t": 5.7, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.4},
+    {"t": 6,   "sound": "exile_frontier:entity.vohr_ym_terat.swirl", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
     {"t": 8,   "card": "entity.exile_frontier.vohr_ym_terat", "under": "entity.exile_frontier.vohr_ym_terat.epithet", "length": 4},
-    {"t": 10,  "sound": "minecraft:entity.player.attack.sweep", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
-    {"t": 10,  "sound": "minecraft:block.bell.use", "at": "anchor", "source": "hostile", "volume": 0.8, "pitch": 0.6}
+    {"t": 10,  "sound": "exile_frontier:entity.vohr_ym_terat.sweep", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 10,  "sound": "exile_frontier:entity.vohr_ym_terat.reap", "at": "anchor", "source": "hostile", "volume": 0.8, "pitch": 0.6}
   ]
 }

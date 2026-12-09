@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -396,7 +397,7 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
                 BossImpact.shake(level, spot, 18.0, 0.4F, 12);
                 level.sendParticles(FX.get("stormcloud"), spot.x, spot.y + 0.2, spot.z, 14, 0.8, 0.1, 0.8, 0.06);
                 level.sendParticles(FX.get("filings"), spot.x, spot.y + 0.4, spot.z, 12, 0.5, 0.2, 0.5, 0.15);
-                level.playSound(null, spot.x, spot.y, spot.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.0F, 0.5F);
+                BossSound.play(level, spot, "entity.gale_orrery.planet_thud", 2.0F, 0.5F);
             }
         } else if (modeTicks >= drop + LIES) {
             level.sendParticles(FX.get(look() == 1 ? "cobalt_chip" : "copper_chip"), getX(), getY() + 0.45, getZ(),

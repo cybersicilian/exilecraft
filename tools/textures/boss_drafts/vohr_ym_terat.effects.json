@@ -103,26 +103,26 @@
     "idle": [
       {
         "t": 2.3,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.0,
         "pitch": 0.6,
         "note": "her head skips sideways in dropped frames, a doll's joint going too far"
       },
       {
         "t": 2.45,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 0.8,
         "pitch": 0.55
       },
       {
         "t": 2.6,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 0.8,
         "pitch": 0.5
       },
       {
         "t": 6.4,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.0,
         "pitch": 0.7,
         "note": "and is back in one frame"
@@ -154,7 +154,7 @@
           1.4
         ],
         "every": 0.2,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 0.6,
         "pitch": 1.9,
         "note": "a bourrée: pointe tapping the boards, far too light and quick for her size"
@@ -201,14 +201,14 @@
     "shadow_reap": [
       {
         "t": 0.1,
-        "sound": "minecraft:entity.player.breath",
+        "sound": "exile_frontier:entity.vohr_ym_terat.reap_windup",
         "volume": 1.2,
         "pitch": 0.5,
         "note": "a long indrawn breath"
       },
       {
         "t": 0.5,
-        "sound": "minecraft:item.trident.riptide_1",
+        "sound": "exile_frontier:entity.vohr_ym_terat.draw",
         "volume": 1.4,
         "pitch": 0.5,
         "note": "the scythe goes up, whetted"
@@ -226,20 +226,20 @@
       },
       {
         "t": 1.0,
-        "sound": "minecraft:block.grindstone.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.whet",
         "volume": 1.2,
         "pitch": 1.6,
         "note": "the line is set"
       },
       {
         "t": 1.5,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.5
       },
       {
         "t": 1.5,
-        "sound": "minecraft:block.bell.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.reap",
         "volume": 1.6,
         "pitch": 0.6,
         "note": "the cut rings in the floor"
@@ -273,7 +273,7 @@
     "sweep": [
       {
         "t": 0.05,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.5,
         "note": "the torso winds round further than a body turns"
@@ -291,7 +291,7 @@
       },
       {
         "t": 0.82,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.6
       },
@@ -314,13 +314,13 @@
     "sweep2": [
       {
         "t": 0.05,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.5
       },
       {
         "t": 0.72,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.6
       },
@@ -333,7 +333,7 @@
       },
       {
         "t": 1.32,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.75,
         "note": "the return"
@@ -360,33 +360,33 @@
     "turning": [
       {
         "t": 0.1,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.6,
         "pitch": 0.45,
         "note": "the head creaks round"
       },
       {
         "t": 0.33,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.6,
         "pitch": 0.4
       },
       {
         "t": 0.56,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.6,
         "pitch": 0.35
       },
       {
         "t": 0.8,
-        "sound": "minecraft:block.bone_block.break",
+        "sound": "exile_frontier:entity.vohr_ym_terat.snap",
         "volume": 1.4,
         "pitch": 0.6,
         "note": "the elbow goes the wrong way"
       },
       {
         "t": 1.0,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.55
       },
@@ -399,7 +399,7 @@
       },
       {
         "t": 1.42,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.6,
         "pitch": 1.2,
         "note": "and snaps back"
@@ -408,7 +408,7 @@
     "long_step": [
       {
         "t": 0.5,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.6,
         "note": "the leg unfolds, too long"
@@ -426,13 +426,13 @@
       },
       {
         "t": 1.2,
-        "sound": "minecraft:item.mace.smash_ground",
+        "sound": "exile_frontier:entity.vohr_ym_terat.stomp",
         "volume": 1.8,
         "pitch": 0.7
       },
       {
         "t": 1.2,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 2.0,
         "pitch": 0.5,
         "note": "the foot lands like a dancer's, too heavy now"
@@ -458,7 +458,7 @@
     "pierce": [
       {
         "t": 0.55,
-        "sound": "minecraft:item.trident.riptide_1",
+        "sound": "exile_frontier:entity.vohr_ym_terat.spike_pull",
         "volume": 1.4,
         "pitch": 1.4,
         "note": "the spike drawn up out of her like a blade from its scabbard"
@@ -485,7 +485,7 @@
       },
       {
         "t": 1.3,
-        "sound": "minecraft:item.trident.throw",
+        "sound": "exile_frontier:entity.vohr_ym_terat.spike_throw",
         "volume": 2.0,
         "pitch": 0.7,
         "note": "a thrown spear"
@@ -499,14 +499,14 @@
       },
       {
         "t": 2.55,
-        "sound": "minecraft:item.trident.return",
+        "sound": "exile_frontier:entity.vohr_ym_terat.spike_catch",
         "volume": 1.6,
         "pitch": 0.8,
         "note": "back in her hand"
       },
       {
         "t": 3.0,
-        "sound": "minecraft:block.anvil.place",
+        "sound": "exile_frontier:entity.vohr_ym_terat.spike_drive",
         "volume": 1.4,
         "pitch": 1.4,
         "note": "driven back down through the shadow"
@@ -522,7 +522,7 @@
     "lights_out": [
       {
         "t": 0.2,
-        "sound": "minecraft:ambient.cave",
+        "sound": "exile_frontier:entity.vohr_ym_terat.lights_out",
         "volume": 1.6,
         "pitch": 0.6,
         "note": "a theatre's hush"
@@ -540,20 +540,20 @@
       },
       {
         "t": 1.9,
-        "sound": "minecraft:block.candle.extinguish",
+        "sound": "exile_frontier:entity.vohr_ym_terat.gutter",
         "volume": 2.0,
         "pitch": 0.6
       },
       {
         "t": 2.0,
-        "sound": "minecraft:block.respawn_anchor.deplete",
+        "sound": "exile_frontier:entity.vohr_ym_terat.snuff",
         "volume": 2.0,
         "pitch": 0.6,
         "note": "every flame gutters at once"
       },
       {
         "t": 2.05,
-        "sound": "minecraft:entity.player.attack.knockback",
+        "sound": "exile_frontier:entity.vohr_ym_terat.clap",
         "volume": 2.0,
         "pitch": 1.4,
         "note": "a single clap"
@@ -580,27 +580,27 @@
           4.45
         ],
         "every": 0.6,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.4,
         "pitch": 0.4,
         "note": "her head snaps on ahead of her turning body"
       },
       {
         "t": 4.6,
-        "sound": "minecraft:entity.player.breath",
+        "sound": "exile_frontier:entity.vohr_ym_terat.reap_windup",
         "volume": 1.6,
         "pitch": 0.4
       },
       {
         "t": 5.0,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.great_reap",
         "volume": 2.0,
         "pitch": 0.4,
         "note": "the scythe drawn round a full circle"
       },
       {
         "t": 5.05,
-        "sound": "minecraft:entity.wither.shoot",
+        "sound": "exile_frontier:entity.vohr_ym_terat.great_reap_rush",
         "volume": 1.2,
         "pitch": 0.5
       },
@@ -628,27 +628,27 @@
     "unpaid": [
       {
         "t": 0.0,
-        "sound": "minecraft:block.note_block.chime",
+        "sound": "exile_frontier:entity.vohr_ym_terat.unpaid",
         "volume": 1.6,
         "pitch": 0.6,
         "note": "a music box"
       },
       {
         "t": 0.25,
-        "sound": "minecraft:block.note_block.chime",
+        "sound": "exile_frontier:entity.vohr_ym_terat.unpaid",
         "volume": 1.4,
         "pitch": 0.53
       },
       {
         "t": 0.55,
-        "sound": "minecraft:block.note_block.chime",
+        "sound": "exile_frontier:entity.vohr_ym_terat.unpaid",
         "volume": 1.2,
         "pitch": 0.5,
         "note": "winding down"
       },
       {
         "t": 0.18,
-        "sound": "minecraft:block.bamboo_wood.fall",
+        "sound": "exile_frontier:entity.vohr_ym_terat.strings_cut",
         "volume": 1.8,
         "pitch": 0.5,
         "note": "the strings are cut"
@@ -663,27 +663,27 @@
       },
       {
         "t": 1.9,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.6,
         "pitch": 0.5,
         "note": "the head is hauled up first"
       },
       {
         "t": 2.1,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.3,
         "pitch": 0.6,
         "note": "then the wrists"
       },
       {
         "t": 2.3,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.3,
         "pitch": 0.45
       },
       {
         "t": 2.45,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.6,
         "pitch": 0.7,
         "note": "the legs snap straight"
@@ -692,13 +692,13 @@
     "stamp": [
       {
         "t": 0.6,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 2.0,
         "pitch": 0.4
       },
       {
         "t": 0.6,
-        "sound": "minecraft:block.bell.resonate",
+        "sound": "exile_frontier:entity.vohr_ym_terat.toll",
         "volume": 1.0,
         "pitch": 1.4
       },
@@ -726,26 +726,26 @@
       },
       {
         "t": 3.8,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.8,
         "pitch": 0.45,
         "note": "her head turns before her body does"
       },
       {
         "t": 4.8,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.8,
         "pitch": 0.4
       },
       {
         "t": 5.7,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.8,
         "pitch": 0.35
       },
       {
         "t": 6.0,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.6,
         "pitch": 1.4
       },
@@ -755,7 +755,7 @@
           8.0
         ],
         "every": 0.5,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.2,
         "pitch": 1.6
       },
@@ -772,13 +772,13 @@
       },
       {
         "t": 9.6,
-        "sound": "minecraft:item.trident.riptide_1",
+        "sound": "exile_frontier:entity.vohr_ym_terat.draw",
         "volume": 1.6,
         "pitch": 0.5
       },
       {
         "t": 10.0,
-        "sound": "minecraft:block.bell.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.reap",
         "volume": 2.0,
         "pitch": 0.5,
         "note": "the scythe is up"
@@ -794,20 +794,20 @@
     "death": [
       {
         "t": 0.2,
-        "sound": "minecraft:block.note_block.chime",
+        "sound": "exile_frontier:entity.vohr_ym_terat.music_box",
         "volume": 1.4,
         "pitch": 0.5
       },
       {
         "t": 1.35,
-        "sound": "minecraft:block.chain.break",
+        "sound": "exile_frontier:entity.vohr_ym_terat.spike_snap",
         "volume": 1.4,
         "pitch": 0.6,
         "note": "the spike slides up out of her"
       },
       {
         "t": 1.6,
-        "sound": "minecraft:block.bell.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.mask",
         "volume": 2.0,
         "pitch": 1.6,
         "note": "the mask rings on stone"
@@ -826,7 +826,7 @@
       },
       {
         "t": 2.2,
-        "sound": "minecraft:block.wool.fall",
+        "sound": "exile_frontier:entity.vohr_ym_terat.death",
         "volume": 2.0,
         "pitch": 0.5,
         "note": "a curtain falling"
@@ -844,7 +844,7 @@
     "sweep_back": [
       {
         "t": 0.05,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.45,
         "note": "she coils further round"
@@ -862,7 +862,7 @@
       },
       {
         "t": 0.52,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.6
       },
@@ -885,14 +885,14 @@
     "sweep_held": [
       {
         "t": 0.55,
-        "sound": "minecraft:block.grindstone.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.whet",
         "volume": 1.4,
         "pitch": 0.6,
         "note": "a whetstone drawn along the blade, held"
       },
       {
         "t": 0.9,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.0,
         "pitch": 0.6,
         "note": "one finger twitches"
@@ -910,7 +910,7 @@
       },
       {
         "t": 1.22,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.6
       },
@@ -933,7 +933,7 @@
     "pirouette": [
       {
         "t": 0.3,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.2,
         "pitch": 1.6,
         "note": "up on one toe"
@@ -951,7 +951,7 @@
       },
       {
         "t": 0.68,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.7
       },
@@ -973,7 +973,7 @@
       },
       {
         "t": 1.2,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.45,
         "note": "her body turns back under her head"
@@ -982,19 +982,19 @@
     "feint": [
       {
         "t": 0.05,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.2,
         "pitch": 0.5
       },
       {
         "t": 0.3,
-        "sound": "minecraft:block.grindstone.use",
+        "sound": "exile_frontier:entity.vohr_ym_terat.whet",
         "volume": 1.0,
         "pitch": 0.8
       },
       {
         "t": 0.7,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.4,
         "pitch": 0.7,
         "note": "upright in a frame, the head cocked: the cut that never comes"
@@ -1003,7 +1003,7 @@
     "bow": [
       {
         "t": 0.4,
-        "sound": "minecraft:block.note_block.chime",
+        "sound": "exile_frontier:entity.vohr_ym_terat.music_box",
         "volume": 1.6,
         "pitch": 0.55,
         "note": "a music box's single note"
@@ -1018,7 +1018,7 @@
       },
       {
         "t": 1.4,
-        "sound": "minecraft:block.bamboo_wood_door.open",
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
         "volume": 1.4,
         "pitch": 0.6,
         "note": "upright in a frame"
@@ -1027,14 +1027,14 @@
     "fouette": [
       {
         "t": 0.3,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.2,
         "pitch": 1.6,
         "note": "the preparation"
       },
       {
         "t": 0.45,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.0,
         "pitch": 1.8,
         "note": "the leg whips out"
@@ -1052,7 +1052,7 @@
       },
       {
         "t": 0.68,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.7
       },
@@ -1074,7 +1074,7 @@
       },
       {
         "t": 1.1,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.0,
         "pitch": 1.8,
         "note": "the leg whips out"
@@ -1092,7 +1092,7 @@
       },
       {
         "t": 1.33,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.7999999999999999
       },
@@ -1114,7 +1114,7 @@
       },
       {
         "t": 1.75,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.0,
         "pitch": 1.8,
         "note": "the leg whips out"
@@ -1132,7 +1132,7 @@
       },
       {
         "t": 1.98,
-        "sound": "minecraft:entity.player.attack.sweep",
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
         "volume": 2.0,
         "pitch": 0.8999999999999999
       },
@@ -1154,7 +1154,7 @@
       },
       {
         "t": 2.4,
-        "sound": "minecraft:block.bamboo_wood.step",
+        "sound": "exile_frontier:entity.vohr_ym_terat.step",
         "volume": 1.4,
         "pitch": 1.4,
         "note": "closed in fifth"

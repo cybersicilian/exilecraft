@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.kaplan;
 
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
@@ -9,7 +10,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
@@ -96,7 +96,7 @@ final class SpanBays {
                 if (timer[b] % 5 == 0) sift(level, arena, b);
                 if (timer[b] % 20 == 0) {
                     Vec3 at = new Vec3(arena.x(), arena.walkY(), arena.bayZ(b));
-                    level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 3.0F, 0.5F);
+                    BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_creak", SoundSource.BLOCKS, 3.0F, 0.5F);
                 }
                 if (--timer[b] <= 0) fall(level, b);
             } else if (state[b] == Bay.RELAYING && --timer[b] <= 0) {
@@ -127,8 +127,8 @@ final class SpanBays {
         Vec3 at = new Vec3(arena.x(), arena.walkY() - 1, arena.bayZ(bay));
         level.sendParticles(FX.get("char_flake"), at.x, at.y, at.z, 120, KaplanArena.SPAN_HALF / 2.0, 0.5,
                 KaplanArena.BAY / 2.0, 0.05);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 4.0F, 0.5F);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 2.0F, 0.6F);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_fall", SoundSource.BLOCKS, 4.0F, 0.5F);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_crash", SoundSource.BLOCKS, 2.0F, 0.6F);
         if (count() < LEAST) relay(level, oldestGap());
         him.bayFell(level, bay);
     }
@@ -146,7 +146,7 @@ final class SpanBays {
         state[bay] = Bay.RELAYING;
         timer[bay] = RELAY;
         Vec3 at = new Vec3(him.arena().x(), him.arena().walkY(), him.arena().bayZ(bay));
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 4.0F, 0.5F);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.hoist", SoundSource.BLOCKS, 4.0F, 0.5F);
     }
 
     /** The whole Span as it was, at once (a reset, a win); with its keys back in unless {@code pinned} is false. */
@@ -187,7 +187,7 @@ final class SpanBays {
         keys[bay] = ALL_KEYS;
         pin(level, bay, true);
         Vec3 at = new Vec3(him.arena().x(), him.arena().walkY(), him.arena().bayZ(bay));
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 4.0F, 0.6F);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_set", SoundSource.BLOCKS, 4.0F, 0.6F);
     }
 
     /**

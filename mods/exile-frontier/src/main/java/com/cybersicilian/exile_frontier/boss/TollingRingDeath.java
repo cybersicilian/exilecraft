@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -49,7 +50,7 @@ final class TollingRingDeath {
         int bell = time / SILENT_EVERY - 1;
         if (time % SILENT_EVERY == 0 && bell >= 0 && bell < TollingRingBells.COUNT) lastNote(level, bell);
         if (time == CRACK) {
-            ring.playSound(SoundEvents.ANVIL_DESTROY, 1.6F, 0.7F);
+            ring.playSound(BossSound.event("boss.tolling_ring.hoop_crack"), 1.6F, 0.7F);
             BossImpact.shake(level, ring.position(), 20.0, 0.2F, 12);
         }
         if (time == DROP) {
@@ -92,7 +93,7 @@ final class TollingRingDeath {
         level.sendParticles(FX.get("dust"), at.x, at.y + 0.3, at.z, 40, 2.5, 0.2, 2.5, 0.05);
         level.sendParticles(FX.get("shard"), at.x, at.y + 0.8, at.z, 30, 2.0, 0.5, 2.0, 0.2);
         level.sendParticles(FX.get("flake"), at.x, at.y + 1.0, at.z, 30, 2.5, 0.6, 2.5, 0.08);
-        ring.playSound(SoundEvents.ANVIL_LAND, 3.0F, 0.45F);
+        ring.playSound(BossSound.event("boss.tolling_ring.crash_iron"), 3.0F, 0.45F);
         ring.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5F, 0.6F);
         ring.playSound(SoundEvents.BELL_BLOCK, 6.0F, 0.5F); // the last toll
         ring.playSound(SoundEvents.BELL_RESONATE, 4.0F, 0.45F);

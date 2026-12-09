@@ -389,6 +389,12 @@ All under `exile_frontier:entity.slag_regent.*`, subtitled.
 | `flue_thoomp` / `mortar_land` | a mortar cough / a heavy splat and sizzle (stand-ins: a low firework launch with a didgeridoo note up a minor chord per stack in the clip; a fire charge and lava pop where a jet bursts) |
 | `overpour` / `crucible_rise` | the furnace at full draught / a rising whistle |
 | `block.damper.crank` / `.wheel_warn` / `.open` / `.shut` | a ratcheting wheel / a hard rattle / a bang and a roar / a clank and quiet |
+| `slag_hiss` / `slag_pop` | slag setting and burning a foot / a hot pool bubbling (`RegentSlagBlock`; stand-ins lava extinguish / lava pop, #2163) |
+| `organ_wheeze` / `crust_crack` | the death's organ wheezing out stack by stack / its crust ticking and cracking as it cools (`deathBeat`; stand-ins fire out / basalt breaking) |
+| `phase_roar` | its phase change, the furnace roaring (stand-in blaze ambience) |
+
+A boss with no ambient call roars `exile_frontier:boss.phase_roar` at a phase change (`FrontierBoss.phaseBeat`;
+stand-in ravager roar, #2163).
 
 ## Build plan
 

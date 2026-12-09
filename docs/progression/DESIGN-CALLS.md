@@ -10511,3 +10511,50 @@ Ian, 2026-12-09, of Flowing Fluids: "ooh we like this too". Its one verb: placed
 - **Its farmland drain off**: FieldWater (#475) owns field water. Animal breeding drinking water stays.
 - **Flowing texture shown, full speed; players and boats pushed**: its defaults hide the flowing texture and halve the push, which would undo our streams' look and currents.
 - **Its part buckets are ours too**: Core reads its eighths as a part bucket, so a puddle never stands in for a whole one. Pouring and FieldWater in eighths: #2895.
+
+
+## Boss sounds: own events now, stand-ins behind them (#2070, #2163, #2200, 2026-12-09)
+
+Every boss sound the code, clips and scenes play is the boss's own event (`exile_frontier:entity.<boss>.*`,
+`boss.tolling_ring.*`, `boss.phase_roar`), played through `boss/fx/BossSound`. Each event stands in for one vanilla
+sound in `sounds.json` (its `_doc` says "Stand-in until its own .ogg"), at the same volume and pitch as before, so the
+fights sound as they did until the `.ogg` files are made; then only `sounds.json` changes. Why not the `.ogg` files
+now: `tools/sounds/*.py` need `soundfile` or an ffmpeg with libvorbis, and this machine's ffmpeg has only the
+experimental stereo-only Vorbis encoder (positional sounds must be mono). Themes B23 (Vohr Ym Terat) and B24 (Kaplan,
+80 bpm) are pushed from each reveal's first frame and play nothing until Ian cuts them from Suno (`docs/music.md`).
+
+## Specimen case and Effortless Building caps (2026-12-09, #2148, #2186)
+
+- **An insect is a Systema class.** The specimen case takes a critter page whose Systema class is Insecta; its family
+  is the Systema's family rank. Caterpillars and other forms pin as their species' page. Spiders and other
+  non-insects are refused (why-mark: wrong thing).
+- **A collection is one case.** A case holding every species of a family is a collection; a family larger than a case
+  (Nymphalidae) completes with any six of its species. It pays `exile_core:insect_collection` (Curating, 10 + 5 per
+  species counted) once per player and family. A first pin of a species pays the frame's `exile_core:curate` and one
+  bestiary study. Collector rises through Curating, its skill.
+- **Pins are for good.** A pinned insect is dead, so nothing unpins; the case keeps its pins on its item when broken
+  (KeepsState). The dye and reagent uses of a collector's surplus (#2148 "Joins") stay with their own issues.
+- **Oak first.** The case is registered in oak only; the per-wood set (rule 3) follows the crate list
+  (`StorageRegistry.WOODS` + `PackWoodCrates.IDS`) once its models and recipes are generated.
+- **Effortless Building is capped, not configured.** Its server config is per world, so the pack cannot ship it; Core
+  lowers each survival getter to `BuildingCaps` by Construction level (0: 3 blocks, 3 per axis, reach 6; 99: 1024
+  blocks, 48 per axis, reach 32), and the world's config stays the ceiling. Every mode (rulers, replace, mirror,
+  array) is open from the start; only its size is earned. Creative is uncapped.
+
+## Core-faction order lines and standings as data (#2111, #2112, 2026-12-09)
+
+- **Beats around the crisis.** A core faction's order file (`legends/orders/<id>.json`) holds one beat per act band
+  (I 0-2, II 3-4, III 5-6, IV 7-8, V 9-Afterlight). The Director's crisis goes before the beat of `crisis_band`
+  (default IV); the Crown has no band-IV beat, so its crisis is that band. Roles are cast per world by named picks
+  (`story/OrderCast`: seat, home, town, march, rival, neighbour, site:KIND, ruin, heirloom, beast, ring:N, far), nearest
+  the house's seat first.
+- **Choices inside a line.** A beat may end in a choice (`Undertaking.choice`). When beats follow the crisis, the
+  crisis's endings become its last step's choice and the last beat's choice ends the line. Checks: authored beats do
+  not count toward the seven undertakings; a step's choice needs two endings by different verbs.
+- **Core factions are not peoples' files.** The core factions live in `legends/core_factions/`, not
+  `legends/factions/`: that folder is the town's standing with an invasion force (members, wants, raids), and a
+  Crown or Vigil there would become a raid side. `core_factions/hollowed.json` points at the peoples' file by `people`.
+- **Rank by title, kept by standing.** Ranks 1-4 are earned by the line's titles (Friend 1, Warden or Envoy 2,
+  Champion 3, lead 4) and never fall; a rank's power is used only while the character keeps its standing (defaults 0,
+  20, 45, 70). Standing is per character (`Characters.id`), -100 to 100. The Hollowed are sworn to first (kinship,
+  defector, bargain); the sworn are spared by their bands. The Vigil's mark shows only to its ranks or the law's inquiry.

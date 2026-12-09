@@ -92,7 +92,7 @@
    {"t": 0.0, "sound": "minecraft:block.chain.step", "volume": 2.0, "pitch": 0.45, "note": "it leans back over the lane"},
    {"t": 0.3, "sound": "minecraft:block.amethyst_block.resonate", "volume": 2.0, "pitch": 0.5},
    {"t": [0.1, 1.4], "every": 0.15, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 1, "spread": 0.25, "speed": 0.03},
-   {"t": 1.5, "sound": "minecraft:entity.phantom.swoop", "volume": 3.0, "pitch": 0.5, "note": "the dive"},
+   {"t": 1.5, "sound": "exile_frontier:boss.tolling_ring.swoop_rush", "volume": 3.0, "pitch": 0.5, "note": "the dive"},
    {"t": [1.5, 2.5], "every": 0.1, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 2, "spread": 0.2, "speed": 0.06, "note": "sparks streaming off the lips"},
    {"t": [1.6, 2.5], "every": 0.2, "particle": "exile_frontier:tolling_ring/flake", "from": "mouths", "count": 2, "spread": 0.3, "speed": 0.05},
    {"t": 2.5, "sound": "minecraft:block.bell.use", "volume": 2.5, "pitch": 0.6, "note": "it flares out at the far end"},

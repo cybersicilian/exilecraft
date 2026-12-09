@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -140,7 +141,7 @@ final class TollingRingDrop {
         }
         level.sendParticles(FX.get("dust"), mark.x, mark.y + 0.3, mark.z, 18, RADIUS * 0.5, 0.1, RADIUS * 0.5, 0.03);
         level.sendParticles(FX.get("flake"), mark.x, mark.y + 1.0, mark.z, 20, 1.5, 0.6, 1.5, 0.05);
-        level.playSound(null, mark.x, mark.y, mark.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.5F, 0.5F);
+        BossSound.play(level, mark, "boss.tolling_ring.drop_iron", 2.5F, 0.5F);
         level.playSound(null, mark.x, mark.y, mark.z, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 4.0F, 0.6F);
         level.playSound(null, mark.x, mark.y, mark.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8F, 0.7F);
     }

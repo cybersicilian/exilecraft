@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
@@ -12,8 +13,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -251,8 +250,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
                 if (--timer <= 0) {
                     setMode(Mode.HAUL);
                     timer = HAUL_TICKS;
-                    level.playSound(null, getX(), getY(), getZ(), SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR,
-                            SoundSource.HOSTILE, 4.0F, 0.4F);
+                    BossSound.play(level, position(), "entity.kaplan.climb", 4.0F, 0.4F);
                 }
             }
             case HAUL -> {
@@ -304,8 +302,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         setMode(Mode.STAND);
         strideIn = strideEvery();
         KaplanBody.cue(this, KaplanBody.Cue.RISE);
-        level.playSound(null, getX(), getY() + HEIGHT * 0.8, getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
-                SoundSource.HOSTILE, 5.0F, 0.4F);
+        BossSound.play(level, position().add(0, HEIGHT * 0.8, 0), "entity.kaplan.rise", 5.0F, 0.4F);
     }
 
     private void fight(ServerLevel level) {
@@ -360,7 +357,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         KaplanArena at = arena();
         double x = at.x() + (foot == 0 ? -KaplanStride.FOOT_X : KaplanStride.FOOT_X);
         double z = stride.footZ(foot);
-        level.playSound(null, x, at.walkY(), z, SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 4.0F, 0.4F);
+        BossSound.play(level, new Vec3(x, at.walkY(), z), "entity.kaplan.stride", 4.0F, 0.4F);
         level.sendParticles(FX.get("sawdust"), x, at.walkY() - 1.5, z, 20, 2.5, 0.1, 3.0, 0.02);
     }
 
@@ -397,7 +394,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         cost(LOW_COST);
         director.clear();
         axe.reset();
-        level.playSound(null, getX(), getY() + 8, getZ(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 5.0F, 0.3F);
+        BossSound.play(level, position().add(0, 8, 0), "entity.kaplan.low", 5.0F, 0.3F);
     }
 
     /** Down into the lava with bay {@code bay}: at his line the phase ends (the last, the fight), above it a price. */
@@ -410,9 +407,9 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         KaplanArena at = arena();
         double lava = at.walkY() + KaplanArena.WADE + 8;
         level.sendParticles(FX.get("lava_spark"), at.x(), lava, stride.z(), 240, 6.0, 4.0, 6.0, 0.6);
-        level.playSound(null, at.x(), at.walkY(), stride.z(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE,
-                6.0F, 0.5F);
-        level.playSound(null, at.x(), at.walkY(), stride.z(), SoundEvents.LAVA_POP, SoundSource.HOSTILE, 6.0F, 0.6F);
+        Vec3 plunge = new Vec3(at.x(), at.walkY(), stride.z());
+        BossSound.play(level, plunge, "entity.kaplan.plunge", 6.0F, 0.5F);
+        BossSound.play(level, plunge, "entity.kaplan.lava_splash", 6.0F, 0.6F);
         if (atLine) {
             if (phase() >= PHASES) {
                 hurt(damageSources().genericKill(), Float.MAX_VALUE); // the Last Fall
@@ -497,7 +494,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     private void spark(ServerLevel level, DamageSource source) {
         Vec3 at = source.getSourcePosition() != null ? source.getSourcePosition() : position().add(0, HEIGHT / 2, 0);
         level.sendParticles(FX.get("ember"), at.x, at.y + 1, at.z, 8, 0.3, 0.3, 0.3, 0.1);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6F, 1.6F);
+        BossSound.play(level, at, "entity.kaplan.clank", 0.6F, 1.6F);
     }
 
     @Override
@@ -505,6 +502,9 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         super.die(source);
         if (level() instanceof ServerLevel level && arena != null) bays.restoreAll(level, false);
     }
+
+    @Override // his theme, on the reveal's 80 bpm clock (docs/music.md, B24; #2200)
+    protected String musicTrack() { return "B24"; }
 
     @Override
     public boolean isPushable() {

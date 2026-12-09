@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -127,7 +128,7 @@ final class OrrerySyzygy {
             BossImpact.hitStop(orrery, e, 5);
             level.sendParticles(FX.get("static"), e.getX(), e.getY() + 1.0, e.getZ(), 16, 0.3, 0.5, 0.3, 0.3);
         }
-        level.playSound(null, from.x, from.y, from.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4.0F, 0.7F);
+        BossSound.play(level, from, "entity.gale_orrery.syzygy_discharge", 4.0F, 0.7F);
         Vec3 mid = from.add(dir.scale(LONG / 2.0));
         BossImpact.shake(level, mid, 28.0, 0.7F, 18);
         BossImpact.hitStop(orrery, null, 4);
