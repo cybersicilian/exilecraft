@@ -11035,3 +11035,19 @@ Defaults under README rule 10; Ian can overrule any.
 3. **Limits left open.** Reading relatives back into English is its own issue; a comma-set clause, a complement
    inside a relative, two relatives of one clause in an order English doesn't have, and a verb right after the
    clause's predicate adjective ("the queen who was old slept") are not handled yet.
+
+## No popups while a character spawns in (Ian, 2026-12-09)
+
+Ian: "get rid of all the popups when a character spawns in". Applied:
+
+1. **Toasts.** Joining a world, a pod swap and a respawn each open ten seconds of play in which every toast is
+   dropped, whichever mod sends it (recipe unlocks, advancements, titles, mods' notices). A scene playing then, such
+   as the first wake in the cryopod, holds the window open until it ends (`exile_core/client/ArrivalHush`).
+2. **Mods' join messages,** switched off where they come from: Effortless Building's welcome line (a per-world
+   setting, turned off once the server has started, `compat/effortless/EffortlessCaps`), Ascended Quark's
+   onboarding line, Foundation's step-by-step tips at the top of the screen, and Additional Structures' update
+   notice (pack configs). First Aid's "Knockdown Rules" screen (how downing and dying work, "I understand") no
+   longer opens at login or when an operator changes the rule; the rule itself is unchanged
+   (). First Aid's admin command list was already off (2 Dec).
+3. **Kept:** the cryopod wake scene for a new character, and the pack's own how-to cards. These teach and stand in
+   the world; they are not popups. The death hint after a respawn also stays.
