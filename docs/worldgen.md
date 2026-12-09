@@ -88,6 +88,15 @@ so no infinite water or lava sources before Act 7, and `pack/config/create-serve
 every infinite-fluid setting (agreed in the redundancy audit, #49). Wells, rain collectors and draining rivers are
 Exile Core's (#16). Streams and lakes are plain water too ([Water](#water)).
 
+**Fluids move as volume** (Flowing Fluids, 2026-12-09). Placed water and lava are amounts in eighths of a block: they run
+downhill, level out, are pushed aside by a block set in them, dry up as puddles and top up in rain; oceans, rivers,
+beaches and swamps refill at and below sea level. Its plugging seals water exposed by world generation, so lakes and
+seas don't leak into caves. Our running water and lava (streams, spills, river tops, lava streams) hold still under
+it: they are the drainage's picture of flow, their heading is their flow (`block/RunningFluid`). Opened at a bank or
+bed, that block turns plain and the simulation takes it, while the stream around it holds. A Create water wheel in a
+stream reads its heading. Settings: `pack/config/flowing_fluids.json` (its river currents off, ours run them; the
+farmland drain off, FieldWater owns field water). Open: boot and memory #2894, buckets #2895, Welkin falls #2896.
+
 **Climate and soil.** Exile Core owns them (#21): temperature and rainfall from biome, altitude, season (Serene
 Seasons) and pollution. World generation's part is that every biome Terralith adds gets a climate row; the ore and
 climate tables share one biome list so nothing is missing (#21 carries the list).

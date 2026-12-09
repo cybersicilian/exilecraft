@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_wilderness.mixin.compat",
+  "plugin": "com.cybersicilian.exile_wilderness.mixin.compat.WildCompatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "flowingfluids.RunningHoldsMixin",
+    "flowingfluids.RunningKeepsMixin",
+    "flowingcreate.RunningWheelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

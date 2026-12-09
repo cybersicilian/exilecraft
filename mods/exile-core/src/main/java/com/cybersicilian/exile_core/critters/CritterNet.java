@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.critters;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.bestiary.BestiaryBook;
@@ -116,6 +118,7 @@ public final class CritterNet {
         if (full.isEmpty()) return false;
         player.setItemInHand(InteractionHand.MAIN_HAND, full);
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1f);
+        Beats.beat(player, WorkBeat.NET, "field");   // the body's beat (#2884)
         NetSweep.sweep(player, critter);
         return true;
     }
