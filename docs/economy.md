@@ -243,7 +243,9 @@ the module keeps the rows and the clock.
 - Caravans travel at the road's pace on any terrain (#2206).
 - Food spoils at its rate (slower in winter) and the land yields by the month ([seasons.md](seasons.md) § N1, N2), but
   a town's stores have no cap from its storage rooms, and an empty store only lowers how fed people are (famine is #2239).
-- Moods, levels and XP come from the game; the database doesn't feed its needs-met back into mood (#2208).
+- Levels and XP come from the game. Mood is the game's too, but a linked town's people take it from the database's
+  day: `EconomyLink` reads each person's `needs_met`, `wants_met` and `fed` back, `TownWants.fromSim` moves their
+  mood, and `Settlement.simFed` is the town's fed share (#2208).
 - Room seats, hired hands and people away count as working their trade (#2210).
 - Townsfolk entities don't yet stand at the step the database has them on (#2211, with #2155).
 - Caravans near a player are carters on the road who can be met, traded with, escorted or robbed; losses go back
