@@ -14742,6 +14742,14 @@
       "required": false
     },
     {
+      "id": "create_ltab:potion_of_luck",
+      "required": false
+    },
+    {
+      "id": "create_ltab:potion_of_luck_lore",
+      "required": false
+    },
+    {
       "id": "create_mixed_casing:brass_gearbox",
       "required": false
     },
