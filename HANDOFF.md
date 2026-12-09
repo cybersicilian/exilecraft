@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-09: **Rings compile and boot** ([#106](https://github.com/cybersicilian/exilecraft/issues/106)): `:exile-wilderness:build` passed; the survey client logged "5 rings to 10000 blocks, 33 anchor cells (4 forced)" (forced: jagged_peaks, frozen_peaks, snowy_slopes, amethyst_canyon, no cell's climate suits them) and many "isn't in the overworld's climate map; skipped" for modded biomes (bloomingnature, autumnity, sedgemere, chalk_downs, hazel_coppice, redwood_grove, frontier). The survey tour died (exit 137, killed) after 3 of 32 shots, so `/locate biome` and ring look are still unchecked; rerun the tour.
+
 2026-12-02: **Rivers flow** (Ian; 11b0f27b, [#1581](https://github.com/cybersicilian/exilecraft/issues/1581); [worldgen.md](docs/worldgen.md) § Water): new chunks lay the top two blocks of river-biome rivers as running water; built and unit tested, not seen in a world.
 
 2026-12-02: **Favourite foods are learned by offering them** ([#1817](https://github.com/cybersicilian/exilecraft/issues/1817); [bestiary.md](docs/bestiary.md)): `bestiary/Diet`; a food used on a creature, or that it comes to, is recorded and is one study. `:exile-core:build` passed; not seen in a game.
