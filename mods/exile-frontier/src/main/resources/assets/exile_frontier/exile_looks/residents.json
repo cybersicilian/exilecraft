@@ -561,6 +561,78 @@
      }
     }
    }
+  },
+  "exile_frontier:tinker_smith": {
+   "look": {
+    "tone": "tan",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "chestnut"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "outfit": {
+      "part": "gunsmith"
+     }
+    }
+   }
+  },
+  "exile_frontier:verdant": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "twin_braids",
+      "colour": "dark_brown"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   }
+  },
+  "exile_frontier:gemcutter": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "black"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:netmender": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "silver"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
+   }
   }
  }
 }

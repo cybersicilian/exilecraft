@@ -1627,5 +1627,17 @@
   "subtitles.exile_frontier.boss.tolling_ring.hoop_crack": "Hoop cracks",
   "subtitles.exile_frontier.boss.tolling_ring.swoop_rush": "Ring swoops",
   "subtitles.exile_frontier.entity.foundry_keeper.vault_land": "Keeper lands",
-  "subtitles.exile_frontier.entity.foundry_keeper.quench": "Keeper quenched"
+  "subtitles.exile_frontier.entity.foundry_keeper.quench": "Keeper quenched",
+  "exile_frontier.tinker_smith.greet.1": "Bring me the broken thing and the unbroken thing it was meant to be, and I'll find the join.",
+  "exile_frontier.tinker_smith.greet.2": "Brass wants patience. Iron wants a hammer. Nothing wants both at once.",
+  "exile_frontier.tinker_smith.greet.3": "The Foundry's keeper left bolts the size of my fist. I'm not complaining.",
+  "exile_frontier.verdant.greet.1": "It stopped grinding and the vines came back the same night. Listen.",
+  "exile_frontier.verdant.greet.2": "Moss keeps what it's given. So do I.",
+  "exile_frontier.verdant.greet.3": "Don't tread the cogvine. It remembers the Engine, and so do I.",
+  "exile_frontier.gemcutter.greet.1": "Every stone has a grain. Cut with it and it sings; against it, it shatters.",
+  "exile_frontier.gemcutter.greet.2": "Starfall glass is the best I've held, and it cuts me when I look at it wrong.",
+  "exile_frontier.gemcutter.greet.3": "Show me a flaw and I'll show you where the light wants to go.",
+  "exile_frontier.netmender.greet.1": "A net is only a lot of holes tied together. Mine are the right holes.",
+  "exile_frontier.netmender.greet.2": "The Matriarch's silk makes a fine line. Don't ask how I came by it.",
+  "exile_frontier.netmender.greet.3": "Hand it over torn. You'll get it back whole, or you'll get an honest answer."
 }
