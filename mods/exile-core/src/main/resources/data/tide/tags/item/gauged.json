@@ -1,0 +1,6 @@
+{
+  "values": [
+    {"id": "tide:pocket_watch", "required": false},
+    {"id": "tide:depth_meter", "required": false}
+  ]
+}
