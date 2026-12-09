@@ -264,14 +264,8 @@
       "parent": "stump",
       "icon": "tconstruct:dagger",
       "title": "A Hafted Knife",
-      "description": "2 patterns over 2 planks make a Tinker Station. Whittle a Tool Handle (knife in off-hand, sneak-use a stick on a block), then join it to your blade there for a Dagger.",
+      "description": "Whittle a Tool Handle (knife in off-hand, sneak-use a stick on a block), then join it to your blade on the crafting stump for a Dagger.",
       "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "tconstruct:tinker_station",
-          "say": "Place a Tinker Station"
-        },
         {
           "kind": "have",
           "match": "tconstruct:dagger",

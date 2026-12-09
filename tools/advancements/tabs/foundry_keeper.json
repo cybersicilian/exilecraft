@@ -181,9 +181,9 @@
       "pillar": "explore",
       "parent": "steel",
       "frame": "goal",
-      "icon": "undergarden:catalyst",
+      "icon": "undergarden:depthrock",
       "title": "The Undergarden",
-      "description": "Below the deepest mine there is another floor to the world. A frame of deepslate brick, lit with a catalyst of steel and pearl, opens onto bogs and seas under a stone sky.",
+      "description": "Below the Foundry there is another floor to the world. Once the Keeper falls, the Descent opens onto bogs and seas under a stone sky.",
       "criteria": [
         {
           "kind": "dimension",
