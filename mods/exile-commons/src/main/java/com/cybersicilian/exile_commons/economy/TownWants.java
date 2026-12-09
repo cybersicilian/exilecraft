@@ -357,7 +357,7 @@ public final class TownWants {
     private static int folkKey(Settlement s) {
         int h = s.people.size();
         for (Townsperson p : s.people) {
-            h = 31 * h + Objects.hash(p.id, p.profession, p.specialist, p.isChild(s.day));
+            h = 31 * h + Objects.hash(p.id, p.profession, p.specialist, p.species, p.isChild(s.day));
             for (var source : TRAITS) h = 31 * h + source.apply(s, p).hashCode();
         }
         return h;
