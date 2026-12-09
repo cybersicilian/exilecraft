@@ -18,7 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
  * The client's end of {@link Beats} (docs/animation.md § Work and crafting, #2884).
  *
  * <ul>
- *   <li>Your own beat becomes the moment {@code exile:work/<verb>} ({@link Moves}), and the family's held condition
+ *   <li>Your own beat becomes the moment {@code exile:work/<verb>} and plays its first-person clip ({@link Moves}), and the family's held condition
  *       {@code exile:work/at_<family>} turns on, off again after {@link #IDLE} ticks with no beat.</li>
  *   <li>Everyone's last beat is kept by entity id with the tick it landed, for {@link WorkPose} to play on townsfolk.</li>
  * </ul>
@@ -51,7 +51,8 @@ public final class BeatsClient {
         if (e == null) return;
         SEEN.put(beat.entity(), new Seen(verb, e.tickCount));
         if (e != mc.player) return;
-        Moves.moment(verb.moment());
+        Moves.moment(verb.moment());   // rules and camera kicks hear it
+        Moves.play(verb.moment());   // its first-person clip, exile.work.<verb> (PunchySink.clipName)
         String family = beat.family();
         if (!family.equals(heldFamily)) {
             if (!heldFamily.isEmpty()) Moves.condition("work/at_" + heldFamily, false);

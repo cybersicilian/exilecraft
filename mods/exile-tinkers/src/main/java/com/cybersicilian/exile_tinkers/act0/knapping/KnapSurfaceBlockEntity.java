@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -138,6 +140,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         }
         BlockState look = display.defaultBlockState();
         KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
+        if (strike.outcome() != KnapGrid.Outcome.EMPTY) Beats.beat(player, WorkBeat.STRIKE, "knapping");   // the body's beat (#2884)
         double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
         double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
         double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;

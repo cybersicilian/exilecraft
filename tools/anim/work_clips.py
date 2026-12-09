@@ -6,8 +6,8 @@ One table of keyframes per verb (`WorkBeat` in Exile Core's `anim/`) writes, for
 
 - third person, `assets/punchy_moves/animations/exile/work/<verb>.json`: what townsfolk play when they work
   (`anim/client/WorkPose` reads it), and what a Moves path for players would play (#2893);
-- first person, `assets/exile/punchy/animations/work/<verb>.animation.json`, bound to its moment in
-  `assets/punchy/compat/exile_work.json` (any item in hand);
+- first person, `assets/exile/punchy/animations/work/<verb>.animation.json`, played at the beat by
+  `Moves.play("work/<verb>")` (`anim/client/BeatsClient`), the adapter's direct path to `PunchyApi.playClip`;
 - `assets/exile/punchy_rules/work.json`: camera kicks on the hard blows;
 - `assets/punchy_moves/compat/exile_work.json`: the lane's Moves compat file, valid and empty (Moves can't hear
   `exile:` moments).
@@ -31,7 +31,6 @@ RES = ROOT / "mods/exile-core/src/main/resources/assets"
 THIRD = RES / "punchy_moves/animations/exile/work"
 FIRST = RES / "exile/punchy/animations/work"
 RULES = RES / "exile/punchy_rules/work.json"
-FP_COMPAT = RES / "punchy/compat/exile_work.json"
 COMPAT = RES / "punchy_moves/compat/exile_work.json"
 
 Z = [0, 0, 0]
@@ -248,14 +247,6 @@ def rules() -> dict:
     ]}]}
 
 
-def fp_compat() -> dict:
-    """First-person compat: whatever is in hand (a hammer, a ladle, nothing), each work moment plays its clip."""
-    return {"item": {"exile:work": {"match": {"items": ["*"]}, "customAnimation": [
-        {"type": "triggerable", "id": f"exile.work.{v}", "on": f"exile:work/{v}", "name": f"exile.work.{v}", "priority": 1}
-        for v in CLIPS
-    ]}}}
-
-
 def compat() -> dict:
     # Moves can't hear exile: moments (docs/animation.md, "Who sees what"); the work clips reach bodies through
     # Exile Core's own pose (anim/client/WorkPose) instead. This file stays as the lane's own, valid and empty.
@@ -268,7 +259,6 @@ def files() -> dict[Path, dict]:
         out[THIRD / f"{v}.json"] = third(v)
         out[FIRST / f"{v}.animation.json"] = first(v)
     out[RULES] = rules()
-    out[FP_COMPAT] = fp_compat()
     out[COMPAT] = compat()
     return out
 

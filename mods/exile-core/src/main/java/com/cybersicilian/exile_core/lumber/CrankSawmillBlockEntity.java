@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.lumber;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -119,6 +121,7 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             return false;
         }
         turns++;
+        Beats.beat(who, WorkBeat.CRANK, "lumber");   // the body's beat (#2884)
         setChanged();
         ItemStack planks = Sawing.planks(sl, log, Lumber.CRANK_SAWMILL);
         sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6f, 0.7f + 0.3f * turns / Lumber.CRANK_SAWMILL.strokes());

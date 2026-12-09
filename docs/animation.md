@@ -96,8 +96,8 @@ The verbs are motions, not stations (`anim/WorkBeat`), so a new station picks on
 file's `action` maps to a verb (`WorkBeat.of(StepProcess.Action)`), and a workshop appliance's verb comes from its
 domain (`WorkBeat.forWorkshop`). The clips are `exile.work.<verb>`, written by `tools/anim/work_clips.py` from one table:
 the third-person files in `punchy_moves/animations/exile/work/`, the first-person ones in
-`exile/punchy/animations/work/`, bound by `punchy/compat/exile_work.json` (any item in hand), camera kicks on the hard
-blows in `exile/punchy_rules/work.json`. Rotations only, every blow wound up, legs barely moving, so tall, short and
+`exile/punchy/animations/work/`, played at the beat by `Moves.play("work/<verb>")` (the adapter's direct path to
+`PunchyApi.playClip`), camera kicks on the hard blows in `exile/punchy_rules/work.json`. Rotations only, every blow wound up, legs barely moving, so tall, short and
 tailed bodies bend them alike. `--check` fails when the files drift from the table.
 
 | Station or verb | Where the beat is sent | Moment (`exile:work/...`) | Held (`at_...`) | Clip |

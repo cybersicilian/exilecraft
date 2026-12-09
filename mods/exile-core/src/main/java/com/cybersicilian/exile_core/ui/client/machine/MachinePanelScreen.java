@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -54,6 +56,9 @@ public final class MachinePanelScreen extends Screen {
     /** The Jobs band shows only stopped jobs: a client view, kept while the panel stays open. */
     private boolean stoppedOnly;
 
+    /** Held while a machine's panel is open: the body stays at the plate (docs/animation.md, #2884). */
+    private static final String PANEL = "work/at_plate";
+
     MachinePanelScreen(MachinePanel panel) {
         super(panel.name());
         this.panel = panel;
@@ -68,7 +73,12 @@ public final class MachinePanelScreen extends Screen {
     static void show(MachinePanel p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof MachinePanelScreen open && open.panel.at().equals(p.at())) open.panel = p;
-        else if (p.opens()) mc.setScreen(new MachinePanelScreen(p));
+        else if (p.opens()) {
+            mc.setScreen(new MachinePanelScreen(p));
+            Moves.moment(WorkBeat.PLATE.moment());   // a hand to the plate, a lean in to read it (#2884)
+            Moves.play(WorkBeat.PLATE.moment());   // its first-person clip (#2884)
+            Moves.condition(PANEL, true);
+        }
     }
 
     @Override
@@ -86,6 +96,7 @@ public final class MachinePanelScreen extends Screen {
     @Override
     public void removed() {
         if (!closed) PacketDistributor.sendToServer(new MachinePanels.Act(panel.at(), MachinePanels.CLOSE, "", 0));
+        if (!closed) Moves.condition(PANEL, false);
         closed = true;
     }
 
