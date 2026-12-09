@@ -48,4 +48,12 @@ class LaserPowerTest {
         assertEquals(0, LaserPower.spatialBeamFe(-5));
         assertEquals(1, LaserPower.spatialBeamFe(1));
     }
+
+    @Test
+    void oneStockLaserWorksAnItemAboutEveryTwoSeconds() {
+        assertEquals(40, LaserPower.beamWorkTicks(LaserPower.STOCK_LASER_FE_PER_TICK));   // 39 ticks give 4,992 FE
+        assertTrue(39 * LaserPower.STOCK_LASER_FE_PER_TICK < LaserPower.BEAM_WORK_FE);
+        assertEquals(5, LaserPower.beamWorkTicks(LaserPower.LASER_FE_PER_TICK));
+        assertEquals(-1, LaserPower.beamWorkTicks(0));
+    }
 }

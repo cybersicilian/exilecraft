@@ -65,6 +65,8 @@ final class CreateCompat {
         BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
         // The Electric Heater (#1343) carries Create's heat property, so it registers only with Create; never a boiler heater.
         ElectricHeater.init(modBus);
+        // Beam processing (#1345): a beam crossing a depot or a belt works the items on it.
+        BeamDepots.init();
         // Thin air (#1608): a diving helmet on a charged backtank is worn air, spending one air a second while it cuts a
         // dose (the rate Create's own helmet breathes underwater).
         SicknessSources.shielding(SicknessSources.AIR_SUPPLIES,
@@ -78,6 +80,7 @@ final class CreateCompat {
             e.register(CreateBoostGameTest.class);
             e.register(VentCapGameTest.class);
             e.register(ElectricHeaterGameTest.class);
+            e.register(BeamWorkGameTest.class);   // #1345
             e.register(CrafterFirstRunGameTest.class);   // #1383
             e.register(PatternGateGameTest.class);   // #2570
             e.register(BeltBodyGameTest.class);   // #2392

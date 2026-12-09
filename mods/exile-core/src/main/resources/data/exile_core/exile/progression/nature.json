@@ -10235,6 +10235,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:rough_opal",
+      "act": 7,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
       "id": "exile_core:rubber_branch",
       "act": 0,
       "change": "hide"
@@ -10348,6 +10355,13 @@
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:specimen_tray",

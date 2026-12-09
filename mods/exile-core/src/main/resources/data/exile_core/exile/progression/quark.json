@@ -9510,11 +9510,8 @@
     },
     {
       "id": "supplementaries:notice_board",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:ominous_flag",

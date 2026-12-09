@@ -2131,10 +2131,10 @@
     },
     {
       "id": "tide:abyss_angler",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:abyss_angler_bucket",
@@ -2227,10 +2227,10 @@
     },
     {
       "id": "tide:anglerfish",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:anglerfish_bucket",
@@ -2330,10 +2330,10 @@
     },
     {
       "id": "tide:bedrock_tetra",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:bedrock_tetra_bucket",
@@ -2520,10 +2520,10 @@
     },
     {
       "id": "tide:cave_crawler",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:cave_crawler_bucket",
@@ -2537,10 +2537,10 @@
     },
     {
       "id": "tide:cave_eel",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:cave_eel_bucket",
@@ -2554,10 +2554,10 @@
     },
     {
       "id": "tide:chasm_eel",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:chasm_eel_bucket",
@@ -2658,10 +2658,10 @@
     },
     {
       "id": "tide:crystal_shrimp",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:crystal_shrimp_bucket",
@@ -2675,10 +2675,10 @@
     },
     {
       "id": "tide:crystalline_carp",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:crystalline_carp_bucket",
@@ -2731,10 +2731,10 @@
     },
     {
       "id": "tide:deep_grouper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:deep_grouper_bucket",
@@ -2807,10 +2807,10 @@
     },
     {
       "id": "tide:dripstone_darter",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:dripstone_darter_bucket",
@@ -2856,10 +2856,10 @@
     },
     {
       "id": "tide:echo_snapper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:echo_snapper_bucket",
@@ -3069,10 +3069,10 @@
     },
     {
       "id": "tide:gilded_minnow",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:gilded_minnow_bucket",
@@ -3086,10 +3086,10 @@
     },
     {
       "id": "tide:glowfish",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:glowfish_bucket",
@@ -3245,10 +3245,10 @@
     },
     {
       "id": "tide:iron_tetra",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:iron_tetra_bucket",
@@ -3284,10 +3284,10 @@
     },
     {
       "id": "tide:lapis_lanternfish",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:lapis_lanternfish_bucket",
@@ -3359,10 +3359,10 @@
     },
     {
       "id": "tide:luminescent_jellyfish",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:luminescent_jellyfish_bucket",
@@ -3879,10 +3879,10 @@
     },
     {
       "id": "tide:shadow_snapper",
-      "act": 5,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 10
     },
     {
       "id": "tide:shadow_snapper_bucket",
@@ -4284,10 +4284,10 @@
     },
     {
       "id": "tide:windbass",
-      "act": 5,
+      "act": 3,
       "change": "gate",
       "skill": "fishing",
-      "level": 30
+      "level": 20
     },
     {
       "id": "tide:windbass_bucket",

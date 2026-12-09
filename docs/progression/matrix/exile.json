@@ -133,6 +133,12 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench (ring 4)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
           ]},
+        "beam_work": {"name": "Beam processing", "pillar": "power", "act": 7,
+          "role": "A laser beam works the items in its path (#1345): exile_core:beam recipes cut or engrave them (AE2 silicon into Oritech wafers), else it blasts them by their smelting recipes; on a Create depot, on a belt or lying on the ground, 5,000 FE (500 kJ) an item, one at a time, and the beam goes on to its target. Precision and range, not bulk: the fan keeps bulk cooking.",
+          "takes": [
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"},
+            {"from": "create:logistics", "via": "host", "what": "the depot or belt the item rides on, which the beam crosses", "optional": true}
+          ]},
         "facades": {"name": "Conduit facades (plain, transparent, hardened)", "pillar": "build", "act": 3,
           "role": "Hides wires inside a wall: a facade takes any block's look at the bench, a held wrench or worn goggles show the wires, and hardened facades (Act 4) are blast-proof.",
           "leaf": "Decor over the wires.",

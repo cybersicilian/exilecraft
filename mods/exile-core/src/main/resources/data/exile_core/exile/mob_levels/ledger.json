@@ -1311,6 +1311,13 @@
       ]
     },
     {
+      "entity": "exile_frontier:sand_swimmer",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,

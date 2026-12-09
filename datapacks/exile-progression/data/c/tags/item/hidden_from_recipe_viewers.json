@@ -47102,6 +47102,22 @@
       "required": false
     },
     {
+      "id": "nuclearscience:geigercounter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:plutonium239",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:uraniumhexafluoride",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:yellowcake",
+      "required": false
+    },
+    {
       "id": "numismatics:bevel",
       "required": false
     },
@@ -55759,6 +55775,10 @@
     },
     {
       "id": "supplementaries:music_disc_heave_ho",
+      "required": false
+    },
+    {
+      "id": "supplementaries:notice_board",
       "required": false
     },
     {
