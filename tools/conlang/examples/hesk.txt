@@ -109,3 +109,6 @@ The kings who built the hall slept. => Mesko maktarune torek nentaru.
 The king saw the hall that the queen built. => Tor sav maktane mesko hulta.
 The hall that the king built was old. => Tor maktane mesk gel hen.
 The queen saw the king who slept. => Sav nentane toro hulta.
+The king, who built the hall, slept. => Mesko maktane tor nenta.
+The queen who was old slept. => Gel henne sav nenta.
+The king who built the hall saw the queen who slept. => Mesko maktane tor nentane savo hulta.

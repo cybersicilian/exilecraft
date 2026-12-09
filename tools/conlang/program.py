@@ -150,7 +150,8 @@ def block_a(L: Layout) -> Block:
                  "name>n_name num>n_num close>n_close art>n_art det>n_det posspron>n_poss pron>n_pron "
                  "have>n_aux do>n_aux fut>n_aux can>n_aux must>n_aux can_verb>n_verb m_past>n_past m_3s>n_3s two>n_two")
     prev2 = HeadBuilder(L, "prev2").bilinear("pos_oh", "pos_oh", np.where(
-        np.arange(P)[None, :] == np.arange(P)[:, None] - 2, B, 0).astype(DT)).const("bos", BOSD).route("pron", "pp_pron")
+        np.arange(P)[None, :] == np.arange(P)[:, None] - 2, B, 0).astype(DT)).const("bos", BOSD) \
+        .route("pron", "pp_pron").route("be_pres", "pp_be").route("be_past", "pp_be").route("be_base", "pp_be")
     s1 = Logic(L)
     blockers = [("!", f) for f in ("p_art", "p_det", "p_adj", "p_num", "p_gen", "p_poss")]
     s1.term(blockers + [("!", "p_casep"), ("!", "p_postp")], ("vfree", 0, 1))
@@ -220,7 +221,7 @@ def block_a(L: Layout) -> Block:
 
 def block_b(L: Layout, V: Vocab) -> Block:
     left = nearest(L, "verb_left", "vg", "before").const("bos", B - BOSD).route("vg", "lv").route("report", "lrep")
-    right = nearest(L, "verb_right", "vg", "after").const("close", B).route("vg", "rv")
+    right = nearest(L, "verb_right", "vg", "after").const("close", B).route("vg", "rv").route("adjv", "rv_adj")
     nxt = HeadBuilder(L, "next_np").bilinear("pos_oh", "pos_oh", table("next", B)).route("n_np2", "nn_np")
     # the phrase's noun: the first noun, verb, conjunction, preposition or end at or after this word; is it a noun,
     # and does a finite verb follow it

@@ -78,3 +78,6 @@ The king saw the queen who was old. => Lo rev vidit sa reine ki era vella.
 The queens who built the house saw the king. => Sa reines ki facit lo dom vidit lo rev.
 What did the king build? => Elav lo rev facit?
 Who built the hall? => Kel facit sa sal?
+The king, who built the hall, slept. => Lo rev ki facit sa sal dormit.
+The queen who was old slept. => Sa reine ki era vella dormit.
+The king who built the hall saw the queen who slept. => Lo rev ki facit sa sal vidit sa reine ki dormit.

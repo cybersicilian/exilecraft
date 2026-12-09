@@ -2,7 +2,8 @@
 weights for program.py and keys.py. relative.place puts the clause after its noun or before it; relative.mark marks
 it on its edge word (spec.relative_mark, spelled by words.inflect); the relative pronoun itself is never said.
 
-  A  rcand: "who", "whom", "which" or "that" right after a noun or name. vgs: the first word of a verb group.
+  A  rcand: "who", "whom", "which" or "that" right after a noun or name. vgs: the first word of a verb group. A
+     finite verb right after "was old" is free to be a verb ("the queen who was old slept").
   B  ropen: a candidate is a relative pronoun ("that" only when the verb on its left is not one of saying or knowing:
      "told the king that the hall would open" stays a complement). It opens a clause of its own, but not one the
      clause head counts (C). relverb: the first verb group after it, its own; the next verb group is where the host
@@ -15,10 +16,11 @@ it on its edge word (spec.relative_mark, spelled by words.inflect); the relative
   R  each relative word copies its host noun's sort key (hkey).
   F  a relative word counts, besides its own clause, the host clause's words placed before the clause (x_hb); a host
      word placed after it counts the relative clause's words (x_rl). Placed before: words whose (zone, anchor)
-     comes before the host noun's; after: those up to and including the host phrase.
+     comes before the host noun's; after: those up to and including the host phrase. Another relative clause of the
+     same host clause counts when its noun is placed earlier (x_sib), whatever the English order.
 
-Not yet: a comma around the clause (", who built the hall,"), two relative clauses in one host clause placed out of
-English order, and a complement clause inside a relative one. Read back into English by
+Commas around the clause (", who built the hall,") are dropped as the sentence is read (tokens.comma_relatives).
+Not yet: a complement clause inside a relative one (#2964). Read back into English by
 back/clauses.py (relatives, gap) and back/reverse.py (#2957)."""
 from __future__ import annotations
 
@@ -30,8 +32,8 @@ from spec import PERSONS, Spec
 from tokens import P
 
 B = 2000.0
-FLAGS = """p_noun p_aux rcand rcw vgs rev0 pv_rc pv_rcw ropen ropo relverb rev sp_ro sp_rv inrel h_pl x_hb x_rl
-    o_rfirst o_rlast""".split()
+FLAGS = """p_noun p_aux pp_be adjv rv_adj rcand rcw vgs rev0 pv_rc pv_rcw ropen ropo relverb rev sp_ro sp_rv inrel
+    h_pl x_hb x_rl x_sib o_rfirst o_rlast""".split()
 A_PREV = "can_noun>p_noun have>p_aux do>p_aux fut>p_aux can>p_aux must>p_aux neg>p_aux"
 
 
@@ -57,6 +59,10 @@ def a_terms(s1: Logic, s3: Logic) -> None:
         s3.term(lits, ("vgs", 0, 1))
         s3.term(lits + [("!", "rcand")], ("rev0", 0, 1))
     s3.term([("rcand",)], ("rev0", 0, 1))
+    # "the queen who was old slept": a finite verb right after a predicate adjective ("was old") is still a verb
+    blockers = [("!", f) for f in ("p_art", "p_det", "p_num", "p_gen", "p_poss", "p_casep", "p_postp")]
+    for fin in ([("m_past",)], [("!", "m_past"), ("m_3s",)]):
+        s1.term(blockers + [("p_adj",), ("pp_be",)] + fin, [("vfree", 0, 1), ("adjv", 0, 1)])
 
 
 def b_head(L: Layout, nearest) -> HeadBuilder:
@@ -75,6 +81,7 @@ def b_terms(s2: Logic, s3: Logic) -> None:
     s2.term([("ropen",), ("!", "n_npstart"), ("n_pron",)], ("ropo", 0, 1))
     s2.term([("vgs",), ("pv_rc",), ("pv_rcw",)], ("relverb", 0, 1))
     s2.term([("vgs",), ("pv_rc",), ("!", "pv_rcw"), ("!", "lrep")], ("relverb", 0, 1))
+    s2.term([("vg",), ("!", "R_v"), ("rv_adj",)], ("vmark", 0, 1))  # "was" in "was old slept" ends its own group
     s2.term([("open",)], ("rev", 0, 1))
     s2.term([("!", "open"), ("vgs",)], ("rev", 0, 1))
     for a in range(P):
@@ -139,7 +146,9 @@ def before_host(s: Spec) -> np.ndarray:
 
 
 def f_heads(L: Layout, s: Spec) -> list[HeadBuilder]:
-    """x_hb: host words before the clause, for a relative word; x_rl: relative words, for a host word after it."""
+    """x_hb: host words before the clause, for a relative word; x_rl: relative words, for a host word after it;
+    x_sib: the words of another relative clause in the same host clause whose noun is placed earlier (block F's
+    x_prev skips those, so two relatives follow their nouns' order, not English's)."""
     eye = np.eye(P, dtype=DT) * B
     M = before_host(s)
     hb = HeadBuilder(L, "rank_host_before").bilinear("rel_r", "clause_r", eye) \
@@ -148,7 +157,10 @@ def f_heads(L: Layout, s: Spec) -> list[HeadBuilder]:
     rl = HeadBuilder(L, "rank_relative_late").bilinear("clause_r", "rel_r", eye) \
         .bilinear("key", "hkey", np.where(M.T, 0, B).astype(DT)).const("emitted", B).const("bos", 3 * B) \
         .route("bos", "x_rl")
-    return [hb, rl]
+    less_k = np.tril(np.full((len(M), len(M)), B, DT), -1)  # host key b < host key a
+    sib = HeadBuilder(L, "rank_sibling_relative").bilinear("rel_r", "rel_r", eye).bilinear("hkey", "hkey", less_k) \
+        .const("emitted", B).const("bos", 3 * B).route("bos", "x_sib")
+    return [hb, rl, sib]
 
 
 def f_marks(s3: Logic) -> None:

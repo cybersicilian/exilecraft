@@ -103,6 +103,9 @@ reads words out by rank. A language's grammar is only which weights are written:
   opened by ki; the pronoun takes its noun's gender) 5 lines. A relative pronoun opens a clause whose words get
   their own clause and keep a link to the host clause (`relative.py`); the host resumes at the next verb group, and
   ranking slots the clause before or behind the host noun's phrase (block R copies the noun's sort key).
+  Since #2964: commas around the clause are dropped as it is read; two relatives in one host clause follow their
+  nouns' order, not English's (x_sib; `osv-test.txt`); a finite verb right after "was old" is still a verb. Hesk
+  and Lirenna 8 lines each. Not yet: a complement clause inside a relative one.
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -193,7 +196,7 @@ that differ only in endings share one compiled network and are just re-spelled (
 
 ## Not yet expressible (the switches to add next)
 
-A relative clause set off by commas, and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list: relative clauses read back (#2957), question adverbs read back (#2955) and a fronted question object without case (#2956), 2026-12-09; relative clauses forward (`relative.place`, `relative.mark`, #2204, 2026-12-09; relative.py; examples/hesk.txt before, lirenna.txt after); question words (`wh.at`, #2203, 2026-12-09; examples/hesk.txt in situ, varr.txt front); on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
+A complement clause inside a relative one ("the king who said that the queen slept built the hall": the host is taken to resume at the complement's verb), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list: comma-set relatives, two relatives out of English order and a verb after a predicate adjective (#2964, 2026-12-09); relative clauses read back (#2957), question adverbs read back (#2955) and a fronted question object without case (#2956), 2026-12-09; relative clauses forward (`relative.place`, `relative.mark`, #2204, 2026-12-09; relative.py; examples/hesk.txt before, lirenna.txt after); question words (`wh.at`, #2203, 2026-12-09; examples/hesk.txt in situ, varr.txt front); on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
 
 ## Register (speaker and listener)
 

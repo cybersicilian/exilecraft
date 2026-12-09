@@ -94,6 +94,22 @@ def sentences(V: Vocab, text: str) -> list[list[Token]]:
     return [_sentence(V, x.strip(), names) for x in re.split(r"(?<=[.!?;:])\s+|\n+", text.strip()) if x.strip()]
 
 
+def comma_relatives(ws: list[Word]) -> list[Word]:
+    """"The king, who built the hall, slept": a relative clause set off by commas reads as one without them (the
+    commas are never said). The comma between a noun or name and who, whom or which goes, and so does the next comma
+    before the sentence ends, which closes the clause (#2964)."""
+    out, i = list(ws), 1
+    while i < len(out) - 1:
+        before, after = out[i - 1], out[i + 1]
+        if out[i].low == "," and after.low in RELW and (before.pos & {"noun", "name"} or before.name):
+            del out[i]
+            j = next((k for k in range(i + 1, len(out)) if out[k].low in ".,!?;:"), None)
+            if j is not None and out[j].low == ",":
+                del out[j]
+        i += 1
+    return out
+
+
 def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
     s = V.spec
     known = lambda sec, w: s.known(sec, w) or (sec in CLOSED and w in CLOSED[sec] and sec != "adverbs")  # noqa: E731
@@ -107,7 +123,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             ws.append(classify(t, i == 0 or prev in '"“(—-', known))
         else:
             ws.append(Word(t, t, "", {"punct"}))
-    ws = join_degree(join_numbers(ws))
+    ws = comma_relatives(join_degree(join_numbers(ws)))
     english = set(V.english)
     toks = [Token(None)]
     for w in ws:

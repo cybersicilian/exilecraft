@@ -206,3 +206,4 @@ The king was mighty. => Ziatsa thusa hessa.
 The king was mightier. => Ziatsahiz thusa hessa.
 The king was the mightiest. => Ziatsahuth thusa hessa.
 The hall was greater. => Sasathiz thesh hessa.
+The king who slept saw the queen who built the hall. => Zasis theshes hehezes thusa heshezash heehsi.
