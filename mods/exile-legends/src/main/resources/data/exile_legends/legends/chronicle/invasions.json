@@ -6,5 +6,8 @@
   "invasion_leader_slain": "{leader}, who led {invasion}, fell before {town}.",
   "invasion_lost": "{invasion} held the field at {town} for two dawns, and left when it pleased.",
   "invasion_faded": "{invasion} melted away from {town} before it was fought.",
-  "invasion_last_toll": "{town} rang the last toll over {invasion} after {wave} waves."
+  "invasion_last_toll": "{town} rang the last toll over {invasion} after {wave} waves.",
+  "outrider_reported": "an outrider of {invasion} looked {town} over and rode home unharmed.",
+  "outrider_slain": "an outrider of {invasion} was cut down on the road to {town}.",
+  "outrider_tailed": "an outrider of {invasion} was followed home from {town}, and its camp was found."
 }

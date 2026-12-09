@@ -131,16 +131,19 @@ public final class InvasionManager {
         }
         if (watched.isEmpty()) return;
         TownPace pace = TownPace.get(server);
+        OutriderData riders = OutriderData.get(server);
         for (InvasionDefinition def : InvasionDefinitions.INSTANCE.all()) {
             if (!unlocked(server, def) || !rested(data, def, day) || !InvasionPlan.heralds(def.when(), day)) continue;
             List<SettlementData.Town> fit = watched.stream()
                     .filter(t -> pace.may(t.settlement.id, Blow.INVASION)) // its pace holds it back, never once heralded (#1718)
                     .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
                             && (def.block().isEmpty() || machine(server, t, def).isPresent()))
-                    .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())).toList(); // #1239
+                    .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())) // #1239
+                    .filter(t -> !riders.held(def.id(), t.settlement.id, day)).toList(); // a slain outrider's delay (#2185)
             if (fit.isEmpty()) continue;
             SettlementData.Town town = fit.get(RNG.nextInt(fit.size()));
-            if (RNG.nextDouble() >= TownPace.PACE.odds(pace.tension(town.settlement.id), def.chance(), 1)) continue;
+            double chance = riders.odds(def.id(), town.settlement.id, def.chance()); // outriders home make it likelier
+            if (RNG.nextDouble() >= TownPace.PACE.odds(pace.tension(town.settlement.id), chance, 1)) continue;
             herald(server, data, def, town, day);
             return;
         }
@@ -174,7 +177,10 @@ public final class InvasionManager {
     public static void herald(MinecraftServer server, InvasionData data, InvasionDefinition def,
                               SettlementData.Town town, long day) {
         ServerLevel level = RaidManager.level(server, town.dimension);
-        double angle = RNG.nextDouble() * Math.PI * 2;
+        // From the camp its outriders rode home to, if they did (#2185); what they told it is spent.
+        OutriderData riders = OutriderData.get(server);
+        double angle = riders.camp(def.id(), town.settlement.id).orElse(RNG.nextDouble() * Math.PI * 2);
+        riders.heralded(def.id(), town.settlement.id);
         if (level != null && def.fromWater()) angle = InvasionSpawner.waterSide(level, town.center, angle).orElse(angle);
         List<RaidRole> roles = level == null ? List.copyOf(def.roles()) : InvasionMuster.named(level, def, town.center, angle);
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle, roles);
