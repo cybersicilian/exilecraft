@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
 import com.cybersicilian.exile_core.alchemy.RememberedBrews;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
+import com.cybersicilian.exile_core.compat.jei.JeiHold;
 import com.cybersicilian.exile_core.bestiary.client.SpecimenPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
@@ -273,6 +274,20 @@ public final class LedgerScreen extends Screen {
         g.pose().popPose();
         if (tip != null && !tip.isEmpty()) g.renderTooltip(font, wrapTip(tip), mouseX, mouseY);
         else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
+        if (spread.things() && !settingsOnly() && JeiHold.waiting()) readingNote(g);
+    }
+
+    /** The first Craft spread of a session reads the other recipe books (#3009): this frame says so before the wait. */
+    private void readingNote(GuiGraphics g) {
+        Component note = tr("reading_recipes");
+        int w = font.width(note) + 12, cx = book.centreX(), cy = book.centreY();
+        g.pose().pushPose();
+        g.pose().scale(k, k, 1f);
+        g.pose().translate(0, 0, 400);
+        g.fill(cx - w / 2, cy - 9, cx + w / 2, cy + 9, 0xE0201810);
+        g.drawCenteredString(font, note, cx, cy - 4, 0xFFE8DCC0);
+        g.pose().popPose();
+        JeiHold.ask();
     }
 
     /** A tooltip's lines folded at {@link #TIP_W}, so a page's explanations can live in its tooltips (#1412). */
