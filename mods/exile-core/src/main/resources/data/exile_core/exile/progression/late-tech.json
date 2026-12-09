@@ -1572,7 +1572,7 @@
     {
       "id": "celestech:implante_sellado_hermetico_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
