@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:is_plains",
+      "required": false
+    },
+    "#minecraft:is_hill",
+    "#minecraft:is_mountain",
+    "minecraft:meadow",
+    "#minecraft:is_taiga",
+    "#minecraft:is_forest"
+  ]
+}

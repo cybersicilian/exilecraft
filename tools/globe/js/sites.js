@@ -29,13 +29,13 @@ export const LANDMARKS = [
   { id: 'waystation', name: 'Waystation', rings: [2], culture: 'settler', prefers: fams('desert', 'scintillant_sands') },
   { id: 'archive', name: 'Archive of the Artificers', rings: [3], culture: 'artificer', prefers: fams('jagged_peaks', 'frozen_peaks', 'snowy_slopes'), tag: 'high' },
   { id: 'airship', name: 'Frozen airship', rings: [3], culture: 'artificer', prefers: fams('snowy_plains', 'snowy_taiga', 'ice_spikes', 'snowy_slopes') },
-  { id: 'tuning_tower', name: 'Tuning tower', rings: [3], culture: 'artificer', prefers: fams('frozen_peaks', 'jagged_peaks'), tag: 'high' },
   { id: 'orrery', name: 'Orrery', rings: [4], culture: 'starwatch', prefers: fams('volcanic_crater', 'caldera') },
   { id: 'caldera_forge', name: 'Caldera forge', rings: [4], culture: 'artificer', prefers: fams('caldera', 'volcanic_peaks', 'volcanic_crater') },
   { id: 'skyland_anchor', name: 'Skyland anchor', rings: [4], culture: 'starwatch', prefers: fams('skylands', 'cloud_forest') },
 ];
 
-// The wayside: random_spread (spacing / separation in chunks) inside a band, on its biome tag.
+// The wayside: random_spread (spacing / separation in chunks) inside a band (from `from`, if given, out to `band`),
+// on its biome tag.
 const OPEN = fams('plains', 'forest', 'taiga', 'meadow', 'savanna');
 export const WAYSIDE = [
   { id: 'cold_camp', name: 'Cold camp', band: 3000, spread: [26, 9], biomes: OPEN },
@@ -46,6 +46,8 @@ export const WAYSIDE = [
   { id: 'sheepfold', name: 'Sheepfold', band: 5400, spread: [36, 12], biomes: fams('meadow', 'plains', 'windswept_hills') },
   { id: 'relay_pylons', name: 'Relay pylons', band: 3000, spread: [40, 14], biomes: [...OPEN, ...fams('windswept_hills', 'jagged_peaks')] },
   { id: 'survey_post', name: 'Survey post', band: 3000, spread: [36, 12], biomes: OPEN },
+  { id: 'tuning_tower', name: 'Tuning tower', from: 1200, band: 3000, spread: [44, 16], biomes: fams('plains', 'forest', 'taiga', 'meadow', 'windswept_hills', 'jagged_peaks') },
+  { id: 'workshop_ruin', name: 'Workshop ruin', from: 2000, band: 5400, spread: [40, 14], biomes: [...OPEN, ...fams('badlands')] },
 ];
 
 /** Grid helpers shared by every placer. */
@@ -384,7 +386,7 @@ function placeWayside(world, g) {
         const x = (rx * spacing + ox) * 16 + 8;
         const z = (rz * spacing + oz) * 16 + 8;
         const r = Math.hypot(x, z);
-        if (r > w.band || r < FOUNDRY_CLEAR) continue;
+        if (r > w.band || r < Math.max(FOUNDRY_CLEAR, w.from || 0)) continue;
         if (ihash(s, rx, rz, 10500 + wi) >= areaScale(r)) continue; // as thick on the ball everywhere
         const k = g.at(x, z);
         if (!g.dry(k) || !w.biomes.includes(world.fam[k])) continue;

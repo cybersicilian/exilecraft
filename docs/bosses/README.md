@@ -419,8 +419,10 @@ the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, m
 - **Where they stand** (#2041): the Slag Regent's in the Undergarden landing, by the south wall facing the arrival
   (`FoundryBuilder.carveLanding`), over the Nether column where the Kindled Crucible calls it; the Gale Orrery's at
   every storm-watch in the Welkin (`SummitBuilders.stormWatch`, exile-wilderness), drawn 14 blocks over the rod where
-  the Storm Lens raises it (the Lens doesn't work in the Welkin yet: #2044). The Tolling Ring's waits for the tuning
-  towers (#43); the Foundry Keeper needs none, sitting at its bench. Landings and storm-watches built before keep none.
+  the Storm Lens raises it (the Lens doesn't work in the Welkin yet: #2044). The Tolling Ring's stands in every tuning
+  tower (`TuningTowerBuilder`, exile-wilderness, #43): its block on the rubble at the tower's heart, the Ring drawn 4
+  blocks over the tallest wall, where its crown hung. The Foundry Keeper needs none, sitting at its bench. Landings,
+  storm-watches and towers built before keep none.
 - **Stand**: `{stand: [x, y, z]}` draws the boss that many blocks from the omen's block, for a boss that rises where
   no block can be. The Orrery's omen sits on the dais beside the socket, since a block in the rod's column would keep
   the lightning off it. A builder in exile-frontier calls `BossOmenBlockEntity.show(type, stand)`; another mod sets

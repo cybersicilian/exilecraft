@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:tuning_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 44,
+    "separation": 16,
+    "salt": 1701405828,
+    "globe": "minecraft:overworld"
+  }
+}

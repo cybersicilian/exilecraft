@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:workshop_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 40,
+    "separation": 14,
+    "salt": 1701405829,
+    "globe": "minecraft:overworld"
+  }
+}

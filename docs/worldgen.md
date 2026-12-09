@@ -457,8 +457,9 @@ point the way to the centre. One family, several sizes:
 | Workshop ruins | A roofless workshop with seized gearwork and a cracked kiln | Create parts, a first look at the brass tier |
 | Old wells | A stone well head over a real aquifer shaft | Finite water: a well that already reaches the water table |
 
-Relay pylons, survey posts and old wells are built (2026-11-29) as wayside kinds in code, not jigsaw templates:
-see "The wayside" below. Tuning towers and workshop ruins are still to come (#43).
+Relay pylons, survey posts and old wells are built (2026-11-29) as wayside kinds in code, not jigsaw templates, and
+tuning towers and workshop ruins joined them (2026-12-09, #43): see "The wayside" below. Survivor camps are the
+wayside's cold camps.
 
 **Create: Let The Adventure Begin** fills the Create-flavoured gap (mills, outposts) with the same brass-and-copper
 look. Its structures are checked on the tour; any that read as a different style are switched off. First pass
@@ -986,6 +987,8 @@ Ledger mark (#130).
 | **Starfall Observatory** (built) | Settling (1 to 2) | Taiga hills | Starwatch | Watched the Wandering Light; the night log points to the Foundry. Instruments, maps, amethyst |
 | Relay pylon line (built, wayside) | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
 | Survey post (built, wayside) | Wake to Settling (0 to 2) | Plains, forest | Artificer | The survey note: bearing and distance to the Foundry (#43) |
+| Tuning tower (built, wayside) | Settling (1) | High ground | Artificer | A broken bell frame whose crown became the Tolling Ring; its omen hangs there (#43) |
+| Workshop ruin (built, wayside) | Settling to Frontier (2 to 3) | Plains, forest, badlands | Artificer | Gearwork seized mid-fit and a day book stopping mid-sentence; Create parts (#43) |
 | Old well (built, wayside) | Wake to Frontier | Dry land | Settler | A shaft that already reaches water (finite fluids) |
 | **Drowned bell tower** (built, not compiled) | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
 | Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
@@ -995,7 +998,6 @@ Ledger mark (#130).
 | Waystation | Frontier (4) | Desert | Settler | A caravan stop on the old road. Trade maps |
 | Archive of the Artificers | Hardlands (5) | Mountains | Artificer | A library: treatises (+1 skill) and the Resonance lore |
 | Frozen airship | Hardlands (6) | Snow | Artificer | Iced into a slope. Engine parts, an early flight lore line |
-| Tuning tower | Hardlands (5 to 6) | Peaks | Artificer | A broken bell frame tuned to the Light (#43) |
 | Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
@@ -1032,12 +1034,16 @@ Two of them are alive: the apiary's bees are in their hives and the fold's sheep
 | Sheepfold | A dry-stone pen (cobble capped with slabs, a block and a half: sheep can't jump it), a gate, hay, a trough | Three to six sheep, the shepherd's barrel (`chests/sheepfold`) | Meadow, plains, windswept hills, Terralith highlands | to 5,400 | 36 / 12 |
 | Relay pylons | Five copper pylons in a row along the high ground, the row pointing at the Foundry; stone plinth, verdigris shaft with grates, a brass band on some, a crossarm with chains, a rod on top. Farther out, more are broken off or lie where they fell (15% near the centre, 80% at 4,600 and beyond) | Navigation home, scrap copper and brass | Plains, forest, taiga, hills, savanna, meadow, mountains | to 3,000 | 40 / 14 |
 | Survey post | A one-room hut with its roof fallen in on one side, a chart table with a cold copper lamp, a lectern, a benchmark stone outside | The survey note (bearing and distance to the Foundry), the barrel (`chests/survey_post`) | Plains, forest, taiga, meadow, savanna | to 3,000 | 36 / 12 |
+| Tuning tower | A square stone tower on the highest ground, sunk three blocks in its rubble, its top broken off on a slant; a spruce bell frame on the high corner with an empty chain; one to three bells fallen in the grass and a run of the verdigris hoop | The tuner's log (the crown that rang on and became the Tolling Ring), the barrel (`chests/tuning_tower`); the Ring's omen rises over the broken top | Plains, forest, taiga, meadow, hills, mountains | 1,200 to 3,000 | 44 / 16 |
+| Workshop ruin | A roofless stone room, walls broken to stumps, a wide cart door; a cracked brick kiln with a cold hearth, a bench of andesite casing with a cog and shaft laid on it, a great cogwheel seized on its axle in the back wall | The day book that stops mid-sentence, the barrel (`chests/workshop_ruin`: Create parts, zinc and a first brass nugget) | Plains, forest, taiga, meadow, savanna, badlands | 2,000 to 5,400 | 40 / 14 |
 
 **How they're built.** Each is a `LandmarkKind` with a `Siting` (`WAYSIDE_FLAT` skips spots whose footprint
-strays more than 2 blocks from level; `WAYSIDE_HIGH`, for the pylons, takes the highest ground). They use the
+strays more than 2 blocks from level; `WAYSIDE_HIGH`, for the pylons and the tuning tower, takes the highest ground). They use the
 landmark structure type with vanilla's `random_spread` placement instead of the ring placement; the structure's
 optional `min_radius` and `max_radius` keep a kind inside its rings. Builders are `SettlerWayside`,
-`HusbandryWayside`, `RelayPylonBuilder` and `SurveyPostBuilder`; books are in `WaysideLore`. A builder that spans
+`HusbandryWayside`, `RelayPylonBuilder`, `SurveyPostBuilder`, `TuningTowerBuilder` and `WorkshopRuinBuilder`; books
+are in `WaysideLore`. Legends' Founding Record binds survey posts, tuning towers and workshop ruins as its site slots
+(`legends/record/sites.json`). A builder that spans
 chunks (the pylon line, the fold's walls) finds its ground with `Placer.groundY`, which asks the generator, so every
 chunk agrees. Biome lists are tags, `exile_wilderness:has_structure/<kind>`; Terralith's biomes are optional entries.
 
@@ -1046,8 +1052,8 @@ chunk agrees. Biome lists are tags, `exile_wilderness:has_structure/<kind>`; Ter
 outward and tests each candidate's placement, biome and radius band from noise alone (#499), instead of vanilla's
 locate, which generated terrain and stalled a fresh Tectonic world for about 75 s a kind. A candidate can still fail
 on the ground (too steep or wet), so the spot may be empty. The game test
-`exile_wilderness:waysidegametest.waysidesbuild` builds all eight in each facing and checks each one's parts (fire,
-candles, water, ladder, bees, flock, copper, note, loot). The Lens tour `wayside` frames the nearest of each.
+`exile_wilderness:waysidegametest.waysidesbuild` builds all ten in each facing and checks each one's parts (fire,
+candles, water, ladder, bees, flock, copper, note, bell, kiln, loot). The Lens tour `wayside` frames the nearest of each.
 
 **Spacing** (recorded 2026-11-29, #499): spread is `spacing / separation` in chunks, so one copy per region of 26 to 40
 chunks (416 to 640 blocks) where the kind's biomes are, at least 9 to 14 chunks apart. The commonest (cold camp) is
@@ -1060,8 +1066,7 @@ world (#632) says whether they read as alive without being a theme park, and the
 emeralds, XP bottles, enchanted books or potions) at each chest's act and adds the structure-chest coin pools. A new
 chest names its act in that script.
 
-**Not yet.** The wayside isn't on the map or in the Ledger by design; the survey note now charts landmarks (#130). Tuning towers and workshop ruins (#43) and
-more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
+**Not yet.** The wayside isn't on the map or in the Ledger by design; the survey note now charts landmarks (#130). More wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
 
 ## Named geography
 

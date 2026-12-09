@@ -594,5 +594,7 @@
   "entity.exile_wilderness.skyjelly": "Skyjelly",
   "exile_core.bestiary.exile_wilderness.skyjelly.behaviour": "Drifts round the high islands by day, bobbing on warm air, and rides the updrafts off an island's rim. Out at sunrise, gone at dusk.",
   "entity.exile_wilderness.sky_moth": "Sky Moth",
-  "exile_core.bestiary.exile_wilderness.sky_moth.behaviour": "Flutters round the small floating islands at night and makes for the brightest light near it. Lanterns set out on a high platform draw them in."
+  "exile_core.bestiary.exile_wilderness.sky_moth.behaviour": "Flutters round the small floating islands at night and makes for the brightest light near it. Lanterns set out on a high platform draw them in.",
+  "landmark.exile_wilderness.tuning_tower": "Tuning Tower",
+  "landmark.exile_wilderness.workshop_ruin": "Workshop Ruin"
 }

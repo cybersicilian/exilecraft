@@ -1,7 +1,7 @@
 {
-  "_comment": "Which generated structures bind the Founding Record's site slots (record/RecordSites.java). Values are structure ids or #structure tags; ids that don't exist are ignored. Survey posts are Exile Wilderness's wayside landmark (#43); the exile_world tower and workshop ids wait for #43's towers and workshops, with minecraft:trail_ruins standing in. #minecraft:village holds the generated settlements (#2698). A bound site's books are put out on its lectern or in its unopened chest (record/RecordShelves.java).",
+  "_comment": "Which generated structures bind the Founding Record's site slots (record/RecordSites.java). Values are structure ids or #structure tags; ids that don't exist are ignored. Survey posts, tuning towers and workshop ruins are Exile Wilderness's wayside landmarks (#43); the exile_world ids are the old jigsaw plan's and are ignored while absent. #minecraft:village holds the generated settlements (#2698). A bound site's books are put out on its lectern or in its unopened chest (record/RecordShelves.java).",
   "survey_post": ["exile_wilderness:survey_post", "exile_world:survey_post"],
-  "tuning_tower": ["exile_world:tuning_tower"],
-  "workshop": ["exile_world:workshop_ruin", "minecraft:trail_ruins"],
+  "tuning_tower": ["exile_wilderness:tuning_tower", "exile_world:tuning_tower"],
+  "workshop": ["exile_wilderness:workshop_ruin", "exile_world:workshop_ruin"],
   "village": ["#minecraft:village"]
 }

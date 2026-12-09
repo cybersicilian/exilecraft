@@ -57,6 +57,10 @@ public enum LandmarkKind {
     RELAY_PYLON("relay_pylon", LandmarkNames.Culture.ARTIFICER, List.of("%s Relay"), 40, 4, 14, Siting.WAYSIDE_HIGH, RelayPylonBuilder::build),
     /** A surveyor's post fallen in: a cold lamp, a chart table and the last survey note. */
     SURVEY_POST("survey_post", LandmarkNames.Culture.ARTIFICER, List.of("Survey Post %s"), 5, 4, 7, Siting.WAYSIDE_FLAT, SurveyPostBuilder::build),
+    /** A tuning tower sunk in its rubble on the high ground, its bell frame empty: the Tolling Ring hung there (#43). */
+    TUNING_TOWER("tuning_tower", LandmarkNames.Culture.ARTIFICER, List.of("%s Tower"), 7, 10, 18, Siting.WAYSIDE_HIGH, TuningTowerBuilder::build),
+    /** A roofless Artificer workshop: a cracked kiln, gearwork seized mid-fit, a day book that stops mid-sentence (#43). */
+    WORKSHOP_RUIN("workshop_ruin", LandmarkNames.Culture.ARTIFICER, List.of("%s Works"), 6, 6, 7, Siting.WAYSIDE_FLAT, WorkshopRuinBuilder::build),
 
     // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
     // field and titled with the peak's own name from the overworld's geography.

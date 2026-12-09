@@ -194,6 +194,52 @@
           ]
         }
       ]
+    },
+    {
+      "name": "tuning_tower-nearest",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 1800 220 1800",
+            "exile_wilderness goto exile_wilderness:tuning_tower"
+          ],
+          "wait_ticks": 2400
+        },
+        {
+          "commands": [
+            "tp @s ~14 ~4 ~14"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 135 8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "workshop_ruin-nearest",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 2600 200 2600",
+            "exile_wilderness goto exile_wilderness:workshop_ruin"
+          ],
+          "wait_ticks": 2400
+        },
+        {
+          "commands": [
+            "tp @s ~11 ~ ~11"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 9 135 16"
+          ]
+        }
+      ]
     }
   ]
 }
