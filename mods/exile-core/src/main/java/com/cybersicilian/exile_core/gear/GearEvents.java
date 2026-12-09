@@ -3,6 +3,10 @@ package com.cybersicilian.exile_core.gear;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -21,6 +25,22 @@ public final class GearEvents {
         if (BrokenGear.isBroken(event.getEntity().getMainHandItem())) event.setCanceled(true);
     }
 
+    /** The skill whose station this block is: anvil and smithing table, loom, engineering bench, Arcana bench. */
+    static Skill station(BlockState state) {
+        if (state.is(BlockTags.ANVIL) || state.is(Blocks.SMITHING_TABLE)) return Skill.SMITHING;
+        if (state.is(Blocks.LOOM)) return Skill.FARMING;
+        String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        if (id.equals("engineering_bench")) return Skill.ENGINEERING;
+        if (id.equals("arcana_bench")) return Skill.ARCANA;
+        return null;
+    }
+
+    /** A broken shield does not block. */
+    @SubscribeEvent
+    public void block(LivingShieldBlockEvent event) {
+        if (BrokenGear.isBroken(event.getEntity().getUseItem())) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void tooltip(ItemTooltipEvent event) {
         if (BrokenGear.isBroken(event.getItemStack())) {
@@ -30,7 +50,9 @@ public final class GearEvents {
 
     @SubscribeEvent
     public void repair(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND || !event.getLevel().getBlockState(event.getPos()).is(BlockTags.ANVIL)) return;
+        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        Skill skill = station(event.getLevel().getBlockState(event.getPos()));
+        if (skill == null) return;
         ItemStack gear = event.getEntity().getMainHandItem();
         ItemStack material = event.getEntity().getOffhandItem();
         if (!gear.isDamageableItem() || !gear.isDamaged() || !BrokenGear.managed(gear)
@@ -38,7 +60,7 @@ public final class GearEvents {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (BrokenGear.repair(gear, material, ExileSkills.level(player, Skill.SMITHING))
+        if (BrokenGear.repair(gear, material, ExileSkills.level(player, skill))
                 && !player.hasInfiniteMaterials()) material.shrink(1);
     }
 }
