@@ -91,6 +91,10 @@ public final class NtglPerks {
         NeoForge.EVENT_BUS.addListener(NtglPerks::onKill);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onOffHand);
         NeoForge.EVENT_BUS.addListener(NtglPerks::onHeavyRound);
+        // a coated gun's oil rides its rounds, which are plain entities, not vanilla projectiles
+        com.cybersicilian.exile_core.alchemy.ProjectileCoatings.reader(e -> e instanceof ProjectileEntity shot
+                && shot.getShooter() instanceof net.minecraft.world.entity.LivingEntity l
+                ? new com.cybersicilian.exile_core.alchemy.ProjectileCoatings.Shot(l, shot.getWeapon()) : null);
     }
 
     private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
