@@ -833,6 +833,13 @@ have been loaded in a game yet.
 
 ## vehicles
 
+0. **Industrial vehicles build on Sable, not a Core entity (#381, 2026-12-09).** Options: A, Exile Core vehicle
+   entities with fixed models; B, block-built vehicles on Create Aeronautics/Sable. Recommend and applied: B. #203
+   brought Sable back with the `SABLE_IDLE_PHYSICS` patch and one substep a tick, measured, which removed A's reason
+   (tick cost); B reuses the one vehicle family and the Simulated parts already ruled in the ledger. Skid steer and
+   excavator (Act 4), dump truck (5), garbage truck (6) are recipes plus Core work heads: bucket scoop/dig through the
+   block-break XP path, fuel from the one fuel table, pollution per work, fuel and load read off gauges (no HUD text).
+
 1. **Jetpack and glider against Tinkers wings.** Options: keep both with their own verbs; cut both (wings only);
    keep only the glider. Recommend and applied: keep both. The glider rides updrafts and can't climb (it is the
    Tailoring 70 perk "Glider"); the jetpack is a builder's hover pack capped at 8 blocks above ground (Act 4, steel);

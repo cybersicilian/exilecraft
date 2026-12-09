@@ -548,9 +548,12 @@ Vehicles carry goods and do work, as in Eco, and you build them yourself. There'
 | 1 | AstikorCarts supply and animal carts, plow and seed drill | Larger loads, pulled by livestock that needs feed; the plow tills behind a draft animal |
 | 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
-| 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
+| 4 | Skid steer | Loader bucket on a Sable frame: scoops loose blocks (dirt, gravel, sand, ore) and drops them into a stockpile or a truck bed; levels ground. Trains Construction |
+| 4 | Excavator | Digging bucket on an arm: digs a few blocks per swing into its bucket, through the block-break path with Mining XP, and depletes the ground like hands do |
 | 5 | Create trains | Bulk haulage between storehouses and towns |
-| 7 | Trucks and cranes on diesel or FE | Fast long-haul, lifting heavy loads |
+| 5 | Dump truck | Carries a block stockpile (the moving stockpile) and tips it out |
+| 6 | Garbage truck | Empties garbage bins along a route, compacts them, unloads at a landfill or recycler |
+| 7 | Long-haul trucks and cranes on diesel or FE | Fast long-haul, lifting heavy loads |
 | 8 | Airships | Cross the map and reach the Starfall craters |
 | 9 | CelesTech rockets | Orbit and the Moon |
 
