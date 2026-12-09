@@ -9,7 +9,8 @@ Every egg Incubation does not nest already gets a hay and a twig nest, exile_cor
 
 Writes into mods/exile-core/src/main/resources:
   data/exile_core/exile/nests/birds.json   the plan Exile Core registers from (compat/incubation/BirdNests)
-  assets/exile_core/...                    egg item textures and models, nest blockstates, egg models and textures
+  assets/exile_core/...                    egg item models (textures too, unless layered_drafts.py draws them), nest
+                                           blockstates, egg models and textures
   data/exile_core/loot_table/blocks/...    a filled nest drops its empty nest (the eggs drop as Incubation's do)
   data/incubation/tags/block/{hay,twig}_nests.json, data/c/tags/item/eggs.json
   assets/exile_core/lang/en_us.json        names, merged into the existing file
@@ -27,6 +28,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "mods/exile-core/src/main/resources"
 TAX = RES / "data/exile_core/exile/taxonomy"
+sys.path.insert(0, str(ROOT / "tools/textures"))
+from item_drafts import drawn  # noqa: E402
 
 # Egg items the birds' own mods ship (checked in their 1.21.1 jars, 2026-12-01).
 EXISTING = {
@@ -246,10 +249,12 @@ def files():
         "nests": nests,
     })
     lang = {}
+    drafts = drawn()
     for egg in own:
         path = egg.split(":")[1]
         key = path[:-4]
-        out[f"assets/exile_core/textures/item/egg/{path}.png"] = item_png(key)
+        if f"exile_core:item/egg/{path}" not in drafts:
+            out[f"assets/exile_core/textures/item/egg/{path}.png"] = item_png(key)
         out[f"assets/exile_core/models/item/{path}.json"] = j({"parent": "minecraft:item/generated",
                                                                  "textures": {"layer0": f"exile_core:item/egg/{path}"}})
         lang[f"item.exile_core.{path}"] = title(key) + " Egg"

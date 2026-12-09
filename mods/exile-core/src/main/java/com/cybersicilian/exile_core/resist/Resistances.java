@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.resist;
 import com.cybersicilian.exile.rules.resist.Resist;
 import com.cybersicilian.exile.rules.resist.Resists;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.Affinities;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
@@ -14,10 +16,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -37,6 +41,7 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
  * {@code exile_core:resistances}, plus what a mod reads off the stack ({@link #add}: Exile Tinkers, its material).
  * Armour counts from its slot, and clothes and cloaks from their vanity place; armour worn there is a look only.
  * Damage in the tag {@code exile_core:resists/<id>} lands by the wearer's pips, and so does a sickness's dose.
+ * What the body itself resists for a while (a brewed draught: hearthblood's cold) adds through {@link #addBody}.
  */
 public final class Resistances {
     private static final Codec<Resist> NAME = Codec.STRING.comapFlatMap(
@@ -51,6 +56,8 @@ public final class Resistances {
 
     private static final List<BiFunction<ItemStack, HolderLookup.Provider, Resists>> SOURCES = new CopyOnWriteArrayList<>();
 
+    private static final List<Function<LivingEntity, Resists>> BODY = new CopyOnWriteArrayList<>();
+
     private Resistances() {}
 
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
@@ -62,6 +69,9 @@ public final class Resistances {
 
     /** Adds what a mod reads off a stack: the stack and the registries in, its pips out. */
     public static void add(BiFunction<ItemStack, HolderLookup.Provider, Resists> source) { SOURCES.add(source); }
+
+    /** Adds pips a creature has on itself rather than worn: the creature in, its pips out. */
+    public static void addBody(Function<LivingEntity, Resists> source) { BODY.add(source); }
 
     /** One piece's pips. */
     public static Resists of(ItemStack stack, HolderLookup.Provider registries) {
@@ -84,15 +94,19 @@ public final class Resistances {
                 if (s.getItem() instanceof ClothesItem || s.getItem() instanceof CloakItem) out = out.plus(of(s, registries));
             }
         }
+        for (Function<LivingEntity, Resists> b : BODY) out = out.plus(b.apply(e));
         return out;
     }
 
-    /** The share of a harm that lands on a creature as it is dressed. */
-    public static double lands(LivingEntity e, Resist r) { return Resists.lands(worn(e).get(r)); }
+    /** The share of a harm that lands on a creature as it is dressed, and as a player's affinity has it. */
+    public static double lands(LivingEntity e, Resist r) {
+        double lands = Resists.lands(worn(e).get(r));
+        return NicheActs.real(e) ? lands * Affinities.share((ServerPlayer) e, r) : lands;
+    }
 
     /** What resists this damage, if anything does. */
     @Nullable
-    private static Resist against(DamageSource source) {
+    public static Resist against(DamageSource source) {
         for (Map.Entry<Resist, TagKey<DamageType>> d : DAMAGE.entrySet()) if (source.is(d.getValue())) return d.getKey();
         return null;
     }

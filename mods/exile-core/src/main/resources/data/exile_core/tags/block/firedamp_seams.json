@@ -1,0 +1,14 @@
+{
+  "_comment": "Seams that let firedamp into an unventilated working when mined (#321, mine/MineGas).",
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ores/coal",
+      "required": false
+    },
+    {
+      "id": "tfmg:sulfur",
+      "required": false
+    }
+  ]
+}

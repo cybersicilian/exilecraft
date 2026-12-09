@@ -74,7 +74,6 @@
     },
     "N": {
       "canonical": [
-        "exile_core:saltpeter",
         "chemlib:potassium_nitrate_dust"
       ],
       "flame": [

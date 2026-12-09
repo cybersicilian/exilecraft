@@ -1,6 +1,7 @@
 {
   "skill": "bounty_hunting",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Bounty Hunting. Dead or alive. Alive pays better.",
   "trained_by": "killing named raid leaders, and claiming their bounties",
   "stations": "None",
@@ -10,14 +11,17 @@
   },
   "bonuses": [
     {
-      "stat": "bounty_hunting.bounty_coin",
-      "at99": 0.3,
-      "text": "bounty coin"
+      "stat": "bounty_hunting.damage_named_foes",
+      "at99": 0.5,
+      "text": "less damage from named foes",
+      "kind": "custom"
     },
     {
-      "stat": "bounty_hunting.damage_named_foes",
+      "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
-      "text": "less damage from named foes"
+      "text": "bounty coin",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +51,41 @@
           "id": "description",
           "name": "Description",
           "text": "you know a named foe on sight in a crowd or warband",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you know a named foe on sight in a crowd or warband."
         },
         {
           "id": "manacles",
           "name": "Manacles",
           "text": "smithed cuffs hold a bound foe; it can't slip away",
-          "level": 30
+          "level": 25,
+          "needs": "smithed cuffs",
+          "how": "Use smithed cuffs on a bound foe; it cannot slip away."
         },
         {
           "id": "stakeout",
           "name": "Stakeout",
           "text": "wait by a camp's road at dusk and its captain rides out",
-          "level": 50
+          "level": 40,
+          "needs": "a camp's road",
+          "how": "Wait by a camp's road at dusk; its captain rides out."
         },
         {
           "id": "no_escape",
           "name": "No Escape",
-          "text": "a named foe you've hit can't flee the fight",
-          "level": 70
+          "text": "a named raid leader you've hit can't escape for a minute when the raid ends",
+          "level": 65,
+          "needs": "",
+          "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."
         },
         {
           "id": "retainer",
           "name": "Retainer",
           "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
-          "level": 90
+          "level": 90,
+          "needs": "a town whose bounties you cleared",
+          "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
         }
       ]
     }

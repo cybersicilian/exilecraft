@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "autumnity:block/red_maple_sapling"
+    "layer0": "exile_core:item/red_maple_seed"
   }
 }

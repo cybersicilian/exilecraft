@@ -1,0 +1,27 @@
+{
+  "_comment": "The Shelf, the Selenarch's arena (docs/bosses/26-selenarch.md, #2425): one copy on the Moon, about 320 blocks north of where landings centre (the Moon's border is 2,500 each way, rings/dimensions.json), steered up to 400 blocks toward the highlands. Only the Moon's biomes carry #exile_frontier:has_selenarch_shelf, so no other dimension gets one.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:selenarch_shelf",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1733272611,
+    "inner_radius": 320,
+    "outer_radius": 320,
+    "bearing": 0,
+    "count": 1,
+    "guaranteed_within": 100000,
+    "min_spacing": 100000,
+    "preferred_biomes": "#exile_frontier:has_selenarch_shelf",
+    "steer_radius": 400
+  }
+}

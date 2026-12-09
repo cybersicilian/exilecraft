@@ -68,6 +68,12 @@ public final class Workshops {
             Block.box(1, 0, 1, 15, 9, 15), new ApplianceBlock.Look(ParticleTypes.SMALL_FLAME, ParticleTypes.END_ROD,
                     SoundEvents.BELL_RESONATE, SoundEvents.FIRECHARGE_USE));
 
+    /** Electrolysis (#2294, the Electric Age's process): current from the wire splits water and brine into their
+     *  elements. A bronze cell with graphite electrodes; it works only while the wire covers its draw. Done: gas bubbles. */
+    public static final DeferredBlock<ApplianceBlock> ELECTROLYSIS_CELL = appliance("electrolysis_cell", MapColor.COLOR_ORANGE,
+            SoundType.COPPER, Block.box(2, 0, 2, 14, 12, 14), new ApplianceBlock.Look(ParticleTypes.BUBBLE_POP, ParticleTypes.CLOUD,
+                    SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundEvents.COPPER_HIT), true);
+
     /** Bark strips soaked in the lab's tub: the tannin iron-gall ink is made from (chemistry-early.md §3). */
     public static final DeferredItem<Item> TANNIN = ITEMS.registerSimpleItem("tannin");
 
@@ -92,7 +98,13 @@ public final class Workshops {
     }
 
     static DeferredBlock<ApplianceBlock> appliance(String name, MapColor color, SoundType sound, VoxelShape shape, ApplianceBlock.Look look) {
-        DeferredBlock<ApplianceBlock> b = BLOCKS.register(name, () -> new ApplianceBlock(shape, look,
+        return appliance(name, color, sound, shape, look, false);
+    }
+
+    /** {@code electric}: it takes FE from a wire and works only while that covers its draw. */
+    static DeferredBlock<ApplianceBlock> appliance(String name, MapColor color, SoundType sound, VoxelShape shape,
+                                                   ApplianceBlock.Look look, boolean electric) {
+        DeferredBlock<ApplianceBlock> b = BLOCKS.register(name, () -> new ApplianceBlock(shape, look, electric,
                 BlockBehaviour.Properties.of().mapColor(color).strength(1.5f).sound(sound).noOcclusion()));
         APPLIANCE_ITEMS.put(name, ITEMS.registerSimpleBlockItem(b));
         APPLIANCES.add(b);
@@ -115,8 +127,11 @@ public final class Workshops {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(TANNIN.get());
         });
-        modBus.addListener((RegisterCapabilitiesEvent e) ->
-                e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.output()));
+        modBus.addListener((RegisterCapabilitiesEvent e) -> {
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.output());
+            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APPLIANCE_BE.get(), ApplianceBlockEntity::energyFace);
+            com.cybersicilian.exile_core.storage.TableShelf.lend(e, TABLE_BE.get());   // a table's shelf (#1863)
+        });
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.workshop.client.WorkshopClient.init(modBus);
     }
 }

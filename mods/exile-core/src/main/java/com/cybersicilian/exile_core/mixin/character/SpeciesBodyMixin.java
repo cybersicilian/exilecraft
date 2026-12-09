@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.character;
 
 import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile_core.character.client.Legless;
 import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,9 +22,10 @@ public abstract class SpeciesBodyMixin {
     private void exile$speciesBuild(LivingEntity entity, float swing, float amount, float age, float yaw, float pitch,
                                     CallbackInfo ci) {
         Build build = SpeciesBody.of(entity);
-        boolean human = build.equals(Build.HUMAN);
-        if (human && !exile$built) return;
+        boolean human = build.equals(Build.HUMAN), legless = Legless.of(entity);
+        if (human && !exile$built && !legless) return;
         SpeciesBody.apply((PlayerModel<?>) (Object) this, build);
+        if (legless) Legless.hide((PlayerModel<?>) (Object) this);
         exile$built = !human;
     }
 }

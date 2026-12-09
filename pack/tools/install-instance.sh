@@ -6,6 +6,7 @@
 # (mods/*/dist, minus Exile Lens; ones we cut are removed), the Tide fork and our data packs are copied over. options.txt, saves and keybinds are left alone.
 # Used for the "Exilecraft · everything (test)" profile (fg27-build/instances/fg27-test-all).
 #
+#   EVERYCOMP_CLIENT_SNAPSHOT seeds a matching offline Every Compat cache.
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
 #
 # Refuses while a Minecraft client runs: never swap a running player's mods.
@@ -52,6 +53,10 @@ mkdir -p "$GAME/moonlight-global-datapacks"
 for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
   rsync -a --delete "$(dirname "$dp")/" "$GAME/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
 done
+
+if [ -n "${EVERYCOMP_CLIENT_SNAPSHOT:-}" ]; then
+  python3 "$ROOT/pack/tools/everycompat-cache.py" seed "$EVERYCOMP_CLIENT_SNAPSHOT" "$GAME" --side client
+fi
 
 echo "Installed from $(git -C "$ROOT" rev-parse --short HEAD) on $STAMP" > "$GAME/VERSION.txt"
 cat "$GAME/VERSION.txt"

@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "exile_tinkers:soft_mallet"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:hammer_head"
+      },
+      "icon": "tconstruct:hammer_head",
+      "translation_key": "item.tconstruct.hammer_head",
+      "x": 44,
+      "y": 29
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tool_handle"
+      },
+      "icon": "tconstruct:tool_handle",
+      "translation_key": "item.tconstruct.tool_handle",
+      "x": 21,
+      "y": 52
+    }
+  ],
+  "sortIndex": 50,
+  "translation_key": "item.exile_tinkers.soft_mallet"
+}

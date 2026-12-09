@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {"id": "exile_wilderness:cloudcotton", "required": false},
+    {"id": "exile_wilderness:sunmelon", "required": false}
+  ]
 }

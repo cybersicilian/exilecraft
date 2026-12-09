@@ -39,7 +39,6 @@ public enum AlchemyFinish {
     GILDED(EnumSet.of(BrewKind.DRAUGHT), 1);
 
     public static final double SEALED_DURATION = 1.5;
-    public static final double CLEAN_SEAL_DURATION = 2.0;
     public static final double SEALED_STRENGTH = 0.9;
     public static final double CONCENTRATED_DURATION = 0.5;
     public static final double SPLASH_STRENGTH = 0.75;
@@ -106,15 +105,18 @@ public enum AlchemyFinish {
         public static final Stats NONE = new Stats(1, 1, 0, false, false, 0, true, false, 0, 1, 1, 1, false);
     }
 
-    /** Folds the finishes in order. {@code cleanSeal} is the Finisher perk that makes beeswax last 100% longer. */
-    public static Stats stats(List<AlchemyFinish> finishes, boolean cleanSeal) {
+    /**
+     * Folds the finishes in order. {@code keepsStrength} is the Finisher's Volatile Mastery (Alchemy 70): splash and
+     * lingering forms lose none of the brew's strength.
+     */
+    public static Stats stats(List<AlchemyFinish> finishes, boolean keepsStrength) {
         double dur = 1, str = 1, hits = 1, radius = 1, drink = 1, cloud = 0;
         int grade = 0, charges = 0;
         boolean thrown = false, lingering = false, counts = true, instant = false, shared = false;
         for (AlchemyFinish f : finishes) {
             switch (f) {
                 case SEALED -> {
-                    dur *= cleanSeal ? CLEAN_SEAL_DURATION : SEALED_DURATION;
+                    dur *= SEALED_DURATION;
                     str *= SEALED_STRENGTH;
                 }
                 case CONCENTRATED -> {
@@ -123,13 +125,13 @@ public enum AlchemyFinish {
                 }
                 case SPLASH -> {
                     thrown = true;
-                    str *= SPLASH_STRENGTH;
+                    if (!keepsStrength) str *= SPLASH_STRENGTH;
                 }
                 case LINGERING -> {
                     thrown = true;
                     lingering = true;
                     cloud = LINGERING_CLOUD_SECONDS;
-                    str *= LINGERING_STRENGTH;
+                    if (!keepsStrength) str *= LINGERING_STRENGTH;
                 }
                 case STABILISED -> {
                     counts = false;

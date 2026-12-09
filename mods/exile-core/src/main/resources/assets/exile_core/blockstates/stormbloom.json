@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bloom=bud": {
+      "model": "exile_core:block/stormbloom_bud"
+    },
+    "bloom=spent": {
+      "model": "exile_core:block/stormbloom_bud"
+    },
+    "bloom=open": {
+      "model": "exile_core:block/stormbloom_bloom"
+    },
+    "bloom=coaxed": {
+      "model": "exile_core:block/stormbloom_bloom"
+    }
+  }
+}

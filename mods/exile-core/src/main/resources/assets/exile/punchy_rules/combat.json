@@ -1,0 +1,57 @@
+{
+  "rules": [
+    {
+      "id": "exile:combat/kicks",
+      "camera_kicks": [
+        {
+          "on": "exile:combat/gun_fire",
+          "pitch": -2.5,
+          "yaw": 0.5,
+          "return_seconds": 0.18
+        },
+        {
+          "on": "exile:combat/gun_jam",
+          "pitch": 1.0,
+          "yaw": -0.8,
+          "return_seconds": 0.3
+        },
+        {
+          "on": "exile:combat/crossbow_loose",
+          "pitch": -1.5,
+          "yaw": 0.0,
+          "return_seconds": 0.18
+        },
+        {
+          "on": "exile:combat/bow_loose",
+          "pitch": -0.6,
+          "yaw": 0,
+          "return_seconds": 0.12
+        },
+        {
+          "on": "exile:combat/shield_jolt",
+          "pitch": 1.2,
+          "yaw": 0,
+          "return_seconds": 0.2
+        },
+        {
+          "on": "exile:combat/spell_release",
+          "pitch": -0.8,
+          "yaw": 0.0,
+          "return_seconds": 0.18
+        },
+        {
+          "on": "exile:combat/werewolf_transform",
+          "pitch": 2.0,
+          "yaw": 0,
+          "return_seconds": 0.6
+        },
+        {
+          "on": "exile:combat/feed_bite",
+          "pitch": 1.5,
+          "yaw": 0,
+          "return_seconds": 0.3
+        }
+      ]
+    }
+  ]
+}

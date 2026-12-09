@@ -61,5 +61,32 @@
     "vitamins": 6,
     "tier": "raw",
     "group": "raw_fish"
+  },
+  "exile_wilderness:sulphur_shelf": {
+    "calories": 80,
+    "carbs": 2,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:sunmelon_slice": {
+    "calories": 90,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:dried_sunmelon": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
   }
 }

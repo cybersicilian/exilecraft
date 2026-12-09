@@ -1,0 +1,9 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "oritech"}
+  ],
+  "type": "exile_core:beam",
+  "verb": "cut",
+  "ingredient": {"tag": "c:silicon"},
+  "result": {"id": "oritech:silicon_wafer", "count": 2}
+}

@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A stick planted upright: sneak-use a stick on the top of a sturdy block (see {@link StockpileEvents}). Cordage
+ * A stick planted upright: use a stick on the top of a sturdy block, not sneaking (see {@link StockpileEvents}). Cordage
  * used on it ties a rope to the next post ({@link Ropes}); shears or a blade cut its ropes; an empty hand on a corner
  * post opens the stockpile's view. Breaking it gives the stick back and drops its ropes' cordage.
  */

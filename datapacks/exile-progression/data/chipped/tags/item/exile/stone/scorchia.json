@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:scorchia",
+      "required": false
+    },
+    {
+      "id": "create:cut_scorchia",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_scorchia",
+      "required": false
+    },
+    {
+      "id": "create:cut_scorchia_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_scorchia_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_scorchia",
+      "required": false
+    },
+    {
+      "id": "create:scorchia_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:scorchia_tiles",
+      "required": false
+    }
+  ]
+}

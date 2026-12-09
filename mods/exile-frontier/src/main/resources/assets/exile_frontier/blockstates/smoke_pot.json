@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_frontier:block/smoke_pot"
+    },
+    "lit=true": {
+      "model": "exile_frontier:block/smoke_pot_lit"
+    }
+  }
+}

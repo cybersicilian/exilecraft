@@ -1,0 +1,12 @@
+{
+  "type": "exile_wilderness:template_site",
+  "template": "exile_wilderness:sites/basilica_of_the_lens",
+  "ground": "surface",
+  "sink": 0,
+  "clear": true,
+  "foundation": {"Name": "minecraft:polished_diorite"},
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

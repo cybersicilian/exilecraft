@@ -1,0 +1,3092 @@
+{
+ "script": {
+  "name": "Osvtest",
+  "kind": "abjad",
+  "kind_why": "set by # script.kind",
+  "style": "round",
+  "style_why": "96% of consonants are hisses (typical 25%): brushed",
+  "cell": 12,
+  "weight": 1,
+  "base": 8,
+  "direction": "ltr",
+  "font": "exile_core:script/osvtest",
+  "digraphs": [
+   "sh",
+   "th"
+  ],
+  "inherent_vowel": "a",
+  "vowels": [
+   "a",
+   "e",
+   "i",
+   "o",
+   "u"
+  ],
+  "signs": true,
+  "figures": [
+   "U+0030",
+   "U+0031",
+   "U+0032",
+   "U+0033",
+   "U+0034",
+   "U+0035",
+   "U+0036",
+   "U+0037"
+  ],
+  "minecraft": [
+   {
+    "font": "exile_core:script/osvtest",
+    "height": 15,
+    "ascent": 14,
+    "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+   },
+   {
+    "font": "exile_core:script/osvtest_line",
+    "height": 8,
+    "ascent": 7,
+    "use": "lines of text: chat, books, tooltips"
+   }
+  ],
+  "affixes": {
+   "-ith": "U+E401",
+   "-sho": "U+E403",
+   "-ihe": "U+E405",
+   "-shi": "U+E406",
+   "-thu": "U+E407",
+   "shi-": "U+E40A",
+   "-esh": "U+E40B",
+   "-ass": "U+E40C",
+   "-uth": "U+E40E",
+   "-ash": "U+E40F",
+   "-ath": "U+E410",
+   "-ha": "U+E402",
+   "-ez": "U+E404",
+   "-is": "U+E408",
+   "he-": "U+E409",
+   "-iz": "U+E40D",
+   "zu-": "U+E411"
+  },
+  "bands": {
+   "lab": 0,
+   "back": 2,
+   "tip": 4
+  },
+  "marks": {
+   "stop": "pocket",
+   "nasal": "fall",
+   "fric": "tick",
+   "sib": "hook",
+   "liquid": "bar"
+  },
+  "vowel_form": "ring",
+  "glyph": {
+   "cell": [
+    7,
+    15
+   ],
+   "top": -3,
+   "baseline": 13,
+   "ascent": 14,
+   "space": 3,
+   "advance": "rightmost ink column + 2",
+   "bitmap": "rows from the cell's top, '#' ink, '.' none"
+  },
+  "units": [
+   {
+    "key": "s",
+    "char": "U+0073"
+   },
+   {
+    "key": "sh",
+    "char": "U+E000"
+   },
+   {
+    "key": "h",
+    "char": "U+0068"
+   },
+   {
+    "key": "th",
+    "char": "U+E001"
+   },
+   {
+    "key": "z",
+    "char": "U+007A"
+   },
+   {
+    "key": "f",
+    "char": "U+0066"
+   },
+   {
+    "key": "l",
+    "char": "U+006C"
+   },
+   {
+    "key": "y",
+    "char": "U+0079"
+   },
+   {
+    "key": "t",
+    "char": "U+0074"
+   },
+   {
+    "key": "·",
+    "char": "U+E400"
+   },
+   {
+    "key": "0",
+    "char": "U+0030"
+   },
+   {
+    "key": "1",
+    "char": "U+0031"
+   },
+   {
+    "key": "2",
+    "char": "U+0032"
+   },
+   {
+    "key": "3",
+    "char": "U+0033"
+   },
+   {
+    "key": "4",
+    "char": "U+0034"
+   },
+   {
+    "key": "5",
+    "char": "U+0035"
+   },
+   {
+    "key": "6",
+    "char": "U+0036"
+   },
+   {
+    "key": "7",
+    "char": "U+0037"
+   },
+   {
+    "key": ".",
+    "char": "U+002E"
+   },
+   {
+    "key": ",",
+    "char": "U+002C"
+   },
+   {
+    "key": ":",
+    "char": "U+003A"
+   },
+   {
+    "key": ";",
+    "char": "U+003B"
+   },
+   {
+    "key": "!",
+    "char": "U+0021"
+   },
+   {
+    "key": "?",
+    "char": "U+003F"
+   },
+   {
+    "key": "-",
+    "char": "U+002D"
+   },
+   {
+    "key": "'",
+    "char": "U+0027"
+   },
+   {
+    "key": "\"",
+    "char": "U+0022"
+   },
+   {
+    "key": "(",
+    "char": "U+0028"
+   },
+   {
+    "key": ")",
+    "char": "U+0029"
+   },
+   {
+    "key": "-ith",
+    "char": "U+E401"
+   },
+   {
+    "key": "-ha",
+    "char": "U+E402"
+   },
+   {
+    "key": "-sho",
+    "char": "U+E403"
+   },
+   {
+    "key": "-ez",
+    "char": "U+E404"
+   },
+   {
+    "key": "-ihe",
+    "char": "U+E405"
+   },
+   {
+    "key": "-shi",
+    "char": "U+E406"
+   },
+   {
+    "key": "-thu",
+    "char": "U+E407"
+   },
+   {
+    "key": "-is",
+    "char": "U+E408"
+   },
+   {
+    "key": "he-",
+    "char": "U+E409"
+   },
+   {
+    "key": "shi-",
+    "char": "U+E40A"
+   },
+   {
+    "key": "-esh",
+    "char": "U+E40B"
+   },
+   {
+    "key": "-ass",
+    "char": "U+E40C"
+   },
+   {
+    "key": "-iz",
+    "char": "U+E40D"
+   },
+   {
+    "key": "-uth",
+    "char": "U+E40E"
+   },
+   {
+    "key": "-ash",
+    "char": "U+E40F"
+   },
+   {
+    "key": "-ath",
+    "char": "U+E410"
+   },
+   {
+    "key": "zu-",
+    "char": "U+E411"
+   },
+   {
+    "key": "s|i",
+    "char": "U+E412"
+   },
+   {
+    "key": "s|e",
+    "char": "U+E413"
+   },
+   {
+    "key": "s|a",
+    "char": "U+E414"
+   },
+   {
+    "key": "s|u",
+    "char": "U+E415"
+   },
+   {
+    "key": "s|o",
+    "char": "U+E416"
+   },
+   {
+    "key": "sh|i",
+    "char": "U+E417"
+   },
+   {
+    "key": "sh|e",
+    "char": "U+E418"
+   },
+   {
+    "key": "sh|a",
+    "char": "U+E419"
+   },
+   {
+    "key": "sh|u",
+    "char": "U+E41A"
+   },
+   {
+    "key": "sh|o",
+    "char": "U+E41B"
+   },
+   {
+    "key": "h|i",
+    "char": "U+E41C"
+   },
+   {
+    "key": "h|e",
+    "char": "U+E41D"
+   },
+   {
+    "key": "h|a",
+    "char": "U+E41E"
+   },
+   {
+    "key": "h|u",
+    "char": "U+E41F"
+   },
+   {
+    "key": "h|o",
+    "char": "U+E420"
+   },
+   {
+    "key": "th|i",
+    "char": "U+E421"
+   },
+   {
+    "key": "th|e",
+    "char": "U+E422"
+   },
+   {
+    "key": "th|a",
+    "char": "U+E423"
+   },
+   {
+    "key": "th|u",
+    "char": "U+E424"
+   },
+   {
+    "key": "th|o",
+    "char": "U+E425"
+   },
+   {
+    "key": "z|i",
+    "char": "U+E426"
+   },
+   {
+    "key": "z|e",
+    "char": "U+E427"
+   },
+   {
+    "key": "z|a",
+    "char": "U+E428"
+   },
+   {
+    "key": "z|u",
+    "char": "U+E429"
+   },
+   {
+    "key": "z|o",
+    "char": "U+E42A"
+   },
+   {
+    "key": "f|i",
+    "char": "U+E42B"
+   },
+   {
+    "key": "f|e",
+    "char": "U+E42C"
+   },
+   {
+    "key": "f|a",
+    "char": "U+E42D"
+   },
+   {
+    "key": "f|u",
+    "char": "U+E42E"
+   },
+   {
+    "key": "f|o",
+    "char": "U+E42F"
+   },
+   {
+    "key": "l|i",
+    "char": "U+E430"
+   },
+   {
+    "key": "l|e",
+    "char": "U+E431"
+   },
+   {
+    "key": "l|a",
+    "char": "U+E432"
+   },
+   {
+    "key": "l|u",
+    "char": "U+E433"
+   },
+   {
+    "key": "l|o",
+    "char": "U+E434"
+   },
+   {
+    "key": "y|i",
+    "char": "U+E435"
+   },
+   {
+    "key": "y|e",
+    "char": "U+E436"
+   },
+   {
+    "key": "y|a",
+    "char": "U+E437"
+   },
+   {
+    "key": "y|u",
+    "char": "U+E438"
+   },
+   {
+    "key": "y|o",
+    "char": "U+E439"
+   },
+   {
+    "key": "t|i",
+    "char": "U+E43A"
+   },
+   {
+    "key": "t|e",
+    "char": "U+E43B"
+   },
+   {
+    "key": "t|a",
+    "char": "U+E43C"
+   },
+   {
+    "key": "t|u",
+    "char": "U+E43D"
+   },
+   {
+    "key": "t|o",
+    "char": "U+E43E"
+   },
+   {
+    "key": "·|i",
+    "char": "U+E43F"
+   },
+   {
+    "key": "·|e",
+    "char": "U+E440"
+   },
+   {
+    "key": "·|a",
+    "char": "U+E441"
+   },
+   {
+    "key": "·|u",
+    "char": "U+E442"
+   },
+   {
+    "key": "·|o",
+    "char": "U+E443"
+   }
+  ],
+  "points": true
+ },
+ "cases": [
+  [
+   "afza",
+   "f"
+  ],
+  [
+   "aihai",
+   ""
+  ],
+  [
+   "aiheh",
+   "h"
+  ],
+  [
+   "asha",
+   ""
+  ],
+  [
+   "ehsi",
+   "h"
+  ],
+  [
+   "esh",
+   ""
+  ],
+  [
+   "eth",
+   ""
+  ],
+  [
+   "ethith",
+   ""
+  ],
+  [
+   "fai",
+   ""
+  ],
+  [
+   "faiz",
+   ""
+  ],
+  [
+   "fatha",
+   ""
+  ],
+  [
+   "fe",
+   ""
+  ],
+  [
+   "fes",
+   "s"
+  ],
+  [
+   "feyu",
+   ""
+  ],
+  [
+   "fizash",
+   "z"
+  ],
+  [
+   "hae",
+   ""
+  ],
+  [
+   "hahes",
+   "s"
+  ],
+  [
+   "hai",
+   ""
+  ],
+  [
+   "heshe",
+   ""
+  ],
+  [
+   "hesis",
+   "s"
+  ],
+  [
+   "hessias",
+   "ss"
+  ],
+  [
+   "heth",
+   ""
+  ],
+  [
+   "hezes",
+   "s"
+  ],
+  [
+   "hisa",
+   ""
+  ],
+  [
+   "hishis",
+   ""
+  ],
+  [
+   "hoshia",
+   ""
+  ],
+  [
+   "huhush",
+   ""
+  ],
+  [
+   "huth",
+   ""
+  ],
+  [
+   "iafash",
+   "f"
+  ],
+  [
+   "isel",
+   "l"
+  ],
+  [
+   "ishyas",
+   "s"
+  ],
+  [
+   "ithsas",
+   "s"
+  ],
+  [
+   "lasith",
+   "s"
+  ],
+  [
+   "liashi",
+   ""
+  ],
+  [
+   "lusha",
+   ""
+  ],
+  [
+   "osh",
+   ""
+  ],
+  [
+   "oshle",
+   ""
+  ],
+  [
+   "saf",
+   "f"
+  ],
+  [
+   "sah",
+   "h"
+  ],
+  [
+   "sahais",
+   ""
+  ],
+  [
+   "sahi",
+   ""
+  ],
+  [
+   "sai",
+   ""
+  ],
+  [
+   "saifash",
+   "f"
+  ],
+  [
+   "saifish",
+   ""
+  ],
+  [
+   "saizi",
+   ""
+  ],
+  [
+   "sasath",
+   "s"
+  ],
+  [
+   "sashesh",
+   ""
+  ],
+  [
+   "sassaish",
+   "s"
+  ],
+  [
+   "saz",
+   "z"
+  ],
+  [
+   "sazith",
+   "z"
+  ],
+  [
+   "sehi",
+   ""
+  ],
+  [
+   "sehish",
+   ""
+  ],
+  [
+   "sehiz",
+   "h"
+  ],
+  [
+   "sethes",
+   "s"
+  ],
+  [
+   "sethsa",
+   ""
+  ],
+  [
+   "sha",
+   ""
+  ],
+  [
+   "shaih",
+   "h"
+  ],
+  [
+   "shaith",
+   ""
+  ],
+  [
+   "shash",
+   ""
+  ],
+  [
+   "sheleth",
+   ""
+  ],
+  [
+   "shessa",
+   "s"
+  ],
+  [
+   "shethes",
+   "s"
+  ],
+  [
+   "shezash",
+   ""
+  ],
+  [
+   "shezass",
+   ""
+  ],
+  [
+   "shi",
+   ""
+  ],
+  [
+   "shiasu",
+   ""
+  ],
+  [
+   "shishfuh",
+   "h"
+  ],
+  [
+   "shishis",
+   ""
+  ],
+  [
+   "shithuth",
+   ""
+  ],
+  [
+   "si",
+   ""
+  ],
+  [
+   "siha",
+   ""
+  ],
+  [
+   "sihis",
+   "h"
+  ],
+  [
+   "sihsa",
+   "h"
+  ],
+  [
+   "sihsis",
+   "hs"
+  ],
+  [
+   "sisath",
+   "s"
+  ],
+  [
+   "sisha",
+   ""
+  ],
+  [
+   "sith",
+   ""
+  ],
+  [
+   "sithfi",
+   ""
+  ],
+  [
+   "suhath",
+   "h"
+  ],
+  [
+   "suziss",
+   "ss"
+  ],
+  [
+   "thas",
+   "s"
+  ],
+  [
+   "thasi",
+   ""
+  ],
+  [
+   "thath",
+   ""
+  ],
+  [
+   "thesh",
+   ""
+  ],
+  [
+   "thethu",
+   ""
+  ],
+  [
+   "thezia",
+   ""
+  ],
+  [
+   "thiash",
+   ""
+  ],
+  [
+   "thiasi",
+   ""
+  ],
+  [
+   "thusa",
+   ""
+  ],
+  [
+   "thuthi",
+   ""
+  ],
+  [
+   "ufa",
+   ""
+  ],
+  [
+   "usa",
+   ""
+  ],
+  [
+   "ushzus",
+   "s"
+  ],
+  [
+   "yehes",
+   "s"
+  ],
+  [
+   "zas",
+   "s"
+  ],
+  [
+   "zasa",
+   ""
+  ],
+  [
+   "zashi",
+   ""
+  ],
+  [
+   "zasith",
+   "s"
+  ],
+  [
+   "zeh",
+   "h"
+  ],
+  [
+   "zehith",
+   "h"
+  ],
+  [
+   "zesha",
+   ""
+  ],
+  [
+   "zesses",
+   "ss"
+  ],
+  [
+   "ziahi",
+   ""
+  ],
+  [
+   "ziasis",
+   "s"
+  ],
+  [
+   "ziatsa",
+   "t"
+  ],
+  [
+   "zuhaz",
+   "z"
+  ],
+  [
+   "zusi",
+   ""
+  ],
+  [
+   "afzaith",
+   "f"
+  ],
+  [
+   "afzasho",
+   "f"
+  ],
+  [
+   "afzaihe",
+   "f"
+  ],
+  [
+   "afzashi",
+   "f"
+  ],
+  [
+   "afzathu",
+   "f"
+  ],
+  [
+   "shiafza",
+   "f"
+  ],
+  [
+   "afzaesh",
+   "f"
+  ],
+  [
+   "afzaass",
+   "f"
+  ],
+  [
+   "afzauth",
+   "f"
+  ],
+  [
+   "afzaash",
+   "f"
+  ],
+  [
+   "afzaath",
+   "f"
+  ],
+  [
+   "afzaha",
+   "f"
+  ],
+  [
+   "afzaez",
+   "f"
+  ],
+  [
+   "afzais",
+   "f"
+  ],
+  [
+   "heafza",
+   "f"
+  ],
+  [
+   "afzaiz",
+   "f"
+  ],
+  [
+   "zuafza",
+   "f"
+  ],
+  [
+   "aihaiith",
+   ""
+  ],
+  [
+   "aihaisho",
+   ""
+  ],
+  [
+   "aihaiihe",
+   ""
+  ],
+  [
+   "aihaishi",
+   ""
+  ],
+  [
+   "aihaithu",
+   ""
+  ],
+  [
+   "shiaihai",
+   ""
+  ],
+  [
+   "aihaiesh",
+   ""
+  ],
+  [
+   "aihaiass",
+   ""
+  ],
+  [
+   "aihaiuth",
+   ""
+  ],
+  [
+   "aihaiash",
+   ""
+  ],
+  [
+   "aihaiath",
+   ""
+  ],
+  [
+   "aihaiha",
+   ""
+  ],
+  [
+   "aihaiez",
+   ""
+  ],
+  [
+   "aihaiis",
+   ""
+  ],
+  [
+   "heaihai",
+   ""
+  ],
+  [
+   "aihaiiz",
+   ""
+  ],
+  [
+   "zuaihai",
+   ""
+  ],
+  [
+   "aihehith",
+   "h"
+  ],
+  [
+   "aihehsho",
+   "h"
+  ],
+  [
+   "aihehihe",
+   "h"
+  ],
+  [
+   "aihehshi",
+   "h"
+  ],
+  [
+   "aihehthu",
+   "h"
+  ],
+  [
+   "shiaiheh",
+   "h"
+  ],
+  [
+   "aihehesh",
+   "h"
+  ],
+  [
+   "aihehass",
+   "h"
+  ],
+  [
+   "aihehuth",
+   "h"
+  ],
+  [
+   "aihehash",
+   "h"
+  ],
+  [
+   "aihehath",
+   "h"
+  ],
+  [
+   "aihehha",
+   "h"
+  ],
+  [
+   "aihehez",
+   "h"
+  ],
+  [
+   "aihehis",
+   "h"
+  ],
+  [
+   "heaiheh",
+   "h"
+  ],
+  [
+   "aihehiz",
+   "h"
+  ],
+  [
+   "zuaiheh",
+   "h"
+  ],
+  [
+   "ashaith",
+   ""
+  ],
+  [
+   "ashasho",
+   ""
+  ],
+  [
+   "ashaihe",
+   ""
+  ],
+  [
+   "ashashi",
+   ""
+  ],
+  [
+   "ashathu",
+   ""
+  ],
+  [
+   "shiasha",
+   ""
+  ],
+  [
+   "ashaesh",
+   ""
+  ],
+  [
+   "ashaass",
+   ""
+  ],
+  [
+   "ashauth",
+   ""
+  ],
+  [
+   "ashaash",
+   ""
+  ],
+  [
+   "ashaath",
+   ""
+  ],
+  [
+   "ashaha",
+   ""
+  ],
+  [
+   "ashaez",
+   ""
+  ],
+  [
+   "ashais",
+   ""
+  ],
+  [
+   "heasha",
+   ""
+  ],
+  [
+   "ashaiz",
+   ""
+  ],
+  [
+   "zuasha",
+   ""
+  ],
+  [
+   "ehsiith",
+   "h"
+  ],
+  [
+   "ehsisho",
+   "h"
+  ],
+  [
+   "ehsiihe",
+   "h"
+  ],
+  [
+   "ehsishi",
+   "h"
+  ],
+  [
+   "ehsithu",
+   "h"
+  ],
+  [
+   "shiehsi",
+   "h"
+  ],
+  [
+   "ehsiesh",
+   "h"
+  ],
+  [
+   "ehsiass",
+   "h"
+  ],
+  [
+   "ehsiuth",
+   "h"
+  ],
+  [
+   "ehsiash",
+   "h"
+  ],
+  [
+   "ehsiath",
+   "h"
+  ],
+  [
+   "ehsiha",
+   "h"
+  ],
+  [
+   "ehsiez",
+   "h"
+  ],
+  [
+   "ehsiis",
+   "h"
+  ],
+  [
+   "heehsi",
+   "h"
+  ],
+  [
+   "ehsiiz",
+   "h"
+  ],
+  [
+   "zuehsi",
+   "h"
+  ],
+  [
+   "eshith",
+   ""
+  ],
+  [
+   "eshsho",
+   ""
+  ],
+  [
+   "eshihe",
+   ""
+  ],
+  [
+   "eshshi",
+   ""
+  ],
+  [
+   "eshthu",
+   ""
+  ],
+  [
+   "shiesh",
+   ""
+  ],
+  [
+   "eshesh",
+   ""
+  ],
+  [
+   "eshass",
+   ""
+  ],
+  [
+   "eshuth",
+   ""
+  ],
+  [
+   "eshash",
+   ""
+  ],
+  [
+   "eshath",
+   ""
+  ],
+  [
+   "eshha",
+   ""
+  ],
+  [
+   "eshez",
+   ""
+  ],
+  [
+   "eshis",
+   ""
+  ],
+  [
+   "heesh",
+   ""
+  ],
+  [
+   "eshiz",
+   ""
+  ],
+  [
+   "zuesh",
+   ""
+  ],
+  [
+   "ethsho",
+   ""
+  ],
+  [
+   "ethihe",
+   ""
+  ],
+  [
+   "ethshi",
+   ""
+  ],
+  [
+   "eththu",
+   ""
+  ],
+  [
+   "shieth",
+   ""
+  ],
+  [
+   "ethesh",
+   ""
+  ],
+  [
+   "ethass",
+   ""
+  ],
+  [
+   "ethuth",
+   ""
+  ],
+  [
+   "ethash",
+   ""
+  ],
+  [
+   "ethath",
+   ""
+  ],
+  [
+   "ethha",
+   ""
+  ],
+  [
+   "ethez",
+   ""
+  ],
+  [
+   "ethis",
+   ""
+  ],
+  [
+   "heeth",
+   ""
+  ],
+  [
+   "ethiz",
+   ""
+  ],
+  [
+   "zueth",
+   ""
+  ],
+  [
+   "ethithith",
+   ""
+  ],
+  [
+   "ethithsho",
+   ""
+  ],
+  [
+   "ethithihe",
+   ""
+  ],
+  [
+   "ethithshi",
+   ""
+  ],
+  [
+   "ethiththu",
+   ""
+  ],
+  [
+   "shiethith",
+   ""
+  ],
+  [
+   "ethithesh",
+   ""
+  ],
+  [
+   "ethithass",
+   ""
+  ],
+  [
+   "ethithuth",
+   ""
+  ],
+  [
+   "ethithash",
+   ""
+  ],
+  [
+   "ethithath",
+   ""
+  ],
+  [
+   "ethithha",
+   ""
+  ],
+  [
+   "ethithez",
+   ""
+  ],
+  [
+   "ethithis",
+   ""
+  ],
+  [
+   "heethith",
+   ""
+  ],
+  [
+   "ethithiz",
+   ""
+  ],
+  [
+   "zuethith",
+   ""
+  ],
+  [
+   "faiith",
+   ""
+  ],
+  [
+   "faisho",
+   ""
+  ],
+  [
+   "faiihe",
+   ""
+  ],
+  [
+   "faishi",
+   ""
+  ],
+  [
+   "faithu",
+   ""
+  ],
+  [
+   "shifai",
+   ""
+  ],
+  [
+   "faiesh",
+   ""
+  ],
+  [
+   "faiass",
+   ""
+  ],
+  [
+   "faiuth",
+   ""
+  ],
+  [
+   "faiash",
+   ""
+  ],
+  [
+   "faiath",
+   ""
+  ],
+  [
+   "faiha",
+   ""
+  ],
+  [
+   "faiez",
+   ""
+  ],
+  [
+   "faiis",
+   ""
+  ],
+  [
+   "hefai",
+   ""
+  ],
+  [
+   "faiiz",
+   ""
+  ],
+  [
+   "zufai",
+   ""
+  ],
+  [
+   "faizith",
+   ""
+  ],
+  [
+   "faizsho",
+   ""
+  ],
+  [
+   "faizihe",
+   ""
+  ],
+  [
+   "faizshi",
+   ""
+  ],
+  [
+   "faizthu",
+   ""
+  ],
+  [
+   "shifaiz",
+   ""
+  ],
+  [
+   "faizesh",
+   ""
+  ],
+  [
+   "faizass",
+   ""
+  ],
+  [
+   "faizuth",
+   ""
+  ],
+  [
+   "faizash",
+   ""
+  ],
+  [
+   "faizath",
+   ""
+  ],
+  [
+   "faizha",
+   ""
+  ],
+  [
+   "faizez",
+   ""
+  ],
+  [
+   "faizis",
+   ""
+  ],
+  [
+   "hefaiz",
+   ""
+  ],
+  [
+   "faiziz",
+   ""
+  ],
+  [
+   "zufaiz",
+   ""
+  ],
+  [
+   "fathaith",
+   ""
+  ],
+  [
+   "fathasho",
+   ""
+  ],
+  [
+   "fathaihe",
+   ""
+  ],
+  [
+   "fathashi",
+   ""
+  ],
+  [
+   "fathathu",
+   ""
+  ],
+  [
+   "shifatha",
+   ""
+  ],
+  [
+   "fathaesh",
+   ""
+  ],
+  [
+   "fathaass",
+   ""
+  ],
+  [
+   "fathauth",
+   ""
+  ],
+  [
+   "fathaash",
+   ""
+  ],
+  [
+   "fathaath",
+   ""
+  ],
+  [
+   "fathaha",
+   ""
+  ],
+  [
+   "fathaez",
+   ""
+  ],
+  [
+   "fathais",
+   ""
+  ],
+  [
+   "hefatha",
+   ""
+  ],
+  [
+   "fathaiz",
+   ""
+  ],
+  [
+   "zufatha",
+   ""
+  ],
+  [
+   "feith",
+   ""
+  ],
+  [
+   "fesho",
+   ""
+  ],
+  [
+   "feihe",
+   ""
+  ],
+  [
+   "feshi",
+   ""
+  ],
+  [
+   "fethu",
+   ""
+  ],
+  [
+   "shife",
+   ""
+  ],
+  [
+   "feesh",
+   ""
+  ],
+  [
+   "feass",
+   ""
+  ],
+  [
+   "feuth",
+   ""
+  ],
+  [
+   "feash",
+   ""
+  ],
+  [
+   "feath",
+   ""
+  ],
+  [
+   "feha",
+   ""
+  ],
+  [
+   "feez",
+   ""
+  ],
+  [
+   "feis",
+   ""
+  ],
+  [
+   "hefe",
+   ""
+  ],
+  [
+   "feiz",
+   ""
+  ],
+  [
+   "zufe",
+   ""
+  ],
+  [
+   "fesith",
+   "s"
+  ],
+  [
+   "fessho",
+   "s"
+  ],
+  [
+   "fesihe",
+   "s"
+  ],
+  [
+   "fesshi",
+   "s"
+  ],
+  [
+   "festhu",
+   "s"
+  ],
+  [
+   "shifes",
+   "s"
+  ],
+  [
+   "fesesh",
+   "s"
+  ],
+  [
+   "fesass",
+   "s"
+  ],
+  [
+   "fesuth",
+   "s"
+  ],
+  [
+   "fesash",
+   "s"
+  ],
+  [
+   "fesath",
+   "s"
+  ],
+  [
+   "fesha",
+   ""
+  ],
+  [
+   "fesez",
+   "s"
+  ],
+  [
+   "fesis",
+   "s"
+  ],
+  [
+   "hefes",
+   "s"
+  ],
+  [
+   "fesiz",
+   "s"
+  ],
+  [
+   "zufes",
+   "s"
+  ],
+  [
+   "feyuith",
+   ""
+  ],
+  [
+   "feyusho",
+   ""
+  ],
+  [
+   "feyuihe",
+   ""
+  ],
+  [
+   "feyushi",
+   ""
+  ],
+  [
+   "feyuthu",
+   ""
+  ],
+  [
+   "shifeyu",
+   ""
+  ],
+  [
+   "feyuesh",
+   ""
+  ],
+  [
+   "feyuass",
+   ""
+  ],
+  [
+   "feyuuth",
+   ""
+  ],
+  [
+   "feyuash",
+   ""
+  ],
+  [
+   "feyuath",
+   ""
+  ],
+  [
+   "feyuha",
+   ""
+  ],
+  [
+   "feyuez",
+   ""
+  ],
+  [
+   "feyuis",
+   ""
+  ],
+  [
+   "hefeyu",
+   ""
+  ],
+  [
+   "feyuiz",
+   ""
+  ],
+  [
+   "zufeyu",
+   ""
+  ],
+  [
+   "fizashith",
+   "z"
+  ],
+  [
+   "fizashsho",
+   "z"
+  ],
+  [
+   "fizashihe",
+   "z"
+  ],
+  [
+   "fizashshi",
+   "z"
+  ],
+  [
+   "fizashthu",
+   "z"
+  ],
+  [
+   "shifizash",
+   "z"
+  ],
+  [
+   "fizashesh",
+   "z"
+  ],
+  [
+   "fizashass",
+   "z"
+  ],
+  [
+   "fizashuth",
+   "z"
+  ],
+  [
+   "fizashash",
+   "z"
+  ],
+  [
+   "fizashath",
+   "z"
+  ],
+  [
+   "fizashha",
+   "z"
+  ],
+  [
+   "fizashez",
+   "z"
+  ],
+  [
+   "fizashis",
+   "z"
+  ],
+  [
+   "hefizash",
+   "z"
+  ],
+  [
+   "fizashiz",
+   "z"
+  ],
+  [
+   "zufizash",
+   "z"
+  ],
+  [
+   "haeith",
+   ""
+  ],
+  [
+   "haesho",
+   ""
+  ],
+  [
+   "haeihe",
+   ""
+  ],
+  [
+   "haeshi",
+   ""
+  ],
+  [
+   "haethu",
+   ""
+  ],
+  [
+   "shihae",
+   ""
+  ],
+  [
+   "haeesh",
+   ""
+  ],
+  [
+   "haeass",
+   ""
+  ],
+  [
+   "haeuth",
+   ""
+  ],
+  [
+   "haeash",
+   ""
+  ],
+  [
+   "haeath",
+   ""
+  ],
+  [
+   "haeha",
+   ""
+  ],
+  [
+   "haeez",
+   ""
+  ],
+  [
+   "haeis",
+   ""
+  ],
+  [
+   "hehae",
+   ""
+  ],
+  [
+   "haeiz",
+   ""
+  ],
+  [
+   "zuhae",
+   ""
+  ],
+  [
+   "hahesith",
+   "s"
+  ],
+  [
+   "hahessho",
+   "s"
+  ],
+  [
+   "hahesihe",
+   "s"
+  ],
+  [
+   "hahesshi",
+   "s"
+  ],
+  [
+   "hahesthu",
+   "s"
+  ],
+  [
+   "shihahes",
+   "s"
+  ],
+  [
+   "hahesesh",
+   "s"
+  ],
+  [
+   "hahesass",
+   "s"
+  ],
+  [
+   "hahesuth",
+   "s"
+  ],
+  [
+   "hahesash",
+   "s"
+  ],
+  [
+   "hahesath",
+   "s"
+  ],
+  [
+   "hahesha",
+   ""
+  ],
+  [
+   "hahesez",
+   "s"
+  ],
+  [
+   "hahesis",
+   "s"
+  ],
+  [
+   "hehahes",
+   "s"
+  ],
+  [
+   "hahesiz",
+   "s"
+  ],
+  [
+   "zuhahes",
+   "s"
+  ],
+  [
+   "haiith",
+   ""
+  ],
+  [
+   "haisho",
+   ""
+  ],
+  [
+   "haiihe",
+   ""
+  ],
+  [
+   "haishi",
+   ""
+  ],
+  [
+   "haithu",
+   ""
+  ],
+  [
+   "shihai",
+   ""
+  ],
+  [
+   "haiesh",
+   ""
+  ],
+  [
+   "haiass",
+   ""
+  ],
+  [
+   "haiuth",
+   ""
+  ],
+  [
+   "haiash",
+   ""
+  ],
+  [
+   "haiath",
+   ""
+  ],
+  [
+   "haiha",
+   ""
+  ],
+  [
+   "haiez",
+   ""
+  ],
+  [
+   "haiis",
+   ""
+  ],
+  [
+   "hehai",
+   ""
+  ],
+  [
+   "haiiz",
+   ""
+  ],
+  [
+   "zuhai",
+   ""
+  ],
+  [
+   "hesheith",
+   ""
+  ],
+  [
+   "heshesho",
+   ""
+  ],
+  [
+   "hesheihe",
+   ""
+  ],
+  [
+   "hesheshi",
+   ""
+  ],
+  [
+   "heshethu",
+   ""
+  ],
+  [
+   "shiheshe",
+   ""
+  ],
+  [
+   "hesheesh",
+   ""
+  ],
+  [
+   "hesheass",
+   ""
+  ],
+  [
+   "hesheuth",
+   ""
+  ],
+  [
+   "hesheash",
+   ""
+  ],
+  [
+   "hesheath",
+   ""
+  ],
+  [
+   "hesheha",
+   ""
+  ],
+  [
+   "hesheez",
+   ""
+  ],
+  [
+   "hesheis",
+   ""
+  ],
+  [
+   "heheshe",
+   ""
+  ],
+  [
+   "hesheiz",
+   ""
+  ],
+  [
+   "zuheshe",
+   ""
+  ],
+  [
+   "hesisith",
+   "s"
+  ],
+  [
+   "hesissho",
+   "s"
+  ],
+  [
+   "hesisihe",
+   "s"
+  ],
+  [
+   "hesisshi",
+   "s"
+  ],
+  [
+   "hesisthu",
+   "s"
+  ],
+  [
+   "shihesis",
+   "s"
+  ],
+  [
+   "hesisesh",
+   "s"
+  ],
+  [
+   "hesisass",
+   "s"
+  ],
+  [
+   "hesisuth",
+   "s"
+  ],
+  [
+   "hesisash",
+   "s"
+  ],
+  [
+   "hesisath",
+   "s"
+  ],
+  [
+   "hesisha",
+   ""
+  ],
+  [
+   "hesisez",
+   "s"
+  ],
+  [
+   "hesisis",
+   "s"
+  ],
+  [
+   "hehesis",
+   "s"
+  ],
+  [
+   "hesisiz",
+   "s"
+  ],
+  [
+   "zuhesis",
+   "s"
+  ],
+  [
+   "hessiasith",
+   "ss"
+  ],
+  [
+   "hessiassho",
+   "ss"
+  ],
+  [
+   "hessiasihe",
+   "ss"
+  ],
+  [
+   "hessiasshi",
+   "ss"
+  ],
+  [
+   "hessiasthu",
+   "ss"
+  ],
+  [
+   "shihessias",
+   "ss"
+  ],
+  [
+   "hessiasesh",
+   "ss"
+  ],
+  [
+   "hessiasass",
+   "ss"
+  ],
+  [
+   "hessiasuth",
+   "ss"
+  ],
+  [
+   "hessiasash",
+   "ss"
+  ],
+  [
+   "hessiasath",
+   "ss"
+  ],
+  [
+   "hessiasha",
+   "s"
+  ],
+  [
+   "hessiasez",
+   "ss"
+  ],
+  [
+   "hessiasis",
+   "ss"
+  ],
+  [
+   "hehessias",
+   "ss"
+  ],
+  [
+   "hessiasiz",
+   "ss"
+  ],
+  [
+   "zuhessias",
+   "ss"
+  ],
+  [
+   "hethith",
+   ""
+  ],
+  [
+   "hethsho",
+   ""
+  ],
+  [
+   "hethihe",
+   ""
+  ],
+  [
+   "hethshi",
+   ""
+  ],
+  [
+   "heththu",
+   ""
+  ],
+  [
+   "shiheth",
+   ""
+  ],
+  [
+   "hethesh",
+   ""
+  ],
+  [
+   "hethass",
+   ""
+  ],
+  [
+   "hethuth",
+   ""
+  ],
+  [
+   "hethash",
+   ""
+  ],
+  [
+   "hethath",
+   ""
+  ],
+  [
+   "hethha",
+   ""
+  ],
+  [
+   "hethez",
+   ""
+  ],
+  [
+   "hethis",
+   ""
+  ],
+  [
+   "heheth",
+   ""
+  ],
+  [
+   "hethiz",
+   ""
+  ],
+  [
+   "zuheth",
+   ""
+  ],
+  [
+   "hezesith",
+   "s"
+  ],
+  [
+   "hezessho",
+   "s"
+  ],
+  [
+   "hezesihe",
+   "s"
+  ],
+  [
+   "hezesshi",
+   "s"
+  ],
+  [
+   "hezesthu",
+   "s"
+  ],
+  [
+   "shihezes",
+   "s"
+  ],
+  [
+   "hezesesh",
+   "s"
+  ],
+  [
+   "hezesass",
+   "s"
+  ],
+  [
+   "hezesuth",
+   "s"
+  ],
+  [
+   "hezesash",
+   "s"
+  ],
+  [
+   "hezesath",
+   "s"
+  ],
+  [
+   "hezesha",
+   ""
+  ],
+  [
+   "hezesez",
+   "s"
+  ],
+  [
+   "hezesis",
+   "s"
+  ],
+  [
+   "hehezes",
+   "s"
+  ],
+  [
+   "hezesiz",
+   "s"
+  ],
+  [
+   "zuhezes",
+   "s"
+  ],
+  [
+   "hisaith",
+   ""
+  ],
+  [
+   "hisasho",
+   ""
+  ],
+  [
+   "hisaihe",
+   ""
+  ],
+  [
+   "hisashi",
+   ""
+  ],
+  [
+   "hisathu",
+   ""
+  ],
+  [
+   "shihisa",
+   ""
+  ],
+  [
+   "hisaesh",
+   ""
+  ],
+  [
+   "hisaass",
+   ""
+  ],
+  [
+   "hisauth",
+   ""
+  ],
+  [
+   "hisaash",
+   ""
+  ],
+  [
+   "hisaath",
+   ""
+  ],
+  [
+   "hisaha",
+   ""
+  ],
+  [
+   "hisaez",
+   ""
+  ],
+  [
+   "hisais",
+   ""
+  ],
+  [
+   "hehisa",
+   ""
+  ],
+  [
+   "hisaiz",
+   ""
+  ],
+  [
+   "zuhisa",
+   ""
+  ],
+  [
+   "hishisith",
+   ""
+  ],
+  [
+   "hishissho",
+   ""
+  ],
+  [
+   "hishisihe",
+   ""
+  ],
+  [
+   "hishisshi",
+   ""
+  ],
+  [
+   "hishisthu",
+   ""
+  ],
+  [
+   "shihishis",
+   ""
+  ],
+  [
+   "hishisesh",
+   ""
+  ],
+  [
+   "hishisass",
+   ""
+  ],
+  [
+   "hishisuth",
+   ""
+  ],
+  [
+   "hishisash",
+   ""
+  ],
+  [
+   "hishisath",
+   ""
+  ],
+  [
+   "hishisha",
+   ""
+  ],
+  [
+   "hishisez",
+   ""
+  ],
+  [
+   "hishisis",
+   ""
+  ],
+  [
+   "hehishis",
+   ""
+  ],
+  [
+   "hishisiz",
+   ""
+  ],
+  [
+   "zuhishis",
+   ""
+  ],
+  [
+   "hoshiaith",
+   ""
+  ],
+  [
+   "hoshiasho",
+   ""
+  ],
+  [
+   "hoshiaihe",
+   ""
+  ],
+  [
+   "hoshiashi",
+   ""
+  ],
+  [
+   "hoshiathu",
+   ""
+  ],
+  [
+   "shihoshia",
+   ""
+  ],
+  [
+   "hoshiaesh",
+   ""
+  ],
+  [
+   "hoshiaass",
+   ""
+  ],
+  [
+   "hoshiauth",
+   ""
+  ],
+  [
+   "hoshiaash",
+   ""
+  ],
+  [
+   "hoshiaath",
+   ""
+  ],
+  [
+   "hoshiaha",
+   ""
+  ],
+  [
+   "hoshiaez",
+   ""
+  ],
+  [
+   "hoshiais",
+   ""
+  ],
+  [
+   "hehoshia",
+   ""
+  ],
+  [
+   "hoshiaiz",
+   ""
+  ],
+  [
+   "zuhoshia",
+   ""
+  ],
+  [
+   "huhushith",
+   ""
+  ],
+  [
+   "huhushsho",
+   ""
+  ],
+  [
+   "huhushihe",
+   ""
+  ],
+  [
+   "huhushshi",
+   ""
+  ],
+  [
+   "huhushthu",
+   ""
+  ],
+  [
+   "shihuhush",
+   ""
+  ],
+  [
+   "huhushesh",
+   ""
+  ],
+  [
+   "huhushass",
+   ""
+  ],
+  [
+   "huhushuth",
+   ""
+  ],
+  [
+   "huhushash",
+   ""
+  ],
+  [
+   "huhushath",
+   ""
+  ],
+  [
+   "huhushha",
+   ""
+  ],
+  [
+   "huhushez",
+   ""
+  ],
+  [
+   "huhushis",
+   ""
+  ],
+  [
+   "hehuhush",
+   ""
+  ],
+  [
+   "huhushiz",
+   ""
+  ],
+  [
+   "zuhuhush",
+   ""
+  ],
+  [
+   "huthith",
+   ""
+  ],
+  [
+   "huthsho",
+   ""
+  ],
+  [
+   "huthihe",
+   ""
+  ],
+  [
+   "huthshi",
+   ""
+  ],
+  [
+   "huththu",
+   ""
+  ],
+  [
+   "shihuth",
+   ""
+  ],
+  [
+   "huthesh",
+   ""
+  ],
+  [
+   "huthass",
+   ""
+  ],
+  [
+   "huthuth",
+   ""
+  ],
+  [
+   "huthash",
+   ""
+  ],
+  [
+   "huthath",
+   ""
+  ],
+  [
+   "huthha",
+   ""
+  ],
+  [
+   "huthez",
+   ""
+  ],
+  [
+   "huthis",
+   ""
+  ],
+  [
+   "hehuth",
+   ""
+  ],
+  [
+   "huthiz",
+   ""
+  ],
+  [
+   "zuhuth",
+   ""
+  ],
+  [
+   "iafashith",
+   "f"
+  ],
+  [
+   "iafashsho",
+   "f"
+  ],
+  [
+   "iafashihe",
+   "f"
+  ],
+  [
+   "iafashshi",
+   "f"
+  ],
+  [
+   "iafashthu",
+   "f"
+  ],
+  [
+   "shiiafash",
+   "f"
+  ],
+  [
+   "iafashesh",
+   "f"
+  ],
+  [
+   "iafashass",
+   "f"
+  ],
+  [
+   "iafashuth",
+   "f"
+  ],
+  [
+   "iafashash",
+   "f"
+  ],
+  [
+   "iafashath",
+   "f"
+  ],
+  [
+   "iafashha",
+   "f"
+  ],
+  [
+   "iafashez",
+   "f"
+  ],
+  [
+   "iafashis",
+   "f"
+  ],
+  [
+   "heiafash",
+   "f"
+  ],
+  [
+   "iafashiz",
+   "f"
+  ],
+  [
+   "zuiafash",
+   "f"
+  ],
+  [
+   "iselith",
+   "l"
+  ],
+  [
+   "iselsho",
+   "l"
+  ],
+  [
+   "iselihe",
+   "l"
+  ],
+  [
+   "iselshi",
+   "l"
+  ],
+  [
+   "iselthu",
+   "l"
+  ],
+  [
+   "shiisel",
+   "l"
+  ],
+  [
+   "iselesh",
+   "l"
+  ],
+  [
+   "iselass",
+   "l"
+  ],
+  [
+   "iseluth",
+   "l"
+  ],
+  [
+   "iselash",
+   "l"
+  ],
+  [
+   "iselath",
+   "l"
+  ],
+  [
+   "iselha",
+   "l"
+  ],
+  [
+   "iselez",
+   "l"
+  ],
+  [
+   "iselis",
+   "l"
+  ],
+  [
+   "heisel",
+   "l"
+  ],
+  [
+   "iseliz",
+   "l"
+  ],
+  [
+   "zuisel",
+   "l"
+  ],
+  [
+   "Theshes thusa hehezes.",
+   "s  s."
+  ],
+  [
+   "Shessahith sasath theshes asha thusa hehezes.",
+   "sh s s   s."
+  ],
+  [
+   "Shashes si suhath sashesh hezesha.",
+   "s  h  ."
+  ],
+  [
+   "Theshes zasa shizusassaish.",
+   "s  s."
+  ],
+  [
+   "Theshes zusi thusahis heehsi.",
+   "s  h h."
+  ],
+  [
+   "Su shessas thusa heehsi?",
+   " ss  h?"
+  ],
+  [
+   "Thusa theshha hessa.",
+   "  s."
+  ],
+  [
+   "Theshes thi thusa hehezes.",
+   "s   s."
+  ],
+  [
+   "Thusahith thesh suhath sashesh sisath.",
+   "h  h  s."
+  ],
+  [
+   "Sith shashes eth hesassaish.",
+   " s  s."
+  ],
+  [
+   "Sau-sath-fis thezias thusa heehsi.",
+   "--s s  h."
+  ],
+  [
+   "Feshi ushzuses thusa heiafash.",
+   " s  f."
+  ],
+  [
+   "Shezass sahaisthu hehae.",
+   "  ."
+  ],
+  [
+   "Esh lushahez yehesihe heshishis.",
+   " h s ."
+  ],
+  [
+   "Yeheses sassaisha.",
+   "s s."
+  ],
+  [
+   "Asha thesh zuhessa.",
+   "  s."
+  ],
+  [
+   "Theshes thusa hezes thal.",
+   "s  s l."
+  ],
+  [
+   "Asha thusa shissa.",
+   "  s."
+  ],
+  [
+   "Asha thusahith thesh hessa.",
+   " h  s."
+  ],
+  [
+   "Asha thusahisith theshis hessa.",
+   " h  s."
+  ],
+  [
+   "Thusahisith theshes thusa heehsi.",
+   "h s  h."
+  ],
+  [
+   "Huhushises huhush heehsi.",
+   "s  h."
+  ],
+  [
+   "Ziatsa thusa hessa.",
+   "t  s."
+  ],
+  [
+   "Ziatsahiz thusa hessa.",
+   "th  s."
+  ],
+  [
+   "Ziatsahuth thusa hessa.",
+   "th  s."
+  ],
+  [
+   "Sasathiz thesh hessa.",
+   "s  s."
+  ],
+  [
+   "0",
+   "0"
+  ],
+  [
+   "7",
+   "7"
+  ],
+  [
+   "12",
+   "14"
+  ],
+  [
+   "19",
+   "23"
+  ],
+  [
+   "20",
+   "24"
+  ],
+  [
+   "144",
+   "220"
+  ],
+  [
+   "399",
+   "617"
+  ],
+  [
+   "2026",
+   "3752"
+  ],
+  [
+   "Year 59, the 3rd!",
+   "r 73,  3rd!"
+  ],
+  [
+   "(q x) - 'zz'",
+   "(q x) - 'zz'"
+  ]
+ ]
+}

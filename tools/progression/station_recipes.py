@@ -25,7 +25,7 @@ PROGRESSION = os.path.join(REPO, "mods/exile-core/src/main/resources/data/exile_
 STATIONS = os.path.join(REPO, "mods/exile-core/src/main/resources/data/exile_core/exile/stations")
 OURS = [os.path.join(REPO, "mods/exile-core/src/main/resources/data"), *glob.glob(os.path.join(REPO, "datapacks/*/data"))]
 # Recipe types that are worked on a crafting grid (StationAssignments sees them as RecipeType.CRAFTING).
-GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped",
+GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped", "exile_core:shaped_colour",
         "ars_nouveau:book_upgrade", "ars_nouveau:dye"}
 
 

@@ -77,6 +77,12 @@ final class FoundryPalette {
             .add(Blocks.MOSS_BLOCK, 1).add(Blocks.GRAVEL, 1);
     static final Mix RUBBLE = new Mix()
             .add(Blocks.COBBLED_DEEPSLATE, 4).add(Blocks.TUFF, 2).add(Blocks.GRAVEL, 1);
+    /** The Wake Road's paving: the order's old cobbles, mossed over and worn through to stone and gravel. */
+    static final Mix ROAD = new Mix()
+            .add(Blocks.COBBLESTONE, 4).add(Blocks.MOSSY_COBBLESTONE, 3).add(Blocks.STONE, 1).add(Blocks.GRAVEL, 1);
+    /** The stairs its cart ramps are cut from, where it climbs or falls a block (exile_ramps: a ramp's material). */
+    static final Mix ROAD_RAMP = new Mix()
+            .add(Blocks.COBBLESTONE_STAIRS, 4).add(Blocks.MOSSY_COBBLESTONE_STAIRS, 3).add(Blocks.STONE_STAIRS, 1);
 
     /** Copper trim that has aged more the deeper it sits: 0 is the surface, 1 the Descent. */
     static Block copperTrim(double depth) {

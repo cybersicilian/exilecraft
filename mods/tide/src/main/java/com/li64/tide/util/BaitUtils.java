@@ -1,6 +1,7 @@
 package com.li64.tide.util;
 
 import com.google.common.collect.ImmutableList;
+import com.li64.tide.compat.CatchGates;
 import com.li64.tide.data.TideData;
 import com.li64.tide.data.item.TideItemData;
 import com.li64.tide.data.rods.BaitContents;
@@ -33,13 +34,33 @@ public class BaitUtils {
     }
 
     public static boolean isBait(ItemStack stack) {
-        return TideData.BAIT.get().stream().anyMatch(baitData -> stack.is(baitData.getItem()));
+        return getBaitData(stack).isPresent();
     }
 
+    // Exilecraft fork (FORK.md, change 15): bait Tide's data doesn't know (a netted critter) comes from the catch gates.
     public static Optional<BaitData> getBaitData(ItemStack stack) {
-        return TideData.BAIT.get().stream()
+        Optional<BaitData> own = TideData.BAIT.get().stream()
                 .filter(baitData -> stack.is(baitData.getItem()))
                 .findFirst();
+        if (own.isPresent() || stack.isEmpty()) return own;
+        int[] other = CatchGates.bait(stack);
+        return other == null ? Optional.empty() : Optional.of(new BaitData(stack.getItem(), other[0], other[1]));
+    }
+
+    /** A gate bait that isn't lavaproof burns on a hook in lava (FORK.md, change 15); Tide's own bait never does. */
+    public static boolean burnsInLava(ItemStack stack) {
+        int[] other = CatchGates.bait(stack);
+        return other != null && other[2] == 0;
+    }
+
+    /** The bite speed of the rod's bait that burns in lava, taken off a hook there. */
+    public static int getBurntSpeed(ItemStack rod) {
+        return getBaitItems(rod).stream().filter(BaitUtils::burnsInLava).mapToInt(BaitUtils::getBaitSpeed).sum();
+    }
+
+    /** The luck of the rod's bait that burns in lava, taken off a hook there. */
+    public static int getBurntLuck(ItemStack rod) {
+        return getBaitItems(rod).stream().filter(BaitUtils::burnsInLava).mapToInt(BaitUtils::getBaitLuck).sum();
     }
 
     public static int getBaitSpeed(ItemStack stack) {

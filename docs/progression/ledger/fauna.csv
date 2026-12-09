@@ -27,6 +27,15 @@ naturalist,naturalist:*froglass*,,item,1,Froglass: froglights and glass,,,,keep,
 friendsandfoes,friendsandfoes:*,,item,0,"Dropped by its mob, or crafted as in the mod",,,,keep,none,,Catch-all; rows below override
 friendsandfoes,friendsandfoes:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
 friendsandfoes,friendsandfoes:*_beehive,,item,0,"Planks and honeycomb, one hive per wood",,,,keep,none,,Decor: beehives for every wood
+friendsandfoes,friendsandfoes:acacia_beehive,Acacia Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:bamboo_beehive,Bamboo Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:cherry_beehive,Cherry Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:crimson_beehive,Crimson Beehive,item,4,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 4 (#2512)
+friendsandfoes,friendsandfoes:dark_oak_beehive,Dark Oak Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:jungle_beehive,Jungle Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:mangrove_beehive,Mangrove Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:spruce_beehive,Spruce Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:warped_beehive,Warped Beehive,item,4,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 4 (#2512)
 friendsandfoes,friendsandfoes:*copper_button,,item,1,Copper ingot,,,,keep,none,,The copper golem presses these
 friendsandfoes,friendsandfoes:*lightning_rod,,item,1,Copper ingots,,,,keep,none,,Weathering lightning rods; the copper golem polishes them
 enderzoology,enderzoology:*,,item,1,"Dropped by its mob, or crafted from those drops",,,,keep,none,,Catch-all; rows below override
@@ -72,6 +81,7 @@ alexsmobs,alexsmobs:straddle_*,,item,5,Straddlite from straddlers in the basalt 
 alexsmobs,alexsmobs:echolocator,Echolocator,item,3,Cachalot echo from the deep ocean,,,,keep,none,,Design call: locator; finds caves
 alexsmobs,alexsmobs:endolocator,Endolocator,item,8,Ender residue in the End,,,,keep,none,,Design call: locator; finds End cities
 alexsmobs,alexsmobs:pupfish_locator*,,item,1,A desert pupfish,,,,keep,none,,Design call: locator
+alexsmobs,alexsmobs:pupfish_locator,Strange Fish Finder,item,3,A desert pupfish,,,,keep,none,,Split from alexsmobs:pupfish_locator*: its materials open at Act 3 (#2512)
 alexsmobs,alexsmobs:void_worm_*,,item,8,Void Worm drops (an End mid-boss),,,,keep,none,,Decor and the Void Worm Effigy
 naturalist,naturalist:capture_net,Capture Net,item,-,One catching verb,,,,cut,datapack,supplementaries:jar and supplementaries:cage,Critters go in jars and cages (Bug Collector's Bible)
 naturalist,naturalist:knapsack*,,item,-,One bag,,,,cut,datapack,Sophisticated Backpacks,
@@ -105,202 +115,202 @@ endermanoverhaul,endermanoverhaul:summoner_pearl,Summoner Pearl,item,4,Dark oak 
 endermanoverhaul,endermanoverhaul:bubble_pearl,Bubble Pearl,item,3,Coral endermen,,,,keep,none,,Verb: floats you up
 endermanoverhaul,endermanoverhaul:icy_pearl,Icy Pearl,item,2,Snowy and ice spikes endermen,,,,keep,none,,Verb: freezes where it lands
 endermanoverhaul,endermanoverhaul:corrupted_pearl,Corrupted Pearl,item,8,End endermen,,,,keep,none,,Verb: random teleport
-alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 10,,,,keep,none,,"verb: sheared for spiked scutes (Alex's Mobs code), which give Tinkers armour and shields Thorns (fauna/thorns_spiked_scute, #1237); Scientific name Macrochelys temminckii"
-alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Eunectes murinus
-alexsmobs,mob:alexsmobs:anteater,Anteater,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Myrmecophaga tridactyla
-alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain and above the clouds (the Welkin's peaks and Sky Isles); level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
-alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ariolimax columbianus
+alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 100,,,,keep,none,,"verb: sheared for spiked scutes (Alex's Mobs code), which give Tinkers armour and shields Thorns (fauna/thorns_spiked_scute, #1237); Scientific name Macrochelys temminckii"
+alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Eunectes murinus
+alexsmobs,mob:alexsmobs:anteater,Anteater,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Myrmecophaga tridactyla
+alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain and above the clouds (the Welkin's peaks and Sky Isles); level band 200,,,,keep,none,,Scientific name Haliaeetus leucocephalus
+alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Ariolimax columbianus
 alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Bison bison
-alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Psychrolutes marcidus
+alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Psychrolutes marcidus
 alexsmobs,mob:alexsmobs:blue_jay,Blue Jay,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cyanocitta cristata
-alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; level band 50,,,,keep,none,,Scientific name Ossophis ignifluus
-alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,Scientific name Fungilepus gigas
-alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 30,,,,keep,none,,"verb: drops ambergris and its own tooth in code (EntityCachalotWhale.aiStep), the two parts of the echolocator (#1237); Scientific name Physeter macrocephalus"
-alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Caiman crocodilus
-alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,3,Found in jungle; level band 30,,,,keep,none,,verb: tamed: throws darts at the mobs you strike; Scientific name Cebus capucinus
+alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; level band 500,,,,keep,none,,Scientific name Ossophis ignifluus
+alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,3,Found in the Foxfire Hollows' spore air (#c:is_mushroom below y -24); level band 300,,,,keep,none,,Scientific name Fungilepus gigas
+alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 300,,,,keep,none,,"verb: drops ambergris and its own tooth in code (EntityCachalotWhale.aiStep), the two parts of the echolocator (#1237); Scientific name Physeter macrocephalus"
+alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Caiman crocodilus
+alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,3,Found in jungle; level band 300,,,,keep,none,,verb: tamed: throws darts at the mobs you strike; Scientific name Cebus capucinus
 alexsmobs,mob:alexsmobs:catfish,Catfish,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Silurus glanis
 alexsmobs,mob:alexsmobs:cockroach,Cockroach,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Periplaneta americana
-alexsmobs,mob:alexsmobs:comb_jelly,Comb Jelly,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Mnemiopsis leidyi
-alexsmobs,mob:alexsmobs:cosmaw,Cosmaw,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Cosmorictus vorax
-alexsmobs,mob:alexsmobs:cosmic_cod,Cosmic Cod,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Gadus cosmicus
-alexsmobs,mob:alexsmobs:crimson_mosquito,Crimson Mosquito,mob,5,Found in crimson forest; level band 50,,,,keep,none,,Scientific name Culex infernalis
-alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level band 10",,,,keep,none,,Scientific name Crocodylus niloticus
+alexsmobs,mob:alexsmobs:comb_jelly,Comb Jelly,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Mnemiopsis leidyi
+alexsmobs,mob:alexsmobs:cosmaw,Cosmaw,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Cosmorictus vorax
+alexsmobs,mob:alexsmobs:cosmic_cod,Cosmic Cod,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Gadus cosmicus
+alexsmobs,mob:alexsmobs:crimson_mosquito,Crimson Mosquito,mob,5,Found in crimson forest; level band 500,,,,keep,none,,Scientific name Culex infernalis
+alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level band 100",,,,keep,none,,Scientific name Crocodylus niloticus
 alexsmobs,mob:alexsmobs:crow,Crow,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Corvus corone
-alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Cyprinodon diabolis
-alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 50,,,,keep,none,,Scientific name Thylarctos plummetus
-alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 10,,,,keep,none,,"verb: mount: tamed and ridden, carries a chest; Scientific name Loxodonta africana"
-alexsmobs,mob:alexsmobs:emu,Emu,mob,3,Found in badlands; level band 30,,,,keep,none,,Scientific name Dromaius novaehollandiae
-alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 80,,,,keep,none,,"verb: mount: saddled, and steered with a chorus on a stick (Act 8; Alex's Mobs code, #1237); Scientific name Tardivacuus endericus"
-alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Phagovacuus endericus
-alexsmobs,mob:alexsmobs:farseer,Farseer,mob,6,Found in overworld; level band 60,,,,keep,none,,Scientific name Speculator remotus
-alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,Found in lush caves; level band 30,,,,keep,none,,Scientific name Azaleptera florens
+alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Cyprinodon diabolis
+alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 500,,,,keep,none,,Scientific name Thylarctos plummetus
+alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 100,,,,keep,none,,"verb: mount: tamed and ridden, carries a chest; Scientific name Loxodonta africana"
+alexsmobs,mob:alexsmobs:emu,Emu,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Dromaius novaehollandiae
+alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 800,,,,keep,none,,"verb: mount: saddled, and steered with a chorus on a stick (Act 8; Alex's Mobs code, #1237); Scientific name Tardivacuus endericus"
+alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Phagovacuus endericus
+alexsmobs,mob:alexsmobs:farseer,Farseer,mob,6,Found in overworld; level band 600,,,,keep,none,,Scientific name Speculator remotus
+alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,Found in lush caves; level band 300,,,,keep,none,,Scientific name Azaleptera florens
 alexsmobs,mob:alexsmobs:fly,Fly,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Musca domestica
-alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Exocoetus volitans
-alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Chlamydoselachus anguineus
-alexsmobs,mob:alexsmobs:froststalker,Froststalker,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Crystallosaurus insidians
-alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Eudorcas thomsonii
-alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Theropithecus gelada
-alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Architeuthis dux
-alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Gorilla gorilla
-alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 10,,,,keep,none,,Scientific name Ursus arctos horribilis
-alexsmobs,mob:alexsmobs:guster,Guster,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Ventulus arenarius
-alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 30,,,,keep,none,,"verb: sheds shark teeth as it bites (Alex's Mobs code), which make a melee tool Serrated at the tinker station (#exile_tinkers:shark_teeth, #1237); Scientific name Sphyrna mokarran"
+alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Exocoetus volitans
+alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Chlamydoselachus anguineus
+alexsmobs,mob:alexsmobs:froststalker,Froststalker,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Crystallosaurus insidians
+alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Eudorcas thomsonii
+alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; level band 200,,,,keep,none,,Scientific name Theropithecus gelada
+alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Architeuthis dux
+alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Gorilla gorilla
+alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 100,,,,keep,none,,Scientific name Ursus arctos horribilis
+alexsmobs,mob:alexsmobs:guster,Guster,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Ventulus arenarius
+alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 300,,,,keep,none,,"verb: sheds shark teeth as it bites (Alex's Mobs code), which make a melee tool Serrated at the gunsmith's vise (#exile_tinkers:shark_teeth, #1237); Scientific name Sphyrna mokarran"
 alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,keep,none,,"verb: pollinator: pollinates flowers and crops; caught in a jar, gildable (#exile_core:gildable); Scientific name Archilochus colubris"
-alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,3,Found in desert; level band 30,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Jaculus jaculus"
-alexsmobs,mob:alexsmobs:kangaroo,Kangaroo,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Osphranter rufus
-alexsmobs,mob:alexsmobs:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Varanus komodoensis
-alexsmobs,mob:alexsmobs:laviathan,Laviathan,mob,5,Found in the nether; level band 50,,,,keep,none,,Scientific name Magmachelys colossa
-alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,3,Found in jungle; level band 30,,,,keep,none,,"verb: farms leaves into fungus at its anthill; caught in a jar, gildable (#exile_core:gildable); Scientific name Atta cephalotes"
-alexsmobs,mob:alexsmobs:lobster,Lobster,mob,3,Found in beach; level band 30,,,,keep,none,,Scientific name Homarus americanus
-alexsmobs,mob:alexsmobs:maned_wolf,Maned Wolf,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Chrysocyon brachyurus
-alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 30,,,,keep,none,,verb: tamed: punches blocks and mobs on command; Scientific name Odontodactylus scyllarus
-alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Thaumoctopus mimicus
-alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Gelatinosus mimeticus
-alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Alces alces
-alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,3,Found in mangrove swamp; level band 30,,,,keep,none,,Scientific name Periophthalmus barbarus
-alexsmobs,mob:alexsmobs:mungus,Mungus,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,"verb: spreads its soil: fed a mushroom, turns the ground around it to mycelium or nylium; Scientific name Fungitalpa mungus"
-alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Phantasma susurrans
-alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 30,,,,keep,none,,verb: buff: Orca's Might to players swimming beside it; Scientific name Orcinus orca
-alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 10,,,,keep,none,,Scientific name Ornithorhynchus anatinus
-alexsmobs,mob:alexsmobs:potoo,Potoo,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Nyctibius griseus
+alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,3,Found in desert; level band 300,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Jaculus jaculus"
+alexsmobs,mob:alexsmobs:kangaroo,Kangaroo,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Osphranter rufus
+alexsmobs,mob:alexsmobs:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Varanus komodoensis
+alexsmobs,mob:alexsmobs:laviathan,Laviathan,mob,5,Found in the nether; level band 500,,,,keep,none,,Scientific name Magmachelys colossa
+alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,3,Found in jungle; level band 300,,,,keep,none,,"verb: farms leaves into fungus at its anthill; caught in a jar, gildable (#exile_core:gildable); Scientific name Atta cephalotes"
+alexsmobs,mob:alexsmobs:lobster,Lobster,mob,3,Found in beach; level band 300,,,,keep,none,,Scientific name Homarus americanus
+alexsmobs,mob:alexsmobs:maned_wolf,Maned Wolf,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Chrysocyon brachyurus
+alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 300,,,,keep,none,,verb: tamed: punches blocks and mobs on command; Scientific name Odontodactylus scyllarus
+alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Thaumoctopus mimicus
+alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Gelatinosus mimeticus
+alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Alces alces
+alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,3,Found in mangrove swamp; level band 300,,,,keep,none,,Scientific name Periophthalmus barbarus
+alexsmobs,mob:alexsmobs:mungus,Mungus,mob,3,Found in the Foxfire Hollows' spore air (#c:is_mushroom below y -24); level band 300,,,,keep,none,,"verb: spreads its soil: fed a mushroom, turns the ground around it to mycelium or nylium; Scientific name Fungitalpa mungus"
+alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 300,,,,keep,none,,Scientific name Phantasma susurrans
+alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 300,,,,keep,none,,verb: buff: Orca's Might to players swimming beside it; Scientific name Orcinus orca
+alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 100,,,,keep,none,,Scientific name Ornithorhynchus anatinus
+alexsmobs,mob:alexsmobs:potoo,Potoo,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Nyctibius griseus
 alexsmobs,mob:alexsmobs:raccoon,Raccoon,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Procyon lotor
-alexsmobs,mob:alexsmobs:rain_frog,Rain Frog,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Breviceps macrops
-alexsmobs,mob:alexsmobs:rattlesnake,Rattlesnake,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Crotalus atrox
-alexsmobs,mob:alexsmobs:rhinoceros,Rhinoceros,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Ceratotherium simum
-alexsmobs,mob:alexsmobs:roadrunner,Roadrunner,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Geococcyx californianus
-alexsmobs,mob:alexsmobs:rocky_roller,Rocky Roller,mob,3,Found in dripstone caves; level band 30,,,,keep,none,,Scientific name Lithodasypus volvens
+alexsmobs,mob:alexsmobs:rain_frog,Rain Frog,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Breviceps macrops
+alexsmobs,mob:alexsmobs:rattlesnake,Rattlesnake,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Crotalus atrox
+alexsmobs,mob:alexsmobs:rhinoceros,Rhinoceros,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Ceratotherium simum
+alexsmobs,mob:alexsmobs:roadrunner,Roadrunner,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Geococcyx californianus
+alexsmobs,mob:alexsmobs:rocky_roller,Rocky Roller,mob,3,Found in dripstone caves; level band 300,,,,keep,none,,Scientific name Lithodasypus volvens
 alexsmobs,mob:alexsmobs:seagull,Seagull,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Larus argentatus
-alexsmobs,mob:alexsmobs:seal,Seal,mob,2,Found in snowy; level band 20 (spawn removed),,,,worldgen,datapack,spawn:seal (carries you for fish; babies in buckets),Duplicate animal; Phoca vitulina. Page kept for eggs and kin
-alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Balaeniceps rex
-alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossipiscis gladius
-alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,keep,none,,Scientific name Stridulator ululans
+alexsmobs,mob:alexsmobs:seal,Seal,mob,2,Found in snowy; level band 200 (spawn removed),,,,worldgen,datapack,spawn:seal (carries you for fish; babies in buckets),Duplicate animal; Phoca vitulina. Page kept for eggs and kin
+alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Balaeniceps rex
+alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Ossipiscis gladius
+alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 600,,,,keep,none,,Scientific name Stridulator ululans
 alexsmobs,mob:alexsmobs:skunk,Skunk,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Mephitis mephitis
-alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain and on the Welkin's peaks; level band 20,,,,keep,none,,Scientific name Panthera uncia
-alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Gyps animarum
-alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,loot,datapack,,verb: drops phantom membrane (#1237): alchemy's reagent for slow fall and the levity curse; Scientific name Spectrimanta pellucida
-alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
-alexsmobs,mob:alexsmobs:stradpole,Stradpole,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
+alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain and on the Welkin's peaks; level band 200,,,,keep,none,,Scientific name Panthera uncia
+alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 500,,,,keep,none,,Scientific name Gyps animarum
+alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 800,,,,loot,datapack,,verb: drops phantom membrane (#1237): alchemy's reagent for slow fall and the levity curse; Scientific name Spectrimanta pellucida
+alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 500,,,,keep,none,,Scientific name Magmambulus major
+alexsmobs,mob:alexsmobs:stradpole,Stradpole,mob,5,Found in basalt deltas; level band 500,,,,keep,none,,Scientific name Magmambulus major
 alexsmobs,mob:alexsmobs:sugar_glider,Sugar Glider,mob,0,Found in forest; level band 1,,,,keep,none,,"verb: tamed: a shoulder pet that glides; caught in a cage, gildable (#exile_core:gildable); Scientific name Petaurus breviceps"
-alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 20,,,,keep,none,,verb: buff: Sunbird's Blessing (slow fall) to players beneath it; Scientific name Solavis aurea
-alexsmobs,mob:alexsmobs:tarantula_hawk,Tarantula Hawk,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Pepsis grossa
+alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 200,,,,keep,none,,verb: buff: Sunbird's Blessing (slow fall) to players beneath it; Scientific name Solavis aurea
+alexsmobs,mob:alexsmobs:tarantula_hawk,Tarantula Hawk,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Pepsis grossa
 alexsmobs,mob:alexsmobs:tasmanian_devil,Tasmanian Devil,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sarcophilus harrisii
 alexsmobs,mob:alexsmobs:terrapin,Terrapin,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Malaclemys terrapin
-alexsmobs,mob:alexsmobs:tiger,Tiger,mob,3,Found in jungle; level band 30 (spawn removed),,,,worldgen,datapack,"naturalist:tiger (tiger, white tiger, leopard and black panther coats)",Duplicate animal; Panthera tigris. Page kept for eggs and kin
-alexsmobs,mob:alexsmobs:toucan,Toucan,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ramphastos toco
-alexsmobs,mob:alexsmobs:triops,Triops,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Triops cancriformis
-alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Sus glacialis
-alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,keep,none,,verb: a cave spirit that mines the ores around it (alexsmobs:underminer_ores): follow one to ore; Scientific name Phantasma fodiens
-alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 80,,,,keep,none,,"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
-alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Culex monstrosus
-alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Bufo distortus
-creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,3,Found in badlands; level band 30,,,,keep,none,,Scientific name Displodia sibilans rubra
-creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Displodia sibilans bambusae
+alexsmobs,mob:alexsmobs:tiger,Tiger,mob,3,Found in jungle; level band 300 (spawn removed),,,,worldgen,datapack,"naturalist:tiger (tiger, white tiger, leopard and black panther coats)",Duplicate animal; Panthera tigris. Page kept for eggs and kin
+alexsmobs,mob:alexsmobs:toucan,Toucan,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Ramphastos toco
+alexsmobs,mob:alexsmobs:triops,Triops,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Triops cancriformis
+alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Sus glacialis
+alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 300,,,,keep,none,,verb: a cave spirit that mines the ores around it (alexsmobs:underminer_ores): follow one to ore; Scientific name Phantasma fodiens
+alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 800,,,,keep,none,,"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
+alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 500,,,,keep,none,,Scientific name Culex monstrosus
+alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 500,,,,keep,none,,Scientific name Bufo distortus
+creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Displodia sibilans rubra
+creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans bambusae
 creeperoverhaul,mob:creeperoverhaul:beach_creeper,Beach Creeper,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Displodia sibilans litoralis
 creeperoverhaul,mob:creeperoverhaul:birch_creeper,Birch Creeper,mob,0,Found in birch forest; level band 1,,,,keep,none,,Scientific name Displodia sibilans betulae
-creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 30,,,,keep,none,,Scientific name Displodia sibilans cavernicola
-creeperoverhaul,mob:creeperoverhaul:dark_oak_creeper,Dark Oak Creeper,mob,1,Found in dark forest; level band 10,,,,keep,none,,Scientific name Displodia sibilans umbrosa
-creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Displodia sibilans deserti
-creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Displodia sibilans stalactitica
-creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 20,,,,keep,none,,Scientific name Displodia sibilans collina
-creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Displodia sibilans silvestris
-creeperoverhaul,mob:creeperoverhaul:mushroom_creeper,Mushroom Creeper,mob,1,Found in mushroom; level band 10,,,,keep,none,,Scientific name Displodia sibilans fungicola
-creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 30",,,,keep,none,,Scientific name Displodia sibilans marina
-creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Displodia sibilans savannae
-creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Displodia sibilans nivalis
-creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Displodia sibilans piceae
-creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Displodia sibilans paludosa
-endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,3,Found in badlands spawns; level band 30,,,,keep,none,,Scientific name Transitor longipes rubescens
-endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,3,Found in cave spawns; level band 30,,,,keep,none,,Scientific name Transitor longipes cavernicola
-endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,3,Found in coral spawns; level band 30,,,,keep,none,,Scientific name Transitor longipes corallinus
-endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,5,Found in crimson forest spawns; level band 50,,,,keep,none,,Scientific name Transitor longipes coccineus
-endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,4,Found in dark oak spawns; level band 40,,,,keep,none,,Scientific name Transitor longipes umbrosus
-endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,3,Found in desert spawns; level band 30,,,,keep,none,,Scientific name Transitor longipes deserti
-endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes abyssalis
-endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes insularis
+creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 300,,,,keep,none,,Scientific name Displodia sibilans cavernicola
+creeperoverhaul,mob:creeperoverhaul:dark_oak_creeper,Dark Oak Creeper,mob,1,Found in dark forest; level band 100,,,,keep,none,,Scientific name Displodia sibilans umbrosa
+creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Displodia sibilans deserti
+creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Found in cave; level band 300,,,,keep,none,,Scientific name Displodia sibilans stalactitica
+creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 200,,,,keep,none,,Scientific name Displodia sibilans collina
+creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans silvestris
+creeperoverhaul,mob:creeperoverhaul:mushroom_creeper,Mushroom Creeper,mob,1,Found in mushroom; level band 100,,,,keep,none,,Scientific name Displodia sibilans fungicola
+creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 300",,,,keep,none,,Scientific name Displodia sibilans marina
+creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Displodia sibilans savannae
+creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Displodia sibilans nivalis
+creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Displodia sibilans piceae
+creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Displodia sibilans paludosa
+endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,3,Found in badlands spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes rubescens
+endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,3,Found in cave spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes cavernicola
+endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,3,Found in coral spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes corallinus
+endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,5,Found in crimson forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes coccineus
+endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,4,Found in dark oak spawns; level band 400,,,,keep,none,,Scientific name Transitor longipes umbrosus
+endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,3,Found in desert spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes deserti
+endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 800,,,,keep,none,,Scientific name Transitor longipes abyssalis
+endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 800,,,,keep,none,,Scientific name Transitor longipes insularis
 endermanoverhaul,mob:endermanoverhaul:flower_fields_enderman,Flower Fields Enderman,mob,0,Found in flower fields spawns; level band 1,,,,keep,none,,Scientific name Transitor longipes floralis
-endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,5,Found in ice spikes spawns; level band 50,,,,keep,none,,Scientific name Transitor longipes glacialis
-endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,1,Found in mushroom fields spawns; level band 10,,,,keep,none,,Scientific name Transitor longipes fungicola
-endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,5,Found in nether wastes spawns; level band 50,,,,keep,none,,Scientific name Transitor longipes infernalis
-endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,1,Found in savanna spawns; level band 10,,,,keep,none,,Scientific name Transitor longipes savannae
-endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Scarabaeus transitorius
-endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,2,Found in snowy spawns; level band 20,,,,keep,none,,Scientific name Transitor longipes nivalis
-endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,5,Found in soulsand valley spawns; level band 50,,,,keep,none,,Scientific name Transitor longipes animarum
-endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Phantasma vallis
-endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,1,Found in swamp spawns; level band 10,,,,keep,none,,Scientific name Transitor longipes paludosus
-endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,5,Found in warped forest spawns; level band 50,,,,keep,none,,Scientific name Transitor longipes distortus
-endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,2,Found in windswept hills spawns; level band 20,,,,keep,none,,Scientific name Transitor longipes ventosus
-enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Displodia translatrix
-enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,3,Found in snowy; level band 30,,,,keep,none,,Scientific name Aenocyon dirus
-enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Transitor minimus
-enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,3,Found in overworld; level band 30,,,,keep,none,,Scientific name Ossarius eques
-enderzoology,mob:enderzoology:fallen_mount,Fallen Mount,mob,3,Found in overworld; level band 30,,,,keep,none,,Scientific name Necrosus equinus bellator
-enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Necrosus infestus
+endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,5,Found in ice spikes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes glacialis
+endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,2,Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200,,,,keep,none,,Scientific name Transitor longipes fungicola
+endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,5,Found in nether wastes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes infernalis
+endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,1,Found in savanna spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes savannae
+endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Scarabaeus transitorius
+endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,2,Found in snowy spawns; level band 200,,,,keep,none,,Scientific name Transitor longipes nivalis
+endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,5,Found in soulsand valley spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes animarum
+endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 500,,,,keep,none,,Scientific name Phantasma vallis
+endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,1,Found in swamp spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes paludosus
+endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,5,Found in warped forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes distortus
+endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,2,Found in windswept hills spawns; level band 200,,,,keep,none,,Scientific name Transitor longipes ventosus
+enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Displodia translatrix
+enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,3,Found in snowy; level band 300,,,,keep,none,,Scientific name Aenocyon dirus
+enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Transitor minimus
+enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,3,Found in overworld; level band 300,,,,keep,none,,Scientific name Ossarius eques
+enderzoology,mob:enderzoology:fallen_mount,Fallen Mount,mob,3,Found in overworld; level band 300,,,,keep,none,,Scientific name Necrosus equinus bellator
+enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Necrosus infestus
 enderzoology,mob:enderzoology:owl,Owl,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Bubo bubo
-enderzoology,mob:enderzoology:wither_cat,Wither Cat,mob,4,Found in swamp; level band 40,,,,keep,none,,Scientific name Felis marcescens
-enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 40,,,,keep,none,,Scientific name Venefica marcescens
-friendsandfoes,mob:friendsandfoes:barnacle,Barnacle,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Balanus vorax
-friendsandfoes,mob:friendsandfoes:copper_golem,Copper Golem,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Golemus cupreus
+enderzoology,mob:enderzoology:wither_cat,Wither Cat,mob,4,Found in swamp; level band 400,,,,keep,none,,Scientific name Felis marcescens
+enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 400,,,,keep,none,,Scientific name Venefica marcescens
+friendsandfoes,mob:friendsandfoes:barnacle,Barnacle,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Balanus vorax
+friendsandfoes,mob:friendsandfoes:copper_golem,Copper Golem,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Golemus cupreus
 friendsandfoes,mob:friendsandfoes:crab,Crab,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Minuca pugnax
-friendsandfoes,mob:friendsandfoes:glare,Glare,mob,3,Found in lush caves; level band 30,,,,keep,none,,Scientific name Muscolux lucifuga
-friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Exsulus glaciator
-friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Exsulus illusor
-friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 10",,,,keep,none,,Scientific name Gulocrocus avidus
+friendsandfoes,mob:friendsandfoes:glare,Glare,mob,3,Found in lush caves; level band 300,,,,keep,none,,Scientific name Muscolux lucifuga
+friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Exsulus glaciator
+friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Exsulus illusor
+friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 100",,,,keep,none,,Scientific name Gulocrocus avidus
 friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest; level band 1,,,,keep,none,,Scientific name Bos taurus floriferus
-friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Spheniscus humboldti
-friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,keep,none,,"verb: hide and seek: found three times, it pays from friendsandfoes:gameplay/rascal_good_reward; Scientific name Furunculus ludens"
-friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,keep,none,,Scientific name Golemus tofaceus
-friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Leads the Cinder Host invasion's last wave (#1166). Shields of four blazes; level band 50,,,,keep,none,,"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
-naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Alligator mississippiensis
-naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 30 (spawn removed),,,,worldgen,datapack,"spawn:angler_fish (lure, night-vision meat, olive variant)",Duplicate animal; Melanocetus johnsonii. Page kept for eggs and kin
+friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Spheniscus humboldti
+friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 100,,,,keep,none,,"verb: hide and seek: found three times, it pays from friendsandfoes:gameplay/rascal_good_reward; Scientific name Furunculus ludens"
+friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 300,,,,keep,none,,Scientific name Golemus tofaceus
+friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Leads the Cinder Host invasion's last wave (#1166). Shields of four blazes; level band 500,,,,keep,none,,"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
+naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Alligator mississippiensis
+naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 300 (spawn removed),,,,worldgen,datapack,"spawn:angler_fish (lure, night-vision meat, olive variant)",Duplicate animal; Melanocetus johnsonii. Page kept for eggs and kin
 naturalist,mob:naturalist:ant,Ant,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:ant (anthills, ant mounds, pupae, rot)",Duplicate animal; Formica rufa. Page kept for eggs and kin
 naturalist,mob:naturalist:bass,Bass,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Micropterus salmoides
-naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 10,,,,keep,none,,Scientific name Ursus arctos
+naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 100,,,,keep,none,,Scientific name Ursus arctos
 naturalist,mob:naturalist:bird,Bird,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cardinalis cardinalis
-naturalist,mob:naturalist:black_bear,Black Bear,mob,1,Found in forest; level band 10,,,,keep,none,,Scientific name Ursus americanus
-naturalist,mob:naturalist:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30 (spawn removed),,,,worldgen,datapack,alexsmobs:blobfish (bursts when hauled up from the deep),Duplicate animal; Psychrolutes marcidus. Page kept for eggs and kin
+naturalist,mob:naturalist:black_bear,Black Bear,mob,1,Found in forest; level band 100,,,,keep,none,,Scientific name Ursus americanus
+naturalist,mob:naturalist:blobfish,Blobfish,mob,3,Found in deep ocean; level band 300 (spawn removed),,,,worldgen,datapack,alexsmobs:blobfish (bursts when hauled up from the deep),Duplicate animal; Psychrolutes marcidus. Page kept for eggs and kin
 naturalist,mob:naturalist:boar,Boar,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sus scrofa
 naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"Bok's butterflies (40 species, the Bug Collector's Bible)",Duplicate animal; Pieris rapae. Page kept for eggs and kin
-naturalist,mob:naturalist:capybara,Capybara,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Hydrochoerus hydrochaeris
+naturalist,mob:naturalist:capybara,Capybara,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Hydrochoerus hydrochaeris
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,Bok's butterflies' caterpillars,Duplicate animal; Pieris rapae. Page kept for eggs and kin
 naturalist,mob:naturalist:catfish,Catfish,mob,0,Found in river; level band 1 (spawn removed),,,,worldgen,datapack,"alexsmobs:catfish (three sizes, swallows items)",Duplicate animal; Silurus glanis. Page kept for eggs and kin
 naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)","Its loot gives spawn:clam, not the hidden naturalist:clam_meat (loot: naturalist/loot_table/entities/clam.json, #1403); Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin"
 naturalist,mob:naturalist:crab,Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
 naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Odocoileus virginianus
-naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Hadrurus arizonensis
-naturalist,mob:naturalist:dragonfly,Dragonfly,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Anax junius
+naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Hadrurus arizonensis
+naturalist,mob:naturalist:dragonfly,Dragonfly,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Anax junius
 naturalist,mob:naturalist:duck,Duck,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Anas platyrhynchos
-naturalist,mob:naturalist:elephant,Elephant,mob,1,Found in savanna; level band 10 (spawn removed),,,,worldgen,datapack,"alexsmobs:elephant (carries a chest, trades)",Duplicate animal; Loxodonta africana. Page kept for eggs and kin
-naturalist,mob:naturalist:firefly,Firefly,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Photinus pyralis
-naturalist,mob:naturalist:giant_isopod,Giant Isopod,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Bathynomus giganteus
-naturalist,mob:naturalist:giraffe,Giraffe,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Giraffa camelopardalis
-naturalist,mob:naturalist:great_white_shark,Great White Shark,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Carcharodon carcharias
+naturalist,mob:naturalist:elephant,Elephant,mob,1,Found in savanna; level band 100 (spawn removed),,,,worldgen,datapack,"alexsmobs:elephant (carries a chest, trades)",Duplicate animal; Loxodonta africana. Page kept for eggs and kin
+naturalist,mob:naturalist:firefly,Firefly,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Photinus pyralis
+naturalist,mob:naturalist:giant_isopod,Giant Isopod,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Bathynomus giganteus
+naturalist,mob:naturalist:giraffe,Giraffe,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Giraffa camelopardalis
+naturalist,mob:naturalist:great_white_shark,Great White Shark,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Carcharodon carcharias
 naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Erinaceus europaeus
-naturalist,mob:naturalist:hippo,Hippo,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Hippopotamus amphibius
-naturalist,mob:naturalist:jellyfish,Jellyfish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Aurelia aurita
-naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Heterometrus spinifer
-naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 30 (spawn removed),,,,worldgen,datapack,"alexsmobs:komodo_dragon (venomous spit, tameable)",Duplicate animal; Varanus komodoensis. Page kept for eggs and kin
-naturalist,mob:naturalist:lion,Lion,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Panthera leo
-naturalist,mob:naturalist:lizard,Lizard,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Pogona vitticeps
-naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Mammuthus primigenius
+naturalist,mob:naturalist:hippo,Hippo,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Hippopotamus amphibius
+naturalist,mob:naturalist:jellyfish,Jellyfish,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Aurelia aurita
+naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Heterometrus spinifer
+naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 300 (spawn removed),,,,worldgen,datapack,"alexsmobs:komodo_dragon (venomous spit, tameable)",Duplicate animal; Varanus komodoensis. Page kept for eggs and kin
+naturalist,mob:naturalist:lion,Lion,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Panthera leo
+naturalist,mob:naturalist:lizard,Lizard,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Pogona vitticeps
+naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 200,,,,keep,none,,"Scientific name Mammuthus primigenius; Naturalist 2.0.7 inherits the elephant pack: tame a calf with five cakes, fit an adult with a chest, sneak-use to open 25 cargo slots (#1715; in-game verification pending)"
 naturalist,mob:naturalist:mole,Mole,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Talpa europaea
-naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Struthio camelus
-naturalist,mob:naturalist:piranha,Piranha,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Pygocentrus nattereri
+naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Struthio camelus
+naturalist,mob:naturalist:piranha,Piranha,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Pygocentrus nattereri
 naturalist,mob:naturalist:rat,Rat,mob,0,Found in overworld; level band 1 (spawn removed),,,,worldgen,datapack,exile_legends:rat (the settlement pest),Duplicate animal; Rattus norvegicus. Page kept for eggs and kin
-naturalist,mob:naturalist:ray,Ray,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Dasyatis pastinaca
-naturalist,mob:naturalist:rhino,Rhino,mob,1,Found in savanna; level band 10 (spawn removed),,,,worldgen,datapack,alexsmobs:rhinoceros,Duplicate animal; Ceratotherium simum. Page kept for eggs and kin
+naturalist,mob:naturalist:ray,Ray,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Dasyatis pastinaca
+naturalist,mob:naturalist:rhino,Rhino,mob,1,Found in savanna; level band 100 (spawn removed),,,,worldgen,datapack,alexsmobs:rhinoceros,Duplicate animal; Ceratotherium simum. Page kept for eggs and kin
 naturalist,mob:naturalist:snail,Snail,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:snail (shell, mucus, eggs, escargot)",Duplicate animal; Cornu aspersum. Page kept for eggs and kin
-naturalist,mob:naturalist:snake,Snake,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Pantherophis guttatus
+naturalist,mob:naturalist:snake,Snake,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Pantherophis guttatus
 naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Asterias rubens
-naturalist,mob:naturalist:tiger,Tiger,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Panthera tigris
-naturalist,mob:naturalist:tortoise,Tortoise,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Testudo hermanni
+naturalist,mob:naturalist:tiger,Tiger,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Panthera tigris
+naturalist,mob:naturalist:tortoise,Tortoise,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Testudo hermanni
 naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",Duplicate animal; Meleagris gallopavo. Page kept for eggs and kin
-naturalist,mob:naturalist:vulture,Vulture,mob,3,Found in badlands; level band 30,,,,keep,none,,Scientific name Cathartes aura
-naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Megaptera novaeangliae
-naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Equus quagga
-variantsandventures,mob:variantsandventures:gelid,Gelid,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Necrosus vulgaris glacialis
-variantsandventures,mob:variantsandventures:murk,Murk,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossarius sagittarius submersus
-variantsandventures,mob:variantsandventures:thicket,Thicket,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Necrosus vulgaris silvestris
-variantsandventures,mob:variantsandventures:verdant,Verdant,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ossarius sagittarius silvicola
+naturalist,mob:naturalist:vulture,Vulture,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Cathartes aura
+naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Megaptera novaeangliae
+naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Equus quagga
+variantsandventures,mob:variantsandventures:gelid,Gelid,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Necrosus vulgaris glacialis
+variantsandventures,mob:variantsandventures:murk,Murk,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Ossarius sagittarius submersus
+variantsandventures,mob:variantsandventures:thicket,Thicket,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Necrosus vulgaris silvestris
+variantsandventures,mob:variantsandventures:verdant,Verdant,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Ossarius sagittarius silvicola
 enderzoology,enchantment:enderzoology:soulbound,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,tconstruct:soulbound,
 enderzoology,enchantment:enderzoology:repellent,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 enderzoology,enchantment:enderzoology:decay,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,tconstruct:necrotic,
@@ -322,7 +332,7 @@ naturalist,naturalist:cooked_egg,Cooked Egg (Naturalist),item,0,Recipes removed,
 naturalist,naturalist:knapsack,Knapsack,item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,"One backpack system (Sophisticated Backpacks, #95)"
 naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
 naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
-naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
+naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,keep,datapack,,"verb: tans: in #exile_core:raw_hides, barked with two bark strips (exile_core:barked_hide) and dried to leather on a drying rack (food/campfire/DryingRackTakes) (#21, #2506)"
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry); renders to tallow, a wax (#1631)"
 naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
@@ -358,8 +368,8 @@ naturalist,naturalist:blobfish,Blobfish,item,0,"None: Naturalist's blobfish has 
 naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Alex's Mobs' blobfish at a campfire, smoker or furnace",,,,keep,none,,"Food row in foods/naturalist.json (200 kcal). Cooked from Alex's blobfish now that Naturalist's own is merged into it (#1403), so the deep-ocean catch has a plate"
 naturalist,naturalist:clam_meat,Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:clam,
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:cooked_clam,
-naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
-naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+naturalist,naturalist:crab_meat,Crab Meat,item,0,Merged into quark:crab_leg,,,,merge,datapack,quark:crab_leg,"Rule 1 (#1364): crab meat twice. Naturalist's crab has had no spawn since #426 (Friends and Foes' and Quark's crabs are the pack's), so only a spawn egg's crab dropped it; that drop is Quark's leg now. Its three cooking recipes are off (recipe_rules/merge_wave_1364.json)"
+naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,Merged into quark:cooked_crab_leg,,,,merge,datapack,quark:cooked_crab_leg,Rule 1 (#1364): the cooked form of the merged crab meat; its cooking recipes are off. Its food row in foods/naturalist.json is dropped
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
@@ -391,6 +401,10 @@ hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,"Spawns: beaches, temperate 
 hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,keep,none,,Ambient over open sea
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
+crittersandcompanions,crittersandcompanions:diamond_dragonfly_armor,Diamond Dragonfly Armor,item,6,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 6 (#2512)
+crittersandcompanions,crittersandcompanions:gold_dragonfly_armor,Gold Dragonfly Armor,item,2,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 2 (#2512)
+crittersandcompanions,crittersandcompanions:iron_dragonfly_armor,Iron Dragonfly Armor,item,1,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 1 (#2512)
+crittersandcompanions,crittersandcompanions:netherite_dragonfly_armor,Netherite Dragonfly Armor,item,6,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 6 (#2512)
 crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,keep,none,,"verb: thrown: the hook flies where you look and sticks in a block, the line holds you within its length, and using it again pulls you to the hook; A traversal tool. Verb: swing to a ledge. Its reach follows Agility (Core GrappleReachMixin, AgilityRules.grappleReach: half the hook's reach at Agility 1, the hook's at 50, half again more at 99); ParCool's grappling hook (gear) is the same job with a fuller swing, locked to Agility 60: both are wired into Core, so which stays is Ian's call (pillars pass, #1403)"
 crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,None: jumping spiders and their cocoons drop the pack's silk,,,,merge,datapack,butterflies:silk,"Rule 1 (#1403): moth silk and spider silk were one material under two ids (both in #c:silk, which no recipe read). Bok's silk is the pack's: the spider and the silk cocoon drop it (crittersandcompanions/loot_table), the grappling hook and silk lead take it (ingredient_swaps/loose_wild.json), and this one's 1-to-2 string recipe is off. The hook's anvil repair names this id in code (GrapplingHookItem.isValidRepairItem), so silk no longer mends a hook"
@@ -408,7 +422,7 @@ crittersandcompanions,crittersandcompanions:silk_cocoon,Silk Cocoon,item,1,Lush 
 crittersandcompanions,crittersandcompanions:silk_lead,Silk Lead,item,1,Workbench: silk,,,,keep,none,,
 crittersandcompanions,crittersandcompanions:snail_slime_bottle,Snail Slime Bottle,item,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
 hybrid_birds,hybrid_birds:*_egg,Bird eggs,item,0,Laid by the bird; thrown to hatch,,,,keep,none,,Hybrid Birds' egg tag takes #c:eggs
-hapi,hapi:creature_net,Creature Net,item,0,Workbench,,,,keep,none,,HAPI's net; check it does not do the capture net's job twice
+hapi,hapi:creature_net,Creature Net,item,-,One catching verb,,,,cut,datapack,supplementaries:cage,"Rule 1 (#1364): a net that carries a creature and lets it go elsewhere, the cut capture net's job (fauna: critters go in jars and cages; livestock walks on a lead). Its recipe is off"
 hybrid_birds,hybrid_birds:duck,Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:raw_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
 hybrid_birds,hybrid_birds:cooked_duck,Cooked Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:cooked_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
 hybrid_birds,hybrid_birds:goose,Goose,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (260 kcal)
@@ -423,6 +437,7 @@ crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, f
 duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Owns the duck (Ian, 2026-11-29, #614; one animal, one mod): Hybrid Birds' duck spawn is off and its meat and eggs merge here"
 duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,keep,core-hook,,"Fisherman duck of the swamps (keep: it fishes and trades its catch). Its emerald trades become coins through Exile Core's merchant hook (shop/MerchantCoins, #640)"
 duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,The pack's duck meat and duck egg (Hybrid Birds' and Naturalist's merge here). Food rows in foods/duckling.json
+duckling,duckling:holiday_fruit_cake,Holiday Fruit Cake,item,1,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,Split from duckling:*: its materials open at Act 1 (#2512)
 duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
 spawn,spawn:*,,item,0,"Dropped by its mob, found on the coast and Spawn's islands, or crafted from those",,,,keep,none,,Catch-all; rows below override
 spawn,spawn:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
@@ -462,6 +477,7 @@ spawn,spawn:dates,Dates,item,2,Date bunches on date palms,,,,keep,none,,Fruit
 spawn,spawn:abnww/spawn/date_leaf_pile,,item,2,Date leaves (compat block),,,,keep,none,,Decor
 spawn,spawn:q/spawn/date_hedge,,item,2,Date leaves and a log (Quark hedge),,,,keep,none,,Decor
 spawn,spawn:*rotten_*,,item,0,Rotten logs in forests; anthills rot wood,,,,keep,none,,Wood set; Every Compat completes it
+spawn,spawn:rotten_hanging_sign,Rotten Hanging Sign,item,1,Rotten logs in forests; anthills rot wood,,,,keep,none,,Split from spawn:*rotten_*: its materials open at Act 1 (#2512)
 spawn,spawn:fallen_leaves,Fallen Leaves,block,0,Anthills rot leaves,,,,keep,none,,Decor
 spawn,spawn:rotten_boat,Rotten Boat,item,0,Rotten planks,,,,keep,none,,Boat
 spawn,spawn:rotten_chest_boat,Rotten Boat with Chest,item,0,Rotten boat and a chest,,,,keep,none,,Boat
@@ -477,7 +493,7 @@ species,species:*_egg,,item,1,Paleontology dig sites (badlands): ancient eggs,,,
 species,species:crankbow,Crankbow,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:crossbow,Ask gear: werefang as an input to Tinkers' Quick Charge
 species,species:harpoon,Harpoon,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:javelin,Reeling in stays with the fauna Grapple modifier
 species,species:ricoshield,Ricoshield,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:travelers_shield,Ask gear: kinetic core as an input to Tinkers' Reflecting
-species,species:spectralibur,Spectralibur,item,2,The Spectralibur Chamber's prize; kills fill it with souls it releases as spectres,,,,hook,core-hook,"A Tinkers summoning modifier (gear family, #578)",Stays until the modifier exists (rule 9)
+species,species:spectralibur,Spectralibur,item,2,The Spectralibur Chamber's prize; kills fill it with souls it releases as spectres,,,,keep,core-hook,,"verb: banks souls: set into a Tinkers sword at the worktable as the Spectralibur ability; each kill lays a soul in it (up to 5), and a blow that leaves you at half health or less lets them out as spectres that fight for you for 15 seconds (Exile Tinkers modifier/Spectralibur, recipe modifiers/spectralibur; #2503)."
 species,species:spectralibur_pedestal,Spectralibur Pedestal,block,2,The chamber's pedestal; not craftable,,,,keep,none,,
 species,species:werefang,Werefang,item,1,Dropped by bewereagers,,,,keep,none,,"Bone meal, cranktraps, wicked treats"
 species,species:cranktrap,Cranktrap,block,1,Werefangs and iron (#c:ingots/iron),exile:forge,smithing,5,recipe,datapack,,"A placed jaw trap, not hand gear"
@@ -617,7 +633,7 @@ species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapac
 species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
 species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
 species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
-species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,hook,core-hook,"Spectralibur becomes a Tinkers summoning modifier (gear family, #578)",Its prize is gear (rule 6)
+species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,keep,core-hook,,"verb: guards Spectralibur behind waves of spectres; its prize is set into a Tinkers sword (Exile Tinkers modifier/Spectralibur, #2503), so the prize is gear by rule 6."
 species,structure:species:libra,Libra,structure,1,"Taiga, mountains, dark forest",,,,loot,datapack,,Chest loses XP bottles (rule 8) and the Scattershot book
 species,mechanic:species:limpet_ores,Limpet ores,mechanic,1,"A limpet keeps a plain shell: every ore entry (coal, amethyst, lapis, diamond, emerald, uranium) is off",,,,config,datapack,,"data/species/gameplay/limpet_ores overrides (fauna_wave3.py OVERRIDES). Ores are finite before Act 7 (rule 5), and Act 7's renewable ores are Mystical Agriculture's crops, so the shells stay off for good (#644)"
 species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
@@ -628,54 +644,54 @@ species,mechanic:species:enchantments,Crankbow enchantments,mechanic,-,"Capacity
 spawn,loot:spawn:blocks/unstable_heliostone,,loot,3,Volcano eruptions,,,,loot,datapack,,Raw ores and diamonds removed: sunstone offerings would make volcanoes an endless ore source
 spawn,mechanic:spawn:island_crab_spawns,,mechanic,2,Spawn's islands,,,,worldgen,datapack,friendsandfoes:crab,The islands' own spawn features lose the coastal crab (remove_spawns can't reach them)
 spawn,recipe:spawn:octoduct,,recipe,3,Sand and a Create deployer,,,,recipe,datapack,,"The vanilla dispenser is cut (Create's deployer does its job), so the octoduct takes the deployer"
-spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 30",,,,keep,none,,Scientific name Melanocetus johnsonii
+spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 300",,,,keep,none,,Scientific name Melanocetus johnsonii
 spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,keep,none,,"verb: critter: jarred, tamed and bred. A colony carries what it gathers into its anthill; Scientific name Formica rufa"
-spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 30",,,,keep,none,,Scientific name Diodon barbifer
-spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,loot,datapack,,"Drops fish meal as bone meal, 1-2 (loot: spawn/loot_table/entities/barracuda.json, #1403); it dropped nothing and has no other job; Scientific name Sphyraena barracuda"
-spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 20,,,,keep,none,,Scientific name Lipophrys pholis
-spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Pomatomus saltatrix
-spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 20,,,,keep,none,,Scientific name Sula nebouxii
+spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 300",,,,keep,none,,Scientific name Diodon barbifer
+spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 300",,,,loot,datapack,,"Drops fish meal as bone meal, 1-2 (loot: spawn/loot_table/entities/barracuda.json, #1403); it dropped nothing and has no other job; Scientific name Sphyraena barracuda"
+spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 200,,,,keep,none,,Scientific name Lipophrys pholis
+spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 300",,,,keep,none,,Scientific name Pomatomus saltatrix
+spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 200,,,,keep,none,,Scientific name Sula nebouxii
 spawn,mob:spawn:clam,Clam,mob,0,"Found in beach, ocean, tide pool; level band 1",,,,keep,none,,Scientific name Mercenaria mercenaria
 spawn,mob:spawn:coastal_crab,Coastal Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
-spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 20,,,,keep,none,,Scientific name Raphus cucullatus
-spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 30,,,,keep,none,,Scientific name Pyrocustos torridus
-spawn,mob:spawn:flukeshroom,Flukeshroom,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,Scientific name Dugong dugon fungiferus
+spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 200,,,,keep,none,,Scientific name Raphus cucullatus
+spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 300,,,,keep,none,,Scientific name Pyrocustos torridus
+spawn,mob:spawn:flukeshroom,Flukeshroom,mob,3,Found in the Foxfire Hollows' spore-air water (#c:is_mushroom below y -24); level band 300,,,,keep,none,,Scientific name Dugong dugon fungiferus
 spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,keep,none,,"verb: pet: tamed and bred, keeps items in its cheek pouch and runs a hamster wheel into a redstone signal. Caged too; Scientific name Mesocricetus auratus"
-spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 30",,,,keep,none,,Scientific name Clupea harengus
-spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from iguana eggs, caged (#supplementaries:cage_catchable); Scientific name Iguana iguana"
-spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from marine iguana eggs; Scientific name Amblyrhynchus cristatus"
-spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 20",,,,keep,none,,Scientific name Octopus vulgaris
-spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naucrates ductor
-spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 30,,,,keep,none,,Scientific name Dugong dugon
-spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 20",,,,keep,none,,Scientific name Hippocampus hippocampus
-spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,keep,none,,"verb: mount: ridden through water, where it surfs and jumps. Bred, and its pup goes in a bucket; Scientific name Phoca vitulina"
+spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 300",,,,keep,none,,Scientific name Clupea harengus
+spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 200",,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from iguana eggs, caged (#supplementaries:cage_catchable); Scientific name Iguana iguana"
+spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 300,,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from marine iguana eggs; Scientific name Amblyrhynchus cristatus"
+spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 200",,,,keep,none,,Scientific name Octopus vulgaris
+spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Naucrates ductor
+spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 300,,,,keep,none,,Scientific name Dugong dugon
+spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 200",,,,keep,none,,Scientific name Hippocampus hippocampus
+spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 200",,,,keep,none,,"verb: mount: ridden through water, where it surfs and jumps. Bred, and its pup goes in a bucket; Scientific name Phoca vitulina"
 spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,keep,none,,verb: critter: jarred and bred from snail eggs. It sheds the snail shell it grows and leaves mucus (an alchemy reagent); Scientific name Cornu aspersum
-spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 30",,,,keep,none,,Scientific name Hyas araneus
+spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 300",,,,keep,none,,Scientific name Hyas araneus
 spawn,mob:spawn:stickbug,Stickbug,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Carausius morosus
-spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naufragus cirripes
-spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,keep,none,,"verb: husbandry: bred with its food, and its young goes in a bucket for a tank or pond; Scientific name Mola mola"
-spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Thunnus thynnus
-species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,keep,none,,Scientific name Castor lycanthropus. Hostile; drops werefang and iron
+spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Naufragus cirripes
+spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 300",,,,keep,none,,"verb: husbandry: bred with its food, and its young goes in a bucket for a tank or pond; Scientific name Mola mola"
+spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 300",,,,keep,none,,Scientific name Thunnus thynnus
+species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 100,,,,keep,none,,Scientific name Castor lycanthropus. Hostile; drops werefang and iron
 species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs"
-species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,keep,none,,"verb: drops a coil when killed (Species code, Hanger.dropCustomDeathLoot): the line for Tinkers' Grapple on a rod (#1237); Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil"
-species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,keep,none,,"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
-species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,keep,none,,Scientific name Abyssopiscis ululans. Bucketable; drops slime
-species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,loot,datapack,,"verb: drops mosquito blood (alexsmobs:blood_sac, #1237): the leech flask's reagent, lifesteal; Scientific name Ghula sanguinaria. Hostile"
-species,mob:species:flaminco,Flaminco,mob,1,"Found in swamp, mangrove swamp, river, beach; level band 10",,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Phoenicopterus gyrans. No loot table"
-species,mob:species:ghoul,Ghoul,mob,3,Found in overworld at night; level band 30,,,,keep,none,,Scientific name Ghula vigilans. Hostile
-species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,keep,none,,Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
-species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,keep,none,,"verb: drops a coil when killed (Species code, Hanger.dropCustomDeathLoot): the line for Tinkers' Grapple on a rod (#1237); Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil"
-species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Gemmipatella lapidaria. Rockhounding: a plain shell, no ore (mechanic row)"
-species,mob:species:mammutilation,Mammutilation,mob,5,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 50",,,,keep,none,,Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
-species,mob:species:quake,Quake,mob,3,Found in overworld at night; level band 30,,,,keep,none,,Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
-species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,keep,none,,Scientific name Phantasma gladiatorium. Hostile; drops broken links
-species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 20,,,,keep,none,,"verb: transforms: hand it a music disc and it gives back the Fractured disc (species:gameplay/fracture); appears at random where blocks break, things explode or die; Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)"
-species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,keep,none,,Scientific name Spiracollis extensibilis. Tamed with saplings
-species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,keep,none,,"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
-species,mob:species:treeper,Treeper,mob,3,Found in old growth spruce and pine taiga; level band 30,,,,keep,none,,"verb: set alight, it sheds ancient pinecones, which plant troopers; Scientific name Silvambulus pinifer. Drops the ancient pinecone"
-species,mob:species:trooper,Trooper,mob,3,Found in grown from a planted ancient pinecone; level band 30,,,,keep,none,,Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
-species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,keep,none,,Scientific name Obsessor nequam. Hostile; drops wicked wax
-species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,keep,none,,Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
+species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 100,,,,keep,none,,"verb: drops a coil when killed (Species code, Hanger.dropCustomDeathLoot): the line for Tinkers' Grapple on a rod (#1237); Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil"
+species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 200",,,,keep,none,,"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
+species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 100,,,,keep,none,,Scientific name Abyssopiscis ululans. Bucketable; drops slime
+species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 200,,,,loot,datapack,,"verb: drops mosquito blood (alexsmobs:blood_sac, #1237): the leech flask's reagent, lifesteal; Scientific name Ghula sanguinaria. Hostile"
+species,mob:species:flaminco,Flaminco,mob,1,"Found in swamp, mangrove swamp, river, beach; level band 100",,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Phoenicopterus gyrans. No loot table"
+species,mob:species:ghoul,Ghoul,mob,3,Found in overworld at night; level band 300,,,,keep,none,,Scientific name Ghula vigilans. Hostile
+species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 100,,,,keep,none,,Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
+species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 100",,,,keep,none,,"verb: drops a coil when killed (Species code, Hanger.dropCustomDeathLoot): the line for Tinkers' Grapple on a rod (#1237); Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil"
+species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 100,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Gemmipatella lapidaria. Rockhounding: a plain shell, no ore (mechanic row)"
+species,mob:species:mammutilation,Mammutilation,mob,5,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 500",,,,keep,none,,Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
+species,mob:species:quake,Quake,mob,3,Found in overworld at night; level band 300,,,,keep,none,,Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
+species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 200,,,,keep,none,,Scientific name Phantasma gladiatorium. Hostile; drops broken links
+species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 200,,,,keep,none,,"verb: transforms: hand it a music disc and it gives back the Fractured disc (species:gameplay/fracture); appears at random where blocks break, things explode or die; Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)"
+species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 100,,,,keep,none,,Scientific name Spiracollis extensibilis. Tamed with saplings
+species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 100",,,,keep,none,,"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
+species,mob:species:treeper,Treeper,mob,3,Found in old growth spruce and pine taiga; level band 300,,,,keep,none,,"verb: set alight, it sheds ancient pinecones, which plant troopers; Scientific name Silvambulus pinifer. Drops the ancient pinecone"
+species,mob:species:trooper,Trooper,mob,3,Found in grown from a planted ancient pinecone; level band 300,,,,keep,none,,Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
+species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 100,,,,keep,none,,Scientific name Obsessor nequam. Hostile; drops wicked wax
+species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 500",,,,keep,none,,Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
 species,enchantment:species:capacity,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 species,enchantment:species:quick_crank,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 species,enchantment:species:scattershot,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
@@ -683,7 +699,7 @@ species,enchantment:species:sparing,,enchantment,-,"Not on any table, trade or l
 magnumtorch,magnumtorch:diamond_magnum_torch,Diamond Magnum Torch,block,9,"Prometheum (non-locality: it acts across the whole area) crowning silver (wards) and gold (the sigil) round a log (Act 9, very late tier: Ian, 2026-11-29); Arcana 65",exile:arcana_bench,arcana,65,recipe,datapack,,"The ward torch (Ian, 2026-11-29): keeps every natural monster spawn out of an ellipsoid 64 blocks across and 32 high, anywhere. Patrols, structure and event spawns still come (pack/config/magnumtorch-server.toml). The hunt trophy (#299) wards one species inside a town; whether both stay is DESIGN-CALLS fauna (#588)"
 magnumtorch,magnumtorch:emerald_magnum_torch,Emerald Magnum Torch,block,-,Stopping animal spawns works against Husbandry and the wild,,,,cut,datapack,mechanic:trophy_ward,"Its job (keep a species away) is the hunt trophy's ward, species by species (#299)"
 magnumtorch,magnumtorch:amethyst_magnum_torch,Amethyst Magnum Torch,block,-,Stops squid and fish spawning: nothing in the pack needs that,,,,cut,datapack,mechanic:trophy_ward,Aquatic spawns feed Tide and the bestiary; a species that must go is warded by its trophy (#299)
-exile_commons,mechanic:trophy_ward,Trophy ward,mechanic,0,"A hunt trophy (a head or hunt banner carrying its species) mounted inside a settlement",,,,hook,core-hook,,"verb: wards: the trophy's species stops spawning naturally within the town's bounds; raids are untouched; trophies already hanging ward a town from its founding (TrophyWard, #299, #367). Owner of the cut magnum torches (#1318)"
+exile_commons,mechanic:trophy_ward,Trophy ward,mechanic,0,A hunt trophy (a head or hunt banner carrying its species) mounted inside a settlement,,,,keep,core-hook,,"verb: wards: the trophy's species stops spawning naturally within the town's bounds; raids are untouched; trophies already hanging ward a town from its founding (TrophyWard, #299, #367). Owner of the cut magnum torches (#1318); Built (#299, #367: TrophyWard); flipped from hook (#2644)"
 hybrid_birds,hybrid_birds:duck_egg,Duck Egg (Hybrid Birds),item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:duck_egg,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
 hybrid_birds,hybrid_birds:duck_spawn_egg,Duck Spawn Egg (Hybrid Birds),item,0,Creative only,,,,hide,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
 hybrid_birds,recipe:hybrid_birds:turducken,Turducken,recipe,0,"Turkey, Duckling's raw duck and chicken",,,,recipe,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too"
@@ -714,14 +730,14 @@ mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisk
 mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake
 mobs_of_mythology,recipe:mobs_of_mythology:bronze_ingot,Bronze ingot,recipe,-,Recipe removed,,,,cut,datapack,the pack's bronze (Act 3 alloy),"Shapeless four copper and four iron: a second bronze route, and the wrong alloy (rules 1 and 7)"
 mobs_of_mythology,structure:mobs_of_mythology:automaton_structure,,structure,3,"Mountains (rare: spacing 50, frequency 0.1)",,,,keep,none,,An automaton's ruin; its guardian drops bronze and gears
-mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 30,,,,keep,none,,Scientific name Golemus aeneus
-mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 30,,,,keep,none,,"verb: mount: a chested horse in Mobs of Mythology's code (BasiliskEntity extends AbstractChestedHorse): tamed by riding, saddled, carries a chest (#1237); Scientific name Petrophthalmus rex"
-mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 10",,,,keep,none,,Scientific name Caprisuga nocturna
-mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,keep,none,,Scientific name Drakon minor
-mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,keep,none,,Scientific name Koboldus palustris
-mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
-mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain and on the Welkin's Sky Isles; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
-mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Amanita ambulans
+mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 300,,,,keep,none,,Scientific name Golemus aeneus
+mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 300,,,,keep,none,,"verb: mount: a chested horse in Mobs of Mythology's code (BasiliskEntity extends AbstractChestedHorse): tamed by riding, saddled, carries a chest (#1237); Scientific name Petrophthalmus rex"
+mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 100",,,,keep,none,,Scientific name Caprisuga nocturna
+mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 300",,,,keep,none,,Scientific name Drakon minor
+mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 100",,,,keep,none,,Scientific name Koboldus palustris
+mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 200",,,,keep,none,,Scientific name Koboldus palustris bellator
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain and on the Welkin's Sky Isles; level band 200,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
+mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,2,Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200,,,,keep,none,,Scientific name Amanita ambulans
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
@@ -731,7 +747,7 @@ alexsmobs,alexsmobs:cockroach_wing,Cockroach Wing,item,0,Cockroach,,,,keep,none,
 alexsmobs,alexsmobs:cockroach_ootheca,Cockroach Ootheca,item,0,A sugar glider's gift,,,,keep,none,,"Folded into the Cockroach ingredient beside the wing: same path, same Pheromone draught (#1133)"
 alexsmobs,alexsmobs:dropbear_claw,Dropbear Claw,item,5,Dropbear,,,,keep,none,,"Role: clinging. Core alchemy's Dropbear claw: keys the Clinging draught (Alex's Mobs' Clinging: walk on ceilings, drop on prey), as its vanilla potion did; its flint and steel was cut (#1133)"
 alexsmobs,alexsmobs:gazelle_horn,Gazelle Horn,item,1,Gazelle,,,,keep,none,,"Role: safe landing. Core alchemy's Gazelle horn: keys the Pronking draught (fall twelve blocks unhurt). Its speed potion was a second Hare's draught, so it took the leap's landing instead (#1133)"
-alexsmobs,alexsmobs:serrated_shark_tooth,Serrated Shark Tooth,item,3,A seal's gift; sharks,,,,keep,datapack,,Role: bleed. Two teeth (#exile_tinkers:shark_teeth) at the tinker station make a melee tool Serrated (exile_tinkers:serrated): hits bleed the target (Alex's Mobs' Exsanguination). Its shield and brew were cut (#1133)
+alexsmobs,alexsmobs:serrated_shark_tooth,Serrated Shark Tooth,item,3,A seal's gift; sharks,,,,keep,datapack,,Role: bleed. Two teeth (#exile_tinkers:shark_teeth) at the gunsmith's vise make a melee tool Serrated (exile_tinkers:serrated): hits bleed the target (Alex's Mobs' Exsanguination). Its shield and brew were cut (#1133)
 alexsmobs,alexsmobs:shark_tooth,Shark Tooth,item,3,Hammerhead and frilled sharks shed them as they bite (code),,,,merge,datapack,alexsmobs:serrated_shark_tooth,"Merged into the serrated tooth (Ian, #1133): sharks still shed it in code, so #exile_tinkers:shark_teeth holds both and the Serrated modifier takes either"
 alexsmobs,alexsmobs:tarantula_hawk_wing,Tarantula Hawk Wing,item,3,Tarantula hawk,,,,keep,none,,"Role: paralyse bugs. Core alchemy's Tarantula hawk wing: keys Sting oil (Alex's Mobs' Debilitating Sting on hit: bugs and spiders freeze, and one that dies of it hatches a hawk). Its elytra was cut (#1133)"
 alexsmobs,alexsmobs:warped_muscle,Warped Muscle,item,5,Warped mosco,,,,keep,none,,Role: strength. Core alchemy's Warped muscle: keys the Brawn flask (Strength). Its hemolymph blaster was cut (#1133)
@@ -755,7 +771,7 @@ exile_scp,exile_scp:composer_spawn_egg,Composer Spawn Egg,item,0,Creative only,,
 teallib,teallib:mannequin,Mannequin,item,0,No recipe: Teal Lib's (Spawn's library) test mannequin,,,,hide,none,,Mannequins' mannequin is the pack's (decor)
 alexsmobs,alexsmobs:fish_oil,Fish Oil,item,0,"A glass bottle and four blobfish, in the grid",,,,keep,none,,verb: fed to a bald eagle to tame it (#alexsmobs:bald_eagle_tameables)
 alexsmobs,alexsmobs:ancient_dart,Ancient Dart,item,3,Jungle temple chests and dispensers,,,,keep,none,,"verb: handed to a tamed capuchin monkey, which throws darts at what its owner strikes. Found in jungle temple chests and dispensers (Alex's Mobs' loot modifier)"
-alexsmobs,alexsmobs:mungal_spores,Mungal Spores,item,7,A Mungus sheds them (mushroom fields),,,,keep,none,,"verb: shed by a Mungus the way a hen lays, and fed back to breed it (#alexsmobs:mungus_breedables)"
+alexsmobs,alexsmobs:mungal_spores,Mungal Spores,item,3,A Mungus sheds them (Foxfire Hollows),,,,keep,none,,"verb: shed by a Mungus the way a hen lays, and fed back to breed it (#alexsmobs:mungus_breedables)"
 alexsmobs,alexsmobs:potted_flutter,Potted Flutter,item,3,A flower pot used on a flutter,,,,keep,none,,"verb: a flutter picked up in a flower pot, carried and set down again (its bucket)"
 spawn,spawn:fly_bottle,Bottle of Flies,item,0,A glass bottle used on a swarm of flies,,,,keep,none,,"verb: a bottle of caught flies: thrown, it moves them onto the nearest creature"
 alexsmobs,alexsmobs:halo,Halo,item,0,Not obtainable: a render prop,,,,hide,none,,"Drawn by the gorilla and kangaroo renderers; nothing makes, drops or takes it (purpose audit, #1403)"
@@ -787,3 +803,9 @@ exile_wilderness,mob:exile_wilderness:mantis,Praying Mantis,mob,1,Spawns: #exile
 exile_wilderness,mob:exile_wilderness:fire_salamander,Fire Salamander,mob,0,Spawns: #exile_wilderness:spawns/fire_salamander,,,,keep,none,,Verb: poisons what bites it; its milk is a reagent (#1779). Scientific name Salamandra salamandra. A jar holds it
 exile_wilderness,mob:exile_wilderness:newt,Great Crested Newt,mob,0,Spawns: #exile_wilderness:spawns/newt,,,,keep,none,,Verb: lives in and out of the water; its eye is a reagent (#1779). Scientific name Triturus cristatus. A jar holds it
 exile_wilderness,mob:exile_wilderness:tree_frog,Tree Frog,mob,0,Spawns: #exile_wilderness:spawns/tree_frog,,,,keep,none,,"Verb: calls by water before a storm, with every frog of #exile_wilderness:frogs (#1779). Scientific name Hyla arborea. A jar holds it"
+exile_wilderness,mob:exile_wilderness:skyjelly,Skyjelly,mob,4,Spawns: #exile_wilderness:sky_isles by day,,,,keep,none,,"Verb: catch; drifts round Welkin islands and rides their updrafts (#2703). Scientific name Nephelomedusa diurna. A jar holds it"
+exile_wilderness,mob:exile_wilderness:sky_moth,Sky Moth,mob,1,Spawns: minor sky islands by night (spawn_overrides),,,,keep,none,,"Verb: catch; drawn to the brightest lamp near it (#2703). Scientific name Aerobiston lucipeta. A jar holds it"
+exile_legends,exile_legends:rhev_boul,Rhev Boul,mob,1,Behind his counter in the Emporium,,,,keep,none,,"verb: keeps the Emporium; can't be hurt in his shop, a blow gets you banned for a season; placeholder look until his own model"
+exile_frontier,mob:exile_frontier:gale_rider,Gale-rider,mob,5,"Thunderstorms near floating ground (over minor islands or from y 150 in the overworld, under Welkin thunderheads); Storm Night, the Act 5 invasion after the Gale Orrery; level band 360-450",,,,keep,none,,"Verb: dive (you take cover): every stoop is told by a stall and a shriek, then comes straight at the marked spot; roofs, turrets set to fliers first and archers answer it, a missed dive leaves it floundering (#2702). Wings break: it flies low. Scientific name Procellavis praeceps. Drops 1-3 feathers (fletching) and coins"
+exile_frontier,mob:exile_frontier:sand_swimmer,Sand-swimmer,mob,3,"Loose sand in deserts, the Scintillant Sands and the Stormglass Erg; a sandstorm lets every spawn roll through (clear air one in three); level band 200-280",,,,keep,none,,"Verb: make it surface (#2183). Swims under loose sand to footfall and bursts up through a trembling ring; stone underfoot, a thumper (piston) or a struck drum (bass-drum note block) makes it breach where it can't follow and lie stranded, maw open. One model with the sand boss (bosses.md thin spot 7); stand-in: the Mare Lurker's model and skin at 0.6"
+exile_frontier,mob:exile_frontier:shardling,Shardling,mob,2,"The Dissonance (#exile_core:is_dissonance, empty until #13); a Dissonant splitter dies into two",,,,keep,none,,"Verb: climb (#2182). The Dissonance's one native mob, a PartedMob crystal climber; pop the back crystal and it falls apart. Stand-in: the splinterling's model and skin"

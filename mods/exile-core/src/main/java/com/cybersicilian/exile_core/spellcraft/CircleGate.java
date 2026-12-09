@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.spellcraft;
 
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
@@ -34,7 +35,7 @@ public final class CircleGate {
      */
     public static boolean mayBind(ServerPlayer p, School school) {
         if (p.isCreative() || school.openAct() <= Acts.of(p)) return true;
-        Cue.no(p);
+        Cue.no(p, Why.UNSKILLED);
         return false;
     }
 
@@ -45,7 +46,7 @@ public final class CircleGate {
 
     private static boolean allowed(ServerPlayer p, int circle, Skill skill) {
         if (p.isCreative() || reach(p, circle, skill) != Circles.Reach.BEYOND) return true;
-        Cue.no(p);   // beyond the caster's (or the pen's) reach: the vessel's "no", as mayBind
+        Cue.no(p, Why.UNSKILLED);   // beyond the caster's (or the pen's) reach: the vessel's "no", as mayBind
         return false;
     }
 }

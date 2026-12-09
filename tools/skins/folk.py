@@ -13,7 +13,7 @@ from PIL import Image
 
 import folk_designs as D
 from bake import COMMONS, FRONTIER, LEGENDS, ROOT, SEED, SEXES, body_image, png
-from clothes import BARE_CROWN, CLOTHES, _split, worn
+from clothes import BARE_CROWN, CLOTHES, KINDS, SECONDS, SLIM, _split, worn
 from folk_gear import GEAR, gear, texture
 from garments import HAIR_COLOURS, RAMPS
 from skin_kit import Layer, build
@@ -57,10 +57,12 @@ SLOTS: dict[str, tuple[tuple[int, int], dict, dict]] = {
     "outfit": ((0, 0), {}, {}),  # their role gives them one
 }
 # what children don't have: a slot, a part of one (slot/part) or a colour of one (slot#colour)
-GROWN = ["beard", "makeup", "scar", "tattoo", "hair/receding", "hair/tonsure", "hide/weathered", "hair#grey", "hair#white",
-         "hair#silver"]
+GROWN = ["physique", "beard", "makeup", "scar", "tattoo", "hair/receding", "hair/tonsure", "hide/weathered", "hair#grey",
+         "hair#white", "hair#silver"]
 
 # ---------------------------------------------------------------- what is worn over an outfit
+
+FOLK_SLOT = {"face": "head", "neck": "chest", "hands": "chest", "waist": "legs"}
 
 
 @dataclass(frozen=True)
@@ -71,7 +73,9 @@ class W:
     weight: tuple[int, int] = BOTH
 
     def place(self) -> str:
-        return CLOTHES[self.what].place if self.what in CLOTHES else "head"
+        """The townsfolk look slot it is worn in: their kit has the four body slots, so the newer places fold into them."""
+        place = CLOTHES[self.what].place if self.what in CLOTHES else "head"
+        return FOLK_SLOT.get(place, place)
 
 
 def natural(colour: str) -> str:
@@ -80,8 +84,8 @@ def natural(colour: str) -> str:
 
 
 @cache
-def parts_of(ident: str) -> tuple[bool, bool]:
-    """Whether a garment has cloth and trim."""
+def parts_of(ident: str) -> tuple[bool, bool, bool]:
+    """Whether a garment has cloth, a second cloth and trim (clothes.KINDS)."""
     return tuple(bool(img.getbbox()) for img in _split(worn(ident, "wide")[0]))
 
 
@@ -92,11 +96,12 @@ def garb(w: W) -> dict:
         return {"shape": f"exile_commons:gear/{w.what}", **({"covers": True} if GEAR[w.what].covers else {}),
                 "layers": [{"texture": texture(w.what)}], **weighed(w.weight)}
     layers = []
-    for has, suffix in zip(parts_of(w.what), ("", "_trim")):
+    for has, suffix in zip(parts_of(w.what), KINDS):
         if has:
             path = f"exile_core:textures/entity/clothes/{w.what}{suffix}"
-            layers.append({"texture": path + ".png", **({"slim": path + "_slim.png"} if w.place() == "chest" else {}),
-                           **({"tint": natural(w.colour)} if not suffix and w.colour else {})})
+            tint = natural(w.colour) if not suffix and w.colour else "#" + SECONDS[w.what][0] if suffix == "_second" else None
+            layers.append({"texture": path + ".png", **({"slim": path + "_slim.png"} if CLOTHES[w.what].place in SLIM else {}),
+                           **({"tint": tint} if tint else {})})
     covers = w.place() == "head" and w.what not in BARE_CROWN
     return {"shape": f"exile_core:clothes/{w.what}", **({"covers": True} if covers else {}), "layers": layers, **weighed(w.weight)}
 
@@ -138,7 +143,8 @@ WEARS: dict[str, list[W]] = {
     "gardener": [W("kerchief", "moss")], "hunter": [W("hood", "green")], "salter": [W("kerchief", "blue")],
     "dyer": [W("kerchief", "madder")], "glassblower": [W("goggles")], "brewer": [W("cap", "brown")], "guard": [W("kettle")],
 }
-TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")]}
+TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")],
+                   "bounty_hunter": [W("kettle")]}
 
 # village type -> what its people wear where their role leaves them bare; plains and swamp villages have none
 ACCENTS = {"desert": [W("headscarf", "cream")], "snow": [W("fur_mantle", "white")], "taiga": [W("fur_mantle", "brown")],
@@ -155,6 +161,7 @@ class Person:
     hair: tuple[str, str]  # style, colour
     picks: dict = field(default_factory=dict)  # slot -> part or (part, colour)
     wears: tuple[W, ...] = ()
+    dress: str = ""  # an outfit of another specialist's, for people without one of their own
 
 
 PEOPLE: dict[str, Person] = {
@@ -177,7 +184,28 @@ PEOPLE: dict[str, Person] = {
     "sapper": Person(False, "umber_brown", "brown", ("buzzed", "black"), {"beard": "handlebar", "scar": "brow"},
                      (W("kettle"), W("scarf", "red"))),
     "zoologist": Person(True, "honey", "green", ("ponytail", "chestnut"), {"hide": "weathered", "face": "round"}, (W("pith_helmet"),)),
+    "realtor": Person(True, "olive", "green", ("bun", "dark_brown"), {"face": "smiling", "makeup": ("eye_shadow", "gold")},
+                      (W("beret", "plum"), W("waistcoat", "navy")), dress="shopkeeper"),
+    "delver": Person(False, "porcelain", "grey", ("cropped", "grey"), {"beard": "full", "scar": "brow"}, dress="miner"),
 }
+
+# specialists of other mods, by their full id, each written to that mod's exile_looks/residents.json; they wear a
+# townsfolk outfit (dress), having none of their own
+COMMAND = ROOT / "mods/exile-command/src/main/resources/assets/exile_command"
+OTHERS: dict[str, tuple[Path, Person]] = {
+    # a cavern town's Delve Guide (#2764): the miner's outfit under a lamp helmet, a madder scarf to tell them from miners
+    "exile_command:delve_guide": (COMMAND, Person(False, "deep", "amber", ("tied", "black"), {"beard": "short", "hide": "weathered", "scar": "brow"},
+                                                  (W("lamp_helmet"), W("scarf", "madder")), dress="miner")),
+}
+
+
+def everyone() -> dict[str, Person]:
+    """Every specialist with a look of their own, by full id."""
+    return {**{f"exile_frontier:{k}": p for k, p in PEOPLE.items()}, **{k: p for k, (_, p) in OTHERS.items()}}
+
+
+def person_entry(p: Person, dress: str) -> dict:
+    return {"look": look(p, dress), **({"wears": wears(*p.wears)} if p.wears else {})}
 
 
 def look(p: Person, dress: str) -> dict:
@@ -236,7 +264,7 @@ def local(name: str, ns: str) -> dict:
 def folk() -> dict[Path, bytes]:
     out = {**gear()}
     out.update(outfit_files(COMMONS, [n for entries in D.TOWNSFOLK.values() for n, _ in entries]))
-    out.update(outfit_files(LEGENDS, D.TRAVELLERS))
+    out.update(outfit_files(LEGENDS, sorted({n for entries in D.TRAVELLERS.values() for n, _ in entries})))
     out.update(outfit_files(FRONTIER, [f.__name__ for f in D.SPECIALISTS.values()]))
     out[COMMONS / "exile_looks/townsfolk.json"] = js({
         "casting": casting(),
@@ -248,6 +276,8 @@ def folk() -> dict[Path, bytes]:
     out[FRONTIER / "exile_appearance/residents.json"] = js({
         "parts": [local(f.__name__, "exile_frontier") for f in D.SPECIALISTS.values()]})
     out[FRONTIER / "exile_looks/residents.json"] = js({"people": {
-        f"exile_frontier:{k}": {"look": look(p, D.SPECIALISTS[k].__name__), **({"wears": wears(*p.wears)} if p.wears else {})}
-        for k, p in PEOPLE.items()}})
+        f"exile_frontier:{k}": person_entry(p, p.dress or D.SPECIALISTS[k].__name__) for k, p in PEOPLE.items()}})
+    for base in {b for b, _ in OTHERS.values()}:
+        out[base / "exile_looks/residents.json"] = js({"people": {
+            k: person_entry(p, p.dress) for k, (b, p) in OTHERS.items() if b == base}})
     return out

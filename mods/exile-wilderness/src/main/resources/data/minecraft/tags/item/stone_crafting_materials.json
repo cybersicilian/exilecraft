@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    "minecraft:smooth_basalt",
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "quark:shale",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cragstone",
+      "required": false
+    }
+  ]
+}

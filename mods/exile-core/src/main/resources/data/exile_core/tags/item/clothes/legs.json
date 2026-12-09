@@ -8,6 +8,18 @@
     "exile_core:clothes/kilt",
     "exile_core:clothes/long_skirt",
     "exile_core:clothes/short_skirt",
-    "exile_core:clothes/leg_wraps"
+    "exile_core:clothes/leg_wraps",
+    "exile_core:clothes/shorts",
+    "exile_core:clothes/overalls",
+    "exile_core:clothes/hose",
+    "exile_core:clothes/loincloth",
+    "exile_core:clothes/sarong",
+    "exile_core:clothes/chaps",
+    "exile_core:clothes/patched_trousers",
+    "exile_core:clothes/leggings",
+    "exile_core:clothes/wrap_skirt",
+    "exile_core:clothes/layered_skirt",
+    "exile_core:clothes/pleated_skirt",
+    "exile_core:clothes/fur_leggings"
   ]
 }

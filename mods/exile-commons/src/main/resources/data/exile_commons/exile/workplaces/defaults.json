@@ -1,10 +1,11 @@
 {
-  "_comment": "Per Commons profession: the vanilla point-of-interest types that count as its work site (a townsperson spends the work hours by the nearest one), the item held while working, the vanilla villager professions that become it when a villager turns townsperson, and whether it is a duty (kept by the town, not chosen on the job market). A core trade (Minecraft's base professions) sends a founder for nothing but a free bedroom and its work site. likes/dislikes are Terraria-style: trades or specialist ids living in town, or #biome tags at the town centre.",
+  "_comment": "Per Commons profession: the vanilla point-of-interest types that count as its work site (a townsperson spends the work hours by the nearest one), the item held while working, the vehicle wheeled to work from the town yard (a wheelbarrow), the vanilla villager professions that become it when a villager turns townsperson, and whether it is a duty (kept by the town, not chosen on the job market). A core trade (Minecraft's base professions) sends a founder for nothing but a free bedroom and its work site. likes/dislikes are Terraria-style: trades or specialist ids living in town, or #biome tags at the town centre.",
   "farmer": {
     "poi": [
       "minecraft:farmer"
     ],
     "held": "minecraft:wheat",
+    "vehicle": "exile_core:wheelbarrow",
     "villagers": [
       "minecraft:farmer"
     ],
@@ -19,7 +20,8 @@
   },
   "shepherd": {
     "poi": [
-      "minecraft:shepherd"
+      "minecraft:shepherd",
+      "exile_commons:shepherd"
     ],
     "held": "minecraft:shears",
     "villagers": [
@@ -57,7 +59,8 @@
   "cook": {
     "poi": [
       "minecraft:butcher",
-      "kaleidoscope_cookery:stove"
+      "kaleidoscope_cookery:stove",
+      "exile_commons:butcher"
     ],
     "held": "minecraft:bread",
     "villagers": [
@@ -66,7 +69,8 @@
   },
   "butcher": {
     "poi": [
-      "minecraft:butcher"
+      "minecraft:butcher",
+      "exile_commons:butcher"
     ],
     "held": "minecraft:porkchop",
     "villagers": [
@@ -83,16 +87,20 @@
   },
   "miner": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:torch",
+    "vehicle": "exile_core:wheelbarrow",
     "villagers": []
   },
   "mason": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:bricks",
+    "vehicle": "exile_core:wheelbarrow",
     "villagers": [
       "minecraft:mason"
     ],
@@ -108,14 +116,16 @@
   "smith": {
     "poi": [
       "exile_commons:armorer",
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": []
   },
   "toolsmith": {
     "poi": [
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": [
@@ -149,7 +159,8 @@
   },
   "weaponsmith": {
     "poi": [
-      "minecraft:weaponsmith"
+      "minecraft:weaponsmith",
+      "exile_commons:weaponsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": [
@@ -166,16 +177,19 @@
   },
   "mechanic": {
     "poi": [
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "create:wrench",
     "villagers": []
   },
   "builder": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:bricks",
+    "vehicle": "exile_core:wheelbarrow",
     "villagers": []
   },
   "tailor": {
@@ -196,7 +210,8 @@
   },
   "fletcher": {
     "poi": [
-      "minecraft:fletcher"
+      "minecraft:fletcher",
+      "exile_commons:fletcher"
     ],
     "held": "minecraft:arrow",
     "villagers": [
@@ -231,7 +246,8 @@
   },
   "cartographer": {
     "poi": [
-      "minecraft:cartographer"
+      "minecraft:cartographer",
+      "exile_commons:cartographer"
     ],
     "held": "minecraft:map",
     "villagers": [
@@ -271,11 +287,23 @@
     "villagers": [],
     "duty": true
   },
+  "lamplighter": {
+    "poi": [
+      "minecraft:meeting"
+    ],
+    "held": "minecraft:lantern",
+    "villagers": [],
+    "duty": true,
+    "likes": [
+      "#c:is_underground"
+    ]
+  },
   "woodcutter": {
     "poi": [
       "exile_commons:woodcutter"
     ],
     "held": "minecraft:oak_log",
+    "vehicle": "exile_core:wheelbarrow",
     "likes": [
       "#minecraft:is_forest",
       "builder"
@@ -289,6 +317,7 @@
       "minecraft:farmer"
     ],
     "held": "minecraft:carrot",
+    "vehicle": "exile_core:wheelbarrow",
     "villagers": [
       "friendsandfoes:beekeeper"
     ],
@@ -302,7 +331,8 @@
   },
   "hunter": {
     "poi": [
-      "minecraft:fletcher"
+      "minecraft:fletcher",
+      "exile_commons:fletcher"
     ],
     "held": "minecraft:leather",
     "likes": [
@@ -367,6 +397,19 @@
     ],
     "dislikes": [
       "cleric"
+    ]
+  },
+  "preserver": {
+    "poi": [
+      "exile_commons:preserver"
+    ],
+    "held": "minecraft:beef",
+    "likes": [
+      "salter",
+      "butcher"
+    ],
+    "dislikes": [
+      "#c:is_desert"
     ]
   }
 }

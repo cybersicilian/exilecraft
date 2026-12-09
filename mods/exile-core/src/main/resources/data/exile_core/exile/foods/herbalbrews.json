@@ -8,15 +8,6 @@
     "tier": "cooked",
     "group": "fruit"
   },
-  "herbalbrews:coffee": {
-    "calories": 150,
-    "carbs": 6,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "herbalbrews:green_tea": {
     "calories": 150,
     "carbs": 6,
@@ -41,15 +32,6 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 2,
-    "tier": "cooked",
-    "group": "fruit"
-  },
-  "herbalbrews:milk_coffee": {
-    "calories": 340,
-    "carbs": 8,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 12,
     "tier": "cooked",
     "group": "fruit"
   },

@@ -16,9 +16,9 @@
     "description": {
       "translate": "exile_frontier.adv.above_the_sky.rocket.desc"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {

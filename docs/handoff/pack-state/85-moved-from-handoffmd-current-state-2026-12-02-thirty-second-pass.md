@@ -19,3 +19,14 @@
 2026-12-02: Saltcrust Flats has shovelable salt crust yielding rock salt and is guaranteed in the Frontier (#1710); generated data and texture checked, build queue blocked by sandbox permissions, and in-game verification remains under #1659.
 
 2026-12-02: **Zombie villagers are zombie townsfolk, which hunt townsfolk; the killed rise as them** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id; `Risen`. Built, unit tested, not seen in a game.
+2026-12-02: **Join chat is quieter** (Ian's screenshot; left: [#1808](https://github.com/cybersicilian/exilecraft/issues/1808)): First Aid's admin command list is off (`commandTipsEnabled`), its login line is cancelled (`mixin/compat/firstaid/client/LoginTipMixin`), and Enhanced Celestials' translation settings ship (`config/enhancedcelestials2core/translations.json`). The mixin is not compiled or seen in a client; it waits for the next build.
+
+2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
+
+2026-12-02: **Right-click harvest integration is incomplete** ([#101](https://github.com/cybersicilian/exilecraft/issues/101), reopened). The pinned jar's event order, seedless replanting and possible repeated-harvest XP suppression need fixes and in-game tests; soil N-P-K and its harvest integration remain in [#979](https://github.com/cybersicilian/exilecraft/issues/979) and [#924](https://github.com/cybersicilian/exilecraft/issues/924). The jar audit is in `pack/BOOT-TEST.md`.
+
+2026-12-02: Saltcrust Flats has shovelable salt crust yielding rock salt and is guaranteed in the Frontier (#1710); generated data and texture checked, build queue blocked by sandbox permissions, and in-game verification remains under #1659.
+
+2026-12-02: **A Create contraption's storage is nearby storage; Tom's Simple Storage and Contraption Terminals are cut** ([#73](https://github.com/cybersicilian/exilecraft/issues/73); `compat/ContraptionStores`, `PackAnimals.addSource`, `storage/ItemsOnlyHandler`): riding or standing by a contraption puts its chests and vaults in the nearby panel, craft from nearby, porters and towns; items-only mounts keep the chest rule. Compiled, not seen in a client.
+
+2026-12-02: **Zombie villagers are zombie townsfolk, and townsfolk a zombie kills rise as them** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id; `Risen`. Built, unit tested, not seen in a game.

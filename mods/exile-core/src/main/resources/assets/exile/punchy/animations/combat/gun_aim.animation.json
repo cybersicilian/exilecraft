@@ -1,0 +1,56 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.gun_aim": {
+   "animation_length": 2.0,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.00": [
+       -50.4,
+       -3.6,
+       0.0
+      ],
+      "2.00": [
+       -50.4,
+       -3.6,
+       0.0
+      ]
+     }
+    },
+    "left_arm": {
+     "rotation": {
+      "0.00": [
+       -48.0,
+       16.8,
+       0.0
+      ],
+      "2.00": [
+       -48.0,
+       16.8,
+       0.0
+      ]
+     }
+    },
+    "camera": {
+     "rotation": {
+      "0.00": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "2.00": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "loop": true,
+   "timeline": {
+    "0.0": "use_keyframes_v2;"
+   }
+  }
+ }
+}

@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.DamageLedger;
+import com.cybersicilian.exile_command.role.GapBook;
+import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.role.Task;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,9 +22,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
- * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}): walks to the store near the
- * gap that holds the block, takes it there, carries it to the gap in hand and sets it as it was. A gap someone else
- * has since filled is struck off.
+ * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}), then raises what commanders
+ * planned from the post ({@link PlanBook}): walks to the store near the gap that holds the block, takes it there,
+ * carries it to the gap in hand and sets it. A plan for air (a town's builder clearing its site, #2519) it walks to and
+ * takes down into the stores. A gap someone else has since filled is struck off. Nothing is set
+ * without its block from the stores.
  */
 public final class Mender extends Work {
     /** How far a mender looks for gaps... */
@@ -35,7 +41,9 @@ public final class Mender extends Work {
     /** A gap it gave up on (out of reach for a minute) is left for 5 minutes, so the next-nearest gets its turn. */
     private static final int GAVE_UP_FOR = 6000;
     private final java.util.Map<Long, Long> gaveUpAt = new java.util.HashMap<>();
-    private DamageLedger.Damage job;
+    private GapBook.Gap job;
+    /** The book {@link #job} came from: repairs or plans. */
+    private GapBook book;
     /** The store it is walking to for the block; null once it has the block in hand, or needs none. */
     private BlockPos store;
     private ItemStack carried = ItemStack.EMPTY;
@@ -48,16 +56,27 @@ public final class Mender extends Work {
     @Override
     public boolean find() {
         ServerLevel level = (ServerLevel) mob.level();
-        DamageLedger ledger = DamageLedger.get(level);
-        List<DamageLedger.Damage> near = ledger.within(mob.blockPosition(), RANGE);
         lacking = false;
-        for (DamageLedger.Damage d : near.subList(0, Math.min(LOOK, near.size()))) {
+        // Under an alert the planned walls go up before repairs (#1922).
+        if (duty == Alarm.Duty.PLANS_FIRST) return find(level, PlanBook.get(level)) || find(level, DamageLedger.get(level));
+        return find(level, DamageLedger.get(level)) || find(level, PlanBook.get(level));
+    }
+
+    /** The nearest gap in {@code book} it can fill now, with the store to fetch its block from. */
+    private boolean find(ServerLevel level, GapBook from) {
+        List<GapBook.Gap> near = from.within(mob.blockPosition(), RANGE);
+        for (GapBook.Gap d : near.subList(0, Math.min(LOOK, near.size()))) {
             BlockState now = level.getBlockState(d.pos());
-            if (now.equals(d.state()) || !now.canBeReplaced()) {
-                ledger.clear(d.pos()); // already back, or something else stands there now
+            boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
+                    : now.equals(d.state()) || !now.canBeReplaced(); // already there, or something else stands there now
+            if (done) {
+                from.clear(d.pos());
                 continue;
             }
-            if (upperWaitingOnLower(ledger, d)) continue;
+            if (upperWaitingOnLower(from, d)) continue;
+            if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
+                continue; // in battle, no gap with a hostile near it
+            }
             Long gaveUp = gaveUpAt.get(d.pos().asLong());
             if (gaveUp != null) {
                 if (level.getGameTime() - gaveUp < GAVE_UP_FOR) continue;
@@ -79,13 +98,14 @@ public final class Mender extends Work {
                 store = at.get();
             }
             job = d;
+            book = from;
             return true;
         }
         return false;
     }
 
-    private static boolean upperWaitingOnLower(DamageLedger ledger, DamageLedger.Damage d) {
-        return d.cost() == Items.AIR && ledger.at(d.pos().below()).isPresent();
+    private static boolean upperWaitingOnLower(GapBook from, GapBook.Gap d) {
+        return !d.state().isAir() && d.cost() == Items.AIR && from.at(d.pos().below()).isPresent();
     }
 
     @Override
@@ -99,6 +119,7 @@ public final class Mender extends Work {
             store = null;
             if (got.isEmpty()) { // someone took it first: look again
                 job = null;
+                book = null;
                 return false;
             }
             carried = got;
@@ -106,26 +127,48 @@ public final class Mender extends Work {
             return true;
         }
         if (!walk(job.pos(), 3.0)) return true;
+        if (job.state().isAir()) {
+            takeDown(level, job);
+            job = null;
+            return false;
+        }
         place(level, job);
         BlockState s = job.state();
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
-            DamageLedger ledger = DamageLedger.get(level);
-            ledger.at(job.pos().above()).ifPresent(o -> place(level, o));
+            book.at(job.pos().above()).ifPresent(o -> place(level, o));
         }
         carried = ItemStack.EMPTY;
         job = null;
         return false;
     }
 
-    private void place(ServerLevel level, DamageLedger.Damage d) {
+    private void place(ServerLevel level, GapBook.Gap d) {
         if (level.getBlockState(d.pos()).canBeReplaced()) {
             BlockState set = d.mended();
             level.setBlock(d.pos(), set, 3);
             SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
+            if (book instanceof PlanBook plans) plans.drawer(d.pos()).ifPresent(by -> Commanding.planRaised(level, by));
         }
-        DamageLedger.get(level).clear(d.pos());
+        book.clear(d.pos());
+    }
+
+    /**
+     * Takes down what a plan for air names (a town's builder clearing its site, #2519): its drops, as mining would give
+     * them, go into the stores near it, and what doesn't fit falls there.
+     */
+    private void takeDown(ServerLevel level, GapBook.Gap d) {
+        BlockState now = level.getBlockState(d.pos());
+        if (PlanBook.clearable(level, d.pos(), now)) {
+            for (ItemStack drop : net.minecraft.world.level.block.Block.getDrops(now, level, d.pos(), null, mob, ItemStack.EMPTY)) {
+                ItemStack rest = CoreStores.put(level, d.pos(), STORES, drop);
+                if (!rest.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, d.pos(), rest);
+            }
+            level.destroyBlock(d.pos(), false, mob);
+            mob.swing(InteractionHand.MAIN_HAND);
+        }
+        book.clear(d.pos());
     }
 
     @Override
@@ -143,11 +186,13 @@ public final class Mender extends Work {
         carried = ItemStack.EMPTY;
         store = null;
         job = null;
+        book = null;
     }
 
     @Override
     public Task task() {
-        return store != null ? Task.FETCHING : Task.REPAIRING;
+        if (store != null) return Task.FETCHING;
+        return book instanceof PlanBook ? Task.BUILDING : Task.REPAIRING;
     }
 
     @Override

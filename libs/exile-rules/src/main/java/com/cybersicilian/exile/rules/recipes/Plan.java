@@ -11,6 +11,8 @@ import java.util.Set;
  * What making a list of things takes: each is made the way chosen for it, in whole batches, down to what has no way and
  * must be gathered. What is in store is used first, what a batch makes over is used before another is made, and what is
  * left at the end is spare. Things are ids of any kind (an item, a fluid); amounts are in whatever unit the id counts in.
+ * Amounts saturate at {@link Long#MAX_VALUE} rather than wrap, so an absurd goal or a deep chain of large batches reads
+ * as "more than can be counted", never as a negative or a small number.
  */
 public final class Plan {
     /** One thing a way uses up: any of {@code options} does. */
@@ -60,35 +62,36 @@ public final class Plan {
     private Line line(String thing, long need) {
         long over = take(spare, thing, need);
         long stored = take(store, thing, need - over);
-        if (stored > 0) used.merge(thing, stored, Long::sum);
+        if (stored > 0) used.merge(thing, stored, Plan::plus);
         long left = need - over - stored;
         if (left == 0) return new Line(thing, need, stored, null, 0, List.of());
         Way way = making.contains(thing) || making.size() >= DEEPEST ? null : ways.of(thing);
         long each = way == null ? 0 : way.out().getOrDefault(thing, 0L);
         if (each <= 0) {
-            gather.merge(thing, left, Long::sum);
+            gather.merge(thing, left, Plan::plus);
             return new Line(thing, need, stored, null, 0, List.of());
         }
-        long n = (left + each - 1) / each;
+        long n = left / each + (left % each == 0 ? 0 : 1);
         making.add(thing);
         List<Line> under = new ArrayList<>();
-        for (Part p : way.in()) if (p.amount() > 0 && !p.options().isEmpty()) under.add(line(choose(p, n), p.amount() * n));
+        for (Part p : way.in()) if (p.amount() > 0 && !p.options().isEmpty()) under.add(line(choose(p, n), times(p.amount(), n)));
         making.remove(thing);
-        batches.merge(way.id(), n, Long::sum);
+        batches.merge(way.id(), n, Plan::plus);
         way.out().forEach((out, amount) -> {
-            long extra = amount * n - (out.equals(thing) ? left : 0);
-            if (extra > 0) spare.merge(out, extra, Long::sum);
+            if (amount == null || amount <= 0) return;
+            long extra = times(amount, n) - (out.equals(thing) ? left : 0);
+            if (extra > 0) spare.merge(out, extra, Plan::plus);
         });
         return new Line(thing, need, stored, way, n, under);
     }
 
     /** The option there is most of when there is enough of it, else one that can be made, else the first. */
     private String choose(Part p, long batches) {
-        long need = p.amount() * batches;
+        long need = times(p.amount(), batches);
         String best = null;
         long most = need - 1;
         for (String o : p.options()) {
-            long have = spare.getOrDefault(o, 0L) + store.getOrDefault(o, 0L);
+            long have = plus(spare.getOrDefault(o, 0L), store.getOrDefault(o, 0L));
             if (have > most) {
                 most = have;
                 best = o;
@@ -97,6 +100,19 @@ public final class Plan {
         if (best != null) return best;
         for (String o : p.options()) if (!making.contains(o) && ways.of(o) != null) return o;
         return p.options().get(0);
+    }
+
+    /** a + b for counts, held at {@link Long#MAX_VALUE}; negatives count as none. */
+    static long plus(long a, long b) {
+        a = Math.max(0, a);
+        b = Math.max(0, b);
+        return a > Long.MAX_VALUE - b ? Long.MAX_VALUE : a + b;
+    }
+
+    /** a × b for counts, held at {@link Long#MAX_VALUE}; negatives count as none. */
+    static long times(long a, long b) {
+        if (a <= 0 || b <= 0) return 0;
+        return a > Long.MAX_VALUE / b ? Long.MAX_VALUE : a * b;
     }
 
     private static long take(Map<String, Long> from, String thing, long want) {

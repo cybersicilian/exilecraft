@@ -1,0 +1,15 @@
+{
+ "shard_glass": {
+  "material": "shardglass",
+  "finish": [
+   "frost",
+   "lightning"
+  ]
+ },
+ "shard_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ }
+}

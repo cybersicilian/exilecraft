@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:tools/saws",
+    "minecraft:shears",
+    {
+      "id": "#exile_core:tools/files",
+      "required": false
+    },
+    {
+      "id": "#exile_core:tools/wire_cutters",
+      "required": false
+    },
+    {
+      "id": "#exile_core:tools/chisels",
+      "required": false
+    },
+    {
+      "id": "#exile_core:tools/screwdrivers",
+      "required": false
+    },
+    {
+      "id": "#exile_core:tools/soft_mallets",
+      "required": false
+    }
+  ]
+}

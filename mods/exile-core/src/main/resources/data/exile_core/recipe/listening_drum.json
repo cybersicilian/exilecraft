@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "PBP",
+    "N N"
+  ],
+  "key": {
+    "R": {
+      "item": "exile_core:rumble_sac"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "tag": "c:nuggets/brass"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "id": "exile_core:listening_drum",
+    "count": 1
+  }
+}

@@ -1,0 +1,267 @@
+//! The tables. Public to read, so the economy page (libs/exile-sim/view/economy.html) can subscribe with no login;
+//! written only by the reducers: a world's shape by the identity that pushed it, its life by the clock.
+
+use crate::econ::econ_tick;
+use spacetimedb::{Identity, ScheduleAt, Timestamp, table};
+
+/// A world's economy: whose it is, its price level, and its clock: the simulation's time and the game's.
+#[table(accessor = econ_world, public)]
+#[derive(Clone)]
+pub struct EconWorld {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    /// Its owner's identity (hex) and name.
+    #[unique]
+    pub key: String,
+    #[index(btree)]
+    pub owner: Identity,
+    pub name: String,
+    /// Made-up towns to show the page working, never a played world's; they run on their own clock.
+    pub sample: bool,
+    pub price_level: f64,
+    /// The simulation's time, in game ticks (the overworld's day time), and its day.
+    pub time: i64,
+    pub day: i64,
+    /// The game's day time at its last heartbeat, and when that was. The clock runs on from it at 20 ticks a
+    /// second for up to a minute; a world not heard from for longer is a game that is off, and stands still.
+    pub game_time: i64,
+    pub heard_at: Timestamp,
+    pub pushed_at: Timestamp,
+}
+
+/// A good as the world prices it.
+#[table(accessor = econ_good, public)]
+pub struct EconGood {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub good: String,
+    pub base: i64,
+    pub kind: String,
+    pub food: bool,
+    pub min_tier: String,
+    /// Share of the stock that spoils each dawn, in summer (the season scales it, docs/seasons.md § N2).
+    pub spoil: f64,
+    /// Twelve monthly yields from the land, Thaw to Hunger, as JSON; none for the same all year (§ N1).
+    #[default(None::<String>)]
+    pub season_yield: Option<String>,
+}
+
+/// A trade's work: what it makes, a level-1 worker's pieces a day, inputs per piece (JSON good to units) and a
+/// level-1 stroke in ticks.
+#[table(accessor = econ_recipe, public)]
+pub struct EconRecipe {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub trade: String,
+    pub product: String,
+    pub output: f64,
+    pub inputs: String,
+    pub stroke_ticks: i64,
+    /// A trade from the land: what it makes when its own product is out of season.
+    #[default(None::<String>)]
+    pub off_season: Option<String>,
+    /// It works only the town's surplus (the preserver).
+    #[default(false)]
+    pub surplus: bool,
+}
+
+/// A trade's station steps for one piece (`econ::steps::Act`s as JSON), from the step file that makes its product.
+#[table(accessor = econ_process, public)]
+pub struct EconProcess {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub trade: String,
+    pub acts: String,
+}
+
+/// A town: who lives there, its treasury and their coin.
+#[table(accessor = econ_town, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconTown {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    /// The game's id for it.
+    pub town: String,
+    pub name: String,
+    pub tier: String,
+    pub population: i32,
+    pub treasury: i64,
+    pub mood: f64,
+    pub dimension: String,
+    pub x: i32,
+    pub z: i32,
+    pub purses: i64,
+    pub wages: i64,
+    pub spent: i64,
+    pub alms: i64,
+    /// Its local month (0 Thaw .. 11 Hunger), -1 when the game didn't say, and how much of the year's swing reaches it.
+    #[default(UNKNOWN_MONTH)]
+    pub month: i32,
+    #[default(1.0)]
+    pub swing: f64,
+}
+
+/// A town's month when the game didn't send one.
+pub const UNKNOWN_MONTH: i32 = -1;
+
+/// One good in one town's market.
+#[table(accessor = econ_market, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconMarket {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub town: String,
+    pub good: String,
+    pub stock: f64,
+    pub target: f64,
+    pub per_day: f64,
+    /// Pieces its people have made today.
+    pub makes: f64,
+    pub need: bool,
+    pub ratio: f64,
+    pub price: i64,
+    pub reserve: f64,
+    /// Share of the last day's use met; -1 when not known.
+    pub met: f64,
+}
+
+/// A townsperson: their trade and level, where they are in their day and at their work, their purse and content.
+#[table(accessor = econ_person, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconPerson {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub town: String,
+    pub person: String,
+    pub trade: String,
+    pub specialist: String,
+    pub child: bool,
+    pub level: i32,
+    /// Ticks they keep off the bell (Commons `DayPlan.offset`).
+    pub offset: i32,
+    pub purse: i64,
+    /// What they were paid at their last clocking out.
+    pub wage: i64,
+    pub mood: f64,
+    /// Share of needs and wants met at their last market hour, and of the day's food; -1 when not known.
+    pub needs_met: f64,
+    pub wants_met: f64,
+    pub fed: f64,
+    /// What they go through a day: JSON good to `{perDay, kind}`.
+    pub appetite: String,
+    /// Their phase of the day (`Work`, `Market`, ...; empty before the clock reaches them).
+    pub phase: String,
+    /// The step at their work (`Idle`, `Load`, `Wait`, `Stroke`, `Take`), its ticks left, and which input or stroke.
+    pub step: String,
+    pub step_left: i64,
+    pub step_index: i64,
+    /// Pieces made this shift.
+    pub made: f64,
+}
+
+/// Who drives a town's demand: a trait, how many carry it, and what its basket adds (JSON good to units a day).
+#[table(accessor = econ_driver, public)]
+pub struct EconDriver {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub town: String,
+    pub trait_name: String,
+    pub people: i32,
+    pub adds: String,
+    pub scale: f64,
+}
+
+/// A road or other link between two towns.
+#[table(accessor = econ_road, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconRoad {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub a: String,
+    pub b: String,
+    pub kind: String,
+    pub length: f64,
+    pub carries: bool,
+    pub cargo_per_day: f64,
+    pub owed: i64,
+    /// A caravan's pace in blocks a tick, and the tolls owed each way in thousandths of a copper.
+    pub pace: f64,
+    pub owed_ab: i64,
+    pub owed_ba: i64,
+    /// The ground's toll on the way (1 on the flat), and whether it is a sea lane or a pass over the snow line (#2206).
+    #[default(1.0)]
+    pub terrain: f64,
+    #[default(false)]
+    pub sea: bool,
+    #[default(false)]
+    pub pass: bool,
+}
+
+/// Goods bought in one town on their way to another: paid for when they left, in the buyer's stores when they arrive.
+/// Arrived caravans stay until the next dawn, so the page shows the day's trade.
+#[table(accessor = econ_caravan, public)]
+#[derive(Clone)]
+pub struct EconCaravan {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub from_town: String,
+    pub to_town: String,
+    pub good: String,
+    pub cargo: f64,
+    pub paid: i64,
+    pub toll: i64,
+    pub left_at: i64,
+    pub arrives: i64,
+    pub arrived: bool,
+}
+
+/// A town's price of a good on a day, for the price-over-time lines; the oldest go after `KEEP_DAYS`.
+#[table(accessor = econ_price, public)]
+pub struct EconPrice {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub day: i64,
+    pub town: String,
+    pub good: String,
+    pub price: i64,
+}
+
+/// The clock: every five seconds, a hundred ticks of every world that is running.
+#[table(accessor = econ_clock, scheduled(econ_tick))]
+pub struct EconClock {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    pub scheduled_at: ScheduleAt,
+}

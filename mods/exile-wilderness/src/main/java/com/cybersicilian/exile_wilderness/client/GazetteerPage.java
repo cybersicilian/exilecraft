@@ -121,11 +121,26 @@ final class GazetteerPage {
                             x0 + Math.round(COLUMNS[c] * w), y, colour, PRINT, false);
                 }
                 y += LINE;
+                if (!t.bans().isEmpty() && y + LINE <= bottom - LINE) {
+                    print(g, fit(contraband(t), w - 8), x0 + 8, y, RED_INK, PRINT, true);   // Smuggling's Contraband line (#2720)
+                    y += LINE;
+                }
             }
         }
         if (r.unseen() > 0) {
             print(g, key("unseen", r.unseen()).getString(), x0, y + 1, FADED_INK, PRINT, true);
         }
+    }
+
+    /** The Contraband line: what the town bans, and what its fence pays for it. */
+    private static String contraband(RegionTowns.Town t) {
+        StringBuilder goods = new StringBuilder();
+        for (String grade : t.bans().split(",")) {
+            if (goods.length() > 0) goods.append(", ");
+            goods.append(key("bans." + grade).getString());
+        }
+        String list = goods.toString();
+        return t.fencePays() > 0 ? key("bans.line.fence", list, t.fencePays()).getString() : key("bans.line", list).getString();
     }
 
     /** A small-capital section title over a hairline. */

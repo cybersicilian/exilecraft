@@ -1,0 +1,40 @@
+{
+  "energia": 250,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "estrella_azul"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 4,
+      "item": "celestech:stardust"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 4000,
+      "fluid": "celestech:enriched_gas"
+    },
+    {
+      "amount": 2000,
+      "tag": "c:helium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "estrella_azul"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:condensador"
+}

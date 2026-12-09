@@ -23,23 +23,127 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:warden/cinderite": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/cinderite",
-          "exile_frontier:warden/gimbal",
-          "exile_frontier:warden/deep_dark",
-          "exile_frontier:warden/echo_shards",
-          "exile_frontier:warden/soundproof",
-          "exile_frontier:warden/eldritch",
-          "exile_frontier:warden/echo_shelf",
-          "exile_frontier:warden/aether",
-          "exile_frontier:warden/icestone_room",
-          "exile_frontier:warden/ambrosium",
-          "exile_frontier:warden/skyroot",
-          "exile_frontier:warden/zanite",
-          "exile_frontier:warden/core_sample",
+          "exile_frontier:warden/cinderite"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/gimbal": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/gimbal"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/deep_dark": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/deep_dark"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/echo_shards": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/echo_shards"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/soundproof": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/soundproof"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/eldritch": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/eldritch"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/echo_shelf": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/echo_shelf"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/aether": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/aether"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/icestone_room": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/icestone_room"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/ambrosium": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/ambrosium"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/skyroot": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/skyroot"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/zanite": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/zanite"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/core_sample": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/core_sample"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:warden/excavator": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:warden/excavator"
         ],
         "any": false
@@ -51,7 +155,46 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:warden/cinderite"
+    ],
+    [
+      "after:exile_frontier:warden/gimbal"
+    ],
+    [
+      "after:exile_frontier:warden/deep_dark"
+    ],
+    [
+      "after:exile_frontier:warden/echo_shards"
+    ],
+    [
+      "after:exile_frontier:warden/soundproof"
+    ],
+    [
+      "after:exile_frontier:warden/eldritch"
+    ],
+    [
+      "after:exile_frontier:warden/echo_shelf"
+    ],
+    [
+      "after:exile_frontier:warden/aether"
+    ],
+    [
+      "after:exile_frontier:warden/icestone_room"
+    ],
+    [
+      "after:exile_frontier:warden/ambrosium"
+    ],
+    [
+      "after:exile_frontier:warden/skyroot"
+    ],
+    [
+      "after:exile_frontier:warden/zanite"
+    ],
+    [
+      "after:exile_frontier:warden/core_sample"
+    ],
+    [
+      "after:exile_frontier:warden/excavator"
     ]
   ]
 }

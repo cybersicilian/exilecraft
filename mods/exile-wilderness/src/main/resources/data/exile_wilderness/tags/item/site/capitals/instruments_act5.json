@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "id": "exile_core:brass_compass",
+      "required": false
+    },
+    {
+      "id": "exile_core:sextant",
+      "required": false
+    },
+    {
+      "id": "exposure:black_and_white_film",
+      "required": false
+    },
+    {
+      "id": "exposure:camera",
+      "required": false
+    },
+    {
+      "id": "exposure:camera_stand",
+      "required": false
+    },
+    {
+      "id": "exposure:color_film",
+      "required": false
+    },
+    {
+      "id": "exposure:high_sensitivity_black_and_white_film",
+      "required": false
+    },
+    {
+      "id": "exposure:high_sensitivity_color_film",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:bagpipe",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:didgeridoo",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:ender_bass",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:flute",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:handpan",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:lute",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:piano",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:tiny_drum",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:triangle",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:trumpet",
+      "required": false
+    },
+    {
+      "id": "immersive_melodies:vielle",
+      "required": false
+    },
+    {
+      "id": "minecraft:clock",
+      "required": false
+    },
+    {
+      "id": "minecraft:compass",
+      "required": false
+    },
+    {
+      "id": "minecraft:goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:spyglass",
+      "required": false
+    },
+    {
+      "id": "supplementaries:flute",
+      "required": false
+    },
+    {
+      "id": "supplementaries:hourglass",
+      "required": false
+    }
+  ]
+}

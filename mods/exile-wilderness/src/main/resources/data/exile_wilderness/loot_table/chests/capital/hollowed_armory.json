@@ -1,0 +1,89 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/fletching_act5",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/tack_act5",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/gunsmith_act5",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/ingots_act5",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/bandages_act5",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 10,
+            "max": 30
+          }
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 50,
+            "max": 150
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 5000
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
+    }
+  ]
+}

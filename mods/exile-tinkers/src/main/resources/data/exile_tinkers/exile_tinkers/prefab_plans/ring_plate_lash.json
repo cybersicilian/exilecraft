@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:ring_plate_lash",
+  "act": 9,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "exile_frontier:ringed_horn"
+    }
+  ]
+}

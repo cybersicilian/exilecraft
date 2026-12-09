@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
-      "id": "exile_core:stick_post"
+      "id": "exile_core:basket"
     },
     "title": {
       "translate": "exile_core.adv.landfall.keep"

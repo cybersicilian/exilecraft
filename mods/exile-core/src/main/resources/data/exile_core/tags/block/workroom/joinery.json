@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:workbench",
+    "exile_core:engineering_bench",
+    "exile_core:grand_assembly_table",
+    { "id": "chipped:carpenters_table", "required": false }
+  ]
+}

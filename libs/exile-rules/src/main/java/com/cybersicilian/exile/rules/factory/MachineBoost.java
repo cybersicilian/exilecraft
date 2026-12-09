@@ -40,6 +40,17 @@ public record MachineBoost(int shards, boolean echo) {
     /** Pollution against the machine's own; follows power. */
     public double pollution() { return power(); }
 
+    /**
+     * This slot as the pack's one upgrade effect (#2490 M2): shards add speed, an echo core a sure extra output, and
+     * either costs energy per job of {@code power / speed}, so {@code UpgradeStats.of(List.of(effect())).draw()} is
+     * {@link #power()}.
+     */
+    public com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect effect() {
+        if (empty()) return com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect.NONE;
+        return new com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect(SPEED_PER_SHARD * shards,
+                1 - power() / speed(), 0, 0, echo ? ECHO_OUTPUT - 1 : 0, false);
+    }
+
     /** The slot with one more shard, or null when it is full or holds an echo core. */
     public MachineBoost withShard() { return echo || shards >= MAX_SHARDS ? null : new MachineBoost(shards + 1, false); }
 

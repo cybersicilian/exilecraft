@@ -8,7 +8,7 @@
   "parent": "exile_frontier:foundry_keeper/steel",
   "display": {
     "icon": {
-      "id": "undergarden:catalyst"
+      "id": "undergarden:depthrock"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.undergarden"

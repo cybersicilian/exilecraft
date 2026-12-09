@@ -27,7 +27,7 @@ INV = json.load(open(os.path.join(HERE, "inventory.json")))
 RINGS = json.load(open(os.path.join(A.repo, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overworld.json")))
 RNAME = [r["name"] for r in RINGS["rings"]]
 RING_ACT = {0: 0, 1: 1, 2: 3, 3: 5, 4: 7}
-BAND = {0: "1-5", 1: "5-12", 2: "12-20", 3: "20-28", 4: "28-36", 5: "36-45", 6: "45-55", 7: "55-65", 8: "65-75", 9: "75-85", 10: "85-100"}
+BAND = {0: "1-50", 1: "50-120", 2: "120-200", 3: "200-280", 4: "280-360", 5: "360-450", 6: "450-550", 7: "550-650", 8: "650-750", 9: "750-850", 10: "850-999"}
 
 # ----------------------------------------------------------------------------------------------- item acts (progression)
 PROG = {}
@@ -126,6 +126,9 @@ cut("minecraft:stronghold_big", "structure:betterstrongholds:*", "a second stron
 cut("explorify:campsite mvs:campsite mvs:fire_camp mvs:horse_campsite trek:overworld/medium/camp_1 trek:overworld/medium/camp_2 "
     "trek:overworld/medium/camp_3 trek:overworld/medium/camp_4 trek:overworld/medium/spruce_camp", W + "cold_camp",
     "a campsite: our wayside Cold Camp")
+cut("mvs:cart mvs:large_cart_1 mvs:large_cart_2 mvs:medium_bamboo_cart", "feature:exile_core:wayside_hand_cart",
+    "a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; "
+    "exile_core:wayside_vehicle)")
 cut("trek:overworld/medium/beehive_house mvs:bee_dome nova_structures:remnant_bee_keeper", W + "apiary", "an apiary: our wayside Apiary")
 cut("explorify:watchtower/plains explorify:watchtower/savanna explorify:watchtower/taiga trek:overworld/medium/tour "
     "trek:overworld/medium/tour_desert trek:overworld/medium/square_tower trek:overworld/medium/mangrove_watchtower",
@@ -428,14 +431,11 @@ for tid, (ns, t) in sorted(ALL_LOOT.items()):
     act = TACT[tid]
     tns, path = tid.split(":", 1)
     if path.startswith("equipment/"):
-        new = {"type": t.get("type", "minecraft:equipment"), "pools": []}  # as the vanilla family does for trial chambers
-    else:
-        new = fix(t, act)
+        continue  # mob gear: scrub_gear_loot.py rebuilds it as Tinkers builds (#145)
+    new = fix(t, act)
     if new == t:
         continue
     out = {"_comment": CMT + f"Act {act} ({'; '.join(TSRC[tid])[:160]}). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.", **new}
-    if path.startswith("equipment/"):
-        out["_comment"] = CMT + "mob equipment emptied: no vanilla gear (rule 6), as the vanilla family does for trial chambers."
     if tns == "minecraft":
         REQ_MC[tid] = out  # vanilla family's folder: requested, not written
         continue
@@ -484,7 +484,7 @@ for ns in FILES:
     lt = sorted(LOOT_ROWS[ns])
     if lt:
         acts = sorted(set(a for _, a in lt))
-        rows.append([ns, f"loot:{ns}:*", f"{MODNAME[ns]} chests, vaults, keys and archaeology", "loot", str(min(acts)), f"per structure (Acts {acts[0]}-{acts[-1]})", "", "", "", "loot", "datapack", "", f"{len(lt)} tables rewritten by the pack's loot rules at their structure's act; mob equipment emptied"])
+        rows.append([ns, f"loot:{ns}:*", f"{MODNAME[ns]} chests, vaults, keys and archaeology", "loot", str(min(acts)), f"per structure (Acts {acts[0]}-{acts[-1]})", "", "", "", "loot", "datapack", "", f"{len(lt)} tables rewritten by the pack's loot rules at their structure's act; mob equipment by scrub_gear_loot.py as Tinkers builds"])
 json.dump({"written": WRITTEN, "xstats": XSTATS, "vl_stats": VL.STATS, "requests_minecraft_loot": sorted(REQ_MC),
            "table_acts": TACT, "table_src": TSRC, "files": FILES_OUT,
            "floors": {s: (p["act"], p["floor"], p.get("floor_biomes")) for s, p in POL.items() if p["floor"] is not None}},

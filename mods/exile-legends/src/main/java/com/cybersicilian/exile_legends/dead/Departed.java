@@ -25,6 +25,8 @@ public final class Departed {
     public boolean shadeRecorded;
     /** Who they were to look at: a specialist's id and a trade, each "" for none (a record saved before 2026-12-02). */
     public String specialist = "", trade = "";
+    /** Their species (docs/characters.md), "" for a specialist or a record saved before #2102: drawn as the default. */
+    public String species = "";
 
     public Departed(UUID id, UUID town, String name, long diedDay, String how) {
         this.id = id;

@@ -31,6 +31,18 @@ class WorkshopTest {
     }
 
     @Test
+    void appliancesInTheSameRoomJoinWithWhatTouchesThem() {
+        Map<Pos, Set<String>> world = new HashMap<>();
+        world.put(new Pos(1, 64, 0), Set.of("tub"));
+        world.put(new Pos(9, 64, 0), Set.of("retort"));    // across the room: joins by the room
+        world.put(new Pos(10, 64, 0), Set.of("heat"));     // touching the retort: joins through it
+        world.put(new Pos(30, 64, 0), Set.of("still"));    // in another room: not joined
+        Workshop.Layout lab = Workshop.scan(table, List.of(new Pos(9, 64, 0), new Pos(5, 64, 0)), world::get, 48);
+        assertEquals(Set.of("tub", "retort", "heat"), lab.kinds());
+        assertEquals(3, lab.size());
+    }
+
+    @Test
     void aRecipeNeedsEveryKindAndARingTheSkillReaches() {
         Workshop.Layout lab = lab();
         assertEquals(Workshop.Verdict.OK, Workshop.check(lab, List.of("hearth", "heat"), 3, 3));

@@ -10,12 +10,17 @@ Spec ("blocks" in a family):
   tags        block tags every block of the family joins (e.g. the Foundry's unbreakable set, mineable/pickaxe)
   shapes      {base block id: shape prefix}: <prefix>_stairs, <prefix>_slab, <prefix>_wall, textured like the base
   drops       {block id: other id}: drops the other unless mined with Silk Touch (stone -> cobbled)
+  silk        {block id: other id}: what Silk Touch gives instead of the block itself (a find that must not be re-placed)
   smelting    {input id: output id}
   mossy       {mossy id: base id}: base + moss block, shapeless
+  crafting_2x2 {out id: input id}: four inputs in a square make four (stone -> polished, as vanilla)
+  stonecutting {input id: [out ids]}: one stonecutter recipe each, two of a slab
+  shape_cuts  true: the stonecutter also cuts each shape base into its stairs, slab (two) and wall
   java        a Java source that must register every generated id (checked, never written)
   manifest    {"file": path, "family": "stone", "variant": name, "stairs_of": shape prefix,
                "chisel_variants": block id}: members come from each member's "role"
-Members: "block" (registry id), "role" (manifest member), "kind" ("cube" default, or "pillar" with "end" texture),
+Members: "block" (registry id), "role" (manifest member), "kind" ("cube" default, "pillar" with "end" texture, or "cluster": a cross
+of crystals on any face, as vanilla's amethyst cluster, with a flat item),
 "chipped": false to leave a block out of the Chipped group.
 """
 from __future__ import annotations
@@ -114,6 +119,13 @@ def stairs_state(ns, bid):
     return {"variants": v}
 
 
+def cluster_state(ns, bid):
+    """Vanilla's amethyst cluster table: the crystals stand out from the face they grow on."""
+    turns = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
+             "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
+    return {"variants": {f"facing={f}": {"model": f"{ns}:block/{bid}", **t} for f, t in turns.items()}}
+
+
 def wall_state(ns, bid):
     post, side, tall = (f"{ns}:block/{bid}_{s}" for s in ("post", "side", "side_tall"))
     parts = [{"when": {"up": "true"}, "apply": {"model": post}}]
@@ -128,8 +140,8 @@ def wall_state(ns, bid):
 
 # ---------------------------------------------------------------- loot
 
-def loot(ns, bid, rule, drop=None, slab=False):
-    entry = {"type": "minecraft:item", "name": f"{ns}:{bid}"}
+def loot(ns, bid, rule, drop=None, slab=False, silk=None):
+    entry = {"type": "minecraft:item", "name": f"{ns}:{silk or bid}"}
     if slab:
         entry["functions"] = [{"function": "minecraft:set_count", "add": False, "count": 2.0, "conditions": [
             {"condition": "minecraft:block_state_property", "block": f"{ns}:{bid}",
@@ -153,8 +165,21 @@ def shaped(ns, pattern, key_item, out, count):
             "key": {"#": {"item": f"{ns}:{key_item}"}}, "result": {"id": f"{ns}:{out}", "count": count}}
 
 
+def stonecut(ns, src, out):
+    return {"type": "minecraft:stonecutting", "ingredient": {"item": f"{ns}:{src}"},
+            "result": {"id": f"{ns}:{out}", "count": 2 if out.endswith("_slab") else 1}}
+
+
 def recipes(ns, spec):
     r = {}
+    for out, src in spec.get("crafting_2x2", {}).items():
+        r[out] = shaped(ns, ["##", "##"], src, out, 4)
+    cuts = [(src, out) for src, outs in spec.get("stonecutting", {}).items() for out in outs]
+    if spec.get("shape_cuts"):
+        cuts += [(base, f"{prefix}_{shape}") for base, prefix in spec.get("shapes", {}).items()
+                 for shape in ("stairs", "slab", "wall")]
+    for src, out in cuts:
+        r[f"{out}_from_{src}_stonecutting"] = stonecut(ns, src, out)
     for base, prefix in spec.get("shapes", {}).items():
         r[f"{prefix}_stairs"] = shaped(ns, ["#  ", "## ", "###"], base, f"{prefix}_stairs", 4)
         r[f"{prefix}_slab"] = shaped(ns, ["###"], base, f"{prefix}_slab", 6)
@@ -234,6 +259,11 @@ def build(fam: dict, out, tex_dir: str):
             out.json(os.path.join(md, bid + ".json"), {"parent": "minecraft:block/slab", "textures": tex3(ns, side)})
             out.json(os.path.join(md, bid + "_top.json"),
                      {"parent": "minecraft:block/slab_top", "textures": tex3(ns, side)})
+        elif kind == "cluster":
+            out.json(st, cluster_state(ns, bid))
+            out.json(os.path.join(md, bid + ".json"), {"parent": "minecraft:block/cross",
+                                                       "render_type": "minecraft:cutout",
+                                                       "textures": {"cross": f"{ns}:{side}"}})
         elif kind == "wall":
             out.json(st, wall_state(ns, bid))
             for suffix in ("post", "side", "side_tall", "inventory"):
@@ -241,9 +271,12 @@ def build(fam: dict, out, tex_dir: str):
                          {"parent": f"minecraft:block/template_wall_{suffix}" if suffix != "inventory"
                           else "minecraft:block/wall_inventory", "textures": {"wall": f"{ns}:{side}"}})
         item_parent = f"{ns}:block/{bid}_inventory" if kind == "wall" else f"{ns}:block/{bid}"
-        out.json(os.path.join(assets, "models", "item", bid + ".json"), {"parent": item_parent})
+        out.json(os.path.join(assets, "models", "item", bid + ".json"),
+                 {"parent": "minecraft:item/generated", "textures": {"layer0": f"{ns}:{side}"}} if kind == "cluster"
+                 else {"parent": item_parent})
         out.json(os.path.join(data, "loot_table", "blocks", bid + ".json"),
-                 loot(ns, bid, spec.get("loot", "plain"), spec.get("drops", {}).get(bid), slab=kind == "slab"))
+                 loot(ns, bid, spec.get("loot", "plain"), spec.get("drops", {}).get(bid), slab=kind == "slab",
+                      silk=spec.get("silk", {}).get(bid)))
     for tag in spec.get("tags", []):
         tns, tpath = tag.split(":")
         merge_tag(out, os.path.join(root, "data", tns, "tags", "block", tpath + ".json"), [f"{ns}:{b}" for b in ids])

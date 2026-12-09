@@ -23,10 +23,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * What a carried atlas does each tick: draws the map you stand on (as a map in hand would), starts a new map on a
- * blank sheet when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge),
+ * What a carried atlas does each tick: draws the map you stand on (as a map in hand would), starts a new map by itself
+ * when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge; no paper),
  * letters its maps with place names, and sends the maps round you to your client for the minimap. Vanilla sends a
  * map's pixels only to players carrying that map loose, so the atlas sends its own: what changed since it last sent.
+ * It also takes in the filled maps you carry loose ({@link #gather}), so adding one needs no click.
  */
 public final class AtlasTicker {
     /** What each player's client was last sent, per map: pixels and decorations. Not saved; a login sends afresh. */
@@ -54,7 +55,7 @@ public final class AtlasTicker {
         String dim = level.dimension().location().toString();
         AtlasContents c = AtlasItem.contents(atlas);
         AtlasContents.Sheet here = c.at(dim, player.getX(), player.getZ());
-        if (here == null && c.paper() > 0 && player.tickCount % 10 == 0) {
+        if (here == null && !c.full() && player.tickCount % 10 == 0) {
             here = startMap(player, atlas, c);
         }
         if (here != null) {
@@ -65,6 +66,9 @@ public final class AtlasTicker {
         }
         if (player.tickCount % 10 == 3) {
             sendHeld(player, level, dim);
+        }
+        if (player.tickCount % 20 == 13) {
+            gather(player, atlas);
         }
         if (player.tickCount % 20 == 7) {
             List<AtlasContents.Sheet> near = near(AtlasItem.contents(atlas), dim, player);
@@ -77,6 +81,27 @@ public final class AtlasTicker {
                     send(player, s.id(), data);
                 }
             }
+        }
+    }
+
+    /**
+     * Binds into the atlas every filled map in the inventory it doesn't hold yet, one copy each (#2248). Maps in either
+     * hand stay loose, so you can still hold one up or hang it, and so do locked maps: locking one at the cartography
+     * table is how a map is kept for a wall.
+     */
+    private static void gather(ServerPlayer player, ItemStack atlas) {
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        List<ItemStack> loose = new ArrayList<>();
+        for (int i = 0; i < inv.items.size(); i++) {
+            ItemStack stack = inv.items.get(i);
+            MapId id = stack.get(DataComponents.MAP_ID);
+            MapItemSavedData data = id == null ? null : player.serverLevel().getMapData(id);
+            if (i != inv.selected && stack.getItem() instanceof MapItem && data != null && !data.locked) {
+                loose.add(stack);
+            }
+        }
+        if (AtlasItem.bind(atlas, loose, player.level())) {
+            player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
         }
     }
 
@@ -111,7 +136,7 @@ public final class AtlasTicker {
         }
     }
 
-    /** A new map from a blank sheet, centred on vanilla's grid cell for this spot at the atlas's scale. */
+    /** A new map, centred on vanilla's grid cell for this spot at the atlas's scale. */
     private static AtlasContents.Sheet startMap(ServerPlayer player, ItemStack atlas, AtlasContents c) {
         ItemStack made = MapItem.create(player.level(), player.getBlockX(), player.getBlockZ(), (byte) c.scale(), true, false);
         MapId id = made.get(DataComponents.MAP_ID);
@@ -121,7 +146,7 @@ public final class AtlasTicker {
         }
         AtlasContents.Sheet sheet = new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
                 data.dimension.location().toString());
-        atlas.set(Atlases.CONTENTS.get(), c.with(sheet).withPaper(-1));
+        atlas.set(Atlases.CONTENTS.get(), c.with(sheet));
         player.level().playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.6f, 1.0f);
         return sheet;
     }

@@ -14,9 +14,31 @@ def mods = subprojects.findAll { it.projectDir.parentFile.name == 'mods' }
 
 // A jar is written as a new file, never over the old one: a game already running from build/libs keeps reading the file
 // it opened. Written in place, the old one turned to garbage under a running game and its worldgen died.
+// A jar must hold every mixin its mixin configs name. A source edited while a build ran once packed the new config with
+// the classes compiled a minute before it, and the game died at boot on the missing mixin; this fails the build instead.
 subprojects {
     tasks.withType(Jar).configureEach {
         doFirst { it.archiveFile.get().asFile.delete() }
+        doLast { task ->
+            def file = task.archiveFile.get().asFile
+            if (!file.name.endsWith('.jar') || file.name.contains('-sources')) return
+            def missing = []
+            new java.util.zip.ZipFile(file).withCloseable { zip ->
+                zip.entries().findAll { !it.name.contains('/') && it.name.endsWith('.json') && it.name.contains('mixins') }.each { cfg ->
+                    def config = new groovy.json.JsonSlurper().parse(zip.getInputStream(cfg))
+                    if (!(config instanceof Map) || !config.package) return
+                    ['mixins', 'client', 'server'].each { side ->
+                        (config[side] ?: []).each { name ->
+                            def path = "${config.package}.${name}".replace('.', '/') + '.class'
+                            if (zip.getEntry(path) == null) missing << "${cfg.name}: ${name}"
+                        }
+                    }
+                }
+            }
+            if (missing) {
+                throw new GradleException("${file.name} names mixins it does not contain (a source changed mid-build? build again):\n  " + missing.join('\n  '))
+            }
+        }
     }
 }
 

@@ -24,14 +24,14 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 | --- | --- | --- |
 | 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
 | 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions; tier I implants at the implant table, made of Oritech's Act 8 parts (pacing move `implants-tier-1`) |
-| 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implant tier II (tier III at Act 10), combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
+| 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Portable Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implant tier II (tier III at Act 10), combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
 ## The space spine (design call 1, default applied)
 
 One way to space. **Cosmonautics owns crewed rockets and the places they reach (orbit and the Moon).** Its rockets are
 thrusters, separators and RCS on Aeronautics ships, so space flight is the pack's one vehicle family, built block by
 block. **CelesTech owns the space tier's tech:** uncrewed asteroid-mining rockets (Act 8, the "CelesTech rockets" of the
-map), star power, the Stellar Cannon, implants and drones. **Creating Space is cut**: its Create-contraption rockets are a
+map), star power, the Portable Stellar Cannon, implants and drones. **Creating Space is cut**: its Create-contraption rockets are a
 second vehicle system, its Moon duplicates Cosmonautics', Mars and Venus have no act, its spacesuits are gear and its
 five alloys have no Tinkers rows. Titanium has one ore: Cosmonautics' `titanium_ore` and `raw_titanium` (materials' table, wave 2; CelesTech's
 ilmenite ore and ilmenite merge into them). Raw titanium crushes to CelesTech's ilmenite dust, which its arc furnace
@@ -110,21 +110,21 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    What: the uranium reactor's spent fuel and waste irradiate; lead lining protects. Why: Act 8's hazard. Where: Core
    hazards plus an Oritech fork hook on the reactor. Done when the Act 8 reactor has a hazard that a lead-lined set
    blocks, shared with create-power's hook 2.
-5. **Implants on Core stats** (CelesTech fork).
-   What: implants write Exile Core stats, sit in body parts and weaken with a hurt limb; tiers II-III merge into one
-   upgradable implant; the learning implant boosts skill XP (no vanilla XP). Why: the body-part and skill rules. Where:
-   CelesTech's implant classes. Done when one implant per kind remains and its effect is a Core stat.
-6. **CelesTech plumbing, gases and chips** (CelesTech fork).
-   What: confirm its gases are fluid stacks Create pipes move, then stop its recipes asking for its own pipes and tanks
-   and cut the pipes, gas pipes and tanks I-V. Make its code-made helium, argon and nitrogen ChemLib's, and have its
-   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Chip levels II-III stay as tiers (Ian, 2026-12-01). Why: one pipe
-   system (Create) and one set of gases (ChemLib's; frameworks). Where: CelesTech's fluid handlers, gas machines and
-   recipe parser. Done when CelesTech needs no pipe of its own and makes no gas of its own. The liquid gases,
-   nebula gas, enriched gas and deuterium stay CelesTech's.
+5. **Implants on Core stats** (done, #939). CelesTech keeps its surgery; Exile Core scales each implant by the health
+   of the body part its zone sits in, and the learning implant raises skill XP, not vanilla XP (`CelestechImplants`,
+   docs/implants.md). Tiers II-III stay as upgrades in place, each its act's grade (DESIGN-CALLS: CelesTech implants on
+   Core's body).
+6. **CelesTech plumbing and gases** (done, #940). Its machines open their fluid ports to Create's pipes, pumps, valves
+   and tanks (`#exile_core:celestech_fluid_conduits`); its nine pipes are cut to Create's fluid pipe and the recipes
+   that took them take it. Its code-made hydrogen, oxygen, helium, argon and nitrogen are ChemLib's (one fluid holder,
+   `ChemLibGasesMixin`), and its recipes take `#c:helium` and `#c:argon`. Its tanks stay (Ian's 2026-12-01 card on tank
+   tiers); chip levels II-III stay as tiers (Ian, 2026-12-01). The liquid gases, nebula gas, enriched gas and
+   deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
-   materials; the Stellar Cannon fires the four keys (Act 10). Why: missions must not short-cut the acts. Where:
-   CelesTech's mission and multiblock code. Done when missions roll our loot tables and the Cannon takes the keys.
+   materials. Why: missions must not short-cut the acts. Where: CelesTech's mission and multiblock code. Done when
+   missions roll our loot tables. (The keys go into the Stellar Cannon at the south pole, not CelesTech's:
+   [../../stellar-cannon.md](../../stellar-cannon.md).)
 8. **CelesTech tags point at stale ids** (materials or CelesTech fork).
    What: 0.1.10's tag files name Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech `c:` tag is empty.
    Why: AU and recipes read tags. Where: materials' tag files, or the fork's `data/c/tags`. Done when `#c:ingots/nickel`
@@ -200,6 +200,9 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    and foundry. **Applied: Act 7**; Acts 3-6 processing is Create's. The Multiblocks table should change.
 3. **One Stellar Cannon.** CelesTech already ships a Stellar Cannon that breaks stars for matter. Make it ours (the fork
    adds firing the four keys) or build ours and rename CelesTech's. **Applied: one cannon, CelesTech's.**
+   *Superseded* (Ian, 2026-12-03): the Stellar Cannon is ours, the south pole's Rising built as a gun
+   ([../../stellar-cannon.md](../../stellar-cannon.md)), and takes the keys. CelesTech's is renamed the **Portable
+   Stellar Cannon** and keeps breaking stars for matter at Act 9.
 4. **When implants start.** With Oritech's augments cut, nothing fills the design's Act 7 implants, and CelesTech's
    tier I recipes need stellar parts (Act 9). Keep Act 9, or rewrite tier I to Act 8 materials. **Applied: Act 9.**
 5. **Breathing in vacuum.** CelesTech's hermetic seal implant or a Tinkers respirator helmet. **Applied: the implant**

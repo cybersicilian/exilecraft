@@ -30,6 +30,22 @@ class CrownLayoutTest {
     }
 
     @Test
+    void eachVitalsGlyphStandsClearOfItsBarTheOtherGlyphAndTheHotbar() {
+        for (int[] win : WINDOWS) {
+            int w = win[0], h = win[1], mid = w / 2;
+            int left = CrownLayout.vitalX(w, true), right = CrownLayout.vitalX(w, false);
+            assertEquals(mid - left, right + CrownLayout.VITAL_W - mid);
+            // A bar's frame reaches a pixel past it; a glyph's shadow a pixel right and down.
+            assertTrue(CrownLayout.rowGlyphX(w, true) + HudGlyph.SIZE + 1 <= left - 1);
+            assertTrue(right + CrownLayout.VITAL_W + 1 < CrownLayout.rowGlyphX(w, false));
+            int big = CrownLayout.vitalGlyphY(h, true), thin = CrownLayout.vitalGlyphY(h, false);
+            assertTrue(big + HudGlyph.SIZE + 1 <= thin);
+            assertTrue(thin + HudGlyph.SIZE <= h - 22);
+            assertTrue(CrownLayout.rowY(h, 0) + HudGlyph.SIZE + 1 < big);
+        }
+    }
+
+    @Test
     void secondaryRowsKeepClearOfEachOther() {
         for (int[] win : WINDOWS) {
             assertTrue(CrownLayout.rowLineX(win[0], true) + CrownLayout.ROW_W < CrownLayout.rowLineX(win[0], false));

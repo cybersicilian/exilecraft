@@ -1,4 +1,5 @@
 {
-  "_note": "Neo Vitae (#1030, compat/vitae/AltarActs): the blood altar finishing a craft pays the nearest player tending it Arcana, more per altar tier.",
-  "neovitae:altar": { "skill": "arcana", "xp": 4, "per_level": 2 }
+  "_note": "Neo Vitae (#1030, compat/vitae/AltarActs): the blood altar finishing a craft pays the nearest player tending it Arcana, more per altar tier. A sigil's syphon paid from the mana bar (compat/vitae/SigilBodyBar, #99) trains Channeling, 0.04 per R taken (a 40 LP syphon pays 1.6), well under a cast's Channeling per R spent.",
+  "neovitae:altar": { "skill": "arcana", "xp": 4, "per_level": 2 },
+  "neovitae:sigil": { "skill": "channeling", "xp": 0, "per_level": 0.04 }
 }

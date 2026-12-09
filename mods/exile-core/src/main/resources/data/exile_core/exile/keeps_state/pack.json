@@ -1,5 +1,5 @@
 {
-  "_note": "Other mods' blocks that keep their state on the item (#207; rule: Ian, 29 Nov 2026). Add a type here only after checking its save keys: list every key that holds contents that spill on breaking under spilled, so nothing dupes. The audit of the candidates (Storage Drawers, AE2, Create, Tinkers, Iron's Spells, Apotheosis, Sophisticated Backpacks) is tracked in #207.",
+  "_note": "Other mods' blocks that keep their state on the item (#207; rule: Ian, 29 Nov 2026). Add a type here only after checking its save keys: list every key that holds contents that spill on breaking under spilled, so nothing dupes. The candidates of #207 (Storage Drawers, AE2, Create, Tinkers, Iron's Spells, Apotheosis, Sophisticated Backpacks) are each checked below, listed or exempt with the reason.",
   "types": {
     "storagedrawers:standard_drawers_1": {
       "spilled": [],
@@ -36,9 +36,29 @@
     "apothic_enchanting:ender_library": {
       "spilled": [],
       "drops_itself": true
+    },
+    "create:toolbox": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "create:clipboard": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "tconstruct:tank": {
+      "spilled": ["masterOffset", "masterBlock"],
+      "drops_itself": true
+    },
+    "tconstruct:lantern": {
+      "spilled": ["masterOffset", "masterBlock"],
+      "drops_itself": true
     }
   },
   "_storagedrawers": "Storage Drawers 13.11.4 (checked 2026-11-29, BlockDrawers bytecode): with dropMode KEEP (its default; pack-run's generated config says KEEP) getDrops writes the whole block entity (contents, upgrades, settings) onto the drawer as block_entity_data, and onRemove spills only under DROP. So drawers drop themselves with their state in survival; listed here for creative only (drops_itself), nothing spilled. Controller, controller I/O and trim hold no state worth keeping; the framing table is a worksite.",
   "_apotheosis": "Apotheosis 8.9.0 and Apothic Enchanting 1.6.4 (checked 2026-11-30, block bytecode): GemCaseBlock and EnchLibraryBlock write their block entity onto the dropped item in getDrops and spill nothing in onRemove, so the gem cases and libraries keep their gems and stored enchantments in survival; listed for creative only. Exempt: the reforging, salvaging and augmenting tables hold loose materials that spill on breaking (popResource), like a furnace; the filtering shelf is a chiseled bookshelf and spills its books; the gem cutting table has no block entity.",
-  "_irons_spellbooks": "Iron's Spells 3.16.4 (checked 2026-11-30): none listed. The inscription table has no block entity; the scroll forge spills its slots (ScrollForgeTile.drops); the pedestal, alchemist cauldron and wisewood chiseled bookshelf are merged, hidden or cut; a portal frame's link (uuid, owner, colour) only means something in place and Iron's breaks it on purpose; Tyros' statue is decor."
+  "_irons_spellbooks": "Iron's Spells 3.16.4 (checked 2026-11-30): none listed. The inscription table has no block entity; the scroll forge spills its slots (ScrollForgeTile.drops); the pedestal, alchemist cauldron and wisewood chiseled bookshelf are merged, hidden or cut; a portal frame's link (uuid, owner, colour) only means something in place and Iron's breaks it on purpose; Tyros' statue is decor.",
+  "_ae2": "AE2 19.2.20 (checked 2026-12-08, AEBaseEntityBlock and AEBaseBlockEntity bytecode): none listed. Every AE2 block entity spills its inventories on breaking (onRemove -> addAdditionalDrops: drive cells, chest cell, upgrade cards, interface and pattern-provider storage and patterns), and getDrops puts the block's DISMANTLE_ITEM settings (its custom name) on the drop, wrench or hand. Exempt: nothing is lost but the configuration (filters, priority, modes), and AE2 carries that with its own Memory Card (MEMORY_CARD export/import), which the pack keeps. Copying the whole save would dupe the spilled stacks; see DESIGN-CALLS 'Keep-state: settings ride the mod's own copy tool (#207)'.",
+  "_create": "Create 6.0.10 (checked 2026-12-08, block and behaviour bytecode): the toolbox (loot copies toolbox_uuid and toolbox_inventory) and the clipboard (getDrops and playerWillDestroy write its pages) already drop themselves with their state in survival; listed for creative only. Exempt: filters spill as their item when they are a list or attribute filter (FilteringBehaviour.destroy) and are ghost copies otherwise; scroll values and filter settings travel by Create's own Clipboard (ClipboardCloneable copy and paste); depots, deployers, basins, vaults and the schematic table spill like a furnace; the redstone requester is programmed on the item by the stock ticker already; backtanks are hidden. Not yet covered: fluid tanks (create:fluid_tank) lose their fluid on breaking; it sits on the controller of the connected tank, so carrying it needs each block's share split off (follow-up of #207).",
+  "_tconstruct": "Tinkers' Construct (NeoTinkers 3.12.1, checked 2026-12-08, loot tables and block bytecode): tanks, ingot and fuel gauges (block entity tconstruct:tank) and the seared lantern copy their fluid onto the drop in survival (copy_custom_data 'tank'); listed for creative only, with the servant's link to its smeltery (masterOffset, masterBlock) left behind so a placed tank never points at an old controller. The Tinkers chests drop themselves with their contents in creative already (ChestBlock.playerWillDestroy) and in survival by loot. Exempt: casting tables, basins and the casting tank hold a cast and an output that spill; the melter and alloyer spill their slots; ducts, drains, chutes, faucets and channels hold only what passes through; the crafting station, part builder and tinker station are hidden. Not yet covered: the smeltery and foundry controllers lose their molten tank and melting slots on breaking; carrying them needs a structure-free load checked in a GameTest (follow-up of #207).",
+  "_sophisticatedbackpacks": "Sophisticated Backpacks 3.26.23 (checked 2026-12-08, BackpackBlock bytecode and loot): none listed. A placed backpack holds its own backpack stack; its loot (copy_backpack_data) drops that stack with contents and upgrades in survival, and sneak-right-click with an empty main hand picks it up whole in any game mode. The table's creative drop would be a bare backpack item with block data, not the stack, so it is exempt. The controller and storage link only link storage in place."
 }

@@ -1,0 +1,152 @@
+{
+  "skill": "farming",
+  "entries": {
+    "exile_core:apricot_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:breadfruit_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:candlenut_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:gooseberry_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:grapefruit_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:guava_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:jackfruit_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:lime_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:nutmeg_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:olive_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:papaya_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:pawpaw_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:plum_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:rambutan_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:soursop_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:starfruit_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:tamarind_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_core:dragonfruit_fruit": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "3"
+      }
+    },
+    "exile_wilderness:passion_fruit_vine": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "7"
+      }
+    },
+    "exile_wilderness:pepper_vine": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "7"
+      }
+    },
+    "exile_wilderness:vanilla_vine": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "7"
+      }
+    }
+  }
+}

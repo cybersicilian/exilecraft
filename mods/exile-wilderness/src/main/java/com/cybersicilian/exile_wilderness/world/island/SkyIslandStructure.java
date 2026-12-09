@@ -57,18 +57,19 @@ public final class SkyIslandStructure extends Structure {
         if (spec.dryLand() && gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, height, noise) > centre) {
             return Optional.empty();
         }
-        // The highest ground under the island: its centre and five points round its rim.
+        // The highest ground under the island: its centre and eight points as far out as its outline may stretch.
         int ground = centre;
-        for (int k = 0; k < 5; k++) {
-            double a = k * Math.PI * 2 / 5;
-            int gx = x + (int) Math.round(Math.cos(a) * radius);
-            int gz = z + (int) Math.round(Math.sin(a) * radius);
+        double far = radius * IslandShape.STRETCH_MAX;
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4;
+            int gx = x + (int) Math.round(Math.cos(a) * far);
+            int gz = z + (int) Math.round(Math.sin(a) * far);
             ground = Math.max(ground, gen.getBaseHeight(gx, gz, Heightmap.Types.OCEAN_FLOOR_WG, height, noise));
         }
         IslandShape shape = new IslandShape(0, radius, depth);
         int lowest = Math.max(ground + spec.clearance(), spec.floor()) + shape.maxBelow();
         int level = Math.max(spec.level().sample(rnd), lowest);
-        int top = Math.min(spec.ceiling(), height.getMaxBuildHeight() - IslandPlan.Hut.HEIGHT - 2);
+        int top = Math.min(spec.ceiling(), height.getMaxBuildHeight() - IslandBuilding.tallest() - 2);
         if (level + shape.maxAbove() > top) {
             return Optional.empty();
         }

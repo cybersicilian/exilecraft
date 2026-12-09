@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Exile Wilderness's creatures: the glowworm of the Foxfire Hollows and the overworld's birds (#1777),
- * insects (#1778), salamanders and tree frogs (#1779). */
+ * insects (#1778), salamanders and tree frogs (#1779), and the sky critters of the floating islands (#2703). */
 public final class WildEntities {
     public static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileWilderness.MODID);
 
@@ -59,6 +59,18 @@ public final class WildEntities {
         }
     }
 
+    /** The sky critters (#2703): the skyjelly and the sky moth, ambient fliers of the floating islands, jar critters. */
+    public static final Map<SkyCritter.Kind, DeferredHolder<EntityType<?>, EntityType<SkyCritter>>> SKY_CRITTERS = new EnumMap<>(SkyCritter.Kind.class);
+
+    static {
+        for (SkyCritter.Kind kind : SkyCritter.Kind.values()) {
+            boolean jelly = kind == SkyCritter.Kind.SKYJELLY;
+            SKY_CRITTERS.put(kind, TYPES.register(kind.id(), () -> EntityType.Builder.<SkyCritter>of((t, l) -> new SkyCritter(t, l, kind), MobCategory.AMBIENT)
+                    .sized(jelly ? 0.5F : 0.35F, jelly ? 0.6F : 0.3F).clientTrackingRange(8)
+                    .build(ExileWilderness.id(kind.id()).toString())));
+        }
+    }
+
     /** The amphibians' reagents (#1779): each one road on the Alchemy map (exile/alchemy_ingredients/amphibians.json). */
     public static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> REAGENTS =
             java.util.stream.Stream.of("salamander_milk", "eye_of_newt", "tree_frog_slime")
@@ -93,6 +105,11 @@ public final class WildEntities {
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> BIRDS.forEach((kind, type) -> e.register(type.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING,
                 (t, level, reason, pos, random) -> WildBird.checkSpawnRules(kind, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE)));
+        modBus.addListener((EntityAttributeCreationEvent e) -> SKY_CRITTERS.forEach((kind, type) -> e.put(type.get(), SkyCritter.attributes(kind).build())));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> SKY_CRITTERS.forEach((kind, type) -> e.register(type.get(),
+                SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (t, level, reason, pos, random) -> SkyCritter.checkSpawnRules(kind, level, reason, pos, random),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE)));
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GLOWWORM.get(), Glowworm.attributes().build()));
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GLOWWORM.get(), SpawnPlacementTypes.NO_RESTRICTIONS,

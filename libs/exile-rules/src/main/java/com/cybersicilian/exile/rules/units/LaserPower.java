@@ -39,6 +39,14 @@ public final class LaserPower {
      * ({@link #spatialBeamFe}); a thinner pylon frame raises AE2's cost, so it can pass the charge: build the pylons out.
      */
     public static final long SPATIAL_CHARGE_FE = 24_000L * LASER_FE_PER_TICK;
+    /** FE one stock Enderic Laser (no addons) puts into its beam each tick: Oritech's {@code energyPerTick}, 256 kW. */
+    public static final int STOCK_LASER_FE_PER_TICK = 128;
+    /**
+     * FE a beam spends on one item it cuts, engraves or blasts in passing (design-calls-power-tiers call 3, #1345):
+     * 500 kJ, a furnace's share of a lump of coal. One stock laser does an item about every 2 s, slower than a fan on
+     * purpose: the fan keeps bulk cooking, the beam keeps precision and range.
+     */
+    public static final long BEAM_WORK_FE = 5_000;
 
     /** FE a receiver gives for {@code beamFe} of beam. Rounds down: the loss is never zero. */
     public static long received(long beamFe) {
@@ -64,5 +72,11 @@ public final class LaserPower {
     /** FE a spatial IO transfer that would cost AE2 {@code aeCost} takes from the beam charge (the beam exchange rate). */
     public static long spatialBeamFe(double aeCost) {
         return (long) Math.ceil(Math.max(0, aeCost) * SPATIAL_CHARGE_FE / LARGEST_SPATIAL_AE);
+    }
+
+    /** Ticks a beam of {@code fePerTick} takes over one item of beam work; -1 when it carries nothing. */
+    public static long beamWorkTicks(long fePerTick) {
+        if (fePerTick <= 0) return -1;
+        return (BEAM_WORK_FE + fePerTick - 1) / fePerTick;
     }
 }

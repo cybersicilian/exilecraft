@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "H H",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "tag": "exile_core:hides"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:parts_pouch",
+    "count": 1
+  }
+}

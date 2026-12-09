@@ -1,5 +1,5 @@
 {
-  "_comment": "Exile Wilderness's fruit woods as Dynamic Trees (#1458; Ian, 1 Dec 2026: a wood for each fruit tree's rootstock where the pack has none of its kin). Each wood's family grows its wild stock (the family's common species: the fruit's own Fruits Delight leaves, no fruit, from its own seed), and the fruit tree of that wood (fruitsdelight.json, fishofthieves_orchard.json) is grafted on the wild stock's seed and drops it. The wild stock grows only from seed: wild fruit trees are what generate, and their seed is the stock. Numbers are the fruit tree's; tune in playtest (rule 10).",
+  "_comment": "Exile Wilderness's fruit woods as Dynamic Trees (#1458; Ian, 1 Dec 2026: a wood for each fruit tree's rootstock where the pack has none of its kin). Each wood's family grows its wild stock (the family's common species: the fruit's own Fruits Delight leaves, no fruit, from its own seed), and the fruit tree of that wood (fruitsdelight.json, fishofthieves_orchard.json) is grafted on the wild stock's seed and drops it. The wild stock grows only from seed: wild fruit trees are what generate, and their seed is the stock. Numbers are the fruit tree's; tune in playtest (rule 10). The olive, pawpaw, guava and star fruit woods (#2521) are HarvestCraft 2's: each wild stock grows under its fruit's own leaves (Exile Wilderness's <fruit>_leaves, dt_woods/pamhc2trees.json); the pawpaw wood also carries the soursop and the nutmeg (Magnoliales).",
   "families": {
     "pear": {
       "mod": "exile_wilderness",
@@ -63,6 +63,34 @@
       "stripped_log": "exile_wilderness:stripped_fig_log",
       "name": "Fig Tree",
       "common": "wild_fig"
+    },
+    "olive": {
+      "mod": "exile_wilderness",
+      "log": "exile_wilderness:olive_log",
+      "stripped_log": "exile_wilderness:stripped_olive_log",
+      "name": "Olive Tree",
+      "common": "wild_olive"
+    },
+    "pawpaw": {
+      "mod": "exile_wilderness",
+      "log": "exile_wilderness:pawpaw_log",
+      "stripped_log": "exile_wilderness:stripped_pawpaw_log",
+      "name": "Pawpaw Tree",
+      "common": "wild_pawpaw"
+    },
+    "guava": {
+      "mod": "exile_wilderness",
+      "log": "exile_wilderness:guava_log",
+      "stripped_log": "exile_wilderness:stripped_guava_log",
+      "name": "Guava Tree",
+      "common": "wild_guava"
+    },
+    "starfruit": {
+      "mod": "exile_wilderness",
+      "log": "exile_wilderness:starfruit_log",
+      "stripped_log": "exile_wilderness:stripped_starfruit_log",
+      "name": "Star Fruit Tree",
+      "common": "wild_starfruit"
     }
   },
   "species": {
@@ -207,6 +235,70 @@
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
         "preferred_climate": "temperate",
+        "climate_tolerance": 0.4
+      }
+    },
+    "wild_olive": {
+      "family": "olive",
+      "mod": "exile_wilderness",
+      "leaves": "olive",
+      "name": "Wild Olive",
+      "seed_name": "Wild Olive Stone",
+      "extra": {
+        "tapering": 0.4,
+        "signal_energy": 10.0,
+        "up_probability": 1,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.7,
+        "preferred_climate": "arid",
+        "climate_tolerance": 0.4
+      }
+    },
+    "wild_pawpaw": {
+      "family": "pawpaw",
+      "mod": "exile_wilderness",
+      "leaves": "pawpaw",
+      "name": "Wild Pawpaw",
+      "seed_name": "Wild Pawpaw Seed",
+      "extra": {
+        "tapering": 0.4,
+        "signal_energy": 10.0,
+        "up_probability": 1,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.7,
+        "preferred_climate": "temperate",
+        "climate_tolerance": 0.4
+      }
+    },
+    "wild_guava": {
+      "family": "guava",
+      "mod": "exile_wilderness",
+      "leaves": "guava",
+      "name": "Wild Guava",
+      "seed_name": "Wild Guava Seed",
+      "extra": {
+        "tapering": 0.4,
+        "signal_energy": 10.0,
+        "up_probability": 1,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.7,
+        "preferred_climate": "tropical",
+        "climate_tolerance": 0.4
+      }
+    },
+    "wild_starfruit": {
+      "family": "starfruit",
+      "mod": "exile_wilderness",
+      "leaves": "starfruit",
+      "name": "Wild Star Fruit",
+      "seed_name": "Wild Star Fruit Seed",
+      "extra": {
+        "tapering": 0.4,
+        "signal_energy": 10.0,
+        "up_probability": 1,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.7,
+        "preferred_climate": "tropical",
         "climate_tolerance": 0.4
       }
     }

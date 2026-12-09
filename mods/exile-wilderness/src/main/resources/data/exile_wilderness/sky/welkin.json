@@ -1,5 +1,5 @@
 {
-  "_comment": "The Welkin's mountains (docs/welkin.md). offset: the terrain's 2D offset (ground near y = 128 x (1 + offset)); the first id present is lifted. ceiling: the terrain's fade at the top of the world, read as 1 (the cloud deck hides the overworld's top). uplift: ground under 'from' is left alone; above it, lift = rise x clamp((h - from) / span, 0, 1) ^ power blocks. Tune with /exile_wilderness welkin survey.",
+  "_comment": "The Welkin's mountains (docs/welkin.md). offset: the terrain's 2D offset (ground near y = 128 x (1 + offset)); the first id present is lifted. ceiling: the terrain's fade at the top of the world, read as 1 (the cloud deck hides the overworld's top). uplift: ground under 'from' is left alone; above it, lift = rise x clamp((h - from) / span, 0, 1) ^ power blocks. Tune with /exile_wilderness welkin survey. falls: a waterfall in the Welkin ends in mist after max_drop blocks of fall, and never comes below floor (the cloud sea's fog thins out at 320).",
   "enabled": true,
   "offset": [
     "tectonic:terrain_spline/offset/final",
@@ -13,5 +13,9 @@
     "span": 128,
     "rise": 780,
     "power": 1.6
+  },
+  "falls": {
+    "max_drop": 48,
+    "floor": 320
   }
 }

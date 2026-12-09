@@ -271,6 +271,9 @@ def rewrite_entry(e, ctx):
                             for f in e.get("functions", [])):
         ctx.changes.append("brewed potion cut")  # no vanilla brewed potions (vanilla family); water bottles stay
         return {"type": "minecraft:empty", **({"weight": w} if w is not None else {})}
+    if i in POTIONS and not any(f.get("function", "").endswith("set_potion") for f in e.get("functions", [])):
+        ctx.changes.append("bare potion->water")  # no contents reads "Uncraftable Potion" (#1466)
+        e["functions"] = [*e.get("functions", []), {"function": "minecraft:set_potion", "id": "minecraft:water"}]
     if act_of(i) > ctx.act:
         ctx.k += 1; ctx.changes.append("late " + i)
         return sig_entry(ctx.act, w, ctx.k, c)

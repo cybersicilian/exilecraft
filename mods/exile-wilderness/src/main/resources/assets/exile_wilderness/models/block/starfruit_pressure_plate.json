@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "exile_wilderness:block/starfruit_planks"
+  }
+}

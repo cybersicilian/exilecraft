@@ -12,12 +12,12 @@ import java.util.Collection;
 public final class PriceLevel {
     /** Tuning, from the economy data's {@code inflation} block. */
     public record Params(double elasticity, double min, double max, double drift, double holdDays,
-                         long playerReserve, double reserveExponent, int activeDays) {
-        public static final Params DEFAULTS = new Params(0.5, 0.8, 4.0, 0.1, 30, 500, 2.0, 30);
+                         long playerReserve, double reserveExponent, int activeDays, int reserveSteps, int levelCap) {
+        public static final Params DEFAULTS = new Params(0.5, 0.8, 4.0, 0.1, 30, 500, 2.0, 30, 100, 999);
 
         public Params {
             if (!(elasticity >= 0) || !(min > 0) || !(max >= min) || !(drift >= 0 && drift <= 1) || !(holdDays >= 0)
-                    || playerReserve < 0 || !(reserveExponent >= 0) || activeDays < 1) {
+                    || playerReserve < 0 || !(reserveExponent >= 0) || activeDays < 1 || reserveSteps < 1 || levelCap < 1) {
                 throw new IllegalArgumentException("invalid inflation params");
             }
         }
@@ -35,9 +35,15 @@ public final class PriceLevel {
         return sum;
     }
 
-    /** Coin one active player is expected to hold at a character level: reserve x level^exponent. */
+    /**
+     * Coin one active player is expected to hold at a character level: reserve x step^exponent, where the step runs
+     * from 1 to {@code reserveSteps} as the level runs to {@code levelCap} (#2253). The curve was tuned for a cap of
+     * 100; with the cap at 999 a raw level^2 asked about 499 million copper of a top-level player, so the level is
+     * scaled onto the tuned range first (level 999 holds 500 x 100^2, 5 million).
+     */
     public static double playerReserve(Params p, int characterLevel) {
-        return p.playerReserve() * Math.pow(Math.max(1, characterLevel), p.reserveExponent());
+        double step = Math.min(characterLevel, p.levelCap()) * (double) p.reserveSteps() / p.levelCap();
+        return p.playerReserve() * Math.pow(Math.max(1, step), p.reserveExponent());
     }
 
     /** The level prices settle at for this much money against this much demand. */

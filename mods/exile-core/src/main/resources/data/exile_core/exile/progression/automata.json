@@ -291,13 +291,13 @@
       "id": "modulargolems:ancient_remnant_sandstorm_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ancient_remnant_sandstorm_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:annihilation_bomb",
@@ -308,13 +308,13 @@
       "id": "modulargolems:annihilation_bomb_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:annihilation_bomb_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:annihilation_cube",
@@ -330,13 +330,13 @@
       "id": "modulargolems:attack_high_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:attack_high_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:azure_cube",
@@ -367,7 +367,7 @@
       "id": "modulargolems:battle_axe",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:beacon_boots",
@@ -383,79 +383,79 @@
       "id": "modulargolems:bell",
       "act": 2,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:bell_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:bell_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:black_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:blue_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:book",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:brown_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:carminite",
       "act": 6,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:carminite_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:carminite_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cauldron",
       "act": 8,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cauldron_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cauldron_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cleanse",
@@ -466,13 +466,13 @@
       "id": "modulargolems:cleanse_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cleanse_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cloud_chestplate",
@@ -503,19 +503,19 @@
       "id": "modulargolems:coating",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:coating_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:coating_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:command_wand",
@@ -534,37 +534,37 @@
       "id": "modulargolems:curse_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:curse_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:cyan_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:diamond",
       "act": 6,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:diamond_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:diamond_expansion_template",
-      "act": 1,
+      "act": 6,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:diamond_golem_axe",
@@ -585,25 +585,25 @@
       "id": "modulargolems:diamond_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:dog_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:dog_golem_holder",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:dog_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:dummy_furnace",
@@ -619,19 +619,19 @@
       "id": "modulargolems:emerald_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:emerald_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:empty_upgrade",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:enchanted_gold",
@@ -642,13 +642,13 @@
       "id": "modulargolems:enchanted_gold_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:enchanted_gold_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ender_guardian_chestplate",
@@ -679,43 +679,43 @@
       "id": "modulargolems:ender_guardian_void_rune_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ender_guardian_void_rune_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ender_sight",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ender_sight_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ender_sight_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fiery",
       "act": 5,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fiery_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fiery_boots",
@@ -751,7 +751,7 @@
       "id": "modulargolems:fiery_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fiery_shinguard",
@@ -762,19 +762,19 @@
       "id": "modulargolems:fire_immune",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fire_immune_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:fire_immune_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:flame_thrower",
@@ -785,19 +785,19 @@
       "id": "modulargolems:float",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:float_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:float_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:force_field",
@@ -808,13 +808,13 @@
       "id": "modulargolems:force_field_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:force_field_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:freezing",
@@ -825,37 +825,37 @@
       "id": "modulargolems:freezing_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:freezing_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:gold",
       "act": 2,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:gold_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:gold_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:golem_facade",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:golem_slicing_axe",
@@ -864,7 +864,7 @@
     },
     {
       "id": "modulargolems:golem_workbench",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
       "level": 5,
@@ -882,13 +882,13 @@
       "id": "modulargolems:gray_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:green_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:harbinger_chestplate",
@@ -929,13 +929,13 @@
       "id": "modulargolems:hostility_core_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_core_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_potion",
@@ -946,13 +946,13 @@
       "id": "modulargolems:hostility_potion_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_potion_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_protection",
@@ -963,13 +963,13 @@
       "id": "modulargolems:hostility_protection_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_protection_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_reflect",
@@ -980,13 +980,13 @@
       "id": "modulargolems:hostility_reflect_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_reflect_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_regen",
@@ -997,13 +997,13 @@
       "id": "modulargolems:hostility_regen_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_regen_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_speed",
@@ -1014,13 +1014,13 @@
       "id": "modulargolems:hostility_speed_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_speed_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_tank",
@@ -1031,37 +1031,37 @@
       "id": "modulargolems:hostility_tank_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:hostility_tank_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:humanoid_golem_arms",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:humanoid_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:humanoid_golem_holder",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:humanoid_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ignis_chestplate",
@@ -1087,61 +1087,61 @@
       "id": "modulargolems:incarcerate_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incarcerate_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_dog_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_dog_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_humanoid_golem_arms",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_humanoid_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_humanoid_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_metal_golem_arm",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_metal_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:incomplete_metal_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:iron_golem_axe",
@@ -1167,13 +1167,13 @@
       "id": "modulargolems:ironwood",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ironwood_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ironwood_boots",
@@ -1209,7 +1209,7 @@
       "id": "modulargolems:ironwood_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:ironwood_shinguard",
@@ -1220,13 +1220,13 @@
       "id": "modulargolems:knightmetal",
       "act": 5,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:knightmetal_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:knightmetal_boots",
@@ -1262,7 +1262,7 @@
       "id": "modulargolems:knightmetal_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:knightmetal_shinguard",
@@ -1278,43 +1278,43 @@
       "id": "modulargolems:leviathan_blast_portal_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:leviathan_blast_portal_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:light_blue_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:light_gray_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:lime_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:long_weapon",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:magenta_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:maledictus_chestplate",
@@ -1335,37 +1335,37 @@
       "id": "modulargolems:mechanical_arm",
       "act": 2,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:metal_golem_arm",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:metal_golem_body",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:metal_golem_holder",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:metal_golem_legs",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:metal_golem_template",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:monstrosity_chestplate",
@@ -1391,31 +1391,31 @@
       "id": "modulargolems:mount_upgrade",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:mount_upgrade_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:mount_upgrade_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:naga",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:naga_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:naga_boots",
@@ -1436,7 +1436,7 @@
       "id": "modulargolems:naga_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:naga_shinguard",
@@ -1447,19 +1447,19 @@
       "id": "modulargolems:netherite",
       "act": 6,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:netherite_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:netherite_expansion_template",
-      "act": 1,
+      "act": 7,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:netherite_golem_axe",
@@ -1490,19 +1490,19 @@
       "id": "modulargolems:netherite_monstrosity_earthquake_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:netherite_monstrosity_earthquake_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:netherite_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:obliterator_chestplate",
@@ -1548,7 +1548,7 @@
       "id": "modulargolems:orange_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:paladin_chestplate",
@@ -1574,19 +1574,19 @@
       "id": "modulargolems:patrol_path_recorder",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_mending",
@@ -1597,61 +1597,61 @@
       "id": "modulargolems:pickup_mending_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_mending_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_no_destroy",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_no_destroy_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_no_destroy_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pickup_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:pink_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:player",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:player_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:player_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:posessed_soul_cube",
@@ -1662,7 +1662,7 @@
       "id": "modulargolems:purple_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:push",
@@ -1673,67 +1673,67 @@
       "id": "modulargolems:push_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:push_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:quartz",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:quartz_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:quartz_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:recycle",
       "act": 5,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:recycle_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:recycle_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:red_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:retrieval_wand",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:rider_wand",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:roman_guard_boots",
@@ -1764,49 +1764,49 @@
       "id": "modulargolems:scylla_lightning_upgrade_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:scylla_lightning_upgrade_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:size_upgrade",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:size_upgrade_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:size_upgrade_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:slow",
       "act": 8,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:slow_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:slow_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:sonic_cannon",
@@ -1822,25 +1822,25 @@
       "id": "modulargolems:soul_flame_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:soul_flame_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:speed",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:speed_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:speed_high",
@@ -1851,55 +1851,55 @@
       "id": "modulargolems:speed_high_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:speed_high_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:speed_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:sponge",
       "act": 3,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:sponge_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:sponge_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:squad_wand",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:steeleaf",
       "act": 4,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:steeleaf_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:steeleaf_golem_axe",
@@ -1920,7 +1920,7 @@
       "id": "modulargolems:steeleaf_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:storm_chestplate",
@@ -1951,73 +1951,73 @@
       "id": "modulargolems:summon_wand",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:swim",
       "act": 2,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:swim_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:swim_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:sword",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:talented",
       "act": 7,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:talented_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:talented_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:target_filter_default",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:target_filter_name",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:target_filter_type",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:target_filter_uuid",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:teleport",
@@ -2028,31 +2028,31 @@
       "id": "modulargolems:teleport_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:teleport_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:thunder_immune",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:thunder_immune_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:thunder_immune_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:thunderstorm",
@@ -2063,13 +2063,13 @@
       "id": "modulargolems:thunderstorm_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:thunderstorm_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:unobtainium_expansion_template",
@@ -2095,25 +2095,25 @@
       "id": "modulargolems:weak",
       "act": 8,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:weak_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:weak_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:white_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:wind_spirit_boots",
@@ -2139,19 +2139,19 @@
       "id": "modulargolems:wither",
       "act": 8,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:wither_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:wither_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:wroughtnaut",
@@ -2162,7 +2162,7 @@
       "id": "modulargolems:wroughtnaut_blue",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:wroughtnaut_ingot",
@@ -2173,13 +2173,13 @@
       "id": "modulargolems:wroughtnaut_purple",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     },
     {
       "id": "modulargolems:yellow_config_card",
       "act": 1,
       "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "station": "modulargolems:golem_workbench_simple"
     }
   ]
 }

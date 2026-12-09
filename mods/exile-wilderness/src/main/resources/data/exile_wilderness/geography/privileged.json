@@ -1,0 +1,16 @@
+{
+  "_comment": "Privileged places (docs/grove-of-einhar.md § A privileged place; geo/Privileged): fixed, authored places that outrank the generated geography, the same in every world. Each one's name is held in the name register before anything is drawn (owner privileged:<id>), it stands where the region would on the location tag and is recorded and credited like one (kind privileged/<kind>; it pays no Exploration XP), and its biome, if set, is laid by the ring layer over every land column within radius (true distance on the ball from x, z); oceans, rivers, beaches, caves and mountains keep their own. A biome laid here must be in #exile_wilderness:palette_only and #exile_wilderness:own_slot, so the climate map and slot sharing place it nowhere else. Names never start with an article. \"leaving\" (optional) names a scene (data/<ns>/exile/scenes) a player is shown the first time they walk out of the place, when it is safe (Scenes.playWhenSafe), facing away from its centre.",
+  "places": [
+    {
+      "id": "grove_of_einhar",
+      "name": "Grove of Einhar",
+      "kind": "grove",
+      "label": "Old coppice round the Sunken Foundry",
+      "x": 0,
+      "z": 0,
+      "radius": 64,
+      "biome": "exile_wilderness:grove_of_einhar",
+      "leaving": "exile_frontier:grove_leaving"
+    }
+  ]
+}

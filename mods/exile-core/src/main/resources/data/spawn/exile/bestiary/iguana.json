@@ -2,7 +2,7 @@
   "entity": "spawn:iguana",
   "kind": "critter",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "spawn:tropical_island",
     "spawn:volcanic_island"

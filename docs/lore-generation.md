@@ -99,7 +99,7 @@ sets the style, its years since falling set the decay, and how it fell sets what
 | Lair | A beast or boss takes a cave, ruin or crater | The beast's den, with its victims' gear | The beast, if it still lives, and the towns it razed nearby |
 | Vault, shrine | A house hides treasure; a people keeps a holy place | Sealed rooms in the builder's style | Artifacts placed by `ArtifactMoved` |
 | Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
-| Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
+| Road, bridge | Links between towns that traded, and a realm's towns to its seat | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
 
 **Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
 id, kind, land (and the land a road runs to), free-site slot, feature, builder people, builder house, the event that
@@ -132,7 +132,10 @@ the settlement. What the history makes today:
   places the same way. Other sites are named for their place in the text (the field at the ford).
 - **Roads and bridges** (#1678): two settlements on neighbouring lands whose towns trade (a tie of 45, kin realms or
   allies) are joined by a road over the crossing between them, a bridge where that crossing is one; a sea lane makes
-  none. These are the old roads Via Romana (#1462) joins.
+  none. A realm's settlements are joined too, as in play (#1949): each season a barony's settled lands feed its
+  seat and the baronies' seats their liege's, by the feeder tree over hops on land (`world/FeederTree`, `Geo.way`),
+  with a road or bridge at every crossing on the way and none over the sea. These are the old roads Via Romana
+  (#1462) joins.
 - **Vaults** (#1678): a house that dies out with no heir seals its heirlooms on the land it last lived on or buried
   its dead in, in a cave there if it has one.
 - **Shrines** (#1678): a founding relic is kept at its people's shrine, at the feature they want most on the land it
@@ -198,6 +201,10 @@ pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 6. **Freeze**: the site ledger is saved with the world (`RealmData` in Exile Legends; the records stay in the simulation).
    `RealmHistory` does 2 to 6 before the spawn is prepared: `RealmLands` reads the regions as lands, the simulation makes
    the seasons, and events of salience 50 and up go into the Chronicle by the calendar ([spacetime.md](spacetime.md)).
+   The lands are read on a pool of low-priority `Exile-Lands-N` threads (all cores but two): the sweep's region keys
+   and each region's terrain (`RegionFeatures.prepare`, water traces filled ahead by `WaterAhead`) in parallel, then
+   features, links and the names of the biomes' rivers in the regions' order on one thread, so the survey is the same
+   as on one thread (`RealmLandsThreadsTest`). The bar counts regions read ("Reading the lands: n of m regions").
    The peoples and the years are data: `legends/realm/peoples/*.json` and `legends/realm/ages.json`. Structure placement reads it: a site's structure generates
    when its chunk does, at the site's position, from the site's record. Text renders from it on demand.
 7. **After the Wake**, the live world turn (R4) keeps writing sites: a town burned this season is a ruin when its
@@ -223,7 +230,7 @@ the outer rings hold fewer.
 - [#1633](https://github.com/cybersicilian/exilecraft/issues/1633) Places from lore: the site ledger, and structures generated from it.
 - [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened.
 - [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
-- [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421).
+- [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421); what each storied site holds is planned as a delve ([emergent-dungeons.md](emergent-dungeons.md)).
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
 - [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).
 - [#1680](https://github.com/cybersicilian/exilecraft/issues/1680) The director's questlines at tombs, battlefields, vaults, ruins and lairs (done; exile-ai § Places in the story).

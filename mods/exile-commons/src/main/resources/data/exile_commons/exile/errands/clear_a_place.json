@@ -1,0 +1,10 @@
+{
+  "kind": "clear",
+  "with": "place",
+  "days": 10,
+  "min_regard": 10,
+  "hunt": { "heads": 1, "per_head": 160 },
+  "reward": { "pay": 1.0, "regard": 8 },
+  "penalty": 4,
+  "tags": { "done": ["errands:cleared_a_place"] }
+}

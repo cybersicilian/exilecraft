@@ -4,10 +4,8 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,7 +15,6 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -65,14 +62,21 @@ public final class Forge {
             BLOCK_ENTITIES.register("workpiece",
                     () -> BlockEntityType.Builder.of(WorkpieceBlockEntity::new, WORKPIECE.get()).build(null));
 
-    /** The Act 4 anvil, needed to work steel (Materials tab). Made like the vanilla anvil, from steel. */
+    /**
+     * Retired (Ian's card, 2026-12-06): the pack's anvil is Tinkers' anvil, named and tiered by its metal
+     * ({@link AnvilMetal}); an iron one is this. Kept registered so placed ones still forge at tier 1, but no recipe
+     * makes it and it is hidden.
+     */
+    public static final DeferredBlock<SteelAnvilBlock> IRON_ANVIL = BLOCKS.registerBlock("iron_anvil",
+            SteelAnvilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
+                    .strength(5.0F, 1200.0F).sound(SoundType.ANVIL).pushReaction(PushReaction.BLOCK));
+    public static final DeferredItem<BlockItem> IRON_ANVIL_ITEM = ITEMS.registerSimpleBlockItem(IRON_ANVIL);
+
+    /** Retired like {@link #IRON_ANVIL}: a steel Anvil is this. Placed ones still forge at tier 2. */
     public static final DeferredBlock<SteelAnvilBlock> STEEL_ANVIL = BLOCKS.registerBlock("steel_anvil",
             SteelAnvilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
                     .strength(5.0F, 1200.0F).sound(SoundType.ANVIL).pushReaction(PushReaction.BLOCK));
     public static final DeferredItem<BlockItem> STEEL_ANVIL_ITEM = ITEMS.registerSimpleBlockItem(STEEL_ANVIL);
-
-    private static final ResourceKey<CreativeModeTab> TAB =
-            ResourceKey.create(Registries.CREATIVE_MODE_TAB, ExileTinkers.id("main"));
 
     private Forge() {
     }
@@ -82,19 +86,15 @@ public final class Forge {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
-        modBus.addListener(Forge::fillTab);
         NeoForge.EVENT_BUS.addListener(Forge::addReloadListener);
         NeoForge.EVENT_BUS.register(ForgeEvents.class);
+        NeoForge.EVENT_BUS.register(HammerHits.class);
+        NeoForge.EVENT_BUS.register(HotMetal.class);   // hot metal dropped in a bath quenches (#300)
         NeoForge.EVENT_BUS.register(ForgedTools.class);
+        PressedParts.register();   // Create's press makes known parts from hot blanks (#303)
     }
 
     private static void addReloadListener(AddReloadListenerEvent event) {
         event.addListener(new ForgeTable());
-    }
-
-    private static void fillTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(TAB)) {
-            event.accept(STEEL_ANVIL_ITEM.get());
-        }
     }
 }

@@ -1,0 +1,28 @@
+Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./foundry_raw.png in this folder. Do not write code to draw it.
+
+The picture: a 4 by 4 sheet of sixteen square Minecraft-style block textures on a flat pure magenta (#FF00FF) background, each texture a filled square of the same size, evenly spaced with a wide magenta gap between them, nothing overlapping, no labels, no text, no borders round the sheet.
+
+Style: vanilla Minecraft 16x16 block textures, drawn as large crisp flat square pixels (each texture exactly 16 pixels across and 16 down), 5 to 7 flat shades per material, light from the top left (each brick or tile has a lighter top and left edge and a darker bottom edge), clumpy hand-placed pixels, one-pixel dark joints, no gradients, no dithering, no blur, no outline round the square, the texture runs to all four edges of its square and tiles seamlessly with copies of itself. Muted colours. Original designs, not copies of any game's blocks.
+
+The theme: the upper halls of an abandoned underground BELL FOUNDRY, where a vanished order cast great bronze bells. Cold, sooty and solemn. Three materials only, kept clearly apart:
+- BELLSTONE: soot-black dressed stone, cool charcoal grey with a faint blue cast (darkest about #16171c, faces #343842 to #4d535e, highlights #5d6470). Most of every texture.
+- COBALT GLAZE: a deep cobalt-blue ceramic glaze (#1a2752 to #5370b3), finely crazed, with soot in the grout. Only where named.
+- BELL-BRONZE: dark brown-gold bronze (#5a4119 to #d2ae5c) with a few verdigris green-teal pixels (#3a6b5e, #57937f). Only where named, as small inlay.
+
+In reading order:
+1 BRICKS: tall dressed bellstone blocks in uneven running courses (three courses), deep dark joints.
+2 the same bricks, cracked: two thin dark cracks wandering across, a chipped corner.
+3 TILES: four square cobalt-glazed tiles (two by two), each with a lit top-left rim and a darker lower edge, fine crazing lines, bellstone-dark grout.
+4 the same cobalt tiles, cracked: one tile broken away to dark bellstone beneath, cracks in two others.
+5 SHINGLES: overlapping bellstone scales whose lower edges are each shaped like the mouth of a small bell (a flat top flaring to a wide rounded rim), in three offset rows.
+6 POLISHED: a smooth bellstone slab, faint cloudy texture, lit border on top and left, dark border bottom and right.
+7 CHISELED: a bell carved in raised relief in the middle of a bellstone panel, inside a ring of eight small notches; the bell's lip inlaid with a thin line of bell-bronze.
+8 RAW STONE: rough natural bellstone, cool charcoal with a few faint pale blue-grey veins.
+9 COBBLED: rough rounded bellstone cobbles of mixed sizes packed with dark gaps.
+10 MOSSY BRICKS: the bricks of 1 with dark damp moss (#2f3b1f to #6b8040) creeping from the joints and a few drips of green verdigris.
+11 PILLAR SIDE: a vertical fluted bellstone column (vertical grooves), a band of bell-bronze across it near the top and another near the bottom.
+12 PILLAR END: the same column seen from above: a square slab with a round raised boss and a ring of bell-bronze around it.
+13 CUT STONE: a dressed bellstone block with a bevelled frame, a recessed square centre panel.
+14 a second BRICKS design: long low bellstone blocks, two widths, every other course offset by half, a few blocks darker with soot.
+15 a second TILES design: smaller cobalt-glazed tiles, four by four, some glazed lighter, some darker, a few chipped to bellstone.
+16 a second CHISELED design: a tuning fork carved in raised relief standing upright in a bellstone panel, a small bell-bronze dot at its base.

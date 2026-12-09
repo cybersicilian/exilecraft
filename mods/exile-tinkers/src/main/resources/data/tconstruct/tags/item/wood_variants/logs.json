@@ -4,6 +4,58 @@
     {
       "id": "#exile_wilderness:redwood_logs",
       "required": false
+    },
+    {
+      "id": "#exile_wilderness:mango_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:pear_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:peach_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:hawthorn_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:lychee_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:mangosteen_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:durian_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:bayberry_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:fig_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:olive_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:pawpaw_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:guava_logs",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:starfruit_logs",
+      "required": false
     }
   ]
 }

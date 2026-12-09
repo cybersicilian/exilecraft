@@ -1,0 +1,254 @@
+package com.cybersicilian.exile_core.critters.vat;
+
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.units.LaserPower;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.FormedBeams;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * The formed cloning vat (#2360, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 10, the IF mob
+ * duplicator through genomics. Its verb: grow a creature from a genome. A glass vat on a quartz frame
+ * ({@code exile/multiblocks/cloning_vat.json}) with:
+ * <ul>
+ *   <li><b>Gene reader</b> (side): use a sample on it ({@link Genomes}: a netted critter or a sampled gene swab) to set
+ *       it, an empty hand to take it out. Taking it out loses the growth.</li>
+ *   <li><b>Port</b> (the controller, the roof's middle): an Enderic Laser aimed at it fills the vat's beam charge
+ *       ({@link FormedBeams}); nothing else powers it.</li>
+ *   <li><b>Feed</b> (a kept barrel): a clone's {@link #FEED_PER_CLONE} of {@code #exile_core:clone_feed} go in as it
+ *       starts.</li>
+ *   <li><b>Vat</b> (the glass, round a two-high cell of air) and its kept <b>door</b>: the creature grows inside, born a
+ *       baby, and stays until the door lets it out; while it stands there, the vat waits.</li>
+ *   <li><b>Plate</b> (front of the roof): charge, feed and growth; the panel ({@link VatPanel}).</li>
+ * </ul>
+ * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) a step of growth spends {@link #STEP_FE}, a whole laser for
+ * the cycle; {@link #STEPS} steps grow one creature, two minutes of a laser at least. Late and costly, so no mob farm.
+ * Unformed, the barrel and door stand as they were; the sample drops.
+ */
+public final class CloningVat implements FormedBehaviour, MachinePanelSource {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cloning_vat");
+    public static final TagKey<Item> FEED = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "clone_feed"));
+    static final String PORT = "port", READER = "reader", FEED_PART = "feed", DOOR = "door", PLATE = "plate";
+    static final int CYCLE_TICKS = 200, CHECK_TICKS = 20, STEPS = 12, FEED_PER_CLONE = 8;
+    /** FE a step of growth draws: everything one fully fed laser gives in a cycle. */
+    static final long STEP_FE = (long) CYCLE_TICKS * LaserPower.LASER_FE_PER_TICK;
+    /** The charge the port holds: two steps. */
+    static final long CHARGE_FE = 2 * STEP_FE;
+    static final String NEXT = "next", PERIOD = "period", SAMPLE = "sample", GROWN = "grown";
+    static final CloningVat INSTANCE = new CloningVat();
+
+    private CloningVat() {}
+
+    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedBeams.accept(ID, CHARGE_FE);
+        }
+    }
+
+    enum Step { GREW, BORN, NO_SAMPLE, NO_FEED, NO_BEAM, VAT_FULL }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!READER.equals(part)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        ItemStack held = sample(m);
+        if (stack.isEmpty()) {
+            if (held.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            setSample(m, ItemStack.EMPTY);
+            if (player instanceof ServerPlayer sp) MachinePanels.give(sp, held);
+            return ItemInteractionResult.CONSUME;
+        }
+        if (Genomes.genome(stack).isEmpty()) {
+            if (player instanceof ServerPlayer sp) Cue.no(sp, hit.getBlockPos(), Why.WRONG_TOOL, new ItemStack(Genomes.SWAB.get()));
+            return ItemInteractionResult.CONSUME;
+        }
+        setSample(m, stack.split(1));
+        if (!held.isEmpty() && player instanceof ServerPlayer sp) MachinePanels.give(sp, held);
+        level.playSound(null, hit.getBlockPos(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6f, 1.4f);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        int period = MachinePanels.upgrades(m).stats().ticks(CYCLE_TICKS);
+        m.data().putLong(NEXT, now + period);
+        m.data().putInt(PERIOD, period);
+        if (MachineSettings.running(m)) grow(m, level);
+        m.changed();
+    }
+
+    /** One step of growth; the last step bears the creature into the vat. */
+    static Step grow(FormedMachine m, ServerLevel level) {
+        Optional<CompoundTag> genome = Genomes.genome(sample(m));
+        if (genome.isEmpty()) return Step.NO_SAMPLE;
+        Optional<BlockPos> vat = vat(m);
+        if (vat.isEmpty() || occupied(level, vat.get())) return Step.VAT_FULL;
+        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, STEP_FE)) return Step.NO_BEAM;
+        int grown = m.data().getInt(GROWN);
+        if (grown == 0 && !feed(m, level)) return Step.NO_FEED;
+        BeamCharge.drain(be, STEP_FE);
+        if (++grown < STEPS) {
+            m.data().putInt(GROWN, grown);
+            m.changed();
+            return Step.GREW;
+        }
+        m.data().putInt(GROWN, 0);
+        if (!bear(level, genome.get(), vat.get())) return Step.NO_SAMPLE;   // its mod is gone
+        MachineRecord.add(m, 1);
+        level.playSound(null, vat.get(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0f, 0.8f);
+        m.changed();
+        return Step.BORN;
+    }
+
+    /** A new creature from the genome, a baby where it can be, standing in the vat. */
+    private static boolean bear(ServerLevel level, CompoundTag genome, BlockPos vat) {
+        Optional<Entity> made = EntityType.create(genome.copy(), level);
+        if (made.isEmpty()) return false;
+        Entity e = made.get();
+        e.moveTo(vat.getX() + 0.5, vat.getY(), vat.getZ() + 0.5, level.random.nextFloat() * 360f, 0f);
+        if (e instanceof AgeableMob baby) baby.setAge(AgeableMob.BABY_START_AGE);
+        return level.addFreshEntity(e);
+    }
+
+    /** Takes a clone's feed from the barrel, all or none. */
+    private static boolean feed(FormedMachine m, ServerLevel level) {
+        IItemHandler h = feeder(m, level);
+        if (h == null || feedCount(h) < FEED_PER_CLONE) return false;
+        int left = FEED_PER_CLONE;
+        for (int i = 0; i < h.getSlots() && left > 0; i++) {
+            if (h.getStackInSlot(i).is(FEED)) left -= h.extractItem(i, left, false).getCount();
+        }
+        return true;
+    }
+
+    static int feedCount(IItemHandler h) {
+        int n = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(FEED)) n += h.getStackInSlot(i).getCount();
+        return n;
+    }
+
+    static boolean occupied(Level level, BlockPos vat) {
+        return !level.getEntitiesOfClass(LivingEntity.class, new AABB(vat).expandTowards(0, 1, 0)).isEmpty();
+    }
+
+    /** The vat's floor: the lowest of its interior cells. */
+    static Optional<BlockPos> vat(FormedMachine m) {
+        return m.layout().interior().stream().min(Comparator.comparingInt(MultiblockPattern.Cell::dy))
+                .map(c -> m.controllerPos().offset(c.dx(), c.dy(), c.dz()));
+    }
+
+    static ItemStack sample(FormedMachine m) {
+        CompoundTag t = m.data().getCompound(SAMPLE);
+        return t.isEmpty() ? ItemStack.EMPTY : ItemStack.parseOptional(m.level().registryAccess(), t);
+    }
+
+    /** Sets or clears the sample; the growth so far is lost either way. */
+    static void setSample(FormedMachine m, ItemStack stack) {
+        if (stack.isEmpty()) m.data().remove(SAMPLE);
+        else m.data().put(SAMPLE, stack.save(m.level().registryAccess()));
+        m.data().putInt(GROWN, 0);
+        m.changed();
+    }
+
+    static long charge(FormedMachine m) { return m instanceof BlockEntity be ? BeamCharge.get(be) : 0L; }
+
+    static Optional<BlockPos> cell(FormedMachine m, String part) {
+        return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos);
+    }
+
+    @Nullable
+    static IItemHandler feeder(FormedMachine m, Level level) {
+        return cell(m, FEED_PART).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        m.data().putLong(NEXT, m.level().getGameTime() + CYCLE_TICKS);
+        m.data().putInt(PERIOD, CYCLE_TICKS);
+    }
+
+    /** The sample drops where the reader stood. */
+    @Override
+    public void unforming(FormedMachine m) {
+        ItemStack held = sample(m);
+        if (held.isEmpty() || !(m.level() instanceof ServerLevel level)) return;
+        Block.popResource(level, cell(m, READER).orElse(m.controllerPos()), held);
+        m.data().remove(SAMPLE);
+    }
+
+    // ---- Panel and plate (VatPanel) -----------------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return VatPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return VatPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return VatPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return VatPanel.SETTINGS; }
+
+    @Override
+    public Optional<BlockPos> workCell(FormedMachine m) { return vat(m); }
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return VatPanel.act(m, player, action);
+    }
+}

@@ -4,1394 +4,1548 @@
     {
       "entity": "aether:aerbunny",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:aerwhale",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:flying_cow",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:phyg",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:sheepuff",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:moa",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:aechor_plant",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:blue_swet",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:golden_swet",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:cockatrice",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:whirlwind",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:evil_whirlwind",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:zephyr",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:sentry",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:mimic",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "aether:valkyrie",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "aether:fire_minion",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "integrated_aether:keeper_of_winds",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "integrated_aether:keeper_of_tides",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "integrated_aether:keeper_of_suns",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "integrated_aether:keeper_of_meridian",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "mowziesmobs:ferrous_wroughtnaut",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "mowziesmobs:frostmaw",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:umvuthi",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:sculptor",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "mowziesmobs:naga",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "mowziesmobs:foliaath",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "mowziesmobs:grottol",
       "levels": [
-        5,
-        12
+        50,
+        120
       ]
     },
     {
       "entity": "mowziesmobs:lantern",
       "levels": [
-        5,
-        12
+        50,
+        120
       ]
     },
     {
       "entity": "mowziesmobs:umvuthana",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:umvuthana_raptor",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:umvuthana_crane",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:bluff",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "mowziesmobs:elokosa_follower_howler",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "mowziesmobs:elokosa_howler",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "incendium:hovering_inferno",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "irons_spellbooks:dead_king",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "irons_spellbooks:fire_boss",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "legendary_monsters:ancient_guardian",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "legendary_monsters:ambusher",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "legendary_monsters:spiky_bug",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "legendary_monsters:dune_sentinel",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "legendary_monsters:bomber",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "legendary_monsters:cloud_golem",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "legendary_monsters:hovering_hurricane",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "legendary_monsters:stratling",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "legendary_monsters:overgrown_colossus",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "legendary_monsters:lava_eater",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "legendary_monsters:warped_fungussus",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "legendary_monsters:frostbitten_golem",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "legendary_monsters:skeletosaurus",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "legendary_monsters:skeloraptor",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "legendary_monsters:withered_abomination",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "legendary_monsters:posessed_paladin",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:haunted_knight",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:haunted_guard",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:beheaded_knight",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:resurrected_knight",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:fractured",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:fractured_apostle",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "legendary_monsters:endersent",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:chorusling",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:shulker_mimic",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:annihilation_pursuer",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:the_obliterator",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:the_obliterator_clone",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:the_obliterator_clone_armed",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:flameborn_guard",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:flameborn_warrior",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:flame_drifter",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "legendary_monsters:wandering_eye",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "exile_frontier:tolling_ring",
       "levels": [
-        5,
-        12
+        50,
+        120
       ]
     },
     {
       "entity": "exile_frontier:foundry_keeper",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "exile_frontier:slag_regent",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "exile_frontier:gale_orrery",
       "levels": [
-        36,
-        45
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:selenarch",
+      "levels": [
+        800,
+        880
+      ]
+    },
+    {
+      "entity": "iceandfire:dread_lich",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "iceandfire:dread_queen",
+      "levels": [
+        450,
+        550
       ]
     },
     {
       "entity": "aquamirae:golden_moth",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "aquamirae:scuttler",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "aquamirae:shellback",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "aquamirae:spinefish",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "aquamirae:maw",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "aquamirae:abyssal_scyphoid",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "aquamirae:anglerfish",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "aquamirae:eel",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "aquamirae:tortured_soul",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "aquamirae:maze_mother",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "aquamirae:captain_cornelia",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "deeperdarker:sculk_snapper",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:sculk_leech",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:sculk_centipede",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:shattered",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:shriek_worm",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:sludge",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:angler_fish",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:anger_pot",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:fear_pot",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:sorrow_pot",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "deeperdarker:stalker",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:trilocaris",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:subterranodon",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:vallumraptor",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:grottoceratops",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:relicheirus",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:tremorsaurus",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "alexscaves:atlatitan",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:teletor",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "alexscaves:ferrouslime",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "alexscaves:notor",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "alexscaves:boundroid",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "alexscaves:magnetron",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "alexscaves:lanternfish",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:tripodfish",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:sea_pig",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:gossamer_worm",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:mine_guardian",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:deep_one",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:deep_one_knight",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:deep_one_mage",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "alexscaves:gingerbread_man",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:caniac",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:candicorn",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:caramel_cube",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:gumbeeper",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:gummy_bear",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:sweetish_fish",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:licowitch",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:gum_worm",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "alexscaves:gloomoth",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:vesper",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:corrodent",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:underzealot",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:watcher",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "alexscaves:nucleeper",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "alexscaves:raycat",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "alexscaves:gammaroach",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "alexscaves:radgill",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "alexscaves:brainiac",
       "levels": [
-        65,
-        75
+        650,
+        750
+      ]
+    },
+    {
+      "entity": "iceandfire:fire_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:ice_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:lightning_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:hippogryph",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:pixie",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:amphithere",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:cockatrice",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:stymphalian_bird",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:deathworm",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:hippocampus",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:sea_serpent",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:siren",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "iceandfire:cyclops",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:gorgon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:hydra",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:troll",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:ghost",
+      "levels": [
+        200,
+        280
       ]
     },
     {
       "entity": "minetorio:behemoth_biter",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:behemoth_pincer_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:behemoth_spitter",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:behemoth_spitter_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:behemoth_stinger_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:behemoth_worm",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:big_biter",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "minetorio:big_pincer_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:big_spitter",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "minetorio:big_spitter_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:big_stinger_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:big_worm",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "minetorio:bombardier",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "minetorio:burrower",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "minetorio:charger",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "minetorio:medium_biter",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "minetorio:medium_pincer_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:medium_spitter",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "minetorio:medium_spitter_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:medium_stinger_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:medium_worm",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "minetorio:overmind",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "minetorio:queen",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:small_biter",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "minetorio:small_pincer_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:small_spitter",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "minetorio:small_spitter_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:small_stinger_flyer",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "minetorio:small_worm",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "minetorio:tanker",
       "levels": [
-        55,
-        65
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:gale_rider",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:sand_swimmer",
+      "levels": [
+        200,
+        280
       ]
     },
     {
       "entity": "goety:apostle",
       "levels": [
-        55,
-        65
+        550,
+        650
       ]
     },
     {
       "entity": "goety:crone",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "goety:ender_keeper",
       "levels": [
-        60,
-        70
+        600,
+        700
       ]
     },
     {
       "entity": "goety:heresiarch",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "goety:skull_lord",
       "levels": [
-        45,
-        55
+        450,
+        550
       ]
     },
     {
       "entity": "goety:vizier",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "monsterexpansion:skrythe",
       "levels": [
-        12,
-        20
+        120,
+        200
       ]
     },
     {
       "entity": "monsterexpansion:ignathos",
       "levels": [
-        20,
-        28
+        200,
+        280
       ]
     },
     {
       "entity": "monsterexpansion:rakoth",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "monsterexpansion:leivekilth",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "monsterexpansion:rhyza",
       "levels": [
-        65,
-        75
+        650,
+        750
       ]
     },
     {
       "entity": "undergarden:rotling",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:rotwalker",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:rotbelcher",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:rotbeast",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:brute",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:dweller",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:greater_dweller",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:gloomper",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:gwib",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:gwibling",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:mog",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:smog_mog",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:muncher",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:nargoyle",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:scintling",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:sploogie",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:stoneborn",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:denizen",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:minion",
       "levels": [
-        28,
-        36
+        280,
+        360
       ]
     },
     {
       "entity": "undergarden:mysterious_pot",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "undergarden:forgotten",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     },
     {
       "entity": "undergarden:forgotten_guardian",
       "levels": [
-        36,
-        45
+        360,
+        450
       ]
     }
   ]

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "key": {
+    "r": {
+      "tag": "c:dusts/resonium"
+    },
+    "g": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "c": {
+      "item": "create:copper_casing"
+    }
+  },
+  "pattern": [
+    "r",
+    "g",
+    "c"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_enchantment_industry:experience_lantern"
+  }
+}

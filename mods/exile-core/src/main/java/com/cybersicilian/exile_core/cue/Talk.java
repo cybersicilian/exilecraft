@@ -82,14 +82,25 @@ public final class Talk {
 
     /** Opens (or refreshes) the box: {@code speaker} says {@code line}, with these buttons and then Close. */
     public static void open(ServerPlayer player, Entity speaker, Component line, List<Option> options) {
+        open(player, speaker, line, options, null);
+    }
+
+    /** The same in the speaker's own voice (a machine's creak), played to the talker alone; null murmurs. */
+    public static void open(ServerPlayer player, Entity speaker, Component line, List<Option> options,
+            @org.jetbrains.annotations.Nullable net.minecraft.sounds.SoundEvent voice) {
         List<Option> shown = options.subList(0, Math.min(options.size(), MAX_OPTIONS));
         // Gossip: the first chat of the day with each person (not another player)
         if (!(speaker instanceof net.minecraft.world.entity.player.Player)
                 && com.cybersicilian.exile_core.event.NicheActs.oncePerDay(speaker, "chat:" + player.getUUID())) {
             com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.GOSSIP, null, 0);
         }
-        player.playNotifySound(SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.3f,
-                1.25f + player.getRandom().nextFloat() * 0.2f);
-        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), line, List.copyOf(shown)));
+        if (voice == null) {
+            player.playNotifySound(SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.3f,
+                    1.25f + player.getRandom().nextFloat() * 0.2f);
+        } else {
+            player.playNotifySound(voice, SoundSource.NEUTRAL, 0.5f, 0.6f + player.getRandom().nextFloat() * 0.15f);
+        }
+        Component heard = TalkStages.compose(player, speaker, line);   // situation, voice, register, tongue (#2490 M5)
+        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), heard, List.copyOf(shown)));
     }
 }

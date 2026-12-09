@@ -1,0 +1,29 @@
+{
+  "_doc": "R reveal of the Splinter Matriarch (docs/score-and-scenes.md, R; docs/bosses/03-splinter-matriarch.md § Animations, arrive, #2050), on her arrive clip's clock: 120 bpm, 12 beats (120 ticks). Anchored at her, z toward the players. A chord rises while the hollow's crystals flicker (beats 0 to 2), she comes down out of the dark on one silk line (2 to 6), her legs unfold (6 to 8) and her spinnerets fire six lines to the pegs, a zip each (8 to 11). The camera starts low looking up the line, follows her down and pulls back to take in the strung web; a hard cut on beat 12, where the fight starts.",
+  "clock": "beats", "bpm": 120,
+  "length": 12,
+  "letterbox": {"in": 0.6, "out": 0.4, "style": "intro"},
+  "seen": 12,
+  "track": [
+    {"t": 0,    "pos": [1.0, 0.3, 6],   "look": [0, 10.0, 0], "fov": 0.95},
+    {"t": 2,    "pos": [1.2, 0.4, 6.5], "look": [0, 8.0, 0],  "fov": 0.95},
+    {"t": 6,    "pos": [2.0, 0.8, 7.5], "look": [0, 1.5, 0],  "fov": 0.92},
+    {"t": 8,    "pos": [3.5, 1.4, 9],   "look": [0, 1.2, 0],  "fov": 0.9},
+    {"t": 11,   "pos": [5.5, 2.4, 12],  "look": [0, 1.5, 0],  "fov": 0.88},
+    {"t": 11.8, "pos": [5.6, 2.4, 12.1],"look": [0, 1.5, 0],  "fov": 0.88},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,    "sound": "minecraft:block.amethyst_block.resonate", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 1,    "sound": "minecraft:block.amethyst_block.resonate", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.7},
+    {"t": 2,    "sound": "minecraft:block.amethyst_block.resonate", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.9},
+    {"t": 6,    "sound": "minecraft:entity.spider.step", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 8,    "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.6},
+    {"t": 8.5,  "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.5},
+    {"t": 9,    "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.6},
+    {"t": 9.5,  "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.5},
+    {"t": 10,   "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.6},
+    {"t": 10.5, "sound": "minecraft:entity.fishing_bobber.throw", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.5},
+    {"t": 9.5,  "card": "entity.exile_frontier.splinter_matriarch", "under": "entity.exile_frontier.splinter_matriarch.epithet", "length": 2.5}
+  ]
+}

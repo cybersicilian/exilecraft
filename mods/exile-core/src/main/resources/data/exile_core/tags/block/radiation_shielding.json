@@ -9,6 +9,22 @@
     {
       "id": "#c:concretes",
       "required": false
+    },
+    {
+      "id": "nuclearscience:radiationshieldingbase",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:radiationshieldingglass",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:radiationshieldingdoor",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:radiationshieldingtrapdoor",
+      "required": false
     }
   ]
 }

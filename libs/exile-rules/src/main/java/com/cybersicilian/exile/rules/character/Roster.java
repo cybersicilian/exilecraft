@@ -12,18 +12,22 @@ import java.util.UUID;
  * characters existed stays with their first character. Exile Core keeps one roster per account and saves it.
  */
 public final class Roster {
-    /** What the register shows of a sleeper without loading it: who, and where they lie. */
+    /**
+     * What the register shows of a sleeper without loading it: who, how they look (their face on the world and server
+     * lists), and where they lie.
+     */
     public record Sleeper(UUID id, String name, String species, String background, int level, String dimension,
-                          int x, int y, int z, long lastAwake, boolean created) {
+                          int x, int y, int z, long lastAwake, boolean created, Appearance look) {
         public Sleeper {
             name = name == null ? "" : name;
             species = species == null ? "" : species;
             background = background == null ? "" : background;
             dimension = dimension == null ? "" : dimension;
+            look = look == null ? Appearance.OWN : look;
         }
 
         public Sleeper named(String newName, String newSpecies, String newBackground) {
-            return new Sleeper(id, newName, newSpecies, newBackground, level, dimension, x, y, z, lastAwake, true);
+            return new Sleeper(id, newName, newSpecies, newBackground, level, dimension, x, y, z, lastAwake, true, look);
         }
     }
 
@@ -68,6 +72,15 @@ public final class Roster {
     /** Retires a sleeper for good: never the one awake. */
     public boolean retire(UUID id) {
         if (id.equals(awake)) return false;
+        return sleepers.removeIf(s -> s.id().equals(id));
+    }
+
+    /**
+     * Ends a one-pattern sleeper whose death was final, the one awake included: it leaves the roster, and the next
+     * sleeper put in it is awake.
+     */
+    public boolean bury(UUID id) {
+        if (id.equals(awake)) awake = null;
         return sleepers.removeIf(s -> s.id().equals(id));
     }
 

@@ -87,6 +87,22 @@ public final class BoardPainter {
         pose.popPose();
     }
 
+    /**
+     * A figure (a count) in a box, shrunk to fit it, against its right edge and edged all round in {@code rim}, the way
+     * a count reads over the picture it sits on.
+     */
+    void figure(Component words, float x, float y, float z, float w, float h, int colour, int rim) {
+        Font font = Minecraft.getInstance().font;
+        int wide = font.width(words);
+        if (wide == 0) return;
+        float scale = Math.min(h / font.lineHeight, w / (wide + 1f));
+        pose.pushPose();
+        pose.translate(x + w - wide * scale, WorldBoard.SIDE - y - (h - font.lineHeight * scale) / 2, z);
+        pose.scale(scale, -scale, scale);
+        font.drawInBatch8xOutline(words.getVisualOrderText(), 0, 0.5f, colour, rim, pose.last().pose(), buffers, light);
+        pose.popPose();
+    }
+
     /** Words in a box, shrunk to fit it, from its left edge ({@code align} 0), middle (0.5) or right (1). */
     public void text(Component words, float x, float y, float z, float w, float h, float align, int colour) {
         Font font = Minecraft.getInstance().font;

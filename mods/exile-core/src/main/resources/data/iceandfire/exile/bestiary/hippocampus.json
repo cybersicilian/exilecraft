@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:hippocampus",
+  "kind": "creature",
+  "act": 2,
+  "habitat": [
+    "#iceandfire:entity_gen/hippocampus"
+  ],
+  "drops": "iceandfire:entities/hippocampus",
+  "lore": "exile_core.bestiary.iceandfire.hippocampus.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.hippocampus.behaviour"
+}

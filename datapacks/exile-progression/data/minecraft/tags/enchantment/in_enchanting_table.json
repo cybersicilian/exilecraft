@@ -1,15 +1,7 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family). Every jar's members otherwise.",
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family), nor the enchantments cut for want of a Tinkers crystal (#2613: Chromatic, Growth Serum, Shield Bash, the two curses, Wind Burst, Create's Capacity and Potato Recovery). Every jar's members otherwise.",
   "replace": true,
   "values": [
-    {
-      "id": "create:capacity",
-      "required": false
-    },
-    {
-      "id": "create:potato_recovery",
-      "required": false
-    },
     "#minecraft:non_treasure",
     {
       "id": "create_ltab:enchantment_luck",

@@ -12,21 +12,173 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:brass_capacity_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_efficiency_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_machine_core",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_processing_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_speed_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_yield_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_capacity_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_efficiency_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_machine_core",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_processing_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_speed_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_yield_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:cobalt_capacity_upgrade",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_efficiency_upgrade",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_machine_core",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_processing_upgrade",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_speed_upgrade",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_yield_upgrade",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:paint",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:upgrade_extender",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "exile_core:wearable_dye",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "station": "exile:workbench"
     },
     {
       "id": "exile_wilderness:cochineal",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "ftblibrary:fluid_container",

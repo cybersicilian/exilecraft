@@ -1,0 +1,16 @@
+Sent through Composite's chatgpt_image_generation (account codex-tpd), 2026-12-08, with docs/art/sprite-style-draft.png attached as the style guide. The holders of docs/holders.md (#2685), which showed vanilla stand-ins. The game draws the held item at half size over each holder's window (8x8 sprite pixels at x 4-11, y 3-10 of 16) and its count in the lower right, so each window is plain and the lower right is quiet.
+
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./holders_01.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style.
+
+Draw a sprite sheet of six Minecraft-style pixel-art ITEM ICONS of small carrying containers, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 3 columns by 2 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each container BIG, filling about 85% of its cell, face on, upright, one whole object by itself and EMPTY (nothing inside it, no hand, no scenery), with a bold silhouette that differs from its neighbours', a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16.
+THE WINDOW RULE, for every icon: in the upper middle of the container's face there is one big plain opening or window, half the icon's width and half its height, filled with ONE flat dark or plain colour with no detail at all (the game draws the held item there). The lower right corner of each icon is plain, with no marks.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 bee box: a small square wooden travelling box for bees, warm pale wood planks with darker corner posts, a carry handle of brass on top; its window is a square of fine dark iron mesh, flat dark grey.
+2 creel: a fisherman's wicker creel basket, woven golden-tan wicker, a lid hinged at the back and a brown leather strap with a brass buckle across the lower front; its window is a square hole in the lid, flat dark brown inside.
+3 brew bandolier: a short folded strap of brown leather with brass rivets, worn on the body; across its front a wide empty leather loop pocket; its window is that pocket's open mouth, flat dark leather.
+4 critter jar: a squat glass jar with a cork stopper and a twine tie under the neck; its window is the empty glass body, flat pale blue-white glass with only one small highlight at the top left.
+5 specimen tray: a shallow square wooden display tray seen from the front and a little from above, with a brass label plate at the bottom left; its window is the felt-lined hollow, flat deep green felt.
+6 letter bundle: a thick stack of folded cream letters tied crosswise with brown twine, a red wax seal at the bottom left; its window is the blank face of the top letter, flat cream paper.

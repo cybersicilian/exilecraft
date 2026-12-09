@@ -23,6 +23,7 @@ import com.cybersicilian.exile.rules.realm.world.LandSurvey;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -59,18 +60,27 @@ public final class Prehistory {
         }
 
         /** The year of the Fall a season of history lay in (0 and below are before it). */
-        long year(int turn) {
+        public long year(int turn) {
             return Math.floorDiv(turn, SEASONS) - before + 1;
         }
 
+        /**
+         * The turn the season holding {@code day} is: the history ends on the turn the Wake's spring opens, and each
+         * season the calendar passes after it is one more. The world has turned up to it once it reports this turn.
+         */
+        public int turnOn(Reckoning r, long day) {
+            long year = r.date(day).year();
+            return Math.toIntExact((year + before - 1) * SEASONS + r.season(day).ordinal());
+        }
+
         /** The calendar day that season opened on. */
-        long day(Reckoning r, int turn) {
+        public long day(Reckoning r, int turn) {
             return r.seasonStart(year(turn), Season.values()[Math.floorMod(turn, SEASONS)]);
         }
     }
 
-    /** A line of the history: what happened, on which calendar day, how loud, and where. */
-    public record Line(long day, String kind, String text, int salience, LandSurvey.Spot at) {
+    /** A line of the history: what happened, on which calendar day, how loud, where, and in which land. */
+    public record Line(long day, String kind, String text, int salience, LandSurvey.Spot at, String place) {
     }
 
     public static SimService.Spec spec(long seed, LandSurvey survey, List<People> peoples, Peoples names, Ages ages) {
@@ -107,21 +117,47 @@ public final class Prehistory {
         private final Ages ages;
         private final Reckoning reckoning;
 
+        /** Tells the history from its first season, at the sites it ends with. */
         public Teller(SimService.Spec spec, List<Site> sites, LandSurvey survey, Ages ages, Reckoning reckoning) {
-            annals = new Annals(genesis(spec), spec.lands(), spec.config(), (int) ages.year(0));
-            this.sites = sites.stream().collect(Collectors.toMap(Site::id, s -> s));
+            this(genesis(spec), spec, sites, survey, ages, reckoning);
+        }
+
+        /** Tells the seasons after the records {@code now}, as the world turns in play (#1423). */
+        public Teller(RealmState now, SimService.Spec spec, LandSurvey survey, Ages ages, Reckoning reckoning) {
+            this(now, spec, now.sites(), survey, ages, reckoning);
+        }
+
+        private Teller(RealmState from, SimService.Spec spec, List<Site> sites, LandSurvey survey, Ages ages, Reckoning reckoning) {
+            annals = new Annals(from, spec.lands(), spec.config(), (int) ages.year(0));
+            this.sites = sites.stream().collect(Collectors.toMap(Site::id, s -> s, (a, b) -> b, HashMap::new));
             this.survey = survey;
             this.ages = ages;
             this.reckoning = reckoning;
         }
 
+        /** The heirlooms' titles told so far, to be {@link #recall}ed by a teller resumed later. */
+        public Map<Integer, String> titles() {
+            return annals.titles();
+        }
+
+        public Teller recall(Map<Integer, String> titles) {
+            annals.recall(titles);
+            return this;
+        }
+
         public List<Line> tell(SimService.Past season) {
             List<Line> out = new ArrayList<>();
             for (RealmEvent e : season.events()) {
+                if (e instanceof RealmEvent.SiteMade m) sites.put(m.site().id(), m.site());
                 annals.tell(e, ages.told()).ifPresent(text -> out.add(new Line(ages.day(reckoning, e.turn()), e.key().value(),
-                        text, e.salience(), e.head().site().map(sites::get).map(survey::at).orElseGet(() -> survey.middle(e.where())))));
+                        text, e.salience(), e.head().site().map(sites::get).map(survey::at).orElseGet(() -> survey.middle(e.where())),
+                        place(e.where()))));
             }
             return out;
+        }
+
+        private String place(LandId land) {
+            return land.v() >= 0 && land.v() < survey.lands().size() ? survey.lands().get(land.v()).name() : "";
         }
     }
 }

@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:selenarch_horn",
+  "act": 9,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:hammer_head",
+    "tconstruct:tool_handle",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:moonhorn"
+    },
+    {
+      "item": "exile_frontier:moonhorn"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    }
+  ]
+}

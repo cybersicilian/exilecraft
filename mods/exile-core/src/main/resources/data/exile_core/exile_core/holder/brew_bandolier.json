@@ -1,0 +1,6 @@
+{
+  "takes": "#exile_core:holder/brew_bandolier",
+  "key": "brew",
+  "capacity": 8,
+  "fold_at": 2
+}

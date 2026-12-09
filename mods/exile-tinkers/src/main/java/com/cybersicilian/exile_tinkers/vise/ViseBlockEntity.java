@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_tinkers.vise;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -60,7 +63,7 @@ public class ViseBlockEntity extends BlockEntity {
     /** Clamps the stack (one of it) in the empty jaws. */
     public boolean clamp(ServerPlayer player, ItemStack stack) {
         if (!clamped.isEmpty() || Vise.fitters(stack).isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, !clamped.isEmpty() ? Why.FULL : Why.WRONG_TOOL);
             return false;
         }
         clamped = stack.copyWithCount(1);
@@ -73,7 +76,7 @@ public class ViseBlockEntity extends BlockEntity {
     /** Lays a fitting on the clamped item, ready to be struck home. */
     public boolean lay(ServerPlayer player, ItemStack stack) {
         if (!takes(stack) || clamped.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, clamped.isEmpty() ? Why.MISSING : Why.WRONG_TOOL);
             return false;
         }
         laid = stack.copyWithCount(1);
@@ -87,6 +90,7 @@ public class ViseBlockEntity extends BlockEntity {
     public boolean strike(ServerPlayer player) {
         if (GunWear.mends(clamped, laid)) {   // a worn gun and its barrel's metal: the bore is dressed (#491)
             GunWear.mend(clamped);
+            Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
             laid = ItemStack.EMPTY;
             level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);
             Cue.done(player.serverLevel(), worldPosition);
@@ -94,10 +98,14 @@ public class ViseBlockEntity extends BlockEntity {
             return true;
         }
         Optional<ItemFitter> fitter = Vise.fitter(clamped, laid);
-        if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, player)) {
-            Cue.no(player, worldPosition);
+        Optional<ItemStack> after = laid.isEmpty() || fitter.isEmpty() ? Optional.empty()
+                : fitter.get().seatInto(clamped, laid, player);
+        if (after.isEmpty()) {
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return false;
         }
+        Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
+        clamped = after.get();   // the same item worked in place, or what the work turned it into (#2560)
         ExileXp.awardFirst(player, fitter.get().skill(), XP_PER_SEAT,
                 "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));
         laid = ItemStack.EMPTY;
@@ -116,7 +124,7 @@ public class ViseBlockEntity extends BlockEntity {
             out = fitters.get(i).unseat(clamped, player);
         }
         if (out.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.EMPTY);
         } else {
             level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.7F, 1.0F);
         }

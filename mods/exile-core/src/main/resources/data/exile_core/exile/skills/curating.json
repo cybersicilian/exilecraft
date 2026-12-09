@@ -1,6 +1,7 @@
 {
   "skill": "curating",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Curating. A shelf of rocks, but organised. Extremely organised.",
   "trained_by": "displaying new kinds of things in your home",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "curating.home_score_displays",
       "at99": 0.3,
-      "text": "home score from displays"
-    },
-    {
-      "stat": "curating.things_display_never",
-      "at99": 1,
-      "text": "things on display never decay or despawn"
+      "text": "home score from displays",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "pinned",
           "name": "Pinned",
           "text": "a bug or butterfly set in a frame keeps forever",
-          "level": 15
+          "level": 5,
+          "needs": "a frame",
+          "how": "Set a bug or butterfly in a frame; it keeps forever."
         },
         {
           "id": "diorama",
           "name": "Diorama",
           "text": "a terrarium dressed with its critter's own blocks shows it moving and calling in its habitat",
-          "level": 30
+          "level": 25,
+          "needs": "a terrarium and its critter's blocks",
+          "how": "Dress a terrarium with the critter's own blocks to see it move and call."
         },
         {
           "id": "loan",
           "name": "Loan",
           "text": "lend a piece to a friend's collection and it counts for you both",
-          "level": 50
+          "level": 40,
+          "needs": "a piece in your collection",
+          "how": "Lend a piece to a friend's collection; it counts for you both."
         },
         {
           "id": "provenance",
           "name": "Provenance",
           "text": "a piece remembers who found it, where and when",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a piece remembers who found it, where and when."
         },
         {
           "id": "museum",
           "name": "Museum",
           "text": "a room full of displays counts as a museum, a room type the judge names",
-          "level": 90
+          "level": 90,
+          "needs": "displays in a room",
+          "how": "Fill a room with displays and it counts as a museum."
         }
       ]
     }

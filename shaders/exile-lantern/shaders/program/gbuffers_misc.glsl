@@ -1,5 +1,6 @@
 // Exile Lantern: the small programs. One of PROGRAM_BASIC (lines, outlines), PROGRAM_TEXTURED (particles),
-// PROGRAM_CLOUDS, PROGRAM_WEATHER (rain and snow) or PROGRAM_EMISSIVE (spider eyes, beacon beams, glint).
+// PROGRAM_CLOUDS, PROGRAM_WEATHER (rain and snow), PROGRAM_EMISSIVE (spider eyes, beacon beams, glint) or
+// PROGRAM_LIGHTNING (the bolt, drawn additively as a glow: #2099).
 #include "/lib/settings.glsl"
 #include "/lib/common.glsl"
 #include "/lib/atmosphere.glsl"
@@ -29,7 +30,7 @@ in vec3 playerPos;
 #if defined PROGRAM_WEATHER
 /* RENDERTARGETS: 4 */
 layout(location = 0) out vec4 outColor;
-#elif defined PROGRAM_BASIC || defined PROGRAM_EMISSIVE
+#elif defined PROGRAM_BASIC || defined PROGRAM_EMISSIVE || defined PROGRAM_LIGHTNING
 /* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 outColor;
 #else
@@ -39,7 +40,7 @@ layout(location = 1) out vec4 outData;
 #endif
 
 void main() {
-#if defined PROGRAM_BASIC
+#if defined PROGRAM_BASIC || defined PROGRAM_LIGHTNING
     vec4 c = glColor;
 #else
     vec4 c = texture(gtexture, texUV) * glColor;
@@ -55,7 +56,13 @@ void main() {
 #elif defined PROGRAM_TEXTURED
     vec3 light = ambientColor(ds, pl) * pow(lmUV.y, 2.0) + lampColor(lmUV.x) + sunlightColor(ds) * 0.35 * smoothstep(0.5, 1.0, lmUV.y)
                + P_SOOT_MID * 0.06;
-    outColor = vec4(albedo * light, c.a);
+    // Rain splashes and drips (#2099): vanilla's saturated blue squares read as confetti under this light, so a
+    // strongly blue particle in the wet is drawn as pale, thin water, and fades out right at the lens.
+    float blue = smoothstep(0.08, 0.25, c.b - max(c.r, c.g)) * max(rainStrength, wetness);
+    albedo = mix(albedo, P_PLATINUM * (0.6 + 0.4 * luma(albedo)), blue * 0.85);
+    float alpha = c.a * mix(1.0, 0.45 * smoothstep(0.6, 3.0, length(playerPos)), blue);
+    if (alpha < 0.004) discard;
+    outColor = vec4(albedo * light, alpha);
     outData = vec4(CODE_NONE, lmUV.y, 0.0, 1.0);
 #elif defined PROGRAM_CLOUDS
     // Clouds take the sun's warmth at the turn of the day: parchment at dusk, soot-grey in storms.
@@ -68,10 +75,17 @@ void main() {
     outData = vec4(CODE_CLOUD / 255.0, 1.0, 0.0, 1.0);
 #elif defined PROGRAM_WEATHER
     vec3 col = albedo * (ambientColor(ds, pl) * 1.4 + lampColor(lmUV.x) * 0.6 + sunlightColor(ds) * 0.08);
-    float a = c.a * 0.55;
+    // Thinner near the lens, so a storm boss stays in view through the curtain (#2099).
+    float a = c.a * 0.55 * mix(0.25, 1.0, smoothstep(1.5, 7.0, length(playerPos)));
     outColor = vec4(col * a, a); // premultiplied into the translucent layer
 #elif defined PROGRAM_EMISSIVE
     outColor = vec4(albedo * 2.0, c.a);
+#elif defined PROGRAM_LIGHTNING
+    // Vanilla stacks the bolt and its branches as faint additive layers; drawn as lit geometry they fused into one
+    // pale tube. Here each layer glows blue-white and adds up where they overlap, and the bolt flickers.
+    float flicker = 0.75 + 0.25 * sin(frameTimeCounter * 61.0) * sin(frameTimeCounter * 23.0 + 1.3);
+    vec3 glow = mix(P_RES_LIGHT, vec3(1.0), c.a) * (3.0 * flicker);
+    outColor = vec4(glow * c.a, c.a);
 #endif
 }
 #endif

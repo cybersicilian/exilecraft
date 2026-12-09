@@ -36,12 +36,16 @@ public final class RegionTowns {
      * @param mood       its people's average mood, 0 to 100
      * @param standing   the asking player's standing with its people, -100 to 100
      * @param acquainted whether the sender knows the player has dealt with it (an account, a standing)
+     * @param bans       for a smuggler with the Contraband line, the grades of goods it bans ("grave", "vice",
+     *                   comma-joined); empty when it bans none or the player can't read it (#2720)
+     * @param fencePays  what its fence pays for those, in percent of their honest price; 0 without a fence
      */
     public record Town(String name, String tier, int population, String wealth, double foodDays, double mood,
-                       double standing, boolean acquainted, int x, int z) {
+                       double standing, boolean acquainted, int x, int z, String bans, int fencePays) {
         /**
          * Reads one sender row. Keys: name, tier (String); population, x, z (Number); wealth (String); food_days,
-         * mood, standing (Number); acquainted (Boolean). Null when a key is missing or of the wrong type.
+         * mood, standing (Number); acquainted (Boolean); optional bans (String) and fence_pays (Number). Null when a
+         * required key is missing or of the wrong type.
          */
         static Town from(Map<String, Object> row) {
             if (row.get("name") instanceof String name && row.get("tier") instanceof String tier
@@ -51,7 +55,9 @@ public final class RegionTowns {
                     && row.get("acquainted") instanceof Boolean acquainted
                     && row.get("x") instanceof Number x && row.get("z") instanceof Number z) {
                 return new Town(name, tier, pop.intValue(), wealth, food.doubleValue(), mood.doubleValue(),
-                        standing.doubleValue(), acquainted, x.intValue(), z.intValue());
+                        standing.doubleValue(), acquainted, x.intValue(), z.intValue(),
+                        row.get("bans") instanceof String bans ? bans : "",
+                        row.get("fence_pays") instanceof Number pays ? pays.intValue() : 0);
             }
             return null;
         }

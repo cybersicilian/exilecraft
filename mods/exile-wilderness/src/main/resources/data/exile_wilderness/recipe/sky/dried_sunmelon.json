@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "exile_wilderness:sunmelon_slice"
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_wilderness:dried_sunmelon"
+  },
+  "cookingtime": 600,
+  "experience": 0.0
+}

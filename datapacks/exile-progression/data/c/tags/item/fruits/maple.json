@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "autumnity:syrup_bottle",
+      "required": false
+    }
+  ]
+}

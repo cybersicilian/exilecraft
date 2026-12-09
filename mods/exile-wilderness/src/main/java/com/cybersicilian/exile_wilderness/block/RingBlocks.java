@@ -1,15 +1,22 @@
 package com.cybersicilian.exile_wilderness.block;
 
+import java.util.function.Function;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
  * The ring biomes' own blocks (docs/biomes.md "Thirteen of our own", #1659), on {@link WildBlocks}' registers like
- * {@link WakeBlocks}. Their resources come from tools/gen_ring_biomes.py; {@link #bootstrap()} loads the class
- * before the registers fire.
+ * {@link WakeBlocks}. Peat's resources come from tools/gen_ring_biomes.py; the petrified wood family's from
+ * tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
+ * {@link #bootstrap()} loads the class before the registers fire.
  */
 public final class RingBlocks {
     /**
@@ -22,6 +29,46 @@ public final class RingBlocks {
 
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
+    }
+
+    // Stonewood Barrens petrified wood (#1711): a stone family with a wood grain. Silica, so it wants a pick; the
+    // log is the raw stone and breaks to cobbled, the heart (only worldgen places one) gives a specimen.
+    private static BlockBehaviour.Properties petrified() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.DRIPSTONE_BLOCK);
+    }
+
+    public static final DeferredBlock<RotatedPillarBlock> PETRIFIED_LOG = petrified("petrified_log", RotatedPillarBlock::new);
+    public static final DeferredBlock<RotatedPillarBlock> PETRIFIED_HEART = petrified("petrified_heart", RotatedPillarBlock::new);
+    public static final DeferredBlock<Block> COBBLED_PETRIFIED_WOOD = petrified("cobbled_petrified_wood", Block::new);
+    public static final DeferredBlock<Block> POLISHED_PETRIFIED_WOOD = petrified("polished_petrified_wood", Block::new);
+    public static final DeferredBlock<Block> PETRIFIED_WOOD_BRICKS = petrified("petrified_wood_bricks", Block::new);
+    public static final DeferredBlock<Block> CRACKED_PETRIFIED_WOOD_BRICKS = petrified("cracked_petrified_wood_bricks", Block::new);
+    public static final DeferredBlock<Block> MOSSY_PETRIFIED_WOOD_BRICKS = petrified("mossy_petrified_wood_bricks", Block::new);
+    public static final DeferredBlock<Block> PETRIFIED_WOOD_TILES = petrified("petrified_wood_tiles", Block::new);
+    public static final DeferredBlock<Block> PETRIFIED_WOOD_SHINGLES = petrified("petrified_wood_shingles", Block::new);
+    public static final DeferredBlock<RotatedPillarBlock> PETRIFIED_WOOD_PILLAR = petrified("petrified_wood_pillar", RotatedPillarBlock::new);
+    public static final DeferredBlock<Block> CHISELED_PETRIFIED_WOOD = petrified("chiseled_petrified_wood", Block::new);
+    public static final DeferredBlock<Block> CUT_PETRIFIED_WOOD = petrified("cut_petrified_wood", Block::new);
+
+    static {
+        petrifiedShapes("cobbled_petrified_wood", COBBLED_PETRIFIED_WOOD);
+        petrifiedShapes("polished_petrified_wood", POLISHED_PETRIFIED_WOOD);
+        petrifiedShapes("petrified_wood_brick", PETRIFIED_WOOD_BRICKS);
+        petrifiedShapes("petrified_wood_tile", PETRIFIED_WOOD_TILES);
+    }
+
+    private static <B extends Block> DeferredBlock<B> petrified(String name, Function<BlockBehaviour.Properties, B> factory) {
+        DeferredBlock<B> block = WildBlocks.BLOCKS.registerBlock(name, factory, petrified());
+        WildBlocks.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    /** {@code <prefix>_stairs}, {@code _slab} and {@code _wall} of a base block (logical completion). */
+    private static void petrifiedShapes(String prefix, DeferredBlock<Block> base) {
+        petrified(prefix + "_stairs", p -> new StairBlock(base.get().defaultBlockState(), p));
+        petrified(prefix + "_slab", SlabBlock::new);
+        petrified(prefix + "_wall", p -> new WallBlock(p.forceSolidOn()));
     }
 
     /** Loads this class, so its blocks and items join WildBlocks' registers before they are registered. */

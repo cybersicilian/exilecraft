@@ -1,0 +1,8 @@
+{
+  "_comment": "docs/sky-life.md: sky crops grow in the Welkin, or in the overworld from y 150 up, the lowest minor island's level (worldgen/structure/minor_sky_island.json).",
+  "tag": "exile_core:crops/sky",
+  "places": [
+    { "dimension": "exile_wilderness:welkin" },
+    { "dimension": "minecraft:overworld", "min_y": 150 }
+  ]
+}

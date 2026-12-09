@@ -1,0 +1,63 @@
+{
+  "_comment": "The stoneworks yard (#2358; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill era. Its verb: dress rubble into building stone (bricks, polished, tiles) in bulk. In a row on a casing frame (F): a crusher bed (B) that takes rubble, a mechanical saw (S, the controller) and two mason tables (T) where the dressed stone lands. Create rotation comes in through a kept shaft (K) behind the saw, so the drive stays a real shaft on its network. The frame in front of the saw (P) is the control part: its plate shows bed, tables and drive, and opens the panel (Form: bricks, polished, tiles). What it cuts is the mason table's stonecutting; properties.stoneworks.rubble dresses rubble to its stone first. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "S",
+  "layers": [
+    [
+      "  K  ",
+      "BBSTT",
+      "FFPFF"
+    ]
+  ],
+  "keys": {
+    "K": "create:shaft",
+    "S": "create:mechanical_saw",
+    "B": [
+      "minecraft:smooth_stone",
+      "minecraft:polished_andesite",
+      "minecraft:stone_bricks"
+    ],
+    "T": [
+      "chipped:mason_table",
+      "minecraft:stonecutter"
+    ],
+    "F": [
+      "create:andesite_casing",
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
+    ],
+    "P": [
+      "create:andesite_casing",
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
+    ]
+  },
+  "form": {
+    "keep": [
+      "K"
+    ],
+    "parts": {
+      "S": "saw",
+      "B": "bed",
+      "T": "tables",
+      "F": "frame",
+      "P": "plate",
+      "K": "drive"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 4
+  },
+  "properties": {
+    "stoneworks": {
+      "rubble": {
+        "minecraft:cobblestone": "minecraft:stone",
+        "minecraft:mossy_cobblestone": "minecraft:stone"
+      }
+    }
+  }
+}

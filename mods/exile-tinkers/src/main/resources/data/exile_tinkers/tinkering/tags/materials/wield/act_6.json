@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:gravitite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:terrasteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:elementium",
+      "required": false
+    }
+  ]
+}

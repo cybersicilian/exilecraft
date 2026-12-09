@@ -10,7 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import sereneseasons.api.season.Season;
 import sereneseasons.init.ModFertility;
 
-/** Crops are fertile in the season where they grow (docs/sky.md § Seasons). */
+/**
+ * Crops are fertile in the season where they grow (docs/sky.md § Seasons). A greenhouse keeps a crop growing out of
+ * season through Serene Seasons' glass test instead ({@code SeasonalCropGrowthHandlerMixin}, {@code Greenhouses.shelters}).
+ */
 @Mixin(value = ModFertility.class, remap = false)
 public abstract class ModFertilityMixin {
     @ModifyExpressionValue(method = "isCropFertile",

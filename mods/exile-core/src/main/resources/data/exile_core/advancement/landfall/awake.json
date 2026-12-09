@@ -8,7 +8,7 @@
   "parent": "exile_core:landfall/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:cryopod"
+      "id": "minecraft:barrel"
     },
     "title": {
       "translate": "exile_core.adv.landfall.awake"

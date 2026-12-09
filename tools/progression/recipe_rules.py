@@ -149,16 +149,24 @@ def recipe_files(base):
             continue
 
 
-def index_recipe_ids(index_dir):
+def index_recipe_ids_file(path):
+    """The recipe ids one content-index entry (and the jars it bundles) knows."""
     ids = set()
 
     def walk(d):
-        ids.update(d.get("recipes", {}))
-        for sub in d.get("jarjar", {}).values():
-            walk(sub)
+        if isinstance(d, dict):
+            ids.update(d.get("recipes", {}))
+            for sub in d.get("jarjar", {}).values():
+                walk(sub)
+    with open(path, encoding="utf-8") as fh:
+        walk(json.load(fh))
+    return ids
+
+
+def index_recipe_ids(index_dir):
+    ids = set()
     for f in glob.glob(os.path.join(index_dir, "*.json")):
-        with open(f, encoding="utf-8") as fh:
-            walk(json.load(fh))
+        ids |= index_recipe_ids_file(f)
     return ids
 
 

@@ -2,7 +2,7 @@
   "entity": "creeperoverhaul:ocean_creeper",
   "kind": "monster",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "minecraft:deep_lukewarm_ocean",
     "minecraft:lukewarm_ocean",

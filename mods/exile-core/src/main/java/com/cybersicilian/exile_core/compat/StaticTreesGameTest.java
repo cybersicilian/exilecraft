@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
@@ -60,6 +61,27 @@ public final class StaticTreesGameTest {
         });
         if (found.isEmpty()) h.succeed();
         else h.fail(found.size() + " static trees: " + String.join("; ", found));
+    }
+
+    /** Garnished's custom feature does not necessarily expose a vanilla huge-fungus configuration (#1375). */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
+    public static void soulSandValleyDoesNotPlaceStaticSepia(GameTestHelper h) {
+        Registry<Biome> biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        var valleyKey = ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("soul_sand_valley"));
+        var valley = biomes.getHolder(valleyKey);
+        if (valley.isEmpty() || !audited(valley.get())) {
+            h.fail("Soul sand valley is missing or excluded from the static tree audit");
+            return;
+        }
+        var sepia = ResourceKey.create(Registries.PLACED_FEATURE,
+                ResourceLocation.fromNamespaceAndPath("garnished", "sepia_fungus_tree_placed"));
+        for (HolderSet<PlacedFeature> step : valley.get().value().getGenerationSettings().features())
+            for (Holder<PlacedFeature> feature : step)
+                if (feature.is(sepia)) {
+                    h.fail("Soul sand valley still places Garnished's static sepia fungus");
+                    return;
+                }
+        h.succeed();
     }
 
     /** Overworld biomes (both tags), the Nether's but {@link #INCENDIUM}'s, and {@link #DIMENSIONS}'. */

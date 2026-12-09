@@ -83,15 +83,35 @@ public final class PerfClient {
         return state.auto() ? Choice.AUTO : Choice.of(state.tier());
     }
 
-    /** The full video settings: Sodium's screen when it is loaded, else vanilla's; {@code parent} on close. */
-    public static net.minecraft.client.gui.screens.Screen videoScreen(net.minecraft.client.gui.screens.Screen parent) {
-        Minecraft mc = Minecraft.getInstance();
-        return PerfSettings.sodium() ? SodiumBridge.screen(parent)
-                : new net.minecraft.client.gui.screens.options.VideoSettingsScreen(parent, mc, mc.options);
-    }
-
     /** Whether shader packs can be chosen (Iris is loaded). */
     public static boolean hasShaders() { return PerfSettings.iris(); }
+
+    /**
+     * Sodium's video settings as Ledger leaves, one per {@link VideoTopic} (Quality, Effects, Culling, Performance,
+     * Shaders, Misc), {@code shaders} leading the Shaders leaf; empty without Sodium.
+     */
+    public static java.util.List<com.cybersicilian.exile_core.ledger.client.InkLine.Leaf> videoLeaves(
+            java.util.List<com.cybersicilian.exile_core.ledger.client.InkLine> shaders) {
+        return PerfSettings.sodium() ? SodiumBridge.pages(shaders) : java.util.List.of();
+    }
+
+    /** Whether Iris draws shaders now (false without Iris). */
+    public static boolean shadersOn() { return hasShaders() && IrisBridge.shadersOn(); }
+
+    /** Turns shaders on or off (nothing without Iris). */
+    public static void shaders(boolean on) { if (hasShaders()) IrisBridge.shaders(on); }
+
+    /** The shader packs in the shaderpacks folder; empty without Iris. */
+    public static java.util.List<String> shaderPacks() { return hasShaders() ? IrisBridge.packs() : java.util.List.of(); }
+
+    /** The shader pack Iris loads, or "". */
+    public static String shaderPack() { return hasShaders() ? IrisBridge.pack() : ""; }
+
+    /** Loads a shader pack, with shaders on. */
+    public static void chooseShaderPack(String pack) { if (hasShaders()) IrisBridge.choose(pack); }
+
+    /** The shaderpacks folder, or null without Iris. */
+    public static java.nio.file.Path shaderFolder() { return hasShaders() ? IrisBridge.folder() : null; }
 
     /** Iris's shader pack screen, or null without Iris. */
     public static net.minecraft.client.gui.screens.Screen shadersScreen(net.minecraft.client.gui.screens.Screen parent) {

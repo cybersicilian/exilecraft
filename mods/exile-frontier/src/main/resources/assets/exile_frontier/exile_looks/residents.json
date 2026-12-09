@@ -113,12 +113,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#d2a448"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -343,6 +341,10 @@
         "tint": "#e2c872"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]
@@ -443,12 +445,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#b45640"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -539,6 +539,99 @@
       ]
      }
     ]
+   }
+  },
+  "exile_frontier:delver": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:tinker_smith": {
+   "look": {
+    "tone": "tan",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "chestnut"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "outfit": {
+      "part": "gunsmith"
+     }
+    }
+   }
+  },
+  "exile_frontier:verdant": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "twin_braids",
+      "colour": "dark_brown"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   }
+  },
+  "exile_frontier:gemcutter": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "black"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:netmender": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "silver"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
    }
   }
  }

@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:brand_staff",
+  "act": 7,
+  "skill": "arcana",
+  "parts": [
+    "exile_tinkers:focus_crystal",
+    "exile_tinkers:wand_shaft",
+    "exile_tinkers:wand_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_tinkers:starsteel_ingot"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "minecraft:wither_rose"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
   "_doc": "The boss ladder for the Wake Hall's Reckoning Board (wake/BossLadder.java; docs/bosses/README.md, The ladder). Rungs whose entity isn't registered yet stay off the board until the boss is built. flag defaults to boss/<entity path>.",
   "rungs": [
     { "act": 1, "entity": "exile_frontier:tolling_ring" },
+    { "act": 1, "entity": "exile_frontier:ooze_regent" },
     { "act": 2, "entity": "exile_frontier:splinter_matriarch" },
+    { "act": 2, "entity": "exile_frontier:thrummother" },
     { "act": 3, "entity": "exile_frontier:mossback_engine" },
     { "act": 4, "entity": "exile_frontier:foundry_keeper" },
     { "act": 5, "entity": "exile_frontier:slag_regent" },
@@ -10,13 +12,15 @@
     { "act": 6, "entity": "minecraft:warden" },
     { "act": 7, "entity": "minecraft:wither" },
     { "act": 8, "entity": "minecraft:ender_dragon" },
-    { "act": 9, "entity": "exile_frontier:siege_loom" },
-    { "act": 9, "entity": "exile_frontier:cannon_walker" },
-    { "act": 9, "entity": "exile_frontier:drill_abbot" },
+    { "act": 9, "entity": "exile_frontier:sapper_leviathan" },
+    { "act": 9, "entity": "exile_frontier:crane_foreman" },
+    { "act": 9, "entity": "exile_frontier:iron_harrier" },
+    { "act": 9, "entity": "exile_frontier:selenarch" },
     { "act": 10, "entity": "exile_frontier:escapement" },
     { "act": 10, "entity": "exile_frontier:crucible_wyrm" },
     { "act": 10, "entity": "exile_frontier:arc_tyrant" },
     { "act": 10, "entity": "exile_frontier:prism_choir" },
+    { "act": 10, "entity": "exile_frontier:kaplan" },
     { "act": 10, "entity": "exile_frontier:hollow_star" }
   ]
 }

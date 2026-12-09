@@ -210,7 +210,7 @@ def ledger_rows(jars):
     mobs = {"aerbunny": 5, "aerwhale": 5, "flying_cow": 5, "phyg": 5, "sheepuff": 5, "moa": 5, "aechor_plant": 5, "blue_swet": 5,
             "golden_swet": 5, "cockatrice": 5, "whirlwind": 5, "evil_whirlwind": 5, "zephyr": 5, "sentry": 5, "mimic": 5,
             "valkyrie": 6, "fire_minion": 7}
-    bands = {5: "36-45", 6: "45-55", 7: "55-65"}
+    bands = {5: "360-450", 6: "450-550", 7: "550-650"}
     for m, a_ in mobs.items():
         R.append(row("aether", f"mob:aether:{m}", m.replace("_", " ").title(), "mob", a_, gate=f"The Aether; level band {bands[a_]}",
                      change="loot", mech="datapack", notes="drops: no gear"))

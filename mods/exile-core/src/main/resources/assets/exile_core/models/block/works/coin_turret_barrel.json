@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "bar": "exile_core:block/works/bar", "brass": "exile_core:block/works/brass", "copper": "exile_core:block/works/copper"},
+  "elements": [
+    {"from": [6, 10, -1], "to": [10, 14, 10], "faces": {"north": {"uv": [6, 2, 10, 6], "texture": "#brass"}, "south": {"uv": [6, 2, 10, 6], "texture": "#brass"}, "west": {"uv": [5, 2, 16, 6], "texture": "#brass"}, "east": {"uv": [5, 2, 16, 6], "texture": "#brass"}, "up": {"uv": [6, 5, 10, 16], "texture": "#brass"}, "down": {"uv": [6, 5, 10, 16], "texture": "#brass"}}},
+    {"from": [5.5, 9.5, -2], "to": [10.5, 14.5, 0], "faces": {"north": {"uv": [5, 5, 10, 10], "texture": "#bar"}, "south": {"uv": [5.5, 1.5, 10.5, 6.5], "texture": "#brass"}, "west": {"uv": [14, 1.5, 16, 6.5], "texture": "#brass"}, "east": {"uv": [0, 1.5, 2, 6.5], "texture": "#brass"}, "up": {"uv": [5.5, 14, 10.5, 16], "texture": "#brass"}, "down": {"uv": [5.5, 0, 10.5, 2], "texture": "#brass"}}},
+    {"from": [5.5, 9.5, 6], "to": [10.5, 14.5, 7], "faces": {"north": {"uv": [5.5, 1.5, 10.5, 6.5], "texture": "#copper"}, "south": {"uv": [5.5, 1.5, 10.5, 6.5], "texture": "#copper"}, "west": {"uv": [6, 1.5, 7, 6.5], "texture": "#copper"}, "east": {"uv": [9, 1.5, 10, 6.5], "texture": "#copper"}, "up": {"uv": [5.5, 6, 10.5, 7], "texture": "#copper"}, "down": {"uv": [5.5, 9, 10.5, 10], "texture": "#copper"}}},
+    {"from": [7, 11, 10], "to": [9, 13, 12], "faces": {"north": {"uv": [7, 3, 9, 5], "texture": "#brass"}, "south": {"uv": [7, 3, 9, 5], "texture": "#brass"}, "west": {"uv": [10, 3, 12, 5], "texture": "#brass"}, "east": {"uv": [4, 3, 6, 5], "texture": "#brass"}, "up": {"uv": [7, 10, 9, 12], "texture": "#brass"}, "down": {"uv": [7, 4, 9, 6], "texture": "#brass"}}}
+  ]
+}

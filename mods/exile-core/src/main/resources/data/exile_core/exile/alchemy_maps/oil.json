@@ -170,6 +170,33 @@
       "z": 2.0,
       "radius": 1.5,
       "xp": 12
+    },
+    {
+      "id": "verdigris_oil",
+      "kind": "coating",
+      "x": 1.31,
+      "y": -1.81,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 15
+    },
+    {
+      "id": "leaden_oil",
+      "kind": "coating",
+      "x": -1.87,
+      "y": 0.13,
+      "z": -4.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "pinch_oil",
+      "kind": "coating",
+      "x": 0.35,
+      "y": 0.08,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
     }
   ],
   "curdles": [

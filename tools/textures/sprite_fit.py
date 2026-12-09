@@ -68,14 +68,16 @@ def lab(rgb: np.ndarray) -> np.ndarray:
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
 
-def snap(part: np.ndarray, ramps: list[Ramp]) -> tuple[np.ndarray, np.ndarray]:
-    """Each draft pixel's ramp (-1 for outline and empty) and its shade there, 0 to 1 over the ramp."""
+def snap(part: np.ndarray, ramps: list[Ramp], bias: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Each draft pixel's ramp (-1 for outline and empty) and its shade there, 0 to 1 over the ramp. `bias` (ramp x height
+    x width, squared Lab) counts against a ramp where it is not expected."""
     light, lit = part[..., :3].mean(2), part[..., 3] > 0
     lit &= light > DARK
     family = np.full(light.shape, -1)
     if lit.any():
         px, weight = lab(part[..., :3][lit]), (0.6, 1.0, 1.0)
-        far = [(((px[:, None] - lab(r)[None]) * weight) ** 2).sum(-1).min(1) for r in ramps]
+        far = [(((px[:, None] - lab(r)[None]) * weight) ** 2).sum(-1).min(1) + (0 if bias is None else bias[k][lit])
+               for k, r in enumerate(ramps)]
         family[lit] = np.argmin(far, axis=0)
     shade = np.zeros(light.shape)
     for k in range(len(ramps)):
@@ -86,13 +88,31 @@ def snap(part: np.ndarray, ramps: list[Ramp]) -> tuple[np.ndarray, np.ndarray]:
     return family, shade
 
 
-def fit(part: np.ndarray, ramps: list[Ramp], paint: list[Ramp] | None = None, size: int = SIZE) -> Image.Image:
-    """The object on the size x size grid, in its ramps' colours only, or in `paint`'s (the same shape, recoloured)."""
+def bared(part: np.ndarray) -> np.ndarray:
+    """The object without the draft's own outline (dark pixels reached from outside, a twelfth of its size deep), for a
+    sprite whose outline is drawn after the fit."""
+    h, w = part.shape[:2]
+    out = np.pad(part, ((1, 1), (1, 1), (0, 0)))
+    dark = out[..., :3].mean(2) <= DARK
+    for _ in range(max(h, w) // 12):
+        solid = out[..., 3] > 0
+        inner = solid.copy()
+        inner[1:-1, 1:-1] &= solid[:-2, 1:-1] & solid[2:, 1:-1] & solid[1:-1, :-2] & solid[1:-1, 2:]
+        out[solid & ~inner & dark] = 0
+    solid = out[..., 3] > 0
+    ys, xs = np.flatnonzero(solid.any(1)), np.flatnonzero(solid.any(0))
+    return out[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1] if len(ys) else part
+
+
+def vote(part: np.ndarray, ramps: list[Ramp], size: int = SIZE, least: float = LIT,
+         bias: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """The object on the size x size grid: each pixel's ramp (-1 where empty) and its shade there, before any rim.
+    A cell is dark (shade 0) unless more than `least` of it is lit."""
     h, w = part.shape[:2]
     scale = size / max(h, w)
     gw, gh = max(1, round(w * scale)), max(1, round(h * scale))
     left, top = (size - gw) // 2, (size - gh) // 2
-    family, shade = snap(part, ramps)
+    family, shade = snap(part, ramps, bias)
     share = np.array([(family == k).sum() for k in range(len(ramps))])
     main = int(share.argmax())
     mat, idx = np.full((size, size), -1), np.zeros((size, size), int)
@@ -112,8 +132,14 @@ def fit(part: np.ndarray, ramps: list[Ramp], paint: list[Ramp] | None = None, si
                     break
             mat[top + y, left + x] = k
             top_shade = len(ramps[k]) - 1
-            if lit.mean() > LIT:
+            if lit.mean() > least:
                 idx[top + y, left + x] = 1 + round(float(np.median(shd[fam == k])) * (top_shade - 1))
+    return mat, idx
+
+
+def fit(part: np.ndarray, ramps: list[Ramp], paint: list[Ramp] | None = None, size: int = SIZE) -> Image.Image:
+    """The object on the size x size grid, in its ramps' colours only, or in `paint`'s (the same shape, recoloured)."""
+    mat, idx = vote(part, ramps, size)
     rimmed(mat, idx)
     capped(mat, idx)
     out = np.zeros((size, size, 4), np.uint8)
@@ -136,11 +162,11 @@ def rimmed(mat: np.ndarray, idx: np.ndarray) -> None:
     idx[thin & (~down | ~east) & (up | west)] = 0
 
 
-def capped(mat: np.ndarray, idx: np.ndarray) -> None:
-    """At most MOST colours: the rarest joins the nearest shade in use of its own ramp."""
+def capped(mat: np.ndarray, idx: np.ndarray, most: int = MOST) -> None:
+    """At most that many colours: the rarest joins the nearest shade in use of its own ramp."""
     while True:
         used, counts = np.unique(np.stack([mat[mat >= 0], idx[mat >= 0]], 1), axis=0, return_counts=True)
-        if len(used) <= MOST:
+        if len(used) <= most:
             return
         for k, i in used[np.argsort(counts, kind="stable")]:
             others = used[(used[:, 0] == k) & (used[:, 1] != i)][:, 1]

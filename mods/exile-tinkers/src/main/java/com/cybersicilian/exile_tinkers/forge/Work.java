@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.forging.DrawGrid;
+import com.cybersicilian.exile.rules.forging.FoldPattern;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import java.util.Optional;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -18,8 +20,16 @@ import net.minecraft.resources.ResourceLocation;
  * @param result   the part item it makes
  * @param material the Tinkers material it is made in
  * @param draw     the metal on the anvil, pixel by pixel
+ * @param cast     a smeltery blank ({@link CastBlank}, #301): its part was set by the cast and can't be turned
+ * @param fold     the fold laid into it before the first blow ({@link Folds}, #302), if any
  */
-public record Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw) {
+public record Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw, boolean cast,
+                   Optional<ResourceLocation> fold) {
+    /** A piece started on the anvil: not cast, not folded. */
+    public Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw) {
+        this(part, result, material, draw, false, Optional.empty());
+    }
+
     public static final Codec<DrawGrid.Work> DRAW_CODEC = RecordCodecBuilder.create(i -> i.group(
             Carved.MASK.fieldOf("piece").forGetter(DrawGrid.Work::piece),
             Codec.INT.fieldOf("root").forGetter(DrawGrid.Work::root),
@@ -57,13 +67,17 @@ public record Work(ResourceLocation part, ResourceLocation result, String materi
             ResourceLocation.CODEC.fieldOf("part").forGetter(Work::part),
             ResourceLocation.CODEC.fieldOf("result").forGetter(Work::result),
             Codec.STRING.fieldOf("material").forGetter(Work::material),
-            DRAW_CODEC.fieldOf("draw").forGetter(Work::draw)
+            DRAW_CODEC.fieldOf("draw").forGetter(Work::draw),
+            Codec.BOOL.optionalFieldOf("cast", false).forGetter(Work::cast),
+            ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Work::fold)
     ).apply(i, Work::new));
     public static final StreamCodec<ByteBuf, Work> STREAM = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, Work::part,
             ResourceLocation.STREAM_CODEC, Work::result,
             ByteBufCodecs.STRING_UTF8, Work::material,
             DRAW_STREAM, Work::draw,
+            ByteBufCodecs.BOOL, Work::cast,
+            ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC), Work::fold,
             Work::new);
 
     public boolean started() {
@@ -71,11 +85,17 @@ public record Work(ResourceLocation part, ResourceLocation result, String materi
     }
 
     public Work with(DrawGrid.Work after) {
-        return new Work(part, result, material, after);
+        return new Work(part, result, material, after, cast, fold);
+    }
+
+    public Work folded(ResourceLocation with) {
+        return new Work(part, result, material, draw, cast, Optional.of(with));
     }
 
     /** The pixels' record the part carries when it comes off the anvil: holes where metal never reached, thinning. */
     public Carved marks() {
-        return new Carved(draw.piece(), draw.missing(), draw.thinned());
+        PixelMask dark = fold.map(f -> FoldPattern.of(f.getPath()).bands(draw.piece()).and(draw.metal()))
+                .orElse(PixelMask.EMPTY);
+        return new Carved(draw.piece(), draw.missing(), draw.thinned().or(dark));
     }
 }

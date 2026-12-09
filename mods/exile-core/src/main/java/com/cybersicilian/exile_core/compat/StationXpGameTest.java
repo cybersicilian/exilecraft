@@ -16,7 +16,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Arcana at the magic stations (#1030): Botania's mana pool and petal apothecary, Ars' enchanting apparatus, scribe's
- * table and ritual brazier, and Neo Vitae's blood altar each pay Arcana for one real use. The magic mods are in Core's
+ * table and ritual brazier, Neo Vitae's blood altar and Iron's scroll forge (#99) each pay Arcana for one real use; a
+ * Neo Vitae sigil paid from Iron's bar pays Channeling (#99). The magic mods are in Core's
  * dev run only with {@code -PwithMagic}; without them these pass as skipped and each mod's bodies are never loaded.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -26,9 +27,17 @@ public final class StationXpGameTest {
 
     /** Runs {@code use} as a fresh player after the station has had {@code settle} ticks; fails unless Arcana rose. */
     private static void arcana(GameTestHelper helper, String mod, int settle, BiConsumer<GameTestHelper, ServerPlayer> use) {
-        if (!ModList.get().isLoaded(mod)) { helper.succeed(); return; }
-        SkillsGameTest.gains(helper, "arcanist", Skill.ARCANA, settle, p -> use.accept(helper, p));
+        trains(helper, Skill.ARCANA, settle, use, mod);
     }
+
+    /** Runs {@code use} as a fresh player when every one of {@code mods} is loaded; fails unless {@code skill} rose. */
+    private static void trains(GameTestHelper helper, Skill skill, int settle, BiConsumer<GameTestHelper, ServerPlayer> use,
+            String... mods) {
+        for (String mod : mods) if (!ModList.get().isLoaded(mod)) { helper.succeed(); return; }
+        SkillsGameTest.gains(helper, "arcanist", skill, settle, p -> use.accept(helper, p));
+    }
+
+    private static final String IRONS = "irons_spellbooks";
 
     @GameTest(template = "empty")
     public static void manaPoolInfusionTrainsArcana(GameTestHelper helper) {
@@ -65,5 +74,17 @@ public final class StationXpGameTest {
         if (ModList.get().isLoaded(ExileCompat.VITAE)) AltarActChecks.placeAltar(helper);
         // A lambda, not AltarActChecks::craft: a method reference links Neo Vitae's classes before the isLoaded check.
         arcana(helper, ExileCompat.VITAE, 2, (h, p) -> AltarActChecks.craft(h, p));
+    }
+
+    @GameTest(template = "empty")
+    public static void scrollForgeTrainsArcana(GameTestHelper helper) {
+        if (ModList.get().isLoaded(IRONS)) com.cybersicilian.exile_core.compat.irons.ScrollForgeChecks.placeForge(helper);
+        arcana(helper, IRONS, 2, (h, p) -> com.cybersicilian.exile_core.compat.irons.ScrollForgeChecks.write(h, p));
+    }
+
+    @GameTest(template = "empty")
+    public static void aSigilOnTheBarTrainsChanneling(GameTestHelper helper) {
+        trains(helper, Skill.CHANNELING, 0, (h, p) -> com.cybersicilian.exile_core.compat.vitae.SigilConcentrationChecks.syphon(p),
+                ExileCompat.VITAE, IRONS);
     }
 }

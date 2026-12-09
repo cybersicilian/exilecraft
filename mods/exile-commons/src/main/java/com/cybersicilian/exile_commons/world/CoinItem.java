@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import java.util.Optional;
@@ -73,7 +74,10 @@ public class CoinItem extends Item {
         BlockPos pos = ctx.getClickedPos();
         BlockState at = level.getBlockState(pos);
         if (at.getBlock() instanceof TownLedgerBlock) {
-            if (level instanceof ServerLevel server && player != null) deposit(server, player, pos, stack);
+            if (level instanceof ServerLevel server && player != null) {
+                deposit(server, player, pos, stack);
+                TownLedgerBlock.move(level, pos, TownLedgerBlock.DRAWER);
+            }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         boolean all = player != null && player.isShiftKeyDown();
@@ -108,11 +112,14 @@ public class CoinItem extends Item {
         SettlementData data = SettlementData.get(server.getServer());
         Optional<SettlementData.Town> town = data.townAt(server, pos);
         if (town.isEmpty()) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);
             return;
         }
         long value = kind.value * stack.getCount();
-        data.deposit(town.get(), Characters.id(player), value);
+        // Sneaking, a house member pays into its house's purse here instead (docs/companies.md § The house).
+        java.util.UUID account = player instanceof net.minecraft.server.level.ServerPlayer sp
+                ? com.cybersicilian.exile_core.company.Fellows.purse(sp, false).orElse(Characters.id(player)) : Characters.id(player);
+        data.deposit(town.get(), account, value);
         stack.setCount(0);
         // into the town chest: a clink of glass (the balance is the town ledger's to show)
         server.playSound(null, pos, net.minecraft.sounds.SoundEvents.SMALL_AMETHYST_BUD_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);

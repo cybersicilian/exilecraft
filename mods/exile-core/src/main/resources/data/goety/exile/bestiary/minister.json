@@ -2,7 +2,7 @@
   "entity": "goety:minister",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:dark_manor"
   ],

@@ -57,13 +57,23 @@ public final class ApplianceBlock extends BaseEntityBlock {
 
     private final VoxelShape shape;
     private final Look look;
+    private final boolean electric;
 
     public ApplianceBlock(VoxelShape shape, Look look, Properties props) {
+        this(shape, look, false, props);
+    }
+
+    /** {@code electric}: it takes FE from a wire and works only while that covers its draw (the electrolysis cell, #2294). */
+    public ApplianceBlock(VoxelShape shape, Look look, boolean electric, Properties props) {
         super(props);
         this.shape = shape;
         this.look = look;
+        this.electric = electric;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
+
+    /** Whether it runs on the FE wire ({@link com.cybersicilian.exile.rules.units.Electrolysis}). */
+    public boolean electric() { return electric; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }

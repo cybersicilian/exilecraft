@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.factory.FactoryPlots.Plot;
+import com.cybersicilian.exile_core.pollution.PollutionService;
 import com.cybersicilian.exile_core.storage.BoxItemHandler;
 import com.cybersicilian.exile_core.storage.RemoteStore;
 import java.util.ArrayList;
@@ -163,21 +164,18 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
         return true;
     }
 
-    /** Moves the room's air pollution out into the building's own chunk. */
+    /** Moves the room's air pollution out into the building's own chunk, its makeup with it (#2640). */
     private void vent() {
         if (!(level instanceof ServerLevel outside) || plot < 0) return;
         ServerLevel factory = outside.getServer().getLevel(FactoryRegistry.FACTORY_DIM);
         Plot p = FactoryPlots.get(outside.getServer()).plot(plot).orElse(null);
         if (factory == null || p == null) return;
-        var air = ExileServices.pollution();
+        PollutionService air = PollutionService.INSTANCE;
         BlockPos min = p.interiorMin(), max = p.interiorMax();
         for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
             for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
                 BlockPos c = new ChunkPos(cx, cz).getMiddleBlockPosition(min.getY());
-                double here = air.airAt(factory, c);
-                if (here <= 0) continue;
-                air.addAir(factory, c, -here);
-                air.addAir(outside, worldPosition, here);
+                air.move(factory, c, outside, worldPosition, air.airAt(factory, c));
             }
         }
     }

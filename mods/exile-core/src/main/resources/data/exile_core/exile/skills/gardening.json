@@ -1,6 +1,7 @@
 {
   "skill": "gardening",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gardening. Not farming. Gardening. The difference is mostly attitude.",
   "trained_by": "planting flowers, shrubs and hedges at home, and clipping them with shears",
   "stations": "None",
@@ -11,13 +12,10 @@
   "bonuses": [
     {
       "stat": "gardening.flowers_shears_harvest",
-      "at99": 0.3,
-      "text": "flowers from shears and harvest"
-    },
-    {
-      "stat": "gardening.bees_visit_garden",
-      "at99": 0.3,
-      "text": "bees visit your garden more often"
+      "at99": 0.75,
+      "text": "chance of one more flower you pick",
+      "kind": "drops",
+      "blocks": "#minecraft:flowers"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "deadhead",
           "name": "Deadhead",
           "text": "clip a spent flower and it blooms again sooner",
-          "level": 15
+          "level": 5,
+          "needs": "shears",
+          "how": "Clip a spent flower with shears and it blooms again sooner."
         },
         {
           "id": "trellis",
           "name": "Trellis",
           "text": "climbing flowers you plant grow up walls and fences",
-          "level": 30
+          "level": 25,
+          "needs": "climbing flower seeds",
+          "how": "Plant a climbing flower beside a wall or fence and it grows up it."
         },
         {
           "id": "cutting",
           "name": "Cutting",
           "text": "take a cutting from any flower or bush and plant it elsewhere",
-          "level": 50
+          "level": 40,
+          "needs": "shears",
+          "how": "Clip a flower or bush with shears to take a cutting you can plant elsewhere."
         },
         {
           "id": "hedge_maze",
           "name": "Hedge Maze",
           "text": "mobs that wander into a maze you planted lose their way",
-          "level": 70
+          "level": 65,
+          "needs": "shrubs",
+          "how": "Works by itself: mobs that wander into a hedge maze you planted lose their way."
         },
         {
           "id": "evergreen",
           "name": "Evergreen",
           "text": "a garden you keep stays in bloom through winter",
-          "level": 90
+          "level": 90,
+          "needs": "a garden",
+          "how": "Works by itself: a garden you keep stays in bloom through winter."
         }
       ]
     }

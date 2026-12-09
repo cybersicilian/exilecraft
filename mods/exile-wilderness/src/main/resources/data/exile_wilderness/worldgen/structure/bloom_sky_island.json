@@ -1,0 +1,113 @@
+{
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/major_sky_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 18,
+    "max_inclusive": 32
+  },
+  "depth": 0.8,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 350,
+    "max_inclusive": 520
+  },
+  "floor": 304,
+  "ceiling": 620,
+  "clearance": 16,
+  "lake": {
+    "chance": 0.3,
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0.14,
+      "max_exclusive": 0.22
+    },
+    "offset": 0.4,
+    "depth": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "spill": true
+  },
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/sky_aerie",
+    "buildings": [
+      {
+        "kind": "glasshouse",
+        "weight": 4
+      },
+      {
+        "kind": "pegasus_mews",
+        "weight": 2
+      },
+      {
+        "kind": "lookout_aerie",
+        "weight": 1
+      }
+    ]
+  },
+  "satellites": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 0,
+    "max_inclusive": 3
+  },
+  "bridges": 0.5,
+  "palette": {
+    "top": {
+      "Name": "minecraft:grass_block"
+    },
+    "filler": {
+      "Name": "minecraft:dirt"
+    },
+    "body": {
+      "Name": "minecraft:stone"
+    },
+    "strata": [
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:andesite"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    "overgrown": true,
+    "wild": [
+      {
+        "Name": "exile_wilderness:sunmelon",
+        "Properties": {
+          "age": "7"
+        }
+      },
+      {
+        "Name": "exile_wilderness:sunmelon",
+        "Properties": {
+          "age": "7"
+        }
+      },
+      {
+        "Name": "exile_wilderness:cloudcotton",
+        "Properties": {
+          "age": "7"
+        }
+      }
+    ]
+  },
+  "biome": "exile_wilderness:bloom_isle"
+}

@@ -2,6 +2,7 @@
   "_note": "Chemistry (Ian 2026-11-30: 'Alchemy and Chemistry both, depending'; docs/progression/chemistry-early.md §5, #1121). Hand chemistry in the Chemist's lab trains it: XP is paid when a batch is done (exile/workshop_recipes/lab, xp). Read in code today: the recovery bonus (exile/workshops/lab.json yield_stat) and the first node of each branch (quick_leach, clean_cupel, draught_hood), through the recipes' perks (workshop/WorkshopTableBlockEntity). The other nodes and the unlocks at 10, 45, 60 and 99 land with the flame test (#1122), the shard bath (#1123) and black powder (#986).",
   "skill": "chemistry",
   "area": "make",
+  "importance": 2,
   "discovered": "New skill: Chemistry. Everything is made of something.",
   "trained_by": "leaching, roasting, distilling and cupelling at the Chemist's bench",
   "stations": "Chemist's bench",
@@ -13,7 +14,8 @@
     {
       "stat": "chemistry.recovery",
       "at99": 0.4,
-      "text": "chance of one more of a batch's first product"
+      "text": "chance of one more of a batch's first product",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,19 +49,25 @@
           "id": "quick_leach",
           "name": "Quick Leach",
           "text": "your leaching tub batches take half as long",
-          "level": 15
+          "level": 5,
+          "needs": "a leaching tub of water",
+          "how": "Leach, steep or soak a batch in the tub at the Chemist's bench; it takes half as long."
         },
         {
           "id": "streak_reader",
           "name": "Streak Reader",
           "text": "a streak plate names a mineral without the acid test",
-          "level": 35
+          "level": 25,
+          "needs": "a streak plate and a mineral",
+          "how": "Rub a mineral on a streak plate to learn its name without the acid test."
         },
         {
           "id": "nose_for_it",
           "name": "Nose for It",
           "text": "the flame test names everything in a mixed dust, not only its main element",
-          "level": 60
+          "level": 40,
+          "needs": "a mixed dust and a flame",
+          "how": "Run a flame test on a mixed dust to name everything in it."
         }
       ]
     },
@@ -71,19 +79,25 @@
           "id": "clean_cupel",
           "name": "Clean Cupel",
           "text": "your cupel hearth batches give one more silver nugget",
-          "level": 15
+          "level": 5,
+          "needs": "a cupel hearth",
+          "how": "Cupel silver in the cupel hearth at the Chemist's bench; each batch gives one more nugget."
         },
         {
           "id": "double_distil",
           "name": "Double Distil",
-          "text": "the retort gives a second product from strong inputs",
-          "level": 40
+          "text": "the retort gives one more of its product",
+          "level": 25,
+          "needs": "a retort",
+          "how": "Works by itself: a batch you distil in the retort gives one more of its product."
         },
         {
           "id": "assay_grade",
           "name": "Assay Grade",
           "text": "metals you refine by hand count as the next purity grade",
-          "level": 70
+          "level": 40,
+          "needs": "metals you refine by hand",
+          "how": "Works by itself: metals you refine by hand count as the next purity grade."
         }
       ]
     },
@@ -95,19 +109,25 @@
           "id": "draught_hood",
           "name": "Draught Hood",
           "text": "your roasting and distilling give off half the smoke",
-          "level": 15
+          "level": 5,
+          "needs": "a roasting hearth or a retort",
+          "how": "Roast or distil at the Chemist's bench; the batch gives off half the smoke."
         },
         {
           "id": "true_ratio",
           "name": "True Ratio",
           "text": "black powder you mix comes out one grade better",
-          "level": 40
+          "level": 25,
+          "needs": "black powder",
+          "how": "Mix black powder; it comes out one grade better."
         },
         {
           "id": "flash_test",
           "name": "Flash Test",
           "text": "a pinch of powder in the flame tells its grade",
-          "level": 65
+          "level": 40,
+          "needs": "a pinch of powder and a flame",
+          "how": "Burn a pinch of powder in a flame to read its grade."
         }
       ]
     }

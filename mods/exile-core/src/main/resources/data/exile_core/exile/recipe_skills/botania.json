@@ -1,0 +1,9 @@
+{
+  "_note": "A generating flower's first run trains Arcana, not Engineering (#2499; MachineBuilding.skillOf).",
+  "skill": "arcana",
+  "level": 15,
+  "xp": 0,
+  "recipes": [
+    "exile_core:first_run/botania/*"
+  ]
+}

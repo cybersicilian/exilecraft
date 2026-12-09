@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:wyrm_bead_lash",
+  "act": 10,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "celestech:iridium_plate"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ]
+}

@@ -29,8 +29,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -43,7 +43,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Characters (docs/characters.md): an account keeps up to {@code exileSleepers} sleepers, one awake at a time, each
+ * Characters (docs/characters.md): an account keeps up to {@link CharacterConfig#slots} sleepers, one awake at a time, each
  * made at creation with a species, a background, boons and flaws. This class holds the character attachment, the
  * levers every character carries ({@link #effects}) and the API other systems use: {@link #id} for anything kept per
  * character, {@link #sicknessScale}, {@link #created}. Waking and making sleepers is {@link Sleepers}; the swap itself
@@ -57,10 +57,6 @@ public final class Characters {
     public static final Supplier<AttachmentType<CharacterData>> DATA = ATTACHMENTS.register("character",
             () -> AttachmentType.serializable(CharacterData::new).copyOnDeath().sync(new CharacterData.Sync()).build());
 
-    /** How many sleepers an account may keep ({@code /gamerule exileSleepers}). */
-    public static final GameRules.Key<GameRules.IntegerValue> SLOTS =
-            GameRules.register("exileSleepers", GameRules.Category.PLAYER, GameRules.IntegerValue.create(3));
-
     private static final String MODIFIER_PREFIX = "character/";
     private static volatile HandOverPlace place;
     /** The attribute lever set last put on each player, so a tick only touches modifiers when it changed. */
@@ -68,8 +64,9 @@ public final class Characters {
 
     private Characters() {}
 
-    public static void init(IEventBus modBus) {
+    public static void init(IEventBus modBus, ModContainer container) {
         ATTACHMENTS.register(modBus);
+        CharacterConfig.register(container);
         CharacterNet.init(modBus);
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(CharacterTable.INSTANCE));
@@ -85,6 +82,7 @@ public final class Characters {
             if (e.getEntity() instanceof ServerPlayer p) applyLevers(p);
         });
         game.addListener(SleeperSwap::onRespawnPosition);
+        OnePattern.init(game);
         game.addListener(Characters::onDamage);
         game.addListener(Characters::onName);
         game.addListener(Characters::onTabName);
@@ -154,6 +152,7 @@ public final class Characters {
         ServerPlayer awake = server == null ? null : awake(server, character);
         int regard = s == null ? 0 : s.regard(people);
         if (people.equals(Species.TOWNSFOLK) && awake != null && has(awake, FlawVerbs.NOTORIOUS)) regard -= FlawVerbs.NOTORIETY;
+        if (people.equals(Species.TOWNSFOLK) && awake != null && has(awake, OddVerbs.SILVER_TONGUE)) regard += OddVerbs.SILVER;
         // a linguist who speaks their tongue well is half forgiven for the rest (docs/languages.md, Fair Speech)
         return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake, people) ? regard / 2 : regard;
     }
@@ -163,6 +162,9 @@ public final class Characters {
 
     /** Whether the character is made; until then the body waits (immune to harm) for the creation screen. */
     public static boolean created(Player p) { return p.getData(DATA).created; }
+
+    /** Whether the character has one pattern only: its first death is final ({@link OnePattern}). */
+    public static boolean onePattern(Player p) { return p.getData(DATA).onePattern; }
 
     /** The character's name: its own, or the account's for a body not yet named. */
     public static String name(Player p) {
@@ -247,16 +249,20 @@ public final class Characters {
         else e.setAmount((float) (e.getAmount() * scale));
     }
 
+    /**
+     * Names read the attachment without creating it: a name is asked for while a player is being placed, before its
+     * connection can take the attachment sync (#1746), and a body without character data has no name of its own.
+     */
     private static void onName(PlayerEvent.NameFormat e) {
-        CharacterData d = e.getEntity().getData(DATA);
-        if (d.created && !d.name.isEmpty()) e.setDisplayname(Component.literal(d.name));
+        e.getEntity().getExistingData(DATA).filter(d -> d.created && !d.name.isEmpty())
+                .ifPresent(d -> e.setDisplayname(Component.literal(d.name)));
     }
 
     /** The tab list names both: the character, and the account in grey. */
     private static void onTabName(PlayerEvent.TabListNameFormat e) {
-        CharacterData d = e.getEntity().getData(DATA);
+        CharacterData d = e.getEntity().getExistingData(DATA).orElse(null);
         String account = e.getEntity().getGameProfile().getName();
-        if (!d.created || d.name.isEmpty() || d.name.equals(account)) return;
+        if (d == null || !d.created || d.name.isEmpty() || d.name.equals(account)) return;
         e.setDisplayName(Component.literal(d.name).append(Component.literal(" (" + account + ")").withStyle(ChatFormatting.GRAY)));
     }
 
@@ -272,6 +278,6 @@ public final class Characters {
         CharacterData d = p.getData(DATA);
         String bg = ExileXp.of(p).progress().background();
         return new Roster.Sleeper(id(p), name(p), d.species, bg == null ? "" : bg, ExileXp.of(p).progress().characterLevel(),
-                p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created);
+                p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created, d.look);
     }
 }

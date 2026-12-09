@@ -1,0 +1,142 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.mare_lurker",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0,
+      8,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -12,
+        0,
+        -12
+       ],
+       "size": [
+        24,
+        12,
+        24
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "maw",
+     "parent": "body",
+     "pivot": [
+      0,
+      12,
+      -6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        12,
+        -10
+       ],
+       "size": [
+        16,
+        6,
+        4
+       ],
+       "uv": [
+        0,
+        36
+       ]
+      },
+      {
+       "origin": [
+        -8,
+        12,
+        6
+       ],
+       "size": [
+        16,
+        6,
+        4
+       ],
+       "uv": [
+        0,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "pores",
+     "parent": "body",
+     "pivot": [
+      0,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -10,
+        12,
+        -2
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "uv": [
+        40,
+        36
+       ]
+      },
+      {
+       "origin": [
+        7,
+        12,
+        2
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "uv": [
+        40,
+        36
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

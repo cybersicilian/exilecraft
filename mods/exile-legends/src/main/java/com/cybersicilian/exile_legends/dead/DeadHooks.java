@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.dead;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -61,6 +62,7 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         Departed departed = new Departed(p.id, s.id, name, day, how);
         departed.specialist = p.specialist == null ? "" : p.specialist;
         departed.trade = p.profession == null ? "" : p.profession;
+        departed.species = p.species == null ? "" : p.species;
         departed.risen = Risen.rising(p.id);
         data.dead.put(p.id, departed);
         data.setDirty();
@@ -106,7 +108,10 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         family.tree.get(p.id).ifPresent(m -> m.died = -1);
         family.setDirty();
         Folk f = FolkHooks.ensure(server, s, p);
-        if (d != null) f.name = d.name;
+        if (d != null && !d.name.equals(f.name)) {
+            f.name = d.name;
+            f.family = "";   // a fresh record's family was drawn for another name; the old one's isn't known (#2516)
+        }
         FolkData.get(server).setDirty();
         Towns.town(server, s).ifPresent(t -> Towns.chronicle(server, t, "townsperson_cured",
                 Map.of("who", f.name, "town", s.name), List.of(p.id), true));
@@ -170,7 +175,7 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         if (d == null || d.buried()) return;
         Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, at);
         if (town.isEmpty()) {
-            if (by instanceof ServerPlayer sp) Cue.no(sp, at);   // only a town's ground takes its dead
+            if (by instanceof ServerPlayer sp) Cue.no(sp, at, Why.PLACE);   // only a town's ground takes its dead
             return;
         }
         long day = Towns.day(server);

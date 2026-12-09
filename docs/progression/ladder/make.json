@@ -58,7 +58,7 @@
         "tfmg:industry",
         "exile_core:fire"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1078",
       "notes": "Silver has no source today: its crushing recipes wait on #c:ores/silver, which nothing places. Create's sequenced assembly (the precision mechanism) also opens here and is built."
     },
@@ -160,6 +160,30 @@
           ],
           "status": "built",
           "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+        },
+        {
+          "verb": "Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill.",
+          "materials": [],
+          "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
+          "by": [
+            "oritech:power",
+            "oritech:deep_drill"
+          ],
+          "status": "wired",
+          "issue": "#2347"
+        },
+        {
+          "verb": "Cure plantation latex into plastic: a formed latex works sets tapped latex with water in its coagulation tank, dries the batches on its racks and presses them into plastic sheets, a second road to plastic beside the oil refinery.",
+          "materials": [
+            "rubber"
+          ],
+          "gate": "A casing line with a cauldron tank, fence racks, a Create press over a depot, a water tank and two barrels, struck with any hammer; latex from rubber taps",
+          "by": [
+            "exile_core:stations",
+            "oritech:power"
+          ],
+          "status": "wired",
+          "issue": "#2351"
         }
       ]
     },

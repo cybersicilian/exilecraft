@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
  * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
+ * Sky crops ({@link SkyGround}) grow only high up (the Welkin, or the overworld from y 150), and need no watering (they are {@code crops/dry}).
  * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
  * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
@@ -57,6 +58,18 @@ public final class FieldWater {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldWater::onPre);
         NeoForge.EVENT_BUS.addListener(FieldWater::onPost);
+        NeoForge.EVENT_BUS.addListener(FieldWater::onHarvest);
+        GrowRooms.init();
+        SkyGround.init();
+    }
+
+    /** A ripe crop taken by hand from a field kept watered in a dry place trains Hydrology (#2145). */
+    private static void onHarvest(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockState state = e.getState();
+        if (!(state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop) || !crop.isMaxAge(state)) return;
+        if (fieldAt(level, e.getPos(), state) == Irrigation.Field.WATERED)
+            com.cybersicilian.exile_core.event.HandActs.fieldHarvested(e.getPlayer());
     }
 
     /** What the rule makes of the crop at {@code crop}, or null when it is not standing on farmland. */
@@ -71,9 +84,14 @@ public final class FieldWater {
 
     private static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        // Sky crops grow only high up (docs/sky-life.md), on farmland or not.
+        if (SkyGround.holds(level, e.getPos(), e.getState())) {
+            e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+            return;
+        }
         // One roll for the world's pace (every crop) times irrigation's share (crops on farmland), docs/pacing.md.
         Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
-        if (field != null && frostHolds(level, e.getPos(), e.getState())) {
+        if (field != null && (GrowRooms.holds(level, e.getPos(), e.getState()) || frostHolds(level, e.getPos(), e.getState()))) {
             e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
             return;
         }
@@ -92,6 +110,8 @@ public final class FieldWater {
         if (state.is(FROST_HARDY) || ExileServices.cropTraits().frostHardy(level, crop, state)) return false;
         if (com.cybersicilian.exile_core.heat.Heat.kindled(level, crop)) return false;   // a kindle drinker beside it (#1029)
         if (RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, crop), RoomClimates.sunNow(level)).cropsGrow()) return false;
+        var held = com.cybersicilian.exile_core.greenhouse.Greenhouses.climate(level, crop);   // a formed greenhouse (#2381)
+        if (held.isPresent()) return !held.get().cropsGrow();
         return !RoomClimates.nearby(level, crop, false).cropsGrow();
     }
 

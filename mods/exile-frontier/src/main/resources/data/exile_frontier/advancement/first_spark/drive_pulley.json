@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:drive_pulley"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/wiring",
+  "display": {
+    "icon": {
+      "id": "exile_core:drive_pulley"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.drive_pulley"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.drive_pulley.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:drive_pulley",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

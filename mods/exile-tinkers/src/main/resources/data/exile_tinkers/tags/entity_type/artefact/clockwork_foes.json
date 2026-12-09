@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:iron_golem",
+    {"id": "exile_frontier:tolling_ring", "required": false},
+    {"id": "exile_frontier:tolling_bell", "required": false},
+    {"id": "#c:golems", "required": false}
+  ]
+}

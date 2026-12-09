@@ -1,0 +1,39 @@
+{
+  "rules": [
+    {
+      "id": "exile:living/kicks",
+      "camera_kicks": [
+        {
+          "on": "exile:living/tip_barrow",
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "return_seconds": 0.2
+        },
+        {
+          "on": "exile:living/lift",
+          "pitch": 1.5,
+          "yaw": 0.0,
+          "return_seconds": 0.15
+        },
+        {
+          "on": "exile:living/set_down",
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "return_seconds": 0.15
+        },
+        {
+          "on": "exile:living/rope_grab",
+          "pitch": -1.0,
+          "yaw": 0.0,
+          "return_seconds": 0.12
+        },
+        {
+          "on": "exile:living/take_hold",
+          "pitch": 0.8,
+          "yaw": 0.0,
+          "return_seconds": 0.1
+        }
+      ]
+    }
+  ]
+}

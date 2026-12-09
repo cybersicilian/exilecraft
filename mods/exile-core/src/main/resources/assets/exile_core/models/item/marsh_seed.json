@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "goety:block/marsh_sapling"
+    "layer0": "exile_core:item/marsh_seed"
   }
 }

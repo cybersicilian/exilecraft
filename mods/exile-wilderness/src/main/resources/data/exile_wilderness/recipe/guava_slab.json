@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:guava_planks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "exile_wilderness:guava_slab"
+  }
+}

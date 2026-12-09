@@ -48,6 +48,7 @@ public final class BodyInit {
         ExileBody.SETTINGS.register(container, modBus);
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
+        GeigerCounterItem.COMPONENTS.register(modBus);   // the dial's reading (#2769)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(BodySync.TYPE, BodySync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> BodyClientState.set(msg))));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
@@ -65,6 +66,7 @@ public final class BodyInit {
         }
         NeoForge.EVENT_BUS.register(new BodyEvents());
         NeoForge.EVENT_BUS.register(new SicknessSources());
+        ResonanceVisions.init();   // Resonance sickness's private hallucinations (#2421)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(ExposureTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> BodyCommand.register(e.getDispatcher()));
         if (FMLEnvironment.dist == Dist.CLIENT) BodyClient.init(modBus);

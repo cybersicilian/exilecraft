@@ -1,0 +1,354 @@
+{
+ "style": "byzantines",
+ "id": "mine",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 2,
+ "trades": [
+  "miner"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "mine"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "mine"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_0",
+     "size": [
+      13,
+      13,
+      17
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 3,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        6,
+        11
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        9,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        9,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        9,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        9,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        4,
+        9,
+        3
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        5,
+        9,
+        0
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        5,
+        11,
+        0
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_1",
+     "size": [
+      13,
+      13,
+      17
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        6,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_2",
+     "size": [
+      13,
+      17,
+      17
+     ],
+     "priority": 410,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        4,
+        12
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        4,
+        11
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        9,
+        2
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        9,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        9,
+        2
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        9,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        12,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        12,
+        5
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_3",
+     "size": [
+      13,
+      17,
+      17
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_4",
+     "size": [
+      13,
+      17,
+      17
+     ],
+     "priority": 150,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        2,
+        11
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        11
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        6,
+        15
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        6,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/mine/a_5",
+     "size": [
+      13,
+      17,
+      17
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -9,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        5,
+        11,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

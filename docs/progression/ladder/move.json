@@ -86,7 +86,7 @@
       "by": [
         "parcool:moves"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#933",
       "notes": "The Agility levels are in the ledger; Core granting ParCool actions by level is owed."
     },

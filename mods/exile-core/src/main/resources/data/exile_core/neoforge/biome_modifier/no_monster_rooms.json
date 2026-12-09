@@ -1,0 +1,10 @@
+{
+  "_comment": "Ian 2026-12-08: no monster spawners in the world. World generation places no minecraft:spawner anywhere (#exile_core:never_generates, world/NeverGenerates); vanilla's cave dungeons, a mossy box around a spawner, would be left as two chests in a box, so they are removed whole here.",
+  "type": "neoforge:remove_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "minecraft:monster_room",
+    "minecraft:monster_room_deep"
+  ],
+  "steps": "underground_structures"
+}

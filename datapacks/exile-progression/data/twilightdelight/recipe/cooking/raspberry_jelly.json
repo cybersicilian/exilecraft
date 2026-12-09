@@ -1,0 +1,29 @@
+{
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "pamhc2crops:raspberryitem"
+    },
+    {
+      "item": "pamhc2crops:raspberryitem"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "twilightdelight:raspberry_jelly"
+  },
+  "type": "farmersdelight:cooking"
+}

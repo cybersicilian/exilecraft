@@ -4,6 +4,58 @@
     {
       "id": "exile_wilderness:redwood_sapling",
       "required": false
+    },
+    {
+      "id": "pamhc2crops:pambroccolicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcauliflowercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcelerycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamhuckleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjuniperberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkohlrabicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeascrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamquinoacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamrutabagacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamryecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamspinachcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "required": false
     }
   ]
 }

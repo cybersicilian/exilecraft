@@ -32,10 +32,11 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The recipes that make a thing or use it, each pasted to the page on its own slip: the kinds as icons across the top of
  * the left page, what they are made at across the right. A slip's margin lays its things out on the screen the Ledger was
- * opened over, keeps it as the way its thing is made, and adds that thing to the Plan. Right click or Backspace goes back.
+ * opened over, keeps it as the way its thing is made, adds that thing to the Plan, and pins what the Plan then lacks to the
+ * screen as a shopping list ({@link PinnedList}, #2555). Right click or Backspace goes back.
  */
 final class RecipesPage extends ThingPage {
-    private static final int HEAD = 22, KINDS = 20, PAD = 4, MARGIN = 12, LEAST = 34, GAP = 4, KEPT = 24;
+    private static final int HEAD = 22, KINDS = 20, PAD = 4, MARGIN = 12, LEAST = 44, GAP = 4, KEPT = 24;
     private static final long FILLS_MS = 500;
 
     /** What is open, and what was before it; kept while the game runs, so the Ledger opens where it was left. */
@@ -234,7 +235,7 @@ final class RecipesPage extends ThingPage {
         return fills.computeIfAbsent(leaf, l -> RecipeBook.fill(screen, l));
     }
 
-    /** The slip's margin: lay it out, keep it as the way, put it on the Plan. */
+    /** The slip's margin: lay it out, keep it as the way, put it on the Plan, pin what it lacks. */
     private void margin(LedgerCtx c, Slip s) {
         Leaf.Fill fill = fill(s.leaf);
         int x = s.x + s.w - MARGIN + 1, y = s.y + 3;
@@ -249,10 +250,18 @@ final class RecipesPage extends ThingPage {
         button(c, Jotter.chosen(s.leaf) ? "way_on" : "way", x, y + 10, () -> Jotter.choose(s.leaf), List.of(tr(Jotter.chosen(s.leaf) ? "way.chosen" : "way")));
         Things out = s.leaf.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
         if (out == null) return;
-        button(c, "plan", x, y + 20, () -> {
-            if (!Jotter.chosen(s.leaf)) Jotter.choose(s.leaf);
-            Jotter.goal(out.first(), Jotter.goalFor(out.first()) + Math.max(1, out.amount()));
-        }, List.of(tr("plan.add")));
+        button(c, "plan", x, y + 20, () -> plan(s.leaf, out), List.of(tr("plan.add")));
+        boolean pinned = Jotter.pinned() && Jotter.goalFor(out.first()) > 0;
+        button(c, pinned ? "pin_on" : "pin", x, y + 30, pinned ? () -> Jotter.pin(false) : () -> {
+            if (Jotter.goalFor(out.first()) <= 0) plan(s.leaf, out);
+            Jotter.pin(true);
+        }, List.of(tr(pinned ? "plan.unpin" : "plan.pin_recipe")));
+    }
+
+    /** Keeps the slip as the way its thing is made and puts one batch more of it on the Plan. */
+    private static void plan(Leaf leaf, Things out) {
+        if (!Jotter.chosen(leaf)) Jotter.choose(leaf);
+        Jotter.goal(out.first(), Jotter.goalFor(out.first()) + Math.max(1, out.amount()));
     }
 
     private static void button(LedgerCtx c, String sprite, int x, int y, @Nullable Runnable click, List<Component> tip) {

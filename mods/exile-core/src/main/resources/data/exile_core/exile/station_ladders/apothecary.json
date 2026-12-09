@@ -1,0 +1,55 @@
+{
+  "_note": "The apothecary's ladder (docs/crafting-stations.md § Apothecary, #2134). No grid: the cauldron is worked by hand (stir, grind, ladle, bellows) and the Alchemy bench is the room's hub (alchemy/Apothecary, #1184); every tier is the same bench and the room around it is the machine. Tier 1 is the bench with a cauldron by it (any cauldron; a cauldron with no bench in its room brews as tier 1). Tier 2 wants a drying rack and shelves (storage) in the apothecary's own room; tier 3 the iron Cauldron (metal_cauldron) and a fire to set it over there too; tier 4 the great cauldron, three iron Cauldrons in the room (a part written kind/n wants n of that kind, crafting/tier/StationTiers.kinds). The tier caps a bottled brew's potency (alchemy/ApothecaryTier): the grade the brewer works it at, one lower per 10 Alchemy levels short, is the highest potency grade (Rough I, Plain II, Fine III, Superior IV, Masterwork V). Parts are kinds of the workshop domain apothecary (tags exile_core:workshop/apothecary/<kind>); the workroom is exile_core:workroom/apothecary.",
+  "domain": "apothecary",
+  "tiers": [
+    {
+      "station": "exile_core:alchemy_bench",
+      "act": 0,
+      "skill": "alchemy",
+      "level": 0,
+      "grade": "plain",
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:alchemy_bench",
+      "act": 1,
+      "skill": "alchemy",
+      "level": 15,
+      "grade": "fine",
+      "parts": [
+        "rack",
+        "storage"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:alchemy_bench",
+      "act": 3,
+      "skill": "alchemy",
+      "level": 40,
+      "grade": "superior",
+      "parts": [
+        "rack",
+        "storage",
+        "metal_cauldron",
+        "fire"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:alchemy_bench",
+      "act": 6,
+      "skill": "alchemy",
+      "level": 65,
+      "grade": "masterwork",
+      "parts": [
+        "rack",
+        "storage",
+        "metal_cauldron/3",
+        "fire"
+      ],
+      "workroom": true
+    }
+  ]
+}

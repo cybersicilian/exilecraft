@@ -1,0 +1,121 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "town",
+  "processes": {
+    "market_stall": {
+      "act": 0,
+      "skill": "trade",
+      "blocks": [
+        "exile_commons:market_stall"
+      ],
+      "hint": "exile_core.hint.process.market_stall",
+      "kit": "market",
+      "in": [
+        "exile_commons:garnet_bead"
+      ],
+      "steps": 4,
+      "icons": [
+        "exile_commons:market_stall",
+        "exile_commons:garnet_bead",
+        "exile_commons:market_stall",
+        "minecraft:wheat"
+      ],
+      "tests": [
+        "MarketSquareGameTest",
+        "MarketHourGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A trade, not a staged job."
+    },
+    "town_ledger": {
+      "act": 0,
+      "blocks": [
+        "exile_commons:town_ledger"
+      ],
+      "hint": "exile_core.hint.process.town_ledger",
+      "kit": "market",
+      "in": [
+        "exile_commons:garnet_bead"
+      ],
+      "steps": 3,
+      "icons": [
+        "exile_commons:town_ledger",
+        "exile_commons:garnet_bead",
+        "exile_commons:garnet_bead"
+      ],
+      "tests": [
+        "TownLedgerGameTest"
+      ],
+      "hub": "none",
+      "standalone": "An account, not a staged job."
+    },
+    "trade_post": {
+      "act": 3,
+      "skill": "trade",
+      "blocks": [
+        "exile_commons:trade_post"
+      ],
+      "hint": "exile_core.process.trade_post.goal",
+      "kit": "market",
+      "out": [
+        "exile_commons:garnet_bead"
+      ],
+      "steps": 3,
+      "icons": [
+        "minecraft:chest",
+        "exile_commons:trade_post",
+        "exile_commons:garnet_bead"
+      ],
+      "tests": [
+        "TradePostGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A trade, not a staged job."
+    },
+    "toll_post": {
+      "act": 2,
+      "skill": "smuggling",
+      "blocks": [
+        "exile_legends:toll_post",
+        "exile_legends:toll_bar"
+      ],
+      "hint": "exile_legends.hint.process.toll_post",
+      "kit": "market",
+      "steps": 3,
+      "icons": [
+        "exile_commons:garnet_bead",
+        "exile_legends:toll_post",
+        "minecraft:dirt_path"
+      ],
+      "tests": [
+        "TollGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A toll, not a staged job."
+    },
+    "memorial": {
+      "act": 0,
+      "skill": "masonry",
+      "blocks": [
+        "exile_legends:memorial_stone",
+        "exile_legends:memorial_plaque"
+      ],
+      "hint": "exile_core.process.memorial.goal",
+      "kit": "storage",
+      "in": [
+        "exile_legends:carving_chisel"
+      ],
+      "steps": 3,
+      "icons": [
+        "exile_legends:memorial_stone",
+        "exile_legends:carving_chisel",
+        "exile_legends:memorial_plaque"
+      ],
+      "tests": [
+        "MemorialGameTest"
+      ],
+      "hub": "none",
+      "standalone": "One carving, no stages."
+    }
+  }
+}

@@ -18,7 +18,7 @@ but `MobCategory.MISC`) that have no page.
 | `entity` | yes | The entity type id, `namespace:path` |
 | `kind` | no (`monster`) | `monster`, `boss`, `creature`, `critter` (an animal that fits a jar, a cage or a bucket) or `townsfolk`: picks the default stages, the page's look and the filter it answers to |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
-| `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
+| `level` | no (act x 100, at least 1) | Its usual Exile level, 1 to 999. Once the player has studied one in the flesh (a kill, a sketch), the page shows that one's own level (Core's `exile_core:mob_level` tag) instead |
 | `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
@@ -31,6 +31,15 @@ but `MobCategory.MISC`) that have no page.
 
 The name and the sketches come from the entity: its translation key, and its own model, drawn in pencil
 (`bestiary/client/BestiaryPlates`). No page needs a picture file.
+
+**Watercolour by study (Ian, 2026-12-07).** The more a creature (or a plant, or a mineral) is studied, the more of its
+sketch is painted in watercolour of its own colours, under the pencil. The wash follows `StudyTrack.progress()`: 0 at the
+first unlock (a bare pencil sketch), rising with every study, 1 when the page is full. A light wash is a few pale,
+grey-leaning blotches; more study spreads them over the body, truer and deeper in colour, with the darker pooled rim and
+grain of a dried wash, while the hatching gives way to the paint. Each sketch on a page is washed as far as its own
+creature is studied (a predator in the ecology row by its own page, you and the people fully), in tenths
+(`PlateInk.wash`), one shader pass per depth. The paint is the `Wash` uniform of `exile_core:sketch` (`SketchFrame`);
+other pictures drawn with it (room sketches) stay in pencil.
 
 Three tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` writes them to
 `assets/exile_bestiary/lang/en_us.json`:
@@ -88,7 +97,12 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   (entity, taxon, forms). `forms` lists suffixes of entities that share the taxon: a butterfly's caterpillar,
   chrysalis and egg.
 - **Generated:** `python3 tools/bestiary/gen_systema.py` writes Exile Core's
-  `data/exile_core/exile/taxonomy/genera.json` and `species/<namespace>.json`. `--check` fails when they are stale.
+  `data/exile_core/exile/taxonomy/genera.json` and `species/<namespace>.json`. `--check` fails when they are stale,
+  and also when a ledger keeps a creature (a `mob:` row of kind mob, boss or miniboss, not cut or hidden) that has no
+  name, or no page of its own or of a named kin, or when a page has no name (2026-12-07: Ice and Fire was pinned with
+  none). A ledger row that is not a creature of its own (a projectile, a named Bogged) goes in `NOT_MOBS`, a creature
+  left without a page on purpose in `PAGELESS`, each with a reason; our own mods' rows count once the entity is
+  registered.
   `--coverage <mods dir or jars> --log <a pack boot's latest.log>` lists every creature that has no name: entities
   with a spawn egg or a bestiary page in the jars, plus every non-MISC entity type the boot logged (Core's "living
   entity types have no page" line), which catches creatures with no spawn egg. Every creature is named, not every
@@ -132,9 +146,25 @@ The client gets only the creatures the player has studied by name; the rest of t
 - **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
   creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
+- **On a lectern** (#242, `bestiary/BestiaryLectern`): the Artificer's Bestiary goes on a lectern like any book
+  (`#minecraft:lectern_books`); using the lectern opens the Bestiary, each reader's own pages; sneaking with an empty
+  hand takes the book back.
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
-  jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
-  (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+  jar and cage, the water bucket for fish, axolotls and tadpoles, Bok's butterfly nets) used on a creature that is
+  then taken, not killed (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **A fish on the line is one study** (#2709, `fishing/FishRecords`): any rod, Night Lines included, not a machine's fake
+  player. The fish's creature is read from Tide's fish file (`display_data.entity`, else the fish's own id;
+  `fishing/FishBook`) and folds to its species' page as a kill would. Tide's fish are creatures with models of their
+  own and spawn in rivers, seas and caves, so a sketch or a kill studies them too; the line is just where most are met.
+  The catch's length (`tide:fish_length`) is kept as the angler's best of that species (attachment
+  `exile_core:fish_records`, kept through death).
+- **The butterfly net catches every critter** (Ian, 2026-12-02; `critters/CritterNet`): an empty net in
+  `#exile_core:critter_nets` swung at any creature whose page is `kind: critter` takes it whole. Bok's own
+  butterflies still go into Bok's per-species nets (the net's own catch goes first); anything else becomes
+  `exile_core:netted_critter`, Bok's full net holding the creature as it was saved. Using it lets the critter go
+  ahead of you and gives the empty net back; with a jar, cage or water bucket in the other hand the critter goes
+  straight into it (one study, not two). A plain net burns on a creature that doesn't burn (Bok's burnt net); a net
+  in `#exile_core:fireproof_critter_nets` holds it. Someone else's tamed critter can't be netted.
 - **Foods are found by offering them** (`bestiary/Diet`): a creature's foods are the items it breeds on
   or follows (read with its traits). A player learns one by using it on the creature or when the creature comes to it
   in hand; each new one is a study, so a page can be filled by husbandry. The page shows the known foods and a `?` for
@@ -152,9 +182,9 @@ The client gets only the creatures the player has studied by name; the rest of t
 
 | Part | Field | What it is |
 | --- | --- | --- |
-| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind and level, and icons with figures for health, attack damage and armour |
+| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind, the level as skull pips against yours (grey below your band, white on it, yellow a band above, red two or more; the number on hover, #2475), and icons with figures for health, attack damage and armour |
 | Unlock track | | One segment per stage (`StudyTrack` in `libs/exile-rules`), the one being filled part full, with the studies it has and needs; on hover, what each stage reveals |
-| Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
+| Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil over a watercolour wash that deepens with study, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
 | Size | `size` | The creature beside you, on one scale, against a ruler in blocks |
 | Lineage | `taxon` | The tree from kingdom to species, with its studied kin |
 | Anatomy | `poses` | Up to four notes beside the sketch, each joined by a line to the part it names (`BestiaryAnatomy`), and the creature from the front, side and back |
@@ -237,10 +267,15 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
   hardness; its parts, its other forms and the notes on its sketch; its habit and uses; its account. `study_xp` pays as
   it does for a creature.
 - **The page**: the sketch (`SpecimenScene`: a young tree of its own log and leaves, a crop in full growth, a crystal on
-  its rock, an outcrop, else the item) with up to four notes; the lineage with its studied kin; the forms strip (a
+  its rock, an outcrop, else the item), washed in watercolour as far as it is studied (above), with up to four notes; the lineage with its studied kin; the forms strip (a
   crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
   found; its items, which a click opens in the Ledger's recipes; the habit, over icons for what it is good for (eaten, composted, burned,
   what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
+- **Grass and shrubs go unlabelled until studied** (Ian, 2026-12-04): a page of kind `wild` (grass, ferns, vines, moss)
+  or `shrub` shows its Latin line on Jade's panel and the item's tooltip only once the player's page has reached its
+  lineage stage (`Specimen.Kind.namedByStudy`, `bestiary/PlantLatin`, which sends each player the names they have yet
+  to learn on joining, on a reload and when such a study reaches a new stage). Trees, flowers, crops, fungi, water
+  plants and minerals wear their names from the start.
 - **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
   `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and
   `cabinet_notes.csv` (`of`, `part`, `term`, `note`; `of` is a page, or a genus, family, class or kind for a note they
@@ -250,6 +285,16 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
 
 To add a plant, give it a row in `flora.csv` (and its genus in `genera.csv`), a row in `cabinet.csv` and three notes, then
 run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minerals.csv` with `gen_cabinet.py` alone.
+
+## The fish gallery
+
+The Nature chapter's Fish page (`ledger/FishingPage`, `ledger/client/FishGallery`; #350, #2709) is the line's own
+book beside the Bestiary, Herbarium and Lapidary: every species caught out of every fish in Tide's data, with a bar;
+search and water filters; each row the fish's icon, its best length and its bar to the next Bestiary stage; a "???" for
+each not yet caught. The fish picked stands on the right in the Bestiary's ink (its own creature's model,
+`BestiaryPlates`, side on; Stardew Fishing's fish, which have no creature, show their item), with its scientific name once
+its Bestiary page shows the taxon, its best length against Tide's record, the Tide Reader's hours, weather and moon, and a
+link that opens its Bestiary page. It is not a fourth Specimen book: the fish already have Bestiary pages.
 
 ## Checklist for a new mob
 

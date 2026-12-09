@@ -1,0 +1,8 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./keepsake_note_raw.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style. Draw ONE Minecraft item icon in that style, drawn ON A 16x16 PIXEL GRID and enlarged: every sprite pixel is one hard square block 64 px wide, so the icon is about 14 blocks tall, and no detail is smaller than one block. One object by itself, centred, bold silhouette, a one-block near-black outline, light from the top left, 3 flat shades of paper, no gradients, no dithering, no noise.
+Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows.
+The icon: a small folded paper note, face on: a cream parchment rectangle about 10 blocks wide and 13 blocks tall, slightly crooked, its top-right corner dog-eared down in a darker tan. Across it, FOUR rows of handwriting drawn as SOLID dark-brown horizontal bars, each bar exactly ONE block thick and 6 to 8 blocks long, left-aligned, with one block of blank paper between rows; the last bar is shorter, like a signature. Nothing else on the paper: no fold line, no seal, no thumbprint, no face, no dots.
+
+(Fitted: the draft's ink rows repeat every ~133 px, not a whole number of 16-grid cells, so 36 px of blank paper under
+the last row were cut from the raw to land each row on its own pixel row.)

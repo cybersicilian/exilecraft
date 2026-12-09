@@ -1,0 +1,75 @@
+# name: Cant
+# The Order's Cant (data/exile_core/exile/tongues/cant.json), written by the order's artificers. The game coins each
+# of its words from the Artificer naming culture's sounds (naming/cultures/artificer.json, given_female's phonetic part
+# without its endings); this list is a sample coined from the same sounds, so its script (#2213) has every letter the
+# game's Cant can write. qu is one sound, the other clusters are written letter by letter.
+# sounds: {"onsets": {"b": 1, "br": 1, "c": 2, "cr": 0.5, "d": 2, "f": 1, "h": 1, "l": 2, "m": 2, "n": 1, "p": 1, "pr": 0.5, "qu": 1, "r": 1, "s": 2, "st": 0.5, "t": 2, "tr": 1, "v": 3}, "nuclei": {"a": 4, "e": 3, "i": 3, "o": 3, "u": 2, "au": 1, "ae": 0.5}, "codas": {"r": 2, "s": 2, "x": 1, "n": 2, "l": 1, "nt": 1, "st": 1, "m": 0.5, "ss": 0.5, "rr": 0.3}, "onset_chance": 0.85, "coda_chance": 0.4}
+# script.digraphs: qu
+[nouns]
+king = veba
+god = ne
+stone = oto
+fire = milo
+water = fihe
+house = decro
+road = vasno
+star = cixtrae
+night = quoxto
+word = lihe
+order = vamo
+bell = mibas
+furnace = madabau
+gear = davau
+metal = certri
+brass = brepres
+iron = rutaun
+hand = taquax
+tool = vira
+work = raesa
+sky = craex
+sun = sun
+moon = parmus
+eye = e
+watch = vauvix
+light = pime
+year = vibraun
+hall = enhar
+gate = vuna
+book = ninle
+name = facaer
+death = vassa
+law = fa
+oath = polaex
+[verbs]
+build = perci
+see = mu
+keep = tequunt
+fall = monta
+make = venttrent
+cast = fauda
+turn = dave
+count = istpon
+know = valo
+speak = hecast
+write = fovi
+wait = trantde
+rise = naront
+burn = quissbax
+guard = sodu
+[adjectives]
+old = paust
+dark = narne
+great = stofo
+holy = tusi
+true = meva
+high = mullo
+deep = citu
+bright = asa
+cold = vaerrfe
+silent = rustim
+[pronouns]
+i = re
+you = tes
+we = tra
+they = ode
+it = vaus

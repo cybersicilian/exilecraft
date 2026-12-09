@@ -1,0 +1,15 @@
+{
+  "handler": "dig",
+  "trades": [
+    "miner"
+  ],
+  "priority": 110,
+  "priority_random": 10,
+  "tool": "pickaxe",
+  "stuck_ticks": 400,
+  "max_per_place": 2,
+  "town_limits": {
+    "#c:cobblestones": 4096
+  },
+  "icon": "minecraft:cobblestone"
+}

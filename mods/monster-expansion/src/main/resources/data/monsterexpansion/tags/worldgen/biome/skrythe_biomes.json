@@ -1,19 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:plains",
-    "minecraft:sunflower_plains",
-    "minecraft:snowy_plains",
-    "minecraft:meadow",
-    "#minecraft:is_forest",
-    "#minecraft:is_taiga",
-    "#minecraft:is_jungle",
-    "#minecraft:is_badlands",
-    "#minecraft:is_savanna",
-    "#minecraft:is_mountain",
-    "minecraft:desert",
-    "minecraft:mushroom_fields",
-    "minecraft:beach",
-    "minecraft:snowy_beach"
+    {"id": "exile_wilderness:gale_isle", "required": false},
+    {"id": "exile_wilderness:sky_isle", "required": false}
   ]
 }

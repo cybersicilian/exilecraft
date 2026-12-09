@@ -20,6 +20,7 @@ import io.github.stainlessstasis.manifold.network.clientbound.PowerGridSyncPacke
 import io.github.stainlessstasis.manifold.pollution.PollutionMeter;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
+import io.github.stainlessstasis.manifold.rules.FactoryLine;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.util.FactoryUtils;
 import io.github.stainlessstasis.manifold.util.Scheduler;
@@ -66,9 +67,11 @@ public class FactoryNetwork extends SavedData {
 
     private static FactoryNetwork load(CompoundTag tag, HolderLookup.Provider registries) {
         if (!tag.contains("network")) return create();
-        return CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("network"))
+        FactoryNetwork network = CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("network"))
                 .resultOrPartial(error -> Manifold.LOGGER.error("Could not load the factory network: {}", error))
                 .orElseGet(FactoryNetwork::create);
+        network.handOff.load(tag.getCompound("handed"));
+        return network;
     }
 
     @Override
@@ -76,6 +79,7 @@ public class FactoryNetwork extends SavedData {
         CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
                 .resultOrPartial(error -> Manifold.LOGGER.error("Could not save the factory network: {}", error))
                 .ifPresent(encoded -> tag.put("network", encoded));
+        tag.put("handed", handOff.save());
         return tag;
     }
 
@@ -112,6 +116,11 @@ public class FactoryNetwork extends SavedData {
     private final LoadedChunks loadedChunks = new LoadedChunks();
 
     private volatile boolean frozen = false;
+    /** Lines handed elsewhere (#2215): off the clocks and the scheduler until resumed. */
+    private final Set<String> suspendedLines = new HashSet<>();
+    private final Set<Object> suspendedNodes = new HashSet<>();
+    /** Lines nobody is near, handed to a keeper (#2216). */
+    private final LineHandOff handOff = new LineHandOff();
     public boolean isFrozen() {
         return frozen;
     }
@@ -460,6 +469,7 @@ public class FactoryNetwork extends SavedData {
         loadedChunks.reset(level.getServer());
         MinecraftServer server = level.getServer();
         tickEngine(currentTick, loadedChunks::isLoaded, pos -> runsBlockEntities(server, pos));
+        if (currentTick % clock.settings().stepTicks() == 0) tickHandOff(currentTick, loadedChunks::isLoaded);
 
         for (var chunkMap : pendingBeltSyncsByDimension.values())
             for (var list : chunkMap.values()) list.clear();
@@ -590,6 +600,7 @@ public class FactoryNetwork extends SavedData {
         Map<Object, FactoryClock.Entry<List<GlobalPos>>> entries = new LinkedHashMap<>();
         Map<Object, List<GlobalPos>> laneAnchors = new HashMap<>();
         for (Object node : order) {
+            if (suspendedNodes.contains(node)) continue;
             int phase = phases.getOrDefault(node, 0);
             if (node instanceof UUID laneId) {
                 BeltLane lane = laneManager.getLane(laneId);
@@ -654,6 +665,12 @@ public class FactoryNetwork extends SavedData {
                 if (!a.equals(b)) parent.put(a, b);
             }
         }
+        for (LineBelts.Link link : LineBelts.links()) { // another mod's belt between two lines makes them one (#2626)
+            Object head = nodeAmong(link.head(), nodes), tail = nodeAmong(link.tail(), nodes);
+            if (head == null || tail == null) continue;
+            Object a = findRoot(parent, head), b = findRoot(parent, tail);
+            if (!a.equals(b)) parent.put(a, b);
+        }
         Map<Object, Integer> rootPhase = new HashMap<>();
         Map<Object, Integer> phases = new HashMap<>(nodes.size());
         for (Object node : nodes) {
@@ -662,7 +679,151 @@ public class FactoryNetwork extends SavedData {
         return phases;
     }
 
-    private static Object findRoot(Map<Object, Object> parent, Object node) {
+    /** The connected lines as data (#2214, {@link LineExport}): each one's stores and measured stages. */
+    public List<FactoryLine> exportLines(long time) {
+        List<Object> order = nodeOrder();
+        return LineExport.export(view(), order, linePhases(new LinkedHashSet<>(order)), time);
+    }
+
+    private LineExport.View view() {
+        return new LineExport.View(producers, machines, containers, consumers, splitters, mergers, generators,
+                laneManager, powerGrid, this::outputsOf, this::resolveNode, machineOutputPos);
+    }
+
+    /** Each line's nodes by its id ({@link LineExport#lineId}). */
+    private Map<String, List<Object>> lineNodes() {
+        List<Object> order = nodeOrder();
+        return LineExport.groups(view(), order, linePhases(new LinkedHashSet<>(order)));
+    }
+
+    /** Hands lines with no piece {@code loaded} to the keeper and takes back the rest ({@link LineHandOff}, #2216). */
+    public void tickHandOff(long now, Predicate<GlobalPos> loaded) {
+        handOff.tick(this, now, loaded);
+    }
+
+    public LineHandOff getHandOff() {
+        return handOff;
+    }
+
+    /** The stores of a suspended line's data at its places, for the belts touching it ({@link LineBelts}, #2400). */
+    LineBelts.Stores beltStores(FactoryLine line, List<GlobalPos> places) {
+        return LineExport.stores(view(), line, places);
+    }
+
+    /** Every place each line occupies (its components' blocks and its belts), by line id. */
+    Map<String, List<GlobalPos>> linePlaces() {
+        Map<String, List<GlobalPos>> out = new LinkedHashMap<>();
+        lineNodes().forEach((id, nodes) -> {
+            List<GlobalPos> places = new ArrayList<>();
+            for (Object node : nodes) {
+                if (node instanceof GlobalPos pos) places.add(pos);
+                else if (node instanceof UUID lane && laneManager.getLane(lane) != null) places.addAll(laneManager.getLane(lane).getBlocks());
+            }
+            if (!places.isEmpty()) out.put(id, places);
+        });
+        return out;
+    }
+
+    /** The ids of the lines now in the network. */
+    public Set<String> lineIds() {
+        return lineNodes().keySet();
+    }
+
+    public boolean isSuspended(String lineId) {
+        return suspendedLines.contains(lineId);
+    }
+
+    /**
+     * Takes a line off both clocks and the scheduler (#2215): it neither ticks nor schedules until {@link #resume}.
+     * Returns the line as data at that moment, or null if there is no such line or it is already suspended.
+     */
+    public @Nullable FactoryLine suspend(String lineId, long time) {
+        return suspend(lineId, time, null);
+    }
+
+    /**
+     * As {@link #suspend(String, long)}, the line found by the {@code places} it had when it was handed (#2638): a belt
+     * link learnt since may have joined it to another line or split it, so its id no longer names its own pieces.
+     * Without places, the line now under {@code lineId}.
+     */
+    @Nullable FactoryLine suspend(String lineId, long time, @Nullable List<GlobalPos> places) {
+        List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
+        if (nodes == null || nodes.isEmpty() || suspendedLines.contains(lineId)) return null;
+        FactoryLine data = LineExport.exportLine(view(), nodes, time);
+        for (Object node : nodes) {
+            if (!(node instanceof GlobalPos pos)) continue;
+            Producer producer = producers.get(pos);
+            if (producer != null) producer.pauseForPowerLoss();
+            Machine machine = machines.get(pos);
+            if (machine != null) machine.pauseForPowerLoss();
+            Generator generator = generators.get(pos);
+            if (generator != null) generator.suspend();
+        }
+        suspendedLines.add(lineId);
+        suspendedNodes.addAll(nodes);
+        tickOrderDirty = true;
+        setDirty();
+        return data;
+    }
+
+    /**
+     * Writes a line replayed elsewhere back into its components and puts it on the clocks again (#2215); with no
+     * replay ({@code null}), it goes on as it stood when suspended.
+     */
+    public void resume(String lineId, @Nullable FactoryLine replayed) {
+        resume(lineId, replayed, null);
+    }
+
+    /** As {@link #resume(String, FactoryLine)}, the line found by the places it was handed with (#2638). */
+    void resume(String lineId, @Nullable FactoryLine replayed, @Nullable List<GlobalPos> places) {
+        List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
+        if (nodes == null || !suspendedLines.remove(lineId)) return;
+        if (replayed != null) LineExport.write(view(), nodes, replayed);
+        for (Object node : nodes) {
+            if (node instanceof GlobalPos pos && producers.get(pos) instanceof Producer producer) producer.resumeFromPowerLoss();
+        }
+        suspendedNodes.removeAll(nodes);
+        tickOrderDirty = true;
+        setDirty();
+    }
+
+    /** Every node, downstream first (the clock's order), generators included. */
+    List<Object> nodeOrder() {
+        Set<Object> all = new LinkedHashSet<>();
+        all.addAll(producers.keySet());
+        all.addAll(laneManager.getAllLanes().keySet());
+        all.addAll(machines.keySet());
+        all.addAll(containers.keySet());
+        all.addAll(consumers.keySet());
+        all.addAll(splitters.keySet());
+        all.addAll(mergers.keySet());
+        all.addAll(generators.keySet());
+        Set<Object> visited = new HashSet<>();
+        List<Object> order = new ArrayList<>();
+        for (Object start : all) if (!visited.contains(start)) visitIterative(start, order, visited);
+        return order;
+    }
+
+    /** The nodes at {@code places} (a line's components and lane blocks), each once, in order. */
+    private List<Object> nodesAt(List<GlobalPos> places) {
+        Set<Object> out = new LinkedHashSet<>();
+        for (GlobalPos p : places) {
+            Object node = resolveNode(p);
+            if (node != null) out.add(node);
+        }
+        return new ArrayList<>(out);
+    }
+
+    /** The first of {@code places} that is one of {@code nodes}, or null. */
+    private @Nullable Object nodeAmong(List<GlobalPos> places, Set<Object> nodes) {
+        for (GlobalPos p : places) {
+            Object node = resolveNode(p);
+            if (node != null && nodes.contains(node)) return node;
+        }
+        return null;
+    }
+
+        private static Object findRoot(Map<Object, Object> parent, Object node) {
         Object root = node;
         for (Object up = parent.get(root); up != null; up = parent.get(root)) root = up;
         for (Object at = node; !at.equals(root); ) { // path compression
@@ -682,6 +843,7 @@ public class FactoryNetwork extends SavedData {
                 || consumers.containsKey(pos)
                 || splitters.containsKey(pos)
                 || mergers.containsKey(pos)
+                || generators.containsKey(pos) // a burner fed by a lane is part of its line (#2214); it never steps
         ) {
             return pos;
         }

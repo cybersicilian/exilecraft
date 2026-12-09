@@ -1,0 +1,24 @@
+{
+  "_comment": "The sulphur shelf on the Alchemy map (#1709, docs/biomes.md, Fogwood): a fungus that eats dead wood, so it heads south toward the rot and bark brews (the debarking tonic's quarter), bending west so it is not foxfire's road.",
+  "ingredients": {
+    "sulphur_shelf": {
+      "items": [
+        "exile_wilderness:sulphur_shelf"
+      ],
+      "path": [
+        [
+          0.4,
+          -1.3
+        ],
+        [
+          -0.7,
+          -0.6
+        ],
+        [
+          0.2,
+          -0.5
+        ]
+      ]
+    }
+  }
+}

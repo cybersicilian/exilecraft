@@ -1,0 +1,197 @@
+{
+ "style": "indian",
+ "id": "forge",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "smith"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "forge"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "forge"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/forge/a_0",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 800,
+     "move_in": 15,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "kind": "work",
+       "pos": [
+        4,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        5
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/forge/a_1",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 80,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        2
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/forge/a_2",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/forge/a_3",
+     "size": [
+      10,
+      7,
+      10
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "furnace",
+       "pos": [
+        7,
+        1,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        7
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        8
+       ],
+       "facing": "west"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

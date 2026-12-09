@@ -1,0 +1,15 @@
+{
+  "entity": "iceandfire:cyclops",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "iceandfire:cyclops_cave",
+    "#iceandfire:entity_gen/wandering_cyclops"
+  ],
+  "drops": "iceandfire:entities/cyclops",
+  "weaknesses": [
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.cyclops.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.cyclops.behaviour"
+}

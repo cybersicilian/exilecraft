@@ -1,0 +1,14 @@
+{
+  "bottom_shell": {
+    "material": "clam_shell"
+  },
+  "top_shell": {
+    "material": "clam_shell"
+  },
+  "flesh": {
+    "material": "clam_flesh"
+  },
+  "pearl": {
+    "material": "clam_pearl"
+  }
+}

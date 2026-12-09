@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "exile_core:pelt",
+      "required": false
+    },
+    {
+      "id": "exile_core:raw_hide",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:canvas",
+      "required": false
+    },
+    {
+      "id": "handcrafted:white_sheet",
+      "required": false
+    },
+    {
+      "id": "meadow:linen",
+      "required": false
+    },
+    {
+      "id": "minecraft:brown_wool",
+      "required": false
+    },
+    {
+      "id": "minecraft:gray_wool",
+      "required": false
+    },
+    {
+      "id": "minecraft:leather",
+      "required": false
+    },
+    {
+      "id": "minecraft:string",
+      "required": false
+    },
+    {
+      "id": "minecraft:white_wool",
+      "required": false
+    }
+  ]
+}

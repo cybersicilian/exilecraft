@@ -1,0 +1,26 @@
+{
+	"version": 100,
+	"__comment": "The look-at panel in the Dusk look (ui/client/dusk/Dusk.java, docs/look-at-panel.md): the Dusk sheet as the box, gilt titles, cream text, muted notes, the Dusk slot behind the icon. Picked in pack/config/jade/jade.json (activeTheme).",
+	"tooltipStyle": {
+		"sprite": "exile_core:dusk/sheet",
+		"padding": [6, 6, 6, 6]
+	},
+	"text": {
+		"colors": {
+			"title": "#D9B76C",
+			"normal": "#E8DCC0",
+			"info": "#9C8B6B",
+			"success": "#86A84A",
+			"warning": "#D8A24A",
+			"danger": "#B8352B",
+			"failure": "#A8322A"
+		},
+		"shadow": false,
+		"modNameStyle": {
+			"color": "#9C8B6B",
+			"italic": true
+		},
+		"itemAmountColor": "#E8DCC0"
+	},
+	"iconSlotSprite": "exile_core:dusk/slot"
+}

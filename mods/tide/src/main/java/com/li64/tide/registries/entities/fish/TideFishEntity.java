@@ -23,9 +23,12 @@ import net.minecraft.world.entity.animal.AbstractSchoolingFish;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,11 +71,24 @@ public class TideFishEntity extends AbstractSchoolingFish {
     @SuppressWarnings("deprecation")
     public static <T extends Mob> boolean checkWaterFishSpawnRules(EntityType<T> entityType, ServerLevelAccessor level,
                                                                    MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (pos.getY() > level.getSeaLevel()
+        // Exilecraft fork (FORK.md, change 16): above sea level, surface water only (a stream or lake in the hills);
+        // any water block overhead, so another mod's running water (a stream's) counts, a waterlogged block does not.
+        BlockState over = level.getBlockState(pos.above());
+        if ((pos.getY() > level.getSeaLevel() && !inSurfaceWater(level, pos))
                 || !level.getFluidState(pos.below()).is(FluidTags.WATER)
-                || !level.getBlockState(pos.above()).is(Blocks.WATER)) return false;
+                || !(over.getBlock() instanceof LiquidBlock && over.getFluidState().is(FluidTags.WATER))) return false;
 
         return checkTideFishSpawnRules(entityType, level, pos, random, FishingMedium.WATER);
+    }
+
+    /** Exilecraft fork (FORK.md, change 16): the water over pos rises at most SURFACE_WATER_DEPTH blocks to open air
+     *  that the sky reaches, so a pool in a cave above sea level stays empty while streams and hill lakes fill. */
+    public static final int SURFACE_WATER_DEPTH = 16;
+
+    public static boolean inSurfaceWater(ServerLevelAccessor level, BlockPos pos) {
+        BlockPos.MutableBlockPos p = pos.mutable();
+        for (int i = 0; i < SURFACE_WATER_DEPTH && level.getFluidState(p).is(FluidTags.WATER); i++) p.move(0, 1, 0);
+        return level.getBlockState(p).isAir() && level.getBrightness(LightLayer.SKY, p) > 0;
     }
 
     @SuppressWarnings("deprecation")

@@ -2,7 +2,7 @@
   "entity": "mowziesmobs:umvuthana",
   "kind": "monster",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "mowziesmobs:umvuthana_grove"
   ],

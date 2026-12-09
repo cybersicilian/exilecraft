@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Fit the 29 Nov mod wave (f): Create: Aeroworks, Streams Reflowing, CC:C Bridge, Mystical Agradditions and Farmer's
-Spell 'n Spell Book. Async, AppleSkin and Chat Notify add no content and have no rows. Safe to re-run.
+"""Fit the 29 Nov mod wave (f): Create: Aeroworks, CC:C Bridge, Mystical Agradditions and Farmer's Spell 'n Spell
+Book. Streams Reflowing was in this wave and left the pack on 2026-12-01; its cut rows are kept by hand in bosses.csv
+(#1583). Async, AppleSkin and Chat Notify add no content and have no rows. Safe to re-run.
 
     python3 -I tools/progression/generators/_waves/fit_wave_1129f.py --index DIR
 
@@ -11,8 +12,6 @@ each mod's matrix entry, and fit_wave_1129f.json beside this file (every file wr
 The calls are in docs/progression/design-calls-mod-wave-1129f.md. In short:
   - Aeroworks: keep. Verb: holding an airship level (gyroscope) and flying it from a cockpit (joystick, control desk
     and its modules) on Aeronautics' redstone links. Act 4, as Aeronautics' ships.
-  - Streams Reflowing: keep. Streams that run downhill to named rivers, lakes at their own heights. Plain water, so
-    finite fluids hold: a stream bucketed dry stays dry. It turns vanilla's water and lava springs into no-ops.
   - CC:C Bridge (Ian): keep the Animatronic (a computer poses a puppet) and the Target block (a computer reads what a
     Display Link shows). The Source block is Create 6's own Display Link peripheral; the RedRouter sidesteps "redstone
     output needs power" (#534); the Scroller Pane is Create's scroll value and the computer's own input.
@@ -42,9 +41,9 @@ import fit_wave_1129d as w  # noqa: E402  (write, write_ledger, write_matrix, wr
 
 DP, LEVEL, GEAR = w.DP, w.LEVEL, w.GEAR
 REPORT = os.path.join(HERE, "fit_wave_1129f.json")
-AW, SR, CB, MAA, FS = "aeroworks", "streamsreflowing", "cccbridge", "mysticalagradditions", "farmers_spell"
+AW, CB, MAA, FS = "aeroworks", "cccbridge", "mysticalagradditions", "farmers_spell"
 MA = "mysticalagriculture"
-JAR = {AW: "aeroworks", SR: "StreamsReflowing", CB: "cccbridge", MAA: "MysticalAgradditions", FS: "farmers-spell"}
+JAR = {AW: "aeroworks", CB: "cccbridge", MAA: "MysticalAgradditions", FS: "farmers-spell"}
 
 
 def jar(idx, ns):
@@ -79,20 +78,6 @@ def fit_aeroworks(d):
          w.take("create:signals", "hook", "module outputs on redstone link frequencies"),
          w.take("exile_core:skills", "gate", "Engineering 22")],
         leaf="control: nothing is made from it")}})
-    return len(rows)
-
-
-# ---------------------------------------------------------------- Streams Reflowing
-
-def fit_streams(d):
-    rows = [w.row(SR, "mechanic:streamsreflowing_streams", "Streams, tiered lakes, river currents", "mechanic", 0,
-                  "World generation", notes="Keep. Streams follow the land downhill into rivers and the sea; lakes sit "
-                  "at their own heights; rivers flow to the ocean and carry boats. Plain water (forceBakedFluid off), "
-                  "so source conversion stays off and a bucketed stream stays empty (worldgen.md, finite fluids). "
-                  "Spring heads and named rivers (#485) can key off its streams"),
-            w.row(SR, f"{SR}:stream", "Stream water", "block", 0, "Placed by world generation only", change="hide",
-                  notes="its baked stream fluid, used only with forceBakedFluid or Flowing Fluids; neither is on")]
-    w.write_ledger("bosses", rows, {SR})  # beside Terralith and Tectonic's world rows
     return len(rows)
 
 
@@ -308,7 +293,7 @@ def main(argv):
         print(__doc__.strip().splitlines()[3].strip()); return 2
     idx = argv[argv.index("--index") + 1]
     w.WRITTEN.clear()
-    out = {"aeroworks": fit_aeroworks(jar(idx, AW)), "streams": fit_streams(jar(idx, SR)),
+    out = {"aeroworks": fit_aeroworks(jar(idx, AW)),
            "cccbridge": fit_cccbridge(jar(idx, CB)), "agradditions": fit_agradditions(jar(idx, MAA)),
            "farmers_spell": fit_farmers_spell(jar(idx, FS))}
     __import__("refine_foods").refine_mods([FS], idx)  # kind rows are a seed; dishes read from recipes (#747)

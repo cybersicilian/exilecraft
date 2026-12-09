@@ -1,0 +1,33 @@
+{
+  "_comment": "What smoke is made of (#977; AirMixes, exile-rules AirMix). Weights per compound (sulphur_dioxide, carbon_dioxide, soot, mercury, arsenic), normalised, so only the ratio counts. mixes: an emitter block's smoke (an emitter row lives in emitters_<ns>.json). inputs: a workshop recipe's smoke follows the first ingredient with a row here (roasting pyrite gives sulphur dioxide and arsenic, cinnabar mercury), and a burner (the kiln hatch, the bloomery's hearth: AirMixes.smoke, #2640) smokes by its fuel's rows, blended by the heat each gives, a fuel with no row counting as the block's own mix. Coke has had most of its sulphur and soot driven off, not its metals. default_mix: everything else, wood-like smoke. Until the chemistry's server-side makeup lands (#974) the inputs are listed by hand. Each compound has one consequence: soot slows crops, sulphur dioxide feeds acid rain and the scrubber's acid, mercury and arsenic build up in food (Toxins: a metal at 5% of the air carries its full load). Coal and coke carry trace mercury and arsenic, wood and charcoal none. All weights are drafts.",
+  "default_mix": { "carbon_dioxide": 0.7, "soot": 0.3 },
+  "mixes": {
+    "#minecraft:campfires": { "carbon_dioxide": 0.7, "soot": 0.3 },
+    "exile_core:pit_kiln": { "carbon_dioxide": 0.6, "soot": 0.4 },
+    "exile_core:charcoal_pit": { "carbon_dioxide": 0.4, "soot": 0.6 },
+    "exile_core:kiln_hatch": { "carbon_dioxide": 0.5, "soot": 0.5 },
+    "exile_core:blast_furnace": { "carbon_dioxide": 0.7, "soot": 0.25, "sulphur_dioxide": 0.05 },
+    "create:blaze_burner": { "carbon_dioxide": 1 },
+    "createdieselgenerators:diesel_engine": { "carbon_dioxide": 0.6, "soot": 0.3, "sulphur_dioxide": 0.1 },
+    "createdieselgenerators:large_diesel_engine": { "carbon_dioxide": 0.6, "soot": 0.3, "sulphur_dioxide": 0.1 },
+    "immersiveengineering:coke_oven": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
+    "tfmg:coke_oven": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
+    "immersiveengineering:blast_furnace": { "carbon_dioxide": 0.6, "soot": 0.2, "sulphur_dioxide": 0.15, "mercury": 0.025, "arsenic": 0.025 },
+    "immersiveengineering:advanced_blast_furnace": { "carbon_dioxide": 0.65, "soot": 0.15, "sulphur_dioxide": 0.15, "mercury": 0.025, "arsenic": 0.025 },
+    "oritech:foundry_block": { "carbon_dioxide": 0.5, "sulphur_dioxide": 0.3, "soot": 0.1, "mercury": 0.05, "arsenic": 0.05 },
+    "oritech:refinery_block": { "carbon_dioxide": 0.5, "sulphur_dioxide": 0.3, "soot": 0.17, "mercury": 0.02, "arsenic": 0.01 },
+    "oritech:powered_furnace_block": { "carbon_dioxide": 0.5, "sulphur_dioxide": 0.5 },
+    "light_bulb_addon_create_crafts_and__addions:flare_stack": { "carbon_dioxide": 0.8, "soot": 0.2 }
+  },
+  "inputs": {
+    "exile_core:pyrite_cube": { "sulphur_dioxide": 0.85, "arsenic": 0.15 },
+    "chemlib:mercury_sulfide_dust": { "sulphur_dioxide": 0.6, "mercury": 0.4 },
+    "chemlib:iron_ii_sulfate_dust": { "sulphur_dioxide": 1 },
+    "#exile_core:chemistry/limestone": { "carbon_dioxide": 1 },
+    "minecraft:bone": { "carbon_dioxide": 0.6, "soot": 0.4 },
+    "#c:ores/coal": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
+    "minecraft:coal": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
+    "minecraft:charcoal": { "carbon_dioxide": 0.5, "soot": 0.5 },
+    "#c:coal_coke": { "carbon_dioxide": 0.75, "soot": 0.1, "sulphur_dioxide": 0.1, "mercury": 0.025, "arsenic": 0.025 }
+  }
+}

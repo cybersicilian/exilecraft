@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exilecraft Economy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="economy.css">
+</head>
+<body>
+<header>
+  <h1>Economy</h1>
+  <a href="index.html">Simulation</a>
+  <label class="file">Open economy.json or its history<input id="file" type="file" accept=".json,.jsonl" multiple></label>
+  <select id="worlds" aria-label="World" hidden></select>
+  <span id="status" role="status"></span>
+</header>
+<p id="banner" class="banner" role="note" hidden></p>
+<main class="economy">
+  <section class="left">
+    <div class="filters"><strong>Towns</strong><small id="towncount"></small></div>
+    <div id="towns" class="pane"></div>
+    <div class="filters"><strong>Roads and what went along them</strong><small id="roadcount"></small></div>
+    <div id="roads" class="pane"></div>
+    <div class="filters"><strong>Factory lines nobody is near</strong><small id="factorycount"></small></div>
+    <div id="factories" class="pane"></div>
+  </section>
+  <section class="right">
+    <nav id="tabs" role="tablist"></nav>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search" aria-label="Search this table">
+      <span id="chosen"></span>
+      <small id="count"></small>
+    </div>
+    <div id="table"></div>
+    <p class="key"><span class="need">●</span> need: bought at nearly any price, hurts when short ·
+      <span class="want">○</span> want: halves when its price doubles, pleases when met ·
+      price shown against base: <span class="dear">dear</span> <span class="cheap">cheap</span></p>
+  </section>
+</main>
+<script type="module" src="js/economy.js"></script>
+</body>
+</html>

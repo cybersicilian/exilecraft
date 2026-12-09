@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
 
@@ -94,6 +96,17 @@ class SimClientTest {
     }
 
     @Test
+    void aHistoryThatNeverMovesIsGivenUpNotWaitedOnForever() {
+        ledger.stuckAt = 2;   // a module that fails the same season every time
+        SimClient c = client(Save.NEW);
+        RealmFixture.Setup f = RealmFixture.setup(1, 12);
+        c.make(new SimService.Spec(f.config(), f.lands(), List.of(), 3, 4, Optional.empty()));
+        until(c, () -> c.status().state() == SimService.State.REFUSED);
+        assertTrue(c.status().why().contains("season 2 of 4"), c.status().why());
+        assertTrue(opened.isEmpty());
+    }
+
+    @Test
     void aWorldIsMadeAndItsSeasonsTurn() {
         SimClient c = made();
         assertEquals("secret", c.save().token());
@@ -106,6 +119,17 @@ class SimClientTest {
         assertEquals(List.of("a"), ledger.deedsOf.get(5));
         assertEquals(List.of(), ledger.deedsOf.get(6));
         assertEquals(SimService.State.LIVE, c.status().state());
+    }
+
+    @Test
+    void aSeasonOnTheEconomySendsOnlyItsNameTheLandsAndWhoIsNear() {
+        SimClient c = made();
+        c.turn(new SimService.EconomyReport("Coral", Map.of("b-town", 22, "a-town", 7), Set.of("b-town")));
+        until(c, () -> seasons.contains(5));
+        assertEquals("{\"economy\":\"Coral\",\"lands\":{\"a-town\":7,\"b-town\":22},\"near\":[\"b-town\"]}",
+                ledger.reportOf.get(5));
+        turn(c);
+        assertEquals("", ledger.reportOf.get(6), "a plain season still sends no report");
     }
 
     @Test

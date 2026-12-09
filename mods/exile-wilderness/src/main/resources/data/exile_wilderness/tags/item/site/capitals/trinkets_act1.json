@@ -1,0 +1,164 @@
+{
+  "values": [
+    {
+      "id": "artifacts:anglers_hat",
+      "required": false
+    },
+    {
+      "id": "artifacts:charm_of_sinking",
+      "required": false
+    },
+    {
+      "id": "artifacts:cowboy_hat",
+      "required": false
+    },
+    {
+      "id": "artifacts:cross_necklace",
+      "required": false
+    },
+    {
+      "id": "artifacts:digging_claws",
+      "required": false
+    },
+    {
+      "id": "artifacts:feral_claws",
+      "required": false
+    },
+    {
+      "id": "artifacts:flippers",
+      "required": false
+    },
+    {
+      "id": "artifacts:kitty_slippers",
+      "required": false
+    },
+    {
+      "id": "artifacts:novelty_drinking_hat",
+      "required": false
+    },
+    {
+      "id": "artifacts:panic_necklace",
+      "required": false
+    },
+    {
+      "id": "artifacts:plastic_drinking_hat",
+      "required": false
+    },
+    {
+      "id": "artifacts:running_shoes",
+      "required": false
+    },
+    {
+      "id": "artifacts:snorkel",
+      "required": false
+    },
+    {
+      "id": "artifacts:snowshoes",
+      "required": false
+    },
+    {
+      "id": "artifacts:umbrella",
+      "required": false
+    },
+    {
+      "id": "artifacts:villager_hat",
+      "required": false
+    },
+    {
+      "id": "artifacts:whoopee_cushion",
+      "required": false
+    },
+    {
+      "id": "hexalia:clarity_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonward_ring",
+      "required": false
+    },
+    {
+      "id": "hexalia:purity_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:rainfall_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:sage_pendant",
+      "required": false
+    },
+    {
+      "id": "hexalia:silk_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:tempest_idol",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bone_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:brain_of_confusion",
+      "required": false
+    },
+    {
+      "id": "terra_curio:dps_meter",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flower_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frozen_turtle_shell",
+      "required": false
+    },
+    {
+      "id": "terra_curio:honey_comb",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ice_skates",
+      "required": false
+    },
+    {
+      "id": "terra_curio:inner_tube",
+      "required": false
+    },
+    {
+      "id": "terra_curio:jellyfish_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:life_form_analyzer",
+      "required": false
+    },
+    {
+      "id": "terra_curio:moon_charm",
+      "required": false
+    },
+    {
+      "id": "terra_curio:putrid_scent",
+      "required": false
+    },
+    {
+      "id": "terra_curio:royal_gel",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shiny_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:stopwatch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tally_counter",
+      "required": false
+    }
+  ]
+}

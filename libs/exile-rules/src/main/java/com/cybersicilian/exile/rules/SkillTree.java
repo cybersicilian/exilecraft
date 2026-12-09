@@ -128,7 +128,13 @@ public final class SkillTree {
         return true;
     }
 
-    /** Brings every superskill to what its skills have come to: on load, and after a background's head start. */
+    /** {@link #seed}, for a new character: a superskill its starting skills open above level 1 began there. */
+    public void open(Progress p) {
+        seed(p);
+        for (Superskill s : supers.values()) p.markStart(s.skill());
+    }
+
+    /** Brings every superskill to what its skills have come to, on load. */
     public void seed(Progress p) {
         for (Superskill s : supers.values()) {
             long xp = xpOf(p, s.skill());

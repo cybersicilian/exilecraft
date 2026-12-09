@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "exile_wilderness:capital_settler", "required": false},
+    {"id": "exile_wilderness:capital_starwatch", "required": false}
+  ]
+}

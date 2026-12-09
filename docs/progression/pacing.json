@@ -125,9 +125,10 @@
     {
       "id": "frost-and-deep-foci",
       "to": 6,
-      "why": "Goety's frost, deep, nether and necroturgy foci are the dark arts' second tier: Act 6 is the eldritch act (the Warden, the Snow Queen, the Alpha Yeti), and it had bosses but little to make (#1084).",
+      "why": "Goety's frost, deep, nether and necroturgy foci are the dark arts' second tier: Act 6 is the eldritch act (the Warden, the Snow Queen, the Alpha Yeti), and it had bosses but little to make (#1084). The Sonic Boom Focus joins them (2026-12-05): it casts the Warden's own attack, so it waits for the Warden's act.",
       "rows": [
-        {"family": "goety", "mod": "^goety$", "from": [5], "gate": "\\((frost|deep|adept_nether|necroturgy)\\)"}
+        {"family": "goety", "mod": "^goety$", "from": [5], "gate": "\\((frost|deep|adept_nether|necroturgy)\\)"},
+        {"family": "goety", "from": [5], "item": "^goety:sonic_boom_focus$"}
       ],
       "keys": {"skill": "channeling", "from_rows": true}
     },
@@ -312,6 +313,14 @@
       ]
     },
     {
+      "id": "train-schedule",
+      "to": 5,
+      "why": "A schedule only runs a train, and track, stations and signals open at Act 5; at Act 4 it sat a tab ahead of what it drives. It is a keystone of Act 5's signature challenge (coordination: trains sharing one line; docs/progression/signatures.md).",
+      "rows": [
+        {"family": "create-core", "from": [4], "item": "^create:schedule$"}
+      ]
+    },
+    {
       "id": "rose-quartz-sheet",
       "to": 4,
       "why": "Rose quartz opens at Act 4; its sheet and tiles sat at Act 1, before their own material (rules audit 2026-12-01).",
@@ -350,6 +359,39 @@
       "why": "Tongbi the Sculptor's trial on the Hardlands peaks is a climb and a test, not a brawl, and Act 5's boss list is the longest (#1389): the Monastery and its master open at Act 6, the valley act.",
       "rows": [
         {"family": "bosses", "from": [5], "item": "^(mob:mowziesmobs:sculptor|structure:mowziesmobs:monastery)$"}
+      ]
+    },
+    {
+      "id": "material-acts-2",
+      "audit": true,
+      "why": "The second sweep of the act audit (#1093, 6 Dec): crafted rows that the first sweep left because their family also holds world, loot and boss items. These 65 are crafted only (a smoker, a bullet box, a hanging sign, an AE2 add-on part): the game already holds them back until their reagent, so the ledger now says so. Left on purpose (obtained from the world, loot or a boss, or a recipe to fix in its family): the sculk family, amethyst, mangrove propagule, sunflower, nether star, glow goop, golden amber, icestone, the Legendary Monsters eyes and soul candle, Tide's baits, jelly torch and enchanted pocket watch, gelatinous slime drop, the hook rows (ore map, Traveller's wings), and the wrong-recipe list in docs/progression/design-calls-ledger-1206.md.",
+      "rows": [
+        {"family": "ars", "item": "^(ars_nouveau:item_detector|not_enough_glyphs:glyph_propagate_plane)$"},
+        {"family": "goety", "item": "^goety:thunderbolt_focus$"},
+        {"family": "botania", "item": "^botania:(extrapolated_bucket|the_spectator)$"},
+        {"family": "fishing", "item": "^(create_integrated_farming:roost|tide:(fishing_hook|golden_line|diamond_line|lunar_calendar|pocket_watch|fish_finder))$"},
+        {"family": "gear", "item": "^(minecraft:wolf_armor|tconstruct:(cast_chest|punji)|creategoggles:goggle_armor_trim_smithing_template|apotheosis:sigil_of_unnaming)$"},
+        {"family": "guns", "item": "^irons_artifice:(bullet_box|enchanted_bullet_modifier|wind_chamber_modifier)$"},
+        {"family": "immersive-engineering", "item": "^immersiveengineering:(redstone_breaker|reinforced_window|steel_slope)$"},
+        {"family": "letsdo", "item": "^alpinewhispers:arolla_pine_smoker$"},
+        {"family": "magic", "item": "^hexalia:heartseed$"},
+        {"family": "materials", "item": "^chemlib:(lead_oxide_dust|sulfur_dust)$"},
+        {"family": "nature", "item": "^exile_wilderness:.*_hanging_sign$"},
+        {"family": "quark", "item": "^(quark:(clear_shard|paper_lantern)|supplementaries:flute)$"},
+        {"family": "storage", "item": "^(extendedae:(ex_interface|ex_pattern_provider|machine_frame|precise_export_bus)|megacells:bulk_cell_component)$"},
+        {"family": "twilight", "item": "^twilightforest:dark_oak_drying_rack$"},
+        {"family": "vanilla", "item": "^minecraft:(comparator|smooth_basalt|pumpkin_pie)$"},
+        {"family": "vehicles", "item": "^(aeroworks:gyroscope|createbigcannons:drop_mortar_shell|railways:jukeboxcart)$"},
+        {"family": "vitae", "item": "^neovitae:(guide_book|lava_crystal)$"},
+        {"family": "weathering", "item": "^immersive_weathering:mortar$"}
+      ]
+    },
+    {
+      "id": "material-acts-3",
+      "audit": true,
+      "why": "The early-rows sweep (#2512, 7 Dec): crafted rows held back again by a row this sweep or material-acts-2 raised (the bulk item cell takes the bulk cell component, now Act 9). The glob rows of the sweep are raised or split in the ledgers themselves (notes '(#2512)'); what is left on purpose is listed with its reason in tools/progression/early_rows_known.tsv.",
+      "rows": [
+        {"family": "storage", "item": "^megacells:bulk_item_cell$"}
       ]
     }
   ]

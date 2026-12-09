@@ -38,6 +38,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *       share given, tinted for what it measures (heat, fill, fuel, progress), with the thing it holds in its face.
  *       No numbers: exact figures live in the Ledger and in tooltips.</li>
  *   <li>{@link #done} and {@link #took}: it worked. Sounds and particles every nearby player shares.</li>
+ *   <li>{@link #made}: a station made something. The pieces lift and gather over it and what they made pops up
+ *       there ({@link Made}); everyone near sees it.</li>
  *   <li>{@link #spent}: you are too tired (out of calories). A stomach growl and the calorie bar shudders.</li>
  * </ul>
  * Refusals and glances go only to the player who acted; successes are heard by everyone near. The client side is
@@ -58,8 +60,19 @@ public final class Cue {
 
     static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
 
-    /** Server to client: one cue for this player to see. */
-    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) implements CustomPacketPayload {
+    /**
+     * Server to client: one cue for this player to see. {@code why} is a refusal's reason ({@link Why} ordinal, -1 for
+     * none); {@code named} asks for the mark's name under it, the first time this player meets it.
+     */
+    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items, byte why, boolean named)
+            implements CustomPacketPayload {
+        public Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) {
+            this(kind, at, value, tint, items, (byte) -1, false);
+        }
+
+        /** The refusal's reason, or null. */
+        public Why reason() { return Why.of(why); }
+
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cue"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
                 (buf, m) -> {
@@ -71,6 +84,8 @@ public final class Cue {
                     buf.writeInt(m.tint);
                     buf.writeVarInt(m.items.size());
                     for (ItemStack s : m.items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
+                    buf.writeByte(m.why);
+                    buf.writeBoolean(m.named);
                 },
                 buf -> {
                     byte kind = buf.readByte();
@@ -80,7 +95,7 @@ public final class Cue {
                     int n = Math.min(buf.readVarInt(), 8);
                     List<ItemStack> items = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) items.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
-                    return new Show(kind, at, value, tint, items);
+                    return new Show(kind, at, value, tint, items, buf.readByte(), buf.readBoolean());
                 });
 
         @Override
@@ -97,9 +112,16 @@ public final class Cue {
             Words.register(r);
             Talk.register(r);
             Marks.init(r);
+            com.cybersicilian.exile_core.ask.Tracker.register(r);   // the quest tracker (#2683)
+            Made.register(r);
+            Tells.register(r);
         });
+        Why.init(modBus);
         CueCommand.init();
         Marks.listen();
+        com.cybersicilian.exile_core.ask.Tracker.listen();
+        Tells.listen();
+        Dialogues.init();
     }
 
     // ---- Words that belong to the world (see Words) ----------------------------------------------------------
@@ -118,17 +140,53 @@ public final class Cue {
     }
 
     /** It won't, from a creature: the knock and dust at its head rather than a block. */
+    public static void no(ServerPlayer player, Entity at, Why why) { no(player, at.getEyePosition().add(0, -0.2, 0), why); }
+
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Entity, Why)} (docs/diegetic-tells.md). */
+    @Deprecated
     public static void no(ServerPlayer player, Entity at) { no(player, at.getEyePosition().add(0, -0.2, 0)); }
 
     // ---- Refusals --------------------------------------------------------------------------------------------
 
-    /** It won't: a dull knock and a puff of dust at the block. */
+    /** It won't, and why: a dull knock, a puff of dust and the reason's brass mark at the block. */
+    public static void no(ServerPlayer player, BlockPos pos, Why why) { no(player, Vec3.atCenterOf(pos), why); }
+
+    public static void no(ServerPlayer player, Vec3 at, Why why) { refuse(player, at, why, List.of()); }
+
+    /** It won't, held item or not: knocked at the player's own hands (an item used in the air), with its reason. */
+    public static void no(ServerPlayer player, Why why) { no(player, hands(player), why); }
+
+    /** @deprecated give the reason: {@link #no(ServerPlayer, BlockPos, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player, BlockPos pos) { no(player, Vec3.atCenterOf(pos)); }
 
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Vec3, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player, Vec3 at) { send(player, new Show(NO, at, 0, 0, List.of())); }
 
-    /** It won't, held item or not: knocked at the player's own hands (an item used in the air). */
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player) { no(player, hands(player)); }
+
+    /**
+     * It won't, for this reason, and these would answer it: the knock, the mark, and a ghost of each in turn (the right
+     * tool for {@link Why#WRONG_TOOL}, a skill's book for {@link Why#UNSKILLED}). With no things it is a plain refusal.
+     */
+    public static void no(ServerPlayer player, BlockPos pos, Why why, ItemStack... answer) {
+        refuse(player, Vec3.atCenterOf(pos), why, ghosts(answer));
+    }
+
+    static void refuse(ServerPlayer player, Vec3 at, Why why, List<ItemStack> ghosts) {
+        boolean named = Why.firstMeeting(player, why);
+        Stuck.refused(player, at, why);   // the third equal refusal here stands the how-to card again (layer 3)
+        send(player, new Show(ghosts.isEmpty() ? NO : WANT, at, 0, 0, ghosts, (byte) why.ordinal(), named));
+    }
+
+    static List<ItemStack> ghosts(ItemStack... what) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        return items;
+    }
 
     /** It won't, and this is what it wants: a ghost of each in turn over the block. */
     public static void want(ServerPlayer player, BlockPos pos, ItemStack... what) { want(player, Vec3.atCenterOf(pos), what); }
@@ -136,9 +194,7 @@ public final class Cue {
     public static void want(ServerPlayer player, BlockPos pos, ItemLike... what) { want(player, Vec3.atCenterOf(pos), stacks(what)); }
 
     public static void want(ServerPlayer player, Vec3 at, ItemStack... what) {
-        List<ItemStack> items = new ArrayList<>();
-        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
-        send(player, new Show(items.isEmpty() ? NO : WANT, at, 0, 0, items));
+        refuse(player, at, Why.MISSING, ghosts(what));
     }
 
     public static void want(ServerPlayer player, List<ItemStack> what, BlockPos pos) {
@@ -149,6 +205,28 @@ public final class Cue {
     public static void show(ServerPlayer player, BlockPos pos, ItemStack... what) {
         List<ItemStack> items = new ArrayList<>();
         for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        if (items.isEmpty()) return;
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
+    }
+
+    /**
+     * Shows a ghost of {@code what} with {@code count} beside it (#2818): what a hauler sets off to fetch for a station,
+     * and how many it brings. {@link #show(ServerPlayer, BlockPos, ItemStack...)} keeps a ghost's count at one.
+     */
+    public static void show(ServerPlayer player, BlockPos pos, ItemStack what, int count) {
+        if (what == null || what.isEmpty()) return;
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, List.of(what.copyWithCount(Math.max(1, count)))));
+    }
+
+    /**
+     * Shows a load of ghosts in turn, each with its own count (#2827): every kind a hauler sets off to fetch for one
+     * station. Eight at most, as {@link #show(ServerPlayer, BlockPos, ItemStack...)}.
+     */
+    public static void showLoad(ServerPlayer player, BlockPos pos, List<ItemStack> load) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : load) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(Math.max(1, s.getCount())));
         if (items.isEmpty()) return;
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
         ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
@@ -185,6 +263,22 @@ public final class Cue {
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 1.3f);
         motes(level, Vec3.atCenterOf(pos).add(0, 0.4, 0), ParticleTypes.WAX_OFF, 6, 0.3);
     }
+
+    /**
+     * Something was made on this block: each piece lifts from where it lay and they gather over the block, then what
+     * they made pops up there and is gone (several burst outward). The station still plays its own sound.
+     */
+    public static void made(ServerLevel level, BlockPos pos, List<Made.Piece> from, List<ItemStack> made) {
+        Made.show(level, over(pos), from, made);
+    }
+
+    /** Something was made from things out of sight (crates, storage): only the popup of what it made. */
+    public static void made(ServerLevel level, BlockPos pos, List<ItemStack> made) {
+        Made.show(level, over(pos), List.of(), made);
+    }
+
+    /** Where a station's pieces meet and its made things pop up: a little over the block's top. */
+    static Vec3 over(BlockPos pos) { return Vec3.atBottomCenterOf(pos).add(0, 1.4, 0); }
 
     /** Something was taken in (a piece set down, a log stacked, a coin paid): a light set-down knock. */
     public static void took(ServerLevel level, BlockPos pos) {

@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:mare_lurker",
+  "kind": "monster",
+  "act": 9,
+  "acts": [
+    9,
+    10
+  ],
+  "role": "bruiser",
+  "level": 920,
+  "habitat": [
+    "rocketnautics:moon"
+  ],
+  "drops": "exile_frontier:entities/mare_lurker",
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [
+    "blunt",
+    "fall"
+  ],
+  "lore": "exile_frontier.bestiary.mare_lurker.lore",
+  "behaviour": "exile_frontier.bestiary.mare_lurker.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/parts_pouch"
+  },
+  "overrides": [
+    { "predicate": { "filled": 0.0000001 }, "model": "exile_core:item/parts_pouch_filled" }
+  ]
+}

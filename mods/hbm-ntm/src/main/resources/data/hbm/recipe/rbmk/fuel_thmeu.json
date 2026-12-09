@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "U",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "U": {
+      "tag": "c:ingots/thorium"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_fuel_thmeu",
+    "count": 1
+  }
+}

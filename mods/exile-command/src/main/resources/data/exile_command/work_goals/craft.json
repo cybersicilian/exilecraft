@@ -1,0 +1,6 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "priority": 50,
+  "priority_random": 10
+}

@@ -1,0 +1,6 @@
+Use your image generation tool to make two PNG images and save them in this folder. Do not write code to draw them.
+
+Subject: GRAND AESTER, the gleaming white city of the Adherents, a devout people, for a Minecraft modpack. A walled city of white calcite and polished pale stone on a raised plateau above a river delta, laid out in concentric terraces climbing to a great white basilica-temple with a gilded dome and a tall lantern that holds a lens to the sky. Long colonnades, processional stairs, white bridges over canals, gold leaf on finials and doors, pale blue glass, cypress and olive trees, banners of white and gold. Clean, orderly, beautiful, faintly severe. Bright noon light. Original design; nothing from an existing game or film.
+
+1. concept.png: a painterly establishing shot from the approach road, 16:9, the whole city in frame.
+2. elevation.png: a clean orthographic three-quarter bird's-eye view of the central basilica-temple alone on a flat plain light-grey background, no text, crisp silhouette, square. This image will be turned into a 3D model.

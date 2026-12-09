@@ -91,6 +91,8 @@ def add(eff, ing):
         seconds=300, attribute=att("minecraft:player.sneaking_speed", 0.4))
     eff("moonstep_draught", D, 4, ["starmoss", "chicken_feather"], "Moonstep draught", "Half gravity: long, floating jumps",
         seconds=180, attribute=att("minecraft:generic.gravity", -0.04))
+    eff("soaring_draught", D, 4, ["stormbloom", "sugar"], "Soaring draught",
+        "Under open sky an updraft rises under your paraglider", seconds=180, custom=True)  # #2704
     eff("shrinking_draught", D, 3, ["truffle", "eel_slime"], "Shrinking draught", "Shrink to half size, to fit through one-block gaps",
         seconds=180, attribute=att("minecraft:generic.scale", -0.5, "add_multiplied_base"))
     eff("growing_draught", D, 5, ["truffle", "goat_milk"], "Growing draught", "Grow half again: longer reach and stride, a bigger target",

@@ -1,12 +1,15 @@
 package com.cybersicilian.exile_core.vanity;
 
+import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
+import com.cybersicilian.exile_core.vanity.dye.WarmthSync;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -43,8 +46,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Vanity: four places mirroring the armour column and a cape place, in every inventory menu (vanilla's, Exile's, a worn
- * backpack's), each view placing them by its {@link VanityLayout}. What is in them is drawn instead of the armour, but
+ * Vanity: four places mirroring the armour column, four beside them for what armour has no slot for (face, neck, waist,
+ * hands) and a cape place, in every inventory menu (vanilla's, Exile's, a worn backpack's), each view placing them by its
+ * {@link VanityLayout}. Any row can be hidden ({@link #toggle}): it then shows nothing, not even the armour under it. What is in them is drawn instead of the armour, but
  * it gives nothing; only clothes and cloaks resist what they resist there ({@code resist/Resistances}). Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and
  * pattern; clothes ({@link Clothes}) are worn in the other four. Items tagged {@code exile_core:vanity_only} are
  * cosmetics the gear rule keeps out of the armour slots: equipping one puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds
@@ -65,6 +69,8 @@ public final class Vanity {
             () -> new CloakItem(new Item.Properties().stacksTo(1).component(DataComponents.BASE_COLOR, DyeColor.WHITE)));
     public static final Supplier<RecipeSerializer<CloakRecipe>> CLOAK_RECIPE =
             SERIALIZERS.register("cloak", () -> new SimpleCraftingRecipeSerializer<>(CloakRecipe::new));
+    public static final Supplier<RecipeSerializer<CloakCutRecipe>> CLOAK_CUT_RECIPE =
+            SERIALIZERS.register("cloak_cut", () -> new SimpleCraftingRecipeSerializer<>(CloakCutRecipe::new));
 
     public static final TagKey<Item> VANITY_ONLY = TagKey.create(Registries.ITEM, id("vanity_only"));
     public static final TagKey<Item> CAPES = TagKey.create(Registries.ITEM, id("capes"));
@@ -80,13 +86,22 @@ public final class Vanity {
     public static void init(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
         ITEM_REG.register(modBus);
+        CloakItem.init(modBus);
         SERIALIZERS.register(modBus);
         Dyes.init(modBus);
+        WarmthSync.init(modBus);
         Clothes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
             for (DyeColor c : DyeColor.values()) e.accept(CloakItem.of(c));
         });
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToServer(VanityHidePayload.TYPE, VanityHidePayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) msg.apply(p);
+                }))
+                .playToServer(VanityOutfitPayload.TYPE, VanityOutfitPayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) msg.apply(p);
+                })));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(VanityPayload.TYPE, VanityPayload.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> msg.apply(ctx.player()))));
         NeoForge.EVENT_BUS.addListener(Vanity::onEquip);
@@ -95,6 +110,10 @@ public final class Vanity {
                 ToClient.send(watcher, VanityPayload.of(target));
             }
         });
+        // The owner's own hidden rows and outfit tab, for a client whose player is new (a join, a respawn, a new dimension).
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> sendOwn(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> sendOwn(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> sendOwn(e.getEntity()));
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.client.VanityClient.init(modBus);
     }
 
@@ -106,8 +125,8 @@ public final class Vanity {
     public static List<Slot> slots(Player owner, VanityLayout at, BooleanSupplier shut) {
         VanityContainer c = new VanityContainer(owner, shut);
         List<Slot> out = new ArrayList<>();
-        for (Place p : Place.values()) out.add(new VanitySlot(c, p, at.x(p, false), at.y(p)));
-        for (Place p : Place.values()) out.add(new DyeSlot(c, p, at.x(p, true), at.y(p)));
+        for (Place p : Place.values()) out.add(new VanitySlot(c, p, at.x(p, false), at.y(p), at.has(p)));
+        for (Place p : Place.values()) out.add(new DyeSlot(c, p, at.x(p, true), at.y(p), at.has(p)));
         return out;
     }
 
@@ -139,7 +158,7 @@ public final class Vanity {
         boolean look = stack.is(VANITY_ONLY) || stack.is(CAPES);
         if (!inBag || !look && !Dyes.fits(stack)) return null;
         for (Slot v : vanity) {
-            if ((look ? v instanceof VanitySlot : v instanceof DyeSlot) && !v.hasItem() && v.mayPlace(stack)) {
+            if ((look ? v instanceof VanitySlot : v instanceof DyeSlot) && v.isActive() && !v.hasItem() && v.mayPlace(stack)) {
                 v.setByPlayer(stack.split(1), ItemStack.EMPTY);
                 slot.setChanged();
                 return ItemStack.EMPTY;   // one per click: an empty return ends the menu's shift-click loop
@@ -148,23 +167,94 @@ public final class Vanity {
         return null;
     }
 
-    /** Whether {@code stack} may sit in place {@code p}: a cape on the back, anything wearable over its armour slot. */
+    /** The items a place beside the armour takes: {@code exile_core:clothes/<place>} (a mod adds its own there). */
+    public static TagKey<Item> tag(Place p) { return TagKey.create(Registries.ITEM, id("clothes/" + p.name().toLowerCase(java.util.Locale.ROOT))); }
+
+    /**
+     * Whether {@code stack} may sit in place {@code p}: a cape on the back, anything wearable over its armour slot, and
+     * in a place beside the armour what its tag holds.
+     */
     public static boolean fits(Place p, ItemStack stack, Player player) {
         if (stack.isEmpty()) return true;
+        if (barred(player, p)) return false;
         if (p == Place.CAPE) return stack.is(CAPES);
+        if (p.beside()) return stack.is(tag(p));
         return !stack.is(CAPES) && stack.canEquip(p.over, player);
     }
 
-    /** What to draw in armour slot {@code slot} of {@code player}: their vanity item there, else what they wear. */
+    /**
+     * What to draw in armour slot {@code slot} of {@code player}: their vanity item there, else what they wear; nothing
+     * while that row is hidden.
+     */
     public static ItemStack shown(Player player, EquipmentSlot slot, ItemStack worn) {
         Place p = Place.over(slot);
-        if (p == null) return worn;
-        ItemStack v = player.getData(ITEMS.get()).get(p);
+        if (p == null || barred(player, p)) return worn;
+        VanityItems items = player.getData(ITEMS.get());
+        if (items.hidden(p)) return ItemStack.EMPTY;
+        ItemStack v = items.get(p);
         return v.isEmpty() ? worn : v;
     }
 
-    /** The cloak on {@code player}'s back, or empty. */
-    public static ItemStack cape(Player player) { return player.getData(ITEMS.get()).get(Place.CAPE); }
+    /** What is shown in a vanity place, empty while its row is hidden (for the cape and the places beside the armour). */
+    public static ItemStack worn(Player player, Place p) {
+        VanityItems items = player.getData(ITEMS.get());
+        return items.hidden(p) || barred(player, p) ? ItemStack.EMPTY : items.get(p);
+    }
+
+    /**
+     * Whether {@code player}'s body takes nothing in place {@code p}: a place over an armour slot its species is bare in
+     * (BareBody). Such a place is not offered, takes nothing and draws nothing.
+     */
+    public static boolean barred(Player player, Place p) {
+        return p.over != null && BareBody.refuses(player, p.over);
+    }
+
+    /** Takes what a body can't wear off its barred places, and their row dyes, back to the bag (BareBody's tick). */
+    public static void shed(ServerPlayer player) {
+        VanityItems items = player.getData(ITEMS.get());
+        boolean off = false;
+        for (Place p : Place.values()) {
+            if (!barred(player, p)) continue;
+            for (int i : new int[] {p.ordinal(), VanityItems.dyeIndex(p)}) {
+                ItemStack s = items.all().get(i);
+                if (s.isEmpty()) continue;
+                items.set(i, ItemStack.EMPTY);
+                if (!player.getInventory().add(s) && !s.isEmpty()) player.drop(s, false);
+                off = true;
+            }
+        }
+        if (!off) return;
+        broadcast(player);
+        player.inventoryMenu.broadcastChanges();
+    }
+
+    /** The cloak on {@code player}'s back, or empty (also while the cape row is hidden). */
+    public static ItemStack cape(Player player) { return worn(player, Place.CAPE); }
+
+    /** Whether {@code player} hides row {@code p}. */
+    public static boolean hidden(Player player, Place p) { return player.getData(ITEMS.get()).hidden(p); }
+
+    /** Shows or hides a row, as everyone sees it. */
+    public static void toggle(ServerPlayer player, Place p) {
+        player.getData(ITEMS.get()).toggle(p);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, VanityPayload.of(player));
+    }
+
+    /**
+     * Wears outfit {@code outfit} (#2152): the worn one is put away whole and that one comes out, in one click, as
+     * everyone sees it. Anything it holds that the body can't wear now goes back to the bag ({@link #shed}).
+     */
+    public static void wearOutfit(ServerPlayer player, int outfit) {
+        if (!player.getData(ITEMS.get()).wearOutfit(outfit)) return;
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, VanityPayload.of(player));
+        player.inventoryMenu.broadcastChanges();
+        player.containerMenu.broadcastChanges();
+        shed(player);
+    }
+
+    private static void sendOwn(Player p) {
+        if (p instanceof ServerPlayer sp) ToClient.send(sp, VanityPayload.of(sp));
+    }
 
     /** Puts {@code stack} in a vanity place, as everyone sees it; returns what was there. */
     public static ItemStack wear(ServerPlayer player, Place p, ItemStack stack) {
@@ -196,7 +286,7 @@ public final class Vanity {
             Cue.done(player.serverLevel(), player.blockPosition());
         } else {
             toBag.accept(moved);
-            Cue.no(player);
+            Cue.no(player, Why.FULL);
         }
     }
 }

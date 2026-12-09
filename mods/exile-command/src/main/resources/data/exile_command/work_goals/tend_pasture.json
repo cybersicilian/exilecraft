@@ -1,0 +1,11 @@
+{
+  "handler": "raise",
+  "trades": [
+    "shepherd"
+  ],
+  "priority": 110,
+  "priority_random": 10,
+  "tool": "shears",
+  "max_per_place": 2,
+  "icon": "minecraft:white_wool"
+}

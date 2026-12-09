@@ -16,6 +16,10 @@
     "pedestal": ["supplementaries:pedestal", {"block": "minecraft:chiseled_deepslate", "fallback": true}],
     "pot": ["supplementaries:urn", "handcrafted:terracotta_wide_pot", "handcrafted:terracotta_thin_pot", "minecraft:decorated_pot", {"block": "minecraft:decorated_pot", "fallback": true}],
     "sconce_cold": [{"block": "supplementaries:sconce_wall_soul", "state": {"lit": "true"}}, {"block": "minecraft:soul_wall_torch", "fallback": true}],
-    "side_table": ["handcrafted:dark_oak_side_table", {"block": "minecraft:dark_oak_planks", "fallback": true}]
+    "side_table": ["handcrafted:dark_oak_side_table", {"block": "minecraft:dark_oak_planks", "fallback": true}],
+    "lodge_bed": [{"block": "handcrafted:spruce_fancy_bed", "state": {"shape": "single", "occupied": "false"}}, {"block": "minecraft:brown_bed", "fallback": true}],
+    "lodge_nightstand": ["handcrafted:spruce_nightstand", {"block": "minecraft:barrel", "fallback": true}],
+    "lodge_table": [{"block": "handcrafted:spruce_table", "state": {"color": "none"}}, {"block": "minecraft:spruce_slab", "state": {"type": "top"}, "fallback": true}],
+    "lodge_bench": ["handcrafted:spruce_dining_bench", {"block": "minecraft:spruce_slab", "fallback": true}]
   }
 }

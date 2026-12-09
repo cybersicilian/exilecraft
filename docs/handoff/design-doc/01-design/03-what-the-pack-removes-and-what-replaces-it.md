@@ -21,7 +21,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 
 ### Storage
 
-Placeable blocks take real space, as in Eco. Chests, barrels, shulker boxes, backpacks, Create vaults and AE2 cells hold only items you can't place. Blocks go in two places:
+Placeable blocks take real space, as in Eco. Chests, barrels, shulker boxes, placed backpacks, Create vaults and AE2 cells hold only items you can't place. A worn backpack is carried inventory and carries blocks, like your own rows. Blocks go in two places:
 
 - **Stockpiles.** A marked floor area where blocks stack as real blocks, a few high. Small stockpiles come at Act 0, and bigger and taller ones come with Construction levels.
 - **Storehouses.** Multiblock warehouses from Act 3 that hold blocks densely, but still take up floor space in proportion to what they hold.
@@ -48,7 +48,7 @@ Crafting happens at physical stations, as in Eco, and each station belongs to a 
 | Workbench (Act 0) | Construction | Basic tools' handles, baskets, the first stations |
 | Carpentry bench | Construction | Wood parts, furniture, frames |
 | Masonry table | Construction | Cut stone, bricks, chiseled blocks |
-| Loom and tailoring table | Farming | Cloth, rope, bandages, pack frames |
+| Loom and tailoring table | Farming | Cloth, rope, bandages, backpacks and their upgrades |
 | Kitchen stations (Farmer's Delight) | Cooking | Meals |
 | Forge, anvil and Tinkers stations | Smithing | Gear, through the forging step |
 | Engineering bench | Engineering | Create parts, machine parts, multiblock controllers |
@@ -178,17 +178,21 @@ Vehicles carry goods and do work, as in Eco, and you build them yourself. There'
 
 ### Inventory
 
-Your inventory grows with the acts, so carrying more is something you earn:
+Your inventory grows with the acts, so carrying more is something you earn. The growth is the backpack (Ian, 28 Nov 2026: "Backpacks can be accessories, we do like Sophisticated Backpacks"): one Sophisticated backpack, worn in the Curios back slot, is the one system that grows what you carry. It takes the back, not the chest, so Tinkers armour still goes on the chest; the back holds a backpack or wings, not both. Pocket perks open more of your own rows too.
 
 | When | Slots | From |
 | --- | --- | --- |
 | Act 0 | Hotbar plus one row (18) | Your start |
-| Act 1 | A second row (27) | A leather-and-brass pack frame, made with the Tuned Core |
-| Act 4 | A third row (36, vanilla's full inventory) | A riveted frame made with the Keeper's Crucible |
-| Act 7 | A fourth row (45) | A pack with a Nether Star alloy frame |
-| Act 9 | A fifth row (54) | A space-tier pack with dimensional pockets |
+| Act 1 | A second row (27) | The Backpack (9 slots): leather, string, iron and the Tuned Core, sewn at the loom |
+| Act 4 | A third row (36, vanilla's full inventory) | The Iron Backpack (18 slots, 2 upgrade slots), made with the Keeper's Crucible |
+| Act 7 | A fourth row (45) | The Diamond Backpack (27 slots, 4 upgrade slots): brass and a Nether Star |
+| Act 9 | A fifth row (54) | The Netherite Backpack (36 slots, 6 upgrade slots): Prometheum and dimensional pockets |
 
-Curios slots (accessories) grow separately, from 3 to 6, as the plan says. Exploration and Construction perks add a few slots that hold only one kind of thing, like a block slot or an ore slot, so skills matter too. Backpacks follow the chest rule: they carry items you can't place, never blocks.
+The copper and gold backpacks fold into the next tier, and stack upgrades are cut: a bigger stack is a number, not a verb. A backpack is crafted only; none come in chest loot or on mobs. Only the worn backpack runs its upgrades. With it on, the inventory key opens the backpack's own screen, with your body (armour, offhand, your own grid, accessories) above its rows.
+
+**Upgrades** (Ian's rulings, #95 and #1369). Each is a verb, and its advanced version is folded into the base one. Kept: pickup, filter, deposit, restock, refill, magnet (Act 3), tank and pump (finite fluids), jukebox, tool swapper, void (Act 4) and compacting (Act 3, paid in Resonium as drawers are). The crafting upgrade is your own grid, 2x2 as made and 4x4 upgraded, sized by the same CraftGrid rules as the stations. The feeding upgrade picks the most varied food, so it respects calories and meal variety. The smoking upgrade burns fuel from the one fuels table in MJ. Cut: smelting, auto-smelting and blasting (the hearth is the one smelter), anvil, smithing and stonecutter (stations stay physical), alchemy, battery (Oritech stores power), experience pump, mob catcher, everlasting (the gravestone keeps your things), inception and infinity.
+
+Curios slots (accessories) grow separately, from 3 to 6, as the plan says. Exploration and Construction perks add a few slots that hold only one kind of thing, like a block slot or an ore slot, so skills matter too. A worn backpack is carried inventory, so it carries blocks. A placed backpack follows the chest rule: it holds only items you can't place.
 
 ### Finite world
 

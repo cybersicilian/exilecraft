@@ -13,9 +13,11 @@ import net.neoforged.neoforge.client.event.RegisterDimensionTransitionScreenEven
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
- * The terrain screen between the overworld and the Welkin. Inside the deck it never opens (docs/welkin.md, "The
- * crossing"): the whiteout hides the change, held keys stay held, and the player waits in cloud for their chunk as
- * vanilla's player always does. Any other way between the two (a command, a teleport) shows it as usual.
+ * The terrain screen between the overworld and the Welkin. Inside the cloud it never opens (docs/welkin.md, "The
+ * crossing"): the same terrain stands on both sides, held keys stay held, and the far side's chunks are ready before
+ * the player arrives ({@code SkyCrossing.ready}). The window runs from where the fog starts to close to where it is
+ * open again, so a fast flyer who overshoots the crossing still skips it. Any other way between the two (a command, a
+ * teleport) shows it as usual.
  */
 public final class DeckCrossingScreen extends ReceivingLevelScreen {
     private DeckCrossingScreen(BooleanSupplier received, Reason reason) {
@@ -38,7 +40,7 @@ public final class DeckCrossingScreen extends ReceivingLevelScreen {
         static void opening(ScreenEvent.Opening event) {
             var player = Minecraft.getInstance().player;
             if (event.getNewScreen() instanceof DeckCrossingScreen && player != null
-                    && player.getY() > Welkin.DECK_BASE && player.getY() < Welkin.SEA_TOP) {
+                    && player.getY() > Welkin.FOG_BELOW && player.getY() < Welkin.FOG_ABOVE) {
                 event.setCanceled(true);
             }
         }

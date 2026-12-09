@@ -6,6 +6,7 @@
     "minecraft:deepslate_bricks",
     "minecraft:nether_bricks",
     "minecraft:polished_blackstone_bricks",
+    "#exile_core:machine_cores",
     {
       "id": "tconstruct:seared_bricks",
       "required": false

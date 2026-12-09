@@ -63,9 +63,16 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
      * @param broad    the same for a broad one
      * @param z        where it is painted: lower under higher
      * @param view     what of the body its choices are shown on: {@code head}, {@code body} or {@code back}
+     * @param firm     how firm its boxes are: a box is cut round the boxes of a firmer part worn with it (0: never cut,
+     *                 cuts nothing; docs/characters.md, Boxes)
      */
     public record Slot(String id, String name, String palette, String follows, boolean required, int slender, int broad,
-                       int z, String view) {}
+                       int z, String view, int firm) {
+        public Slot(String id, String name, String palette, String follows, boolean required, int slender, int broad,
+                    int z, String view) {
+            this(id, name, palette, follows, required, slender, broad, z, view, 0);
+        }
+    }
 
     /** How a part's layer is coloured: as drawn, by the pick's colour, or by the skin's. */
     public enum Tint { NONE, COLOUR, TONE }
@@ -82,18 +89,41 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
         public Shape { layers = List.copyOf(layers); }
     }
 
-    /** A shape as a look wears it: the slot it fills, its id, and its texture's layers, coloured. */
-    public record Worn(String slot, String shape, Layers layers) {}
+    /** A shape as a look wears it: the slot it fills, its id, its texture's layers, coloured, and its slot's firmness. */
+    public record Worn(String slot, String shape, Layers layers, int firm) {
+        public Worn(String slot, String shape, Layers layers) { this(slot, shape, layers, 0); }
+    }
+
+    /**
+     * The shapes {@code w} is cut round among those drawn with it: those of firmer slots, so that hair parts round a horn
+     * and a beard round a snout instead of passing through them (docs/characters.md, Boxes).
+     */
+    /** A worn garment's firmness: hair and beards part round its boxes, and they part round tails, backs, faces, ears, horns. */
+    public static final int CLOTHES_FIRM = 3;
+
+    /** A garment's shape as something worn among a look's parts, to cut and be cut by them. */
+    public static Worn garment(String shape) { return new Worn("clothes", shape, new Layers("", List.of()), CLOTHES_FIRM); }
+
+    public static List<String> around(Worn w, List<Worn> drawn) {
+        if (w.firm() <= 0) return List.of();
+        return drawn.stream().filter(o -> o.firm() > w.firm()).map(Worn::shape).toList();
+    }
 
     /**
      * Something that fills a slot: painted on the body as its layers in order, and standing on it as its shape;
-     * {@code species} may wear it (empty: any).
+     * {@code species} may wear it (empty: any). A {@code build} (a physique) is multiplied into the species' own.
      */
-    public record Part(String id, String name, String slot, List<String> species, List<PartLayer> layers, Shape shape) {
+    public record Part(String id, String name, String slot, List<String> species, List<PartLayer> layers, Shape shape,
+                       Build build) {
         public Part {
             species = List.copyOf(species);
             layers = List.copyOf(layers);
             if (shape == null) shape = Shape.NONE;
+            if (build == null) build = Build.HUMAN;
+        }
+
+        public Part(String id, String name, String slot, List<String> species, List<PartLayer> layers, Shape shape) {
+            this(id, name, slot, species, layers, shape, Build.HUMAN);
         }
 
         boolean fits(String who) { return species.isEmpty() || species.contains(who); }
@@ -166,6 +196,14 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
     /** What marks a species' body. */
     public Form form(String species) { return find(forms, species, Form::species).orElseGet(() -> Form.plain(species)); }
 
+    /** How a look is built: its species' build, times what its picks change (a physique); the own skin keeps the species'. */
+    public Build build(String species, Appearance a) {
+        Build b = form(species).build();
+        if (a == null || a.own()) return b;
+        for (Slot slot : slots) b = b.times(part(slot.id(), a.pick(slot.id()).part()).map(Part::build).orElse(Build.HUMAN));
+        return b;
+    }
+
     /** Whether a species can wear a built look at all here (the kit has a tone for it). */
     public boolean dresses(String species) { return !tones(species).isEmpty(); }
 
@@ -193,7 +231,8 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
         List<Worn> out = new ArrayList<>();
         for (Slot slot : slots) {
             part(slot.id(), a.pick(slot.id()).part()).map(Part::shape).filter(s -> !s.id().isEmpty())
-                    .ifPresent(s -> out.add(new Worn(slot.id(), s.id(), new Layers("", painted(s.layers(), slot, a, tone)))));
+                    .ifPresent(s -> out.add(new Worn(slot.id(), s.id(), new Layers("", painted(s.layers(), slot, a, tone)),
+                            slot.firm())));
         }
         return out;
     }

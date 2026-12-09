@@ -606,10 +606,10 @@
     },
     {
       "id": "bits_n_bobs:large_nixie_tube",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -738,10 +738,10 @@
     },
     {
       "id": "bits_n_bobs:nixie_board",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -58150,7 +58150,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "copycats:copycat_glass_fluid_pipe",
@@ -58848,18 +58848,18 @@
     },
     {
       "id": "createdeco:blue_andesite_lamp",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:blue_brass_lamp",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -58896,26 +58896,26 @@
     },
     {
       "id": "createdeco:blue_copper_lamp",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:blue_industrial_iron_lamp",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:blue_iron_lamp",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -58933,10 +58933,10 @@
     },
     {
       "id": "createdeco:blue_zinc_lamp",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -59133,10 +59133,10 @@
     },
     {
       "id": "createdeco:copper_sheet_metal",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -59945,10 +59945,10 @@
     },
     {
       "id": "createdeco:green_andesite_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -59961,10 +59961,10 @@
     },
     {
       "id": "createdeco:green_copper_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -60287,10 +60287,10 @@
     },
     {
       "id": "createdeco:locked_andesite_door",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -60303,10 +60303,10 @@
     },
     {
       "id": "createdeco:locked_copper_door",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -60946,10 +60946,10 @@
     },
     {
       "id": "createdeco:red_andesite_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -60962,10 +60962,10 @@
     },
     {
       "id": "createdeco:red_copper_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -61636,10 +61636,10 @@
     },
     {
       "id": "createdeco:yellow_copper_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -93787,18 +93787,18 @@
     },
     {
       "id": "dndecor:amethyst_crushing_wheel",
-      "act": 1,
+      "act": 2,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "dndecor:amethyst_millstone",
-      "act": 1,
+      "act": 2,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
@@ -93864,18 +93864,18 @@
     },
     {
       "id": "dndecor:andesite_frontlight",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "dndecor:andesite_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -94652,18 +94652,18 @@
     },
     {
       "id": "dndecor:copper_frontlight",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "dndecor:copper_lamp",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -103295,6 +103295,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:disco_ball",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_legends:display_case",
       "act": 0,
       "change": "keep"
@@ -103302,6 +103307,11 @@
     {
       "id": "exile_legends:headstone",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:lawn_flamingo",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -103361,10 +103371,10 @@
     },
     {
       "id": "fairylights:candle_lantern",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -104270,18 +104280,18 @@
     },
     {
       "id": "framedblocks:framed_fancy_powered_rail",
-      "act": 1,
+      "act": 2,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "framedblocks:framed_fancy_powered_rail_slope",
-      "act": 1,
+      "act": 2,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -104566,10 +104576,10 @@
     },
     {
       "id": "framedblocks:framed_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -104904,10 +104914,10 @@
     },
     {
       "id": "framedblocks:framed_powered_rail_slope",
-      "act": 1,
+      "act": 2,
       "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -106414,122 +106424,122 @@
     },
     {
       "id": "handcrafted:acacia_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -106550,122 +106560,122 @@
     },
     {
       "id": "handcrafted:bamboo_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:bamboo_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -106678,18 +106688,18 @@
     },
     {
       "id": "handcrafted:bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:berry_jam_jar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -106886,34 +106896,34 @@
     },
     {
       "id": "handcrafted:blue_glazed_medium_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:blue_glazed_thick_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:blue_glazed_thin_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:blue_glazed_wide_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -106982,122 +106992,122 @@
     },
     {
       "id": "handcrafted:cherry_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:cherry_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107246,122 +107256,122 @@
     },
     {
       "id": "handcrafted:dark_oak_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:dark_oak_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107438,10 +107448,10 @@
     },
     {
       "id": "handcrafted:frozen_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107542,138 +107552,138 @@
     },
     {
       "id": "handcrafted:jungle_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:jungle_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:kitchen_hood",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:kitchen_hood_pipe",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107742,122 +107752,122 @@
     },
     {
       "id": "handcrafted:mangrove_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:mangrove_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107998,10 +108008,10 @@
     },
     {
       "id": "handcrafted:oven",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -108086,18 +108096,18 @@
     },
     {
       "id": "handcrafted:red_sandstone_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:red_sandstone_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -108166,122 +108176,122 @@
     },
     {
       "id": "handcrafted:spruce_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_chair",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_corner_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_couch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_cupboard",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_desk",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_dining_bench",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_fancy_bed",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_nightstand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_pillar_trim",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_side_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:spruce_table",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -108542,34 +108552,34 @@
     },
     {
       "id": "handcrafted:white_glazed_medium_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:white_glazed_thick_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:white_glazed_thin_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "handcrafted:white_glazed_wide_pot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -112738,18 +112748,18 @@
     },
     {
       "id": "mcwdoors:oak_cottage_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_four_panel_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -112783,18 +112793,18 @@
     },
     {
       "id": "mcwdoors:oak_mystic_door",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_nether_door",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "chipped:carpenters_table"
     },
     {
@@ -112804,42 +112814,42 @@
     },
     {
       "id": "mcwdoors:oak_stable_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_stable_head_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_swamp_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_tropical_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_waffle_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -114413,10 +114423,10 @@
     },
     {
       "id": "mcwfences:oak_wired_fence",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -124942,114 +124952,114 @@
     },
     {
       "id": "mcwroofs:acacia_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:acacia_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -125110,170 +125120,170 @@
     },
     {
       "id": "mcwroofs:bamboo_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_mosaic_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:bamboo_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -125470,58 +125480,58 @@
     },
     {
       "id": "mcwroofs:black_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:black_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -125710,58 +125720,58 @@
     },
     {
       "id": "mcwroofs:blue_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:blue_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -125886,58 +125896,58 @@
     },
     {
       "id": "mcwroofs:brown_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:brown_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -126006,114 +126016,114 @@
     },
     {
       "id": "mcwroofs:cherry_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:cherry_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -126286,58 +126296,58 @@
     },
     {
       "id": "mcwroofs:cyan_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:cyan_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -126406,114 +126416,114 @@
     },
     {
       "id": "mcwroofs:dark_oak_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:dark_oak_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -126806,58 +126816,58 @@
     },
     {
       "id": "mcwroofs:gray_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:gray_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -126990,58 +127000,58 @@
     },
     {
       "id": "mcwroofs:green_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:green_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -127382,170 +127392,170 @@
     },
     {
       "id": "mcwroofs:jungle_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:jungle_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:light_blue_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_blue_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -127622,58 +127632,58 @@
     },
     {
       "id": "mcwroofs:light_gray_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:light_gray_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -127806,58 +127816,58 @@
     },
     {
       "id": "mcwroofs:lime_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:lime_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -127926,58 +127936,58 @@
     },
     {
       "id": "mcwroofs:magenta_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:magenta_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -128046,114 +128056,114 @@
     },
     {
       "id": "mcwroofs:mangrove_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:mangrove_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -128382,58 +128392,58 @@
     },
     {
       "id": "mcwroofs:orange_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:orange_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -128502,58 +128512,58 @@
     },
     {
       "id": "mcwroofs:pink_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:pink_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -128678,58 +128688,58 @@
     },
     {
       "id": "mcwroofs:purple_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:purple_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -128806,58 +128816,58 @@
     },
     {
       "id": "mcwroofs:red_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -128918,58 +128928,58 @@
     },
     {
       "id": "mcwroofs:red_sandstone_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:red_sandstone_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -129102,114 +129112,114 @@
     },
     {
       "id": "mcwroofs:spruce_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_planks_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "mcwroofs:spruce_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -129502,58 +129512,58 @@
     },
     {
       "id": "mcwroofs:white_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:white_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -129678,58 +129688,58 @@
     },
     {
       "id": "mcwroofs:yellow_concrete_attic_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_top_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_upper_lower_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "mcwroofs:yellow_concrete_upper_steep_roof",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -132667,18 +132677,18 @@
     },
     {
       "id": "mcwtrpdoors:oak_beach_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_blossom_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -132691,18 +132701,18 @@
     },
     {
       "id": "mcwtrpdoors:oak_cottage_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_four_panel_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -132715,10 +132725,10 @@
     },
     {
       "id": "mcwtrpdoors:oak_mystic_trapdoor",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "chipped:carpenters_table"
     },
     {
@@ -132739,18 +132749,18 @@
     },
     {
       "id": "mcwtrpdoors:oak_swamp_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_tropical_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -136857,34 +136867,34 @@
     },
     {
       "id": "stoneworks:cobbled_red_sandstone",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:cobbled_red_sandstone_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:cobbled_red_sandstone_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:cobbled_red_sandstone_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -137123,18 +137133,18 @@
     },
     {
       "id": "stoneworks:cracked_red_sandstone_bricks",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:cracked_red_sandstone_tiles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -138378,34 +138388,34 @@
     },
     {
       "id": "stoneworks:mossy_cobbled_red_sandstone",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_cobbled_red_sandstone_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_cobbled_red_sandstone_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_cobbled_red_sandstone_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -138762,34 +138772,34 @@
     },
     {
       "id": "stoneworks:mossy_red_sandstone_brick_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_red_sandstone_brick_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_red_sandstone_brick_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:mossy_red_sandstone_bricks",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -139658,138 +139668,138 @@
     },
     {
       "id": "stoneworks:red_sandstone_paver_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_paver_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_paver_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_pavers",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_plate_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_plate_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_plate_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_plates",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_shingle_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_tile_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_tile_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_tile_wall",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
       "id": "stoneworks:red_sandstone_tiles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {

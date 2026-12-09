@@ -9,6 +9,7 @@ import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.factory_component.biomass_burner.BiomassBurnerBlock;
 import io.github.stainlessstasis.satiscraftory.factory_component.miner.MinerBlock;
 import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerPoleBlock;
+import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerTowerBlock;
 import io.github.stainlessstasis.satiscraftory.registry.SCGeneratorTypes;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlock;
 import net.minecraft.world.item.Item;
@@ -25,6 +26,15 @@ public class SCBlocks {
     public static final DeferredBlock<BeltBlock> BELT_MK2 = registerBelt("belt_mk2", 2f/20);   // 120/min
     public static final DeferredBlock<BeltBlock> BELT_MK3 = registerBelt("belt_mk3", 4.5f/20); // 270/min
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE_MK1 = registerPowerPole("power_pole_mk1");
+    // Exilecraft (#1351): the steel transmission tower, for 128-block spans tower to tower.
+    public static final DeferredBlock<PowerTowerBlock> POWER_TOWER = BLOCKS.registerBlock("power_tower",
+            PowerTowerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3f)
+                    .noOcclusion()
+                    .isViewBlocking((unused, unused2, unused3) -> false)
+    );
     public static final DeferredBlock<GeneratorBlock> BIOMASS_BURNER = BLOCKS.registerBlock("biomass_burner",
             properties -> new BiomassBurnerBlock(properties, SCGeneratorTypes.BIOMASS, PowerUnits.fromSatisfactoryMw(30)),
             BlockBehaviour.Properties.of()

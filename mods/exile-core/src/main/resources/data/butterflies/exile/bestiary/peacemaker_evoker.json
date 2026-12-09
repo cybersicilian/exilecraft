@@ -2,7 +2,7 @@
   "entity": "butterflies:peacemaker_evoker",
   "kind": "monster",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "minecraft:overworld"
   ],

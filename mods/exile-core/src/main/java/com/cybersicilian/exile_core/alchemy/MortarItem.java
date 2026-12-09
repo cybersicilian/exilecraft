@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -29,10 +30,14 @@ public class MortarItem extends Item {
         ItemStack mortar = player.getItemInHand(hand);
         InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack ing = player.getItemInHand(other);
+        // its how-to card, the first time it is used at all (an empty other hand included): #1885
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_core:mortar", mortar);
+        }
         if (ing.isEmpty()) return InteractionResultHolder.pass(mortar);
         if (!level.isClientSide()) {
             if (AlchemyTables.ingredientFor(ing) == null) {
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, Why.WRONG_TOOL);
                 return InteractionResultHolder.fail(mortar);
             }
             float before = grind(ing);

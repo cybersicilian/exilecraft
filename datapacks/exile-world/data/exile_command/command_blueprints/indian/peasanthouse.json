@@ -1,0 +1,695 @@
+{
+ "style": "indian",
+ "id": "peasanthouse",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 4,
+ "trades": [
+  "farmer"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/a_0",
+     "size": [
+      8,
+      6,
+      11
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        4
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        5
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        3,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        4,
+        2,
+        10
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/a_1",
+     "size": [
+      8,
+      6,
+      11
+     ],
+     "priority": 40,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/peasanthouse/a_2",
+     "size": [
+      8,
+      6,
+      11
+     ],
+     "priority": 35,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/peasanthouse/a_3",
+     "size": [
+      8,
+      7,
+      11
+     ],
+     "priority": 30,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/a_4",
+     "size": [
+      8,
+      7,
+      11
+     ],
+     "priority": 25,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        3
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        4
+       ],
+       "facing": "west"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "variant": "b",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_0",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        1,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        2,
+        2,
+        6
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_1",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_2",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 190,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_3",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 180,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "furnace",
+       "pos": [
+        2,
+        1,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "animal",
+       "pos": [
+        2,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "animal",
+       "pos": [
+        2,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "animal",
+       "pos": [
+        3,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "animal",
+       "pos": [
+        4,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        5
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_4",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 85,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 5,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/peasanthouse/b_5",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 80,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  },
+  {
+   "variant": "c",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_0",
+     "size": [
+      12,
+      6,
+      9
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        1,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        3,
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        0,
+        2,
+        6
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_1",
+     "size": [
+      12,
+      6,
+      9
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        7
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_2",
+     "size": [
+      12,
+      6,
+      9
+     ],
+     "priority": 190,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_3",
+     "size": [
+      12,
+      6,
+      9
+     ],
+     "priority": 180,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "animal",
+       "pos": [
+        7,
+        1,
+        2
+       ]
+      },
+      {
+       "kind": "animal",
+       "pos": [
+        9,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        10,
+        1,
+        4
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_4",
+     "size": [
+      12,
+      6,
+      9
+     ],
+     "priority": 85,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 5,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/peasanthouse/c_5",
+     "size": [
+      12,
+      7,
+      9
+     ],
+     "priority": 80,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "chicken",
+      "oven"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

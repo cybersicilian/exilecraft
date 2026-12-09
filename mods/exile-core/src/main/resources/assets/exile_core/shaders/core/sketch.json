@@ -80,6 +80,14 @@
         0.15,
         1.0
       ]
+    },
+    {
+      "name": "Wash",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
     }
   ]
 }

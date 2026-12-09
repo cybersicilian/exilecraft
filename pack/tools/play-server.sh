@@ -57,6 +57,7 @@ set_key server.properties server-port "$PORT"
 set_key server.properties level-name "$LEVEL"
 set_key server.properties allow-flight true        # gliders, jetpacks and contraptions
 set_key server.properties max-tick-time -1         # a busy Mac must not trip the watchdog
+set_key server.properties region-file-compression lz4  # chunks load and save faster than deflate (larger files)
 set_key server.properties motd "Exilecraft playtest $(git -C "$ROOT" rev-parse --short HEAD)"
 set_key config/e4mc/e4mc.toml hostEnabled false
 set_key config/e4mc/e4mc.toml dialtoneHostEnabled false

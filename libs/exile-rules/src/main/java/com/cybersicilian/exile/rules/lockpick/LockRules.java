@@ -51,6 +51,38 @@ public final class LockRules {
         return t >= DUSK && t < DAWN;
     }
 
+    /**
+     * What a lock is to one player right now (#1449): what the look-at panel says of it, whether the padlock is drawn,
+     * and whether their client refuses the door before the server does.
+     */
+    public enum Access {
+        /** They hold its key: its owner, or on a player owner's team. */
+        YOURS,
+        /** They picked it, and it is still open to them. */
+        PICKED,
+        /** A town lock, open by day. */
+        OPEN,
+        /** Shut against them; a pick may open it. */
+        SHUT,
+        /** A player's lock, shut against them; no pick fits. */
+        BARRED;
+
+        /** Whether it keeps them out. */
+        public boolean keepsOut() { return this == SHUT || this == BARRED; }
+    }
+
+    /**
+     * The lock's {@link Access} for a player: {@code key} when they hold it, {@code picked} while their pick's pass
+     * lasts, then by the hour ({@link #shut}) and whether it is a player's lock. Keeps them out exactly when Exile
+     * Core's {@code Locks.keepsOut} does (creative and spectators aside).
+     */
+    public static Access access(boolean playerLock, boolean nightly, boolean key, boolean picked, long dayTime) {
+        if (key) return Access.YOURS;
+        if (picked) return Access.PICKED;
+        if (!shut(nightly, dayTime)) return Access.OPEN;
+        return playerLock ? Access.BARRED : Access.SHUT;
+    }
+
     /** Durability a pick loses from this lift: the lock's wear when the pins dropped, else none. */
     public static int wear(LockTier tier, PickSession.Feel feel) {
         return feel.dropped() ? tier.wear : 0;

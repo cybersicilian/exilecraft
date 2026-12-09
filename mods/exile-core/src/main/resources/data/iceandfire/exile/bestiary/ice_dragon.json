@@ -1,0 +1,17 @@
+{
+  "entity": "iceandfire:ice_dragon",
+  "kind": "boss",
+  "act": 5,
+  "habitat": [
+    "iceandfire:ice_dragon_cave",
+    "iceandfire:ice_dragon_roost"
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.ice_dragon.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.ice_dragon.behaviour"
+}

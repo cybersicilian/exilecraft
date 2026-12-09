@@ -23,6 +23,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
 | Disaster relief: stores spoil, Safety falls, relief asks go up, helpers are remembered | Legends `relief/` ([weather.md](weather.md)) | Built |
+| The muster reads the walls: one `RaidRole` list for invasions; an edge survey that reads eight stretches of a town (wall height, hard or soft, lip, footing, guns); each wave after the first strikes the least-ready side; the herald names the specialists coming; an opt-in `muster` block buys waves from a threat budget | exile-rules `defence/` (`RaidRole`, `Front`, `EdgeWalk`, `WeakPoints`, `Muster`, `Approach`); Legends `raids/defence/WallSurvey`, `raids/invasion/InvasionMuster`, tag `#exile_legends:defence_turrets` | Built 2026-12-02 (below); JUnit run outside Gradle; `WallSurveyGameTest` unrun; no shipped invasion uses `muster` yet. Plan: [plans/tower-defence-deepening.md](plans/tower-defence-deepening.md) |
 
 What is missing: only one invasion, attackers that only test one thing (is the wall hard?), nothing an invasion
 leaves behind but a flag, and no defence piece made for a particular threat.
@@ -60,12 +61,75 @@ thing.
 | Fighter | Marches on the target and fights what it meets | Built |
 | Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
 | Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall; none lands behind a harbour boom | Built (#1172, boom #1295), the Wreckers, Act 4 |
-| Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
-| Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
-| Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
-| Arsonist | Throws fire at flammable blocks in range | Cinder Host, Act 5 |
-| Flier | Flies over walls; dives at whoever stands in the open | Storm Night, Act 5 |
+| Climber | Climbs any wall face; it can't climb past an overhang | Built (#1906); Shard Brood, Act 2 |
+| Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Built (#1906); Undermining, Act 3 |
+| Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Built (#1906); Gleaning, Act 4 |
+| Arsonist | Throws fire at flammable blocks in range | Built (#1906); Cinder Host, Act 5 |
+| Flier | Flies over walls; dives at whoever stands in the open | Marches at its weak point (#1906); a mob that can't fly marches as a fighter; Storm Night, Act 5 |
 | Bombard | Sets up 40 to 64 blocks out behind a shield bearer and shells the walls | Starfall Muster, Act 8 |
+
+**Built (2026-12-02): one list.** exile-rules' `defence/RaidRole` holds every role above plus the line's `ranged`
+(archers) and `shield` (shield bearers), and `erupter` (biters, #1327). Invasion files name roles from it
+(`"role": "climber"`); an unknown role fails the file.
+
+**Built (2026-12-03): roles on any mob, shared with the bands (#1906).** A raider's role is a set of goals put on
+whatever mob carries it (Legends `raids/roles/`, `RaiderRoles`), kept in its persistent data so it survives a reload.
+The nightly bands use the same list now (`RaidDirector.Role` is retired; a force file's `melee` and `shielded` keys
+read as fighter and shield), so a leader's Trick and an invasion's role are one thing.
+
+- **Each marches at its weak point.** Five bearings are read across the side the wave or band comes from (exile-rules
+  `Assault`, `EdgeWalk.meet`); each role aims two blocks outside the stretch it pulls hardest toward, then marches on
+  the target. Stuck at something it can't walk past, its role works it.
+- **Climbers** climb the face they press against, whatever mob they are; a lip is a ceiling they hang under. They
+  are heard and seen climbing: a scrape in the block's own sound and grit falling off the face.
+- **Sappers** tunnel: straight through what is softer than stone bricks, down beside what is harder, along under the
+  wall and up past it. Three courses of hard footing, or water or lava, stop them. Each block takes time, cracks and
+  sounds; underground, a low rumble and the ground's dust rise over the tunnel, so a defender who looks can follow
+  it. Every block dug is told to `RaiderRoles.onDig` listeners (the listening drum, #1907).
+- **Breachers** break doors, planks and glass in front of them, as before.
+- **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
+  biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.
+  The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
+- **Fire-throwers** throw a fire charge every four seconds at something that burns, once near the town.
+- **Archers** of any kind keep 6 to 14 blocks off and shoot, unless the mob shoots its own way (skeletons, and the
+  `#exile_legends:own_ranged` entity tag: the biters' spitters).
+- **Shield bearers** turn shots that come at them from in front (within 60 degrees); from the side or behind they hit,
+  so the answer is to flank them. This replaced the bands' three-in-four chance from any side.
+- Landers and erupters keep their own arrival; bombards are not built yet.
+
+`RoleGameTest` (written, not run): a climber tops a lipless four-high wall and hangs under a lipped one; a sapper digs
+through earth and stops at a stone-brick footing three deep; a thief lifts a stack and drops it when killed; a
+climbers band's climber gets the same goal.
+
+**Built (2026-12-02): the muster reads the walls.** Three steps, each in exile-rules with no Minecraft types:
+
+1. **The edge survey** (`EdgeWalk`, Legends' `WallSurvey`). Eight bearings, an eighth of a turn apart from the
+   herald's side, each walked in from the muster ring (48 blocks) toward the hall (6 blocks) the way a mob walks: it
+   steps up one block, drops into ditches, floats on water, and stops at the first thing it can't pass. That thing is
+   the stretch's front: its height (1.5 blocks or more is a wall; a fence counts), whether every block is too tough
+   for a breacher (stone holds, planks don't), whether a block juts out over the outer face at the top (a lip), how
+   many blocks under it are too tough to dig (stone bricks or tougher, water or lava; up to 3), and how many turrets
+   (`#exile_legends:defence_turrets`: the pack's, MineTorio's, Guardian Beam's) cover its top. Trees are walked
+   round. Unloaded ground reads open. Loaded chunks only; nothing is generated.
+2. **Weak points** (`WeakPoints`). Each role's pull, 0 to 1, toward each stretch: climbers to a wall with no lip,
+   breachers to a soft one, sappers to a shallow footing, fighters and archers to where the fewest guns are, shield
+   bearers to where the most are. Roles with nothing to read yet (thieves, fire-throwers, landers) pull evenly.
+3. **The approach** (`Approach`). The first wave comes from the side the herald named. Each later wave comes from
+   the side its roles pull hardest, weighted by the points each brings, never the side the wave before came from.
+   Where the edge doesn't choose (no walls yet, all sides alike, an invasion from the water) the waves turn 135
+   degrees each time, as they always have.
+
+**The herald names the roles** (rule 3): the Chronicle's line names the specialists coming ("drums were heard to the
+north of Brackwater: the Hollowed Muster was gathering, and breachers march with it"). Fighters go without saying.
+
+**The `muster` block** (opt-in, in place of `waves`): `"muster": {"budget": [12, 18, 24], "roster": [{"entity",
+"role", "points", "act"}]}`. Each wave spends its budget (for one player; half again per extra player, at most three
+times, as groups scale) on the roster's kinds open at the act of the furthest-along player near the town. The line
+(fighters, archers, shield bearers) takes at least 40%; each specialist role gets a share by how open the town is to
+it, at most 35%, and at least a trickle. The herald names the roles its waves would bring against the walls as they
+stand at dusk; the waves are bought only among those, against the walls as they stand when each comes. So a day
+spent building lips cuts the climbers that come, and nothing comes that wasn't named. A `muster` takes no `climb`.
+The shipped invasions keep their hand-written waves; the on-screen sieges and new rosters are its first users.
 
 **`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
 `day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
@@ -169,7 +233,10 @@ Notes, one per row:
    water and menders are the answer; a burnt store goes through relief like a wildfire. Cinder pitch, its drop,
    waits on #556.
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
-   walks, the storm lens and archers answer them.
+   walks, the storm lens and archers answer them. **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
+   three waves of fliers after `boss/gale_orrery`; `when: thunder` (now built) brings a thunderstorm over the town as
+   it begins. The rider's dive is told (a stall, wings up, a shriek) and straight; it won't dive at anyone under a roof
+   or a canopy, and turrets set to fliers first pick it. Each rider leaves 1 to 3 feathers for the arrows.
 7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
    quiet the machines. To draw them into a killing ground, ring the alarm bell there or loose a Trapper's lure arrow
    (one lure, no separate lure block: design call, 2026-11-29).
@@ -284,9 +351,9 @@ bands from that force (below).
 | Invasion | Drop | What it makes | Resident after the first win |
 | --- | --- | --- | --- |
 | Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces |
-| Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip) | |
-| Undermining | Rumble sacs | The **listening drum**: placed under a wall, it marks digging within 24 blocks in the Command Post and rings the alarm | |
-| Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox** (iron-banded), which thieves pass by | |
+| Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip; built, of iron barbs, #1907) | |
+| Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
+| Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
 | Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
@@ -353,7 +420,7 @@ The defence system is this table: one answer per threat, each something built in
 | Breachers | Stone walls; Macaw's portcullis for the gate, wired to the alarm bell | Act 1 |
 | Climbers | A one-block lip; **barbed coping** | Act 2 |
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
-| Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
+| Thieves | **Strongboxes** (the bound chest); guards posted at the stores; haulers bring back what thieves drop | Act 4 |
 | From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
 | Landers | A sea wall along the shore; a **harbour boom** (chains or buoys across the water) closes the shore behind it; coast guns on the open beaches | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
@@ -372,7 +439,7 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
 | 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox**, **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
+| 4 | **Bound chest** (the strongbox), **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
 | 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
 | 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
@@ -383,16 +450,33 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 Eight, each small, each on something that exists (the content-rules pass of 2026-11-29 cut the Core portcullis,
 the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, invasions):
 
-- **Alarm bell** (Act 1). The vanilla bell, inside a town. Ringing it, by hand, by a guard who sees an invader or by
-  a wired switch, sends every role but the guards home, gathers the guards at the bell and alerts anyone in a
-  Command Post. The herald rings it at dusk. (Bells call stars down in this world, and the Hush comes to them.)
+- **Alarm bell** (Act 1, built 2026-12-03, #1922). A cast-iron bell hung from an oak arm, Exile Command's
+  `exile_command:alarm_bell` (planks, a chain and three iron), not the village bell (gold, Act 2). Rung by hand, by an
+  arrow, by a redstone pulse, by a guard who sees an invader (it runs to the nearest bell within 48 blocks) or by the
+  battle peg in a Command Post, it tolls across the town (its own sound, heard 96 blocks off, so it never counts
+  toward the Long Toll) and sets the town's alarm to battle: townsfolk and workers shelter, the guards muster at the
+  bell, and invaders within 48 blocks glow a moment. A herald sets the alarm to alert; it doesn't ring the bell.
+  (Bells call stars down in this world, and the Hush comes to them.)
 - **The gate is Macaw's wooden portcullis** (Act 1, already gated, #570), not a new block. The alarm bell's wired
   switch drops it shut; guards hold it, since breachers can break wood.
-- **Barbed coping** (Act 2). A wall-top block with a lip: climbers can't pass it, and one that touches it falls.
-- **Listening drum** (Act 3, from the Undermining's rumble sacs). Placed under a wall, it marks digging within 24 blocks in the post's view
-  and rings the alarm.
-- **Strongbox** (Act 4, Core). One more storage box on `StorageBoxBlock`: iron-banded (iron is the infrastructure metal), opened only by players and
-  townsfolk, ignored by thieves. Nearby storage reads it like the rest.
+- **Barbed coping** (Act 2, built 2026-12-03, #1907). Exile Core's `exile_core:barbed_coping`, three from three iron
+  nuggets over three stone bricks: a stone top course whose cap hangs a barbed lip a quarter block out, the way you
+  face as you set it. A climber can't climb past the lip, and one whose head meets it is cut (4, `exile_core:barbs`)
+  and thrown down and out. The wall survey reads it as a lip where the lip leans out (`#exile_legends:overhangs`).
+- **Listening drum** (Act 3, built 2026-12-03, #1907). `exile_core:listening_drum`: a rumble sac stretched over a
+  banded drum on iron feet, dried peas on the skin and a brass needle over it (a rumble sac, planks, a brass nugget
+  and iron nuggets). Until the Undermining is built, rumble sacs come from cave and dripstone creepers (Creeper
+  Overhaul) killed by a player. Each block a sapper digs within 24 blocks makes the skin shiver and the peas jump, the
+  drum booms, and the needle swings to point at the dig; while it hears, and 5 seconds after, it gives a redstone
+  signal, stronger the nearer the dig, so a wire from it rings the alarm bell. `ListeningDrums.watched` tells the
+  weak points layer which footings a drum covers.
+- **Strongbox: the bound chest** (Act 4, built 2026-12-03, #556). `exile_core:bound_chest`, one more storage box on
+  `StorageBoxBlock`: a timber chest banded in iron (the infrastructure metal) with a brass lock, one row of nine, from
+  planks and four iron ingots. It is in `#exile_legends:strongboxes`, so raiding thieves pass it by and rob the other
+  stores; it opens as any store does, and nearby storage reads it like the rest. Named so, not "strongbox", since the
+  Plundering perk has that name (docs/plans/tower-defence-deepening.md, call 4).
+
+Each of the three shows its how-to card, standing by it, the first time you look at it (#1885).
 - **Pitch arrows** and the **storm lens** (Act 5). An arrow that sets targets alight, and a turret fitting that picks
   fliers first. Both go through the existing arrow launcher and `Turrets` rules.
 - **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
@@ -428,11 +512,12 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Piece | Owner | Issue |
 | --- | --- | --- |
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
-| Alarm bell, barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
-| Spotter's glass and the weak points layer | Exile Command | #556 |
+| Barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
+| The alarm bell (built, #1922), spotter's glass and the weak points layer (built, #1908) | Exile Command | #556 |
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |
+| The muster reads the walls: shared roles, edge survey, least-ready side, the herald's roles, the `muster` block (built 2026-12-02); what follows (role behaviours, weak points layer, aftermath, on-screen sieges) | exile-rules, Legends, Command | [plans/tower-defence-deepening.md](plans/tower-defence-deepening.md) |
 
 ## Open calls for Ian
 

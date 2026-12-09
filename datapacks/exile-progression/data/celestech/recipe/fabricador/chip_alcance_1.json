@@ -1,0 +1,29 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 2,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 2,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 2,
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar",
+    "calibrar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:reach_chip_1"
+  },
+  "tier": 2,
+  "type": "celestech:fabricador"
+}

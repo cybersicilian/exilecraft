@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.mojang.serialization.MapCodec;
@@ -86,7 +87,7 @@ public class KnapSurfaceBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
         if (!level.isClientSide) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // strike it with a stone in hand
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.WRONG_TOOL);   // strike it with a stone in hand
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

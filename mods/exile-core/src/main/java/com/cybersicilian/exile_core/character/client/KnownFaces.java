@@ -42,10 +42,10 @@ public final class KnownFaces {
 
     /** A look as a skin, or {@code own} for the own skin or a look the kit can't draw. */
     public static PlayerSkin skin(Appearance look, PlayerSkin own) {
-        if (!RenderSystem.isOnRenderThread()) return own;
+        if (!RenderSystem.isOnRenderThread()) return SleeperSkins.capeless(own);
         Optional<ResourceLocation> texture = SleeperSkins.texture(look, own.texture());
-        return texture.map(t -> new PlayerSkin(t, null, own.capeTexture(), own.elytraTexture(),
-                look.slender() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true)).orElse(own);
+        return texture.map(t -> new PlayerSkin(t, null, null, null,
+                look.slender() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true)).orElseGet(() -> SleeperSkins.capeless(own));
     }
 
     /** Gives a body that has no character yet (one just seen, or a screen's stand-in) its account's. */

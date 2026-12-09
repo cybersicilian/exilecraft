@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -46,54 +45,23 @@ public final class StationGameTest {
     private StationGameTest() {
     }
 
+    /** Salvage on the bench (#2415): a pickaxe laid alone plans to come apart, and the plan gives all three parts. */
     @GameTest(template = "empty")
-    public static void fletchesAnArrowFromThreeParts(GameTestHelper helper) {
-        helper.setBlock(STATION, Blocks.FLETCHING_TABLE);
-        ServerPlayer worker = worker(helper);
-        hold(worker, part("arrow_head", "tconstruct:flint", helper));
-        use(helper, worker);
-        hold(worker, part("arrow_shaft", "tconstruct:wood", helper));
-        use(helper, worker);
-        hold(worker, part("fletching", "tconstruct:feather", helper));
-        use(helper, worker);
-        helper.assertTrue(Worktop.items(helper.getLevel(), at(helper)).size() == 3, "three parts on the table");
-        helper.assertTrue(worker.getMainHandItem().isEmpty(), "each part left the hand");
-
-        use(helper, worker);
-        helper.assertTrue(Worktop.items(helper.getLevel(), at(helper)).isEmpty(), "the table is clear after fletching");
-        List<ItemStack> out = dropped(helper);
-        helper.assertTrue(out.size() == 1, "one stack of arrows, got " + out);
-        ItemStack arrows = out.getFirst();
-        helper.assertTrue(arrows.is(BuiltInRegistries.ITEM.get(FletchingTable.ARROW)), "a Tinkers arrow");
-        helper.assertTrue(arrows.getCount() == FletchingTable.ARROWS_PER_SET, "a full set of arrows");
-        assertMaterials(helper, ToolStack.from(arrows).getMaterials(), "tconstruct:flint", "tconstruct:wood",
-                "tconstruct:feather");
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void grindsAPickaxeIntoItsParts(GameTestHelper helper) {
-        helper.setBlock(STATION, Blocks.GRINDSTONE);
-        ServerPlayer worker = worker(helper);
-        hold(worker, pickaxe(helper));
-        use(helper, worker);
-        helper.assertTrue(worker.getMainHandItem().isEmpty(), "the pickaxe left the hand");
-        helper.assertTrue(!Worktop.get(helper.getLevel(), at(helper), Grindstone.WHEEL).isEmpty(), "on the wheel");
-        helper.assertTrue(worker.containerMenu == worker.inventoryMenu, "no grindstone screen");
-
-        for (int i = 0; i < Grindstone.CRANKS - 1; i++) {
-            use(helper, worker);
-        }
-        // the wheel's own state, not loose items nearby: a neighbouring test's drops can land in range (#1103)
-        helper.assertTrue(!Worktop.get(helper.getLevel(), at(helper), Grindstone.WHEEL).isEmpty(),
-                "still on the wheel one crank short");
-        use(helper, worker);
-        helper.assertTrue(Worktop.get(helper.getLevel(), at(helper), Grindstone.WHEEL).isEmpty(), "off the wheel");
-        List<ItemStack> parts = dropped(helper).stream().filter(s -> s.getItem() instanceof IMaterialItem).toList();
+    public static void aPickaxeLaidAloneSalvagesIntoItsParts(GameTestHelper helper) {
+        ItemStack pickaxe = pickaxe(helper);
+        helper.assertTrue(Salvage.INSTANCE.starts(pickaxe), "a pickaxe starts a salvage on a bench");
+        List<com.cybersicilian.exile_tinkers.assembly.Plan> plans = Salvage.INSTANCE.plans(helper.getLevel(), List.of(pickaxe));
+        helper.assertTrue(plans.size() == 1, "one salvage plan, got " + plans);
+        var plan = plans.getFirst();
+        List<ItemStack> parts = new java.util.ArrayList<>();
+        parts.add(plan.finish(com.cybersicilian.exile.rules.forging.ForgeQuality.values()[0]));
+        parts.addAll(plan.byproducts());
         helper.assertTrue(parts.size() == 3, "head, handle and binding, got " + parts);
         assertPart(helper, parts, "pick_head", "tconstruct:copper");
         assertPart(helper, parts, "tool_handle", "tconstruct:wood");
         assertPart(helper, parts, "tool_binding", "tconstruct:string");
+        helper.assertTrue(Salvage.INSTANCE.plans(helper.getLevel(), List.of(pickaxe, pickaxe.copy())).isEmpty(),
+                "two pieces laid together are no salvage");
         helper.succeed();
     }
 
@@ -103,7 +71,7 @@ public final class StationGameTest {
         tool.setDamage(tool.getDamage() + tool.getCurrentDurability());
         ItemStack broken = tool.createStack();
         helper.assertTrue(ToolStack.from(broken).isBroken(), "the pickaxe is broken");
-        List<ItemStack> parts = Grindstone.salvage(broken);
+        List<ItemStack> parts = Salvage.parts(broken);
         helper.assertTrue(parts.size() == 2, "handle and binding only, got " + parts);
         assertPart(helper, parts, "tool_handle", "tconstruct:wood");
         assertPart(helper, parts, "tool_binding", "tconstruct:string");

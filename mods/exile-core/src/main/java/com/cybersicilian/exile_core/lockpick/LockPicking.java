@@ -198,6 +198,7 @@ public final class LockPicking {
         ServerLevel level = a.level;
         Locks.grantPass(level, p, a.pos, level(p) >= LOCKSMITH
                 ? LockRules.nextDawn(level.getGameTime(), level.getDayTime()) : level.getGameTime() + Locks.PASS_TICKS);
+        LockNet.tell(p, a.pos);   // the client lets them through, and stops drawing the padlock
         ActXpTable.award(p, PICK_ACT, null, a.lock.tier().ordinal() + 1);
         report(level, a.pos, p, CrimeKind.LOCKPICK, a.lock.owner());
         var block = level.getBlockState(a.pos).getBlock();

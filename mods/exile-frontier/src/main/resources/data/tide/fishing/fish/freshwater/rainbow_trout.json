@@ -2,13 +2,6 @@
   "bucket": "tide:rainbow_trout_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/upland",
-        "#exile_frontier:fishing/redwood"
-      ]
-    },
-    {
       "type": "tide:seasons",
       "seasons": [
         "spring",
@@ -32,6 +25,13 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/upland",
+        "#exile_frontier:fishing/redwood"
+      ]
     }
   ],
   "display_data": {

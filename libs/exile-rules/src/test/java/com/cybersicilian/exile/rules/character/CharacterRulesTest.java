@@ -74,6 +74,8 @@ class CharacterRulesTest {
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "hand", new Garment("exile_core:clothes/cap", "", "")), catalog()));
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("a cap", "", "")), catalog()));
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("exile_core:cap", "Red!", "")), catalog()));
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "", "", "long")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "", "", "Long!")), catalog()));
     }
 
     private static Sheet clothed(Sheet s, String place, Garment g) {
@@ -108,10 +110,11 @@ class CharacterRulesTest {
     void rosterKeepsOneAwake() {
         Roster r = new Roster();
         UUID first = UUID.randomUUID(), second = UUID.randomUUID();
-        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true));
+        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true, null));
         assertEquals(first, r.awake());
+        assertTrue(r.find(first).orElseThrow().look().own());   // no look kept: the account's own skin
         assertTrue(r.canAdd(2));
-        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false));
+        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false, null));
         assertFalse(r.canAdd(2));
         assertFalse(r.canWake(second));   // not made yet
         r.put(r.find(second).orElseThrow().named("B", "wrought", "fisher"));
@@ -120,6 +123,18 @@ class CharacterRulesTest {
         assertTrue(r.wake(second));
         assertTrue(r.retire(first));
         assertEquals(1, r.sleepers().size());
+    }
+
+    @Test
+    void lostPatternLeavesTheRoster() {
+        Roster r = new Roster();
+        UUID lost = UUID.randomUUID(), next = UUID.randomUUID();
+        r.put(new Roster.Sleeper(lost, "A", "human", "fisher", 1, "", 0, 64, 0, 0, true, null));
+        assertTrue(r.bury(lost));          // even the one awake
+        assertTrue(r.sleepers().isEmpty());
+        r.put(new Roster.Sleeper(next, "", "", "", 0, "", 0, 64, 0, 0, false, null));
+        assertEquals(next, r.awake());     // the newborn body is the one awake
+        assertFalse(new Sheet("Tam", "human", "fisher", List.of(), List.of()).onePattern());
     }
 
     @Test

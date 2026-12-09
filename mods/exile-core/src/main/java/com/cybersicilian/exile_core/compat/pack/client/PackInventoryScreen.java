@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen;
@@ -170,11 +171,12 @@ public final class PackInventoryScreen extends BackpackScreen {
         for (Slot s : m.vanity()) place(s, looks.x(s), looks.y(s));
     }
 
-    /** The vanity: the body places and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
+    /** The vanity: the body places, those beside them and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
     private VanityLayout looks() {
         VanityLayout strip = VanityLayout.strip(imageWidth, bandY());
         int cape = bandX() + RESULT_X - SLOT;
-        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT);
+        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT, strip.sideX(),
+                strip.sideDyeX());
     }
 
     /** The vanity strip right of the panel, in screen pixels: the four body rows, the band's height. */
@@ -293,6 +295,10 @@ public final class PackInventoryScreen extends BackpackScreen {
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(railX(n), railY(n), "exile_core.inventory.accessory_closed");
         }
+        for (Slot s : menu.slots) {
+            EquipmentSlot bare = BodySlots.bare(s);
+            if (bare != null) each.at(s.x, s.y, BlockedSlot.BARE + bare.getName());
+        }
     }
 
     @FunctionalInterface
@@ -303,6 +309,9 @@ public final class PackInventoryScreen extends BackpackScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
+        blocked((x, y, why) -> {
+            if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
+        });
         Component why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : null;
         if (why != null) g.renderTooltip(font, why, mouseX, mouseY);
     }

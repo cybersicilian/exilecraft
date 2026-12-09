@@ -53,7 +53,7 @@
     {},
     {},
     {"exile_core:item/rock_salt": ["halite"]},
-    {"exile_core:item/saltpeter": ["salt", "stone"]},
+    {},
     {"exile_core:item/sea_salt": ["salt"]},
     {"exile_core:item/space_ration": ["silver", "sapphire"]},
     {"exile_core:item/spice_mix": ["linen", "spice"]},
@@ -1009,5 +1009,222 @@
     {"mysticalagriculture:item/tertium_essence": ["nickel", "sandstone", "plastic"]},
     {"mysticalagriculture:item/wand": ["silver", "sandstone", "naphtha"]},
     {"mysticalagriculture:item/watering_can": ["silver", "steam"]}
+  ]},
+  "vehicles_01": {"grid": [4, 4], "cells": [
+    {"exile_core:item/wheelbarrow": ["wood", "iron"]}
+  ]},
+  "defence_01": {"grid": [2, 2], "cells": [
+    {"exile_core:item/rumble_sac": ["rumble_hide", "tallow", "rope"]}
+  ]},
+  "standins_01": {"grid": [4, 4], "cells": [
+    {"exile_core:item/sketching_kit": ["leather", "parchment", "ash"]},
+    {"exile_core:item/artificers_bestiary": ["leather", "brass", "garnet"]},
+    {},
+    {"exile_legends:item/chronicle": ["blood", "gold"]},
+    {"exile_core:item/brass_compass": ["brass", "parchment", "garnet", "steel"]},
+    {"exile_core:item/survey_chain": ["iron", "brass"]},
+    {},
+    {"exile_core:item/resonance_theodolite": ["brass", "wood", "diamond"]},
+    {"exile_core:item/star_chart": ["sapphire", "parchment", "resonance", "gold"]},
+    {},
+    {"exile_core:item/core_regulator": ["steel", "brass", "blood", "copper"]},
+    {"exile_core:item/servo": ["steel", "brass"]},
+    {"exile_core:item/implant_frame": ["steel", "brass"]},
+    {"exile_legends:item/carving_chisel": ["steel", "wood", "blackened_iron"]},
+    {"exile_legends:item/raider_trophy": ["iron", "bone", "garnet"]},
+    {"exile_frontier:item/charons_obol": ["gold"]}
+  ]},
+  "seeds_01": {"grid": [5, 4], "cells": [
+    {"exile_core:item/giant_canopy_seed": ["leather", "foliage"]},
+    {"exile_core:item/giant_twilight_oak_seed": ["biomass", "rainleaf_leaf", "wood"]},
+    {"exile_core:item/large_twilight_oak_seed": ["biomass", "rainleaf_leaf", "wood", "foliage"]},
+    {"exile_core:item/twilight_swamp_oak_seed": ["horn", "biomass", "wood"]},
+    {"exile_core:item/golden_larch_seed": ["sunwort", "wood"]},
+    {"exile_core:item/grongle_bush_seed": ["rainleaf_leaf", "tallow"]},
+    {"exile_core:item/smogstem_bush_seed": ["iron", "carbon"]},
+    {"exile_core:item/rubber_seed": ["leather", "parchment"]},
+    {"exile_core:item/wild_bayberry_seed": ["spice"]},
+    {"exile_core:item/wild_durian_seed": ["leather", "banana"]},
+    {"exile_core:item/wild_fig_seed": ["blood", "spice", "parchment"]},
+    {"exile_core:item/wild_hawthorn_seed": ["blood", "wood"]},
+    {"exile_core:item/wild_lychee_seed": ["leather", "sandstone"]},
+    {"exile_core:item/wild_mango_seed": ["banana"]},
+    {"exile_core:item/wild_mangosteen_seed": ["wood", "enamel"]},
+    {"exile_core:item/wild_peach_seed": ["wood"]},
+    {"exile_core:item/wild_pear_seed": ["leather"]}
+  ]},
+  "standins_02": {"grid": [2, 2], "cells": [
+    {"exile_core:item/sextant": ["brass", "silver", "blackened_iron"]},
+    {"exile_core:item/optic_lens": ["brass", "enamel", "topaz", "copper"]},
+    {"exile_core:item/lore_book": ["rumble_hide", "parchment"]}
+  ]},
+  "keepsakes": {"grid": [2, 1], "cells": [
+    {"exile_frontier:item/rag_doll": ["parchment", "collier_leather", "blood"]}
+  ]},
+  "keepsake_note": {"grid": [1, 1], "cells": [
+    {"exile_core:item/note": ["parchment", "carbon"]}
+  ]},
+  "seeds_02": {"grid": [5, 4], "cells": [
+    {"exile_core:item/almond_seed": ["copper", "bellbronze", "cinderbloom", "spice"]},
+    {"exile_core:item/cashew_seed": ["peat_fibre", "parchment", "wood", "strange_matter"]},
+    {"exile_core:item/chestnut_seed": ["cinderbloom", "wood", "prometheum"]},
+    {"exile_core:item/hazelnut_seed": ["bellbronze", "biofuel", "copper", "tiger_fur", "flickerroot"]},
+    {"exile_core:item/macadamia_seed": ["leather", "wood"]},
+    {"exile_core:item/peanut_seed": ["bellbronze", "hide_glue", "electrum"]},
+    {"exile_core:item/pecan_seed": ["tiger_fur", "fired_clay", "hide_glue"]},
+    {"exile_core:item/pistachio_seed": ["sandstone", "diesel", "cassiterite", "wood", "copper"]},
+    {"exile_core:item/walnut_seed": ["wood", "parchment"]},
+    {"exile_core:item/nut_seed": ["flickerroot", "copper", "biofuel"]},
+    {"exile_core:item/avocado_seed": ["leather", "sandstone"]},
+    {"exile_core:item/date_palm_seed": ["copper", "spice", "leather", "bellbronze"]},
+    {"exile_core:item/coconut_palm_seed": ["leather", "wood"]},
+    {"exile_core:item/palm_seed": ["flickerroot", "copper", "biofuel"]},
+    {"exile_core:item/fan_palm_seed": ["copper", "silver", "bellbronze", "energite", "soot_rag"]},
+    {"exile_core:item/baobab_seed": ["peat_fibre", "wood", "copper", "parchment"]},
+    {"exile_core:item/cinnamon_seed": ["pyrite", "starsteel", "diesel", "silicon", "wraith_white"]},
+    {"exile_core:item/ebony_seed": ["spice", "rumble_hide", "leather", "plastic"]},
+    {"exile_core:item/lemon_seed": ["electrum", "nickel", "wood"]},
+    {"exile_core:item/thieves_mango_seed": ["tiger_fur", "spice", "ember", "cassiterite", "electrum"]}
+  ]},
+  "seeds_03": {"grid": [5, 4], "cells": [
+    {"exile_core:item/arolla_pine_seed": ["collier_leather", "fired_clay", "spice"]},
+    {"exile_core:item/meadow_pine_seed": ["cinderite", "leather", "collier_leather"]},
+    {"exile_core:item/yellow_meadow_pine_seed": ["topaz", "sunwort", "tiger_fur", "hide_glue", "ember"]},
+    {"exile_core:item/fir_seed": ["carbon", "copper", "spent_resonance", "hide", "tiger_fur"]},
+    {"exile_core:item/larch_seed": ["copper", "collier_leather", "cinderbloom", "spice"]},
+    {"exile_core:item/cypress_seed": ["horn", "stone"]},
+    {"exile_core:item/swamp_cypress_seed": ["diesel", "hide_glue", "biomass"]},
+    {"exile_core:item/maple_seed": ["banana", "diesel", "sunwort"]},
+    {"exile_core:item/red_maple_seed": ["cinderbloom", "utherium"]},
+    {"exile_core:item/orange_maple_seed": ["ember", "hide_glue", "tiger_fur"]},
+    {"exile_core:item/yellow_maple_seed": ["sunwort", "topaz"]},
+    {"exile_core:item/alpine_birch_seed": ["copper", "tiger_fur", "hide_glue"]},
+    {"exile_core:item/aspen_seed": ["parchment", "diesel", "nickel"]},
+    {"exile_core:item/golden_oak_seed": ["gold"]},
+    {"exile_core:item/darkwood_seed": ["horn", "leather", "cassiterite", "energite", "engine_bronze"]},
+    {"exile_core:item/rainbow_oak_seed": ["bellbronze", "ultramarine", "sulfuric_acid", "ember", "sunwort"]},
+    {"exile_core:item/swamp_oak_seed": ["copper", "wood", "peat", "collier_leather"]},
+    {"exile_core:item/twilight_oak_seed": ["banana", "verdigris", "electrum", "wood", "rainleaf_leaf"]},
+    {"exile_core:item/canopy_seed": ["bellbronze", "biofuel", "copper", "diesel", "hide_glue"]},
+    {"exile_core:item/twilight_mangrove_seed": ["biofuel", "tiger_fur", "flickerroot", "diesel"]}
+  ]},
+  "seeds_04": {"grid": [5, 4], "cells": [
+    {"exile_core:item/blue_archwood_seed": ["sapphire", "sky_slime", "manasteel"]},
+    {"exile_core:item/red_archwood_seed": ["cinderbloom", "blood", "ember", "utherium"]},
+    {"exile_core:item/green_archwood_seed": ["sulfuric_acid", "earth_slime"]},
+    {"exile_core:item/purple_archwood_seed": ["sapphire", "manasteel"]},
+    {"exile_core:item/skyroot_seed": ["chrome", "plutonium", "silicon_wash", "duratium"]},
+    {"exile_core:item/slime_skyroot_seed": ["sky_slime", "ultramarine"]},
+    {"exile_core:item/greenheart_seed": ["sulfuric_acid", "earth_slime"]},
+    {"exile_core:item/enderbark_seed": ["beryl", "sandstone", "ender", "strange_matter"]},
+    {"exile_core:item/bloodshroom_seed": ["utherium", "parchment", "cinderbloom", "prometheum"]},
+    {"exile_core:item/ichorshroom_seed": ["ember", "sunwort", "copper", "banana"]},
+    {"exile_core:item/echo_seed": ["platinum", "impact_glass"]},
+    {"exile_core:item/grongle_seed": ["sky_slime", "impact_glass", "diamond"]},
+    {"exile_core:item/smogstem_seed": ["ash", "cast_iron", "deepslate", "fur_tint"]},
+    {"exile_core:item/wigglewood_seed": ["wood", "electrum", "leather", "cassiterite"]},
+    {"exile_core:item/marsh_seed": ["banana", "sulfuric_acid", "sky_slime", "brass"]},
+    {"exile_core:item/rotten_seed": ["peat", "ash", "wood"]},
+    {"exile_core:item/windswept_seed": ["linen", "parchment", "peat_fibre", "strange_matter"]},
+    {"exile_core:item/crystal_crabapple_seed": ["sky_slime"]}
+  ]},
+  "kit_01": {"grid": [4, 2], "cells": [
+    {},
+    {},
+    {},
+    {"exile_frontier:item/air_lure": ["iron", "copper", "brass"]},
+    {"exile_frontier:item/lodestar": ["gold", "topaz"]},
+    {"exile_frontier:item/moonhorn": ["moonhorn"]},
+    {"exile_frontier:item/ringed_horn": ["moonhorn"]}
+  ]},
+  "kit_02": {"grid": [2, 2], "cells": [
+    {"exile_core:item/parts_pouch": ["leather", "parchment"]},
+    {"exile_core:item/parts_pouch_filled": ["leather", "parchment", "iron", "beryl"]},
+    {}
+  ]},
+  "kit_03": {"grid": [2, 2], "cells": [
+    {"exile_compat:item/multiblock_plan": ["parchment"]}
+  ]},
+  "charges": {"grid": [4, 4], "cells": [
+    {"exile_core:item/explosive/clay_grenade": ["fired_clay", "stone", "rope", "gold"]},
+    {"exile_core:item/explosive/powder_bomb": ["steel", "brass", "rope", "gold"]},
+    {"exile_core:item/explosive/dynamite": ["blood", "parchment"]},
+    {"exile_core:item/explosive/bore_charge": ["iron"]},
+    {"exile_core:item/explosive/fill_bomb": ["leather", "foliage", "rope", "gold"]},
+    {"exile_core:item/explosive/wet_bomb": ["sapphire", "salt", "rope", "gold"]},
+    {"exile_core:item/explosive/honey_bomb": ["topaz", "rope", "gold"]},
+    {},
+    {"exile_core:item/explosive/dry_bomb": ["salt", "rope", "gold"]},
+    {"exile_core:item/explosive/beenade": ["gold", "wood", "rope"]},
+    {"exile_core:item/explosive/smoke_bomb": ["stone", "salt"]},
+    {"exile_core:item/explosive/confetti_popper": ["garnet", "linen", "sapphire", "beryl", "gold"]},
+    {"exile_core:item/explosive/bomb_fish": ["sapphire", "linen", "rope", "gold"]}
+  ]},
+  "charges_02": {"grid": [2, 2], "cells": [
+    {"exile_core:item/explosive/magma_bomb": ["stone", "ember", "rope"]}
+  ]},
+  "act1_4_bosses": {"grid": [4, 3], "cells": [
+    {"exile_frontier:item/gearwork_heart": ["brass", "resonance", "foliage"]},
+    {"exile_frontier:item/verdigris_scrapings": ["verdigris", "copper"]},
+    {"exile_frontier:item/mossback_plating": ["brass", "foliage", "andesite"]},
+    {"exile_frontier:item/sounding_weight": ["copper", "rope"]},
+    {"exile_frontier:item/regents_nucleus": ["sky_slime", "ultramarine", "resonance"]},
+    {"exile_frontier:item/crystal_crown": ["sky_slime", "glass"]},
+    {"exile_frontier:item/uncapping_knife": ["brass", "wood", "gold"]},
+    {"exile_frontier:item/royal_comb": ["beeswax", "honey", "resonance"]},
+    {"exile_frontier:item/amberwax": ["honey", "beeswax"]},
+    {"exile_frontier:item/propolis": ["bee_chitin", "honey"]},
+    {"exile_frontier:item/royal_stinger": ["bee_chitin", "honey"]},
+    {"exile_frontier:item/cogvine": ["foliage", "copper"]}
+  ]},
+  "matriarch_drops": {"grid": [3, 1], "cells": [
+    {"exile_frontier:item/splinter_core": ["shardglass", "violet_chitin", "resonance"]},
+    {"exile_frontier:item/shardglass": ["shardglass"]},
+    {"exile_frontier:item/splinter_fang": ["violet_chitin", "shardglass"]}
+  ]},
+  "standins_03": {"grid": [4, 3], "cells": [
+    {"exile_genomics:item/seed_packet": ["sandstone", "linen"]},
+    {"exile_core:item/gene_swab": ["plastic", "linen", "glass"]},
+    {"exile_core:item/ritual_edge_breach": ["deepslate", "ember"]},
+    {},
+    {},
+    {"exile_frontier:item/queens_pipe": ["beeswax", "bee_chitin", "honey"]},
+    {"exile_core:item/redwood_seed": ["leather", "wood"]},
+    {"exile_core:item/mature_redwood_seed": ["leather", "wood", "foliage"]},
+    {"exile_core:item/dead_canopy_seed": ["ash", "wood"]},
+    {"exile_core:item/canopy_brown_mushroom_seed": ["leather", "linen"]},
+    {"exile_core:item/canopy_red_mushroom_seed": ["blood", "linen"]}
+  ]},
+  "standins_04": {"grid": [1, 1], "cells": [
+    {}
+  ]},
+  "standins_05": {"grid": [1, 1], "cells": [
+    {"exile_core:item/ritual_hell_highway": ["deepslate", "ember"]}
+  ]},
+  "holders_01": {"grid": [3, 2], "cells": [
+    {"exile_genomics:item/bee_box": ["wood", "iron", "brass"]},
+    {"exile_core:item/creel": ["sandstone", "leather", "brass"]},
+    {"exile_core:item/brew_bandolier": ["leather", "brass"]},
+    {"exile_core:item/critter_jar": ["glass", "wood", "rope"]},
+    {"exile_core:item/specimen_tray": ["wood", "foliage", "brass"]},
+    {"exile_core:item/letter_bundle": ["linen", "rope", "blood"]}
+  ]},
+  "sky_life": {"grid": [4, 2], "cells": [
+    {"exile_wilderness:item/cloudcotton_seeds": ["wraith_white", "rainleaf"]},
+    {"exile_wilderness:item/cloudcotton_boll": ["wraith_white", "sky_slime", "foliage"]},
+    {"exile_wilderness:item/cloudcloth": ["wraith_white", "sky_slime", "silver"]},
+    {"exile_wilderness:item/sunmelon_seeds": ["gold"]},
+    {"exile_wilderness:item/sunmelon_slice": ["ember", "banana", "foliage", "spice"]},
+    {"exile_wilderness:item/dried_sunmelon": ["honey", "linen"]},
+    {"exile_wilderness:item/starmoss": ["rainleaf_leaf", "foliage"]},
+    {"exile_core:item/herb/stormbloom_bloom": ["resonance", "steel", "foliage"]}
+  ]},
+  "geiger_ooze_01": {"grid": [3, 2], "cells": [
+    {"exile_core:item/geiger_counter_dial_0": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_1": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_10": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_100": ["foliage", "parchment", "iron", "blood"]},
+    {"exile_frontier:item/clotted_gel": ["earth_slime"]},
+    {"exile_frontier:item/cured_slime_binding": ["earth_slime", "leather"]}
   ]}
 }

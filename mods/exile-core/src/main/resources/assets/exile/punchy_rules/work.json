@@ -1,0 +1,39 @@
+{
+  "rules": [
+    {
+      "id": "exile:work/kicks",
+      "camera_kicks": [
+        {
+          "on": "exile:work/strike",
+          "pitch": 1.2,
+          "yaw": 0,
+          "return_seconds": 0.2
+        },
+        {
+          "on": "exile:work/till",
+          "pitch": 1.0,
+          "yaw": 0,
+          "return_seconds": 0.2
+        },
+        {
+          "on": "exile:work/quench",
+          "pitch": 0.8,
+          "yaw": 0,
+          "return_seconds": 0.3
+        },
+        {
+          "on": "exile:work/tap",
+          "pitch": 0.4,
+          "yaw": 0,
+          "return_seconds": 0.12
+        },
+        {
+          "on": "exile:work/pull",
+          "pitch": -0.6,
+          "yaw": 0,
+          "return_seconds": 0.25
+        }
+      ]
+    }
+  ]
+}

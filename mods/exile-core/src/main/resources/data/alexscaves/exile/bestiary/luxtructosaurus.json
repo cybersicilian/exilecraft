@@ -1,7 +1,7 @@
 {
   "entity": "alexscaves:luxtructosaurus",
   "kind": "boss",
-  "act": 4,
+  "act": 2,
   "habitat": [
     "alexscaves:primordial_caves",
     "alexscaves:volcano"

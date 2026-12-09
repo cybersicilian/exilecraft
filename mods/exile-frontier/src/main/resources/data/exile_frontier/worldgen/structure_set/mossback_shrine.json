@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:mossback_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 20578205,
+    "spacing": 40,
+    "separation": 12,
+    "globe": "minecraft:overworld"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:carving_stock/wood_stock",
+  "medium": "wood",
+  "material": "*",
+  "display": "minecraft:stripped_oak_log",
+  "knappable": true
+}

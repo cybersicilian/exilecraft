@@ -25,6 +25,8 @@ import net.minecraft.world.item.ItemStack;
 public final class ImmersiveArmorsLooks {
     private static final Map<Item, ItemStack> PLAIN = new HashMap<>();
     private static final Map<Item, ItemStack> GLINTING = new HashMap<>();
+    /** Each look's piece per armour slot ({@code <set>_<slot item>}), looked up once instead of every frame (#1880). */
+    private static final Map<ResourceLocation, Item[]> PIECES = new HashMap<>();
 
     private ImmersiveArmorsLooks() {
     }
@@ -32,7 +34,11 @@ public final class ImmersiveArmorsLooks {
     public static boolean draw(ResourceLocation look, ItemStack worn, LivingEntity entity, EquipmentSlot slot,
                                PoseStack pose, MultiBufferSource buffers, int light, HumanoidModel<LivingEntity> body,
                                float partialTick) {
-        Item item = BuiltInRegistries.ITEM.get(look.withPath(look.getPath() + "_" + suffix(slot)));
+        Item item = PIECES.computeIfAbsent(look, l -> new Item[4])[slot.getIndex()];
+        if (item == null) {
+            item = BuiltInRegistries.ITEM.get(look.withPath(look.getPath() + "_" + suffix(slot)));
+            PIECES.get(look)[slot.getIndex()] = item;
+        }
         if (!(item instanceof ExtendedArmorItem armor) || armor.getEquipmentSlot() != slot) {
             return false;
         }

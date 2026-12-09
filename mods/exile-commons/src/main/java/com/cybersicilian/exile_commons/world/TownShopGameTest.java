@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Townspeople keep shop (TownShop): a herder sells meat from the town's stock and buys grain with its treasury, at
  * the market's prices in coins; each trade moves the market by exactly what changed hands; a hostile customer finds
- * the shop sold out; the jobless and guards keep none. Fuzs' Trading Post in a Market Hall is tested in Exile
+ * the shop sold out; a happy herder charges less than a miserable one (#1801); the jobless and guards keep none. Fuzs' Trading Post in a Market Hall is tested in Exile
  * Compat ({@code TradingPostGameTest}).
  */
 @GameTestHolder(ExileCommons.MOD_ID)
@@ -220,6 +220,28 @@ public final class TownShopGameTest {
         } finally {
             d.setGrimy(false);
             ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+        }
+    }
+
+    /** #1801: a worker's mood moves what their shop charges, as their Happiness line says ("You'll pay a bit more"). */
+    @GameTest(template = "empty")
+    public static void aHappyHerderChargesLessThanAMiserableOne(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        Item meat = goods("meat");
+        ServerPlayer p = customer(helper, 10_000);
+        double was = s.person().needs.modifier;
+        try {
+            s.person().needs.modifier = 50;    // mood 100: joyful
+            long joyful = meatPrice(s, p, meat);
+            s.person().needs.modifier = -50;   // mood 0: miserable
+            long miserable = meatPrice(s, p, meat);
+            if (joyful <= 0 || miserable <= joyful) {
+                helper.fail("A miserable herder should charge more than a joyful one: " + joyful + "c joyful, " + miserable + "c miserable");
+            } else {
+                helper.succeed();
+            }
+        } finally {
+            s.person().needs.modifier = was;
         }
     }
 

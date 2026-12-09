@@ -116,7 +116,9 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    kitchen cabinets) stay live, because Every Compat copies them as templates for every other wood. So the oak pieces
    can still be crafted if a player knows the shape, though EMI hides them. Why: rule 1. Where: Core's crafting
    hook. It should refuse any result in `#c:hidden_from_recipe_viewers` unless a row allows it. Done when crafting
-   `mcwfurnitures:oak_chair` gives nothing and Every Compat still boots without template errors.
+   `mcwfurnitures:oak_chair` gives nothing and Every Compat still boots without template errors. **Written (#615,
+   uncompiled):** `StationAssignments.allows` refuses hidden results everywhere it is asked; exceptions go in
+   `#exile_core:crafts_while_hidden`. Still to see in game.
 
 ## Macaw's pass (#570)
 
@@ -210,8 +212,9 @@ already offers is a duplicate and is hidden. Redundancy is judged by job, not by
   (x1.35), and pavings, pavers and their slabs and stairs are slightly quick (x1.15), on top of the mod's own dirt path
   and stone bricks (`data/blockrunner/tags/block/`).
 - **Left open (#615).** Every Compat's modded-wood copies and the Let's Do woods' furniture keep their recipes and sit in
-  no group. Oak looks stay craftable blind, because Every Compat copies their recipes (hook H7). The in-game bench check
-  is also still to do.
+  no group: their ids exist only once Every Compat runs, so they need an id dump from a dev run. Oak looks keep their
+  recipes for Every Compat to copy, but hook 7 now refuses them at every station. The in-game bench check is also still
+  to do.
 
 ## Roofing and stone pass (#320)
 

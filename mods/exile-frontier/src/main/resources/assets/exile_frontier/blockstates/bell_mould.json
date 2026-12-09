@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "cold=false": {"model": "exile_frontier:block/bell_mould"},
+    "cold=true": {"model": "exile_frontier:block/bell_mould_cold"}
+  }
+}

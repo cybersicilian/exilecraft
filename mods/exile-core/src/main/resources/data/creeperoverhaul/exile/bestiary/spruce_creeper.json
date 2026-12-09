@@ -2,7 +2,7 @@
   "entity": "creeperoverhaul:spruce_creeper",
   "kind": "monster",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#c:is_taiga"
   ],

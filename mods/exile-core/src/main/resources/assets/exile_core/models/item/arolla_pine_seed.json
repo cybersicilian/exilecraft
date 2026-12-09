@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "alpinewhispers:item/arolla_pine_sapling"
+    "layer0": "exile_core:item/arolla_pine_seed"
   }
 }

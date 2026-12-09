@@ -1,0 +1,672 @@
+{
+ "style": "japanese",
+ "id": "sakebrewery",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [
+  "brewer"
+ ],
+ "residents": 2,
+ "town_hall": true,
+ "tags": [
+  "oven"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "oven"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/sakebrewery/a_0",
+     "size": [
+      26,
+      13,
+      30
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "defend",
+       "pos": [
+        12,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        13,
+        1,
+        0
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        9,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        2,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        2,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        2,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        2,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "work",
+       "pos": [
+        10,
+        2,
+        15
+       ]
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        10,
+        2,
+        22
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        12,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        2,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        2,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        2,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        2,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        19,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        2,
+        4
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        2,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        21,
+        2,
+        4
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        21,
+        2,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        8,
+        3,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        3,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        3,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        11,
+        3,
+        2
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        13,
+        3,
+        2
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        14,
+        3,
+        2
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        8,
+        4,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        4,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        4,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        8,
+        5,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        5,
+        10
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/sakebrewery/a_1",
+     "size": [
+      26,
+      13,
+      30
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/sakebrewery/a_2",
+     "size": [
+      26,
+      13,
+      30
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "furnace",
+       "pos": [
+        20,
+        2,
+        3
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        4,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        4,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        13,
+        4,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        13,
+        4,
+        12
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        6,
+        6
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        6,
+        10
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        6,
+        6
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        6,
+        10
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/sakebrewery/a_3",
+     "size": [
+      26,
+      13,
+      30
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        21
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        22
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        16
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        18
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        20
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        22
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        20,
+        1,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        22,
+        1,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        22,
+        1,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        22,
+        1,
+        21
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        2,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        2,
+        18
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        2,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        2,
+        21
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/sakebrewery/a_4",
+     "size": [
+      26,
+      13,
+      30
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        2,
+        24
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        2,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        2,
+        26
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        2,
+        26
+       ],
+       "facing": "north"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

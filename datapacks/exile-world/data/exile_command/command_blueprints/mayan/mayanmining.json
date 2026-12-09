@@ -1,0 +1,425 @@
+{
+ "style": "mayan",
+ "id": "mayanmining",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "miner"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/mayan/mayanmining/a_0",
+     "size": [
+      16,
+      15,
+      12
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        10,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        10,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        13,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        13,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        3,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        3,
+        8
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        6,
+        8,
+        0
+       ]
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        9,
+        8,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        10,
+        8,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        11,
+        8,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        12,
+        8,
+        2
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        8,
+        3
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        7,
+        10,
+        1
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        12,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        12,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        12,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        12,
+        4
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/mayan/mayanmining/a_1",
+     "size": [
+      16,
+      15,
+      12
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 3,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        7,
+        8,
+        4
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/mayan/mayanmining/a_2",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 95,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 0,
+     "structure": "exile_command:blueprints/mayan/mayanmining/a_3",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 90,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/mayan/mayanmining/a_4",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 85,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

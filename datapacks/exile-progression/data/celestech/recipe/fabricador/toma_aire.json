@@ -1,0 +1,32 @@
+{
+  "energia": 40,
+  "entradas": [
+    {
+      "count": 3,
+      "tag": "c:ingots/steel"
+    },
+    {
+      "count": 1,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 2,
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:air_intake"
+  },
+  "tier": 1,
+  "type": "celestech:fabricador"
+}

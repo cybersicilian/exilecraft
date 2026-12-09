@@ -23,7 +23,7 @@ public final class BodyHealth {
         return b;
     }
 
-    /** Base health of a part plus +1 per Vitality pick. */
+    /** Base health of a part plus what the Vitality raises are worth (+1 each, less as they stack: {@link Attribute#worth}). */
     public static int maxHealth(BodyPart part, int vitalityPicks, BodyConfig cfg) {
         int base = switch (part.kind) {
             case HEAD -> cfg.headHealth();
@@ -31,7 +31,7 @@ public final class BodyHealth {
             case ARM -> cfg.armHealth();
             case LEG -> cfg.legHealth();
         };
-        return base + Math.max(0, vitalityPicks) * Attribute.VITALITY.limbHealth;
+        return base + Attribute.points(vitalityPicks, Attribute.VITALITY.limbHealth);
     }
 
     public double health(BodyPart p) { return current[p.ordinal()]; }

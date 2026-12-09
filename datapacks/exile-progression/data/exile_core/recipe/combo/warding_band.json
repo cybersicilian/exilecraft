@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/warding_band",
+  "parts": [
+    "irons_spellbooks:fireward_ring",
+    "irons_spellbooks:frostward_ring",
+    "irons_spellbooks:poisonward_ring"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:topaz_bead"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    }
+  ]
+}

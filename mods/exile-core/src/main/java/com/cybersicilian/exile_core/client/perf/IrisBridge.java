@@ -20,7 +20,8 @@ import net.minecraft.client.Minecraft;
  * Shaders on or off through Iris's public API, and a shader pack profile (Exile Lantern's CANDLE, LANTERN, HEARTH,
  * STARGLASS) by writing that profile's option values into the pack's option file ({@code shaderpacks/<pack>.txt}),
  * which Iris reads when it loads the pack. Works for any pack whose {@code shaders.properties} declares
- * {@code profile.<NAME>} lines. Only loaded when Iris is ({@link PerfApplier}).
+ * {@code profile.<NAME>} lines. Also lists the shader packs and chooses one, for the Ledger's Video pages (Iris's own
+ * classes, not its api.v0, which cannot choose a pack). Only loaded when Iris is ({@link PerfApplier}).
  */
 final class IrisBridge {
     private IrisBridge() {}
@@ -33,6 +34,38 @@ final class IrisBridge {
     static boolean shadersOn() {
         return IrisApi.getInstance().getConfig().areShadersEnabled();
     }
+
+    static void shaders(boolean on) {
+        if (on != shadersOn()) IrisApi.getInstance().getConfig().setShadersEnabledAndApply(on);
+    }
+
+    /** The shader packs in the shaderpacks folder, by file name. */
+    static java.util.List<String> packs() {
+        try {
+            return net.irisshaders.iris.Iris.getShaderpacksDirectoryManager().enumerate();
+        } catch (IOException e) {
+            ExileCore.LOGGER.warn("Graphics: can't list shader packs: {}", e.getMessage());
+            return java.util.List.of();
+        }
+    }
+
+    /** The pack Iris loads, or "" for none. */
+    static String pack() { return net.irisshaders.iris.Iris.getIrisConfig().getShaderPackName().orElse(""); }
+
+    /** Chooses a pack, turns shaders on and loads it (what Iris's own screen does on Apply). */
+    static void choose(String pack) {
+        var config = net.irisshaders.iris.Iris.getIrisConfig();
+        config.setShaderPackName(pack);
+        config.setShadersEnabled(true);
+        try {
+            config.save();
+            net.irisshaders.iris.Iris.reload();
+        } catch (IOException e) {
+            ExileCore.LOGGER.warn("Graphics: can't load shader pack {}: {}", pack, e.getMessage());
+        }
+    }
+
+    static java.nio.file.Path folder() { return net.irisshaders.iris.Iris.getShaderpacksDirectory(); }
 
     /** Turns shaders on or off and, when on, sets the pack's profile; reloads Iris only when something changed. */
     static void apply(boolean shaders, String profile) {

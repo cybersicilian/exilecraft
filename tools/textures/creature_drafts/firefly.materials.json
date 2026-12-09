@@ -1,0 +1,77 @@
+{
+  "body": {
+    "material": "firefly_shell"
+  },
+  "lantern": {
+    "material": "firefly_lantern",
+    "finish": [
+      "glow"
+    ]
+  },
+  "shield": {
+    "material": "firefly_shield"
+  },
+  "head": {
+    "material": "firefly_shell"
+  },
+  "eye_l": {
+    "material": "firefly_eye"
+  },
+  "eye_r": {
+    "material": "firefly_eye"
+  },
+  "antenna_l": {
+    "material": "firefly_shell"
+  },
+  "antenna_r": {
+    "material": "firefly_shell"
+  },
+  "elytron_l": {
+    "material": "firefly_shell"
+  },
+  "elytron_r": {
+    "material": "firefly_shell"
+  },
+  "wing_l": {
+    "material": "firefly_wing"
+  },
+  "wing_r": {
+    "material": "firefly_wing"
+  },
+  "leg_front_l": {
+    "material": "firefly_shell"
+  },
+  "leg_front_r": {
+    "material": "firefly_shell"
+  },
+  "shin_front_l": {
+    "material": "firefly_shell"
+  },
+  "shin_front_r": {
+    "material": "firefly_shell"
+  },
+  "leg_middle_l": {
+    "material": "firefly_shell"
+  },
+  "leg_middle_r": {
+    "material": "firefly_shell"
+  },
+  "shin_middle_l": {
+    "material": "firefly_shell"
+  },
+  "shin_middle_r": {
+    "material": "firefly_shell"
+  },
+  "leg_hind_l": {
+    "material": "firefly_shell"
+  },
+  "leg_hind_r": {
+    "material": "firefly_shell"
+  },
+  "shin_hind_l": {
+    "material": "firefly_shell"
+  },
+  "shin_hind_r": {
+    "material": "firefly_shell"
+  }
+}

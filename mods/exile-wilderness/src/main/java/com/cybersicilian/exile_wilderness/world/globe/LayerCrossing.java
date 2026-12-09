@@ -79,6 +79,11 @@ public final class LayerCrossing {
         PENDING.clear();
     }
 
+    /** Queues a move for the end of this server tick, once per entity (a burrow's crossing, {@link BurrowCrossing}). */
+    static void later(Entity entity, Runnable move) {
+        PENDING.putIfAbsent(entity.getUUID(), move);
+    }
+
     private static void checkFloor(Entity entity) {
         if (!(entity.level() instanceof ServerLevel level) || entity.isPassenger() || entity.isRemoved()
                 || entity.getY() >= level.getMinBuildHeight() - 1) {
@@ -166,15 +171,21 @@ public final class LayerCrossing {
         return new Vec3(cx + 0.5, base + 1, cz + 0.5);
     }
 
-    private static void send(Entity entity, Arrival arrival) {
+    /**
+     * Moves an entity to an arrival, with a crumble of rock and a puff of dust. A mod that guards travel into its own
+     * dimension (MineTorio's biter world) never refuses it ({@link DeliberateTravel}).
+     */
+    static void send(Entity entity, Arrival arrival) {
         Vec3 at = arrival.at();
         entity.resetFallDistance();
-        if (entity instanceof ServerPlayer player) {
-            player.teleportTo(arrival.level(), at.x, at.y, at.z, arrival.yaw(), player.getXRot());
-            player.resetFallDistance();
-        } else {
-            entity.teleportTo(arrival.level(), at.x, at.y, at.z, Set.of(), arrival.yaw(), entity.getXRot());
-        }
+        DeliberateTravel.run(() -> {
+            if (entity instanceof ServerPlayer player) {
+                player.teleportTo(arrival.level(), at.x, at.y, at.z, arrival.yaw(), player.getXRot());
+                player.resetFallDistance();
+            } else {
+                entity.teleportTo(arrival.level(), at.x, at.y, at.z, Set.of(), arrival.yaw(), entity.getXRot());
+            }
+        });
         arrival.level().playSound(null, at.x, at.y, at.z, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 1.0F, 0.5F);
         arrival.level().sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1, at.z, 20, 0.4, 0.6, 0.4, 0.01);
     }

@@ -8,7 +8,7 @@ use crate::realm::calc::{geo, ground, power};
 use crate::realm::event::{Cause, Event};
 use crate::realm::ids::{HoldingId, HouseId, WarId};
 use crate::realm::index::Index;
-use crate::realm::model::{Casus, Holding, PactKind, War};
+use crate::realm::model::{Casus, Claim, Holding, PactKind, War};
 use crate::realm::people::TraitTag;
 use crate::realm::world::OrderKind;
 use std::collections::BTreeSet;
@@ -48,10 +48,8 @@ fn consider(x: &mut Ctx, h: HouseId, realm: &Holding, busy: &mut BTreeSet<HouseI
     }
     if x.player(h) {
         let goal = x.order(h, OrderKind::Declare).and_then(|o| ix.holding(HoldingId::new(o.target)));
-        if let Some(goal) = goal
-            && let Some(d) = ix.house_of(ix.top(goal))
-        {
-            declare(x, h, d, goal, Casus::Claim, None);
+        if let Some(g) = goal.and_then(|g| pressed(x, h, realm, g)) {
+            declare(x, h, g.defender, g.goal, g.casus, g.cause);
         }
         return;
     }
@@ -105,6 +103,31 @@ fn goals<'a>(ix: &Index<'a>, h: HouseId, realm: &Holding) -> Vec<Goal<'a>> {
         goals.push(Goal { goal, defender, casus, strength: 0, cause: None });
     }
     goals
+}
+
+/// What a player house's declaration presses (docs/plans/ck3-layer.md): what any house's would, a claim on the goal (its
+/// strongest), else, in reach, a conquering people's or a hated neighbour's land. Without one there is no war.
+fn pressed<'a>(x: &Ctx<'_, 'a>, h: HouseId, realm: &Holding, g: &'a Holding) -> Option<Goal<'a>> {
+    let ix = x.ix;
+    let defender = ix.house_of(ix.top(g)).filter(|d| *d != h)?;
+    let mut best: Option<&Claim> = None;
+    for c in ix.s.claims.values().filter(|c| c.house == h && c.on == g.id) {
+        if best.is_none_or(|b| c.strength > b.strength) {
+            best = Some(c);
+        }
+    }
+    if let Some(c) = best {
+        return Some(Goal { goal: g, defender, casus: Casus::Claim, strength: c.strength, cause: Some(c.cause) });
+    }
+    if hops(ix, realm, g) > x.t.reach_hops {
+        return None;
+    }
+    let casus = match () {
+        _ if ix.culture_of(h).conquest => Casus::Conquest,
+        _ if ix.tie(h, defender) <= -40 => Casus::Hostility,
+        _ => return None,
+    };
+    Some(Goal { goal: g, defender, casus, strength: 0, cause: None })
 }
 
 /// Neither the same house, nor allied, nor under truce.

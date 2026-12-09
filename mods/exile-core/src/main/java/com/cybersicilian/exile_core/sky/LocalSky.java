@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.sky.SkyCalibration;
 import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.Supplier;
@@ -71,15 +72,33 @@ public final class LocalSky {
         @Nullable Geo.Frame frame;
         @Nullable Sky.Moment moment;
         final Long2DoubleOpenHashMap chunks = new Long2DoubleOpenHashMap();
+        /** Each chunk's latitude and longitude on the globe: they hold for the frame, so they outlive the tick. */
+        final Long2ObjectOpenHashMap<double[]> places = new Long2ObjectOpenHashMap<>();
+        /** Time of day per chunk at the start of the current {@link #COARSE}-tick step, for the darkness checks. */
+        long coarseStep = Long.MIN_VALUE;
+        @Nullable Sky.Moment coarseMoment;
+        final Long2DoubleOpenHashMap coarse = new Long2DoubleOpenHashMap();
+        /** {@link #local}'s answer and the frames version it holds for; read without the lock. */
+        volatile int localFrames = -1;
+        volatile boolean local;
 
         public Cache() {
             chunks.defaultReturnValue(Double.NaN);
+            coarse.defaultReturnValue(Double.NaN);
         }
     }
+
+    /**
+     * Ticks between the sun positions darkness is read from. The sun moves about 0.75 degrees a second and darkness is a
+     * whole number from 0 to 11, so spawning, burning and brightness checks read it once a second per chunk, not every
+     * tick (FPS pass, 4 Dec: the per-tick clear made every check redo the globe's trig).
+     */
+    static final int COARSE = 20;
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LocalSky::onSleepFinished);
         NeoForge.EVENT_BUS.addListener(LocalSky::onPhantoms);
+        SleepShare.init();
     }
 
     /** A dimension whose sky effects draw the overworld's sun, moon and stars over another layer (the Welkin). */
@@ -144,6 +163,10 @@ public final class LocalSky {
         int frames = GeoFrames.version();
         synchronized (c) {
             if (c.dayTime != now || c.frames != frames) {
+                if (c.frames != frames) {
+                    c.places.clear();
+                    c.coarseStep = Long.MIN_VALUE;
+                }
                 c.dayTime = now;
                 c.frames = frames;
                 c.frame = frame(level);
@@ -156,7 +179,25 @@ public final class LocalSky {
 
     /** Whether a server level's sun is local, so ticking there should set the place ({@link SkyContext}). */
     public static boolean local(Level level) {
-        return !level.isClientSide() && cache(level).frame != null;
+        if (level.isClientSide()) return false;
+        // asked on every entity and block entity tick: answered from the frames version, without the cache's lock
+        Cache c = ((Holder) level).exile$sky();
+        int frames = GeoFrames.version();
+        if (c.localFrames != frames) {
+            c.local = frame(level) != null;
+            c.localFrames = frames;
+        }
+        return c.local;
+    }
+
+    /** A chunk's latitude and longitude, kept for the frame; call holding the cache's lock. */
+    private static double[] place(Cache c, long key, int blockX, int blockZ) {
+        double[] at = c.places.get(key);
+        if (at == null) {
+            Geo.Position p = Geo.at(c.frame, (blockX & ~15) + 8, 0, (blockZ & ~15) + 8);
+            c.places.put(key, at = new double[]{p.latitude(), p.longitude()});
+        }
+        return at;
     }
 
     /** The vanilla time of day over a block column (the chunk's centre), or NaN when the sun is not local here. */
@@ -167,9 +208,31 @@ public final class LocalSky {
         synchronized (c) {
             double t = c.chunks.get(key);
             if (Double.isNaN(t)) {
-                Geo.Position p = Geo.at(c.frame, (blockX & ~15) + 8, 0, (blockZ & ~15) + 8);
-                t = Sky.timeOfDay(c.moment, p.latitude(), p.longitude());
+                double[] at = place(c, key, blockX, blockZ);
+                t = Sky.timeOfDay(c.moment, at[0], at[1]);
                 c.chunks.put(key, t);
+            }
+            return t;
+        }
+    }
+
+    /** As {@link #timeOfDayAt}, read at the start of the current {@link #COARSE}-tick step. */
+    static double coarseTimeOfDayAt(Level level, int blockX, int blockZ) {
+        Cache c = cache(level);
+        if (c.frame == null) return Double.NaN;
+        long key = ChunkPos.asLong(blockX >> 4, blockZ >> 4);
+        synchronized (c) {
+            long step = Math.floorDiv(c.dayTime, COARSE);
+            if (c.coarseStep != step) {
+                c.coarseStep = step;
+                c.coarseMoment = moment(level, step * COARSE);
+                c.coarse.clear();
+            }
+            double t = c.coarse.get(key);
+            if (Double.isNaN(t)) {
+                double[] at = place(c, key, blockX, blockZ);
+                t = Sky.timeOfDay(c.coarseMoment, at[0], at[1]);
+                c.coarse.put(key, t);
             }
             return t;
         }
@@ -177,7 +240,7 @@ public final class LocalSky {
 
     /** Vanilla's sky darkness (0 to 11) over a block column, in the level's weather; -1 when not local. */
     public static int darkenAt(Level level, int blockX, int blockZ) {
-        double t = timeOfDayAt(level, blockX, blockZ);
+        double t = coarseTimeOfDayAt(level, blockX, blockZ);
         if (Double.isNaN(t)) return -1;
         return Sky.skyDarken(Math.cos(t * Math.PI * 2), level.getRainLevel(1.0F), level.getThunderLevel(1.0F));
     }
@@ -229,6 +292,32 @@ public final class LocalSky {
         if (!(level instanceof ServerLevel sl) || !sl.getServer().isSameThread()) return vanilla;
         int d = darkenAt(level, pos.getX(), pos.getZ());
         return d < 0 ? vanilla : d;
+    }
+
+    // ---- night on demand ----
+
+    /** Night over this block: its own sun's darkness under a local sky, else vanilla's world-wide day. */
+    public static boolean nightAt(ServerLevel level, BlockPos pos) {
+        int darken = darkenAt(level, pos.getX(), pos.getZ());
+        return darken < 0 ? !level.isDay() : !Sky.isDay(darken);
+    }
+
+    /**
+     * Runs the world clock on to the deepest night over {@code pos} (its own sun under a local sky, else vanilla's
+     * midnight). False, and the clock untouched, where no night comes within a day (a polar summer). The clock only
+     * goes forward, as sleep moves it, so the year turns with it. For operators calling a night boss (#2695).
+     */
+    public static boolean bringNight(ServerLevel level, BlockPos pos) {
+        long now = level.getDayTime();
+        if (!local(level)) {
+            level.setDayTime(now + Math.floorMod(18000L - now, 24000L));
+            return true;
+        }
+        Geo.Position g = Geo.at(cache(level).frame, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        long wait = Sky.ticksToMidnight(CALIBRATION, now, dayOfYear(level), g.latitude(), g.longitude(), (long) DAY);
+        if (wait < 0) return false;
+        level.setDayTime(now + wait);
+        return true;
     }
 
     // ---- sleep and phantoms ----

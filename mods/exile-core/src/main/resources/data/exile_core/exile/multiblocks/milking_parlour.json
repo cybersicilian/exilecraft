@@ -1,0 +1,86 @@
+{
+  "_comment": "The milking parlour (#2350; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 3, husbandry's top tier. Its verb: take a penned herd's produce without slaughter, milk, wool and eggs, on the days the animals ate (husbandry's trough-first rule, #2357). A stall row, 5x2 inside (I), on a floor (L), with a back wall (W) that holds three feeding troughs (T, kept: the Animal Feeding Trough stays and feeds them, IF's feeder folds in here) and the pail rack (B, a kept barrel: pails and shears go in, milk, wool and eggs come out, so hoppers reach it). Fence rails (F) close the stalls; the creep gate (G, kept, so it still opens) is where the herd goes in and where the parlour puts the young out (IF's baby separator folds in here). The corner post (C, the controller; P its top) is the control part: its plate shows the pails, the herd fed today and the next round, and opens the panel. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "LLLLLLL",
+      "LLLLLLL",
+      "LLLLLLL",
+      "LLLLLLL"
+    ],
+    [
+      "WBTTTWW",
+      "FIIIIIF",
+      "FIIIIIF",
+      "CFFGFFF"
+    ],
+    [
+      "WWWWWWW",
+      "       ",
+      "       ",
+      "P      "
+    ]
+  ],
+  "keys": {
+    "L": [
+      "minecraft:spruce_planks",
+      "#minecraft:planks",
+      "minecraft:hay_block",
+      "minecraft:cobblestone",
+      "minecraft:stone_bricks",
+      "minecraft:packed_mud"
+    ],
+    "W": [
+      "minecraft:spruce_planks",
+      "#minecraft:planks",
+      "#minecraft:logs",
+      "minecraft:cobblestone",
+      "minecraft:stone_bricks",
+      "minecraft:mud_bricks"
+    ],
+    "F": [
+      "minecraft:spruce_fence",
+      "#minecraft:wooden_fences"
+    ],
+    "T": "animal_feeding_trough:feeding_trough",
+    "B": "minecraft:barrel",
+    "G": [
+      "minecraft:spruce_fence_gate",
+      "#minecraft:fence_gates"
+    ],
+    "C": [
+      "minecraft:spruce_log",
+      "#minecraft:logs"
+    ],
+    "P": [
+      "minecraft:spruce_log",
+      "#minecraft:logs"
+    ],
+    "I": "any"
+  },
+  "form": {
+    "keep": [
+      "T",
+      "B",
+      "G"
+    ],
+    "parts": {
+      "C": "post",
+      "P": "post",
+      "T": "trough",
+      "B": "rack",
+      "G": "gate",
+      "F": "rail",
+      "W": "wall",
+      "L": "floor"
+    },
+    "control": {
+      "part": "post",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 3
+  }
+}

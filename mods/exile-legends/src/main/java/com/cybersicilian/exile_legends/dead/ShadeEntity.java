@@ -42,6 +42,8 @@ public class ShadeEntity extends PathfinderMob implements Wearer {
             SynchedEntityData.defineId(ShadeEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> TRADE =
             SynchedEntityData.defineId(ShadeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SPECIES =
+            SynchedEntityData.defineId(ShadeEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> SLENDER =
             SynchedEntityData.defineId(ShadeEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -63,6 +65,7 @@ public class ShadeEntity extends PathfinderMob implements Wearer {
         builder.define(DEPARTED, Optional.empty());
         builder.define(SPECIALIST, "");
         builder.define(TRADE, "");
+        builder.define(SPECIES, "");
         builder.define(SLENDER, false);
     }
 
@@ -78,6 +81,7 @@ public class ShadeEntity extends PathfinderMob implements Wearer {
         entityData.set(DEPARTED, Optional.of(d.id));
         entityData.set(SPECIALIST, d.specialist);
         entityData.set(TRADE, d.trade);
+        entityData.set(SPECIES, d.species);
         entityData.set(SLENDER, Optional.ofNullable(ResourceLocation.tryParse(d.specialist)).map(ResidentDefinitions::get)
                 .flatMap(ResidentDefinition::slim).orElseGet(() -> Looks.female(d.id)));
     }
@@ -95,6 +99,13 @@ public class ShadeEntity extends PathfinderMob implements Wearer {
     @Override
     public String outfit() {
         return entityData.get(TRADE);
+    }
+
+    /** The species they were (#2102); the look kit's default for a record that has none. */
+    @Override
+    public String species() {
+        String s = entityData.get(SPECIES);
+        return s.isEmpty() ? Wearer.super.species() : s;
     }
 
     @Override

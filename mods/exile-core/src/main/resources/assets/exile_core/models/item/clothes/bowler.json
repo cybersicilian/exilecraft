@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/clothes/bowler",
+    "layer1": "exile_core:item/clothes/bowler_second",
+    "layer2": "exile_core:item/clothes/bowler_trim"
+  }
+}

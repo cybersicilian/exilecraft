@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -65,6 +66,7 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 if (server.getTickCount() % 1200 == 0) {
                     TownRooms.refresh(l, town);
+                    TownVehicles.stock(l, town); // carts and barrows in the town yard
                     data.setDirty();
                 }
             });
@@ -89,6 +91,7 @@ public final class DailyTick {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
+                town.settlement.season = com.cybersicilian.exile_core.sky.LocalSeasons.at(l, town.center);
                 town.settlement.guards = guards(l, town);
                 MarketHalls.check(l, data, town);
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
@@ -109,6 +112,7 @@ public final class DailyTick {
         RoadWorks.tend(server, data);
         upkeep(server, data);
         economyDay(server, data, day);
+        com.cybersicilian.exile_commons.economy.PriceBook.post(server, data);   // the market boards' prices for today (#2123)
         data.setDirty();
     }
 
@@ -118,6 +122,7 @@ public final class DailyTick {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
         var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
         com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        EconomyExport.write(server, data, day); // the web view's snapshot (docs/economy.md)
         if (Math.abs(report.inflation()) >= 0.005) {
             ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
                     String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
@@ -167,6 +172,8 @@ public final class DailyTick {
                 }
                 continue;
             }
+            BlockPos at = person.post == null ? town.center : BlockPos.of(person.post); // a post keeper stands at it (#2746)
+            if (person.post != null && !level.hasChunkAt(at)) continue;
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
             entity.setVillage(town.village);
@@ -177,12 +184,14 @@ public final class DailyTick {
                 entity.become(id, def, town.center);
                 person.profession = def.profession().orElse(null);
             } else {
-                entity.setHome(town.center);
+                if (person.post != null) entity.keepPost(at);
+                else entity.setHome(town.center);
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day));
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
             entity.setUUID(person.id);
-            entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
+            entity.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
             if (level.addFreshEntity(entity)) {
                 person.spawnPending = false;
                 data.setDirty();
@@ -197,12 +206,13 @@ public final class DailyTick {
             if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
         }
     }
 
     private static void migrate(ServerLevel level, SettlementData data, SettlementData.Town from, UUID id) {
-        if (!(level.getEntity(id) instanceof TownspersonEntity entity)) return;
+        if (!(level.getEntity(id) instanceof TownspersonEntity entity) || entity.keepsPost()) return; // a post is kept
         List<Migration.Place> places = new ArrayList<>();
         for (SettlementData.Town town : data.towns()) {
             if (town.dimension.equals(from.dimension)) places.add(place(town));

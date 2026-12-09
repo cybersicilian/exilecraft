@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.resident.verbs;
 
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ final class Mend implements Verb {
         if (ailing.well()) return Component.translatable("exile_commons.verb.mend.fine");
         long fee = fee(c, ailing);
         if (!Purse.pay(c.player(), fee)) {
-            Cue.no(c.player(), c.entity());
+            Cue.no(c.player(), c.entity(), Why.EMPTY);
             return Component.translatable("exile_commons.verb.mend.short");
         }
         c.town().settlement.market.addTreasury(fee);

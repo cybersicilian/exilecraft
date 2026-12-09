@@ -10,7 +10,8 @@ Writes into datapacks/exile-progression (re-runnable; it owns every file it writ
   "every boss drops one word of the school its act opens".
 - data/exile_core/loot_modifiers/spellcraft/boss_words/<ns>__<boss>.json: a neoforge:add_table modifier on each boss's
   entity loot table, for every `boss` row of docs/progression/ledger/*.csv that isn't cut, plus Exile Frontier's bosses
-  (FRONTIER below; their drops are code, so an empty entity table is written for the modifier to hook).
+  (FRONTIER below). A Frontier boss without a loot table of its own gets an empty one for the modifier to hook; one
+  with its own keeps it (an empty table here overrode the Tolling Ring's Bellbronze and Bell Shards until 2026-12-02).
 - data/exile_core/loot_table/spellcraft/found_words.json and its modifiers: a one-in-four tier I glyph in Iron's
   library and bookshelf chests (MAGIC_CHESTS).
 - Deck cards (#737): every boss of act 3 or later also drops one Exile Core deck card of a kind its act has opened
@@ -126,7 +127,8 @@ def main():
         written.append(write(f"exile_core/loot_table/spellcraft/boss_words/act_{act}.json", boss_words(act, glyphs)))
     for entity, act in bosses():
         ns, path = entity.split(":", 1)
-        if entity in FRONTIER:
+        own = os.path.join(REPO, f"mods/exile-frontier/src/main/resources/data/{ns}/loot_table/entities/{path}.json")
+        if entity in FRONTIER and not os.path.exists(own):
             written.append(write(f"{ns}/loot_table/entities/{path}.json", {"type": "minecraft:entity", "pools": []}))
         name = f"spellcraft/boss_words/{ns}__{path}"
         written.append(write(f"exile_core/loot_modifiers/{name}.json",

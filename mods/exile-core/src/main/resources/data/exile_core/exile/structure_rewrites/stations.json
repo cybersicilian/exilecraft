@@ -1,0 +1,723 @@
+{
+  "_comment": "Cut stations put back in structures as the pack's own, chosen by the building around them (docs/structure-rewrites.md). Rules run in order after the ledger swaps (ledger.json); the first that fits a block takes it. Since 2026-12-05 (Ian: no vanilla work blocks in world generation, stations built as multiblocks, the building reworked where one doesn't fit; docs/plans/multiblock-upgrades.md) a rule's stamps are tried first: multiblocks written with the station's front to the south, [0,0,0] where it stood (world/rewrite/Stamp), then its single blocks. Code-built pieces take the single blocks only (StructurePieceRewriteMixin). Decor stand-ins are Exile Wilderness's structure motifs (#1864), not these.",
+  "wood_aliases": {
+    "pine": [
+      "meadow_pine",
+      "spruce"
+    ]
+  },
+  "rules": [
+    {
+      "from": "minecraft:crafting_table",
+      "to": [
+        "exile_core:{wood}_crafting_stump",
+        "exile_core:oak_crafting_stump"
+      ],
+      "stamps": [
+        {
+          "name": "carpenters_corner",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "exile_core:{wood}_crafting_stump"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:sawhorse[facing=south]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "#exile_core:retired_furnaces",
+      "near": "#exile_core:structure_rewrites/smithy",
+      "radius": 4,
+      "to": "exile_core:blast_furnace",
+      "stamps": [
+        {
+          "name": "bloomery",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "exile_core:blast_furnace[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                1,
+                1,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                1,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                1,
+                2,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                2,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                1,
+                3,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                3,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                3,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                3,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            }
+          ],
+          "max_cost": 12
+        }
+      ]
+    },
+    {
+      "from": "minecraft:blast_furnace",
+      "to": "exile_core:blast_furnace",
+      "stamps": [
+        {
+          "name": "bloomery",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "exile_core:blast_furnace[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "block": "air"
+            },
+            {
+              "at": [
+                1,
+                1,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                1,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                1,
+                2,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                2,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                1,
+                3,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                -1,
+                3,
+                0
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                3,
+                1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                3,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            }
+          ],
+          "max_cost": 12
+        }
+      ]
+    },
+    {
+      "from": "#exile_core:retired_furnaces",
+      "materials": {
+        "red_nether": "red_nether_bricks",
+        "end_stone": "end",
+        "sandstone": "sandstone",
+        "deepslate": "deepslate",
+        "blackstone": "basalt",
+        "basalt": "basalt",
+        "granite": "granite",
+        "quartz": "quartz",
+        "mud": "mud",
+        "stone_brick": "stone_bricks",
+        "cobble": "cobblestone",
+        "bamboo": "bamboo"
+      },
+      "to": [
+        "candlelight:{material}_stove",
+        "farmersdelight:stove"
+      ],
+      "stamps": [
+        {
+          "name": "kitchen",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "candlelight:{material}_stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ]
+        },
+        {
+          "name": "kitchen",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "farmersdelight:stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "candlelight:{material}_stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "farmersdelight:stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
+          ]
+        }
+      ],
+      "near": "#exile_core:structure_rewrites/kitchen",
+      "radius": 4
+    },
+    {
+      "from": "#exile_core:retired_furnaces",
+      "materials": {
+        "red_nether": "red_nether_bricks",
+        "end_stone": "end",
+        "sandstone": "sandstone",
+        "deepslate": "deepslate",
+        "blackstone": "basalt",
+        "basalt": "basalt",
+        "granite": "granite",
+        "quartz": "quartz",
+        "mud": "mud",
+        "stone_brick": "stone_bricks",
+        "cobble": "cobblestone",
+        "bamboo": "bamboo"
+      },
+      "to": [
+        "candlelight:{material}_stove",
+        "farmersdelight:stove"
+      ],
+      "stamps": [
+        {
+          "name": "cooking_corner",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "candlelight:{material}_stove[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ]
+        },
+        {
+          "name": "cooking_corner",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "farmersdelight:stove[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "#exile_core:retired_brewing_stands",
+      "to": "exile_core:alchemy_bench",
+      "stamps": [
+        {
+          "name": "apothecary",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "exile_core:alchemy_bench[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cauldron"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "minecraft:smoker",
+      "stamps": [
+        {
+          "name": "kitchen",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "smoker:smoking_station[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "smoker:smoking_station[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
+          ]
+        }
+      ],
+      "to": [
+        "smoker:smoking_station",
+        "farmersdelight:stove"
+      ]
+    },
+    {
+      "from": [
+        "minecraft:anvil",
+        "minecraft:chipped_anvil",
+        "minecraft:damaged_anvil",
+        "minecraft:smithing_table"
+      ],
+      "to": "tconstruct:tinkers_anvil"
+    },
+    {
+      "from": "minecraft:grindstone",
+      "to": [
+        "tconstruct:tinker_station",
+        "exile_core:{wood}_crafting_stump",
+        "exile_core:oak_crafting_stump"
+      ]
+    },
+    {
+      "from": "minecraft:fletching_table",
+      "to": "exile_core:arrow_rack"
+    },
+    {
+      "from": "minecraft:stonecutter",
+      "to": "chipped:mason_table"
+    },
+    {
+      "from": "minecraft:loom",
+      "to": "chipped:loom_table"
+    },
+    {
+      "from": "minecraft:cartography_table",
+      "to": [
+        "handcrafted:{wood}_desk",
+        "handcrafted:oak_desk"
+      ]
+    },
+    {
+      "from": "minecraft:enchanting_table",
+      "stamps": [
+        {
+          "name": "study",
+          "max_cost": 8,
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "exile_core:arcana_bench[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                -1
+              ],
+              "block": "minecraft:bookshelf"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bookshelf"
+            },
+            {
+              "at": [
+                1,
+                0,
+                -1
+              ],
+              "block": "minecraft:bookshelf"
+            }
+          ]
+        }
+      ],
+      "to": "exile_core:arcana_bench"
+    },
+    {
+      "from": "amendments:cauldron_hack",
+      "to": "exile_core:cauldron"
+    }
+  ]
+}

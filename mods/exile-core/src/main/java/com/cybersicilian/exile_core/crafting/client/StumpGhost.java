@@ -39,13 +39,14 @@ final class StumpGhost {
         if (mc.level == null || !(mc.level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
         var holder = mc.level.getRecipeManager().byKey(card.recipe()).orElse(null);
         if (holder == null || !(holder.value() instanceof CraftingRecipe recipe)) return;
-        List<int[]> layout = RecipeRack.layout(recipe, stump.grid());
+        List<int[]> layout = RecipeRack.layout(recipe, stump);
         List<Ingredient> ings = RecipeRack.ingredients(recipe);
         if (layout == null || layout.size() < ings.size()) return;
         int side = stump.size();
         ItemStack[] out = new ItemStack[side * side];
         Arrays.fill(out, ItemStack.EMPTY);
         for (int k = 0; k < ings.size(); k++) {
+            if (layout.get(k)[0] < 0) continue;   // a tray station standing in for itself
             Ingredient ing = ings.get(k);
             ItemStack[] options = ing.getItems();
             ItemStack shownItem = card.kind() != Items.AIR && ing.test(new ItemStack(card.kind())) ? new ItemStack(card.kind())

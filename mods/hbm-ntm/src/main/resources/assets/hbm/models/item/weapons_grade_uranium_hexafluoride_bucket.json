@@ -1,0 +1,6 @@
+{
+  "parent": "neoforge:item/bucket",
+  "loader": "neoforge:fluid_container",
+  "fluid": "hbm:weapons_grade_uranium_hexafluoride",
+  "apply_tint": true
+}

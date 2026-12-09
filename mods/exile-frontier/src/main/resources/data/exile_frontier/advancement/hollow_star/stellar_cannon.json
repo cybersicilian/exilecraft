@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "celestech"
-    }
-  ],
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "celestech:stellar_cannon"
+      "id": "minecraft:lodestone"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.stellar_cannon"
@@ -23,11 +17,19 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
+      "trigger": "minecraft:location",
       "conditions": {
-        "trigger": "place",
-        "match": "celestech:stellar_cannon",
-        "count": 1
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "exile_wilderness:stellar_cannon"
+              }
+            }
+          }
+        ]
       }
     }
   },

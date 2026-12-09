@@ -79,7 +79,7 @@ public final class DemolitionResolver {
         }
 
         if (level.getBlockEntity(pos) instanceof BeltBlockEntity beltEntity) {
-            List<BlockPos> laneBlocks = beltEntity.getSyncedLaneBlocks();
+            List<BlockPos> laneBlocks = beltEntity.getSyncedLane().blocks();
             return laneBlocks.isEmpty() ? null : laneBlocks;
         }
 

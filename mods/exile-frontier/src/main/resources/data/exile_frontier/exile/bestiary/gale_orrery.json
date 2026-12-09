@@ -2,7 +2,7 @@
   "entity": "exile_frontier:gale_orrery",
   "kind": "boss",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/gale_orrery",
   "weaknesses": ["ranged", "blunt"],

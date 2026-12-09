@@ -137,10 +137,10 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Better Combat | Try first | Weapon-class swings suit the combat skills; needs a test with Tinkers tools |
 | A gravestone mod | Try first | Items wait where you died. The alternative is that death costs calories and durability |
 | Modonomicon | Dropped | Its books are screens. The Ledger is built instead as an Exile Core book held open in first person, as no-menus requires |
-| Ponder (from Create) | Conditional | Its scenes open full screen. Use them only if they can play in the world, on a Ledger page or a projector table; otherwise teach through ghost builds |
+| Ponder (from Create) | In | Ian, 6 Dec 2026: "use Create's ponder mechanism to help communicate". Every diegetic process gets a scene, opened with W over the item on a screen, or by holding H at the block or its process card (docs/diegetic-tells.md) |
 | Mekanism, Thermal | Skip, borrow | Redundant with Oritech; borrow Mekanism's tiered ore yields for the chemistry chain |
 | Waystones | Skip, borrow | Instant travel undercuts vehicles; borrow it as coach stops that Exile Commons runs for coins |
-| Sophisticated Backpacks | Skip, borrow | Clashes with inventory growth by frame; borrow upgrade modules for pack frames |
+| Sophisticated Backpacks | In, as the back-slot accessory | Ian, 28 Nov 2026, reversing skip-and-borrow: the worn backpack is how your inventory grows, in four tiers on the act ladder (Design tab, Inventory); its upgrades are kept or cut one by one |
 | Xaero's Minimap | Skip, borrow | Clashes with the paper map; borrow waypoints as pins on the map |
 | Tough As Nails, Cold Sweat | Skip, borrow | They overlap the climate layer; borrow clothing insulation |
 | Botania | Skip, borrow | Borrow functional flora: Arcana plants that run on Resonium |
@@ -158,7 +158,7 @@ A friend asked for Tinkers, AE2, Iron's Spells, Quark, MineColonies, Advent of A
 | Twilight Forest | 4.8 on NeoForge | In, as a dimension on the ladder | Already a candidate in the roster. Its boss chain (Naga to Snow Queen) sits beside the Act 5 Overworld bosses; its metals (ironwood, steeleaf, knightmetal, fiery) become Tinkers materials and its gear is converted, per the gear rule. Takes the Aether's slot |
 | Spice of Life: Onion | 1.5.5 on NeoForge, LGPL-3.0 | Out as a mod; its idea goes into Exile Core | Exile Core's meals already reward variety. Add max health for a varied diet there, so there is one food system; borrow its lunchbox (auto-picks the most varied food) and put its food book on a Ledger page |
 
-A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks is skipped and borrowed from). Proposed verdicts, waiting on Ian:
+A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks has since come in as the worn backpack). Proposed verdicts, waiting on Ian:
 
 | Mod | 1.21.1 | Verdict | Why |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ The bridges we write or configure:
 
 - **Material ladder:** one shared ore and alloy ladder across Create, Tinkers, AE2 and Oritech, unified with tags and recipe edits (KubeJS or a data pack).
 - **Boss keys:** each boss drops a core item that unlocks a tech tier (for example, the Cataclysm boss core goes into the AE2 controller recipe).
-- **Storage, early to late:** backpacks, then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
+- **Storage, early to late:** the worn backpack (what you carry), then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
 - **Magic:** Iron's Spells scaling reads Exile Core stats, so there's one stat system instead of two.
 - **Rebuilt mods:** where an existing mod fights the spine, we fork it or rebuild it, as Ian allowed. The Neo Tinkers' port is the first candidate to fork if it lags behind what we need.
 

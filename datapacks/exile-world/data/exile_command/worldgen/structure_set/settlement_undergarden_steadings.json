@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "_comment": "Undergarden cavern steadings (#2662, docs/cavern-towns.md § Where they stand; agent default 2026-12-08, DESIGN-CALLS § Undergarden cavern towns): the layer's disc of 2,505 holds about 77,000 chunks, so a 44-chunk grid gives about 40 tries, and the site's needs keep about 20. The card's counts win over 'a quarter of the surface spacing', which would put thousands here. Tune on the boot tour.",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_undergarden_steading",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 44,
+    "separation": 16,
+    "salt": 131020106,
+    "globe": "undergarden:undergarden",
+    "exclusion_zone": {
+      "other_set": "exile_command:settlement_undergarden_hamlets",
+      "chunk_count": 6
+    }
+  }
+}

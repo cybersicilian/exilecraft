@@ -1,5 +1,15 @@
 {
   "values": [
-    "exile_tinkers:thornbow"
+    "exile_tinkers:thornbow",
+    "exile_tinkers:dragonbone_bow",
+    "exile_tinkers:repeater",
+    {
+      "id": "#exile_tinkers:artefacts/crossbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    }
   ]
 }

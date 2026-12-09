@@ -6,6 +6,11 @@
     "exile_core:pelts",
     "exile_core:drive_shards",
     "exile_core:echo_cores",
-    "exile_core:chest_finds"
+    "exile_core:chest_finds",
+    "exile_core:rumble_sacs",
+    "exile_core:grown_where",
+    "exile_core:hot_harvest",
+    "exile_core:wild_in_season",
+    "exile_core:earthworms_after_rain"
   ]
 }

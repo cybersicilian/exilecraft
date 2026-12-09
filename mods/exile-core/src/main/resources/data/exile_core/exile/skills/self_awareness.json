@@ -1,0 +1,85 @@
+{
+  "skill": "self_awareness",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Self Awareness. You have a body, and it has opinions.",
+  "trained_by": "being hurt, and running your stamina dry",
+  "stations": "None",
+  "root": {
+    "name": "Self Awareness",
+    "text": "Free: names Self Awareness as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "self_awareness.stamina_regained",
+      "at99": 0.25,
+      "text": "stamina regained"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Finer Feel: health, calories, stamina and mana read in eighths instead of quarters"
+    },
+    {
+      "level": 45,
+      "text": "Close Attention: they read in sixteenths"
+    },
+    {
+      "level": 70,
+      "text": "Exact: they read exactly"
+    },
+    {
+      "level": 99,
+      "text": "Second Nature: each bar marks faintly where it will stand in five seconds"
+    }
+  ],
+  "branches": [
+    {
+      "id": "inner_ear",
+      "name": "Inner Ear",
+      "nodes": [
+        {
+          "id": "gut_feeling",
+          "name": "Gut Feeling",
+          "text": "the calories bar pulses a minute before it runs low",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the calories bar pulses a minute before it runs low."
+        },
+        {
+          "id": "pins_and_needles",
+          "name": "Pins and Needles",
+          "text": "a status effect's badge flickers a few seconds before it ends",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a status effect's badge flickers a few seconds before it ends."
+        },
+        {
+          "id": "steady_breathing",
+          "name": "Steady Breathing",
+          "text": "stamina starts coming back half a second sooner",
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: stamina starts coming back half a second sooner."
+        },
+        {
+          "id": "body_clock",
+          "name": "Body Clock",
+          "text": "the crown's diamond tints with the time of day",
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: the crown's diamond tints with the time of day."
+        },
+        {
+          "id": "last_reserves",
+          "name": "Last Reserves",
+          "text": "once a day, when your stamina runs dry, a quarter of it comes back",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, when stamina runs dry, a quarter of it comes back."
+        }
+      ]
+    }
+  ]
+}

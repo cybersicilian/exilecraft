@@ -543,10 +543,10 @@
     },
     {
       "id": "aeroworks:gyroscope",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -1706,10 +1706,10 @@
     },
     {
       "id": "create_hypertube:redstone_detector_tube_attachment",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -1719,10 +1719,10 @@
     },
     {
       "id": "create_hypertube:tube_scanner_attachment",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2419,10 +2419,10 @@
     },
     {
       "id": "createbigcannons:drop_mortar_shell",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -4264,6 +4264,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:barbed_coping",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bound_chest",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:coin_turret",
       "act": 3,
       "change": "keep"
@@ -4272,6 +4282,24 @@
       "id": "exile_core:fire_control",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:listening_drum",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rumble_sac",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wheelbarrow",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "horseman:copper_horn",
@@ -5387,7 +5415,7 @@
     },
     {
       "id": "paraglider:goron_goddess_statue",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -6559,7 +6587,7 @@
     },
     {
       "id": "railways:jukeboxcart",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -9052,26 +9080,26 @@
     },
     {
       "id": "railways:track_ender",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
+      "level": 55,
       "station": "create:sequenced_assembly"
     },
     {
       "id": "railways:track_ender_narrow",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
+      "level": 55,
       "station": "create:sequenced_assembly"
     },
     {
       "id": "railways:track_ender_wide",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
+      "level": 55,
       "station": "create:sequenced_assembly"
     },
     {

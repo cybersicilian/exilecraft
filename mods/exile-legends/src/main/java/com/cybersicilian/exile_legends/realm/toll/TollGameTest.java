@@ -1,0 +1,171 @@
+package com.cybersicilian.exile_legends.realm.toll;
+
+import com.cybersicilian.exile.rules.realm.trade.TollPost;
+import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_legends.ExileLegends;
+import com.mojang.authlib.GameProfile;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.ChestBoat;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Toll posts (#1914): a laden traveller pays the share and the boom lifts; an empty-handed one passes free; a short
+ * purse leaves it down; a shut road never lifts; a paid pass isn't charged twice; goods in a pack or a ridden chest
+ * boat pay as loose goods do (#1940). The law is fixed by hand, since a
+ * GameTest world has no history. Walking up is the same {@link TollGate#pass} the post's scan calls; going round is
+ * {@link TollPost#atBoom} (JUnit). Written, not run (Ian paused GameTests).
+ */
+@GameTestHolder(ExileLegends.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class TollGameTest {
+    private static final GameProfile TRAVELLER =
+            new GameProfile(UUID.fromString("7011c0de-0000-4000-8000-000000001914"), "toll_test");
+    private static final BlockPos POST = new BlockPos(0, 1, 0);
+
+    private TollGameTest() {}
+
+    /** A post facing south, its boom across a road running east-west, the law fixed at {@code permille} or shut. */
+    private static TollPostEntity post(GameTestHelper h, int permille, boolean shut) {
+        for (int z = 0; z <= 2 * TollPost.HALF_BOOM + 1; z++) h.setBlock(new BlockPos(0, 0, z), Blocks.STONE);
+        h.setBlock(POST, TollInit.POST.get().defaultBlockState().setValue(TollPostBlock.FACING, Direction.SOUTH));
+        TollPostEntity post = (TollPostEntity) h.getBlockEntity(POST);
+        post.settle(h.getLevel());
+        post.fix(h.getLevel(), permille, shut);
+        return post;
+    }
+
+    /** A traveller west of the boom (going east, ahead) with a purse and a load of wheat. */
+    private static ServerPlayer traveller(GameTestHelper h, long purse, int wheat) {
+        ServerPlayer p = FakePlayerFactory.get(h.getLevel(), TRAVELLER);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.getInventory().clearContent();
+        p.setData(Purse.COPPER, purse);
+        if (wheat > 0) p.getInventory().add(new ItemStack(Items.WHEAT, wheat));
+        Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(POST.south(TollPost.HALF_BOOM + 1).west()));
+        p.moveTo(at.x, at.y, at.z);
+        return p;
+    }
+
+    private static long due(ServerPlayer p, int permille) {
+        return due(p.getInventory().countItem(Items.WHEAT), permille);
+    }
+
+    private static long due(int wheat, int permille) {
+        long base = EconomyData.commodityFor(new ItemStack(Items.WHEAT)).orElseThrow().baseValue();
+        return TollPost.due(List.of(new TollPost.Line(wheat, base)), permille);
+    }
+
+    private static boolean boomUp(GameTestHelper h, TollPostEntity post) {
+        for (BlockPos p : TollPostEntity.boom(post.getBlockPos(), Direction.SOUTH)) {
+            BlockState s = h.getLevel().getBlockState(p);
+            if (!s.is(TollInit.BAR.get()) || !s.getValue(TollBarBlock.OPEN)) return false;
+        }
+        return h.getLevel().getBlockState(post.getBlockPos()).getValue(TollPostBlock.OPEN);
+    }
+
+    @GameTest(template = "empty")
+    public static void aLadenTravellerPaysTheShareAndTheBoomLifts(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        h.assertFalse(boomUp(h, post), "a tolled boom stands down");
+        ServerPlayer p = traveller(h, 1000, 20);
+        long owed = due(p, 120);
+        h.assertTrue(owed > 0, "twenty wheat owe a toll");
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the purse after the toll");
+        h.assertTrue(boomUp(h, post), "paid, the boom lifts");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void anEmptyHandedTravellerPassesFree(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 50, 0);
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 50L, "nothing carried, nothing paid");
+        h.assertTrue(boomUp(h, post), "the boom lifts for someone with no goods");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aShortPurseLeavesTheBoomDown(GameTestHelper h) {
+        TollPostEntity post = post(h, 250, false);
+        ServerPlayer p = traveller(h, 0, 30);
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 0L, "nothing taken from an empty purse");
+        h.assertFalse(boomUp(h, post), "unpaid, the boom stays down: pay or go round");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aShutRoadNeverLifts(GameTestHelper h) {
+        TollPostEntity post = post(h, 0, true);
+        BlockState bar = h.getLevel().getBlockState(TollPostEntity.boom(post.getBlockPos(), Direction.SOUTH).get(2));
+        h.assertTrue(bar.is(TollInit.BAR.get()) && bar.getValue(TollBarBlock.SHUT), "a shut road's boom is chained");
+        ServerPlayer p = traveller(h, 1000, 0);
+        post.pay(p, post.getBlockState(), true);
+        h.assertFalse(boomUp(h, post), "no coin lifts a boom the law has shut");
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000L, "and none is taken");
+        h.succeed();
+    }
+
+    /** Twenty wheat in a shulker box pay what twenty loose wheat pay (#1940). */
+    @GameTest(template = "empty")
+    public static void goodsInAPackPayAsLooseGoodsDo(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 0);
+        ItemStack box = new ItemStack(Items.SHULKER_BOX);
+        box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.WHEAT, 20))));
+        p.getInventory().add(box);
+        long owed = due(20, 120);
+        h.assertTrue(owed > 0, "twenty wheat owe a toll");
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the packed wheat pays the loose wheat's toll");
+        h.succeed();
+    }
+
+    /** Twenty wheat in the chest of a boat the traveller rides pay what twenty loose wheat pay (#1940). */
+    @GameTest(template = "empty")
+    public static void goodsInARiddenChestBoatPayAsLooseGoodsDo(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 0);
+        ChestBoat boat = EntityType.CHEST_BOAT.create(h.getLevel());
+        h.assertTrue(boat != null, "a chest boat is made");
+        boat.moveTo(p.getX(), p.getY(), p.getZ());
+        h.getLevel().addFreshEntity(boat);
+        boat.setItem(0, new ItemStack(Items.WHEAT, 20));
+        p.startRiding(boat, true);
+        long owed = due(20, 120);
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aPaidPassIsNotChargedTwice(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 20);
+        long owed = due(p, 120);
+        post.pay(p, post.getBlockState(), true);
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "one toll for one crossing");
+        h.succeed();
+    }
+}

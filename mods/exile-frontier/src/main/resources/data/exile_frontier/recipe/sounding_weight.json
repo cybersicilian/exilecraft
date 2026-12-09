@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "IBI",
+    " IN"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:ropes"
+    },
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "B": {
+      "item": "tconstruct:seared_brick"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:sounding_weight",
+    "count": 1
+  }
+}

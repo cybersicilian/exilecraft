@@ -1,6 +1,8 @@
 {
   "skill": "gemcutting",
   "area": "make",
+  "importance": 3,
+  "foundation": "mining",
   "trained_by": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
   "stations": "Lapidary wheel, gunsmith's vise",
   "root": {
@@ -11,12 +13,16 @@
     {
       "stat": "gemcutting.quality",
       "at99": 2,
-      "text": "quality grades on cut gems"
+      "text": "quality grades on cut gems",
+      "kind": "custom",
+      "pending": "#2421"
     },
     {
       "stat": "gemcutting.dust",
       "at99": 0.3,
-      "text": "less gem dust lost"
+      "text": "less gem dust lost",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -50,31 +56,41 @@
           "id": "cleave_rough",
           "name": "Cleave Rough",
           "text": "split a raw gem into two smaller ones",
-          "level": 15
+          "level": 5,
+          "needs": "a raw gem and a lapidary wheel",
+          "how": "Split a raw gem into two smaller ones at the lapidary wheel."
         },
         {
           "id": "facet_choice",
           "name": "Facet Choice",
           "text": "choose which affix a cut favours",
-          "level": 30
+          "level": 25,
+          "needs": "a gem and a lapidary wheel",
+          "how": "Choose which affix a cut favours at the lapidary wheel."
         },
         {
           "id": "recut",
           "name": "Recut",
           "text": "recut a socketed gem in place",
-          "level": 50
+          "level": 40,
+          "needs": "a socketed gem and a lapidary wheel",
+          "how": "Recut a gem while it stays in its socket."
         },
         {
           "id": "matched_set",
           "name": "Matched Set",
           "text": "gems cut from one stone, worn together, each gain a second effect",
-          "level": 70
+          "level": 65,
+          "needs": "gems cut from one stone, worn together",
+          "how": "Works by itself: gems cut from one stone and worn together each gain a second effect."
         },
         {
           "id": "resonant_cut",
           "name": "Resonant Cut",
           "text": "a gem cut to a Resonance pitch also serves as a crystal's fused card",
-          "level": 90
+          "level": 90,
+          "needs": "a gem and a lapidary wheel",
+          "how": "Cut a gem to a crystal's pitch; it can then serve as that crystal's fused card."
         }
       ]
     },
@@ -86,31 +102,41 @@
           "id": "socketwright",
           "name": "Socketwright",
           "text": "add one gem socket to an item, once",
-          "level": 15
+          "level": 5,
+          "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
+          "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
         },
         {
           "id": "swap_setting",
           "name": "Swap Setting",
-          "text": "move a gem between items, keeping both",
-          "level": 30
+          "text": "strike a gem onto an item with every socket full to swap it for the last gem, which comes out whole",
+          "level": 25,
+          "needs": "a gunsmith's vise, a hammer and a cut gem",
+          "how": "Clamp an item with every socket full, lay a cut gem on it and strike with a hammer: the new gem takes the last gem's place and the old gem comes out whole, in one blow."
         },
         {
           "id": "bezel",
           "name": "Bezel",
           "text": "a socketed gem is never lost on death",
-          "level": 50
+          "level": 40,
+          "needs": "a socketed gem",
+          "how": "Works by itself: a socketed gem is never lost when you die."
         },
         {
           "id": "unmake",
           "name": "Unmake",
           "text": "split a combined accessory back into its parts",
-          "level": 70
+          "level": 65,
+          "needs": "a combined accessory and the gunsmith's vise",
+          "how": "Clamp a combined accessory in the vise and pry it (sneak-use, empty hand): it splits back into its parts."
         },
         {
           "id": "inlay",
           "name": "Inlay",
           "text": "set a gem into furniture: it counts as decor and sheds its effect on the room",
-          "level": 90
+          "level": 90,
+          "needs": "a gem and furniture",
+          "how": "Set a gem into furniture; it counts as decor and sheds its effect on the room."
         }
       ]
     },
@@ -122,31 +148,41 @@
           "id": "geode_sense",
           "name": "Geode Sense",
           "text": "geodes show on your vein sense",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: geodes show on your vein sense."
         },
         {
           "id": "crack_geode",
           "name": "Crack Geode",
           "text": "open a geode with a hammer for its crystals whole",
-          "level": 30
+          "level": 25,
+          "needs": "a hammer and a geode",
+          "how": "Strike a geode with a hammer to open it for its crystals whole."
         },
         {
           "id": "fossil_hunter",
           "name": "Fossil Hunter",
           "text": "dig sites show on your vein sense, and brushing never cracks a find",
-          "level": 50
+          "level": 40,
+          "needs": "a brush",
+          "how": "Works by itself: dig sites show on your vein sense, and brushing never cracks a find."
         },
         {
           "id": "specimen_case",
           "name": "Specimen Case",
           "text": "a cut stone in a display case counts for the museum and room value",
-          "level": 70
+          "level": 65,
+          "needs": "a display case and a cut stone",
+          "how": "Put a cut stone in a display case; it counts for the museum and room value."
         },
         {
           "id": "heartstone",
           "name": "Heartstone",
           "text": "find a vein's heart, one block that drops a crystal of that ore, cut as a gem",
-          "level": 90
+          "level": 90,
+          "needs": "a pickaxe and a vein",
+          "how": "Find a vein's heart, one block that drops a crystal of that ore to cut as a gem."
         }
       ]
     }

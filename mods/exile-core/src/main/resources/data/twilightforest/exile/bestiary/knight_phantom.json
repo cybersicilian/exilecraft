@@ -2,7 +2,7 @@
   "entity": "twilightforest:knight_phantom",
   "kind": "boss",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "twilightforest:knight_stronghold"
   ],

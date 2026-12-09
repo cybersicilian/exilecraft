@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.body.Area;
+import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.google.gson.JsonObject;
@@ -39,15 +41,26 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * diving bell holds air; {@code "breath": 2} also squeezes that many air ticks a band each second (Respiration's
  * oxygen bonus cuts it, water breathing makes it moot); {@code "sealed_vehicles"} names an entity-type tag whose riders
  * it never reaches (the Alex's Caves submarine).
+ *
+ * <p>Land contamination (#2524): {@code "min_contamination": 1} doses where the chunk's contamination
+ * ({@link LandContamination}) plus what the player carries in scraped soil reaches 1, once more for every further 1
+ * ({@link Contamination#bands}). With {@code "room": true} a sealed room keeps the land's share off, not the soil in
+ * your pockets.
  */
 public final class AreaExposure {
     /**
      * Where an {@code area} source doses: the biome and dimension, then the rest of the place; {@code room}: only an
      * enclosed room shelters; {@code breath}: air ticks squeezed a band each second; {@code sealedVehicles}: riders of
-     * these are out of reach (null for none).
+     * these are out of reach (null for none); {@code minContamination}: the land contamination of one band (0: not asked).
      */
     public record Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room, int breath,
-                        TagKey<EntityType<?>> sealedVehicles) {}
+                        TagKey<EntityType<?>> sealedVehicles, double minContamination) {
+        /** A place that asks nothing of land contamination. */
+        public Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room, int breath,
+                     TagKey<EntityType<?>> sealedVehicles) {
+            this(biomes, dimension, area, room, breath, sealedVehicles, 0);
+        }
+    }
 
     private AreaExposure() {}
 
@@ -65,7 +78,7 @@ public final class AreaExposure {
         TagKey<EntityType<?>> sealed = o.has("sealed_vehicles") ? TagKey.create(Registries.ENTITY_TYPE,
                 ExposureTable.tagId(GsonHelper.getAsString(o, "sealed_vehicles"))) : null;
         return new Where(biomes, dim, area, GsonHelper.getAsBoolean(o, "room", false),
-                GsonHelper.getAsInt(o, "breath", 0), sealed);
+                GsonHelper.getAsInt(o, "breath", 0), sealed, GsonHelper.getAsDouble(o, "min_contamination", 0));
     }
 
     /** Whether {@code player} stands where {@code s} doses now (before any worn protection). */
@@ -85,7 +98,29 @@ public final class AreaExposure {
         if (w.sealedVehicles() != null && vehicle != null && vehicle.getType().is(w.sealedVehicles())) return 0;
         int n = w.area().bands(here(level, feet, BlockPos.containing(player.getEyePosition()), w.area()));
         if (n == 0) return 0;
+        if (w.minContamination() > 0) return n * contaminated(player, level, feet, w);
         return !w.room() || RoomClimates.inRoom(level, feet) == null ? n : 0;  // the room scan last: it is the dear test
+    }
+
+    /** Land-contamination bands at {@code feet}: the chunk's level (unless a sealed room keeps it off) plus soil carried. */
+    private static int contaminated(ServerPlayer player, ServerLevel level, BlockPos feet, Where w) {
+        double land = LandContamination.at(level, feet);
+        double carried = LandContamination.carried(player);
+        if (land + carried < w.minContamination()) return 0;  // clean ground: no room scan
+        if (land > 0 && w.room() && RoomClimates.inRoom(level, feet) != null) land = 0;
+        return Contamination.bands(land + carried, w.minContamination());
+    }
+
+    /**
+     * The dose a second every land-contamination source gives {@code player} now, before worn shielding: what a Geiger
+     * counter hears of the ground (#2524).
+     */
+    public static double contaminationDose(ServerPlayer player) {
+        double dose = 0;
+        for (ExposureTable.Source s : ExposureTable.INSTANCE.sources(ExposureTable.Trigger.AREA)) {
+            if (s.where() != null && s.where().minContamination() > 0) dose += s.amount() * bands(player, s);
+        }
+        return dose;
     }
 
     /**

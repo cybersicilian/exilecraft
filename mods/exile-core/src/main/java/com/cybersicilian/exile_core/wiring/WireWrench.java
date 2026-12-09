@@ -18,8 +18,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Any wrench ({@code #c:tools/wrench}, Create's among them) sets wires up. A click on a strand's arm, or on the face
  * of its core toward a side, turns that colour's mode there: toward a block both, insert, extract, off; toward
- * another wire on and off. Sneak-clicking takes the facade off first, then the strand you aim at; the last strand
- * takes the tile with it. Runs before the block and the wrench's own use, so Create's wrench never rotates a wire.
+ * another wire on and off. Sneak-clicking takes the facade off. A strand comes out with the wire cutters
+ * ({@link WireCutters}, #2690), not the wrench. Runs before the block and the wrench's own use, so Create's wrench
+ * never rotates a wire.
  * A mode is told by its click and sparks at the socket ({@link #modeCue}), never by text (docs/feedback.md), and at rest
  * by the socket itself while wires show: its plates point the energy's way, in brass, copper or steel ({@link WireGeometry#socket}).
  */
@@ -45,17 +46,12 @@ final class WireWrench {
         WireGeometry.Part part = WireGeometry.aimed(be.look(), px);
         if (part == null) return;
         WireColour c = part.colour();
-        if (player.isSecondaryUseActive()) {
-            be.remove(c);
-            give(player, new ItemStack(Wiring.wire(c)));
-            if (be.empty()) level.removeBlock(pos, false);
-        } else {
-            Direction side = part.side() != null ? part.side() : e.getHitVec().getDirection();
-            boolean toWire = level.getBlockEntity(pos.relative(side)) instanceof WireBundleBlockEntity;
-            WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
-            be.setMode(c, side, next);
-            modeCue((ServerLevel) level, pos, side, next);
-        }
+        Direction side = part.side() != null ? part.side() : e.getHitVec().getDirection();
+        boolean toWire = level.getBlockEntity(pos.relative(side)) instanceof WireBundleBlockEntity;
+        WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
+        be.setMode(c, side, next);
+        modeCue((ServerLevel) level, pos, side, next);
+        com.cybersicilian.exile_core.event.HandActs.wireTurned(player);   // Engineering (#2145)
         WireBundleBlock.click(level, pos);
     }
 

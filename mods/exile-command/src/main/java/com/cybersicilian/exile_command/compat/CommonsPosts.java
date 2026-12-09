@@ -31,6 +31,51 @@ public final class CommonsPosts {
         return SettlementData.get(level.getServer()).townAt(level, post).map(t -> t.settlement.id);
     }
 
+    /** The hall of the town with this id: where its guards watch from and its calm is judged round (#1922). */
+    public static Optional<net.minecraft.core.BlockPos> center(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> t.center);
+    }
+
+    /** Commons' town radius: the land a town's alarm looks over. */
+    public static int radius() {
+        return SettlementData.TOWN_RADIUS;
+    }
+
+    /**
+     * How many guards the town's books want for its people, guardhouses and guard posts (Commons' duties), 0 for no
+     * such town.
+     */
+    public static int guardsWanted(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> com.cybersicilian.exile_commons.town.Duties.guardsWanted(
+                t.settlement.population(), t.settlement.rooms.getOrDefault(RoomType.GUARDHOUSE, 0), t.settlement.posts)).orElse(0);
+    }
+
+    /**
+     * Tells the town's books about its guard posts (#1923): each post drafts a guard at the next day's watch, and each
+     * manned one adds to the town's safety.
+     */
+    public static void watch(ServerLevel level, java.util.UUID town, int posts, int manned) {
+        SettlementData.get(level.getServer()).town(town).ifPresent(t -> { // not saved: Command reports it again as guards look
+            t.settlement.posts = posts;
+            t.settlement.postsManned = manned;
+        });
+    }
+
+    /** Whether it is night in the town by its own clock ({@code TownClock}: a cavern town's lamp-day, #2758). */
+    public static boolean night(ServerLevel level, java.util.UUID town) {
+        return com.cybersicilian.exile_commons.world.TownClock.night(level, SettlementData.get(level.getServer()).town(town).orElse(null));
+    }
+
+    /** The town's safety as its people feel it (0 to 100, guards and posts counted), -1 for no such town. */
+    public static int safety(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> (int) Math.round(t.settlement.safetyWithGuards())).orElse(-1);
+    }
+
+    /** Whether {@code pos} is inside one of the town's rooms. */
+    public static boolean inRoom(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return RoomsAt.roomAt(level, pos).isPresent();
+    }
+
     public static Optional<Component> problem(ServerLevel level, BlockPos post) {
         if (SettlementData.get(level.getServer()).townAt(level, post).isEmpty()) {
             return Optional.of(Component.translatable("message.exile_command.no_town"));

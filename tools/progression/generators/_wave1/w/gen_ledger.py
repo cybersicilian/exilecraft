@@ -8,7 +8,7 @@ REPO = _REPO
 OUT = os.path.join(REPO, "docs/progression/ledger/bosses.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
-BAND = {0: "1-5", 1: "5-12", 2: "12-20", 3: "20-28", 4: "28-36", 5: "36-45", 6: "45-55", 7: "55-65", 8: "65-75", 9: "75-85", 10: "85-95"}
+BAND = {0: "1-50", 1: "50-120", 2: "120-200", 3: "200-280", 4: "280-360", 5: "360-450", 6: "450-550", 7: "550-650", 8: "650-750", 9: "750-850", 10: "850-950"}
 rows = []
 GEAR = "Tinkers + Apotheosis (gear family)"
 def R(mod, item, name, kind, act, gate, change, mech="none", station="", skill="", level="", rb="", notes=""):
@@ -276,7 +276,7 @@ W = [
  ("incendium", "structure:incendium:sanctum", "Sanctum", "structure", 5, "Nether", "keep", "none", "", ""),
  ("incendium", "structure:incendium:infernal_altar", "Infernal Altar", "structure", 5, "Nether", "keep", "none", "", ""),
  ("incendium", "structure:incendium:forbidden_castle", "Forbidden Castle", "structure", 6, "Nether; the Hovering Inferno's keep", "keep", "none", "", "check against the lore on the Nether tour (#41)"),
- ("incendium", "mob:incendium:hovering_inferno", "The Hovering Inferno", "miniboss", 6, "Forbidden Castle; level band 45-55", "loot", "datapack", "", "its artifact drops (named vanilla gear) become Act 5 materials"),
+ ("incendium", "mob:incendium:hovering_inferno", "The Hovering Inferno", "miniboss", 6, "Forbidden Castle; level band 450-550", "loot", "datapack", "", "its artifact drops (named vanilla gear) become Act 5 materials"),
  ("incendium", "loot:incendium:artifact/*", "Incendium artifacts", "loot", 5, "named vanilla weapons, tools, armor, elytra", "loot", "datapack", "", "every gear artifact replaced by cobalt, netherite scrap or steel; potions, banners and the scroll stay"),
  ("incendium", "loot:incendium:*", "Incendium chests, barrels and mob drops", "loot", 4, "Act 4 (villages, pipeline, kitchens), Act 5 (labs, reactor, sanctum, castle, treasure)", "loot", "datapack", "", "armor-stand tables emptied"),
  ("incendium", "recipe:incendium:upgrade_elytra", "Elytra upgrade", "recipe", "-", "removed", "cut", "datapack", "Exile Tinkers wings (gear family)", ""),

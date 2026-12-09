@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "aether:block/natural/golden_oak_sapling"
+    "layer0": "exile_core:item/golden_oak_seed"
   }
 }

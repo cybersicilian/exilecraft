@@ -1,0 +1,36 @@
+{
+  "only_if_loaded": "pamhc2trees",
+  "family": "exile_core:peach",
+  "leaves_properties": "exile_core:plum",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "pamhc2trees:plum_sapling",
+  "lang_overrides": {
+    "species": "Plum Tree",
+    "seed": "Plum Graft"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "climate_tolerance": 0.4,
+  "preferred_climate": "temperate",
+  "fruits": [
+    "exile_core:plum"
+  ],
+  "features": [
+    {
+      "name": "fruit",
+      "properties": {
+        "fruit": "exile_core:plum"
+      }
+    }
+  ],
+  "seasonal_offsets": {
+    "fruiting": {
+      "temperate": -1.0,
+      "cold": -1.0
+    }
+  }
+}

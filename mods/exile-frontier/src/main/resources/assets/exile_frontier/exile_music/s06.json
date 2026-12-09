@@ -1,0 +1,19 @@
+{
+  "id": "s06",
+  "title": "The Warders' Cells",
+  "suno": "https://suno.com/song/d53f962c-9420-41b4-821d-04af021ad2a6",
+  "model": "v6",
+  "take": 2,
+  "date": "2026-12-02",
+  "style_sha": "abdf45f8",
+  "bpm": 66,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 189.091
+    }
+  ]
+}

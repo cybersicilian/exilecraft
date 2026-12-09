@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): a netted dragonfly; a quicker bite.",
+  "entity": "naturalist:dragonfly",
+  "speed_bonus": 1,
+  "luck_bonus": 0
+}

@@ -52,7 +52,7 @@ public final class OilVerbs {
                 beast.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SLEEP_TICKS, 9));
                 beast.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SLEEP_TICKS, 9));
             }
-            default -> {}
+            default -> ReagentOils.hit(attacker, target, coating);   // verdigris, leaden and pinch oils (#2190)
         }
     }
 
@@ -67,11 +67,11 @@ public final class OilVerbs {
 
     @SubscribeEvent
     public void onIncoming(LivingIncomingDamageEvent e) {
-        if (!(e.getSource().getEntity() instanceof LivingEntity attacker) || e.getSource().getDirectEntity() != attacker) return;
-        AlchemyComponents.Coating c = attacker.getMainHandItem().get(AlchemyRegistry.COATING.get());
+        AlchemyComponents.Coating c = ProjectileCoatings.biting(e.getSource());   // a blade's, or a coated shot's
         if (c != null && c.effect().equals("silver_oil")
                 && (e.getEntity().getType().is(EntityTypeTags.UNDEAD) || com.cybersicilian.exile_core.forms.Forms.silverBane(e.getEntity()))) {
             e.setAmount(e.getAmount() * SILVER);
+            e.getEntity().getPersistentData().putLong(com.cybersicilian.exile_core.skills.WerewolfHunt.SILVER_STRUCK, e.getEntity().level().getGameTime());   // Silverscar (#2421)
         }
     }
 }

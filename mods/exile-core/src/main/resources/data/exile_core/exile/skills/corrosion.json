@@ -1,0 +1,86 @@
+{
+  "skill": "corrosion",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Corrosion. It went through your boots. Then it met you.",
+  "trained_by": "acid harm you live through",
+  "stations": "None",
+  "root": {
+    "name": "Corrosion",
+    "text": "Free: names Corrosion as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "corrosion.acid_harm",
+      "at99": 0.45,
+      "text": "less acid harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Rinse: every ten seconds, one hit of acid harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Splash Guard: allies within 4 blocks take a quarter less acid harm"
+    },
+    {
+      "level": 70,
+      "text": "Neutralise: at under a quarter of your health, acid can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Alkahest: acid with no foe behind it can't hurt you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "solvent",
+      "name": "Solvent",
+      "nodes": [
+        {
+          "id": "wash_off",
+          "name": "Wash Off",
+          "text": "water clears acid from you at once",
+          "level": 5,
+          "needs": "water",
+          "how": "Stand in or pour water on yourself to clear acid at once."
+        },
+        {
+          "id": "splash_back",
+          "name": "Splash Back",
+          "text": "acid you take spatters the foe beside you",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: acid you take spatters the foe beside you."
+        },
+        {
+          "id": "etch",
+          "name": "Etch",
+          "text": "a vial of acid opens a lock",
+          "level": 40,
+          "needs": "a vial of acid",
+          "how": "Use a vial of acid on a lock to open it."
+        },
+        {
+          "id": "good_catch",
+          "name": "Good Catch",
+          "text": "catch a thrown vial in an empty hand",
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Catch a thrown vial with an empty hand."
+        },
+        {
+          "id": "pitted",
+          "name": "Pitted",
+          "text": "your hits eat a foe's armour after acid has touched you",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: after acid has touched you, your hits eat a foe's armour."
+        }
+      ]
+    }
+  ]
+}

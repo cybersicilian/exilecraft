@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
@@ -62,6 +63,10 @@ public final class FamilyHooks implements TownEvents.Listener {
         }
         for (Townsperson p : s.people) {
             if (p.grownOn > 0 && p.grownOn == s.day) {
+                if (!p.keepsRole() && !p.employed()) {
+                    FamilyRules.missingTrade(s).ifPresent(trade -> p.profession = trade);   // the trade the town lacks
+                    SettlementData.get(server).setDirty();
+                }
                 town.ifPresent(t -> Towns.chronicle(server, t, "townsfolk_came_of_age",
                         Map.of("who", tree.name(p.id), "town", s.name), List.of(p.id), false));
             }
@@ -123,7 +128,7 @@ public final class FamilyHooks implements TownEvents.Listener {
         data.tree.member(f.id, f.name, false);
         Optional<String> no = FamilyRules.refusesProposal(f, p, me, data.tree, s.day);
         if (no.isPresent()) {
-            Cue.no(player, target);
+            Cue.no(player, target, Why.TURNED);
             Cue.say(target, Component.translatable("exile_legends.family.proposal." + no.get()));
             return;
         }

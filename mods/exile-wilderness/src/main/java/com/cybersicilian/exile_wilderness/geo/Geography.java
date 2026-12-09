@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -162,6 +164,11 @@ public final class Geography {
     }
 
     private CompletableFuture<Region> regionFuture(Region.Key key, Executor ex) {
+        return regionFuture(key, ex, () -> regions.build(key, terrain, voices, config.seaShape(), names));
+    }
+
+    /** The region, built by build on ex unless it is cached or under way. */
+    private CompletableFuture<Region> regionFuture(Region.Key key, Executor ex, Supplier<Region> build) {
         CompletableFuture<Region> f = regionCache.get(key);
         if (f != null) {
             return f;
@@ -173,7 +180,7 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices, config.seaShape(), names));
+                made.complete(build.get());
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
@@ -195,6 +202,16 @@ public final class Geography {
     /** The river or lake whose water is at (x, z), or null (open sea, or dry land). */
     public WaterBody waterAt(int x, int z) {
         return water.at(x, z, true);
+    }
+
+    /** As waterAt, with the lookups a survey worked out ahead (the same answers, read sooner). */
+    WaterBody waterAt(int x, int z, WaterAhead ahead) {
+        return water.at(x, z, true, ahead);
+    }
+
+    /** A fresh store for one survey's water lookups worked out ahead, on any thread (WaterAhead). */
+    WaterAhead waterAhead() {
+        return new WaterAhead(water);
     }
 
     /** As waterAt, but never waits: empty while a trace is under way. */
@@ -262,7 +279,7 @@ public final class Geography {
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
             case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
-            case RANGE, FELLS -> "settlement_high";
+            case RANGE, FELLS, HILLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
             default -> "settlement";
@@ -413,16 +430,60 @@ public final class Geography {
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */
     public List<Region> regionsWithin(int cx, int cz, int radius) {
-        Set<Region.Key> keys = new LinkedHashSet<>();
+        return regionsWithin(cx, cz, radius, Runnable::run, (done, total) -> {
+        });
+    }
+
+    /** Hears a count of work done, of how many (called on the pool's threads, in any order). */
+    @FunctionalInterface
+    public interface Tally {
+        void at(int done, int total);
+    }
+
+    /**
+     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part), then
+     * each new region's terrain read there too (Regions.draft: its probes and its peak's climb, #2479), and the regions
+     * built from those on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     * found hears the sweep's places whose key is found, of how many.
+     */
+    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool, Tally found) {
+        List<int[]> sweep = new ArrayList<>();
         int step = Math.max(32, regions.size() / 6);
         for (int r = 0; r <= radius; r += step) {
             int around = Math.max(1, (int) (2 * Math.PI * r / step));
             for (int i = 0; i < around; i++) {
                 double a = 2 * Math.PI * i / around;
-                keys.add(regions.keyAt(cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))));
+                sweep.add(new int[] {cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))});
             }
         }
-        return keys.stream().map(this::region).toList();
+        Region.Key[] keys = new Region.Key[sweep.size()];
+        int batch = 16;
+        AtomicInteger done = new AtomicInteger();
+        found.at(0, keys.length);
+        List<CompletableFuture<Void>> work = new ArrayList<>();
+        for (int from = 0; from < keys.length; from += batch) {
+            int lo = from;
+            work.add(CompletableFuture.runAsync(() -> {
+                for (int i = lo; i < Math.min(keys.length, lo + batch); i++) {
+                    keys[i] = regions.keyAt(sweep.get(i)[0], sweep.get(i)[1]);
+                }
+                found.at(done.addAndGet(Math.min(keys.length, lo + batch) - lo), keys.length);
+            }, pool));
+        }
+        CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();
+        List<Region.Key> distinct = List.copyOf(new LinkedHashSet<>(List.of(keys)));
+        Map<Region.Key, CompletableFuture<Regions.Draft>> drafts = new HashMap<>();
+        for (Region.Key k : distinct) {
+            if (!regionCache.containsKey(k)) {
+                drafts.put(k, CompletableFuture.supplyAsync(() -> regions.draft(k, terrain, config.seaShape()), pool));
+            }
+        }
+        CompletableFuture.allOf(drafts.values().toArray(CompletableFuture[]::new)).exceptionally(t -> null).join();
+        return distinct.stream().map(k -> {
+            CompletableFuture<Regions.Draft> d = drafts.get(k);
+            return d == null ? region(k)
+                    : regionFuture(k, Runnable::run, () -> regions.build(d.join(), voices, names)).join();
+        }).toList();
     }
 
     /** Every river and lake found on a sweep within radius of (cx, cz), nearest first. */

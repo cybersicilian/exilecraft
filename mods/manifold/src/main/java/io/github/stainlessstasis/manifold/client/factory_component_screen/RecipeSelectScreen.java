@@ -3,10 +3,12 @@ package io.github.stainlessstasis.manifold.client.factory_component_screen;
 import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import io.github.stainlessstasis.manifold.client.util.ScreenUtils;
+import io.github.stainlessstasis.manifold.client.util.SearchLine;
 import io.github.stainlessstasis.manifold.network.serverbound.SelectRecipePacket;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -24,6 +26,7 @@ import java.util.List;
 
 import static io.github.stainlessstasis.manifold.menu.GuiColors.*;
 
+/** Picks a machine's recipe from a grid, with a search line over it that finds a recipe by its goods' names (#1752). */
 public class RecipeSelectScreen extends Screen {
     private static final int TITLE_HEIGHT = 22;
     private static final int CELL_SIZE = 36;
@@ -35,6 +38,8 @@ public class RecipeSelectScreen extends Screen {
     private final ResourceLocation currentRecipeId;
     private final @Nullable Screen parentScreen;
     private final List<MachineRecipe> recipes;
+    private final SearchLine<MachineRecipe> search =
+            new SearchLine<>(Minecraft.getInstance().font, RecipeSelectScreen::words, this::searchChanged);
 
     private int panelX, panelY, panelWidth, panelHeight;
     private int gridX, gridY, gridWidth, gridHeight;
@@ -58,9 +63,30 @@ public class RecipeSelectScreen extends Screen {
         panelY = (this.height - panelHeight) / 2;
 
         gridX = panelX + 8;
-        gridY = panelY + TITLE_HEIGHT + 8;
+        gridY = panelY + TITLE_HEIGHT + 8 + SearchLine.ROW;
         gridWidth = panelWidth - DETAIL_PANEL_WIDTH - 16;
-        gridHeight = panelHeight - TITLE_HEIGHT - 16;
+        gridHeight = panelHeight - TITLE_HEIGHT - 16 - SearchLine.ROW;
+    }
+
+    /** The recipes the search keeps: what the grid draws and scrolls over. */
+    private List<MachineRecipe> shown() {
+        return search.kept(recipes);
+    }
+
+    /** What a recipe is found by: the names of everything it makes and takes. */
+    private static String words(MachineRecipe recipe) {
+        StringBuilder out = new StringBuilder();
+        for (List<RecipeIngredient> side : List.of(recipe.outputs(), recipe.inputs())) {
+            for (RecipeIngredient ingredient : side) {
+                out.append(BuiltInRegistries.ITEM.get(ingredient.itemId()).getDescription().getString()).append(' ');
+            }
+        }
+        return out.toString();
+    }
+
+    private void searchChanged() {
+        scrollOffset = 0;
+        hoveredRecipe = null;
     }
 
     @Override
@@ -69,6 +95,7 @@ public class RecipeSelectScreen extends Screen {
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, OVERLAY_BG);
         GuiRenderUtils.centeredText(graphics, this.font, this.title, gridX + gridWidth / 2, panelY + 7, HEADER_TEXT_COLOR);
 
+        search.draw(graphics, this.font, gridX, gridY - SearchLine.ROW, gridWidth);
         renderGrid(graphics, mouseX, mouseY);
         MachineRecipe detail = hoveredRecipe != null ? hoveredRecipe : ManifoldMachineRecipes.get(currentRecipeId);
         renderDetailPanel(graphics, detail);
@@ -77,6 +104,8 @@ public class RecipeSelectScreen extends Screen {
 
     private void renderGrid(GuiGraphics graphics, int mouseX, int mouseY) {
         hoveredRecipe = null;
+        List<MachineRecipe> recipes = shown();
+        if (recipes.isEmpty() && search.active()) search.drawNoneFound(graphics, this.font, gridX + gridWidth / 2, gridY + 8);
         graphics.enableScissor(gridX, gridY, gridX + gridWidth, gridY + gridHeight);
 
         for (int i = 0; i < recipes.size(); i++) {
@@ -156,6 +185,7 @@ public class RecipeSelectScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && search.clicked(mouseX, mouseY)) return true;
         if (button == 0 && hoveredRecipe != null) {
             if (!hoveredRecipe.id().equals(currentRecipeId)) {
                 PacketDistributor.sendToServer(new SelectRecipePacket(machinePos, hoveredRecipe.id()));
@@ -169,12 +199,23 @@ public class RecipeSelectScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (ScreenUtils.isInside(mouseX, mouseY, gridX, gridY, gridWidth, gridHeight)) {
-            int rows = (int) Math.ceil(recipes.size() / (double) GRID_COLUMNS);
+            int rows = (int) Math.ceil(shown().size() / (double) GRID_COLUMNS);
             int maxScroll = Math.max(0, rows * (CELL_SIZE + CELL_PADDING) - gridHeight);
             scrollOffset = Math.clamp(scrollOffset - (int) (scrollY * (CELL_SIZE + CELL_PADDING) / 2), 0, maxScroll);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    /** Keys go to the search line first: Ctrl/Cmd+F goes to it, and typing never closes the picker. */
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        return search.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char ch, int modifiers) {
+        return search.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
     }
 
     @Override

@@ -1,6 +1,8 @@
 {
   "skill": "siegecraft",
   "area": "fight",
+  "importance": 2,
+  "foundation": "engineering",
   "trained_by": "firing cannons and turrets by hand, loading munitions, setting charges, and repairing defences during a raid",
   "stations": "None",
   "root": {
@@ -11,12 +13,15 @@
     {
       "stat": "siegecraft.reload",
       "at99": 0.3,
-      "text": "crewed-weapon reload"
+      "text": "crewed-weapon reload",
+      "kind": "custom",
+      "pending": "#2421"
     },
     {
       "stat": "siegecraft.charge_strength",
       "at99": 0.3,
-      "text": "charge strength"
+      "text": "charge strength",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +47,41 @@
           "id": "ranging_shot",
           "name": "Ranging Shot",
           "text": "the first shell's landing corrects the next shot's aim",
-          "level": 15
+          "level": 5,
+          "needs": "a cannon",
+          "how": "Fire a cannon: the first shell's landing corrects the next shot's aim."
         },
         {
           "id": "crew_call",
           "name": "Crew Call",
           "text": "another player at your cannon loads while you aim",
-          "level": 30
+          "level": 25,
+          "needs": "a cannon",
+          "how": "Aim a cannon while another player loads it."
         },
         {
           "id": "clear_squib",
           "name": "Clear Squib",
           "text": "knock a stuck shell out of a barrel without taking the cannon apart",
-          "level": 50
+          "level": 40,
+          "needs": "a cannon",
+          "how": "Use on a cannon with a stuck shell to knock it out."
         },
         {
           "id": "counter_battery",
           "name": "Counter-Battery",
           "text": "an enemy shell that lands near you marks where it came from",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: an enemy shell that lands near you marks where it came from."
         },
         {
           "id": "broadside",
           "name": "Broadside",
           "text": "every cannon you crew fires in one volley",
-          "level": 90
+          "level": 90,
+          "needs": "cannons you crew",
+          "how": "Fire once to loose every cannon you crew in one volley."
         }
       ]
     },
@@ -78,31 +93,41 @@
           "id": "breaching_charge",
           "name": "Breaching Charge",
           "text": "a charge that opens a door or wall without hurting what's inside",
-          "level": 15
+          "level": 5,
+          "needs": "a charge",
+          "how": "A charge of yours that goes off against a door or wall opens it without hurting what's inside."
         },
         {
           "id": "fuse_lore",
           "name": "Fuse Lore",
-          "text": "set a charge's delay, or wire it to a trigger",
-          "level": 30
+          "text": "a charge thrown while crouching burns a half-length fuse",
+          "level": 25,
+          "needs": "a charge",
+          "how": "Crouch and throw a charge to give it a half-length fuse."
         },
         {
           "id": "mines",
           "name": "Mines",
           "text": "bury a charge that goes off under a hostile",
-          "level": 50
+          "level": 40,
+          "needs": "a charge",
+          "how": "Crouch and use a charge on the top of a block to bury it."
         },
         {
           "id": "defuse",
           "name": "Defuse",
-          "text": "disarm raiders' charges and bombs",
-          "level": 70
+          "text": "disarm lit TNT and hissing creepers",
+          "level": 65,
+          "needs": "",
+          "how": "Use an empty hand on someone else's lit TNT or a hissing creeper to disarm it."
         },
         {
           "id": "undermine",
           "name": "Undermine",
           "text": "a charge under a structure brings its walls down in a chain",
-          "level": 90
+          "level": 90,
+          "needs": "a charge",
+          "how": "Place a charge under a structure to bring its walls down in a chain."
         }
       ]
     },
@@ -114,31 +139,41 @@
           "id": "field_of_fire",
           "name": "Field of Fire",
           "text": "see a turret's reach before you place it",
-          "level": 15
+          "level": 5,
+          "needs": "a turret",
+          "how": "Hold a turret and look where it would go to see its reach."
         },
         {
           "id": "ammo_chain",
           "name": "Ammo Chain",
           "text": "turrets that touch share their ammo stores",
-          "level": 30
+          "level": 25,
+          "needs": "turrets you set down",
+          "how": "Works by itself: turrets you set down that touch share their ammo stores."
         },
         {
           "id": "priority",
           "name": "Priority",
-          "text": "choose what a turret shoots first (raiders, flyers, the largest)",
-          "level": 50
+          "text": "choose what a turret shoots first (raiders, nearest, fliers, strongest)",
+          "level": 40,
+          "needs": "a turret",
+          "how": "Sneak and use an empty hand on a turret to choose what it shoots first."
         },
         {
           "id": "patch",
           "name": "Patch",
           "text": "repair a turret mid-raid with scrap of the metal its frame was built from",
-          "level": 70
+          "level": 65,
+          "needs": "scrap of the turret's metal",
+          "how": "Use scrap on a turret mid-raid to repair it."
         },
         {
           "id": "killzone",
           "name": "Killzone",
           "text": "mark an area, and every turret and sentry you own fires only into it until the raid ends",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Mark an area and every turret and sentry you own fires only into it until the raid ends."
         }
       ]
     }

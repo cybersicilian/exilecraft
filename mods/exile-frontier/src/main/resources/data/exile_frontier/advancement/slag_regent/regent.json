@@ -23,21 +23,109 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:slag_regent/scorchsteel": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/scorchsteel",
-          "exile_frontier:slag_regent/nether",
-          "exile_frontier:slag_regent/foundry",
-          "exile_frontier:slag_regent/rails",
-          "exile_frontier:slag_regent/far_cuisine",
-          "exile_frontier:slag_regent/blazing",
-          "exile_frontier:slag_regent/fireproof",
-          "exile_frontier:slag_regent/apprentice",
-          "exile_frontier:slag_regent/cobalt",
-          "exile_frontier:slag_regent/netherite",
-          "exile_frontier:slag_regent/timetable",
+          "exile_frontier:slag_regent/scorchsteel"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/nether": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/nether"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/foundry": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/foundry"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/rails": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/rails"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/far_cuisine": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/far_cuisine"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/blazing": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/blazing"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/fireproof": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/fireproof"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/apprentice": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/apprentice"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/cobalt": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/cobalt"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/netherite": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/netherite"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/timetable": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/timetable"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:slag_regent/kindled": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:slag_regent/kindled"
         ],
         "any": false
@@ -49,7 +137,40 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:slag_regent/scorchsteel"
+    ],
+    [
+      "after:exile_frontier:slag_regent/nether"
+    ],
+    [
+      "after:exile_frontier:slag_regent/foundry"
+    ],
+    [
+      "after:exile_frontier:slag_regent/rails"
+    ],
+    [
+      "after:exile_frontier:slag_regent/far_cuisine"
+    ],
+    [
+      "after:exile_frontier:slag_regent/blazing"
+    ],
+    [
+      "after:exile_frontier:slag_regent/fireproof"
+    ],
+    [
+      "after:exile_frontier:slag_regent/apprentice"
+    ],
+    [
+      "after:exile_frontier:slag_regent/cobalt"
+    ],
+    [
+      "after:exile_frontier:slag_regent/netherite"
+    ],
+    [
+      "after:exile_frontier:slag_regent/timetable"
+    ],
+    [
+      "after:exile_frontier:slag_regent/kindled"
     ]
   ]
 }

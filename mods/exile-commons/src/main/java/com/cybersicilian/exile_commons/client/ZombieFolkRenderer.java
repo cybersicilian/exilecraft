@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_commons.world.Risen;
 import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -28,12 +29,22 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
     private static final Map<String, String> TRADES = Map.of("fisherman", "fisher", "leatherworker", "tailor",
             "librarian", "scribe", "aquarist", "fisher", "chef", "cook", "beekeeper", "gardener", "winemaker", "brewer");
 
-    /** The townsperson a zombie was. */
-    private record Was(UUID lookSeed, String outfit, String village) implements Wearer {
+    /**
+     * The townsperson a zombie was. Asked several times a frame for each zombie, so it is worked out once a tick and
+     * kept per zombie (weak keys: an unloaded zombie is dropped; render thread only).
+     */
+    private record Was(UUID lookSeed, String outfit, String village, String species, int tick) implements Wearer {
+        private static final Map<ZombieVillager, Was> SEEN = new WeakHashMap<>();
+
         static Was of(ZombieVillager z) {
+            Was last = SEEN.get(z);
+            if (last != null && last.tick == z.tickCount) return last;
             String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(z.getVillagerData().getProfession()).getPath();
-            return new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
-                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath());
+            Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
+                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath(),
+                    Risen.species(z.getUUID()).orElse(Looks.HUMAN), z.tickCount);
+            SEEN.put(z, now);
+            return now;
         }
     }
 

@@ -16,9 +16,9 @@
     "description": {
       "translate": "exile_frontier.adv.tolling_ring.brass.desc"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
@@ -26,11 +26,19 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "create:mechanical_mixer",
+        "match": "create:blaze_burner",
         "count": 1
       }
     },
     "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:mechanical_mixer",
+        "count": 1
+      }
+    },
+    "c2": {
       "trigger": "exile_core:holding",
       "conditions": {
         "match": "create:brass_ingot",
@@ -44,6 +52,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "c2"
     ]
   ]
 }

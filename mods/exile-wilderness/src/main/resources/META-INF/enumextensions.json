@@ -89,6 +89,42 @@
         "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
         "field": "FIG"
       }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "EXILE_WILDERNESS_OLIVE",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
+        "field": "OLIVE"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "EXILE_WILDERNESS_PAWPAW",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
+        "field": "PAWPAW"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "EXILE_WILDERNESS_GUAVA",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
+        "field": "GUAVA"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "EXILE_WILDERNESS_STARFRUIT",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
+        "field": "STARFRUIT"
+      }
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exile_core:wheelbarrow",
+  "pattern": [
+    "p p",
+    "ppp",
+    "sws"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:wheelbarrow",
+    "components": {
+      "exile_core:vehicle_wood": "dark_oak"
+    }
+  }
+}

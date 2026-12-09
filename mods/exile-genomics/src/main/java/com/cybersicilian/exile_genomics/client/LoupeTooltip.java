@@ -6,8 +6,10 @@ import com.cybersicilian.exile_genomics.CropGenetics;
 import com.cybersicilian.exile_genomics.ExileGenomics;
 import com.cybersicilian.exile_genomics.GenomeKind;
 import com.cybersicilian.exile_genomics.GenomeText;
+import com.cybersicilian.exile_core.holder.HolderItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,7 +41,12 @@ public final class LoupeTooltip {
             });
             return;
         }
-        CropGenetics.seedGenome(e.getItemStack()).ifPresent(genome ->
+        if (HolderItem.is(e.getItemStack()) && BeeGenes.isBee(HolderItem.itemOf(e.getItemStack()))) {   // a bee box: its selected bee
+            BeeGenes.lines(HolderItem.itemOf(e.getItemStack()), 0).ifPresent(e.getToolTip()::addAll);
+            return;
+        }
+        // a holder reads as its selected line
+        CropGenetics.seedGenome(HolderItem.itemOf(e.getItemStack())).ifPresent(genome ->
                 GenomeKind.get(player.level().registryAccess(), GenomeKind.CROP).ifPresent(kind -> {
                     for (Component line : GenomeText.lines(kind.set(), genome, 0)) e.getToolTip().add(line);
                 }));

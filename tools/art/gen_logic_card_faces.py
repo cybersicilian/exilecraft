@@ -1,16 +1,22 @@
 """Logic card faces (#1499; docs/progression/spellcraft.md, § 2a): a blank card, one sigil per test, one mark per kind
 and the "not" strike, drawn as pixel grids in vanilla's manner (the deck card's frame and palette, ink lit from the top),
 and the item models that stack them: one per kind, test and setting, chosen by the `exile_core:logic` item property
-(LogicCardFace). Run from the repository root; writes into Exile Core's assets.
+(LogicCardFace). Run from the repository root; writes into Exile Core's assets. A face drawn from a ChatGPT draft
+(tools/textures/layered_drafts.py) is left to that script; a new test's sigil is drawn here until it has one.
 
     python3 tools/art/gen_logic_card_faces.py
 """
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image
 
-ASSETS = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources/assets/exile_core"
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/textures"))
+from item_drafts import drawn  # noqa: E402
+
+ASSETS = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
 TEX = ASSETS / "textures/item/logic_card"
 MODELS = ASSETS / "models/item"
 
@@ -78,20 +84,26 @@ def ink(rows, x0, y0):
 
 def main():
     TEX.mkdir(parents=True, exist_ok=True)
+    drafts = drawn()
+
+    def save(im, path):
+        if f"exile_core:{path.relative_to(ASSETS / 'textures').with_suffix('')}" not in drafts:
+            im.save(path)
+
     card = Image.new("RGBA", (16, 16))
     for y, row in enumerate(CARD.strip().splitlines()):
         for x, ch in enumerate(row):
             if ch != ".":
                 card.putpixel((x, y), rgba(PAL[ch]))
-    card.save(ASSETS / "textures/item/logic_card.png")
+    save(card, ASSETS / "textures/item/logic_card.png")
     for kind, rows in KINDS.items():
-        ink(rows, 5, 11).save(TEX / f"kind_{kind}.png")
+        save(ink(rows, 5, 11), TEX / f"kind_{kind}.png")
     for check, rows in CHECKS.items():
-        ink(rows, 4, 3).save(TEX / f"check_{check}.png")
+        save(ink(rows, 4, 3), TEX / f"check_{check}.png")
     slash = Image.new("RGBA", (16, 16))
     for x, y in NOT:
         slash.putpixel((x, y), rgba(PAL["R"]))
-    slash.save(TEX / "not.png")
+    save(slash, TEX / "not.png")
 
     (MODELS / "logic_card").mkdir(parents=True, exist_ok=True)
     overrides, index = [], 0

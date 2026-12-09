@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "autumnity:maple_leaf_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "botania:materials_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "candlelight:painting",
+      "required": false
+    },
+    {
+      "id": "handcrafted:fancy_painting",
+      "required": false
+    },
+    {
+      "id": "minecraft:creeper_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "minecraft:flow_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "minecraft:flower_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "minecraft:globe_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "minecraft:guster_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "minecraft:item_frame",
+      "required": false
+    },
+    {
+      "id": "minecraft:painting",
+      "required": false
+    }
+  ]
+}

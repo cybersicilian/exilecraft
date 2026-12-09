@@ -1,0 +1,295 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## World, worldgen, biomes & dimensions (100)
+
+- #2418 Structure stamps: tune from the template census; hand-rework crowded templates
+- #2344 Delve interiors in their own dimension, through Exile Portals windows, laid quasi-procedurally
+- #2328 Delves: a place that falls in play becomes its delve in place
+- #2268 Sweep the ~59 stale worktrees and ~66 ej/ and claude/ branches: land, file or remove
+- #2265 Olsyippius: the sea-to-sky citadel
+- #2241 Seasons: reeve asks, rumours and talk follow the season
+- #2218 Worldgen: still water stands as a wall over lower water; cactus and snow on a swamp shore `bug`
+- #2187 Core place rules: sinks count as water; flames drown under water and in the Deep
+- #2146 Notice and census boards as WorldBoards (third and fourth board)
+- #2131 Economy: see the needs-and-prices loop in a world
+- #2107 Tree seeds: 77 still show their donor mod's sapling as the icon
+- #2044 Storm Lens fizzles in the Welkin, where the storm-watches stand
+- #1952 The hive: Outlands burrows lead into the biter world, a globe layer at 1:2; the dimension gate is cut
+- #1888 Welkin: the two copies of the crossing band (272-320) should look the same now the cloud is see-through
+- #1884 Process cards: first client look (in-world how-to cards, shared view)
+- #1878 Structure traps built from pack parts, so vanilla redstone parts can leave
+- #1874 World boards: search on the plate, recipe slip, seen by other players
+- #1869 One piece view for structure rewrites and motifs
+- #1865 More structure motifs: planter boxes, trapdoor shelves, edge railings, armless chairs
+- #1796 Body: First Aid's painkillers, morphine and injectors become Core draughts
+- #1785 Moss on the shaded side: a compass before you own one
+- #1783 Rock landforms: travertine terraces, basalt causeway, flowstone caves
+- #1782 Barrier Reef biome, with tide pools, anemones, sea fans and urchins
+- #1781 Seasonal bloom: wildflowers show bud, bloom and seed head by local season
+- #1779 Salamanders and tree frogs; frogs call before rain
+- #1776 Woodland mushrooms that flush after rain, told apart by spore print
+- #1771 Dim the container slots that don't match the Catalogue's search (EMI had this)
+- #1737 Card rack and tally board in the world: first client look
+- #1735 Worldgen: trees built into structure templates are static (#812 follow-up)
+- #1733 Icons before words: modifiers and attributes as icons and figures
+- #1712 More lightning over the Stormglass Erg (#1659)
+- #1703 World creation: a real progress bar with live feedback, and minutes off the wait
+- #1692 Discovery XP: recount stream and river densities at stream_area 8
+- #1691 Local sky refinements: star drift through the year, Lantern's tilt option, other mods' suns
+- #1689 Local sky: move our night-dependent systems off the world clock
+- #1683 World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry)
+- #1679 Welkin: the cloud sea darkens under a thunderhead (client)
+- #1673 Sphere generation: sea share by ring (the Wake goes from 47% to 89% sea in the #1614 spike)
+- #1671 Microbiomes, second wave: 18 more landforms (pingo to quicksand)
+- #1670 Sub-biomes: Burnt Wood, Windthrow, Bluebell Wood, Sphagnum Hollow, Wildflower Sward, Berry Heath
+- #1669 Cave biomes by depth: Rime, Selenite, Guano and Brine Caves, and Terralith's caves placed by surface climate
+- #1661 New biomes for the Wake and Settling: Orchard Vale, Hedgerow Country, Hay Meads, Gall-Oak Pasture, Pinewood Barrens, Wild Rice Mere, Loess Bluffs, Gorse Common
+- #1652 Recipes ledgered before their reagent's act (frontlights, Goety echo, end fluid cannon, others) `bug`
+- #1651 Two saltpeters: merge exile_core:saltpeter into chemlib potassium nitrate
+- #1648 Biome expansion: the most places, still vast (epic)
+- #1628 Sphere generation: thin the 93 structure sets globe_spread doesn't reach (Moogs and others)
+- #1610 Epic: the Welkin, mountains through a cloud layer below the Aether
+- #1604 Client look: islands, sea kinds and land discovery in a world (one game slot)
+- #1601 Exile Lantern: light Exile Portals windows by the far world's rules
+- #1593 Cut the Undergarden Catalysts and portal frame from the ledger now the Descent leads in
+- #1592 Seam rock art: mantle seam and core seam (stand-in textures)
+- #1584 Rare dye plants and cochineal: in-world check in a pack world
+- #1570 The layered globe: Undergarden mantle, Nether outer core, the Core, and Exile Portals
+- #1569 World updates: carry blocks from cut mods over to their replacements in old land
+- #1559 Scintillant Sands: biome icon and art pass
+- #1545 Purpose audit and world model: blind spots left after the tightening pass
+- #1543 Sealed Gate: the guardian, and an in-game look at the gate
+- #1523 Money as gems: four gem beads replace the four coins (Stormlight-style)
+- #1505 Athame prefab: in-world check and regen (Hexalia, #1497)
+- #1495 Drop the Meat and its pack-wide butchery: in-world checks (wave 1201-c)
+- #1490 Copper patina as the weathering family's ageing verb
+- #1478 Archaeology by region: suspicious blocks and sherd sets in pack structures
+- #1466 Underground Bunkers: in-world checks (ring hold, look, loot, manifest range)
+- #1458 Fruit woods: a whole wood family for each fruit tree's rootstock
+- #1455 Celestisynth world features and the Traverser into the rings
+- #1451 Loot with no purpose goes; log straps replace rails laid on logs
+- #1397 Ian's call: Weather2 storm density, Clumps and Cull Leaves (one mod per job), EntityCulling vehicle whitelist
+- #1396 Try more optimization mods: AsyncParticles, BadOptimizations, AllTheLeaks (and C2ME in a throwaway instance)
+- #1375 Nature: Garnished's sepia fungus as a Dynamic Trees fungus species (#812 follow-up)
+- #1317 World generation runs one task at a time: fast flight and teleports outrun it
+- #1313 Frond art for the four Dynamic Trees palms
+- #1312 Birt dwellings on Dynamic Trees birches (Species mod)
+- #1311 Dynamic Trees maples: wild sap taps (Autumnity's sappy maple logs are gone from wild trees)
+- #1284 Kobold bands: a nightly raid force from swamps and caves that sets snares (#1239)
+- #1197 Structure traps: a trap mode for the turret core (player-targeting, a tell, a hidden ammo store)
+- #1176 Exile Core: worn flask, hearts fitted at the pod, a fed fairy light
+- #1174 Exile Core: carried instruments feed the HUD; an instrument case fuses them
+- #1172 Events: the Wreckers (from the sea), the Backlash (defend the Harmonizer), the Sour Moon and sour rain
+- #1097 In-world vessels: held-ingredient renderer and a stir verb
+- #1055 Ship and rail mods (30 Nov): in-world checks for Transcontinental, ParCool×Sable, Player Tilt
+- #1039 Spring heads at named river sources (#790 slice b)
+- #978 Weather: acid rain sours soil and slows crops (never touches builds)
+- #942 Cosmonautics vacuum needs the hermetic seal; space helmet cut
+- #939 CelesTech implants on Core stats
+- #874 Borrow Animus: held sigil toggles in Exile Core
+- #846 Thirst: liches have no thirst, and a hide waterskin
+- #808 Nature: Rooty soil reads Core's soil
+- #793 Surface ore samples: the sample feature over veins
+- #792 Surface ore samples: loose sample blocks
+- #759 Engineering weave: core tech mods hand off both ways (check the return flows in game)
+- #731 Aether rework 1: the Valkyrie Queen's Tilt, and Core's ParryWindow
+- #717 Exile Lantern: in-game look at the new worlds and the generated block groups (at #632)
+- #703 Kitchen by hand: culinary tasks in the world (tracking)
+- #581 Let's Do worldgen: BloomingNature, Alpine Whispers and Meadow biomes against the rings
+- #475 Irrigation for dry biomes and water capture (cistern, dew cairn, wells with aquifer recharge)
+- #101 RightClickHarvest: tie harvesting to Farming XP, soil fertility and Dynamic Trees
+- #71 Redwoods: giant trees, grove biome, hollow elders (Exile Wilderness)
+- #54 Bees and genetics: one genome for bees, crops, trees and livestock
+- #38 Surfaces: in-world interfaces instead of menus
+- #21 Exile Core: calories and cuisine, climate, soil nutrients, wild populations
+
+## Food, farming, body & survival (18)
+
+- #2469 Grow clean: toxin metal shares from the chunk's own compounds (after #977)
+- #2461 Food follow-ups (split from #2457): husbandry gates and the keg's pickle routes
+- #2060 Splinterlings: plant their legs by IK and lie flat on walls
+- #1792 Kitchen and food follow-ups left from #84
+- #1767 Herbarium and Lapidary: first look in the full pack
+- #1586 Emissive overlays for the five glowing dye plants
+- #1567 Row dyes on worn heads, Tinkers' slimesuit and the elytra
+- #1565 Dyed armour: client look and Sodium cost
+- #1538 Dyes: dye slots for the paraglider, Accessories, mounts and pets
+- #1537 Dyes: the Dyer buys rare dye plants and sells effect dyes
+- #1479 Sniffer digs up the pack's lost crops
+- #1381 Rustic Delight: eight pepper colours x six forms are one food (merge candidate)
+- #1014 Exile Genomics: a flavor gene that feeds dish quality
+- #1013 Exile Genomics: crop mutations (new crops from crosses)
+- #1011 Mystical Agriculture: in-game check of the pack's 35 resource crops
+- #1010 Mystical Agriculture: crops for pack materials that have no item yet
+- #985 Dyeing: mordants (alum, iron, tannin) fix and shift dyes
+- #810 Nature: One genome and the gene lab
+
+## Items, gems, gear & crafting (37)
+
+- #2231 Recipe clashes: reshape the 89 same-input grid recipe pairs between mods
+- #2228 Play check: new class boons, species verbs, legless bodies and struck armour slots
+- #2063 Opal from the petrified heart: a rough opal item for the Stonewood Barrens (#1711)
+- #1827 Exile Tinkers: tool materials for tin, zinc, brass and cast iron; casting for cast iron
+- #1794 Sprites to the style guide: shared draft fitter, then redraw item icons set by set
+- #1758 EMI leaves the pack: the Ledger is the recipe viewer
+- #1709 Shelf fungus on the Fogwood's fallen trunks (#1659)
+- #1640 Tightening, fourth round: what was found and not applied (chest generator out of step, cobbled blackstone, cask XP, in-game checks)
+- #1624 Ingredient swaps skip single-ingredient recipes; the wing membrane copy cannot be crafted; audit blind spots
+- #1558 Ziggurat: legendary prefab loot in the upper bands
+- #1546 Empty End landmarks: Moog's manuscript shrine and astral hideaway have chests and lecterns with nothing in them
+- #1517 Gemstones: every gem a mineral (umbrella)
+- #1513 Gem pockets: a lit crystal vug in each gem's home, with a crystal nest block
+- #1512 Gems: finds by rockhounding, Heartstone, baking, drops and the Gemcutter
+- #1511 Gems: custom gem bonus types in Exile Tinkers for the 13 hook verbs
+- #1508 Gems: rough and cut sprites generated from each mineral's colour and cut
+- #1507 Osmium: give it its one verb (material-roles)
+- #1470 Monster Expansion gear as Tinkers prefabs; retire the Foundry
+- #1468 Seven pack woods have no crafting stump or crate: charred, coconut, crystal_wood, grongle, maple, smogstem, wigglewood
+- #1391 Rule 8/5: emeralds in treasure pools and recipes, chicken boxes, stale coin die
+- #1386 Rule 11: material-role collisions and metals used as act gates
+- #1371 Materials loose ends left from #1367 (tungsten dust, CelesTech gases, mod_metals hook, radon bottle)
+- #1366 Scriptura Vitae describes ~45 cut items
+- #1365 One tool per verb: notice boards and shape hammers need code
+- #1364 Rule 1 merge wave: duplicate items the content pass found
+- #1198 Sunken Foundry: make it read as a dungeon (palette, room kinds, halls, traps, Lootr, rosters by act)
+- #1196 Desert pyramid: a trap-filled tomb with loot (retheme YUNG's Better Desert Temples)
+- #1060 Exile: SCP specimen: the gem crab
+- #1007 Prefabs and legendaries: a general contract for non-Tinkers gear (rule 6)
+- #982 Materials: corrosion as a trait from makeup (iron tools rust in wet, tin and bronze resist)
+- #958 Vehicle parts in every wood and metal; jetpack gives no armour
+- #935 Remaining Tinkers tools and modifiers
+- #934 Remaining mod metals as Tinkers materials
+- #697 Shared-tag audit follow-ups: unindexed mods, edibility, new materials
+- #684 Jewelry: rings, pendants and circlets from Tinkers parts on the assembly bench
+- #683 Gemcutting: the lapidary wheel, rough stones and cut patterns
+- #88 Logical completion: every new material gets its full block family (wood via Every Compat, stone via our generator)
+
+## UI, Ledger, art & models (28)
+
+- #2459 Parts pouch: its own sprite (empty and filled)
+- #2454 Room panel: the room you stand in, its owner and what it does
+- #2276 Emporium: disco ball block texture
+- #2274 Emporium: Rhev Boul's own model and skin
+- #2260 146 hook rows in the ledger cite no issue
+- #2227 Creation-sheet icons for the new classes, boons, backgrounds and species
+- #2193 One-pattern sleepers: a per-character one-life option on the creation sheet
+- #2152 Vanity outfits: keep and swap whole looks
+- #2151 Creation sheet: pick a cloak's cut
+- #2142 Precision: route the other screens' figures through Figures
+- #2110 Buckets measure their fluid (mB), so a part pour leaves the rest
+- #2070 Vohr Ym Terat: her own sounds and theme B23
+- #1960 Explosives: redraw the charges' icons from a ChatGPT or PixelLab draft
+- #1885 Process cards: the processes still without one, and the crime hints
+- #1844 Characters at the door: three slots on every save and server in the lists
+- #1744 Species looks that change in play: Fellborn's horns grow, Starborn and Gravewoken glow
+- #1743 Change a sleeper's look after creation
+- #1629 Latitude, longitude, altitude: client look at F3, BetterF3, Ledger and obituary (one game slot)
+- #1595 Paint: client look (pot, roller, sprayer, coats, contraptions; Flywheel on OpenGL 4.3+)
+- #1572 Exile Portals: windows, far-side sync, render and crossing
+- #1522 Redesign the Wake Hall's ancient devices (Ian: they look ugly)
+- #1472 Monster Expansion hunts as bounties; Monstereology into the Ledger
+- #1330 In-game check: the atlas screen and the cut typewriter slot
+- #1245 Soundtrack: generate the 95 tracks in docs/music.md
+- #1110 Ledger: a Forms spread, and a look for the werewolf's beast shape
+- #728 Gun forms: per-form part sprites (the pattern is the sprite)
+- #707 CelesTech fork: remove the Holotablet's Wiki and Blueprints apps (rule 4)
+- #615 Looks pass follow-ups: modded woods, oak templates, in-game Chipped check
+
+## Pack, mods, ports & tooling (10)
+
+- #2219 Keys: keybinds.py misses every mod added since its defaults list (four bindings sat on M)
+- #2186 Fit Effortless Building: block swap, rulers, mirror and array scaled by Construction
+- #1940 Toll posts: count goods in packs, carts and contraptions
+- #1842 Diegetic sweep: the pack's other blocks used by their parts, their state shown and animated
+- #1826 Metal family: decor set and missing forms for the pack's metals
+- #1809 Tailoring: a sewing act (nothing in the pack sews yet)
+- #1694 Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players
+- #1557 Ziggurat: pack monster rosters for its seven themes
+- #1548 Tightening pass: small loose ends the lanes reported (checklist)
+- #951 Backpack feeding and smelting rules
+
+## Other (83)
+
+- #2490 Streamline: one system per job (6 Dec issue audit)
+- #2489 Play check: issues closed by the 6 Dec clean-up (code on main, not yet seen in play)
+- #2486 Artefact catalogue: 3+ per archetype an act (~130)
+- #2346 Delves: a delve with no beast is held by its own dead
+- #2264 Capitals: a terraced layout (concentric rings climbing a plateau)
+- #2257 Incendium's clocks/main runs ~10 entity selectors over every entity every tick (3.3% server)
+- #2191 Table effects: from six to about twelve, a dish's verb by cuisine
+- #2160 Crane Foreman: the wrecking ball sweeps through its own legs
+- #2156 Urun runes in the game: Grove signs, tallies and what Linguistics reveals
+- #2140 Reading: give the Bookworm branch its verbs (Bookmark, Read Aloud, Photographic Memory, Squint, Fine Hand)
+- #2114 Dialogue tags from species, class and background (BG3-style)
+- #2099 Exile Lantern in storms: rain splashes as blue confetti, lightning as a white tube `bug`
+- #2095 Vohr Ym Terat: her left arm and claws break off (limb loss)
+- #2072 Vohr Ym Terat: clips pass limbs through her coat and shadow head `bug`
+- #1964 Maserrinth's acolytes' writings, and where Maserrinth is now
+- #1962 The Stellar Cannon's chargers: wake with star matter, take the four keys, fire
+- #1939 Smuggling: going round a toll post laden, when seen, costs heat and standing (crime)
+- #1913 Defence: War engines and crews
+- #1912 Defence: Killing grounds and lures
+- #1911 Defence: Biters and robots join the defence
+- #1909 Defence: Aftermath: standard-bearer, war banner, sack, repeats
+- #1890 Foundry suite: make, pick and cut the eight Suno takes (S03, F02, S05-S09, B06)
+- #1886 Ziggurat: a hand-played climb (glyph presses, the plate, leaving, a death) and room lighting
+- #1881 Client throws ~370 exceptions a second: find and stop the throwers
+- #1877 Check the redrawn bee nests in game
+- #1861 Meadow's wheelbarrow block beside the real wheelbarrow: cut it
+- #1843 Wake Hall foundation follows the land instead of standing on a rubble pillar
+- #1832 Decor family gaps: coloured leaded glass, bamboo Macaw furniture, mangrove drying rack
+- #1830 Fruit forms for banana, date and mango
+- #1829 Dairy: butter, cream and cheese for cow, goat, sheep and buffalo milk
+- #1828 Grain family: porridge for wheat; flour, dough, bread, porridge and straw for barley and rice
+- #1814 Atlas: a Landmarks section; hovering a landmark highlights it on the map
+- #1806 Peat follow-ups: jet in the peat face, cold-smoking over peat
+- #1804 See homes and rented inn rooms in a game (9e5646bf)
+- #1788 Arborix lays no egg: give it a shell, or say what hatches it
+- #1784 Dawn mist in the valleys, and rainbows after rain (client)
+- #1775 Country rock: each region stands on its own stone
+- #1770 A web view of the simulation, outside the game
+- #1768 Lens: a queued tour runs whichever tour was queued last `bug`
+- #1713 Fogwood's fog distance (#1659)
+- #1711 Petrified wood family and trunks for the Stonewood Barrens (#1659)
+- #1710 Salt crust for the Saltcrust Flats (#1659)
+- #1668 Altitude bands: Krummholz, Alpine Tundra, Summit Scree
+- #1641 Calendar feasts: Bellmorn's bells, Starfall Night's shards, Hearthwatch's muster
+- #1638 Sphere generation: what's still laid on the map (aquifers, carvers, shells)
+- #1637 Sphere generation: noise fill cost against the 10% criterion (#1614)
+- #1631 Ingredient roles: slime ball's glue and gel jobs get alternatives (hide glue, congealed blood, dough, rice)
+- #1600 Climate by latitude on the sphere? (Ian's call) `question`
+- #1596 Paint: Glow Coat as true emission under Exile Lantern
+- #1576 The Rising: the south-pole shaft, with mouths in every layer
+- #1544 Branches left off main in the 1 Dec merge sweep: land or delete each
+- #1491 Check: do sculk catalysts still spread with vanilla XP removed?
+- #1481 Frogs make froglights by climate; brushing armadillos gives scutes
+- #1413 MixinAudit: false 'injected nothing' warnings for MixinExtras injectors applied late (#1400 follow-up)
+- #1395 Server thread: ChunkMap.processUnloads works through deep future chains (48% of the tour's server samples)
+- #1358 Played saves crowd the 8 GB heap (6.5 GB live): cut memory, 8 GB is a hard cap
+- #1327 Biters played for horror: in-game checks once the game-slot hold is lifted
+- #1307 Golden amber: #aether:golden_amber_harvesters holds only the cut Aether axes `bug`
+- #1302 Twilight Delight's ice creams: leave hidden or re-route onto the ice bucket (Ian's call, from #1298)
+- #1255 Scene player: data-driven cutscenes grown from the kill cam
+- #1059 Exile: SCP specimen: the glowbulb
+- #1058 Exile: SCP specimen: the stalker
+- #1056 Exile: SCP specimen: the pest
+- #986 Pyrotechnics: black powder mixed by ratio (saltpeter, sulphur, charcoal)
+- #984 Glass: soda-lime batch, metal-oxide colours and lead glass
+- #954 Vented gases enter the region's air; flare stack burns them
+- #948 Register Resonium, Starglass and Shardglass
+- #924 RightClickHarvest draws soil nutrients
+- #910 Hygiene: field-dressing, carcasses and sewers make you grimy
+- #896 Async on trial: measure parallel entity ticking, keep or drop
+- #806 Nature: Royal Comb gates the apiary
+- #780 Design doc: sync the Claude Doc with the repo copies
+- #733 Aether rework 4: the Sun Spirit's Last Cold
+- #732 Aether rework 2: the Slider's Compactor
+- #680 Goety's Delight: in-game checks after the fit
+- #583 Let's Do decor: Furniture, Hearth & Timber, Lili's Pottery and the decor blocks into the furniture catalogue
+- #576 Immersive Melodies as the Bard's instruments
+- #563 Second wave war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier
+- #556 Base defence pieces: alarm bell, coping, listening drum, strongbox, pitch arrows, storm lens, damper, spotter's glass, weak points layer
+- #493 Guns: smeltery-cast barrel blank
+- #464 The Prism Array: the Prism's gate (mirrors focus a radar star; aims the Stellar Cannon)
+- #448 Pyrrhium coils: heat without fuel, built into a shell (Blazing and Starfire)
+- #302 Forging: folding (mokume-gane, Damascus) and blade profiles

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:bronze",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze",
+      "required": false
+    }
+  ]
+}

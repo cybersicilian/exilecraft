@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.power.Breaker;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -22,15 +24,24 @@ import org.jetbrains.annotations.Nullable;
  * on top, or pulled from a battery there) and each tick it pushes what it holds down into the load. When the load took
  * it all and still wants more, the tick is short ({@link Breaker#isShort}); storage below doesn't count as load (it
  * would always want more), so batteries go on the line side. Steady strain crackles, then trips: the handle drops and
- * nothing passes either way until it is thrown back.
+ * nothing passes either way until it is thrown back. Engineering's Fuse Box: a breaker its holder set down throws
+ * itself back once the fault that tripped it has cleared (never one opened by hand), that is when the load wants less than the line offers (or nothing) for
+ * {@link #CLEARED} ticks running, so they needn't walk back to it.
  */
 @KeepsState.Exempt("It holds one tick of current in passing; whether it is tripped is its block state, reset by placing.")
-public class BreakerBlockEntity extends BlockEntity {
+public class BreakerBlockEntity extends BlockEntity implements Moves {
     private static final int WARN_EVERY = 20;
+    /** Fuse Box: ticks the fault must stay cleared before the breaker throws itself back (two seconds). */
+    static final int CLEARED = 40;
+    /** Persistent-data flag: tripped by a fault, not opened by hand (a hand-opened breaker never closes itself). */
+    private static final String FAULTED = "exile_breaker_faulted";
+    private final PartState parts = new PartState(1);
     private int held;
     /** FE a pulling carrier drew from the load face since the last tick; it counts as passed. */
     private int drawn;
     private int strain;
+    /** While tripped: the most FE a line offered in one call since the last tick, and ticks the fault has been clear. */
+    private int offered, clearFor;
     private final IEnergyStorage line = new Face(true), load = new Face(false);
 
     public BreakerBlockEntity(BlockPos pos, BlockState state) {
@@ -44,6 +55,13 @@ public class BreakerBlockEntity extends BlockEntity {
 
     public boolean tripped() { return getBlockState().getValue(BreakerBlock.TRIPPED); }
 
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The handle: dropped when tripped. */
+    @Override
+    public float want(int part) { return tripped() ? 1 : 0; }
+
     public int strain() { return strain; }
 
     static void serverTick(Level level, BlockPos pos, BlockState state, BreakerBlockEntity be) {
@@ -52,7 +70,10 @@ public class BreakerBlockEntity extends BlockEntity {
 
     /** One tick: draw from the line, pass it to the load, weigh the strain. Public for the GameTest. */
     public void tick(ServerLevel level) {
-        if (tripped()) return;
+        if (tripped()) {
+            mend(level);
+            return;
+        }
         IEnergyStorage src = neighbour(level, BreakerBlock.LINE);
         if (src != null && src.canExtract() && held < Breaker.RATED_FE) held += src.extractEnergy(Breaker.RATED_FE - held, false);
         IEnergyStorage to = neighbour(level, BreakerBlock.LOAD);
@@ -67,11 +88,29 @@ public class BreakerBlockEntity extends BlockEntity {
         strain = Breaker.strain(strain, Breaker.isShort(passed, held, wanted));
         if (Breaker.trips(strain)) {
             set(level, true);
+            getPersistentData().putBoolean(FAULTED, true);
             Cue.burst(level, front(0.6), SoundEvents.LEVER_CLICK, 1.0f, 0.5f, ParticleTypes.ELECTRIC_SPARK, 14);
             Cue.motes(level, front(0.6), ParticleTypes.SMOKE, 6, 0.2);
         } else if (strain >= Breaker.WARN_STRAIN && level.getGameTime() % WARN_EVERY == 0) {
             Cue.motes(level, front(0.55), ParticleTypes.ELECTRIC_SPARK, 3, 0.15);
         }
+    }
+
+    /** Fuse Box: while tripped, watch whether the load still wants more than the line offers; once clear long enough, close. */
+    private void mend(ServerLevel level) {
+        if (!getPersistentData().getBoolean(FAULTED)) return;
+        int supply = offered;
+        offered = 0;
+        IEnergyStorage src = neighbour(level, BreakerBlock.LINE);
+        if (src != null && src.canExtract()) supply = Math.max(supply, src.extractEnergy(Breaker.RATED_FE, true));
+        IEnergyStorage to = neighbour(level, BreakerBlock.LOAD);
+        int demand = to != null && to.canReceive() && !to.canExtract() ? to.receiveEnergy(Breaker.RATED_FE, true) : 0;
+        clearFor = demand == 0 || demand < Math.min(supply, Breaker.RATED_FE) ? clearFor + 1 : 0;
+        if (clearFor < CLEARED) return;
+        clearFor = 0;   // asked again only after another clear spell
+        if (!com.cybersicilian.exile_core.skills.EngineeringPerks.fuseBox(level, this)) return;
+        set(level, false);
+        Cue.burst(level, front(0.55), SoundEvents.LEVER_CLICK, 0.8f, 0.8f, ParticleTypes.CRIT, 3);
     }
 
     /** A player threw the handle: a tripped breaker closes with its strain gone, a closed one opens. */
@@ -85,6 +124,9 @@ public class BreakerBlockEntity extends BlockEntity {
         strain = 0;
         held = 0;
         drawn = 0;
+        offered = 0;
+        clearFor = 0;
+        getPersistentData().remove(FAULTED);
         level.setBlock(worldPosition, getBlockState().setValue(BreakerBlock.TRIPPED, tripped), Block.UPDATE_ALL);
         setChanged();
     }
@@ -107,7 +149,11 @@ public class BreakerBlockEntity extends BlockEntity {
 
         @Override
         public int receiveEnergy(int amount, boolean simulate) {
-            if (!in || tripped() || amount <= 0) return 0;
+            if (!in || amount <= 0) return 0;
+            if (tripped()) {
+                offered = Math.max(offered, amount);   // what the line would give, read by Fuse Box
+                return 0;
+            }
             int took = Math.min(amount, Breaker.RATED_FE - held);
             if (!simulate && took > 0) held += took;
             return Math.max(0, took);

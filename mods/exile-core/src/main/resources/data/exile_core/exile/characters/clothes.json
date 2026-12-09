@@ -2,8 +2,9 @@
   "_comment": "What each background's character starts in, in its vanity places (docs/characters.md, The Clothes page). Item, dye colour and cloak design must be among the starting ones.",
   "clothes": {
     "sellsword": {
-      "head": {"item": "exile_core:clothes/eyepatch"},
+      "face": {"item": "exile_core:clothes/eyepatch"},
       "chest": {"item": "exile_core:clothes/jerkin"},
+      "waist": {"item": "exile_core:clothes/belt"},
       "legs": {"item": "exile_core:clothes/breeches"},
       "feet": {"item": "exile_core:clothes/tall_boots"},
       "cape": {"item": "exile_core:cloak", "colour": "red"}
@@ -11,45 +12,57 @@
     "woodsman": {
       "head": {"item": "exile_core:clothes/wool_hat", "colour": "green"},
       "chest": {"item": "exile_core:clothes/fur_mantle"},
+      "hands": {"item": "exile_core:clothes/work_gloves"},
+      "waist": {"item": "exile_core:clothes/rope_belt"},
       "legs": {"item": "exile_core:clothes/trousers"},
       "feet": {"item": "exile_core:clothes/fur_boots"}
     },
     "gunhand": {
       "head": {"item": "exile_core:clothes/wide_brim"},
+      "neck": {"item": "exile_core:clothes/neckerchief", "colour": "red"},
       "chest": {"item": "exile_core:clothes/bandolier"},
+      "hands": {"item": "exile_core:clothes/fingerless_gloves"},
       "legs": {"item": "exile_core:clothes/striped_trousers"},
       "feet": {"item": "exile_core:clothes/tall_boots"}
     },
     "pit_fighter": {
       "chest": {"item": "exile_core:clothes/bandolier"},
+      "hands": {"item": "exile_core:clothes/hand_wraps"},
       "legs": {"item": "exile_core:clothes/kilt", "colour": "red"},
       "feet": {"item": "exile_core:clothes/sandals"}
     },
     "footpad": {
       "head": {"item": "exile_core:clothes/hood", "colour": "black"},
+      "face": {"item": "exile_core:clothes/half_mask", "colour": "black"},
       "chest": {"item": "exile_core:clothes/jacket", "colour": "black"},
+      "hands": {"item": "exile_core:clothes/gloves", "colour": "black"},
       "legs": {"item": "exile_core:clothes/trousers", "colour": "gray"},
       "feet": {"item": "exile_core:clothes/shoes"}
     },
     "cloistered": {
       "head": {"item": "exile_core:clothes/skullcap"},
       "chest": {"item": "exile_core:clothes/robe", "colour": "orange"},
+      "hands": {"item": "exile_core:clothes/arm_wraps"},
+      "waist": {"item": "exile_core:clothes/rope_belt"},
       "legs": {"item": "exile_core:clothes/leg_wraps"},
       "feet": {"item": "exile_core:clothes/sandals"}
     },
     "chorister": {
       "head": {"item": "exile_core:clothes/beret"},
+      "neck": {"item": "exile_core:clothes/ruff"},
       "chest": {"item": "exile_core:clothes/doublet", "colour": "white"},
       "legs": {"item": "exile_core:clothes/breeches"},
       "feet": {"item": "exile_core:clothes/shoes"}
     },
     "ember_acolyte": {
       "head": {"item": "exile_core:clothes/hood", "colour": "red"},
+      "neck": {"item": "exile_core:clothes/pendant"},
       "chest": {"item": "exile_core:clothes/robe", "colour": "red"},
       "feet": {"item": "exile_core:clothes/sandals"}
     },
     "blood_oathed": {
       "head": {"item": "exile_core:clothes/headband", "colour": "red"},
+      "neck": {"item": "exile_core:clothes/tooth_necklace"},
       "chest": {"item": "exile_core:clothes/tabard", "colour": "red"},
       "legs": {"item": "exile_core:clothes/leg_wraps", "colour": "red"},
       "feet": {"item": "exile_core:clothes/foot_wraps"}
@@ -57,19 +70,23 @@
     "vigilkeeper": {
       "head": {"item": "exile_core:clothes/headscarf"},
       "chest": {"item": "exile_core:clothes/tabard", "colour": "white"},
+      "waist": {"item": "exile_core:clothes/key_ring"},
       "legs": {"item": "exile_core:clothes/trousers", "colour": "gray"},
       "feet": {"item": "exile_core:clothes/boots"},
       "cape": {"item": "exile_core:cloak", "colour": "light_gray"}
     },
     "garrison_artificer": {
-      "head": {"item": "exile_core:clothes/spectacles"},
+      "face": {"item": "exile_core:clothes/spectacles"},
       "chest": {"item": "exile_core:clothes/waistcoat"},
+      "hands": {"item": "exile_core:clothes/work_gloves"},
+      "waist": {"item": "exile_core:clothes/tool_belt"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "spellsword": {
       "head": {"item": "exile_core:clothes/circlet"},
       "chest": {"item": "exile_core:clothes/doublet", "colour": "blue"},
+      "hands": {"item": "exile_core:clothes/bracers"},
       "legs": {"item": "exile_core:clothes/breeches"},
       "feet": {"item": "exile_core:clothes/tall_boots"},
       "cape": {"item": "exile_core:cloak", "colour": "blue", "design": "minecraft:stripe_bottom"}
@@ -77,34 +94,40 @@
     "hexshot": {
       "head": {"item": "exile_core:clothes/tricorn", "colour": "purple"},
       "chest": {"item": "exile_core:clothes/long_coat", "colour": "purple"},
+      "hands": {"item": "exile_core:clothes/archers_glove"},
       "legs": {"item": "exile_core:clothes/trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "threadwalker": {
-      "head": {"item": "exile_core:clothes/face_scarf", "colour": "purple"},
-      "chest": {"item": "exile_core:clothes/scarf", "colour": "magenta"},
+      "face": {"item": "exile_core:clothes/face_scarf", "colour": "purple"},
+      "neck": {"item": "exile_core:clothes/scarf", "colour": "magenta"},
       "legs": {"item": "exile_core:clothes/baggy_trousers", "colour": "purple"},
       "feet": {"item": "exile_core:clothes/foot_wraps"}
     },
     "hedge_mage": {
       "head": {"item": "exile_core:clothes/tall_hat", "colour": "blue"},
+      "neck": {"item": "exile_core:clothes/pendant"},
       "chest": {"item": "exile_core:clothes/robe", "colour": "blue"},
       "feet": {"item": "exile_core:clothes/shoes"}
     },
     "hedge_chemist": {
-      "head": {"item": "exile_core:clothes/spectacles"},
+      "face": {"item": "exile_core:clothes/spectacles"},
       "chest": {"item": "exile_core:clothes/apron"},
+      "hands": {"item": "exile_core:clothes/work_gloves"},
+      "waist": {"item": "exile_core:clothes/pouch_belt"},
       "legs": {"item": "exile_core:clothes/trousers"},
       "feet": {"item": "exile_core:clothes/clogs"}
     },
     "sexton": {
       "head": {"item": "exile_core:clothes/tall_hat"},
       "chest": {"item": "exile_core:clothes/long_coat", "colour": "black"},
+      "hands": {"item": "exile_core:clothes/gloves", "colour": "black"},
       "legs": {"item": "exile_core:clothes/trousers", "colour": "black"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "stormcaller": {
       "head": {"item": "exile_core:clothes/headband", "colour": "yellow"},
+      "neck": {"item": "exile_core:clothes/torc"},
       "chest": {"item": "exile_core:clothes/poncho", "colour": "cyan"},
       "legs": {"item": "exile_core:clothes/leg_wraps"},
       "feet": {"item": "exile_core:clothes/sandals"}
@@ -112,29 +135,34 @@
     "cartographer": {
       "head": {"item": "exile_core:clothes/tricorn"},
       "chest": {"item": "exile_core:clothes/waistcoat", "colour": "green"},
+      "waist": {"item": "exile_core:clothes/satchel"},
       "legs": {"item": "exile_core:clothes/breeches"},
       "feet": {"item": "exile_core:clothes/tall_boots"}
     },
     "drifter": {
-      "head": {"item": "exile_core:clothes/face_scarf"},
+      "face": {"item": "exile_core:clothes/face_scarf"},
       "chest": {"item": "exile_core:clothes/poncho"},
+      "waist": {"item": "exile_core:clothes/coin_purse"},
       "legs": {"item": "exile_core:clothes/baggy_trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "fisher": {
       "head": {"item": "exile_core:clothes/wool_hat", "colour": "blue"},
+      "neck": {"item": "exile_core:clothes/shell_necklace"},
       "chest": {"item": "exile_core:clothes/smock", "colour": "yellow"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/tall_boots"}
     },
     "stockman": {
       "head": {"item": "exile_core:clothes/wide_brim"},
+      "neck": {"item": "exile_core:clothes/neckerchief", "colour": "blue"},
       "chest": {"item": "exile_core:clothes/shirt"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "potholer": {
       "head": {"item": "exile_core:clothes/cap"},
+      "face": {"item": "exile_core:clothes/goggles"},
       "chest": {"item": "exile_core:clothes/jacket"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
@@ -142,10 +170,13 @@
     "relic_hunter": {
       "head": {"item": "exile_core:clothes/wide_brim"},
       "chest": {"item": "exile_core:clothes/jacket"},
+      "hands": {"item": "exile_core:clothes/gloves"},
+      "waist": {"item": "exile_core:clothes/pouch_belt"},
       "legs": {"item": "exile_core:clothes/trousers"},
       "feet": {"item": "exile_core:clothes/tall_boots"}
     },
     "skin_changer": {
+      "neck": {"item": "exile_core:clothes/tooth_necklace"},
       "chest": {"item": "exile_core:clothes/fur_mantle"},
       "legs": {"item": "exile_core:clothes/leg_wraps"},
       "feet": {"item": "exile_core:clothes/fur_boots"}
@@ -158,26 +189,130 @@
     "smith_s_apprentice": {
       "head": {"item": "exile_core:clothes/kerchief"},
       "chest": {"item": "exile_core:clothes/apron", "colour": "brown"},
+      "hands": {"item": "exile_core:clothes/work_gloves"},
+      "waist": {"item": "exile_core:clothes/belt"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/clogs"}
     },
     "field_engineer": {
       "head": {"item": "exile_core:clothes/cap"},
+      "face": {"item": "exile_core:clothes/goggles"},
       "chest": {"item": "exile_core:clothes/jerkin"},
+      "waist": {"item": "exile_core:clothes/tool_belt"},
       "legs": {"item": "exile_core:clothes/work_trousers"},
       "feet": {"item": "exile_core:clothes/boots"}
     },
     "homesteader": {
       "head": {"item": "exile_core:clothes/headscarf"},
       "chest": {"item": "exile_core:clothes/blouse"},
+      "waist": {"item": "exile_core:clothes/sash"},
       "legs": {"item": "exile_core:clothes/long_skirt", "colour": "green"},
       "feet": {"item": "exile_core:clothes/clogs"}
     },
     "jeweller": {
       "head": {"item": "exile_core:clothes/skullcap"},
+      "face": {"item": "exile_core:clothes/monocle"},
       "chest": {"item": "exile_core:clothes/waistcoat", "colour": "purple"},
+      "hands": {"item": "exile_core:clothes/rings"},
       "legs": {"item": "exile_core:clothes/striped_trousers"},
       "feet": {"item": "exile_core:clothes/shoes"}
+    },
+    "burglar": {
+      "head": {"item": "exile_core:clothes/hood", "colour": "black"},
+      "face": {"item": "exile_core:clothes/half_mask", "colour": "black"},
+      "chest": {"item": "exile_core:clothes/jerkin"},
+      "hands": {"item": "exile_core:clothes/gloves"},
+      "waist": {"item": "exile_core:clothes/pouch_belt"},
+      "legs": {"item": "exile_core:clothes/trousers"},
+      "feet": {"item": "exile_core:clothes/shoes"}
+    },
+    "smuggler": {
+      "head": {"item": "exile_core:clothes/kerchief", "colour": "blue"},
+      "neck": {"item": "exile_core:clothes/neckerchief", "colour": "red"},
+      "chest": {"item": "exile_core:clothes/waistcoat"},
+      "waist": {"item": "exile_core:clothes/sash", "colour": "red"},
+      "legs": {"item": "exile_core:clothes/baggy_trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
+    },
+    "con_artist": {
+      "head": {"item": "exile_core:clothes/tall_hat"},
+      "face": {"item": "exile_core:clothes/monocle"},
+      "neck": {"item": "exile_core:clothes/ruff"},
+      "chest": {"item": "exile_core:clothes/doublet", "colour": "purple"},
+      "waist": {"item": "exile_core:clothes/coin_purse"},
+      "legs": {"item": "exile_core:clothes/breeches"},
+      "feet": {"item": "exile_core:clothes/shoes"}
+    },
+    "highwayman": {
+      "head": {"item": "exile_core:clothes/tricorn"},
+      "face": {"item": "exile_core:clothes/face_scarf", "colour": "black"},
+      "chest": {"item": "exile_core:clothes/long_coat"},
+      "hands": {"item": "exile_core:clothes/gloves"},
+      "legs": {"item": "exile_core:clothes/breeches"},
+      "feet": {"item": "exile_core:clothes/tall_boots"},
+      "cape": {"item": "exile_core:cloak", "colour": "black"}
+    },
+    "stuntman": {
+      "head": {"item": "exile_core:clothes/headband", "colour": "red"},
+      "face": {"item": "exile_core:clothes/goggles"},
+      "chest": {"item": "exile_core:clothes/jacket"},
+      "hands": {"item": "exile_core:clothes/fingerless_gloves"},
+      "legs": {"item": "exile_core:clothes/striped_trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
+    },
+    "gourmand": {
+      "neck": {"item": "exile_core:clothes/neckerchief", "colour": "white"},
+      "chest": {"item": "exile_core:clothes/apron"},
+      "waist": {"item": "exile_core:clothes/belt"},
+      "legs": {"item": "exile_core:clothes/baggy_trousers"},
+      "feet": {"item": "exile_core:clothes/clogs"}
+    },
+    "layabout": {
+      "head": {"item": "exile_core:clothes/skullcap"},
+      "chest": {"item": "exile_core:clothes/robe"},
+      "legs": {"item": "exile_core:clothes/baggy_trousers"},
+      "feet": {"item": "exile_core:clothes/sandals"}
+    },
+    "ratcatcher": {
+      "head": {"item": "exile_core:clothes/cap"},
+      "neck": {"item": "exile_core:clothes/tooth_necklace"},
+      "chest": {"item": "exile_core:clothes/smock"},
+      "hands": {"item": "exile_core:clothes/work_gloves"},
+      "waist": {"item": "exile_core:clothes/rope_belt"},
+      "legs": {"item": "exile_core:clothes/work_trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
+    },
+    "bounty_hunter": {
+      "head": {"item": "exile_core:clothes/wide_brim"},
+      "chest": {"item": "exile_core:clothes/bandolier"},
+      "hands": {"item": "exile_core:clothes/bracers"},
+      "waist": {"item": "exile_core:clothes/belt"},
+      "legs": {"item": "exile_core:clothes/trousers"},
+      "feet": {"item": "exile_core:clothes/tall_boots"},
+      "cape": {"item": "exile_core:cloak", "colour": "brown"}
+    },
+    "penitent": {
+      "head": {"item": "exile_core:clothes/hood", "colour": "gray"},
+      "chest": {"item": "exile_core:clothes/robe", "colour": "gray"},
+      "hands": {"item": "exile_core:clothes/arm_wraps"},
+      "waist": {"item": "exile_core:clothes/rope_belt"},
+      "feet": {"item": "exile_core:clothes/foot_wraps"}
+    },
+    "caravan_guard": {
+      "head": {"item": "exile_core:clothes/headscarf"},
+      "neck": {"item": "exile_core:clothes/scarf"},
+      "chest": {"item": "exile_core:clothes/tabard", "colour": "orange"},
+      "waist": {"item": "exile_core:clothes/satchel"},
+      "legs": {"item": "exile_core:clothes/trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
+    },
+    "beekeeper": {
+      "head": {"item": "exile_core:clothes/wide_brim", "colour": "white"},
+      "face": {"item": "exile_core:clothes/face_scarf", "colour": "white"},
+      "chest": {"item": "exile_core:clothes/smock", "colour": "yellow"},
+      "hands": {"item": "exile_core:clothes/gloves"},
+      "legs": {"item": "exile_core:clothes/work_trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
     }
   }
 }

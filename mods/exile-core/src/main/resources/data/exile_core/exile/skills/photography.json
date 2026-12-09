@@ -1,6 +1,7 @@
 {
   "skill": "photography",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Photography. Pics, or it didn't happen.",
   "trained_by": "the first photo of each creature, biome, structure and boss",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "photography.shots_film_roll",
       "at99": 0.3,
-      "text": "shots per film roll"
-    },
-    {
-      "stat": "photography.flash_range",
-      "at99": 0.5,
-      "text": "flash range"
+      "text": "shots per film roll",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "candid",
           "name": "Candid",
           "text": "a photo doesn't alert what you shoot",
-          "level": 15
+          "level": 5,
+          "needs": "a camera",
+          "how": "Take a photo; it does not alert what you shoot."
         },
         {
           "id": "long_lens",
           "name": "Long Lens",
           "text": "read a far structure's name through the lens",
-          "level": 30
+          "level": 25,
+          "needs": "a camera",
+          "how": "Look through the lens to read a far structure's name."
         },
         {
           "id": "spirit_photography",
           "name": "Spirit Photography",
           "text": "a photo shows ghosts and invisible things nearby",
-          "level": 50
+          "level": 40,
+          "needs": "a camera",
+          "how": "Take a photo to show ghosts and invisible things nearby."
         },
         {
           "id": "postcard",
           "name": "Postcard",
           "text": "send a photo to an ally and its place marks their map",
-          "level": 70
+          "level": 65,
+          "needs": "a photo and an ally",
+          "how": "Send a photo to an ally; its place marks their map."
         },
         {
           "id": "photo_finish",
           "name": "Photo Finish",
           "text": "a print of a boss you beat sells to any town for a fortune in coin",
-          "level": 90
+          "level": 90,
+          "needs": "a print of a boss you beat",
+          "how": "Sell a print of a boss you beat to any town for a fortune in coin."
         }
       ]
     }

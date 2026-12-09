@@ -49,7 +49,8 @@ public final class CraftingRegistry {
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
             "cherry", "crimson", "warped", "bamboo", "redwood",
-            "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig");  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
+            "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig",  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
+            "olive", "pawpaw", "guava", "starfruit");  // and HarvestCraft 2's (#2521)
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -118,8 +119,14 @@ public final class CraftingRegistry {
 
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ExileCore.MODID);
     /** {@code exile_core:shaped}: shaped recipes up to 6x6 ({@link GridShapedRecipe}). */
-    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer> GRID_SHAPED =
-            SERIALIZERS.register("shaped", GridShapedRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer<GridShapedRecipe>> GRID_SHAPED =
+            SERIALIZERS.register("shaped", () -> new GridShapedRecipe.Serializer<>(GridShapedRecipe::new));
+    /** {@code exile_core:shaped_colour}: a shaped recipe whose result takes the {@code base_color} of what it is made from ({@link ColourShapedRecipe}, #2787). */
+    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer<ColourShapedRecipe>> COLOUR_SHAPED =
+            SERIALIZERS.register("shaped_colour", () -> new GridShapedRecipe.Serializer<>(ColourShapedRecipe::new));
+    /** {@code exile_core:tool_shapeless}: a shapeless recipe that hands its craft tools back worn ({@link ToolShapelessRecipe}, #2334). */
+    public static final DeferredHolder<RecipeSerializer<?>, ToolShapelessRecipe.Serializer> TOOL_SHAPELESS =
+            SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);
 
     public static void init(IEventBus modBus) {
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
@@ -129,6 +136,10 @@ public final class CraftingRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
+        // a bench's shelf is a container like any other: the rack, hoppers, funnels and nearby storage reach it
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> e.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, STUMP_BE.get(),
+                (be, side) -> be.shelf() == null ? null : new net.neoforged.neoforge.items.wrapper.InvWrapper(be.shelf())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
@@ -142,12 +153,13 @@ public final class CraftingRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(BenchShelfGameTest.class); e.register(BenchTierGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         RoleMaterials.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_core.crafting.tier.StationLadders.INSTANCE));
         if (FMLEnvironment.dist == Dist.CLIENT) CraftingClient.init(modBus);
     }
 }

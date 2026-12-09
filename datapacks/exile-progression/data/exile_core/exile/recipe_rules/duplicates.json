@@ -1,0 +1,500 @@
+{
+  "_note": "Recipes the pack drops because another recipe already makes the same item from the same (or more) items: check_duplicate_recipes.py --write adds them, `why` names the recipe kept. accepted_conflicts: pairs that make different items from the same items and stay, with the reason (none yet). known_conflicts: clashes still to fix, each with its issue; --check passes them and fails on any other.",
+  "remove": [
+    "aether:moa_egg_cake",
+    "aether:skyroot_lectern",
+    "alexsmobs:chorus_on_a_stick",
+    "alexsmobs:falconry_hood_alt",
+    "alexsmobs:frontier_cap_alt",
+    "bellsandwhistles:headlight_2",
+    "bloomingnature:green_dye_from_forest_moss",
+    "bloomingnature:laterit_bricks",
+    "bloomingnature:marlstone_bricks",
+    "bloomingnature:slate_bricks",
+    "bloomingnature:travertin_bricks",
+    "createbigcannons:steel_block",
+    "createbigcannons:steel_scrap",
+    "createcasing:crafting/shafts/acacia",
+    "createcasing:crafting/shafts/birch",
+    "createcasing:crafting/shafts/cherry",
+    "createcasing:crafting/shafts/dark_oak",
+    "createcasing:crafting/shafts/jungle",
+    "createcasing:crafting/shafts/mangrove",
+    "createcasing:crafting/shafts/oak",
+    "createcasing:crafting/shafts/spruce",
+    "createframed:bound_cardboard/base_from_modded_string",
+    "dndecor:crafting/mirrored_diagonal_girder",
+    "farm_and_charm:beetroot_from_bag",
+    "farm_and_charm:carrot_from_bag",
+    "farm_and_charm:chicken_nest",
+    "farm_and_charm:cooking/cooked_beef_from_minced_beef_smelting",
+    "farm_and_charm:cooking/cooked_beef_from_minced_beef_smoking",
+    "farm_and_charm:potato_from_bag",
+    "handcrafted:black_sheet",
+    "handcrafted:blue_sheet",
+    "handcrafted:brown_sheet",
+    "handcrafted:cyan_sheet",
+    "handcrafted:gray_sheet",
+    "handcrafted:green_sheet",
+    "handcrafted:light_blue_sheet",
+    "handcrafted:light_gray_sheet",
+    "handcrafted:lime_sheet",
+    "handcrafted:magenta_sheet",
+    "handcrafted:orange_sheet",
+    "handcrafted:pink_sheet",
+    "handcrafted:purple_sheet",
+    "handcrafted:red_sheet",
+    "handcrafted:white_sheet",
+    "handcrafted:yellow_sheet",
+    "immersiveengineering:crafting/ingot_steel_to_nugget_steel",
+    "immersiveengineering:crafting/ingot_steel_to_storage_steel",
+    "legendary_monsters:ancient_dripstone_brick_stairs_left",
+    "legendary_monsters:ancient_dripstone_tile_stairs_left",
+    "mcwpaths:acacia_planks_path",
+    "mcwpaths:birch_planks_path",
+    "mcwpaths:cherry_planks_path",
+    "mcwpaths:dark_oak_planks_path",
+    "mcwpaths:jungle_planks_path",
+    "mcwpaths:mangrove_planks_path",
+    "mcwpaths:oak_planks_path",
+    "mcwpaths:spruce_planks_path",
+    "mcwwindows:andesite_louvered_shutter",
+    "mcwwindows:diorite_louvered_shutter",
+    "mcwwindows:granite_louvered_shutter",
+    "mcwwindows:oak_louvered_shutter",
+    "minecraft:cake",
+    "minecraft:cooked_bison_meat",
+    "minecraft:cooked_bison_meat_from_campfire_cooking",
+    "minecraft:cooked_bison_meat_from_smoking",
+    "minecraft:cooked_cassowary_meat",
+    "minecraft:cooked_cassowary_meat_from_campfire_cooking",
+    "minecraft:cooked_cassowary_meat_from_smoking",
+    "minecraft:cooked_turkey_meat",
+    "minecraft:cooked_turkey_meat_from_campfire_cooking",
+    "minecraft:cooked_turkey_meat_from_smoking",
+    "minecraft:daylight_detector",
+    "minecraft:end_crystal",
+    "minecraft:glass_bottle",
+    "minecraft:lectern",
+    "minecraft:red_dye_from_rose_bush",
+    "naturalist:frontier_cap_alt",
+    "offroad:monstrous_tire",
+    "pantographsandwires:flat_lattice_variants/normal_from_diagonal",
+    "pantographsandwires:flat_lattice_variants/normal_to_diagonal",
+    "quark:building/crafting/bookshelves/oak_bookshelf",
+    "quark:building/crafting/chests/vanilla_trapped_chest",
+    "quark:tweaks/crafting/utility/misc/easy_sticks",
+    "superbwarfare:small_shell_ap"
+  ],
+  "why": {
+    "aether:moa_egg_cake": "subsumed of farmersdelight:cake_from_milk_bottle",
+    "aether:skyroot_lectern": "subsumed of quark:building/crafting/bookshelves/lectern_with_variant_bookshelves",
+    "alexsmobs:chorus_on_a_stick": "subsumed of naturalist:chorus_on_a_stick",
+    "alexsmobs:falconry_hood_alt": "duplicate of alexsmobs:falconry_hood",
+    "alexsmobs:frontier_cap_alt": "duplicate of alexsmobs:frontier_cap",
+    "bellsandwhistles:headlight_2": "duplicate of bellsandwhistles:headlight",
+    "bloomingnature:green_dye_from_forest_moss": "duplicate of bloomingnature:dye_green_from_forest_moss",
+    "bloomingnature:laterit_bricks": "duplicate of bloomingnature:laterit_brick",
+    "bloomingnature:marlstone_bricks": "duplicate of bloomingnature:marlstone_brick",
+    "bloomingnature:slate_bricks": "duplicate of bloomingnature:slate_brick",
+    "bloomingnature:travertin_bricks": "duplicate of bloomingnature:travertin_brick",
+    "createbigcannons:steel_block": "subsumed of alloyed:crafting/steel_block_from_compacting",
+    "createbigcannons:steel_scrap": "subsumed of alloyed:crafting/steel_nugget_from_decompacting",
+    "createcasing:crafting/shafts/acacia": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/acacia (#2231)",
+    "createcasing:crafting/shafts/birch": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/birch (#2231)",
+    "createcasing:crafting/shafts/cherry": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/cherry (#2231)",
+    "createcasing:crafting/shafts/dark_oak": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/dark_oak (#2231)",
+    "createcasing:crafting/shafts/jungle": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/jungle (#2231)",
+    "createcasing:crafting/shafts/mangrove": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/mangrove (#2231)",
+    "createcasing:crafting/shafts/oak": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/oak (#2231)",
+    "createcasing:crafting/shafts/spruce": "reshaped as exile_core:dedupe/createcasing/crafting/shafts/spruce (#2231)",
+    "createframed:bound_cardboard/base_from_modded_string": "duplicate of create:crafting/materials/bound_cardboard_block",
+    "dndecor:crafting/mirrored_diagonal_girder": "duplicate of dndecor:crafting/diagonal_girder",
+    "farm_and_charm:beetroot_from_bag": "duplicate of farmersdelight:beetroot_from_crate",
+    "farm_and_charm:carrot_from_bag": "duplicate of farmersdelight:carrot_from_crate",
+    "farm_and_charm:chicken_nest": "duplicate of farm_and_charm:exile/cutting_board_assembly/chicken_nest",
+    "farm_and_charm:cooking/cooked_beef_from_minced_beef_smelting": "cut: minced beef cooks to the beef patty (#2231)",
+    "farm_and_charm:cooking/cooked_beef_from_minced_beef_smoking": "cut: minced beef cooks to the beef patty (#2231)",
+    "farm_and_charm:potato_from_bag": "duplicate of farmersdelight:potato_from_crate",
+    "handcrafted:black_sheet": "reshaped as exile_core:dedupe/handcrafted/black_sheet (#2231)",
+    "handcrafted:blue_sheet": "reshaped as exile_core:dedupe/handcrafted/blue_sheet (#2231)",
+    "handcrafted:brown_sheet": "reshaped as exile_core:dedupe/handcrafted/brown_sheet (#2231)",
+    "handcrafted:cyan_sheet": "reshaped as exile_core:dedupe/handcrafted/cyan_sheet (#2231)",
+    "handcrafted:gray_sheet": "reshaped as exile_core:dedupe/handcrafted/gray_sheet (#2231)",
+    "handcrafted:green_sheet": "reshaped as exile_core:dedupe/handcrafted/green_sheet (#2231)",
+    "handcrafted:light_blue_sheet": "reshaped as exile_core:dedupe/handcrafted/light_blue_sheet (#2231)",
+    "handcrafted:light_gray_sheet": "reshaped as exile_core:dedupe/handcrafted/light_gray_sheet (#2231)",
+    "handcrafted:lime_sheet": "reshaped as exile_core:dedupe/handcrafted/lime_sheet (#2231)",
+    "handcrafted:magenta_sheet": "reshaped as exile_core:dedupe/handcrafted/magenta_sheet (#2231)",
+    "handcrafted:orange_sheet": "reshaped as exile_core:dedupe/handcrafted/orange_sheet (#2231)",
+    "handcrafted:pink_sheet": "reshaped as exile_core:dedupe/handcrafted/pink_sheet (#2231)",
+    "handcrafted:purple_sheet": "reshaped as exile_core:dedupe/handcrafted/purple_sheet (#2231)",
+    "handcrafted:red_sheet": "reshaped as exile_core:dedupe/handcrafted/red_sheet (#2231)",
+    "handcrafted:white_sheet": "reshaped as exile_core:dedupe/handcrafted/white_sheet (#2231)",
+    "handcrafted:yellow_sheet": "reshaped as exile_core:dedupe/handcrafted/yellow_sheet (#2231)",
+    "immersiveengineering:crafting/ingot_steel_to_nugget_steel": "subsumed of alloyed:crafting/steel_nugget_from_decompacting",
+    "immersiveengineering:crafting/ingot_steel_to_storage_steel": "subsumed of alloyed:crafting/steel_block_from_compacting",
+    "legendary_monsters:ancient_dripstone_brick_stairs_left": "duplicate of legendary_monsters:ancient_dripstone_brick_stairs",
+    "legendary_monsters:ancient_dripstone_tile_stairs_left": "duplicate of legendary_monsters:ancient_dripstone_tile_stairs",
+    "mcwpaths:acacia_planks_path": "reshaped as exile_core:dedupe/mcwpaths/acacia_planks_path (#2231)",
+    "mcwpaths:birch_planks_path": "reshaped as exile_core:dedupe/mcwpaths/birch_planks_path (#2231)",
+    "mcwpaths:cherry_planks_path": "reshaped as exile_core:dedupe/mcwpaths/cherry_planks_path (#2231)",
+    "mcwpaths:dark_oak_planks_path": "reshaped as exile_core:dedupe/mcwpaths/dark_oak_planks_path (#2231)",
+    "mcwpaths:jungle_planks_path": "reshaped as exile_core:dedupe/mcwpaths/jungle_planks_path (#2231)",
+    "mcwpaths:mangrove_planks_path": "reshaped as exile_core:dedupe/mcwpaths/mangrove_planks_path (#2231)",
+    "mcwpaths:oak_planks_path": "reshaped as exile_core:dedupe/mcwpaths/oak_planks_path (#2231)",
+    "mcwpaths:spruce_planks_path": "reshaped as exile_core:dedupe/mcwpaths/spruce_planks_path (#2231)",
+    "mcwwindows:andesite_louvered_shutter": "reshaped as exile_core:dedupe/mcwwindows/andesite_louvered_shutter (#2231)",
+    "mcwwindows:diorite_louvered_shutter": "reshaped as exile_core:dedupe/mcwwindows/diorite_louvered_shutter (#2231)",
+    "mcwwindows:granite_louvered_shutter": "reshaped as exile_core:dedupe/mcwwindows/granite_louvered_shutter (#2231)",
+    "mcwwindows:oak_louvered_shutter": "reshaped as exile_core:dedupe/mcwwindows/oak_louvered_shutter (#2231)",
+    "minecraft:cake": "subsumed of farmersdelight:cake_from_milk_bottle",
+    "minecraft:cooked_bison_meat": "duplicate of wildernature:cooked_bison_meat",
+    "minecraft:cooked_bison_meat_from_campfire_cooking": "duplicate of wildernature:cooked_bison_meat_from_campfire_cooking",
+    "minecraft:cooked_bison_meat_from_smoking": "duplicate of wildernature:cooked_bison_meat_from_smoking",
+    "minecraft:cooked_cassowary_meat": "duplicate of wildernature:cooked_cassowary_meat",
+    "minecraft:cooked_cassowary_meat_from_campfire_cooking": "duplicate of wildernature:cooked_cassowary_meat_from_campfire_cooking",
+    "minecraft:cooked_cassowary_meat_from_smoking": "duplicate of wildernature:cooked_cassowary_meat_from_smoking",
+    "minecraft:cooked_turkey_meat": "duplicate of wildernature:cooked_turkey",
+    "minecraft:cooked_turkey_meat_from_campfire_cooking": "duplicate of wildernature:cooked_turkey_from_campfire_cooking",
+    "minecraft:cooked_turkey_meat_from_smoking": "duplicate of wildernature:cooked_turkey_from_smoking",
+    "minecraft:daylight_detector": "subsumed of tconstruct:common/glass/vanilla/daylight_detector",
+    "minecraft:end_crystal": "subsumed of tconstruct:common/glass/vanilla/end_crystal",
+    "minecraft:glass_bottle": "subsumed of tconstruct:common/glass/vanilla/glass_bottle",
+    "minecraft:lectern": "subsumed of quark:building/crafting/bookshelves/lectern_with_variant_bookshelves",
+    "minecraft:red_dye_from_rose_bush": "cut: a rose bush gives Candlelight's roses; red dye comes from poppies and beetroot (#2231)",
+    "naturalist:frontier_cap_alt": "duplicate of naturalist:frontier_cap",
+    "offroad:monstrous_tire": "reshaped as exile_core:dedupe/offroad/monstrous_tire (#2231)",
+    "pantographsandwires:flat_lattice_variants/normal_from_diagonal": "duplicate of pantographsandwires:flat_lattice_mast_from_diagonal",
+    "pantographsandwires:flat_lattice_variants/normal_to_diagonal": "duplicate of pantographsandwires:flat_lattice_mast_diagonal",
+    "quark:building/crafting/bookshelves/oak_bookshelf": "subsumed of minecraft:bookshelf",
+    "quark:building/crafting/chests/vanilla_trapped_chest": "subsumed of minecraft:trapped_chest",
+    "quark:tweaks/crafting/utility/misc/easy_sticks": "cut: two logs are the grapevine stem; sticks come from planks (#2231)",
+    "superbwarfare:small_shell_ap": "reshaped as exile_core:dedupe/superbwarfare/small_shell_ap (#2231)"
+  },
+  "accepted_conflicts": [],
+  "known_conflicts": [
+    {
+      "recipes": [
+        "alloyed:crafting/steel_door",
+        "oritech:crafting/techdoor"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "alloyed:crafting/steel_door",
+        "tfmg:crafting/materials/heavy_plated_door"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "alpinewhispers:arolla_pine_cabinet",
+        "furniture:arolla_pine_cabinet"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "alpinewhispers:frozen_dirt",
+        "goety:snowy_dirt"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "ars_additions:crafting/buttons/polished_sourcestone_button",
+        "ars_nouveau:smooth_sourcestone_to_sourcestone"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "autumnity:large_pumpkin_slice",
+        "mcwholidays:large_pumpkin"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "bloomingnature:sand",
+        "immersive_weathering:sand_layer_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "butterflies:butterfly_origami_light_blue",
+        "create:crafting/schematics/empty_schematic"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "butterflies:butterfly_origami_light_blue",
+        "furniture:blueprints"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "butterflies:butterfly_origami_white",
+        "mcwholidays:ghost_wall_deco_1"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "butterflies:butterfly_origami_yellow",
+        "mcwholidays:bell_wall_deco_1"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "candlelight:note_paper",
+        "dustydecorations:posters"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "candlelight:note_paper",
+        "kaleidoscope_cookery:recipe_item"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "candlelight:table_sign",
+        "dustydecorations:scattered_papers"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "crabbersdelight:nautilus_shell_block",
+        "dustydecorations:big_nautilus_shell"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create:crafting/kinetics/turntable",
+        "gnkinetics:crafting/tiny_cogwheel"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create:crafting/schematics/empty_schematic",
+        "furniture:blueprints"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create_confectionery:candy_cane_block_recipe",
+        "mcwholidays:red_candy_cane_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create_connected:crafting/kinetics/crank_wheel",
+        "gnkinetics:crafting/cog_crank"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create_connected:crafting/kinetics/large_crank_wheel",
+        "gnkinetics:crafting/large_cog_crank"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "create_train_parts:crafting/materials/bellow_2x2",
+        "dndecor:crafting/belt_connector"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "createbigcannons:big_cartridge_sheet",
+        "createdeco:brass_sheet_metal"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "createbigcannons:cast_iron_block",
+        "createdeco:industrial_iron_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "createdeco:cracked_red_bricks_from_bricks_smelting",
+        "immersive_weathering:cracked_bricks"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "createdeco:industrial_iron_block",
+        "tfmg:crafting/materials/cast_iron_block_from_compacting"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "createdeco:iron_sheet_metal",
+        "createdieselgenerators:crafting/sheet_metal_panel"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "cyberspace:graphite_blend_recipe",
+        "tfmg:smelting/coal_coke_from_coal"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "displaydelight:food_plate",
+        "handcrafted:wood_cup"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "dustydecorations:corrugated_metal_button",
+        "dustydecorations:corrugated_metal_sheet_from_corrugated_metal_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "dustydecorations:corrugated_metal_sheet",
+        "minecraft:iron_bars_overlay"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "dustydecorations:posters",
+        "kaleidoscope_cookery:recipe_item"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "dustydecorations:smooth_stone_bricks",
+        "light_bulb_addon_create_crafts_and__addions:sidewalk"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "framedblocks:framed_sliced_sloped_stairs_slab",
+        "framedblocks:framed_sloped_stairs"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "framedblocks:framed_vertical_sliced_sloped_stairs_panel",
+        "framedblocks:framed_vertical_sloped_stairs"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "fruitsdelight:apple_crate",
+        "quark:building/crafting/compressed/apple_crate"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "furniture:wooden_planter",
+        "supplementaries:flower_box"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "handcrafted:oak_pillar_trim",
+        "quark:building/crafting/vertplanks/vertical_oak_planks"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "hearth_and_timber:pine_railing",
+        "meadow:pine_table"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "hearth_and_timber:timber_foundation",
+        "quark:building/crafting/compressed/stick_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "immersive_weathering:mossy_bricks_from_moss_block",
+        "minecraft:mossy_red_bricks_from_moss_block"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "immersive_weathering:mossy_bricks_from_vine",
+        "minecraft:mossy_red_bricks_from_vine"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "legendary_monsters:ancient_dripstone_block",
+        "quark:building/crafting/stonevariants/polished_dripstone"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "mcwholidays:laying_hay_bale",
+        "meadow:doormat"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "mcwwindows:bamboo_shutter",
+        "supplementaries:flute"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "minecraft:nether_wart_block",
+        "quark:building/crafting/compressed/nether_wart_sack"
+      ],
+      "issue": "#2231"
+    },
+    {
+      "recipes": [
+        "oritech:crafting/techdoor",
+        "tfmg:crafting/materials/heavy_plated_door"
+      ],
+      "issue": "#2231"
+    }
+  ]
+}

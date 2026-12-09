@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "tide:carp",
+      "required": false
+    },
+    {
+      "id": "tide:frostbite_flounder",
+      "required": false
+    },
+    {
+      "id": "tide:mooneye",
+      "required": false
+    },
+    {
+      "id": "tide:pike",
+      "required": false
+    },
+    {
+      "id": "tide:sturgeon",
+      "required": false
+    },
+    {
+      "id": "tide:yellow_perch",
+      "required": false
+    }
+  ]
+}

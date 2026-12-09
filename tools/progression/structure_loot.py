@@ -37,6 +37,7 @@ sys.path.insert(0, os.path.join(HERE, "generators", "bosses"))
 import gen_loot as G  # noqa: E402  (its rules only; main() needs the old content index and is not called)
 sys.path.insert(0, HERE)
 from structure_tables import INJECT_RE, is_structure_table  # noqa: E402  (shared with the family writers, #726)
+from repo_paths import PACK_RUN  # noqa: E402  (a worktree reads the main checkout's pack-run, #1545)
 import coin_worth  # noqa: E402  (coins by worth, never by act)
 
 DP = os.path.join(ROOT, "datapacks", "exile-progression", "data")
@@ -299,8 +300,47 @@ def dump(obj):
     return json.dumps(obj, indent=2) + "\n"
 
 
+def post_passes(index):
+    """What regen.sh's loot post-passes (scrub_gear_loot.py, scrub_purposeless_loot.py) leave of a built table, so a
+    rebuild writes it once and --check compares like with like (#1640): cut vanilla gear as its Tinkers build, no
+    item without a purpose, no cut or merged item, coins by worth."""
+    import scrub_gear_loot, scrub_purposeless_loot
+    swap = scrub_gear_loot.replacements()
+    settle, _ = scrub_purposeless_loot.rules(*([index] if index else []))
+
+    def after(tid, tbl):
+        tbl, _ = scrub_gear_loot.scrub(tbl, swap, scrub_gear_loot.kept(tbl))
+        tbl, _ = settle(tid, tbl)
+        coin_worth.convert(tbl)
+        return tbl
+    return after
+
+
+def bad_args(argv):
+    """The first argument main() can't read, or None. --only takes the rest of the line (#2846)."""
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--only":
+            return None if i + 1 < len(argv) else a
+        if a in ("--run", "--index"):
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                return a
+            i += 2
+        elif a == "--check":
+            i += 1
+        else:
+            return a
+    return None
+
+
 def main(argv):
-    run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
+    wrong = bad_args(argv)
+    if wrong is not None:
+        print(__doc__.split("\n\n")[1].strip(), file=sys.stderr)  # the usage line
+        print(f"structure_loot.py: unknown or incomplete argument {wrong!r}; nothing written", file=sys.stderr)
+        return 2
+    run = argv[argv.index("--run") + 1] if "--run" in argv else PACK_RUN
     check = "--check" in argv
     if "--index" in argv:
         REGISTERED.update(registered(argv[argv.index("--index") + 1]))
@@ -308,6 +348,7 @@ def main(argv):
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)
+    after = post_passes(argv[argv.index("--index") + 1] if "--index" in argv else None)
     check_install(run)
     tables = shipped(run)
     report, stale, bad = {}, [], []
@@ -320,6 +361,7 @@ def main(argv):
         kind, tier = kind_of(tid.split(":", 1)[1], base), tier_of(tid, cfg)
         tbl, groups, changes = build(tid, base, kind, place, tier, cfg)
         coin_worth.convert(tbl)  # an emerald the rules turned into coins pays by worth too
+        tbl = after(tid, tbl)
         report[tid] = {"from": jar, "base": source, "place": place[0], "kind": kind, "tier": tier,
                        "acts": [g[1] for g in groups], "changes": changes}
         text = dump(tbl)

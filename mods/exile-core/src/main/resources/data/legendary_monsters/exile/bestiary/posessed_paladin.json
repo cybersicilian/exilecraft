@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:posessed_paladin",
   "kind": "boss",
   "act": 7,
-  "level": 55,
+  "level": 550,
   "habitat": [
     "legendary_monsters:collapsed_kingdom"
   ],

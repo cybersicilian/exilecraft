@@ -1,0 +1,40 @@
+{
+  "only_if_loaded": "pamhc2trees",
+  "block_registry_name": "dragonfruit_fruit",
+  "item_stack": "pamhc2trees:dragonfruititem",
+  "block_shapes": [
+    {
+      "function": "fruit",
+      "parameters": {
+        "width": 8,
+        "height": 3,
+        "stem_length": 13
+      }
+    },
+    {
+      "function": "fruit",
+      "parameters": {
+        "width": 8,
+        "height": 4,
+        "stem_length": 12
+      }
+    },
+    {
+      "function": "fruit",
+      "parameters": {
+        "width": 9,
+        "height": 6,
+        "stem_length": 10
+      }
+    },
+    {
+      "function": "fruit",
+      "parameters": {
+        "width": 10,
+        "height": 7,
+        "stem_length": 9
+      }
+    }
+  ],
+  "type": "dynamictreesplus:cactus_fruit"
+}

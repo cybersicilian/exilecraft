@@ -9,7 +9,11 @@ Reads jdk.ExecutionSample events through the JDK's `jfr` tool (JFR_BIN, else nex
 openjdk@21) and prints, for samples of that thread inside the time window:
   - owners: the share of samples whose stack passes through each code owner (inclusive), where an owner is a package
     prefix (minecraft, sodium, create, exile_core, ...); a sample counts once per owner;
-  - self: the methods most often on top of the stack.
+  - self: the methods most often on top of the stack;
+  - pass-through self: time spent in the PASS_THROUGH wrapper frames themselves (see below).
+Pass-through wrappers (PASS_THROUGH: Species' DisguiseTickContext.runQueuedTask, Sable's
+SubLevelInclusiveLevelEntityGetter.get) only hand control to other code, so their frames are dropped before samples are
+charged to owners; the work under them goes to the inner mod or vanilla, and their own top-of-stack time is printed apart.
 `--within PREFIX` (a package or class prefix, e.g. com.bokmcdok.butterflies) adds, for the samples passing through it,
 that code's methods by inclusive share and its entry points (its outermost method, with the caller that reached it).
 Times are wall-clock HH:MM:SS as `jfr print` shows them (the recording's own clock).
@@ -35,6 +39,12 @@ OWNERS = {
     "com.cybersicilian": "exile_other", "dev.ryanhcode.sable": "sable", "qouteall.imm_ptl": "immersive_portals",
     "java.": "jdk", "javax.": "jdk", "jdk.": "jdk", "sun.": "jdk", "com.sun": "jdk",
 }
+# Wrapper methods that only delegate: "SimpleClass.method" (matched as a suffix of "pkg.Class.method"). Samples are not
+# charged to the owner of these frames; a sample stopped inside one is reported under "pass-through self".
+PASS_THROUGH = {
+    "DisguiseTickContext.runQueuedTask",  # Species: wraps every queued main-thread task
+    "SubLevelInclusiveLevelEntityGetter.get",  # Sable: hands straight to vanilla's entity lookup
+}
 # The render thread's names: "main" on macOS (-XstartOnFirstThread), "Render thread" elsewhere.
 RENDER = {"Render thread", "main"}
 SORTED = sorted(OWNERS, key=len, reverse=True)
@@ -46,6 +56,17 @@ def owner(cls):
         if cls.startswith(p):
             return OWNERS[p]
     return ".".join(cls.split(".")[:3])
+
+
+def is_wrapper(cls, meth):
+    full = f"{cls}.{meth}"
+    return any(full == w or full.endswith("." + w) for w in PASS_THROUGH)
+
+
+def strip_wrappers(stack):
+    """The stack without pass-through frames (top first); unchanged if nothing else would be left."""
+    kept = [f for f in stack if not is_wrapper(*f)]
+    return kept or stack
 
 
 def jfr_bin():
@@ -97,16 +118,24 @@ def main():
     a = ap.parse_args()
     owners, selfm = collections.Counter(), collections.Counter()
     within, entries = collections.Counter(), collections.Counter()
+    within_self, wrapper_self = collections.Counter(), collections.Counter()
     n = 0
     threads = RENDER if a.thread == "render" else {a.thread}
     for t, stack in samples(a.jfr, threads, a.depth):
         if t is None or not (a.after <= t <= a.before):
             continue
         n += 1
+        top_wrapper = is_wrapper(*stack[0])
+        if top_wrapper:
+            wrapper_self[f"{stack[0][0]}.{stack[0][1]}"] += 1
+        stack = strip_wrappers(stack)
         for o in {owner(c) for c, _ in stack}:
             owners[o] += 1
         c, m = stack[0]
-        selfm[f"{c}.{m}"] += 1
+        if not top_wrapper:
+            selfm[f"{c}.{m}"] += 1
+            if a.within and c.startswith(a.within):
+                within_self[f"{c}.{m}"] += 1
         hits = [i for i, (c, _) in enumerate(stack) if a.within and c.startswith(a.within)]
         if hits:
             for meth in {f"{stack[i][0]}.{stack[i][1]}" for i in hits}:
@@ -123,10 +152,14 @@ def main():
     print("\nself (top of stack)")
     for m, c in selfm.most_common(a.top):
         print(f"  {100 * c / n:5.1f}%  {m}")
-    if a.within:
-        print(f"\nwithin {a.within} (inclusive)")
-        for m, c in within.most_common(a.top):
+    if wrapper_self:
+        print("\npass-through self (wrapper frames on top of the stack; not charged to any owner)")
+        for m, c in wrapper_self.most_common(a.top):
             print(f"  {100 * c / n:5.1f}%  {m}")
+    if a.within:
+        print(f"\nwithin {a.within} (inclusive, self)")
+        for m, c in within.most_common(a.top):
+            print(f"  {100 * c / n:5.1f}%  {100 * within_self[m] / n:5.1f}%  {m}")
         print(f"\nentry into {a.within}  <-  caller")
         for m, c in entries.most_common(a.top):
             print(f"  {100 * c / n:5.1f}%  {m}")

@@ -1,8 +1,9 @@
 {
   "skill": "reading",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Reading. Look at you, all literate.",
-  "trained_by": "opening books you've never read",
+  "trained_by": "opening books and looking at signs you've never read",
   "stations": "None",
   "root": {
     "name": "Reading",
@@ -10,32 +11,28 @@
   },
   "bonuses": [
     {
-      "stat": "reading.lore_found_books",
-      "at99": 0.3,
-      "text": "lore found in books"
-    },
-    {
-      "stat": "reading.ink_paper_used",
-      "at99": 0.3,
-      "text": "less ink and paper used writing"
+      "stat": "reading.reach",
+      "at99": 18,
+      "text": "blocks farther a sign reads from",
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Speed Reading: use a book without opening it and its contents go straight to the Ledger"
+      "text": "Plain Print: every word of a near, well-lit sign or original book reads"
     },
     {
       "level": 45,
-      "text": "Margin Notes: write in a book's margins, and friends who read it see your notes"
+      "text": "Fair Copy: copies and drafts read like originals"
     },
     {
       "level": 70,
-      "text": "Between the Lines: a lore book shows you one hidden line that points to a place"
+      "text": "Lamplight: dim light no longer smudges writing"
     },
     {
       "level": 99,
-      "text": "Library Card: any bookshelf tells you at a glance which books it holds"
+      "text": "Well Read: anything written that you can see reads, tattered books whole and signs at any distance"
     }
   ],
   "branches": [
@@ -47,31 +44,41 @@
           "id": "bookmark",
           "name": "Bookmark",
           "text": "mark a page and the book opens there",
-          "level": 15
+          "level": 5,
+          "needs": "a written book",
+          "how": "Close a book you hold on a page: it opens there next time."
         },
         {
           "id": "read_aloud",
           "name": "Read Aloud",
-          "text": "read a book to friends or townsfolk, and they learn from it what you did",
-          "level": 30
+          "text": "players within 8 blocks read the sign or book you're reading as well as you do",
+          "level": 25,
+          "needs": "a book or sign",
+          "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 blocks read it as well as you do."
         },
         {
           "id": "photographic_memory",
           "name": "Photographic Memory",
           "text": "a book you've read once can be looked up in the Ledger without carrying it",
-          "level": 50
+          "level": 40,
+          "needs": "a book",
+          "how": "Read a book once and look it up in the Ledger without carrying it."
         },
         {
-          "id": "forbidden_text",
-          "name": "Forbidden Text",
-          "text": "read a dark tome aloud at a foe and it's stunned for a moment",
-          "level": 70
+          "id": "squint",
+          "name": "Squint",
+          "text": "while sneaking, a sign reads as if you stood half as far",
+          "level": 65,
+          "needs": "",
+          "how": "Sneak while you look at a sign: it reads as if you stood half as far."
         },
         {
-          "id": "first_edition",
-          "name": "First Edition",
-          "text": "a book you've read three times sells to a scholar for triple",
-          "level": 90
+          "id": "fine_hand",
+          "name": "Fine Hand",
+          "text": "a book you write and sign reads whole to everyone",
+          "level": 90,
+          "needs": "a book and quill",
+          "how": "Write and sign a book: it reads whole to everyone, and so do its copies."
         }
       ]
     }

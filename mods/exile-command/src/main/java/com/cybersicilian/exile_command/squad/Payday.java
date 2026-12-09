@@ -10,6 +10,7 @@ import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.work.Medic;
+import com.cybersicilian.exile_command.skill.Commanding;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.ArrayList;
 import java.util.List;
@@ -92,7 +93,8 @@ public final class Payday {
         Optional<IItemHandler> crate = crate(level, squad);
         BlockPos home = SquadTowns.home(level, mob);
         boolean fed = u.fedOn(day) || eat(level, crate, home);
-        boolean paid = u.paidOn(day) || CommonsRoles.paySoldier(level, mob, crate, home, STORES, CommandConfig.soldierRate());
+        boolean paid = u.paidOn(day) || CommonsRoles.paySoldier(level, mob, crate, home, STORES,
+                CommandConfig.soldierRate() * Commanding.pay(level, mob));
         SquadUpkeep.Settled s = u.settle(day, fed, paid);
         data.upkeep(mob.getUUID(), s.upkeep());
         if (s.leaves()) {

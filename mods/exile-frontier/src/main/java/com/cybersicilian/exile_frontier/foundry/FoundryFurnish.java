@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.rewrite.LootHolds;
 import com.cybersicilian.exile_frontier.foundry.FoundryLabyrinth.Room;
 import com.cybersicilian.exile_frontier.foundry.FoundryLabyrinth.Theme;
 import java.util.HashSet;
@@ -26,7 +27,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * Furnishes the Foundry from its decor palettes ({@link FoundrySuite}): floor pieces along the walls, fittings on
  * them, and what hangs from the ceiling. Pieces stand only where there is something to stand on, hang from or lean
  * against, and never in a way in, on a stair or where a ladder will come down, so furnishing can't close a route.
- * Barrels, crates, cupboards and pots get the place's loot. Every choice is a hash of the position.
+ * Barrels, crates and pots get the place's loot, in what Lootr makes per-player: a cupboard, urn or other piece Lootr
+ * can't take stays furniture, empty ({@code LootHolds}). Every choice is a hash of the position.
  */
 final class FoundryFurnish {
     private static final Set<String> STORES = Set.of("barrel", "crate", "cask", "cabinet");
@@ -71,6 +73,12 @@ final class FoundryFurnish {
         return true;
     }
 
+    /** Joins a piece with what stands beside it (a run of tables or benches): the builder sets no neighbour updates. */
+    void join(int x, int y, int z) {
+        BlockPos at = new BlockPos(x, y, z);
+        b.set(x, y, z, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(level.getBlockState(at), level, at));
+    }
+
     /** A bed, or a sarcophagus, along the wall it lies against. */
     private boolean bed(BlockState s, BlockPos foot, Direction facing) {
         if (facing == null || !s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
@@ -95,8 +103,9 @@ final class FoundryFurnish {
             return false;
         }
         ResourceKey<LootTable> loot = STORES.contains(role) ? store : POTS.contains(role) ? FoundryLoot.POT : null;
-        if (loot != null) {
-            RandomizableContainer.setBlockEntityLootTable(level, level.random, new BlockPos(x, y, z), loot);
+        BlockPos at = new BlockPos(x, y, z);
+        if (loot != null && LootHolds.asIs(level.getBlockState(at))) {
+            RandomizableContainer.setBlockEntityLootTable(level, level.random, at, loot);
         }
         return true;
     }
@@ -136,7 +145,7 @@ final class FoundryFurnish {
      */
     void room(Room r, FoundrySuite suite, Theme theme, List<int[]> openings, int floorPercent, int wallPercent,
               int ceilingPercent, boolean middle) {
-        clear = clear(r, openings);
+        clear = keepClear(r, openings);
         ResourceKey<LootTable> store = FoundryLoot.store(theme);
         for (int x = r.cx - r.hx; x <= r.cx + r.hx; x++) {
             for (int z = r.cz - r.hz; z <= r.cz + r.hz; z++) {
@@ -207,7 +216,7 @@ final class FoundryFurnish {
     }
 
     /** The columns to leave open: by each way in, round any stair or ladder, and where a shaft will be cut. */
-    private Set<Long> clear(Room r, List<int[]> openings) {
+    Set<Long> keepClear(Room r, List<int[]> openings) {
         Set<Long> out = new HashSet<>();
         for (int[] o : openings) {
             around(out, o[0], o[2], 1);

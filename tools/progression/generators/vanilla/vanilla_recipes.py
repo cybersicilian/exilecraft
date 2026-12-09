@@ -82,11 +82,15 @@ def union(tag, drop):
     return out
 
 
-MEND = {"minecraft:mending", "apothic_enchanting:life_mending", "apothic_spawners:capturing"}
+MEND = {"minecraft:mending", "apothic_enchanting:life_mending", "apothic_spawners:capturing",
+        # no Tinkers crystal and no gear of their own left (#2613; ledger gear.csv)
+        "apothic_enchanting:chromatic", "apothic_enchanting:growth_serum", "apothic_enchanting:shield_bash",
+        "minecraft:binding_curse", "minecraft:vanishing_curse", "minecraft:wind_burst", "create:capacity",
+        "create:potato_recovery"}
 for t in ("non_treasure", "on_random_loot", "tradeable", "treasure", "in_enchanting_table", "on_traded_equipment", "on_mob_spawn_equipment"):
     full = "minecraft:enchantment/" + t
     vals = union(full, MEND)
-    write("tags/enchantment/" + t, {"_comment": NOTE + "no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family). Every jar's members otherwise.", "replace": True, "values": vals})
+    write("tags/enchantment/" + t, {"_comment": NOTE + "no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family), nor the enchantments cut for want of a Tinkers crystal (#2613: Chromatic, Growth Serum, Shield Bash, the two curses, Wind Burst, Create's Capacity and Potato Recovery). Every jar's members otherwise.", "replace": True, "values": vals})
 
 write("tags/worldgen/world_preset/normal", {"_comment": NOTE + "vanilla's presets only; drops Create Aeronautics' test presets simulated:airship_ready and simulated:end_sea, and Bits 'n' Bobs' ponderous_planes (vehicles family).",
       "replace": True, "values": ["minecraft:normal", "minecraft:flat", "minecraft:large_biomes", "minecraft:amplified", "minecraft:single_biome_surface"]})

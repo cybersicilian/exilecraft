@@ -1,0 +1,7 @@
+{
+  "_comment": "#2523: the atomic forge's uranium gem was only ever pellet feed; Oritech's pellets now take reactor-grade uranium (hbm), so the gem's recipes go (ledger nuclear.csv).",
+  "remove": [
+    "oritech:atomicforge/urandust",
+    "oritech:atomicforge/urandustgem"
+  ]
+}

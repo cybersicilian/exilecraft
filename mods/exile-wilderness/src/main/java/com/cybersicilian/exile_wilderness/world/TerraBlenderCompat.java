@@ -2,12 +2,10 @@ package com.cybersicilian.exile_wilderness.world;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.datafixers.util.Pair;
-import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import terrablender.api.ParameterUtils;
 import terrablender.api.Region;
@@ -52,7 +50,7 @@ public final class TerraBlenderCompat {
                     .weirdness(Climate.Parameter.span(-1.0F, 1.0F))
                     .depth(Climate.Parameter.span(0.55F, 1.0F))
                     .build().forEach(point -> overlay.add(point, WildBiomes.FOXFIRE_HOLLOWS));
-            overlay.build().forEach(pair -> mapper.accept(pair.mapSecond(key -> SWAPS.getOrDefault(key, key))));
+            overlay.build().forEach(mapper);
             registry.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(biome -> biome.unwrapKey()
                     .ifPresent(key -> mapper.accept(Pair.of(PALETTE_POINT, key)))));
         }
@@ -60,13 +58,5 @@ public final class TerraBlenderCompat {
         /** Past every reachable climate on all six axes, with an offset no real slot pays (PaletteOnly). */
         private static final Climate.ParameterPoint PALETTE_POINT = Climate.parameters(PaletteOnly.FAR,
                 PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.OFFSET);
-
-        /** Our surface biomes in vanilla ones' slots. */
-        private static final Map<ResourceKey<Biome>, ResourceKey<Biome>> SWAPS = Map.of(
-                Biomes.OLD_GROWTH_SPRUCE_TAIGA, WildBiomes.REDWOOD_GROVE,
-                Biomes.OLD_GROWTH_PINE_TAIGA, WildBiomes.REDWOOD_GROVE,
-                Biomes.SWAMP, WildBiomes.SEDGEMERE,
-                Biomes.SUNFLOWER_PLAINS, WildBiomes.CHALK_DOWNS,
-                Biomes.DARK_FOREST, WildBiomes.HAZEL_COPPICE);
     }
 }

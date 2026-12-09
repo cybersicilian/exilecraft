@@ -96,4 +96,13 @@ class FireRulesTest {
         assertEquals(0, FireRules.stageLight(FireRules.STAGE_DOUSED));
         assertEquals(0, FireRules.stageLight(FireRules.STAGE_LAID));
     }
+
+    @Test
+    void kilnLoadWantsTheWholeDeficitInOneHaul() {
+        assertEquals(3, FireRules.kilnLoad(0, 1000, 0, 2, 400));     // 1000 short, 400 a piece: three pieces
+        assertEquals(1, FireRules.kilnLoad(900, 1000, 0, 2, 400));   // a little short: one
+        assertEquals(2, FireRules.kilnLoad(1000, 1000, 0, 2, 400));  // energy met: the kindling it lacks
+        assertEquals(1, FireRules.kilnLoad(1000, 1000, 2, 2, 400));  // never less than one
+        assertEquals(1, FireRules.kilnLoad(0, 1000, 0, 2, 0));       // a fuel of unknown worth: one
+    }
 }

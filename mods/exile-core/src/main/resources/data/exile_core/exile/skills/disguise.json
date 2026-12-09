@@ -1,6 +1,7 @@
 {
   "skill": "disguise",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Disguise. Nobody has noticed. Somehow.",
   "trained_by": "going unnoticed among hostiles while wearing a mob's head",
   "stations": "None",
@@ -12,12 +13,21 @@
     {
       "stat": "disguise.detection_range_wearing",
       "at99": 0.5,
-      "text": "less detection range while wearing a head"
+      "text": "less distance hostiles notice you from while you wear a mob's head",
+      "kind": "unseen",
+      "when": [
+        "head"
+      ]
     },
     {
       "stat": "disguise.damage_first_strike",
-      "at99": 0.3,
-      "text": "damage on your first strike from disguise"
+      "at99": 0.45,
+      "text": "damage to a foe that isn't after you, while you wear a mob's head",
+      "kind": "damage",
+      "when": [
+        "head",
+        "unaware"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +57,41 @@
           "id": "in_character",
           "name": "In Character",
           "text": "crouch and the head makes its mob's sound",
-          "level": 15
+          "level": 5,
+          "needs": "a mob head worn",
+          "how": "Crouch while wearing a mob's head to make its sound."
         },
         {
           "id": "siren_call",
           "name": "Siren Call",
           "text": "call the head's mobs to a spot you look at",
-          "level": 30
+          "level": 25,
+          "needs": "a mob head worn",
+          "how": "Look at a spot and call the head's mobs to it."
         },
         {
           "id": "turncoat",
           "name": "Turncoat",
           "text": "your first strike from disguise is blamed on the nearest mob, and they turn on each other",
-          "level": 50
+          "level": 40,
+          "needs": "a mob head worn",
+          "how": "Strike from disguise; the blow is blamed on the nearest mob and they turn on each other."
         },
         {
           "id": "costume_change",
           "name": "Costume Change",
           "text": "swap heads mid-fight",
-          "level": 70
+          "level": 65,
+          "needs": "two mob heads",
+          "how": "Swap heads mid-fight."
         },
         {
           "id": "identity_crisis",
           "name": "Identity Crisis",
           "text": "a mob that sees through you stands confused for five seconds",
-          "level": 90
+          "level": 90,
+          "needs": "a mob head worn",
+          "how": "Works by itself: a mob that sees through your disguise stands confused for five seconds."
         }
       ]
     }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
@@ -79,21 +80,27 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
 
     /**
      * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
-     * (empty is every base), and where its liquid sits (block-local height and radius, in sixteenths).
+     * (empty is every base), and where its liquid sits, block-local in sixteenths: the brim it fills to, the floor of
+     * its hollow, and the half-width of its square mouth.
      */
-    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface,
+    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface, float floor,
                          float radius, VoxelShape shape) {
         public boolean holds(String base) { return bases.isEmpty() || bases.contains(base); }
 
         public AlchemyMap map(AlchemyMap full) {
             return reach > 0 ? full.within(reach) : full;
         }
+
+        /** The liquid's height, in sixteenths, at this many thirds of plain water (a brew stands at the brim). */
+        public float level(int thirds) {
+            return floor + (surface - floor) * Math.max(1, Math.min(3, thirds)) / 3f;
+        }
     }
 
-    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 6,
+    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 4, 6,
             Shapes.join(Shapes.block(), box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
     /** Reach 6.5 of the water map's 10: the eight basic draughts nearest the centre; the life flask is out of reach. */
-    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 4,
+    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 10, 4,
             Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
 
     private final Vessel vessel;
@@ -137,7 +144,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) {
-            return be.view().liquid() || stack.is(Items.WATER_BUCKET) || waterBottle(stack) || stack.is(BASE_FILLS)
+            return be.view().liquid() || CauldronBuckets.water(stack) || waterBottle(stack) || stack.is(BASE_FILLS)
                     ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         ServerPlayer sp = (ServerPlayer) player;
@@ -149,6 +156,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!vessel.holds(base.map().base())) {
                 Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));   // a clay cauldron takes only water
+                return ItemInteractionResult.SUCCESS;
+            }
+            if (com.cybersicilian.exile_core.measure.Measure.part(stack)) {
+                Cue.want(sp, pos, com.cybersicilian.exile_core.measure.Measure.brim(stack));   // a base takes a whole bucket
                 return ItemInteractionResult.SUCCESS;
             }
             be.fill(base, sp);
@@ -206,8 +217,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
-                // in it goes: the splash, and the chart moves
-                if (!player.getAbilities().instabuild) stack.shrink(1);
+                // in it goes: the splash, and the chart moves; Measure Twice (Precision) may spare it
+                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp)) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
@@ -233,7 +244,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             // a look in: the brew's place is the chart's job; here the pot only says whether a fire is under it
             if (!heated(level, pos)) {
                 Cue.mark(sp, pos.below());
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.HEAT);
             } else {
                 level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.4f, 1.2f);
             }
@@ -256,8 +267,11 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
+            ItemStack one = stack.copyWithCount(1);
             stack.shrink(1);
             item.setItem(stack);
+            // Measure Twice (Precision): a spared ingredient comes back to the hand that dropped it, not into the pot
+            if (com.cybersicilian.exile_core.skills.Precision.spares(player)) give(player, one);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
             react(player, pos, msg);
@@ -279,8 +293,9 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     }
 
     /**
-     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes,
-     * a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
+     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes
+     * and floats the empty vessel it bottles into over the pot, bottling or carding an unbrewed pot shows the bellows
+     * it still wants, a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
      * and every other refusal is the plain knock. Outcomes that already make their own sound (bottled, card written)
      * show nothing more.
      */
@@ -294,21 +309,34 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                         ? p.doubleValue() / n.doubleValue() : 0.5;
                 Cue.glance(sp, pos, Cue.Gauge.HEAT, share);
             }
-            case "brewed", "card_repeated" -> Cue.done(level, pos);
+            case "brewed", "card_repeated" -> {
+                Cue.done(level, pos);
+                ItemStack vessel = vesselFor(level, pos);   // what bottles it now, floated over the pot
+                if (!vessel.isEmpty()) Cue.show(sp, pos, vessel);
+            }
+            case "nothing_brewed" -> Cue.no(sp, pos, Why.MISSING, new ItemStack(AlchemyRegistry.BELLOWS.get()));
             case "bottled", "card_written" -> {}
             case "curdled", "sludged" -> {
                 Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), SoundEvents.MUD_BREAK, 0.7f, 0.6f,
                         net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, 6);
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.DONE);
             }
             case "needs_flask" -> Cue.want(sp, pos, new ItemStack(AlchemyRegistry.FLASK_BODY.get()));
             case "needs_vial" -> Cue.want(sp, pos, new ItemStack(Items.GLASS_BOTTLE));
             case "no_fire" -> {
                 Cue.mark(sp, pos.below());
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.HEAT);
             }
-            default -> Cue.no(sp, pos);
+            default -> Cue.no(sp, pos, Why.MISSING);
         }
+    }
+
+    /** The empty vessel the pot's finished brew goes into (a glass bottle or a flask body), or empty with none brewed. */
+    private static ItemStack vesselFor(Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemStack.EMPTY;
+        BrewKind kind = be.brewKind();
+        if (kind == null) return ItemStack.EMPTY;
+        return new ItemStack(kind == BrewKind.FLASK ? AlchemyRegistry.FLASK_BODY.get() : Items.GLASS_BOTTLE);
     }
 
     @Override
@@ -341,7 +369,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
 
     /**
      * The vanilla cauldron's uses, kept now that this is the only cauldron: a water bottle pours in a third, a glass
-     * bottle draws one, an empty bucket takes a full cauldron back, and plain water washes dye off leather, the top
+     * bottle draws one, a bucket pours or draws by measure ({@link CauldronBuckets}), and plain water washes dye off leather, the top
      * layer off a banner and the colour off a shulker box. Lava, powder snow, rain and dripping water are left out
      * (no infinite fluids). Returns false when none applies, so the alchemy uses get the click.
      */
@@ -355,24 +383,11 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1f, 1f);
             return true;
         }
+        // buckets by measure: pour the thirds that fit and keep the rest, or draw what is there (CauldronBuckets)
+        if (CauldronBuckets.pour(stack, be, player, hand, level, pos)) return true;
         if (!be.plainWater()) return false;
-        if (stack.is(Items.WATER_BUCKET)) {
-            if (!be.topUp()) return false;
-            if (!creative) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
-            return true;
-        }
+        if (CauldronBuckets.draw(be, player, hand, level, pos)) return true;
         ItemStack out = null;
-        if (stack.is(Items.BUCKET)) {
-            if (be.waterLevels() < AlchemistCauldronBlockEntity.WATER_FULL) return false;
-            be.reset();
-            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
-            if (!creative) {
-                stack.shrink(1);
-                give(player, new ItemStack(Items.WATER_BUCKET));
-            }
-            return true;
-        }
         if (stack.is(Items.GLASS_BOTTLE)) {
             out = PotionContents.createItemStack(Items.POTION, Potions.WATER);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);

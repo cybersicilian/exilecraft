@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
+import com.cybersicilian.exile_wilderness.world.WildBiomes;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
@@ -25,6 +27,8 @@ import net.minecraft.world.level.biome.Climate;
  *
  * <ul>
  * <li>Oceans, rivers, beaches and cave biomes always pass through, so coasts and caves follow the terrain.</li>
+ * <li>A privileged place that names a biome (geography/privileged.json: the Grove of Einhar round the Foundry) has
+ * every land column within its radius, before anything below; mountains keep theirs.</li>
  * <li>A land or mountain biome that belongs to a later ring is swapped for an allowed biome of the same kind that
  * fits its climate and ground (ClimateMatch, from niches sampled off the climate map), so the climate map's own
  * pattern stays and only its names change; close fits vary per ecoregion. A biome nothing allowed fits keeps its
@@ -147,6 +151,24 @@ public final class RingBiomeSource extends BiomeSource {
         return sea;
     }
 
+    /** Privileged places that lay their own biome over their land, and each one's biome by id; set by RingInstaller. */
+    private volatile Privileged.Lookup privileged = Privileged.Lookup.NONE;
+    private volatile Map<String, Holder<Biome>> privilegedBiomes = Map.of();
+
+    void setPrivileged(Privileged.Lookup places, Map<String, Holder<Biome>> biomes) {
+        this.privilegedBiomes = Map.copyOf(biomes);
+        this.privileged = places;
+    }
+
+    /** The biome a privileged place lays over this column, or null outside every such place. */
+    private Holder<Biome> privilegedAt(int qx, int qz) {
+        Privileged.Lookup l = privileged;
+        if (l.isEmpty()) {
+            return null;
+        }
+        return l.at((qx << 2) + 2, (qz << 2) + 2).map(p -> privilegedBiomes.get(p.id())).orElse(null);
+    }
+
     @Override
     protected MapCodec<? extends BiomeSource> codec() {
         return CODEC;
@@ -171,6 +193,12 @@ public final class RingBiomeSource extends BiomeSource {
             return b;
         }
         Kind kind = kindOf(b);
+        if (kind == Kind.LAND) {
+            Holder<Biome> own = privilegedAt(qx, qz);
+            if (own != null) {
+                return own; // a privileged place's own ground (docs/grove-of-einhar.md), before any anchor or swap
+            }
+        }
         if (kind == Kind.PASS) {
             List<Holder<Biome>> sea = seaShares(b);
             return sea.size() < 2 ? b : sea.get(l.ecoPick(l.cellAt(qx << 2, qz << 2), sea.size(), 31 + keyHash(b)));
@@ -199,7 +227,8 @@ public final class RingBiomeSource extends BiomeSource {
 
     /**
      * The biomes that share an allowed biome's climate slot in a ring: itself first, then the ring's other biomes of its
-     * kind within the sharing reach of its niche, nearest first, up to the sharing's most. Only itself when it keeps
+     * kind within the sharing reach of its niche, palette-only ones first and then nearest first, up to the
+     * sharing's most. Only itself when it keeps
      * its own slot, when sharing is off, or when nothing else fits.
      */
     private List<Holder<Biome>> shares(RingLayout l, int ring, Holder<Biome> b, Kind kind) {
@@ -216,7 +245,9 @@ public final class RingBiomeSource extends BiomeSource {
                     .toList();
             List<Holder<Biome>> pool = new ArrayList<>();
             pool.add(b);
-            pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1));
+            // Palette-only biomes first: sharing is their only way into the world (#1659).
+            pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1,
+                    c -> c.is(WildBiomes.PALETTE_ONLY)));
             return List.copyOf(pool);
         });
     }

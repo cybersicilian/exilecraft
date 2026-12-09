@@ -1,0 +1,71 @@
+{
+  "_note": "Process hubs (docs/process-command-centers.md): the multiblock command centre each staged process is run from, held to the Cooking for Blockheads bar. Checks: manual (every stage works alone by hand), pick (one pick from the hub's rack, lit/dim from storage), moves (the hub carries items between stages), timing (every stage keeps its station's own clock; the hub never shortens it), stages (a board shows every job's stage at once). Values: yes, part, no, n/a. Read by tools/diegetics/audit.py; to move into game data with #2669.",
+  "hubs": {
+    "kitchen": {
+      "host": "exile_core:cooks_table", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Each dish holds one appliance of its kind and cooks there; the courier carries ingredients out and the dish back. It does not fill Farmer's Delight's own pot inventory (FD's recipes stay by hand), and a prep-then-pot dish spends its whole time at its last kind (#2856).",
+      "issue": 2671
+    },
+    "cellar": {
+      "host": "exile_core:larder", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "part", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code for hooks and pickling crocks (#2672, not compiled or played): the courier hangs salted cuts from the cupboards, keeps each crock going with the produce it last held (vinegar, produce, lid), and carries cured cuts and pickles to the cupboards; each vessel is a row on the Jobs band with days left, ready ones lit. Pick is part: the Cellar setting chooses cure, pickle or both, and a crock's kind is picked by its first produce in by hand. Kegs and barrels: #2731.",
+      "issue": 2672
+    },
+    "kiln_yard": {
+      "host": "exile_core:kiln (formed, #2305)", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "n/a", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2673, not compiled or played): the courier carries unfired pieces from the yard's containers, then fuel, kindling and an igniter, lights it through the hand's calls (the hand's firing time), and carries the fired pieces back to a chest; each piece is a row on the Jobs band (in, firing, out, done). No pick: the kiln fires whatever it is loaded with. Coke stays the coke oven's (#2729 tracks a yard for it).",
+      "issue": 2673
+    },
+    "smithy": {
+      "host": "trip-hammer forge (formed, #2299)", "act": 7, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2674, not compiled or played): the forge's Recipe band picks a part from the room's ingots or ore; the courier carries ore to the bloomery, the metal to the hearth, the hot piece to the anvil under the arm (each blow a stroke; a cooled piece goes back to the hearth), the part through the quench to the assembly bench, where seating stays the hand's. Each job is a row on the Jobs band.",
+      "issue": 2674
+    },
+    "lab": {
+      "host": "exile_core:chemists_bench", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar (#2669, #2670; GameTests pass 2026-12-07, panel not yet seen in a client): each batch is carried over by the courier, worked in full, and shown as a row on the panel's Jobs band; the plate's first gauge counts jobs running and stopped.",
+      "issue": 2670
+    },
+    "apothecary": {
+      "host": "exile_core:alchemy_bench", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2675, not compiled or played): the bench's rack repeats a remembered brew off the shelves; the courier fills empty cauldrons with water (a bucket off the shelves or a tank by the bench), bottles finished brews with glass or flask bodies off the shelves through the cauldron's own bottling, one vessel a trip, and shelves each vial; a turning Create fan pumps the bellows at the hand's fastest stroke. Every cauldron is a row on the Jobs band (water, heat, brew, bellows, bottle, out); a cold one stops at heat with its why-mark. Steering stays the hand's.",
+      "issue": 2675
+    },
+    "textile": {
+      "host": "chipped:loom_table", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2676, not compiled or played): the loom table picks leather, rawhide or a rug from the room's shelves; the courier barks a raw hide at the loom by the hand's recipe, hangs it on a drying rack within 6 blocks through the rack's own handler (the rack's own time and rate), takes it down dry and sets it on the shelf by the loom; every hide, the hub's and the hand's, is a row on the Jobs band with time left and drying rate, and the rack's look-at shows the rate.",
+      "issue": 2676
+    },
+    "greenhouse": {
+      "host": "greenhouse (formed, #2381)", "act": 3, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2678, not compiled or played): the stove's Recipe band offers each pair of two lines of one crop in the house's chests; the courier plants a seed of each in two free beds side by side, the crops grow on their own random ticks, the hub harvests them ripe through the loot tables (each seed their child), reads the seed at the plate through a Breeder's Loupe in the chests, replants the best line and stores the rest. Each cross is a row on the Jobs band (planted, planted, growing with the slower parent's stage, seed carried, read, replanted, stored, done).",
+      "issue": 2678
+    },
+    "joinery": {
+      "host": "chipped:carpenters_table, the workbench ladder", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "n/a", "timing": "n/a", "stages": "n/a" },
+      "gap": "Meets the bar: grid crafts are instant, laid out from storage within 4 blocks (the recipe rack), which is the Cooking for Blockheads table itself.",
+      "issue": null
+    },
+    "arcana": {
+      "host": "exile_core:arcana_bench", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "n/a", "timing": "n/a", "stages": "n/a" },
+      "gap": "Meets the bar: the study's grid recipes are one-stage crafts picked from the rack.",
+      "issue": null
+    },
+    "factory": {
+      "host": "exile_core:factory_controller", "act": 9, "status": "built",
+      "checks": { "manual": "n/a", "pick": "n/a", "moves": "yes", "timing": "yes", "stages": "part" },
+      "gap": "Act 9's own command centre over machines; Works (#2553) lists the machines. Not a hand process, so no manual road.",
+      "issue": null
+    }
+  }
+}

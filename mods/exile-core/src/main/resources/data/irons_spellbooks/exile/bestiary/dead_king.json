@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:dead_king",
   "kind": "boss",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "irons_spellbooks:catacombs"
   ],

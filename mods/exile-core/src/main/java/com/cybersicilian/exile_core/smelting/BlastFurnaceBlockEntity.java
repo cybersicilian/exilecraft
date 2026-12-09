@@ -1,12 +1,21 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -49,17 +58,36 @@ import net.neoforged.neoforge.items.IItemHandler;
  * <p>A worker runs it through the same verbs ({@link Workable.Station}, docs/station-work.md, #692): fuel and ore in
  * from its supply as a chute would charge it, the bellows pumped whenever the blast has room for another pump while
  * there is ore in, and the metal tapped one stack at a time.
+ *
+ * <p>Upgrades standing against the shaft or hearth count as on any machine (#2405, {@link MachineUpgrades}, Act 1
+ * quality): speed shortens each smelt, efficiency burns less fuel under blast, capacity takes a bigger charge, yield
+ * sometimes taps an extra metal.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
-public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station {
+public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost,
+        com.cybersicilian.exile_core.pollution.Burner {
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
 
     private final List<ItemStack> charge = new ArrayList<>();
     private final List<ItemStack> metal = new ArrayList<>();
+    /** What the banked fuel is, one stack per kind, kept no larger than the fuel left: the smoke follows it (#2640). */
+    private final List<ItemStack> fed = new ArrayList<>();
     private int fuel, blast, work, height;
     private double celsius = BlastRules.AMBIENT;
+    /** The upgrades on the shaft and hearth, read at each scan. */
+    private final UpgradeWatch ups = new UpgradeWatch();
+    /** The shaft when last scanned, its upgrades' footprint; null while it isn't formed. */
+    @Nullable private Chamber.Box shaft;
+    /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
+    private double burnDebt;
+    /**
+     * The tuyere shut (#2582): a formed bloomery held from its panel, or by its redstone setting. No blast reaches the
+     * hearth, the bellows push nothing, and chutes and funnels neither charge nor tap it; hands still do. Set by
+     * {@code BloomeryForm}.
+     */
+    private boolean shut;
     private final IItemHandler handler = new Handler();
 
     public BlastFurnaceBlockEntity(BlockPos pos, BlockState state) {
@@ -69,6 +97,44 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public double celsius() { return celsius; }
     public int height() { return height; }
     public IItemHandler handler() { return handler; }
+
+    // --- read by the formed bloomery's panel (#2582, BloomeryPanel) ---------------------------------------------
+
+    List<ItemStack> charge() { return charge; }
+
+    List<ItemStack> metal() { return metal; }
+
+    int fuel() { return fuel; }
+
+    static int maxFuel() { return MAX_FUEL; }
+
+    int blast() { return blast; }
+
+    /** Ore it holds against what the shaft takes. */
+    int chargeCount() { return charged(); }
+
+    int chargeRoom() { return upgrades().scaled(BlastRules.capacity(height)); }
+
+    boolean shut() { return shut; }
+
+    /** How far the ore now in the hearth is to its next ingot, 0 to 1. */
+    float smeltProgress() { return Math.min(1f, work / (float) Math.max(1, upgrades().ticks(BlastRules.SMELT_TICKS))); }
+
+    /** Shuts or opens the tuyere; false when it already stood so. */
+    boolean shut(boolean closed) {
+        if (shut == closed) return false;
+        shut = closed;
+        if (closed) blast = 0;
+        changed();
+        return true;
+    }
+
+    /** Taps metal stack {@code index} for {@code who}, or empty. */
+    ItemStack tap(Worker who, int index) {
+        if (index < 0 || index >= metal.size()) return ItemStack.EMPTY;
+        if (index > 0) metal.add(0, metal.remove(index));
+        return tap(who);
+    }
 
     private int charged() {
         int n = 0;
@@ -81,8 +147,21 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     Chamber.Scan scan() {
         Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
         height = s.formed() ? s.box().sizeY() : 0;
+        shaft = s.formed() ? s.box() : null;
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
+
+    /** The shaft's shell, its walls and inside (#2405); none while it isn't formed. */
+    @Override
+    public java.util.Collection<BlockPos> upgradeFootprint() { return shaft == null ? List.of() : MachineUpgradeHost.shell(shaft); }
+
+    /** A bloomery is an Act 1 machine. */
+    @Override
+    public int upgradeAct() { return 1; }
+
+    /** What the upgrades on the shaft and hearth do to this furnace (none until it is scanned). */
+    public UpgradeStats upgrades() { return ups.stats(); }
 
     // --- taking in what falls down the shaft ------------------------------------------------------------------
 
@@ -109,18 +188,33 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             int n = Math.min(s.getCount(), Math.max(0, (MAX_FUEL - fuel) / e));
             if (n > 0 && !simulate) {
                 fuel += n * e;
+                feed(s, n);
                 setChanged();
             }
             return n;
         }
         if (KilnRecipes.metal(level, s).isEmpty()) return 0;
-        int n = Math.min(s.getCount(), BlastRules.capacity(height) - charged());
+        int n = Math.min(s.getCount(), upgrades().scaled(BlastRules.capacity(height)) - charged());
         if (n > 0 && !simulate) {
             add(charge, s.copyWithCount(n));
             changed();
         }
         return Math.max(0, n);
     }
+
+    /** Notes {@code n} of {@code s} fed in, then scales what is noted down to the fuel still banked (the rest burned). */
+    private void feed(ItemStack s, int n) {
+        add(fed, s.copyWithCount(n));
+        double noted = 0;
+        for (ItemStack f : fed) noted += (double) FuelTable.energy(f) * f.getCount();
+        if (noted <= fuel || noted <= 0) return;
+        double k = fuel / noted;
+        for (ItemStack f : fed) f.setCount(Math.max(1, (int) Math.round(f.getCount() * k)));
+    }
+
+    /** While it holds fuel, it smokes by the fuel fed in ({@code exile/pollution/air_mixes.json} inputs, #2640). */
+    @Override
+    public List<ItemStack> burning() { return fuel > 0 ? List.copyOf(fed) : List.of(); }
 
     /** Banks fuel energy directly, for the GameTest where no coke item is loaded. */
     void stoke(int energy) {
@@ -133,12 +227,17 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
 
     /** One pump of the bellows; false when there is no shaft to blow through. */
     public boolean pump(Worker who) {
+        if (shut) {   // the tuyere is shut from the panel (#2582)
+            who.cue(p -> Cue.no(p, worldPosition, Why.BUSY));
+            return false;
+        }
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
             return false;
         }
         blast = BlastRules.pump(blast);
+        Beats.beat(who, WorkBeat.PUMP, "smithy");   // the body's beat (#2884)
         if (level instanceof ServerLevel sl) {
             Direction f = getBlockState().getValue(FACING);
             sl.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.6f);
@@ -160,7 +259,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         }
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
         status(who);
@@ -176,6 +275,25 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         return s;
     }
 
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return Tell.Dial.of(Cue.Gauge.HEAT, (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge);
+    }
+
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): heat in degrees, fuel, charge and metal waiting. */
+    @Override
+    public List<Tell.Figure> figures() {
+        int ore = 0, ingots = 0;
+        for (ItemStack s : charge) ore += s.getCount();
+        for (ItemStack s : metal) ingots += s.getCount();
+        return List.of(
+                Tell.Figure.of(Tell.Figure.HEAT, net.minecraft.world.item.Items.BLAZE_POWDER, String.format("%,d \u00b0C", Math.round(celsius))),
+                Tell.Figure.of(Tell.Figure.FUEL, net.minecraft.world.item.Items.CHARCOAL, String.valueOf(fuel)),
+                Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.RAW_IRON, String.valueOf(ore)),
+                Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.IRON_INGOT, String.valueOf(ingots)));
+    }
+
     private void status(Worker who) {
         double heat = (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT);
         ItemStack[] shown = charge.toArray(ItemStack[]::new);
@@ -188,11 +306,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public Step next() {
         if (!scan().formed()) return new Step.Blocked(List.of(worldPosition.above()));
         if (!metal.isEmpty()) return new Step.Take(metal.get(0).copy());
-        Step.Load fuelStep = Step.Load.of("fuel", s -> s.is(SmeltingRegistry.BLAST_FUELS) && take(s, true) > 0,
-                Cue.of(SmeltingRegistry.BLAST_FUELS));
+        ItemStack[] fuels = Cue.of(SmeltingRegistry.BLAST_FUELS);   // the room left, a haul each (#2818)
+        Step.Load fuelStep = Step.Load.batchOf("fuel", s -> s.is(SmeltingRegistry.BLAST_FUELS) && take(s, true) > 0,
+                (MAX_FUEL - fuel) / Math.max(1, FuelTable.energyOfFirst(fuels)), fuels);
         if (fuel == 0) return fuelStep;
-        Step.Load oreStep = Step.Load.of("ore", s -> take(s, true) > 0 && !s.is(SmeltingRegistry.BLAST_FUELS),
-                new ItemStack(net.minecraft.world.item.Items.RAW_IRON));
+        Step.Load oreStep = Step.Load.batchOf("ore", s -> take(s, true) > 0 && !s.is(SmeltingRegistry.BLAST_FUELS),
+                chargeRoom() - charged(), new ItemStack(net.minecraft.world.item.Items.RAW_IRON));
         Step work = blast <= BlastRules.MAX_BLAST - BlastRules.PUMP_TICKS
                 ? new Step.Stroke(s -> s.is(AlchemyRegistry.BELLOWS.get()), List.of(new ItemStack(AlchemyRegistry.BELLOWS.get())))
                 : new Step.Wait(blast);
@@ -228,16 +347,23 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity be) {
         long t = level.getGameTime();
         if (t % 40 == 0) be.scan();
-        if (t % 10 == 0) be.takeFalling();
+        if (t % 10 == 0 && !be.shut) be.takeFalling();
         boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
         if (be.blast > 0) be.blast--;
-        if (blowing) be.fuel = Math.max(0, be.fuel - BlastRules.BURN_PER_TICK);
+        if (blowing) {
+            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel();
+            int burn = (int) be.burnDebt;
+            be.burnDebt -= burn;
+            be.fuel = Math.max(0, be.fuel - burn);
+        }
         else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
+        if (be.fuel == 0) be.fed.clear();
         be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
         if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
-            while (be.work >= BlastRules.SMELT_TICKS && !be.charge.isEmpty()) {
-                be.work -= BlastRules.SMELT_TICKS;
+            int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
+            while (be.work >= smelt && !be.charge.isEmpty()) {
+                be.work -= smelt;
                 be.smeltOne();
             }
         } else if (be.charge.isEmpty()) {
@@ -253,7 +379,10 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         ItemStack out = KilnRecipes.metal(level, ore);
         ore.shrink(1);
         if (ore.isEmpty()) charge.remove(0);
-        if (!out.isEmpty()) add(metal, out);
+        if (!out.isEmpty()) {
+            if (upgrades().yield() > 0 && level.random.nextDouble() < upgrades().yield()) out.grow(1);   // a yield upgrade's extra
+            add(metal, out);
+        }
         changed();
     }
 
@@ -292,14 +421,14 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         }
 
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot != 0) return stack;
+            if (slot != 0 || shut) return stack;
             if (height == 0) scan();
             int took = take(stack, simulate);
             return took <= 0 ? stack : stack.copyWithCount(stack.getCount() - took);
         }
 
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot == 0 || slot > metal.size() || amount <= 0) return ItemStack.EMPTY;
+            if (slot == 0 || shut || slot > metal.size() || amount <= 0) return ItemStack.EMPTY;
             ItemStack s = metal.get(slot - 1);
             ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
             if (!simulate) {
@@ -322,10 +451,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         super.saveAdditional(tag, registries);
         tag.put("charge", save(charge, registries));
         tag.put("metal", save(metal, registries));
+        tag.put("fed", save(fed, registries));
         tag.putInt("fuel", fuel);
         tag.putInt("blast", blast);
         tag.putInt("work", work);
         tag.putInt("height", height);
+        tag.putBoolean("shut", shut);
         tag.putDouble("celsius", celsius);
     }
 
@@ -334,10 +465,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         super.loadAdditional(tag, registries);
         load(tag.getList("charge", Tag.TAG_COMPOUND), charge, registries);
         load(tag.getList("metal", Tag.TAG_COMPOUND), metal, registries);
+        load(tag.getList("fed", Tag.TAG_COMPOUND), fed, registries);
         fuel = tag.getInt("fuel");
         blast = tag.getInt("blast");
         work = tag.getInt("work");
         height = tag.getInt("height");
+        shut = tag.getBoolean("shut");
         celsius = tag.contains("celsius") ? tag.getDouble("celsius") : BlastRules.AMBIENT;
     }
 

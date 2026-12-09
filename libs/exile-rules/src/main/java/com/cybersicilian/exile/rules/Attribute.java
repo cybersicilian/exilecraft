@@ -29,6 +29,22 @@ public enum Attribute {
         this.resonance = resonance;
     }
 
+    /**
+     * Where raises of one attribute start to tell less (Ian, 2026-12-04: "diminishing returns, but still sufficient
+     * returns it is worthwhile"; difficulty scaling answers what is left). The nth raise is worth
+     * sqrt(KNEE / (KNEE + n)) of the first: the 100th 0.71, the 300th 0.5, the 1,000th 0.3, so a raise always counts.
+     */
+    public static final double KNEE = 100;
+
+    /** What {@code raises} raises of one attribute are worth, counted in first raises (240 raises are worth 169). */
+    public static double worth(int raises) {
+        if (raises <= 0) return 0;
+        return 2 * Math.sqrt(KNEE) * (Math.sqrt(KNEE + raises) - Math.sqrt(KNEE));
+    }
+
+    /** {@link #worth} of {@code raises} raises at {@code per} a raise, to the nearest whole point. */
+    public static int points(int raises, int per) { return (int) Math.round(worth(raises) * per); }
+
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
     public static Optional<Attribute> byId(String id) {

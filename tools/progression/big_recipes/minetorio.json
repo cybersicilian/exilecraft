@@ -90,22 +90,6 @@
    "why": "Four distractors with silicon logic to chase (silicon's role) in plastic housings (5x3)."
   },
   {
-   "item": "minetorio:dimension_gate",
-   "id": "minetorio:dimension_gate",
-   "pattern": [
-    "BBNBB",
-    "B   B",
-    "BNSNB"
-   ],
-   "key": {
-    "B": "minetorio:biter_frame",
-    "N": "#c:ingots/nickel",
-    "S": "#c:silicon"
-   },
-   "category": "misc",
-   "why": "Biter frames from the nests make the arch, nickel coils the field (nickel's role) and silicon the control (5x3)."
-  },
-  {
    "item": "minetorio:spidertron",
    "id": "minetorio:spidertron",
    "pattern": [

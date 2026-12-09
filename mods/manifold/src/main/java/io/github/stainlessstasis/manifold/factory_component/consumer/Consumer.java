@@ -115,6 +115,15 @@ public class Consumer implements Port, FactoryComponent, Steppable {
         return processStartTick;
     }
 
+    /** Sets the buffer to what a line replayed elsewhere left, and counts what it consumed there (#2215). */
+    public void restoreBuffer(List<ResourceLocation> buffered, int consumedThere) {
+        buffer.clear();
+        processing = null;
+        processStartTick = -1;
+        for (ResourceLocation id : buffered) if (buffer.size() < capacity) buffer.add(new Payload(id));
+        consumedCount += Math.max(0, consumedThere);
+    }
+
     public static Consumer restore(
             int capacity, int processTime, List<ResourceLocation> bufferedItemIds, ResourceLocation processingItemId, long processStartTick, int consumedCount)
     {

@@ -9,9 +9,9 @@ import java.util.Random;
 
 /**
  * Authored lore books from the Founding Record, in the lore-book format of docs/worldgen.md "Lore books" (id, kind,
- * title, author, act, text), plus {@code home}: the Record site slot the book belongs on (its writer's post), so the
- * placement work (#45) can put it on that site's lectern once the slot is bound. Pure; the same Record and
- * templates give the same books.
+ * title, author, act, text; kinds as Exile Core's: journal, letter, field_notes), plus {@code home}: the Record site
+ * slot the book belongs on (its writer's post), where {@link RecordShelves} puts it once the slot is bound. Pure; the
+ * same Record and templates give the same books.
  */
 public final class LoreBooks {
     private LoreBooks() {}
@@ -32,7 +32,7 @@ public final class LoreBooks {
             "Copper greens where the air is wet. That is only the skin; scrape it and the metal underneath is sound.",
             "The deep has things living in it that the Starfall woke. They keep to their own depth. So should you, unless you mean to end one.",
             "A bell that will not hold its note has a crack you cannot see. Tap it dry, listen, and file at the dull side.",
-            "Hay and wool catch from a stove's side wall. Keep them a body's length off the hearth.",
+            "Hay catches from a stove's side wall, or a campfire's. Keep it a body's length off the hearth.",
     };
 
     /**
@@ -69,13 +69,13 @@ public final class LoreBooks {
                         + "The chart table is as I left it; the last readings are on the top sheet, and they are honest. "
                         + "I am not proud of going. I would be less proud of staying to be found in spring.\n\n"
                         + "There is dry kindling under the bunk. Leave some for the next one.\n\n- " + f.given;
-                out.add(new Book(id(n++, "letter", f), "journal", "A Letter Left at " + place, f.name(), 0, text,
+                out.add(new Book(id(n++, "letter", f), "letter", "A Letter Left at " + place, f.name(), 0, text,
                         e.args().get("site")));
             }
             if (f.role == FoundingRecord.Role.SMITH) {
                 String note = FIELD_NOTES[rng.nextInt(FIELD_NOTES.length)];
                 String home = f.site >= 0 ? record.site(f.site).kind().id() + ":" + f.site : null;
-                out.add(new Book(id(n++, "notes", f), "field_note", "Notes from " + f.family + "'s Bench", f.name(), 0,
+                out.add(new Book(id(n++, "notes", f), "field_notes", "Notes from " + f.family + "'s Bench", f.name(), 0,
                         note + "\n\n- " + f.name() + ", smith", home));
             }
         }

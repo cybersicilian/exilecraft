@@ -5,7 +5,7 @@
       "modid": "exile_commons"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/stove",
+  "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
       "id": "exile_commons:garnet_bead"

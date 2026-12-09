@@ -61,6 +61,26 @@ public final class LaserBeams {
         return null;
     }
 
+    /**
+     * The points a beam from {@code head} aimed at {@code first} runs through: the head, the first block, then each
+     * bounce's next block, or {@code range} blocks out of a last mirror that points at nothing (pack change 15).
+     */
+    public static List<Vec3> points(Level level, Vec3 head, BlockPos first, Path path, int range) {
+        var points = new ArrayList<Vec3>(path.bounces().size() + 2);
+        points.add(head);
+        points.add(Vec3.atCenterOf(first));
+        for (var bounce : path.bounces()) {
+            if (bounce.next() != null) {
+                points.add(Vec3.atCenterOf(bounce.next()));
+                continue;
+            }
+            var state = level.getBlockState(bounce.mirror());
+            if (isMirror(state))
+                points.add(Vec3.atCenterOf(bounce.mirror()).add(Vec3.atLowerCornerOf(state.getValue(BlockStateProperties.FACING).getNormal()).scale(range)));
+        }
+        return points;
+    }
+
     public static boolean passes(BlockState state) {
         return state.isAir() || !state.getFluidState().isEmpty() || state.is(TagContent.LASER_PASSTHROUGH);
     }

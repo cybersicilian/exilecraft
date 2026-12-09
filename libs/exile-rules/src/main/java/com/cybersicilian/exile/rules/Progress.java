@@ -99,6 +99,13 @@ public final class Progress {
         characterXp = -1;
     }
 
+    /** Counts a skill's present level as the one it began at, so those levels give no character XP. */
+    void markStart(Skill s) {
+        if (level(s) <= 1) return;
+        starts.put(s, level(s));
+        characterXp = -1;
+    }
+
     /** The level a skill began at, 1 for most. */
     public int start(Skill s) { return starts.getOrDefault(s, 1); }
 
@@ -107,17 +114,31 @@ public final class Progress {
 
     // --- character level, drafts, attributes and feats ---
 
-    /** What every skill has come to, {@link CharacterLevel#total} with all of them at 99. A Legendary skill counts as 99. */
+    /**
+     * What every skill has come to, {@link CharacterLevel#total} with all of them at 99. A Legendary skill counts as 99;
+     * a bonus skill ({@link Skill#levelled} false) counts for nothing.
+     */
     public double characterXp() {
         if (characterXp < 0) {
             double sum = 0;
-            for (Skill s : xp.keySet()) sum += CharacterLevel.xpForSkill(start(s), !s.isSuper() && legendary(s) > 0 ? XpCurve.MAX_LEVEL : level(s));
+            for (Skill s : xp.keySet()) {
+                if (!s.levelled()) continue;   // a bonus skill (Social, Overachiever) gives no character XP
+                sum += CharacterLevel.weight(s)   // its importance: rank 1 counts most (skill-importance.md)
+                        * CharacterLevel.xpForSkill(start(s), !s.isSuper() && legendary(s) > 0 ? XpCurve.MAX_LEVEL : level(s));
+            }
             characterXp = sum;
         }
         return characterXp;
     }
 
-    public int characterLevel() { return CharacterLevel.levelForXp(characterXp()); }
+    public int characterLevel() { return CharacterLevel.levelForXp(characterXp(), characterTotal()); }
+
+    /** What level 999 takes of this character: every levelled skill at 99, less the levels its skills began with. */
+    public double characterTotal() {
+        double left = CharacterLevel.total();
+        for (Map.Entry<Skill, Integer> e : starts.entrySet()) if (e.getKey().levelled()) left -= CharacterLevel.weight(e.getKey()) * CharacterLevel.startXp(e.getValue());
+        return left;
+    }
 
     /** Offers earned: one per character level past the first, plus any credit (a reset refunds picks as offers). */
     public int draftsEarned() { return characterLevel() - 1 + draftCredit; }
@@ -144,14 +165,27 @@ public final class Progress {
      * and untaken feats of {@code featIds} while {@link Feats#open} allows another.
      */
     public List<Draft.Card> eligible(Collection<Perks.Constellation> trees, Collection<String> featIds) {
+        return eligible(trees, featIds, Set.of());
+    }
+
+    /** {@link #eligible} where {@code knackIds} are knacks: never dealt here, and not counted against the feat allowance. */
+    public List<Draft.Card> eligible(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds) {
         List<Draft.Card> out = new ArrayList<>();
         for (Perks.Constellation c : trees) {
             int lvl = level(c.skill());
             for (Perks.Node n : c.nodes()) if (Perks.eligible(n, lvl, perks)) out.add(new Draft.Card(Draft.Kind.PERK, n.id()));
         }
-        if (Feats.open(characterLevel(), feats.size())) {
-            for (String f : featIds) if (!hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
+        if (Feats.open(characterLevel(), Feats.counted(feats, knackIds))) {
+            for (String f : featIds) if (!knackIds.contains(f) && !hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
         }
+        return out;
+    }
+
+    /** The knacks of {@code knackIds} this character hasn't taken, as feat cards ({@link Feats}). */
+    public List<Draft.Card> knacks(Set<String> knackIds) {
+        List<Draft.Card> out = new ArrayList<>();
+        for (String k : knackIds) if (!hasFeat(k)) out.add(new Draft.Card(Draft.Kind.FEAT, k));
+        out.sort(java.util.Comparator.comparing(Draft.Card::id));
         return out;
     }
 
@@ -161,8 +195,19 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
                              RandomGenerator rng) {
+        return deal(trees, featIds, Set.of(), worldPicked, rng);
+    }
+
+    /**
+     * {@link #deal} where knacks ({@code knackIds}, {@link Feats}) fill the slots too few perks and feats leave empty.
+     * Every offer holds the stat raises, so there is always a stat to keep (Ian, 2026-12-04: no cap, {@link Attribute#worth}).
+     */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
+                             Set<String> worldPicked, RandomGenerator rng) {
         if (!needsDeal()) return offer();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), eligible(trees, featIds), worldPicked, seen, rng)) {
+        List<Draft.Card> eligible = eligible(trees, featIds, knackIds);
+        List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds) : List.of();
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), Draft.STATS, eligible, filler, worldPicked, seen, rng)) {
             offer.add(c.key());
             if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
         }
@@ -213,7 +258,7 @@ public final class Progress {
 
     private int sum(java.util.function.ToIntFunction<Attribute> f) {
         int total = 0;
-        for (Map.Entry<Attribute, Integer> e : attributes.entrySet()) total += f.applyAsInt(e.getKey()) * e.getValue();
+        for (Map.Entry<Attribute, Integer> e : attributes.entrySet()) total += Attribute.points(e.getValue(), f.applyAsInt(e.getKey()));
         return total;
     }
 
@@ -229,6 +274,9 @@ public final class Progress {
 
     /** The flat bonus share for a skill (0..1): its level alone. */
     public double flatBonusScale(Skill s) { return FlatBonus.scale(level(s)); }
+
+    /** The flat bonus share with {@code bonusLevels} from gear on top, which may take it past 1 ({@link FlatBonus}). */
+    public double flatBonusScale(Skill s, int bonusLevels) { return FlatBonus.scale(level(s), bonusLevels); }
 
     /**
      * Clears a constellation (a Scribe's reset, or Legendary) and refunds its picks as offers: one offer per two
@@ -251,11 +299,31 @@ public final class Progress {
 
     /** At 99: back to 15, its perks refunded as offers, a star kept. Character XP already earned stays. */
     public boolean makeLegendary(Skill s, Perks.Constellation c) {
+        return makeLegendary(s, c, SkillRules.LEGENDARY_RESET_LEVEL, false);
+    }
+
+    /**
+     * As {@link #makeLegendary(Skill, Perks.Constellation)}, back to {@code resetLevel} (Overachiever's Teacher's Pet:
+     * 20); with {@code encore} (Overachiever's Encore) the highest branch perk held stays taken and is not refunded.
+     */
+    public boolean makeLegendary(Skill s, Perks.Constellation c, int resetLevel, boolean encore) {
         if (!canMakeLegendary(s) || c.skill() != s) return false;
+        String kept = encore ? encorePerk(c) : null;
+        if (kept != null) perks.remove(kept);
         resetConstellation(c);
+        if (kept != null) perks.add(kept);
         legendary.merge(s, 1, Integer::sum);
-        put(s, XpCurve.xpForLevel(SkillRules.LEGENDARY_RESET_LEVEL));
+        put(s, XpCurve.xpForLevel(resetLevel));
         return true;
+    }
+
+    /** The perk Encore keeps: the held branch node with the highest level (the first such, in table order), or null. */
+    public String encorePerk(Perks.Constellation c) {
+        Perks.Node best = null;
+        for (Perks.Node n : c.nodes()) {
+            if (!n.isRoot() && perks.contains(n.id()) && (best == null || n.level() > best.level())) best = n;
+        }
+        return best == null ? null : best.id();
     }
 
     // --- background ---
@@ -271,6 +339,11 @@ public final class Progress {
         background = b.id();
         for (Skill s : headStart) startAt(s, SkillRules.HEAD_START_LEVEL);
         return true;
+    }
+
+    /** An origin's head start (the sheet's Background page): its skills start at level 5, as a background's do. */
+    public void startOrigin(List<Skill> headStart) {
+        for (Skill s : headStart) startAt(s, SkillRules.HEAD_START_LEVEL);
     }
 
     public boolean flawBoughtOff() { return flawBoughtOff; }

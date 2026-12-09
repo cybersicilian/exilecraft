@@ -2,7 +2,7 @@
   "entity": "goety:bound_evoker",
   "kind": "creature",
   "act": 5,
-  "level": 25,
+  "level": 250,
   "habitat": [
     "minecraft:overworld"
   ],
