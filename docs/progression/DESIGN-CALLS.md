@@ -11277,3 +11277,17 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 3. **Watchkeeping is a lookout, not high ground** (`exile_commons:night_watch`, 3 XP each 30 s): at night over the
    spot, in a town's bounds, under the open sky, with ground 4 or more blocks down within 2 blocks. A hilltop with no
    drop beside it does not count. Spotting a raid first is not yet credited.
+
+## Oritech roast and the scrubber's acid (2026-12-09, agent defaults, #794, #795)
+
+1. **The roast is the refinery's.** Oritech's furnaces (powered furnace, foundry) can't hold a gas, and the refinery already takes an item, gives an item and draws off fluids, so it heats the concentrate and catches its sulphur dioxide. No fork change. The chain reads crush (pulverizer), wash (fragment forge), refine (centrifuge), roast (refinery), reduce (foundry).
+2. **Only the sulfide metals roast: iron, copper, nickel.** Each roasts to its ChemLib oxide (iron oxide, cuprite, nickel oxide) and the foundry reduces two oxide to three ingots, the same 2.5 per raw ore. Gold and platinum are native metals with no sulphur to burn, so their concentrate still goes straight to the foundry. The furnace and IE alloy-kiln/arc-furnace routes that smelted iron, copper and nickel concentrate directly are removed (one recipe per step).
+3. **The scrubber is where SO2 becomes acid, from the air or from a pipe.** It takes `#c:sulfur_dioxide` by pipe, 250 mB per acid, beside the air it already scrubs. A roast gives 1000 mB, so four acid, and an item drain pours each acid as 250 mB of Oritech's sulphuric acid (the pack's one acid fluid): one roast fills one leach. ChemLib's acid item is no longer hidden.
+4. **TFMG's sulfur deposit stays in world generation.** The issue asked for it to go once roasting frees sulfur. The Chemist's roasting hearth already frees sulfur from pyrite at Act 0, but the deposit is the Act 1 bulk source, and cutting it is a world-generation call for Ian. ChemLib's sulfide dusts stay hidden, since the pack's pyrite is Exile Core's cube.
+
+## Tuning towers and workshop ruins as wayside kinds (2026-12-09, agent defaults, #43)
+
+1. **Built as wayside kinds in code, like the pylons and survey posts**, not the jigsaw templates the issue first named: `TuningTowerBuilder` and `WorkshopRuinBuilder` in exile-wilderness, on vanilla's random spread inside a band.
+2. **The tuning tower is Act 1, not Hardlands.** The story table puts tuning towers with the first craters at Act 1 and the Tolling Ring is Act 1, so the tower stands on the Settling ring's high ground (1,200 to 3,000 out). The old landmark roster row (Hardlands, peaks) is dropped; one tuning tower, not two.
+3. **The workshop ruin is Acts 2 to 3** (2,000 to 5,400 out), per the story table; its barrel is the first place to see a brass nugget, and its Create blocks fall back to plain stand-ins.
+4. **Legends binds them** in `legends/record/sites.json`; the trail ruins stand-in for workshops is dropped.

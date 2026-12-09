@@ -10170,10 +10170,6 @@
       "required": false
     },
     {
-      "id": "chemlib:copper_i_oxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:copper_i_sulfide",
       "required": false
     },
@@ -11122,10 +11118,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nickel_oxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel_sulfate",
       "required": false
     },
@@ -11919,10 +11911,6 @@
     },
     {
       "id": "chemlib:sulfur_trioxide_bucket",
-      "required": false
-    },
-    {
-      "id": "chemlib:sulfuric_acid",
       "required": false
     },
     {
