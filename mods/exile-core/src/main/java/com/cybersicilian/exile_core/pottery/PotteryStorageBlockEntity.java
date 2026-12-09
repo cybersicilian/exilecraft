@@ -23,15 +23,20 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@link Spoilage#rate(Spoilage.Storage, Spoilage.Container)}), so food in a crock ages half as fast. The room's
  * climate (#436) sets the room rate: a crock in a cellar keeps twice as long, one in a hot desert hut less. The room
  * is read when a stack leaves, at a day's average sun, and that rate covers all the days it was stored.
+ *
+ * <p>A storage jar holding food takes wax as its seal (#169): what aged so far is settled when it is sealed, and
+ * nothing inside ages until the seal is broken ({@link Spoilage.Storage#SEALED}, whatever the room). A sealed jar
+ * takes nothing in and gives nothing out, to hands or hoppers, until it is opened.
  */
 public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState {
     /** How long a room reading stands before the crock scans again (ticks); hoppers pull often. */
     private static final long ROOM_REFRESH_TICKS = 1200;
     private Spoilage.Storage roomStorage = Spoilage.Storage.WARM;
     private long roomReadAt = Long.MIN_VALUE;
+    private boolean sealed;
 
     @Override
-    public java.util.Set<String> spilledKeys() { return java.util.Set.of("items", "stored_day"); }
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("items", "stored_day", "sealed"); }
 
     private final Spoilage.Container container;
     private final long[] storedDay;
@@ -63,13 +68,38 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
         return roomStorage;
     }
 
-    /** A stack leaving the container: its batch day catches up with the slower ageing inside. */
+    public boolean sealed() { return sealed; }
+
+    /** Only a storage jar takes a wax seal; a crock is already lidded. */
+    public boolean sealable() { return container == Spoilage.Container.STORAGE_JAR; }
+
+    /** True when some stack inside is food that ages (carries a batch stamp): only then is a seal worth its wax. */
+    public boolean holdsFood() {
+        for (int i = 0; i < items.getSlots(); i++) if (items.getStackInSlot(i).get(ExileFood.STAMP.get()) != null) return true;
+        return false;
+    }
+
+    /** Seals or opens the jar. Either way the days so far are settled first, at the rate that held until now. */
+    public void setSealed(boolean seal) {
+        if (seal == sealed) return;
+        for (int i = 0; i < items.getSlots(); i++) {
+            ItemStack stack = items.getStackInSlot(i);
+            if (stack.isEmpty()) continue;
+            settle(stack, i);
+            storedDay[i] = today();
+        }
+        sealed = seal;
+        setChanged();
+    }
+
+    /** A stack leaving the container: its batch day catches up with the slower ageing inside (none while sealed). */
     private ItemStack settle(ItemStack stack, int slot) {
         FoodStamp s = stack.get(ExileFood.STAMP.get());
         if (s == null) return stack;
         long days = today() - storedDay[slot];
         if (days <= 0) return stack;
-        long day = Spoilage.leaveStorage(s.batchDay(), days, Spoilage.rate(roomStorage(), container));
+        double rate = sealed ? Spoilage.Storage.SEALED.rate() : Spoilage.rate(roomStorage(), container);
+        long day = Spoilage.leaveStorage(s.batchDay(), days, rate);
         stack.set(ExileFood.STAMP.get(), new FoodStamp(day, s.grade(), s.cookLevel(), s.freshDays(), s.rotDays(), s.rots()));
         return stack;
     }
@@ -85,6 +115,7 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (sealed) return stack;
             boolean wasEmpty = getStackInSlot(slot).isEmpty();
             ItemStack rest = super.insertItem(slot, stack, simulate);
             if (!simulate && wasEmpty && !getStackInSlot(slot).isEmpty()) storedDay[slot] = today();
@@ -93,6 +124,7 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (sealed) return ItemStack.EMPTY;
             ItemStack out = super.extractItem(slot, amount, simulate);
             return out.isEmpty() ? out : settle(out.copy(), slot);
         }
@@ -103,6 +135,7 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
         super.saveAdditional(tag, registries);
         tag.put("items", items.serializeNBT(registries));
         tag.putLongArray("stored_day", storedDay);
+        if (sealed) tag.putBoolean("sealed", true);
     }
 
     @Override
@@ -111,5 +144,6 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
         items.deserializeNBT(registries, tag.getCompound("items"));
         long[] d = tag.getLongArray("stored_day");
         System.arraycopy(d, 0, storedDay, 0, Math.min(d.length, storedDay.length));
+        sealed = tag.getBoolean("sealed");
     }
 }

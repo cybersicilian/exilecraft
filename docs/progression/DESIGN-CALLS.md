@@ -10763,3 +10763,17 @@ Defaults under README rule 10; Ian can overrule any.
    its pouring recipes, which match the fluid's components, still match.
 2. **Another tank holding the same drink bare refuses loaded fluid** (NeoForge tanks mix only like components), as
    loaded and clean drinks don't stack. A clean drink's fluid stays bare and mixes with any.
+
+## Sealed storage jar: wax seals a jar of food; the clay cooking pot still waits (#169, 2026-12-09)
+
+1. **The sealed jar is a verb on the storage jar, not a new block.** Wax (`#c:wax`: beeswax, honeycomb, tallow,
+   wicked wax) used on a storage jar that holds food seals it (`Spoilage.Storage.SEALED`, rate 0, whatever the room).
+   Days already stored are settled at the room's rate first. An empty hand breaks the seal and takes the last stack in
+   the same use; breaking the jar breaks the seal too. A sealed jar refuses hands and hoppers both ways.
+2. **Only the storage jar seals.** The crock keeps its own verb (lidded, ages food half as fast, loose access), so the
+   two pots don't do the same job. Wax on a jar with no food in it goes in as goods, so a jar can still store wax.
+3. **No wax-cap model yet:** the seal shows as the wax burst, the refusal mark (Why.DONE) and the burst when opened.
+   A sealed blockstate with a capped model needs art (docs/sprite-style.md) and waits for its own issue.
+4. **The clay cooking pot is left for its own issue.** It is fired at Act 0 but does nothing; Farmer's Delight's cast
+   iron pot (Act 1) is the pack's one cooking pot. Its campfire verb (a few Act 0 stews on a lit campfire, or the
+   clay pot as the FD pot's Act 0 form) is a new station and is filed separately rather than built here.

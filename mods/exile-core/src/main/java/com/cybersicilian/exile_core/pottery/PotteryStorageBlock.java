@@ -6,6 +6,11 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +20,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,6 +29,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,9 +37,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A crock or a storage jar: fired clay that holds loose goods, never placeable blocks (Design tab: Storage).
  * No screen: use it with a stack to put the stack in, with an empty hand to take the last stack out; either shows its
  * fill dial with what it holds. Sneaking with both hands empty is Carry On's, which lifts it full (#1871). Food inside
- * ages slower (a crock more than a jar).
+ * ages slower (a crock more than a jar). Wax ({@code #c:wax}) on a storage jar holding food seals it: nothing inside
+ * ages while it stays shut, and an empty hand breaks the seal and takes the last stack in the same use (#169).
  */
 public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source {
+    /** What seals a storage jar: beeswax, honeycomb, tallow (the pack's one wax tag). */
+    public static final TagKey<Item> WAX = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "wax"));
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
     private final Spoilage.Container container;
     private final int slots;
@@ -79,6 +89,16 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
         }
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be)) return ItemInteractionResult.FAIL;
+        if (be.sealed()) {
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.DONE);   // sealed: open it with an empty hand
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (stack.is(WAX) && be.sealable() && be.holdsFood()) {
+            be.setSealed(true);
+            stack.consume(1, player);
+            Cue.burst((ServerLevel) level, Vec3.atCenterOf(pos).add(0, 0.4, 0), SoundEvents.HONEYCOMB_WAX_ON, 1f, 1f, ParticleTypes.WAX_ON, 8);
+            return ItemInteractionResult.SUCCESS;
+        }
         ItemStack rest = stack.copy();
         for (int i = 0; i < be.handler().getSlots() && !rest.isEmpty(); i++) rest = be.handler().insertItem(i, rest, false);
         int moved = stack.getCount() - rest.getCount();
@@ -94,6 +114,10 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
+        if (be.sealed()) {   // break the seal and take the last stack in the same use
+            be.setSealed(false);
+            Cue.burst((ServerLevel) level, Vec3.atCenterOf(pos).add(0, 0.4, 0), SoundEvents.AXE_WAX_OFF, 1f, 1f, ParticleTypes.WAX_OFF, 8);
+        }
         var h = be.handler();
         for (int i = h.getSlots() - 1; i >= 0; i--) {
             if (h.getStackInSlot(i).isEmpty()) continue;
@@ -124,6 +148,7 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) {
+            be.setSealed(false);   // a broken jar's seal breaks with it; the food comes out as kept
             var h = be.handler();
             for (int i = 0; i < h.getSlots(); i++) {
                 if (h.getStackInSlot(i).isEmpty()) continue;

@@ -279,7 +279,7 @@ exile_core,exile_core:pick_head_mould,Pick Head Mould,item,0,Unfired Pick Head M
 exile_core,exile_core:unfired_roof_shingles,Unfired Roof Shingles,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:roof_shingles,Roof Shingles,item,0,Unfired Roof Shingles fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
 exile_core,exile_core:unfired_storage_jar,Unfired Storage Jar,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
-exile_core,exile_core:storage_jar,Storage Jar,item,0,Unfired Storage Jar fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:storage_jar,Storage Jar,item,0,Unfired Storage Jar fired in a pit kiln,,,,keep,none,,"#165 Act 0 pottery. Verb: seal. Wax (#c:wax) on a jar holding food seals it: nothing inside ages until an empty hand opens it (#169); the crock's verb is keep (ages half as fast, never sealed)"
 exile_core,exile_core:unfired_toilet,Unfired Toilet,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:toilet,Clay Toilet,item,0,Unfired Toilet fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
 exile_tinkers,exile_tinkers:knapping_surface,Knapping Stone,block,0,Sneak-use a flint or hard loose rock on a block,,,,keep,none,,#165 Act 0: the knapping step (docs/act0-first-hour.md 8)
