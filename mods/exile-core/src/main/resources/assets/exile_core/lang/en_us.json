@@ -3123,7 +3123,7 @@
   "exile_core.ledger.fishing.none": "No catches yet. Each fish you catch is added here and studied in the Bestiary.",
   "exile_core.ledger.fishing.waters": "Waters",
   "exile_core.ledger.fishing.water.river": "Rivers and lakes",
-  "exile_core.ledger.fishing.water.sea": "Sea and deep water",
+  "exile_core.ledger.fishing.water.sea": "The sea",
   "exile_core.ledger.fishing.water.lava": "Lava",
   "exile_core.ledger.fishing.water.night_storm": "Night and storm",
   "exile_core.ledger.fishing.water.void": "The void",
@@ -7327,5 +7327,7 @@
   "item.exile_core.price_slip.age": "Copied %s days ago, %s goods",
   "exile_core.recipes.plan.prices": "Prices on your slips",
   "exile_core.recipes.plan.prices.dear": "Dearest: %s, %s, %s days ago",
-  "exile_core.recipes.plan.prices.cheap": "Cheapest: %s, %s, %s days ago"
+  "exile_core.recipes.plan.prices.cheap": "Cheapest: %s, %s, %s days ago",
+  "exile_core.ledger.fishing.water.cave": "Cave pools",
+  "exile_core.ledger.fishing.water.sky": "Sky lakes"
 }

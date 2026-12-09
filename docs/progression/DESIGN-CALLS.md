@@ -10266,3 +10266,42 @@ out because a despawn would strand them. Defaults taken:
 - **The Plan page reads only slips carried on the person** (and one level into packs), not those in a cart: the page
   draws on the client, which sees only the player's own inventory. A town's newest slip stands for it; goods are
   ordered by the widest gap between the dearest and the cheapest town.
+
+## Cave and sky fishing waters (#2189)
+
+- **Two new waters in `FishingRules.Water`: cave at Fishing 10 (Act 2) and sky at Fishing 20 (Act 3).** Cave is
+  Ian's card (2026-12-04). Sky sits a skill step past the Welkin's Act 2 opening, so reaching the islands is the first
+  gate and the rod the second. XP climbs with them (river 4, cave 6, sky 7, sea 8).
+- **The sky's fish are four of Tide's underground fish moved there, not shared.** A fish's water is the hardest of its
+  tags, so a fish in both cave and sky would need Fishing 20 in a cave too. Windbass (a trial-chamber rarity), the
+  luminescent jellyfish (it drifts like the skyjelly), the gilded minnow and the lapis lanternfish leave the caves and
+  bite only in water on `#exile_wilderness:sky_isles` in the Welkin. The cave keeps the other 16, so no new species
+  and no new art. The list is `tools/fishing/frontier_waters.json` "sky".
+- **The sky crate is Tide's fresh-water crate at Act 2 plus the islands' crops** (cloudcotton boll and seeds, sunmelon
+  slice and seeds). A crate is not a fish, so Fishing 20 doesn't gate it.
+- **The fish reagents name Tide's fish first and keep the stand-ins after them.** The blind cave fish eye takes the cave
+  crawler or dripstone darter, eel slime the cave eel, lava eel fire oil the magma mackerel or ember koi. Keeping the
+  vanilla items means no brew is lost when Tide is absent.
+
+## A heat sheet needs a heat to read (#2166)
+
+- **`HeatSheet` draws a model's `_heat.png` only when its GeoModel is a `BossGeoRenderer.GlowStrength`.** Before,
+  a model with no GlowStrength drew its sheet at full, so a boss baked with the `heat` finish would show white-hot
+  iron through the whole fight. Now that boss shows cold metal until its model reads a heat. The Foundry Keeper, the
+  only model with a sheet today, is a GlowStrength, so it looks the same.
+- **The Cannon Walker, the Concord Engine and the Drill Abbot need no bake now.** The Crane Foreman and the Iron
+  Harrier replaced the Walker and the Abbot (Ian's cards, 2026-12-03), and the Concord Engine waits on its re-plan
+  (#2074). None of the three has an entity or renderer in code, so none is drawn. Whoever wires one bakes it then
+  (`bosses.py` writes its `_heat.png`), and by the rule above it gets a GlowStrength or shows no heat.
+
+## The Splinter Matriarch keeps to her pounce's reach (#2085)
+
+- **A wall or ceiling perch counts only 4 to 14 blocks from her target's eyes, her pounce's reach**
+  (`SurfaceCrawl.findPerch` takes the reach, `MatriarchWalls` passes `MatriarchStrikes.POUNCE_MIN/MAX`). On open
+  ground a far corner post is no perch, so she fights from the floor. If her target leaves that reach while she
+  clings, she looks for a new perch, and with none in reach she lets go and fights from the floor. The far-post dwell
+  is gone without closing her off the walls in a real hollow.
+- **The trailer stages her in a walled stand-in for her hollow** (`tools/lens/make_boss_trailer.py` stop 2): the
+  floor is 31 blocks across, walled in calcite 14 high, and she is summoned at its centre. Her web's rays from the
+  centre (16 blocks) meet the walls, the diagonals' posts stand on the floor, and her perches are close. Her own
+  hollow (#2049) has no placeable structure yet, so the shoot builds this stand-in.

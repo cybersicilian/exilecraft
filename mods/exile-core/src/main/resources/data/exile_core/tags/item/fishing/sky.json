@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "tide:gilded_minnow",
+      "required": false
+    },
+    {
+      "id": "tide:lapis_lanternfish",
+      "required": false
+    },
+    {
+      "id": "tide:luminescent_jellyfish",
+      "required": false
+    },
+    {
+      "id": "tide:windbass",
+      "required": false
+    }
+  ]
+}

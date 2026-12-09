@@ -28,12 +28,20 @@
       "text": "river and lake fish"
     },
     {
+      "level": 10,
+      "text": "cave fish in the dark pools underground"
+    },
+    {
       "level": 15,
       "text": "bait from Create mixers"
     },
     {
+      "level": 20,
+      "text": "sky fish in the Welkin's island lakes"
+    },
+    {
       "level": 30,
-      "text": "sea and deep-water fish"
+      "text": "sea fish"
     },
     {
       "level": 45,

@@ -42,6 +42,8 @@ final class FishGallery {
 
     static {
         WATERS.put("river", Items.SALMON);
+        WATERS.put("cave", Items.POINTED_DRIPSTONE);
+        WATERS.put("sky", Items.FEATHER);
         WATERS.put("sea", Items.COD);
         WATERS.put("lava", Items.LAVA_BUCKET);
         WATERS.put("night_storm", Items.LIGHTNING_ROD);

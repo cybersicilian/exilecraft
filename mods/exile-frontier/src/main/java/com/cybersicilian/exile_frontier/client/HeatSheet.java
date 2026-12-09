@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.client;
 
+import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.HashMap;
@@ -10,7 +11,12 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.Entity;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -20,13 +26,19 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
  * Metal that heats (#2082): a model's heat sheet ({@code <texture>_heat.png}, the {@code heat} finish of
  * {@code tools/textures/skin.py}) drawn full bright over its intact skin, each bone as strongly as its model's
  * {@link BossGeoRenderer.GlowStrength} says, so the Foundry Keeper's iron is grey when cold, warms from its edges and
- * glows whole at white heat. A model that is no GlowStrength draws its sheet at full.
+ * glows whole at white heat. Only a GlowStrength model draws its sheet: one that is none has no heat to read, and drawn
+ * at full its iron would stand white-hot through the whole fight (#2166), so a boss baked with the {@code heat} finish
+ * shows its heat only once its model says how hot it is.
  *
  * <p>Not the glowmask: GeckoLib's glow layer cuts every glowmask texel out of the skin and draws it from the skin's
  * own colour, so the Keeper's iron, once painted on its glowmask, was drawn only by the glow layer, faded to nothing
  * when cold: its body went unseen. The sheet stands a hair proud of the skin, under the cracks ({@code BossCracks}),
  * so it draws over the skin whichever pass draws first, and the cracks over it.
+ *
+ * <p>Which skins have a sheet is cached, and the cache is cleared on every resource reload (F3+T, a resource pack
+ * switched), so a sheet baked or removed while the game runs is seen (#2166).
  */
+@EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class HeatSheet {
     private HeatSheet() {}
 
@@ -34,6 +46,11 @@ public final class HeatSheet {
     private static final float PROUD = 0.002F;
     /** Each skin's heat sheet, or empty when the model has none. */
     private static final Map<ResourceLocation, Optional<ResourceLocation>> SHEETS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onReload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) resources -> SHEETS.clear());
+    }
 
     /** The heat sheet beside {@code skin}, or null when the model has none. */
     static @Nullable ResourceLocation sheet(ResourceLocation skin) {
@@ -55,13 +72,11 @@ public final class HeatSheet {
         @Override
         public void render(PoseStack pose, T animatable, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
                 VertexConsumer buffer, float partial, int light, int overlay) {
-            if (animatable.isInvisible()) return;
+            if (animatable.isInvisible() || !(getGeoModel() instanceof BossGeoRenderer.GlowStrength strength)) return;
             ResourceLocation sheet = sheet(getTextureResource(animatable));
             if (sheet == null) return;
             RenderType heat = RenderType.entityTranslucentEmissive(sheet);
-            if (getGeoModel() instanceof BossGeoRenderer.GlowStrength strength) {
-                boss.bonePass = BossGeoRenderer.glowing(strength);
-            }
+            boss.bonePass = BossGeoRenderer.glowing(strength);
             try {
                 getRenderer().reRender(model, pose, buffers, animatable, heat,
                         new BossCracks.Proud(buffers.getBuffer(heat), PROUD), partial, LightTexture.FULL_BRIGHT, overlay,

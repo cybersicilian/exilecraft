@@ -61,14 +61,14 @@ ING = {
     "glow_berries": (["minecraft:glow_berries"], [(1, 1)], None, "Glow berries"),
     "glow_ink": (["minecraft:glow_ink_sac"], [(1.5, -1)], None, "Glow ink"),
     "starmoss": (["exile_wilderness:starmoss"], [(0.5, 2), (0.5, 0)], None, "Starmoss"),
-    "blind_cave_fish_eye": (["minecraft:tropical_fish"], [(2, -1)], None, "Blind cave fish eye"),
+    "blind_cave_fish_eye": (["tide:cave_crawler", "tide:dripstone_darter", "minecraft:tropical_fish"], [(2, -1)], None, "Blind cave fish eye"),
     # water and air
     "kelp": (["minecraft:kelp", "minecraft:dried_kelp"], [(-1, 2)], None, "Kelp"),
     "salmon_roe": (["minecraft:salmon"], [(1.5, 1.5)], None, "Salmon roe"),
-    "eel_slime": (["spawn:mucus", "minecraft:slime_ball"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
+    "eel_slime": (["tide:cave_eel", "spawn:mucus", "minecraft:slime_ball"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
     # fire and cold
     "ember_pepper": (["minecraft:nether_wart"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
-    "lava_eel_fire_oil": (["minecraft:magma_cream"], [(-2, -0.5)], None, "Lava eel fire oil"),
+    "lava_eel_fire_oil": (["tide:magma_mackerel", "tide:ember_koi", "minecraft:magma_cream"], [(-2, -0.5)], None, "Lava eel fire oil"),
     "blaze_powder": (["minecraft:blaze_powder"], [(-1.5, -1.5)], None, "Blaze powder"),
     # a star shell climbs and bursts toward the fire quarter (236 degrees): four, fully ground, land on starfire, the
     # resonant map's second road into Pyrrhium's region beside the fire charge (Ian, #1415)

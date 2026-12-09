@@ -64,5 +64,11 @@
     "tide:mooneye": ["river"],
     "tide:catfish": ["warm", "arid", "wet"],
     "tide:guppy": ["wet"]
+  },
+  "sky": {
+    "_comment": "The Welkin's sky water (#2189): these fish leave their Tide homes and bite only in water on the Welkin's island biomes (sky lakes, fens and island ponds), whatever the depth. gen_frontier_fish.py writes their copies; gen_fishing_data.py puts them in exile_core:fishing/sky (Fishing 20) instead of the cave water. tide_loot.py adds the sky crate there.",
+    "dimension": "exile_wilderness:welkin",
+    "biomes": "#exile_wilderness:sky_isles",
+    "fish": ["tide:windbass", "tide:luminescent_jellyfish", "tide:gilded_minnow", "tide:lapis_lanternfish"]
   }
 }

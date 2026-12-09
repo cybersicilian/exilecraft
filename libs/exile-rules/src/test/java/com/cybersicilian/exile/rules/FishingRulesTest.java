@@ -24,7 +24,7 @@ class FishingRulesTest {
 
     @Test
     void eachWaterOpensAtItsLevel() {
-        for (Water w : List.of(Water.SEA, Water.LAVA, Water.NIGHT_STORM, Water.LEGENDARY)) {
+        for (Water w : List.of(Water.CAVE, Water.SKY, Water.SEA, Water.LAVA, Water.NIGHT_STORM, Water.LEGENDARY)) {
             assertFalse(FishingRules.mayFish(w, w.level() - 1, NO_PERKS::contains), w.name());
             assertTrue(FishingRules.mayFish(w, w.level(), NO_PERKS::contains), w.name());
         }
