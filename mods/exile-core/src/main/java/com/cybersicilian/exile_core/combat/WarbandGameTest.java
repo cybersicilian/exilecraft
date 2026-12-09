@@ -30,7 +30,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * ({@code exile_core:minion_kill}), an unowned soldier's kill pays nobody, the cap refuses one soldier more, and
  * Modular Golems' golems are minions an owner can claim. Clay Soldiers is reached by id, with its owner set the way
  * its save does ({@code Owner}), so Core needs no build dependency on it; each test passes as skipped without the mod.
- * Run them alone with {@code EXILE_GAMETEST_BATCHES=warband} (their batches all start with it).
+ * Run them alone with {@code EXILE_GAMETEST_BATCHES=warband} (their batches all start with it) and {@code -PwithWarband},
+ * which puts the mods in the dev run.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
