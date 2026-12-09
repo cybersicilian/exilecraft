@@ -132,6 +132,11 @@ public enum CompatPatch {
      */
     COSMONAUTICS_GROUND_UNIVERSE("GroundUniverseMixin", null, Mods.COSMONAUTICS),
     /**
+     * Breathing in Cosmonautics' vacuum tests the condition, worn air ({@code SicknessSources.AIR_SUPPLIES}), not a key
+     * item ({@code cosmonautics.VacuumAir}, #942): CelesTech's hermetic seal, a Tinkers air tank, the clearbreath draught.
+     */
+    COSMONAUTICS_VACUUM_AIR(Set.of(), Set.of(), Mods.COSMONAUTICS, Mods.EXILE_CORE),
+    /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
      */

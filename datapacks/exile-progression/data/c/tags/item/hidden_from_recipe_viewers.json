@@ -63012,6 +63012,10 @@
     {
       "id": "wok_and_bowl:wok_and_bowl_wall_banner",
       "required": false
+    },
+    {
+      "id": "rocketnautics:space_helmet",
+      "required": false
     }
   ]
 }

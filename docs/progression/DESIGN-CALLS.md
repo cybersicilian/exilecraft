@@ -10898,3 +10898,35 @@ The furniture table takes `"<block>[prop=value]"` rows, scored ahead of the bloc
 1. **A display case holding a storied item is a trophy at 10** (the top of the hunt-trophy band); empty or holding
    anything else it is a shelf at 2.
 2. **A blank memorial stone or plaque is decor at 1**; carved, it keeps its carving row (stone 6, plaque 4).
+
+## CelesTech mission returns, build costs and vacuum air (#941, #942; 2026-12-09)
+
+Agent defaults; the tables are data (`assets/exile_core/celestech_tables.json`), so Ian can retune them.
+
+1. **Asteroid missions bring home only End and asteroid materials of Acts 8-9** (#941). CelesTech's twelve minerals
+   keep their weights; each names a pack item: the metals (iron, pentlandite, gold, netherite scrap) raw platinum,
+   copper raw titanium, spodumene itself, carbon and quartz carbonaceous chondrite, ice, packed ice, diamond and
+   stardust presolar grain (the accelerator still makes the stardust). Before, missions returned raw iron, coal,
+   ice, a cut diamond and a merged pentlandite. The composition sheet names the new items; metals share one line name.
+2. **Multiblock costs are paid in the pack's survivors** (#941). Every build and tier list already holds CelesTech's
+   Act 8 parts, so nothing forms early; the fix is the ids nobody could pay: CelesTech's steel, invar, titanium,
+   silicon and superconductor (merged by Almost Unified) and the cut piston and cauldron swap to Alloyed steel,
+   ChemLib titanium, AE2 silicon, Oritech's superconductor, Create's mechanical piston and Exile Core's cauldron.
+   Early pack materials in the lists (redstone, blaze rods, obsidian, a spyglass) stay: they are pack items with jobs.
+3. **Vacuum tests worn air, not the seal alone** (#942). The issue asked for "only the seal"; the Many roads rule
+   (README: test the condition, not the key) came after it, and problems.json already listed a gear and an alchemy
+   road. So where Cosmonautics marks the air as drowning, a player breathes while wearing air
+   (`#exile_core:air_supplies`), checked last: the hermetic seal implant (tech, never runs out), a Tinkers oxygen
+   tank (gear, 2 mB a second) and the clearbreath draught (alchemy). The seal also counts against thin air above the
+   clouds. The space helmet is cut: a Create diving helmet in a new skin, with no recipe, and Create's diving gear is
+   already cut. A sealed room on the Moon stays #1075.
+
+## Wood sails cut: Create's dyeable sail is the one windmill sail (#2933; 2026-12-09)
+
+Create: Things and Misc made windmill sails in 14 woods: the vanilla woods (no pale oak) plus crimson and warped, and
+three woods from mods not in the pack. Every other wood had none, so the family was partial (consistency: whole for
+every material or cut). The default is cut: Create's sail, dyed to any colour, already does the windmill job (rule 1),
+so filling the gaps would add a dozen blocks with no verb of their own. All 14 rows are `cut` with
+`replaced_by create:white_sail`; the datapack's ten fixed sail recipes are deleted and the ledger's cut rule removes
+the mod's own by output. Create Wooden Sails, cut earlier for these, now points at Create's sail too. The
+Things and Misc decor subsystem's Create part link is now the andesite casing in the casing trapdoors.

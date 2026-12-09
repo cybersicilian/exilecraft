@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-23 problems, 100 roads: 43 built, 24 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
+23 problems, 100 roads: 46 built, 22 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -30,7 +30,7 @@ not the answers: anything that meets a problem's test solves it.
 | 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
 | 9 | moon | magic, move, tech (3/3) | 3 of 3 |  |
 | 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
-| 9 | vacuum | alchemy, build, gear, tech (4/3) | 0 of 4 |  |
+| 9 | vacuum | alchemy, build, gear, tech (4/3) | 3 of 4 |  |
 | 9 | war-engines | build, fight, summon, tech (4/3) | 0 of 4 |  |
 | 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
 | 10 | reach-hazards | alchemy, build, gear (3/3) | 1 of 3 |  |
@@ -316,14 +316,14 @@ _The systems exist and the Hollowed Muster uses them at Act 1; the Act 9 roster 
 
 Breathe on the Moon and in orbit.
 
-**Test:** air
+**Test:** standing where Create Cosmonautics marks the air as drowning (deep space, the Moon, airless heights): breath runs out unless the player wears air (#exile_core:air_supplies), checked last so nothing else overrules it (Exile Compat VacuumAir, #942)
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | fit an implant | The hermetic seal implant. | `celestech:implants` | ◐ wired #942 |
-| gear | wear a suit | A vacuum suit. | `rocketnautics:vacuum_gear` | ◐ wired #942 |
+| tech | fit an implant | CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out. | `celestech:implants` | ● built |
+| gear | carry a tank of oxygen | A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second. | `tconstruct:modifiers`, `chemlib:elements` | ● built |
 | build | seal a room | An airlocked room the scanner judges sealed counts as a home. | `exile_core:home` | ○ designed #1075 |
-| alchemy | drink a held breath | A held-breath draught: minutes of air from a bottle, for a dash across open vacuum. | `exile_core:alchemy` | ○ designed #942 |
+| alchemy | drink before the dash | The clearbreath draught counts as worn air in vacuum, for a dash across it. | `exile_core:alchemy` | ● built |
 
 ## Act 9: war-engines
 

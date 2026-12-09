@@ -5743,8 +5743,8 @@
     },
     {
       "id": "rocketnautics:space_helmet",
-      "act": 9,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "rocketnautics:sputnik",

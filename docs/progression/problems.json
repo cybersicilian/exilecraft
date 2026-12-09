@@ -152,12 +152,12 @@
       "id": "vacuum",
       "act": 9,
       "problem": "Breathe on the Moon and in orbit.",
-      "test": "air",
+      "test": "standing where Create Cosmonautics marks the air as drowning (deep space, the Moon, airless heights): breath runs out unless the player wears air (#exile_core:air_supplies), checked last so nothing else overrules it (Exile Compat VacuumAir, #942)",
       "roads": [
-        {"lens": "tech", "how": "The hermetic seal implant.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
-        {"lens": "gear", "how": "A vacuum suit.", "verb": "wear a suit", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
+        {"lens": "tech", "how": "CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "built"},
+        {"lens": "gear", "how": "A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second.", "verb": "carry a tank of oxygen", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "built"},
         {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"},
-        {"lens": "alchemy", "how": "A held-breath draught: minutes of air from a bottle, for a dash across open vacuum.", "verb": "drink a held breath", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#942"}
+        {"lens": "alchemy", "how": "The clearbreath draught counts as worn air in vacuum, for a dash across it.", "verb": "drink before the dash", "by": ["exile_core:alchemy"], "status": "built"}
       ]
     },
     {

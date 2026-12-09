@@ -138,7 +138,7 @@
       "notes": "The dose rule and exposure row landed (#875); the lead-lining GameTest is owed. Geiger counter #1033, cure #1037."
     },
     "9": {
-      "verb": "Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit.",
+      "verb": "Breathe in vacuum: worn air keeps you alive on the Moon and in orbit, CelesTech's hermetic seal implant (its contacts body-safe platinum) for good, or a Tinkers tank of oxygen while it lasts.",
       "materials": [
         "platinum"
       ],
@@ -147,9 +147,8 @@
         "celestech:implants",
         "rocketnautics:vacuum_gear"
       ],
-      "status": "wired",
-      "issue": "#942",
-      "notes": "Space rations #926.",
+      "status": "built",
+      "notes": "Space rations #926. Vacuum tests worn air (#exile_core:air_supplies; Exile Compat VacuumAir, #942); the space helmet is cut.",
       "also": [
         {
           "verb": "Grow food with no soil on the Moon: hydroponic trays fitted into a formed greenhouse sealed in vacuum hold crops with no farmland, dosed with water and the reclaimer's fertiliser by its nutrient loop.",

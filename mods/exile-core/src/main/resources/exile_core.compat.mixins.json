@@ -39,6 +39,8 @@
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "celestech.CieloLocalSkyMixin",
+    "celestech.MissionReturnsMixin",
+    "celestech.BuildCostsMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
