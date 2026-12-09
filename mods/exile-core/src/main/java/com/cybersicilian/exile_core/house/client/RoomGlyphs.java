@@ -49,7 +49,7 @@ final class RoomGlyphs {
                 (ResourceManagerReloadListener) rm -> {
                     GLYPHS.clear();
                     EMBLEMS.clear();
-                })));
+                }));
     }
 
     /** Draws a room type's emblem {@code size} wide: its drawn emblem, else its stand-in item. False when it has neither. */
