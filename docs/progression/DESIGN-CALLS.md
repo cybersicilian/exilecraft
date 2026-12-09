@@ -10444,3 +10444,30 @@ maybe?)".
 3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
    Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
    wire grid (power ladder).
+
+## One-pattern sleepers, outfit tabs and cuisine verbs (2026-12-08, agent defaults, #2193, #2152, #2191)
+
+1. **A lost pattern makes a new sleeper at once (agent default, #2193).** Options: (a) on the respawn the body waits in
+   the pod for the creation sheet, as at a first login; (b) open the register and let the account wake a kept sleeper
+   instead. Took (a): it needs no swap from a body that has no sleeper left, and the sheet is where the box is. A kept
+   sleeper is still woken from any pod afterwards. Overturn to (b) in `Sleepers.patternLost`.
+2. **Outfits are three and only the vanity's (agent default, #2152).** Three tabs marked by pips; each outfit is the
+   nine places, their dyes and hidden rows; armour and accessories stay with the armour-stand kit swap (`KitSwap`), which
+   trades the worn outfit only. The townsfolk's wardrobe pages (folk.py) don't share the format: they dress whole folk,
+   not a player's kept looks. Option: more tabs by raising `VanityItems.OUTFITS`.
+3. **A kitchen's verb beats the dish's name (agent default, #2191).** Sixteen kitchens give one of six new verbs to all
+   their complex dishes (`dish_stats.CUISINE_EFFECTS`); the rest keep the six name verbs. Each new verb was checked
+   against the brew descriptions: the first drafts "no knockback in the surf" and "the undead don't notice you" were
+   dropped for the Steadfast flask and Lich's draught, so Sea Legs is no nausea and Grave Blood is no wither. Bee
+   Friend (bees never attack) sits beside the Hive draught (bees follow and pollinate) and Thorn Walk (no thorn damage)
+   beside the Surefoot draught (full speed through bushes) as different verbs. Strong Gut sits beside the Iron Stomach
+   boon without overlap (the boon stops a meal's hunger; the dish stops spoilage sickness); Grave Blood overlaps the
+   Stone Flesh species verb on wither only. Pam's two food files still carry no table effects on their 409
+   complex dishes (left for the Pam's lane; `refine_foods.py --effects` names them).
+
+
+## Outriders, the sand-swimmer and mob variants: lane defaults (#2182, #2183, #2185, 2026-12-08)
+
+- **Outriders (#2185).** A tailed outrider still counts as a report (the Muster comes sooner), but its camp is built and goes on the follower's atlas, and every herald after a report comes from the camp's side: knowledge for time. A kill holds the herald three days and cancels one report. Up to three reports raise the herald's chance by half each. Stand-in: a pillager on foot, its target goals removed.
+- **Sand-swimmer (#2183).** Footfall (a moving player) draws it; standing still does not, the Mare Lurker's opposite. A breach on a cue (stone underfoot, a piston, a bass-drum note block) strands it 6 s with its maw open. Sandstorms let every spawn roll through, clear air one in three, set in its spawn placement rather than a `weather` spawn rule (which would forbid it outside storms).
+- **Mob variants (#2182).** The Seal is `killed/minecraft:ender_dragon` (Commons' boss-kill flag). Starborn's table is shard shot, souring bolt, climb and frenzy (the turn-when-hurt trick); Dissonant's is shard shot, split, souring bolt, climb, two traits after the Seal. Only natural spawns of hostile, non-boss mobs roll. The shard and bolt fly as plain no-pickup arrows until they have their own projectiles.

@@ -48,6 +48,10 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     int livesSpent;
     /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved. */
     int turnings;
+    /** One pattern only, from the sheet: the first death is final ({@link OnePattern}); saved. */
+    boolean onePattern;
+    /** A one-pattern sleeper has died and waits for the respawn that ends it ({@link OnePattern}); saved, kept through death. */
+    boolean patternLost;
     /** The named verbs the character carries now, from {@link Characters#effects}; synced, never saved. */
     Set<String> verbs = Set.of();
 
@@ -79,6 +83,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         if (dryTicks > 0) t.putInt("dry", dryTicks);
         if (livesSpent > 0) t.putInt("lives_spent", livesSpent);
         if (turnings > 0) t.putInt("turnings", turnings);
+        if (onePattern) t.putBoolean("one_pattern", true);
+        if (patternLost) t.putBoolean("pattern_lost", true);
         if (!look.own()) t.put("look", lookTag(look));
         return t;
     }
@@ -95,6 +101,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         dryTicks = t.getInt("dry");
         livesSpent = t.getInt("lives_spent");
         turnings = t.getInt("turnings");
+        onePattern = t.getBoolean("one_pattern");
+        patternLost = t.getBoolean("pattern_lost");
         look = lookIn(t);
     }
 

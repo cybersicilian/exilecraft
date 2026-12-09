@@ -853,7 +853,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:fig_chicken_stew": {
   "calories": 1000,
@@ -863,7 +863,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:lychee_chicken": {
   "calories": 1000,
@@ -873,7 +873,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:orange_chicken": {
   "calories": 1000,
@@ -883,7 +883,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:orange_marinated_pork": {
   "calories": 1000,
@@ -893,7 +893,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:pineapple_marinated_pork": {
   "calories": 1000,
@@ -903,7 +903,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:mango_salad": {
   "calories": 1000,
@@ -913,7 +913,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:bowl_of_pineapple_fried_rice": {
   "calories": 1000,
@@ -923,7 +923,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "fruitsdelight:jam_bread": {
   "calories": 300,

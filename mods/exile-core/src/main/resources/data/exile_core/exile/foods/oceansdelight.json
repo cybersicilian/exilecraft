@@ -178,7 +178,7 @@
   "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line",
+  "table_effect": "sea_legs",
   "minutes": 10
  },
  "oceansdelight:guardian_soup": {
@@ -189,7 +189,7 @@
   "vitamins": 32,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line",
+  "table_effect": "sea_legs",
   "minutes": 10
  },
  "oceansdelight:elder_guardian_slab": {
@@ -239,7 +239,7 @@
   "vitamins": 14,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly",
+  "table_effect": "sea_legs",
   "minutes": 15
  }
 }

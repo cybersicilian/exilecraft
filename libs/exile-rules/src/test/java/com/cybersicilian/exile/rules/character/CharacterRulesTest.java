@@ -126,6 +126,18 @@ class CharacterRulesTest {
     }
 
     @Test
+    void lostPatternLeavesTheRoster() {
+        Roster r = new Roster();
+        UUID lost = UUID.randomUUID(), next = UUID.randomUUID();
+        r.put(new Roster.Sleeper(lost, "A", "human", "fisher", 1, "", 0, 64, 0, 0, true, null));
+        assertTrue(r.bury(lost));          // even the one awake
+        assertTrue(r.sleepers().isEmpty());
+        r.put(new Roster.Sleeper(next, "", "", "", 0, "", 0, 64, 0, 0, false, null));
+        assertEquals(next, r.awake());     // the newborn body is the one awake
+        assertFalse(new Sheet("Tam", "human", "fisher", List.of(), List.of()).onePattern());
+    }
+
+    @Test
     void factionRacesCarryPrejudice() {
         Species kobold = new Species("kobold", "Kobold", "", "Kin of the Warrens", "", "Distrusted", "", "settler",
                 Effects.NONE, "exile_legends:kobolds", Map.of(Species.TOWNSFOLK, -10));

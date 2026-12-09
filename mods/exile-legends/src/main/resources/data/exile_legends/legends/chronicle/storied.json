@@ -2,6 +2,7 @@
   "boss_fell": "{what} fell near {where}.",
   "player_died": "{how}, near {where}.",
   "player_died_iteration": "{how}, near {where}. So ended {who}'s {iteration} waking.",
+  "pattern_lost": "{how}, near {where}. {who} had one pattern, and no pod will wake them again.",
   "storied_deed": "{who} brought down {what} with {item} near {where}.",
   "storied_named": "The {item} that {who} carried had done enough to earn a name: {name}.",
   "memorial_carved": "{who} cut a memorial into stone near {where}."

@@ -99,7 +99,10 @@ public final class ChronicleHooks {
             args.put("iteration", Notables.ordinal(iteration));
             kind = "player_died_iteration";
         }
-        ChronicleData.record(level, kind, at, args, List.of(player.getUUID()), false);
+        // A one-pattern sleeper's death is final (#2193): its obituary is a major entry, never rebuilt by the pods.
+        boolean lost = Characters.onePattern(player);
+        if (lost) kind = "pattern_lost";
+        ChronicleData.record(level, kind, at, args, List.of(player.getUUID()), lost);
     }
 
     /** The player's current Iteration from Frontier's Wake Hall, or 0 if it has none. */

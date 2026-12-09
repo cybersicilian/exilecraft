@@ -7,7 +7,7 @@
     "vitamins": 5,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "sure_foot"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:broth": {
     "calories": 100,
@@ -75,7 +75,7 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "keen_nose"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:fish_stir_fry": {
     "calories": 400,
@@ -85,7 +85,7 @@
     "vitamins": 6,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "taut_line"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:mixed_stir_fry": {
     "calories": 350,
@@ -104,7 +104,7 @@
     "vitamins": 11,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:pork_dumplings": {
     "calories": 300,
@@ -160,7 +160,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:seaweed_salmon_rolls": {
     "calories": 280,
@@ -170,7 +170,7 @@
     "vitamins": 3,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "taut_line"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:simple_fried_rice": {
     "calories": 240,
@@ -207,7 +207,7 @@
     "vitamins": 7,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:sweet_bun": {
     "calories": 180,
@@ -217,7 +217,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   },
   "wok_and_bowl:sweet_rice_cake": {
     "calories": 200,
@@ -245,6 +245,6 @@
     "vitamins": 11,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "steady_hands"
+    "table_effect": "strong_gut"
   }
 }

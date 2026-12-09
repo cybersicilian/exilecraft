@@ -89,6 +89,18 @@ copies and resyncs its data through the clone and respawn events it already hand
 lay down. Disk work comes first, so a failed write leaves the awake body untouched. `SleeperWokeEvent` fires after
 every wake and every new character, for mods that keep per-character state.
 
+### One-pattern sleepers
+
+A box on the creation sheet's bottom row, **One pattern**, off by default (Ian, 4 Dec 2026, by card: per character,
+not a server mode; Terraria's hardcore characters; #2193). A one-pattern sleeper's first death is final: the grave
+keeps what it carried as for anyone, and the Chronicle writes a major line (`pattern_lost`) in place of the usual
+death. On the respawn the pods don't rebuild it (`OnePattern`, `Sleepers.patternLost`): it leaves the register, its
+files are deleted, and the body is emptied to a newborn's (`SleeperSwap.newborn`: items, attachments, advancements and
+recipes go; the account's own attachments stay) and waits in the pod for the creation sheet, as at a first login.
+Deaths something takes back (a Grimalkin's life, a totem) don't count. The account's other sleepers and everyone else
+on the server are untouched. The flag lives on `CharacterData` (`one_pattern`, and `pattern_lost` between the death
+and the respawn, so a relog on the death screen still ends it); `Characters.onePattern(player)` reads it.
+
 ## The creation sheet
 
 Laid out as a party-RPG character creator (Ian, 1 Dec 2026: "more baldur's gate 3 esque", #1704). Page tabs across
