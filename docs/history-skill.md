@@ -59,3 +59,13 @@ major event is worth more. The ground is looked over only when a player comes in
 - `HistoryPage` sends the newest 160 rows of the chosen years only: choosing a stretch sends `Ledger.Action.HISTORY_YEARS` (`"from,to"`, `""` for all) and the page comes back filled for those years, so deep years fill in. Tallies always cover every year.
 - A ruin tells of its razing through `History.look` as any placed event does; the rumour and Archive callers use `History.learn` / `History.tale`.
 - Not compiled or run (no-build rule, 2026-12-05). Left: the realm ledger's `ChronicleAccess` itself (#1421), and a GameTest standing in a razed ruin.
+
+## Historians on the loading screen
+
+Ian, 2026-12-08: lore drops told by historians in place of the loading-screen tips. `history/LoreDrops` sends the
+Chronicle entries a character has learned (majors first, then the newest, at most 32, none over 150 characters), each
+credited to a historian of that world named by the Peoples (the same one per entry and world). The client writes them to
+`config/exile_core/loading_lore.txt`, which the FancyMenu overlay (`exilecraft-loading-lore`) reads at the next start, so
+it quotes the last world played. Before any world, or with fewer than six learned lines, the canon lines in
+`assets/exile_core/lore/loading_canon.txt` fill the file; they keep to what everyone knows at the Wake (no act spoilers).
+Lines are sent at login and every five minutes once something new is learned.
