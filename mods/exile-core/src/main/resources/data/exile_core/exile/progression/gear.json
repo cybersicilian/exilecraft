@@ -1773,6 +1773,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:davy_lamp",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:deck_card",
       "act": 3,
       "change": "keep"

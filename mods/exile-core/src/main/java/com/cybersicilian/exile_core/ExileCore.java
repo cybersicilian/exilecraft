@@ -110,6 +110,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.shop.PriceSlip.init(modBus);   // price slips carried between towns (#2125)
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
         com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
+        com.cybersicilian.exile_core.mine.DeepMine.init(modBus);   // firedamp, the canary, the Davy lamp, cave-ins (#321)
         if (FMLEnvironment.dist == Dist.CLIENT && net.neoforged.fml.ModList.get().isLoaded("geckolib"))
             com.cybersicilian.exile_core.remodel.client.RemodelClient.init(modBus);   // other mods' mobs on our models (docs/creatures.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
