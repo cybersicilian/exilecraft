@@ -92,7 +92,7 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         if (o.has("requires")) o.getAsJsonArray("requires").forEach(e -> requires.add(e.getAsString()));
         double line = o.has("min_pollution") ? o.get("min_pollution").getAsDouble() : 0;
         RaidTarget target = o.has("target") ? RaidTarget.parse(o.get("target").getAsString()) : RaidTarget.CENTRE;
-        if (target == RaidTarget.BLOCK) throw new IllegalArgumentException(id + ": only an invasion goes for a block");
+        if (target.invasionOnly()) throw new IllegalArgumentException(id + ": a band goes for the centre or the polluter");
         if (!o.has("leader") || !o.has("roles")) throw new IllegalArgumentException(id + ": needs leader and roles");
         Map<RaidRole, List<Member>> roles = new EnumMap<>(RaidRole.class);
         for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("roles").entrySet()) {

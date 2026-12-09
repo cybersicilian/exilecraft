@@ -11321,3 +11321,24 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 2. **Mending is not a second repair.** Its verb is mending on the move, paid in mana; repairing with material at the station stays Tinkers'. Its rate is slow on purpose (upkeep and rate are data in `data/exile_core/neovitae/sigil_type/`).
 3. **Cleansing reads the milk cure.** An effect that opts out of milk (a disease, a curse, a form) stays, so the sigil never undoes the body or alchemy systems.
 4. **Ghost form and Nature's Leach were not borrowed:** a death-saving ghost form would spend around the lives count (Ian's call if wanted), and the Leach feeds from plants, which is the food system's job.
+
+## Farming 99 keeps a line: seed from a crop's own pollen copies it (2026-12-09, agent defaults, #1015)
+
+1. **What the unlock does.** farming.json's last unlock, "seed saving keeps a line's genes exactly" (now worded "seed you harvest from a crop pollinated by its own line is an exact copy of it"), is read as: when a player at Farming 99 harvests a ripe crop by hand and its pollen came from its own genome (it stood alone, or in a field of the same line), each seed is an exact copy of the crop. A true-bred line already breeds true, so this matters for hybrids: a hybrid field's seed stays that hybrid instead of splitting, which is the late game's way out of re-crossing hybrid seed every sowing (Genomics' `CropHarvest.Hands`).
+2. **Crossing still crosses.** A crop pollinated by another line (a neighbour, or brushed pollen) gives ordinary offspring at 99 too, so the level never stops a breeder making new hybrids. Machines (Create's harvesters, fake players) never keep a line.
+3. **Three breeder nodes stay deferred, each with its reason in `perk_status/deferred.json`:** Mutation Sense waits on the Ledger's Breeding page (#1012); Seed Vault waits on seed spoilage and a vault block, since seeds don't spoil yet and seed packets already keep a line; Geneweaver waits on a gene lock in the genome rules, and for animals on livestock genomes (#316).
+
+## Invasion whens and targets for the later rosters (2026-12-09, agent defaults, #2978)
+
+1. **`first_on` skips chance and the pace once.** Its first comes at once at a watched town that fits (tier, air, biomes, no friendly faction), day or night, because the flag being set is the cue the player caused; after that it rolls like a night one, pace and all. It needs an `unlock` flag.
+2. **`day` is heralded at night like the rest** and begins at the town's next daylight; it does not stop at dusk (the Eclipse's hunt can run past it).
+3. **The moving targets are invasion-only.** A raid band still goes for the centre or the polluter and refuses `block`, `stores`, `loudest` and `players`.
+4. **`loudest` hears block sounds only** (a bell, a machine, a door), not mobs' own cries, over ten seconds within 64 blocks of the centre, and only while such an invasion is under way, so nothing listens the rest of the time. Its goal follows the loudest each 2 s check, which makes the alarm bell the lure the doc names.
+
+## The four Dissonant-only boss modifiers, built (2026-12-09, agent defaults, #1019)
+
+1. **Drop form: the boss's own modifier crystal.** Each boss drops `tconstruct:modifier_crystal` carrying its modifier, set at the vise like any crystal; the modifier's recipe takes only that crystal, so it can't be made outside Dissonant. No new items or art. The Ooze Regent's and the Thrummother's Dissonant drops stay as their own items.
+2. **Rates.** The Ring's table (1 on the first Dissonant kill, 20% on a repeat) is used for the Keeper and the Orrery too, whose plans named no rate; the Regent pays every Dissonant kill, as its plan says. A boss's first Dissonant kill is the flag `boss/<id>/dissonant`, set by `Resonance.bossFell(server, flag)`. Options were: (a) first kill plus 20%; (b) every Dissonant kill. Default applied: (a).
+3. **Smother counts at most 10 seconds of fire** (15 extra damage), so a target that stood in lava doesn't take a one-hit kill. It puts out only fire the target had before the hit, so it doesn't undo Tinkers' Fiery on the same swing.
+4. **Brittle Cast's mark is on the target**, so a group's Brittle Cast hits share it. "Doused" means a snowball hit or a splash of water within 4 blocks in the last 3 seconds.
+5. **Updraft goes on boots only**: the pack has no Tinkers wings to set it in.

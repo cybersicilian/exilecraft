@@ -78,6 +78,11 @@ public final class RaiderRoles {
         arm(m);
     }
 
+    /** Moves a raider's target to {@code goal}, as a moving target does (the stores, the loudest block, a player; #2978). */
+    public static void retarget(Mob m, BlockPos goal) {
+        if (marching(m)) m.getPersistentData().putLong(GOAL, goal.asLong());
+    }
+
     /** The role a raider was given, if any. */
     public static Optional<RaidRole> role(Entity e) {
         CompoundTag t = e.getPersistentData();

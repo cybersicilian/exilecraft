@@ -1,11 +1,12 @@
 {
-  "_comment": "The Gleaning (invasion 4, Act 4; docs/invasions-and-defense.md row 4, #557). After the Foundry Keeper falls, endermen come at new moon (the herald goes up the night before), lift a stack from the town's stores and walk for the edge of town with it in their arms. Every enderman is a thief (RaidRole, #1906): one carrying a stack can't teleport (#555), so it can always be caught, and one killed in town drops what it took. Bound chests are passed by. Enderman Overhaul's scarabs and spirits come along as fighters to cover them. An elder (Enderman Overhaul's End enderman, at three times its health) leads the last wave as a barred miniboss (#1166); it drops what Enderman Overhaul gives (DESIGN-CALLS, invasions item 3). Its own verb, carrying the best stack, waits on a leader role (#557 follow-up). Left out without Enderman Overhaul.",
+  "_comment": "The Gleaning (invasion 4, Act 4; docs/invasions-and-defense.md row 4, #557). After the Foundry Keeper falls, endermen come at new moon (the herald goes up the night before), lift a stack from the town's stores and walk for the edge of town with it in their arms. Every enderman is a thief (RaidRole, #1906): one carrying a stack can't teleport (#555), so it can always be caught, and one killed in town drops what it took. Bound chests are passed by. Enderman Overhaul's scarabs and spirits come along as fighters to cover them. An elder (Enderman Overhaul's End enderman, at three times its health) leads the last wave as a barred miniboss (#1166); it drops what Enderman Overhaul gives (DESIGN-CALLS, invasions item 3). Its own verb, carrying the best stack, waits on a leader role (#557 follow-up). The waves march on the stores, the next stocked one once a store is emptied (target: stores, #2978). Left out without Enderman Overhaul.",
   "name": "The Gleaning",
   "requires": [
     "endermanoverhaul"
   ],
   "unlock": "boss/foundry_keeper",
   "when": "new_moon",
+  "target": "stores",
   "min_tier": 0,
   "chance": 0.15,
   "cooldown_days": 10,

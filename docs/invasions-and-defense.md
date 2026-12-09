@@ -148,7 +148,10 @@ up; heard in the town or within 48 blocks of its centre), so a sound level calls
 `last`): past the file's last wave that wave comes again with every count times 1 + step for each wave past it
 (rounded, never fewer), up to wave `last`; a summoned night's climb stops at the wave on the field when its toll
 rings loud again or at first light. `drops` (a list of `wave`, `item`, `count`): what each invader killed in that
-wave or deeper leaves on top of `drop`, so the deeper wave pays more.
+wave or deeper leaves on top of `drop`, so the deeper wave pays more. **Written, not compiled (#2978):** `when: day`
+(heralded the night before like a night one; it begins at the town's next daylight) and `when: first_on` (needs an
+`unlock` flag: the first comes at once, day or night, at a watched town that fits, with no chance or pace to wait on;
+after that it is heralded like a night one).
 
 **`leader`** (built, #1166; [terraria/bosses.md](progression/terraria/bosses.md) thin spot 5). Every Terraria event
 ends on a boss-sized enemy; ours end on their leader. The file's optional `leader` names an `entity` that comes once
@@ -182,6 +185,14 @@ no block scan); the waves march on the nearest one and walk right up to it; each
 blocks strikes it once, its cracks show, and at `health` blows it breaks. The invasion is **lost** the moment the
 machine is gone, broken by the invaders or by anyone. It is the Backlash's field (roster 16); the file waits on the
 Harmonizer (#13).
+**Written, not compiled (#2978):** `stores`, `loudest` and `players`, for invasions only (`InvasionTargets`). `stores`
+is the nearest block entity within 4 chunks of the centre with anything in it that isn't a strongbox (the thief's
+rule); once it is emptied the waves move on to the next. `loudest` is the loudest block sound (a bell, a machine)
+heard within 64 blocks of the centre in the last ten seconds, heard only while such an invasion is under way; the
+goal follows it each check, so ringing the alarm bell at a killing ground draws them there. With `players` each
+invader goes for the player nearest it near the town (not creative or a spectator), and sets on one it can see within
+16 blocks. The Gleaning goes for the stores and Storm Night for the players; the Hush and the Eclipse use `loudest`
+and `players` once their mobs exist.
 
 **Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
 

@@ -91,18 +91,50 @@ public final class InvasionManager {
                 data.herald = null;
                 data.setDirty();
                 town.ifPresent(t -> alarm(server, t.dimension, l -> CommandDefence.herald(l, h.town(), false)));
-            } else if (InvasionPlan.begins(h.day(), day, townNight(server, town.get()))) { // the town's night (#2758)
+            } else if (InvasionPlan.begins(def.get().when(), h.day(), day, townNight(server, town.get()))) { // the town's (#2758)
                 begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
             } else if (night && def.get().landers()) {
                 // The Wreckers' herald (#1295): lights over the shore where they will land, the night before.
                 ServerLevel level = RaidManager.level(server, town.get().dimension);
                 if (level != null) InvasionSpawner.shoreLights(level, town.get().center, watchers(level, town.get().center));
             }
-        } else if (night && data.lastRollDay != day && RaidData.get(server).active == null) {
+        } else if (RaidData.get(server).active == null && !first(server, data, day) && night && data.lastRollDay != day) {
             data.lastRollDay = day;
             data.setDirty();
             roll(server, data, day);
         }
+    }
+
+    /**
+     * A first-on invasion whose flag has been set and that has never come begins at once, day or night, at a watched
+     * town that fits, with no chance or pace to wait on (#2978); after that it is heralded like a night one. Returns
+     * whether one began.
+     */
+    private static boolean first(MinecraftServer server, InvasionData data, long day) {
+        for (InvasionDefinition def : InvasionDefinitions.INSTANCE.all()) {
+            if (def.when() != InvasionDefinition.When.FIRST_ON || data.lastEnded.containsKey(def.id()) || !unlocked(server, def)) continue;
+            for (SettlementData.Town t : watched(server)) {
+                if (fits(server, t, def) && begin(server, data, def, t, day, RNG.nextDouble() * Math.PI * 2).isEmpty()) return true;
+            }
+        }
+        return false;
+    }
+
+    /** The towns a player is near enough to see an invasion at. */
+    private static List<SettlementData.Town> watched(MinecraftServer server) {
+        List<SettlementData.Town> out = new ArrayList<>();
+        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+            ServerLevel level = RaidManager.level(server, t.dimension);
+            if (level != null && !watchers(level, t.center).isEmpty()) out.add(t);
+        }
+        return out;
+    }
+
+    /** Whether {@code def} may come to {@code t}: its tier, air, biomes, machine, and no friendly faction sparing it (#1239). */
+    private static boolean fits(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
+        return t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
+                && (def.block().isEmpty() || machine(server, t, def).isPresent())
+                && !FactionHooks.sparesInvasion(server, t.settlement.id, def.id());
     }
 
     /** Night in a town by its own clock ({@code TownClock}, #2758: a cavern town's lamp-day), else the overworld's. */
@@ -124,11 +156,7 @@ public final class InvasionManager {
     }
 
     private static void roll(MinecraftServer server, InvasionData data, long day) {
-        List<SettlementData.Town> watched = new ArrayList<>();
-        for (SettlementData.Town t : SettlementData.get(server).towns()) {
-            ServerLevel level = RaidManager.level(server, t.dimension);
-            if (level != null && !watchers(level, t.center).isEmpty()) watched.add(t);
-        }
+        List<SettlementData.Town> watched = watched(server);
         if (watched.isEmpty()) return;
         TownPace pace = TownPace.get(server);
         OutriderData riders = OutriderData.get(server);
@@ -136,9 +164,7 @@ public final class InvasionManager {
             if (!unlocked(server, def) || !rested(data, def, day) || !InvasionPlan.heralds(def.when(), day)) continue;
             List<SettlementData.Town> fit = watched.stream()
                     .filter(t -> pace.may(t.settlement.id, Blow.INVASION)) // its pace holds it back, never once heralded (#1718)
-                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
-                            && (def.block().isEmpty() || machine(server, t, def).isPresent()))
-                    .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())) // #1239
+                    .filter(t -> fits(server, t, def))
                     .filter(t -> !riders.held(def.id(), t.settlement.id, day)).toList(); // a slain outrider's delay (#2185)
             if (fit.isEmpty()) continue;
             SettlementData.Town town = fit.get(RNG.nextInt(fit.size()));
@@ -166,7 +192,7 @@ public final class InvasionManager {
     private static Optional<BlockPos> machine(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
         ServerLevel level = RaidManager.level(server, t.dimension);
         if (level == null) return Optional.empty();
-        if (def.block().isEmpty()) return Optional.of(RaidManager.marchTarget(level, t.center, def.target()));
+        if (def.block().isEmpty()) return Optional.of(InvasionTargets.first(level, t.center, def.target())); // #2978
         return TargetBlocks.find(level, t.center, def.block().get().block());
     }
 
@@ -254,12 +280,14 @@ public final class InvasionManager {
             return;
         }
         BlockPos center = new BlockPos(a.centerX, a.centerY, a.centerZ);
-        BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
+        // The stores, the loudest block and the players move: the goal follows them (#2978).
+        BlockPos goal = InvasionTargets.aim(level, a, def.get().target(), center, new BlockPos(a.targetX, a.targetY, a.targetZ));
         for (Iterator<Map.Entry<UUID, InvasionData.Member>> it = a.alive.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, InvasionData.Member> e = it.next();
             Entity ent = level.getEntity(e.getKey());
             if (ent instanceof Mob m && m.isAlive()) {
                 e.getValue().lastPos = m.blockPosition().asLong();
+                InvasionTargets.steer(level, m, def.get().target(), goal, center);
                 InvasionSpawner.march(m, goal, def.get().block().isPresent() ? 1.5 : 12);
                 if (e.getValue().breacher) InvasionSpawner.breach(level, m, goal);
             } else if (ent == null && level.isLoaded(BlockPos.of(e.getValue().lastPos))) {
@@ -372,6 +400,7 @@ public final class InvasionManager {
             barRun = null;
         }
         InvasionLeader.clear();
+        InvasionTargets.listen(null, BlockPos.ZERO); // the Hush stops listening
         ServerLevel level = RaidManager.level(server, a.dimension);
         String name = InvasionDefinitions.INSTANCE.get(a.id).map(InvasionDefinition::name).orElse(a.id);
         if (level == null) return;
