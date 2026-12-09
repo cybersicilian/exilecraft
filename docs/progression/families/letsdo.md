@@ -181,7 +181,7 @@ Not merges, each checked in data or the jar:
 
 - **Dumplings.** Brewery's are potato dumplings (mashed potato and cabbage, a plate block); Farmer's Delight's are
   filled dumplings (dough, cabbage, onion, meat). Two plates with one name.
-- **Strawberry tea, lavender tea, coffee.** Create Cafe's are fluids (the milk tea a cup is filled with); Farm &
+- **Strawberry tea, lavender tea, coffee** (coffee overruled on 8 Dec, #1364: below). Create Cafe's are fluids (the milk tea a cup is filled with); Farm &
   Charm's and Herbal Brews' are the drinks and their placed blocks.
 - **Cooked cod and cooked salmon.** Farm & Charm's are plated meals (fish with cabbage, butter and a vegetable, a food
   row with taut_line); vanilla's are the plain fish.
@@ -201,6 +201,28 @@ Left: Camping's marshmallow on a stick roasts in the hand at a campfire while Cr
 skewer caramelizes on one; the furniture row of the merged potato salad (`exile/furniture/brewery.json`); the wood and
 stone look-alikes (Alpine Whispers', Beachparty's and Meadow's cabinets beside Furniture's, Lili's bricks, Meadow's
 limestone, Hearth and Timber's shingles), which are sets and merge whole or not at all.
+
+## The content pass's merge wave, 8 Dec 2026 (#1364)
+
+The 30 Nov content pass found pairs doing one job one way. #1403 and #1590 had settled most of them already (the
+lemon, the hazard concrete, the Dusty barrels, the pot, pan and stove, Naturalist's catfish and blobfish, and seven of
+the dishes). The rest, each with a `merge` (or `cut`) row; nothing is booted:
+
+| Merged | Into | What moved |
+| --- | --- | --- |
+| Beachparty's coconut and its placed block | Crabber's Delight's coconut | No recipe made or took it. The hanging coconut, a thrown coconut and Beachparty's chests give Crabber's (loot follows the merge) |
+| Beachparty's open coconut | Crabber's coconut halve | The palm bar's coconut cocktail takes the halve (`data/beachparty/recipe/palm_bar_mixing/coconut_cocktail.json`) |
+| Blooming Nature's dried black and oolong tea | HerbalBrews' | HerbalBrews owns steeping; nothing made or took Blooming Nature's |
+| HerbalBrews' coffee and milk coffee, and their placed cups | Create Cafe's iced coffee and iced coffee with milk | Create Cafe owns coffee (its beans and crop were merged before). The two kettle recipes are off (`recipe_rules/merge_wave_1364.json`), their food rows are gone, and the Deeprush effect goes with them. HarvestCraft's hot coffee points at Create Cafe's too. This overrules the "not a merge" call above: Create Cafe's coffee is a fluid, but its iced coffees are the drinks |
+| Brewery's gingerbread | Create Confectionery's | Farm & Charm's stove bake is off; nothing took it |
+| Wilder Nature's brown and red mushroom colonies | Farmer's Delight's | No recipe; a placed one breaks into Farmer's Delight's |
+
+Refiled, not merged: **Brewery's dumplings and mashed potatoes are Act 1 kitchen rows** (Farmer's Delight's pot and
+Farm & Charm's mincer make them), not Act 0 carpentry-bench ones.
+
+Still not merges: the dumplings, the dog food and the salad (above); Rustic Delight's pancake stacks (its own six
+flavours; DESIGN-CALLS letsdo 1). Kaleidoscope's dumpling (stuffed dough in its stockpot) and Wok and Bowl's pork and
+vegetable dumplings were not settled here: #2888.
 
 ## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
 

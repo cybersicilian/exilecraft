@@ -10315,3 +10315,22 @@ out because a despawn would strand them. Defaults taken:
   syllable onset + vowel + coda), and only then one syllable more. Over the Studio's four palettes the short words'
   mean length fell from 3.5 to 2.7 letters (longest 7 to 5), and nothing needs the Studio's old longer-lemma fallback.
   Words already coined keep their forms: a list's `[coined]` section holds them.
+
+## The content pass's merge wave (#1364)
+
+Pairs the 30 Nov content pass found doing one job one way. Most were already one (#1403, #1590); the rest are below,
+each a ledger row (details in `families/letsdo.md` § "The content pass's merge wave"). Defaults applied; each is a line
+to overrule. Not booted.
+
+- **Coffee is Create Cafe's, drinks included.** HerbalBrews' kettle coffee and milk coffee merge into Create Cafe's
+  iced coffee and iced coffee with milk; the kettle keeps its teas. The Deeprush effect goes with them. Alternative:
+  keep the kettle coffee as the hot drink and only the beans shared (#1590's call).
+- **HAPI's creature net is cut**: carrying a creature in hand is the capture net's job, cut for jars and cages
+  (livestock walks on a lead).
+- **Tide's depth meter is the one depth instrument**: Supplementaries' altimeter merges into it, leaves the survey's
+  depth tag, and its recipe is off. Tide's keeps its own recipe (iron, a stick, redstone), not the survey desk.
+- **One coconut, Crabber's** (Beachparty's coconut and its open coconut, which the palm bar's cocktail now takes as a
+  halve); **one dried black and oolong tea, HerbalBrews'**; **one gingerbread, Create Confectionery's**; **one crab
+  meat, Quark's crab leg** (Naturalist's crab has no spawn); **one mushroom colony, Farmer's Delight's**.
+- **Brewery's dumplings and mashed potatoes are Act 1 kitchen dishes** (the pot and the mincer make them), not
+  carpentry-bench rows. Kaleidoscope's and Wok and Bowl's dumplings wait for #2888.

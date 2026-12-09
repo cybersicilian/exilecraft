@@ -86,7 +86,7 @@ CROP_KEEP = {
 # Twilight Forest's bushes give HC2's berry (rule 1, as its blueberry gives Fruits Delight's, #1403).
 TWILIGHT_BERRIES = {"blackberry": "twilightforest:blackberry", "raspberry": "twilightforest:raspberry"}
 # Cooked crops HC2 adds: kept, except where the pack already cooks the same thing.
-CROP_DISH_MERGE = {"bakedsweetpotatoitem": "expandeddelight:baked_sweet_potato", "hotcoffeeitem": "herbalbrews:coffee",
+CROP_DISH_MERGE = {"bakedsweetpotatoitem": "expandeddelight:baked_sweet_potato", "hotcoffeeitem": "createcafe:iced_coffee",
                    "hotnettleteaitem": "farm_and_charm:nettle_tea",
                    "roastedmushroomitem": None}   # None: keep
 

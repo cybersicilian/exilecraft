@@ -5438,6 +5438,18 @@
       "required": false
     },
     {
+      "id": "beachparty:coconut",
+      "required": false
+    },
+    {
+      "id": "beachparty:coconut_block",
+      "required": false
+    },
+    {
+      "id": "beachparty:coconut_open",
+      "required": false
+    },
+    {
       "id": "beachparty:crocs",
       "required": false
     },
@@ -5719,6 +5731,14 @@
     },
     {
       "id": "bloomingnature:bloomingnature_wall_banner",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dried_black_tea",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dried_oolong_tea",
       "required": false
     },
     {
@@ -7311,6 +7331,10 @@
     },
     {
       "id": "brewery:fried_chicken",
+      "required": false
+    },
+    {
+      "id": "brewery:gingerbread",
       "required": false
     },
     {
@@ -28762,6 +28786,10 @@
       "required": false
     },
     {
+      "id": "hapi:creature_net",
+      "required": false
+    },
+    {
       "id": "hbm:rbmk_debris",
       "required": false
     },
@@ -28866,7 +28894,15 @@
       "required": false
     },
     {
+      "id": "herbalbrews:coffee",
+      "required": false
+    },
+    {
       "id": "herbalbrews:coffee_beans",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee_block",
       "required": false
     },
     {
@@ -28907,6 +28943,14 @@
     },
     {
       "id": "herbalbrews:herbalbrews_wall_banner",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:milk_coffee",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:milk_coffee_block",
       "required": false
     },
     {
@@ -44058,6 +44102,10 @@
       "required": false
     },
     {
+      "id": "naturalist:cooked_crab_meat",
+      "required": false
+    },
+    {
       "id": "naturalist:cooked_duck",
       "required": false
     },
@@ -44067,6 +44115,10 @@
     },
     {
       "id": "naturalist:crab",
+      "required": false
+    },
+    {
+      "id": "naturalist:crab_meat",
       "required": false
     },
     {
@@ -55482,6 +55534,10 @@
       "required": false
     },
     {
+      "id": "supplementaries:altimeter",
+      "required": false
+    },
+    {
       "id": "supplementaries:bellows",
       "required": false
     },
@@ -62694,6 +62750,10 @@
       "required": false
     },
     {
+      "id": "wildernature:brown_mushroom_colony",
+      "required": false
+    },
+    {
       "id": "wildernature:bunny_stalker_banner",
       "required": false
     },
@@ -62815,6 +62875,10 @@
     },
     {
       "id": "wildernature:raccoon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:red_mushroom_colony",
       "required": false
     },
     {
