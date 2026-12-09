@@ -63,8 +63,13 @@ public final class CompanyNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** A party member awake in the same dimension, where they stand. */
-    public record Mark(String name, double x, double z) {}
+    /**
+     * A party member awake in the same dimension, where they stand, and their health as a share of its most (0..1), or
+     * {@link #NO_HEALTH} unless the viewer has Social's Headcount (#2104).
+     */
+    public record Mark(String name, double x, double z, float health) {
+        public static final float NO_HEALTH = -1;
+    }
 
     /** Server to client, each second: where the viewer's party members are, for the compass bar and the minimap. */
     public record Marks(List<Mark> marks) implements CustomPacketPayload {
@@ -76,12 +81,13 @@ public final class CompanyNet {
                         b.writeUtf(k.name(), 64);
                         b.writeDouble(k.x());
                         b.writeDouble(k.z());
+                        b.writeFloat(k.health());
                     }
                 },
                 b -> {
                     int n = Math.min(b.readVarInt(), 64);
                     List<Mark> out = new ArrayList<>(n);
-                    for (int i = 0; i < n; i++) out.add(new Mark(b.readUtf(64), b.readDouble(), b.readDouble()));
+                    for (int i = 0; i < n; i++) out.add(new Mark(b.readUtf(64), b.readDouble(), b.readDouble(), b.readFloat()));
                     return new Marks(out);
                 });
 

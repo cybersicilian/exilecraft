@@ -50,6 +50,64 @@ pub fn off_season(y: f64) -> bool {
     y < OFF_SEASON_BELOW
 }
 
+/// The winter season, Frost to Hunger.
+pub const WINTER: u8 = 3;
+/// A river freezes over in a winter colder than this swing (docs/seasons.md § N4).
+pub const FREEZE_SWING: f64 = 0.5;
+/// A trail's and a road's pace in the depth of winter, as a share of their own, before the swing flattens it.
+const WINTER_TRAIL: f64 = 0.5;
+const WINTER_ROAD: f64 = 0.75;
+
+/// How a link carries a caravan: on foot over the ground (a trail or a road), by boat on a river or over the sea, or
+/// on rails. Commons' `Transport.Kind`, with a sea lane (`Link.sea`) told apart from a river.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum Way {
+    Trail,
+    #[default]
+    Road,
+    River,
+    Sea,
+    Rail,
+}
+
+impl Way {
+    /// The way of a link of `kind` (`trail`, `road`, `river`, `train`), `sea` when its route crosses open sea.
+    pub fn of(kind: &str, sea: bool) -> Way {
+        match kind.to_ascii_lowercase().as_str() {
+            "trail" => Way::Trail,
+            "river" if sea => Way::Sea,
+            "river" => Way::River,
+            "train" | "rail" => Way::Rail,
+            _ => Way::Road,
+        }
+    }
+
+    /// Does the ground slow it? Boats ride the water and rails are graded; trails and roads climb every hill.
+    pub fn over_ground(self) -> bool {
+        matches!(self, Way::Trail | Way::Road)
+    }
+}
+
+/// What a link's pace is multiplied by in `season` at a town with `swing`, or none while it is shut (N4, #2206): in
+/// winter a trail goes at half pace and a road at three-quarters, flattened toward full pace by the swing as the
+/// land's yields are; a river freezes in a cold winter; a pass above the snow line is shut all winter. The sea and
+/// the rails run all year.
+pub fn road_pace(way: Way, pass: bool, season: Option<u8>, swing: f64) -> Option<f64> {
+    if season != Some(WINTER) {
+        return Some(1.0);
+    }
+    if pass {
+        return None;
+    }
+    let s = clamp(swing);
+    match way {
+        Way::Trail => Some(1.0 + (WINTER_TRAIL - 1.0) * s),
+        Way::Road => Some(1.0 + (WINTER_ROAD - 1.0) * s),
+        Way::River if s > FREEZE_SWING => None,
+        _ => Some(1.0),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -91,5 +149,22 @@ mod tests {
         assert_eq!(later(Some(3), 41), Some(5));
         assert_eq!(later(None, 30), None);
         assert_eq!(season_of(Some(10)), Some(3));
+    }
+
+    #[test]
+    fn winter_slows_the_ground_freezes_rivers_and_shuts_passes() {
+        let winter = season_of(Some(9));
+        assert_eq!(road_pace(Way::Trail, false, winter, 1.0), Some(0.5));
+        assert_eq!(road_pace(Way::Road, false, winter, 1.0), Some(0.75));
+        assert_eq!(road_pace(Way::Trail, false, winter, 0.0), Some(1.0), "no winter on the equator");
+        assert_eq!(road_pace(Way::River, false, winter, 0.8), None, "frozen");
+        assert_eq!(road_pace(Way::River, false, winter, 0.4), Some(1.0), "a mild winter leaves it open");
+        assert_eq!(road_pace(Way::Sea, false, winter, 1.0), Some(1.0));
+        assert_eq!(road_pace(Way::Rail, false, winter, 1.0), Some(1.0));
+        assert_eq!(road_pace(Way::Road, true, winter, 0.0), None, "the pass is snowed in");
+        assert_eq!(road_pace(Way::Road, true, season_of(Some(0)), 1.0), Some(1.0), "open again at Thaw");
+        assert_eq!(road_pace(Way::Trail, false, None, 1.0), Some(1.0));
+        assert_eq!(Way::of("river", true), Way::Sea);
+        assert_eq!(Way::of("TRAIN", false), Way::Rail);
     }
 }

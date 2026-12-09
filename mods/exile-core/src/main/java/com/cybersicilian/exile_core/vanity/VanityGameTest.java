@@ -125,6 +125,37 @@ public final class VanityGameTest {
         helper.succeed();
     }
 
+    /**
+     * Outfits (#2152): wearing another puts the worn one away whole (places, dyes, hidden rows) and brings that one out,
+     * nothing through the bag; a save (death's copy, a relog) keeps all three and which is worn.
+     */
+    @GameTest(template = "empty")
+    public static void outfitsSwapWholeAndSurviveASave(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        VanityItems items = player.getData(Vanity.ITEMS.get());
+        ItemStack hat = new ItemStack(Items.LEATHER_HELMET), cloak = CloakItem.of(DyeColor.RED);
+        items.set(Place.HEAD.ordinal(), hat);
+        items.set(VanityItems.dyeIndex(Place.HEAD), new ItemStack(Items.BLUE_DYE));
+        items.toggle(Place.CAPE);
+        int bag = player.getInventory().items.stream().mapToInt(ItemStack::getCount).sum();
+
+        helper.assertTrue(items.wearOutfit(1), "outfit two comes out");
+        helper.assertTrue(items.outfit() == 1 && items.get(Place.HEAD).isEmpty() && !items.hidden(Place.CAPE), "outfit two is bare");
+        helper.assertTrue(items.kept(0, Place.HEAD.ordinal()) == hat, "outfit one is put away whole");
+        items.set(Place.CAPE.ordinal(), cloak);
+        helper.assertFalse(items.wearOutfit(1), "the outfit worn is not swapped for itself");
+
+        VanityItems loaded = new VanityItems();
+        loaded.deserializeNBT(helper.getLevel().registryAccess(), items.serializeNBT(helper.getLevel().registryAccess()));
+        helper.assertTrue(loaded.outfit() == 1 && loaded.get(Place.CAPE).is(Vanity.CLOAK.get()), "a save keeps the outfit worn");
+        helper.assertTrue(loaded.wearOutfit(0), "outfit one comes back");
+        helper.assertTrue(loaded.get(Place.HEAD).is(Items.LEATHER_HELMET) && loaded.dye(Place.HEAD).is(Items.BLUE_DYE)
+                && loaded.hidden(Place.CAPE), "with its dye and its hidden cape row");
+        helper.assertTrue(loaded.kept(1, Place.CAPE.ordinal()).is(Vanity.CLOAK.get()), "and outfit two keeps the cloak");
+        helper.assertTrue(player.getInventory().items.stream().mapToInt(ItemStack::getCount).sum() == bag, "nothing went through the bag");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void shearsRecutACloakAndAreKept(GameTestHelper helper) {
         ItemStack cloak = CloakItem.of(DyeColor.RED);

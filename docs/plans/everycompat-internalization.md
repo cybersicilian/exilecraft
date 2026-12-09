@@ -6,13 +6,19 @@ The qualification limit is `-Xmx8G` allocated to Minecraft. Preserve every curre
 
 [#2866](https://github.com/cybersicilian/exilecraft/issues/2866) tracks the offline cache. The pack assembly uses the pinned Every Compat generator in an isolated, clean run prepared from release inputs. Keep `CACHED` on the client and server. Moonlight reads the captured files at the original provider's priority and regenerates if its normal input fingerprint has changed. The snapshot carries only that provider's files and the native cache fingerprint. Other Moonlight providers retain their own cache validation and missing-cache behavior.
 
-Use a clean instance without Exile Lens or extra mods, copying the exact release jars, installed config and global data packs. Wait for generation to finish and shut down cleanly. For a client that also hosts worlds, start or join a disposable integrated world to produce data as well.
+Use a clean instance without Exile Lens or extra mods, copying the exact release jars, configs and global data packs. Run `prepare` before launching each instance. It verifies the shipped files while their bytes still match the release. NeoForge fills in config defaults during the run. Wait for generation to finish and shut down cleanly before calling `capture` with the corresponding receipt. For a client that also hosts worlds, start or join a disposable integrated world to produce data as well.
 
 ```sh
-python3 pack/tools/everycompat-cache.py capture /path/to/clean-client /path/to/client.zip \
+python3 pack/tools/everycompat-cache.py prepare /path/to/clean-client /path/to/client-receipt.json \
   --side integrated --inputs pack --overrides /path/to/staged-overrides
-python3 pack/tools/everycompat-cache.py capture /path/to/clean-server /path/to/server.zip \
+python3 pack/tools/everycompat-cache.py prepare /path/to/clean-server /path/to/server-receipt.json \
   --side server --inputs pack --overrides /path/to/staged-overrides
+
+# Launch each instance and shut it down after generation finishes.
+python3 pack/tools/everycompat-cache.py capture /path/to/clean-client /path/to/client.zip \
+  --side integrated --inputs pack --overrides /path/to/staged-overrides --receipt /path/to/client-receipt.json
+python3 pack/tools/everycompat-cache.py capture /path/to/clean-server /path/to/server.zip \
+  --side server --inputs pack --overrides /path/to/staged-overrides --receipt /path/to/server-receipt.json
 EVERYCOMP_CLIENT_SNAPSHOT=/path/to/client.zip EVERYCOMP_SERVER_SNAPSHOT=/path/to/server.zip \
   pack/tools/export.sh
 ```

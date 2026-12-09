@@ -10,7 +10,9 @@ import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityHidePayload;
+import com.cybersicilian.exile_core.vanity.VanityItems;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.VanityOutfitPayload;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
 import net.minecraft.client.Minecraft;
@@ -96,6 +98,44 @@ public final class VanityClient {
             if (eyeRoom(screen, s)) eye(g, left + s.x - EYE_OFF, top + s.y + 6, hidden);
         }
         if (screen instanceof InventoryScreen) frame(g, left + Vanity.OFFHAND_X, top + Vanity.BOTTOM_Y, INNER);
+        Rect2i tabs = outfitTabs(screen);
+        if (tabs != null) {
+            int worn = me.getData(Vanity.ITEMS.get()).outfit();
+            for (int o = 0; o < VanityItems.OUTFITS; o++) tab(g, left + tabs.getX() + o * (TAB_W + TAB_GAP), top + tabs.getY(), o, o == worn);
+        }
+    }
+
+    /** The outfit tabs (#2152): small tabs in the strip's top cap, over the head row, one per outfit, marked by pips. */
+    private static final int TAB_W = 8, TAB_H = 5, TAB_GAP = 2, TAB_LIFT = 7;
+
+    /** Where the outfit tabs stand in menu pixels (x, y of the first; width and height of the row), or null when the view has no head row. */
+    private static Rect2i outfitTabs(AbstractContainerScreen<?> screen) {
+        Slot head = null, dye = null;
+        for (Slot s : screen.getMenu().slots) {
+            if (s instanceof VanitySlot v && v.place() == Place.HEAD && v.isActive()) head = s;
+            if (s instanceof DyeSlot d && d.row() == Place.HEAD && d.isActive()) dye = s;
+        }
+        if (head == null) return null;
+        int x = dye == null ? head.x : Math.min(head.x, dye.x);
+        return new Rect2i(x, head.y - TAB_LIFT, VanityItems.OUTFITS * (TAB_W + TAB_GAP) - TAB_GAP, TAB_H);
+    }
+
+    /** One outfit tab: lit while worn, dim otherwise, with one to three pips for its number. */
+    private static void tab(GuiGraphics g, int x, int y, int outfit, boolean worn) {
+        int ink = worn ? 0xFFD8C8A4 : 0xFF5A4A3C, pip = worn ? 0xFF2A2018 : 0xFFA89A84;
+        g.fill(x, y, x + TAB_W, y + TAB_H, 0xFF2A2018);
+        g.fill(x + 1, y + 1, x + TAB_W - 1, y + TAB_H, ink);
+        int pips = outfit + 1, px = x + (TAB_W - (pips * 2 - 1)) / 2;
+        for (int k = 0; k < pips; k++) g.fill(px + k * 2, y + 2, px + k * 2 + 1, y + 3, pip);
+    }
+
+    /** The outfit tab under the pointer, or -1. */
+    private static int tabAt(AbstractContainerScreen<?> screen, double mx, double my) {
+        Rect2i tabs = outfitTabs(screen);
+        if (tabs == null) return -1;
+        int x = (int) Math.floor(mx) - screen.getGuiLeft() - tabs.getX(), y = (int) Math.floor(my) - screen.getGuiTop() - tabs.getY();
+        if (x < 0 || y < 0 || y >= TAB_H || x >= tabs.getWidth() || x % (TAB_W + TAB_GAP) >= TAB_W) return -1;
+        return x / (TAB_W + TAB_GAP);
     }
 
     /** Where a place's eye stands: this far left of its slot, in the strip's inset or gap. */
@@ -144,9 +184,11 @@ public final class VanityClient {
     private static void clickEye(ScreenEvent.MouseButtonPressed.Pre e) {
         AbstractContainerScreen<?> screen = InventoryViews.of(e.getScreen());
         if (screen == null || e.getButton() != 0 || !screen.getMenu().getCarried().isEmpty()) return;
+        int outfit = tabAt(screen, e.getMouseX(), e.getMouseY());
         VanitySlot v = eyeAt(screen, e.getMouseX(), e.getMouseY());
-        if (v == null) return;
-        PacketDistributor.sendToServer(VanityHidePayload.of(v.place()));
+        if (outfit >= 0) PacketDistributor.sendToServer(new VanityOutfitPayload(outfit));
+        else if (v != null) PacketDistributor.sendToServer(VanityHidePayload.of(v.place()));
+        else return;
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
         e.setCanceled(true);
     }
@@ -202,6 +244,13 @@ public final class VanityClient {
         if (!screen.getMenu().getCarried().isEmpty()) return;
         VanitySlot eye = eyeAt(screen, e.getMouseX(), e.getMouseY());
         Player me = Minecraft.getInstance().player;
+        int outfit = tabAt(screen, e.getMouseX(), e.getMouseY());
+        if (outfit >= 0 && me != null) {
+            boolean worn = me.getData(Vanity.ITEMS.get()).outfit() == outfit;
+            Component tip = Component.translatable(worn ? "exile_core.vanity.outfit_worn" : "exile_core.vanity.outfit", outfit + 1);
+            e.getGuiGraphics().renderTooltip(Minecraft.getInstance().font, tip, e.getMouseX(), e.getMouseY());
+            return;
+        }
         if (eye != null && me != null) {
             String row = Component.translatable("exile_core.vanity.row." + eye.place().name().toLowerCase(java.util.Locale.ROOT)).getString();
             Component tip = Component.translatable(Vanity.hidden(me, eye.place()) ? "exile_core.vanity.show" : "exile_core.vanity.hide", row);

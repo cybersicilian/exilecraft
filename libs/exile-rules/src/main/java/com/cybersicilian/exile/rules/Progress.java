@@ -299,11 +299,31 @@ public final class Progress {
 
     /** At 99: back to 15, its perks refunded as offers, a star kept. Character XP already earned stays. */
     public boolean makeLegendary(Skill s, Perks.Constellation c) {
+        return makeLegendary(s, c, SkillRules.LEGENDARY_RESET_LEVEL, false);
+    }
+
+    /**
+     * As {@link #makeLegendary(Skill, Perks.Constellation)}, back to {@code resetLevel} (Overachiever's Teacher's Pet:
+     * 20); with {@code encore} (Overachiever's Encore) the highest branch perk held stays taken and is not refunded.
+     */
+    public boolean makeLegendary(Skill s, Perks.Constellation c, int resetLevel, boolean encore) {
         if (!canMakeLegendary(s) || c.skill() != s) return false;
+        String kept = encore ? encorePerk(c) : null;
+        if (kept != null) perks.remove(kept);
         resetConstellation(c);
+        if (kept != null) perks.add(kept);
         legendary.merge(s, 1, Integer::sum);
-        put(s, XpCurve.xpForLevel(SkillRules.LEGENDARY_RESET_LEVEL));
+        put(s, XpCurve.xpForLevel(resetLevel));
         return true;
+    }
+
+    /** The perk Encore keeps: the held branch node with the highest level (the first such, in table order), or null. */
+    public String encorePerk(Perks.Constellation c) {
+        Perks.Node best = null;
+        for (Perks.Node n : c.nodes()) {
+            if (!n.isRoot() && perks.contains(n.id()) && (best == null || n.level() > best.level())) best = n;
+        }
+        return best == null ? null : best.id();
     }
 
     // --- background ---

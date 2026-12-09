@@ -116,6 +116,10 @@ key.cyberspace.cyberspace_leave_keybind	UNIVERSAL	report
 key.deeperdarker.boost	UNIVERSAL	report
 key.deeperdarker.transmit	UNIVERSAL	report
 key.disable_voice_chat	UNIVERSAL	report
+key.dragon_change_view	UNIVERSAL	jar
+key.dragon_down	UNIVERSAL	jar
+key.dragon_fireAttack	UNIVERSAL	jar
+key.dragon_strike	UNIVERSAL	jar
 key.drop	UNIVERSAL	report
 key.dungeonconfig.open	UNIVERSAL	report
 key.dynamic_fps.toggle_disabled	UNIVERSAL	report

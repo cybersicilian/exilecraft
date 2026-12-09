@@ -173,6 +173,15 @@ exile_core,exile_core:bloodshroom_crate,Bloodshroom Crate,block,4,"Its planks an
 exile_core,exile_core:enderbark_crate,Enderbark Crate,block,8,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:enderbark_planks
 exile_core,exile_core:greenheart_crate,Greenheart Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:greenheart_planks; paced: material-acts
 exile_core,exile_core:tconstruct_skyroot_crate,Skyroot Crate (Neo Tinkers),block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:skyroot_planks
+exile_core,exile_core:maple_crate,Maple Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of autumnity:maple_planks
+exile_core,exile_core:coconut_crate,Coconut Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of fishofthieves:coconut_planks
+exile_core,exile_core:cottonwood_crate,Cottonwood Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of hexalia:cottonwood_planks
+exile_core,exile_core:willow_crate,Willow Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of hexalia:willow_planks
+exile_core,exile_core:charred_crate,Charred Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of immersive_weathering:charred_planks
+exile_core,exile_core:crystal_wood_crate,Crystal Wood Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of trailandtales_delight:crystal_wood_planks
+exile_core,exile_core:grongle_crate,Grongle Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of undergarden:grongle_planks
+exile_core,exile_core:smogstem_crate,Smogstem Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of undergarden:smogstem_planks
+exile_core,exile_core:wigglewood_crate,Wigglewood Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of undergarden:wigglewood_planks
 exile_core,exile_core:aether_skyroot_crafting_stump,Skyroot Crafting Stump (The Aether),block,5,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of aether:skyroot_log
 exile_core,exile_core:pewen_crafting_stump,Pewen Crafting Stump,block,2,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of alexscaves:pewen_log
 exile_core,exile_core:thornwood_crafting_stump,Thornwood Crafting Stump,block,6,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of alexscaves:thornwood_log
@@ -210,6 +219,15 @@ exile_core,exile_core:bloodshroom_crafting_stump,Bloodshroom Crafting Stump,bloc
 exile_core,exile_core:enderbark_crafting_stump,Enderbark Crafting Stump,block,8,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of tconstruct:enderbark_log
 exile_core,exile_core:greenheart_crafting_stump,Greenheart Crafting Stump,block,0,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of tconstruct:greenheart_log
 exile_core,exile_core:tconstruct_skyroot_crafting_stump,Skyroot Crafting Stump (Neo Tinkers),block,1,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of tconstruct:skyroot_log
+exile_core,exile_core:maple_crafting_stump,Maple Crafting Stump,block,1,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of autumnity:maple_log
+exile_core,exile_core:coconut_crafting_stump,Coconut Crafting Stump,block,0,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of fishofthieves:coconut_log
+exile_core,exile_core:cottonwood_crafting_stump,Cottonwood Crafting Stump,block,1,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of hexalia:cottonwood_log
+exile_core,exile_core:willow_crafting_stump,Willow Crafting Stump,block,1,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of hexalia:willow_log
+exile_core,exile_core:charred_crafting_stump,Charred Crafting Stump,block,0,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of immersive_weathering:charred_log
+exile_core,exile_core:crystal_wood_crafting_stump,Crystal Wood Crafting Stump,block,1,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of trailandtales_delight:crystal_wood_log
+exile_core,exile_core:grongle_crafting_stump,Grongle Crafting Stump,block,4,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of undergarden:grongle_log
+exile_core,exile_core:smogstem_crafting_stump,Smogstem Crafting Stump,block,4,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of undergarden:smogstem_log
+exile_core,exile_core:wigglewood_crafting_stump,Wigglewood Crafting Stump,block,4,"A knife used on the top of a log of its wood",,,,keep,core-hook,,#1024 a stump per pack wood (logical completion); act of undergarden:wigglewood_log
 exile_core,exile_core:basket,Basket,item,0,"Sticks and cordage on the stump, or woven withies",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:bow_drill,Bow Drill,item,0,Sticks and cordage on the stump; lights a campfire,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump,,,,keep,none,,#165 Act 0 camp
@@ -688,9 +706,9 @@ twilightforest,enchantment:twilightforest:renewal,Renewal,enchantment,-,Leaves t
 twilightforest,enchantment:twilightforest:destruction,Destruction,enchantment,-,Leaves the pool,,,,cut,none,none,the block and chain is cut (Tinkers hammer) (#2613)
 apothic_attributes,mechanic:apothic_attributes:attributes,Apothic Attributes,mechanic,0,"Attribute library (crit, life steal, armor pierce) that affixes and gems use; Exile Core stats read them",,,,keep,,,
 apothic_attributes,effect:apothic_attributes:*,Apothic potion effects,effect,3,Effects for flasks (alchemy),,,,keep,,,
-apothic_spawners,apothic_spawners:spawner,Spawner (Apothic),block,-,Spawners can't be harvested (silk level -1) or modified,,,,cut,config,fixed world spawners,spawner module cut (decision); ask the pack manifest owner to drop the jar
-apothic_spawners,mechanic:apothic_spawners:modifiers,Spawner modifiers,mechanic,-,All 32 spawner modifier recipes removed,,,,cut,datapack,fixed world spawners,
-apothic_spawners,enchantment:apothic_spawners:capturing,Capturing,enchantment,-,Spawn-egg drops feed spawner farms,,,,cut,,none (no mob farms in a box before Act 7),bridge maps it to nothing
+apothic_spawners,apothic_spawners:spawner,Spawner (Apothic),block,-,Spawners can't be harvested (silk level -1) or modified,,,,cut,none,"none (jar dropped, 2026-12-08)",Ian 2026-12-08: structures place no spawners; the jar is out of the pack
+apothic_spawners,mechanic:apothic_spawners:modifiers,Spawner modifiers,mechanic,-,All 32 spawner modifier recipes removed,,,,cut,none,"none (jar dropped, 2026-12-08)",
+apothic_spawners,enchantment:apothic_spawners:capturing,Capturing,enchantment,-,Spawn-egg drops feed spawner farms,,,,cut,none,"none (jar dropped, 2026-12-08)",bridge maps it to nothing
 create_sa,create_sa:copper_*,Copper tools and armor,item,-,Non-Tinkers gear,,,,cut,datapack,Tinkers tools and armor of the same material,
 create_sa,create_sa:zinc_*,Zinc tools and armor,item,-,Non-Tinkers gear,,,,cut,datapack,Tinkers tools and armor of the same material,
 create_sa,create_sa:brass_*,Brass tools and armor,item,-,Non-Tinkers gear,,,,cut,datapack,Tinkers tools and armor of the same material,

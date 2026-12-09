@@ -9,6 +9,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Supplier;
 import net.minecraft.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -104,10 +106,20 @@ public final class ParallelSteps {
         return Set.copyOf(out);
     }
 
+    /**
+     * The movable step a config name stands for, or null. Matched on the registry path: in 1.21.1
+     * {@code ChunkStatus.getName()} is the whole key ("minecraft:features"), so comparing the file's "features" to it
+     * failed every entry; NeoForge then rewrote the file, its watcher reloaded it, and that repeated every two seconds
+     * while nothing ever moved off the queue.
+     */
     private static ChunkStatus named(String name) {
         String n = name.trim().toLowerCase(Locale.ROOT);
+        if (n.startsWith("minecraft:")) {
+            n = n.substring("minecraft:".length());
+        }
         for (ChunkStatus s : MOVABLE) {
-            if (s.getName().equals(n)) {
+            ResourceLocation key = BuiltInRegistries.CHUNK_STATUS.getKey(s);
+            if (key != null && key.getPath().equals(n)) {
                 return s;
             }
         }

@@ -1,1 +1,2 @@
 simulationDistance:8
+resourcePacks:["vanilla","file/Fluid & Foolish 1.0.1.zip","mod_resources"]

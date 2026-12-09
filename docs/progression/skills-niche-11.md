@@ -16,8 +16,10 @@ Social or Overachiever XP.
 Social's bonus, party XP, is the party's: every member near you earns that much more skill XP (the best Social near
 counts, never several stacked). Overachiever's, legendary XP, is more XP in a skill made Legendary, for the climb back.
 
-The perks and the fixed unlocks are drawn here and wait for their verbs (#2104), as the odd jobs' did (#1821). The XP
-sources and the flat bonuses act now (`skills/Social`, `skills/Overachiever`, hooked in `ExileXp.award`).
+The perks and the fixed unlocks act (#2104): Social's unlocks and Warm Welcome in `skills/SocialUnlocks` (Warm Welcome
+shares the host's map places with Exile Wilderness, charted), its field perks in `SocialFieldPerks` and `AlongsidePerks`;
+Overachiever's in `skills/Overachiever` (Humblebrag's townsfolk in Commons' `world/Humblebrag`; Teacher's Pet and Encore
+through `Progress.makeLegendary`). The XP sources and the flat bonuses are hooked in `ExileXp.award`.
 
 ### Social
 

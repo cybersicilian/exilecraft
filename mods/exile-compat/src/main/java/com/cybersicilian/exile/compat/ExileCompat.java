@@ -19,7 +19,7 @@ public final class ExileCompat {
         modBus.addListener(Snuffed::register);
         if (CompatPatch.COMPACT_BENCHES.active()) {
             modBus.addListener(com.cybersicilian.exile.compat.benches.BenchCushion::register);
-            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.benches.BenchMigrationGameTest.class));
         }
         NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);

@@ -1,0 +1,15 @@
+{
+  "_comment": "Nuclear Science as chemistry's radiochemistry branch (docs/progression/nuclear-science.md, Ian 2026-12-08). Ledger rows in docs/progression/ledger/nuclear.csv cut the rest by output; these drop the kept machines' recipes that a pack owner already does, and the recipes that ran on Electrodynamics' hidden machines (remade at the Chemist's lab and retort).",
+  "remove": [
+    "nuclearscience:fluiditem2item/chemical_extractor/yellowcake_from_rawuranium",
+    "nuclearscience:fluiditem2item/radioactive_processor/plutonium_oxide",
+    "nuclearscience:fluiditem2item/radioactive_processor/actinium225",
+    "nuclearscience:fluiditem2fluid/chemical_mixer/*",
+    "nuclearscience:fluid2item/chemical_crystallizer/*",
+    "nuclearscience:chemicalreactor/*",
+    "nuclearscience:fluiditem2gas/nuclear_boiler/*",
+    "nuclearscience:fluiditem2item/msr_fuel_preprocessor/*",
+    "nuclearscience:item2item/fuel_reprocessor/*",
+    "nuclearscience:item2item/fission_reactor/*"
+  ]
+}

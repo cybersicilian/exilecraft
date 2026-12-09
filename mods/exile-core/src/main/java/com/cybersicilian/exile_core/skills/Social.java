@@ -18,15 +18,26 @@ public final class Social {
     public static final Skill SKILL = Skill.of("social", Skill.Area.ODD, false);
     /** The share of an award's base XP that is Social XP when a party member is near. */
     public static final double SHARE = 0.1;
+    /** Headcount (#2104): from this Social level, party members' health shows on the compass bar. */
+    public static final int HEADCOUNT = 20;
 
     private Social() {}
 
-    /** The XP multiplier the best Social near {@code p} in its party gives every award: 1 with no one near. */
+    /**
+     * The XP multiplier the best Social near {@code p} in its party gives every award: 1 with no one near. An old friend
+     * ({@link SocialUnlocks#oldFriends}) gives theirs from anywhere.
+     */
     public static double lift(ServerPlayer p) {
         double best = 0;
         for (ServerPlayer o : fellowsNear(p)) best = Math.max(best, ExileSkills.bonus(o, "social.party_xp"));
+        for (ServerPlayer o : Fellows.partyAwake(p)) {
+            if (SocialUnlocks.oldFriends(o, p)) best = Math.max(best, ExileSkills.bonus(o, "social.party_xp"));
+        }
         return 1 + best;
     }
+
+    /** Headcount: whether {@code p} sees their party members' health on the compass bar. */
+    public static boolean headcount(ServerPlayer p) { return ExileSkills.level(p, SKILL) >= HEADCOUNT; }
 
     /** After an award of {@code baseXp} to {@code skill}: with a party member near, a share of it trains Social. */
     public static void after(ServerPlayer p, Skill skill, double baseXp) {
@@ -35,7 +46,7 @@ public final class Social {
     }
 
     /** {@code p}'s party members awake within the share range, {@code p} left out. */
-    private static List<ServerPlayer> fellowsNear(ServerPlayer p) {
+    static List<ServerPlayer> fellowsNear(ServerPlayer p) {
         List<ServerPlayer> near = Fellows.partyNear(p, p.position(), CompanyConfig.shareRange());
         return near.subList(1, near.size());
     }

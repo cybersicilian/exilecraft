@@ -90,6 +90,11 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
+        // Outriders scout a town's roads before its invasion is heralded (#2185).
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onServerTick);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onDeath);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onJoin);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onStopping);
         // The Long Toll: a loud enough toll at a town at night calls a summoned invasion, and ends its climb (#1171).
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onSound);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onStopping);

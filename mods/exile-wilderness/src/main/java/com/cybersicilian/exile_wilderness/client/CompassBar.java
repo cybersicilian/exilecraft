@@ -175,6 +175,7 @@ public final class CompassBar {
             float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
             if (Math.abs(rel) <= SPAN) {
                 pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, "ally", fade(rel));
+                if (m.health() >= 0) health(g, column(x0, rel), y0 + HEIGHT / 2 - 6, m.health(), fade(rel));   // Social's Headcount
             }
         }
         // Navigation's own marks: the waymark, where you last died, your bed; and a place somebody pointed you to.
@@ -270,6 +271,13 @@ public final class CompassBar {
             pip(g, 0, 0, kind, a);
             g.pose().popPose();
         };
+    }
+
+    /** Social's Headcount (#2104): a party member's health, a five-pixel bar over their figure, red as it runs low. */
+    private static void health(GuiGraphics g, int x, int y, float share, int alpha) {
+        int a = alpha << 24, full = Math.round(5 * Mth.clamp(share, 0, 1));
+        g.fill(x - 2, y, x + 3, y + 1, a | SHADE);
+        if (full > 0) g.fill(x - 2, y, x - 2 + full, y + 1, a | (share > 0.3f ? 0x8FD06A : WANTED));
     }
 
     /**

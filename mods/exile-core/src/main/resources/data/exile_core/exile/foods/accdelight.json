@@ -215,7 +215,7 @@
     "vitamins": 3,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "stone_brow"
   },
   "accdelight:primordial_stew": {
     "calories": 440,
@@ -225,7 +225,7 @@
     "vitamins": 13,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "stone_brow"
   },
   "accdelight:saurian_roast": {
     "calories": 690,
@@ -235,7 +235,7 @@
     "vitamins": 11,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "sure_foot"
+    "table_effect": "stone_brow"
   },
   "accdelight:tremor_roast": {
     "calories": 280,
@@ -245,7 +245,7 @@
     "vitamins": 9,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "sure_foot"
+    "table_effect": "stone_brow"
   },
   "accdelight:trilocaris_boil": {
     "calories": 340,
@@ -255,7 +255,7 @@
     "vitamins": 15,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "sure_foot"
+    "table_effect": "stone_brow"
   },
   "accdelight:magnetic_marrow_stew": {
     "calories": 390,
@@ -292,7 +292,7 @@
     "vitamins": 7,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "warm_belly"
+    "table_effect": "stone_brow"
   },
   "accdelight:deepsight_broth": {
     "calories": 290,

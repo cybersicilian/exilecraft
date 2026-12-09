@@ -34,7 +34,9 @@ public final class BestiaryCheck implements ResourceManagerReloadListener {
             com.cybersicilian.exile_frontier.moon.MoonFauna.MOONRAM, com.cybersicilian.exile_frontier.moon.MoonFauna.RINGHORN,
             com.cybersicilian.exile_frontier.moon.MoonFauna.AIRLEECH, com.cybersicilian.exile_frontier.moon.MoonFauna.TIDEWRAITH,
             com.cybersicilian.exile_frontier.moon.MoonFauna.MARE_LURKER,
-            com.cybersicilian.exile_frontier.galerider.GaleRiders.GALE_RIDER);
+            com.cybersicilian.exile_frontier.galerider.GaleRiders.GALE_RIDER,
+            com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.SAND_SWIMMER,
+            com.cybersicilian.exile_frontier.dissonance.Shardlings.SHARDLING);
 
     @Override
     public void onResourceManagerReload(ResourceManager manager) {

@@ -70,7 +70,13 @@ public final class CommonsRegistries {
             BLOCK_ENTITIES.register("market_stall", () -> BlockEntityType.Builder.of(com.cybersicilian.exile_commons.world.MarketStallBlockEntity::new,
                     MARKET_STALL.get()).build(null));
 
-    public static final DeferredBlock<TradePostBlock> TRADE_POST = BLOCKS.registerBlock("trade_post", TradePostBlock::new,
+    /** The market board at the town square: today's prices chalked on a slate (#2123). */
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketBoardBlock> MARKET_BOARD = BLOCKS.registerBlock("market_board",
+            com.cybersicilian.exile_commons.world.MarketBoardBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> MARKET_BOARD_ITEM = ITEMS.registerSimpleBlockItem(MARKET_BOARD);
+
+    public static final DeferredBlock<TradePostBlock> TRADE_POST =BLOCKS.registerBlock("trade_post", TradePostBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> TRADE_POST_ITEM = ITEMS.registerSimpleBlockItem(TRADE_POST);
     public static final Supplier<BlockEntityType<TradePostBlockEntity>> TRADE_POST_ENTITY = BLOCK_ENTITIES.register("trade_post",
@@ -158,6 +164,7 @@ public final class CommonsRegistries {
             event.accept(TOWN_LEDGER_ITEM.get());
             event.accept(TRADE_POST_ITEM.get());
             event.accept(MARKET_STALL_ITEM.get());
+            event.accept(MARKET_BOARD_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

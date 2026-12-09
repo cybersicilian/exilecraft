@@ -183,6 +183,8 @@ public final class TownLinks {
             if (l.sea) c.putBoolean("sea", true);
             if (l.surveyed) c.putBoolean("surveyed", true);
             if (l.owed != 0) c.putLong("owed", l.owed);
+            c.putDouble("terrain", l.terrain);
+            if (l.pass) c.putBoolean("pass", true);
             list.add(c);
         }
         return list;
@@ -210,6 +212,14 @@ public final class TownLinks {
             l.trunk = c.getBoolean("trunk");
             l.sea = c.getBoolean("sea");
             l.surveyed = c.getBoolean("surveyed"); // links saved before #1950 are read for open sea again
+            if (c.contains("terrain")) {
+                l.terrain = c.getDouble("terrain");
+                l.pass = c.getBoolean("pass");
+            } else if (l.charted) {
+                Transport.relieve(l, l.heights); // saved before #2206: a charted road's heights are all read
+            } else {
+                l.surveyed = false; // saved before #2206: surveyed again for its ground
+            }
             into.put(key(l.a, l.b), l);
         }
     }

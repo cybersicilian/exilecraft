@@ -102,6 +102,15 @@ public final class Fellows {
         return out;
     }
 
+    /** {@code p}'s party members awake now, anywhere, {@code p} left out. */
+    public static List<ServerPlayer> partyAwake(ServerPlayer p) {
+        List<ServerPlayer> out = new ArrayList<>();
+        party(p).ifPresent(c -> {
+            for (ServerPlayer o : awake(p.server, c)) if (o != p) out.add(o);
+        });
+        return out;
+    }
+
     /** The company's members who are awake now. */
     static List<ServerPlayer> awake(MinecraftServer server, Company c) {
         List<ServerPlayer> out = new ArrayList<>();
@@ -174,6 +183,7 @@ public final class Fellows {
         String key = c.kind() == Kind.HOUSE ? "joined_house" : "joined_party";
         for (ServerPlayer o : awake(who.server, c)) CompanyNet.note(o, key, Characters.name(who), c.name());
         FellowEvents.merge(who.server, c);
+        if (c.kind() == Kind.PARTY) com.cybersicilian.exile_core.skills.SocialUnlocks.welcome(who, awake(who.server, c));   // Warm Welcome
         before.addAll(c.members().stream().map(Member::character).toList());
         refresh(who.server, before);
     }

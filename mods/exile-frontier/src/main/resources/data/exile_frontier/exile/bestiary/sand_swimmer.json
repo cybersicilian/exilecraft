@@ -1,0 +1,56 @@
+{
+  "entity": "exile_frontier:sand_swimmer",
+  "kind": "monster",
+  "act": 3,
+  "level": 240,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "exile_frontier:entities/sand_swimmer",
+  "weaknesses": [
+    "piercing",
+    "blunt"
+  ],
+  "resistances": [
+    "fall"
+  ],
+  "lore": "exile_frontier.bestiary.sand_swimmer.lore",
+  "behaviour": "exile_frontier.bestiary.sand_swimmer.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

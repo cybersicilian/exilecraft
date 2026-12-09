@@ -123,12 +123,14 @@ public final class TownShop {
         if (who != null && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
         // Their mood, and their regard for this customer (Settlement.priceFactor), move their prices (#1801, #2508).
         double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
+        // Exact Change (Precision, #2141): this customer's prices round their way, never the shopkeeper's
+        boolean exact = customer != null && com.cybersicilian.exile_core.skills.Precision.exactChange(customer);
         TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
-        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
+        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup, exact);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null) {
-            offer(stall, s, job.product(), ShopLots.Side.SELLS, markup);
-            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup));
+            offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact);
+            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup, exact));
         }
         check(level, town.get(), stall);
         return stall;
@@ -232,28 +234,28 @@ public final class TownShop {
     /**
      * A specialist's own shop, Terraria style: the town goods they deal in (from its stock), then their wares, each
      * opened by its progression flag and restocked at dawn, then the rewards of the commissions the town has done for
-     * them. {@code price} is this customer's markup with the seller's mood already in it.
+     * them. {@code price} is this customer's markup with the seller's mood already in it; {@code exact}, their Exact Change.
      */
     private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall,
-                                       double price) {
+                                       double price, boolean exact) {
         ResourceLocation id = ResourceLocation.tryParse(p.specialist);
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         if (def == null) return;
         Settlement s = town.settlement;
-        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, price));
+        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, price, exact));
         town.rollWares(s.day);
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
             if (!carries(level, s, ware)) continue;
-            sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price);
+            sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price, exact);
         }
         // Rewards of the commissions this town has done for them, one a day (#486).
         for (Map.Entry<ResourceLocation, Commission> e : Commissions.by(id)) {
             Commission c = e.getValue();
             if (!rewards(level, s, e)) continue;
             ItemStack reward = com.cybersicilian.exile_core.gear.Wares.make(BuiltInRegistries.ITEM.get(c.reward()), c.count());
-            sellWare(stall, town, reward, "commission:" + e.getKey(), 1, c.copper(), price);
+            sellWare(stall, town, reward, "commission:" + e.getKey(), 1, c.copper(), price, exact);
         }
     }
 
@@ -269,11 +271,11 @@ public final class TownShop {
 
     /** One of a specialist's own goods on offer, {@code perDay} a day under {@code key}, at its base price times {@code price}. */
     private static void sellWare(Stall stall, SettlementData.Town town, ItemStack goods, String key, int perDay, long base,
-                                 double price) {
+                                 double price, boolean exact) {
         int left = perDay - town.waresSold.getOrDefault(key, 0);
         if (goods.isEmpty() || left <= 0) return;
         long copper = ShopLots.warePrice(base, Market.priceLevel(), price);
-        List<ShopLots.Coin> coins = ShopLots.cost(copper);
+        List<ShopLots.Coin> coins = ShopLots.cost(copper, exact);
         Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
         MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
         stall.offers().add(o);
@@ -374,15 +376,15 @@ public final class TownShop {
                 && goods(commodity).isPresent();
     }
 
-    private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup) {
+    private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup, boolean exact) {
         if (!deals(s, commodity)) return;
         Commodity c = DailyTick.goods.get(commodity).orElseThrow();
         Item item = goods(commodity).orElseThrow();
         int stack = item.getDefaultMaxStackSize();
         Optional<ShopLots.Lot> lot = side == ShopLots.Side.SELLS
                 ? ShopLots.sells(s.market, c, s.target(c), stack, markup,
-                        com.cybersicilian.exile_commons.economy.TownWants.reserve(s, c))
-                : ShopLots.buys(s.market, c, s.target(c), stack);
+                        com.cybersicilian.exile_commons.economy.TownWants.reserve(s, c), exact)
+                : ShopLots.buys(s.market, c, s.target(c), stack, exact);
         lot.ifPresent(l -> {
             MerchantOffer o = offerFor(l, item);
             stall.offers().add(o);

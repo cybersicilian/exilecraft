@@ -95,6 +95,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
+        com.cybersicilian.exile_core.skills.SocialUnlocks.onWelcome(LandmarkDiscovery::share);   // Social's Warm Welcome (#2104)
         // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);

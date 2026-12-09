@@ -69,6 +69,16 @@ slots in each inventory menu, after the menu's own, so none of its indices move.
 paraglider, Accessories slots, mounts and pets) come later
 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
 
+### Outfits
+
+Three outfits, each a whole look: the nine places, their dyes and which rows are hidden (#2152). Three small tabs in
+the strip's top cap, over the head row, show them by pips (one to three); the lit one is worn, and a click on another
+swaps in one click. The worn outfit goes away whole and the other comes out; nothing passes through the bag, and
+anything the body can't wear goes back to it as for any barred place. The unworn outfits stay in the vanity attachment
+(`VanityItems`, keys `Outfits` and `Outfit`; old saves load as outfit one), so they survive death, relogs and sleeper
+swaps, and the worn one travels with the vanity payload. An armour stand's kit swap (`gear/KitSwap`) trades the worn
+outfit only.
+
 ## Wearable dyes
 
 One item, `exile_core:wearable_dye`, a small vial. Its kind is a data component (`exile_core:dye_kind`, an id in the

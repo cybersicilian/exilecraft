@@ -82,6 +82,7 @@ public final class Characters {
             if (e.getEntity() instanceof ServerPlayer p) applyLevers(p);
         });
         game.addListener(SleeperSwap::onRespawnPosition);
+        OnePattern.init(game);
         game.addListener(Characters::onDamage);
         game.addListener(Characters::onName);
         game.addListener(Characters::onTabName);
@@ -161,6 +162,9 @@ public final class Characters {
 
     /** Whether the character is made; until then the body waits (immune to harm) for the creation screen. */
     public static boolean created(Player p) { return p.getData(DATA).created; }
+
+    /** Whether the character has one pattern only: its first death is final ({@link OnePattern}). */
+    public static boolean onePattern(Player p) { return p.getData(DATA).onePattern; }
 
     /** The character's name: its own, or the account's for a body not yet named. */
     public static String name(Player p) {

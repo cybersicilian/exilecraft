@@ -147,7 +147,7 @@
     "vitamins": 4,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "taut_line"
+    "table_effect": "stone_brow"
   },
   "alexscaves:radgill": {
     "calories": 150,
@@ -194,7 +194,7 @@
     "vitamins": 6,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "green_thumb"
+    "table_effect": "stone_brow"
   },
   "alexscaves:stinky_fish": {
     "calories": 100,

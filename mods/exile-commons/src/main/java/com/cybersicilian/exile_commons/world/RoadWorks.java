@@ -56,8 +56,8 @@ public final class RoadWorks {
     private static final java.util.Map<String, java.util.concurrent.CompletableFuture<Survey>> PLANNING =
             new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** A link's route and whether it crosses open sea. */
-    private record Survey(Route route, boolean sea) {
+    /** A link's route, whether it crosses open sea, and its ground (#2206). */
+    private record Survey(Route route, boolean sea, Transport.Relief relief) {
     }
 
     private RoadWorks() {
@@ -123,9 +123,12 @@ public final class RoadWorks {
             Route known = link.route;
             PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(() -> {
                 Route r = known != null ? known : RoutePlanner.plan(ax, az, bx, bz, ground, metric, seed);
-                return new Survey(r, RoutePlanner.crossesSea(r, ground));
+                int[] relief = new int[r.size()];
+                for (int i = 0; i < relief.length; i++) relief[i] = ground.height(r.x(i), r.z(i));
+                return new Survey(r, RoutePlanner.crossesSea(r, ground), Transport.relief(r, relief));
             }, net.minecraft.Util.backgroundExecutor())
-                    .exceptionally(e -> new Survey(known != null ? known : Route.straight(ax, az, bx, bz), false)));
+                    .exceptionally(e -> new Survey(known != null ? known : Route.straight(ax, az, bx, bz), false,
+                            Transport.Relief.FLAT)));
             return false;
         }
         if (!job.isDone()) return false;
@@ -133,6 +136,8 @@ public final class RoadWorks {
         Survey survey = job.join();
         link.route = survey.route();
         link.sea = survey.sea() && !link.charted;
+        link.terrain = survey.relief().terrain();
+        link.pass = survey.relief().pass();
         link.surveyed = true;
         return true;
     }
@@ -263,6 +268,7 @@ public final class RoadWorks {
         if (!known || link.signA == Transport.Link.NO_SIGN || link.signB == Transport.Link.NO_SIGN) return;
         List<BlockPos> points = new ArrayList<>(r.size());
         for (int i = 0; i <= last; i++) points.add(new BlockPos(r.x(i), h[i], r.z(i)));
+        Transport.relieve(link, h); // the road as built, every height read
         network.chart(level, points, new RoadNetwork.End(a.settlement.name, BlockPos.of(link.signA)),
                 new RoadNetwork.End(b.settlement.name, BlockPos.of(link.signB)));
         link.charted = true;

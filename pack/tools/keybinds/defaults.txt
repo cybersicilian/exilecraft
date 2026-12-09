@@ -520,3 +520,8 @@ quark.keybind.transfer_insert:key.keyboard.unknown
 simulated.keyinfo.rotate_mode:key.keyboard.tab
 simulated.keyinfo.scroll_down:key.keyboard.unknown
 simulated.keyinfo.scroll_up:key.keyboard.unknown
+# Ice and Fire CE (2026-12-07), from scan_jars.py --missing (#2219): the mod's constant defaults, read before a game report.
+key.dragon_change_view:key.keyboard.f7
+key.dragon_down:key.keyboard.x
+key.dragon_fireAttack:key.keyboard.r
+key.dragon_strike:key.keyboard.g

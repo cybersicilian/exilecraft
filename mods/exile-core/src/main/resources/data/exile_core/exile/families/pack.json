@@ -6371,10 +6371,13 @@
               "item": "autumnity:maple_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:maple_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:maple_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/autumnity/maple_drying_rack"
@@ -6457,10 +6460,13 @@
               "item": "fishofthieves:coconut_chest_boat"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:coconut_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:coconut_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/fishofthieves/coconut_drying_rack"
@@ -6551,10 +6557,13 @@
               "item": "hexalia:cottonwood_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:cottonwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:cottonwood_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/hexalia/cottonwood_drying_rack"
@@ -6645,10 +6654,13 @@
               "item": "hexalia:willow_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:willow_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:willow_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/hexalia/willow_drying_rack"
@@ -6687,10 +6699,13 @@
               "item": "immersive_weathering:charred_fence_gate"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:charred_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:charred_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/immersive_weathering/charred_drying_rack"
@@ -6765,10 +6780,13 @@
               "item": "trailandtales_delight:crystal_wood_chest_boat"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:crystal_wood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:crystal_wood_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/trailandtales_delight/crystal_wood_drying_rack"
@@ -6859,10 +6877,13 @@
               "item": "undergarden:grongle_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:grongle_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:grongle_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/undergarden/grongle_drying_rack"
@@ -6953,10 +6974,13 @@
               "item": "undergarden:smogstem_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:smogstem_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:smogstem_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/undergarden/smogstem_drying_rack"
@@ -7047,10 +7071,13 @@
               "item": "undergarden:wigglewood_sapling"
             },
             "crafting_stump": {
-              "open": "#1468"
+              "item": "exile_core:wigglewood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
-              "open": "#1468"
+              "item": "exile_core:wigglewood_crate"
             },
             "drying_rack": {
               "item": "everycomp:tf/undergarden/wigglewood_drying_rack"

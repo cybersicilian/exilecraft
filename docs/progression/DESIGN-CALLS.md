@@ -10315,3 +10315,189 @@ out because a despawn would strand them. Defaults taken:
   syllable onset + vowel + coda), and only then one syllable more. Over the Studio's four palettes the short words'
   mean length fell from 3.5 to 2.7 letters (longest 7 to 5), and nothing needs the Studio's old longer-lemma fallback.
   Words already coined keep their forms: a list's `[coined]` section holds them.
+
+## Alchemy scheme: the whole map stays, crowded icons give way to dots (#2109)
+
+- **Default taken for Ian's open choice** (follow the bottle, a zoom key, or keep the whole map): keep the whole map
+  and no new key, but no icon is ever hidden under another. Nearest the bottle first (the effect being steered for
+  before all), each known effect gets its 16 px icon unless an icon already placed sits within 13 px; the ones crowded
+  out show as ink dots on a speck of paper (`SchemeOverlay.icons`). The overview stays, the icons where you are working
+  all read, and nothing costs a press. A follow-the-bottle view would need the baked sheet and its fog re-cut around a
+  moving centre; it stays open as a later step if dots prove too little in play.
+
+## Drained water: lakes never stand as walls over lower water; shores take their water's climate (#2218)
+
+- **A lake beside lower planned water gets a levee of local ground** (`Carve.stepDown`): where a lake's still water
+  meets a column whose planned water is lower (another lake, or a stream reach below), the open side is filled with
+  ground down to the lower water, in whichever order the two chunks are carved. Streams keep stepping down by spills
+  and falls; only still lake water is walled. An outlet stream a block below its lake is dammed at the top block, not
+  spilled: with finite water a running lake edge would drain the lake.
+- **Within two blocks of planned water a cactus stays only if the water's biome is dry, a snow layer only if it is
+  cold enough to snow at the water** (`Shores.tidy`, read at the nearest water column's surface). Unconfirmed which
+  pass put them on Ian's swamp shore; this removes them whatever placed them.
+
+## No monster spawners in structures; Apothic Spawners dropped (Ian, 2026-12-08)
+
+Ian: "get rid of all mob spawners in all structures (the specifically vanilla ones), and related content (apothic,
+maybe?)".
+
+- **World generation never places a `minecraft:spawner`**, in any structure or feature from any mod (YUNG's and
+  Trek's dungeons, mineshafts, Nether fortresses, the stronghold's portal room, modded towers): every block placed
+  during generation passes `WorldGenRegion#setBlock`, where `world/NeverGenerates` (`mixin/world/NeverGeneratesMixin`)
+  turns a block in `#exile_core:never_generates` into air. Not the structure rewrites: YUNG's mineshaft rooms set
+  their spawners with a raw `setBlock` the rewrites never see. Code that fills a spawner's mob afterwards checks
+  `instanceof SpawnerBlockEntity` (vanilla, YUNG's) and skips it.
+- **Vanilla's cave dungeons are removed** (`neoforge/biome_modifier/no_monster_rooms.json`): without the spawner they
+  would be two chests in a mossy box.
+- **Cave spiders keep a home**: they came only from mineshaft spawners (and the Tinkers cave spider head from them),
+  so inside a mineshaft's pieces they join the monsters that already spawn there (`exile/structure_spawns/mineshafts.json`,
+  `world/StructureSpawns`, NeoForge's potential-spawns event). Not a structure spawn override: that replaces the
+  whole list, and Ian wants every other mob to keep spawning there.
+- **Apothic Spawners is out of the pack** (an optional dependency of Apotheosis; its spawner was already
+  unharvestable and its modifiers cut).
+- **Kept:** trial spawners and their finite trials (#2504: "specifically vanilla" read as the monster spawner
+  block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
+  for a spawner some mod's own feature code still places.
+
+## Caravans feel the ground and the winter (#2206, seasons N4)
+
+- **The ground's toll is the route's climb.** `Transport.relief` sums the height gained and lost along the route's
+  points per block walked; travel is `1 + 4 x` that, at most 3x (a road rising one block in eight takes half as long
+  again). Read from the terrain generator's heights when the route is surveyed (`RoadWorks.plan`), and from the laid
+  road's own heights once it is charted. A river bed under a ford counts as a dip, so fords cost a little too; swamps
+  are not read on their own (no second survey).
+- **Only feet climb.** Trails and roads pay the ground; boats, sea lanes and rails don't (graded, or on water).
+- **Winter flattens by swing, as the yields do.** In a town's winter (Frost to Hunger) a trail goes at `1 - 0.5 x
+  swing` of its pace and a road at `1 - 0.25 x swing`; the slower end of the two sets the pace. A river freezes
+  above swing 0.5 and sends no caravan; a sea lane never freezes; rails run all year.
+- **A pass is any route with a point at or above the snow line (y 256, the cloud line, #1888).** It is shut all
+  winter, whatever the swing: above the cloud line it snows everywhere.
+
+## The notice board is a world board (#2146, #1365)
+
+- **The Legends board is the one notice board.** `supplementaries:notice_board` was decor only (no code read it);
+  it is cut with `replaced_by exile_legends:notice_board`, and the settler and Starwatch capital palettes place
+  Legends' board.
+- **Cards, not a page.** Using the board stands the town's asks up on it (the card rack's look): relief first, then
+  the reeve's asks while the town has a reeve, then the watch's wanted notices (a paper card each, read only). A card
+  is the goods' picture and how many are still wanted, lit while you carry some.
+- **Pick takes, sneak-pick hands in.** Taking an ask puts it in the quest tracker (`Asks.Held`) until it is met or
+  lapses; sneak-picking hands in everything you carry for that ask, stack by stack. Using the board with the goods in
+  hand still delivers at once, as before (fewer clicks).
+- **Not yet:** the census board stays a plain read; it becomes the fourth board once a townsperson has a picture
+  (their trade's tool) to hang.
+
+## Kit swap at an armour stand (#2192)
+
+- **What swaps:** the four armour pieces (worn on the stand, where they show), every Curios slot but the hidden
+  `fused` mirrors (pool, shield, back, ammo, spellbook, perk slots), and all vanity rows with their dyes. Hands and the
+  bag stay yours.
+- **The stand keeps its accessories and looks in its own data** (`exile_kit`), one kit per stand. A broken stand
+  drops them with its armour; an unloaded one keeps them.
+- **Nothing lost, nothing doubled.** A piece you can't wear where the stand keeps it (a barred vanity place, a pool
+  slot you haven't opened, a cursed-on helmet of yours) stays where it is on both sides.
+- **Any armour stand**, vanilla's or Tinkers' (if theirs is a vanilla stand underneath), but never the mirage brew's
+  double.
+
+## Verbs for Social, Overachiever, Precision and Photographic Memory (#2104, #2140, #2141)
+
+- **Encore** keeps the highest-level branch perk you hold in the skill made Legendary (the first in table order on a
+  tie); it is not refunded as an offer. No picker: one fewer click, and the perk worth most is the one you'd keep.
+- **Warm Welcome** shares the host's map places (Exile Wilderness's landmark record) as *charted* entries, so the
+  joiner still finds each place, with its bell and credit, when they walk in.
+- **Measure Twice** reads "wastes 10% less" as a 10% chance each ingredient in a brew, or each unit a chemist's batch
+  takes, is not used up; a dropped ingredient spared comes back to the hand, not into the pot.
+- **Exact Change** rounds each copper, and each coin step, the customer's way at market stalls and shops.
+- **Photographic Memory** keeps only books read after taking it, in the Ledger's library as kind "written"; the
+  pages open as plain text there (the Ledger is UI, outside Reading's legibility).
+
+## Mods asked for 2026-12-08 (Ian)
+
+1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").
+   Client only; `config/DistantHorizons.toml` draws far terrain only from chunks that exist (`PRE_EXISTING_ONLY`) on 2
+   threads at half duty. Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
+   hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above.
+2. **Seamless Ores** is Ian's "Universal Ores" (card). Look only; it must never move ore off the globe's table (#2878).
+3. **Vampirism and Werewolves are afflictions** (card): caught in play on top of any species, never a creation pick;
+   their progress through our skills, their clans and hunters as factions, their looks through the one character
+   engine (#2881).
+4. **Punchy! and Punchy! Moves season every system** ("fan out and season the animation improvements across all
+   systems"). Systems call Exile Core's `anim/Moves` (moment, condition, play) and never name an animation mod;
+   clips live in Exile Core per lane (docs/animation.md, #2883-#2886). Fluid & Foolish is the base set, below our
+   clips. Not Enough Animations' overlap is decided in #2883.
+5. **The Roads More Travelled with Via Romana** ("interact this with via romana"): worn ground is a road block for
+   Via Romana charting and for `exile_core:roads`, so desire lines become roads a player can chart. Charted roads
+   keep their wear and traders wear their routes in (#2887).
+6. **The Sift, Burnt, Confluence** added; each gets a verdict pass by the content rules (#2879, #2880, #2882).
+
+## Nuclear Science: chemistry's radiochemistry branch (#2889)
+
+1. **Added as one extension of chemistry** (Ian, 2026-12-08: "add this for nuclear stuff as one extension of the
+   chemistry system"), and by card **the radiochemistry branch**: its chemistry machines join the Chemistry skill's
+   nuclear end (Act 8, Chemistry 55-60; iodine at Chemistry 40); its reactors, accelerator, fusion, RTG, hazmat,
+   radiation, antimatter and dark matter are cut or merged into the HBM port, Oritech and Exile Core. Design:
+   [nuclear-science.md](nuclear-science.md).
+2. **Kept verbs:** extract heavy water (a second, Earth-bound deuterium road beside CelesTech, rule 13); dissolve
+   radioactive matter in acid (thorium to thorianite for #2782, contaminated soil and wood washed); block uptake
+   (iodine tablet, before a dose, beside the cure brew after one); decontaminate by hand (foam) and on power (fallout
+   scrubber), the tools HBM's land contamination lacked; shield a room you can see out of (lead-lined glass).
+3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
+   Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
+   wire grid (power ladder).
+
+## One-pattern sleepers, outfit tabs and cuisine verbs (2026-12-08, agent defaults, #2193, #2152, #2191)
+
+1. **A lost pattern makes a new sleeper at once (agent default, #2193).** Options: (a) on the respawn the body waits in
+   the pod for the creation sheet, as at a first login; (b) open the register and let the account wake a kept sleeper
+   instead. Took (a): it needs no swap from a body that has no sleeper left, and the sheet is where the box is. A kept
+   sleeper is still woken from any pod afterwards. Overturn to (b) in `Sleepers.patternLost`.
+2. **Outfits are three and only the vanity's (agent default, #2152).** Three tabs marked by pips; each outfit is the
+   nine places, their dyes and hidden rows; armour and accessories stay with the armour-stand kit swap (`KitSwap`), which
+   trades the worn outfit only. The townsfolk's wardrobe pages (folk.py) don't share the format: they dress whole folk,
+   not a player's kept looks. Option: more tabs by raising `VanityItems.OUTFITS`.
+3. **A kitchen's verb beats the dish's name (agent default, #2191).** Sixteen kitchens give one of six new verbs to all
+   their complex dishes (`dish_stats.CUISINE_EFFECTS`); the rest keep the six name verbs. Each new verb was checked
+   against the brew descriptions: the first drafts "no knockback in the surf" and "the undead don't notice you" were
+   dropped for the Steadfast flask and Lich's draught, so Sea Legs is no nausea and Grave Blood is no wither. Bee
+   Friend (bees never attack) sits beside the Hive draught (bees follow and pollinate) and Thorn Walk (no thorn damage)
+   beside the Surefoot draught (full speed through bushes) as different verbs. Strong Gut sits beside the Iron Stomach
+   boon without overlap (the boon stops a meal's hunger; the dish stops spoilage sickness); Grave Blood overlaps the
+   Stone Flesh species verb on wither only. Pam's two food files still carry no table effects on their 409
+   complex dishes (left for the Pam's lane; `refine_foods.py --effects` names them).
+
+
+## Outriders, the sand-swimmer and mob variants: lane defaults (#2182, #2183, #2185, 2026-12-08)
+
+- **Outriders (#2185).** A tailed outrider still counts as a report (the Muster comes sooner), but its camp is built and goes on the follower's atlas, and every herald after a report comes from the camp's side: knowledge for time. A kill holds the herald three days and cancels one report. Up to three reports raise the herald's chance by half each. Stand-in: a pillager on foot, its target goals removed.
+- **Sand-swimmer (#2183).** Footfall (a moving player) draws it; standing still does not, the Mare Lurker's opposite. A breach on a cue (stone underfoot, a piston, a bass-drum note block) strands it 6 s with its maw open. Sandstorms let every spawn roll through, clear air one in three, set in its spawn placement rather than a `weather` spawn rule (which would forbid it outside storms).
+- **Mob variants (#2182).** The Seal is `killed/minecraft:ender_dragon` (Commons' boss-kill flag). Starborn's table is shard shot, souring bolt, climb and frenzy (the turn-when-hurt trick); Dissonant's is shard shot, split, souring bolt, climb, two traits after the Seal. Only natural spawns of hostile, non-boss mobs roll. The shard and bolt fly as plain no-pickup arrows until they have their own projectiles.
+
+## Market board: dawn prices, short first, glut in shade (2026-12-09, agent default, #2123)
+
+The market board shows the prices the town posted at dawn (`economy/PriceBook`), not live ones, so it reads as "today's
+prices" and its arrow compares two dawns; a slip copied at the board still takes the price of the moment. A good is
+short below 70% of the stock the town wants (`ShortWord.BELOW`, the same line its people complain at) and glutted
+above 1/0.7 of it. The board has two states per card, lit and shade, so short goods lead the board and glutted ones
+hang in shade at its end; the hovered line names the mark in words. Read only: picking a card does nothing.
+
+## Not Enough Animations cut (#2883, 2026-12-09)
+
+1. **Cut, not trimmed.** Punchy! Moves poses the same third-person arms Not Enough Animations did (eating, drinking,
+   maps, lanterns, climbing, crawling, riding, cold), and two mods writing one player model fight frame to frame.
+   What NEA was kept for, "friends see you holding the Ledger or a map", Moves does from shared state on every
+   client (maps by its `map_view`); the Ledger is a screen, which neither mod shows to others. Nothing it did is
+   left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
+2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
+   Third-person clips come from Moves' compat files only, as Moves has no Java API.
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
+
+## Not Enough Animations cut (#2883, 2026-12-09)
+
+1. **Cut, not trimmed.** Punchy! Moves poses the same third-person arms Not Enough Animations did (eating, drinking,
+   maps, lanterns, climbing, crawling, riding, cold), and two mods writing one player model fight frame to frame.
+   What NEA was kept for, "friends see you holding the Ledger or a map", Moves does from shared state on every
+   client (maps by its `map_view`); the Ledger is a screen, which neither mod shows to others. Nothing it did is
+   left without a home, so no trimmed config is kept. `pack/mods/not-enough-animations.pw.toml` removed.
+2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
+   Third-person clips come from Moves' compat files only, as Moves has no Java API.
+3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
