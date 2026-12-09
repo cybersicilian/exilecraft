@@ -63,6 +63,9 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
         com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
+        com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();

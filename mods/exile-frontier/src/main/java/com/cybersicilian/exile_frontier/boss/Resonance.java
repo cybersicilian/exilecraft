@@ -67,6 +67,19 @@ public final class Resonance extends SavedData {
         return mode(server) == Mode.HOLLOW;
     }
 
+    /** Suffix of a boss's kill flag for its first kill in Dissonant or Hollow, read by its Dissonant-only drop. */
+    public static final String DISSONANT_KILL = "/dissonant";
+
+    /**
+     * {@link #bossFell(MinecraftServer)} for a boss with a kill flag: in Dissonant or Hollow it also sets
+     * {@code flag + "/dissonant"}, so the boss's loot table can tell its first Dissonant kill from a repeat (#1019).
+     * Call it after {@code super.die}, as the plain flag is, so the kill being looted still reads as the first.
+     */
+    public static void bossFell(MinecraftServer server, String flag) {
+        if (dissonant(server)) com.cybersicilian.exile_frontier.foundry.FoundryData.get(server).setFlag(flag + DISSONANT_KILL);
+        bossFell(server);
+    }
+
     /** Called when any Frontier boss dies: the mode can no longer be lowered until it next changes. */
     public static void bossFell(MinecraftServer server) {
         Resonance r = get(server);

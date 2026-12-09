@@ -586,7 +586,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG); // and its Dissonant kill, for Updraft (#1019)
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.gale_orrery.defeated"), false);
         }
