@@ -72,6 +72,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.stoneworks.StoneRegistry.init(modBus);   // the stone ladder's hand and crank rungs (#2335)
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
+        com.cybersicilian.exile_core.world.CoreRoomTraits.init();   // what grow, clean and cold rooms add to a room's traits
         com.cybersicilian.exile_core.house.RoomCards.init();   // the room you stand in, its owner and uses, for the room panel
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);

@@ -11342,3 +11342,35 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 3. **Smother counts at most 10 seconds of fire** (15 extra damage), so a target that stood in lava doesn't take a one-hit kill. It puts out only fire the target had before the hit, so it doesn't undo Tinkers' Fiery on the same swing.
 4. **Brittle Cast's mark is on the target**, so a group's Brittle Cast hits share it. "Doused" means a snowball hit or a splash of water within 4 blocks in the last 3 seconds.
 5. **Updraft goes on boots only**: the pack has no Tinkers wings to set it in.
+
+## Room detection, more room types and the room card's redesign (2026-12-09, Ian's cards and agent defaults)
+
+Ian's cards: every proposed group of types (workroom families; greenhouse and clean room; apiary and cold store; the
+home rooms with new verbs), every part of the card mockup (`docs/mockups/room-card.html`), and dug tunnels named a
+Mine. The rest are agent defaults, each a constant:
+
+1. **A specialised type counts as its parent for a town** (`RoomType.parent`): smithy, joinery, laboratory, weaving room
+   and clean room are workshops; the apothecary a clinic; greenhouse, apiary and stable farmhouses; the cold store a
+   storehouse; the library a study. So a town's smith still has a workplace when their room reads as a smithy.
+2. **Mine:** at least 50% of its walls bare ground and 60% of its floor no more than two blocks across
+   (`RoomTypeRules.MINE_MIN_ROUGH`, `MINE_MIN_NARROW`). It outranks a miner's chest and torch. It is never offered as
+   something a room could become.
+3. **Library:** six bookshelves at least (`LIBRARY_MIN_SHELVES`); fewer is the study's. **Dining room:** a table, two
+   seats and no bar. **Greenhouse:** four crops under enough lit grow lamps, or under eight panes of glass.
+   **Stable:** two animals in the room. **Bathroom:** a sink (the pack's only toilets are Decocraft's paper rolls).
+4. **The card's grade** is the Realtor's where a home's room was assessed, else the `Aesthetics.Grade` whose points
+   `RoomScore.total()` reaches, on the same scale. To tune.
+5. **"Also reads as"** shows when the runner-up scores 75% of the room's own type or more (`RoomTypeNeeds.CLOSE_SHARE`).
+   An untyped room's card stays open with its nearest type's checklist; leaving something out (no bar, small enough,
+   a light kept) never lists a type on its own.
+6. **The outline** traces the floor's edge for 1.5 s and fades over 0.5 s, only when you enter a different room (not
+   when its warmth changes), seen by you alone; `outline = false` in `exile_core-room_panel.toml` turns it off.
+7. **The card stays in a doorway** of the room it showed, instead of going off and on.
+8. **The Ledger's rooms table** gets its search line and two icon filters (lacking, counted in full) from five rooms
+   up, scrolls instead of cutting rooms off, and sorts by a click on a heading (again for best first).
+9. **The home rooms' verbs** (`house/RoomUses`), each through a system that already exists: a table effect eaten in a
+   dining room lasts 1.5 times as long (`FoodEvents`); a book first read in a library pays Reading twice
+   (`NicheMakes.read`); a sink in a bathroom washes off grime and Soiled with plain water, where elsewhere only soap
+   or rain does (`Grime`); an animal fed in a stable stays fed two days instead of one (`Livestock`, `Husbandry.fed`
+   with days). The player's room comes from their room card while it stands, else one scan; an animal's, one scan
+   per meal.

@@ -108,7 +108,14 @@ public final class NicheMakes {
         if (!NicheActs.real(player)) return;
         var written = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
         String key = written != null ? "book:" + written.title().raw() + "/" + written.author() : item(book).toString();
-        if (firstTime(player, READ_KEY, key)) NicheActs.credit(player, READ, item(book), 0);
+        if (!firstTime(player, READ_KEY, key)) return;
+        // In a library a first read pays twice (house/RoomUses, 2026-12-09).
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            double scale = com.cybersicilian.exile_core.house.RoomUses.reading(sp);
+            com.cybersicilian.exile_core.data.ActXpTable.award(sp, READ, item(book), 0, s -> scale);
+        } else {
+            NicheActs.credit(player, READ, item(book), 0);
+        }
     }
 
     /**

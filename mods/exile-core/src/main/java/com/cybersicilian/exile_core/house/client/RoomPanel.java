@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.house.client;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.house.RoomCard;
-import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
 import java.util.List;
@@ -11,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.bus.api.IEventBus;
@@ -28,10 +26,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * ({@link RoomGlyphs}).
  */
 public final class RoomPanel {
-    private static final int MARGIN = 4, PAD = 7, ICON = 10, ROW = 12, GAP = 6, MAX_W = 220;
+    private static final int MARGIN = 4, PAD = 7;
     /** How long the card stays open after it changes, how long it takes to fold, and to come in. */
     private static final long OPEN_MS = 7000, FOLD_MS = 250, IN_MS = 200;
-    private static final int GOOD = Dusk.UNCOMMON, LACK = 0xD86A5A;
     /** Under the banner: below the compass bar and the GPS line ({@code CompassBar}: 3 + 11 + 4 + 10), and boss bars. */
     private static final int UNDER_TOP = 30;
     /** The lowest boss bar's bottom this frame (vanilla draws them before the HUD layers above all). */
@@ -49,6 +46,7 @@ public final class RoomPanel {
         });
         RoomGlyphs.init(modBus);
         RoomPanelConfig.register();
+        RoomOutline.init();
     }
 
     /** The card as it shows this frame: which, open or folded, how opaque. */
@@ -65,7 +63,8 @@ public final class RoomPanel {
         if (age >= OPEN_MS && RoomPanelConfig.folded() == RoomPanelConfig.Folded.VANISH)
             alpha = Math.round(alpha * Mth.clamp(1f - (age - OPEN_MS) / (float) FOLD_MS, 0f, 1f));
         if (alpha <= 8) return null;
-        return new Shown(card, age < OPEN_MS + FOLD_MS / 2 || card.facts().isEmpty(), alpha);
+        // An untyped room keeps its checklist open: what it could become is the point of the card there.
+        return new Shown(card, age < OPEN_MS + FOLD_MS / 2 || card.facts().isEmpty() || RoomCardLines.untyped(card), alpha);
     }
 
     /**
@@ -84,22 +83,27 @@ public final class RoomPanel {
         Shown s = shown(mc);
         if (s == null) return;
         Rect2i at = place(g.guiWidth(), size(mc.font, s));
-        if (s.open()) open(g, mc.font, s.card(), at, s.alpha());
-        else folded(g, mc.font, s.card(), at, s.alpha());
+        DuskArt.panel(g, at.getX(), at.getY(), at.getWidth(), at.getHeight(), s.alpha());
+        int x = at.getX() + PAD, y = at.getY() + PAD, w = at.getWidth() - PAD * 2;
+        for (RoomCardLines.Row r : rows(s)) {
+            r.draw(g, mc.font, x, y, w);
+            y += r.height();
+        }
+    }
+
+    /** The card's rows as it shows: open or folded. */
+    private static List<RoomCardLines.Row> rows(Shown s) {
+        return s.open() ? RoomCardLines.open(s.card()) : RoomCardLines.folded(s.card());
     }
 
     /** The card's width and height, open or folded. */
     private static int[] size(Font font, Shown s) {
-        RoomCard card = s.card();
-        Component name = name(card.room());
-        if (s.open()) {
-            int w = Math.max(font.width(name), font.width(card.owner()));
-            for (RoomCard.Fact f : card.facts()) w = Math.max(w, ICON + 3 + font.width(f.line()));
-            return new int[] {Math.min(MAX_W, w) + PAD * 2, PAD * 2 + 10 + 10 + (card.facts().isEmpty() ? 0 : 4 + card.facts().size() * ROW)};
+        int w = 0, h = 0;
+        for (RoomCardLines.Row r : rows(s)) {
+            w = Math.max(w, r.width(font));
+            h += r.height();
         }
-        int row = -GAP;
-        for (RoomCard.Fact f : card.facts()) row += ICON + (f.figure().isEmpty() ? 0 : 2 + font.width(f.figure())) + GAP;
-        return new int[] {Math.max(font.width(name), row) + PAD * 2, PAD * 2 + 10 + ROW};
+        return new int[] {Math.min(RoomCardLines.MAX_W, w) + PAD * 2, h + PAD * 2};
     }
 
     /** The card's place for its {@code size}, as the player's placement puts it on a screen {@code guiWidth} wide. */
@@ -110,58 +114,4 @@ public final class RoomPanel {
         return new Rect2i((guiWidth - w) / 2, DuskBanner.below(top), w, h);
     }
 
-    /** The full card: name, owner, then each fact's icon and line. */
-    private static void open(GuiGraphics g, Font font, RoomCard card, Rect2i at, int alpha) {
-        Component name = name(card.room());
-        int x = at.getX(), y = at.getY();
-        DuskArt.panel(g, x, y, at.getWidth(), at.getHeight(), alpha);
-        int tx = x + PAD, ty = y + PAD;
-        g.drawString(font, name, tx, ty, DuskArt.opaque(Dusk.HEADING), false);
-        g.drawString(font, card.owner(), tx, ty + 10, DuskArt.opaque(Dusk.MUTED), false);
-        ty += 24;
-        for (RoomCard.Fact f : card.facts()) {
-            icon(g, f.icon(), tx, ty);
-            g.drawString(font, font.substrByWidth(f.line(), MAX_W - ICON - 3).getString(), tx + ICON + 3, ty + 1, DuskArt.opaque(colour(f.tone())), false);
-            ty += ROW;
-        }
-    }
-
-    /** Folded: the name, then the facts as icons with their figures. */
-    private static void folded(GuiGraphics g, Font font, RoomCard card, Rect2i at, int alpha) {
-        Component name = name(card.room());
-        List<RoomCard.Fact> facts = card.facts();
-        int x = at.getX(), y = at.getY();
-        DuskArt.panel(g, x, y, at.getWidth(), at.getHeight(), alpha);
-        int tx = x + PAD, ty = y + PAD;
-        g.drawString(font, name, tx, ty, DuskArt.opaque(Dusk.HEADING), false);
-        ty += 11;
-        for (RoomCard.Fact f : facts) {
-            icon(g, f.icon(), tx, ty);
-            tx += ICON;
-            if (!f.figure().isEmpty()) {
-                g.drawString(font, f.figure(), tx + 2, ty + 1, DuskArt.opaque(colour(f.tone())), false);
-                tx += 2 + font.width(f.figure());
-            }
-            tx += GAP;
-        }
-    }
-
-    private static int colour(RoomCard.Tone tone) {
-        return switch (tone) {
-            case GOOD -> GOOD;
-            case LACK -> LACK;
-            case PLAIN -> Dusk.TEXT;
-        };
-    }
-
-    /** A fact's glyph (or its stand-in item) drawn {@link #ICON} wide. */
-    private static void icon(GuiGraphics g, ResourceLocation id, int x, int y) {
-        RoomGlyphs.draw(g, id, x, y, ICON);
-    }
-
-    /** The room typer's name for the type, as the Ledger's Home page writes it. */
-    private static Component name(String type) {
-        return Component.translatableWithFallback("exile_core.room." + type,
-                type.isEmpty() ? "?" : Character.toUpperCase(type.charAt(0)) + type.substring(1).replace('_', ' '));
-    }
 }

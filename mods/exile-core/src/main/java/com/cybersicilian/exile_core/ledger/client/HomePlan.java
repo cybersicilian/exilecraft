@@ -37,7 +37,13 @@ final class HomePlan {
             Map.entry("shop", 0xFFE2CF82), Map.entry("study", 0xFFA6BBCF), Map.entry("shrine", 0xFFBFCDE2),
             Map.entry("clinic", 0xFFCFE2D3), Map.entry("guardhouse", 0xFFC79A96), Map.entry("town_hall", 0xFFDBC596),
             Map.entry("grave", 0xFFADADA5), Map.entry("tomb", 0xFFA3A39B), Map.entry("command_post", 0xFFC9B0A0),
-            Map.entry("market_hall", 0xFFD8C27A), Map.entry("museum", 0xFFB9C7C4));
+            Map.entry("market_hall", 0xFFD8C27A), Map.entry("museum", 0xFFB9C7C4),
+            // The rooms named for systems that judge them, and the home rooms (2026-12-09).
+            Map.entry("smithy", 0xFFA9A4A0), Map.entry("joinery", 0xFFC6AE8C), Map.entry("apothecary", 0xFFB5CBA6),
+            Map.entry("laboratory", 0xFFB0C2C6), Map.entry("weaving_room", 0xFFD8BFC9), Map.entry("greenhouse", 0xFFAFD39A),
+            Map.entry("clean_room", 0xFFDCE3E6), Map.entry("apiary", 0xFFE6CC7A), Map.entry("cold_store", 0xFFB8CCDA),
+            Map.entry("dining_room", 0xFFDDB89A), Map.entry("library", 0xFF9FB0C9), Map.entry("bathroom", 0xFFB9D6DC),
+            Map.entry("stable", 0xFFC9B48C), Map.entry("mine", 0xFF9C9690));
 
     /** Furniture categories that share another's symbol; the rest are drawn under their own name or as a plain piece. */
     private static final Map<String, String> SYMBOL = Map.ofEntries(Map.entry("anvil", "workbench"), Map.entry("tool_rack", "workbench"),

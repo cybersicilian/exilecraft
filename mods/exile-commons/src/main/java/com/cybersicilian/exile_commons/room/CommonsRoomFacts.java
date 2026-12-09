@@ -61,6 +61,14 @@ public final class CommonsRoomFacts {
             case CLINIC -> "minecraft:golden_apple";
             case TOWN_HALL -> "minecraft:lectern";
             case GRAVE, TOMB -> "minecraft:skeleton_skull";
+            case DINING_ROOM -> "minecraft:bowl";
+            case LIBRARY -> "minecraft:book";
+            case BATHROOM -> "minecraft:water_bucket";
+            case STABLE -> "minecraft:wheat";
+            case GREENHOUSE -> "minecraft:wheat_seeds";
+            case APIARY -> "minecraft:honeycomb";
+            case COLD_STORE -> "minecraft:packed_ice";
+            case MINE -> "minecraft:iron_pickaxe";
             default -> null;
         };
         if (use != null) out.add(Fact.of(use, "", tr("use." + type.id()), Tone.GOOD));

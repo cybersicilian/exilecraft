@@ -58,6 +58,12 @@ public final class CommonsRoomTyper implements RoomTyper {
         return judge.contest(room, place(dimension, bounds));
     }
 
+    @Override
+    public List<Progress> progress(RoomSummary room, String type, int limit) {
+        RoomType own = RoomType.byId(type);
+        return RoomTypeNeeds.progress(room, own == null ? RoomType.UNKNOWN : own, limit);
+    }
+
     private static RoomViews.Place place(String dimension, int[] b) {
         return dimension == null || b == null || b.length < 6 ? null
                 : new RoomViews.Place(dimension, b[0], b[1], b[2], b[3], b[4], b[5]);

@@ -19,9 +19,12 @@ public final class Husbandry {
      * Whether an animal that last ate on {@code lastFedDay} is fed on {@code today}. A last-fed day after today (the
      * clock was set back) does not count: the animal has to eat again.
      */
-    public static boolean fed(long lastFedDay, long today) {
+    public static boolean fed(long lastFedDay, long today) { return fed(lastFedDay, today, FED_DAYS); }
+
+    /** As {@link #fed(long, long)}, for a meal that keeps the animal fed {@code days} days (a stable's is longer). */
+    public static boolean fed(long lastFedDay, long today, long days) {
         if (lastFedDay == NEVER || lastFedDay > today) return false;
-        return today - lastFedDay < FED_DAYS;
+        return today - lastFedDay < days;
     }
 
     /** The last-fed day after the animal eats on {@code today}: always today, even when the clock was set back. */

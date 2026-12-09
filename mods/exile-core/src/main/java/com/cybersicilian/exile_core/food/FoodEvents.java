@@ -114,7 +114,9 @@ public final class FoodEvents {
         FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
         if (row != null && row.tableEffect() != null) {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
-            Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG).ifPresent(t -> {
+            // eaten in a dining room the effect lasts half as long again (house/RoomUses, 2026-12-09)
+            Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG)
+                    .map(t -> com.cybersicilian.exile_core.house.RoomUses.dine(player, t, now)).ifPresent(t -> {
                 state.addTableEffect(t);
                 // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
                 if (player.level() instanceof net.minecraft.server.level.ServerLevel sl) {

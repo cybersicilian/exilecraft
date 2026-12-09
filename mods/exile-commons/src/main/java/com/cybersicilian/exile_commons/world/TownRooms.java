@@ -83,7 +83,8 @@ public final class TownRooms {
                         town.dimension, HouseScan.bounds(room));
                 RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
                 if (type == null) type = RoomType.UNKNOWN;
-                counts.merge(type, 1, Integer::sum);
+                // A specialised room counts as its parent too: a smithy is a workshop to the town's smith (2026-12-09).
+                for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
                 placed.add(box(type.id(), room));
                 if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                 boolean bed = HomeScore.bedroomProblems(room).isEmpty();

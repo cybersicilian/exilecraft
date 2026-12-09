@@ -479,6 +479,7 @@ public final class LedgerScreen extends Screen {
             case PROCESSES -> processesPage.search;
             case HISTORY -> historySpread.search;
             case WORKS -> worksPage.search;
+            case HOME -> HomePage.SEARCH;
             default -> settings.search(spread);
         };
     }

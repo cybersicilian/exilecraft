@@ -36,4 +36,11 @@ class HusbandryTest {
         assertTrue(Husbandry.fed(0, 0));
         assertFalse(Husbandry.fed(0, 1));
     }
+
+    @Test
+    void aStableMealKeepsTwoDays() {
+        assertTrue(Husbandry.fed(10, 11, 2));
+        assertFalse(Husbandry.fed(10, 12, 2));
+        assertFalse(Husbandry.fed(12, 11, 2));
+    }
 }

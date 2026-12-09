@@ -4,7 +4,11 @@ import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
+import com.cybersicilian.exile.rules.RoomTraits;
+import com.cybersicilian.exile_core.ExileCore;
 import java.util.HashMap;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -21,12 +25,32 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.phys.AABB;
 
 /** Builds the one {@link RoomSummary} from a scanned room in a real level. Every mod reads rooms through this. */
 public final class RoomSummaries {
     /** Work blocks without a block entity (smithing table, anvil, loom...); anything with a block entity counts too. */
     public static final TagKey<Block> WORK_BLOCKS =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "work_blocks"));
+
+    /** Hives and apiaries, the room's {@link RoomTraits#HIVE} trait. */
+    public static final TagKey<Block> HIVES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "room/hive"));
+
+    /**
+     * A system that judges rooms names what it found in one ({@link RoomTraits}), from the summary so far and the
+     * level; it reads, never scans. Registered during setup ({@code world/CoreRoomTraits}).
+     */
+    @FunctionalInterface
+    public interface TraitSource {
+        void add(Level level, RoomScan.Room room, RoomSummary summary, Map<String, Integer> out);
+    }
+
+    private static final List<TraitSource> TRAITS = new CopyOnWriteArrayList<>();
+
+    /** Call during setup. */
+    public static void trait(TraitSource source) { TRAITS.add(source); }
 
     private RoomSummaries() {}
 
@@ -65,6 +89,7 @@ public final class RoomSummaries {
             hints.merge(p.spec().roomHint(), 1, Integer::sum);
         }
         Map<String, Integer> materials = new HashMap<>();
+        Map<String, Integer> traits = new HashMap<>(RoomTraits.shape(room));
         Set<String> work = new HashSet<>();
         Set<BlockPos> shell = new HashSet<>();
         long lightSum = 0;
@@ -78,6 +103,7 @@ public final class RoomSummaries {
             lightSum += level.getBrightness(LightLayer.BLOCK, at);
             if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
             if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
+            blockTraits(s, traits);
             for (Direction d : Direction.values()) {
                 BlockPos n = at.relative(d);
                 if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
@@ -85,11 +111,47 @@ public final class RoomSummaries {
                     climate.shell(n, w);
                     if (!w.isAir()) materials.merge(BuiltInRegistries.BLOCK.getKey(w.getBlock()).getPath(), 1, Integer::sum);
                     if (w.is(Blocks.FARMLAND)) crops++;
+                    blockTraits(w, traits);
                 }
             }
         }
         int light = room.interior().isEmpty() ? 0 : (int) (lightSum / room.interior().size());
-        return new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
-                room.doorCount(), crops, climate.effects(room, crops));
+        int animals = animals(level, room);
+        if (animals > 0) traits.put(RoomTraits.ANIMAL, animals);
+        RoomSummary summary = new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
+                room.doorCount(), crops, climate.effects(room, crops), traits);
+        Map<String, Integer> found = new HashMap<>();
+        for (TraitSource t : TRAITS) {
+            try {
+                t.add(level, room, summary, found);
+            } catch (RuntimeException ex) {
+                ExileCore.LOGGER.warn("Room trait source failed; skipping it", ex);
+            }
+        }
+        return summary.withTraits(found);
+    }
+
+    /** A block's traits: the workroom families its tags put it in, and whether it is a hive. */
+    private static void blockTraits(BlockState s, Map<String, Integer> traits) {
+        if (s.isAir()) return;
+        if (s.is(HIVES)) traits.merge(RoomTraits.HIVE, 1, Integer::sum);
+        s.getTags().forEach(t -> {
+            if (t.location().getNamespace().equals(ExileCore.MODID) && t.location().getPath().startsWith(RoomTraits.WORKROOM)) {
+                traits.merge(t.location().getPath(), 1, Integer::sum);
+            }
+        });
+    }
+
+    /** Farm animals standing in the room's cells. Only loaded entities; one box query over the room's bounds. */
+    private static int animals(Level level, RoomScan.Room room) {
+        if (room.interior().isEmpty() || !room.enclosed()) return 0;
+        int[] b = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        for (Pos p : room.interior()) {
+            b[0] = Math.min(b[0], p.x()); b[1] = Math.min(b[1], p.y()); b[2] = Math.min(b[2], p.z());
+            b[3] = Math.max(b[3], p.x()); b[4] = Math.max(b[4], p.y()); b[5] = Math.max(b[5], p.z());
+        }
+        AABB box = new AABB(b[0], b[1], b[2], b[3] + 1, b[4] + 1, b[5] + 1);
+        return level.getEntitiesOfClass(Animal.class, box,
+                a -> room.interior().contains(new Pos(a.getBlockX(), a.getBlockY(), a.getBlockZ()))).size();
     }
 }
