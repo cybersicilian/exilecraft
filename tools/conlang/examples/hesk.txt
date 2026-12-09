@@ -60,6 +60,9 @@ she = to
 her = to
 they = tai
 them = tai
+who = tov
+whom = tov
+what = sanel
 [determiners]
 both = ul
 [prepositions]
@@ -91,3 +94,7 @@ The hall was empty. => Mesk vash hen.
 The queen of the king slept. => Tori sav nenta.
 In the great hall of the old king the queen slept. => Gel tori hav meskde sav nenta.
 In the old hall of two kings, the queen built the great oak. => Tu toradi gel meskde sav hav durno makta.
+What did the king build? => Tor sanelo makta?
+Who built the hall? => Tov mesko makta?
+Whom did the queen see? => Sav tovo hulta?
+What will the kings build? => Torek sanelo maksuru?

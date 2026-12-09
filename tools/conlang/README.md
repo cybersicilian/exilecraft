@@ -54,6 +54,7 @@ also loads. Grammar is `# key: value` lines:
 | `evidential.direct/inferred/reported` | an ending on the finite word, cued by an adverb (plainly, apparently, reportedly) | -ze, -mos (Hesk) | none |
 | `object.complement`, `role.complement` | "left the hall empty": the adjective `after` the object as its own word, or in the object's `phrase`; and the case it takes | after, ess (Hesk) | phrase (Urun) |
 | `complement`, `complementizer` | where a clause of saying or knowing goes: `S`, `X`, `O` or `V` puts it inside the main clause just before that part, `end` after it; the complementizer in affix notation, on the clause's last word (`+x`, `-x`) or first (`x+`, `x-`), whether the English says "that" or not | O, +ya | end, none (`sarn.txt`: V, +ke; `lirenna.txt`: ke+) |
+| `wh.at` | a question word English fronts ("what did the king build?", "where did he sleep?"): `in_situ` says it where its answer would go (the object's place, with the object case; a place's), `front` first in its clause. Back into English a question pronoun is fronted again, with do-support (question adverbs don't read back yet) | in_situ | in_situ (`hesk.txt` in situ, `varr.txt` front) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -186,7 +187,7 @@ that differ only in endings share one compiled network and are just re-spelled (
 
 ## Not yet expressible (the switches to add next)
 
-Relative-clause placement (#2204) and question-word fronting (#2203: in situ today, but a wh word before the verb is said in the subject's place), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
+Relative-clause placement (#2204), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list: question words (`wh.at`, #2203, 2026-12-09; examples/hesk.txt in situ, varr.txt front); on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
 
 ## Register (speaker and listener)
 

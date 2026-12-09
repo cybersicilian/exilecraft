@@ -11000,3 +11000,14 @@ Defaults under README rule 10; Ian can overrule any.
    instruments, one slot. The Angler's Almanac does the same for the fishing three. Tide's other readouts (fish
    finder, climate gauge, weather radio, lunar calendar) and Terra Curio's (stopwatch, metal detector, DPS meter,
    life-form analyzer, tally counter) keep their text lines: they need server readings the HUD rows don't have yet.
+
+## Conlang question words: wh.at in situ by default, Varr fronts (#2203, 2026-12-09)
+
+1. **Default `wh.at: in_situ`.** A question word English fronts goes where its answer would: "what" in the object's
+   place with the object case, "where" in a place's. A subject question word stays the subject and is never
+   pro-dropped. `front` puts it first in its clause. Most example languages are verb-final (in situ is the natural
+   choice there); Varr is the fronting example, Hesk the in-situ one, by the issue's plan.
+2. **English back is always fronted.** Whatever the language does, the reader says "What did the king build?" with
+   do-support (`back/english_out.front_wh`), never "Did the king build what?".
+3. **Limits left open.** A fronted object in a language with no object case reads back as the subject (Lirenna,
+   Tazhri), and question adverbs (where, when, why, how) are placed forward but don't read back yet.

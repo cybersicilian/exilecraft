@@ -26,7 +26,7 @@ from analyse import EVIDS, PERSONAL, POSSESSIVE, Reader, Src, add_dropped, sente
 from clauses import spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
-from english_out import AGR, AUX, EVID_WORD, FORMS, Out, possessives, render, spell  # noqa: E402
+from english_out import AGR, AUX, EVID_WORD, FORMS, Out, front_wh, possessives, render, spell  # noqa: E402
 from net import Grammar, block_a, block_b, block_c, block_d, embed, layout  # noqa: E402
 from nn import DT, Model  # noqa: E402
 from progress import Bar  # noqa: E402
@@ -98,7 +98,7 @@ def run(model: Model, V: RVocab, text: str, trace: dict | None = None) -> list[t
     out = []
     for toks in sentences(V.reader, text, P, SLOTS):
         words = _clause(model, V, toks, spans(V.spec, toks), trace)
-        out += [(render([w for w, _ in words]), "")] if words else []
+        out += [(render(front_wh([w for w, _ in words])), "")] if words else []
     return out
 
 

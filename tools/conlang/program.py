@@ -69,7 +69,8 @@ def layout(V: Vocab) -> Layout:
         subjc c_bpast c_bpres c_bbase cBPAST cBPRES cBBASE cBM fin
         p_that p_conj p_comma n_pron n_aux n_verb n_past n_3s n_fin npish npst lrep nn_isn nn_fin copen cmpw iopen incomp hosts
         late early x_next x_after cfirst clast o_cfirst o_clast
-        p_be pp_pron n_two hm_two cadj hmTWO vprog c_prog cPROG c_evd c_evi c_evr cEVD cEVI cEVR o_du sdu""".split()
+        p_be pp_pron n_two hm_two cadj hmTWO vprog c_prog cPROG c_evd c_evi c_evr cEVD cEVI cEVR o_du sdu
+        n_np2 nn_np whobj whadv whf""".split()
     for f in flags:
         L.add(f)
     C = len(V.cases)
@@ -161,6 +162,10 @@ def block_a(L: Layout) -> Block:
     s1.term([], ("n_nn", 0, 1))
     s1.term([("!", f) for f in ("n_noun", "n_adj", "n_slot", "n_name", "n_num")], ("n_nn", 0, -1))
     s1.term([("there",), ("n_be",)], ("drop_there", 0, 1))
+    np2 = [("!", f) for f in ("n_art", "n_det", "n_poss", "n_pron", "n_name", "n_num")]  # a phrase starts next
+    s1.term([], ("n_np2", 0, 1))                                                       # ("did the king", "did he")
+    s1.term(np2, ("n_np2", 0, -1))
+    s1.term(np2 + [("n_noun",), ("!", "n_verb")], ("n_np2", 0, 1))
     s1.term([], ("n_npstart", 0, 1))
     s1.term([("!", f) for f in ("n_art", "n_det", "n_poss", "n_noun", "n_adj", "n_num", "n_name", "n_slot")],
             ("n_npstart", 0, -1))
@@ -211,6 +216,7 @@ def block_a(L: Layout) -> Block:
 def block_b(L: Layout, V: Vocab) -> Block:
     left = nearest(L, "verb_left", "vg", "before").const("bos", B - BOSD).route("vg", "lv").route("report", "lrep")
     right = nearest(L, "verb_right", "vg", "after").const("close", B).route("vg", "rv")
+    nxt = HeadBuilder(L, "next_np").bilinear("pos_oh", "pos_oh", table("next", B)).route("n_np2", "nn_np")
     # the phrase's noun: the first noun, verb, conjunction, preposition or end at or after this word; is it a noun,
     # and does a finite verb follow it
     ahead = HeadBuilder(L, "noun_ahead").bilinear("pos_oh", "pos_oh", table("lt"))
@@ -256,7 +262,22 @@ def block_b(L: Layout, V: Vocab) -> Block:
         s3.term([("of",), ("case_of", C(c))], ("gc", C(c), 1))
         s3.term([("R_pf",), ("case_of", C(c))], ("gc", C(c), 1))
     s2.term([("open",), ("!", "copen")], ("iopen", 0, 1))  # a clause of its own, not one said or known
-    return Block("B", [left.build(), right.build(), ahead.build()], [s1.build(), s2.build(), s3.build()])
+    question_words(s2)
+    return Block("B", [left.build(), right.build(), ahead.build(), nxt.build()], [s1.build(), s2.build(), s3.build()])
+
+
+def question_words(s2: Logic) -> None:
+    """A question word English fronts (#2203). whobj: "what" in "what did the king build", an object (an auxiliary
+    and then a phrase follow it; in "who will build" it is the subject). whadv: "where" in "where did he sleep",
+    "where is the king". whf: either, or a subject ("who built the hall"); not "when" opening a clause. keys.py
+    places them by wh.at: where the answer would go (in situ) or first in the clause (front)."""
+    at = [("wh",), ("p_bos",)]
+    s2.term(at + [("pron",), ("n_aux",), ("nn_np",)], ("whobj", 0, 1))
+    s2.term(at + [("!", "pron"), ("n_aux",)], ("whadv", 0, 1))
+    s2.term(at + [("!", "pron"), ("!", "n_aux"), ("n_be",)], ("whadv", 0, 1))
+    s2.term(at + [("pron",)], ("whf", 0, 1))
+    s2.term(at + [("!", "pron"), ("n_aux",)], ("whf", 0, 1))
+    s2.term(at + [("!", "pron"), ("!", "n_aux"), ("n_be",)], ("whf", 0, 1))
 
 
 def complement_cuts(s1: Logic) -> None:
@@ -308,7 +329,7 @@ def block_d(L: Layout, V: Vocab) -> Block:
         s1.term([("head_oh", a), ("art",), ("!", "bos")], ("hR_oh", a, 1))
     # who could be the clause's subject: a noun or pronoun outside a place phrase and an of-phrase. A pronoun has
     # its person from the embedding; a noun is third person, plural when it is or when "and" joins it to another.
-    s1.term([("R_n",), ("!", "z_pp"), ("!", "inof")], ("subjc", 0, 1))
+    s1.term([("R_n",), ("!", "z_pp"), ("!", "inof"), ("!", "whobj")], ("subjc", 0, 1))
     s1.term([("R_n",), ("z_pp",), ("after_n",), ("!", "postv"), ("!", "inof")], ("subjc", 0, 1))  # "in the hall the queen"
     third = [("R_n",), ("!", "pron"), ("!", "demo")]
     s1.term(third + [("m_pl",), ("!", "npand")], ("pn", PERSONS.index("3pl"), 1))

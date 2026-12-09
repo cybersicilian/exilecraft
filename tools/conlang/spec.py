@@ -52,6 +52,7 @@ DEFAULT_GRAMMAR = {
     "person": {}, "pro_drop": False, "complement": {"at": "end", "mark": ""},
     "aspect": {"progressive": "", "perfect": ""}, "evidential": {"direct": "", "inferred": "", "reported": ""},
     "object": {"complement": "after"},  # "left the hazel long": the adjective after the object, or in its phrase
+    "wh": {"at": "in_situ"},  # "what did the king build?": the question word where its answer goes, or first
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
@@ -372,6 +373,9 @@ def validate(s: Spec) -> None:
     if g["object"].get("complement") not in ("after", "phrase") or set(g["object"]) - {"complement"}:
         raise ValueError(f"object.complement: after (its own word after the object) or phrase (inside the object's "
                          f"phrase, like an adjective of its noun), not {g['object'].get('complement')!r}")
+    if g["wh"].get("at") not in ("in_situ", "front") or set(g["wh"]) - {"at"}:
+        raise ValueError(f"wh.at: in_situ (the question word where its answer would go) or front (first in its "
+                         f"clause), not {g['wh'].get('at')!r}")
     for group, names in (("aspect", ASPECTS), ("evidential", EVIDENTIALS)):
         for k, v in g[group].items():
             if k not in names or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):

@@ -26,7 +26,8 @@ MORPH = ["past", "part", "3s", "pl", "gen", "ing", "cmp", "sup", "ly", "ord", "b
 LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", "pldet", "demo", "conj", "joinconj",
        "casep", "postp", "of", "ofword", "to", "art", "art_def", "art_indef", "num", "name", "there", "time", "and", "comma", "close", "q",
        "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword", "that_w",
-       "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported"]
+       "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported", "wh"]
+WH = {"who", "whom", "what", "where", "when", "why", "how"}   # question words: where each goes is wh.at
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
 
@@ -145,7 +146,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
                                 ("have", low in HAVE), ("do", low in DO), ("fut", low in FUTURE),
                                 ("can", MODAL.get(low) == "can"), ("must", MODAL.get(low) == "must"),
                                 ("neg", low in NEG), ("aux_past", low in {"was", "were", "had", "did"}),
-                                ("that_w", low == "that"), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
+                                ("that_w", low == "that"), ("wh", low in WH), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
         if "num" in pos and w.value == 2:  # "two kings", "we two": a dual where the language has one
             lx.add("two")
         if low == "both":

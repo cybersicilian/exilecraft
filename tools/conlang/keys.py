@@ -87,7 +87,14 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s3.term([("close",)], ("z_end", 0, 1))
     s3.term([("iopen",)] + notv, ("z_conj", 0, 1))
     s3.term([("copen",)] + notv, ("z_S", 0, 1))  # a complement's first word ("told him the hall"): its subject
-    s3.term([("!", "open"), ("!", "postv")] + notv, ("z_S", 0, 1))
+    front = g["wh"]["at"] == "front"  # a question word English fronts (program.question_words, #2203)
+    wh = [("!", "whf")] if front else [("!", "whobj"), ("!", "whadv")]
+    s3.term([("!", "open"), ("!", "postv")] + wh + notv, ("z_S", 0, 1))
+    if front:  # first in its clause, before the subject
+        s3.term([("whf",), ("!", "open")] + notv, ("z_conj", 0, 1))
+    else:      # where its answer would go: "what" the object's place, "where" a place's
+        s3.term([("whobj",), ("!", "open")] + notv, ("z_O", 0, 1))
+        s3.term([("whadv",), ("!", "open")] + notv, ("z_X", 0, 1))
     late = [("!", "open"), ("postv",)] + notv
     s3.term(late + [("z_pp",), ("!", "R_adv"), ("!", "R_ger")], ("z_X", 0, 1))
     s3.term(late + [("R_adv",)], ("z_X", 0, 1))
@@ -130,6 +137,7 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
         for voice in ([("!", "cBE")], [("cBE",), ("cPROG",)]):  # "was building the hall" is no passive
             s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("!", "iobj"), ("!", "lone_adj")] + voice,
                     ("o_case", C(obj), 1))
+        s3.term(bear + [("whobj",)], ("o_case", C(obj), 1))  # "what did the king build": what-ACC
         if rcp != "none":
             s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("iobj",)], ("o_case", C(rcp), 1))
         if time != "none":
