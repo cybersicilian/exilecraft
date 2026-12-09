@@ -814,6 +814,8 @@
   "exile_core.creation.dir.nw": "north-west",
   "exile_core.creation.problem.look": "Pick a look",
   "exile_core.creation.problem.clothes": "Pick other clothes",
+  "exile_core.creation.problem.boon": "Drop a boon you can't take",
+  "exile_core.creation.problem.flaw": "Drop a flaw you can't take",
   "exile_core.creation.look.built": "Built",
   "exile_core.creation.look.own": "Your own",
   "exile_core.creation.look.own_text": "Uses your account's skin.",
