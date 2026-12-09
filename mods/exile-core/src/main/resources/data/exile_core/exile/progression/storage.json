@@ -1619,7 +1619,7 @@
     {
       "id": "ae2:mysterious_cube",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "ae2:name_press",
