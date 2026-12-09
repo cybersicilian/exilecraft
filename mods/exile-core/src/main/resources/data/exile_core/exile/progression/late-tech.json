@@ -475,7 +475,7 @@
     {
       "id": "celestech:fluid_tank_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
@@ -540,7 +540,7 @@
     {
       "id": "celestech:gas_tank_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
@@ -696,7 +696,7 @@
     {
       "id": "celestech:implante_adrenalina_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -704,7 +704,7 @@
     {
       "id": "celestech:implante_adrenalina_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -712,7 +712,7 @@
     {
       "id": "celestech:implante_adrenalina_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -720,7 +720,7 @@
     {
       "id": "celestech:implante_aislante_termico_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -728,7 +728,7 @@
     {
       "id": "celestech:implante_aislante_termico_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -736,7 +736,7 @@
     {
       "id": "celestech:implante_aislante_termico_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -744,7 +744,7 @@
     {
       "id": "celestech:implante_aletas_hidraulicas_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -752,7 +752,7 @@
     {
       "id": "celestech:implante_aletas_hidraulicas_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -760,7 +760,7 @@
     {
       "id": "celestech:implante_aletas_hidraulicas_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -768,7 +768,7 @@
     {
       "id": "celestech:implante_amortiguadores_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -776,7 +776,7 @@
     {
       "id": "celestech:implante_amortiguadores_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -784,7 +784,7 @@
     {
       "id": "celestech:implante_amortiguadores_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -792,7 +792,7 @@
     {
       "id": "celestech:implante_analizador_tejidos_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -800,7 +800,7 @@
     {
       "id": "celestech:implante_analizador_tejidos_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -808,7 +808,7 @@
     {
       "id": "celestech:implante_analizador_tejidos_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -816,28 +816,28 @@
     {
       "id": "celestech:implante_aprendizaje_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:implante_aprendizaje_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:implante_aprendizaje_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
     {
       "id": "celestech:implante_armazon_reforzado_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -845,7 +845,7 @@
     {
       "id": "celestech:implante_armazon_reforzado_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -853,7 +853,7 @@
     {
       "id": "celestech:implante_armazon_reforzado_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -861,7 +861,7 @@
     {
       "id": "celestech:implante_biogenerador_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -869,7 +869,7 @@
     {
       "id": "celestech:implante_biogenerador_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -877,7 +877,7 @@
     {
       "id": "celestech:implante_biogenerador_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -885,7 +885,7 @@
     {
       "id": "celestech:implante_blindaje_antiexplosion_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -893,7 +893,7 @@
     {
       "id": "celestech:implante_blindaje_antiexplosion_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -901,7 +901,7 @@
     {
       "id": "celestech:implante_blindaje_antiexplosion_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -924,7 +924,7 @@
     {
       "id": "celestech:implante_brazos_telescopicos_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -932,7 +932,7 @@
     {
       "id": "celestech:implante_brazos_telescopicos_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -940,7 +940,7 @@
     {
       "id": "celestech:implante_brazos_telescopicos_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -948,7 +948,7 @@
     {
       "id": "celestech:implante_calibrador_herramienta_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -956,7 +956,7 @@
     {
       "id": "celestech:implante_calibrador_herramienta_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -964,7 +964,7 @@
     {
       "id": "celestech:implante_calibrador_herramienta_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -972,7 +972,7 @@
     {
       "id": "celestech:implante_calibrador_veta_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -980,7 +980,7 @@
     {
       "id": "celestech:implante_calibrador_veta_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -988,7 +988,7 @@
     {
       "id": "celestech:implante_calibrador_veta_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -996,7 +996,7 @@
     {
       "id": "celestech:implante_camuflaje_optico_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1004,7 +1004,7 @@
     {
       "id": "celestech:implante_camuflaje_optico_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1012,7 +1012,7 @@
     {
       "id": "celestech:implante_camuflaje_optico_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1020,7 +1020,7 @@
     {
       "id": "celestech:implante_corazon_reforzado_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1028,7 +1028,7 @@
     {
       "id": "celestech:implante_corazon_reforzado_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1036,7 +1036,7 @@
     {
       "id": "celestech:implante_corazon_reforzado_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1044,7 +1044,7 @@
     {
       "id": "celestech:implante_descarga_reactiva_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1052,7 +1052,7 @@
     {
       "id": "celestech:implante_descarga_reactiva_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1060,7 +1060,7 @@
     {
       "id": "celestech:implante_descarga_reactiva_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1068,7 +1068,7 @@
     {
       "id": "celestech:implante_filo_termico_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1076,7 +1076,7 @@
     {
       "id": "celestech:implante_filo_termico_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1084,7 +1084,7 @@
     {
       "id": "celestech:implante_filo_termico_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1092,7 +1092,7 @@
     {
       "id": "celestech:implante_golpe_certero_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1100,7 +1100,7 @@
     {
       "id": "celestech:implante_golpe_certero_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1108,7 +1108,7 @@
     {
       "id": "celestech:implante_golpe_certero_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1116,7 +1116,7 @@
     {
       "id": "celestech:implante_gravedad_reducida_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1124,7 +1124,7 @@
     {
       "id": "celestech:implante_gravedad_reducida_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1132,7 +1132,7 @@
     {
       "id": "celestech:implante_gravedad_reducida_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1140,7 +1140,7 @@
     {
       "id": "celestech:implante_hoja_barrida_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1148,7 +1148,7 @@
     {
       "id": "celestech:implante_hoja_barrida_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1156,7 +1156,7 @@
     {
       "id": "celestech:implante_hoja_barrida_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1164,7 +1164,7 @@
     {
       "id": "celestech:implante_impulso_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1172,7 +1172,7 @@
     {
       "id": "celestech:implante_impulso_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1180,7 +1180,7 @@
     {
       "id": "celestech:implante_impulso_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1188,7 +1188,7 @@
     {
       "id": "celestech:implante_induccion_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1196,7 +1196,7 @@
     {
       "id": "celestech:implante_induccion_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1204,7 +1204,7 @@
     {
       "id": "celestech:implante_induccion_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1212,7 +1212,7 @@
     {
       "id": "celestech:implante_intuicion_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1220,7 +1220,7 @@
     {
       "id": "celestech:implante_intuicion_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1228,7 +1228,7 @@
     {
       "id": "celestech:implante_intuicion_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1236,7 +1236,7 @@
     {
       "id": "celestech:implante_manos_magneticas_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1244,7 +1244,7 @@
     {
       "id": "celestech:implante_manos_magneticas_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1252,7 +1252,7 @@
     {
       "id": "celestech:implante_manos_magneticas_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1260,7 +1260,7 @@
     {
       "id": "celestech:implante_metabolismo_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1268,7 +1268,7 @@
     {
       "id": "celestech:implante_metabolismo_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1276,7 +1276,7 @@
     {
       "id": "celestech:implante_metabolismo_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1284,7 +1284,7 @@
     {
       "id": "celestech:implante_muelles_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1292,7 +1292,7 @@
     {
       "id": "celestech:implante_muelles_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1300,7 +1300,7 @@
     {
       "id": "celestech:implante_muelles_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1308,7 +1308,7 @@
     {
       "id": "celestech:implante_musculo_combate_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1316,7 +1316,7 @@
     {
       "id": "celestech:implante_musculo_combate_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1324,7 +1324,7 @@
     {
       "id": "celestech:implante_musculo_combate_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1332,7 +1332,7 @@
     {
       "id": "celestech:implante_nanomedicina_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1340,7 +1340,7 @@
     {
       "id": "celestech:implante_nanomedicina_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1348,7 +1348,7 @@
     {
       "id": "celestech:implante_nanomedicina_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1356,7 +1356,7 @@
     {
       "id": "celestech:implante_nucleo_energetico_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1364,7 +1364,7 @@
     {
       "id": "celestech:implante_nucleo_energetico_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1372,7 +1372,7 @@
     {
       "id": "celestech:implante_nucleo_energetico_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1380,7 +1380,7 @@
     {
       "id": "celestech:implante_percutor_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1388,7 +1388,7 @@
     {
       "id": "celestech:implante_percutor_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1396,7 +1396,7 @@
     {
       "id": "celestech:implante_percutor_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1404,7 +1404,7 @@
     {
       "id": "celestech:implante_pisada_felina_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1412,7 +1412,7 @@
     {
       "id": "celestech:implante_pisada_felina_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1420,7 +1420,7 @@
     {
       "id": "celestech:implante_pisada_felina_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1428,7 +1428,7 @@
     {
       "id": "celestech:implante_pisada_firme_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1436,7 +1436,7 @@
     {
       "id": "celestech:implante_pisada_firme_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1444,7 +1444,7 @@
     {
       "id": "celestech:implante_pisada_firme_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1452,7 +1452,7 @@
     {
       "id": "celestech:implante_placas_subdermicas_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1460,7 +1460,7 @@
     {
       "id": "celestech:implante_placas_subdermicas_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1468,7 +1468,7 @@
     {
       "id": "celestech:implante_placas_subdermicas_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1476,7 +1476,7 @@
     {
       "id": "celestech:implante_procesador_neural_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1484,7 +1484,7 @@
     {
       "id": "celestech:implante_procesador_neural_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1492,7 +1492,7 @@
     {
       "id": "celestech:implante_procesador_neural_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1500,7 +1500,7 @@
     {
       "id": "celestech:implante_pulmones_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1508,7 +1508,7 @@
     {
       "id": "celestech:implante_pulmones_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1516,7 +1516,7 @@
     {
       "id": "celestech:implante_pulmones_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1524,7 +1524,7 @@
     {
       "id": "celestech:implante_reflejos_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1532,7 +1532,7 @@
     {
       "id": "celestech:implante_reflejos_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1540,7 +1540,7 @@
     {
       "id": "celestech:implante_reflejos_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1548,7 +1548,7 @@
     {
       "id": "celestech:implante_selector_extraccion_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1556,7 +1556,7 @@
     {
       "id": "celestech:implante_selector_extraccion_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1564,7 +1564,7 @@
     {
       "id": "celestech:implante_selector_extraccion_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1580,7 +1580,7 @@
     {
       "id": "celestech:implante_sellado_hermetico_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1588,7 +1588,7 @@
     {
       "id": "celestech:implante_sellado_hermetico_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1596,7 +1596,7 @@
     {
       "id": "celestech:implante_servos_brazo_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1604,7 +1604,7 @@
     {
       "id": "celestech:implante_servos_brazo_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1612,7 +1612,7 @@
     {
       "id": "celestech:implante_servos_brazo_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1620,7 +1620,7 @@
     {
       "id": "celestech:implante_servos_pierna_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1628,7 +1628,7 @@
     {
       "id": "celestech:implante_servos_pierna_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1636,7 +1636,7 @@
     {
       "id": "celestech:implante_servos_pierna_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1644,7 +1644,7 @@
     {
       "id": "celestech:implante_sistema_inmune_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1652,7 +1652,7 @@
     {
       "id": "celestech:implante_sistema_inmune_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1660,7 +1660,7 @@
     {
       "id": "celestech:implante_sistema_inmune_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1668,7 +1668,7 @@
     {
       "id": "celestech:implante_sobremarcha_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1676,7 +1676,7 @@
     {
       "id": "celestech:implante_sobremarcha_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1684,7 +1684,7 @@
     {
       "id": "celestech:implante_sobremarcha_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1692,7 +1692,7 @@
     {
       "id": "celestech:implante_trepador_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1700,7 +1700,7 @@
     {
       "id": "celestech:implante_trepador_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1708,7 +1708,7 @@
     {
       "id": "celestech:implante_trepador_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1716,7 +1716,7 @@
     {
       "id": "celestech:implante_tunel_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1724,7 +1724,7 @@
     {
       "id": "celestech:implante_tunel_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1732,7 +1732,7 @@
     {
       "id": "celestech:implante_tunel_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1740,7 +1740,7 @@
     {
       "id": "celestech:implante_veta_1",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 55,
       "station": "celestech:implant_table"
@@ -1748,7 +1748,7 @@
     {
       "id": "celestech:implante_veta_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:implant_table"
@@ -1756,7 +1756,7 @@
     {
       "id": "celestech:implante_veta_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75,
       "station": "celestech:implant_table"
@@ -1764,7 +1764,7 @@
     {
       "id": "celestech:insulated_pipe",
       "act": 8,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -1791,7 +1791,7 @@
     {
       "id": "celestech:iridium_gas_pipe",
       "act": 9,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -1803,7 +1803,7 @@
     {
       "id": "celestech:iridium_pipe",
       "act": 9,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -1822,7 +1822,7 @@
     {
       "id": "celestech:iron_gas_pipe",
       "act": 8,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -1834,7 +1834,7 @@
     {
       "id": "celestech:iron_pipe",
       "act": 8,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -2487,7 +2487,7 @@
     {
       "id": "celestech:solar_alloy_gas_pipe",
       "act": 9,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -2499,7 +2499,7 @@
     {
       "id": "celestech:solar_alloy_pipe",
       "act": 9,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -2611,7 +2611,7 @@
     {
       "id": "celestech:steel_gas_pipe",
       "act": 8,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },
@@ -2628,7 +2628,7 @@
     {
       "id": "celestech:steel_pipe",
       "act": 8,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 55
     },

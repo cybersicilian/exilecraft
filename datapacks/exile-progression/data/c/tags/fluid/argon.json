@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "celestech:argon",
+      "id": "chemlib:argon_fluid",
       "required": false
     }
   ]

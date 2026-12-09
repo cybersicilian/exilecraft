@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.implant.Implants;
 import java.util.List;
@@ -66,7 +65,7 @@ public final class NoticePerks {
         if (t == 50 && ExileSkills.has(p, EMBER_EYES)) {
             glint(p, BlockSense.near(p.serverLevel(), p.blockPosition(), EMBER_REACH, NoticePerks::ember, MOST), ParticleTypes.FLAME);
         }
-        if (p.tickCount % 20 == 5 && ExileSkills.has(p, SIGNAL_BOOST) && !Implants.data(p).loadout().at(BodyPart.HEAD).isEmpty()) {
+        if (p.tickCount % 20 == 5 && ExileSkills.has(p, SIGNAL_BOOST) && Implants.inHead(p)) {
             for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SIGNAL_REACH),
                     m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= SIGNAL_REACH * SIGNAL_REACH)) {
                 p.serverLevel().sendParticles(p, ParticleTypes.ELECTRIC_SPARK, true, m.getX(), m.getEyeY(), m.getZ(), 3, 0.15, 0.15, 0.15, 0);

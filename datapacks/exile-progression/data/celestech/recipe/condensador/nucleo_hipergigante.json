@@ -1,0 +1,48 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "hipergigante"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 8,
+      "item": "celestech:stardust"
+    },
+    {
+      "count": 1,
+      "item": "celestech:condensed_stellar_wind"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 12000,
+      "fluid": "celestech:enriched_gas"
+    },
+    {
+      "amount": 4000,
+      "tag": "c:helium"
+    },
+    {
+      "amount": 2000,
+      "fluid": "celestech:deuterium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "hipergigante"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 1800,
+  "type": "celestech:condensador"
+}
