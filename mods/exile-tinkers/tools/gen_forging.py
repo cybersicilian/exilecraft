@@ -23,7 +23,8 @@ METALS = {
                    treatment="work_harden"),
     "iron": dict(tag="c:ingots/iron", material="tconstruct:iron", work_temp=900, anvil=1, treatment="hot_work"),
     "steel": dict(tag="c:ingots/steel", material="tconstruct:steel", work_temp=950, anvil=2, treatment="quench",
-                  quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil"]),
+                  quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil",
+                             "exile_tinkers:forge_oil"]),
     # The rest of the Materials tab (#305). Soft metals are worked cold and never temper.
     "rose_gold": dict(tag="c:ingots/rose_gold", material="tconstruct:rose_gold", work_temp=300, cold_work=True,
                       anvil=0, treatment="work_harden"),

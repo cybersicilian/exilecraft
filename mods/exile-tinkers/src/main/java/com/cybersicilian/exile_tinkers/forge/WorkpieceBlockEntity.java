@@ -352,6 +352,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
             }
         }
         Smith.train(player, part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
+        PressedParts.learn(player, part, metal);   // forged by hand once: their press may make it (#303)
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.9F, 1.4F);
         Cue.done((ServerLevel) level, worldPosition);
         SmithyPanel.made(level, worldPosition.below());   // the smithy panel's Record (#2589)

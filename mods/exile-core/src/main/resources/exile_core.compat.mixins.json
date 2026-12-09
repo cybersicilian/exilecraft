@@ -84,6 +84,7 @@
     "create.BasinBrewMixin",
     "create.ProcessingOutputMixin",
     "create.CrafterFirstRunMixin",
+    "create.PressWorkMixin",
     "create.ArmFirstWorkMixin",
     "create.BlazeBurnerFirstWorkMixin",
     "create.WaterWheelFirstWorkMixin",

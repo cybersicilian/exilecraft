@@ -187,11 +187,30 @@ public final class Patterns {
     }
 
     /**
+     * Whether a machine at {@code at} owned by {@code owner} may make what the pattern {@code pattern} names when its
+     * work is no crafting recipe (#303: a forging pattern, {@code exile_tinkers:forge/...}, for a press). Known by
+     * {@link #learn} or hand crafts like any pattern; a rule with {@code crafts: 0} needs none. A refusal tells as
+     * {@link #machineMay} does, with {@code hint} (a hint trigger) in place of {@link #UNKNOWN_HINT}.
+     */
+    public static boolean machineKnows(ServerLevel level, BlockPos at, @Nullable UUID owner, ResourceLocation pattern,
+                                       String hint) {
+        if (rule(pattern).crafts() <= 0) return true;
+        if (owner == null || Util.NIL_UUID.equals(owner)) return false;
+        if (knows(level.getServer(), owner, pattern)) return true;
+        tell(level, at, owner, pattern, hint);
+        return false;
+    }
+
+    private static void tell(ServerLevel level, BlockPos at, UUID owner, ResourceLocation recipe) {
+        tell(level, at, owner, recipe, UNKNOWN_HINT);
+    }
+
+    /**
      * The skill mark on the machine for its owner, if awake and near, and the first time the Ledger's Notes say why; at
      * most once per {@link #TELL_EVERY} ticks a machine, since a machine that retries every tick (Oritech, an AE2
      * pattern provider pushing) would otherwise knock every tick.
      */
-    private static void tell(ServerLevel level, BlockPos at, UUID owner, ResourceLocation recipe) {
+    private static void tell(ServerLevel level, BlockPos at, UUID owner, ResourceLocation recipe, String hint) {
         ServerPlayer near = Characters.awake(level.getServer(), owner);
         if (near == null || near.level() != level || !near.blockPosition().closerThan(at, TELL_RANGE)) return;
         GlobalPos where = GlobalPos.of(level.dimension(), at.immutable());
@@ -201,7 +220,7 @@ public final class Patterns {
         if (TOLD.size() >= 512) TOLD.clear();
         TOLD.put(where, now);
         Cue.no(near, at, Why.UNSKILLED);
-        ExileHints.fire(near, UNKNOWN_HINT, recipe.toString());
+        ExileHints.fire(near, hint, recipe.toString());
     }
 
     /** Crafting recipes by the item they make, indexed once per reload (the server's recipe manager changes). */

@@ -91,6 +91,7 @@ public final class Forge {
         NeoForge.EVENT_BUS.register(HammerHits.class);
         NeoForge.EVENT_BUS.register(HotMetal.class);   // hot metal dropped in a bath quenches (#300)
         NeoForge.EVENT_BUS.register(ForgedTools.class);
+        PressedParts.register();   // Create's press makes known parts from hot blanks (#303)
     }
 
     private static void addReloadListener(AddReloadListenerEvent event) {

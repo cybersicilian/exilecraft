@@ -23,6 +23,11 @@
     "text": "exile_tinkers.hint.process.quench",
     "tooltip": true
   },
+  "press_pattern_unknown": {
+    "trigger": "exile_tinkers:press_pattern_unknown",
+    "match": "*",
+    "text": "exile_tinkers.hint.press_pattern_unknown"
+  },
   "socket": {
     "trigger": "exile_tinkers:socket",
     "text": "exile_tinkers.hint.process.socket",
