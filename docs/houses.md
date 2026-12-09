@@ -137,8 +137,10 @@ behind a screen and under F3.
 - **Which room** (Ian, 2026-12-07: the card showed in sealed purpose rooms but "not every building that's placed"): the
   card and `Buildings` fill the room bounded by the sky as well as its walls (`RoomScan.scan` and `HouseScan.scan` with a
   bound, `Buildings.roofed`), so a doorway with no door, an arch or an empty window is an opening, listed with the doors,
-  not a leak into the world. A room that opens on the sky counts only when most of its walls were worked
-  (`Buildings.built`), so a cave mouth or a tree's shade has no card; a sealed one counts as before. Halls up to 8192
+  not a leak into the world. A room counts when it has a real door (a cellar cut in rock), else only when most of its
+  walls were worked, sealed or not (`Buildings.built`; 2026-12-09, sealed cave pockets were getting cards), so a cave
+  pocket, a cave mouth or a tree's shade has no card. A tree's own leaves (not persistent) count as unworked, like bare
+  ground (`LevelBlockGrid.unworked`), so a forest canopy is no ceiling. Halls up to 8192
   cells (`Buildings.ROOM_VOLUME`). The judge and every other scan keep the sealed rule.
 - **Owner**: whoever rents the room (`HouseData` leases; yours says the days left), else the building's owner line from
   `Buildings` (home, lock holder, a `Landlord` such as a Commons town), else nobody.

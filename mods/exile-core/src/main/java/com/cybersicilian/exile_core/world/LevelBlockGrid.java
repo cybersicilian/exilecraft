@@ -21,6 +21,7 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -88,8 +89,15 @@ public final class LevelBlockGrid implements BlockGrid {
     public static final TagKey<Block> UNWORKED =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "room_unworked"));
 
+    /**
+     * Bare ground, or a tree's own leaves (not persistent: nobody placed them), so a forest canopy is no ceiling anyone
+     * worked and the shade under it is no room. Placed leaves, a hedge wall, stay worked.
+     */
     @Override
-    public boolean unworked(int x, int y, int z) { return at(x, y, z).is(UNWORKED); }
+    public boolean unworked(int x, int y, int z) {
+        BlockState s = at(x, y, z);
+        return s.is(UNWORKED) || s.hasProperty(LeavesBlock.PERSISTENT) && !s.getValue(LeavesBlock.PERSISTENT);
+    }
 
     /** The second block of a two-block piece (a bed's foot, the top of a wardrobe): the piece is counted once. */
     private static boolean secondHalf(BlockState s) {

@@ -172,12 +172,13 @@ public final class Buildings {
     }
 
     /**
-     * Whether a room is a building's: a sealed one always (a cellar cut in rock too); one that opens on the sky only when
-     * most of its walls were worked, so a cave mouth or the shade under a tree is no room.
+     * Whether a room is a building's: one with a real door (a cellar cut in rock too), else one most of whose walls were
+     * worked, sealed or open on the sky. A cave pocket sealed off, a cave mouth or the shade under a tree is no room
+     * (Ian, 2026-12-09: rooms were marked "despite not being rooms there"; a sealed cave pocket used to count).
      */
     static boolean built(BlockGrid grid, RoomScan.Room room) {
-        boolean opens = room.doors().stream().anyMatch(d -> grid.kind(d.x(), d.y(), d.z()) != BlockGrid.Kind.DOOR);
-        return !opens || room.unworked() * 2 <= room.walls();
+        boolean door = room.doors().stream().anyMatch(d -> grid.kind(d.x(), d.y(), d.z()) == BlockGrid.Kind.DOOR);
+        return door || room.unworked() * 2 <= room.walls();
     }
 
     private static Building describe(ServerPlayer p, ServerLevel level, House h) {
