@@ -1,0 +1,6 @@
+{
+  "epoch": 4,
+  "note": "Wet stone in regional bands (#2940): rivers, swamps and wet biomes (exile_core:floods) get a second band of wet stone.",
+  "dimensions": ["minecraft:overworld"],
+  "replay": ["exile_ores:wet_stone_wet"]
+}

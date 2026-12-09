@@ -67,6 +67,9 @@ STONES = [
  ("jasper",    0, "quark:jasper",     32, 128, 48, 2, "#minecraft:is_badlands", "quark"),
  ("shale",     0, "quark:shale",      0, 96, 48, 2, "#minecraft:is_taiga", "quark"),
  ("permafrost",0, "quark:permafrost", 48, 160, 48, 3, "#c:is_snowy", "quark"),
+ # Wet stone in regional bands (#2940): the ORES row lays it everywhere; wet ground (rivers, swamps, #c:is_wet/overworld,
+ # all in exile_core:floods) gets as much again on top, so a seep is likelier where the land is wet.
+ ("wet_stone_wet", 0, "exile_legends:wet_stone", 8, 56, 24, 4, "#exile_core:floods", "exile_legends"),
 ]
 # Quark's corundum (#949): its own generation is off. Small crystal pockets in the stone layer, one colour per climate,
 # so a rockhound travels for the set. The blocks grow their clusters as Quark's do; waxing stops that.
