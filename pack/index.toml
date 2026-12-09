@@ -441,6 +441,10 @@ file = "config/firstaid-server.toml"
 hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 
 [[files]]
+file = "config/flowing_fluids.json"
+hash = "e2a0f945d2d1d66351ea40355536e477361b5bf50b2b2be0fca1958704191465"
+
+[[files]]
 file = "config/fml.toml"
 hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
 
@@ -1652,6 +1656,11 @@ metafile = true
 [[files]]
 file = "mods/flerovium.pw.toml"
 hash = "875d85990bd50cc8dd7bc3e1699b722e7aa1a78704a6ade47952e7e971daf951"
+metafile = true
+
+[[files]]
+file = "mods/flowing-fluids.pw.toml"
+hash = "eac0e45f6f5b21ba0fc46bc9c7266da18790ad6386afbaa8489cd79f53b64ab3"
 metafile = true
 
 [[files]]

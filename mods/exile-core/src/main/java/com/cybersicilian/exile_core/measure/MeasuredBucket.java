@@ -30,7 +30,8 @@ public final class MeasuredBucket implements IFluidHandlerItem {
     public FluidStack fluid() {
         BucketKinds.Slot slot = BucketKinds.slot(container.getItem());
         if (slot == null || slot.fluid() == Fluids.EMPTY) return FluidStack.EMPTY;
-        int mb = Math.min(kind.capacity(), container.getOrDefault(Measure.MB.get(), kind.capacity()));
+        int part = Measure.partMb(container);
+        int mb = part < 0 ? kind.capacity() : Math.min(kind.capacity(), part);
         return new FluidStack(slot.fluid(), mb);
     }
 
@@ -86,5 +87,6 @@ public final class MeasuredBucket implements IFluidHandlerItem {
         container = container.transmuteCopy(item, 1);
         if (mb <= 0 || mb >= kind.capacity()) container.remove(Measure.MB.get());
         else container.set(Measure.MB.get(), mb);
+        Measure.syncEighths(container, mb, kind.capacity());
     }
 }
