@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "alexsmobs:cosmic_cod",
+      "required": false
+    },
+    {
       "id": "tide:alpha_fish",
       "required": false
     },

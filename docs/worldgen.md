@@ -251,7 +251,8 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   (#1619), and solves it in 0.2 s; the reading is 0.8 blocks off the ground on average, 5 at worst. 10,579 stream
   cells (about 340 km) in about 1,270 courses (65 of them rivers), 738 lakes over 8 km² (307 drain underground),
   15,557 wet cells, 1,038 of them under ground.
-- **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
+- **Not yet.** Streams have no river biome of their own for spawns (#485); Tide's fish spawn and bite in them anyway
+  (docs/progression/families/fishing.md, "Planned water"), other mods' water mobs don't; our microbiome pools (kettle
   ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
   first read is slow (#1619); a planned lake that would carve fewer than two ground-lattice nodes (8 x 8 columns each)
   under its top gets no name (`Watercourses.CARVED_NODES`, #1620), and a planned body is only announced where there

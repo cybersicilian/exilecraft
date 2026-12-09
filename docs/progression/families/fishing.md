@@ -29,6 +29,24 @@ vanilla salmon stay everywhere, so no water is empty. Tide matches the nearest l
 banks' region. The table is `tools/fishing/frontier_waters.json`; `python3 tools/fishing/gen_frontier_fish.py`
 writes the tags and Frontier's copies of the fish files and fails if a ring biome has no region.
 
+Planned water (2026-12-09): Exile Wilderness's streams, rivers and lakes are carved through land biomes, not river
+biomes, so the same script also adds Tide's 20 river spawn entries to every land biome (`exile_frontier/neoforge/
+biome_modifier/fresh_spawns/`), and the Tide fork lets water fish spawn above sea level in surface water (FORK.md,
+change 16). A stream's fish swim in it as well as bite. "River" in the table now means a river biome or big water
+(500 water blocks in the 13 x 13 x 5 round the hook: a wide river or a lake), so sturgeon and mooneye come up in the
+planned rivers and big lakes too.
+
+Other mods' fish (2026-12-09, Ian's card): Tide Extra Compatibility (MIT) makes other mods' fish catchable with Tide.
+We ship ten of its 31 mods, so `python3 tools/fishing/port_tide_compat.py <its jar>` copies only those files into
+Exile Core (`data/<mod>/fishing/`, list in `tools/fishing/tide_compat_ported.json`, MIT notice in Core's
+`META-INF/licenses/`) and fits them to the pack; the jar is not shipped. In: Alex's Caves' abyssal, toxic and candy
+cave fish; Alex's Mobs' blobfish, flying fish (warm seas and the barrier reef) and cosmic cod (End void); Aquamirae's
+spinefish; Spawn's angler fish, bluefish (also the Boundary Seas) and herring; Crabber's Delight's clam, clawster and
+shrimp; Critters and Companions' koi and river clam treasure (in the temperate, warm and wet regions too); the
+Undergarden's gwibling (a cave fish here). Out: both squid mods' squid and Crabber's Delight's crab (hidden items),
+Naturalist's catfish (deduped for Tide's) and bass (Tide's two basses are the catch). They join the Fishing gates by
+folder like Tide's own; their food stays their own mod's.
+
 Cave and sky waters (#2189; Ian's card, 2026-12-04, for the cave): the dark pools underground open at Fishing 10
 instead of waiting for the sea. The Welkin's island lakes, fens and ponds have their own catch: four of Tide's
 underground fish leave the caves and bite only there (Frontier copies with the place set to
