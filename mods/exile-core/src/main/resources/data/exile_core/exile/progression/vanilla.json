@@ -8516,8 +8516,8 @@
     },
     {
       "id": "minecraft:spawner",
-      "act": 1,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:spider_eye",
