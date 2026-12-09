@@ -7,8 +7,8 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
-import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.ProfessionWares;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
@@ -143,14 +143,12 @@ public final class RaidManager {
                 pollution.evolution(level), s.riches(DailyTick.goods));
     }
 
-    /** The act of the furthest-along player near a town (Exile Core's {@code Acts}): which of a force's kinds may come. */
+    /**
+     * The town's act, which of a force's kinds may come: Commons' one reading ({@link ProfessionWares#townAct}), the
+     * furthest-along player near its centre (#2988).
+     */
     public static int act(ServerLevel level, BlockPos center) {
-        int act = 0;
-        for (ServerPlayer p : level.players()) {
-            double dx = p.getX() - center.getX(), dz = p.getZ() - center.getZ();
-            if (!p.isSpectator() && dx * dx + dz * dz <= WATCH_RANGE * WATCH_RANGE) act = Math.max(act, Acts.of(p));
-        }
-        return act;
+        return ProfessionWares.townAct(level, center);
     }
 
     /** Where a band or an invasion marches: the town's centre, or the polluter near it (the centre in clean air). */
