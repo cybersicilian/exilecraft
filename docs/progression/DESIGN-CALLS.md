@@ -10890,3 +10890,11 @@ numbers (don't block on balance).
 6. **Hearthblood is a body cold pip per grade** (`Resistances.addBody`), on top of what is worn, capped at +3.
 7. **Left open:** the tensile draught (gravity flip) and gilt oil (more coin from kills, against "coins can't be
    made"'s spirit) still have no reader.
+
+## Furniture rows by block state: display cases and memorials (#175; 2026-12-09)
+
+The furniture table takes `"<block>[prop=value]"` rows, scored ahead of the block's plain row. Starting numbers.
+
+1. **A display case holding a storied item is a trophy at 10** (the top of the hunt-trophy band); empty or holding
+   anything else it is a shelf at 2.
+2. **A blank memorial stone or plaque is decor at 1**; carved, it keeps its carving row (stone 6, plaque 4).

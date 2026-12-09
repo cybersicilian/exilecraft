@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * and land no realm holds trade free. Read from the records the simulation last sent, so it follows each season's wars
  * and pacts. Without a simulation or a history the roads stay free, as before.
  */
-final class RealmTrade {
+public final class RealmTrade {
     /** The towns the records were opened with, which the realms' standing is read on (until #1845). */
     private static Optional<WorldView> towns = Optional.empty();
     /** The lands and turn config of this world's history, built once it is first needed. */
@@ -111,8 +111,8 @@ final class RealmTrade {
         return Optional.empty();
     }
 
-    /** The surveyed land at a place in the overworld. */
-    static Optional<Land> landAt(MinecraftServer server, ServerLevel level, BlockPos at) {
+    /** The surveyed land at a place in the overworld; the Chronicle names places by it too ({@code PlaceNames}). */
+    public static Optional<Land> landAt(MinecraftServer server, ServerLevel level, BlockPos at) {
         Optional<RealmData.Made> made = RealmData.get(server).made();
         if (made.isEmpty() || level.dimension() != Level.OVERWORLD) return Optional.empty();
         Optional<String> region = ExileServices.lands().regionAt(level, at);

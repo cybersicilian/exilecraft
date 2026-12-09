@@ -31,8 +31,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A glass-topped case that holds one item for show. Use an item on an empty case to set it inside; use the case
  * empty-handed to take it back out. The {@code storied} property is true while the item inside has a story, for
- * models and for the furniture table should it ever read block states (today it reads blocks only; see
- * {@code data/exile_legends/exile/furniture/legends.json}).
+ * models and for the furniture table, which scores a storied case as a trophy and any other as a shelf
+ * ({@code data/exile_legends/exile/furniture/legends.json}, #175).
  */
 public class DisplayCaseBlock extends BaseEntityBlock {
     public static final MapCodec<DisplayCaseBlock> CODEC = simpleCodec(DisplayCaseBlock::new);
