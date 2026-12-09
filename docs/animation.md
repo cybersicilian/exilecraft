@@ -82,6 +82,60 @@ Code: `compat/punchy/PunchySetup` (client setup, behind `ModList`), `PunchySink`
 Tinkers tools, brews, `#c:foods` and `#c:drinks` their Punchy! kinds. Not Enough Animations is cut: Moves poses
 the same arms (DESIGN-CALLS, "Not Enough Animations cut").
 
+## Lane 2: work and crafting (written unbuilt, 2026-12-09, #2884)
+
+Work is decided on the server (a stroke counts or is refused), so its beat travels as one packet, `anim/Beats`
+(`work_beat`: entity, verb, station family), to every client within 48 blocks. Your own client turns it into the
+moment `exile:work/<verb>` and holds `exile:work/at_<family>` until 3 s pass with no beat (`anim/client/BeatsClient`).
+Every client keeps everyone's last beat, and townsfolk play it: `FolkRenderer` draws folk on `anim/client/WorkingModel`,
+whose `WorkPose` plays the same third-person clip file Moves reads (`anim/client/Clips`, a small Bedrock sampler). So
+an artisan at work strikes, stirs and cranks with the player's own clips, and watching them (Watchers) reads. Players
+and townsfolk call one line, `Beats.beat(worker, verb, family)`, where the station already plays its stroke's sound.
+
+The verbs are motions, not stations (`anim/WorkBeat`), so a new station picks one and needs no clip of its own. A step
+file's `action` maps to a verb (`WorkBeat.of(StepProcess.Action)`), and a workshop appliance's verb comes from its
+domain (`WorkBeat.forWorkshop`). The clips are `exile.work.<verb>`, written by `tools/anim/work_clips.py` from one table:
+the third-person files in `punchy_moves/animations/exile/work/`, the first-person ones in
+`exile/punchy/animations/work/`, bound by `punchy/compat/exile_work.json` (any item in hand), camera kicks on the hard
+blows in `exile/punchy_rules/work.json`. Rotations only, every blow wound up, legs barely moving, so tall, short and
+tailed bodies bend them alike. `--check` fails when the files drift from the table.
+
+| Station or verb | Where the beat is sent | Moment (`exile:work/...`) | Held (`at_...`) | Clip |
+|---|---|---|---|---|
+| Crafting stump, workbench, engineering bench, grand assembly table | a craft (player `CraftingStumpBlockEntity.craft`, worker `StumpWork`), a tray stroke (`TrayWork`) | `tap` | `joinery` | mallet taps at bench height |
+| Prep table (grid) | the same | `knead` | `kitchen` | heel-of-hand presses |
+| Prep table handwork | `Handwork.work`, by tool | `grind` (pestle), `cut` (knife), `knead` (pin) | `kitchen` | pestle circles, knife draw, presses |
+| Cook's Table kitchen | `CooksTableBlockEntity.stroke` (dish started) | `stir` | `kitchen` | paddle round the pot |
+| In-world vessels (pot, keg, kettle, barrel, stove) | `HandFed.use` stir | `stir` | `kitchen` | the same |
+| Arcana bench | its craft | `inscribe` | `arcana` | stylus strokes, head down |
+| Workshop appliances (lab: leaching tub, roasting hearth, retort, cupel; apothecary; carpenter; textile; study) | `ApplianceBlockEntity.stroke` | by domain: lab and kitchen `stir`, apothecary `grind`, carpenter and joinery `saw`, textile `weave`, arcana `inscribe` | the domain | as named |
+| Anvil (forge draw) | `WorkpieceBlockEntity.blow` | `strike` | `smithy` | overhead wind-up, the blow, rebound; camera kick |
+| Quench trough | `ForgeEvents.quench` | `quench` | `smithy` | tongs up, plunge, hold; kick |
+| Assembly bench | `AssemblyBlockEntity.strike` | `strike` | `smithy` | the same blow |
+| Gunsmith's vise (seat, mend) | `ViseBlockEntity.strike` | `strike` | `smithy` | the same blow |
+| Bench vise | `BenchViseBlock.file`, `draw` | `file`, `pull` | `smithy` | file pushes; a heave back |
+| Drawing bench | `DrawingBenchBlockEntity.stroke` | `crank` | `smithy` | crank circles |
+| Blast furnace bellows | `BlastFurnaceBlockEntity.pump` | `pump` | `smithy` | both hands close the bellows |
+| Fletching table | `Fletching.fletch` | `bind` | `fletching` | hands wrap the shaft |
+| Knapping | `KnapSurfaceBlockEntity.strike` | `strike` | `knapping` | the hammerstone blow |
+| Kiln hatch, pit kiln | `ignite` | `light` | `kiln` | crouch, strike the igniter |
+| Spalling stone, rocker box, crank stamp mill | `strike`, `rock`, `stroke` | `strike`, `rock`, `crank` | `dressing` | blow; cradle rocked; crank |
+| Sawhorse, crank sawmill | `saw`, `stroke` | `saw`, `crank` | `lumber` | push and draw; crank |
+| Mason's table, crank stone saw | `chisel`, `stroke` | `tap`, `crank` | `masonry` | chisel taps; crank |
+| Multiblock control plates (every `MachinePanelScreen`) | the panel opens, on the client | `plate` | `plate` while open | a hand to the plate, a lean in to read |
+| Farming | `anim/FieldBeats`: a hoe tills, a bush or crop is placed | `till`, `sow` | `farm` | two-hand hoe chop; seed scattered |
+| Husbandry | `FieldBeats`: shears on a ready flank, bucket or pail on a cow or goat; `GiltBrushing` | `shear`, `milk`, `brush` | `husbandry` | shear snips; crouched milking; brush strokes |
+| Bug catching | `CritterNet.take` | `net` | `field` | wide net sweep |
+| Rockhounding | `SpecimenModifier` (a specimen drops) | `examine` | `field` | the find lifted and turned in the light |
+| Step-file actions (load, take) | for step-driven work (`WorkBeat.of`) | `lay`, `take` | the family | set down; lift off |
+| Loom (textile tier 1) | not yet: Chipped's loom table keeps its menu until #2135 | `weave` | `textile` | shuttle thrown, beater pulled |
+| Lapidary wheel | not built (#683) | `grind` | `gemcutting` | the pestle circle serves until it is |
+
+Not covered yet: the player's third-person body for other watchers. `Beats` already reaches them, and `WorkPose` could
+play on other players as it does on folk, but how that sits with Moves' own pose needs a look in game (#2893). The
+alchemy cauldron's paddle and ladle (`AlchemistCauldronBlock`, another session's file today), carving (a held stroke,
+not a beat) and the trip-hammer forge (it strikes for you) have no beat yet.
+
 ## Lane 3: combat and magic (written unbuilt, 2026-12-09, #2885)
 
 Clips are `exile.combat.<beat>`, written by `tools/anim/gen_combat_clips.py` (rotations only, a pixel of root drop at
