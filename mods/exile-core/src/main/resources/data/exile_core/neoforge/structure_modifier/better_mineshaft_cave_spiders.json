@@ -1,0 +1,17 @@
+{
+  "_comment": "YUNG's Better Mineshafts replace vanilla's; their cave spiders as mineshaft_cave_spiders.json.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bettermineshafts"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "structures": "#bettermineshafts:better_mineshafts",
+  "spawners": {
+    "type": "minecraft:cave_spider",
+    "weight": 100,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

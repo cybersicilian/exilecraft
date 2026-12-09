@@ -423,7 +423,7 @@ minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
 minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
 minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws)
-minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
+minecraft,minecraft:spawner,Monster Spawner,block,-,No structure places one; can't be picked up,,,,cut,core-hook,none (structures place no spawners),"Ian 2026-12-08: world generation never places one, in any structure or feature from any mod (#exile_core:never_generates, world/NeverGenerates); vanilla cave dungeons removed (neoforge/biome_modifier/no_monster_rooms.json); Apothic Spawners dropped"
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves
 minecraft,minecraft:vault,Vault,block,3,Trial chambers only; opened with a trial key,,,,hide,none,"its loot table (Act 3, ominous Act 5)",
 minecraft,minecraft:bucket,Bucket,item,1,Iron (Act 1),exile:forge,smithing,5,keep,none,,
@@ -709,7 +709,7 @@ minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,kee
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
 minecraft,mob:minecraft:enderman,Enderman,mob,1,Spawns: everywhere at night,,,,keep,none,,Pearls
 minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,"verb: scavenged with a knife for an arthropod (Miner's Delight's loot modifier), and jarred (#supplementaries:jar_catchable)"
-minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,none,,
+minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,datapack,,"Ian 2026-12-08: no mineshaft spawners; mineshafts spawn them naturally (neoforge/structure_modifier/*cave_spiders.json)"
 minecraft,mob:minecraft:silverfish,Silverfish,mob,1,Spawns: infested stone in mountains and the Sealed Gates' walls,,,,keep,none,,
 minecraft,mob:minecraft:pillager,Pillager,mob,1,Spawns: outposts and patrols,,,,keep,none,,Raids become pollution raids (hook)
 minecraft,mob:minecraft:vindicator,Vindicator,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Coins, not emeralds"
@@ -811,7 +811,7 @@ minecraft,mechanic:hoppers,Hoppers,mechanic,-,Hopper item transfer off,,,,cut,co
 minecraft,mechanic:bed_respawn,Bed respawn,mechanic,0,Beds set a respawn point; the world spawn is your cryopod,,,,keep,none,,Frontier CryoWake
 minecraft,mechanic:respawn_anchor,Respawn anchor,mechanic,5,A Nether respawn point,,,,keep,none,,Design call
 minecraft,mechanic:maps,Maps,mechanic,1,Vanilla maps and compasses,,,,hook,core-hook,the Ledger map (#51),Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws)
-minecraft,mechanic:spawners,Spawners,mechanic,1,Dungeon spawners spawn forever,,,,keep,core-hook,,"verb: runs dry: a monster spawner makes 64 mobs, then its cage goes out for good (world/DrySpawners, finite_world rules.json spawners; #778, #2504). No mob farm in a box before Act 7."
+minecraft,mechanic:spawners,Spawners,mechanic,-,Dungeon spawners spawn forever,,,,cut,core-hook,none (structures place no spawners),"Ian 2026-12-08: no monster spawners in structures (#exile_core:never_generates, neoforge/biome_modifier/no_monster_rooms.json). DrySpawners (#778) stays as a backstop for a spawner some mod's feature code still places: 64 mobs, then its cage goes out."
 minecraft,mechanic:trial_spawners,Trial spawners,mechanic,3,Trial spawners reset after their cooldown,,,,keep,core-hook,,"verb: runs out: a trial spawner runs 3 trials, pays the last reward and stays in cooldown for good, Bad Omen included (world/DryTrialSpawners, mixin/world/TrialSpawnerCountMixin and TrialSpawnerSpentMixin, finite_world rules.json trial_spawners; #21, #2504)"
 minecraft,mechanic:mob_spawning,Mob spawning,mechanic,0,Natural spawning,,,,hook,core-hook,regional populations (#21); mob levels by ring (#106),"Mob levels by ring are built (event/MobLevels, #106) and cut mobs never spawn (world/NeverSpawns, #716); regional populations are #21's open work. Tracked: #21."
 minecraft,mechanic:animal_breeding,Animal breeding,mechanic,0,Breeding,,,,keep,core-hook,,"verb: breeds with feed and room: animals breed on their breeding food (fed days gate milk, eggs and wool: food/husbandry/Livestock) and refuse while their kind is crowded around them (world/FiniteWorld.onBreed, finite_world rules.json breeding). Shelter and regional populations stay #21's (#2504)"

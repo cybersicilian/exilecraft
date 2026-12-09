@@ -10315,3 +10315,24 @@ out because a despawn would strand them. Defaults taken:
   syllable onset + vowel + coda), and only then one syllable more. Over the Studio's four palettes the short words'
   mean length fell from 3.5 to 2.7 letters (longest 7 to 5), and nothing needs the Studio's old longer-lemma fallback.
   Words already coined keep their forms: a list's `[coined]` section holds them.
+
+## No monster spawners in structures; Apothic Spawners dropped (Ian, 2026-12-08)
+
+Ian: "get rid of all mob spawners in all structures (the specifically vanilla ones), and related content (apothic,
+maybe?)".
+
+- **World generation never places a `minecraft:spawner`**, in any structure or feature from any mod (YUNG's and
+  Trek's dungeons, mineshafts, Nether fortresses, the stronghold's portal room, modded towers): every block placed
+  during generation passes `WorldGenRegion#setBlock`, where `world/NeverGenerates` (`mixin/world/NeverGeneratesMixin`)
+  turns a block in `#exile_core:never_generates` into air. Not the structure rewrites: YUNG's mineshaft rooms set
+  their spawners with a raw `setBlock` the rewrites never see. Code that fills a spawner's mob afterwards checks
+  `instanceof SpawnerBlockEntity` (vanilla, YUNG's) and skips it.
+- **Vanilla's cave dungeons are removed** (`neoforge/biome_modifier/no_monster_rooms.json`): without the spawner they
+  would be two chests in a mossy box.
+- **Cave spiders keep a home**: they came only from mineshaft spawners (and the Tinkers cave spider head from them),
+  so mineshafts spawn them naturally (`neoforge/structure_modifier/*cave_spiders.json`; inside a mineshaft's pieces the monsters are cave spiders).
+- **Apothic Spawners is out of the pack** (an optional dependency of Apotheosis; its spawner was already
+  unharvestable and its modifiers cut).
+- **Kept:** trial spawners and their finite trials (#2504: "specifically vanilla" read as the monster spawner
+  block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
+  for a spawner some mod's own feature code still places.
