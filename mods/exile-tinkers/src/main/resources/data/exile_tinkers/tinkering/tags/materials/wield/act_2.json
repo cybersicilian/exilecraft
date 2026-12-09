@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:rose_gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct:electrum",
+      "required": false
+    },
+    {
+      "id": "tconstruct:lead",
+      "required": false
+    },
+    {
+      "id": "tconstruct:silver",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:shardglass",
+      "required": false
+    }
+  ]
+}

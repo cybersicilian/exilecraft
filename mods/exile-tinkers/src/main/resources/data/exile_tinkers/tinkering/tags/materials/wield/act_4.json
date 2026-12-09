@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:obsidian",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:scorchsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:manasteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:froststeel",
+      "required": false
+    }
+  ]
+}

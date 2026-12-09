@@ -16,7 +16,9 @@ in the class:
   slowed, and a dial at your hands (`Cue.glance`, PROGRESS, the weapon in its face) filled to the share of the need your
   skill meets. The tooltip and the Ledger say the level it needs.
 
-Tinkers modifiers and Apotheosis affixes are not enchantments and are not switched off.
+A weapon in the offhand is checked the same way; it does not swing, so only its enchantments go (#241).
+Tinkers modifiers and Apotheosis affixes are not enchantments and are not switched off yet; `Wielding.effectsOff(stack)`
+is the test their bridges ask. A bow's draw is not slowed: an unskilled archer's shots stray instead (`RangedAim`).
 Nothing is written to the item; leave the hand or level up and it is whole again.
 
 ## Config: `config/exile_core-combat.toml`
@@ -31,6 +33,8 @@ Keys are item ids or `#item_tags`; an id beats a tag, the highest tag wins. Ship
 axes), mace 35, trident 30, bow 1, crossbow 15. A weapon with no level has no requirement.
 
 ## API for other mods
-`WieldLevels.addSource(Function<ItemStack, OptionalInt>)` supplies a level for a stack (Exile Tinkers: the highest
-material level among a tool's parts). Sources win over the table; earlier sources win over later ones. Exile Core has
+`WieldLevels.addSource(Function<ItemStack, OptionalInt>)` supplies a level for a stack. Exile Tinkers
+(`compat/TinkersWield`) asks the default skill level of the latest act among a tool's head materials (README § Acts:
+1, 5, 10, 15, 22, 30, 38, 46, 55, 65, 75 for Acts 0-10); a material's act is the Tinkers material tag
+`#exile_tinkers:wield/act_N` it is in. A head in no such tag asks nothing. Sources win over the table; earlier sources win over later ones. Exile Core has
 no Tinkers dependency.

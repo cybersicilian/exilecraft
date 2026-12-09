@@ -33,12 +33,14 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Gear asks for skill (design bible: Combat skills, the bestiary and the map). The weapon in a player's main hand
  * is checked against their skill in its class: above it, the weapon swings slower (a transient attack speed
- * modifier) and misses its special effects (its enchantments read as none), and the player is told once.
+ * modifier) and misses its special effects (its enchantments read as none), and the player is told once. A weapon in
+ * the offhand is checked too: it does not swing, so only its effects go (#241).
  * <p>
  * The enchantment half works by identity. {@link GetEnchantmentLevelEvent} names the stack but not its holder, so the
  * held stack is put in a weak identity set while its effects are off and taken out when the hand or the skill
  * changes. Nothing is written to the item, so a stack that leaves the hand is whole again and nothing persists.
- * Tinkers modifiers and Apotheosis affixes are not enchantments and are not touched.
+ * Tinkers modifiers and Apotheosis affixes are not enchantments and are not touched here; {@link #effectsOff} is the
+ * test their bridges ask.
  */
 public final class Wielding {
     static final TagKey<Item> ARCHERY = TagKey.create(Registries.ITEM,
@@ -49,7 +51,12 @@ public final class Wielding {
     private static final Set<ItemStack> EFFECTS_OFF = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private static final Map<UUID, Held> HELD = new HashMap<>();
 
-    private record Held(ItemStack stack, boolean under) {}
+    private record Held(ItemStack stack, boolean under, ItemStack off) {}
+
+    /** True while this stack is held by a player too unskilled for it: its special effects should read as none. */
+    public static boolean effectsOff(ItemStack stack) {
+        return EFFECTS_OFF.contains(stack);
+    }
 
     /** The combat skill a held item belongs to: Warrior for a melee weapon, Archery for a bow, Gunnery for a gun. */
     public static Skill classOf(ItemStack stack) {
@@ -66,13 +73,18 @@ public final class Wielding {
         return WieldRules.assess(WieldLevels.required(stack), ExileXp.of(player).level(skill), CombatConfig.wield());
     }
 
-    /** Re-checks the player's main hand when it changed, and once a second for skill levels gained since. */
+    /** Re-checks the player's hands when either changed, and once a second for skill levels gained since. */
     public static void refresh(ServerPlayer player) {
         ItemStack held = player.getMainHandItem();
+        ItemStack off = player.getOffhandItem();
         Held prev = HELD.get(player.getUUID());
-        if (prev != null && prev.stack() == held && player.tickCount % 20 != 0) return;
+        if (prev != null && prev.stack() == held && prev.off() == off && player.tickCount % 20 != 0) return;
         Wield w = assess(player, held);
-        if (prev != null && prev.stack() != held) EFFECTS_OFF.remove(prev.stack());
+        if (prev != null && prev.stack() != held && prev.stack() != off) EFFECTS_OFF.remove(prev.stack());
+        if (prev != null && prev.off() != off && prev.off() != held) EFFECTS_OFF.remove(prev.off());
+        if (!off.isEmpty()) {
+            if (assess(player, off).effectsOff()) EFFECTS_OFF.add(off); else EFFECTS_OFF.remove(off);
+        }
         if (!held.isEmpty()) {
             if (w.effectsOff()) EFFECTS_OFF.add(held); else EFFECTS_OFF.remove(held);
         }
@@ -80,7 +92,7 @@ public final class Wielding {
         setSpeed(player.getAttribute(Attributes.ATTACK_SPEED), classOf(held) == Skill.ARCHERY || classOf(held) == Skill.GUNNERY ? 0 : w.speedModifier());
         boolean toldAlready = prev != null && prev.under() && prev.stack().getItem() == held.getItem();
         if (w.underskilled() && !toldAlready) tell(player, held, w);
-        HELD.put(player.getUUID(), new Held(held, w.underskilled()));
+        HELD.put(player.getUUID(), new Held(held, w.underskilled(), off));
     }
 
     private static void setSpeed(AttributeInstance inst, double amount) {
@@ -112,7 +124,10 @@ public final class Wielding {
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         Held gone = HELD.remove(event.getEntity().getUUID());
-        if (gone != null) EFFECTS_OFF.remove(gone.stack());
+        if (gone != null) {
+            EFFECTS_OFF.remove(gone.stack());
+            EFFECTS_OFF.remove(gone.off());
+        }
     }
 
     @SubscribeEvent
