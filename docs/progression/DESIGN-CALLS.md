@@ -10676,3 +10676,22 @@ Defaults under README rule 10; Ian can overrule any.
 3. **Drippy Early Loading Module: skipped (Ian's card, "Keep ours").** It is a second startup-window provider; the pack's
    own `mods/exile-earlywindow` (#2869) stays the one.
 
+
+## Kitchen and Arcana ladders on the tray (#2129, #2130, 2026-12-09)
+
+1. **Both are trays now, one block each.** The prep table and the Arcana bench are parts trays (4 wide, up to 16
+   places), worked with strokes; every tier is the same block, and the room around it is the machine. No new desk or
+   observatory block: Arcana tier 3 is a writing desk touching the bench (Iron's inscription table or scroll forge, Ars'
+   scribe's table, by tag), tier 4 Ars' ritual brazier (the pack's one ritual system) as the observatory's circle.
+   The observatory's open sky and night or moon-phase workings, and the wand's deck on the tray (#1518), wait.
+2. **Kitchen tier 1 holds six places, not four.** The stuffed cod (Act 0) has six kinds; four places would push it to
+   tier 2 at Act 1 and break the guard that Act 0 dishes stay where they are. The ladder is 6, 9, 12, 16.
+3. **Kitchen tier 3 is the Cook's Table and a fire** in the kitchen, not "two appliance kinds": a cooking pot would
+   bring the apothecary's cauldrons (in `kitchen/pot`) and spoil the room.
+4. **Arcana tier 2 asks Arcana 15, not 25,** the novice spell book's level: its five kinds need six places, and 25
+   would make it botch for a mage at the level the ledger gives it.
+5. **The tier caps a dish's grade** at the prep table, by set or by hand tool: grade 1 at tier 1, 2, 3, no cap in the
+   full kitchen (`StationTiers.Standing.gradeCap`).
+6. **No step file for a tray.** A tray craft's steps follow from the recipe and the ladder (lay each unit, strike as
+   many times as `units_per_stroke` gives, take), both plain data the simulation reads; the hand tools' strokes are
+   `exile/handwork`.

@@ -21,9 +21,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Prep Table (#709): it owns a cooked dish's grid recipe, so a dish worked there is stamped and trains Cooking
- * while a stump given the same layout makes nothing; and a hand tool's strokes on a cell turn the ingredient into its
- * worked form after the recipe's count (wheat to flour under the pestle, when Create's flour is in the pack).
+ * The Prep Table (#709): it owns a cooked dish's grid recipe, so a dish worked on its tray (#2129: a bill of materials,
+ * finished with strokes) is stamped and trains Cooking while a stump given the same layout makes nothing; a hand tool's
+ * strokes on a tray place turn the ingredient into its worked form after the recipe's count (wheat to flour under the
+ * pestle, when Create's flour is in the pack); and the kitchen around it raises its tier.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -44,8 +45,11 @@ public final class PrepTableGameTest {
         ServerPlayer cook = MockPlayers.join(h, "line_cook");
         try {
             CraftingStumpBlockEntity prep = place(h, new BlockPos(1, 1, 1), CraftingRegistry.PREP_TABLE.get());
+            BenchTierGameTest.expectPlaces(h, prep, 6, "a bare prep table's tray (#2129)");
             lay(prep);
             long before = ExileXp.of(cook).xp(Skill.COOKING);
+            prep.craft(cook, false);   // tier 1 works two units a stroke: the stew's three take two strokes
+            h.assertTrue(find(cook, Items.MUSHROOM_STEW).isEmpty(), "one stroke doesn't finish the stew");
             prep.craft(cook, false);
             ItemStack made = find(cook, Items.MUSHROOM_STEW);
             h.assertTrue(!made.isEmpty(), "the Prep Table made the stew");
@@ -64,6 +68,28 @@ public final class PrepTableGameTest {
         } finally {
             MockPlayers.leave(cook);
         }
+    }
+
+    /**
+     * The kitchen's ladder (#2129): a prep table holds 6 places bare, 9 with a fire touching it in its own kitchen, 12
+     * with the Cook's Table there too (tier 3), and falls back to 6 when the room opens.
+     */
+    @GameTest(template = "empty", setupTicks = 1)
+    public static void aFireInItsKitchenRaisesThePrepTable(GameTestHelper h) {
+        BlockPos at = BenchTierGameTest.BENCH;
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(6, 6, 6), () -> {
+            BenchTierGameTest.room(h);
+            CraftingStumpBlockEntity prep = place(h, at, CraftingRegistry.PREP_TABLE.get());
+            BenchTierGameTest.expectPlaces(h, prep, 6, "a bare prep table in its kitchen");
+            h.setBlock(at.east(), net.minecraft.world.level.block.Blocks.CAMPFIRE);
+            BenchTierGameTest.expectPlaces(h, prep, 9, "a prep table with a fire in its kitchen");
+            h.setBlock(at.west(), com.cybersicilian.exile_core.food.ExileFood.COOKS_TABLE.get());
+            BenchTierGameTest.expectPlaces(h, prep, 12, "a prep table with a fire and the Cook's Table in its kitchen");
+            h.setBlock(new BlockPos(3, 2, 0), net.minecraft.world.level.block.Blocks.AIR);   // the door out: no longer enclosed
+            h.setBlock(new BlockPos(3, 3, 0), net.minecraft.world.level.block.Blocks.AIR);
+            BenchTierGameTest.expectPlaces(h, prep, 6, "a prep table with a fire in the open");
+            h.succeed();
+        });
     }
 
     /** Wheat under the pestle: flour only on the recipe's last stroke. Skipped when the flour's mod is missing. */

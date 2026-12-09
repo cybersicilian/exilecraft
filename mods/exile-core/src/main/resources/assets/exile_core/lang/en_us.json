@@ -1179,7 +1179,7 @@
   "block.exile_core.crafting_stump.tip": "Lay items on top. Use a side to craft; sneak for a batch.",
   "block.exile_core.workbench": "Workbench",
   "block.exile_core.arcana_bench": "Arcana Bench",
-  "block.exile_core.arcana_bench.tip": "3x3 grid for magic. Draws on the study's shelves.",
+  "block.exile_core.arcana_bench.tip": "Lay the makings on top, use a side to work them. For magic. Draws on the study's shelves.",
   "block.exile_core.workbench.tip": "4x4 grid. Sneak-use a bare cell to inlay.",
   "block.exile_core.engineering_bench": "Engineering Bench",
   "block.exile_core.engineering_bench.tip": "5x5 grid for machines and their parts.",

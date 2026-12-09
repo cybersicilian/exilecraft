@@ -35,7 +35,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class BenchTierGameTest {
     private BenchTierGameTest() {}
 
-    private static final BlockPos BENCH = new BlockPos(3, 2, 3);
+    /** Where the station stands in {@link #room}. */
+    static final BlockPos BENCH = new BlockPos(3, 2, 3);
 
     /** Joinery tier 2's part: Chipped's carpenter's table (#2415), air where Chipped isn't loaded. */
     private static Block carpentersTable() {
@@ -156,8 +157,11 @@ public final class BenchTierGameTest {
 
     // ---- Helpers -------------------------------------------------------------------------------------------
 
-    /** A stone box 7 x 5 x 7 from (0, 1, 0), interior 5 x 3 x 5, with a door and a torch: an enclosed room. */
-    private static void room(GameTestHelper h) {
+    /**
+     * A stone box 7 x 5 x 7 from (0, 1, 0), interior 5 x 3 x 5, with a door and a torch: an enclosed room. Shared by the
+     * tray families' ladder tests (PrepTableGameTest, ArcanaStudyGameTest).
+     */
+    static void room(GameTestHelper h) {
         for (int x = 0; x < 7; x++) for (int y = 1; y < 6; y++) for (int z = 0; z < 7; z++) {
             boolean shell = x == 0 || x == 6 || y == 1 || y == 5 || z == 0 || z == 6;
             h.setBlock(new BlockPos(x, y, z), shell ? Blocks.STONE : Blocks.AIR);
@@ -177,6 +181,13 @@ public final class BenchTierGameTest {
         StationTiers.forget(h.getLevel(), be.getBlockPos());
         be.refreshTier();
         if (be.tierRing() != ring) throw new GameTestAssertException(what + ": works to ring " + ring + ", not " + be.tierRing());
+    }
+
+    /** A tray station's places as its tier stands now (the kitchen's and Arcana ladders, #2129, #2130). */
+    static void expectPlaces(GameTestHelper h, CraftingStumpBlockEntity be, int places, String what) {
+        StationTiers.forget(h.getLevel(), be.getBlockPos());
+        be.refreshTier();
+        if (be.places() != places) throw new GameTestAssertException(what + ": holds " + places + " places, not " + be.places());
     }
 
     /** An n x n {@code exile_core:shaped} recipe of sticks: only its size matters here. */

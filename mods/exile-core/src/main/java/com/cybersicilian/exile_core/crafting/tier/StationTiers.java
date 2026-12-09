@@ -51,6 +51,20 @@ public final class StationTiers {
         public int skillLevel(ServerPlayer player) {
             return ExileXp.of(player).level(ladder.tier(usable(player)).skill());
         }
+
+        /**
+         * The highest grade, on a scale of 0 to {@code max}, that work {@code player} does here is stamped at (a dish's,
+         * #2129): the rank of the grade of the tier they work it at (Plain 1, Fine 2, Superior 3); the top tier lifts it.
+         */
+        public int gradeCap(ServerPlayer player, int max) {
+            int rank = usable(player);
+            return rank >= ladder.top() ? max : Math.min(max, ladder.tier(rank).grade().ordinal());
+        }
+    }
+
+    /** {@link Standing#gradeCap} for the station at {@code pos}, or {@code max} off a ladder. */
+    public static int gradeCap(Level level, BlockPos pos, ResourceLocation station, ServerPlayer player, int max) {
+        return at(level, pos, station).map(s -> s.gradeCap(player, max)).orElse(max);
     }
 
     private record Kept(long at, Optional<Standing> standing) {}

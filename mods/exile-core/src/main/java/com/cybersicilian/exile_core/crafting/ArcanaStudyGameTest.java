@@ -2,13 +2,22 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -75,5 +84,83 @@ public final class ArcanaStudyGameTest {
         }
         ExileCore.LOGGER.info("ArcanaStudyGameTest: neither Botania nor Iron's is loaded; the ownership case is skipped");
         h.succeed();
+    }
+
+    /** The Arcana ladder (#2130): the bench holds 4 places bare and 6 with a lectern and candles in its own study. */
+    @GameTest(template = "empty", setupTicks = 1)
+    public static void theBenchReadsTierTwoInItsStudy(GameTestHelper h) {
+        BlockPos at = BenchTierGameTest.BENCH;
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(6, 6, 6), () -> {
+            BenchTierGameTest.room(h);
+            h.setBlock(at, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
+            if (!(h.getBlockEntity(at) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no Arcana bench entity");
+            BenchTierGameTest.expectPlaces(h, bench, 4, "a bare Arcana bench in its study");
+            h.setBlock(at.east(), Blocks.CANDLE);
+            BenchTierGameTest.expectPlaces(h, bench, 4, "candles without a lectern");
+            h.setBlock(at.north(), Blocks.LECTERN);
+            BenchTierGameTest.expectPlaces(h, bench, 6, "a lectern and candles in its study");
+            h.setBlock(new BlockPos(1, 2, 1), CraftingRegistry.PREP_TABLE.get());
+            BenchTierGameTest.expectPlaces(h, bench, 4, "a prep table makes the study a kitchen's too");
+            h.succeed();
+        });
+    }
+
+    /**
+     * A magic recipe on the bench's tray (#2130): the first recipe the bench owns whose kinds fit its four places, laid a
+     * stack per place, comes off only after its strokes. Logged and passed when no magic mod gives the bench one.
+     */
+    @GameTest(template = "empty")
+    public static void aMagicRecipeIsWorkedOnTheTray(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        h.setBlock(at, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
+        if (!(h.getBlockEntity(at) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no Arcana bench entity");
+        var registries = h.getLevel().registryAccess();
+        RecipeHolder<CraftingRecipe> pick = null;
+        List<int[]> places = null;
+        for (RecipeHolder<CraftingRecipe> r : h.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            if (r.value().isSpecial() || !(r.value() instanceof ShapedRecipe || r.value() instanceof ShapelessRecipe)) continue;
+            if (!StationAssignments.INSTANCE.owns(STATION, r, registries) || TierWork.ring(r.value()) > 3) continue;
+            if (RecipeSkills.INSTANCE.rule(r.id()) != null) continue;   // a skill-gated recipe would refuse a new mage
+            List<int[]> lay = RecipeRack.layout(r.value(), bench);
+            if (lay == null || RecipeRack.ingredients(r.value()).stream()
+                    .anyMatch(i -> i.getItems().length == 0 || i.getItems()[0].getMaxStackSize() < 16)) continue;
+            pick = r;
+            places = lay;
+            break;
+        }
+        if (pick == null) {
+            ExileCore.LOGGER.info("ArcanaStudyGameTest: no magic recipe fits the bench's four places; the tray case is skipped");
+            h.succeed();
+            return;
+        }
+        List<Ingredient> ings = RecipeRack.ingredients(pick.value());
+        for (int k = 0; k < ings.size(); k++) {
+            int[] p = places.get(k);
+            ItemStack here = bench.at(p[0], p[1]);
+            if (here.isEmpty()) bench.setAt(p[0], p[1], ings.get(k).getItems()[0].copyWithCount(1));
+            else bench.setAt(p[0], p[1], here.copyWithCount(here.getCount() + 1));
+        }
+        TrayWork.Fit fit = TrayWork.match(bench);
+        if (fit == null) throw new GameTestAssertException("the tray doesn't read " + pick.id() + " from its places");
+        ItemStack want = fit.holder().value().getResultItem(registries);
+        ServerPlayer mage = MockPlayers.join(h, "apprentice_mage");
+        try {
+            int strokes = TrayWork.strokesFor(bench, fit);
+            for (int s = 1; s < strokes; s++) {
+                bench.craft(mage, false);
+                h.assertTrue(count(mage, want) == 0, fit.holder().id() + " is not done after " + s + " of " + strokes + " strokes");
+            }
+            bench.craft(mage, false);
+            h.assertTrue(count(mage, want) > 0, fit.holder().id() + " comes off the tray after " + strokes + " strokes");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(mage);
+        }
+    }
+
+    private static int count(ServerPlayer p, ItemStack like) {
+        int n = 0;
+        for (ItemStack s : p.getInventory().items) if (s.is(like.getItem())) n += s.getCount();
+        return n;
     }
 }
