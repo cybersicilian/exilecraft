@@ -18,7 +18,7 @@ but `MobCategory.MISC`) that have no page.
 | `entity` | yes | The entity type id, `namespace:path` |
 | `kind` | no (`monster`) | `monster`, `boss`, `creature`, `critter` (an animal that fits a jar, a cage or a bucket) or `townsfolk`: picks the default stages, the page's look and the filter it answers to |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
-| `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
+| `level` | no (act x 100, at least 1) | Its usual Exile level, 1 to 999. Once the player has studied one in the flesh (a kill, a sketch), the page shows that one's own level (Core's `exile_core:mob_level` tag) instead |
 | `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
@@ -146,6 +146,9 @@ The client gets only the creatures the player has studied by name; the rest of t
 - **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
   creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
+- **On a lectern** (#242, `bestiary/BestiaryLectern`): the Artificer's Bestiary goes on a lectern like any book
+  (`#minecraft:lectern_books`); using the lectern opens the Bestiary, each reader's own pages; sneaking with an empty
+  hand takes the book back.
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
   jar and cage, the water bucket for fish, axolotls and tadpoles, Bok's butterfly nets) used on a creature that is
   then taken, not killed (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
