@@ -272,6 +272,7 @@ needs nothing new.
 | B21 | The Echoes | Afterlight | 3 | 3:30 | The Toll remembered, out of order |
 | B22 | The Archon | Afterlight | 3 | 4:00 | The title theme as a march, sung |
 | B23 | Vohr Ym Terat | 9 side | 3 | 3:00 | A danse macabre on a music box that winds down |
+| B24 | Kaplan | Core (Act 10) | 3 | 3:30 | A giant's march at 80 bpm: timber groaning, chains, a forge breathing |
 
 ### A: Ambient beds
 
@@ -727,6 +728,12 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `instrumental, gothic boss battle, 90 bpm, B minor, a danse macabre waltz led by a music box and harpsichord, pizzicato strings, theatre organ, low brass swells, a lone wordless soprano, the music holds its breath before every strike, stretched and uncanny, a masked white dancer of death with a scythe`
 - Exclude: `vocals with words, EDM, rock`
 - Shape: `[Intro: music box, four bars] [Act 1: waltz] [Lights out: silence, one clap] [Act 2: full waltz, faster] [Outro: the music box winds down and stops]`
+
+**B24 Kaplan** (#2200; keeps his reveal's clock: 80 bpm, the scene's 17 beats are the intro)
+- Style: `instrumental, epic boss battle, 80 bpm, C minor, a slow giant's march, low brass and timpani, a forge's bellows breathing in the rhythm, iron chains rattled as percussion, groaning timber, a deep male choir humming, heavy and inevitable, the Lieutenant of Einhar rising in his burning keep`
+- Exclude: `vocals with words, EDM, rock`
+- Shape: `[Intro: bellows and chains, ten beats, a hit on beat 10] [Rise: two beats, timber groaning] [March: full] [Break: the chains alone] [March: higher, choir] [Outro: one forge breath]`
+- The cut: the intro's first ten beats under the reveal's close shots, its hit on beat 10 (the card's stamp), the march from beat 12 (he rises); the theme starts with the reveal's first frame.
 
 ### A: Ambient beds
 

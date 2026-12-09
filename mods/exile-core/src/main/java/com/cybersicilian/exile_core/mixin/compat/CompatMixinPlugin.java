@@ -54,6 +54,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String DYNAMIC_TREES = "com.cybersicilian.exile_core.mixin.compat.dynamictrees.";
     private static final String DIESEL_GENERATORS = "com.cybersicilian.exile_core.mixin.compat.dieselgenerators.";
     private static final String OFFROAD = "com.cybersicilian.exile_core.mixin.compat.offroad.";
+    private static final String EFFORTLESS = "com.cybersicilian.exile_core.mixin.compat.effortless.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -91,6 +92,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
         if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
+        if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
         return true;
     }
 

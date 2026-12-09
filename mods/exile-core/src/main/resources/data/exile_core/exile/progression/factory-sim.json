@@ -1652,6 +1652,14 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "satiscraftory:power_tower",
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "satiscraftory:resource_scanner",
       "act": 1,
       "change": "recipe"

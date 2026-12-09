@@ -86200,7 +86200,7 @@
      "effect": "minecraft:block.amethyst_block.resonate|2|0.5"
     },
     "1.5000": {
-     "effect": "minecraft:entity.phantom.swoop|3|0.5"
+     "effect": "exile_frontier:boss.tolling_ring.swoop_rush|3|0.5"
     },
     "2.5000": {
      "effect": "minecraft:block.bell.use|2.5|0.6"

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -46,7 +47,7 @@ final class OrreryDeath {
         for (int i = 0; i < JOLTS.length; i++) {
             if (t != JOLTS[i]) continue;
             float hard = (i + 1) / (float) JOLTS.length;
-            level.playSound(null, heart.x, heart.y, heart.z, SoundEvents.GRINDSTONE_USE, SoundSource.HOSTILE, 2.5F,
+            BossSound.play(level, heart, "entity.gale_orrery.gear_jam", 2.5F,
                     0.5F + 0.1F * i);
             level.sendParticles(FX.get("filings"), heart.x, heart.y, heart.z, 6 + 2 * i, 0.8, 0.6, 0.8, 0.15);
             level.sendParticles(FX.get("cog"), heart.x, heart.y, heart.z, 1 + i / 2, 0.6, 0.4, 0.6, 0.1);
@@ -79,7 +80,7 @@ final class OrreryDeath {
         level.sendParticles(FX.get("stormcloud"), at.x, at.y + 0.3, at.z, 40, 2.0, 0.2, 2.0, 0.08);
         level.sendParticles(FX.get("cog"), at.x, at.y + 1.0, at.z, 24, 1.5, 0.8, 1.5, 0.25);
         level.sendParticles(FX.get("filings"), at.x, at.y + 0.6, at.z, 40, 1.8, 0.4, 1.8, 0.2);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 3.0F, 0.4F);
+        BossSound.play(level, at, "entity.gale_orrery.crash", 3.0F, 0.4F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.5F, 0.5F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 3.0F, 0.7F);
     }

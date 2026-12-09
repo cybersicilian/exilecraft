@@ -1,0 +1,46 @@
+{
+  "_comment": "The Starwatch's order line (#2111 mechanism, #2115 content; docs/factions.md § The order lines). Draft beats; the Director's crisis comes before band IV. Roles are cast per world by picks (story/OrderCast).",
+  "faction": "starwatch",
+  "crisis_band": 4,
+  "beats": [
+    {
+      "band": 1, "key": "shard",
+      "cast": {"PLACE": ["ring:3", "far"], "SITE": ["site:ORDER_HOUSE", "seat"]},
+      "steps": [{"verb": "READ", "target": "PLACE"}, {"verb": "REACH", "target": "SITE"}],
+      "rewards": [{"kind": "title", "rank": "FRIEND"}]
+    },
+    {
+      "band": 2, "key": "missing_years",
+      "cast": {"SITE": ["ruin", "site:TOMB", "seat"]},
+      "steps": [{"verb": "READ", "target": "SITE"}, {"verb": "TALK", "target": "PATRON"}],
+      "rewards": [{"kind": "title", "rank": "ENVOY"}]
+    },
+    {
+      "band": 3, "key": "name",
+      "cast": {"SITE": ["site:ORDER_HOUSE", "seat"], "LIEGE": ["ruler", "patron"]},
+      "steps": [{"verb": "READ", "target": "SITE"}, {"verb": "TALK", "target": "LIEGE"}]
+    },
+    {
+      "band": 4, "key": "log",
+      "cast": {"PLACE": ["seat"], "TARGET": ["neighbour", "rival"]},
+      "steps": [{"verb": "READ", "target": "PLACE"}],
+      "choice": [
+        {"key": "publish", "steps": [{"verb": "DELIVER", "target": "TARGET", "carry": "PROOF"}],
+         "deeds": [{"kind": "BETRAYER_EXPOSED", "subject": "HOUSE", "object": "TARGET"}]},
+        {"key": "bury", "steps": [{"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+         "deeds": [{"kind": "PROOF_BURIED", "subject": "PLACE"}]}
+      ]
+    },
+    {
+      "band": 5, "key": "ask",
+      "cast": {"TOWN": ["home", "town"], "LIEGE": ["ruler", "patron"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "choice": [
+        {"key": "hold", "steps": [{"verb": "DEFEND", "target": "TOWN"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}]},
+        {"key": "refuse", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "WARNING"}],
+         "rewards": [{"kind": "standing_loss"}]}
+      ]
+    }
+  ]
+}

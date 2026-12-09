@@ -393,5 +393,21 @@
   "exile_legends.hint.process.rat_trap": "Set it on the floor near your stores; a rat that steps on it is caught. Use a sprung trap to set it again.",
   "exile_legends.tracker.calling": "Calling: %s",
   "exile_legends.notice.taken": " (taken on)",
-  "exile_legends.outrider.name": "Hollowed Outrider"
+  "exile_legends.outrider.name": "Hollowed Outrider",
+  "exile_legends.core_faction.crown.rank1": "Friend of the Crown",
+  "exile_legends.core_faction.crown.rank2": "Warden of a road",
+  "exile_legends.core_faction.crown.rank3": "Champion of the Crown",
+  "exile_legends.core_faction.crown.rank4": "Hand of the Crown",
+  "exile_legends.core_faction.starwatch.rank1": "Friend of the Watch",
+  "exile_legends.core_faction.starwatch.rank2": "Envoy",
+  "exile_legends.core_faction.starwatch.rank3": "Keeper of the Charts",
+  "exile_legends.core_faction.starwatch.rank4": "The Provost's voice",
+  "exile_legends.core_faction.hollowed.rank1": "Sworn",
+  "exile_legends.core_faction.hollowed.rank2": "Raider",
+  "exile_legends.core_faction.hollowed.rank3": "Captain",
+  "exile_legends.core_faction.hollowed.rank4": "Warlord's hand",
+  "exile_legends.core_faction.vigil.rank1": "Kneeler",
+  "exile_legends.core_faction.vigil.rank2": "Keeper of a cell",
+  "exile_legends.core_faction.vigil.rank3": "Bell of the Vigil",
+  "exile_legends.core_faction.vigil.rank4": "Ringer"
 }

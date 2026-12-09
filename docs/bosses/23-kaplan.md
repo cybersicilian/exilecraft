@@ -463,6 +463,15 @@ its stump.
 
 ## Sound
 
+Wired (#2200): every sound of his reveal and fight is one of his own events under `exile_frontier:entity.kaplan.*`,
+each still standing in for one vanilla sound in `sounds.json` (marked "Stand-in") until its own `.ogg` is made. The
+reveal: `vent_cough`, `breath` (the vent's draw), `grip`, `fingers`, `vent` (its hiss), `cage_chain`, `stamp` (the
+card, beat 10), `plant` (his foot, beat 16). The fight: `rise`, `climb`, `stride`, `low`, `plunge`, `lava_splash`,
+`clank` (unbowed), `axe_windup`, `axe_bite`, `cleave`, `axe_wrench`, `hit`, `part_break`, `roar`, `slab_fall`,
+`slab_crumble`, and the Span's `bay_creak`, `bay_fall`, `bay_crash`, `hoist`, `bay_set`, `key_crack`, `key_pull`. His
+theme is B24 (`docs/music.md`), 80 bpm, pushed from the reveal's first frame (`KaplanEntity.musicTrack`). The list
+below is the full design; the names above are what is in.
+
 Kaplan: `kaplan.breath` (a bellows rumble, idle), `kaplan.stride` (a footfall that shakes the cage chains),
 `kaplan.plant`, `kaplan.roar`, `kaplan.axe_windup` (a long draw of breath), `kaplan.axe_bite` (an axe into green oak),
 `kaplan.axe_wrench`, `kaplan.swath` (the haft's creak, then a rush of air), `kaplan.hook`, `kaplan.cleave` (the bite

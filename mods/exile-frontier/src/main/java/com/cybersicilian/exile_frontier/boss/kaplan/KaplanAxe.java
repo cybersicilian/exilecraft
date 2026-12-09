@@ -1,9 +1,8 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
 import com.cybersicilian.exile_frontier.boss.GroundLane;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -54,8 +53,7 @@ final class KaplanAxe {
             if (--stuck == WRENCH) {
                 KaplanBody.cue(him, KaplanBody.Cue.WRENCH);
                 Vec3 at = him.feetAt();
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE,
-                        4.0F, 0.5F);
+                BossSound.play(level, at, "entity.kaplan.axe_wrench", 4.0F, 0.5F);
             }
             return;
         }
@@ -84,8 +82,7 @@ final class KaplanAxe {
         Vec3 aim = dir;
         GroundLane lane = new GroundLane(from, from.add(dir.scale(REACH)), HALF, KaplanEntity.FX.get("ember"));
         KaplanBody.cue(him, KaplanBody.Cue.FELL);
-        level.playSound(null, from.x, from.y + KaplanEntity.HEIGHT, from.z, SoundEvents.RAVAGER_ROAR,
-                SoundSource.HOSTILE, 4.0F, 0.4F);
+        BossSound.play(level, from.add(0, KaplanEntity.HEIGHT, 0), "entity.kaplan.axe_windup", 4.0F, 0.4F);
         him.windupFor(TELL, lane, () -> land(level, from, aim));
     }
 
@@ -107,8 +104,8 @@ final class KaplanAxe {
             level.sendParticles(KaplanEntity.FX.get("char_flake"), at.x, at.y + 0.2, at.z, 4, HALF / 2, 0.1, 0.6, 0.08);
         }
         Vec3 bite = from.add(dir.scale(REACH / 2));
-        level.playSound(null, bite.x, bite.y, bite.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 5.0F, 0.5F);
-        level.playSound(null, bite.x, bite.y, bite.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.7F);
+        BossSound.play(level, bite, "entity.kaplan.axe_bite", 5.0F, 0.5F);
+        BossSound.play(level, bite, "entity.kaplan.cleave", 2.0F, 0.7F);
     }
 
     /** Whether {@code at} is in the lane from {@code from} along {@code dir}, on or a little over the deck. */

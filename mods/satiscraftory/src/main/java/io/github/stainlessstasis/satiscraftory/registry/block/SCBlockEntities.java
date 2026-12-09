@@ -7,6 +7,8 @@ import io.github.stainlessstasis.satiscraftory.factory_component.biomass_burner.
 import io.github.stainlessstasis.satiscraftory.factory_component.miner.MinerBlock;
 import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerPoleBlock;
 import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerPoleBlockEntity;
+import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerTowerBlock;
+import io.github.stainlessstasis.satiscraftory.factory_component.power_pole.PowerTowerBlockEntity;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlock;
 import io.github.stainlessstasis.satiscraftory.factory_component.miner.MinerBlockEntity;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlockEntity;
@@ -34,7 +36,13 @@ public class SCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerPoleBlockEntity>> POWER_POLE =
             BLOCK_ENTITIES.register("power_pole", () -> new ManifoldBlockEntityType<>(
                     PowerPoleBlockEntity::new,
-                    block -> block instanceof PowerPoleBlock)
+                    block -> block instanceof PowerPoleBlock && !(block instanceof PowerTowerBlock))
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerTowerBlockEntity>> POWER_TOWER =
+            BLOCK_ENTITIES.register("power_tower", () -> new ManifoldBlockEntityType<>(
+                    PowerTowerBlockEntity::new,
+                    block -> block instanceof PowerTowerBlock)
             );
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BiomassBurnerBlockEntity>> BIOMASS_BURNER =

@@ -2,13 +2,12 @@ package com.cybersicilian.exile_frontier.boss.kaplan;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -80,7 +79,7 @@ final class KaplanParts {
         }
         return new BossParts.Spec(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "kaplan"), 2.0F,
                 List.copyOf(boxes), List.copyOf(zones), Blocks.BLACKSTONE.defaultBlockState(),
-                SoundEvents.IRON_GOLEM_DAMAGE, SoundEvents.ANVIL_DESTROY);
+                BossSound.event("entity.kaplan.hit"), BossSound.event("entity.kaplan.part_break"));
     }
 
     static final BossParts.Spec SPEC = spec();
@@ -111,7 +110,7 @@ final class KaplanParts {
         }
         if (zone.equals("mask")) { // his face bared: the ember eyes flare
             level.sendParticles(KaplanEntity.FX.get("ember"), at.x, at.y, at.z, 30, 0.8, 0.6, 0.8, 0.15);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
+            BossSound.play(level, at, "entity.kaplan.roar", 4.0F, 0.5F);
         } else if (zone.equals("axe_beard")) {
             level.sendParticles(KaplanEntity.FX.get("lava_spark"), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.25);
         }
@@ -136,8 +135,8 @@ final class KaplanParts {
                 k.strike(SLAB_KEY_CUT);
             }
             level.sendParticles(KaplanEntity.FX.get("ember"), at.x, at.y + 0.3, at.z, 60, SLAB_HALF, 0.2, SLAB_HALF, 0.05);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.GRAVEL_BREAK, SoundSource.HOSTILE, 4.0F, 0.5F);
+            BossSound.play(level, at, "entity.kaplan.slab_fall", 3.0F, 0.6F);
+            BossSound.play(level, at, "entity.kaplan.slab_crumble", 4.0F, 0.5F);
         });
     }
 }

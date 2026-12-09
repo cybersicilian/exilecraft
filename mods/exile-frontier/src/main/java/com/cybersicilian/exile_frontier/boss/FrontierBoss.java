@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.music.MusicLayer;
 import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_core.trial.FightLog;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.passive.Passive;
 import com.cybersicilian.exile_frontier.boss.passive.Passives;
 import java.util.ArrayList;
@@ -233,7 +234,7 @@ public abstract class FrontierBoss extends Monster {
         reel(PHASE_REEL);
         BossImpact.shake(level, position(), PHASE_SHAKE, 0.55F, 24);
         SoundEvent roar = getAmbientSound();
-        playSound(roar != null ? roar : SoundEvents.RAVAGER_ROAR, 4.0F, 0.6F);
+        playSound(roar != null ? roar : BossSound.event("boss.phase_roar"), 4.0F, 0.6F);
     }
 
     /** Server, every tick of its death ({@code deathTime} counts up from 1 to {@link #deathTicks}). Default: none. */

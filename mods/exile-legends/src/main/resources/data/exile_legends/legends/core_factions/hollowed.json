@@ -1,0 +1,32 @@
+{
+  "_comment": "The Hollowed as a core faction: stays locked to towns (legends/factions/hollowed.json); a character swears to it at the Hollow Spire. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "people": "exile_legends:hollowed",
+  "ranks": [
+    {
+      "title": "exile_legends.core_faction.hollowed.rank1",
+      "power": "bands_spare",
+      "standing": 0
+    },
+    {
+      "title": "exile_legends.core_faction.hollowed.rank2",
+      "power": "ride_with_band",
+      "standing": 20
+    },
+    {
+      "title": "exile_legends.core_faction.hollowed.rank3",
+      "power": "command_squads",
+      "standing": 45
+    },
+    {
+      "title": "exile_legends.core_faction.hollowed.rank4",
+      "power": "warlord_hand",
+      "standing": 70
+    }
+  ],
+  "stock": [],
+  "oaths": [
+    "KINSHIP",
+    "DEFECTOR",
+    "BARGAIN"
+  ]
+}

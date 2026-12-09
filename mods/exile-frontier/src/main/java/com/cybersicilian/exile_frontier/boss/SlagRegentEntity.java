@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile.rules.boss.Draught;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.Gait;
@@ -419,7 +420,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         if (to >= 3) cue(STOKE_CUE);
         reel(to >= 3 ? 30 : SHED_TICKS);
         BossImpact.shake(level, position(), 36.0, to >= 3 ? 0.85F : 0.7F, to >= 3 ? 30 : 26);
-        playSound(SoundEvents.BLAZE_AMBIENT, 4.0F, to >= 3 ? 0.4F : 0.5F);
+        playSound(BossSound.event("entity.slag_regent.phase_roar"), 4.0F, to >= 3 ? 0.4F : 0.5F);
     }
 
     /**
@@ -435,7 +436,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             Vec3 m = organ.mouth(stack);
             level.sendParticles(FX.get("soot"), m.x, m.y, m.z, 6, 0.15, 0.2, 0.15, 0.02);
             level.sendParticles(FX.get("cinder"), m.x, m.y, m.z, 3, 0.1, 0.1, 0.1, 0.01);
-            level.playSound(null, m.x, m.y, m.z, SoundEvents.FIRE_EXTINGUISH, getSoundSource(), 1.2F, 1.1F - stack * 0.15F);
+            BossSound.play(level, m.x, m.y, m.z, "entity.slag_regent.organ_wheeze", getSoundSource(), 1.2F,
+                    1.1F - stack * 0.15F);
         }
         AABB body = getBoundingBox();
         if (deathTime > 16 && deathTime % 3 == 0) { // the slag in it sets
@@ -446,8 +448,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         }
         if (deathTime >= SLUMPED && deathTime % 8 == 0) { // its crust ticks and cracks as it cools
             level.sendParticles(FX.get("clinker"), getX(), body.minY + body.getYsize() * 0.5, getZ(), 6, 0.6, 0.8, 0.6, 0.05);
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BASALT_BREAK, getSoundSource(), 1.5F,
-                    0.5F + random.nextFloat() * 0.2F);
+            BossSound.play(this, "entity.slag_regent.crust_crack", 1.5F, 0.5F + random.nextFloat() * 0.2F);
             BossImpact.shake(level, position(), 16.0, 0.12F, 6);
         }
     }

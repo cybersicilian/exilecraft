@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -9,8 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -227,7 +226,7 @@ final class VohrShadow {
             dead++;
             level.sendParticles(FX.get("snuff"), pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 4, 0.15, 0.15, 0.15, 0.01);
         }
-        level.playSound(null, her.getX(), her.getY(), her.getZ(), SoundEvents.CANDLE_EXTINGUISH, SoundSource.HOSTILE, 4.0F, 0.5F);
+        BossSound.play(level, her.position(), "entity.vohr_ym_terat.gutter", 4.0F, 0.5F);
         placed.clear();
         scanIn = SCAN_EVERY;
         return dead;

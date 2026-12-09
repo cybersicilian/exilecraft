@@ -1,0 +1,47 @@
+{
+  "_comment": "The Hollowed's order line (#2111 mechanism, #2117 content; docs/factions.md § The order lines). Draft beats; the Director's crisis comes before band IV. Roles are cast per world by picks (story/OrderCast).",
+  "faction": "hollowed",
+  "crisis_band": 4,
+  "beats": [
+    {
+      "band": 1, "key": "creed",
+      "cast": {"PLACE": ["site:SHRINE", "ruin", "seat"], "TOWN": ["town", "home"]},
+      "steps": [{"verb": "READ", "target": "PLACE"}, {"verb": "ESCORT", "target": "TOWN", "carry": "LEVY"}],
+      "rewards": [{"kind": "title", "rank": "FRIEND"}]
+    },
+    {
+      "band": 2, "key": "muster",
+      "cast": {"TARGET": ["rival", "neighbour"], "PLACE": ["far", "seat"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}, {"verb": "FIND", "target": "TARGET"}],
+      "rewards": [{"kind": "title", "rank": "WARDEN"}, {"kind": "standing_loss", "of": "TARGET"}]
+    },
+    {
+      "band": 3, "key": "heat",
+      "cast": {"PLACE": ["ring:5", "far"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}, {"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+      "rewards": [{"kind": "title", "rank": "CHAMPION"}]
+    },
+    {
+      "band": 4, "key": "wither",
+      "cast": {"PLACE": ["site:SHRINE", "ruin", "seat"], "TOWN": ["home", "town"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}],
+      "choice": [
+        {"key": "free", "steps": [{"verb": "READ", "target": "PLACE"}],
+         "deeds": [{"kind": "BARGAIN_KEPT", "subject": "HOUSE"}]},
+        {"key": "bind", "steps": [{"verb": "DEFEND", "target": "TOWN"}],
+         "deeds": [{"kind": "BARGAIN_REFUSED", "subject": "HOUSE"}]}
+      ]
+    },
+    {
+      "band": 5, "key": "whats_left",
+      "cast": {"TOWN": ["town", "home"], "LIEGE": ["ruler", "patron"], "PLACE": ["far"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "choice": [
+        {"key": "home", "steps": [{"verb": "ESCORT", "target": "TOWN", "carry": "PERSON", "with": "LIEGE"}],
+         "deeds": [{"kind": "PEACE_CARRIED", "subject": "HOUSE"}]},
+        {"key": "dark", "steps": [{"verb": "REACH", "target": "PLACE"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}]}
+      ]
+    }
+  ]
+}

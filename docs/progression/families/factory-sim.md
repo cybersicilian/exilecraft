@@ -76,6 +76,7 @@ by hand works the same. MineTorio's kept pieces were already plain bench recipes
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
+| Transmission tower (#1351) | Keep: the grid's long span. Steel, 8 blocks tall, 2 connections; a cable between two towers spans 128 blocks, any other span stays 32 (`PowerLinkable.getMaxCableSpan`, the shorter end wins). Poles and towers relay MineTorio's red and green circuit wires as far as their power span (Exile Compat `minetorio.CircuitRelays`, `#exile_core:circuit_relays`); circuits never touch rotation directly | 6 | tech: carry the grid far |
 | Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7). Three marks, 60, 120 and 270 items a minute, at Acts 7, 8 and 9 (Ian, 2026-12-01, by card: belt marks stay as tiers) | 7 | tech: simulated long-haul throughput |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
 | Its resource nodes | Cut: miners read real ore and deposits form far out (#1271). Its worldgen stays off; node blocks kept for old worlds (no items) | - | |
@@ -343,7 +344,7 @@ are mended by a repair pack or a construction robot.
 | Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench, Engineering 38 | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
 | Uranium magazine (Ian, #1336) | 8 | Workbench, Engineering 55 | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
 
-**Still cut.** Electric poles and substations (the wires carry FE), the flying robot frame (the robots' recipes carry
+**Still cut.** MineTorio's own electric poles and substations (the wires carry FE; its circuit wires hop the Satiscraftory poles and towers instead, #1351), the flying robot frame (the robots' recipes carry
 their body: propellers, a lithium cell, a precision mechanism), the upgrade planner and personal roboports, hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
 MineTorio's oil fluids stay unpumped; the two mixing recipes are their only source.
 

@@ -18,16 +18,16 @@
     {"t": 17, "eye": true, "cut": true}
   ],
   "cues": [
-    {"t": 0,    "sound": "minecraft:block.lava.pop", "source": "hostile", "volume": 0.8, "pitch": 0.6},
-    {"t": 0.3,  "sound": "minecraft:entity.breeze.inhale", "source": "hostile", "volume": 0.9, "pitch": 0.45},
-    {"t": 2,    "sound": "minecraft:item.armor.equip_leather", "source": "hostile", "volume": 0.9, "pitch": 0.5},
-    {"t": 3,    "sound": "minecraft:block.bone_block.hit", "source": "hostile", "volume": 0.8, "pitch": 0.5},
-    {"t": 3.4,  "sound": "minecraft:block.bone_block.hit", "source": "hostile", "volume": 0.7, "pitch": 0.45},
-    {"t": 4,    "sound": "minecraft:block.lava.extinguish", "source": "hostile", "volume": 0.8, "pitch": 0.5},
-    {"t": 6,    "sound": "minecraft:block.bell.resonate", "source": "hostile", "volume": 1.0, "pitch": 0.5},
+    {"t": 0,    "sound": "exile_frontier:entity.kaplan.vent_cough", "source": "hostile", "volume": 0.8, "pitch": 0.6},
+    {"t": 0.3,  "sound": "exile_frontier:entity.kaplan.breath", "source": "hostile", "volume": 0.9, "pitch": 0.45},
+    {"t": 2,    "sound": "exile_frontier:entity.kaplan.grip", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 3,    "sound": "exile_frontier:entity.kaplan.fingers", "source": "hostile", "volume": 0.8, "pitch": 0.5},
+    {"t": 3.4,  "sound": "exile_frontier:entity.kaplan.fingers", "source": "hostile", "volume": 0.7, "pitch": 0.45},
+    {"t": 4,    "sound": "exile_frontier:entity.kaplan.vent", "source": "hostile", "volume": 0.8, "pitch": 0.5},
+    {"t": 6,    "sound": "exile_frontier:entity.kaplan.cage_chain", "source": "hostile", "volume": 1.0, "pitch": 0.5},
     {"t": 10,   "card": "entity.exile_frontier.kaplan", "under": "entity.exile_frontier.kaplan.epithet", "length": 2.5},
-    {"t": 10,   "sound": "minecraft:block.anvil.land", "source": "hostile", "volume": 0.9, "pitch": 0.5},
-    {"t": 12.1, "sound": "minecraft:entity.breeze.inhale", "source": "hostile", "volume": 1.0, "pitch": 0.4},
-    {"t": 16.1, "sound": "minecraft:entity.iron_golem.step", "source": "hostile", "volume": 1.0, "pitch": 0.4}
+    {"t": 10,   "sound": "exile_frontier:entity.kaplan.stamp", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 12.1, "sound": "exile_frontier:entity.kaplan.breath", "source": "hostile", "volume": 1.0, "pitch": 0.4},
+    {"t": 16.1, "sound": "exile_frontier:entity.kaplan.plant", "source": "hostile", "volume": 1.0, "pitch": 0.4}
   ]
 }

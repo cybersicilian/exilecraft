@@ -32,6 +32,7 @@ public final class BuildingCatalog {
                 new BuildingEntry(SCItems.BELT_MK2, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(SCItems.BELT_MK3, BuildingCategory.LOGISTICS, 999, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(SCItems.POWER_POLE_MK1, BuildingCategory.POWER, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
+                new BuildingEntry(SCItems.POWER_TOWER, BuildingCategory.POWER, 1, TierUnlock.UNLOCKED_BY_DEFAULT), // Exilecraft #1351
                 new BuildingEntry(SCItems.BIOMASS_BURNER, BuildingCategory.POWER, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.SPLITTER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.MERGER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
