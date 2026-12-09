@@ -155,6 +155,35 @@ public final class KegLoadsGameTest {
         helper.succeed();
     }
 
+    /**
+     * #2825: beer piped out of a loaded keg carries a serving's loads on the fluid, and the clean keg it is piped into
+     * pools them, keeps its own tank bare (its pouring recipes still match) and pours drinks as loaded as the first's.
+     */
+    @GameTest(template = "empty")
+    public static void pipedOutBeerKeepsItsLoads(GameTestHelper helper) {
+        Optional<Filled> f = filledKeg(helper, KEG, 1);
+        if (f.isEmpty()) return;
+        ServerLevel level = helper.getLevel();
+        IFluidHandler from = level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(KEG), Direction.UP);
+        Item drink = f.get().drink().drink();
+        ItemStack want = f.get().loads().stamp(new ItemStack(drink), f.get().tank());
+        FluidStack piped = from.drain(f.get().drink().mb(), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(piped.getAmount() == f.get().drink().mb(), "the pipe drew " + piped.getAmount() + " mB");
+        helper.assertTrue(GrownWhere.load(want).equals(piped.getOrDefault(ExileFood.TOXINS.get(), Toxins.Load.NONE)),
+                "beer piped out carries " + piped.get(ExileFood.TOXINS.get()) + ", not " + GrownWhere.load(want));
+
+        helper.setBlock(KEG_AGAIN, BuiltInRegistries.BLOCK.get(KEG_ID));
+        BlockPos againAt = helper.absolutePos(KEG_AGAIN);
+        IFluidHandler into = level.getCapability(Capabilities.FluidHandler.BLOCK, againAt, Direction.UP);
+        helper.assertTrue(into != null && into.fill(piped, IFluidHandler.FluidAction.EXECUTE) == piped.getAmount(),
+                "the clean keg refused the piped beer");
+        FluidStack held = TankLoads.tank(level, againAt);
+        helper.assertTrue(TankLoads.unloaded(held) == held, "the second keg's tank keeps the loads on its fluid: " + held);
+        ItemStack poured = loadsOf(helper.getBlockEntity(KEG_AGAIN), level).stamp(new ItemStack(drink), held);
+        sameLoads(helper, poured, want, "a drink of beer piped into a clean keg");
+        helper.succeed();
+    }
+
     /** A keg at {@code rel} filled through its capability with {@code servings} of beer whose loads are set as a batch's. */
     private record Filled(Beverages.Resolved drink, FluidStack tank, TankLoads loads) {}
 

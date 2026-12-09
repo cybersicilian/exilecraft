@@ -32,6 +32,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -39,11 +40,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -65,6 +68,21 @@ public final class LoreBooks {
         ITEMS.register(bus);
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new Table()));
+        NeoForge.EVENT_BUS.addListener(LoreBooks::readOnLectern);
+    }
+
+    /** A lore book standing on a lectern (a structure's, #1546) is read where it stands, not opened as a blank book. */
+    private static void readOnLectern(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer player)) return;
+        if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof LecternBlockEntity lectern) || !isLoreBook(lectern.getBook())) return;
+        if (read(player, bookOf(lectern.getBook()))) { e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS); }
+    }
+
+    private static boolean isLoreBook(ItemStack stack) { return stack.is(BOOK.get()) || stack.is(NOTE.get()); }
+
+    /** The book id a lore book or note carries ({@code custom_data.book}). */
+    private static String bookOf(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("book");
     }
 
     private static final class Table extends SimpleJsonResourceReloadListener {
@@ -200,8 +218,7 @@ public final class LoreBooks {
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player instanceof ServerPlayer server) {
-                CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-                if (!read(server, data.copyTag().getString("book"))) return InteractionResultHolder.fail(stack);
+                if (!read(server, bookOf(stack))) return InteractionResultHolder.fail(stack);
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }

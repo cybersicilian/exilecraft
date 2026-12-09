@@ -39,11 +39,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * ({@code writeDrink}, which the mod's {@code copy_drink} loot function and the picked block both write, and which the
  * placed keg reads back through {@code loadAdditional}); fluid a pipe or {@code FluidUtil} moves through the keg's tank
  * capability outside a pour or a ferment pools as clean servings or, run dry, resets the loads
- * ({@link TankLoads#piped}, the tank's change callback, #2820).
+ * ({@link TankLoads#piped}, the tank's change callback, #2820). Fluid a pipe draws off carries one serving's loads on
+ * the stack, and loaded fluid piped in pools them ({@link TankLoads.Vessel}, asked by the tank, {@code KegTankLoadsMixin},
+ * #2825), so a keg cannot launder a drink through another.
  */
 @Pseudo
 @Mixin(targets = "umpaz.brewinandchewin.common.block.entity.KegBlockEntity")
-abstract class KegLoadsMixin extends BlockEntity {
+abstract class KegLoadsMixin extends BlockEntity implements TankLoads.Vessel {
     @Unique
     private final TankLoads exile$tank = new TankLoads();
     /** The inputs taken by the batch finishing this tick, and the output slot's count before its item result. */
@@ -61,6 +63,9 @@ abstract class KegLoadsMixin extends BlockEntity {
     /** The tank's mB as last seen, to tell what a pipe moved (#2820). */
     @Unique
     private int exile$lastMb;
+    /** Fluid a pipe is putting in right now, with whatever loads it carries (#2825). */
+    @Unique
+    private FluidStack exile$pipedIn = FluidStack.EMPTY;
 
     private KegLoadsMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
@@ -186,12 +191,32 @@ abstract class KegLoadsMixin extends BlockEntity {
         };
     }
 
-    /** Fluid moved through the capability, not by a pour or a ferment: pool it as clean servings or reset (#2820). */
+    /** The keg's tank asks this keg as a pipe moves fluid through it (#2825). */
+    @Inject(method = "createFluidTank", at = @At("RETURN"), require = 0)
+    private void exile$ownTank(CallbackInfoReturnable<Object> cir) {
+        if (cir.getReturnValue() instanceof TankLoads.Piped tank) tank.exile$vessel(this);
+    }
+
+    @Override
+    public FluidStack exile$outgoing(FluidStack contents) {
+        if (exile$busy > 0 || level == null || level.isClientSide()) return contents;
+        return exile$tank.stamp(contents, contents);
+    }
+
+    @Override
+    public void exile$incoming(FluidStack in) {
+        exile$pipedIn = in;
+    }
+
+    /**
+     * Fluid moved through the capability, not by a pour or a ferment: pool it with the servings, clean or as the loads
+     * it was drawn off with (#2825), or reset (#2820).
+     */
     @Unique
     private void exile$tankChanged() {
         if (exile$busy > 0 || level == null || level.isClientSide()) return;
         FluidStack now = TankLoads.tank(level, worldPosition);
-        exile$tank.piped(now, exile$lastMb);
+        exile$tank.piped(now, exile$lastMb, exile$pipedIn);
         exile$lastMb = now.getAmount();
     }
 }

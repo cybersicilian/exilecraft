@@ -10646,10 +10646,11 @@ Defaults under README rule 10; Ian can overrule any.
 Ian asked to explore Tide Extra Compatibility and to make sure fish reach the expanded rivers; he chose by card to
 port its files for our mods rather than ship the jar. Defaults under README rule 10; Ian can overrule any.
 
-- **Stream and lake fish swim, not only bite.** The drainage plan's water lies in land biomes, so Tide's 20 river
-  spawn entries are added to every land biome (Frontier's `fresh_spawns/`), and Tide fish may spawn above sea level in
-  surface water (Tide fork change 16). Each fish's own conditions still decide which fish, so a temperate brook holds
-  temperate fish.
+- **Stream and lake fish swim, not only bite.** Open water in a land biome borrows a river biome's fish (frozen,
+  warm or plain river by the land's temperature; Wilderness `WaterLife`), every mod's river fish, not Tide's alone
+  (Ian: "make sure you extend this to other fish"). Vanilla's surface-water fish rule and Tide's take running stream
+  water and hill water. Each fish's own conditions still decide which fish, so a temperate brook holds temperate fish.
+  Only fish (water_ambient) are borrowed: river squid and dolphins stay in rivers.
 - **"River" fish come up in big water.** Sturgeon and mooneye bite in a river biome or where the water round the hook
   is wide and deep (a planned river, a lake): lake sturgeon and mooneye are real lake fish too.
 - **One catch per animal.** Only fish whose item the pack keeps are ported: both squid mods' squid and Crabber's
@@ -10730,3 +10731,49 @@ Defaults under README rule 10; Ian can overrule any.
 2. **A kept entry that mentions cut content in passing is rewritten, not dropped:** one_resonance's lang override
    now says slates and the lantern are steeped in a Mana Pool, the Divination Sigil is made at the Enchanting
    Apparatus, tier 4 capstones are platinum blocks, and the "Alchemy Arrays" chapter is called "Sigils".
+
+## Apothecary and textile ladders: potency cap and stand-in parts (#2134, #2135, 2026-12-09)
+
+1. **The apothecary's tier caps potency one grade per tier.** The tier grade the brewer works the Alchemy bench at is
+   the highest potency grade a cauldron bottles: Plain II, Fine III, Superior IV, Masterwork V (`ApothecaryTier`). So
+   a grade III landing needs a tier 2 apothecary (Act 1, Alchemy 15); a cauldron with no bench in its room bottles as
+   tier 1. The basin's machine brews (#1082) stay uncapped: they already brew as a novice.
+2. **The great cauldron is counted, not formed:** three iron Cauldrons and a fire in the apothecary. A ladder part
+   written `<kind>/<n>` stands when the room holds `n` of that kind (`StationTiers.kinds`), so no multiblock block or
+   formed definition was added.
+3. **Textile tiers 3 and 4 use blocks the pack has.** Tier 3 is Let's Do's sewing kit and a drying rack, tier 4 a Create
+   drive (shaft, cogwheel, gearbox, chain drive) in the room, read by tag, not by whether it turns. A spinning wheel
+   and a power loom of their own need new blocks and art (docs/sprite-style.md) and wait for their own issue.
+4. **The textile tier acts on the loom's picks:** its grade is the chance of one more product on the shelf, as the
+   lab's batches. The banners keep the loom's menu at the table's side (#2413, rule 4) and are not graded.
+
+## Moog's End landmarks: Act 8 chests and a treatise on the shrine's lectern (#1546, 2026-12-09)
+
+1. **The chests roll MES's own End tables, already graded for Act 8:** the astral hideaway's `mes:end_common`, the
+   manuscript shrine's `mes:end_uncommon` (a richer room). A rule processor on each start pool (`mes:*_loot`) sets the
+   loot table; the templates are not rewritten.
+2. **The shrine's lectern holds a lore book, the Arcana treatise ("Notes on Resonance"),** read where it stands: a lore
+   book on a lectern opens as its page, not as a blank vanilla book (`LoreBooks.readOnLectern`). Breaking the lectern
+   drops it, as any lectern's book.
+
+## Keg loads ride on piped fluid; a keg keeps its own fluid bare (#2825, 2026-12-09)
+
+1. **Fluid a pipe draws off a keg carries one serving's loads as the drink's own components** (the toxin and
+   contamination components items carry). A keg that takes it pools them with its servings and keeps its tank bare, so
+   its pouring recipes, which match the fluid's components, still match.
+2. **Another tank holding the same drink bare refuses loaded fluid** (NeoForge tanks mix only like components), as
+   loaded and clean drinks don't stack. A clean drink's fluid stays bare and mixes with any.
+
+## Sealed storage jar: wax seals a jar of food; the clay cooking pot still waits (#169, 2026-12-09)
+
+1. **The sealed jar is a verb on the storage jar, not a new block.** Wax (`#c:wax`: beeswax, honeycomb, tallow,
+   wicked wax) used on a storage jar that holds food seals it (`Spoilage.Storage.SEALED`, rate 0, whatever the room).
+   Days already stored are settled at the room's rate first. An empty hand breaks the seal and takes the last stack in
+   the same use; breaking the jar breaks the seal too. A sealed jar refuses hands and hoppers both ways.
+2. **Only the storage jar seals.** The crock keeps its own verb (lidded, ages food half as fast, loose access), so the
+   two pots don't do the same job. Wax on a jar with no food in it goes in as goods, so a jar can still store wax.
+3. **No wax-cap model yet:** the seal shows as the wax burst, the refusal mark (Why.DONE) and the burst when opened.
+   A sealed blockstate with a capped model needs art (docs/sprite-style.md) and waits for its own issue.
+4. **The clay cooking pot is left for its own issue.** It is fired at Act 0 but does nothing; Farmer's Delight's cast
+   iron pot (Act 1) is the pack's one cooking pot. Its campfire verb (a few Act 0 stews on a lit campfire, or the
+   clay pot as the FD pot's Act 0 form) is a new station and is filed separately rather than built here.

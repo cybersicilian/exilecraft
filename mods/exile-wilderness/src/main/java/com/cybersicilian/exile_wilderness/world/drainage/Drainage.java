@@ -95,6 +95,7 @@ public final class Drainage {
         });
         NeoForge.EVENT_BUS.addListener(Drainage::onStopped);
         NeoForge.EVENT_BUS.addListener(Currents::onEntityTick);
+        WaterLife.init();   // fish for the plan's streams and lakes
         NeoForge.EVENT_BUS.addListener(DrainageCommands::register);
         NeoForge.EVENT_BUS.addListener(DrainageBench::register);
         RunningWater.register(Drainage::running);

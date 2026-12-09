@@ -124,6 +124,8 @@ public final class VerminSpawner {
     private static void spawnRat(ServerLevel level, BlockPos store, BlockPos player, RandomSource random) {
         BlockPos spot = standable(level, store, 6, random);
         if (spot == null || spot.distSqr(player) < 9) return;
+        // a room smoked with the brimstone fumigant keeps rats out for a day (Core alchemy, #2190)
+        if (com.cybersicilian.exile_core.alchemy.SplashMarks.in(level, com.cybersicilian.exile_core.alchemy.SplashMarks.Kind.FUMIGATED, store)) return;
         RatEntity rat = VerminInit.RAT.get().spawn(level, spot, MobSpawnType.EVENT);
         if (rat != null) rat.setStore(store);
     }

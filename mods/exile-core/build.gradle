@@ -59,7 +59,7 @@ neoForge {
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
                 withIncubation: ['incubation', 'blueprint'],
                 withBrewin: ['brewinandchewin', 'farmersdelight', 'greenhouseconfig', 'greenhouseconfig_toml'],
-                withKaleidoscope: ['kaleidoscopecookery'],
+                withKaleidoscope: ['kaleidoscope_cookery'],
                 withWarband: ['clay', 'geckolib', 'modulargolems', 'l2library'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')

@@ -138,6 +138,9 @@ final class AlchemyInstants {
                 return !near.isEmpty();
             }
             default -> {
+                if (ReagentBrews.pours(action)) return ReagentBrews.drunk(player, action, grade);   // the reagent wave (#2190)
+                Boolean done = ReagentDraughts.run(player, action, grade);
+                if (done != null) return done;
                 return com.cybersicilian.exile_core.forms.Forms.instant(player, action);   // a form's brew or cure
             }
         }
@@ -166,7 +169,7 @@ final class AlchemyInstants {
                 if (a.isBaby()) a.setAge(0);
             }
             default -> {
-                return false;
+                return ReagentDraughts.creature(a, action);   // the crocus tonic (#2190)
             }
         }
         return true;

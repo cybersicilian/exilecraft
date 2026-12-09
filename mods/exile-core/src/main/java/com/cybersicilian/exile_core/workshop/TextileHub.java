@@ -355,6 +355,8 @@ final class TextileHub {
             }
             default -> {
                 store(level, stores, c.to(), c.item().copy());
+                ItemStack spare = TextileRoom.spare(level, loom, j.picker(), c.item());   // the room's tier (#2135)
+                if (!spare.isEmpty()) store(level, stores, c.to(), spare);
                 jobs.set(i, j.moved(DONE, c.item(), c.to()));
             }
         }

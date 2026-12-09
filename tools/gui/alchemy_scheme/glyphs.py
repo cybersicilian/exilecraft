@@ -197,6 +197,22 @@ SHEETS: list[list[tuple[str, list[str], str]]] = [
         ("rope_knots", ["rope", "wood"], "a short length of twisted brown rope with a thick knot tied at each end"),
         ("fear_face", ["storm_cloud", "void_violet"], "a black shadow hand with long thin fingers reaching up"),
     ],
+    [  # effects_11: a brew for every Act 0-2 reagent (#2190)
+        ("smoke_pot", ["topaz", "ash"], "a small clay pot puffing a curl of yellow smoke"),
+        ("doused_plank", ["wood", "glass"], "a wooden plank beaded with pale blue water drops"),
+        ("charcoal_lump", ["blackened_iron", "ash"], "a black lump of charcoal with grey ashy edges"),
+        ("acid_drop", ["verdigris", "stone"], "a green acid drop eating a round hole into a grey stone block"),
+        ("glowing_steps", ["sky_slime", "stone"], "three glowing pale green footprints on dark stone"),
+        ("corroded_plate", ["verdigris", "copper"], "a copper breastplate spotted with blue-green verdigris"),
+        ("dizzy_stars", ["iron", "gold"], "a grey lead weight with three small yellow stars circling above it"),
+        ("flare_burst", ["garnet", "ember"], "a red star-shaped flare bursting over a short stick"),
+        ("salt_crystal", ["halite", "sapphire"], "a white salt crystal cube with blue water splashing round it"),
+        ("crocus", ["void_violet", "foliage"], "a pale purple crocus flower with orange stamens on a green stem"),
+        ("crab_claw", ["garnet", "bone"], "a red crab claw pinching a small gold coin"),
+        ("penguin", ["blackened_iron", "linen"], "a black and white penguin sliding on its belly"),
+        ("mint_leaf", ["foliage", "glass"], "a green mint sprig with a pale blue frost glint"),
+        ("sinking_boot", ["leather", "stone"], "a brown boot half sunk into a grey stone block"),
+    ],
 ]
 
 # effect id -> symbol; tiered effects (life_flask_1..4) look up their stem
@@ -251,6 +267,10 @@ EFFECT_GLYPH = {
     "hollow_silence_draught": "sculk_ear", "slimewalker_draught": "slime_boot", "briarward": "briar_ward",
     "siren_draught": "siren", "bracing_draught": "brace", "reaper": "scythe", "witchlight_curse": "witch_lantern",
     "thorn_oil": "thorn_drop",
+    "brimstone_fumigant": "smoke_pot", "potash_wash": "doused_plank", "charcoal_draught": "charcoal_lump",
+    "vitriol_flask": "acid_drop", "phosphor_draught": "glowing_steps", "verdigris_oil": "corroded_plate",
+    "leaden_oil": "dizzy_stars", "flare": "flare_burst", "salt_wash": "salt_crystal", "crocus_tonic": "crocus",
+    "pinch_oil": "crab_claw", "slide_draught": "penguin", "cool_draught": "mint_leaf", "sinking_draught": "sinking_boot",
 }
 
 PROMPT = """Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the \

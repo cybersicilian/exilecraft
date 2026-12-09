@@ -293,7 +293,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             xpPaid = true;
         }
         int charges = brew.kind() == BrewKind.FLASK ? AlchemyPlayers.flaskCharges(player, baseCharges(brew)) : 0;
-        ItemStack out = vessel(brew, c.map().id(), charges, seed + vialsLeft);
+        // the apothecary's tier caps the potency bottled (#2134)
+        AlchemyBrew held = level == null ? brew : ApothecaryTier.capped(brew, ApothecaryTier.cap(level, worldPosition, player));
+        ItemStack out = vessel(held, c.map().id(), charges, seed + vialsLeft);
         vialsLeft--;
         if (vialsLeft <= 0) reset();
         else changed();
