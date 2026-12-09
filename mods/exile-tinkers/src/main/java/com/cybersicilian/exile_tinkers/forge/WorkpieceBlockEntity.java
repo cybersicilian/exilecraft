@@ -278,8 +278,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
 
     private void finish(ServerPlayer player, ForgeTable.Metal metal, ForgeTable.Part part, Work work,
                         ForgeTable.Anvil anvil) {
-        ForgeQuality grade = DrawGrid.grade(work.draw(), Smith.qualityGrades(player), anvil.cap(),
-                Smith.masterworkRoll(player));
+        // the anvil's cap, and the smithy tier's (#2132): a finer room and anvil let a finer part off it
+        ForgeQuality grade = DrawGrid.grade(work.draw(), Smith.qualityGrades(player),
+                SmithyTier.cap(level, worldPosition.below(), anvil, player), Smith.masterworkRoll(player));
         ItemStack made = TinkersParts.part(part.result(), metal.material());
         if (made.isEmpty()) {
             return;

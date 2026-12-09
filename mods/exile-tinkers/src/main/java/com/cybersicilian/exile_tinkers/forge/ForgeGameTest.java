@@ -238,7 +238,7 @@ public final class ForgeGameTest {
         return lay(helper, new BlockPos(1, 1, 1), anvil, metal, now);
     }
 
-    private static WorkpieceBlockEntity lay(GameTestHelper helper, BlockPos at, BlockState anvil, ItemStack metal,
+    static WorkpieceBlockEntity lay(GameTestHelper helper, BlockPos at, BlockState anvil, ItemStack metal,
                                             long now) {
         helper.setBlock(at, anvil);
         BlockPos top = at.above();
@@ -249,7 +249,7 @@ public final class ForgeGameTest {
     }
 
     /** Picks the first part on the wheel (unless one is chosen) and draws it out blow by blow; the part made. */
-    private static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
+    static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
         if (piece.piece().get(Forge.WORK.get()) == null) {
             piece.cycle(smith, now);
         }

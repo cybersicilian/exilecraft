@@ -2,13 +2,17 @@ package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.station.StationLadder;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -127,6 +131,9 @@ public final class Batch {
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(domain);
         if (d.yieldStat() != null && level.random.nextDouble() < ExileSkills.bonus(p, d.yieldStat())) out.get(0).grow(1);
         if (r.perk(WorkshopRecipes.Perk.ONE_MORE, id -> ExileSkills.has(p, id))) out.get(0).grow(1);
+        // the table's tier (#2133): finer work wastes less, a chance of one more by the grade it gives this worker
+        if (!out.isEmpty() && out.get(0).getMaxStackSize() > 1 && level.random.nextDouble() < StationLadder.extraChance(grade(level, table, p)))
+            out.get(0).grow(1);
         List<String> skills = r.skills().isEmpty() ? d.skills() : r.skills();
         double xp = r.xp() != null ? r.xp() : 4 + 2 * r.ingredients().size();
         for (String s : skills) {
@@ -135,6 +142,19 @@ public final class Batch {
             if (r.firstXp() > 0) ExileXp.awardFirst(p, skill, r.firstXp(), "workshop/" + r.id());
         }
         return out;
+    }
+
+    /**
+     * The grade a batch {@code p} works at the table at {@code table} comes out at (#2133, docs/crafting-stations.md):
+     * the tier its room carries ({@code station_ladders/<family>.json}), no higher than their act allows, one grade
+     * lower per ten levels short of the tier's skill. Plain for a table on no ladder.
+     */
+    static ForgeQuality grade(ServerLevel level, BlockPos table, ServerPlayer p) {
+        if (!level.isLoaded(table)) return ForgeQuality.PLAIN;
+        ResourceLocation station = BuiltInRegistries.BLOCK.getKey(level.getBlockState(table).getBlock());
+        return StationTiers.at(level, table, station)
+                .map(s -> s.ladder().grade(s.built(), s.usable(p), s.skillLevel(p)))
+                .orElse(ForgeQuality.PLAIN);
     }
 
     CompoundTag save() {
