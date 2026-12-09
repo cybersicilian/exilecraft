@@ -11085,3 +11085,12 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 3. **The Peddler sells wine (#619).** Red, noir and clark wine (24 copper, two a day) after the Tolling Ring, cristel
    wine (60 copper, one a day) after the Foundry Keeper, as Peddler wares. The town brewer still sells the drink
    commodity's first item (beer); a vintner specialist was not added (lean).
+
+## Implants: act is a label, the recipe is the gate (#240, 2026-12-09)
+
+1. **An implant's `act` in `exile/implants/*.json` is never enforced.** Soft gates are the rule and hard locks come
+   only from skills and bosses, never from an unlock flag on a mechanic; an implant reaches its act the way every
+   item does, through its recipe, station and materials. `act` stays for the progression matrix and audits.
+2. **The "writable stat hook" needs no new store.** Implant modifiers can already name `exile_core:skill_level.<skill>`
+   (`SkillLevels`, 2026-12-05), which feeds that skill's flat bonuses and is scaled by the part's health like any
+   other implant modifier.
