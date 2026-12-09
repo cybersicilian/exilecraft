@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-08 06:44 MST, by local-agent-mode-eng-journal: Batch 3 of the ChatGPT backfill (7b278938): the Geiger counter's four dial faces (rest, 1, 10, 100 with a red lamp) replace geiger_dial.py's placeholders, and the script is removed; Clotted Gel and Cured Slime Binding h… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-08 19:56 MST, by local-agent-mode-eng-journal: All ten of Naturalist's critters are remodelled with ChatGPT-drafted GeckoLib models, built into Exile Core's assets and landed uncompiled: 6d503b06 and 155fc1ac. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -226,6 +226,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-08 19:56 MST** · local-agent-mode-eng-journal · `h-1109af` — All ten of Naturalist's critters are remodelled with ChatGPT-drafted GeckoLib models, built into Exile Core's assets and landed uncompiled: 6d503b06 and 155fc1ac. **Next:** Build Exile Core and check each critter in game beside a fox: its clips, its variants, and the butterfly wings' orientation.
 - **2026-12-08 06:44 MST** · local-agent-mode-eng-journal · `h-f2c7db` — Batch 3 of the ChatGPT backfill (7b278938): the Geiger counter's four dial faces (rest, 1, 10, 100 with a red lamp) replace geiger_dial.py's placeholders, and the script is removed; Clotted Gel and Cured Slime Binding have their own sprites; the chisel (craft… **Next:** Look at the backfilled sprites in a client on the next play-check (#2489, #2712). **Issues:** closed #2689.
 - **2026-12-08 06:28 MST** · local-agent-mode-eng-journal · `h-d13cce` — Batch 2 of the ChatGPT backfill (d4e59fc6): six holder sprites (bee box, creel, brew bandolier, critter jar, specimen tray, letter bundle), each with a plain window where HolderClient draws the held item, and the Highway to Hell tablet (standins_05, grey ston… **Next:** #2689: the chisel and mallet draft (craft2_raw.png); the mallet reads as a hatchet. **Issues:** closed #2572, #2685.
 - **2026-12-08 06:15 MST** · local-agent-mode-eng-journal · `h-0f8c9c` — Sky life art drawn (#2701): cloudcotton and sunmelon 8 stages and starmoss in code (tools/textures/sky_crops.py), stormbloom bud/bloom as the eighth keystone herb (keystone_herbs.py), and the eight sky item icons from one ChatGPT sheet (item_drafts/sky_life_*… **Next:** Look at the sky crops and icons in a client on the next play-check (#2489). **Issues:** closed #2701.
