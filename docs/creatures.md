@@ -62,8 +62,9 @@ food), `sit` (tamed and told to sit), `sleep`.
 
 ## Where it stands (2026-12-08)
 
-Built and wired, not yet compiled or seen in game: rat, lizard and its tail, butterfly (seven species by wing decal,
-6×9 wings drawn from above, head up; see `creatures.py` on decals), hedgehog, clam, firefly, mole. Their briefs and
-prompts are written but not drafted: caterpillar, starfish, ant (ChatGPT's usage limit stopped them; it resets
-2026-12-14). Rerun `creature_drafts/draft.sh caterpillar starfish ant`, then `creatures.py`. To look at: the lizard is
-lumpy at a distance and the bearded dragon's beard barely reads.
+All ten critters are built and wired, not yet compiled or seen in game: rat, lizard and its tail, butterfly (seven
+species by wing decal, 6×9 wings drawn from above, head up; see `creatures.py` on decals), hedgehog, clam, firefly,
+mole, caterpillar, starfish (orange, red, blue, purple), ant. The last three were drafted on the `codex-tpd` login
+(`CODEX_HOME=~/.eng-journal/accounts/codex-tpd draft.sh ...`) while the default one's quota was spent. To look at: the
+lizard is lumpy at a distance and the bearded dragon's beard barely reads. Next tier: crab, turkey, deer and the other
+animals several mods add (#2710).
