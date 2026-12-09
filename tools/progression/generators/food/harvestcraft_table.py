@@ -22,7 +22,7 @@ CROP_MERGE = {  # CROP_FRUIT_TAG below names the fruit tags its recipes read as 
     "cantaloupe": ("fruitsdelight:hamimelon_slice", "fruitsdelight:hamimelon_seeds"),   # one muskmelon
     "cassava": ("createcafe:cassava_root", "createcafe:cassava_seeds"),
     "chilipepper": ("expandeddelight:chili_pepper", "expandeddelight:chili_pepper_seeds"),
-    "coffeebean": ("createcafe:coffee_beans", "createcafe:coffee_seeds"),
+    "coffeebean": ("createcafe:coffee_beans", "createcafe:coffee_beans"),   # Create Cafe plants the bean; no coffee_seeds item
     "corn": ("farm_and_charm:corn", "farm_and_charm:corn"),
     "cranberry": ("expandeddelight:cranberries", "expandeddelight:cranberries"),
     "cucumber": ("culturaldelights:cucumber", "culturaldelights:cucumber_seeds"),
@@ -54,7 +54,7 @@ CROP_MERGE = {  # CROP_FRUIT_TAG below names the fruit tags its recipes read as 
     "bokchoy": ("garnished:bok_choy", "garnished:bok_choy_seeds"),
     "canola": ("minecraft:sunflower", "spawn:sunflower_seeds"),       # one oilseed: the sunflower is the plant oil
     "cattail": ("bloomingnature:cattail", "bloomingnature:cattail"),
-    "guarana": ("createcafe:coffee_beans", "createcafe:coffee_seeds"),   # one caffeine crop
+    "guarana": ("createcafe:coffee_beans", "createcafe:coffee_beans"),   # one caffeine crop
     "lotus": ("hexalia:lotus_flower", "hexalia:lotus_flower"),
     "nettles": ("farm_and_charm:wild_nettle", "farm_and_charm:wild_nettle"),
     "nopales": ("garnished:prickly_pear", "bloomingnature:prickly_pear_cactus"),  # the pads of cactusfruit's plant

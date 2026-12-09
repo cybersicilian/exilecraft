@@ -94,7 +94,7 @@ void main() {
     float shade = 0.25 + 0.95 * l;
     float facing = abs(dot(normalize(normal), normalize(viewDir)));
     float rim = 1.0 - facing;
-    bool lit = false;
+    float lit = 0.0;   // 1 for the programs that make their own light (a float, not a bool: Veil rewrites the light line)
     vec3 col;
 
     if (Program == TINT || Program == BLEND || Program == STATUS) {
@@ -112,18 +112,18 @@ void main() {
         vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (facing * 1.3 + vec3(0.0, 0.33, 0.67)));
         col = mix(c, c * 0.6 + pearl * 0.55, pow(rim, 1.5) * 0.7) + pow(facing, 12.0) * 0.25;
     } else if (Program == GLOW) {
-        lit = true;
+        lit = 1.0;
         col = ramp(l) * (0.55 + 0.65 * l) * (0.82 + 0.18 * sin(t * 1.6));
     } else if (Program == FLOW) {
         float x = (px.x + px.y * 0.6) / 24.0 - t * 0.12 + 0.15 * sin(px.y / 5.0 + t);
         col = cycle(x) * shade;
     } else if (Program == EMBER) {
-        lit = true;
+        lit = 1.0;
         float n = noise(vec2(px.x * 0.35, px.y * 0.35 + t * 1.6)) * 0.65 + noise(vec2(px.x * 0.8 + 7.0, px.y * 0.8 + t * 2.7)) * 0.35;
         float heat = clamp(n * (0.55 + 0.6 * l), 0.0, 1.0);
         col = ramp(heat) * (0.6 + 0.8 * heat);
     } else if (Program == STARS) {
-        lit = true;
+        lit = 1.0;
         float h = hash(floor(px + vec2(t * 0.8, t * 0.3)));
         float star = step(0.94, h) * (0.55 + 0.45 * sin(t * 3.0 + h * 40.0));
         col = mix(pal(0) * (0.6 + 0.6 * l), pal(1), star);
@@ -152,8 +152,10 @@ void main() {
         col = tex.rgb * vertexColor.rgb;
     }
 
-    vec4 color = vec4(clamp(col, 0.0, 1.0) * (lit ? vec3(1.0) : lightColor.rgb), alpha);
+    // vanilla's order and one plain light line, so Veil's dynamic-buffer pass can parse it (#2958)
+    vec4 color = vec4(clamp(col, 0.0, 1.0), alpha);
     color.rgb = mix(overlayColor.rgb, color.rgb, overlayColor.a);
+    color.rgb *= mix(lightColor.rgb, vec3(1.0), lit);
     color *= ColorModulator;
     fragColor = linear_fog(color, vertexDistance, FogStart, FogEnd, FogColor);
 }
