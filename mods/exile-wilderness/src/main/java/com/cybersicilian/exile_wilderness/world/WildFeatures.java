@@ -17,6 +17,8 @@ public final class WildFeatures {
     public static final DeferredHolder<Feature<?>, LandformFeature> LANDFORM = FEATURES.register("landform", LandformFeature::new);
     /** A rich ore deposit under its surface tell (#1271): what a Satiscraftory miner is worth placing on. */
     public static final DeferredHolder<Feature<?>, DepositFeature> DEPOSIT = FEATURES.register("deposit", DepositFeature::new);
+    /** Surface ore samples over shallow veins (#793): the Act 0 ore cue, Exile Core's loose_<ore> blocks. */
+    public static final DeferredHolder<Feature<?>, OreSampleFeature> ORE_SAMPLE = FEATURES.register("ore_sample", OreSampleFeature::new);
     /** A biome's own ground without a surface rule (#1659): layers, strata and dunes drawn from data (GroundCoverConfig). */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.ground.GroundCoverFeature> GROUND_COVER =
             FEATURES.register("ground_cover", com.cybersicilian.exile_wilderness.world.ground.GroundCoverFeature::new);

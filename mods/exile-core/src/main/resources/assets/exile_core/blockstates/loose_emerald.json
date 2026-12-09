@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_core:block/loose_emerald"
+      },
+      {
+        "model": "exile_core:block/loose_emerald",
+        "y": 90
+      },
+      {
+        "model": "exile_core:block/loose_emerald",
+        "y": 180
+      },
+      {
+        "model": "exile_core:block/loose_emerald",
+        "y": 270
+      }
+    ]
+  }
+}

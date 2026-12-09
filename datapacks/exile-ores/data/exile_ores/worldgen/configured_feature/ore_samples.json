@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "type": "exile_wilderness:ore_sample",
+  "config": {
+    "reach": 24,
+    "samples": [
+      {
+        "ores": "#c:ores/coal",
+        "sample": {
+          "Name": "exile_core:loose_coal"
+        }
+      },
+      {
+        "ores": "#c:ores/copper",
+        "sample": {
+          "Name": "exile_core:loose_copper"
+        }
+      },
+      {
+        "ores": "#c:ores/iron",
+        "sample": {
+          "Name": "exile_core:loose_iron"
+        }
+      },
+      {
+        "ores": "#c:ores/zinc",
+        "sample": {
+          "Name": "exile_core:loose_zinc"
+        }
+      },
+      {
+        "ores": "#c:ores/tin",
+        "sample": {
+          "Name": "exile_core:loose_tin"
+        }
+      },
+      {
+        "ores": "#c:ores/emerald",
+        "sample": {
+          "Name": "exile_core:loose_emerald"
+        }
+      }
+    ]
+  }
+}

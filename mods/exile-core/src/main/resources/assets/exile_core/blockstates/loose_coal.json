@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_core:block/loose_coal"
+      },
+      {
+        "model": "exile_core:block/loose_coal",
+        "y": 90
+      },
+      {
+        "model": "exile_core:block/loose_coal",
+        "y": 180
+      },
+      {
+        "model": "exile_core:block/loose_coal",
+        "y": 270
+      }
+    ]
+  }
+}

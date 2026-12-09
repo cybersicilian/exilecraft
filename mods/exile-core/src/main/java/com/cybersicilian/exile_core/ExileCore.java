@@ -53,6 +53,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.dressing.DressingRegistry.init(modBus);   // the ore ladder's hand and crank rungs (#2336)
         com.cybersicilian.exile_core.stock.StockRegistry.init(modBus);   // the metal stock ladder's hand and crank rungs (#2337)
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
+        com.cybersicilian.exile_core.rockhound.OreSamples.init(modBus);   // surface ore samples over shallow veins (#792)
         com.cybersicilian.exile_core.holder.Holders.init(modBus);   // one-kind holders that keep each thing whole (docs/holders.md)
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99

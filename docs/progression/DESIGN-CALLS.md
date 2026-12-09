@@ -11144,3 +11144,29 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 3. **Held paper maps don't draw the town's edge** (stands, 2026-11-29): the post's view is the map the edge is for.
 4. **The town's land is a column** (on main, `town/TownGround`, trophy wards too). It stays a fixed 96-block circle;
    land that grows with the town or follows claims is its own issue now that #29 has closed without it.
+
+## A lost invasion sacks the town (#555, 2026-12-09)
+
+1. **The sack is a relief disaster** (`ReliefRules.Disaster.SACK`, default applied). It takes 15% of every good in the
+   town's stock and asks relief for the two it lost most of; a town with nothing asks for grain and timber, enough
+   for its people. Its Safety hit is the invasion's own loss and its pace the invasion's (`PaceHooks.SACKED`), so
+   neither counts twice.
+2. **A thief carrying a stack can't teleport.** Endermen (the Gleaning's thieves) walk out with what they took, so a
+   thief can always be caught; once it has lost the stack it may blink again.
+3. **Standard-bearer, war banners, per-town repeats and the banner that stops a force's bands stay with #1909**; the
+   `when` (day, first_on) and `target` (stores, loudest, players) values wait for the rosters that need them.
+
+## Surface ore samples: which ores, one feature, drops itself (#792, #793)
+
+Calls made by default for the Act 0 rung of the ore-cue ladder (signatures.md):
+
+1. **Only shallow ores get a sample.** `gen_ores.py` gives one to an Overworld ore whose band tops out at least 8
+   blocks inside the 24-block reach below a sea-level shore: coal, copper, iron, zinc, tin, emerald. Redstone, gold,
+   lapis, nickel and the deep, Nether and End ores get none; the scanner (Act 1) and IE's core sample (Act 6) answer
+   for them. Wet stone is not an ore. The issue's "every row" is narrowed by M11's "samples mark only shallow veins".
+2. **One feature, not one per ore.** A single `exile_wilderness:ore_sample` configuration lists every ore's
+   `#c:ores/<kind>` tag and sample; each column is read once and the first ore met going down picks the sample, so
+   two samples never contest one spot. Three columns a chunk, laid with the loose rocks (vegetal decoration).
+3. **No sample over ore that shows.** Ore in the top two blocks is skipped: an outcrop, or a rich deposit's boulder
+   tell, which is the next rung. Columns near a deposit can still sample its veins; deposits are rare and far out.
+4. **A sample drops itself**, a specimen to carry home; it never drops raw ore, so the surface is no free mine.

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_core:block/loose_zinc"
+      },
+      {
+        "model": "exile_core:block/loose_zinc",
+        "y": 90
+      },
+      {
+        "model": "exile_core:block/loose_zinc",
+        "y": 180
+      },
+      {
+        "model": "exile_core:block/loose_zinc",
+        "y": 270
+      }
+    ]
+  }
+}

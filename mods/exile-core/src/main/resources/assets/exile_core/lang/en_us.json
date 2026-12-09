@@ -7637,5 +7637,11 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "The last book. It holds more than I can read in a night, and doesn't mind waiting.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "Hold netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "block.exile_core.loose_coal": "Coal Ore Sample",
+  "block.exile_core.loose_copper": "Copper Ore Sample",
+  "block.exile_core.loose_iron": "Iron Ore Sample",
+  "block.exile_core.loose_zinc": "Zinc Ore Sample",
+  "block.exile_core.loose_tin": "Tin Ore Sample",
+  "block.exile_core.loose_emerald": "Emerald Ore Sample"
 }
