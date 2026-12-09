@@ -4,6 +4,7 @@
 Writes, under mods/exile-frontier/src/main/resources/data/:
   exile_frontier/tags/worldgen/biome/fishing/<region>.json  one biome tag per fresh-water region
   tide/fishing/fish/<folder>/<fish>.json                     Tide's fish file with its biomes set to its regions
+The table's "sky" fish (#2189) are copied with their place set to the Welkin's island biomes, any depth.
 Tide ranks its own files below any other mod's at the same id (FORK.md, change 3), so Frontier's copies win.
 Checks that every land biome of the rings is in exactly one region. Run from anywhere after taking a new Tide release:
 python3 tools/fishing/gen_frontier_fish.py
@@ -52,6 +53,18 @@ def regional(data, regions):
     return data
 
 
+# Conditions that say where in the overworld a fish bites; a sky fish drops them for the Welkin's islands.
+PLACE = {"tide:found_in", "tide:found_in_structures", "tide:below", "tide:above", "tide:depth_range", "tide:dimension"}
+
+
+def sky(data, spec):
+    conds = [c for c in data["conditions"] if c["type"] not in PLACE]
+    data["conditions"] = [{"type": "tide:found_in", "biomes": [spec["biomes"]]},
+                          {"type": "tide:dimension", "dimensions": [spec["dimension"]]}] + conds
+    data.get("journal_profile", {}).pop("location", None)
+    return data
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2) + "\n")
@@ -70,7 +83,13 @@ def main():
     for f, rs in fish.items():
         src = tide_file(f)
         write(OUT / "tide/fishing/fish" / src.parent.name / src.name, regional(json.loads(src.read_text()), rs))
-    print(f"frontier fish: {len(regions)} regions, {len(fish)} regional fish")
+    spec = table.get("sky", {"fish": []})
+    for f in spec["fish"]:
+        if f in fish:
+            sys.exit(f"{f} is both a regional and a sky fish")
+        src = tide_file(f)
+        write(OUT / "tide/fishing/fish" / src.parent.name / src.name, sky(json.loads(src.read_text()), spec))
+    print(f"frontier fish: {len(regions)} regions, {len(fish)} regional fish, {len(spec['fish'])} sky fish")
 
 
 if __name__ == "__main__":

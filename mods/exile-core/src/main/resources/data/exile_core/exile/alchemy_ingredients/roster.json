@@ -361,6 +361,8 @@
     },
     "blind_cave_fish_eye": {
       "items": [
+        "tide:cave_crawler",
+        "tide:dripstone_darter",
         "minecraft:tropical_fish"
       ],
       "path": [
@@ -395,6 +397,7 @@
     },
     "eel_slime": {
       "items": [
+        "tide:cave_eel",
         "spawn:mucus",
         "minecraft:slime_ball"
       ],
@@ -426,6 +429,8 @@
     },
     "lava_eel_fire_oil": {
       "items": [
+        "tide:magma_mackerel",
+        "tide:ember_koi",
         "minecraft:magma_cream"
       ],
       "path": [

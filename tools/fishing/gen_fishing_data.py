@@ -2,7 +2,9 @@
 """Writes Exile Core's Fishing data from the Tide fork's fish data (#322): the water tags, and the food and kitchen rows.
 
 A fish's water is what the Fishing skill must open before it bites (libs/exile-rules FishingRules.Water):
-  sea          Tide's saltwater and underground fish (Fishing 30: "sea and deep-water fish")
+  cave         Tide's underground fish (Fishing 10: "cave fish in the dark pools underground", #2189)
+  sky          the Welkin's sky fish, frontier_waters.json "sky" (Fishing 20; they leave the cave water, #2189)
+  sea          Tide's saltwater fish (Fishing 30: "sea fish")
   lava         Tide's lava fish (Fishing 60)
   night_storm  fish that bite only at night, only in rain or storm, or only under a moon phase (Fishing 75)
   void         Tide's void fish (the Abyssal node)
@@ -84,15 +86,16 @@ def optional(ids):
 
 
 def main():
-    tags = {"sea": [], "lava": [], "night_storm": [], "void": []}
+    tags = {"cave": [], "sky": [], "sea": [], "lava": [], "night_storm": [], "void": []}
     all_fish, legal = set(), {}
-    folder_water = {"saltwater": "sea", "underground": "sea", "lava": "lava", "void": "void"}
+    folder_water = {"saltwater": "sea", "underground": "cave", "lava": "lava", "void": "void"}
+    sky = set(json.loads((ROOT / "tools/fishing/frontier_waters.json").read_text()).get("sky", {}).get("fish", []))
     for f in sorted((TIDE / "fishing/fish").glob("*/*.json")):
         data = json.loads(f.read_text())
         all_fish.add(data["fish"])
         if "size" in data:
             legal[data["fish"]] = data["size"]["typical_low_cm"]
-        water = folder_water.get(f.parent.name)
+        water = "sky" if data["fish"] in sky else folder_water.get(f.parent.name)
         if water:
             tags[water].append(data["fish"])
         if is_night_or_storm(data.get("conditions", [])):
