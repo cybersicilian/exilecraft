@@ -106,6 +106,42 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         return true;
     }
 
+    /**
+     * Folds one ingot of a second metal into the piece before the first blow (#302, Smithing 30): the part comes off
+     * patterned with its layers ({@link Folds}). With no part chosen yet, the wheel's first is chalked; the fold stays
+     * through the wheel. True when {@code held} is a fold partner of this metal (refused or not).
+     */
+    boolean fold(ServerPlayer player, ItemStack held, long now) {
+        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
+        Optional<Folds.Fold> fold = metal.flatMap(m -> Folds.with(m, held));
+        if (fold.isEmpty()) {
+            return false;
+        }
+        Work work = piece.get(Forge.WORK.get());
+        if (work != null && (work.started() || work.fold().isPresent())) {
+            Cue.no(player, worldPosition, Why.BUSY);
+            return true;
+        }
+        if (!Smith.canFold(player)) {
+            Cue.no(player, worldPosition, Why.UNSKILLED);
+            return true;
+        }
+        if (work == null) {
+            Optional<ForgeTable.Part> first = ForgeTable.partsFor(metal.get()).stream().findFirst();
+            if (first.isEmpty()) {
+                Cue.no(player, worldPosition, Why.WRONG_TOOL);
+                return true;
+            }
+            work = begin(first.get(), metal.get(), now);
+        }
+        held.shrink(1);
+        piece.set(Forge.WORK.get(), work.folded(fold.get().id()));
+        level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 0.7F);
+        sync(now);
+        glance(player, now);
+        return true;
+    }
+
     /** Sneak-use: turns to the next part this much metal can make. Refused once the work has begun. */
     void cycle(ServerPlayer player, long now) {
         Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
@@ -113,8 +149,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
             return;
         }
         Work work = piece.get(Forge.WORK.get());
-        if (work != null && work.started()) {
-            Cue.no(player, worldPosition, Why.BUSY);
+        if (work != null && (work.started() || work.cast())) {
+            Cue.no(player, worldPosition, Why.BUSY);   // under way, or a blank whose part the cast set (#301)
             return;
         }
         List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get());
@@ -163,10 +199,15 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         return hub;
     }
 
-    /** Starts (or restarts, before the first blow) the work on a part: its outline chalked, the lump at its root. */
+    /**
+     * Starts (or restarts, before the first blow) the work on a part: its outline chalked, the lump at its root. A fold
+     * already laid in is kept.
+     */
     private Work begin(ForgeTable.Part part, ForgeTable.Metal metal, long now) {
+        Work was = piece.get(Forge.WORK.get());
         Work work = new Work(part.id(), BuiltInRegistries.ITEM.getKey(part.result()), metal.material(),
-                DrawGrid.Work.lay(part.pattern(), part.rootX(), part.rootY()));
+                DrawGrid.Work.lay(part.pattern(), part.rootX(), part.rootY()), false,
+                was == null ? Optional.empty() : was.fold());   // a fold laid in stays through the part wheel
         piece.set(Forge.WORK.get(), work);
         sync(now);
         return work;
@@ -287,7 +328,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         }
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
-        made.set(Forge.FORGED.get(), new Forged(grade, temper, Characters.name(player), metal.id()));
+        made.set(Forge.FORGED.get(), new Forged(grade, temper, Characters.name(player), metal.id())
+                .withFold(work.fold().filter(f -> Smith.damascus(player))));   // the fold's trait, with Damascus (#302)
         GunForms.stamp(made, "forging", part.id());
         Carved marks = work.marks();
         if (marks.marked()) {
@@ -300,8 +342,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         if (temper.isPresent()) {   // steel comes off soft: its quench card, the first time (#1885)
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_tinkers:quench", made);
         }
-        ItemStack rest = piece.copyWithCount(piece.getCount() - Smith.ingots(player, part));
-        rest.remove(Forge.WORK.get());
+        ItemStack rest = CastBlank.rest(piece, piece.getCount() - Smith.ingots(player, part));
         piece = ItemStack.EMPTY;
         // A hub-laid piece goes back to its hub (#2674), which carries it on; otherwise into the smith's pack.
         if (hub == null || !com.cybersicilian.exile_tinkers.forge.trip.SmithyHub.caught(level, hub, made, rest)) {

@@ -3795,7 +3795,7 @@
  },
  "smithing.damascus": {
   "needs": "a forge and an anvil",
-  "how": "Fold a bar while forging; it can gain a trait."
+  "how": "Works by itself: a part you fold on the anvil (a second metal laid on before the first blow) carries its fold's trait onto the tool."
  },
  "smithing.differential_hardening": {
   "needs": "a forge, an anvil and water",

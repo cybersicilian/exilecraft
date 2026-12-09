@@ -13,7 +13,8 @@
     "HeaterUpgradesMixin",
     "FurLinedFreezeMixin",
     "AnvilIronDefaultMixin",
-    "AnchorBootsMixin"
+    "AnchorBootsMixin",
+    "CastBlankMixin"
   ],
   "client": [
     "client.ArmorLookLayerMixin",

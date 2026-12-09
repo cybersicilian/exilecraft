@@ -54,6 +54,7 @@ import org.jetbrains.annotations.Nullable;
  *       {@code material} it is made of ({@link AnvilMetal}), and {@code tier} only when its metal has no row.</li>
  *   <li>{@code quench/<id>.json}: a bath. {@code fluid_tag} and/or {@code blocks} (a cauldron), {@code crack_chance}
  *       (a straw-hard quench cracks the part down a grade) and {@code quality_bonus} (grades, e.g. forge oil).</li>
+ *   <li>{@code folds/<id>.json}: a fold ({@link Folds}). {@code metal} (a metal row) and {@code with} (ingot tags).</li>
  * </ul>
  */
 public final class ForgeTable extends SimpleJsonResourceReloadListener {
@@ -126,6 +127,7 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
         List<Source> sourceRows = new ArrayList<>();
         List<Anvil> anvilRows = new ArrayList<>();
         List<Quench> quenchRows = new ArrayList<>();
+        List<Folds.Fold> foldRows = new ArrayList<>();
         for (Map.Entry<ResourceLocation, JsonElement> file : files.entrySet()) {
             ResourceLocation id = file.getKey();
             String path = id.getPath();
@@ -137,6 +139,8 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
                     part(id, json).ifPresent(partRows::add);
                 } else if (path.startsWith("quench/")) {
                     quenchRows.add(quench(id, json));
+                } else if (path.startsWith("folds/")) {
+                    foldRows.add(Folds.parse(id, json));
                 } else if (path.equals("heat_sources")) {
                     for (JsonElement e : json.getAsJsonArray("sources")) {
                         JsonObject row = e.getAsJsonObject();
@@ -166,6 +170,7 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
         sources = List.copyOf(sourceRows);
         anvils = List.copyOf(anvilRows);
         quenches = List.copyOf(quenchRows);
+        Folds.set(foldRows);
         ExileTinkers.LOGGER.info("Forging: {} metals, {} parts, {} heat sources, {} anvils, {} quench baths",
                 metals.size(), parts.size(), sources.size(), anvils.size(), quenches.size());
     }
@@ -249,6 +254,11 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
             }
         }
         return Optional.empty();
+    }
+
+    /** Every forging metal row. */
+    public static List<Metal> metals() {
+        return metals;
     }
 
     public static Optional<Metal> metal(ResourceLocation id) {

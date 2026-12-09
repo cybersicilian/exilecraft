@@ -110,7 +110,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.SUCCESS;
         }
-        if (piece.add(server, stack, now)) {
+        if (piece.add(server, stack, now) || piece.fold(server, stack, now)) {
             return ItemInteractionResult.SUCCESS;
         }
         piece.glance(server, now);

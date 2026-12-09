@@ -17,6 +17,10 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 public final class Smith {
     /** The level at which the temper colours can be read and chosen (unlocks: "ring 5; tempering steels"). */
     public static final int TEMPERING_LEVEL = 45;
+    /** The level at which a second metal can be folded into a piece (unlocks: "folding", #302). */
+    public static final int FOLDING_LEVEL = 30;
+    /** Damascus (Smithing 40): a part this smith folds carries its fold's trait onto the tool (#302). */
+    public static final String DAMASCUS = "smithing.damascus";
     /** The level with "a chance of a masterwork", and that chance per perfect piece. */
     public static final int MASTERWORK_LEVEL = 99;
     public static final double MASTERWORK_CHANCE = 0.25;
@@ -54,6 +58,14 @@ public final class Smith {
 
     public static double heatRetention(ServerPlayer player) {
         return ExileSkills.bonus(player, "smithing.heat_retention");
+    }
+
+    public static boolean canFold(ServerPlayer player) {
+        return ExileSkills.level(player, Skill.SMITHING) >= FOLDING_LEVEL;
+    }
+
+    static boolean damascus(ServerPlayer player) {
+        return ExileSkills.has(player, DAMASCUS);
     }
 
     public static boolean canTemper(ServerPlayer player) {

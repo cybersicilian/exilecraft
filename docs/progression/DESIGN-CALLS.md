@@ -10777,3 +10777,39 @@ Defaults under README rule 10; Ian can overrule any.
 4. **The clay cooking pot is left for its own issue.** It is fired at Act 0 but does nothing; Farmer's Delight's cast
    iron pot (Act 1) is the pack's one cooking pot. Its campfire verb (a few Act 0 stews on a lit campfire, or the
    clay pot as the FD pot's Act 0 form) is a new station and is filed separately rather than built here.
+
+## Cast blanks and folds at the forge (#301, #302, 2026-12-09)
+
+1. **A cast blank is the anvil's own half-worked piece.** A part on the anvil's wheel poured in a forging metal comes
+   off the casting table as that metal's ingots carrying their work (`exile_tinkers:work`, `cast: true`), named
+   "Steel Pick Head Blank", with 60% of the part already in place (`DrawGrid.CAST_SHARE`; a hand-laid lump is 25%).
+   No new item or art: it is the same stack a smith lifts off the anvil part-way, so heating, laying, lifting and the
+   renderer already take it. The cast set its part, so the part wheel won't turn it.
+2. **The gate is one mixin, not recipe removals.** Tinkers casts every part through one recipe class
+   (`MaterialCastingRecipe`), so `CastBlankMixin` turns its result into a blank; sand, red sand and gold casts all go
+   through it and the recipes stay for the viewers. Cast iron (no forging row) and parts off the wheel (handles, tough
+   binding, bow parts, boots plating) still cast finished.
+3. **No metal is lost.** The blank holds every ingot the cast took (a hammer head casts from 8, the anvil wants 4); the
+   anvil gives the unused ones back as plain ingots.
+4. **Folding is one partner ingot laid on before the first blow, Smithing 30.** Mokume-gane: copper with silver or
+   gold. Damascus: steel with scorchsteel or froststeel, the other Act 4 steels. The part shows the fold's layers
+   (waves or rings, `FoldPattern`) as the darker pixels of its marks. The trait needs the Damascus perk (Smithing 40,
+   "folding can add a trait"): Damascus 10% more durability and 5% more damage, mokume-gane one more upgrade slot.
+5. **Blade profiles (#302's other half) are not built.** Curved, leaf and broad profiles need their own part variants,
+   sprites and stat leans; they stay open on #302.
+
+## Act 0 storage follow-ups settled (#167, 2026-12-09)
+
+1. **Baskets, crates, the hide sack and the bound chest have a tray, not a chest screen.** An empty hand stands a
+   board over the box with a picture and count per stack; use one to take one, sneak-use for the stack. Use the box
+   with something in hand to put that in, onto the same kind first (`BoxTray`). The bible's "sneak-click to put
+   everything in" is not used: sneaking with an empty hand is Carry On's lift, and sneaking with an item skips the
+   block. A placeable block the box refuses is set down beside it as usual.
+2. **Every `#exile_core:items_only` container refuses blocks from pipes and handlers**, not just chests, barrels and
+   shulkers: one override on the loot-container base class covers Farmer's Delight cabinets and mods' `#c:chests`
+   and `#c:barrels` (`ContainerItemsOnlyMixin`).
+3. **Workshops read stockpiles.** The Cook's Table, workshop tables and the apothecary take from stockpiles in their
+   span (one block wider each way), after their own storage, as the stump already did (#270).
+4. **Inventory rows and stockpile sizes stand as built.** Rows 2-3 open from Tailoring's pockets and the packrat
+   boon, and the worn backpack is the main growth (#95, #1795). The Construction 15 and 30 stockpile rows (16 and 24
+   a side, height 3) are kept: Ian's "scale the size as necessary", with rope cost the real limit.

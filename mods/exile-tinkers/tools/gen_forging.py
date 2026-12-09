@@ -170,10 +170,26 @@ TEMPER = {
              "Quenched after a long wait: 25% more durability, 5% less damage."),
 }
 
+# Folds (#302, Smithing 30): one ingot of a partner folded into a piece before the first blow; the row's id names the
+# pattern the part shows (FoldPattern). With the Damascus perk (Smithing 40) the part carries the trait onto the tool.
+# Mokume-gane (Act 2): copper with silver or gold. Damascus (Act 4): steel with the other Act 4 steels.
+FOLDS = {
+    "mokume_gane": {"metal": "exile_tinkers:copper", "with": ["c:ingots/silver", "c:ingots/gold"]},
+    "damascus": {"metal": "exile_tinkers:steel", "with": ["c:ingots/scorchsteel", "c:ingots/froststeel"]},
+}
+# Fold traits: {stat: multiplier}, extra upgrade slots, name, flavour, description
+FOLD_TRAITS = {
+    "mokume_gane": ({}, 1, "Mokume-gane", "Wood-grain metal",
+                    "Copper folded with silver or gold: one more upgrade slot."),
+    "damascus": ({"tconstruct:durability": 0.10, "tconstruct:attack_damage": 0.05}, 0, "Damascus", "Watered steel",
+                 "Two steels folded together: 10% more durability and 5% more damage."),
+}
+
 LANG = {
     "block.exile_tinkers.workpiece": "Workpiece",
     "block.exile_tinkers.steel_anvil": "Steel Anvil",
     "exile_tinkers.forging.tooltip.heat": "%1$s °C",
+    "exile_tinkers.forging.blank": "%1$s Blank",
     "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
     "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",
     "exile_tinkers.forging.tooltip.temper": "Temper: %1$s",
@@ -258,6 +274,13 @@ def main() -> None:
         lang[f"modifier.exile_tinkers.quality_{grade}"] = name
         lang[f"modifier.exile_tinkers.quality_{grade}.flavor"] = flavor
         lang[f"modifier.exile_tinkers.quality_{grade}.description"] = desc
+    for name, row in FOLDS.items():
+        write(FORGING / "folds" / f"{name}.json", row)
+    for fold, (boosts, up, name, flavor, desc) in FOLD_TRAITS.items():
+        write(DATA / "tinkering" / "modifiers" / f"fold_{fold}.json", modifier(boosts, up))
+        lang[f"modifier.exile_tinkers.fold_{fold}"] = name
+        lang[f"modifier.exile_tinkers.fold_{fold}.flavor"] = flavor
+        lang[f"modifier.exile_tinkers.fold_{fold}.description"] = desc
     for temper, (boosts, name, flavor, desc) in TEMPER.items():
         write(DATA / "tinkering" / "modifiers" / f"temper_{temper}.json", modifier(boosts))
         lang[f"modifier.exile_tinkers.temper_{temper}"] = name
