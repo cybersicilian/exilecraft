@@ -10524,17 +10524,9 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
 3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
 
-## Flowing Fluids in, our streams held (2026-12-09, Ian's ask, agent defaults, #2894-#2896)
+## Flowing Fluids cut (2026-12-09, Ian, #2894-#2896 closed)
 
-Ian, 2026-12-09, of Flowing Fluids: "ooh we like this too". Its one verb: placed water moves as finite volume. It fits the finite world (no source conversion, no springs, hose pulley never infinite) and is now the one owner of how placed water flows.
-
-- **Our streams hold still** (default). Flowing Fluids can exempt only whole fluids, and it would have emptied every stream laid above the sea and turned each block it touched into plain water. Running water and lava keep the drainage's picture: Flowing Fluids leaves them alone, an amount it sets on one keeps the heading, and opening a bank or bed turns that block plain. Rejected: letting streams drain (breaks the drainage plan); refilling streams from the plan (water poured over the banks downstream); spring-fed heads only (thin, and every heading lost).
-- **Its river currents off**: ours run currents along the plan; its grid assumes vanilla noise rivers.
-- **Its farmland drain off**: FieldWater (#475) owns field water. Animal breeding drinking water stays.
-- **Flowing texture shown, full speed; players and boats pushed**: its defaults hide the flowing texture and halve the push, which would undo our streams' look and currents.
-- **Its part buckets are ours too**: Core reads its eighths as a part bucket, so a puddle never stands in for a whole one. Pouring and FieldWater in eighths: #2895.
-
-
+Ian, of Flowing Fluids: "ooh we like this too", then, once its cost was laid out: "let's go ahead and ditch it". It can only exempt whole fluids, so holding our drainage streams took hooks into its internals; it also brought a second bucket measure (eighths beside our mB), stopped the Welkin's falls ending in the air, and multiplies every waterloggable block's states by eight against the 8 GB cap. Cut the same day, before any build. Water stays finite as before (docs/worldgen.md, "Fluids are finite"). Revisit only with a finite-water mod that can leave chosen blocks alone.
 ## Boss sounds: own events now, stand-ins behind them (#2070, #2163, #2200, 2026-12-09)
 
 Every boss sound the code, clips and scenes play is the boss's own event (`exile_frontier:entity.<boss>.*`,
