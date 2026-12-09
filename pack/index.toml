@@ -306,7 +306,7 @@ hash = "f0e7bc139d6afc568692f5947c2054d2dd89fe8f854ec5273ec270713ddc3cb7"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "c402465b389607f17ecd45b44d5aef66a3750cef2d1c435189aaf81b667715b8"
+hash = "34672d78e03cd11c7093dd6a7660bafadbb578de2ac8cde33aa834b61ee2254c"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -686,7 +686,7 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
 [[files]]
 file = "config/via_romana.json"
-hash = "aa1f630c8b968d95dd256aaa164c837b4b6252dad68c0053e28f245ba63149a0"
+hash = "c09af36ec7378a0eed9627fb43be7e1276cfbb747312303d807ca020d30152c3"
 
 [[files]]
 file = "config/vinery-common.toml"
@@ -2743,3 +2743,62 @@ metafile = true
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
 hash = "d60061d602083bc60581dd0323e5a20a436c5b7e8e892544394c1ceec0e3262d"
+
+[[files]]
+file = "config/DistantHorizons.toml"
+hash = "1493bfc64ea5a6204f76f8cb8b2715ca27a09e4e09b4a75f55c932d116d0d577"
+
+[[files]]
+file = "mods/burnt-basic.pw.toml"
+hash = "a8621a014d410e07a69a99e2a27570c0f48438cd7c6c5a0d666134f4fbea8b4f"
+metafile = true
+
+[[files]]
+file = "mods/confluence.pw.toml"
+hash = "92a386185d98a3425a02acf3cbc1740f4f38f53a06de3032d684071951970419"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "891ba2b03af05a2d03a969edea12c3c868f177dc2deff8ea322dc0ce66345ae3"
+metafile = true
+
+[[files]]
+file = "mods/mielons-the-sift.pw.toml"
+hash = "1875a28f3eacac18546973d081e0ce0c0e6ce20cb81f75744916aa793ccd0d9e"
+metafile = true
+
+[[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "0c6ddeecfb1073bef5dd81477f4162928e1a528511a8dc31f4d63d0a36b9a512"
+metafile = true
+
+[[files]]
+file = "mods/punchymoves.pw.toml"
+hash = "ef25cc966ce6a0a94be0554f88f0b0a29f8922903bc44503174aed613a41739f"
+metafile = true
+
+[[files]]
+file = "mods/seamless-ores.pw.toml"
+hash = "cfe211a9864dd5009274fc97bb38a06720f8de25183066a385b49e4f0aa41b67"
+metafile = true
+
+[[files]]
+file = "mods/vampirism.pw.toml"
+hash = "2561e6b42014863c3576a63022977b2a1de408f98ee6ec1c7bf9ab11321430fa"
+metafile = true
+
+[[files]]
+file = "mods/werewolves.pw.toml"
+hash = "e60cb37ec5b9d07ec09e2963d57cc7b50627968456fdbf0fc4cd5ec3cf72712b"
+metafile = true
+
+[[files]]
+file = "mods/the-roads-more-travelled.pw.toml"
+hash = "f65b4e90302b592586700eb2b2aa23026f1a785b22f1835b1457593f2d020a4f"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fluid-foolish.pw.toml"
+hash = "34310e2f6a23826bbfd594f157ba8dfa2d9b2baeb1c1e85bf1f959ad0f559b7b"
+metafile = true

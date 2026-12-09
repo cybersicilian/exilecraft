@@ -1,5 +1,5 @@
 {
-  "_comment": "Paved and trodden ground: off it is the wild for Getting Lost and Bushcraft (docs/progression/passives.md).",
+  "_comment": "Paved and trodden ground: off it is the wild for Getting Lost and Bushcraft (docs/progression/passives.md). Ground worn by feet (The Roads More Travelled) counts too (#2887).",
   "replace": false,
   "values": [
     "minecraft:dirt_path",
@@ -22,6 +22,22 @@
     "minecraft:stone_brick_slab",
     "minecraft:smooth_stone_slab",
     "minecraft:mud_brick_slab",
-    "minecraft:brick_slab"
+    "minecraft:brick_slab",
+    {
+      "id": "trmt:eroded_grass_block",
+      "required": false
+    },
+    {
+      "id": "trmt:eroded_dirt",
+      "required": false
+    },
+    {
+      "id": "trmt:eroded_coarse_dirt",
+      "required": false
+    },
+    {
+      "id": "trmt:eroded_sand",
+      "required": false
+    }
   ]
 }

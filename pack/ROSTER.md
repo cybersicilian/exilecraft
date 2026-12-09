@@ -109,6 +109,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
+| Confluence: Otherworld | `confluence` | 1.2.13+1.21.1 | LGPL-3.0-only | Added 2026-12-08 (Ian). Terraria fusion: blocks, weapons, accessories, wiring, shimmer; verdict pass by family: #2882 |
 
 ## World generation
 
@@ -131,6 +132,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Immersive Weathering: Renewed | `immersive-weather-renewed` | V1.0.4-NeoForge (beta) | LGPL-3.0-only | **Pre-release**, a community port of MehVahdJukaar's Immersive Weathering (the original has no NeoForge 1.21.1 build). Moss, cracks, rust, bark, leaf piles, frost and soot, extended to every fitting block family in the pack, not only vanilla's (Ian, 2026-11-29: "weave this through ALL the content"). Needs Moonlight. Ledger family `weathering` |
 | Additional Structures | `additional-structures` | v.6.3.2 | LicenseRef-ARR-Expanded | Both sides (Ian, 2026-11-29). 200+ overworld structures. Owes the worldgen rule's Exile Lens tour, spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names and remapped loot (#589) |
 | Underground Bunkers | `underground-bunkers` | 1.0.4 | ARR | Both sides (Ian, 2026-12-01). One buried jigsaw dungeon at y -20, adopted as the Artificer **Buried Vault** (verb: a vault to break into: spawner rooms, TNT traps, lever doors). Act 3, held to the Frontier ring and out (`rings/structures.json`, #618), thinned to 48/24 chunks, black concrete out of its palette, loot rebuilt by structure_loot.py (Act 3, treasure Act 4; no gear, diamonds or emeralds; rerun once the jar is in pack-run). Its manifest declares Minecraft `[1.21,1.21.1)`: load, tour and loot checks #1466 (`docs/progression/design-calls-mod-wave-1201-a.md`) |
+| Seamless Ores | `seamless-ores` | 6.1.0 | PolyForm-Shield-1.0.0 | Ian's "Universal Ores" (card, 2026-12-08): ore variants for every stone, by geology. Wiring into the globe's ore table: #2878 |
+| The Roads More Travelled | `the-roads-more-travelled` | 0.6 | CC-BY-NC-4.0 | Both sides (Ian, 2026-12-08). Ground wears into paths where feet pass; worn ground counts as road for Via Romana charting and `exile_core:roads`. Charted roads keep their wear, traders wear their routes: #2887 |
 
 ## Tech: late tier and space
 
@@ -335,6 +338,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Seed Delight | `seed-delight` | 1.0.1 | GPL-3.0-only | Both sides (Ian's list, 2026-11-29). Rosehips, cherries and pinecones cut on Farmer's Delight's board, and about 25 jams, teas, pies and nut dishes. Its acorn is Critters and Companions', its sunflower seeds Spawn's, its pine nuts Alex's Caves'; its two pot wines are cut (the keg ferments). Cherries come off cherry leaves on the board, since its own leaf drop sits at a 1.20 path (docs/progression/design-calls-mod-wave-1129d.md) |
 | Distracting Trims | `distracting-trims` | 21.1.1 | ARR | Both sides (Ian's list, 2026-11-29). A gold trim inlaid on Tinkers armour keeps piglins neutral, as gold armour would: gold's piglin role on the pack's real armour (rule 6). Tag `distractingtrims:distracts_piglins` holds gold only. Needs Bookshelf and Prickle |
 | Drop the Meat | `dropthemeat` | 1.7.2 | MIT code; its art All Rights Reserved | Every animal is meat (Ian, 2026-12-01, "extend, of course"): vanilla animals keep its own meats; squid, frog, polar bear and golem meat off (their owners), trades off (config). Extended: every pack animal with no meat drop gives Alex's Mobs Delight's cut for its Systema class and order (56 animals); meats break into Farmer's Delight cuts. Calls: design-calls-mod-wave-1201-c.md (#1495) |
+| Vampirism | `vampirism` | 1.21-1.10.13 | LGPL-3.0-only | Added 2026-12-08 (Ian). An affliction on any species, caught in play, never picked at creation (card): #2881 |
+| Werewolves | `werewolves` | 1.21-2.0.3.3 | LGPL-3.0-only | Vampirism addon; the same affliction rule (#2881) |
+| Burnt | `burnt-basic` | 1.10.5.4 | MIT | Added 2026-12-08 (Ian). Fire enhancement; fire behaviour and item verdicts: #2880 |
 
 ## Let's Do (satisfyu), 2026-11-29
 
@@ -377,6 +383,7 @@ are not part of this set.
 | Ascended Quark | `ascended-quark` | 1.21.1-1.1.7 | LGPL-3.0-only | Both sides (Ian's list, 2026-11-29). Quark's block families in Aether materials at Act 5: skyroot posts, hedges, ladders and vertical slabs, icestone and quicksoil bricks, holystone vertical slabs, the ambrosium lamp (rule 3). Every Compat leaves Quark pieces for Aether woods to it. Flamerang and pickarang (gear), skyroot chests and framed glass cut (docs/progression/design-calls-mod-wave-1129d.md) |
 | Integrated Aether | `integrated-aether` | 1.0.2+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Reworks the three Aether dungeons, adds outposts (Act 5) and the Meridian Observatory with its four Keepers (Acts 6-7). Loot stripped of gear, emeralds to gold coins. Uses Create and Supplementaries in its builds (both in the pack) |
 | Aether Addon: Enhanced Extinguishing | `aether-enhanced-extinguishing` | 1.21.1-1.0.0-neoforge | LicenseRef-Custom | Placed torches and lanterns go out in the Aether instead of being refused (asked for by the Module extension session, which extends it pack-wide) |
+| Mielon's The Sift | `mielons-the-sift` | 2.0.6 | MIT | Added 2026-12-08 (Ian). A dimension of Ichor, sculk and ancient life; place on the ladder: #2879 |
 
 ## Multiplayer and server
 
@@ -411,6 +418,9 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
 | Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept for both (#608, DESIGN-CALLS), the shake at half strength and less with Bravery (`skills/Bravery`); its chromatic aberration is off in `pack/config/perception.yaml`, as it blacked out the screen on explosions. The shake off switch for motion-sick players is its own `enabledShakesModule` (trails have one too); the fps cost is #36 |
+| Punchy! | `punchy-fpa` | 3.2c | ARR (modpack use allowed) | Client (Ian, 2026-12-08). First-person hands and held-item animation; our clips and rules season every system through Exile Core's `anim/Moves` (docs/animation.md, #2883) |
+| Punchy! Moves | `punchymoves` | 1.1 | ARR (modpack use allowed) | Client (Ian, 2026-12-08). Third-person body animation, framing camera, emotes, faces; clips from resource packs. Lanes #2883-#2886; overlap with Not Enough Animations decided in #2883 |
+| Fluid & Foolish | `fluid-foolish` (resource pack) | 1.0.1 | ARR | Client. Punchy! Moves' base clips, on by default below `mod_resources` (`config/defaultoptions/options.txt`) so our clips win |
 
 ## Performance and shaders
 
@@ -441,6 +451,7 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
 | Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |
+| Distant Horizons | `distanthorizons` | 3.4.1-1.21.1 | LGPL-3.0-only | Back, client only (Ian, 2026-12-08: "budgeted client only but make it an option that can be configured"). `config/DistantHorizons.toml`: far terrain only from existing chunks, 2 threads at half duty; players change it in Video Settings. Heap check under 8 GB: #2877 |
 
 ## Look, sound and feel (client only)
 

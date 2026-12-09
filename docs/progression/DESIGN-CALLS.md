@@ -10358,3 +10358,22 @@ maybe?)".
 - **Kept:** trial spawners and their finite trials (#2504: "specifically vanilla" read as the monster spawner
   block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
   for a spawner some mod's own feature code still places.
+
+## Mods asked for 2026-12-08 (Ian)
+
+1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").
+   Client only; `config/DistantHorizons.toml` draws far terrain only from chunks that exist (`PRE_EXISTING_ONLY`) on 2
+   threads at half duty. Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
+   hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above.
+2. **Seamless Ores** is Ian's "Universal Ores" (card). Look only; it must never move ore off the globe's table (#2878).
+3. **Vampirism and Werewolves are afflictions** (card): caught in play on top of any species, never a creation pick;
+   their progress through our skills, their clans and hunters as factions, their looks through the one character
+   engine (#2881).
+4. **Punchy! and Punchy! Moves season every system** ("fan out and season the animation improvements across all
+   systems"). Systems call Exile Core's `anim/Moves` (moment, condition, play) and never name an animation mod;
+   clips live in Exile Core per lane (docs/animation.md, #2883-#2886). Fluid & Foolish is the base set, below our
+   clips. Not Enough Animations' overlap is decided in #2883.
+5. **The Roads More Travelled with Via Romana** ("interact this with via romana"): worn ground is a road block for
+   Via Romana charting and for `exile_core:roads`, so desire lines become roads a player can chart. Charted roads
+   keep their wear and traders wear their routes in (#2887).
+6. **The Sift, Burnt, Confluence** added; each gets a verdict pass by the content rules (#2879, #2880, #2882).
