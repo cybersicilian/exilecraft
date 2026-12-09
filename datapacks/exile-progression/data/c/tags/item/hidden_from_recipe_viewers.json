@@ -8702,7 +8702,15 @@
       "required": false
     },
     {
+      "id": "celestech:insulated_pipe",
+      "required": false
+    },
+    {
       "id": "celestech:invar_ingot",
+      "required": false
+    },
+    {
+      "id": "celestech:iridium_gas_pipe",
       "required": false
     },
     {
@@ -8710,11 +8718,23 @@
       "required": false
     },
     {
+      "id": "celestech:iridium_pipe",
+      "required": false
+    },
+    {
       "id": "celestech:iron_dust",
       "required": false
     },
     {
+      "id": "celestech:iron_gas_pipe",
+      "required": false
+    },
+    {
       "id": "celestech:iron_item_tube",
+      "required": false
+    },
+    {
+      "id": "celestech:iron_pipe",
       "required": false
     },
     {
@@ -8798,7 +8818,15 @@
       "required": false
     },
     {
+      "id": "celestech:solar_alloy_gas_pipe",
+      "required": false
+    },
+    {
       "id": "celestech:solar_alloy_item_tube",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_alloy_pipe",
       "required": false
     },
     {
@@ -8814,11 +8842,19 @@
       "required": false
     },
     {
+      "id": "celestech:steel_gas_pipe",
+      "required": false
+    },
+    {
       "id": "celestech:steel_ingot",
       "required": false
     },
     {
       "id": "celestech:steel_item_tube",
+      "required": false
+    },
+    {
+      "id": "celestech:steel_pipe",
       "required": false
     },
     {
@@ -52726,6 +52762,10 @@
       "required": false
     },
     {
+      "id": "rocketnautics:space_helmet",
+      "required": false
+    },
+    {
       "id": "rocketnautics:titanium_block",
       "required": false
     },
@@ -52739,6 +52779,106 @@
     },
     {
       "id": "rocketnautics:titanium_sheet",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_yellow",
       "required": false
     },
     {
@@ -52838,6 +52978,18 @@
       "required": false
     },
     {
+      "id": "rusticdelight:dark_bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:dark_bell_pepper_seeds",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:dark_bell_peppers",
+      "required": false
+    },
+    {
       "id": "rusticdelight:dark_coffee",
       "required": false
     },
@@ -52862,6 +53014,18 @@
       "required": false
     },
     {
+      "id": "rusticdelight:pale_bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pale_bell_pepper_seeds",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pale_bell_peppers",
+      "required": false
+    },
+    {
       "id": "rusticdelight:potted_wild_coffee",
       "required": false
     },
@@ -52874,11 +53038,107 @@
       "required": false
     },
     {
+      "id": "rusticdelight:roasted_bell_pepper_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_yellow",
+      "required": false
+    },
+    {
       "id": "rusticdelight:roasted_coffee_beans",
       "required": false
     },
     {
       "id": "rusticdelight:roasted_coffee_beans_bag",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_yellow",
       "required": false
     },
     {
@@ -52891,6 +53151,14 @@
     },
     {
       "id": "rusticdelight:wild_cotton",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_dark_bell_peppers",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_pale_bell_peppers",
       "required": false
     },
     {
@@ -63039,46 +63307,6 @@
     },
     {
       "id": "wok_and_bowl:wok_and_bowl_wall_banner",
-      "required": false
-    },
-    {
-      "id": "rocketnautics:space_helmet",
-      "required": false
-    },
-    {
-      "id": "celestech:insulated_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:iridium_gas_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:iridium_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:iron_gas_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:iron_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:solar_alloy_gas_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:solar_alloy_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:steel_gas_pipe",
-      "required": false
-    },
-    {
-      "id": "celestech:steel_pipe",
       "required": false
     }
   ]

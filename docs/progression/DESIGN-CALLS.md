@@ -11124,3 +11124,12 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
    structure_loot.py already rolls by ring, so it needs no loot of its own.
 5. **Its same-kind scenery stays by default** (statues, rocks, fossils, log scraps, Nether pillars, meteor): set
    dressing is not cut unseen; Ian's in-game look is the only thing that would turn one off.
+
+## Rustic Delight peppers: one red line (#1381, 2026-12-09)
+
+1. **Keep red, hide the other colours.** The eight colours (and white) shared every verb and stat, so black, blue,
+   green, orange, pink, purple, white and yellow lose their raw, sliced, roasted, roasted-sliced, stuffed and roll rows,
+   and the dark and pale crops, wild patches and seeds are hidden. The plain bell crop and its seeds stay.
+2. **The three medleys are hidden** (they need three colours of stuffed pepper). Rice Roll Royale keeps taking pepper rolls.
+3. **Left:** ledger-only hide (mechanism none, like the other EMI hides). Removing the items from loot, the crop's
+   yellow and green drops and the medley recipes is a datapack follow-up if hiding in EMI is not enough.

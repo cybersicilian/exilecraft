@@ -542,7 +542,7 @@
     {
       "id": "ae2:crafting_terminal",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1251,7 +1251,7 @@
     {
       "id": "ae2:item_storage_cell_4k",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -4318,7 +4318,7 @@
     {
       "id": "sophisticatedbackpacks:feeding_upgrade",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 10,
       "station": "exile:loom"
