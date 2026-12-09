@@ -49,6 +49,7 @@
     "ironsspellbooks.CurioEquippedCacheMixin",
     "minetorio.NoStartingPatchesMixin",
     "minetorio.CircuitRelaysMixin",
+    "minetorio.NoBodyMixin",
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",
     "gravestone.GraveNameMixin",

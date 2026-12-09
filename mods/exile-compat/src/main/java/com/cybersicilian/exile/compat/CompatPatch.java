@@ -253,6 +253,11 @@ public enum CompatPatch {
      */
     MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
     /**
+     * MineTorio leaves no body block where a player dies ({@code minetorio.NoBodyMixin}, #1195): Gravestone keeps a
+     * dead player's things.
+     */
+    MINETORIO_NO_BODY("NoBodyMixin", null, Mods.MINETORIO),
+    /**
      * MineTorio's keys for what the pack cut are gone ({@code minetorio.CutKeysMixin}): hand crafting (Ian,
      * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}), the minimap ({@link #MINETORIO_NO_MINIMAP})
      * and M, the full map screen's only key (Ian, 2026-12-04).

@@ -39510,6 +39510,10 @@
       "required": false
     },
     {
+      "id": "minetorio:body",
+      "required": false
+    },
+    {
       "id": "minetorio:boiler",
       "required": false
     },

@@ -280,8 +280,8 @@
     },
     {
       "id": "minetorio:body",
-      "act": 0,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:boiler",

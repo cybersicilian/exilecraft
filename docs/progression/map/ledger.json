@@ -7570,7 +7570,7 @@
 ["factory-sim","minetorio:biter_spawner","Biter Spawner","block",3,"Biter nests generate from the Frontier ring (nestMinDistanceFromSpawn 3000)","config","","","",""],
 ["factory-sim","minetorio:blueprint","Blueprint","item",6,"Engineering 38: paper, an electron tube, blue dye","recipe","engineering","38","exile:workbench",""],
 ["factory-sim","minetorio:blueprint_book","Blueprint Book","item",6,"Engineering 38: a book, an electron tube, blue dye","recipe","engineering","38","exile:workbench",""],
-["factory-sim","minetorio:body","Body","block",0,"Placed where a player dies","hook","","","","gravestone:gravestone"],
+["factory-sim","minetorio:body","Body","block",null,"Never placed","cut","","","","gravestone:gravestone"],
 ["factory-sim","minetorio:boiler","Boiler","block",null,"Not offered: see replaced_by","cut","","","","Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117"],
 ["factory-sim","mob:minetorio:bombardier","Bombardier","mob",6,"Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band 450-550","keep","","","",""],
 ["factory-sim","minetorio:bombardier_spawn_egg","Bombardier Spawn Egg","item",6,"Creative only","hide","","","",""],

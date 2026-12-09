@@ -204,7 +204,8 @@ bombardiers 6, tankers 7, overminds 8 (they lead attack groups from 80% evolutio
 refined concrete (4) stay as paving floors, because MineTorio's floors make walkers faster, stop mob spawns, and
 burrowers can't dig under concrete. Its assemblers and the dimensional converter are cut (its walls and gate came
 back with the base defence, 2026-11-30). Its death
-"body" block is a `hook`: no config key turns it off, so it may compete with Gravestone.
+"body" block is cut: no config key turns it off, so Exile Compat's `minetorio.NoBodyMixin` stops its death listener
+and Gravestone alone keeps a dead player's things (#1195).
 
 **Pacing.** No moves were needed: the generator writes each row at its act, and `pacing.py check` passes (the
 material-acts audit moves none of these rows). `pacing.py report`, live rows before and after: Act 0 1426 to 1428,
