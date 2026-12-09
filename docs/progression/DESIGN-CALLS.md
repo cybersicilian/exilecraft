@@ -11236,3 +11236,22 @@ Agent defaults for the rosters whose mobs are in the pack:
 4. **The Wallwright sells each act's defence piece at its act's boss flag** (portcullis, barbed coping, listening
    drum, bound chest, iron portcullis, storm lens). Every piece stays craftable; this is a second road at a price.
 5. **Both reuse existing outfits** (master builder, hexer) until they have their own.
+
+## Legumes give nitrogen back: crop rotation (#21, 2026-12-09)
+
+Agent defaults (rule 10) for the soil table's crop rotation, `data/exile_core/exile/soil/default.json`:
+1. **A crop entry may name `gives`**, N-P-K put back into its soil each growth stage after its demand is drawn.
+   Rotation needs no new block or menu: a bean year rests a field worn by grain.
+2. **Legumes give 0.04 nitrogen a stage and draw none**, still drawing 0.02 phosphorus and potassium: Cultural
+   Delights' beans, Expanded Delight's peanut, and HC2's chickpea, lentil, peas, soybean and alfalfa. A bean crop
+   puts back roughly what a wheat crop takes (7 stages × 0.04). A surplus above the soil's base washes out as an
+   amendment's does.
+
+## Repairing defences in a raid trains Siegecraft (#915, 2026-12-09)
+
+Agent default, the last wave-two source (`exile_command:repair_defence`, row in Core's `act_xp/command.json`, hook in
+exile-command `role/DamageHooks.onPlace`): a player who places back a block the damage ledger holds (what mobs, blasts
+and fire broke in a town) earns 2 Siegecraft when the block is the one that stood there (or the dirt a mender would
+set on silk-touch ground) and the gap's town is at battle. Placing strikes the gap off the ledger, so each pays once.
+No "wall-grade" substitute counts: the ledger records the exact state, and any other block is building, not repair.
+At peace or alert a repair pays nothing (menders' work then; the skill is for the fight).
