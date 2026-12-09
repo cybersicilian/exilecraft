@@ -10377,3 +10377,18 @@ maybe?)".
    Via Romana charting and for `exile_core:roads`, so desire lines become roads a player can chart. Charted roads
    keep their wear and traders wear their routes in (#2887).
 6. **The Sift, Burnt, Confluence** added; each gets a verdict pass by the content rules (#2879, #2880, #2882).
+
+## Nuclear Science: chemistry's radiochemistry branch (#2889)
+
+1. **Added as one extension of chemistry** (Ian, 2026-12-08: "add this for nuclear stuff as one extension of the
+   chemistry system"), and by card **the radiochemistry branch**: its chemistry machines join the Chemistry skill's
+   nuclear end (Act 8, Chemistry 55-60; iodine at Chemistry 40); its reactors, accelerator, fusion, RTG, hazmat,
+   radiation, antimatter and dark matter are cut or merged into the HBM port, Oritech and Exile Core. Design:
+   [nuclear-science.md](nuclear-science.md).
+2. **Kept verbs:** extract heavy water (a second, Earth-bound deuterium road beside CelesTech, rule 13); dissolve
+   radioactive matter in acid (thorium to thorianite for #2782, contaminated soil and wood washed); block uptake
+   (iodine tablet, before a dose, beside the cure brew after one); decontaminate by hand (foam) and on power (fallout
+   scrubber), the tools HBM's land contamination lacked; shield a room you can see out of (lead-lined glass).
+3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
+   Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
+   wire grid (power ladder).
