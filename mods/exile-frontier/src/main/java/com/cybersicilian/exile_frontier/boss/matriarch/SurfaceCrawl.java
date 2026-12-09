@@ -217,9 +217,12 @@ public final class SurfaceCrawl {
     /**
      * A wall or ceiling to cling to near {@code anchor}: rays cast up and out from her middle, each wall or ceiling
      * they strike with room for her body, at least four blocks over the floor; the one about ten blocks from her
-     * {@code target} with a clear view of it wins. Null when the place has no such surface (an open field).
+     * {@code target} with a clear view of it wins. With a target, only a surface {@code minReach} to {@code maxReach}
+     * blocks from its eyes counts (her pounce's reach, #2085), so on open ground a far corner post is no perch and she
+     * fights from the floor. Null when the place has no such surface (an open field).
      */
-    public @Nullable Perch findPerch(@Nullable LivingEntity target, Vec3 anchor, RandomSource random) {
+    public @Nullable Perch findPerch(@Nullable LivingEntity target, Vec3 anchor, RandomSource random, double minReach,
+            double maxReach) {
         Level level = mob.level();
         Vec3 from = Surface.centre(mob);
         Perch best = null;
@@ -240,7 +243,9 @@ public final class SurfaceCrawl {
             double score = -centre.distanceTo(anchor) * 0.25 + (face == Direction.DOWN ? 1.0 : 0.0);
             if (target != null) {
                 Vec3 eye = target.getEyePosition();
-                score -= Math.abs(centre.distanceTo(eye) - 10.0);
+                double reach = centre.distanceTo(eye);
+                if (reach < minReach || reach > maxReach) continue;
+                score -= Math.abs(reach - 10.0);
                 if (clip(level, centre, eye).getType() == HitResult.Type.MISS) score += 6.0;
             }
             if (score > bestScore) {

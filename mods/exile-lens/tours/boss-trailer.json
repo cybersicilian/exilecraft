@@ -137,7 +137,7 @@
       "phases": [
         {
           "commands": [
-            "execute in minecraft:overworld run forceload add 382 -18 418 18"
+            "execute in minecraft:overworld run forceload add 383 -17 417 17"
           ],
           "wait_ticks": 100
         },
@@ -145,22 +145,26 @@
           "commands": [
             "time set 12600",
             "weather clear",
-            "execute in minecraft:overworld run fill 384 220 -16 416 240 16 minecraft:air",
-            "execute in minecraft:overworld run fill 384 219 -16 416 219 16 minecraft:calcite",
-            "execute in minecraft:overworld run fill 392 219 -8 408 219 8 minecraft:amethyst_block",
-            "execute in minecraft:overworld run fill 393 219 -7 407 219 7 minecraft:calcite",
-            "execute in minecraft:overworld run fill 384 220 -16 384 225 -16 minecraft:polished_diorite",
-            "execute in minecraft:overworld run setblock 384 226 -16 minecraft:lantern",
-            "execute in minecraft:overworld run fill 384 220 16 384 225 16 minecraft:polished_diorite",
-            "execute in minecraft:overworld run setblock 384 226 16 minecraft:lantern",
-            "execute in minecraft:overworld run fill 416 220 -16 416 225 -16 minecraft:polished_diorite",
-            "execute in minecraft:overworld run setblock 416 226 -16 minecraft:lantern",
-            "execute in minecraft:overworld run fill 416 220 16 416 225 16 minecraft:polished_diorite",
-            "execute in minecraft:overworld run setblock 416 226 16 minecraft:lantern",
-            "execute in minecraft:overworld run fill 392 223 -16 392 223 16 minecraft:light[level=15]",
-            "execute in minecraft:overworld run fill 384 223 -8 416 223 -8 minecraft:light[level=15]",
-            "execute in minecraft:overworld run fill 408 223 -16 408 223 16 minecraft:light[level=15]",
-            "execute in minecraft:overworld run fill 384 223 8 416 223 8 minecraft:light[level=15]",
+            "execute in minecraft:overworld run fill 385 220 -15 415 240 15 minecraft:air",
+            "execute in minecraft:overworld run fill 385 219 -15 415 219 15 minecraft:calcite",
+            "execute in minecraft:overworld run fill 393 219 -7 407 219 7 minecraft:amethyst_block",
+            "execute in minecraft:overworld run fill 394 219 -6 406 219 6 minecraft:calcite",
+            "execute in minecraft:overworld run fill 385 220 -15 385 225 -15 minecraft:polished_diorite",
+            "execute in minecraft:overworld run setblock 385 226 -15 minecraft:lantern",
+            "execute in minecraft:overworld run fill 385 220 15 385 225 15 minecraft:polished_diorite",
+            "execute in minecraft:overworld run setblock 385 226 15 minecraft:lantern",
+            "execute in minecraft:overworld run fill 415 220 -15 415 225 -15 minecraft:polished_diorite",
+            "execute in minecraft:overworld run setblock 415 226 -15 minecraft:lantern",
+            "execute in minecraft:overworld run fill 415 220 15 415 225 15 minecraft:polished_diorite",
+            "execute in minecraft:overworld run setblock 415 226 15 minecraft:lantern",
+            "execute in minecraft:overworld run fill 392 223 -15 392 223 15 minecraft:light[level=15]",
+            "execute in minecraft:overworld run fill 385 223 -8 415 223 -8 minecraft:light[level=15]",
+            "execute in minecraft:overworld run fill 407 223 -15 407 223 15 minecraft:light[level=15]",
+            "execute in minecraft:overworld run fill 385 223 7 415 223 7 minecraft:light[level=15]",
+            "execute in minecraft:overworld run fill 384 220 -16 416 233 -16 minecraft:calcite",
+            "execute in minecraft:overworld run fill 384 220 16 416 233 16 minecraft:calcite",
+            "execute in minecraft:overworld run fill 384 220 -16 384 233 16 minecraft:calcite",
+            "execute in minecraft:overworld run fill 416 220 -16 416 233 16 minecraft:calcite",
             "tp @s 400.5 220 -7.5 0 5"
           ],
           "wait_ticks": 60
@@ -179,16 +183,16 @@
         {
           "commands": [
             "@mark summon",
-            "summon exile_frontier:splinter_matriarch 400.5 220 6.5",
+            "summon exile_frontier:splinter_matriarch 400.5 220 0.5",
             "@track exile_frontier:splinter_matriarch 0.5",
-            "@cam 392 221.5 -14 396 222 -16 7"
+            "@cam 392 221.5 -13 396 222 -14 7"
           ],
           "wait_ticks": 150
         },
         {
           "commands": [
             "@mark phase1",
-            "@cam 414 223 2 414 224 -6 15"
+            "@cam 413 223 2 413 224 -6 15"
           ],
           "wait_ticks": 300
         },
@@ -196,14 +200,14 @@
           "commands": [
             "@mark cut",
             "tp @s 409.5 220 -4.5",
-            "@cam 388 221 10 392 221 14 6"
+            "@cam 388 221 10 392 221 13 6"
           ],
           "wait_ticks": 120
         },
         {
           "commands": [
             "@mark dropped",
-            "@cam 403 226 -18 397 227 -18 11",
+            "@cam 403 226 -14 397 227 -14 11",
             "damage @e[type=exile_frontier:strand_peg,limit=1,sort=nearest] 25 minecraft:player_attack by @s"
           ],
           "wait_ticks": 220

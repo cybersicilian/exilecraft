@@ -24,9 +24,10 @@ SLOW = 3  # the game runs at 20 / SLOW ticks a second while filming; cut.py's "s
 REC_FPS = 12  # frames taken a second: 30 fps of film at SLOW 3 needs 10; the encoder manages about 12 on a loaded Mac
 
 
-def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True):
+def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True, rim=None):
     """A floating floor (above the clouds), lit by invisible light lines, corner pillars and, unless asked not to,
-    invisible walls that keep a pushed player on it."""
+    invisible walls that keep a pushed player on it. rim: a block for real walls round it instead, 14 high, for a boss
+    that climbs and pegs strands to walls (the Splinter Matriarch, #2085)."""
     ex = f'execute in minecraft:{dim} run '
     c = [
         f'{ex}fill {x-r} {Y+1} {z-r} {x+r} {Y+21} {z+r} minecraft:air',
@@ -40,7 +41,13 @@ def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True):
     for d in (-r // 2, r // 2):
         c.append(f'{ex}fill {x+d} {Y+4} {z-r} {x+d} {Y+4} {z+r} minecraft:light[level=15]')
         c.append(f'{ex}fill {x-r} {Y+4} {z+d} {x+r} {Y+4} {z+d} minecraft:light[level=15]')
-    if walls:
+    if rim:
+        R = r + 1
+        c += [f'{ex}fill {x-R} {Y+1} {z-R} {x+R} {Y+14} {z-R} minecraft:{rim}',
+              f'{ex}fill {x-R} {Y+1} {z+R} {x+R} {Y+14} {z+R} minecraft:{rim}',
+              f'{ex}fill {x-R} {Y+1} {z-R} {x-R} {Y+14} {z+R} minecraft:{rim}',
+              f'{ex}fill {x+R} {Y+1} {z-R} {x+R} {Y+14} {z+R} minecraft:{rim}']
+    elif walls:
         R = r + 1
         c += [f'{ex}fill {x-R} {Y+1} {z-R} {x+R} {Y+7} {z-R} minecraft:barrier',
               f'{ex}fill {x-R} {Y+1} {z+R} {x+R} {Y+7} {z+R} minecraft:barrier',
@@ -128,19 +135,21 @@ def main():
                            'phase3': shoulder(6, 2.5, -2),
                            'death': ((5, 220.6, -10),)},
                        after=['effect clear @s minecraft:night_vision']))
-    # 2. The Splinter Matriarch: dusk, a calcite and amethyst floor with no walls, so she sets her own strands. No
-    #    reveal scene: her arrival is filmed from the standing camera.
-    stops.append(place('matriarch-arena', 400, 0, 16, ['time set 12600', 'weather clear']
-                       + arena(400, 0, 16, 'calcite', 'amethyst_block', 'polished_diorite', 'lantern', walls=False),
+    # 2. The Splinter Matriarch: dusk, a calcite and amethyst floor walled in calcite 14 high, her hollow's stand-in
+    #    (#2085): her strands' rays from the centre meet the walls within their 16 blocks, her diagonals stand on posts
+    #    on the floor, and her wall perches are near the player. Summoned at the centre, so the web is the arena's. No
+    #    reveal scene: her arrival is filmed from the standing camera, inside the walls.
+    stops.append(place('matriarch-arena', 400, 0, 15, ['time set 12600', 'weather clear']
+                       + arena(400, 0, 15, 'calcite', 'amethyst_block', 'polished_diorite', 'lantern', rim='calcite'),
                        'tp @s 400.5 220 -7.5 0 5'))
     stops.append({'phases': [
         ph(['exile scene forget @s', f'@record b2-splinter-matriarch {REC_FPS}'], 20),
-        ph(['@mark summon', 'summon exile_frontier:splinter_matriarch 400.5 220 6.5',
-            '@track exile_frontier:splinter_matriarch 0.5', cam((392, 221.5, -14), (396, 222, -16), 7)], 150),
-        ph(['@mark phase1', cam((414, 223, 2), (414, 224, -6), 15)], 300),
-        ph(['@mark cut', 'tp @s 409.5 220 -4.5', cam((388, 221, 10), (392, 221, 14), 6)], 120),
+        ph(['@mark summon', 'summon exile_frontier:splinter_matriarch 400.5 220 0.5',
+            '@track exile_frontier:splinter_matriarch 0.5', cam((392, 221.5, -13), (396, 222, -14), 7)], 150),
+        ph(['@mark phase1', cam((413, 223, 2), (413, 224, -6), 15)], 300),
+        ph(['@mark cut', 'tp @s 409.5 220 -4.5', cam((388, 221, 10), (392, 221, 13), 6)], 120),
         # Her Dropped state: snap the peg of a strand she rides.
-        ph(['@mark dropped', cam((403, 226, -18), (397, 227, -18), 11),
+        ph(['@mark dropped', cam((403, 226, -14), (397, 227, -14), 11),
             'damage @e[type=exile_frontier:strand_peg,limit=1,sort=nearest] 25 minecraft:player_attack by @s'], 220),
         ph(['@mark death', cam((410, 221, 8)), 'kill @e[type=exile_frontier:splinter_matriarch]'], 90),
         ph(['@cam off', '@track off', '@record stop', CLEAN, UNLOAD], 20)], 'settle': False})
