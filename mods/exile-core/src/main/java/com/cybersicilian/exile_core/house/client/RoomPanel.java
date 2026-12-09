@@ -6,9 +6,11 @@ import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -49,37 +51,70 @@ public final class RoomPanel {
         RoomPanelConfig.register();
     }
 
-    private static void render(GuiGraphics g) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.screen != null || mc.getDebugOverlay().showDebugScreen()) return;
+    /** The card as it shows this frame: which, open or folded, how opaque. */
+    private record Shown(RoomCard card, boolean open, int alpha) {}
+
+    /** What shows this frame, or null: nothing with the HUD hidden, behind a screen, under F3, or out of any room. */
+    @Nullable
+    private static Shown shown(Minecraft mc) {
+        if (mc.player == null || mc.options.hideGui || mc.screen != null || mc.getDebugOverlay().showDebugScreen()) return null;
         RoomCard card = RoomCard.current();
-        if (card.none()) return;
+        if (card.none()) return null;
         long age = System.currentTimeMillis() - RoomCard.changedAt();
         int alpha = Math.round(230 * Mth.clamp(age / (float) IN_MS, 0f, 1f));
         if (age >= OPEN_MS && RoomPanelConfig.folded() == RoomPanelConfig.Folded.VANISH)
             alpha = Math.round(alpha * Mth.clamp(1f - (age - OPEN_MS) / (float) FOLD_MS, 0f, 1f));
-        if (alpha <= 8) return;
-        if (age < OPEN_MS + FOLD_MS / 2 || card.facts().isEmpty()) open(g, mc.font, card, alpha);
-        else folded(g, mc.font, card, alpha);
+        if (alpha <= 8) return null;
+        return new Shown(card, age < OPEN_MS + FOLD_MS / 2 || card.facts().isEmpty(), alpha);
     }
 
-    /** The card's top-left corner for a card {@code w} wide, as the player's placement puts it. */
-    private static int[] at(GuiGraphics g, int w) {
-        if (RoomPanelConfig.placement() == RoomPanelConfig.Placement.TOP_LEFT) return new int[] {MARGIN, MARGIN};
+    /**
+     * Where the card stands this frame, in GUI pixels, for what shares its corner to keep clear of (Jade's look-at
+     * panel, {@code compat/jade/LookAtFit}); null while it isn't showing.
+     */
+    @Nullable
+    public static Rect2i area() {
+        Minecraft mc = Minecraft.getInstance();
+        Shown s = shown(mc);
+        return s == null ? null : place(mc.getWindow().getGuiScaledWidth(), size(mc.font, s));
+    }
+
+    private static void render(GuiGraphics g) {
+        Minecraft mc = Minecraft.getInstance();
+        Shown s = shown(mc);
+        if (s == null) return;
+        Rect2i at = place(g.guiWidth(), size(mc.font, s));
+        if (s.open()) open(g, mc.font, s.card(), at, s.alpha());
+        else folded(g, mc.font, s.card(), at, s.alpha());
+    }
+
+    /** The card's width and height, open or folded. */
+    private static int[] size(Font font, Shown s) {
+        RoomCard card = s.card();
+        Component name = name(card.room());
+        if (s.open()) {
+            int w = Math.max(font.width(name), font.width(card.owner()));
+            for (RoomCard.Fact f : card.facts()) w = Math.max(w, ICON + 3 + font.width(f.line()));
+            return new int[] {Math.min(MAX_W, w) + PAD * 2, PAD * 2 + 10 + 10 + (card.facts().isEmpty() ? 0 : 4 + card.facts().size() * ROW)};
+        }
+        int row = -GAP;
+        for (RoomCard.Fact f : card.facts()) row += ICON + (f.figure().isEmpty() ? 0 : 2 + font.width(f.figure())) + GAP;
+        return new int[] {Math.max(font.width(name), row) + PAD * 2, PAD * 2 + 10 + ROW};
+    }
+
+    /** The card's place for its {@code size}, as the player's placement puts it on a screen {@code guiWidth} wide. */
+    private static Rect2i place(int guiWidth, int[] size) {
+        int w = size[0], h = size[1];
+        if (RoomPanelConfig.placement() == RoomPanelConfig.Placement.TOP_LEFT) return new Rect2i(MARGIN, MARGIN, w, h);
         int top = UNDER_TOP + (System.nanoTime() - bossAt < 100_000_000L ? bossBottom : 0);
-        return new int[] {(g.guiWidth() - w) / 2, DuskBanner.below(top)};
+        return new Rect2i((guiWidth - w) / 2, DuskBanner.below(top), w, h);
     }
 
     /** The full card: name, owner, then each fact's icon and line. */
-    private static void open(GuiGraphics g, Font font, RoomCard card, int alpha) {
+    private static void open(GuiGraphics g, Font font, RoomCard card, Rect2i at, int alpha) {
         Component name = name(card.room());
-        int w = Math.max(font.width(name), font.width(card.owner()));
-        for (RoomCard.Fact f : card.facts()) w = Math.max(w, ICON + 3 + font.width(f.line()));
-        w = Math.min(MAX_W, w) + PAD * 2;
-        int h = PAD * 2 + 10 + 10 + (card.facts().isEmpty() ? 0 : 4 + card.facts().size() * ROW);
-        int[] at = at(g, w);
-        int x = at[0], y = at[1];
-        DuskArt.panel(g, x, y, w, h, alpha);
+        int x = at.getX(), y = at.getY();
+        DuskArt.panel(g, x, y, at.getWidth(), at.getHeight(), alpha);
         int tx = x + PAD, ty = y + PAD;
         g.drawString(font, name, tx, ty, DuskArt.opaque(Dusk.HEADING), false);
         g.drawString(font, card.owner(), tx, ty + 10, DuskArt.opaque(Dusk.MUTED), false);
@@ -92,17 +127,11 @@ public final class RoomPanel {
     }
 
     /** Folded: the name, then the facts as icons with their figures. */
-    private static void folded(GuiGraphics g, Font font, RoomCard card, int alpha) {
+    private static void folded(GuiGraphics g, Font font, RoomCard card, Rect2i at, int alpha) {
         Component name = name(card.room());
         List<RoomCard.Fact> facts = card.facts();
-        int row = 0;
-        for (RoomCard.Fact f : facts) row += ICON + (f.figure().isEmpty() ? 0 : 2 + font.width(f.figure())) + GAP;
-        row -= GAP;
-        int w = Math.max(font.width(name), row) + PAD * 2;
-        int h = PAD * 2 + 10 + ROW;
-        int[] at = at(g, w);
-        int x = at[0], y = at[1];
-        DuskArt.panel(g, x, y, w, h, alpha);
+        int x = at.getX(), y = at.getY();
+        DuskArt.panel(g, x, y, at.getWidth(), at.getHeight(), alpha);
         int tx = x + PAD, ty = y + PAD;
         g.drawString(font, name, tx, ty, DuskArt.opaque(Dusk.HEADING), false);
         ty += 11;
