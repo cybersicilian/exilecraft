@@ -63,8 +63,9 @@ changes what data cannot:
    machine's storage already gives out only its output slots); fluid ports likewise; power ports carry energy. The
    one-way wrappers are `block/entity/PortStorages`. The role ids match Exile Core's shell rule
    (`libs/exile-rules` `Shell.Role`); the fork keeps its own enum so it still builds alone. Jade names a port core's
-   role ("Port: items out", `OritechMachineCoreControllerProvider`). Not yet: a mark on the core's model, and the
-   in-game check (#632).
+   role ("Port: items out", `OritechMachineCoreControllerProvider`). GameTests (`neoforge/.../test/PortRoleGameTest`,
+   on a powered furnace): an item-out port gives only the output, an item-in port takes only what the machine can
+   use, a plain core has no item face. Not yet: a mark on the core's model, and the in-game check (#632).
 8. **Material blocks redrawn (aesthetic cohesion pass, 2026-11-29).** Upstream's storage, raw, dust and gem blocks,
    its ores and the eleven `resource_node_*` textures were smooth HD gradients (40-255 colours) that clashed with
    every other block in the pack. All 33 are redrawn as one family by `tools/textures/oritech_blocks.py` (run from
