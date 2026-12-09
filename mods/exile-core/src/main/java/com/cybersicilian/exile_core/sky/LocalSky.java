@@ -98,6 +98,7 @@ public final class LocalSky {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LocalSky::onSleepFinished);
         NeoForge.EVENT_BUS.addListener(LocalSky::onPhantoms);
+        SleepShare.init();
     }
 
     /** A dimension whose sky effects draw the overworld's sun, moon and stars over another layer (the Welkin). */

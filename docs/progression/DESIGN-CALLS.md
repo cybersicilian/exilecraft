@@ -10665,3 +10665,14 @@ Defaults under README rule 10; Ian can overrule any.
   heard word can still be learned by its sound. Words known or guessed stay in plain letters, as before.
 - **Urun names no script.** It keeps its hand-made runes on its stones and posts (Ian's card, 2026-12-04); the
   generated Urun script stays installed and unused.
+
+## Three mods asked for (2026-12-09): Jump Over Fences, Morpheus, Drippy Early Loading Module
+
+1. **Jump Over Fences** is already in (1.6.1, the newest NeoForge 1.21.1 build), gated at Agility 10 (#670). No change.
+2. **Morpheus: out, its job kept (Ian's card).** No 1.21.1 build (last 1.16.5, 2021, ARR). Vanilla's
+   `playersSleepingPercentage` counts sleepers and shows "X/Y sleeping"; Local Sky's wake runs after that check. Exile
+   Core's `sky/SleepShare` starts a new world at 50 (Morpheus's default); existing worlds keep theirs, and `/gamerule`
+   still changes it.
+3. **Drippy Early Loading Module: skipped (Ian's card, "Keep ours").** It is a second startup-window provider; the pack's
+   own `mods/exile-earlywindow` (#2869) stays the one.
+

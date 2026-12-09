@@ -594,6 +594,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Celestisynth | Forge 1.20.1 only (1.3.4, MIT as released; upstream relicensed all rights reserved on 2026-08-30) | Port it (Ian, 2026-12-01, [#1453](https://github.com/cybersicilian/exilecraft/issues/1453)): eight weapons as Tinkers prefabs at Acts 5-8, its animations reused as Better Combat finishers and Exile Core techniques. `docs/progression/families/celestial.md` |
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 | Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
+| Morpheus | Forge 1.14-1.16.5 only, last release 2021, ARR | Out (asked for 2026-12-09). Vanilla's `playersSleepingPercentage` does its job; Exile Core starts new worlds at 50, Morpheus's default (`sky/SleepShare`) |
 | Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
 
 ## Has a NeoForge 1.21.1 build now, not taken
@@ -605,6 +606,7 @@ Once listed as 1.20.1 only; the 5 Dec capability audit (`docs/plans/mod-capabili
 | Northstar Redux | NeoForge 1.21.1 | Skip: a second space spine beside Cosmonautics and CelesTech (rule 1) |
 | Create: Vintage Improvements (unofficial port) | 1.6.5 | Consider only its helve hammer and lathe for the factory rungs; the port's contents are unverified |
 | Create: Blazing Hot | NeoForge 1.21.1 | Not taken; would need a ledger pass against the heat sources the pack already has before it comes in |
+| Drippy Early Loading Module | 3.2.0 (2026-12-06), DSMSL v3, needs Drippy | Skip (Ian, 2026-12-09): it is a second startup window; fml.toml runs one provider, and ours is `mods/exile-earlywindow` (#2869) |
 | Bosses of Mass Destruction | 1.3.3 (Forge port) | Consider as side bosses by ring; its XP drops would be turned off (no XP rule) |
 
 ## Not added on purpose
