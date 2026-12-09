@@ -277,10 +277,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final Kneel.Strike PRONE_STRIKE = new Kneel.Strike(3.6, 2.2, 0.8F);
     /**
      * With its maul broken, the slam lands this share of the way out to where the maul would have, in a ring this much
-     * smaller, and this much weaker.
+     * smaller, and this much weaker. The jump smash ({@link RegentLeap}) comes down from the stump the same way.
      */
-    private static final double STUMP_REACH = 0.55, STUMP_RING = 0.6;
-    private static final float STUMP_DAMAGE = 0.6F;
+    static final double STUMP_REACH = 0.55, STUMP_RING = 0.6;
+    static final float STUMP_DAMAGE = 0.6F;
     /** The slag crust, as plates; the shed breaks them all. */
     private static final List<String> PLATES = List.of("plate_chest", "plate_back", "plate_left", "plate_right");
     /** Cinderite the maul's head spills when it breaks off. */

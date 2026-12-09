@@ -23,7 +23,8 @@ import org.jetbrains.annotations.Nullable;
  * body comes down inside it. It flies a scripted arc ({@link Leap}), so it lands where the ring said. It leaps only when
  * the arc and the landing are clear and inside its forge, a Regent that gutters in its crouch never leaves the floor, and
  * one that gutters in the air comes down without swinging. Once down it stays bent over the maul until the clip ends,
- * the window to hit it.
+ * the window to hit it. With the maul broken it comes down from the forearm's stump, as the slam does: its body lands
+ * nearer the ring, which is smaller ({@link SlagRegentEntity#STUMP_RING}), and the blow weaker (#2097).
  */
 final class RegentLeap {
     /** The Regent's own particles (boss_particles/slag_regent.json). */
@@ -58,6 +59,11 @@ final class RegentLeap {
     private long startedAt = Long.MIN_VALUE / 2;
     /** Where the maul comes down, from the cue until it lands; null with no leap on, or once it has stayed down. */
     private @Nullable Vec3 strike;
+    /**
+     * The ring's radius for the leap on: {@link #RADIUS}, or, with the maul broken when it crouched, the stump's smaller
+     * ring, as the slam's ({@link SlagRegentEntity#STUMP_RING}).
+     */
+    private double ring = RADIUS;
     /** The arc it is flying, and how far along it is. */
     private @Nullable Leap arc;
     private int flown;
@@ -121,6 +127,9 @@ final class RegentLeap {
         Vec3 maul = regent.parts().boneAt(CLIP, LANDS, "maul");
         Vec3 ahead = maul != null ? new Vec3(maul.x - home.x, 0.0, maul.z - home.z)
                 : Vec3.directionFromRotation(0.0F, yaw).scale(REACH);
+        boolean stump = regent.parts().broken("maul"); // no maul: the forearm's stump comes down, nearer its body
+        if (stump) ahead = ahead.scale(SlagRegentEntity.STUMP_REACH);
+        ring = stump ? RADIUS * SlagRegentEntity.STUMP_RING : RADIUS;
         Leap leap = new Leap(home, new Vec3(mark.x - ahead.x, mark.y, mark.z - ahead.z), LANDS - TAKEOFF, RISE);
         refused = !arena.within(leap.to(), LEASH_MARGIN) ? "landing outside the forge at " + leap.to()
                 : blocked(level, leap);
@@ -135,7 +144,7 @@ final class RegentLeap {
         strike = mark;
         regent.cue(SlagRegentEntity.LEAP_CUE);
         regent.windup(TAKEOFF, () -> takeOff(leap));
-        regent.windup(LANDS, new GroundMark(mark, RADIUS, FX.get("slagfire")), () -> land(level));
+        regent.windup(LANDS, new GroundMark(mark, ring, FX.get("slagfire")), () -> land(level));
         regent.windup(LENGTH, () -> {}); // it stays bent over the maul until the clip ends
         return true;
     }
@@ -187,31 +196,34 @@ final class RegentLeap {
         strike = null;
         if (at == null) return; // it never took off
         touchDown();
+        double radius = ring; // the stump's ring if the maul was gone when it crouched
+        boolean stump = radius < RADIUS;
         int points = 28;
         for (int i = 0; i < points; i++) { // the ring's edge flares where the blow reached
             double a = i * Mth.TWO_PI / points;
-            level.sendParticles(FX.get("slagfire"), at.x + Math.cos(a) * RADIUS, at.y + 0.15, at.z + Math.sin(a) * RADIUS,
+            level.sendParticles(FX.get("slagfire"), at.x + Math.cos(a) * radius, at.y + 0.15, at.z + Math.sin(a) * radius,
                     2, 0.1, 0.05, 0.1, 0.02);
         }
-        level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 14, 1.2, 0.1, 1.2, 0.0);
+        level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, stump ? 8 : 14, 1.2, 0.1, 1.2, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.5F, 0.4F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5F, 0.6F);
-        BossImpact.shake(level, at, 24.0, 0.85F, 20); // the heaviest landing it has
-        regent.wrecker().crater(level, at, RADIUS); // guttered or not, its weight digs the floor out
+        BossImpact.shake(level, at, 24.0, stump ? 0.5F : 0.85F, 20); // the heaviest landing it has, maul and all
+        regent.wrecker().crater(level, at, radius); // guttered or not, its weight digs the floor out
         if (regent.stands()) return; // guttered in the air: it comes down, but swings at nobody
         BossImpact.hitStop(regent, null, 3); // its weight hits the floor, struck or not
-        float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        AABB blow = new AABB(at, at).inflate(RADIUS, 2.5, RADIUS);
+        float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                * (stump ? SlagRegentEntity.STUMP_DAMAGE : 1.0F);
+        AABB blow = new AABB(at, at).inflate(radius, 2.5, radius);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != regent && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
-                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= RADIUS * RADIUS)) {
+                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= radius * radius)) {
             if (e.hurt(regent.damageSources().mobAttack(regent), damage)) {
                 Vec3 out = new Vec3(e.getX() - at.x, 0.0, e.getZ() - at.z);
                 Vec3 push = (out.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, regent.getYRot()) : out.normalize())
                         .scale(SHOVE);
                 e.push(push.x, LIFT, push.z);
                 e.hurtMarked = true;
-                BossImpact.hitStop(regent, e, 5);
+                BossImpact.hitStop(regent, e, stump ? 3 : 5);
             }
         }
     }
