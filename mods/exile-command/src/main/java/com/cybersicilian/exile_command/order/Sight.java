@@ -5,6 +5,7 @@ import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.logic.Footprint;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -18,9 +19,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The block ray a post sees by, and who it can order. Glass, panes and bars ({@code #exile_command:see_through}) don't
  * block the ray, so a command post room can have windows; fluids don't either, nor the commander's own floor
- * ({@link Footprint}). What a post reaches (eye, floor, range, territory) is a {@link Lookout}.
+ * ({@link Footprint}), nor the first {@link #LEAVES} leaf blocks on the way. What a post reaches (eye, floor, range,
+ * territory) is a {@link Lookout}.
  */
 public final class Sight {
+    /**
+     * Leaf blocks a ray passes before the next one stops it (#523): a look down through one tree's crown reaches the
+     * ground and the townspeople under it, a long look across a forest does not. The same for sight and for picking
+     * ground, so what the view shows under a canopy can be ordered there.
+     */
+    public static final int LEAVES = 3;
+
     private Sight() {
     }
 
@@ -40,9 +49,11 @@ public final class Sight {
      */
     @Nullable
     public static BlockHitResult hit(BlockGetter level, Vec3 from, Vec3 to, boolean outline, Footprint floor) {
+        int[] leaves = {0};
         return BlockGetter.traverseBlocks(from, to, level, (lvl, pos) -> {
             BlockState s = lvl.getBlockState(pos);
             if (s.isAir() || s.is(CommandRegistries.SEE_THROUGH) || floor.covers(pos.getX(), pos.getY(), pos.getZ())) return null;
+            if (s.is(BlockTags.LEAVES) && ++leaves[0] <= LEAVES) return null;
             VoxelShape shape = outline ? s.getShape(lvl, pos) : s.getCollisionShape(lvl, pos);
             return shape.isEmpty() ? null : shape.clip(from, to, pos);
         }, lvl -> null);

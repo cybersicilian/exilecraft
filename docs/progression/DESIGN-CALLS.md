@@ -11125,6 +11125,7 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 5. **Its same-kind scenery stays by default** (statues, rocks, fossils, log scraps, Nether pillars, meteor): set
    dressing is not cut unseen; Ian's in-game look is the only thing that would turn one off.
 
+<<<<<<< HEAD
 ## Rustic Delight peppers: one red line (#1381, 2026-12-09)
 
 1. **Keep red, hide the other colours.** The eight colours (and white) shared every verb and stat, so black, blue,
@@ -11133,3 +11134,16 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
 2. **The three medleys are hidden** (they need three colours of stuffed pepper). Rice Roll Royale keeps taking pepper rolls.
 3. **Left:** ledger-only hide (mechanism none, like the other EMI hides). Removing the items from loot, the crop's
    yellow and green drops and the medley recipes is a datapack follow-up if hiding in EMI is not enough.
+=======
+## Command Post fog and the town's land (#523, #524, 2026-12-09)
+
+1. **Leaves let a look through three blocks** (`Sight.LEAVES`, default applied; Ian may change it). A post sees down
+   through one tree's crown to the townspeople under it, not across a forest; picking ground passes the same leaves,
+   so what shows under a canopy can be ordered there. The fog lies on the ground under leaves and down trunks.
+2. **The fog is one draped sheet.** Each corner of a hidden cell sits at the highest hidden ground round it, skirts hang
+   only onto seen land and only for drops of 2 blocks or more, and the cover is lighter (80% slate), so rough ground
+   reads as "you can't see there", not as shards.
+3. **Held paper maps don't draw the town's edge** (stands, 2026-11-29): the post's view is the map the edge is for.
+4. **The town's land is a column** (on main, `town/TownGround`, trophy wards too). It stays a fixed 96-block circle;
+   land that grows with the town or follows claims is its own issue now that #29 has closed without it.
+>>>>>>> main

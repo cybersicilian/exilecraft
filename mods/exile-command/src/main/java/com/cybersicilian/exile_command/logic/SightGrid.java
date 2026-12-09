@@ -41,6 +41,16 @@ public final class SightGrid {
         this.order = inRange.stream().mapToInt(Integer::intValue).toArray();
     }
 
+    /** Grid column of cell i. */
+    public int gx(int i) {
+        return i % size;
+    }
+
+    /** Grid row of cell i. */
+    public int gz(int i) {
+        return i / size;
+    }
+
     public int index(int gx, int gz) {
         return gx < 0 || gz < 0 || gx >= size || gz >= size ? -1 : gz * size + gx;
     }
@@ -88,6 +98,23 @@ public final class SightGrid {
 
     public void setTop(int i, int y) {
         top[i] = y;
+    }
+
+    /**
+     * The cover's height at grid corner (gx, gz), the corner shared by cells (gx-1..gx, gz-1..gz): the highest top among
+     * the covered ones of those cells (hidden, or not yet tested) whose top is above {@code floor} (land that has
+     * loaded), else {@code floor}. Caps draped on these corners join into one sheet over hidden ground, with no steps or
+     * seams between cells (#523).
+     */
+    public int cornerTop(int gx, int gz, int floor) {
+        int y = floor;
+        for (int dz = -1; dz <= 0; dz++) {
+            for (int dx = -1; dx <= 0; dx++) {
+                int i = index(gx + dx, gz + dz);
+                if (i >= 0 && state[i] != SEEN && top[i] > floor) y = Math.max(y, top[i]);
+            }
+        }
+        return y;
     }
 
     /** Whether world column (x, z) lies in a seen cell. */

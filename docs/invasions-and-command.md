@@ -60,7 +60,11 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   balcony or keep), and everything under them, don't block sight, but only within 6 blocks of the post (Ian,
   2026-11-29: measured from the post so a broad platform can't be abused to stretch it). Walls at eye height still
   block, and nothing is seen down through the floor itself. (Found in a forest test where the floor hid everything
-  within 30 blocks of a 20-high tower.)
+  within 30 blocks of a 20-high tower.) A look passes up to three leaf blocks (`Sight.LEAVES`, #523): down through one
+  tree's crown it reaches the townspeople beneath, across a forest it does not, and the same holds for clicking ground.
+  The cover lies on the ground under leaves and down trunks, as one translucent sheet draped over the hidden cells
+  (each corner at the highest hidden ground it touches), with skirts only where it drops 2 blocks or more onto seen
+  land, so rough hillsides read as shaded ground rather than shards.
 - **The town's land** (Ian, 2026-11-29): a post must stand in a settlement and acts only inside it. Its territory is
   Commons' town ground, a circle of 96 blocks round the hall (`SettlementData.TOWN_RADIUS`): units outside it can't
   be selected, and move and attack targets outside it are refused, on the server and with a line in the view. The
