@@ -118,6 +118,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
+        com.cybersicilian.exile_core.loot.ActAtLeast.register(modBus);   // mob drops by act (#127)
         com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();

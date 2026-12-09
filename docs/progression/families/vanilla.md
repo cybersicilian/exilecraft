@@ -157,13 +157,15 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: the casts standing in for vanilla gear in loot are dull; parts with act materials are better loot.
    - Where: Exile Core or Exile Tinkers; then vanilla_loot.py swaps its casts for the function (#6).
    - Done when: vanilla loot holds parts, not casts.
-   - State: open (#121/#127 audit, 2026-12-09): 40 vanilla tables still roll Tinkers casts; no part loot function yet.
+   - State: function built (#127, 2026-12-09, not compiled): `exile_tinkers:random_part` (Exile Tinkers, `prefab/RandomPart`)
+     takes the table's `materials` list. Open: vanilla_loot.py still swaps casts, not this function, in 40 tables.
 8. **Mob drops by ring**
    - What: a loot condition `exile_core:act_at_least` that reads the ring act (or the mob level) where a mob died.
    - Why: a mob's static table can't follow where it died, so a zombie drops copper even in the Act 5 ring.
    - Where: Exile Core (#106, #16).
    - Done when: mob and fishing tables can branch on the act.
-   - State: open (2026-12-09): no such condition yet. Mobs carry an Exile level from where they spawn
+   - State: condition built (#127, 2026-12-09, not compiled): `exile_core:act_at_least` (`loot/ActAtLeast`). Open: no table
+     uses it yet; fishing has no mob level. Mobs carry an Exile level from where they spawn
      (event/MobLevels), which a condition can read.
 9. **No villager-summoned golems**
    - What: villagers never summon iron golems; golems become Commons town guards.
