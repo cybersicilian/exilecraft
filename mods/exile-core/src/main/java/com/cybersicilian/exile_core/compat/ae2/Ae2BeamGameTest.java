@@ -22,9 +22,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * AE2's quantum link runs on the beam (#1104), a wiring signal stops its molecular assembler (#1355), and the assembler
  * runs only learned patterns (#2575); only the Resonium cell holds blocks (#950); no FE or fluid P2P attunement and the
- * crafting terminal is your own grid (#953). AE2 is in
+ * crafting terminal is your own grid (#953); processors need a clean room (#450). AE2 is in
  * Core's dev run only with {@code -PwithAe2}; without it these pass as skipped, and the bodies ({@link Ae2BeamChecks},
- * {@link Ae2AssemblerChecks}, which name AE2's classes) are never loaded.
+ * {@link Ae2AssemblerChecks}, {@link Ae2CleanRoomChecks}, which name AE2's classes) are never loaded.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -94,6 +94,12 @@ public final class Ae2BeamGameTest {
             MockPlayers.leave(p);
         }
         helper.succeed();
+    }
+
+    /** Not a beam case: the inscriber makes no processor outside a clean room (#450, {@code InscriberCleanRoomMixin}). */
+    @GameTest(template = "empty", batch = "rooms", timeoutTicks = 60)
+    public static void inscriberMakesNoProcessorOutsideACleanRoom(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2CleanRoomChecks.inscriberMakesNoProcessorOutsideACleanRoom(helper);
     }
 
     @GameTest(template = "empty")
