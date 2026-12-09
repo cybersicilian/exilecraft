@@ -1,5 +1,6 @@
 {
   "name": "the Order's Cant",
+  "script": "cant",
   "culture": "artificer",
   "cultures": [
     "artificer"

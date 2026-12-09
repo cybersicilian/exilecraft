@@ -10466,6 +10466,10 @@ rotational, absent things that take an electrical signal".
 3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
    Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
    wire grid (power ladder).
+4. **On the FE grid** (Ian, 2026-12-09: "bring it into FE"). Voltaic's FE component is opt-in and Nuclear Science
+   never adds it, so Exile Core bridges it: `compat/voltaic/VoltaicFe` gives the blocks in `#exile_core:fe_bridged`
+   (extractor, radioactive processor, fallout scrubber) an FE input face, one FE to one joule at the machine's own
+   voltage. No Voltaic wire or generator is used. Voltaic's radiation system is off by config.
 
 ## One-pattern sleepers, outfit tabs and cuisine verbs (2026-12-08, agent defaults, #2193, #2152, #2191)
 
@@ -10524,17 +10528,9 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
 3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
 
-## Flowing Fluids in, our streams held (2026-12-09, Ian's ask, agent defaults, #2894-#2896)
+## Flowing Fluids cut (2026-12-09, Ian, #2894-#2896 closed)
 
-Ian, 2026-12-09, of Flowing Fluids: "ooh we like this too". Its one verb: placed water moves as finite volume. It fits the finite world (no source conversion, no springs, hose pulley never infinite) and is now the one owner of how placed water flows.
-
-- **Our streams hold still** (default). Flowing Fluids can exempt only whole fluids, and it would have emptied every stream laid above the sea and turned each block it touched into plain water. Running water and lava keep the drainage's picture: Flowing Fluids leaves them alone, an amount it sets on one keeps the heading, and opening a bank or bed turns that block plain. Rejected: letting streams drain (breaks the drainage plan); refilling streams from the plan (water poured over the banks downstream); spring-fed heads only (thin, and every heading lost).
-- **Its river currents off**: ours run currents along the plan; its grid assumes vanilla noise rivers.
-- **Its farmland drain off**: FieldWater (#475) owns field water. Animal breeding drinking water stays.
-- **Flowing texture shown, full speed; players and boats pushed**: its defaults hide the flowing texture and halve the push, which would undo our streams' look and currents.
-- **Its part buckets are ours too**: Core reads its eighths as a part bucket, so a puddle never stands in for a whole one. Pouring and FieldWater in eighths: #2895.
-
-
+Ian, of Flowing Fluids: "ooh we like this too", then, once its cost was laid out: "let's go ahead and ditch it". It can only exempt whole fluids, so holding our drainage streams took hooks into its internals; it also brought a second bucket measure (eighths beside our mB), stopped the Welkin's falls ending in the air, and multiplies every waterloggable block's states by eight against the 8 GB cap. Cut the same day, before any build. Water stays finite as before (docs/worldgen.md, "Fluids are finite"). Revisit only with a finite-water mod that can leave chosen blocks alone.
 ## Boss sounds: own events now, stand-ins behind them (#2070, #2163, #2200, 2026-12-09)
 
 Every boss sound the code, clips and scenes play is the boss's own event (`exile_frontier:entity.<boss>.*`,
@@ -10580,3 +10576,92 @@ experimental stereo-only Vorbis encoder (positional sounds must be mono). Themes
   Champion 3, lead 4) and never fall; a rank's power is used only while the character keeps its standing (defaults 0,
   20, 45, 70). Standing is per character (`Characters.id`), -100 to 100. The Hollowed are sworn to first (kinship,
   defector, bargain); the sworn are spared by their bands. The Vigil's mark shows only to its ranks or the law's inquiry.
+
+## The Crown's and the Starwatch's order beats (#2113, #2115, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The lead rank is the ask's yes.** A new R8 title `LEAD` (core rank 4: Hand of the Crown, the Provost's voice) is
+  given only by the band-V ask's ending that sides with the faction. Declining the ask costs the house's standing and
+  leaves the character at Champion or Keeper of the Charts.
+- **The asks by each faction's verb.** The Crown's: hold its seat town at Afterlight (Defend) or decline by word
+  (Deliver a warning). The Watch's: chart the stars in their places from the far ring (Read) or decline by word. Two
+  verbs, two approaches each, as the Director's checks want.
+- **The log moves core standing, not only deeds.** Publishing (Deliver the proof to a neighbouring or rival ruler,
+  `BETRAYER_EXPOSED`) raises the Hollowed's standing 10 and lowers the Vigil's 10; burying it (Take it from the seat's
+  archive, `PROOF_BURIED`) does the reverse. The Hollowed and the Vigil are no houses in the realm ledger, so an
+  order ending carries a `standing` map by core faction id (`OrderBeats.End.standing`, looked up by ending key); the
+  Legends standing wiring reads it.
+- **The Crown's crisis stays the Director's.** Band IV is whatever crisis the Director chose for the Crown's house
+  from its realm ledger (a succession or court faction when it has one); the order file does not narrow it.
+
+## The Hollowed's and the Vigil's order beats, and the Vigil's cells (#2117, #2119, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The Muster rides on another realm's town.** Band II's raid target is the most peopled town of a rival's realm
+  (else the nearest other house's: the `foe` pick). Two roads, both costing Crown standing: ride with the band
+  (Escort the levy on the town: Crown -15, the town's lord's house loses standing) or herald the muster at Hearthwatch
+  (Deliver the warning to its lord: Crown -5), as the calendar's "a town at odds with them is heralded a muster".
+- **The Wither moves core standing.** Freeing the bound star raises the Hollowed's 20 and lowers the Starwatch's 10;
+  keeping it bound does the reverse for both and raises the Crown's 5. Leading the Hollowed home to a town or into the
+  Dark Realm both make the character the Warlord's hand (`LEAD`); home raises the Crown's standing, the dark lowers it.
+- **The Vigil's member is a cadet.** The letter's sender, and the cell whose secret band II keeps, is a living member
+  of another house who is not its ruler (the `cadet` pick), so a member passes as anyone. Keeping the secret (Take the
+  cell's papers before the reeve) makes the character Keeper of a cell; confessing it (Deliver the proof to the ruler)
+  exposes the member, costs the Vigil 25 and gives no rank. The shot's charge makes the Ringer (`LEAD`); warning a
+  ruler instead costs the Vigil 30.
+- **Cells by seed, one town in three.** `order/VigilCells` plans a world's cells from its towns and a seed: hamlets
+  hide none; of villages and larger, one in three holds a cell (at least one per world), with a member per 25
+  residents, two to five, as resident slots. A letter's rumour chain runs from a gossip in the character's town, at
+  most one more in a town nearer the cell, to the cell's first member. Nothing is saved but the seed.
+
+## Fish in planned water, and other mods' fish on Tide (2026-12-09)
+
+Ian asked to explore Tide Extra Compatibility and to make sure fish reach the expanded rivers; he chose by card to
+port its files for our mods rather than ship the jar. Defaults under README rule 10; Ian can overrule any.
+
+- **Stream and lake fish swim, not only bite.** The drainage plan's water lies in land biomes, so Tide's 20 river
+  spawn entries are added to every land biome (Frontier's `fresh_spawns/`), and Tide fish may spawn above sea level in
+  surface water (Tide fork change 16). Each fish's own conditions still decide which fish, so a temperate brook holds
+  temperate fish.
+- **"River" fish come up in big water.** Sturgeon and mooneye bite in a river biome or where the water round the hook
+  is wide and deep (a planned river, a lake): lake sturgeon and mooneye are real lake fish too.
+- **One catch per animal.** Only fish whose item the pack keeps are ported: both squid mods' squid and Crabber's
+  Delight's crab are hidden; Naturalist's catfish was deduped for Tide's; Naturalist's bass stays a mob, and Tide's
+  two basses are the catch (rule 1). The C&C clam's journal stub is dropped (the journal is off).
+- **Placed by our world.** Koi and the C&C river clam also in the temperate, warm and wet regions (ponds and slow
+  streams); flying fish in warm seas and the barrier reef; bluefish also in the Boundary Seas; the Undergarden's
+  gwibling is a cave fish for the Fishing gates (Fishing 10), not open water.
+
+## Inner Ear and Keen Eye verbs: what "about to strike" and "breaks first" mean (#2120, #2143; 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **Pins and Needles takes the flicker from everyone else.** Vanilla flickers every status badge in its last ten
+  seconds; with that left on, the perk would add nothing. Now a badge holds still to its end unless you hold Pins and
+  Needles, which gives back the ten-second flicker (`mixin/EffectEndFlickerMixin`). The inventory's buff tray still
+  shows each time.
+- **Gut Feeling's minute is measured, not looked up.** The client times the calories bar's steps down and pulses it
+  once the next drop into the red (under 10%, where stamina comes back at half speed) is under a minute away, so
+  sprinting brings the warning on sooner. No new packet.
+- **Body Clock reads the local sun:** gold at noon, amber at dawn and dusk, blue at night; nothing in a world with a
+  fixed sky. A waiting level-up draft still turns the diamond red over it.
+- **A Tell is a creature after you and ready:** its target is you and you are in its melee reach, or it is drawing a
+  bow or the like at you, or it is a creeper swelling. Ordinary mobs have no wind-up of their own, so this is the
+  honest signal; bosses keep their own telegraphs. The mark is a red crossed-swords glyph on the panel, no words.
+- **Weak Spot is the unbroken part with the least health left once its hitzone multiplies a blow**, read from the
+  synced crack levels of Exile Frontier's parted mobs and bosses. A creature with no breakable parts shows nothing.
+  Part names are their model ids made plain ("left_shin": Left shin) until a lang key `exile_core.part.<id>` names one.
+
+## Cant and Vigil scripts in their books (2026-12-09, #2209, #2213)
+
+- **The Cant and Vigil each have a generated script**, from `tools/conlang/examples/cant.txt` and `vigil.txt`: sample
+  words coined from the Artificer and Starwatch naming cultures' sounds, the same sounds the game coins their words
+  from, so every word the game writes in either is in the script's letters. Kind and look are what the sounds chose
+  (both abugidas, brushed); only the digraph is set (`qu` for the Cant, `th` for Vigil).
+- **Scripts are for writing, not speech.** A tongue's file names its `script`; a book or letter in it writes the words
+  the reader doesn't know in that script's half-size line font. Speech bubbles keep those words in our letters, so a
+  heard word can still be learned by its sound. Words known or guessed stay in plain letters, as before.
+- **Urun names no script.** It keeps its hand-made runes on its stones and posts (Ian's card, 2026-12-04); the
+  generated Urun script stays installed and unused.

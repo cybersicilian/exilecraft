@@ -2,11 +2,8 @@ package com.cybersicilian.exile_wilderness.block;
 
 import com.cybersicilian.exile_wilderness.client.stream.StreamEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -56,21 +53,5 @@ public final class StreamWaterBlock extends LiquidBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         StreamEffects.animate(state, level, pos, random);
-    }
-
-    /** Opened at its side or bed under a finite-fluid simulation, it is plain water again ({@link RunningFluid}). */
-    @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
-                                     BlockPos pos, BlockPos neighbourPos) {
-        return RunningFluid.breached(super.updateShape(state, direction, neighbour, level, pos, neighbourPos), direction,
-                neighbour);
-    }
-
-    /** Holds still under a finite-fluid simulation: no settling or evaporation from random ticks ({@link RunningFluid}). */
-    @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!RunningFluid.simulated()) {
-            super.randomTick(state, level, pos, random);
-        }
     }
 }

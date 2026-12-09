@@ -103,12 +103,13 @@ public final class CoreStandings {
         return f.stockAt(rank(character, f));
     }
 
-    /** The core rank an R8 title from an order line gives: Friend 1, Warden or Envoy 2, Champion 3; else none. */
+    /** The core rank an order line's R8 title gives: Friend 1, Warden or Envoy 2, Champion 3, Lead 4; else none. */
     public static int rankOf(Reward.Title.Rank title) {
         return switch (title) {
             case FRIEND -> 1;
             case WARDEN, ENVOY -> 2;
             case CHAMPION -> 3;
+            case LEAD -> CoreFaction.LEAD;
             case REEVE -> 0;
         };
     }

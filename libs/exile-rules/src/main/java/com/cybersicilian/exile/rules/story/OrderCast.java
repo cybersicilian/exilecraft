@@ -30,7 +30,10 @@ import java.util.stream.Stream;
  * <li>{@code town}: the realm's most peopled town besides the seat; {@code march}: the same among towns on a land
  * that borders another realm.</li>
  * <li>{@code rival}: the ruler of a house that holds a grudge with this one, or is at war with it;
- * {@code neighbour}: the ruler of the nearest other living house.</li>
+ * {@code neighbour}: the ruler of the nearest other living house; {@code cadet}: a living member of another house who
+ * is not its ruler (a Vigil cell's member passes as one of them, #2119).</li>
+ * <li>{@code foe}: the most peopled town of a rival's realm, else of the nearest other house's (the Muster's mark,
+ * #2117).</li>
  * <li>{@code site:KIND}: a standing site of that {@link Site.Kind}; {@code ruin}: a fallen site of any kind.</li>
  * <li>{@code heirloom}: an artifact the house holds, else one lost in a land; {@code beast}: a living beast.</li>
  * <li>{@code ring:N}: a land in ring N; {@code far}: a land in the outermost ring.</li>
@@ -76,6 +79,11 @@ final class OrderCast {
             case "neighbour" -> nearest(w.s.houses().stream().filter(House::living).filter(h -> !h.player())
                             .map(House::id).filter(h -> !h.equals(house)).flatMap(h -> w.ruler(h).stream()),
                     x -> w.home(x.house()), x -> Ref.of(x.id()));
+            case "cadet" -> nearest(w.s.people().stream().filter(Person::alive).filter(x -> !x.house().equals(house))
+                            .filter(x -> w.living(x.house()))
+                            .filter(x -> w.ruler(x.house()).map(r -> !r.id().equals(x.id())).orElse(true)),
+                    x -> w.home(x.house()), x -> Ref.of(x.id()));
+            case "foe" -> foe();
             case "site" -> {
                 Site.Kind kind = Site.Kind.valueOf(k[1].toUpperCase(Locale.ROOT));
                 yield nearest(w.s.sites().stream().filter(s -> s.kind() == kind && s.standing()), Site::land,
@@ -115,6 +123,21 @@ final class OrderCast {
                 .filter(t -> seatTown.map(s -> !s.id().equals(t.id())).orElse(true)).filter(ok)
                 .map(t -> new Near(Ref.of(t.id()), -t.population())).filter(n -> !taken.contains(n.ref()))
                 .min(Comparator.comparingInt(Near::hops).thenComparing(Near::ref)).map(Near::ref);
+    }
+
+    /** The most peopled town not yet cast in the realm of the nearest rival with towns, else of the nearest house's. */
+    private Optional<Ref> foe() {
+        Comparator<HouseId> near = Comparator.<HouseId>comparingInt(h -> w.ix.geo.hops(seat, w.home(h)))
+                .thenComparingInt(HouseId::v);
+        List<HouseId> rivals = rivals().sorted(near).toList();
+        List<HouseId> others = w.s.houses().stream().filter(House::living).filter(h -> !h.player()).map(House::id)
+                .filter(h -> !h.equals(house) && !rivals.contains(h)).sorted(near).toList();
+        return Stream.concat(rivals.stream(), others.stream())
+                .map(h -> w.realm(h).stream().flatMap(r -> w.ix.townsUnder(r).stream())
+                        .sorted(Comparator.comparingInt(TownView::population).reversed()
+                                .thenComparing(t -> t.id().v()))
+                        .map(t -> (Ref) Ref.of(t.id())).filter(r -> !taken.contains(r)).findFirst())
+                .flatMap(Optional::stream).findFirst();
     }
 
     private boolean bordersAnother(TownView t) {

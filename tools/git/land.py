@@ -13,10 +13,22 @@ PATH          a file or folder in the working copy; its current content lands. A
               for a shared file other sessions also edit (HANDOFF.md, DESIGN-CALLS.md): only your lines land.
 --base REV    refuse if main changed any PATH since REV (another session landed it meanwhile).
 --no-reset    leave the shared index as it is (default: `git reset -q NEW -- paths` so it matches).
+--behind-ok   land a PATH even though its working copy is behind main (see below).
+--check       only report which PATHs' working copies are behind main; land nothing (exit 4 if any are).
+
+A working copy falls behind when lines reach main without passing through it (a --compose landing, a
+`git reset`, another checkout's push). Landing such a file would quietly take those lines back out of main,
+so a PATH whose working copy lacks lines main gained in its last 20 commits touching it is refused, and
+named with the lines it lacks (a line the working copy has reworded counts as edited, not lacking).
+Bring them into the working copy (or pass --behind-ok when dropping them is
+the point). After a --compose landing the same lines are merged into the working copy (`git merge-file`), so
+it does not fall behind; on a conflict it is left alone and said so. A landing that would change nothing
+makes no commit.
 """
 from __future__ import annotations
 
 import argparse
+import difflib
 import os
 import subprocess
 import sys
@@ -35,9 +47,67 @@ def files_under(path: str) -> list[str]:
     return [path]
 
 
+def rev_blob(rev: str, path: str) -> str | None:
+    r = subprocess.run(["git", "rev-parse", "-q", "--verify", f"{rev}:{path}"], capture_output=True)
+    return r.stdout.decode().strip() or None
+
+
 def tracked_under(rev: str, path: str) -> list[str]:
     out = git("ls-tree", "-r", "-z", "--name-only", rev, "--", path).decode()
     return [p for p in out.split("\0") if p]
+
+
+DEPTH = 20  # main's commits per path searched for lines the working copy lacks
+
+
+def norm(line: str) -> str:
+    """A line as compared: surrounding space and a trailing comma do not count (a JSON entry gains one)."""
+    return line.strip().rstrip(",").strip()
+
+
+def behind(rev: str, path: str) -> list[str]:
+    """Lines main's last DEPTH commits on `path` added, still in it at `rev`, but missing from the working copy."""
+    try:
+        now = git("show", f"{rev}:{path}").decode("utf-8", "replace").splitlines()
+        have = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    except (subprocess.CalledProcessError, OSError):
+        return []  # new on either side: nothing to fall behind
+    log = git("log", f"-n{DEPTH}", "-p", "-U0", "--format=", "--no-color", "--no-renames", rev, "--", path)
+    present, held = {norm(x) for x in now}, {norm(x) for x in have}
+    own = sorted(held - present)  # lines only the working copy has: its own edits
+    out: list[str] = []
+    for raw in log.decode("utf-8", "replace").splitlines():
+        if not raw.startswith("+") or raw.startswith("+++"):
+            continue
+        n = norm(raw[1:])
+        if len(n) > 3 and any(c.isalnum() for c in n) and n in present and n not in held and n not in out:
+            if not difflib.get_close_matches(n, own, n=1, cutoff=0.6):  # a close own line: edited, not missing
+                out.append(n)
+    return out
+
+
+def report(path: str, lines: list[str], what: str) -> None:
+    print(f"{path}: {what}, {len(lines)} line(s) main has that the working copy lacks, e.g.", file=sys.stderr)
+    for x in lines[:3]:
+        print(f"    {x[:110]}", file=sys.stderr)
+
+
+def catch_up(path: str, old: str, new: str) -> None:
+    """Merge what main gained from `old` to `new` in `path` into its working copy, keeping uncommitted lines."""
+    if not os.path.isfile(path):
+        return
+    with tempfile.TemporaryDirectory() as d:
+        base, theirs = os.path.join(d, "base"), os.path.join(d, "theirs")
+        for f, rev in ((base, old), (theirs, new)):
+            with open(f, "wb") as fh:
+                fh.write(git("show", f"{rev}:{path}"))
+        r = subprocess.run(["git", "merge-file", "-p", path, base, theirs], capture_output=True)
+    if r.returncode == 0:
+        with open(path, "wb") as fh:
+            fh.write(r.stdout)
+    else:
+        print(f"{path}: landed on main, but your lines did not merge into the working copy cleanly; "
+              f"left it alone (merge them in by hand)", file=sys.stderr)
 
 
 def blob_of(path: str) -> str:
@@ -87,13 +157,17 @@ def update(tree: str | None, changes: dict[str, Change]) -> str | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("-m", "--message", required=True, help="file holding the commit message")
+    ap.add_argument("-m", "--message", help="file holding the commit message")
     ap.add_argument("--compose", action="append", default=[], metavar="PATH=SCRIPT")
     ap.add_argument("--base")
     ap.add_argument("--tries", type=int, default=12)
     ap.add_argument("--no-reset", action="store_true")
+    ap.add_argument("--behind-ok", action="store_true")
+    ap.add_argument("--check", action="store_true")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args()
+    if not a.check and not a.message:
+        ap.error("-m is required unless --check")
     os.chdir(git("rev-parse", "--show-toplevel").decode().strip())
     composed = dict(c.split("=", 1) for c in a.compose)
     # The working copy's blobs are hashed once: they do not depend on where main is.
@@ -102,6 +176,19 @@ def main() -> int:
     for p in a.paths:
         for f in sorted(set(files_under(p)) | set(tracked_under(first, p))):
             mine[f] = ("100755" if os.access(f, os.X_OK) else "100644", blob_of(f)) if os.path.isfile(f) else None
+    stale = 0
+    for f, change in mine.items():
+        if change and change[1] != rev_blob(first, f) and (lines := behind(first, f)):
+            stale += 1
+            report(f, lines, "working copy behind main" + ("" if a.check or a.behind_ok else ", refused"))
+    for f in composed:
+        if (lines := behind(first, f)):
+            report(f, lines, "working copy behind main (composed from main, so it still lands)")
+    if a.check:
+        return 4 if stale else 0
+    if stale and not a.behind_ok:
+        print("nothing landed: bring main's lines into those files, or pass --behind-ok", file=sys.stderr)
+        return 4
     for attempt in range(1, a.tries + 1):
         old = git("rev-parse", "refs/heads/main").decode().strip()
         changes = dict(mine)
@@ -117,11 +204,16 @@ def main() -> int:
             changes[path] = ("100644", git("hash-object", "-w", t.name).decode().strip())
             os.unlink(t.name)
         tree = update(git("rev-parse", f"{old}^{{tree}}").decode().strip(), changes)
+        if tree == git("rev-parse", f"{old}^{{tree}}").decode().strip():
+            print("nothing to land: main already has these paths as given", file=sys.stderr)
+            return 0
         new = git("commit-tree", tree, "-p", old, "-F", a.message).decode().strip()
         if subprocess.run(["git", "update-ref", "refs/heads/main", new, old], capture_output=True).returncode == 0:
-            print(f"landed {new[:10]} on {old[:10]}: {len(changes)} paths")
+            print(f"landed {new[:10]} on {old[:10]}: {len(changes)} paths", flush=True)
             if not a.no_reset:
                 subprocess.run(["git", "reset", "-q", new, "--", *changes], check=False)
+            for path in composed:
+                catch_up(path, old, new)
             return 0
         print(f"main moved, retrying ({attempt}/{a.tries})", file=sys.stderr)
     return 1

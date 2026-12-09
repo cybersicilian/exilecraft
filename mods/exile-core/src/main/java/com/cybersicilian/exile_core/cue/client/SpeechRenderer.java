@@ -83,7 +83,7 @@ public final class SpeechRenderer {
         if (r.sheet()) {
             List<Component> lines = new ArrayList<>();
             for (int n = 0; n < r.lines().size(); n++) {
-                lines.add(n < r.from() ? r.lines().get(n) : TongueText.of(r.lines().get(n), r.heard()));
+                lines.add(n < r.from() ? r.lines().get(n) : TongueText.written(r.lines().get(n), r.heard()));
             }
             mc.setScreen(new LetterScreen(lines));
             return;
@@ -92,7 +92,7 @@ public final class SpeechRenderer {
         MutableComponent page = null;
         int used = 0;
         for (int n = 0; n < r.lines().size(); n++) {
-            Component line = n < r.from() ? r.lines().get(n) : TongueText.of(r.lines().get(n), r.heard());
+            Component line = n < r.from() ? r.lines().get(n) : TongueText.written(r.lines().get(n), r.heard());
             int rows = Math.max(1, mc.font.split(line, PAGE_WIDTH).size());
             if (page != null && used + rows > PAGE_ROWS) {
                 pages.add(page);
