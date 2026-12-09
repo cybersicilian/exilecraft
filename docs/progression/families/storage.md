@@ -87,6 +87,9 @@ chamber and spatial anchor.
    - Why: the stockpile rule (design "Storage", #76). Blocks always take space somewhere, with Resonium cells from Act 7.
    - Where: an AE2 storage-cell filter mixin in Exile Core `compat`.
    - Done when: in a dev world a 1k cell refuses cobblestone and a 4k cell takes it.
+   - Built (#950): `compat/ae2/Ae2Cells` with `BasicCellRefusesBlocksMixin`; the Resonium cells are the item tag
+     `#exile_core:storage/holds_blocks`; `Ae2BeamGameTest.onlyTheResoniumCellHoldsBlocks` (with `-PwithAe2`). The
+     annihilation plane part stays with #2647.
 2. **Drawers count as stockpiles; chests refuse blocks**
    - What: Core's `StockpileAccess` reads a drawer controller as one stockpile. Chests, vaults and placed backpacks refuse blocks.
    - Why: drawers are the Act 3 stockpile (#76); craft-from-nearby and town storehouses must see them.

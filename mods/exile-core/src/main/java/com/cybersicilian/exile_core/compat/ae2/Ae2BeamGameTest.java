@@ -10,7 +10,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * AE2's quantum link runs on the beam (#1104), a wiring signal stops its molecular assembler (#1355), and the assembler
- * runs only learned patterns (#2575). AE2 is in
+ * runs only learned patterns (#2575); only the Resonium cell holds blocks (#950). AE2 is in
  * Core's dev run only with {@code -PwithAe2}; without it these pass as skipped, and the bodies ({@link Ae2BeamChecks},
  * {@link Ae2AssemblerChecks}, which name AE2's classes) are never loaded.
  */
@@ -51,6 +51,12 @@ public final class Ae2BeamGameTest {
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void assemblerMatrixNeedsItsOwnersPattern(GameTestHelper helper) {
         if (!skipped(helper)) Ae2AssemblerChecks.assemblerMatrixNeedsItsOwnersPattern(helper);
+    }
+
+    /** Not a beam case: only the Resonium (4k) cells hold placeable blocks (#950, {@code BasicCellRefusesBlocksMixin}). */
+    @GameTest(template = "empty")
+    public static void onlyTheResoniumCellHoldsBlocks(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2CellChecks.onlyTheResoniumCellHoldsBlocks(helper);
     }
 
     @GameTest(template = "empty")

@@ -30,6 +30,7 @@
     "ae2.StarfallCoreMixin",
     "ae2.AssemblerPatternMixin",
     "ae2.CraftingPatternAccess",
+    "ae2.BasicCellRefusesBlocksMixin",
     "extendedae.MatrixPatternMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
