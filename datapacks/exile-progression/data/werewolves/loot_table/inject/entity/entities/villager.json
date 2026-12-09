@@ -1,0 +1,5 @@
+{
+  "_comment": "#2881: villagers drop none of Werewolves' items.",
+  "type": "minecraft:entity",
+  "pools": []
+}

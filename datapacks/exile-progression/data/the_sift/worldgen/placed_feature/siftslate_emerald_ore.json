@@ -1,0 +1,7 @@
+{
+  "_comment": "#2879: no emerald ore in the Sift, as in the Otherside (depths.csv): the emerald is a mountain gem at Act 2, never a trade good.",
+  "feature": "the_sift:siftslate_emerald_ore",
+  "placement": [
+    {"type": "minecraft:count", "count": 0}
+  ]
+}

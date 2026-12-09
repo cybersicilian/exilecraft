@@ -1,0 +1,101 @@
+{
+  "_comment": "#2880: vanilla doors, trapdoors and leaves burn down the generic path every modded wood takes, so Burnt's per-species pieces never appear (one char set for every wood: rule 3).",
+  "mappings": [
+    {
+      "from": "minecraft:oak_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:oak_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:oak_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:spruce_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:spruce_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:spruce_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:birch_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:birch_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:birch_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:jungle_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:jungle_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:jungle_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:acacia_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:acacia_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:acacia_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:dark_oak_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:dark_oak_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:dark_oak_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:mangrove_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:mangrove_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:mangrove_leaves",
+      "to": "burnt:smoldering_leaves"
+    },
+    {
+      "from": "minecraft:cherry_door",
+      "to": "burnt:smoldering_door"
+    },
+    {
+      "from": "minecraft:cherry_trapdoor",
+      "to": "burnt:smoldering_trapdoor"
+    },
+    {
+      "from": "minecraft:cherry_leaves",
+      "to": "burnt:smoldering_leaves"
+    }
+  ]
+}

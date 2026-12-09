@@ -11374,3 +11374,56 @@ Mine. The rest are agent defaults, each a constant:
    or rain does (`Grime`); an animal fed in a stable stays fed two days instead of one (`Livestock`, `Husbandry.fed`
    with days). The player's room comes from their room card while it stands, else one scan; an animal's, one scan
    per meal.
+
+## The 2026-12-08/09 mods, audited for overlap and fit (2026-12-09, agent defaults)
+
+Ian: "The mods I have added in the last 24 hours, audit for content overlap, cohesion, and consistency, and rework and
+retool them to fit into the overall modpack." Each mod got a verdict pass by the rules above; the ledger rows are
+`afflictions.csv`, `confluence.csv`, `burnt.csv`, `seamless-ores.csv` (and `the-sift.csv`). `tools/progression/regen.sh`
+still has to fold them into the cut lists and the hide tag (it needs the whole pack's content index).
+
+1. **Vampirism and Werewolves: the mods own the body, our skills own progress.** Exile Core already had native
+   vampire and werewolf forms with full skill trees (the 30 Nov forms call: "native, not Vampirism or Werewolves").
+   Ian's 12-08 card brought the mods in as afflictions, so the two are bridged, not doubled: the mods keep the bitten
+   state, blood, sun, beast forms and models; Exile Core's forms read their state, our Vampire and Werewolf skills are
+   the only progression (their skill points, tasks, minions, lord levels and village capture are off by config), and
+   our native ticks stand down while the mods are loaded (#3056). Player hunters are closed (hunters are an NPC
+   people, #3058); the curse is caught from a creature's bite, never from a player's (`playersCanTurnPlayers`
+   false, `playerBiteInfectChance` 0), and never chosen with a fang or tooth. Werewolf at Act 2, vampire at Act 5;
+   vampires spawn only in the vampire forest and spooky biomes. Kept until their pack forms exist (rule 9): holy
+   water, purified garlic, the diffuser cores, Werewolves' silver oil (#3060, #3056). The Mother waits on a boss
+   pass (#3061). Open: whether one bite rate (0.25, the forms call's one in four) is too high per hit.
+2. **Confluence: about 97% cut, three verbs kept.** It is Terraria whole (about 3,400 ids, 20 bosses, 207 enemies,
+   money, Hardmode, a town and a spreading evil), and the Terraria audit already maps nearly every verb to something
+   the pack has. Kept: shimmer (transmute by immersion) at Act 6 (#3064), signal wiring (the pack's own #22 slice is
+   unbuilt) and its wired traps at Acts 2 and 5 (#3065). Cut: coins (coins can't be made), bosses, NPCs, events,
+   biomes, structures, gear (rule 6), stations, furniture, woods. Its vanilla-wide changes are off by config (10x
+   lightning, 4x fire, Terraria explosions, villagers immune to players, spawning without light). **The jar stays**
+   for now as a mostly hidden library: it also carries Terra Curio 1.3.3 (not 1.3.2), whose kept accessories live
+   only in it. Every Compat no longer builds from its 16 woods and 13 leaves.
+3. **Seamless Ores is look only.** Every setting that moves ore is off; the globe's ore table owns amounts and
+   places. Non-vanilla hosts (Create, Quark, Meadow, reefstone, calcite) stay on for the look, a small ore rise in
+   those stone blobs accepted. Variants are hidden and drop their base ore's loot; until the alias hook (#3066) a
+   variant misses its base ore's act gate, makeup and name.
+4. **Burnt keeps the burn, not the catalogue.** Its verb is charred land that greens again; Exile Wildfires still
+   starts fires, and every fire now chars (`vanilla_burn` on). Soot and the sooty set, flags, the extinguisher (water
+   does it), the fire barrel and its golden-apple route are cut; vanilla doors, trapdoors and leaves take the generic
+   char path, so one char set serves every wood (rule 3). Its tick radius drops to 96 blocks. Its licence is All Rights Reserved (the roster said MIT); packwiz installs it from Modrinth. Burnt fires count as
+   fire heat. Town losses, Dynamic Trees and an Act 3 smoke detector: #3068.
+5. **The Sift is Act 6's second sculk world, sung open.** The way in is the Ancient City's frame: blow a goat horn in
+   the centre, a Singer comes, play its song on the console (the Otherside opens the same frame with the Heart of the
+   Deep: two keys, one door). Natural rifts are off (`doRiftSpawning` false): they dropped any player into an Act 6
+   world at any act. Its emerald ore is off (as the Otherside's) and its siftite and monarch smithing on vanilla gear
+   is cut (rule 6); siftite's verb is rifting (a placed Sift Rift), the monarch elytra is Act 8 by its elytra.
+   Dungeons and Taverns ships the same Ancient City centre files, so the entrance can vanish by load order: #3069,
+   with its barter, update ping, sky, loot and names.
+6. **The Roads More Travelled: charted roads hold their wear** (exile_compat `trmt.ChartedRoadHoldsMixin`, asking
+   Exile Commons' `RoadNetwork.charted`), and peddlers, wayfarers and wanderers wear their routes (`config/trmt.json`).
+   Town roads are paved with Macaw's cobblestone, so "town roads start worn" needs nothing. TRMT ships Via Romana's
+   path tag itself, so worn ground charts without our config line (kept, harmless).
+7. **Dive in owns the long fall** into water or lava; Exile Core's `splash_in` plays only for entries slower than
+   Dive in's trigger (0.615 blocks a tick, about a three-block drop). Punchy! Moves against ParCool and Paragliders
+   on the body is a play check (#3067).
+8. **Electrodynamics' 19 ores are off** (`config/electrodynamics-common.toml`); Nuclear Science's other open items
+   stay on #2889.
+9. **Simple Voice Chat and Distant Horizons**: no overlap. Simple Voice Chat's packwiz index line had never been committed (a9be0bbf added only its metafile), so installs never got it; it is in the index now. Distant Horizons' heap check is #2877.

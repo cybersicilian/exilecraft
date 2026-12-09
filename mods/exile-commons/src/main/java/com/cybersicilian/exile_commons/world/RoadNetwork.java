@@ -25,6 +25,14 @@ public interface RoadNetwork {
     /** Charts a road through these points (ground level, walking order) with a linked signpost at each end. */
     void chart(ServerLevel level, List<BlockPos> points, End from, End to);
 
+    /**
+     * Whether this ground lies on a charted road: within a road's half-width of a charted segment, in the horizontal.
+     * Worn ground there holds its wear (exile_compat {@code trmt.ChartedRoadHoldsMixin}, #2887).
+     */
+    default boolean charted(ServerLevel level, BlockPos pos) {
+        return false;
+    }
+
     /** No network: nothing is charted and nothing is found. */
     RoadNetwork NONE = new RoadNetwork() {
         @Override

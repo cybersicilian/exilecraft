@@ -1,0 +1,50 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+burnt,burnt:*,Burnt blocks (anything not listed),block,0,Made by fire in the world,,,,hide,datapack,,Catch-all: burn stages and technical blocks. Rows below override
+burnt,mechanic:burnt_burn,"Fire leaves a charred, smoking, recovering landscape",mechanic,0,Any fire within 96 blocks of a player; Wildfires (lightning on tinder-dry land) is the usual start,,,,keep,config,,"Verb: burn. Wood smolders, chars and collapses; grass and soil burn and green again. vanilla_burn=true joins it to Exile Wildfires; lightning_ignites=false (Wildfires owns ignition)"
+burnt,mechanic:burnt_tick_cost,Burn tick and particle budget,mechanic,0,As the mod has it,,,,config,config,,"player_distance 256 to 96, plume_cap 250 to 64, smoke_density 40 to 25, collapse_chance 20 to 10"
+burnt,mechanic:burnt_spread,Burnt spread on top of the Wildfire front,mechanic,0,As the mod has it,,,,config,config,exile_core Wildfires,"burn_spread 50 to 35, wood_spread 30 to 20, ground_spread 50 to 35: the front already runs downwind"
+burnt,mechanic:burnt_dimensions,Where Burnt runs,mechanic,0,As the mod has it,,,,config,config,,"disabled_dimensions: aether:the_aether (ultracold), exile_scp:the_quiet, cyberspace (2), ae2:spatial_storage, irons_spellbooks:pocket_dimension, neovitae:dungeon"
+burnt,mechanic:burnt_town_loss,Burnt burns in towns record losses and respect plots,mechanic,0,As the mod has it,,,,hook,core-hook,,"BurntProtection.register for claimed plots (its ClaimBridge only knows FTB Chunks/OPAC, absent), or route Burnt collapse to DamageHooks.burnsOut (#900): FireBurnOutMixin is bypassed under vanilla_burn (#3068)"
+burnt,mechanic:burnt_heat,Burnt fire counts as heat,mechanic,0,As the mod has it,,,,retag,datapack,,"#exile_core:heat/fire gains #burnt:active_fire, #burnt:burning_logs and burnt:blazing_*/ember_*"
+burnt,mechanic:burnt_species_mapping,"Vanilla doors, trapdoors and leaves burn the generic way",mechanic,0,As the mod has it,,,,config,datapack,,data/exile/burn_mappings/vanilla_species.json: oak..cherry door/trapdoor/leaves to burnt:smoldering_door/_trapdoor/_leaves (consistency: modded woods already take that path)
+burnt,mechanic:burnt_dynamic_trees,Dynamic Trees branches and forest replanting,mechanic,0,As the mod has it,,,,hook,core-hook,,"Check in play: DT branches burn only as vanilla flammables, and forest_recovery replants vanilla saplings. Map dynamictrees branches through burn_mappings or burnt:burns_to_* and replant DT seeds, else set forest_recovery=false (#3068)"
+burnt,burnt:burnt_*,Charred wood and burnt ground,block,0,Left by a fire; pieces of the char set cut from burnt planks,exile:carpentry_bench,construction,5,keep,none,,"Decor (rule 6): one material, the char of any wood, so the set is whole for every wood. Pieces at the carpentry bench"
+burnt,burnt:burnt_log,Burnt Log,block,1,Any log in a fire; or smoke a log (shou sugi ban) at the smoking station,smoker:smoking_station,cooking,1,keep,none,,The char material
+burnt,burnt:burnt_planks,Burnt Planks,block,1,"Smoke planks at the smoking station, or cut from burnt logs",smoker:smoking_station,cooking,1,keep,none,,Shou sugi ban: charred planks for building
+burnt,burnt:*broken_burnt_log*,Broken burnt log,block,0,Collapsed char in a burnt forest,,,,keep,none,,"Verb: salvage. Two charcoal each (recipe kept): a burnt forest is a charcoal windfall, a second road beside the charcoal pit"
+burnt,burnt:burnt_farmland*,Burnt farmland,block,0,A burnt field,,,,keep,none,,"Recovers to farmland; a soil row for exile_core soil (ash adds potash: hook in soil/default.json, small)"
+burnt,burnt:recovering_grass*,Recovering grass,block,0,Burnt ground greening again,,,,keep,none,,grass_recovery on
+burnt,burnt:smoldering_*,Smoldering stage,block,0,A burn in progress,,,,hide,datapack,,Technical stage; never in hand (silk touch drops the char)
+burnt,burnt:blazing_*,Blazing stage,block,0,A burn in progress,,,,hide,datapack,,Technical; counts as heat (retag)
+burnt,burnt:ember_*,Ember stage,block,0,A burn in progress,,,,hide,datapack,,Technical; counts as heat (retag)
+burnt,burnt:*_fire*,Fire stages,block,0,Flames,,,,hide,datapack,,"wood_fire 1-9, copper_fire 1-7, stairs_fire 1-5, tall_grass_fire, double_tall_grass_fire"
+burnt,burnt:firestarter,"Fire helpers (firestarter, fire_set_block, splash, blast_leaves, tall_flames, grass_flames)",block,0,Not offered,,,,hide,datapack,,Technical
+burnt,burnt:burnt_*_door,"Burnt door, per vanilla wood",block,0,Never: vanilla doors are remapped to the generic path,,,,hide,datapack,burnt:burnt_door,Consistency: 9 vanilla woods only (pale oak is not in 1.21.1). burnt:burnt_door stays
+burnt,burnt:burnt_*_trapdoor,"Burnt trapdoor, per vanilla wood",block,0,Never,,,,hide,datapack,burnt:burnt_trapdoor,"Consistency, as above"
+burnt,burnt:smoldering_*_door,"Smoldering door, per vanilla wood",block,0,Never,,,,hide,datapack,burnt:smoldering_door,Consistency
+burnt,burnt:smoldering_*_trapdoor,"Smoldering trapdoor, per vanilla wood",block,0,Never,,,,hide,datapack,burnt:smoldering_trapdoor,Consistency
+burnt,burnt:smoldering_*_leaves,"Smoldering leaves, per vanilla wood",block,0,Never,,,,hide,datapack,burnt:smoldering_leaves,Consistency
+burnt,burnt:burnt_door,Burnt Door,block,0,Any wooden door in a fire; or crafted from burnt planks,exile:carpentry_bench,construction,5,keep,none,,Part of the char set
+burnt,burnt:burnt_trapdoor,Burnt Trapdoor,block,0,Any wooden trapdoor in a fire; or crafted,exile:carpentry_bench,construction,5,keep,none,,Part of the char set
+burnt,burnt:burnt_bamboo_*,Charred bamboo set,block,1,Bamboo in a fire; or smoke bamboo pieces,smoker:smoking_station,cooking,1,keep,none,,"Decor; one material (bamboo), a full set"
+burnt,burnt:smoldering_bamboo_*,Smoldering bamboo,block,0,A burn in progress,,,,hide,datapack,,Technical
+burnt,burnt:sooty_*,Sooty set,block,-,cut: soot=false,,,,cut,config,Burnt's generic char set and the vanilla blocks,Consistency: 9 vanilla woods and 10 vanilla stones only; each drops its vanilla block and shows its vanilla name. 124 blocks
+burnt,burnt:soot_block,Soot (layer),block,-,cut: soot=false,,,,cut,config,nothing: soot is off by config,Drops nothing
+burnt,burnt:soot,Soot,item,-,cut,,,,cut,datapack,exile_core:charcoal_pit,"Charcoal from the pit (Act 0), black dye from the dye chain, potash from wood ash; recipes soot_black_dye and soot_charcoal removed"
+burnt,burnt:cracked_*_terracotta,Cracked terracotta,block,1,Terracotta in a fire (crack_terracotta),,,,keep,none,,Whole for all 16 colours and plain; heat cracks fired clay. The typo id cracket_magenta_terracotta is hidden (legacy)
+burnt,burnt:cracket_magenta_terracotta,Cracked magenta terracotta (typo id),block,0,Not offered,,,,hide,datapack,burnt:cracked_magenta_terracotta,Legacy duplicate
+burnt,burnt:cooked_*,Cooked mushroom blocks,block,1,Mushroom blocks in a fire; or smoked,smoker:smoking_station,cooking,1,keep,none,,Whole for all three mushroom blocks
+burnt,burnt:charred_mycelium,Charred mycelium,block,0,Mycelium in a fire,,,,keep,none,,Ground row
+burnt,burnt:*_flag,Flags,block,-,cut,,,,cut,config,"bannerflags (any banner as a flag), supplementaries:wind_vane",enable_flags=false (drops the 22 recipes); rule 1
+burnt,burnt:extinguisher,Fire extinguisher,item,-,cut,,,,cut,config,water bucket,enable_fire_extinguisher=false; the TFMG extinguisher was cut for water too
+burnt,burnt:extinguisher_spray,Extinguisher spray,item,-,cut,,,,cut,config,water bucket,technical
+burnt,burnt:fire_barrel*,Fire barrel,block,-,cut,,,,cut,datapack,the explosives and warfare families' traps,"Incendiary trap; the explosives and warfare families own traps. Recipe removed (it used a fire charge, Act 4)"
+burnt,burnt:smoke_detector,Smoke Detector,block,3,"Brass casing, redstone and a charcoal wafer",exile:workbench,construction,15,hook,datapack,,"Verb: alarm. A redstone signal when smoke reaches it, a town's fire alarm. Burnt's recipe (sculk sensor, Act 6) replaced Burnt's own recipe stays until the Act 3 pack recipe lands (#3068)"
+burnt,burnt:baked_apple,Baked Apple,item,1,Smoke an apple at the smoking station,smoker:smoking_station,cooking,1,keep,none,,Food row: a small cooked food
+burnt,recipe:burnt:golden_apple,Golden apple from baked apple and gold,recipe,-,Cut,,,,cut,datapack,the golden apple's own recipe,A second vanilla route to a gated vanilla item
+burnt,burnt:ember_berries,Ember berries,item,0,Not offered,,,,hide,datapack,,Technical
+burnt,burnt:*_sprite*,Smoke sprites,item,0,Not offered,,,,hide,datapack,,Technical particle icons
+burnt,burnt:fireball_item,"Fireball, spark and ember projectile icons",item,0,Not offered,,,,hide,datapack,,"Technical (also flint_spark_item, ember_projectile_item)"
+burnt,burnt:flint_spark_item,Flint spark icon,item,0,Not offered,,,,hide,datapack,,Technical
+burnt,burnt:ember_projectile_item,Ember projectile icon,item,0,Not offered,,,,hide,datapack,,Technical
+burnt,mob:burnt:*,"Burnt entities (ember, spark, fireball, falling slab, spray)",mob,0,As the mod has it,,,,keep,none,,Technical; no bestiary page

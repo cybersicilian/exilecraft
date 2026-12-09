@@ -27,6 +27,10 @@ public final class ViaRomanaRoads implements RoadNetwork {
     private static final int SEARCH_LIMIT = 20_000;
     private static final float QUALITY = 1.0f;
     private static final float CLEARANCE = 3.0f;
+    /** How far from ground a charted node may be found when asking whether the ground is road. */
+    private static final int NODE_REACH = 24;
+    /** Half a road's width: worn ground this near a charted segment is on the road. */
+    private static final double HALF_WIDTH = 2.5;
 
     private ViaRomanaRoads() {
     }
@@ -75,6 +79,28 @@ public final class ViaRomanaRoads implements RoadNetwork {
         destination(graph, points.get(0), from);
         destination(graph, points.get(points.size() - 1), to);
         PathDataManager.markDirty(level);
+    }
+
+    @Override
+    public boolean charted(ServerLevel level, BlockPos pos) {
+        PathGraph graph = PathGraph.getInstance(level);
+        Optional<Node> near = graph.getNearestNode(pos, NODE_REACH);
+        if (near.isEmpty()) return false;
+        BlockPos a = BlockPos.of(near.get().getPos());
+        if (flatDistanceSq(pos, a, a) <= HALF_WIDTH * HALF_WIDTH) return true;
+        for (long next : near.get().getConnectedNodes()) {
+            if (flatDistanceSq(pos, a, BlockPos.of(next)) <= HALF_WIDTH * HALF_WIDTH) return true;
+        }
+        return false;
+    }
+
+    /** Squared horizontal distance from p to the segment a-b. */
+    private static double flatDistanceSq(BlockPos p, BlockPos a, BlockPos b) {
+        double ax = a.getX() + 0.5, az = a.getZ() + 0.5, dx = b.getX() - a.getX(), dz = b.getZ() - a.getZ();
+        double px = p.getX() + 0.5 - ax, pz = p.getZ() + 0.5 - az, len = dx * dx + dz * dz;
+        double t = len == 0 ? 0 : Math.max(0, Math.min(1, (px * dx + pz * dz) / len));
+        double ex = px - t * dx, ez = pz - t * dz;
+        return ex * ex + ez * ez;
     }
 
     private static void destination(PathGraph graph, BlockPos nodePos, End end) {

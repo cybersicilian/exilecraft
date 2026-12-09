@@ -1,0 +1,5 @@
+{
+  "_comment": "#2881: Vampirism's and Werewolves' injections into vanilla chests are cut (their gear and accessories are cut; emeralds are not money). Werewolves ships these in the minecraft namespace; nothing else in the pack does.",
+  "type": "minecraft:chest",
+  "pools": []
+}

@@ -1,0 +1,26 @@
+# Confluence client (#2882): the Crown HUD, record-only advancements and diegetic feedback own these jobs.
+
+[GUI]
+	achievementToast = false             # (true) advancements are record-only with the pack's toast
+	[GUI.ItemTooltips]
+		sellPriceDisplay = "NEVER"       # ("EVERYWHERE") no coin prices on tooltips
+[HUD]
+	leftEffectIcon = false               # (true) the HUD plate places effects
+	[HUD.Health]
+		terraStyleHealth = false         # (true) the Crown HUD draws health
+	[HUD.Food]
+		terraStyleFood = false           # (true)
+	[HUD.Armor]
+		terraStyleArmor = false          # (true)
+	[HUD.Crosshair]
+		crosshairAnimation = false       # (true) guns draw their own (gun family); vanilla bows unchanged
+	[HUD.HitMarker]
+		hitMarker = false                # (true)
+[Entity]
+	goreEffect = "OFF"                   # ("CONFLUENCE_VANILLA") it bloodies vanilla mobs too
+	bloodyEffect = false                 # (true)
+	damageIndicator = "OFF"              # ("VIRTUAL") floating numbers are not diegetic
+	healIndicator = "OFF"                # ("VIRTUAL")
+[Weather]
+	showWindParticles = 0                # (90) wind is off
+	blizzardAmbience = false             # (true)

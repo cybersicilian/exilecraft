@@ -1,0 +1,6 @@
+{
+  "type": "confluence:shimmer_lake",
+  "biomes": "#c:is_overworld",
+  "spawn_overrides": {},
+  "step": "vegetal_decoration"
+}

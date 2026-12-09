@@ -1,0 +1,20 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 12,
+      "other_set": "confluence:air"
+    },
+    "frequency": 0.0,
+    "salt": 69021806,
+    "separation": 8,
+    "spacing": 16,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "confluence:dungeon_altar",
+      "weight": 1
+    }
+  ]
+}

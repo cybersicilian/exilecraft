@@ -209,6 +209,10 @@ file = "config/brewery-common.toml"
 hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
 
 [[files]]
+file = "config/burnt_basic.json"
+hash = "781938e97b72075bf5054a13c4e814b97c3b8868f96aa157d6aff55181069cc0"
+
+[[files]]
 file = "config/camping-common.toml"
 hash = "7a2b52ca5533077e66abc58f4f6014561a5ff58ffa310e66593c4dd0d238a1fe"
 
@@ -221,8 +225,16 @@ file = "config/celestech-server.toml"
 hash = "ea532eb9f54e6df0192a7e3399f37445e3200d7dcc231e6f01c0f62190b38e87"
 
 [[files]]
+file = "config/confluence-client.toml"
+hash = "7303bab5aed4b9b3514d5347374ea4a8a9ef215b7e7ee09b2dc2579a578b933b"
+
+[[files]]
 file = "config/confluence-common.toml"
-hash = "55eb63ded1c05b7e5101cf9969e3fd17790d555b9742d1266cc9fb87ce9cbd5e"
+hash = "c20654d0eb90a45e90454859f06811efd33f21ca13a06a65f4db720f3e62884b"
+
+[[files]]
+file = "config/confluence-startup.toml"
+hash = "2d99b02bfb6d2886a91ec0d6930f66f9a0d29b98bdee79d7cda366a6b493881d"
 
 [[files]]
 file = "config/copycats-common.toml"
@@ -345,6 +357,10 @@ file = "config/dynamictrees-server.toml"
 hash = "e31c2c821c4cc5ce1f16270829657bba3aa6eba652fd7db0213bebeb1cd143a7"
 
 [[files]]
+file = "config/electrodynamics-common.toml"
+hash = "7ef345cf5bcbd285445f845ed56f348fed6d26e1e524debb7d04d9841e9d6673"
+
+[[files]]
 file = "config/enhancedcelestials2core/translations.json"
 hash = "ea7c963ce83be425b53929bc8d4334b7b74c30a158e96eaad339f3786c7c0125"
 
@@ -362,7 +378,7 @@ hash = "b38f977e11f1919981176724df79a04b06f60488a5aa0b0402afee06006fddfe"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
+hash = "986791f428277934b924a7df51d4adc6f585c0b63d93a27548e987373b651a23"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
@@ -645,6 +661,10 @@ file = "config/seamless_loading_screen.json"
 hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
 
 [[files]]
+file = "config/seamlessores.json"
+hash = "1f51b8d0835cf9ca477b319b582bdbc70b62896f677c9fcfa3b0b1f0c16d94e0"
+
+[[files]]
 file = "config/sereneseasons/fertility.toml"
 hash = "a2b8d2a3bb98519fad6774b41d34cb9458343a32b4a9687daf28cad16224acc5"
 
@@ -709,12 +729,36 @@ file = "config/tfmg-common.toml"
 hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
+file = "config/the_trackers-client.toml"
+hash = "1b87b87a5e393985ed8f0a6afbafdaa1da3b6ff24d9f9a272543d854c0cf35e8"
+
+[[files]]
 file = "config/tide/tide_server.json"
 hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 
 [[files]]
+file = "config/trmt.json"
+hash = "1ed1bb5dcad7f6be05dcad193308e1d2bcc5900588f3d0e46e2c918253b1db32"
+
+[[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
+
+[[files]]
+file = "config/vampirism-balance.toml"
+hash = "4d328df60513a0b673664ab393649a8a9158fb28f0a76d4e70f8eb250c445607"
+
+[[files]]
+file = "config/vampirism-client.toml"
+hash = "3d945d652639cb36e8f3660deefe015f8b0bcec787c43e46aab03fc366a5f395"
+
+[[files]]
+file = "config/vampirism-common.toml"
+hash = "821a91f508c1a71eacc5936e02386b7f09553927fcdd2e9f47e8bc5420e9ff2d"
+
+[[files]]
+file = "config/vampirism-server.toml"
+hash = "a8858c6aacebec30ea67769fe0234f9ac9a0f1ba7a7c5e86a6595569c4e88d9c"
 
 [[files]]
 file = "config/via_romana.json"
@@ -727,6 +771,18 @@ hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 [[files]]
 file = "config/voltaic-common.toml"
 hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
+
+[[files]]
+file = "config/werewolves-balance.toml"
+hash = "d69ad8ea6f7325e7692bbbfeeed5c2d8b8fe332f8f320537669db522d4f41b4f"
+
+[[files]]
+file = "config/werewolves-common.toml"
+hash = "3d675a636dfa4adda570baee2ad1c90dce9489b234772331c8e0f9dfc1c8b059"
+
+[[files]]
+file = "config/werewolves-server.toml"
+hash = "3342ef62c9739dee6676d45f5deeb2c99c924febab44d3aa282f01fe9a89c079"
 
 [[files]]
 file = "config/wildernature-common.toml"
@@ -2559,6 +2615,11 @@ metafile = true
 [[files]]
 file = "mods/simple-hats.pw.toml"
 hash = "b66eafdfececfbf620287485b229d72ae613dc4766e23879e590bb8508acfc4a"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "6f9502735fcac7a35468358e2aa0fd9333b12df885db3325c472d298ce315a72"
 metafile = true
 
 [[files]]

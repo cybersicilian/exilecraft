@@ -1,0 +1,5 @@
+{
+  "_comment": "#2882: Confluence's injection into vanilla loot (coins, gel, its weapons and accessories) is cut.",
+  "type": "minecraft:chest",
+  "pools": []
+}

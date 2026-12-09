@@ -1,0 +1,20 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 16,
+      "other_set": "confluence:air"
+    },
+    "salt": 17846607,
+    "separation": 70,
+    "spacing": 80,
+    "spread_type": "triangular",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "confluence:sky_village",
+      "weight": 1
+    }
+  ]
+}

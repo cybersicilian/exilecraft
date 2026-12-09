@@ -1,0 +1,11 @@
+{
+  "_comment": "#2881: vampires spawn in the vampire forest and spooky biomes (Act 5 ring), not the whole overworld at night.",
+  "replace": true,
+  "values": [
+    "#vampirism:has_faction/vampire",
+    {
+      "id": "#c:is_spooky",
+      "required": false
+    }
+  ]
+}

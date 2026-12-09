@@ -1,0 +1,31 @@
+{
+  "_comment": "#2882: Confluence verdict. Its stations go (one station per job, rule 1), its coins can't be made, shimmer keeps the recipe type but the pack writes its table, and its Create and AE2 recipes go with the items they make.",
+  "remove": [
+    "confluence:copper_coin",
+    "confluence:silver_coin",
+    "confluence:gold_coin",
+    "confluence:item_transmutation/*",
+    "confluence:temporary/*",
+    "confluence:workshop/*",
+    "confluence_create:*",
+    "ae2:item_transmutation/*"
+  ],
+  "remove_types": [
+    "confluence:heavy_work_bench",
+    "confluence:hardmode_anvil",
+    "confluence:hardmode_forge",
+    "confluence:sawmill",
+    "confluence:alchemy_table",
+    "confluence:cooking_pot",
+    "confluence:sky_mill",
+    "confluence:dye_vat",
+    "confluence:altar",
+    "confluence:hellforge",
+    "confluence:loom",
+    "confluence:crystal_ball",
+    "confluence:fletching_table",
+    "confluence:solidifier",
+    "confluence:dragon_pepper_extracting",
+    "confluence:boom_bunny"
+  ]
+}

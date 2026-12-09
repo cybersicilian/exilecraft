@@ -1,0 +1,6 @@
+{
+  "_comment": "#2878: Seamless Ores is look only. Its 3,024 smelting and blasting recipes cook variant items that never reach a player (variants drop their base ore's loot); hidden by the ledger's seamlessores:* hide row.",
+  "remove": [
+    "seamlessores:*"
+  ]
+}

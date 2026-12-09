@@ -1,0 +1,8 @@
+{
+  "_comment": "#2882: no Terraria prefix ever rolls on pack gear; Apotheosis affixes and Tinkers modifiers do that job.",
+  "replace": false,
+  "values": [
+    {"id": "#tconstruct:modifiable", "required": false},
+    {"id": "#exile_tinkers:accessories", "required": false}
+  ]
+}

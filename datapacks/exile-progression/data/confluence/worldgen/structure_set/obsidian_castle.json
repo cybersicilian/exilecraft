@@ -1,0 +1,20 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 5,
+      "other_set": "confluence:nether_tower"
+    },
+    "salt": 26518570,
+    "separation": 28,
+    "spacing": 30,
+    "spread_type": "triangular",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "confluence:obsidian_castle",
+      "weight": 1
+    }
+  ]
+}

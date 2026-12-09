@@ -1,0 +1,29 @@
+{
+  "_comment": "#2880: Burnt keeps the burn (char that greens again) and the generic char set; its flags, extinguisher, fire barrel, soot, golden-apple route and per-vanilla-species doors are cut (ledger burnt.csv). The smoke detector keeps its own recipe until the Act 3 pack recipe lands (#3068).",
+  "remove": [
+    "burnt:*_flag_recipe",
+    "burnt:extinguisher_recipe",
+    "burnt:fire_barrel_recipe",
+    "burnt:golden_apple",
+    "burnt:soot_black_dye",
+    "burnt:soot_charcoal",
+    "burnt:burnt_oak_door_recipe",
+    "burnt:burnt_oak_trapdoor_recipe",
+    "burnt:burnt_spruce_door_recipe",
+    "burnt:burnt_spruce_trapdoor_recipe",
+    "burnt:burnt_birch_door_recipe",
+    "burnt:burnt_birch_trapdoor_recipe",
+    "burnt:burnt_jungle_door_recipe",
+    "burnt:burnt_jungle_trapdoor_recipe",
+    "burnt:burnt_acacia_door_recipe",
+    "burnt:burnt_acacia_trapdoor_recipe",
+    "burnt:burnt_dark_oak_door_recipe",
+    "burnt:burnt_dark_oak_trapdoor_recipe",
+    "burnt:burnt_mangrove_door_recipe",
+    "burnt:burnt_mangrove_trapdoor_recipe",
+    "burnt:burnt_cherry_door_recipe",
+    "burnt:burnt_cherry_trapdoor_recipe",
+    "burnt:burnt_pale_oak_door_recipe",
+    "burnt:burnt_pale_oak_trapdoor_recipe"
+  ]
+}

@@ -299,6 +299,11 @@ public enum CompatPatch {
      * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
      */
     VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA),
+    /**
+     * Worn ground on a road charted with Via Romana holds its wear instead of growing back (#2887;
+     * {@code trmt.ChartedRoadHoldsMixin}, asking Exile Commons' road network).
+     */
+    TRMT_CHARTED_ROADS("ChartedRoadHoldsMixin", null, Mods.TRMT, Mods.EXILE_COMMONS, Mods.VIA_ROMANA),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
     COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
             "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
@@ -369,6 +374,7 @@ public enum CompatPatch {
         public static final String BUTTERFLIES = "butterflies";
         public static final String SNOW_UNDER_TREES = "snowundertrees";
         public static final String VIA_ROMANA = "via_romana";
+        public static final String TRMT = "trmt";
         public static final String SERENE_SEASONS = "sereneseasons";
         public static final String ENHANCED_CELESTIALS = "enhancedcelestials2core";
         public static final String WITHER_REINCARNATED = "witherreincarnated";

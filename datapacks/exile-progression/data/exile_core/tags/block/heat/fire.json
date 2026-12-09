@@ -1,0 +1,8 @@
+{
+  "_comment": "#2880: a Burnt fire or burning log is a plain fire's heat (exile_core heat/Heat), so a pot over a burning stump cooks and a burnt-out house reads as fire while it burns.",
+  "replace": false,
+  "values": [
+    {"id": "#burnt:active_fire", "required": false},
+    {"id": "#burnt:burning_logs", "required": false}
+  ]
+}

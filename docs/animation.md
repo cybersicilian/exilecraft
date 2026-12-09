@@ -187,7 +187,8 @@ Moves' own riding, seat, climbing and swimming actions and the emote wheel, whic
 | Horses, donkeys, mules, camels, llamas | Moves `mount_state` | none | `saddle_rest`, `saddle` |
 | Seats (`*:seat`, `*:chair`, `*:bench`, `*:stool`) | Moves `sitting_state` | none | `seat`, idle `seat_breathe` |
 | Ladders, vines, ropes | Moves `climbing` (vertical_delta clock) | `rope_grab` on `living/rope_grab` (rope = `#exile:living/ropes`) | `climbing`, hand over hand |
-| Swimming, treading water | Moves `swimming` | `splash_in` on entering | `swim_surface`, `swim_under`, `treading` |
+| Swimming, treading water | Moves `swimming` | `splash_in` on entering, only slower than a dive (below) | `swim_surface`, `swim_under`, `treading` |
+| A long fall into water or lava | Dive in (both sides, through playerAnimator, so everyone sees it): falling faster than its `triggerSensitivity` (0.615 blocks a tick, about a three-block drop) over fluid at least `triggerDepth` (2) deep | none: `LivingMoves` skips `splash_in` when Dive in is loaded and the entry is that fast (#2899) | Dive in's `dive`, `lava_dive` |
 | Wheelbarrow, hand cart | `CartControls` use (`living/take_hold`, sneak-use `living/tip_barrow`); held `living/pushing_barrow`, `pulling_cart`, `hauling_heavy` (load ≥ ½) | `take_hold`, `tip_barrow` + camera kicks | Moves' walk (#2893) |
 | Carrying (Carry On) | held `living/carrying`, `carrying_heavy` (Core's weight class, or a creature); `living/lift`, `set_down` | `lift`, `set_down` + kicks | Moves' walk (#2893) |
 | Sleeping, Wake Hall pod | held `living/sleeping`, `in_pod` (`exile_frontier:cryopod`); `living/wake`, `pod_step_out` | `wake`, `pod_step_out` | vanilla poses |

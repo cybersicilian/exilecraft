@@ -52,8 +52,17 @@ public final class LivingMoves {
 
     private static final boolean CARRY_ON = ModList.get().isLoaded(ExileCompat.CARRY_ON);
     private static final boolean ASTIKOR = ModList.get().isLoaded("astikorcartsredux");
+    /**
+     * Dive in owns the long fall into water or lava (#2899): it dives a player falling faster than its trigger
+     * sensitivity ({@code config/divein-common.toml}, 0.615 blocks a tick, about a three-block drop), so splash_in plays
+     * only for slower entries: wading in, a hop off a bank, a short drop.
+     */
+    private static final boolean DIVE_IN = ModList.get().isLoaded("divein");
+    static final double DIVE_SPEED = 0.615;
 
     private static int held, peeked, tick;
+    /** How fast the player was falling on the last tick before water, in blocks a tick. */
+    private static double fallSpeed;
     private static Entity lastVehicle;
 
     private LivingMoves() {}
@@ -72,6 +81,7 @@ public final class LivingMoves {
         edges(p, held, now);
         if (now != held) send(held, now);
         held = now;
+        fallSpeed = p.isInWater() ? 0 : Math.max(0, -p.getDeltaMovement().y);
     }
 
     /** The states read from the player alone, every tick: cheap field reads. */
@@ -121,7 +131,7 @@ public final class LivingMoves {
         if (fell(was, now, POD)) beat("living/pod_step_out");
         if (rose(was, now, CARRYING)) beat("living/lift");
         if (fell(was, now, CARRYING)) beat("living/set_down");
-        if (rose(was, now, SWIMMING | TREADING)) beat("living/splash_in");
+        if (rose(was, now, SWIMMING | TREADING) && !(DIVE_IN && fallSpeed >= DIVE_SPEED)) beat("living/splash_in");
     }
 
     /** A beat with a first-person clip (exile_living_<beat>, tools/anim/living_clips.py): the moment, then the clip. */
