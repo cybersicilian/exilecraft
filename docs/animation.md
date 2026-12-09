@@ -82,6 +82,40 @@ Code: `compat/punchy/PunchySetup` (client setup, behind `ModList`), `PunchySink`
 Tinkers tools, brews, `#c:foods` and `#c:drinks` their Punchy! kinds. Not Enough Animations is cut: Moves poses
 the same arms (DESIGN-CALLS, "Not Enough Animations cut").
 
+## Lane 3: combat and magic (written unbuilt, 2026-12-09, #2885)
+
+Clips are `exile.combat.<beat>`, written by `tools/anim/gen_combat_clips.py` (rotations only, a pixel of root drop at
+most, so every species' rig bends them alike). Moment = one beat; held = a condition that plays while it holds.
+
+| Beat (`exile:combat/...`) | Kind | Fired by | First person (Punchy!) | Third person (Moves, seen by all) |
+|---|---|---|---|---|
+| `gun_held` | held | NTGL gun in either hand (`NtglMoves`) | none | `pose` on every `cgs:` gun |
+| `gun_aim` | held | NTGL sights up (`AimingHandler.isAiming`) | `gun_aim` | none (local) |
+| `aim_shaky` / `aim_unsteady` | held | readied weapon's spread by skill, `AimSpread` ≥ 3.5° / ≥ 1° (`CombatMoves`; guns only aimed, Hold Breath steady) | sway clips | none (local) |
+| `gun_fire` | moment | `GunFireEvent.Post` on the client | recoil clip + camera kick | none (local) |
+| `gun_reload`, `gun_reloading`, `gun_chamber` | moment, held, moment | NTGL `ClientReloadHandler` start, while, end with gun still held | reload, loop, chamber | none (local) |
+| `gun_jam` | moment | the misfire click (`block.dispenser.fail`) at you with a gun in hand (GunWear, Percussion Lock) | jam clip + kick | none (local) |
+| `bow_nock`, `bow_draw`, `bow_loose` | moment, held, moment | bow use starts, holds, ends at power ≥ 0.1 (`CombatMoves`) | nock, draw, loose | `useitem` on the bow: `bow_draw` |
+| `crossbow_crank`, `crossbow_latch`, `crossbow_loose` | held, moment, moment | crossbow charging, charged, shot on click | crank, latch, loose | `crossbow`: `crossbow_crank` |
+| `throw_windup`, `throw_release` | held, moment | trident cocked, thrown at ≥ 10 ticks | cock, release | `trident`: `throw_windup` |
+| `throw_flick` | moment | a throwable used (snowball, egg, pearl, splash potions, wind charge) | flick | `throwable` |
+| `shield_brace`, `shield_raised`, `shield_jolt` | moment, held, moment | shield raised, held, a blocked blow's clang | brace, hold, jolt | `shield_pose`: `shield_raised` |
+| `spell_windup`, `spell_charge`, `spell_channel`, `spell_release` | moment, held, held, moment | Iron's client cast state: start, long cast, continuous cast, end (`IronsCastMoves`); `spell_cast` holds the whole cast | gather, charge, channel, push | Iron's own cast poses |
+| `technique_windup` | moment | an Exile technique starts on you (`TechniqueClient`) | weight shift | the technique's own playerAnimator clip |
+| `werewolf_transform`, `werewolf_form`, `werewolf_revert` | moment, held, moment | Werewolves' form read by name (`AfflictionMoves`) | turn, hunch, turn back | Werewolves' own model |
+| `howl`, `feed_bite`, `feeding` | moment, moment, held | the howl and bite sounds; Vampirism's feed progress read by name | howl, bite, feed | none (local) |
+| Better Combat attacks | Moves `better_combat` | Better Combat's `one_handed_slash_horizontal_right/left`, `one_handed_stab`, `two_handed_slash_vertical_right`, `one_handed_slam` | lane 1's `melee_combo` | `melee_slash_right/left`, `melee_stab`, `melee_overhead`, each with a wind-up |
+
+Files: `assets/punchy/compat/exile_combat.json` (first-person clips, `triggerable` on `on` and held by `when`),
+`assets/exile/punchy_rules/combat.json` (camera kicks), `assets/punchy_moves/compat/exile_combat.json` (held items) and
+`exile_combat_melee.json` (Better Combat, its own file so a format error drops only it). Code: `combat/client/CombatMoves`
+(vanilla ranged, shields, aim sway; starts the rest), `compat/guns/client/NtglMoves`, `compat/client/IronsCastMoves`,
+`compat/client/AfflictionMoves`, and two helpers any lane can use: `anim/HeldCondition` (a condition sent only on
+change) and `anim/client/SoundMoves` (a sound at the local player fires a moment). Unverified until Ian's build and a
+look in game: the first-person `hold`/`when` keys and camera-kick fields (wiki shows them only in part), Moves' action
+names `pose`, `useitem`, `throwable`, and the Better Combat ids. The "Better Combat pack attacks" setting (Automatic,
+On, Off, F7 Features) has no documented config file, so the pack leaves it at Automatic, which takes our block.
+
 ## Lanes
 
 | Lane | Owns | Issue |

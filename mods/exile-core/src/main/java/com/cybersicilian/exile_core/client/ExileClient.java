@@ -59,6 +59,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.combat.client.AimSway.init();   // the crosshair shows a shot's stray by skill (#2473)
+        com.cybersicilian.exile_core.combat.client.CombatMoves.init();   // combat and magic on the body (#2885)
         com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
