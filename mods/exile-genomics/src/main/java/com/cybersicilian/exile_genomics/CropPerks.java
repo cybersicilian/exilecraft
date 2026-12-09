@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_genomics;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.FarmPerks;
@@ -47,6 +49,8 @@ import net.minecraft.core.Direction;
  *   <li><b>Seed Saving</b> (Ian's card 2026-12-06, in Cold Frames' place): a ripe crop harvested by hand gives one of its
  *       seeds as an exact copy of the best plant in its row (the most yield, within {@value #ROW} blocks along the row's
  *       line), so a good line is kept in the field without the gene lab. It takes the place of a seed, never adds one.</li>
+ *   <li><b>Farming {@value #KEEPER_LEVEL}</b> (the skill's last unlock): a crop pollinated by its own genome gives seed
+ *       that copies it, so a hybrid field's seed stays that hybrid ({@link #keepsLines}).</li>
  * </ul>
  */
 final class CropPerks {
@@ -133,6 +137,14 @@ final class CropPerks {
             if (y > topYield) { top = g.get(); topYield = y; }
         }
         return Optional.ofNullable(top);
+    }
+
+    /** The Farming level whose unlock keeps a line's genes exactly (farming.json's level-99 unlock, #1015). */
+    static final int KEEPER_LEVEL = 99;
+
+    /** Whether {@code p}'s hand harvests keep a self-pollinated line exactly ({@link CropHarvest.Hands#keepsLine}). */
+    static boolean keepsLines(ServerPlayer p) {
+        return NicheActs.real(p) && ExileXp.of(p).level(Skill.FARMING) >= KEEPER_LEVEL;
     }
 
     /** Whether {@code p}'s harvests backcross. */
