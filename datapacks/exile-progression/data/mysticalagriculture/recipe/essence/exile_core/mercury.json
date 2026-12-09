@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:mercury"
+    }
+  ],
+  "pattern": [
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:mercury_essence"
+    }
+  },
+  "result": {
+    "id": "chemlib:mercury",
+    "count": 8
+  }
+}

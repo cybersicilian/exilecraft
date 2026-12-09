@@ -383,10 +383,10 @@ give less per recipe (eight grist: 6, 4, 2, 1 from fine to insanium; three sifte
 
 | Grade | Act | Crops |
 | --- | --- | --- |
-| Sifted (2) | 7 | andesite alloy, salt |
+| Sifted (2) | 7 | andesite alloy, salt, mercury, white arsenic |
 | Fine (3) | 7 | cast iron, bellbronze, scarlet and azure neodymium, cloggrum |
 | Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, nethersteel, lithium |
-| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, shadow steel, duratium |
+| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, starsteel, shadow steel, duratium, enderite |
 | Insanium (6, Agradditions) | 9 | titanium, tungsten, prometheum |
 
 Insanium is Mystical Agradditions' grade, registered by its own plugin in whatever order the mod scan gives: those three
@@ -401,8 +401,10 @@ crops are magic, and an infinite source that stops for winter isn't one.
 
 **Not given a crop** (each with its reason): mob and boss drops (carminite, ender slime; hunting supplies them, as for
 MA's cut mob crops); the war engines' loot-only metals (engine bronze, gunmetal, drill carbide, C8); coins; processed
-forms whose base has a crop (coke, plates, wires); materials with no item yet (resonium's salts, starsteel, verdigris,
-enderite, the Reach metals) and ChemLib's hidden arsenic and mercury: these get a row in `CROPS` when their item lands (#1010).
+forms whose base has a crop (coke, plates, wires; verdigris dust, crushed from oxidized copper, which the copper crop
+feeds); materials with no item yet (resonium's salts, verdigris alloy, the Reach metals): these get a row in `CROPS`
+when their item lands (resonium #948, verdigris alloy #934, the Reach metals #2286). Starsteel, enderite, mercury
+(`chemlib:mercury`, from the retort) and white arsenic (`chemlib:arsenic_dust`) got their items and their crops (#1010).
 
 **Design calls.** (1) Which materials get crops: every made or mined one with an item (default), or only those of a
 listed act. (2) Insanium for Act 9 metals (default) rather than pure grist with a later act. (3) Year-round resource

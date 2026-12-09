@@ -282,6 +282,14 @@
       "xp": 4,
       "calories": 1
     },
+    "mysticalagriculture:mercury_crop": {
+      "xp": 4,
+      "calories": 1
+    },
+    "mysticalagriculture:arsenic_crop": {
+      "xp": 4,
+      "calories": 1
+    },
     "mysticalagriculture:cast_iron_crop": {
       "xp": 5,
       "calories": 2
@@ -395,6 +403,14 @@
       "calories": 3
     },
     "mysticalagriculture:duratium_crop": {
+      "xp": 9,
+      "calories": 3
+    },
+    "mysticalagriculture:starsteel_crop": {
+      "xp": 9,
+      "calories": 3
+    },
+    "mysticalagriculture:enderite_crop": {
       "xp": 9,
       "calories": 3
     },

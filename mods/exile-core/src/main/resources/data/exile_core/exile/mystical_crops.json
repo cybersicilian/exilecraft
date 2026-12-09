@@ -18,6 +18,22 @@
       "requires": "exile_core"
     },
     {
+      "name": "mercury",
+      "tier": 2,
+      "look": "dust",
+      "color": "#C0C4CC",
+      "material": "chemlib:mercury",
+      "requires": "chemlib"
+    },
+    {
+      "name": "arsenic",
+      "tier": 2,
+      "look": "dust",
+      "color": "#D8D8C8",
+      "material": "chemlib:arsenic_dust",
+      "requires": "chemlib"
+    },
+    {
       "name": "cast_iron",
       "tier": 3,
       "look": "ingot",
@@ -234,6 +250,14 @@
       "requires": "create"
     },
     {
+      "name": "starsteel",
+      "tier": 5,
+      "look": "ingot",
+      "color": "#C8D4F0",
+      "material": "#c:ingots/starsteel",
+      "requires": "exile_tinkers"
+    },
+    {
       "name": "shadow_steel",
       "tier": 5,
       "look": "ingot",
@@ -248,6 +272,14 @@
       "color": "#7A5AD0",
       "material": "#c:ingots/duratium",
       "requires": "oritech"
+    },
+    {
+      "name": "enderite",
+      "tier": 5,
+      "look": "ingot",
+      "color": "#2F6A5E",
+      "material": "#c:ingots/enderite",
+      "requires": "exile_wilderness"
     },
     {
       "name": "titanium",

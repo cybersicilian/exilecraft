@@ -10,6 +10,14 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:mercury_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:arsenic_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:cast_iron_seeds",
       "required": false
     },
@@ -118,11 +126,19 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:starsteel_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:shadow_steel_seeds",
       "required": false
     },
     {
       "id": "mysticalagriculture:duratium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enderite_seeds",
       "required": false
     },
     {

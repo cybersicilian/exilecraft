@@ -10,6 +10,14 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:mercury_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:arsenic_crop",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:cast_iron_crop",
       "required": false
     },
@@ -118,11 +126,19 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:starsteel_crop",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:shadow_steel_crop",
       "required": false
     },
     {
       "id": "mysticalagriculture:duratium_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enderite_crop",
       "required": false
     },
     {

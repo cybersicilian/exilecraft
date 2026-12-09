@@ -7,9 +7,9 @@ MA's crop, seed and grist tags, the year-round season tags, names, Farming XP an
 Which materials get a crop (docs/progression/families/nature.md, "The pack's own crops"): every material of the role
 table (docs/progression/material-roles.md) that is mined, grown, smelted or alloyed and has an item in the pack. Not:
 mob and boss drops (hunting supplies them, as for MA's own mob crops), the war engines' loot-only metals (C8), coins,
-processed forms whose base already has a crop (coke, plates), and materials with no item yet (resonium, starsteel,
-verdigris, enderite, the Reach metals). Grades follow MA's own peers: a material sits on the grade of the MA crops most
-like it, and never opens before its own act.
+processed forms whose base already has a crop (coke, plates, verdigris from copper), and materials with no item yet
+(resonium, verdigris alloy, the Reach metals; #1010). Grades follow MA's own peers: a material sits on the grade of the
+MA crops most like it, and never opens before its own act.
 """
 from __future__ import annotations
 
@@ -62,6 +62,8 @@ C = PackCrop
 CROPS = [
     C("andesite_alloy", "Andesite alloy", 2, "ingot", "#A9AFA0", "#c:ingots/andesite_alloy", "create", 0, "Create's first kinetic tier"),
     C("salt", "Salt", 2, "dust", "#E8E4DC", "#c:dusts/salt", "exile_core", 0, "brine, curing and preserving"),
+    C("mercury", "Mercury", 2, "dust", "#C0C4CC", "chemlib:mercury", "chemlib", 2, "Quickens: the Alchemy bench's quick finish"),
+    C("arsenic", "White arsenic", 2, "dust", "#D8D8C8", "chemlib:arsenic_dust", "chemlib", 5, "poison reagent"),
     C("cast_iron", "Cast iron", 3, "ingot", "#4F4B49", "#c:ingots/cast_iron", "tfmg", 1, "heavy, brittle, cheap armor"),
     C("bellbronze", "Bellbronze", 3, "ingot", "#C9A24A", "#c:ingots/bellbronze", "exile_frontier", 1, "Tolling"),
     C("scarlet_neodymium", "Scarlet neodymium", 3, "ingot", "#C8323C", "alexscaves:scarlet_neodymium_ingot", "alexscaves", 3, "polarity: pull"),
@@ -90,8 +92,10 @@ CROPS = [
     C("energite", "Energite", 5, "ingot", "#5AE0E8", "#c:ingots/energite", "oritech", 7, "power parts"),
     C("chromatic_compound", "Chromatic compound", 5, "gem", "#A070C0", "create:chromatic_compound", "create", 7, "the step into radiance and shadow"),
     C("refined_radiance", "Refined radiance", 5, "ingot", "#F8F4E0", "#c:ingots/refined_radiance", "create", 7, "Create's light casing"),
+    C("starsteel", "Starsteel", 5, "ingot", "#C8D4F0", "#c:ingots/starsteel", "exile_tinkers", 7, "spends Resonance"),
     C("shadow_steel", "Shadow steel", 5, "ingot", "#3A3048", "#c:ingots/shadow_steel", "create", 8, "Create's dark casing"),
     C("duratium", "Duratium", 5, "ingot", "#7A5AD0", "#c:ingots/duratium", "oritech", 8, "late machine frames"),
+    C("enderite", "Enderite", 5, "ingot", "#2F6A5E", "#c:ingots/enderite", "exile_wilderness", 8, "Displace"),
     C("titanium", "Titanium", 6, "ingot", "#C0C8D0", "#c:ingots/titanium", "chemlib", 9, "light airframes"),
     C("tungsten", "Tungsten", 6, "ingot", "#5A5A62", "#c:ingots/tungsten", "chemlib", 9, "carbide drill bits"),
     C("prometheum", "Prometheum", 6, "ingot", "#4AC8F0", "#c:ingots/prometheum", "oritech", 9, "Oritech's top material"),

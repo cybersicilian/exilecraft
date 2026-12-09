@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:arsenic"
+    }
+  ],
+  "pattern": [
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:arsenic_essence"
+    }
+  },
+  "result": {
+    "id": "chemlib:arsenic_dust",
+    "count": 8
+  }
+}
