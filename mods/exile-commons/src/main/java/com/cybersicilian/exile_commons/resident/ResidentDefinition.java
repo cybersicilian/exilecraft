@@ -12,14 +12,15 @@ import net.minecraft.util.ExtraCodecs;
 
 /**
  * A stateless specialist definition supplied by a datapack. {@code slim}: they have the slender body (and a woman's name)
- * or the broad one; without it their id decides, as anyone's does. Their face, hair and clothes are the client's
+ * or the broad one; without it their id decides, as anyone's does. {@code species}: the body they are drawn on (a
+ * character species id, as {@code piglin}; human without it). Their face, hair and clothes are the client's
  * ({@code people} in an {@code exile_looks} table, by this definition's id).
  * {@code goods} are town commodities they sell from the town's stock; {@code wares} are their own stock, restocked each
  * day and opened by progression flags, as a Terraria shop grows with each boss. {@code likes} and {@code dislikes} are
  * neighbours and {@code #biome} tags ({@link com.cybersicilian.exile_commons.town.Affinities}).
  */
-public record ResidentDefinition(String name, int order, Optional<Boolean> slim, Optional<String> profession,
-                                 String room, Optional<ResourceLocation> workBlock, Arrival arrival,
+public record ResidentDefinition(String name, int order, Optional<Boolean> slim, Optional<String> species,
+                                 Optional<String> profession, String room, Optional<ResourceLocation> workBlock, Arrival arrival,
                                  List<Service> service, List<String> goods, List<Ware> wares, Dialogue dialogue,
                                  Optional<Bound> bound, Traits traits) {
     private static final Codec<Double> WEIGHT = Codec.doubleRange(0, 10);
@@ -58,6 +59,7 @@ public record ResidentDefinition(String name, int order, Optional<Boolean> slim,
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
             Codec.BOOL.optionalFieldOf("slim").forGetter(ResidentDefinition::slim),
+            Codec.STRING.optionalFieldOf("species").forGetter(ResidentDefinition::species),
             Codec.STRING.optionalFieldOf("profession").forGetter(ResidentDefinition::profession),
             Codec.STRING.optionalFieldOf("room", "bedroom").forGetter(ResidentDefinition::room),
             ResourceLocation.CODEC.optionalFieldOf("work_block").forGetter(ResidentDefinition::workBlock),

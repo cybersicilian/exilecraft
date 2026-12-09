@@ -678,6 +678,29 @@
      }
     }
    }
+  },
+  "exile_frontier:piglin_prisoner": {
+   "look": {
+    "tone": "bristle",
+    "eyes": "red",
+    "picks": {
+     "ears": {
+      "part": "pig"
+     },
+     "face": {
+      "part": "snout"
+     },
+     "hide": {
+      "part": "bristles"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "refugee"
+     }
+    }
+   }
   }
  }
 }

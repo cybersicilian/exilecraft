@@ -364,7 +364,7 @@ bands from that force (below).
 | Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip; built, of iron barbs, #1907) | |
 | Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
 | Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
-| Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
+| Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | **The piglin prisoner**, a captive freed from the Host's train: sells Nether goods (quartz, soul sand, magma cream, nether wart, crying obsidian) for copper (written, not compiled: `exile/townsfolk/piglin_prisoner.json`, #2996) |
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |

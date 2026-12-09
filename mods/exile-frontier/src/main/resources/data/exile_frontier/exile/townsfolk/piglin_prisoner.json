@@ -1,0 +1,59 @@
+{
+  "_comment": "The piglin prisoner (docs/mob-uses-and-factions.md § 4, docs/invasions-and-defense.md What invasions leave behind; #557, #2996): a captive the Cinder Host marched in its train, freed by the first Cinder Host won (its victory flag, InvasionDefinition.victoryFlag), as the Wallwright is freed from the Hollowed Muster. The Host stays locked hostile; the prisoner is not one of its members. Sells Nether goods from the pack's barter table, a second road to what the Descent and gold bartering already give, at a price.",
+  "name": "Piglin Prisoner",
+  "order": 55,
+  "arrival": {
+    "kind": "flag",
+    "flag": "invasion/cinder_host"
+  },
+  "slim": false,
+  "species": "piglin",
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.piglin_prisoner.greet.1",
+      "exile_frontier.piglin_prisoner.greet.2",
+      "exile_frontier.piglin_prisoner.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:quartz",
+      "count": 4,
+      "copper": 48,
+      "per_day": 3
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "count": 8,
+      "copper": 40,
+      "per_day": 2
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 1,
+      "copper": 64,
+      "per_day": 2
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 2,
+      "copper": 48,
+      "per_day": 2
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "count": 1,
+      "copper": 120,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:wallwright",
+    "exile_frontier:mender"
+  ],
+  "dislikes": [
+    "butcher"
+  ]
+}

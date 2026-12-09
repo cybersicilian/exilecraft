@@ -1642,5 +1642,8 @@
   "exile_frontier.hollowed_defector.greet.2": "We didn't choose the creed. Most of us were born in it.",
   "exile_frontier.hollowed_defector.greet.3": "I made fittings for their guns. I can make them for yours.",
   "exile_commons.arrival.flag.invasion.hollowed_muster": "the Hollowed Muster beaten",
-  "exile_commons.arrival.flag.killed.minecraft.wither": "the Wither put down"
+  "exile_commons.arrival.flag.killed.minecraft.wither": "the Wither put down",
+  "exile_frontier.piglin_prisoner.greet.1": "They kept me in the train to carry their fire. Now I sell it.",
+  "exile_frontier.piglin_prisoner.greet.2": "Quartz, soul sand, wart. Copper only. Gold makes me nervous now.",
+  "exile_frontier.piglin_prisoner.greet.3": "Keep your roofs stone. The Host remembers a town that burned slow."
 }

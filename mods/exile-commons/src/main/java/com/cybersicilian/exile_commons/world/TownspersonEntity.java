@@ -159,6 +159,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     private void build(ResidentDefinition definition) {
         entityData.set(BUILD, definition.slim().map(slender -> slender ? SLENDER : BROAD).orElse((byte) 0));
+        setSpecies(definition.species().orElse(null));
     }
 
     public void become(ResourceLocation id, ResidentDefinition definition, BlockPos homePos) {

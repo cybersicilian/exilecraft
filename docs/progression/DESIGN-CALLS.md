@@ -11255,3 +11255,14 @@ and fire broke in a town) earns 2 Siegecraft when the block is the one that stoo
 set on silk-touch ground) and the gap's town is at battle. Placing strikes the gap off the ledger, so each pays once.
 No "wall-grade" substitute counts: the ledger records the exact state, and any other block is building, not repair.
 At peace or alert a repair pays nothing (menders' work then; the skill is for the fight).
+
+## The piglin prisoner, the Cinder Host's resident (#2996, 2026-12-09)
+
+Agent defaults (rule 10), `exile_frontier/exile/townsfolk/piglin_prisoner.json`:
+1. **It arrives on the Cinder Host's victory flag** (`invasion/cinder_host`), as the Wallwright does on the Hollowed
+   Muster's. The Host stays locked hostile; the prisoner is a freed captive, not a member or an envoy.
+2. **It sells vanilla Nether goods for copper**: quartz, soul sand, magma cream, nether wart and crying obsidian, all
+   kept rows of the barter table and the Descent. A second road at a price; no gear, no gold barter.
+3. **It is drawn as a piglin.** A resident file may name `species` (ResidentDefinition), set on the townsperson so
+   the body follows the species; its look is the piglin palette (bristle tone, pig ears, snout) in the refugee's
+   clothes.
