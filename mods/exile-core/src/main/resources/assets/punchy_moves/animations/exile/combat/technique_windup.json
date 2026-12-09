@@ -1,0 +1,48 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.technique_windup": {
+   "animation_length": 0.3,
+   "bones": {
+    "waist": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -6,
+       -8,
+       0
+      ],
+      "0.30": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "right_arm": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -30,
+       0,
+       10
+      ],
+      "0.30": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

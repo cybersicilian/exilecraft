@@ -1,0 +1,28 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.bow_draw": {
+   "animation_length": 1.6,
+   "bones": {
+    "camera": {
+     "rotation": {
+      "0.00": [
+       0.0,
+       1.8,
+       0.0
+      ],
+      "1.60": [
+       0.0,
+       1.8,
+       0.0
+      ]
+     }
+    }
+   },
+   "loop": true,
+   "timeline": {
+    "0.0": "use_keyframes_v2;"
+   }
+  }
+ }
+}
