@@ -42,7 +42,7 @@ hash = "648d1c6310078caf18ec7975a0cace3b61c507b8d451fe446ab239f88b5e1f8e"
 
 [[files]]
 file = "config/aether-client.toml"
-hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
+hash = "5f0eb4e39957edd610dcb14f1fc7f001d276f21be2b7c1d9a44886223c700311"
 
 [[files]]
 file = "config/aether-common.toml"
@@ -225,6 +225,10 @@ file = "config/crabbersdelight-common.toml"
 hash = "c64978fdc4643099713242072ccb382a1e7a398ceb714baf1ab068a48810b1fc"
 
 [[files]]
+file = "config/create-client.toml"
+hash = "22e356e8a98e6785b9f87d944a074829a922170d97dc22218fbb39fccb29dbb7"
+
+[[files]]
 file = "config/create-server.toml"
 hash = "fe356468b94ce73c2348e3bddee417c5998be978cd1b7c7532e66e121186f865"
 
@@ -306,7 +310,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "fca80cad95da71f26aa650bba07c4a20eff45c49a1cb913254f4156d9b5eb12a"
+hash = "f14a5b6c664a85f85f3f3d5fe68e78503396e3c11b050b66948531b2981d72e3"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -354,7 +358,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "676fd516f8f8f9d0f3067acb226d04b18a820b495b45c030e424a915fe2e5188"
+hash = "6b3ce00eec84b91bbce0d1ff6458e039997476531c34101e3d28d0ef7b5bba82"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -470,7 +474,7 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
-hash = "a706215b070640e5570b4ae8d8ca66f5a7fdb5b5413943381782c1a99e86a00b"
+hash = "8d3d2d3e5ac53b381c171a9ac3598539299d9e56706e75e4a7552f7c906c5e7a"
 
 [[files]]
 file = "config/immersive_armors.json"
