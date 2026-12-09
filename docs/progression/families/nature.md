@@ -103,7 +103,9 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
 3. **Royal Comb gates the apiary**
    What: the apiary recipe takes the Royal Comb from the Thrummother (Exile Frontier, Waxen Hollow). Why: design Act 2
    row. Where: `data/complicated_bees/recipe/apiary*.json` (generator `tools/progression/generators/nature/`). Done when
-   the recipe uses the comb and the silver stand-in is gone.
+   the recipe uses the comb and the silver stand-in is gone. **Still waiting (2026-12-09):** the Thrummother and her
+   Royal Chamber are built (#2580), but she drops no Royal Comb yet (no `exile_frontier:royal_comb` item or loot
+   table, #53); then the apiary recipe and its `_r9` twin swap silver for the comb.
 4. **Meter folds into the Ledger's climate readout**
    What: the Ledger shows temperature and humidity where you stand. Why: one climate source. Where: Exile Core climate
    (#21). Done when `complicated_bees:meter` is cut. **Done 2026-11-30:** the Home spread reads the climate where you
@@ -113,6 +115,11 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
    What: dynamic tree growth and seeding drain and need the same N-P-K as farmland; `diseaseChance` then stands for
    depleted soil. Why: one soil system. Where: Exile Core soil (#21) and `dynamictrees-server.toml`. Done when a tree on
    spent soil grows slower.
+   **Done 2026-12-09:** `RootySoilNutrientsMixin` caps rooty soil's fertility by its N-P-K, draws a tree's demand for
+   each fertility spent, and below comfort lets its growth roll through only at the soil's odds (#2501, #2633); test
+   `SoilGameTest.wornRootySoilSlowsItsTree`. Seedlings land on rooty soil, so seeding reads the same store.
+   `diseaseChance` stays 0: DT's disease strikes every fully grown tree, not only worn soil (DESIGN-CALLS, "Rooty
+   soil: spent soil, not disease").
 6. **Dendro potions become cauldron brews**
    What: the tree verbs (grow, shrink, mega, change species, stop growth, strip) as tree tonics on the cauldron map.
    Why: one brewing method. Where: Exile Core alchemy. Done when the brewing-stand dendro recipes are gone.
