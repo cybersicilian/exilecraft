@@ -11051,6 +11051,11 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
    (). First Aid's admin command list was already off (2 Dec).
 3. **Kept:** the cryopod wake scene for a new character, and the pack's own how-to cards. These teach and stand in
    the world; they are not popups. The death hint after a respawn also stays.
+4. **Punchy and Confluence (Ian named them: "the pushy and difficulty popups", then "PUNCHY! It was punchy").**
+   Punchy Moves' first-join tour (camera, emotes, settings) and both Punchy mods' pack and compatibility warnings
+   never open (`exile_core/client/NagScreens`, refused by class as they open). Confluence's "Difficulty Selection"
+   ("You are in mediumcore! Do you want to change to softcore?") is off in `confluence-common.toml`; what a death
+   costs stays the pack's own rule.
 
 ## Bard instruments settled, structure traders in coins (#576, #619, 2026-12-09)
 
