@@ -88,7 +88,8 @@ public final class HardinessGameTest {
             p.hurt(p.damageSources().lava(), 4);
             float after = p.getHealth();
             MockPlayers.leave(p);
-            if (Math.abs(share - 0.6) > 0.01) helper.fail("a share of " + share + " of fire lands at 99");
+            if (Math.abs(share - 0.55) > 0.01)   // emberskin.fire_harm at99 0.45
+            helper.fail("a share of " + share + " of fire lands at 99");
             else if (after < before) helper.fail("lava hurt: " + before + " -> " + after);
             else helper.succeed();
         });

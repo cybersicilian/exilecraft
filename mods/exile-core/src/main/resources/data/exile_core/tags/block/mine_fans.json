@@ -1,0 +1,50 @@
+{
+  "_comment": "Fans that ventilate a working while they turn (#321, mine/Ventilation); a stopped one moves no air.",
+  "replace": false,
+  "values": [
+    {
+      "id": "create:encased_fan",
+      "required": false
+    },
+    {
+      "id": "dndesires:industrial_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:brass_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:copper_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:creative_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:industrial_iron_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:railway_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:refined_radiance_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:shadow_steel_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:weathered_iron_encased_fan",
+      "required": false
+    },
+    {
+      "id": "createcasing:zinc_encased_fan",
+      "required": false
+    }
+  ]
+}

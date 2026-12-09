@@ -1,6 +1,7 @@
 {
   "skill": "farming",
   "area": "settle",
+  "importance": 2,
   "trained_by": "planting in a crop's climate, harvesting, and breeding crops and trees",
   "stations": "None",
   "root": {
@@ -10,13 +11,17 @@
   "bonuses": [
     {
       "stat": "farming.yield",
-      "at99": 0.25,
-      "text": "crop and animal yield"
+      "at99": 0.5,
+      "text": "chance of one more of a ripe harvest",
+      "kind": "drops",
+      "blocks": "trains",
+      "ripe": true
     },
     {
-      "stat": "farming.breeding",
-      "at99": 0.2,
-      "text": "crop breeding success"
+      "stat": "farming.replant",
+      "at99": 0.5,
+      "text": "chance a ripe crop you harvest replants itself",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -50,31 +55,41 @@
           "id": "companion_planting",
           "name": "Companion Planting",
           "text": "neighbouring crop pairs keep pests off each other",
-          "level": 15
+          "level": 5,
+          "needs": "crop seeds",
+          "how": "Plant crops beside their pairs to keep pests off."
         },
         {
           "id": "cover_crops",
           "name": "Cover Crops",
           "text": "sow clover or beans that put nitrogen back as they grow",
-          "level": 30
+          "level": 25,
+          "needs": "clover or bean seeds",
+          "how": "Plant clover or beans in a field and they put nitrogen back as they grow."
         },
         {
-          "id": "cold_frames",
-          "name": "Cold Frames",
-          "text": "glass frames let one row grow out of season",
-          "level": 50
+          "id": "seed_saving",
+          "name": "Seed Saving",
+          "text": "harvest a ripe crop by hand and one of its seeds is an exact copy of the best plant in its row",
+          "level": 40,
+          "needs": "a row of ripe crops",
+          "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
         },
         {
           "id": "hot_compost",
           "name": "Hot Compost",
           "text": "a compost heap that heats a greenhouse",
-          "level": 70
+          "level": 65,
+          "needs": "a compost heap",
+          "how": "Build a compost heap beside a greenhouse to heat it."
         },
         {
           "id": "terracing",
           "name": "Terracing",
           "text": "cut hillside terraces that hold water and grow paddy crops anywhere",
-          "level": 90
+          "level": 90,
+          "needs": "a hoe",
+          "how": "Cut terraces on a hillside to hold water and grow paddy crops."
         }
       ]
     },
@@ -86,31 +101,41 @@
           "id": "backcross",
           "name": "Backcross",
           "text": "return a hybrid to a parent line in one generation",
-          "level": 15
+          "level": 5,
+          "needs": "a hybrid crop beside its true-bred parent line",
+          "how": "Harvest a hybrid grown beside its true-bred parent line and its seed comes back as that line."
         },
         {
           "id": "hand_pollination",
           "name": "Hand Pollination",
           "text": "choose which flowers pollinate each other",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Crouch and touch a flowering crop bare-handed, then another of its kind: the first becomes the second's only pollen father."
         },
         {
           "id": "mutation_sense",
           "name": "Mutation Sense",
           "text": "the Ledger shows one more mutation condition",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Open the Ledger to see one more mutation condition."
         },
         {
           "id": "seed_vault",
           "name": "Seed Vault",
           "text": "seeds kept in a seed vault never spoil and keep their line",
-          "level": 70
+          "level": 65,
+          "needs": "a seed vault",
+          "how": "Keep seeds in a seed vault so they never spoil."
         },
         {
           "id": "geneweaver",
           "name": "Geneweaver",
           "text": "lock one gene so crosses can never lose it, in crops and animals",
-          "level": 90
+          "level": 90,
+          "needs": "a crop or animal",
+          "how": "Lock one gene on a crop or animal so crosses keep it."
         }
       ]
     },
@@ -121,32 +146,42 @@
         {
           "id": "tree_sense",
           "name": "Tree Sense",
-          "text": "see when a fruit tree next flowers and fruits, and its season",
-          "level": 15
+          "text": "see how near a fruit tree's fruit is to ripe",
+          "level": 5,
+          "needs": "",
+          "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
         },
         {
           "id": "shake_the_tree",
           "name": "Shake the Tree",
           "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Hit the trunk of a fruiting tree and all its ripe fruit drops."
         },
         {
           "id": "smudge_pots",
           "name": "Smudge Pots",
           "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
-          "level": 50
+          "level": 40,
+          "needs": "a lit smudge pot",
+          "how": "Light a pot near fruit trees to keep them setting fruit out of season."
         },
         {
           "id": "topworking",
           "name": "Topworking",
           "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
-          "level": 70
+          "level": 65,
+          "needs": "a scion",
+          "how": "Right-click a grown tree with a scion of the same wood to graft its crown."
         },
         {
           "id": "twin_graft",
           "name": "Twin Graft",
           "text": "topwork half a crown, so one tree bears two fruits, each in its own season",
-          "level": 90
+          "level": 90,
+          "needs": "a scion",
+          "how": "Graft a scion onto half a crown so one tree bears two fruits."
         }
       ]
     }

@@ -1,0 +1,14 @@
+{
+  "_comment": "Block entities of the back of the fuel cycle that radiate (#2526; docs/plans/hbm-port.md keep rows 6 and 11): waste drums and RTGs. Row in exile/exposure/fuel_cycle.json.",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:waste_drum",
+      "required": false
+    },
+    {
+      "id": "hbm:rtg",
+      "required": false
+    }
+  ]
+}

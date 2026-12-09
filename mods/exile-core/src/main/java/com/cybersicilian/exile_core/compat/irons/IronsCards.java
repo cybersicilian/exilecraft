@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_core.compat.irons;
 
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.character.CharacterVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
@@ -77,15 +79,54 @@ public final class IronsCards implements CardSource {
     @Override
     public boolean found(ItemStack card) { return true; }
 
+    /** A scroll of a random enabled spell, at the lowest level of a rarity it has, no rarer than {@code highestRarity}. */
+    @Override
+    public Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
+        java.util.List<AbstractSpell> spells = SpellRegistry.getEnabledSpells().stream()
+                .filter(s -> s.getMinRarity() <= highestRarity).toList();
+        if (spells.isEmpty()) return Optional.empty();
+        AbstractSpell spell = spells.get(random.nextInt(spells.size()));
+        int top = Math.min(highestRarity, spell.getMaxRarity());
+        int rarity = spell.getMinRarity() + random.nextInt(top - spell.getMinRarity() + 1);
+        int level = spell.getMinLevelForRarity(SpellRarity.values()[rarity]);
+        ItemStack s = new ItemStack(io.redspace.ironsspellbooks.registries.ItemRegistry.SCROLL.get());
+        ISpellContainer.set(s, ISpellContainer.createScrollContainer(spell, level, s));
+        return Optional.of(s);
+    }
+
     @Override
     public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
         Optional<SpellData> d = scrollSpell(card);
         if (d.isEmpty()) return false;
         AbstractSpell s = d.get().getSpell();
         int level = d.get().getLevel();
-        if (Spellcraft.body().mana(caster) < s.getManaCost(level) && !caster.isCreative()) return false;
-        s.castSpell(caster.serverLevel(), level, caster, CastSource.SPELLBOOK, false);
+        // A charged staff's Empowered levels raise the spell (to its highest) for free: it costs the scroll's own level.
+        int cast = Math.min(s.getMaxLevel(), level + DeckRuntime.empowered());
+        float burn = DeckRuntime.burn();
+        int cost = Vessel.burned(burn, s.getManaCost(level));
+        if (Spellcraft.body().mana(caster) < cost && !caster.isCreative()) return false;
+        float before = Spellcraft.body().mana(caster);
+        s.castSpell(caster.serverLevel(), cast, caster, CastSource.SPELLBOOK, false);
+        if (cast == level) settleBurn(caster, before, burn);
+        else settleTo(caster, before, cost);
         return true;
+    }
+
+    /**
+     * Iron's cast charges its own cost; a vessel's binding wants {@code burn} of it (#736), so the difference goes back
+     * on the bar (or, for a burn over 1, comes off it). Measured from the bar, so whatever Iron's charged is what burns.
+     */
+    static void settleBurn(ServerPlayer caster, float before, float burn) {
+        if (burn == 1f || caster.isCreative()) return;
+        float spent = before - Spellcraft.body().mana(caster);
+        if (spent <= 0) return;
+        Spellcraft.body().addMana(caster, spent - Vessel.burned(burn, spent));
+    }
+
+    /** Whatever Iron's charged for a raised cast, the bar ends {@code cost} below where it was. */
+    static void settleTo(ServerPlayer caster, float before, int cost) {
+        if (caster.isCreative()) return;
+        Spellcraft.body().addMana(caster, (before - cost) - Spellcraft.body().mana(caster));
     }
 
     private static void preCast(SpellPreCastEvent e) {
@@ -93,7 +134,7 @@ public final class IronsCards implements CardSource {
         CastSource src = e.getCastSource();
         if (src == CastSource.SPELLBOOK && Characters.has(p, CharacterVerbs.TOMELESS)) {   // a Runehand reads no tome
             e.setCanceled(true);
-            Cue.no(p);
+            Cue.no(p, Why.WRONG_TOOL);
             return;
         }
         if (src == CastSource.SCROLL || src == CastSource.COMMAND || src == CastSource.MOB) return;

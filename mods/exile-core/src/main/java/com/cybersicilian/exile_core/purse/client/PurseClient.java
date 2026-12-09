@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.purse.client;
 import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.ui.client.ScreenAreas;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import net.minecraft.client.Minecraft;
@@ -42,7 +43,11 @@ public final class PurseClient {
                 && Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isSpectator();
     }
 
-    static int left(AbstractContainerScreen<?> s) { return InventoryViews.left(s) - W - 2; }
+    /** Off the window's left edge, past any panel the screen draws out there (Tinkers' tool picker; {@link ScreenAreas}). */
+    static int left(AbstractContainerScreen<?> s) {
+        int top = top(s);
+        return ScreenAreas.left(s, InventoryViews.left(s), top, top + H) - W - 2;
+    }
 
     /** Where the window and its purse start on the left, in screen pixels. */
     public static int edge(AbstractContainerScreen<?> s) {
@@ -125,12 +130,6 @@ public final class PurseClient {
 
     /** "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets), "0g" when empty. */
     public static String format(long copper) {
-        Coins.Purse p = Coins.split(copper);
-        StringBuilder sb = new StringBuilder();
-        if (p.diamond() > 0) sb.append(p.diamond()).append("d ");
-        if (p.sapphire() > 0) sb.append(p.sapphire()).append("s ");
-        if (p.topaz() > 0) sb.append(p.topaz()).append("t ");
-        if (p.garnet() > 0 || sb.isEmpty()) sb.append(p.garnet()).append("g");
-        return sb.toString().trim();
+        return Purse.format(copper);
     }
 }

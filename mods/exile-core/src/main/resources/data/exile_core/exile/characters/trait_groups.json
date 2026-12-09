@@ -1,0 +1,19 @@
+{
+  "_doc": "The groups the creation sheet's Traits page sorts boons and flaws into (docs/characters.md § Boons and flaws), in the order it shows them; each group's boons and flaws in their order. Every boon and every pickable flaw is in exactly one group (tools/skills/check_traits.py). A group's name is the lang line exile_core.creation.trait_group.<id>.",
+  "trait_groups": [
+    {"id": "body", "boons": ["iron_stomach", "thick_skin", "unshaken", "resonant_body", "fire_blooded", "hard_headed", "ward_of_faith", "stingproof"],
+     "flaws": ["burn_scarred", "weak_lungs", "thin_blooded", "glass_bones", "sickly", "old_wound"]},
+    {"id": "senses", "boons": ["night_eyes", "weatherwise", "light_sleeper", "grudge", "wayfinder", "marked"],
+     "flaws": ["nearsighted", "powder_deaf", "jumpy", "afraid_of_the_dark"]},
+    {"id": "moving", "boons": ["diver", "sure_footed", "overreach", "hard_landing", "cats_feet", "wader", "road_hardened"],
+     "flaws": ["vertigo", "queasy", "claustrophobic"]},
+    {"id": "combat", "boons": ["barehanded", "last_stand", "arrow_catcher", "rally", "sapper", "quick_draw", "terrier"],
+     "flaws": ["butterfingers"]},
+    {"id": "stealth", "boons": ["stock_still", "light_step"],
+     "flaws": ["heavy_footed"]},
+    {"id": "beasts", "boons": ["beast_friend", "loyal_beasts"],
+     "flaws": ["squeamish"]},
+    {"id": "daily", "boons": ["packrat", "magpie", "flint_fingers", "death_grip", "polyglot", "hardy_traveller", "silver_tongue", "always_room", "idle_mending"],
+     "flaws": ["picky_eater", "soft_hands", "rootless", "notorious"]}
+  ]
+}

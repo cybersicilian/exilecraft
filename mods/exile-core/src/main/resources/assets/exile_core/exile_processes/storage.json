@@ -1,0 +1,167 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "storage",
+  "processes": {
+    "stockpile": {
+      "act": 0,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:stick_post",
+        "exile_core:stockpile_pile",
+        "exile_core:stockpile_stake"
+      ],
+      "hint": "exile_core.hint.first_stockpile",
+      "kit": "storage",
+      "in": [
+        "exile_core:stick_post",
+        "exile_tinkers:cordage"
+      ],
+      "feeds": [
+        "recipe_rack"
+      ],
+      "steps": 4,
+      "icons": [
+        "minecraft:stick",
+        "exile_tinkers:cordage",
+        "minecraft:cobblestone",
+        "exile_core:stockpile_stake"
+      ],
+      "tests": [
+        "StockpileGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
+    },
+    "recipe_rack": {
+      "act": 0,
+      "skill": "construction",
+      "blocks": [
+        "exile_core:workbench",
+        "exile_core:engineering_bench",
+        "exile_core:grand_assembly_table",
+        "*:*_crafting_stump"
+      ],
+      "hint": "exile_core.hint.process.board_rack",
+      "kit": "stump",
+      "steps": 4,
+      "icons": [
+        "exile_core:workbench",
+        "exile_core:recipe_card",
+        "exile_core:recipe_card",
+        "exile_core:workbench"
+      ],
+      "tests": [
+        "RecipeRackGameTest"
+      ],
+      "hub": "joinery"
+    },
+    "gear_racks": {
+      "act": 0,
+      "blocks": [
+        "exile_core:weapon_rack",
+        "exile_core:armour_rack"
+      ],
+      "hint": "exile_core.process.gear_racks.goal",
+      "kit": "storage",
+      "steps": 2,
+      "icons": [
+        "exile_core:weapon_rack",
+        "exile_core:armour_rack"
+      ],
+      "tests": [
+        "GearRackGameTest",
+        "BenchShelfGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
+    },
+    "ammo_stores": {
+      "act": 0,
+      "skill": "archery",
+      "blocks": [
+        "exile_core:arrow_rack",
+        "exile_core:munitions_rack"
+      ],
+      "hint": "exile_core.process.ammo_stores.goal",
+      "kit": "storage",
+      "feeds": [
+        "defence"
+      ],
+      "steps": 3,
+      "icons": [
+        "tconstruct:arrow",
+        "exile_core:arrow_rack",
+        "exile_core:arrow_turret"
+      ],
+      "tests": [
+        "AmmoStoreGameTest",
+        "TurretFeedGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
+    },
+    "work_crates": {
+      "act": 1,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:work_crate"
+      ],
+      "hint": "exile_core.hint.first_work_crate",
+      "kit": "storage",
+      "steps": 4,
+      "icons": [
+        "exile_core:work_crate",
+        "exile_core:work_crate",
+        "minecraft:iron_ingot",
+        "exile_command:command_post"
+      ],
+      "tests": [
+        "WorkCrateGameTest",
+        "CrateHaulGameTest"
+      ],
+      "hub": "none",
+      "standalone": "The in and out crates hubs and townsfolk use, not a process with stages."
+    },
+    "storehouse": {
+      "act": 2,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:storehouse_controller",
+        "exile_core:storehouse_rack"
+      ],
+      "hint": "exile_core.process.storehouse.goal",
+      "kit": "storage",
+      "steps": 3,
+      "icons": [
+        "exile_core:storehouse_rack",
+        "minecraft:chest",
+        "exile_core:storehouse_controller"
+      ],
+      "tests": [
+        "StorehouseGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
+    },
+    "rod_holder": {
+      "act": 0,
+      "skill": "fishing",
+      "blocks": [
+        "exile_core:rod_holder"
+      ],
+      "hint": "exile_core.process.rod_holder.goal",
+      "kit": "storage",
+      "steps": 3,
+      "icons": [
+        "exile_core:rod_holder",
+        "minecraft:fishing_rod",
+        "minecraft:cod"
+      ],
+      "tests": [
+        "NightLinesGameTest"
+      ],
+      "hub": "none",
+      "standalone": "One stage overnight; its multiblock is the fish weir (#2354)."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -26,7 +27,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The niche skills trained by a state held over time, checked once a second per player (a position, a block and a
  * light lookup; no scans): Swimming, Riding, Helm, Gliding and Hitchhiking by distance, driving a machine (a minecart,
  * a train or contraption, an Offroad car: any vehicle that is no boat or mount, steered or unsteered) Exploration and
- * Engineering by distance (#956), Skating by fast distance on
+ * Engineering by distance (#956), Navigation by distance with a compass in a world with a north, Skating by fast distance on
  * ice, and Spelunking, Storm Chasing, Standing Still, Fasting and Shivering by seconds spent so. A distance act pays
  * every {@link #METRES} metres and a seconds act every {@link #SECONDS} seconds, from {@code exile/act_xp/niche.json}.
  * The tally lives in memory and starts over at login, so nothing is saved.
@@ -115,6 +116,10 @@ public final class NicheTicks {
         }
         Footing.second(p);
         if (moved > MOVED && Footing.unseen(p)) t.add(p, Footing.SNEAK, 1, SECONDS);
+        if (moved > MOVED && p.level().dimensionType().natural()
+                && com.cybersicilian.exile_core.survey.Survey.carries(p, com.cybersicilian.exile.rules.survey.Readings.Instrument.COMPASS)) {
+            t.add(p, com.cybersicilian.exile_core.skills.Senses.NAVIGATE, moved, METRES);   // Navigation: any way of going, compass along
+        }
 
         Level level = p.level();
         BlockPos at = p.blockPosition();
@@ -132,7 +137,7 @@ public final class NicheTicks {
         if (p.getTicksFrozen() > 0 || p.isInPowderSnow) t.add(p, SHIVER, 1, SECONDS);
         night(p, t);
         if (p.tickCount % (20 * DISGUISE_EVERY) == 0 && disguised(p)) t.add(p, DISGUISE, DISGUISE_EVERY, SECONDS);
-        if (pollen(p) && p.getRandom().nextInt(SNEEZE_ODDS) == 0) sneeze(p);
+        if (pollen(p) && p.getRandom().nextInt(SNEEZE_ODDS) == 0 && OddJobs.sneezes(p)) sneeze(p);
     }
 
     /** Insomnia: awake at midnight and no night slept, counted at dawn; level is the nights in a row. */
@@ -183,6 +188,7 @@ public final class NicheTicks {
                 net.minecraft.sounds.SoundSource.PLAYERS, 1F, 1.4F);
         p.push(-p.getLookAngle().x * SNEEZE_NUDGE, 0, -p.getLookAngle().z * SNEEZE_NUDGE);
         p.hurtMarked = true;
+        OddJobs.sneezed(p);
         ActXpTable.award(p, SNEEZE, null, 0);
     }
 }

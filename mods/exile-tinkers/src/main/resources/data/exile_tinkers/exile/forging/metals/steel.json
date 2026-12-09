@@ -7,6 +7,7 @@
   "quench_in": [
     "exile_tinkers:water",
     "exile_tinkers:brine",
-    "exile_tinkers:oil"
+    "exile_tinkers:oil",
+    "exile_tinkers:forge_oil"
   ]
 }

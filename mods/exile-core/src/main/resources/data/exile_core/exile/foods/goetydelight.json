@@ -119,7 +119,7 @@
   "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "keen_nose"
+  "table_effect": "grave_blood"
  },
  "goetydelight:roasted_corpse_maggots": {
   "calories": 640,
@@ -129,7 +129,7 @@
   "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "grave_blood"
  },
  "goetydelight:nether_wart_omelette": {
   "calories": 110,
@@ -166,7 +166,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:biscat": {
   "calories": 160,
@@ -185,7 +185,7 @@
   "vitamins": 22,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:candy_fish": {
   "calories": 380,
@@ -195,7 +195,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "taut_line"
+  "table_effect": "grave_blood"
  },
  "goetydelight:cold_leaf_candy": {
   "calories": 150,
@@ -223,7 +223,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:sugar_pack": {
   "calories": 400,
@@ -233,7 +233,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:ectoplasm_jelly": {
   "calories": 100,
@@ -261,7 +261,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:magic_quartz_cookie": {
   "calories": 360,
@@ -271,7 +271,7 @@
   "vitamins": 3,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:ominous_ice_cream": {
   "calories": 140,
@@ -299,7 +299,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:royal_cake": {
   "calories": 400,
@@ -318,7 +318,7 @@
   "vitamins": 30,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:sunshine_sugar_bun": {
   "calories": 400,
@@ -328,7 +328,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:sweet_berry_pudding": {
   "calories": 240,
@@ -338,7 +338,7 @@
   "vitamins": 16,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:taiyaki": {
   "calories": 300,
@@ -357,7 +357,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:ring_packed_void_gel_jelly": {
   "calories": 180,
@@ -376,7 +376,7 @@
   "vitamins": 11,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line"
+  "table_effect": "grave_blood"
  },
  "goetydelight:grape_slush": {
   "calories": 340,
@@ -386,7 +386,7 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:pure_drink": {
   "calories": 430,
@@ -433,7 +433,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:spider_egg_bubble_tea_2": {
   "calories": 260,
@@ -479,7 +479,7 @@
   "vitamins": 4,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:snap_unholy_tripe": {
   "calories": 600,
@@ -489,7 +489,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:eternal_refusal_of_black_meat_soup": {
   "calories": 280,
@@ -508,7 +508,7 @@
   "vitamins": 3,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:forbidden_soup_bun": {
   "calories": 650,
@@ -518,7 +518,7 @@
   "vitamins": 6,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "grave_blood"
  },
  "goetydelight:frog_leg_sandwich": {
   "calories": 1000,
@@ -537,7 +537,7 @@
   "vitamins": 7,
   "tier": "complex",
   "group": "fruit",
-  "table_effect": "sure_foot"
+  "table_effect": "grave_blood"
  },
  "goetydelight:ectoplasmic_melon_salad": {
   "calories": 350,
@@ -547,7 +547,7 @@
   "vitamins": 16,
   "tier": "complex",
   "group": "fruit",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:lichs_chaos_stew": {
   "calories": 900,
@@ -557,7 +557,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "grave_blood"
  },
  "goetydelight:menemen_with_bread": {
   "calories": 800,
@@ -567,7 +567,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:nether_style_fried_egg_sandwich": {
   "calories": 1190,
@@ -577,7 +577,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:night_heart_pea_soup": {
   "calories": 550,
@@ -587,7 +587,7 @@
   "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "grave_blood"
  },
  "goetydelight:obsidian_thick_soup": {
   "calories": 170,
@@ -597,7 +597,7 @@
   "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "grave_blood"
  },
  "goetydelight:onion_pork_chop_rice": {
   "calories": 850,
@@ -607,7 +607,7 @@
   "vitamins": 6,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:polarice": {
   "calories": 770,
@@ -636,7 +636,7 @@
   "tier": "complex",
   "group": "cooked",
   "poison": 0.3,
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  },
  "goetydelight:sauce_grilled_candy_fish": {
   "calories": 440,
@@ -646,7 +646,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "taut_line"
+  "table_effect": "grave_blood"
  },
  "goetydelight:shawarma": {
   "calories": 1190,
@@ -665,7 +665,7 @@
   "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "grave_blood"
  },
  "goetydelight:toxic_meal": {
   "calories": 370,
@@ -675,7 +675,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line",
+  "table_effect": "grave_blood",
   "poison": 0.6
  },
  "goetydelight:possible_holy_representative": {
@@ -686,6 +686,6 @@
   "vitamins": 4,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "grave_blood"
  }
 }

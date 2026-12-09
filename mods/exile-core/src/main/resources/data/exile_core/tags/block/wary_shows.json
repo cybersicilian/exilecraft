@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:pressure_plates",
+    "minecraft:tripwire",
+    "minecraft:tripwire_hook",
+    "minecraft:tnt",
+    "minecraft:powder_snow",
+    "minecraft:pointed_dripstone",
+    "minecraft:magma_block"
+  ]
+}

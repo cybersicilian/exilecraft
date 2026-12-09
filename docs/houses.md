@@ -123,6 +123,48 @@ Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
 - **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
   player's unlocked building with no claimed bed in a town's ground reads as the town's.
 
+## The room you stand in (room panel)
+
+Ian, 2026-12-06: "that 'interior room' display that tells you what room you're in, what capabilities it has, who owns it".
+Inside any room of a building a Dusk card stands top left: the room's type, whose it is, and one line per thing the room does
+or lacks, each with an item icon. It opens in full when you walk in or the room changes, and after seven seconds folds
+to the name and a row of icons with their figures (icon + figure first, words when it opens). Hidden with the HUD,
+behind a screen and under F3.
+
+- **Server**: `house/RoomCards` looks once a second per player, with the same guards as `Buildings` (a roof overhead,
+  closed in, never loads a chunk, rules typing only), keeps the answer while you stay in the room, and sends
+  `house/RoomCard` only when it changes.
+- **Which room** (Ian, 2026-12-07: the card showed in sealed purpose rooms but "not every building that's placed"): the
+  card and `Buildings` fill the room bounded by the sky as well as its walls (`RoomScan.scan` and `HouseScan.scan` with a
+  bound, `Buildings.roofed`), so a doorway with no door, an arch or an empty window is an opening, listed with the doors,
+  not a leak into the world. A room that opens on the sky counts only when most of its walls were worked
+  (`Buildings.built`), so a cave mouth or a tree's shade has no card; a sealed one counts as before. Halls up to 8192
+  cells (`Buildings.ROOM_VOLUME`). The judge and every other scan keep the sealed rule.
+- **Owner**: whoever rents the room (`HouseData` leases; yours says the days left), else the building's owner line from
+  `Buildings` (home, lock holder, a `Landlord` such as a Commons town), else nobody.
+- **Facts**: `house/RoomFacts` is the extension point; any mod registers a `Source` that reads the scanned
+  `RoomSummary` and adds `RoomCard.Fact`s. Core's (`house/CoreRoomFacts`): your own home room's quality, the Realtor's
+  grade and its lacks; the room's climate and how it keeps food (cellar, icebox, cold room); a grow room's lamps; a
+  clean room's verdict when it has a filter; each workshop domain's table and appliances; beds. Every line is read
+  from the system that already judges it; the card has no rules of its own. Commons' (`room/CommonsRoomFacts`, #2454):
+  the trades a town room seats (two to a room), how many of the kind its town counts (or that it does not count it
+  yet), and what the type itself does (the market hall's Trading Post, a guardhouse's guards, a command post, a cell).
+- **Machines**: `house/PanelRoomFacts` gives each machine in the room that has a panel (a station's slate, the Cook's
+  Table, a workshop table, the carpenter's table, the smithy's anvil, a formed or IE machine) one line: its name and
+  its State band's why, green while it works, red when starved or blocked. At most four, found with
+  `MachinePanels.host` on the blocks the room's air touches. The card reads and the plate on the machine controls.
+- **Client**: `house/client/RoomPanel`. Each player's `config/exile_core-room_panel.toml` (`RoomPanelConfig`, #2454)
+  sets `placement` (`TOP_LEFT`, or `UNDER_BANNER`: centred under the compass bar, the GPS line, boss bars and any
+  place banner) and `folded` (`STAY` as name and icons, or `VANISH` until the room changes); both default to the card
+  as it landed until Ian's call. **Glyphs**: `RoomGlyphs` draws
+  `assets/exile_core/textures/gui/room_glyph/<namespace>/<path>.png` (16 px, docs/sprite-style.md) in place of the
+  stand-in item a fact names, and the item while no glyph exists, so the sprite pass only adds PNGs. The stand-ins
+  today: `minecraft/` oak_stairs (quality), painting (grade), barrier (lacks), packed_ice, snowball, light_blue_dye,
+  orange_dye, blaze_powder (climate, cold to hot), barrel (food keeping, storehouse), wheat (grow lamps, too cold for
+  crops), iron_door (sealed air), iron_trapdoor (clean-room filters), red_bed and white_bed (beds), iron_pickaxe (trades seated), bell (town count), emerald,
+  iron_sword, spyglass, iron_bars, item_frame, honey_bottle, gold_nugget, golden_apple, lectern, skeleton_skull (town
+  room uses). Machine lines keep their machine's own item.
+
 ## For other mods
 
 A mod names who owns a building with `Buildings.landlord`, or whole buildings it knows with `Buildings.known`.

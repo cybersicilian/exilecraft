@@ -4,6 +4,11 @@
 Writes, under mods/exile-frontier/src/main/resources/data/:
   exile_frontier/tags/worldgen/biome/fishing/<region>.json  one biome tag per fresh-water region
   tide/fishing/fish/<folder>/<fish>.json                     Tide's fish file with its biomes set to its regions
+The table's "sky" fish (#2189) are copied with their place set to the Welkin's island biomes, any depth.
+'river' is a river biome or big water: Exile Wilderness's planned rivers and lakes run through land biomes, so a fish
+of the river also bites where at least BIG_WATER's blocks of water lie round the hook (a wide river, a lake).
+Swimming fish there come from Exile Wilderness's WaterLife (open water in a land biome borrows a river biome's spawns),
+not from here.
 Tide ranks its own files below any other mod's at the same id (FORK.md, change 3), so Frontier's copies win.
 Checks that every land biome of the rings is in exactly one region. Run from anywhere after taking a new Tide release:
 python3 tools/fishing/gen_frontier_fish.py
@@ -18,6 +23,9 @@ RINGS = ROOT / "mods/exile-wilderness/src/main/resources/data/exile_wilderness/r
 TIDE_FISH = ROOT / "mods/tide/src/generated-1.21.1/resources/data/tide/fishing/fish"
 OUT = ROOT / "mods/exile-frontier/src/main/resources/data"
 RIVER = "#minecraft:is_river"
+# A wide river or a lake: this many water blocks in the 13 x 13 x 5 round the hook (845 at most). An 8-wide, 3-deep
+# stream holds about 300 there, an 18-wide river 5 deep about 800.
+BIG_WATER = {"type": "tide:fluid_volume", "min": 500, "radius": 6, "depth": 5}
 
 
 def ring_biomes():
@@ -47,8 +55,25 @@ def tide_file(fish):
 
 def regional(data, regions):
     biomes = [RIVER if r == "river" else f"#exile_frontier:fishing/{r}" for r in regions]
+    place = {"type": "tide:found_in", "biomes": biomes}
+    if "river" in regions:
+        place = {"type": "tide:either", "a": place, "b": BIG_WATER}
     conds = [c for c in data["conditions"] if c["type"] != "tide:found_in"]
-    data["conditions"] = [{"type": "tide:found_in", "biomes": biomes}] + conds
+    # Cheap conditions first: the volume count reads up to 845 blocks, so it goes last.
+    data["conditions"] = conds + [place]
+    return data
+
+
+
+# Conditions that say where in the overworld a fish bites; a sky fish drops them for the Welkin's islands.
+PLACE = {"tide:found_in", "tide:found_in_structures", "tide:below", "tide:above", "tide:depth_range", "tide:dimension"}
+
+
+def sky(data, spec):
+    conds = [c for c in data["conditions"] if c["type"] not in PLACE]
+    data["conditions"] = [{"type": "tide:found_in", "biomes": [spec["biomes"]]},
+                          {"type": "tide:dimension", "dimensions": [spec["dimension"]]}] + conds
+    data.get("journal_profile", {}).pop("location", None)
     return data
 
 
@@ -70,7 +95,13 @@ def main():
     for f, rs in fish.items():
         src = tide_file(f)
         write(OUT / "tide/fishing/fish" / src.parent.name / src.name, regional(json.loads(src.read_text()), rs))
-    print(f"frontier fish: {len(regions)} regions, {len(fish)} regional fish")
+    spec = table.get("sky", {"fish": []})
+    for f in spec["fish"]:
+        if f in fish:
+            sys.exit(f"{f} is both a regional and a sky fish")
+        src = tide_file(f)
+        write(OUT / "tide/fishing/fish" / src.parent.name / src.name, sky(json.loads(src.read_text()), spec))
+    print(f"frontier fish: {len(regions)} regions, {len(fish)} regional fish, {len(spec['fish'])} sky fish")
 
 
 if __name__ == "__main__":

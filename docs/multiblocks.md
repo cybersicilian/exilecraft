@@ -1,0 +1,315 @@
+# Multiblocks: which working blocks are built from parts
+
+Ian, 2026-12-05: "Immersive blocks become multi blocks?", then "this is the immersive engineering shit". He means
+Immersive Engineering's way of building a machine. You lay out a frame of ordinary blocks in a set shape and strike it
+with a hammer. The frame becomes one modelled, animated machine, and you work it by its parts. This page lists the
+pack's diegetic working blocks and says, for each, whether it stays one block, becomes a formed multiblock, or climbs
+from one block to a multiblock by tier. It also says which framework does the forming.
+
+Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/design-calls-multiblocks.md`): the Exile
+form step; the five ladder top tiers plus the built kiln and the bloomery; the Engineer's Hammer as the forming tool;
+the trip-hammer forge first.
+
+## What the pack has today
+
+| Framework | Where | What it does | What it lacks |
+| --- | --- | --- | --- |
+| Exile Core multiblocks | `exile/multiblocks/*.json` (storehouse, factory hall); rules `libs/exile-rules/.../multiblock/MultiblockPattern`; `MultiblockControllerBlockEntity`, `MultiblockWatcher` | Data patterns with tags, any facing, add-on slots, a controller that rechecks the shape when a block nearby changes | **No forming.** The blocks stay as they are, nothing turns into one model, and the controller keeps watching its shape |
+| Workshop rooms | `workshop/WorkshopScanner`, `exile/workshops/*.json` | A hub plus whatever touches it, kinds by tag, any shape, flood fill on use | A room, not a machine: no shape and no single model, on purpose |
+| Station ladders | `exile/station_ladders/*.json`, `crafting/tier/` | The tier rises in place. Tier 4 needs parts touching the station | Tier 4 has no shape of its own: it reads as a bench with things next to it |
+| Kiln and blast furnace | Core `pottery/`, `smelting/` | Built from walls of any size (1³ to 5³), a shaft of any height, glow on the bricks | Variable size on purpose |
+| Immersive Engineering | the `immersiveengineering` jar; kept: coke oven, blast furnace, improved blast furnace, excavator, sample drill (DESIGN-CALLS § Immersive Engineering) | Hammer forming, one model per machine, the frame given back when broken | Its API ties each machine to IE's NBT templates and Java logic classes, and IE starts at Act 3 |
+| Create, Oritech | their jars | Create machines are single blocks that the player composes into lines. Oritech has its own machine frames | Not ours to change (rule 1) |
+
+## The proposal in one line
+
+**Give Exile Core's multiblock patterns an IE-style form step, and use it only where a machine has a fixed,
+recognisable shape: the top tier of each artisan ladder, plus the processing machines the processing-tiers session
+defines.** Rooms stay rooms, hand-work stays one block, and IE keeps forming its own kept machines.
+
+### How forming works (the framework)
+
+1. **Data first.** A definition in `exile/multiblocks/` gains an optional `form` block: the forming tool (a tag), the
+   formed model, and a name for each pattern key (`"A": "anvil"`, `"B": "bellows"`). Patterns, tags, facing and
+   add-on slots stay as they are.
+2. **Strike to form.** Use a forming tool on any block of a complete shape and it forms. On an incomplete shape the
+   cue kit's `want` ghosts show the missing blocks where they go, the same ghosts every station uses.
+3. **One machine.** The frame's blocks become invisible `formed_part` blocks. Each keeps the block it was (state and
+   block-entity data) and where its master stands, in a small block entity that never ticks; the master, at the
+   controller, holds the machine's data. A part that was glass or another see-through block lets light through, and a
+   part that was a wall keeps the dark in. Interior cells (keys that match only air or anything) and `"keep"` keys
+   are never replaced, so a kiln's hatch or a greenhouse's door stays the real block and keeps working. The master draws one model: a baked model for the still body, and
+   GeckoLib only for the parts that move (the trip hammer's arm, the loom's heddles).
+4. **Point at the part.** A use on the formed machine goes to the part under the crosshair. Its pattern key names the
+   part, through the Part kit (`part/`, #1842). The step files' `part` field (`exile/station_steps`, docs/
+   crafting-stations.md) is the same name, so a player, a townsperson and the Spacetime simulation drive the same
+   parts. No sneak modes. The form block's `"control"` key (`"control": "shaft"`, or `{ "part": "shaft", "face":
+   "south" }`) names the control part: its first cell carries the machine's plate (gauges in the world, everyone near
+   sees them), and an empty hand on that cell opens the machine panel (`multiblock/panel/`, `ui/client/machine/`,
+   #2552). The machine's behaviour fills the panel by implementing `MachinePanelSource`.
+5. **Break to unform.** Breaking any part gives back every frame block except the one broken, which drops. This is
+   IE's rule, so nothing is lost.
+6. **Soft gates hold.** A tier-4 station whose shape is unformed or broken works as tier 3 (crafting-stations.md
+   rule 6). Forming adds the top tier and never locks the tiers below it.
+
+**Any hammer forms** (Ian, 2026-12-05: "I am not a fan of the engineer's hammer being needed, let's just make it any
+hammer, and then get rid of the engineer's hammer"). The tag `#exile_core:forming_hammers` takes every hammer tag
+(`#c:tools/hammer`, `#exile_core:tools/hammer`, the hammerstones), so the Act 0-1 kiln and bloomery form with the hammer a
+player already has. **The Engineer's Hammer is cut.** Immersive Engineering's kept machines (coke oven, blast furnaces,
+excavator, sample drill) form with any hammer too, through `compat/ie/AnyHammerForms`, which hands a hammer click to
+IE's own multiblocks after Exile's form step has passed on it. An unformed kiln, bloomery or tier-4 station keeps working
+as before.
+
+**Why not IE's own API.** Writing each machine against IE's API needs a Java logic class and an NBT template per
+machine, and a hard dependency on IE in Exile Core for machines that open before IE does. It also leaves the step
+files and the Spacetime side unable to name its parts. Exile's patterns are already data, tested in `exile-rules`, and
+read by tag. Forming is the one piece they lack. IE's five kept machines stay IE's. Its hammer is one of the forming
+tools, and its look (one model, the frame given back) is the reference.
+
+**Performance** (docs/performance.md). A formed machine is cheaper than the same frame left loose. One block entity
+ticks, and only when its behaviour asks to; the parts never tick. The watcher stops tracking it, because only breaking one of its own parts can change
+it. The still body is one baked model, and only moving parts animate, culled by distance. Forming is used for a
+handful of top-tier machines per base, not for every bench.
+
+## Plans: one viewer for every multiblock
+
+Ian, 2026-12-05: "we do need a standard way to go ahead and actually start facilitating multiblock management - some
+sort of blueprint viewer (ooh, can we use minetorio's blueprint system?)". Then, by card: **plans from Act 1**.
+Issue [#2376](https://github.com/cybersicilian/exilecraft/issues/2376).
+
+**MineTorio's blueprints are the viewer and the builder.** MineTorio (an upstream jar, so we integrate rather than
+change it) already has stored layouts, a 3D tooltip preview, a library, import strings, and ghost blocks that the player
+fills by hand or that construction robots fill. Exile writes no viewer of its own.
+
+1. **One source.** The definitions in `exile/multiblocks/` (with #2298's sized templates) are turned into MineTorio
+   blueprints by an adapter in `exile-compat`. Nobody writes a blueprint by hand. Each pattern key names a tag. When the
+   plan is placed, the adapter uses the tag member the player carries the most of, or the tag's first member if they
+   carry none.
+2. **The plan, from Act 1.** It is a book of read-only pages, one per multiblock and one per size for the kiln and
+   bloomery. Paper and charcoal at the workbench (default). A page shows the 3D preview and the blocks it needs. Using
+   it places the shape as ghosts, which the player fills by hand. Then any hammer forms it.
+3. **Act 6 keeps the rest.** Capturing and editing layouts, and robots building them, stay with MineTorio's own
+   blueprint, book and planners (#1336, Engineering 38). Robots will also fill a plan's ghosts once you have them. A
+   page can be copied out as a blueprint code into a book or the library.
+4. **Unfinished frames** still get the cue kit's `want` ghosts (step 2 above). The plan is the way to get the whole
+   shape in advance; the ghosts are for frames the player started without one.
+
+**Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
+`multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys
+left out; each key's block chosen by what the builder carries, else the first allowed; blocks this game lacks
+skipped). The MineTorio side is `exile-compat` `plan/`: `PlanBlueprints` writes MineTorio's unpacked blueprint tag
+(`Size`, `Facing` north, `Blocks`) and stamps it; `PlanItem` is the plan (`exile_compat:multiblock_plan`, paper and
+charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so a client draws the preview without the
+definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
+A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
+storehouse and factory hall). Use in the air opens the page picker (`client/PlanPicker`, `PlanNetwork`, #2429, not
+compiled): a searchable table of every page (name, act, size, blocks) beside MineTorio's preview; a click turns the
+plan; "Copy as blueprint code" puts the page's MineTorio import string on the clipboard. Left for later: the plan's own sprite (it borrows MineTorio's
+blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
+
+## Block by block
+
+Recommendation key: **One block** stays a single block. **Room** stays a workshop room (hub and what touches it).
+**Pattern** stays an unformed Exile pattern. **Tier → formed** means tiers 1 to 3 are one block, upgraded in place,
+and tier 4 is a formed multiblock. **IE** stays IE's own formed machine. **Elsewhere** is owned by another session.
+
+### Hand-work and Act 0 (one block)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Knapping surface, carving | 0 | One block | The work is the hand on the piece. A frame would add nothing | — |
+| Crafting stump | 0 | One block | Ian's card: the stump keeps its grid as it is | — |
+| Clay forming, crucible and moulds | 0 | One block | Hand-shaped and portable. Finite early (rule 5) | — |
+| Salt pan, drying rack, rod holder | 0 | One block | One verb each, placed anywhere in the camp | — |
+| Pit kiln, charcoal pit | 0 | Pattern (as now) | A pit or a pile of any size, sealed by hand. Not a fixed shape | Core `pottery/` |
+
+### Joinery (crafting-stations.md, #2136)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Workbench, engineering bench (tiers 1-3) | 1-4 | One block | General crafting on a grid, upgraded in place | crafting `tier/` |
+| Grand assembly table (tier 4) | 7 | **Tier → formed** | A long table with a press and an arm over it. The press and the deployer become one shape that strikes a whole bill at once, not two blocks set next to it | Exile form |
+
+### Smithy (#2132, #1186)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Stone and steel anvils, quench trough | 1-5 | One block | Tinkers' forge steps are hand strikes on one anvil | Exile Tinkers |
+| Assembly bench, gunsmith's vise, grindstone, fletching table | 1 | One block | Hand-work at one place each | Exile Tinkers |
+| Trip-hammer forge (tier 4) | 7 | **Tier → formed** | The clearest IE-style machine: hearth, bellows, a shaft and a hammer arm in one frame. Rotation drives the arm | Exile form, Create shaft input |
+| Blast furnace (Exile bloomery) | 1 | **Formed** (Ian's card) | One template per shaft height, the tallest that matches forms. The formed model draws the glow by heat and shows the charge going down the shaft. The parts are the throat (charge), bellows (pump) and taphole (tap). Unformed it works as today | Exile form |
+
+### Textile (#2135, #1188)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Loom table, floor loom, spinning wheel | 1-4 | One block | Hand strokes at one station | Chipped, Core |
+| Power loom (tier 4) | 6 | **Tier → formed** | A frame of beams, heddles and a beam roll, driven by rotation. It reads as a loom from across the room | Exile form, Create shaft input |
+
+### Apothecary (#2134, #1184)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Alchemy cauldron, clay cauldron, Alchemy bench | 0-1 | One block | The 3D brew map on the liquid is the work | Core `alchemy/` |
+| Great cauldron (tier 4) | 6 | **Tier → formed** | Today "a ring of three cauldrons". Formed, it is one big copper vat on a brick firebox with a gantry ladle: one brew map, three times the batch | Exile form |
+
+### Arcana (#2130, #1185)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Arcana bench, scribe's desk | 1-5 | One block | Hand inscription at a desk | Core |
+| Observatory (tier 4) | 7 | **Tier → formed** | A telescope on a stone plinth under open sky, with a brass orrery that turns to the moon phase. The workings at night read from its dial | Exile form |
+
+### Rooms (stay rooms)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Cook's Table kitchen, full kitchen | 1-4 | Room | Its appliances are Farmer's Delight's and others', each worked by hand. A formed kitchen would hide them | `workshop/` |
+| Chemist's lab, full lab (tub, hearth, retort, cupel) | 0-6 | Room | Each appliance is its own hand verb (stir, rake, pull). The room is the machine | `workshop/` |
+| Carpenter's shop, textile room, study | 1-5 | Room | Any shape the player builds. Ian: every process has its own workroom | `workshop/`, `StationRooms` |
+| Clean room | 6 | Room | A sealed room of any size | Core clean room |
+
+### Storage, industry and town
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Built kiln | 1 | **Formed** (Ian's card; the hatch is a kept cell, so its block entity keeps firing) | One template per size, 1³ to 5³, so the size is still the player's choice: the largest that matches forms. The model's bricks glow by heat. The parts are the hatch (load), firebox (fuel) and flue. Unformed it works as today | Exile form |
+| Storehouse | 2 | Pattern (as now) | Any wall block may be a rack, and the inside is the stockpile. Forming would hide both | Exile pattern |
+| Factory hall | 9 | Pattern (as now) | Ports anywhere in the shell, any shell material | Exile pattern |
+| Coke oven, blast furnace, improved blast furnace, excavator, sample drill | 4-6 | IE | Already IE's formed machines | IE |
+| Create machines, Oritech machines | 2-9 | As they are | Create's lines are the player's own multiblock. Oritech keeps its frames | Create, Oritech |
+| Sawmill to factory, and the other tiered processing machines | 1-9 | **Elsewhere** (processing-tiers session) | That session sets which machines scale from one block to a formed multiblock. It should use this same form step, so the pack has one framework | Exile form |
+| Larder, ice house, smokehouse, well (designed, not built) | 1-5 | **Elsewhere** (food-systems session, #475) | Each could be formed from birth. Its owner decides | Exile form |
+| Market stall, trade post, Work Crates, Town Ledger, turrets, wires, scrubber | 0-8 | One block | One verb each, placed many times | — |
+
+**Seven conversions:** the top tiers of the joinery, smithy, textile, apothecary and Arcana ladders, plus the built
+kiln and the bloomery (Ian's card, 2026-12-05). No new station: each gets a shape for something that already exists,
+with its own verb. The rest stay as they are.
+
+## Mekanism and Industrial Foregoing, formed
+
+Ian, 2026-12-05, while this was being decided: "we also want industrial foregoing types [blocks] but I want you to make
+multiblocks out of them", then "let's also consider mekanism ... I want you to multiblockify it, and of course, I want
+it to be all part of the progression, either be its own tier or something like that - preserved in a way that gives
+everything its unique place".
+
+Both mods were audited job by job against the ledger, the way Immersive Engineering was (DESIGN-CALLS § Immersive
+Engineering). Ian then chose by card:
+
+- **Native, no jars.** Every machine below is built on the form step (#2298) and named for what it does, not for the
+  mod that inspired it. Mekanism's assets may be reused where its license allows. Neither jar comes in. IF's machines
+  run from screens and would add about 90 items to cut. Mekanism's separate gas network clashes with the pack's rule
+  that gases are fluids.
+- **Mekanism's ore chain is Act 6's own tier**, between Create's x2 (Acts 1-6) and Oritech's Act 7 chain. The
+  processing-tiers session owns the ore ladder; its issue lands where those tiers say.
+- **All four Mekanism set pieces** and **every IF-style machine offered**, including a second pass over the families
+  first marked for cutting ("let's revisit those 35 families"). Asked again after the orchestration session recorded
+  "borrow designs, earlier cuts stand", Ian chose "All 17 stand".
+
+| Machine | Act | Its one verb | Inspired by | What stays beside it | Issue |
+| --- | --- | --- | --- | --- | --- |
+| Fish weir | 2 | Trap the fish of a river, by biome and season | IF marine fisher | Fishing net, crab trap, Tide | [#2354](https://github.com/cybersicilian/exilecraft/issues/2354) |
+| Grain silo | 2 | Hold one crop in bulk, kept from rot, read on a gauge | IF black hole unit | Drawers, Create vaults. Keeps food by the existing rule: a container with its own factor in `Spoilage.rate(Storage, Container)` | [#2355](https://github.com/cybersicilian/exilecraft/issues/2355) |
+| Milking parlour | 3 | Take a herd's produce without slaughter | IF rancher, feeder, baby separator | Husbandry's lower tiers (#316); reads the fed-today trough rule (#2357) | [#2350](https://github.com/cybersicilian/exilecraft/issues/2350) |
+| Abattoir | 4 | Butcher penned livestock in bulk, no XP | IF mob crusher | Hunting by hand | [#2352](https://github.com/cybersicilian/exilecraft/issues/2352) |
+| Biogas digester | 4 | Rot waste into methane | IF bioreactor | Diesel's biofuels, Biomass | [#2356](https://github.com/cybersicilian/exilecraft/issues/2356) |
+| Stoneworks yard | 4 | Dress rubble into building stone in bulk | IF stonework factory | Masonry table, Create milling | [#2358](https://github.com/cybersicilian/exilecraft/issues/2358) |
+| Evaporation tower | 5 | Distil brine up a heated tower (lithium) | Mekanism thermal evaporation | Salt pan, heated-mixer salt | [#2341](https://github.com/cybersicilian/exilecraft/issues/2341) |
+| Gas-wash plant | 6 | Wash ore with gas: x3 with oxygen; its Act 7 grade takes acid for x4 (#2490 M10: one plant, not two) | Mekanism ore chain | Create x2, Oritech's Act 7 chain; the one ore ladder is processing-ladders.md § Ore | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) |
+| Field gantry | 6 | Reap and resow a whole plot in one pass | IF plant gatherer and sower | Create harvester (reaps only) | [#2353](https://github.com/cybersicilian/exilecraft/issues/2353) |
+| Deep Bore | 7 | Tune the spoil by lens (ore family, or a fluid) | IF laser drill, fluid laser | Oritech deep drill (Act 8, pure ore) | [#2347](https://github.com/cybersicilian/exilecraft/issues/2347) |
+| Latex works | 7 | Cure plantation latex into plastic | IF latex processing | Oritech refinery | [#2351](https://github.com/cybersicilian/exilecraft/issues/2351) |
+| Fusion reactor and daylight breeder | 9 | Ignite and hold a plasma, with tritium bred by the local sun | Mekanism fusion, solar neutron activator | CelesTech star power, Oritech fission | [#2342](https://github.com/cybersicilian/exilecraft/issues/2342) |
+| Dissolving plant | 9 | Dissolve and recrystallise Moon ores into new metals (tungsten powder, aluminium) | Mekanism dissolution and crystallizer | No ore multiplier; sintering the tungsten into carbide is #1080's | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
+| Teleporter pads | 9 | Send a body between two built pads, at a high power cost | Mekanism teleporter | Roads, trains, airships | [#2345](https://github.com/cybersicilian/exilecraft/issues/2345) |
+| Greenhouse | 3 | Hold a climate: crops inside grow out of season, safe from frost and storms. One ladder (#2490 M8): lamps 6 (grow room LIT), sealed and filtered 7, sealed in vacuum 9 with hydroponic trays as its Act 9 upgrade part, grow without soil (#2348; IF hydroponic bed, plant fertiliser) | Ian's ask | Soil farming; the Simple Greenhouses trial (#872) is cut; the trays are the Acts 8-9 answer of the late food problem (#2359) | [#2381](https://github.com/cybersicilian/exilecraft/issues/2381), [#2348](https://github.com/cybersicilian/exilecraft/issues/2348) |
+| Reclaimer | 9 | Reclaim waste into fertiliser, soil and water | IF sewer, composter, sludge refiner | — | [#2349](https://github.com/cybersicilian/exilecraft/issues/2349) |
+| Cloning vat | 10 | Grow livestock or a critter from a genome | IF mob duplicator, via genomics | Breeding | [#2360](https://github.com/cybersicilian/exilecraft/issues/2360) |
+
+**Defaults, not on the cards** (each can be reopened):
+
+- **Osmium's verb:** contacts and pivots that never wear, the opposite of graphite's contacts, which do (#1507).
+- **Fission:** Oritech's reactor stays Act 8's.
+- **Food through the suit:** IF's meat feeder and Mekanism's nutritional liquifier become one small station (not a
+  multiblock), part of space rations (#926).
+
+**Upgrades are not cut** (Ian, 2026-12-05, after these cards: "implicit to all multiblocks I want you to go ahead and
+allow them to be upgraded, sort of like oritech's system"). Every multiblock, formed ones included, takes Oritech-style
+upgrades through its controller. See `docs/progression/design-calls-upgrades.md` (built by the multiblock-upgrades
+session). That reverses this page's first cut of IF's range, speed and efficiency addons and Mekanism's upgrades.
+
+**Cut** (no formed version):
+
+| Cut | Rule |
+| --- | --- |
+| Enchantment machines, essence, resourceful furnace | No XP (rule 8) |
+| Infinity tools, MekaSuit, Meka-Tool, jetpacks | No vanilla-style gear (rule 6); Tinkers, prefabs and implants own gear |
+| Wither builder | It would farm a progression boss |
+| Mekanism factory tiers | Stat tiers (rule 2): the formed frame is the tier |
+| Mycelial and pitiful generators, Mekanism's generators, boiler, turbine, induction matrix | One fuel table (rule 7); power is the power ladder's |
+| QIO, transporters, pipes, black hole controller | AE2, Create logistics |
+| Digital miner, Mekanism crushers, sawmill, smelter, combiner, infuser, electrolytic separator, chemical plants, SPS | Each job has an owner (rule 1), or the combiner makes ore (rule 5) |
+| Mob detector, stasis chamber, dissolution chamber, fermentation, potion brewer, spores recreator, fluid extractor | Each job has an owner (rule 1) |
+
+## Order of work
+
+| Issue | Piece | Blocked on |
+| --- | --- | --- |
+| [#2298](https://github.com/cybersicilian/exilecraft/issues/2298) | **The form step** in Exile Core: pure rules in `exile-rules` (form, unform, part lookup by key), then the `formed_part` block, the master's renderer, `#exile_core:forming_hammers`, and the hammer's ledger row moved to Act 1 | — |
+| [#2299](https://github.com/cybersicilian/exilecraft/issues/2299) | **Trip-hammer forge**, the proof. Its parts are the plainest (hearth, bellows, shaft, arm), and the smithy's step file names them already | #2298 |
+| [#2300](https://github.com/cybersicilian/exilecraft/issues/2300) | Power loom | #2298 |
+| [#2301](https://github.com/cybersicilian/exilecraft/issues/2301) | Grand assembly table | #2298 |
+| [#2302](https://github.com/cybersicilian/exilecraft/issues/2302) | Great cauldron | #2298 |
+| [#2303](https://github.com/cybersicilian/exilecraft/issues/2303) | Observatory | #2298 |
+| [#2305](https://github.com/cybersicilian/exilecraft/issues/2305) | Built kiln, sized 1³ to 5³ | #2298 |
+| [#2306](https://github.com/cybersicilian/exilecraft/issues/2306) | Bloomery, sized by shaft | #2298 |
+| [#2381](https://github.com/cybersicilian/exilecraft/issues/2381) | Greenhouse, 5x5 to 9x9 at Act 3 | #2298 |
+| [#2376](https://github.com/cybersicilian/exilecraft/issues/2376) | **Plans**: every multiblock as a MineTorio blueprint page, placed as ghosts and built by hand from Act 1 | #2298 for the formed machines only; the storehouse proves it now |
+
+The seventeen Mekanism- and IF-style machines (table above) are each blocked on #2298 too.
+
+Each machine needs a model made with the pack's 3D-models pipeline (docs/bosses/README.md), and a GameTest that forms
+it, works one part and unforms it.
+
+### Where the code is (2026-12-05)
+
+The form step, the trip-hammer forge, the kiln, the bloomery and the greenhouse are written. They have been compiled
+but not yet booted or GameTested.
+
+| Piece | Code |
+| --- | --- |
+| Pure rules: which placement a strike matches, what is missing, which cells are parts, kept or interior | `libs/exile-rules/.../multiblock/form/` (`FormSpec`, `FormLayout`, `FormSearch`), tested by `FormSearchTest` |
+| The `form` block of a definition | `exile_core/multiblock/form/FormTable` (its own reload listener, beside `MultiblockTable`) |
+| Strike, form, ghosts, uses by part | `FormService`, `FormEvents`; unform in `FormUnform`; blocks `FormedPartBlock`, `FormedMasterBlock` (base `FormedBlock`, which holds the `clear` light state) |
+| Behaviours | `FormedBehaviour`, registered by definition id in `FormBehaviours`; `KeptUse` hands a part's use to a kept block |
+| Old shape scans | `FormedParts.originalState` reads a formed cell as the block it was (the kiln's and bloomery's scans use it) |
+| Drawing | `multiblock/form/client/FormedMasterRenderer`, models under `assets/exile_core/models/formed/` |
+| The hammer tag | `data/exile_core/tags/item/forming_hammers.json`; IE's own machines through `compat/ie/AnyHammerForms` |
+| Trip-hammer forge | `trip_hammer_forge.json` (3x2x3: Create shaft controller, campfire or blaze-burner hearth, encased fan for bellows, iron or steel blocks); `exile-tinkers/forge/trip/TripHammerForge`; Create speed through `compat/KineticSpeed`. The anvil stands in front of the frame as a real anvil, so hand smithing runs unchanged |
+| Kiln and bloomery | `tools/multiblocks/gen_kiln_bloomery.py` writes `kiln_1..5` (plus mirrored even sizes) and `bloomery_3..8`; `pottery/KilnForm`, `smelting/BloomeryForm` |
+| Grain silo (#2355) | `tools/multiblocks/grain_silo.py` writes `grain_silo_5/7/9` (5x5 timber tower: roof hatch fills, base chute draws, plate over the chute); `exile_core/food/silo/` (`GrainSilo`, `SiloStore`: one grain kind as a count, sealed by `Spoilage.Storage.SEALED`; `SiloPanel`: fill and age, Flow take/put/lock); grains are `#exile_core:silo_grains`. Written, not compiled |
+| Fish weir (#2354) | `fish_weir.json` (a V of stakes across kept water cells, basket controller, post plate); `exile_core/fishing/weir/` (`FishWeir`: a lift every 2 min of Tide's roll through `NightLines.roll`, river fish only, from the chunk's `TrapWater` stock, in flowing water or a river biome; `WeirBasket`; `WeirPanel`: basket, stock, next lift, Run/Hold). Written, not compiled |
+| Stoneworks yard (#2358) | `stoneworks_yard.json` (bed, mechanical saw controller, two mason tables on an andesite-casing frame; a kept Create shaft behind the saw is the drive; plate in front of the saw); `exile_core/stoneworks/` (`StoneYard`: a cut of 4 blocks at 16 RPM or more, faster with the drive; `StoneDressing`: the definition's rubble map, then the mason table's stonecutting recipes by Form; `YardStore`; `YardPanel`: Form bricks/polished/tiles, Run/Hold, Flow and Recipe). #2600: while it has work the yard loads its drive with 8 stress units per RPM (`compat/FormedStress` plus the `FormedStressMixin` on Create's kinetic block entity), so a weak drive overstresses and stalls; funnels, chutes and hoppers feed the bed and take from the tables (`YardItems`, on the general `multiblock/form/FormedItemFaces`). Written, not compiled |
+| Lumber mill (#2332) | `lumber_factory.json` (a deck of two sawhorses, a stonecutter or Create saw as the gang saw (controller), two sorting tables on a timber frame; a copper block behind the saw is the power part; plate in front of the saw); `exile_core/lumber/` (`LumberMill`: a cut of up to 4 logs every 5 s, 400 FE a log, each cut to the panel's Plan by `Milling`, planks, slabs and sticks from the log's own recipes at the crank sawmill's yield plus sawdust, stacked on the tables by species; `MillPanel`: Plan boards/slabs/sticks/mixed, Run/Hold, Flow and Recipe; `MillItems`). The general pieces: `multiblock/form/FormedEnergyFaces` (FE faces on formed cells, with `Charge`, FE kept in the machine's data) and `multiblock/form/FormedStock` (a bed of one kind plus an output table; the yard's `YardStore` has the same shape). Rules: `rules/work/Lumber.LUMBER_MILL`, `rules/work/CutPlan`. Written, not compiled |
+| Biogas digester (#2356) | `biogas_digester.json` (3x3x4 iron tank; kept barrel hatch, kept Create fluid tank dome, kept barrel outlet, so pipes and funnels reach them; valve controller with the plate); `exile_core/power/digester/` (`BiogasDigester`: draws feed from the hatch, a unit every 20 s into 250 mB of ChemLib methane and sludge, bone meal every 4; `DigesterFeed`: composter chance or `#exile_core:digester_feed`, the definition's `properties.digester`; `DigesterPanel`). #2600: digestion runs at full pace at 30 °C and slows to a tenth at 5 °C or below (the room or climate at the valve, `RoomClimates`); unformed, the undigested load drops as rot. Written, not compiled |
+| Milking parlour (#2350) | `milking_parlour.json` (a stall row, 5x2 inside; kept feeding troughs, kept barrel pail rack and kept fence gate in the back wall and front; log corner post controller with the plate); `exile_core/food/husbandry/parlour/` (`MilkingParlour`: a round every 30 s, fed adults only by `Livestock.fed`, one pail a day a milker through its own `mobInteract` with a fake hand, shearing through NeoForge `IShearable` with the rack's shears, eggs gathered from the stalls, the young put out past the creep gate; `ParlourPanel`: pails, herd fed, next round, Flow put/take). Written, not compiled |
+| Abattoir (#2352) | `abattoir.json` (a 3x3 killing floor penned by two courses of bars; kept gate, kept barrel bin between two cutting boards under a chain hook rail; iron post controller with the plate); `exile_core/food/husbandry/abattoir/` (`Abattoir`: a kill every 30 s of an adult `#exile_core:livestock` on the floor, never named, tamed, leashed or ridden, by `genericKill` so its own loot drops and no XP; `properties.abattoir.cuts` adds bone and fat; `AbattoirPanel`: stock, bin, next kill, Flow take). Written, not compiled |
+| Field gantry (#2353) | `tools/multiblocks/field_gantry.py` writes `field_gantry_5/9/13` (a plot 5 wide; girder rails, fences, a kept Create shaft drive and a kept barrel bin either side of the brass-casing head, the controller with the plate); `exile_core/soil/gantry/` (`FieldGantry`: a row a pass at 16 RPM or more, ripe crops reaped by their own drops and resown from one seed, empty cells sown from the bin; `GantryCrops` (#2606): `CropBlock`s, `#exile_core:gantry_crops` (nether wart, `#minecraft:crops`, `#c:crops`), picked plants from `#exile_core:harvest/on_use` (berry bushes stay), and stems' fruit; a cell beside a stem is left bare; `GantryPanel`: row, bin, drive, Flow take). Written, not compiled |
+| Reclaimer (#2349) | `reclaimer.json` (glass settling tank, composter drum, Create press; kept barrel inlet, kept Create fluid tank, kept barrel outlet; iron valve controller with the plate); `exile_core/soil/reclaimer/` (`Reclaimer`: draws the inlet, settles `#exile_core:sewage` into water, presses one product a cycle; `ReclaimerSpec`: `properties.reclaimer`; `ReclaimerPanel`: solids, water, charge, next, Press fertiliser or soil, Flow put). #2606: each pressing spends a quarter laser over a cycle from the charge an Enderic Laser keeps at the valve (`FormedBeams`, four pressings held); settling needs no power. Uncharged, the valve shows a missing mark with a laser arm's ghost, so reclaimers formed before this ask for a laser. Its tank pipes to any water tank in a sealed greenhouse's beds, which the hydroponic loop reads; toilets reach the inlet by hopper. Written, not compiled |
+| Hydroponic trays (#2348) | No template of their own: `exile_core:hydroponic_tray` blocks stand in a formed greenhouse's beds (`greenhouse/HydroponicTrayBlock`, `HydroponicTrays`: registered by `RegisterEvent`, a crop on an unfed tray doesn't grow, a stage spends a dose); `HydroponicLoop` runs from `GreenhouseBehaviour.serverTick` every 200 ticks, only sealed in vacuum, and doses trays from any water tank and fertiliser container in the beds. Written, not compiled |
+| Deep Bore (#2347) | `deep_bore.json` (girder legs, casing, Create drill, glass lens, kept barrel and Create tank at the foot, laser port controller in the roof, plate in front); `compat/FormedBeams` (one beam sink for the formed master, by definition; the master is in `#oritech:laser_powered`); `exile_core/geo/bore/` (`DeepBore`: a cut spends its charge, lens set and taken at the lens; `BoreSpec`: `properties.deep_bore`, lenses by Apotheosis gem id; `BorePanel`). Written, not compiled |
+| Cloning vat (#2360) | `exile/multiblocks/cloning_vat.json` (3x3, 3 high: quartz frame, glass vat round a two-high air cell, observer gene reader, kept feed barrel and iron door, laser port as controller); `critters/vat/` (`CloningVat`: a sample on the reader, a netted critter or a `gene_swab` from `Genomes`, livestock and critters only; 8 `#exile_core:clone_feed` a clone, 12 steps of `STEP_FE` beam charge through `compat/FormedBeams`; born a baby in the vat; `VatPanel`; `CloningVatGameTest`). No model yet. Written, not compiled |
+| Latex works (#2351) | `exile/multiblocks/latex_works.json` (5x3, 2 high: cauldron tank as controller, fence racks, Create press over a depot, kept water tank and intake and output barrels); `latex/` (`LatexWorks`: hang a batch a rack cell from 4 latex and 250 mB water, dry `dry_ticks`, press a plastic sheet each for `fe_per_sheet` (1,000 FE) from the copper power block behind the press, each latex's bowl back into the output barrel (#2618); `properties.latex_works`; `LatexPanel`; `LatexWorksGameTest`). No model yet. Written, not compiled |
+| Evaporation tower (#2341) | `tools/multiblocks/evaporation_tower.py` writes `evaporation_tower_4/6/8` (3x3: industrial-iron base round a kept hearth, copper-casing inlet valve as controller, glass stages over an open shaft, the first stage's front the plate, iron cap with the outlet valve); `exile_core/chemistry/evaporation/` (`EvaporationTower`: a cycle a second boils `Evaporation.rate` of the brine held, 25 mB a stage a heat rung, a salt a bucket and a lithium dust every four to the outlet; `TowerHeat`: Exile's `Heat` or Create's burner heat at the hearth; `TowerFaces`; `TowerPanel`: brine, heat, outlet, Run/Hold, Flow). The general pieces: `multiblock/form/FormedFluidFaces` (fluid faces on formed cells, with `Tank`, one fluid kept in the machine's data, in, out or both) and `multiblock/form/FormedTableFace` (a `FormedStock` table as a give-only item face). Rules: `rules/work/Evaporation`. No model yet. Written, not compiled |
+| Greenhouse | `tools/multiblocks/greenhouse.py` writes `greenhouse_5x5/7x7/9x9` (a kept cauldron cistern in the front wall); rule `exile-rules/Greenhouse`; `exile_core/greenhouse/` (`Greenhouses.climate` is the one hook crops ask, from `FieldWater.frostHolds` and the Serene Seasons fertility mixin). `GreenhouseParts`: the cistern wets dry bed farmland, smoke at a lit stove, and the house judges the grow room's LIT, SEALED and FILTERED from its own beds and doors (`GrowRooms.installFormed`), so the Act 6 and 7 rungs need no room scan; `GreenhouseLadderGameTest` forms it by a real strike (#2381). Written, not compiled |
+
+## Rules held
+
+- **Skeuomorphic first, point at the part:** a formed machine's hand verbs are used at the part you look at, with no
+  sneak modes. Its **control part** (a plate on the model, gauges in the world) opens its panel (Ian, 2026-12-06,
+  docs/multiblock-look-and-panels.md, #2552). Every formed machine has its own art in its era's look (#2546).
+- **One mod per job:** IE keeps its kept machines, Create its contraptions, rooms their rooms. The form step is one
+  framework that serves every consumer.
+- **Lean:** five tiers that already exist get a shape, and no new stations are added.
+- **Soft gates:** an unformed tier 4 works as tier 3.
+- **Performance:** formed machines tick one block entity and stop shape-watching.

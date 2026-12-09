@@ -1,0 +1,142 @@
+package com.cybersicilian.exile_core.dressing;
+
+import com.cybersicilian.exile.rules.work.Dressing;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.work.Worker;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * The ore ladder's dressing rungs (docs/progression/processing-ladders.md, ore; #2336), with yields measured against
+ * Create's own recipes through {@link Dressing}'s rungs: raw iron spalls on the stone into one crushed iron and a gravel
+ * after four blows and wears the hammer; a crushed iron rocks out into what fan washing guarantees (nine nuggets), only
+ * with water beside the box; two raw iron fed to the stamp mill through its handler come out of the tray as two crushed
+ * and two gravel. Worked by a townsperson-style worker, so no calories enter. Create supplies the recipes and the crushed
+ * ore: a run without it, or without a forming hammer, skips with a warning.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class DressingGameTest {
+    private static final BlockPos AT = new BlockPos(3, 2, 3);
+    private static final BlockPos WORKER = new BlockPos(1, 2, 1);
+
+    private DressingGameTest() {}
+
+    private static Worker worker(GameTestHelper helper, List<ItemStack> got) {
+        Villager body = helper.spawnWithNoFreeWill(EntityType.VILLAGER, WORKER);
+        return Worker.mob(body, skill -> 1, s -> {
+            got.add(s.copy());
+            return ItemStack.EMPTY;
+        });
+    }
+
+    private static int count(List<ItemStack> stacks, Item item) {
+        return stacks.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** False (and the test passed as skipped) when Create's crushing recipe for raw iron is not loaded. */
+    private static boolean createLoaded(GameTestHelper helper) {
+        if (OreDressing.breaks(helper.getLevel(), new ItemStack(Items.RAW_IRON))) return true;
+        ExileCore.LOGGER.warn("Dressing GameTest skipped: no create:crushing recipe for raw iron (Create not loaded)");
+        helper.succeed();
+        return false;
+    }
+
+    @GameTest(template = "room7")
+    public static void rawOreSpallsIntoCrushedOreAndGangue(GameTestHelper helper) {
+        if (!createLoaded(helper)) return;
+        Optional<ItemStack> found = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        if (found.isEmpty()) {
+            ExileCore.LOGGER.warn("Dressing GameTest skipped: no item in #exile_core:forming_hammers");
+            helper.succeed();
+            return;
+        }
+        ItemStack hammer = found.get();
+        helper.setBlock(AT, DressingRegistry.SPALLING_STONE.get().defaultBlockState());
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(AT);
+        List<ItemStack> got = new ArrayList<>();
+        Worker who = worker(helper, got);
+        ItemStack crushed = OreDressing.handBroken(level, new ItemStack(Items.RAW_IRON));
+        helper.assertTrue(!SpallingStoneBlock.lay(level, pos, new ItemStack(Items.COBBLESTONE), who), "cobblestone is no ore");
+        ItemStack ores = new ItemStack(Items.RAW_IRON, 2);
+        helper.assertTrue(SpallingStoneBlock.lay(level, pos, ores, who), "the ore goes on the stone");
+        helper.assertTrue(!SpallingStoneBlock.lay(level, pos, ores, who), "one ore at a time");
+        helper.assertTrue(ores.getCount() == 1, "the ore left the hand");
+        for (int i = 0; i < Dressing.SPALLING.strokes(); i++) helper.assertTrue(SpallingStoneBlock.strike(level, pos, hammer, who), "blow " + i);
+        int want = Dressing.SPALLING.yield(crushed.getCount());
+        helper.assertTrue(count(got, crushed.getItem()) == want, "crushed ore " + want + ", got " + count(got, crushed.getItem()));
+        helper.assertTrue(count(got, Items.GRAVEL) == Dressing.SPALLING.byproducts(), "a gravel of gangue");
+        helper.assertTrue(!hammer.isDamageableItem() || hammer.getDamageValue() == 1, "the hammer wore by one");
+        helper.assertTrue(!SpallingStoneBlock.strike(level, pos, hammer, who), "nothing left to strike");
+        helper.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void theRockerBoxWashesOnlyBesideWater(GameTestHelper helper) {
+        if (!createLoaded(helper)) return;
+        helper.setBlock(AT, DressingRegistry.ROCKER_BOX.get().defaultBlockState());
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(AT);
+        List<ItemStack> got = new ArrayList<>();
+        Worker who = worker(helper, got);
+        ItemStack crushed = OreDressing.handBroken(level, new ItemStack(Items.RAW_IRON));
+        ItemStack heavy = OreDressing.handWashed(level, crushed);
+        helper.assertTrue(!heavy.isEmpty(), "crushed iron washes at Create's fan");
+        helper.assertTrue(!RockerBoxBlock.tip(level, pos, new ItemStack(Items.RAW_IRON), who), "raw ore is spalled first");
+        helper.assertTrue(RockerBoxBlock.tip(level, pos, crushed.copyWithCount(1), who), "the crushed ore goes in");
+        helper.assertTrue(!RockerBoxBlock.rock(level, pos, who), "a dry box doesn't wash");
+        helper.setBlock(AT.east(), Blocks.WATER.defaultBlockState());
+        for (int i = 0; i < Dressing.ROCKER_BOX.strokes(); i++) helper.assertTrue(RockerBoxBlock.rock(level, pos, who), "rock " + i);
+        int want = Dressing.ROCKER_BOX.yield(heavy.getCount());
+        helper.assertTrue(count(got, heavy.getItem()) == want, "the heavy fraction " + want + ", got " + count(got, heavy.getItem()));
+        helper.assertTrue(!RockerBoxBlock.rock(level, pos, who), "nothing left to rock");
+        helper.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void theStampMillCrushesAFedStack(GameTestHelper helper) {
+        if (!createLoaded(helper)) return;
+        helper.setBlock(AT, DressingRegistry.CRANK_STAMP_MILL.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        CrankStampMillBlockEntity mill = (CrankStampMillBlockEntity) helper.getBlockEntity(AT);
+        IItemHandler side = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(AT), Direction.UP);
+        if (side == null) throw new IllegalStateException("the stamp mill has no item handler");
+        ItemStack crushed = OreDressing.handBroken(helper.getLevel(), new ItemStack(Items.RAW_IRON));
+        helper.assertTrue(side.insertItem(0, new ItemStack(Items.STICK), false).getCount() == 1, "sticks don't go in the box");
+        helper.assertTrue(side.insertItem(0, new ItemStack(Items.RAW_IRON, 2), false).isEmpty(), "two ores go in");
+        helper.assertTrue(side.insertItem(1, new ItemStack(Items.RAW_IRON), false).getCount() == 1, "nothing goes into the tray");
+        helper.assertTrue(helper.getBlockState(AT).getValue(CrankStampMillBlock.LOADED), "the box shows its load");
+        List<ItemStack> got = new ArrayList<>();
+        Worker who = worker(helper, got);
+        for (int i = 0; i < 2 * Dressing.CRANK_STAMP_MILL.strokes(); i++) helper.assertTrue(mill.stroke(who, ItemStack.EMPTY), "turn " + i);
+        helper.assertTrue(!mill.stroke(who, ItemStack.EMPTY), "an empty box doesn't turn");
+        helper.assertTrue(side.extractItem(0, 64, false).isEmpty(), "ore never comes out through the handler");
+        List<ItemStack> tray = new ArrayList<>();
+        for (int i = 1; i < side.getSlots(); i++) tray.add(side.extractItem(i, 64, false));
+        int want = 2 * Dressing.CRANK_STAMP_MILL.yield(crushed.getCount());
+        helper.assertTrue(count(tray, crushed.getItem()) == want, "crushed ore " + want + ", got " + count(tray, crushed.getItem()));
+        helper.assertTrue(count(tray, Items.GRAVEL) == 2 * Dressing.CRANK_STAMP_MILL.byproducts(), "a gravel an ore");
+        helper.assertTrue(!helper.getBlockState(AT).getValue(CrankStampMillBlock.LOADED), "the box is bare again");
+        helper.succeed();
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "_comment": "Stores and fences (docs/crime/stores.md), fired by Exile Commons' law/fence. A sale to a fence: level is the copper paid by hundreds (at most 8). A wash: the fence scrubs an owner's mark off for a fee (Fencing 45).",
+  "exile_commons:fence_sale": { "skill": "fencing", "xp": 3, "per_level": 2 },
+  "exile_commons:fence_wash": { "skill": "fencing", "xp": 5 }
+}

@@ -1,0 +1,31 @@
+{
+  "energia": 1200,
+  "entradas": [
+    {
+      "count": 24,
+      "tag": "c:plates/titanium"
+    },
+    {
+      "count": 24,
+      "tag": "c:plates/steel"
+    },
+    {
+      "count": 16,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 16,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 8,
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "resultado": {
+    "cohete": "celestech:minero",
+    "parte": "propulsion"
+  },
+  "tier": 1,
+  "type": "celestech:astillero"
+}

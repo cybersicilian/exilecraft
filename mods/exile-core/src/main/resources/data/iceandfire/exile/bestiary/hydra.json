@@ -1,0 +1,14 @@
+{
+  "entity": "iceandfire:hydra",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "iceandfire:hydra_cave"
+  ],
+  "drops": "iceandfire:entities/hydra",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.hydra.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.hydra.behaviour"
+}

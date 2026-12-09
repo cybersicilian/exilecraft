@@ -2,7 +2,7 @@
   "entity": "exile_frontier:foundry_keeper",
   "kind": "boss",
   "act": 4,
-  "level": 40,
+  "level": 400,
   "habitat": ["exile_frontier:sunken_foundry"],
   "drops": "exile_frontier:entities/foundry_keeper",
   "weaknesses": ["blunt", "cold"],

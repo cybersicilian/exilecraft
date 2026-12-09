@@ -66,6 +66,11 @@ Changes:
   gear is gone and the echo shard has Hushed); the warden carapace keeps the ancient compass. Alex's Caves' heavyweight
   (Wrecking), corrodent teeth (Burrowing) and shadow silk (Shrouded) and Aquamirae's abyssal amethyst (Abyssal Sight)
   are the same kind of modifier; `material-roles.md` has each verb.
+- **Sculk still spreads without XP** (#1491): a sculk catalyst listens for a mob's death game event and reads the
+  mob's XP reward (`getExperienceReward`) itself, then marks it consumed, so no orb is ever made. Rule 8 cancels orbs
+  as they join the level (`VanillaXpRemoval`), after that point, so catalysts and ancient cities spread as in vanilla.
+  A kill beside a catalyst therefore feeds the sculk, not a nearby Experience Lantern. GameTest:
+  `VanillaXpRemovalGameTest.sculkCatalystSpreadsOnAMobDeath`.
 - **Ores:** the Otherside's gloomslate and sculk-stone ores drop vanilla raw ores and exist only in that dimension, so
   `exile-ores` stays the one Overworld ore table.
 - Building blocks (echo and bloom woods, the gloomslate, sculk stone and grime palettes, soundproof glass) are decor

@@ -23,11 +23,15 @@ final class FakeLedger implements SimWire {
     final Map<String, Fault> faults = new HashMap<>();
     final Map<Integer, List<String>> deedsOf = new TreeMap<>();
     final Map<String, Integer> deeds = new LinkedHashMap<>();
+    /** The report each season was turned on, as sent. */
+    final Map<Integer, String> reportOf = new TreeMap<>();
     private final TreeMap<Integer, RealmState> states = new TreeMap<>();
     int worlds;
     int turn;
     int until;
     int oldest;
+    /** The season a history stops at, as a module that panics there would leave it; -1 for none. */
+    int stuckAt = -1;
     private int shown = -1;
 
     @Override
@@ -46,7 +50,7 @@ final class FakeLedger implements SimWire {
                 worlds++;
                 until = 4;
                 RealmState s = RealmFixture.setup(1, 12).genesis();
-                for (states.put(0, s); turn < until; ) states.put(++turn, s = Apply.fold(s, List.of()));
+                for (states.put(0, s); turn < until && turn != stuckAt; ) states.put(++turn, s = Apply.fold(s, List.of()));
             }
             case "open" -> {
                 int to = (int) args.get(1);
@@ -70,6 +74,7 @@ final class FakeLedger implements SimWire {
                         if (t == at) read.add(id);
                     });
                     deedsOf.put(to, read);
+                    reportOf.put(to, (String) args.get(2));
                     states.put(to, Apply.fold(states.get(turn), List.of()));
                     turn = to;
                 }

@@ -7,8 +7,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
- * First Aid New's pain shader (blur), red edge and wash, and the medicines' colour shader at 30% of what it ships, the
- * adrenaline display's share. First Aid only turns them on or off. Wounds aren't fear, so Bravery leaves them.
+ * First Aid New's pain shader (blur) and the medicines' colour shader at 30% of what it ships, the adrenaline
+ * display's share. First Aid only turns them on or off. Wounds aren't fear, so Bravery leaves them. The red edge and
+ * wash went with the rest of First Aid's overlays ({@code StatusOverlayMixin}).
  */
 @Mixin(targets = "ichttt.mods.firstaid.client.PainVisualEffectsController")
 abstract class PainDisplayMixin {
@@ -18,10 +19,6 @@ abstract class PainDisplayMixin {
     @ModifyExpressionValue(method = "updateBlurStrength", require = 0,
             at = @At(value = "CONSTANT", args = "floatValue=0.18"))
     private float exile$blur(float peak) { return peak * EXILE$SHARE; }
-
-    @ModifyArg(method = "renderOverlay", index = 3, require = 0, at = @At(value = "INVOKE",
-            target = "Lichttt/mods/firstaid/client/PainVisualEffectsController;renderRedPulseVignette(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
-    private float exile$redEdge(float intensity) { return intensity * EXILE$SHARE; }
 
     /** Morphine's saturation comes in six baked steps, so the strength that picks the step is what softens. */
     @ModifyArg(method = "updateEffect", index = 0, require = 0, at = @At(value = "INVOKE",

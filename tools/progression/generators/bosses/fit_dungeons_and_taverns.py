@@ -42,7 +42,7 @@ NS = "nova_structures"
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/bosses.csv")
 REPORT = os.path.join(HERE, "fit_dungeons_and_taverns.json")
-BAND = ["1-5", "5-12", "12-20", "20-28", "28-36", "36-45", "45-55", "55-65", "65-75"]
+BAND = ["1-50", "50-120", "120-200", "200-280", "280-360", "360-450", "450-550", "550-650", "650-750"]
 CMT = "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): "
 
 # ------------------------------------------------------------------------------------------------ policy

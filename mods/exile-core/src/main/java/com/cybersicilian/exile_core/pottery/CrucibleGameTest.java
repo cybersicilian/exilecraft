@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -61,7 +62,7 @@ public final class CrucibleGameTest {
                     || held.has(PotteryRegistry.MOLTEN.get())) {
                 helper.fail("Pour did not produce a copper pick head and consume 180 mB: " + cast); return;
             }
-            helper.runAfterDelay(410, () -> {
+            helper.runAfterDelay(450, () -> {   // 30 ticks for 180 mB to run in, then 400 to cool
                 if (mould.hot()) { helper.fail("Casting did not cool"); return; }
                 mould.open(player);
                 boolean found = player.getInventory().items.stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s, cast));
@@ -69,5 +70,26 @@ public final class CrucibleGameTest {
                 helper.succeed();
             });
         });
+    }
+
+    /** Twin Cast (#2421): a crucible holding twice the mould's metal casts two pick heads in one pour. */
+    @GameTest(template = "empty")
+    public static void twinCastPoursTwoParts(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("tconstruct")) {
+            helper.succeed(); // the pick head mould casts a Tinkers part; run with -PwithTinkers
+            return;
+        }
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, PotteryRegistry.PICK_HEAD_MOULD.get());
+        MouldBlockEntity mould = (MouldBlockEntity) helper.getBlockEntity(at);
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.fromString("b0d1e000-0000-4000-8000-000000002421"), "twin_cast_test"));
+        ExileXp.of(player).progress().restorePerk(MouldBlockEntity.TWIN_CAST);
+        ItemStack held = new ItemStack(PotteryRegistry.CRUCIBLE_ITEM.get());
+        held.set(PotteryRegistry.MOLTEN.get(), new Molten(ResourceLocation.parse("tconstruct:molten_copper"), 360));
+        mould.pour(player, held);
+        helper.assertTrue(mould.cast().getCount() == 2, "Twin Cast should give two pick heads; got " + mould.cast());
+        helper.assertTrue(!held.has(PotteryRegistry.MOLTEN.get()), "both castings' metal should be spent");
+        helper.succeed();
     }
 }

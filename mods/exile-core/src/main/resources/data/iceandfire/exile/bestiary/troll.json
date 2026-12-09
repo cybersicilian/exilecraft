@@ -1,0 +1,13 @@
+{
+  "entity": "iceandfire:troll",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "#iceandfire:entity_gen/troll"
+  ],
+  "weaknesses": [
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.troll.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.troll.behaviour"
+}

@@ -26,6 +26,9 @@ import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.folk.WordHooks;
+import com.cybersicilian.exile_legends.realm.RealmLore;
+import com.cybersicilian.exile_legends.realm.RealmRumours;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
 import com.cybersicilian.exile_legends.reeve.ReeveHooks;
@@ -37,13 +40,13 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** What each talk option does (#674). Every choice is checked again here: the client only names it. */
 public final class TalkActions {
@@ -81,26 +84,6 @@ public final class TalkActions {
                 c.person().relationship(me));
     }
 
-    /** Sneak-use on a townsperson: offer what can be said to them now. False when they aren't a townsperson. */
-    public static boolean open(ServerPlayer player, Entity target) {
-        Optional<Ctx> c = ctx(player, target);
-        if (c.isEmpty()) return false;
-        if (c.get().folk().refuses(Characters.id(player), c.get().day())) {
-            Cue.no(player, target);
-            return true;
-        }
-        List<String> ids = TalkRules.visible(TalkBook.options(), facts(c.get())).stream().map(TalkRules.Option::id).toList();
-        PacketDistributor.sendToPlayer(player, new TalkNet.Open(target.getId(), c.get().folk().name, ids));
-        return true;
-    }
-
-    public static void choose(ServerPlayer player, TalkNet.Choose msg) {
-        Entity target = player.serverLevel().getEntity(msg.entity());
-        if (target == null || target.distanceToSqr(player) > 64) return;
-        Optional<Ctx> found = ctx(player, target);
-        found.ifPresent(c -> run(c, msg.option()));
-    }
-
     /** Runs {@code option} if it may be said now; what they answer goes to the context's voice. */
     private static void run(Ctx c, String option) {
         ServerPlayer player = c.player();
@@ -112,7 +95,10 @@ public final class TalkActions {
             case "chat" -> {
                 // Talking it over heads off a break (#1720), theirs or the fight they are in; else they say what's on their mind.
                 if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {
-                    c.voice().accept(FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+                    // What they know you did comes first (§ Word gets around), then what is on their mind.
+                    c.voice().accept(WordHooks.say(c.server(), c.folk(), Characters.id(player), c.day())
+                            .orElseGet(() -> FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day(),
+                                    Characters.id(player), FolkHooks.players(c.server())))));
                 }
             }
             case "town" -> town(c);
@@ -184,6 +170,17 @@ public final class TalkActions {
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
         if (tale(c)) return;
+        long teller = c.target().getUUID().getLeastSignificantBits();
+        BlockPos at = c.found().town().center;
+        // The world turn's news, pinned once heard (#1423); else the world's old stories (#1658): what folk say of
+        // the lord of these lands, or a story of a place near, by turns from one teller to the next.
+        Optional<Component> rumour = RealmRumours.tell(c.player(), at, teller)
+                .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))
+                        : RealmRumours.story(c.player(), at, teller).or(() -> RealmLore.talk(c.player(), at)));
+        if (rumour.isPresent()) {
+            c.voice().accept(rumour.get());
+            return;
+        }
         SettlementData.Town here = c.found().town();
         List<SettlementData.Town> others = new ArrayList<>();
         SettlementData.get(c.server()).towns().forEach(t -> {

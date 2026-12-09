@@ -2,7 +2,7 @@
   "entity": "species:stackatick",
   "kind": "monster",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#c:is_badlands",
     "#c:is_savanna"

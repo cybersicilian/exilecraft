@@ -1998,10 +1998,10 @@
     },
     {
       "id": "goety:dark_altar_end_stone",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 55,
       "station": "goety:dark_altar"
     },
     {
@@ -5532,10 +5532,10 @@
     },
     {
       "id": "goety:pedestal_end_stone",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 55,
       "station": "goety:dark_altar"
     },
     {
@@ -8080,10 +8080,10 @@
     },
     {
       "id": "goety:sonic_boom_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -8694,10 +8694,10 @@
     },
     {
       "id": "goety:thunderbolt_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "goety:dark_altar"
     },
     {

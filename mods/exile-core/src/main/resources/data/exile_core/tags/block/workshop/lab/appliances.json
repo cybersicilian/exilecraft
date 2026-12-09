@@ -5,6 +5,7 @@
     "#exile_core:workshop/lab/hearth",
     "#exile_core:workshop/lab/retort",
     "#exile_core:workshop/lab/cupel",
+    "#exile_core:workshop/lab/electrolysis",
     "#exile_core:workshop/lab/storage",
     "#exile_core:workshop/lab/vent",
     "#minecraft:campfires",

@@ -1,6 +1,7 @@
 {
   "skill": "carousing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Carousing. Your liver has filed a formal complaint.",
   "trained_by": "drinking alcohol, especially in company at a tavern",
   "stations": "None",
@@ -10,14 +11,19 @@
   },
   "bonuses": [
     {
-      "stat": "carousing.drink_effect_duration",
-      "at99": 0.4,
-      "text": "drink effect duration"
+      "stat": "carousing.drink_speed",
+      "at99": 0.6,
+      "text": "drinking speed for strong drink",
+      "kind": "use_speed",
+      "items": "#exile_core:drinks/alcoholic"
     },
     {
       "stat": "carousing.hangover_length",
-      "at99": 0.4,
-      "text": "less hangover length"
+      "at99": 0.6,
+      "text": "less time drunk and hung over",
+      "kind": "effect_time",
+      "effects": "#exile_core:drunk",
+      "per": -1
     }
   ],
   "unlocks": [
@@ -47,31 +53,41 @@
           "id": "toast",
           "name": "Toast",
           "text": "raise a mug and everyone drinking within 8 blocks gets your drink's effect too",
-          "level": 15
+          "level": 5,
+          "needs": "a drink",
+          "how": "Raise a mug and everyone drinking within 8 blocks gets your drink's effect too."
         },
         {
           "id": "on_the_house",
           "name": "On the House",
           "text": "each tavern pours you one free drink a day",
-          "level": 30
+          "level": 25,
+          "needs": "a tavern",
+          "how": "Ask a tavern keeper for your free drink of the day."
         },
         {
           "id": "belch",
           "name": "Belch",
           "text": "clears your nausea and sends chickens running",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Belch to clear your nausea and send chickens running."
         },
         {
           "id": "drinking_contest",
           "name": "Drinking Contest",
           "text": "challenge a townsfolk: win their purse or a rumour; lose and wake up somewhere odd",
-          "level": 70
+          "level": 65,
+          "needs": "a drink",
+          "how": "Challenge a townsperson to a drinking contest for their purse or a rumour."
         },
         {
           "id": "last_one_standing",
           "name": "Last One Standing",
           "text": "the morning after, your hangover goes to whoever drank with you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the morning after, your hangover goes to whoever drank with you."
         }
       ]
     }

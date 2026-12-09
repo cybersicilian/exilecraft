@@ -1,6 +1,7 @@
 {
   "skill": "watchkeeping",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Watchkeeping. You stared at the horizon all night. It stared back.",
   "trained_by": "standing watch at night on walls, towers and roofs near a town",
   "stations": "None",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "watchkeeping.night_sight_high",
-      "at99": 0.3,
-      "text": "night sight from high ground"
-    },
-    {
-      "stat": "watchkeeping.guards_rota_tire",
-      "at99": 0.3,
-      "text": "guards on your rota tire slower"
+      "stat": "watchkeeping.night_watch",
+      "at99": 0.45,
+      "text": "damage to hostiles at night",
+      "kind": "damage",
+      "when": [
+        "night",
+        "hostile"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +48,41 @@
           "id": "night_shift",
           "name": "Night Shift",
           "text": "a night on watch counts as rest at dawn",
-          "level": 15
+          "level": 5,
+          "needs": "a wall, tower or roof near a town",
+          "how": "Stand watch on a wall, tower or roof near a town at night to count it as rest at dawn."
         },
         {
           "id": "alarm_line",
           "name": "Alarm Line",
           "text": "string a line at the town's edge that rings a bell when crossed",
-          "level": 30
+          "level": 25,
+          "needs": "string and a bell",
+          "how": "String a line at the town's edge that rings a bell when crossed."
         },
         {
           "id": "wake_the_town",
           "name": "Wake the Town",
           "text": "when you spot a raid first, every townsfolk gets indoors before it arrives",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: when you spot a raid first, every townsperson gets indoors before it arrives."
         },
         {
           "id": "tracks_at_dawn",
           "name": "Tracks at Dawn",
           "text": "after a night on watch, you see where each hostile came from, back to its source",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: after a night on watch, you see where each hostile came from."
         },
         {
           "id": "never_surprised",
           "name": "Never Surprised",
           "text": "a town you watch can't be raided by surprise: every raid shows itself a minute out",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a town you watch shows every raid a minute out."
         }
       ]
     }

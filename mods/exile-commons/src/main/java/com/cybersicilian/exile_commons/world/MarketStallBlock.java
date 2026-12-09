@@ -1,8 +1,14 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.part.Part;
+import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.shop.ShopValues;
+import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -23,77 +29,149 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** A physical market counter. Coins placed on top pay for the selected good. */
-public final class MarketStallBlock extends Block {
-    public static final IntegerProperty SELECTION = IntegerProperty.create("selection", 0, 15);
+/**
+ * A market counter (#1838): the merchant's goods stand on its six trays, three to a step, and its blind is down while no
+ * merchant keeps it. Point at a tray to ask that good's price; with beads piled on the counter, the same use buys it and
+ * hands back the change. Hold a good to it to sell; goods that bear an owner's mark are refused with a knock and a word
+ * from the merchant (docs/crime/stores.md). Use a book and quill on it to copy the town's prices onto a sheet of paper
+ * from your pack, a price slip (#2125, {@code economy/PriceSlips}).
+ */
+public final class MarketStallBlock extends FacingEntityBlock implements Part.Parted {
+    public static final com.mojang.serialization.MapCodec<MarketStallBlock> CODEC = simpleCodec(MarketStallBlock::new);
+    /** The trays, left to right as you face it: the lower step's three, then the upper's. */
+    static final int TRAYS = 6;
+    private static final List<Part> PARTS;
 
-    public MarketStallBlock(Properties properties) {
-        super(properties);
-        registerDefaultState(stateDefinition.any().setValue(SELECTION, 0));
+    static {
+        List<Part> trays = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) trays.add(Part.of("tray_" + i, 15 - 5 * i - 4, 4, 0, 15 - 5 * i, 6, 4));
+        for (int i = 0; i < 3; i++) trays.add(Part.of("tray_" + (3 + i), 15 - 5 * i - 4, 9, 4, 15 - 5 * i, 11, 7));
+        PARTS = List.copyOf(trays);
     }
 
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(SELECTION);
+    public MarketStallBlock(Properties properties) { super(net.minecraft.world.phys.shapes.Shapes.block(), properties); }
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return CODEC; }
+
+    @Override
+    public List<Part> parts(BlockState state) { return PARTS; }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new MarketStallBlockEntity(pos, state); }
+
+    @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+            Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, CommonsRegistries.MARKET_STALL_ENTITY.get(), MarketStallBlockEntity::serverTick);
+    }
+
+    /** The goods the merchant sells, in tray order. */
+    static List<ShopLots.Lot> goods(ServerLevel server, TownspersonEntity merchant) {
+        return TownShop.open(server, merchant.getUUID()).lots().values().stream()
+                .filter(l -> l.side() == ShopLots.Side.SELLS).sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity))
+                .limit(TRAYS).toList();
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        int tray = Part.at(state, pos, hit.getLocation()).map(p -> p.name().startsWith("tray_") ? Integer.parseInt(p.name().substring(5)) : -1)
+                .orElse(-1);
+        if (tray < 0) return InteractionResult.SUCCESS;
         TownspersonEntity merchant = merchant(server, pos);
-        if (merchant == null || merchant.checkRefusal(server, player)) return InteractionResult.SUCCESS;
-        List<ShopLots.Lot> goods = TownShop.open(server, merchant.getUUID()).lots().values().stream()
-                .filter(l -> l.side() == ShopLots.Side.SELLS).sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity)).toList();
-        if (goods.isEmpty()) return InteractionResult.SUCCESS;
-        int selection = state.getValue(SELECTION) % goods.size();
-        if (player.isShiftKeyDown()) {
-            selection = (selection + 1) % Math.min(16, goods.size());
-            level.setBlock(pos, state.setValue(SELECTION, selection), 3);
-        }
-        Commodity commodity = DailyTick.goods.get(goods.get(selection).commodity()).orElse(null);
+        if (merchant == null) return no(player, pos, Why.EMPTY);   // blind down: nobody keeps the stall (#2549)
+        if (merchant.checkRefusal(server, player)) return InteractionResult.SUCCESS;
+        List<ShopLots.Lot> goods = goods(server, merchant);
+        if (tray >= goods.size()) return no(player, pos, Why.EMPTY);   // an empty tray
+        Commodity commodity = DailyTick.goods.get(goods.get(tray).commodity()).orElse(null);
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
         double factor = factor(town, merchant, player);
-        long price = Math.max(1, Math.round(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor));
+        boolean exact = com.cybersicilian.exile_core.skills.Precision.exactChange(player);   // Exact Change (#2141)
+        long price = Market.charged(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor, exact);
         quote(merchant, player, pos, commodity, price, (int) town.settlement.market.stock(commodity.id()));
-        if (player.isShiftKeyDown()) return InteractionResult.SUCCESS;
         BlockState pile = level.getBlockState(pos.above());
         if (!(pile.getBlock() instanceof CoinPileBlock coins)) return InteractionResult.SUCCESS;
         long offered = (long) pile.getValue(CoinPileBlock.COINS) * coins.kind.value;
-        Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered);
-        if (trade.units() == 0) return InteractionResult.SUCCESS;
+        Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered, exact);
+        if (trade.units() == 0) {
+            // sold out, or too few beads on the counter: the bead it wants more of shows over the pile (#2549)
+            if (town.settlement.market.stock(commodity.id()) < 1) return no(player, pos, Why.EMPTY);
+            if (player instanceof ServerPlayer sp) {
+                Cue.no(sp, pos.above(), Why.MISSING, new ItemStack(CommonsRegistries.coin(coins.kind)));
+            }
+            return InteractionResult.SUCCESS;
+        }
         level.removeBlock(pos.above(), false);
         TownShop.goods(commodity.id()).ifPresent(item -> drop(level, pos, new ItemStack(item, trade.units())));
         change(level, pos, offered - trade.coins());
         traded(server, town, merchant, player);
+        com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
         return InteractionResult.SUCCESS;
     }
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
+        // an empty hand points at a tray: that is useWithoutItem's (the game calls this first, with the empty stack)
+        if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.getItem() instanceof CoinItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel server)) return ItemInteractionResult.SUCCESS;
+        if (stack.is(net.minecraft.world.item.Items.WRITABLE_BOOK) && player instanceof ServerPlayer sp) {
+            // a book and quill copies the town's prices onto a sheet of paper (#2125)
+            SettlementData.get(server.getServer()).townAt(server, pos).ifPresentOrElse(
+                    town -> com.cybersicilian.exile_commons.economy.PriceSlips.copy(server, sp, town, pos),
+                    () -> Cue.no(sp, pos, Why.PLACE));
+            return ItemInteractionResult.SUCCESS;
+        }
         TownspersonEntity merchant = merchant(server, pos);
         var commodity = EconomyData.commodityFor(stack);
-        if (merchant == null || commodity.isEmpty() || merchant.checkRefusal(server, player)) return ItemInteractionResult.SUCCESS;
-        var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
-        if (town == null || commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return ItemInteractionResult.SUCCESS;
-        Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
-                town.settlement.target(commodity.get()), factor(town, merchant, player));
-        if (trade.units() > 0) {
-            stack.shrink(trade.units());
-            change(level, pos, trade.coins());
-            traded(server, town, merchant, player);
+        if (merchant == null) return itemNo(player, pos, Why.EMPTY);   // nobody keeps the stall (#2549)
+        if (commodity.isEmpty()) return itemNo(player, pos, Why.WRONG_TOOL);   // no good the market deals in
+        if (merchant.checkRefusal(server, player)) return ItemInteractionResult.SUCCESS;
+        if (Law.stolen(stack)) {
+            refuseStolen(merchant, player, pos, stack);
+            return ItemInteractionResult.SUCCESS;
         }
+        var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
+        if (town == null) return ItemInteractionResult.SUCCESS;
+        // a good above the town's tier: this place doesn't trade in it yet (#2549)
+        if (commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return itemNo(player, pos, Why.PLACE);
+        Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
+                town.settlement.target(commodity.get()), factor(town, merchant, player),
+                com.cybersicilian.exile_core.skills.Precision.exactChange(player));   // Exact Change (#2141)
+        if (trade.units() == 0) return itemNo(player, pos, Why.EMPTY);   // the town's purse can't pay for one
+        stack.shrink(trade.units());
+        change(level, pos, trade.coins());
+        traded(server, town, merchant, player);
+        com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
         return ItemInteractionResult.SUCCESS;
     }
 
-    private static TownspersonEntity merchant(ServerLevel level, BlockPos pos) {
+    /** The stall won't, and why: the knock and mark at the counter, for the player who tried. */
+    private static InteractionResult no(Player player, BlockPos pos, Why why) {
+        if (player instanceof ServerPlayer sp) Cue.no(sp, pos, why);
+        return InteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult itemNo(Player player, BlockPos pos, Why why) {
+        no(player, pos, why);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    /** An honest stall won't buy marked goods: the merchant says so, the counter knocks, and the Diary notes who will. */
+    private static void refuseStolen(TownspersonEntity merchant, Player player, BlockPos pos, ItemStack stack) {
+        Cue.say(merchant, Component.translatable("exile_commons.stall.stolen"));
+        if (!(player instanceof ServerPlayer sp)) return;
+        Cue.no(sp, pos, Why.TURNED);
+        ExileHints.fire(sp, ShopValues.STOLEN_REFUSED, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                com.cybersicilian.exile_core.hints.HintTip.Where.of(merchant));   // the card stands by the merchant
+    }
+
+    static TownspersonEntity merchant(ServerLevel level, BlockPos pos) {
         return level.getEntitiesOfClass(TownspersonEntity.class, new AABB(pos).inflate(3)).stream()
                 .filter(p -> !p.isSleeping()).min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5))).orElse(null);
     }

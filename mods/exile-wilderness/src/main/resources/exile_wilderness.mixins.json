@@ -5,19 +5,23 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MapInkMixin",
-    "RingStructureMixin",
-    "RingStructureCheckMixin",
     "DryLandMixin",
     "SporeCowMixin",
     "SporeCowShearMixin",
-    "LogStrapTemplateMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",
     "SeaCoordinateMixin",
     "StreamFlowMixin",
+    "SurfaceWaterFishMixin",
+    "FallEndMixin",
+    "CloudLineMixin",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker"
+  ],
+  "client": [
+    "FallMistMixin",
+    "OwnCloudsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

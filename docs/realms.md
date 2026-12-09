@@ -158,6 +158,59 @@ Travelling merchants already show this trade near players. Three additions give 
 Inflation, the coin rules and "coins can't be made" stay as they are. Tithes and tolls are the new sinks and
 transfers.
 
+**Built (2026-12-02, compiled, not yet seen in a world): the realms' law on the roads.** `libs/exile-rules`
+`realm/trade/TradeLaw` reads, from the records, how goods cross between two realms: free within a realm, between
+allies and across land no realm holds; shut by a war, or by an embargo once the two houses' standing falls to -60;
+otherwise the realm goods enter takes a toll of 2‰ of the price for each point of standing below 60, at most 25%
+(about 7-14% between most neighbours in the test histories). Commons' `TownTrade` takes its terms each way along a
+link from a `Law`, with a toll as a share of the price kept by the town the goods enter, counted in thousandths of a
+copper so a cheap staple's toll isn't rounded away. Legends `realm/RealmTrade` sets the law from the records
+while a world with a history is open, and `/legends realm` lists the law into each neighbouring realm. Commons'
+daily trade (`world/TownLinks`) trades under it. The deepening plan is
+[plans/realm-politics-deepening.md](plans/realm-politics-deepening.md).
+
+**Built (2026-12-03, compiled, not yet seen in a world): toll posts and the law on the merchants** (#1914). Where a
+town road (a Commons link's route) crosses from one realm into another, the realm raises a **toll post** at the
+crossing (Legends `realm/toll/RealmTollPosts`): a post beside the road with a red-and-white boom across it, five
+blocks long. Its board shows, on each face, the arms of the realm you enter going that way, a coin and the toll's
+share ("12%"); the arms are drawn from the house's banner seed by `libs/exile-rules` `realm/calc/Arms`. Walk up to
+the boom carrying goods and the toll is taken from your purse: the share, of what your commodities sell for at the
+market of the nearest town in the realm ahead, which keeps it. Goods count wherever you have them (#1940): loose in
+your pack, one level into a backpack, box or bundle you carry, and in what you ride, lead or draw (a chested mount, a
+chest boat or minecart, a cart, the stores of a contraption you ride), all at the same share of the same price
+(Exile Core `storage/Carried`). The boom lifts; using the post pays from beside it.
+With no goods you pass free, and a paid pass lasts 30 seconds. Short of coin, the post asks for a coin and the boom
+stays down. You may go round (smuggling is a road); being caught is the crime work's (#1939). A road shut by war or
+embargo shows as a chained boom with crossed planks, and the board's coin struck through; it never lifts, and
+townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't. The posts are the realm's: not
+crafted, no drop, raised again a day after one is broken. Merchants obey the same law (`roads/MerchantRules`,
+`MerchantCircuits`): they never take a shut road, weigh a toll against the gain, and pay it to the buyer town's
+market when they sell. The rules are `libs/exile-rules` `realm/trade/TollPost` (the share of a load, where a route
+crosses, which side of the boom you are on). The how-to is a process card that stands by the post.
+
+**Built (2026-12-03, compiled, not yet seen in a world): realm roads** ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948)).
+Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in to the capital
+of the parent." Each realm is a tree of groups: a barony's towns under its capital, the baronies' capitals under their
+duchy's, the duchies' under the crown's. In each group every town feeds one nearer the group's capital, the cheapest to
+reach counting half of how far that one still is from the capital (`libs/exile-rules` `world/FeederTree`), so
+neighbours join each other and their road runs on toward the capital, and a town out on its own goes straight there.
+Commons opens a **realm road** along every feed (`world/TownLinks`, `Transport.Link.trunk`): it opens whatever its
+length, the town nearer the capital builds it as it builds any road (a hamlet's stays a trail until it is a village),
+and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
+records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
+land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
+roads between towns of two realms, still open by reach, and toll posts stand where those cross (Ian's card,
+2026-12-05: "By reach only", over a network joining every realm's capital). A town with no builder lays its roads with
+a gang of one hand per 8 townsfolk (Ian's card, 2026-12-05), so realm roads get paved in fresh villages too. The history lays the
+same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):
+a barony's settled lands feed its seat and the seats their liege's, a road or bridge at every land crossing on the way.
+No road is paved over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)): a route that
+crosses more than 48 blocks of water at a stretch is a sea lane, which boats carry once both towns could lay a road
+(no dock needed), so an island town stays joined to its realm; a road a player charts across counts as a road.
+A traveller shown on such a lane crosses in a boat ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968),
+Legends `roads/Ferry`): a walker in water with water 8 blocks on along its route puts a spruce boat in, rows the route,
+and steps ashore where land is 3 blocks ahead, and the boat goes with it, so nobody is seen swimming open water.
+
 ### R4. The world turn (L): *(the stage)*
 
 Once a season, every realm and faction takes a turn in a fixed order, resolved by pure rules from its ledger:
@@ -422,7 +475,17 @@ JUnit before anything touches the world.
 3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
    the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
-5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423)
+5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423) Built
+   (2026-12-02, compiled, not yet seen in a world): Legends `realm/RealmSeasons` reports each season the calendar passes
+   (`Prehistory.Ages.turnOn`: the history ends on the Wake's spring) and tells what comes back into the Chronicle at
+   salience 30 and up, from the records it opened on (`Annals` resumes from any records). `RealmHamlets` raises each hamlet
+   the turn founded as a Commons town of three settlers round a campfire once its chunk and the eight round it are loaded.
+   `RealmRumours`: on *news*, a townsperson tells the nearest of the last two seasons' off-screen events within 3 km that
+   the player hasn't heard, and it pins the place in the player's places (Ledger, maps, atlas). `/legends realm turn`
+   forces a season. Heirloom titles are saved with the world (`RealmData` titles) so a resumed teller names them as
+   the history did. The turn runs on the rules' own towns until Commons reports its own
+   ([#1845](https://github.com/cybersicilian/exilecraft/issues/1845)). Left: see it in a world against
+   `libs/exile-sim/module/local.sh` (a few `/legends realm turn`s, then talk *news* in a town).
 6. **War** (R5) through the invasion framework, and titles (R8). [#1424](https://github.com/cybersicilian/exilecraft/issues/1424)
 7. **Artifacts** (R9): the generator, stats by form, the PixelLab parts library and the assembler. [#1425](https://github.com/cybersicilian/exilecraft/issues/1425)
 8. **Player cities** (R8), free or sworn, with their laws and offices. [#1426](https://github.com/cybersicilian/exilecraft/issues/1426)

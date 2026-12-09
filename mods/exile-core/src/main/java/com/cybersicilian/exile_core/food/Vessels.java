@@ -116,6 +116,12 @@ public final class Vessels {
         return null;
     }
 
+    /** The player cooking at {@code vessel} (the last who used it), when awake and online; null otherwise. */
+    @Nullable
+    public static ServerPlayer cookOf(BlockEntity vessel) {
+        return vessel.getLevel() instanceof ServerLevel level ? brewer(vessel, level) : null;
+    }
+
     @Nullable
     private static ServerPlayer brewer(BlockEntity vessel, ServerLevel level) {
         UUID id = vessel.getData(ExileFood.VESSEL_COOK);

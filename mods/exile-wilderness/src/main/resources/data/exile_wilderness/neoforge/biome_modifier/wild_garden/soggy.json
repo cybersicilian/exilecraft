@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_wild_garden/soggy",
+  "features": "exile_wilderness:wild_garden/soggy",
+  "step": "vegetal_decoration"
+}

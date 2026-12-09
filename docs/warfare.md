@@ -51,7 +51,7 @@ the Kirov and the self-propelled guns are Act 10.
 | Perk items, perk chips and the reforge table | Gun modifiers at the vise (below) |
 | Mk42, Mle1934 and BL-132 naval guns | Create Big Cannons with Exile fire control |
 | TM-62, PTKM-1R and BLU-43 anti-tank mines | The claymore (no raider drives a vehicle) |
-| Its grenades and lunge mine | CGS frag grenade |
+| Its grenades and lunge mine | Exile Core clay grenade ([explosives.md](explosives.md)) |
 | Its tools, swords, hammers, armor, goggles and parachute | Tinkers (gear rule), the accessory pool |
 | Its medical kit | First Aid and the medic role |
 | Its biogas generator | The pack's power |

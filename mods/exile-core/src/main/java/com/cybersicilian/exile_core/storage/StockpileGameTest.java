@@ -15,6 +15,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -106,17 +108,26 @@ public final class StockpileGameTest {
     public static void ceilingLowersAndRaisesHeight(GameTestHelper h) {
         FakePlayer p = player(h);
         stockpile(h, p);
-        // A block with air under it, one up inside the ground, is a ceiling: the stockpile is 1 high.
-        BlockPos roof = new BlockPos(3, 2, 2);
-        h.setBlock(roof, Blocks.OAK_PLANKS);
+        BlockPos upper = new BlockPos(2, 2, 2);
+        h.setBlock(upper.below(), Blocks.COBBLESTONE);
+        h.setBlock(upper, Blocks.OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE, SlabType.DOUBLE));
         h.runAfterDelay(2, () -> {
-            Stockpiles.Area low = area(h);
-            if (low == null || low.height() != 1) throw new GameTestAssertException("ceiling should lower the height to 1, got " + low);
-            h.setBlock(roof, Blocks.AIR);
+            assertTally(h, 3, 2);
+            // An unsupported block over a separate column lowers the live height to 1.
+            BlockPos roof = new BlockPos(3, 2, 2);
+            h.setBlock(roof, Blocks.OAK_PLANKS);
             h.runAfterDelay(2, () -> {
-                Stockpiles.Area high = area(h);
-                if (high == null || high.height() != 2) throw new GameTestAssertException("height should return to its cap 2, got " + high);
-                h.succeed();
+                Stockpiles.Area low = area(h);
+                if (low == null || low.height() != 1) throw new GameTestAssertException("ceiling should lower the height to 1, got " + low);
+                h.assertBlockPresent(Blocks.OAK_SLAB, upper);
+                assertTally(h, 1, 0);
+                h.setBlock(roof, Blocks.AIR);
+                h.runAfterDelay(2, () -> {
+                    Stockpiles.Area high = area(h);
+                    if (high == null || high.height() != 2) throw new GameTestAssertException("height should return to its cap 2, got " + high);
+                    assertTally(h, 3, 2);
+                    h.succeed();
+                });
             });
         });
     }
@@ -161,12 +172,10 @@ public final class StockpileGameTest {
 
     private static void plantPosts(GameTestHelper h, FakePlayer p) {
         hold(p, new ItemStack(Items.STICK, CORNERS.size()));
-        p.setShiftKeyDown(true);
-        for (BlockPos c : CORNERS) {
+        for (BlockPos c : CORNERS) {   // a plain use plants a post; a sneak-use lays the stick to whittle
             use(h, p, c.below());
             h.assertBlockPresent(StockpileRegistry.STICK_POST.get(), c);
         }
-        p.setShiftKeyDown(false);
         if (!p.getMainHandItem().isEmpty()) throw new GameTestAssertException("planting should use one stick per post");
     }
 
@@ -197,6 +206,19 @@ public final class StockpileGameTest {
     @Nullable
     private static Stockpiles.Area area(GameTestHelper h) {
         return StockpileData.get(h.getLevel()).containing(h.absolutePos(new BlockPos(2, 1, 2)));
+    }
+
+    private static void assertTally(GameTestHelper h, int used, int slabs) {
+        Stockpiles.Area a = area(h);
+        if (a == null || !(h.getLevel().getBlockEntity(StockpileData.block(a.stakeA())) instanceof StickPostBlockEntity post)) {
+            throw new GameTestAssertException("the stockpile has no tally post");
+        }
+        int countedSlabs = post.lines().stream().filter(line -> line.item() == Items.OAK_SLAB)
+                .mapToInt(StickPostBlockEntity.TallyLine::count).sum();
+        if (post.used() != used || countedSlabs != slabs) {
+            throw new GameTestAssertException("expected " + used + " total and " + slabs + " slabs, got "
+                    + post.used() + " total and " + countedSlabs + " slabs");
+        }
     }
 
     private static int pileCount(GameTestHelper h, BlockPos rel) {

@@ -1,0 +1,18 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "blade": "exile_tinkers:item/tool/saw/blade",
+    "handle": "exile_tinkers:item/tool/saw/handle"
+  },
+  "parts": [
+    {
+      "name": "blade",
+      "index": 0
+    },
+    {
+      "name": "handle",
+      "index": 1
+    }
+  ]
+}

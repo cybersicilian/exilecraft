@@ -55,7 +55,7 @@ The world gets a full overhaul, and ore placement follows the spine: where a met
 
 The Frontier biomes add three entries to the same data pack: Verdigris ore in veins in the Verdigris Wilds, Shardglass crystal clusters in the Dissonance, and Starglass, which the crater event places rather than ordinary veins (a Tuned Core opens the Starfall craters).
 
-**The Nether and the world's center.** Nether portals are turned off. The only way in is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds, and you arrive at a fixed spot under the Foundry. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
+**The Nether and the world's center.** Nether portals are turned off. The way down is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds: it lands at a fixed spot in the Undergarden under the Foundry, and the Nether lies under the Undergarden's floor. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
 
 Ore gets found with tech, not luck. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals. A test asserts that every ore item in the pack spawns in exactly one place in the table.
 
@@ -445,12 +445,12 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 1 | The Tolling Ring (ours) | Surface, at night, with a Cracked Tuning Fork | Tuned Core | Starfall craters begin; Create brass tier |
 | 2 | The Splinter Matriarch (ours) | Deep in the Dissonance, after three Discord Hearts are broken | Splinter Core | The Harmonizer (purifier); Shardglass Tinkers material |
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
-| 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
+| 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the way down to the Undergarden and the Nether under it |
 | 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
 | 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
-| 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |
+| 9 | Second wave (later): three war engines of the old artificer order: the Sapper Leviathan, the Crane Foreman and the Iron Harrier | Woken by the Second Starfall, each called at its buried hangar | One core each: Leviathan Core, Foreman Core, Harrier Core | Late tech, the CelesTech space tier |
 | 10 | The Hollow Star | In the Dark Realm, opened by the four Reach keys | None: the end of the pack | The ending |
 
 Later waves add bosses between rows 5 and 10 until the roster reaches Calamity and Thorium size. Each new boss must take a row with a core and a gate, or it doesn't go in.
@@ -465,7 +465,7 @@ The first wave is four bosses for the copper-to-brass era, each tied to one plac
 
 **3. The Mossback Engine.** A walking artificer machine, overgrown and asleep in a Verdigris Wilds shrine. You wake it by repairing its heart: Create cogwheels, a shaft and a brass hand fitted into the shrine. Phase one: it slams and rolls, crushing vines that root you in place. Phase two: its moss burns off and it vents steam across the arena. Drops: Verdigris alloy (Tinkers material, grows back durability in sunlight), Gearwork Heart.
 
-**4. The Foundry Keeper.** A rust-red automaton bound to guard the Sunken Foundry, the old order's forge. The Archivist stands cursed at the door. Talk to him at night and the Keeper comes for you. Phase one: it pours molten metal channels across the floor. Phase two: it casts copies of your own Tinkers tool and throws them. Drops: Keeper's Crucible, Scorchsteel (Tinkers material), a rare gem, and the lower halls open, with the Mechanist captive inside and the Descent into the Nether at the bottom.
+**4. The Foundry Keeper.** A grey cast-iron automaton with copper fittings, bound to guard the Sunken Foundry, the old order's forge. The Archivist is chained to his ledgers in the Archive above its hall. Talk to him at night and the Keeper comes for you. Phase one: it pours molten metal channels across the floor. Phase two: it casts copies of your own Tinkers tool and throws them. Drops: Keeper's Crucible, Scorchsteel (Tinkers material), a rare gem, and the lower halls open, with the Mechanist captive inside and the Descent to the Undergarden at the bottom.
 
 Numbers like health, damage and timing get set in the first playtest, scaled for four players.
 
@@ -499,7 +499,7 @@ The track adds two biomes, one world event and one dungeon. They're placed with 
 | Starfall craters (event) | After the Tolling Ring falls, a star may land at night. It leaves a hot crater for a few days | Glassed sand, starlight glow | Starglass, the first star-sourced material |
 | The Sunken Foundry (dungeon) | One per world, at the world's center (0, 0). The old order's great forge, sunk deep, its lowest furnaces opening into the Nether | Scorched brick, brass pipes, cold furnaces | The Foundry Keeper, the Archivist and Mechanist, dungeon loot |
 
-The Sunken Foundry is the pack's great dungeon and the only door to the Nether (Ian, 28 Nov 2026). Normal Nether portals are disabled: portal frames won't light. The Foundry sits at the world's center, its upper halls open from day one, and the Keeper guards the way down. Past him the lower halls hold harder rooms, loot and the Mechanist, and at the bottom the Descent drops into the reworked Nether. In the story, the old order dug the Foundry to reach the Nether's heat, and the Descent is the shaft they cut. The Nether's own terrain rework belongs to "World and ore generation"; the Foundry, the Descent and the portal lockout are built in Exile Frontier.
+The Sunken Foundry is the pack's great dungeon and the only door to the Nether (Ian, 28 Nov 2026). Normal Nether portals are disabled: portal frames won't light. The Foundry sits at the world's center, its upper halls open from day one, and the Keeper guards the way down. Past him the lower halls hold harder rooms, loot and the Mechanist, and at the bottom the Descent drops into the Undergarden, with the reworked Nether under it. In the story, the old order sank the Foundry on purpose, cutting its furnaces down toward the Nether's heat, and the Descent is the shaft they cut (canon: `docs/lore/foundry.md`). The Nether's own terrain rework belongs to "World and ore generation"; the Foundry, the Descent and the portal lockout are built in Exile Frontier.
 
 **The Foundry's shape (Ian, 28 Nov 2026).** The Sunken Foundry is also the pack's opening. From the top down:
 

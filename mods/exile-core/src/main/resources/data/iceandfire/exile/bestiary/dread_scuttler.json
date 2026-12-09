@@ -1,0 +1,12 @@
+{
+  "entity": "iceandfire:dread_scuttler",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "drops": "iceandfire:entities/dread_scuttler",
+  "lore": "exile_core.bestiary.iceandfire.dread_scuttler.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_scuttler.behaviour"
+}

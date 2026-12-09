@@ -55,7 +55,7 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 | --- | --- | --- | --- | --- |
 | **Heat a basin** (mixing, alloying) | Burner: coal for Heated (Act 1), blaze cake for Superheated (Act 4) | **Electric Heater** under the same basin: Heated from a wire, no fuel (Act 3; step 2) | **Beam on the heater**: Superheated with no cake (Act 7; step 2) | built (calls 1, 2; #1343, #1344) |
 | **Bulk-cook items in passing** | Fan through fire or lava: smoking, blasting (Act 1) | The Electric Heater in the fan's path counts as a blasting source (Act 3; step 2) | none: the fan stays the bulk cooker | built (call 1; #1343) |
-| **Cut and engrave precisely** | the press shapes, the saw cuts planks | none | **Beam processing**: an item on a depot or belt in a beam's path is cut or engraved (Act 7) | new (call 3) |
+| **Cut and engrave precisely** | the press shapes, the saw cuts planks | none | **Beam processing**: an item on a depot or belt in a beam's path is cut or engraved (Act 7) | built (call 3; #1345) |
 | **Crush and refine ore** | Crushing wheels and fan washing, about 1.75 per ore (Act 1) | Oritech's pulverizer, centrifuge and foundry, 2.5 per ore plus a side metal on the acid leach; they slot into the same belt line (Act 7; step 3) | The Atomic Forge's laser-only recipes (Act 8) | built; audit the faces (call 6) |
 | **Autocraft** | Mechanical crafters run patterns the player has learned (Act 1) | AE2's molecular assembler runs the same learned patterns (one pattern system, Act 7; step 3), then the Assembler Matrix (Act 8) | none | built |
 | **Mine** | Drill contraptions (Act 1) | The same contraption carrying a portable energy interface (Act 3; step 1); IE's excavator on veins and Satiscraftory's miners on nodes (Act 6) | The laser arm's quarry at range (Act 7); the Bedrock Extractor, laser-only (Act 8) | built |
@@ -88,6 +88,22 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
    the fan keeps bulk cooking, and the beam keeps precision and range (it works through glass and into a sealed room by
    mirror). Items don't stop a beam. A short first recipe list (gem facets for gemcutting, silicon wafers,
    engraved circuit blanks) comes in its issue. No washing and no haunting.
+   **As built (#1345).** Oritech fork change 15 (`api/laser/BeamWork`) offers each firing tick's beam path and FE to
+   Exile Core's `power/beam/BeamWork`. Defaults taken:
+   - **Items take the FE first.** The first item in the path that the beam can work takes that tick's whole FE, and
+     the target gets none that tick; the beam still shines, burns and goes on to its target, which gets the FE again
+     once nothing in the path is worked. So no energy is counted twice (B6), and a laser does one job at a time (B3).
+   - **Cells, not boxes.** An item counts when it lies in a cell the beam passes through. Create's depot and belt join
+     `#oritech:laser_passthrough`, so a beam crosses them (and a laser never cuts them); their items are reached
+     through Create's own `TransportedItemStackHandlerBehaviour`, so outputs land where a press's do.
+   - **Blasting** uses the item's blasting recipe, else its smelting recipe, and leaves food alone (the campfire and the
+     kitchen cook it), as the kiln does.
+   - **Work in progress is not saved**: a reload loses at most one item's 2 s.
+   - **First recipe list: one.** AE2 silicon is cut into two Oritech silicon wafers, so every wafer is made by a beam
+     (here, or in the beam-fed atomic forge), and the wafer moves to Act 7. Gem facets and engraved circuit blanks
+     need parts that don't exist yet (#2903); engraving AE2's printed silicon was rejected because it would bypass the
+     silicon press, AE2's Starfall gate.
+   - **Recipe viewer:** the Ledger's Beam Work pages (the Ledger is the pack's recipe viewer, #1758, so the issue's EMI category is a Ledger page kind).
 4. **The switched mirror (Oritech fork, Act 7; #1346).** This is the Laser Mirror with a second face set by the wrench. A
    wiring signal flips it between the two faces. It is the beam's clutch and gearshift, and with it a circuit can
    route one emitter between two machines. It is not a splitter: one beam goes to one target at a time.

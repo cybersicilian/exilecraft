@@ -56,7 +56,7 @@ public final class AgilityRules {
 
     /** The bar's size: base plus Stamina picks, shrunk by a hurt torso and stamina-draining sickness. */
     public static double maxStamina(int staminaPicks, BodyPenalties body, AgilityConfig cfg) {
-        double raw = cfg.baseStamina() + Math.max(0, staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
+        double raw = cfg.baseStamina() + Attribute.worth(staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
         return raw * Math.max(0, body.stamina());
     }
 

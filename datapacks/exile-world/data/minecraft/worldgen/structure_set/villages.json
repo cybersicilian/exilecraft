@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 254.6 attempts on the ball at spacing 44: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): the generated settlements (exile_command:settlement_*) stand instead (#131, #2698). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "minecraft:village_plains",
@@ -23,11 +23,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 10387312,
     "spacing": 44,
     "separation": 14,
-    "globe": "minecraft:overworld"
+    "frequency": 0.0
   },
   "_original": {
     "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/villages.json",

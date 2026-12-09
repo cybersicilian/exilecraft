@@ -15,7 +15,7 @@ pub fn run(x: &mut Ctx) {
     let mut dying = BTreeSet::new();
     starfall(x, &mut dying);
     for p in ix.s.people.values() {
-        if p.alive() && !dying.contains(&p.id) {
+        if p.alive() && !dying.contains(&p.id) && !ix.seated(p.id) {
             mortality(x, p, &mut dying);
         }
     }
@@ -37,6 +37,9 @@ fn starfall(x: &mut Ctx, dying: &mut BTreeSet<PersonId>) {
     let ix = x.ix;
     for h in ix.s.holdings.values().filter(|h| !h.lands.is_empty()) {
         let Some(p) = h.holder else { continue };
+        if ix.seated(p) {
+            continue;
+        }
         let seat = ix.seat(h);
         for sh in &ix.w.shocks {
             if sh.kind != ShockKind::Starfall || !sh.covers(seat) {

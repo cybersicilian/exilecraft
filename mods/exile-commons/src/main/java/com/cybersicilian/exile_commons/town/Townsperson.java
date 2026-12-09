@@ -13,6 +13,8 @@ public final class Townsperson {
     public final UUID id;
     /** Specialist definition id such as "exile_frontier:mender", or null for common folk. */
     public final String specialist;
+    /** Their species (Exile Core's species ids, docs/characters.md § Home settlements); "" until their town gives them one. */
+    public String species = "";
     public String profession;
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
@@ -26,12 +28,22 @@ public final class Townsperson {
      */
     public boolean founder;
     public double homeValue = 50;
+    /**
+     * Their own coin, in copper (Ian, 2026-12-03: each their own): wages come into it from the town's treasury, and
+     * what they want beyond their needs they buy from the town's stores out of it (docs/economy.md § Purses).
+     */
+    public long purse;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
     /** Settlement day they come of age; 0 for anyone who arrived grown. Until then they are a child (no work, no watch). */
     public long grownOn;
     /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
     public boolean ownsBedroom = true;
+    /**
+     * Where they keep their post away from town (a packed block position), or null for townsfolk who live in town: a
+     * tavern's keeper or a camp's villager on the books of the nearest town (#2744, #2746).
+     */
+    public Long post;
     /** The station they were hired to work from a Command Post, or null. */
     public Employment employment;
 
@@ -84,8 +96,10 @@ public final class Townsperson {
         return felt != null ? felt : Relationship.firstImpression.of(this, player);
     }
 
+    /** A deed of a player's toward this person: their regard moves, and the {@link Relationship#witness} hears of it. */
     public void feel(UUID player, Relationship.Event event) {
         relationships.put(player, Relationship.apply(relationship(player), event,
                 Relationship.warmth.applyAsDouble(player), java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
+        Relationship.witness.felt(this, player, event);
     }
 }

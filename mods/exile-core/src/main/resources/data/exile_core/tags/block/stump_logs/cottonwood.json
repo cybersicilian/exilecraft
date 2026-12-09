@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hexalia:cottonwood_log",
+      "required": false
+    },
+    {
+      "id": "hexalia:cottonwood_wood",
+      "required": false
+    },
+    {
+      "id": "hexalia:stripped_cottonwood_log",
+      "required": false
+    },
+    {
+      "id": "hexalia:stripped_cottonwood_wood",
+      "required": false
+    }
+  ]
+}

@@ -35,6 +35,14 @@ public final class Cuisine {
         return stage.quality() * gradeQuality(grade, cfg);
     }
 
+    /**
+     * As above, for a diner whose species relishes the food or can't stomach it ({@link Tastes}, #1791): the quality
+     * times the taste's share, so a relished meal counts for a little more in the stomach and a disliked one for less.
+     */
+    public static double mealQuality(Spoilage.Stage stage, int grade, Tastes.Taste taste, FoodConfig cfg) {
+        return mealQuality(stage, grade, cfg) * (taste == null ? 1.0 : taste.factor());
+    }
+
     /** The chance a meal gives food poisoning: the food's own (raw meat, fish), or the Spoiling chance, whichever is higher. */
     public static double poisonChance(Food food, Spoilage.Stage stage, FoodConfig cfg) {
         double spoiled = stage.ordinal() >= Spoilage.Stage.SPOILING.ordinal() ? cfg.spoilingPoisonChance() : 0;
@@ -89,7 +97,8 @@ public final class Cuisine {
 
     /**
      * A dish's table effect as the food table gives it: a work verb such as "steady_hands" (no wobble in the forging
-     * game), "green_thumb", "taut_line", "warm_belly", "sure_foot" or "keen_nose", for so many minutes.
+     * game), "green_thumb", "taut_line", "warm_belly", "sure_foot" or "keen_nose", or a kitchen's own (#2191:
+     * "stone_brow", "grave_blood", "sea_legs", "bee_friend", "thorn_walk", "strong_gut"), for so many minutes.
      */
     public record TableEffectSpec(String effect, double minutes) {
         public TableEffectSpec {

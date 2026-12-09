@@ -5,7 +5,9 @@ into our progression and narrative."
 
 This page is the audit's summary. It covers the finding, how Terraria's arc lines up with our eleven acts, what the
 story can borrow, the ranked build list with its issues, the calls for Ian and what other lanes should know. The detail
-is in five slices, one row per boss, biome, event, item family, NPC or mechanic. Each row says what verb the thing
+is in five slices, one row per boss, biome, event, item family, NPC or mechanic. Wave 2 (4 Dec 2026, § Wave 2 below)
+adds four item-level slices. (Wave 1's town slice had three stale rows, corrected on 4 Dec: paint, slopes, the
+extractinator.) Each row says what verb the thing
 gives the player, whether the pack already gives that verb (with the file that shows it), and what we would change if
 it doesn't.
 
@@ -14,9 +16,13 @@ it doesn't.
 | [bosses.md](bosses.md) | Every boss and miniboss, summons, gating, relics, boss rush and modes | 94 | 60 | 11 | 7 | 16 |
 | [world-and-events.md](world-and-events.md) | Biomes, mini-biomes, worldgen, world spread, events, moons, weather, sky | 90 | 40 | 32 | 8 | 10 |
 | [player-power.md](player-power.md) | Classes, weapon forms, armor, reforging, accessories, permanent upgrades, potions, mounts | 107 | 79 | 10 | 4 | 14 |
-| [town-and-collecting.md](town-and-collecting.md) | Town NPCs, happiness, travel, money, building, wiring, bestiary, critters, fishing, loot | 108 | 50 | 23 | 13 | 22 |
+| [town-and-collecting.md](town-and-collecting.md) | Town NPCs, happiness, travel, money, building, wiring, bestiary, critters, fishing, loot | 108 | 51 | 24 | 12 | 21 |
 | [structures.md](structures.md) | The dungeon, the pyramid, the temple, cabins, islands, shrines, the mods' set pieces (Ian's follow-up) | 58 | 25 | 24 | 6 | 3 |
-| **All** | | **457** | **254** | **100** | **38** | **65** |
+| [enemies.md](enemies.md) (wave 2) | Every enemy, by biome and by behaviour; banners, statues, rare and gilded spawns, Hardmode variants | 77 | 46 | 22 | 4 | 5 |
+| [building-and-tools.md](building-and-tools.md) (wave 2) | Tools, hooks, liquids, light, blocks, furniture, crafting stations, ores, bars, decor | 108 | 67 | 18 | 2 | 21 |
+| [consumables-and-growing.md](consumables-and-growing.md) (wave 2) | Potions, flasks, food, herbs and planting, ammo kinds, fishing catches, critters | 85 | 47 | 20 | 12 | 6 |
+| [gear-and-worlds.md](gear-and-worlds.md) (wave 2) | Accessory trees, armour sets, mounts, pets, carts; seeds, modes, death, luck, shimmer, loadouts | 85 | 57 | 11 | 4 | 13 |
+| **All** | | **812** | **472** | **172** | **59** | **109** |
 
 **Sources.** The sources are Terraria 1.4.4; Calamity, Thorium, Spirit, Starlight River, Exxo Avalon, Mod of
 Redemption, Secrets of the Shadows, Polarities, The Stars Above, Infernum and Fargo's; and the QoL mods (Magic Storage,
@@ -74,7 +80,7 @@ changes the world is the Dragon.
 | Hardmode: the world changes, new ores appear | The world gets harder and richer | Calamity's astral meteor | The Seal breaks; the Second Starfall, the Starwake against the Dissonance, ore around meteors | 8 to 9 |
 | The ocean boss fished up with bait | Fish the boss up | Calamity's sea serpents and sea duke | **A boss catch** for the water bosses we have (new, #1165) | 4 to 5 |
 | The gel queen of the Hallow | Optional | | The Gleam Consort (side) | 9 |
-| The three mechanical bosses, any order | Three engines, any order, souls as summon parts | Calamity's engineer behind them | The Siege Loom, the Cannon Walker, the Drill Abbot, from Resonant motes | 9 |
+| The three mechanical bosses, any order | Three engines, any order, souls as summon parts | Calamity's engineer behind them | The Sapper Leviathan, the Crane Foreman, the Iron Harrier, from Resonant motes | 9 |
 | The jungle flower, then the temple and its key | A boss opens a sealed temple | | The war-engine hangars, sealed until a hangar key is cast | 9 |
 | The alien probe and its invasion | Catch the scout before it calls the rest | Thorium's star scout | **The Surveyor** on the Moon (new, #1164) | 9 |
 | Four celestial pillars, shields dropped by kills | Four elemental towers, then fragments | Thorium's three elemental gods | The four Reaches, each citadel shielded until its mid-boss falls; four keys | 10 |
@@ -212,5 +218,72 @@ ice boss or any new fight in Act 5, which is full.
   audit counts as covered by design waits on them.
 - **Commons.** Museum prestige is counted, but nothing reads it yet (#1178). The coach stops promised in place of fast
   travel were never built ([town-and-collecting.md](town-and-collecting.md)).
-- **Check first.** Does Create's washing already do the extractinator's job (silt and slush into ore)? The town slice
-  marks it unchecked.
+- **Checked (2026-12-04).** Create's washing does not do the extractinator's job: washed gravel gives no ore
+  (`families/create-core.md` line 41), so sifting stays out (rule 5).
+
+## Wave 2: the content catalogue (4 Dec 2026)
+
+Ian, 2026-12-04: "Let's go through all the content in Terraria and start seeing where we can fit it in, replicate it,
+or otherwise adapt it in." Wave 1 worked by mechanic. Wave 2 goes item by item through Terraria 1.4.4's lists
+(terraria.wiki.gg), grouping items that share one verb into one row so every enemy and item lands somewhere, and it
+cites the pack file each mapping was read from. Four slices: [enemies.md](enemies.md),
+[building-and-tools.md](building-and-tools.md), [consumables-and-growing.md](consumables-and-growing.md),
+[gear-and-worlds.md](gear-and-worlds.md). 355 rows: 217 covered, 71 partial, 22 gaps, 45 skips.
+
+### The finding
+
+At item level the pack holds even more of Terraria than wave 1 counted. The alchemy roster's 177 effects answer
+nearly every buff potion, imbue and healing tier; the seven keystone herbs match Terraria's seven; paint and its glow
+and ghost coats are built; Terra Curio brought most of the accessory catalogue. The gaps are where content meets the
+living world and where designed things were never built:
+
+- **Places without enemies.** The Dissonance has no enemies (only the Splinter brood), the Welkin has no hostile, the
+  Foundry still spawns vanilla stand-ins, and four mushroom mobs spawn by a retired biome. Starborn, the Act 8
+  variant rule, is designed but not built.
+- **Collecting does not feed anything yet.** Critters end at the bestiary (bait is a mixer recipe), cave fish share
+  the sea's Act 5 gate, and seven Act 0 chemistry reagents and ten critter and plant reagents key no brew.
+- **Terraria's names are in the pack.** Thirteen of our own accessory combinations (GPS, PDA, R.E.K. 3000, Goblin
+  Tech, Hero Shield and others) and about fifteen kept Terra Curio and Artifacts items use Terraria's names, against
+  this audit's own rule.
+- **Small daily verbs:** block swap and rulers (Effortless Building is pinned, unfitted), a loadout swap, a one-life
+  character, sinks as water, flames that drown.
+
+### Ruled by Ian, 2026-12-04 (question cards)
+
+Taken: the Dissonance gets a **trait rule plus one native mob** (not a new roster); the **sand-swimmer** is the sand
+boss's young (one model, two sizes); **no new themed furniture** (Chipped and Create Deco carry themes; the 8 GB
+heap); the first **hook stays at Agility 60**; **what burns where** as a place rule; **Effortless Building** fitted;
+**critters are live bait**; **cave fishing at Fishing 10**; **all ~13 new brews**; **table effects to about twelve**;
+**rename every Terraria name** (ours, Terra Curio's, Artifacts'); **kit swap at an armour stand**; a per-character
+**one-life option**; **fairies with one sense per colour**. Not taken: the Sour Moon does **not** turn rabbits
+hostile (critters stay safe every night), and **no gilded hostile** (gilding stays a collecting thing). Defaults with
+no call: the DPS meter is kept as a gauge row (#1174), the Hollowed outrider (#2185).
+
+### The build list, wave 2
+
+| # | What | Act | The verb | Size | Owner | Issue |
+| --- | --- | --- | --- | --- | --- | --- |
+| 29 | No Terraria names in any shipped lang, with a check | all | (rule) | S | Core, pack | #2181 |
+| 30 | Dissonant traits and the shardling; Starborn from the same table | 2, 8 | The same world, stranger and harder | M | Frontier, Core | #2182 (#13) |
+| 31 | The Foundry roster by verb | 0-4, 8 | Walker, phaser, caster, key-carrier | S-M | Frontier | #56 (comment), #1198 |
+| 32 | Mushroom kin, weather in spawn data, roosts that wake | 1-3 | The weather and the cave change what comes | S | Core, pack, Wilderness | #2184 |
+| 33 | The sand-swimmer | 3-4 | Make it surface | M | Frontier | #2183 |
+| 34 | Gale-riders in the Welkin | 5 | Fight a flier in open sky | M | Frontier | #557 (comment) |
+| 35 | The Hollowed outrider | 1 | Catch the scout before it reports | S | Legends | #2185 |
+| 36 | Live bait from critters; earthworms after rain | 0 | Bait the hook with what you caught | S-M | Core, Tide | #2188 |
+| 37 | Cave water at Fishing 10, a sky catch, real fish as reagents | 1-5 | Fish the dark pools and the sky lakes | S | Core, Tide, Frontier | #2189 |
+| 38 | About thirteen new brews, two imbues, salt wash, sinking draught, coated rounds, potted herbs | 0-5 | One verb per reagent | M | Core | #2190 |
+| 39 | Table effects to about twelve | 1-2 | A dish's verb by cuisine | M | Core | #2191 |
+| 40 | Effortless Building with a Construction cap | 0 | Swap and lay out blocks fast | S-M | pack, Core | #2186 |
+| 41 | Sinks are water; flames drown under water and in the Deep | 0-5 | Bring the right light | S | Core | #2187 (#1170) |
+| 42 | Actuated frame and the hidden door in wiring's first slice | 3 | Make a block passable on a signal | L | Core | #22 (comment) |
+| 43 | Readouts as gauges, a compass, the DPS meter as a gauge | 1-6 | Carry once, read always | S-M | Core | #1174 (comment) |
+| 44 | Kit swap at an armour stand | 0 | Swap a whole kit | S-M | Core | #2192 |
+| 45 | One-pattern sleepers | 0 | One life | S-M | Core, Frontier | #2193 |
+| 46 | Fairies: light and one sense per colour | 1 | A light that follows and notices | S | Terramity, Core | #1176 (comment) |
+| 47 | Finish the eight designed prefab sets | 0-7 | (consistency) | M | Tinkers | #1007 (comment) |
+| 48 | Accessories in loot by act | all | (the ladder as found) | S | Core, pack | #418 (comment) |
+| 49 | Hands-free light waits on dynamic lights | 0 | Light with both hands free | S | pack | #567 (comment) |
+
+Already tracked and only pointed to: gem pockets and gem critters (#1513, #1514), the dye vat as the paint station
+(#1188). The tracker for wave 2 is #2194; the rulings are also in [DESIGN-CALLS.md](../DESIGN-CALLS.md) § "Terraria, wave 2".

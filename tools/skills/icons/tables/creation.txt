@@ -12,3 +12,6 @@ hedge_mage=grimoire+bolt hedge_chemist=retort+leaf sexton=gravestone+bone stormc
 cartographer=sextant+quill drifter=cloak+boot fisher=cast_rod+fish stockman=lasso+paw potholer=cave_mouth+pick
 relic_hunter=amphora+spyglass skin_changer=wolf_head+mask unremembered=mirror+question
 smith_s_apprentice=anvil+hammer field_engineer=wrench+gear homesteader=wheat_sheaf+house jeweller=cut_gem+hammer
+bounty_hunter=wanted_poster+coin penitent=candle+book caravan_guard=wagon+shield beekeeper=hive+hand burglar=loot_sack+moon
+smuggler=false_crate+wave con_artist=theatre_masks+coin highwayman=horse_head+mask stuntman=plummet+star gourmand=pie+star
+layabout=sofa+moon ratcatcher=bear_trap+paw

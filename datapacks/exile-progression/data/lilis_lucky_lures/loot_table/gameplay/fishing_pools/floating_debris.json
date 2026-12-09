@@ -21,11 +21,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lilis_lucky_lures:dynamite",
-          "weight": 12
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:birch_planks",
           "weight": 8
         },
@@ -206,11 +201,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_horse_armor",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "tconstruct:javelin",
           "weight": 1,
           "functions": [
@@ -349,11 +339,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_horse_armor",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "tconstruct:javelin",
           "weight": 1,
           "functions": [
@@ -403,41 +388,6 @@
             }
           ],
           "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "lilis_lucky_lures:spear",
-          "functions": [
-            {
-              "function": "set_damage",
-              "damage": {
-                "min": 0.1,
-                "max": 0.8
-              }
-            },
-            {
-              "function": "enchant_randomly"
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "lilis_lucky_lures:anglers_hat",
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "min": 0.4,
-                "max": 0.8
-              }
-            },
-            {
-              "function": "minecraft:enchant_randomly",
-              "chance": 0.4
-            }
-          ],
-          "weight": 1
         },
         {
           "type": "minecraft:item",

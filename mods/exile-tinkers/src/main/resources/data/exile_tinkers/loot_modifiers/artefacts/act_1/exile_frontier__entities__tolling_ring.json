@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_tinkers:artefacts/act_1",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "exile_frontier:entities/tolling_ring"
+    }
+  ]
+}

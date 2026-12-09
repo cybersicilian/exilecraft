@@ -1,6 +1,7 @@
 {
   "skill": "hoarding",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hoarding. You're not hoarding. You're collecting. Says you.",
   "trained_by": "stockpiling more of one item than ever before",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hoarding.carry_weight_heading",
-      "at99": 0.3,
-      "text": "carry weight while heading home"
-    },
-    {
       "stat": "hoarding.coin_sell_hoard",
       "at99": 0.2,
-      "text": "coin when you sell from a hoard"
+      "text": "coin when you sell from a hoard",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "just_in_case",
           "name": "Just in Case",
           "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Once a day, pull one item you've stockpiled at home out of your bag."
         },
         {
           "id": "bulk_lot",
           "name": "Bulk Lot",
           "text": "a pile of a thousand of one thing sells to a merchant as one lot",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Sell a pile of a thousand of one thing to a merchant as one lot."
         },
         {
           "id": "guard_dog",
           "name": "Guard Dog",
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
-          "level": 50
+          "level": 40,
+          "needs": "a tamed animal",
+          "how": "Let a tamed animal sleep by your hoard and it bites whoever takes from it."
         },
         {
           "id": "jealous",
           "name": "Jealous",
           "text": "you know when anyone takes from your hoard, and who",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you know when anyone takes from your hoard, and who."
         },
         {
           "id": "hoard_glare",
           "name": "Hoard Glare",
           "text": "hostiles that see your hoard go for it, so it works as bait",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: hostiles that see your hoard go for it."
         }
       ]
     }

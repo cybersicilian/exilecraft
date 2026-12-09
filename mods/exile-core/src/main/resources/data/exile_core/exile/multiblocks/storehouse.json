@@ -20,6 +20,7 @@
   },
   "recheck_ticks": 100,
   "properties": {
+    "plan": { "controller": "exile_core:storehouse_controller" },
     "storehouse": {
       "interior_key": "I",
       "per_cell": 16,

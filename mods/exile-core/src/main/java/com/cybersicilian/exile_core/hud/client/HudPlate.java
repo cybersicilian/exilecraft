@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ledger.client.SkillRows;
+import com.cybersicilian.exile_core.skills.Senses;
+import com.cybersicilian.exile.rules.sense.Fidelity;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
@@ -35,15 +37,18 @@ import net.neoforged.neoforge.common.NeoForge;
  *
  * <pre>
  *      ϟ ━━━━                        ━━━━ ◍     secondary readings, while they matter
- *      ███████████████████  ◆  ███████████      health and mana
- *      ━━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━━      stamina and calories
+ *      ♥ ██████████████████  ◆  ██████████ ◆    health and mana
+ *      ϟ ━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━ ●    stamina and calories
  *  ☺ ┌─┐┌──────────── hotbar ────────────┐ ▣▣   the body when it's hurt; gear when it's failing
  * </pre>
  *
  * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
- * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits. Everything else
+ * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits; each names
+ * itself with its glyph at the outer end, in a column with the secondary rows'. Everything else
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
- * spent ({@link HudStrip}). Readings ease toward their values. No words or numbers: exact values are the Ledger's. The
+ * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
+ * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
+ * where each is heading. No words or numbers: exact values are the Ledger's. The
  * skills you're training are the exception, at the right edge ({@link SkillRows}).
  *
  * <p>Nothing shows in creative or spectator. {@link CrownLayout} holds the places.
@@ -52,8 +57,9 @@ public final class HudPlate {
     static final ResourceLocation LAYER = id("plate");
     /**
      * First Aid New's own body overlay: the plate's figure reads the same damage model, so it would be a second one.
-     * Its status layer ({@code firstaid:status_overlay}) stays for its vignettes and bars; its words are taken out by
-     * a compat mixin ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the figure (#283).
+     * Its status layer ({@code firstaid:status_overlay}) draws only the rescuer's prompt: its words and overlays are
+     * taken out by compat mixins ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the
+     * figure (#283).
      */
     static final ResourceLocation FIRST_AID_FIGURE = ResourceLocation.fromNamespaceAndPath("firstaid", "hud_overlay");
     /** What the crown replaces, the mount's hearts and jump meter included ({@link #mount}, {@link #jump}). */
@@ -228,35 +234,89 @@ public final class HudPlate {
         float dt = lastFrame == 0 ? 1f : Math.min(1f, (now - lastFrame) / 1000f);
         lastFrame = now;
         int w = g.guiWidth(), h = g.guiHeight();
+        int rightRows = 0;
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
             List<Row> vitals = vitals(p, now, side);
             for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now);
             List<Row> rows = rows(p, now, side);
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
+            if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
-        middle(g, w / 2, CrownLayout.bigY(h) + 4, now);
+        middle(g, w / 2, (CrownLayout.bigY(h) + CrownLayout.thinY(h) + CrownLayout.THIN_H) / 2, now);
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
-        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rows(p, now, HudSide.RIGHT).size()) + 4, now);
+        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rightRows) + 4, now);
         int[] at = CrownLayout.standing(w, h);
         leftWing = new Bounds(at[0], at[1], at[2]);
     }
 
-    /** One vital's bar: tall, or the thin line under it. A low one is ringed, so it doesn't rest on its colour. */
+    /** The glyph each vital last showed, so a bar with nothing to read still says what it is. */
+    static final Map<ResourceLocation, HudGlyph> VITAL_GLYPHS = new HashMap<>();
+
+    /**
+     * One vital's bar, tall or the thin line under it, with its glyph at the outer end (Ian, 2026-12-04: "small icons
+     * indicating what each bar is"). A low one is ringed, so it doesn't rest on its colour.
+     */
     static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now) {
-        int x = CrownLayout.barX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
-        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H;
+        int x = CrownLayout.vitalX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
+        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H, bw = CrownLayout.VITAL_W;
+        int gx = CrownLayout.rowGlyphX(w, left), gy = CrownLayout.vitalGlyphY(h, big);
         HudGauge.Reading r = row.reading;
         if (r == null) {
-            DuskArt.bar(g, x, y, CrownLayout.BAR_W, tall, 0f, 0, !left);
+            DuskArt.bar(g, x, y, bw, tall, 0f, 0, !left);
+            HudGlyph last = VITAL_GLYPHS.get(row.id);
+            if (last != null) glyph(g, gx, gy, last, DuskArt.argb(Dusk.TEXT, 90));
             return;
         }
-        x += shake(r, now);
-        float shown = ease(row.id, r.fraction(), dt), breath = r.low() ? pulse(now, 900) : 0f;
-        DuskArt.bar(g, x, y, CrownLayout.BAR_W, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
-        if (r.low()) DuskArt.box(g, x - 1, y - 1, CrownLayout.BAR_W + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        VITAL_GLYPHS.put(row.id, r.glyph());
+        int dx = shake(r, now);
+        x += dx;
+        int sense = Senses.selfAwareness();
+        float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
+        inked(g, gx + dx, gy, r, breath);
+        DuskArt.bar(g, x, y, bw, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
+        if (r.low()) DuskArt.box(g, x - 1, y - 1, bw + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
+        if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) {
+            int n = Math.round(bw * ahead), mx = left ? x + n : x + bw - n;
+            mx = Mth.clamp(mx, x, x + bw - 1);
+            g.fill(mx, y - 1, mx + 1, y + tall + 1, DuskArt.argb(Dusk.GILT_HI, 150));
+        }
+    }
+
+    /** A reading's glyph in its bar's colour softened toward the text, shadowed, brightening with a low one's breath. */
+    static void inked(GuiGraphics g, int x, int y, HudGauge.Reading r, float breath) {
+        glyph(g, x + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
+        glyph(g, x, y, r.glyph(), Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f));
+    }
+
+    /** How fast a vital's true value moves, per millisecond, smoothed over a few readings a second. */
+    static final class Trend {
+        float value, perMs;
+        long at;
+    }
+
+    static final Map<ResourceLocation, Trend> TRENDS = new HashMap<>();
+    static final long TREND_MS = 250;
+
+    /** Self Awareness's Second Nature: the vital's recent change per millisecond, for the mark where it's heading. */
+    static float trend(ResourceLocation id, float f, long now) {
+        Trend t = TRENDS.get(id);
+        if (t == null) {
+            t = new Trend();
+            t.value = f;
+            t.at = now;
+            TRENDS.put(id, t);
+            return 0f;
+        }
+        if (now - t.at >= TREND_MS) {
+            t.perMs = t.perMs * 0.6f + (f - t.value) / (now - t.at) * 0.4f;
+            t.value = f;
+            t.at = now;
+        }
+        return t.perMs;
     }
 
     /** One secondary row: its glyph at the outer end, then a short line toward the middle. */
@@ -264,22 +324,23 @@ public final class HudPlate {
         HudGauge.Reading r = row.reading;
         int y = CrownLayout.rowY(h, i), dx = shake(r, now);
         float breath = r.low() ? pulse(now, 900) : 0f;
-        int ink = Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f);
-        int gx = CrownLayout.rowGlyphX(w, left) + dx, lx = CrownLayout.rowLineX(w, left) + dx;
-        glyph(g, gx + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
-        glyph(g, gx, y, r.glyph(), ink);
+        int lx = CrownLayout.rowLineX(w, left) + dx;
+        inked(g, CrownLayout.rowGlyphX(w, left) + dx, y, r, breath);
         DuskArt.bar(g, lx, y + 2, CrownLayout.ROW_W, 2, ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
         if (r.signal() == HudGauge.Signal.READY) {
             DuskArt.diamond(g, left ? lx + CrownLayout.ROW_W + 2 : lx - 3, y + 2, 1, DuskArt.argb(Dusk.GILT_HI, Math.round(140 + 115 * pulse(now, 700))));
         }
     }
 
-    /** The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. */
+    /**
+     * The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. At rest
+     * Self Awareness's Body Clock tints it with the time of day ({@link InnerEar#bodyClock}).
+     */
     static void middle(GuiGraphics g, int cx, int cy, long now) {
         boolean waiting = LedgerHud.draftWaiting();
         DuskArt.diamond(g, cx, cy, 4, DuskArt.argb(Dusk.EDGE, 220));
         DuskArt.diamond(g, cx, cy, 3, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT));
-        int core = !waiting ? DuskArt.opaque(Dusk.SLOT_HI) : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
+        int core = !waiting ? InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI)) :Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
         DuskArt.diamond(g, cx, cy, 2, core);
     }
 

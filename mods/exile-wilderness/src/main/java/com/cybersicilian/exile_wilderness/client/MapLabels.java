@@ -29,7 +29,7 @@ import org.joml.Matrix4f;
  * Letters the place names {@link PlaceMaps} puts on maps the way a surveyor would: ink on the parchment with a pale
  * halo so it reads over any ground, regions in brown, water in blue italics, each a fixed size (vanilla squeezes a
  * decoration's name to 25 pixels, too small for "The Harrowthorn Heights"). Peaks, villages and landmarks get a small
- * inked icon with their name under it.
+ * inked icon with their name under it; a town below the ground its cave-mouth icon and its depth after its name (#2753).
  */
 final class MapLabels {
     /** Set while the minimap draws: icons only, no names (too small to read there). */
@@ -78,6 +78,7 @@ final class MapLabels {
             Label.WATER, new Style(0xFF1E4A80, PARCHMENT, 0.4f, true, false),
             Label.PEAK, new Style(0xFF3A2A1C, PARCHMENT, 0.4f, false, true),
             Label.VILLAGE, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true),
+            Label.CAVERN, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true),
             Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true),
             Label.SITE, new Style(0xFF4A3A26, PARCHMENT, 0.35f, true, false),
             Label.LAND, new Style(0xFF2A2014, PARCHMENT, 0.6f, false, false)));

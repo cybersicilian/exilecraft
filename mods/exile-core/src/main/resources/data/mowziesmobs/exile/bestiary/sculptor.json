@@ -2,7 +2,7 @@
   "entity": "mowziesmobs:sculptor",
   "kind": "boss",
   "act": 6,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "mowziesmobs:monastery"
   ],

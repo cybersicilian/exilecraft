@@ -1,0 +1,18 @@
+{
+  "_comment": "What a cloning vat grows a creature from (#2360): a clone takes 8 from its feed barrel as it starts. Bio-pellets, the biomass line's dense feed; Farmer's Delight's horse feed (grazers) and dog food (meat-eaters), the cooked fodders a ranch already makes (#2611). Raw crops and powders stay out: a clone needs dense feed.",
+  "replace": false,
+  "values": [
+    {
+      "id": "createbiomass:bio_pellet",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:horse_feed",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:dog_food",
+      "required": false
+    }
+  ]
+}

@@ -38,7 +38,7 @@ public final class CombatEvents {
     /** Whips (#542): their cracks command constructs, so a whip hit trains Summoning, not Warrior. */
     static final TagKey<Item> WHIPS = tag("whips");
     /** Firearms in hand: their shots train Gunnery, not Archery. */
-    static final TagKey<Item> GUNS = tag("guns");
+    public static final TagKey<Item> GUNS = tag("guns");
     /** Thrown weapons (the trident, a Tinkers javelin, thrown knives) train Throwing. */
     static final TagKey<EntityType<?>> THROWN = projectiles("thrown");
     /** A gun's rounds, for a shot that lands after the gun has left the hand. */
@@ -75,6 +75,22 @@ public final class CombatEvents {
         if (from != null && from != p) award(p, from, Skill.SENTINEL, event.getAmount() * SENTINEL_XP_PER_DAMAGE);
     }
 
+    /**
+     * A party member near a kill earns {@code share} of the foe's health in XP (docs/companies.md § The party), in
+     * the combat skill of what they hold: a gun Gunnery, a bow Archery, a weapon its class, anything else Warrior.
+     */
+    public static void shareKill(ServerPlayer member, net.minecraft.world.entity.LivingEntity dead, double share) {
+        award(member, dead, heldSkill(member), dead.getMaxHealth() * XP_PER_DAMAGE * share);
+    }
+
+    /** The combat skill of what a player holds: a gun Gunnery, a bow Archery, a weapon its class, anything else Warrior. */
+    public static Skill heldSkill(ServerPlayer player) {
+        ItemStack held = player.getMainHandItem();
+        Skill skill = held.is(GUNS) ? Skill.GUNNERY
+                : held.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem ? Skill.ARCHERY : classOf(held);
+        return skill == null ? Skill.WARRIOR : skill;
+    }
+
     private static void award(ServerPlayer player, Entity other, Skill skill, double xp) {
         double gap = SkillRules.levelGapFactor(MobLevels.of(other, player, skill), ExileXp.of(player).level(skill));
         ExileXp.award(player, skill, xp * gap);
@@ -82,12 +98,23 @@ public final class CombatEvents {
 
     /** The skill a hit trains: thrown Throwing, shot from a gun Gunnery, any other shot Archery, else the melee class. */
     public static Skill skillFor(DamageSource source, ServerPlayer attacker) {
-        if (source.getDirectEntity() instanceof Projectile shot) {
-            if (shot.getType().is(THROWN)) return Skill.THROWING;
-            if (shot.getType().is(ROUNDS) || attacker.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
-            return Skill.ARCHERY;
-        }
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof Projectile shot) return shotSkill(shot, attacker);
+        // NTGL's rounds are plain entities, not vanilla projectiles: the tag still says they are a gun's shot
+        if (direct != null && direct != attacker && direct.getType().is(ROUNDS)) return Skill.GUNNERY;
         return classOf(attacker.getMainHandItem());
+    }
+
+    /** Whether a projectile is a weapon's shot (an arrow or bolt, a thrown weapon, a gun's round), not a pearl or a hook. */
+    public static boolean isWeaponShot(Projectile shot) {
+        return shot instanceof net.minecraft.world.entity.projectile.AbstractArrow || shot.getType().is(THROWN) || shot.getType().is(ROUNDS);
+    }
+
+    /** The ranged skill behind a shot: thrown Throwing, a round or a gun in hand Gunnery, any other shot Archery. */
+    public static Skill shotSkill(Projectile shot, ServerPlayer shooter) {
+        if (shot.getType().is(THROWN)) return Skill.THROWING;
+        if (shot.getType().is(ROUNDS) || shooter.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
+        return Skill.ARCHERY;
     }
 
     /** Summoning for a whip, Warrior for any other melee weapon, else null (bare hands and tools train nothing). */

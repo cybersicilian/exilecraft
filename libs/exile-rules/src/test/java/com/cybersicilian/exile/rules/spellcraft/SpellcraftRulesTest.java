@@ -196,7 +196,7 @@ class SpellcraftRulesTest {
 
     // ------------------------------------------------------------------ vessels
 
-    static final Vessel.Stats FIRE_WAND = new Vessel.Stats(new Vessel.Crystal(3, 1, Optional.of(School.FIRE)),
+    static final Vessel.Stats FIRE_WAND = new Vessel.Stats(new Vessel.Crystal(3, 1, java.util.Set.of(School.FIRE)),
             new Vessel.Shaft(10, 2f), new Vessel.Binding(30, 0.8f), false, false);
 
     @Test
@@ -220,7 +220,49 @@ class SpellcraftRulesTest {
         Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
         assertEquals(2, Vessel.chargeLevels(staff, 45, 3));
         assertEquals(3, Vessel.chargeLevels(staff, 400, 3));
-        assertThrows(IllegalArgumentException.class, () -> new Vessel.Crystal(2, 3, Optional.empty()));
+        assertThrows(IllegalArgumentException.class, () -> new Vessel.Crystal(2, 3, java.util.Set.of()));
+    }
+
+    @Test
+    void chargeCapOpensAtChannelingFortyFive() {
+        assertEquals(0, Vessel.chargeCap(44));
+        assertEquals(1, Vessel.chargeCap(45));
+        assertEquals(1, Vessel.chargeCap(64));
+        assertEquals(2, Vessel.chargeCap(65));
+        assertEquals(3, Vessel.chargeCap(85));
+        assertEquals(3, Vessel.chargeCap(99));
+        Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
+        assertEquals(0, Vessel.chargeLevels(staff, 200, Vessel.chargeCap(30)));   // held long, but not yet able
+        assertEquals(0, Vessel.chargeLevels(staff, 19, Vessel.chargeCap(99)));    // a tap casts plain
+        assertEquals(2, Vessel.chargeLevels(staff, 40, Vessel.chargeCap(70)));
+    }
+
+    @Test
+    void aStarglassCrystalTakesBothOfActOnesSchools() {
+        Vessel.Stats spark = new Vessel.Stats(new Vessel.Crystal(3, 1, Set.of(School.LIGHTNING, School.EVOCATION)),
+                FIRE_WAND.shaft(), FIRE_WAND.binding(), false, false);
+        assertTrue(Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.LIGHTNING)), 1, false).isEmpty());
+        assertTrue(Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.EVOCATION)), 1, false).isEmpty());
+        assertEquals(Optional.of(Vessel.Refusal.WRONG_SCHOOL),
+                Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.FIRE)), 4, false));
+    }
+
+    @Test
+    void aStaffHoldsTwiceTheDeckAndCastsSlower() {
+        Vessel.Stats staff = Vessel.assemble(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
+        assertEquals(6, staff.crystal().capacity());
+        assertEquals(1, staff.crystal().draw());
+        assertEquals(15, staff.shaft().castDelay());
+        assertTrue(staff.staff());
+        assertEquals(FIRE_WAND, Vessel.assemble(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), false, false));
+    }
+
+    @Test
+    void aHalfBurnHalvesTheCostRoundedUp() {
+        assertEquals(5, Vessel.burned(0.5f, 10));
+        assertEquals(4, Vessel.burned(0.5f, 7.5));
+        assertEquals(10, Vessel.burned(1f, 10));
+        assertEquals(0, Vessel.burned(0.5f, -3));
     }
 
     // ------------------------------------------------------------------ casting
@@ -261,5 +303,20 @@ class SpellcraftRulesTest {
         assertEquals(10, used.refilled().left());
         Casting.Charges empty = new Casting.Charges(0, 2);
         assertThrows(IllegalStateException.class, empty::use);
+    }
+
+    @Test
+    void foundWandsRollByAct() {
+        assertEquals(0, Vessel.foundRarity(1));
+        assertEquals(1, Vessel.foundRarity(2));
+        assertEquals(2, Vessel.foundRarity(5));
+        assertEquals(3, Vessel.foundRarity(8));
+        assertEquals(4, Vessel.foundRarity(11));
+        Vessel.Stats wand = new Vessel.Stats(new Vessel.Crystal(3, 1, java.util.Set.of()), new Vessel.Shaft(10, 2f),
+                new Vessel.Binding(35, 1f), false, false);
+        for (int r = -5; r < 20; r++) {
+            int n = Vessel.foundCount(wand, r);
+            assertTrue(n >= 1 && n <= 3, "count " + n + " for roll " + r);
+        }
     }
 }

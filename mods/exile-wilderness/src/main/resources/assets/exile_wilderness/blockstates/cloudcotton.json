@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "exile_wilderness:block/cloudcotton_stage0"
+    },
+    "age=1": {
+      "model": "exile_wilderness:block/cloudcotton_stage1"
+    },
+    "age=2": {
+      "model": "exile_wilderness:block/cloudcotton_stage2"
+    },
+    "age=3": {
+      "model": "exile_wilderness:block/cloudcotton_stage3"
+    },
+    "age=4": {
+      "model": "exile_wilderness:block/cloudcotton_stage4"
+    },
+    "age=5": {
+      "model": "exile_wilderness:block/cloudcotton_stage5"
+    },
+    "age=6": {
+      "model": "exile_wilderness:block/cloudcotton_stage6"
+    },
+    "age=7": {
+      "model": "exile_wilderness:block/cloudcotton_stage7"
+    }
+  }
+}

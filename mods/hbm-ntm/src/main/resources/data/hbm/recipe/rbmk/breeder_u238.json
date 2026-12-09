@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SXS",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "X": {
+      "item": "hbm:depleted_uranium"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_fuel_u238",
+    "count": 1
+  }
+}

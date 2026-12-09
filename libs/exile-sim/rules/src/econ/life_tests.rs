@@ -1,0 +1,244 @@
+use super::*;
+
+fn good(id: &str, base: i64, kind: Kind, food: bool) -> Good {
+    Good { id: id.into(), base, per_head: 0.0, kind, spoil: 0.0, food, season_yield: vec![] }
+}
+
+fn person(id: &str, trade: &str, purse: i64) -> Person {
+    Person {
+        id: id.into(), trade: trade.into(), level: 1, child: false, offset: 0, purse, mood: 60.0,
+        appetite: BTreeMap::new(), task: Task::default(), phase: None, made: 0.0, wage: 0,
+        needs_met: -1.0, wants_met: -1.0, fed: -1.0,
+    }
+}
+
+fn town(id: i32, treasury: i64, stock: &[(&str, f64)]) -> Town {
+    Town {
+        id, people: 1, treasury, stock: stock.iter().map(|(g, u)| (g.to_string(), *u)).collect(),
+        makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0,
+    }
+}
+
+fn world(places: Vec<Place>) -> World {
+    let mut recipes = BTreeMap::new();
+    recipes.insert("farmer".into(), Recipe { product: "grain".into(), output: 3.0, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![], ..Default::default() });
+    recipes.insert("cook".into(), Recipe {
+        product: "meals".into(), output: 3.0, inputs: [("grain".to_string(), 0.5)].into_iter().collect(), stroke_ticks: 20,
+        acts: vec![], ..Default::default()
+    });
+    World {
+        time: 0, price_level: 1.0, recipes, places, routes: vec![], caravans: vec![],
+        goods: vec![good("grain", 2, Kind::Need, true), good("meals", 4, Kind::Need, true), good("ale", 3, Kind::Want, false)],
+    }
+}
+
+fn place(town: Town, people: Vec<Person>) -> Place {
+    Place { town, people, spent: 0, alms: 0, wages: 0 }
+}
+
+#[test]
+fn phases_follow_the_day_plan() {
+    assert_eq!(phase(0, 0), Phase::Wake);
+    assert_eq!(phase(1_000, 0), Phase::Work);
+    assert_eq!(phase(8_999, 0), Phase::Work);
+    assert_eq!(phase(9_000, 0), Phase::Market);
+    assert_eq!(phase(11_000, 0), Phase::Evening);
+    assert_eq!(phase(12_500, 0), Phase::Sleep);
+    assert_eq!(phase(23_500, 0), Phase::Wake);
+    assert_eq!(phase(1_000, 300), Phase::Wake, "a late riser is still waking");
+    assert_eq!(next_edge(23_600, 0), 25_000, "dawn itself is no edge: wake runs on");
+    assert_eq!(next_edge(500, -200), 800);
+}
+
+#[test]
+fn a_farmer_makes_a_days_output_in_real_steps() {
+    let mut w = world(vec![place(town(0, 0, &[]), vec![person("a", "farmer", 0)])]);
+    advance(&mut w, DAY_TICKS);
+    let grain = w.places[0].town.stock("grain");
+    assert!((grain - 3.0).abs() <= 1.0, "level 1, mood 60: about three a day, got {grain}");
+    let mut fast = world(vec![place(town(0, 0, &[]), vec![Person { level: 99, ..person("a", "farmer", 0) }])]);
+    advance(&mut fast, DAY_TICKS);
+    assert!(fast.places[0].town.stock("grain") > grain * 2.0, "level 99 works about three times as fast");
+}
+
+#[test]
+fn a_cook_waits_for_grain_and_finishes_the_piece_tomorrow() {
+    let mut w = world(vec![place(town(0, 0, &[]), vec![Person { phase: Some(Phase::Wake), ..person("c", "cook", 0) }])]);
+    advance(&mut w, 2_000);
+    assert_eq!(w.places[0].people[0].task.step, Step::Wait, "no grain: the cook waits at the station");
+    w.places[0].town.add("grain", 0.5);
+    advance(&mut w, 8_000);
+    assert_eq!(w.places[0].town.stock("grain"), 0.0, "loaded the grain once it came");
+    let mid = w.places[0].people[0].task;
+    assert!(matches!(mid.step, Step::Wait), "one piece's worth of grain: waiting again, got {mid:?}");
+    assert_eq!(w.places[0].town.stock("meals"), 1.0, "the piece was made and put in the stores");
+}
+
+#[test]
+fn an_unfinished_piece_carries_over_the_night() {
+    let slow = Recipe { product: "furniture".into(), output: 0.5, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![], ..Default::default() };
+    let mut w = world(vec![place(town(0, 0, &[]), vec![Person { phase: Some(Phase::Wake), ..person("b", "builder", 0) }])]);
+    w.recipes.insert("builder".into(), slow);
+    w.goods.push(good("furniture", 40, Kind::Want, false));
+    advance(&mut w, DAY_TICKS);
+    assert_eq!(w.places[0].town.stock("furniture"), 0.0);
+    let halfway = w.places[0].people[0].task;
+    assert_eq!(halfway.step, Step::Stroke);
+    advance(&mut w, 2 * DAY_TICKS);
+    assert_eq!(w.places[0].town.stock("furniture"), 1.0, "two shifts make the piece");
+}
+
+#[test]
+fn wages_come_from_the_treasury_as_far_as_it_reaches() {
+    let mut w = world(vec![place(town(0, 1, &[]), vec![person("a", "farmer", 0), person("b", "farmer", 0)])]);
+    advance(&mut w, 9_000 + SLICE);
+    let paid: i64 = w.places[0].people.iter().map(|p| p.wage).sum();
+    assert_eq!(paid, 1, "one copper in the treasury pays one copper");
+    assert_eq!(w.places[0].town.treasury + w.places[0].people.iter().map(|p| p.purse).sum::<i64>(), 1);
+}
+
+#[test]
+fn needs_come_first_and_the_town_covers_an_empty_purse() {
+    let mut poor = person("p", "", 0);
+    poor.appetite.insert("grain".into(), Portion { per_day: 1.0, kind: Kind::Need });
+    poor.appetite.insert("ale".into(), Portion { per_day: 1.0, kind: Kind::Want });
+    let mut rich = person("r", "", 100);
+    rich.appetite = poor.appetite.clone();
+    let mut w = world(vec![place(town(0, 0, &[("grain", 50.0), ("ale", 50.0)]), vec![poor, rich])]);
+    advance(&mut w, 9_000 + SLICE);
+    let (p, r) = (&w.places[0].people[0], &w.places[0].people[1]);
+    assert_eq!(p.needs_met, 1.0);
+    assert_eq!(p.wants_met, 0.0, "no coin, no ale");
+    assert!(r.wants_met > 0.5);
+    assert!(w.places[0].alms > 0, "the town covered the poor one's grain");
+    assert_eq!(100 - r.purse, w.places[0].spent, "only the rich one paid");
+    assert_eq!(w.places[0].town.treasury, w.places[0].spent);
+}
+
+#[test]
+fn caravans_take_the_road_and_arrive_later() {
+    let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
+    let mut buyer = town(1, 1_000, &[]);
+    buyer.uses.insert("grain".into(), 10.0);
+    let mut w = world(vec![a, place(buyer, vec![])]);
+    w.places[0].town.uses.insert("grain".into(), 10.0);
+    let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false });
+    let r = advance(&mut w, SLICE);
+    assert!(!r.sent.is_empty(), "a caravan set out at dawn");
+    assert_eq!(r.sent[0].arrives, 10_000);
+    assert_eq!(w.places[1].town.stock("grain"), 0.0, "still on the road");
+    let r = advance(&mut w, 10_000);
+    assert_eq!(r.arrived.len(), 1);
+    assert!(w.places[1].town.stock("grain") > 0.0, "arrived");
+}
+
+#[test]
+fn a_caravan_robbed_on_the_road_delivers_what_is_left() {
+    let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
+    let mut buyer = town(1, 1_000, &[]);
+    buyer.uses.insert("grain".into(), 10.0);
+    let mut w = world(vec![a, place(buyer, vec![])]);
+    w.places[0].town.uses.insert("grain".into(), 10.0);
+    let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false });
+    let r = advance(&mut w, SLICE);
+    let sent = r.sent[0].cargo;
+    assert!(sent > 3.0);
+    w.caravans[0].cargo = lose(w.caravans[0].cargo, 3.0);
+    let r = advance(&mut w, 10_000);
+    assert_eq!(r.arrived[0].cargo, sent - 3.0);
+    assert_eq!(w.places[1].town.stock("grain"), sent - 3.0, "the buyer's stores get what is left");
+}
+
+#[test]
+fn a_loss_never_goes_below_nothing_or_adds() {
+    assert_eq!(lose(5.0, 2.5), 2.5);
+    assert_eq!(lose(5.0, 8.0), 0.0, "all of it, no more");
+    assert_eq!(lose(5.0, -2.0), 5.0, "a negative loss adds nothing");
+    assert_eq!(lose(5.0, f64::NAN), 5.0);
+    assert_eq!(lose(0.0, 1.0), 0.0);
+}
+
+#[test]
+fn one_call_or_many_ends_the_same() {
+    let mut cook = person("c", "cook", 10);
+    cook.appetite.insert("ale".into(), Portion { per_day: 1.0, kind: Kind::Want });
+    let make = || world(vec![place(town(0, 50, &[("grain", 20.0), ("ale", 9.0)]), vec![cook.clone(), person("f", "farmer", 3)])]);
+    let (mut one, mut many) = (make(), make());
+    advance(&mut one, 3 * DAY_TICKS);
+    let mut t = 0;
+    while t < 3 * DAY_TICKS {
+        t = (t + 700).min(3 * DAY_TICKS);
+        advance(&mut many, t);
+    }
+    advance(&mut many, 3 * DAY_TICKS);
+    assert_eq!(one.places, many.places);
+    assert_eq!(one.time, many.time);
+}
+
+#[test]
+fn coin_only_moves_between_purses_and_treasuries() {
+    let mut cook = person("c", "cook", 10);
+    cook.appetite.insert("ale".into(), Portion { per_day: 2.0, kind: Kind::Want });
+    let mut w = world(vec![place(town(0, 500, &[("grain", 20.0), ("ale", 30.0)]), vec![cook, person("f", "farmer", 3)])]);
+    let total = |w: &World| w.places.iter().map(|p| p.town.treasury + p.people.iter().map(|q| q.purse).sum::<i64>()).sum::<i64>();
+    let before = total(&w);
+    advance(&mut w, 5 * DAY_TICKS);
+    assert_eq!(total(&w), before);
+}
+
+#[test]
+fn a_smith_works_a_step_file() {
+    use super::super::steps::{Action, Act};
+    let act = |action, ticks| Act { action, ticks, inputs: BTreeMap::new(), outputs: BTreeMap::new() };
+    let mut acts = vec![Act { inputs: [("iron".to_string(), 1.0)].into(), ..act(Action::Fire, 300) }];
+    acts.extend((0..8).map(|_| act(Action::Strike, 12)));
+    acts.push(Act { outputs: [("horseshoes".to_string(), 4.0)].into(), ..act(Action::Take, 20) });
+    let mut w = world(vec![place(town(0, 0, &[("iron", 3.0)]), vec![Person { phase: Some(Phase::Wake), ..person("s", "smith", 0) }])]);
+    w.recipes.insert("smith".into(), Recipe { product: "horseshoes".into(), output: 1.0, inputs: BTreeMap::new(), stroke_ticks: 12, acts, ..Default::default() });
+    advance(&mut w, 1_200);
+    assert_eq!(w.places[0].people[0].task.step, Step::Tend, "the forge heats on its own");
+    assert_eq!(w.places[0].town.stock("iron"), 2.0, "the ingot went in as the heat began");
+    advance(&mut w, DAY_TICKS);
+    assert_eq!(w.places[0].town.stock("horseshoes"), 12.0, "three ingots, three takes of four");
+    assert_eq!(w.places[0].people[0].task.step, Step::Wait, "out of iron: waiting at the forge");
+}
+
+/// Two towns a 1,500-block road apart, the first with grain the second wants (#2206).
+fn grain_road(route: impl FnOnce(&mut Route)) -> World {
+    let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
+    let mut buyer = town(1, 1_000, &[]);
+    buyer.uses.insert("grain".into(), 10.0);
+    let mut w = world(vec![a, place(buyer, vec![])]);
+    w.places[0].town.uses.insert("grain".into(), 10.0);
+    let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
+    let mut r = Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false };
+    route(&mut r);
+    w.routes.push(r);
+    w
+}
+
+#[test]
+fn a_hilly_road_takes_longer_than_a_flat_one() {
+    let flat = advance(&mut grain_road(|_| {}), SLICE);
+    let hilly = advance(&mut grain_road(|r| r.terrain = 1.6), SLICE);
+    assert_eq!(flat.sent[0].arrives, 10_000);
+    assert_eq!(hilly.sent[0].arrives, 16_000, "the climbs cost the caravan the time");
+    let river = advance(&mut grain_road(|r| { r.terrain = 1.6; r.way = season::Way::River; }), SLICE);
+    assert_eq!(river.sent[0].arrives, 10_000, "a boat doesn't climb the hills beside its river");
+}
+
+#[test]
+fn winter_slows_a_road_and_a_frozen_river_sends_nothing() {
+    let winter = |w: &mut World| w.places.iter_mut().for_each(|p| p.town.month = Some(10));
+    let mut road = grain_road(|_| {});
+    winter(&mut road);
+    assert_eq!(advance(&mut road, SLICE).sent[0].arrives, 13_334, "a road at three-quarters pace");
+    let mut river = grain_road(|r| r.way = season::Way::River);
+    winter(&mut river);
+    assert!(advance(&mut river, SLICE).sent.is_empty(), "the river is frozen");
+    let mut pass = grain_road(|r| r.pass = true);
+    winter(&mut pass);
+    assert!(advance(&mut pass, SLICE).sent.is_empty(), "the pass is snowed in");
+}

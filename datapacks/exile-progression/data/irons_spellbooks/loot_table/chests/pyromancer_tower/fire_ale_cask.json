@@ -209,7 +209,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "irons_spellbooks:fire_ale"
+          "name": "exile_core:draught",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:alchemy_brew": {
+                  "kind": "draught",
+                  "map": "water",
+                  "effects": [
+                    {
+                      "id": "ember_hide_draught",
+                      "grade": 1,
+                      "accuracy": 1.0
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       ],
       "conditions": [
@@ -335,7 +353,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "irons_spellbooks:fire_ale"
+          "name": "exile_core:draught",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:alchemy_brew": {
+                  "kind": "draught",
+                  "map": "water",
+                  "effects": [
+                    {
+                      "id": "ember_hide_draught",
+                      "grade": 1,
+                      "accuracy": 1.0
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       ],
       "conditions": [
@@ -484,7 +520,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "irons_spellbooks:fire_ale"
+          "name": "exile_core:draught",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:alchemy_brew": {
+                  "kind": "draught",
+                  "map": "water",
+                  "effects": [
+                    {
+                      "id": "ember_hide_draught",
+                      "grade": 1,
+                      "accuracy": 1.0
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       ],
       "conditions": [

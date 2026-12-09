@@ -66,12 +66,12 @@ public final class Risen {
 
     /** Entity types that hunt townsfolk: no one's summons, and not the piglins that only answer a blow. */
     public static final TagKey<EntityType<?>> HUNTERS = TagKey.create(Registries.ENTITY_TYPE, ExileCommons.id("hunts_townsfolk"));
-    private static final String KEY = ExileCommons.MOD_ID + ":risen", TOWN = "town", PERSON = "person", TRADE = "trade";
+    private static final String KEY = ExileCommons.MOD_ID + ":risen", TOWN = "town", PERSON = "person", TRADE = "trade", SPECIES = "species";
     private static final List<Listener> LISTENERS = new CopyOnWriteArrayList<>();
     /** The one dying now: their own death takes them off the ledger before they rise. */
     private static Rising rising;
     /** Client: the trades of the risen in sight. */
-    private static final Map<UUID, String> TRADES = new ConcurrentHashMap<>();
+    private static final Map<UUID, String> TRADES = new ConcurrentHashMap<>(), SPECIES_SEEN = new ConcurrentHashMap<>();
 
     private Risen() {
     }
@@ -86,6 +86,10 @@ public final class Risen {
     }
 
     /** Client: the trade a risen townsperson had, if this is one. */
+    public static Optional<String> species(UUID id) {
+        return Optional.ofNullable(SPECIES_SEEN.get(id));
+    }
+
     public static Optional<String> trade(UUID id) {
         return Optional.ofNullable(TRADES.get(id));
     }
@@ -127,6 +131,7 @@ public final class Risen {
         tag.putUUID(TOWN, r.town);
         tag.put(PERSON, SettlementData.savePerson(r.person));
         tag.putString(TRADE, t.outfit());
+        tag.putString(SPECIES, t.species());   // they rise as themselves, whatever they were (#2102)
         z.getPersistentData().put(KEY, tag);
         z.setUUID(t.getUUID());
         z.copyPosition(t);
@@ -150,6 +155,7 @@ public final class Risen {
         if (!(event.getEntity() instanceof ZombieVillager z)) return;
         if (event.getLevel().isClientSide()) {
             TRADES.remove(z.getUUID());
+            SPECIES_SEEN.remove(z.getUUID());
             return;
         }
         Entity.RemovalReason why = z.getRemovalReason();
@@ -184,6 +190,7 @@ public final class Risen {
         e.setOutfit(person.profession);
         e.setVillage(town.village);
         e.setChild(person.isChild(s.day));
+        e.setSpecies(TownFolk.species(level.getServer(), town, person));
         e.copyPosition(z);
         if (z.hasCustomName()) e.setCustomName(z.getCustomName());
         z.discard();
@@ -197,15 +204,19 @@ public final class Risen {
     public static void onTrack(PlayerEvent.StartTracking event) {
         if (event.getTarget() instanceof ZombieVillager z && z.getPersistentData().contains(KEY)
                 && event.getEntity() instanceof ServerPlayer player) {
-            ToClient.send(player, new Trade(z.getUUID(), z.getPersistentData().getCompound(KEY).getString(TRADE)));
+            CompoundTag tag = z.getPersistentData().getCompound(KEY);
+            ToClient.send(player, new Trade(z.getUUID(), tag.getString(TRADE), tag.getString(SPECIES)));
         }
     }
 
-    /** Server to client: the trade a risen townsperson had; a villager's professions don't hold every trade. */
-    public record Trade(UUID id, String trade) implements CustomPacketPayload {
+    /**
+     * Server to client: the trade a risen townsperson had (a villager's professions don't hold every trade) and their
+     * species ("" for one risen before species were kept, drawn as the default).
+     */
+    public record Trade(UUID id, String trade, String species) implements CustomPacketPayload {
         public static final Type<Trade> TYPE = new Type<>(ExileCommons.id("risen_trade"));
         public static final StreamCodec<ByteBuf, Trade> CODEC = StreamCodec.composite(
-                UUIDUtil.STREAM_CODEC, Trade::id, ByteBufCodecs.STRING_UTF8, Trade::trade, Trade::new);
+                UUIDUtil.STREAM_CODEC, Trade::id, ByteBufCodecs.STRING_UTF8, Trade::trade, ByteBufCodecs.STRING_UTF8, Trade::species, Trade::new);
 
         @Override
         public Type<Trade> type() {
@@ -220,7 +231,10 @@ public final class Risen {
 
         @SubscribeEvent
         static void register(RegisterPayloadHandlersEvent event) {
-            event.registrar("1").playToClient(Trade.TYPE, Trade.CODEC, (p, ctx) -> TRADES.put(p.id(), p.trade()));
+            event.registrar("1").playToClient(Trade.TYPE, Trade.CODEC, (p, ctx) -> {
+                TRADES.put(p.id(), p.trade());
+                if (!p.species().isEmpty()) SPECIES_SEEN.put(p.id(), p.species());
+            });
         }
     }
 }

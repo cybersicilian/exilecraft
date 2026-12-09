@@ -1,6 +1,7 @@
 {
   "skill": "bird_feeding",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Bird Feeding. They're not your friends. They're here for the seeds.",
   "trained_by": "feeding wild birds by hand",
   "stations": "None",
@@ -10,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "bird_feeding.drops_birds",
+      "stat": "bird_feeding.feathers",
       "at99": 0.5,
-      "text": "drops from birds"
-    },
-    {
-      "stat": "bird_feeding.birds_flee",
-      "at99": 0.5,
-      "text": "birds flee you less"
+      "text": "chance a bird you feed drops a feather",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "birdsong",
           "name": "Birdsong",
           "text": "whistle a bird's call and it comes to you",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Whistle a bird's call and it comes to you."
         },
         {
           "id": "molt",
           "name": "Molt",
           "text": "fed birds drop feathers where you stand",
-          "level": 30
+          "level": 25,
+          "needs": "bird seed",
+          "how": "Feed birds and they drop feathers where you stand."
         },
         {
           "id": "scout_bird",
           "name": "Scout Bird",
           "text": "send a bird ahead and see what it sees for a few seconds",
-          "level": 50
+          "level": 40,
+          "needs": "a fed bird",
+          "how": "Send a fed bird ahead and see through it for a few seconds."
         },
         {
           "id": "trinket",
           "name": "Trinket",
           "text": "a fed bird sometimes brings you a nugget or a seed you've never seen",
-          "level": 70
+          "level": 65,
+          "needs": "a fed bird",
+          "how": "Feed birds and one sometimes brings you a nugget or a seed."
         },
         {
           "id": "murmuration",
           "name": "Murmuration",
           "text": "the flock blots out the sky and blinds the foes beneath it",
-          "level": 90
+          "level": 90,
+          "needs": "a fed flock",
+          "how": "Call a flock to blot out the sky and blind the foes beneath it."
         }
       ]
     }

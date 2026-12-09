@@ -75,6 +75,14 @@
       "skill": "logging",
       "xp": 0,
       "calories": 3
+    },
+    "exile_wilderness:wild_garden": {
+      "skill": "farming",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "ripe": "true"
+      }
     }
   }
 }

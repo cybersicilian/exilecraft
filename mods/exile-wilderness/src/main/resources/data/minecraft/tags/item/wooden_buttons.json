@@ -10,6 +10,10 @@
     "exile_wilderness:mangosteen_button",
     "exile_wilderness:durian_button",
     "exile_wilderness:bayberry_button",
-    "exile_wilderness:fig_button"
+    "exile_wilderness:fig_button",
+    "exile_wilderness:olive_button",
+    "exile_wilderness:pawpaw_button",
+    "exile_wilderness:guava_button",
+    "exile_wilderness:starfruit_button"
   ]
 }

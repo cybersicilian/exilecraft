@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:herders_lash",
+  "act": 0,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:lead"
+    }
+  ]
+}

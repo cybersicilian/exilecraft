@@ -6,6 +6,7 @@
 #                     so a test does not touch the shared install)
 #   BOOT_NO_INSTALL=1 boot the mods already installed in PACK_RUN (no packwiz, no network)
 #   BOOT_OURS=0       leave out our own mods (default: in, see below)
+#   BOOT_TIMEOUT=SEC  give up on reaching Done after SEC seconds (default 900; a loaded machine needs longer)
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -50,7 +51,7 @@ if [ "${BOOT_OURS:-1}" = 1 ]; then
   else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): booting without our mods, so recipe rules don't apply" >&2; fi
 fi
 
-# Boot once: stop as soon as the server reports Done, or give up after 15 minutes.
+# Boot once: stop as soon as the server reports Done, or give up after BOOT_TIMEOUT seconds (15 minutes).
 # BOOT_SKIP="name1 name2" moves mods/<name>*.jar aside for this run only (to look past a known conflict); the
 # manifest is untouched and the next install puts them back.
 cd "$RUN/server"
@@ -82,7 +83,7 @@ rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 # Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.
 exec 3<>console.fifo
-( sleep 900; echo stop >&3 ) &
+( sleep "${BOOT_TIMEOUT:-900}"; echo stop >&3 ) &
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
   case "$line" in

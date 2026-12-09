@@ -171,6 +171,11 @@ public class QuestManager {
       return questsByTarget.get(targetUuid);
    }
 
+   /** The quest this player is on, or null (Exilecraft: Exile Core's quest tracker lists it, #2711). */
+   public static Quest getQuestForPlayer(UUID playerUuid) {
+      return questsByPlayer.get(playerUuid);
+   }
+
    private static void addPartyMembers(ServerPlayer leader, Quest quest, ServerLevel level, int currentTick) {
       Party party = PartyManager.getParty(leader.getUUID());
       if (party != null) {

@@ -29,6 +29,9 @@ public final class VanityContainer implements Container {
 
     private VanityItems items() { return player.getData(Vanity.ITEMS.get()); }
 
+    /** Whether the owner's body takes nothing in this place ({@link Vanity#barred}): its slots are not offered. */
+    public boolean barred(Place p) { return Vanity.barred(player, p); }
+
     @Override public int getContainerSize() { return VanityItems.SIZE; }
 
     @Override public boolean isEmpty() { return items().all().stream().allMatch(ItemStack::isEmpty); }
@@ -78,16 +81,20 @@ public final class VanityContainer implements Container {
         return slot < VanityItems.PLACES ? Vanity.fits(Place.values()[slot], stack, player) : Dyes.fits(stack);
     }
 
-    /** One vanity place in the inventory menu. */
+    /** One vanity place in the inventory menu; inactive in a view with no room for it ({@link VanityLayout#has}). */
     public static final class VanitySlot extends Slot {
         private final Place place;
+        private final boolean active;
 
-        public VanitySlot(VanityContainer container, Place place, int x, int y) {
+        public VanitySlot(VanityContainer container, Place place, int x, int y, boolean active) {
             super(container, place.ordinal(), x, y);
             this.place = place;
+            this.active = active;
         }
 
         public Place place() { return place; }
+
+        @Override public boolean isActive() { return active && !((VanityContainer) container).barred(place); }
 
         @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(place.ordinal(), stack); }
 
@@ -101,6 +108,7 @@ public final class VanityContainer implements Container {
                 case LEGS -> InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS;
                 case FEET -> InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS;
                 case CAPE -> Vanity.EMPTY_CAPE_SLOT;
+                case FACE, NECK, WAIST, HANDS -> Vanity.id("item/empty_slot_" + place.name().toLowerCase(java.util.Locale.ROOT));
             };
             return Pair.of(InventoryMenu.BLOCK_ATLAS, icon);
         }

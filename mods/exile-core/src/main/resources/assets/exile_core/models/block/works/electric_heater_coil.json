@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/copper", "coil": "exile_core:block/works/coil"},
+  "elements": [
+    {"from": [4, 10, 4], "to": [12, 11, 12], "faces": {"north": {"uv": [0, 0, 8, 1], "texture": "#coil"}, "south": {"uv": [0, 0, 8, 1], "texture": "#coil"}, "west": {"uv": [0, 0, 8, 1], "texture": "#coil"}, "east": {"uv": [0, 0, 8, 1], "texture": "#coil"}, "up": {"uv": [0, 0, 8, 8], "texture": "#coil"}}}
+  ]
+}

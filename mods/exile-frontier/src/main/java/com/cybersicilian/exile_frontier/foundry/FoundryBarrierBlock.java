@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -66,7 +67,7 @@ public class FoundryBarrierBlock extends Block {
             // the seal holds: a deep iron knock; the Notes say what it answers to
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 0.5f);
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.OWNED);
                 com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "keeper_seal");
             }
         }

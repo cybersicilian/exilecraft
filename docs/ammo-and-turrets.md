@@ -31,10 +31,13 @@ handler.
 | Ammo crate | `#exile_core:ammo/bullets` (= `#curios:bullets`) | 1 | Planks and an iron nugget (guns open in Act 1) |
 | Munitions rack | `#exile_core:ammo/munitions` (CBC's five munition tags) | 3 | Planks and iron sheets (CBC opens in Act 3) |
 
-Each is one row of nine, all open: ammo is the reason to keep it, so it is not rationed like the basket.
+Each holds nine places, all open: ammo is the reason to keep it, so it is not rationed like the basket. There is no
+screen (#1838): what it holds stands where it is kept, arrows in the rack's three quivers, rounds in the crate's nine
+cells (its lid lifts as you come near), shells on the munitions rack's three shelves. Ammo held to it goes into the
+place you point at, or the nearest that takes it.
 
-**Refill (fewer clicks).** Opening an arrow rack or ammo crate tops up your worn slots of its kind from it before the
-screen opens, so a refill costs the one click you would spend opening it anyway. Exile-rules `AmmoRefill` decides
+**Refill (fewer clicks).** Using an arrow rack or ammo crate empty-handed tops up your worn slots of its kind from it;
+with them full, it hands you the stack you point at. Exile-rules `AmmoRefill` decides
 what moves: a slot holding ammo takes more of the same; an empty slot takes the ammo the rack holds most of.
 
 ## Turrets: one targeting core, launchers per ammo kind
@@ -52,6 +55,18 @@ neighbours) is general; what it fires is a `Launcher` per `Ammo.Kind`:
 
 Exile-rules `Turrets` keeps the rules: target choice, the ballistic aim for an arrow's arc, and the fire interval.
 Turret kills train nothing (a machine; the ledger's Guardian Beam row says the same).
+
+## Turret cards and feeding (built 2026-12-05, #1924)
+
+A turret keeps one card, set from a Command Post's view by clicking the turret ([plans/command-post-rts.md](plans/command-post-rts.md) §12):
+whom it shoots first (exile-rules `Turrets.Priority`: invaders, the default; nearest; fliers; the most health),
+whether it holds fire, and whether it is **fed**. A fed turret (every new one) with fewer than 32 rounds in reach has
+the first container touching it topped up to 64 by the town's haulers, with the round it holds most of, else any
+round it takes from the stores; under an alert they see to it before anything else. A Create depot (or weighted
+ejector) touching the turret is its crate when it has one, so a belt can carry rounds to it; when a belt end, funnel,
+chute, arm or a hopper pointing in already reaches the crate, the haulers leave that turret to the line (#2373; tags
+`exile_core:turret_depots` and `turret_feeders`). The card is saved on the turret
+and travels on its item. A turret with nothing to fire doesn't count as a gun when raiders read the walls.
 
 ## Trap mode: turrets as structure traps (designed, #1197)
 
@@ -93,7 +108,9 @@ run: the pitch sign per mount facing, and the muzzle speed `Turrets.CANNON` assu
   walks into its path.
 - A turret sees from just above its top face, so a block on top blinds it (fire control sees from the cannon).
 - Turrets draw from any container touching them (a chest works too); the ammo stores are simply the containers made for it.
-- The blocks are static cubes with first-pass art (#479).
+- The blocks are models with moving parts (#1838): a turret's head turns and pitches to its target, the arrow turret's
+  string stands drawn with a bolt laid while a round is ready, the coin turret's hopper shows its beads, and fire
+  control's dials show the rounds in reach and whether its cannon is ready, its lever thrown while it fires.
 
 ## Which mod owns what
 

@@ -1,0 +1,42 @@
+{
+  "botania:endoflame": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:floating_endoflame": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:hydroangeas": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:floating_hydroangeas": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:munchdew": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:floating_munchdew": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:gourmaryllis": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:floating_gourmaryllis": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:thermalily": {
+    "build": 0,
+    "first_run": 6
+  },
+  "botania:floating_thermalily": {
+    "build": 0,
+    "first_run": 6
+  }
+}

@@ -1,0 +1,149 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+
+/**
+ * {@code exile_command:settlement}: a settlement of one {@link Settlements.Size} on a town layout (#131, #2508). The
+ * start draws a layout for its culture that suits the biome at the chunk's middle ({@link Blueprints#layoutFor}), plans
+ * its first buildings on the ground there ({@link TownPlan}), and gives up where the hall finds no dry, fairly level
+ * ground. {@code min_radius} and {@code max_radius} keep it inside a band of distance from the Foundry (hubs stay out of
+ * the Wake and the Outlands); {@code act} is the latest act its first stages may need (the ledger act of their blocks,
+ * Act 0 or 1 for every converted plan). {@code site} {@code cavern} lays it out on a cave floor in the deepslate instead,
+ * in a chamber with a stair up to the ground ({@link CavernPiece}, #2661), on a spot scored for water, a crossing and
+ * shelter and clear of other settlements' columns ({@link CavernSite}, its {@code cavern} settings). Where it stands is
+ * the structure set's placement. A surface start stands on the best dry spot near the chunk's middle scored for water,
+ * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752). A cavern start also cuts its kit
+ * into the hollow's walls (wall rooms and ledges, shelf farms, bridges) for the people drawn to lead it
+ * ({@link CavernKitPiece}, #2759).
+ */
+public final class SettlementStructure extends Structure {
+    public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            settingsCodec(i),
+            Settlements.Size.CODEC.fieldOf("size").forGetter(s -> s.size),
+            Codec.STRING.optionalFieldOf("culture", "settler").forGetter(s -> s.culture),
+            Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
+            Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius),
+            Codec.INT.optionalFieldOf("act", 1).forGetter(s -> s.act),
+            Settlements.Site.CODEC.optionalFieldOf("site", Settlements.Site.SURFACE).forGetter(s -> s.site),
+            CavernSite.Settings.CODEC.optionalFieldOf("cavern", CavernSite.Settings.DEFAULT).forGetter(s -> s.cavern),
+            SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface)
+    ).apply(i, SettlementStructure::new));
+
+    final Settlements.Size size;
+    final String culture;
+    final int minRadius, maxRadius, act;
+    final Settlements.Site site;
+    final CavernSite.Settings cavern;
+    final SurfaceSite.Settings surface;
+
+    public SettlementStructure(StructureSettings settings, Settlements.Size size, String culture, int minRadius, int maxRadius,
+                               int act, Settlements.Site site, CavernSite.Settings cavern, SurfaceSite.Settings surface) {
+        super(settings);
+        this.size = size;
+        this.culture = culture;
+        this.minRadius = minRadius;
+        this.maxRadius = maxRadius;
+        this.act = act;
+        this.site = site;
+        this.cavern = cavern;
+        this.surface = surface;
+    }
+
+    @Override
+    public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
+        ChunkPos chunk = ctx.chunkPos();
+        int mx = chunk.getMiddleBlockX(), mz = chunk.getMiddleBlockZ();
+        double r = Math.hypot(mx, mz);
+        if (r < minRadius || r > maxRadius) return Optional.empty();
+        ChunkGenerator gen = ctx.chunkGenerator();
+        LevelHeightAccessor height = ctx.heightAccessor();
+        RandomState noise = ctx.randomState();
+        int y = gen.getFirstOccupiedHeight(mx, mz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
+        Holder<Biome> above = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(mx), QuartPos.fromBlock(y), QuartPos.fromBlock(mz), noise.sampler());
+        if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || above.is(BiomeTags.IS_BEACH)) return Optional.empty();
+        long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
+        boolean cavern = site == Settlements.Site.CAVERN;
+        // A cavern site: clear of every other settlement's column, on the best-scoring cave floor near the chunk's middle.
+        Optional<SiteScore.Pick> pick = Optional.empty();
+        CavernSite.Rock rock = cavern ? CavernSite.noise(gen, height, noise) : null;
+        if (cavern) {
+            if (SiteScore.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
+            // A hub that carves its own ruin hall is sheltered by it (#2662); under a layer's own roof the band is read as it is.
+            boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
+                    || SiteScore.near(ctx, this.cavern.shelterFrom(), SiteScore.SHELTER_CHUNKS);
+            pick = CavernSite.choose(rock, mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
+                    (gx, gz) -> this.cavern.ceiling() ? Math.min(this.cavern.maxFloor(), height.getMaxBuildHeight() - 8)
+                            : Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
+                    size, shelter);
+            if (pick.isEmpty()) return Optional.empty();
+        } else {
+            // A surface site: the best-scoring dry spot near the chunk's middle for water, a crossing and a ruin (#2752).
+            pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, size,
+                    SiteScore.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
+            if (pick.isEmpty()) return Optional.empty();
+        }
+        int floor = pick.map(SiteScore.Pick::floor).orElse(0);
+        int x = pick.map(SiteScore.Pick::x).orElse(mx), z = pick.map(SiteScore.Pick::z).orElse(mz);
+        // A cavern town's layout suits the cave's own biome (dripstone, lush caves), a surface town's the ground's.
+        Holder<Biome> biome = cavern ? ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(floor),
+                QuartPos.fromBlock(z), noise.sampler()) : ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
+                QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler());
+        Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed);
+        if (layout.isEmpty()) return Optional.empty();
+        TownPlan.Ground ground = cavern ? TownPlan.flat(floor) : new TownPlan.Ground() {
+            @Override
+            public int surface(int gx, int gz) {
+                return gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) + 1;
+            }
+
+            @Override
+            public boolean wet(int gx, int gz) {
+                return gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.OCEAN_FLOOR_WG, height, noise)
+                        < gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
+            }
+        };
+        TownPlan.Plan plan = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, ground);
+        List<TownPlan.Lot> lots = plan.lots();
+        if (lots.isEmpty()) return Optional.empty();
+        Blueprints.Layout chosen = layout.get();
+        List<SettlementPiece> buildings = new ArrayList<>();
+        for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern));
+        // The streets wear to a path as they generate and are drawn as the town's roads at founding (#2808); a cavern's
+        // wear into its chamber's floor after the hollow is cut (#2816), and are drawn too, growth lining them there (#2826).
+        Optional<StreetPiece> streets = plan.streets().isEmpty() ? Optional.empty()
+                : Optional.of(new StreetPiece(plan.streets(), cavern ? floor : lots.get(0).middle().getY(), cavern));
+        // The hollow is cut before the buildings stand in it: pieces lay out in the order they were added.
+        List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, x, z, floor, CavernSite.span(size),
+                size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();
+        // The kit (#2759): wall rooms, ledges, shelf farms and bridges, dressed for the people drawn to lead the town.
+        List<CavernKitPiece> kit = cavern ? CavernKitPiece.plan(hollow, buildings, size,
+                DeepPeoples.lead(pick.get().score().marks(), size, seed), rock, seed) : List.of();
+        return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
+            hollow.forEach(builder::addPiece);
+            kit.forEach(builder::addPiece);
+            buildings.forEach(builder::addPiece);
+            streets.ifPresent(builder::addPiece);
+        }));
+    }
+
+    @Override
+    public StructureType<?> type() {
+        return Settlements.STRUCTURE.get();
+    }
+}

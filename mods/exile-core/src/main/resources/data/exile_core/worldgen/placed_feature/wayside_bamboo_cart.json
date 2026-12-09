@@ -1,0 +1,26 @@
+{
+  "_comment": "Replaces mvs:medium_bamboo_cart (spacing 12 chunks in jungles, no loot): a real bamboo hand cart.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "feature": "exile_core:wayside_bamboo_cart",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 144
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

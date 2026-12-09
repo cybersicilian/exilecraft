@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "ae2"}],
+  "structures": [{"structure": "exile_frontier:starfall_crater", "weight": 1}],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 20901216,
+    "spacing": 32,
+    "separation": 8,
+    "globe": "minecraft:overworld"
+  }
+}

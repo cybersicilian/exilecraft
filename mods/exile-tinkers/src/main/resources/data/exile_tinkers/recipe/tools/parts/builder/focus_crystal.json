@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 1,
+  "pattern": "exile_tinkers:focus_crystal",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    }
+  ],
+  "result": {
+    "item": "exile_tinkers:focus_crystal"
+  }
+}

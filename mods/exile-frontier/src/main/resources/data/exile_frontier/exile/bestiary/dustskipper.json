@@ -1,0 +1,60 @@
+{
+  "entity": "exile_frontier:dustskipper",
+  "kind": "monster",
+  "act": 9,
+  "acts": [
+    9,
+    10
+  ],
+  "role": "swarm",
+  "level": 900,
+  "habitat": [
+    "rocketnautics:moon"
+  ],
+  "drops": "exile_frontier:entities/dustskipper",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fall"
+  ],
+  "lore": "exile_frontier.bestiary.dustskipper.lore",
+  "behaviour": "exile_frontier.bestiary.dustskipper.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

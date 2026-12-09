@@ -20,7 +20,7 @@ public final class GemStacks {
     private GemStacks() {}
 
     /** Which gem a stack is cut as; empty for anything else. */
-    static Optional<String> gem(ItemStack stack) {
+    public static Optional<String> gem(ItemStack stack) {
         if (!GEM.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) return Optional.empty();
         return BuiltInRegistries.DATA_COMPONENT_TYPE.getOptional(GEM).flatMap(type -> read(stack, type));
     }

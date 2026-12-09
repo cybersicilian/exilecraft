@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import net.minecraft.core.BlockPos;
@@ -47,7 +48,7 @@ public final class CampfireFuelEvents {
         CampfireFuel f = CampfireFuel.of(campfire);
         int energy = FuelTable.energy(held), max = FuelTable.campfireMaxEnergy();
         if (!FireRules.accepts(f.exile$fuel(), energy, max)) {
-            if (energy <= 0) Cue.no(sp, pos);
+            if (energy <= 0) Cue.no(sp, pos, Why.WRONG_TOOL);
             else Cue.glance(sp, pos, Cue.Gauge.FUEL, 1.0);   // already heaped full
             return;
         }

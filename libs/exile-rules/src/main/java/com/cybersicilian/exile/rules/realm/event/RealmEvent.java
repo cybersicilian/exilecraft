@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.realm.event;
 
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Claim;
+import com.cybersicilian.exile.rules.realm.model.Seat;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
@@ -194,4 +195,18 @@ public sealed interface RealmEvent {
     record PlotAbandoned(Head head, PlotId plot) implements RealmEvent {}
 
     record Drifted(Head head, List<HoldingDrift> holdings, List<HeatDrift> heats, List<PersonId> folded) implements RealmEvent {}
+
+    // --- players in the records (step COURT, docs/plans/ck3-layer.md) ---
+
+    /** A players' company (or a character alone) gets its house in the records. */
+    record CompanyRaised(Head head, House house, String company) implements RealmEvent {}
+
+    /** A player's character takes their place in the records, as a person of their company's house. */
+    record PlayerSeated(Head head, Seat seat, Person person) implements RealmEvent {}
+
+    /** A seated character moves to another company's house (joined a house, left one, or it disbanded). */
+    record HouseJoined(Head head, PersonId person, HouseId from, HouseId to) implements RealmEvent {}
+
+    /** A players' house makes a free barony of the wild land its seat town stands on. */
+    record Chartered(Head head, Holding barony) implements RealmEvent {}
 }

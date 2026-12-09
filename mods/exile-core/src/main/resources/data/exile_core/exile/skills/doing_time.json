@@ -1,6 +1,7 @@
 {
   "skill": "doing_time",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Doing Time. You've learned a lot in here.",
   "trained_by": "serving jail time, and breaking out of jail",
   "stations": "None",
@@ -12,12 +13,17 @@
     {
       "stat": "doing_time.sentence_length",
       "at99": 0.3,
-      "text": "less sentence length"
+      "text": "less sentence length",
+      "kind": "custom"
     },
     {
       "stat": "doing_time.dig_speed_improvised",
-      "at99": 0.3,
-      "text": "dig speed with improvised tools"
+      "at99": 1.0,
+      "text": "digging speed without a proper tool",
+      "kind": "break_speed",
+      "when": [
+        "toolless"
+      ]
     }
   ],
   "unlocks": [
@@ -46,32 +52,42 @@
         {
           "id": "commissary",
           "name": "Commissary",
-          "text": "buy food and a pillow from the jailer",
-          "level": 15
+          "text": "buy bread from the jailer",
+          "level": 5,
+          "needs": "coins",
+          "how": "While serving a sentence, talk to the jailer to buy food."
         },
         {
           "id": "cellmate",
           "name": "Cellmate",
           "text": "the prisoner in the next cell tells you a rumour",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Talk to the prisoner in the next cell for a rumour."
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
           "text": "fellow prisoners side with you in a fight",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: fellow prisoners side with you in a fight."
         },
         {
           "id": "file_in_a_cake",
           "name": "File in a Cake",
           "text": "a groupmate can bake you a way out",
-          "level": 70
+          "level": 65,
+          "needs": "a groupmate and a kitchen",
+          "how": "A groupmate bakes you a cake with a file hidden in it."
         },
         {
           "id": "connections",
           "name": "Connections",
           "text": "on release, the underworld has work for you: a fence's job on the board",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: on release, a fence's job appears on the board."
         }
       ]
     }

@@ -1,0 +1,780 @@
+{
+ "root": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "hips": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "belt": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "cells": 8
+ },
+ "belt_buckle": {
+  "material": "gold",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "tunic_skirt": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "tunic_hem_rags": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "torso": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "tunic_chest": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "sling_strap": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "cells": 8
+ },
+ "sling_keeper": {
+  "material": "iron",
+  "finish": [],
+  "cells": 8
+ },
+ "mantle": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "cowl": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "hood": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "mask": {
+  "material": "fired_clay",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "mask_eyes": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "face": {
+  "material": "ash",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "face_eyes": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "veil": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "cage": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "cage_fire": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "left_thigh": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_shin": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_knee_band": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ],
+  "cells": 8
+ },
+ "left_leg_rivets": {
+  "material": "iron",
+  "finish": [],
+  "cells": 8
+ },
+ "left_shin_band": {
+  "material": "blackened_iron",
+  "finish": [],
+  "cells": 8
+ },
+ "left_ankle_wraps": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_foot": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_talons": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "left_upper_arm": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_forearm": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_elbow_cuff": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_sleeve_hem": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_wrist_wraps": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_pauldron": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_pauldron_cape": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "left_hand": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_finger_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_claw_0": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "left_finger_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_claw_1": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "left_finger_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_claw_2": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "left_finger_3": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_claw_3": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "left_thumb": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "left_thumb_claw": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "right_thigh": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_thigh",
+  "cells": 8
+ },
+ "right_shin": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_shin",
+  "cells": 8
+ },
+ "right_knee_band": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ],
+  "same": "left_knee_band",
+  "cells": 8
+ },
+ "right_leg_rivets": {
+  "material": "iron",
+  "finish": [],
+  "same": "left_leg_rivets",
+  "cells": 8
+ },
+ "right_shin_band": {
+  "material": "blackened_iron",
+  "finish": [],
+  "same": "left_shin_band",
+  "cells": 8
+ },
+ "right_ankle_wraps": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "same": "left_ankle_wraps",
+  "cells": 8
+ },
+ "right_foot": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_foot",
+  "cells": 8
+ },
+ "right_talons": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_talons",
+  "cells": 8
+ },
+ "right_upper_arm": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_upper_arm",
+  "cells": 8
+ },
+ "right_forearm": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_forearm",
+  "cells": 8
+ },
+ "right_elbow_cuff": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "same": "left_elbow_cuff",
+  "cells": 8
+ },
+ "right_sleeve_hem": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "same": "left_sleeve_hem",
+  "cells": 8
+ },
+ "right_wrist_wraps": {
+  "material": "collier_leather",
+  "finish": [
+   "stitching",
+   "soot"
+  ],
+  "same": "left_wrist_wraps",
+  "cells": 8
+ },
+ "right_pauldron": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "same": "left_pauldron",
+  "cells": 8
+ },
+ "right_pauldron_cape": {
+  "material": "soot_rag",
+  "finish": [
+   "soot"
+  ],
+  "same": "left_pauldron_cape",
+  "cells": 8
+ },
+ "right_hand": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_hand",
+  "cells": 8
+ },
+ "right_finger_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_0",
+  "cells": 8
+ },
+ "right_claw_0": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_0",
+  "cells": 8
+ },
+ "right_finger_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_1",
+  "cells": 8
+ },
+ "right_claw_1": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_1",
+  "cells": 8
+ },
+ "right_finger_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_2",
+  "cells": 8
+ },
+ "right_claw_2": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_2",
+  "cells": 8
+ },
+ "right_finger_3": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_3",
+  "cells": 8
+ },
+ "right_claw_3": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_3",
+  "cells": 8
+ },
+ "right_thumb": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_thumb",
+  "cells": 8
+ },
+ "right_thumb_claw": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_thumb_claw",
+  "cells": 8
+ },
+ "axe": {
+  "material": "wood",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "axe_fittings": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "cells": 8
+ },
+ "axe_grip": {
+  "material": "collier_leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "cells": 8
+ },
+ "axe_head": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "axe_edge": {
+  "material": "ember",
+  "finish": [
+   "glow",
+   "hot"
+  ],
+  "cells": 8
+ },
+ "axe_beard": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "clamp": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "fire": {
+  "material": "ember",
+  "finish": [
+   "glow",
+   "hot"
+  ],
+  "cells": 8
+ },
+ "fire_logs": {
+  "material": "wood",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "clamp_base": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_base_left": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_base_right": {
+  "material": "peat",
+  "same": "clamp_base_left",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_base_turf": {
+  "material": "foliage",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_base_seams": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "clamp_base_clods": {
+  "material": "crude_oil",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_mid": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_mid_left": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_mid_right": {
+  "material": "peat",
+  "same": "clamp_mid_left",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_mid_turf": {
+  "material": "foliage",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_mid_seams": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "clamp_mid_clods": {
+  "material": "crude_oil",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_cap": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_cap_left": {
+  "material": "peat",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_cap_right": {
+  "material": "peat",
+  "same": "clamp_cap_left",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_cap_turf": {
+  "material": "foliage",
+  "cells": 8,
+  "finish": []
+ },
+ "clamp_cap_seams": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "clamp_cap_clods": {
+  "material": "crude_oil",
+  "cells": 8,
+  "finish": []
+ },
+ "hoop_0": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "cells": 8
+ },
+ "hoop_1": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "cells": 8
+ },
+ "hoop_2": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "cells": 8
+ },
+ "vent_0": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "vent_0_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "vent_1": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "vent_1_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ },
+ "vent_2": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ],
+  "cells": 8
+ },
+ "vent_2_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ],
+  "cells": 8
+ }
+}

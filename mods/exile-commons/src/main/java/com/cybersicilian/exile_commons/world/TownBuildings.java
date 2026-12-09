@@ -26,6 +26,9 @@ public final class TownBuildings {
 
     public static void init() {
         Buildings.landlord(TownBuildings::owner);
+        // The town a spot lies in, by its real name, for places no geography names (Undergarden towns, #2760).
+        com.cybersicilian.exile_core.world.Towns.register((level, pos) -> SettlementData.get(level.getServer())
+                .townAt(level, pos).map(t -> new com.cybersicilian.exile_core.world.Towns.Town(t.settlement.name, t.center)));
     }
 
     static Optional<Component> owner(ServerLevel level, Set<Pos> interior, String kind) {

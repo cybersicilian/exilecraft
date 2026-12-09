@@ -1,0 +1,20 @@
+{
+  "_comment": "Cavern holdouts (#2661, docs/cavern-towns.md § Where they stand): a few steadings per ring from the Settling out, on a 640-block grid, kept clear of surface hamlets so the two never claim one town's column.",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_cavern_steading",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 40,
+    "separation": 14,
+    "salt": 131020104,
+    "globe": "minecraft:overworld",
+    "exclusion_zone": {
+      "other_set": "exile_command:settlement_hamlets",
+      "chunk_count": 6
+    }
+  }
+}

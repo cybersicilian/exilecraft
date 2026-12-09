@@ -1,0 +1,38 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ae2:annihilation_core"
+    },
+    "F": {
+      "item": "ae2:formation_core"
+    },
+    "L": {
+      "item": "ae2:logic_processor"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "i": {
+      "tag": "ae2:illuminated_panel"
+    }
+  },
+  "pattern": [
+    "SFLAS",
+    "PPiPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:terminal"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

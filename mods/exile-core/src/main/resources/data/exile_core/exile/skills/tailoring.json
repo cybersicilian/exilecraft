@@ -1,6 +1,8 @@
 {
   "skill": "tailoring",
   "area": "make",
+  "importance": 2,
+  "foundation": "husbandry",
   "trained_by": "spinning, weaving, tanning and sewing",
   "stations": "Loom, tanning rack, sewing table",
   "root": {
@@ -11,12 +13,14 @@
     {
       "stat": "tailoring.dye",
       "at99": 0.5,
-      "text": "chance a pattern woven at the loom leaves its dye"
+      "text": "chance a pattern woven at the loom leaves its dye",
+      "kind": "custom"
     },
     {
       "stat": "tailoring.thread",
       "at99": 0.3,
-      "text": "less thread and hide"
+      "text": "less thread and hide",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -58,31 +62,41 @@
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
-          "level": 15
+          "level": 5,
+          "needs": "a loom",
+          "how": "Weave patterned cloth; it counts as a new decor style."
         },
         {
           "id": "upholstery",
           "name": "Upholstery",
           "text": "restyle furniture without rebuilding it",
-          "level": 30
+          "level": 25,
+          "needs": "furniture and cloth",
+          "how": "Use cloth on furniture to restyle it without rebuilding."
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "text": "decor counts as one more variety category",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: your decor counts as one more variety category."
         },
         {
           "id": "dye_vats",
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
-          "level": 70
+          "level": 65,
+          "needs": "a dye vat and dye",
+          "how": "Dye blocks and cloth in place, in the world."
         },
         {
           "id": "resonant_weave",
           "name": "Resonant Weave",
           "text": "cloth woven with Resonium thread holds a rune or a coating",
-          "level": 90
+          "level": 90,
+          "needs": "a loom and thread",
+          "how": "Weave cloth with the special thread to hold a rune or a coating."
         }
       ]
     },
@@ -94,31 +108,41 @@
           "id": "tanning_pits",
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
-          "level": 15
+          "level": 5,
+          "needs": "a tanning pit, hides and bark",
+          "how": "Soak hides with bark in a tanning pit to make leather grades."
         },
         {
           "id": "tooling",
           "name": "Tooling",
           "text": "stamp leather with patterns that count as decor",
-          "level": 30
+          "level": 25,
+          "needs": "leather and a stamp",
+          "how": "Stamp leather with patterns; they count as decor."
         },
         {
           "id": "quivers",
           "name": "Quivers",
-          "text": "a quiver that sorts arrows by type, so you switch without a menu",
-          "level": 50
+          "text": "one more ammo slot of each kind (arrows, rockets, bullets), up to three",
+          "level": 40,
+          "needs": "an ammo slot (always worn)",
+          "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
         },
         {
           "id": "saddler",
           "name": "Saddler",
           "text": "saddles, packs and harness for mounts and pack animals",
-          "level": 70
+          "level": 65,
+          "needs": "leather and a workbench",
+          "how": "Craft saddles, packs and harness for mounts and pack animals."
         },
         {
           "id": "hidebound",
           "name": "Hidebound",
           "text": "leather tooled from a studied beast's hide carries one of that beast's traits",
-          "level": 90
+          "level": 90,
+          "needs": "leather and a studied beast's hide",
+          "how": "Tool leather from a studied beast's hide; it carries one of that beast's traits."
         }
       ]
     },
@@ -130,37 +154,47 @@
           "id": "bedroll",
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
-          "level": 15
+          "level": 5,
+          "needs": "a sleeping bag",
+          "how": "Lay out a sleeping bag to sleep in the field; it sets no spawn, so you wake where you lay."
         },
         {
           "id": "tents",
           "name": "Tents",
           "text": "a pitched tent counts as a small room for the home multiplier",
-          "level": 30
+          "level": 25,
+          "needs": "a tent",
+          "how": "Pitch a tent; it counts as a small room for the home multiplier."
         },
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "belt pouches that hold flasks or ammo outside the bag, and sewn pockets: your second row of your own (+9 slots)",
-          "level": 50,
+          "text": "sewn pockets: your second row of your own (+9 slots), and one more ammo slot of each kind",
+          "level": 40,
           "grants": {
             "inventory.rows": 1
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
         },
         {
           "id": "glider",
           "name": "Glider",
           "text": "the paraglider rides the wind's gusts",
-          "level": 70
+          "level": 65,
+          "needs": "a paraglider",
+          "how": "Glide on a paraglider; the weather's wind carries you along with it."
         },
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "one bundle that unfolds into tent, bedroll and campfire, and deep pockets: your third row of your own (+9 slots)",
+          "text": "deep pockets: your third row of your own (+9 slots)",
           "level": 90,
           "grants": {
             "inventory.rows": 1
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: it adds a third row of nine slots to your pack."
         }
       ]
     }

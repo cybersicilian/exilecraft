@@ -58,6 +58,15 @@ public final class AttackDirector {
         return true;
     }
 
+    /**
+     * One tick of a hit-stop ({@link BossImpact#hitStop}): the boss's wind-ups wait a tick, so every tell in flight lands
+     * a tick later. Its spacing then holds across the stop, rather than a tell counted as landed while its blow is still
+     * held (#2162).
+     */
+    void hold() {
+        tells.replaceAll(t -> new Tell(t.target(), t.landsAt() + 1));
+    }
+
     /** Tells shown and not yet landed. */
     public int inFlight(long now) {
         prune(now);
@@ -72,6 +81,11 @@ public final class AttackDirector {
     /** Whether new tells may not pick this player yet. */
     public boolean inGrace(UUID player, long now) {
         return graceUntil.getOrDefault(player, Long.MIN_VALUE) > now;
+    }
+
+    /** Starts this player's grace as a big hit would: a finisher they were freed from ({@link BossFinisher}). */
+    public void grace(UUID player, long now) {
+        graceUntil.put(player, now + GRACE);
     }
 
     /** Records a hit the boss landed; a big one starts that player's grace (also Legends' invasion leaders, #1166). */

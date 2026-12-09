@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "irons_spellbooks"
-    }
-  ],
   "parent": "exile_core:alchemy/flask",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:oakskin_elixir"
+      "id": "exile_core:flask"
     },
     "title": {
       "translate": "exile_core.adv.alchemy.elixir"
@@ -23,9 +17,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "irons_spellbooks:evasion_elixir|irons_spellbooks:invisibility_elixir|irons_spellbooks:oakskin_elixir",
+        "trigger": "exile_core:brew",
+        "match": "blink_draught|veil_draught|bark",
         "count": 1
       }
     },
@@ -33,7 +28,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/root"
+          "exile_frontier:first_spark/root"
         ],
         "any": false
       }

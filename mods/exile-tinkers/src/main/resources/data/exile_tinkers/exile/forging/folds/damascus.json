@@ -1,0 +1,7 @@
+{
+  "metal": "exile_tinkers:steel",
+  "with": [
+    "c:ingots/scorchsteel",
+    "c:ingots/froststeel"
+  ]
+}

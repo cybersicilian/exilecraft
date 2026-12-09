@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -107,7 +108,27 @@ class AlchemyCauldronTest {
                 new AlchemyMap.Node("small", BrewKind.DRAUGHT, new Vec2(1, 0), 0.5, null, 1),
                 new AlchemyMap.Node("wide", BrewKind.DRAUGHT, new Vec2(2, 0), 3, null, 1)), List.of(), List.of());
         AlchemyCauldron c = new AlchemyCauldron(map, CFG, AlchemySkill.Brewer.of(1));
+        c.add(PINCH, 1);   // in, not yet stirred: the marker is still at the centre
         assertEquals("wide", c.catching().orElseThrow().id());
+    }
+
+    /** An ingredient whose path barely moves the marker. */
+    static final AlchemyIngredient PINCH = new AlchemyIngredient("pinch", List.of(new Vec3(0.01, 0, 0)), null);
+
+    @Test
+    void theBareBaseBrewsNothingEvenOverANode() {
+        AlchemyMap map = new AlchemyMap("over", "water", 10, 10, List.of(
+                new AlchemyMap.Node("centre", BrewKind.DRAUGHT, new Vec2(0, 0), 2, null, 1)), List.of(), List.of());
+        AlchemyCauldron c = new AlchemyCauldron(map, CFG, AlchemySkill.Brewer.of(1));
+        assertTrue(c.catching().isEmpty(), "nothing is in, so no field is taken");
+        for (int i = 0; i < CFG.heatPumps(); i++) assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
+        assertTrue(c.result().isEmpty(), "pumping plain water leaves plain water");
+        c.add(PINCH, 1);
+        heatFull(c);
+        assertEquals("centre", c.result().orElseThrow().effects().get(0).id(), "one ingredient in, and it brews");
+        Optional<List<AlchemyStep>> solved = AlchemySolver.solve(map, CFG, AlchemySkill.Brewer.of(1), List.of("centre"),
+                Map.of("pinch", PINCH), List.of());
+        assertTrue(solved.orElseThrow().stream().anyMatch(s -> s instanceof AlchemyStep.Add), "the solver puts one in");
     }
 
     @Test

@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:quenchblade",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "alloyed:steel_ingot"
+    },
+    {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    {
+      "item": "exile_frontier:scorchsteel_ingot"
+    }
+  ]
+}

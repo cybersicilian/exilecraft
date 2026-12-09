@@ -16,3 +16,7 @@ gravewoken.verb=skull+heart gravewoken.price=bandage+no smokeborn.verb=bandaged_
 fellborn.verb=vial+blood fellborn.price=vial+venom fenhulk.verb=needle_thread+heart fenhulk.price=empty_bowl+loop
 torfolk.verb=tower+up torfolk.price=door+no scentfolk.verb=nose+magnify scentfolk.price=storm_cloud+alert
 runehand.verb=rune+hand runehand.price=runed_tome+no
+shellback.verb=round_shield+arrow shellback.price=footprints+down sporeling.verb=spore_cloud+eye sporeling.price=mushroom+sun
+floekin.verb=snowpile+shield floekin.price=snowman+sun capran.verb=platform_stairs+up capran.price=war_horn+ear
+ursan.verb=sleeper+heart ursan.price=empty_bowl+two gnawling.verb=silverfish+people gnawling.price=bandage+fume
+possumkin.verb=open_coffin+eye possumkin.price=palm+burst ringtail.verb=big_paw+haste ringtail.price=sun+slow

@@ -1,0 +1,4 @@
+[commanding] banner+people
+b:harm_dealt_units=guard+sword b:harm_taken_units=guard+shield
+20=map+arrow 45=runner+speech 70=guard+bell 99=guard+star
+double_time=banner+haste steady_ranks=tower_shield+lock pay_parade=coins+people second_wind=guard+plus not_today=skull+no

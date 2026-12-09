@@ -129,12 +129,12 @@ public final class ForgeGameTest {
         long now = level.getGameTime();
         ItemStack steel = new ItemStack(item("tconstruct:steel_ingot"), 2);
         ForgeEvents.heat(steel, HeatLevel.HOT.celsius(), 200, now, 0);
-        WorkpieceBlockEntity onIron = lay(helper, Blocks.ANVIL.defaultBlockState(), steel, now);
+        WorkpieceBlockEntity onIron = lay(helper, Forge.IRON_ANVIL.get().defaultBlockState(), steel, now);
         if (onIron.blow(smith, 9, 3, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
             helper.fail("steel was struck on an iron anvil");
             return;
         }
-        WorkpieceBlockEntity coldIron = lay(helper, new BlockPos(3, 1, 1), Blocks.ANVIL.defaultBlockState(),
+        WorkpieceBlockEntity coldIron = lay(helper, new BlockPos(3, 1, 1), Forge.IRON_ANVIL.get().defaultBlockState(),
                 new ItemStack(Items.IRON_INGOT, 2), now);
         // The first blow chalks the first part (a pick head, its lump at (9, 3)) and lands on the lump, cold.
         WorkpieceBlockEntity.Strike cold = coldIron.blow(smith, 9, 3, now + 10);
@@ -154,7 +154,7 @@ public final class ForgeGameTest {
         long now = level.getGameTime();
         ItemStack iron = new ItemStack(Items.IRON_INGOT, 2);
         ForgeEvents.heat(iron, HeatLevel.HOT.celsius(), 200, now, 0);
-        WorkpieceBlockEntity piece = lay(helper, Blocks.ANVIL.defaultBlockState(), iron, now);
+        WorkpieceBlockEntity piece = lay(helper, Forge.IRON_ANVIL.get().defaultBlockState(), iron, now);
         piece.cycle(smith, now);
         if (piece.blow(smith, 9, 3, now + 1) != WorkpieceBlockEntity.Strike.STRUCK) {
             helper.fail("the blow on the lump was refused");
@@ -182,7 +182,7 @@ public final class ForgeGameTest {
         long now = level.getGameTime();
         ItemStack iron = new ItemStack(Items.IRON_INGOT, 3);
         ForgeEvents.heat(iron, HeatLevel.HOT.celsius(), 400, now, 0);
-        WorkpieceBlockEntity piece = lay(helper, Blocks.ANVIL.defaultBlockState(), iron, now);
+        WorkpieceBlockEntity piece = lay(helper, Forge.IRON_ANVIL.get().defaultBlockState(), iron, now);
         ResourceLocation plating = ResourceLocation.parse("tconstruct:helmet_plating");
         // Once round the whole wheel: the gun forms keep growing it (#1009), so no fixed turn count holds.
         int wheel = ForgeTable.metalFor(piece.piece()).map(m -> ForgeTable.partsFor(m).size()).orElse(0);
@@ -238,7 +238,7 @@ public final class ForgeGameTest {
         return lay(helper, new BlockPos(1, 1, 1), anvil, metal, now);
     }
 
-    private static WorkpieceBlockEntity lay(GameTestHelper helper, BlockPos at, BlockState anvil, ItemStack metal,
+    static WorkpieceBlockEntity lay(GameTestHelper helper, BlockPos at, BlockState anvil, ItemStack metal,
                                             long now) {
         helper.setBlock(at, anvil);
         BlockPos top = at.above();
@@ -249,7 +249,7 @@ public final class ForgeGameTest {
     }
 
     /** Picks the first part on the wheel (unless one is chosen) and draws it out blow by blow; the part made. */
-    private static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
+    static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
         if (piece.piece().get(Forge.WORK.get()) == null) {
             piece.cycle(smith, now);
         }

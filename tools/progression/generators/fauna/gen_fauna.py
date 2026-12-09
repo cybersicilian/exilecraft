@@ -135,7 +135,7 @@ def floor_row(row, act):
     old = int(row["act"]) if str(row.get("act", "")).isdigit() else None
     if old is None or old >= act:
         return row
-    gate = re.sub(rf"\blevel band {max(1, old * 10)}\b", f"level band {max(1, act * 10)}", row.get("gate", ""))
+    gate = re.sub(rf"\blevel band {min(999, max(1, old * 100))}\b", f"level band {min(999, max(1, act * 100))}", row.get("gate", ""))
     return dict(row, act=str(act), gate=gate)
 
 
@@ -238,11 +238,11 @@ def mob_rows(idx, table, gen, sp):
         ns = e.split(":")[0]
         taxon = sp.get(e, "")
         lk = "boss" if kind == "b" else "mob"
-        gate = f"Found in {habitat_words(hab)}; level band {max(1, act * 10)}"
+        gate = f"Found in {habitat_words(hab)}; level band {min(999, max(1, act * 100))}"
         if e in MIDBOSSES:
             where, drops = MIDBOSSES[e]
             rows.append([ns, "mob:" + e, name(idx, "entity", e), "miniboss", act,
-                         f"{where}; level band {max(1, act * 10)}", "", "", "", "keep", "none",
+                         f"{where}; level band {min(999, max(1, act * 100))}", "", "", "", "keep", "none",
                          "", f"Mid-boss. {drops}. Scientific name {taxon}"])
         elif e in DEDUPE:
             rows.append([ns, "mob:" + e, name(idx, "entity", e), lk, act, gate + " (spawn removed)", "", "", "",
@@ -477,7 +477,7 @@ def write_data(idx, table, gen, sp):
         ns, p = e.split(":", 1)
         # the table's habitat, then the spawn biomes spawns.py read from each wave 1 mod (spawns.json)
         page = {"entity": e, "kind": {"m": "monster", "c": "creature", "b": "boss"}[kind], "act": act,
-                "level": max(1, act * 10), "habitat": hab if e in NO_SPAWN else list(dict.fromkeys(hab + SPAWN_HABITAT.get(e, [])))}
+                "level": min(999, max(1, act * 100)), "habitat": hab if e in NO_SPAWN else list(dict.fromkeys(hab + SPAWN_HABITAT.get(e, [])))}
         if e in DEDUPE and SPAWN_HABITAT.get(e):  # as the loop below does for pages the table doesn't write
             page["habitat"] = SPAWN_HABITAT[e]
         if f"{ns}:entities/{p}" in idx["loot"]:

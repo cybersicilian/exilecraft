@@ -38,7 +38,7 @@ ROOT = next(p for p in (*HERE.parents, *Path.cwd().parents, Path.cwd()) if (p / 
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "tools/textures"), str(ROOT / "mods/exile-tinkers/tools")]
 from gen_material_parts import recolour  # noqa: E402
-from gen_part_sprites import BASES, TEX, find_jar, materials  # noqa: E402
+from gen_part_sprites import BASES, TEX, UNKNOWN, UNKNOWN_STRING, find_jar, materials, recolour_stops, takes  # noqa: E402
 from part_art import SIZES  # noqa: E402
 from sprite_fit import cells, keyed, ramp, rimmed, vote  # noqa: E402
 
@@ -168,8 +168,11 @@ def textures() -> dict[str, Image.Image]:
     for base, img in bases().items():
         out[base] = img
         for suffix, shades, stats in mats:
-            if stats is None or BASES[base] in stats:
-                out[f"{base}_{suffix}"] = recolour(img, shades)
+            if takes(BASES[base], stats):
+                if suffix == UNKNOWN and BASES[base] == "bowstring":
+                    shades = UNKNOWN_STRING  # strings stay whole in the silhouette, as gen_part_sprites draws them
+                # a 7-stop ramp (list) or ARGB stops (dict, the unknown silhouette, #2545)
+                out[f"{base}_{suffix}"] = recolour(img, shades) if isinstance(shades, list) else recolour_stops(img, shades)
     return out
 
 

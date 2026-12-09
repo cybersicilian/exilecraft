@@ -65,4 +65,32 @@ public final class ArsDeckChecks {
         expect(2, casts, "Ars casts that went off");
         h.succeed();
     }
+
+    /**
+     * A charged staff on an Ars card (#2460): two Empowered levels put two Amplifies after the first effect, and the
+     * cast costs what the written sentence costs.
+     */
+    public static void arsChargedCardAmplifiesForFree(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-ars-charge");
+        Spell bolt = new Spell(MethodProjectile.INSTANCE, EffectHarm.INSTANCE);
+        Spell amped = ArsCards.empowered(bolt, 2);
+        int amplifies = 0;
+        for (var part : amped.recipe()) if (part == com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify.INSTANCE) amplifies++;
+        expect(2, amplifies, "Amplifies added");
+        expectTrue(amped.getCost() > bolt.getCost(), "the amplified sentence costs more as written");
+        ArsSpellcraft.mirror(p);
+        float plain = spent(p, bolt, 0), charged = spent(p, bolt, 2);
+        expectTrue(Math.abs(plain - charged) < 0.01f, "the charge was free: " + charged + " against " + plain);
+        h.succeed();
+    }
+
+    private static float spent(ServerPlayer p, Spell spell, int empowered) {
+        Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p));
+        float before = Spellcraft.body().mana(p);
+        ItemStack w = new ItemStack(DeckItems.WAND.get());
+        DeckRuntime.store(w, List.of(parchment(spell)));
+        DeckRuntime.Played r = DeckRuntime.play(p, w, DeckRuntime.TEST_WAND, empowered);
+        expectTrue(r.outcome() == DeckRuntime.Outcome.CAST, "the wand cast: " + r);
+        return before - Spellcraft.body().mana(p);
+    }
 }

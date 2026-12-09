@@ -17,8 +17,9 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 /**
  * Survival test players for Frontier's GameTests. A plain FakePlayer can't be hurt, so it can't show a toll
  * landing; this one can. Vanilla's mock player isn't usable yet: its login trips Exile Core's ledger_hud payload
- * (#243). Players are added to the level (so entity searches find them) and removed when the test ends. Their
- * teleports are recorded (and carried out within a level) and their system messages kept by translation key.
+ * (#243). Players are added to the level (so entity searches find them) and removed when the test ends, passed or
+ * failed ({@link TestEnd}, #2006). Their teleports are recorded (and carried out within a level) and their system
+ * messages kept by translation key.
  */
 public final class TestPlayers {
     private TestPlayers() {
@@ -77,6 +78,7 @@ public final class TestPlayers {
         TestPlayer player = new TestPlayer(level, new GameProfile(UUID.randomUUID(), name));
         player.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
         level.addFreshEntity(player);
+        TestEnd.then(helper, player::discard);
         return player;
     }
 

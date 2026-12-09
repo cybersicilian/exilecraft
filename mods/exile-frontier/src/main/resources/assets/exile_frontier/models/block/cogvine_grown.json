@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/carpet",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "wool": "exile_frontier:block/cogvine_grown",
+    "particle": "exile_frontier:block/cogvine_grown"
+  }
+}

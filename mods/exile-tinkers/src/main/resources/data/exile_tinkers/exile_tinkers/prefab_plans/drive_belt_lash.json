@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:drive_belt_lash",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "alloyed:bronze_ingot"
+    },
+    {
+      "item": "create:belt_connector"
+    },
+    {
+      "item": "create:brass_ingot"
+    }
+  ]
+}

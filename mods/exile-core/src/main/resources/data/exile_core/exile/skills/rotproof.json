@@ -1,6 +1,7 @@
 {
   "skill": "rotproof",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Rotproof. Something is trying to kill you slowly. You have declined.",
   "trained_by": "withering, blood and soul harm you live through",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "rotproof.decay_harm",
-      "at99": 0.4,
-      "text": "less decay harm"
+      "at99": 0.45,
+      "text": "less decay harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,48 @@
           "id": "bleed_it_out",
           "name": "Bleed It Out",
           "text": "sneak by a fire and withering ends",
-          "level": 15
+          "level": 5,
+          "needs": "a fire",
+          "how": "Crouch by a fire to end withering."
         },
         {
           "id": "sour_blood",
           "name": "Sour Blood",
           "text": "whatever drinks your blood sickens",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: whatever drinks your blood sickens."
         },
         {
           "id": "grave_dirt",
           "name": "Grave Dirt",
           "text": "the dead notice you later",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: undead notice you from less far away.",
+          "effects": [
+            {
+              "kind": "unseen",
+              "by": "#minecraft:undead",
+              "value": 0.4
+            }
+          ]
         },
         {
           "id": "pass_it_on",
           "name": "Pass It On",
           "text": "your next hit gives your withering to the foe",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Hit a foe while withered to give your withering to it."
         },
         {
           "id": "already_dead",
           "name": "Already Dead",
           "text": "the first withering each day doesn't take",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the first withering each day does not take."
         }
       ]
     }

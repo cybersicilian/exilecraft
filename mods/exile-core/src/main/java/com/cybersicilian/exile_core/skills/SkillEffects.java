@@ -10,7 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -21,19 +20,18 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The flat bonuses of raw skill level that Core itself applies (Skills and perks tab, Flat bonuses): digging and
- * felling speed, weapon-class damage and attack speed, bow damage, armour efficiency, movement speed and FTB Ultimine's
+ * The flat bonuses of raw skill level that Core itself applies (Skills and perks tab, Flat bonuses): weapon-class
+ * damage and attack speed, bow damage, armour efficiency and FTB Ultimine's
  * range by Mining level ({@link UltimineRange}, #932); spell damage ({@link #SPELLS}) and, with Iron's Spells, cast
  * time; a minion's damage and how well it takes hits (#744). Bonuses that
  * belong to another system (forge heat, brew strength, prices) are read by that system through
- * {@link ExileSkills#bonus}.
+ * {@link ExileSkills#bonus}. Digging speed, yields, movement and the other data-read kinds are
+ * {@code skills/passive/}'s (docs/progression/passives.md).
  */
 public final class SkillEffects {
-    static final ResourceLocation MOVE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "agility_speed");
     static final ResourceLocation ATTACK = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "weapon_class_speed");
     static final ResourceLocation REACH = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "architect_builders_reach");
     /** Builder's Reach: how much farther a block in hand goes down, in blocks. */
@@ -47,13 +45,6 @@ public final class SkillEffects {
     private static final ResourceLocation IRONS_SUMMON_DAMAGE = ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "summon_damage");
     /** Spell damage of every magic mod (Iron's schools, Ars Nouveau): Channeling's {@code spell_damage} scales it. */
     public static final TagKey<DamageType> SPELLS = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "spells"));
-
-    @SubscribeEvent
-    public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        if (!(event.getEntity() instanceof ServerPlayer p)) return;
-        String stat = event.getState().is(BlockTags.LOGS) ? "logging.fell_speed" : "mining.dig_speed";
-        event.setNewSpeed((float) (event.getNewSpeed() * (1.0 + ExileSkills.bonus(p, stat))));
-    }
 
     @SubscribeEvent
     public void onIncoming(LivingIncomingDamageEvent event) {
@@ -81,7 +72,6 @@ public final class SkillEffects {
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-        set(p.getAttribute(Attributes.MOVEMENT_SPEED), MOVE, ExileSkills.bonus(p, "agility.move_speed"));
         Skill weapon = CombatEvents.classOf(p.getMainHandItem());
         set(p.getAttribute(Attributes.ATTACK_SPEED), ATTACK, weapon == null ? 0 : ExileSkills.bonus(p, weapon.id() + ".attack_speed"));
         boolean building = p.getMainHandItem().getItem() instanceof BlockItem && ExileSkills.has(p, "architect.builders_reach");

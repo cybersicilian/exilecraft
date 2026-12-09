@@ -44,11 +44,13 @@ import net.neoforged.neoforge.items.IItemHandler;
  * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
  * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
  */
-public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState {
+public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.cue.Tell {
     private String mapId;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
     private boolean brewerLocked;
+    /** Who steered or repeated this brew: the apothecary's courier bottles it for them (#2675). */
+    private java.util.UUID steersman;
     private boolean fromCard;
     private int vialsLeft = -1;
     private boolean xpPaid;
@@ -100,7 +102,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         mapId = entry.map().id();
         waterLevels = WATER_FULL;
         seed = level == null ? 0 : level.getRandom().nextLong();
-        see(player);
+        if (player != null) see(player);   // none for the apothecary's courier (#2675)
         changed();
         return true;
     }
@@ -110,6 +112,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         savedSteps = new ArrayList<>();
         cauldron = null;
         brewerLocked = false;
+        steersman = null;
         fromCard = false;
         vialsLeft = -1;
         xpPaid = false;
@@ -164,6 +167,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (!brewerLocked) {
             brewer = AlchemyPlayers.brewer(player);
             brewerLocked = true;
+            steersman = player.getUUID();
             cauldron = null;
         }
         see(player);
@@ -288,24 +292,37 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             RememberedBrews.brewed(player, c);   // #1220: never steered twice
             xpPaid = true;
         }
+        int charges = brew.kind() == BrewKind.FLASK ? AlchemyPlayers.flaskCharges(player, baseCharges(brew)) : 0;
+        // the apothecary's tier caps the potency bottled (#2134)
+        AlchemyBrew held = level == null ? brew : ApothecaryTier.capped(brew, ApothecaryTier.cap(level, worldPosition, player));
+        ItemStack out = vessel(held, c.map().id(), charges, seed + vialsLeft);
+        vialsLeft--;
+        if (vialsLeft <= 0) reset();
+        else changed();
+        return out;
+    }
+
+    /** A flask's charges before the brewer's perks: its first effect's, else 3. */
+    static int baseCharges(AlchemyBrew brew) {
+        AlchemyTables.EffectSpec spec = AlchemyTables.effect(brew.effects().get(0).id());
+        return spec == null ? 3 : spec.charges();
+    }
+
+    /**
+     * One filled vessel of {@code brew} from a pot of base {@code mapId}: a vial, a coating vial, or a flask holding
+     * {@code charges}. The cauldron's bottling and the basin's ({@link BasinBrews}) both fill through here.
+     */
+    static ItemStack vessel(AlchemyBrew brew, String mapId, int charges, long seed) {
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>();
         for (AlchemyBrew.Effect e : brew.effects()) effects.add(new AlchemyComponents.BrewEffect(e.id(), e.grade(), (float) e.accuracy()));
-        int charges = 0;
-        if (brew.kind() == BrewKind.FLASK) {
-            AlchemyTables.EffectSpec spec = AlchemyTables.effect(brew.effects().get(0).id());
-            charges = AlchemyPlayers.flaskCharges(player, spec == null ? 3 : spec.charges());
-        }
-        AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), c.map().id(), effects, brew.sludge(),
-                brew.masterwork(), List.of(), charges, charges, seed + vialsLeft, (float) brew.lasting());
+        AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), mapId, effects, brew.sludge(),
+                brew.masterwork(), List.of(), charges, charges, seed, (float) brew.lasting());
         ItemStack out = new ItemStack(switch (brew.kind()) {
             case FLASK -> AlchemyRegistry.FLASK.get();
             case DRAUGHT -> AlchemyRegistry.DRAUGHT.get();
             case COATING -> AlchemyRegistry.COATING_VIAL.get();
         });
         out.set(AlchemyRegistry.BREW.get(), data);
-        vialsLeft--;
-        if (vialsLeft <= 0) reset();
-        else changed();
         return out;
     }
 
@@ -325,10 +342,53 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         }
     }
 
+    /** Nothing to read on a dial: the brew map is its own gauge. */
+    @Override
+    public com.cybersicilian.exile_core.cue.Tell.Dial dial() { return null; }
+
+    /**
+     * What to do next, read while a player looks (docs/diegetic-tells.md, layers 2 and 3): fill it with water, add an
+     * ingredient, stir with the paddle, bottle it. A cauldron is no station, so it says so itself.
+     */
+    @Override
+    public com.cybersicilian.exile_core.work.Step next() {
+        if (!hasLiquid()) return com.cybersicilian.exile_core.work.Step.Load.of("water",
+                s -> s.is(net.minecraft.world.item.Items.WATER_BUCKET), new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        if (bottling()) return new com.cybersicilian.exile_core.work.Step.Take(new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
+        if (fresh()) return com.cybersicilian.exile_core.work.Step.Load.of("ingredient", s -> !s.isEmpty());
+        AlchemyCauldron c = cauldron();
+        if (c != null && !c.isSludge() && c.catching().isPresent())   // on an effect not yet brewed: pump the bellows (#2627)
+            return new com.cybersicilian.exile_core.work.Step.Stroke("bellows", s -> s.is(AlchemyRegistry.BELLOWS.get()),
+                    List.of(new ItemStack(AlchemyRegistry.BELLOWS.get())));
+        return new com.cybersicilian.exile_core.work.Step.Stroke(s -> s.is(AlchemyRegistry.PADDLE.get()),
+                List.of(new ItemStack(AlchemyRegistry.PADDLE.get())));
+    }
+
     /** Whether nothing has gone in yet: a recipe can be followed here. */
     public boolean fresh() {
         AlchemyCauldron c = cauldron();
         return c != null && c.isEmpty() && !bottling();
+    }
+
+    /** Who steered or repeated the brew; the apothecary's courier bottles for them (#2675). Null before a step. */
+    public java.util.UUID steersman() { return steersman; }
+
+    /** Repeated from a card or memory, so finished as it stands. */
+    public boolean fromCard() { return fromCard; }
+
+    /** The courier's bucket (#2675): an empty pot filled to the brim with water; false when it holds something. */
+    public boolean fillWater() {
+        AlchemyTables.MapEntry water = AlchemyTables.map("water");
+        return water != null && fill(water, null);
+    }
+
+    /** A fan's pump of the bellows (#2675): {@link #heat} on a brew someone steers, over a fire; null when it can't. */
+    public AlchemyCauldron.HeatResult pump() {
+        if (!brewerLocked || blocked() != null || level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return null;
+        if (cauldron() == null) return null;
+        AlchemyCauldron.HeatResult r = cauldron().heat();
+        changed();
+        return r;
     }
 
     /**
@@ -350,6 +410,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (!player.getAbilities().instabuild) Apothecary.take(player, needs, shelves);
         brewer = AlchemyPlayers.brewer(player);
         brewerLocked = true;
+        steersman = player.getUUID();
         see(player);
         AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
         cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
@@ -399,8 +460,11 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         b.putBoolean("lore", brewer.compoundLore());
         b.putDouble("catch", brewer.catchBonus());
         b.putDouble("strength", brewer.strength());
+        b.putBoolean("ward", brewer.curdleWard());
+        b.putBoolean("centre", brewer.wideCentre());
         b.putBoolean("locked", brewerLocked);
         tag.put("brewer", b);
+        if (steersman != null) tag.putUUID("steersman", steersman);
         tag.putBoolean("card", fromCard);
         tag.putInt("vials", vialsLeft);
         tag.putBoolean("paid", xpPaid);
@@ -432,8 +496,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         }
         CompoundTag b = tag.getCompound("brewer");
         brewer = new AlchemySkill.Brewer(Math.max(1, b.getInt("level")), b.getBoolean("steady"), b.getBoolean("lore"),
-                b.getDouble("catch"), b.getDouble("strength"));   // absent before #744: 0, no bonus
+                b.getDouble("catch"), b.getDouble("strength"),   // absent before #744: 0, no bonus
+                b.getBoolean("ward"), b.getBoolean("centre"));     // Curdle Ward, Dead Centre (#2421)
         brewerLocked = b.getBoolean("locked");
+        steersman = tag.hasUUID("steersman") ? tag.getUUID("steersman") : null;
         fromCard = tag.getBoolean("card");
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
         xpPaid = tag.getBoolean("paid");
@@ -478,9 +544,15 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.putFloat("mz", (float) c.marker().z());
         v.putBoolean("sludge", c.isSludge());
         v.putBoolean("bottling", bottling());
+        BrewKind ready = c.result().map(AlchemyBrew::kind).orElse(null);   // the scheme's strip asks for its vessel
+        v.putString("ready", ready == null ? "" : ready.id());
+        v.putInt("vials", vialsLeft);
         v.putInt("heat", c.heatProgress());
         v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
-        if (AlchemySkill.previewsPath(viewerLevel)) v.put("path", points(c.pendingPath()));
+        boolean preview = AlchemySkill.previewsPath(viewerLevel);
+        v.putBoolean("preview", preview);
+        v.putFloat("stir", (float) c.brewer().stirStep(AlchemyEffects.CFG));
+        if (preview) v.put("path", points(c.pendingPath()));
         List<Integer> nodes = new ArrayList<>();
         ListTag nodeIds = new ListTag();
         for (AlchemyMap.Node n : map.nodes()) {

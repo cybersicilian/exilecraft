@@ -1,0 +1,30 @@
+{
+  "_comment": "Metallic lithium in every form (#2768): hydroactive, it burns or bursts when wet (exile/hydroactive/alkali.json, chemistry/HydroactiveMetals). Its salts and hydroxides are not here: they are already reacted.",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:lithium",
+      "required": false
+    },
+    {
+      "id": "chemlib:lithium_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:lithium_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:lithium_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:lithium_plate",
+      "required": false
+    },
+    {
+      "id": "chemlib:lithium_metal_block",
+      "required": false
+    }
+  ]
+}

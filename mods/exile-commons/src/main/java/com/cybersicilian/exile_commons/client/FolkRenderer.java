@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_commons.client;
 
+import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.client.LookKitLoader;
+import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -13,6 +15,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Stream;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
@@ -54,7 +57,7 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
     }
 
     protected FolkRenderer(EntityRendererProvider.Context context, Function<T, ? extends Wearer> wearers) {
-        this(context, wearers, PlayerModel::new);
+        this(context, wearers, com.cybersicilian.exile_core.anim.client.WorkingModel::new);   // folk play work beats (#2884)
     }
 
     /** {@code models} makes the body, wide and slim. */
@@ -68,14 +71,19 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
 
-    /** A person dressed: what they were dressed from, and what is drawn. */
-    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes) {}
+    /**
+     * A person's look as drawn: its texture layers, its parts' shapes, those and its garments' as one list to cut each
+     * other by (LookKit.around), and its build: the species' own times its physique.
+     */
+    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes,
+                   List<LookKit.Worn> worn, Build build) {}
 
     /**
      * The person's look. Asked every frame and the same until their trade or town changes, so the last answer is kept
      * per entity and checked against the inputs it was picked from.
      */
     Dressed dressed(T e) {
+        if (e == drawing && drawingLook != null) return drawingLook;   // asked 3-5 times while one person is drawn
         Wearer w = wearer(e);
         LookKit kit = LookKitLoader.current();
         Looks looks = LooksLoader.current();
@@ -83,8 +91,10 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         Dressed last = dressed.get(e);
         if (last != null && last.kit == kit && last.looks == looks && last.who.equals(who)) return last;
         Looks.Look look = look(looks.pick(kit, who));
+        List<LookKit.Worn> shapes = kit.shapes(look.body());
+        List<LookKit.Worn> worn = Stream.concat(shapes.stream(), look.wears().stream().map(g -> LookKit.garment(g.shape()))).toList();
         Dressed now = new Dressed(kit, looks, who, look, kit.layers(look.body()).orElseGet(() -> new Layers("", List.of())),
-                kit.shapes(look.body()));
+                shapes, worn, kit.build(w.species(), look.body()));
         dressed.put(e, now);
         return now;
     }
@@ -92,13 +102,36 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
     /** Weak keys, so unloaded people are dropped. */
     private final Map<T, Dressed> dressed = new WeakHashMap<>();
 
+    /**
+     * The person being drawn and their look, worked out once for the draw: the renderer, its render type, the texture and
+     * each layer (twice for a child) all ask, and each ask built a fresh {@code Looks.Who} (FPS pass, #1880).
+     */
+    private T drawing;
+    private Dressed drawingLook;
+
     @Override
     public void render(T entity, float yaw, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
         model = wearer(entity).slender() ? slim : wide;
         boolean flat = !near(entity);
-        for (ModelPart p : new ModelPart[] {model.hat, model.jacket, model.rightSleeve, model.leftSleeve, model.rightPants,
-                model.leftPants}) p.visible = flat;
-        super.render(entity, yaw, partialTicks, pose, buffers, light);
+        model.hat.visible = flat;
+        model.jacket.visible = flat;
+        model.rightSleeve.visible = flat;
+        model.leftSleeve.visible = flat;
+        model.rightPants.visible = flat;
+        model.leftPants.visible = flat;
+        model.rightLeg.visible = true;   // the last person drawn may have stood on a tail (Legless hides the legs)
+        model.leftLeg.visible = true;
+        drawing = null;
+        Dressed look = dressed(entity);
+        drawing = entity;
+        drawingLook = look;
+        try {
+            // the body mixin shapes the model to this build, and hides the legs under a tail, while it is drawn
+            SpeciesBody.drawing(entity, look.build(), look.shapes(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
+        } finally {
+            drawing = null;
+            drawingLook = null;
+        }
     }
 
     /** Whether someone is near enough that their overlays are drawn thick. */
@@ -123,6 +156,18 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
     /** How what stands off the body is drawn. */
     protected RenderType wornType(T entity, ResourceLocation texture) {
         return RenderType.entityCutoutNoCull(texture);
+    }
+
+    /**
+     * A visible body is drawn as what stands off it is ({@link #wornType}), so the body and its thick overlays are one
+     * render type and one draw, not two, and the body isn't sorted as translucent every frame (Exilecraft FPS pass,
+     * 2 Dec). The baked look is opaque ({@link LookBaker}), so the cutout draws it as vanilla's translucent type did.
+     * Invisible, see-through and glowing bodies keep vanilla's types.
+     */
+    @Override
+    protected RenderType getRenderType(T entity, boolean bodyVisible, boolean translucent, boolean glowing) {
+        if (bodyVisible && !translucent) return wornType(entity, getTextureLocation(entity));
+        return super.getRenderType(entity, bodyVisible, translucent, glowing);
     }
 
     /** A pack, barrel or bundle carried between the shoulders. */

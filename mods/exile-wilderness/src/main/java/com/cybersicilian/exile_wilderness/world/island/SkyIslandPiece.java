@@ -8,7 +8,9 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -16,16 +18,23 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * A floating island's one piece. Every chunk it touches draws its own columns of the island from the saved plan: the
- * top block, three of filler, the body under them down to the underside; a lake's water, bed and the channel to its
- * spill; the islets; the aerie. The biome's own decoration runs afterwards, so the island's plants, trees and ores
- * are those of the biome it floats in (the overworld's, or the Welkin's sky isle).
+ * A floating island's one piece. Every chunk it touches draws its own columns of the island from the saved plan
+ * ({@link IslandShape} decides every block): the top block, the soil, the rock in its bands down to the underside;
+ * a lake's water and bed and its stream, whose lip gets a fluid tick so the water pours over the rim once the chunk is
+ * live; on an overgrown island, vines down the rim, hanging roots under the soil and glow berries under the rock;
+ * starmoss in clumps under the rock and updrafts off the windward rim on every island (docs/sky-life.md). Then
+ * the islets and the aerie. The biome's own decoration runs afterwards, so the island's plants and trees are those of
+ * the biome it floats in (the overworld's, or the Welkin's sky isle).
  */
 public final class SkyIslandPiece extends StructurePiece {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
-    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
-    /** Filler blocks under the top before the body starts. */
-    private static final int FILLER = 3;
+    private static final BlockState ROOTED = Blocks.ROOTED_DIRT.defaultBlockState();
+    private static final BlockState ROOTS = Blocks.HANGING_ROOTS.defaultBlockState();
+    private static final Direction[] SIDES = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
+    private static final java.util.function.Supplier<BlockState> STARMOSS =
+            () -> com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.STARMOSS.get().defaultBlockState();
+    private static final java.util.function.Supplier<BlockState> UPDRAFT =
+            () -> com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.UPDRAFT.get().defaultBlockState();
 
     final IslandPlan plan;
 
@@ -48,88 +57,169 @@ public final class SkyIslandPiece extends StructurePiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         IslandShape shape = plan.shape();
-        body(level, chunkBox, shape, plan.origin(), plan.lake());
+        draw(level, chunkBox, shape, plan.origin());
         for (IslandPlan.Islet islet : plan.islets()) {
-            body(level, chunkBox, plan.isletShape(islet), plan.origin().offset(islet.dx(), islet.dy(), islet.dz()), null);
-        }
-        if (plan.lake() != null && plan.lake().spill() >= 0) {
-            spill(level, chunkBox, shape, plan.lake());
+            draw(level, chunkBox, plan.isletShape(islet), plan.origin().offset(islet.dx(), islet.dy(), islet.dz()));
+            if (islet.bridge()) {
+                IsletBridge.draw(level, chunkBox, plan, shape, islet);
+            }
         }
         if (plan.hut() != null) {
-            Aerie.build(level, generator, chunkBox, plan, RandomSource.create(plan.seed() ^ 0xAE21EL));
+            IslandBuilding.place(level, generator, chunkBox, plan, shape);
         }
     }
 
-    /** One island's (or islet's) columns that fall in this chunk. */
-    private void body(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c, IslandShape.Lake lake) {
-        IslandSpec.Palette p = plan.palette();
+    /** One island's (or islet's) columns that fall in this chunk, and the vines on the open columns round it. */
+    private void draw(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c) {
         int e = shape.extent();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int x = Math.max(box.minX(), c.getX() - e); x <= Math.min(box.maxX(), c.getX() + e); x++) {
             for (int z = Math.max(box.minZ(), c.getZ() - e); z <= Math.min(box.maxZ(), c.getZ() + e); z++) {
                 int dx = x - c.getX();
                 int dz = z - c.getZ();
-                if (!shape.inside(dx, dz)) {
-                    continue;
-                }
-                int water = lake == null ? 0 : lake.depthAt(shape, dx, dz);
-                int top = water > 0 ? 0 : shape.top(dx, dz);
-                int below = Math.max(shape.bottom(dx, dz), water + 2);
-                for (int dy = -below; dy <= top; dy++) {
-                    int y = c.getY() + dy;
-                    if (y < box.minY() || y > box.maxY()) {
-                        continue;
+                if (shape.inside(dx, dz)) {
+                    column(level, box, shape, c, dx, dz, at);
+                } else {
+                    if (plan.palette().overgrown()) {
+                        vine(level, box, shape, c, dx, dz, at);
                     }
-                    BlockState s;
-                    if (water > 0 && dy > -water) {
-                        s = WATER;
-                    } else if (water > 0 && dy == -water) {
-                        s = plan.bed();
-                    } else if (dy == top) {
-                        s = p.top();
-                    } else if (dy > top - 1 - FILLER) {
-                        s = p.filler();
-                    } else {
-                        s = p.body();
+                    if (shape.updraft(dx, dz)) {
+                        updraft(level, box, shape, c, dx, dz, at);
                     }
-                    level.setBlock(at.set(x, y, z), s, 2);
                 }
             }
         }
     }
 
+    private void column(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c, int dx, int dz,
+                        BlockPos.MutableBlockPos at) {
+        IslandSpec.Palette p = plan.palette();
+        int water = shape.water(dx, dz);
+        int top = shape.top(dx, dz);
+        int below = Math.max(shape.bottom(dx, dz), water + 2);
+        int rock = top - 1 - shape.soil(dx, dz); // soil above this, rock from here down
+        for (int dy = -below; dy <= top; dy++) {
+            BlockState s;
+            if (water > 0 && dy > -water) {
+                s = WATER;
+            } else if (water > 0 && dy == -water) {
+                s = plan.bed();
+            } else if (dy == top) {
+                s = p.top();
+            } else if (dy > rock) {
+                s = dy == -below && p.overgrown() ? ROOTED : p.filler();
+            } else {
+                s = p.rock(shape.stratum(dx, dy, dz));
+            }
+            put(level, box, at.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz), s);
+        }
+        if (water > 0 && shape.lip(dx, dz) && box.isInside(at.set(c.getX() + dx, c.getY(), c.getZ() + dz))) {
+            level.scheduleTick(at.immutable(), Fluids.WATER, 0);
+        }
+        if (water == 0 && !p.wild().isEmpty()) {
+            int kind = shape.wild(dx, dz, p.wild().size());
+            at.set(c.getX() + dx, c.getY() + top + 1, c.getZ() + dz);
+            if (kind >= 0 && box.isInside(at) && level.getBlockState(at).isAir() && p.wild().get(kind).canSurvive(level, at)) {
+                level.setBlock(at, p.wild().get(kind), 2);
+            }
+        }
+        int under = c.getY() - below - 1;
+        if (-below <= rock && shape.glowVine(dx, dz) == 0 && shape.starmoss(dx, dz)) {
+            put(level, box, at.set(c.getX() + dx, under, c.getZ() + dz), STARMOSS.get());
+        }
+        if (!p.overgrown()) {
+            return;
+        }
+        if (-below > rock) {
+            if (shape.roots(dx, dz)) {
+                put(level, box, at.set(c.getX() + dx, under, c.getZ() + dz), ROOTS);
+            }
+            return;
+        }
+        int length = shape.glowVine(dx, dz);
+        for (int i = 0; i < length; i++) {
+            boolean berries = shape.hash(dx * 31 + i, dz, 22) < 0.35;
+            BlockState s = i == length - 1
+                    ? Blocks.CAVE_VINES.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25)
+                            .setValue(BlockStateProperties.BERRIES, berries)
+                    : Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(BlockStateProperties.BERRIES, berries);
+            put(level, box, at.set(c.getX() + dx, under - i, c.getZ() + dz), s);
+        }
+    }
+
     /**
-     * The lake's channel to the rim, straight out on its spill side: water at the level through the crown, and on
-     * the lip a fluid tick, so once the chunk is live the water runs over the edge and falls.
+     * A vine down the rim from an open column beside it, clinging to every side of the island that stands at its
+     * height; it starts at the lowest top beside it and stops where no side is left to hold it.
      */
-    private void spill(WorldGenLevel level, BoundingBox box, IslandShape shape, IslandShape.Lake lake) {
-        Direction d = Direction.from2DDataValue(lake.spill());
-        BlockPos c = plan.origin();
-        int x = lake.cx();
-        int z = lake.cz();
-        for (int i = 0; i < shape.extent() * 2; i++) {
-            x += d.getStepX();
-            z += d.getStepZ();
-            if (!shape.inside(x, z)) {
+    private void vine(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c, int dx, int dz,
+                      BlockPos.MutableBlockPos at) {
+        int length = shape.vine(dx, dz);
+        if (length == 0) {
+            return;
+        }
+        int start = Integer.MAX_VALUE;
+        for (Direction d : SIDES) {
+            int nx = dx + d.getStepX();
+            int nz = dz + d.getStepZ();
+            if (shape.inside(nx, nz) && shape.water(nx, nz) == 0) {
+                start = Math.min(start, shape.top(nx, nz));
+            }
+        }
+        if (start == Integer.MAX_VALUE) {
+            return;
+        }
+        for (int dy = start; dy > start - length; dy--) {
+            BlockState vine = Blocks.VINE.defaultBlockState();
+            boolean held = false;
+            for (Direction d : SIDES) {
+                int nx = dx + d.getStepX();
+                int nz = dz + d.getStepZ();
+                if (shape.inside(nx, nz) && shape.water(nx, nz) == 0 && dy <= shape.top(nx, nz)
+                        && dy >= -shape.bottom(nx, nz)) {
+                    vine = vine.setValue(VineBlock.getPropertyForFace(d), true);
+                    held = true;
+                }
+            }
+            if (!held) {
                 return;
             }
-            if (lake.depthAt(shape, x, z) > 0) {
-                continue;
+            at.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz);
+            if (box.isInside(at) && level.getBlockState(at).isAir()) {
+                level.setBlock(at, vine, 2);
             }
-            boolean lip = !shape.inside(x + d.getStepX(), z + d.getStepZ());
-            BlockPos w = c.offset(x, 0, z);
-            if (box.isInside(w)) {
-                level.setBlock(w, WATER, 2);
-                for (int up = 1; up <= Math.max(0, shape.top(x, z)); up++) {
-                    level.setBlock(w.above(up), AIR, 2);
-                }
-                if (lip) {
-                    level.scheduleTick(w, Fluids.WATER, 0);
-                }
+        }
+    }
+
+    /**
+     * Rising air off the windward rim (docs/sky-life.md): an updraft at the underside's level beside the rim and one
+     * at the top's, where the air is open, so a glider under the island or over it is lifted.
+     */
+    private void updraft(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c, int dx, int dz,
+                         BlockPos.MutableBlockPos at) {
+        int top = Integer.MIN_VALUE, bottom = Integer.MIN_VALUE;
+        for (Direction d : SIDES) {
+            int nx = dx + d.getStepX();
+            int nz = dz + d.getStepZ();
+            if (shape.inside(nx, nz)) {
+                top = Math.max(top, shape.top(nx, nz));
+                bottom = Math.max(bottom, -shape.bottom(nx, nz));
             }
-            if (lip) {
-                return;
+        }
+        if (top == Integer.MIN_VALUE) {
+            return;
+        }
+        BlockState air = UPDRAFT.get();
+        for (int dy : new int[] {bottom, top}) {
+            at.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz);
+            if (box.isInside(at) && level.getBlockState(at).isAir()) {
+                level.setBlock(at, air, 2);
             }
+        }
+    }
+
+    private static void put(WorldGenLevel level, BoundingBox box, BlockPos at, BlockState s) {
+        if (box.isInside(at)) {
+            level.setBlock(at, s, 2);
         }
     }
 }

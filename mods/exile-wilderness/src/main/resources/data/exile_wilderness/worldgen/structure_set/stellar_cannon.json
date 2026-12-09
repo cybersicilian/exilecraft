@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:stellar_cannon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1733271907,
+    "inner_radius": 9876,
+    "outer_radius": 9876,
+    "bearing": 180,
+    "count": 1,
+    "guaranteed_within": 100000,
+    "min_spacing": 100000
+  }
+}

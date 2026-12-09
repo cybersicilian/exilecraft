@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:mountain_troll_leather_chestplate",
+  "act": 3,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    },
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    },
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    }
+  ]
+}

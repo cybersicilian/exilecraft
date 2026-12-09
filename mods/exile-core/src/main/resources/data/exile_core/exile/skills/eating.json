@@ -1,6 +1,7 @@
 {
   "skill": "eating",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Eating. You've been in training for this your whole life.",
   "trained_by": "eating, especially large dishes and ones new to you",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "eating.calories_food",
-      "at99": 0.3,
-      "text": "calories from food"
-    },
-    {
-      "stat": "eating.table_effect_duration",
-      "at99": 0.2,
-      "text": "table effect duration"
+      "stat": "eating.eat_speed",
+      "at99": 0.5,
+      "text": "eating speed",
+      "kind": "use_speed",
+      "items": "food"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "sniff",
           "name": "Sniff",
           "text": "smell whether food has turned before you eat it",
-          "level": 15
+          "level": 5,
+          "needs": "food",
+          "how": "Look at food or hold it to smell whether it has turned."
         },
         {
           "id": "leftovers",
           "name": "Leftovers",
           "text": "a dish you stop halfway goes back in its bowl as a half portion",
-          "level": 30
+          "level": 25,
+          "needs": "a dish",
+          "how": "Stop eating a dish halfway; it goes back in its bowl as a half portion."
         },
         {
           "id": "spread",
           "name": "Spread",
           "text": "set a dish on a table and everyone who eats from it gets its table effect",
-          "level": 50
+          "level": 40,
+          "needs": "a dish and a table",
+          "how": "Set a dish on a table; everyone who eats from it gets its table effect."
         },
         {
           "id": "eating_contest",
           "name": "Eating Contest",
           "text": "beat a townsfolk at an eating contest and they cook for you once a day",
-          "level": 70
+          "level": 65,
+          "needs": "a townsfolk",
+          "how": "Beat a townsfolk at an eating contest; they cook for you once a day."
         },
         {
           "id": "pie_face",
           "name": "Pie Face",
           "text": "throw any pie to blind and slow",
-          "level": 90
+          "level": 90,
+          "needs": "a pie",
+          "how": "Throw any pie to blind and slow."
         }
       ]
     }

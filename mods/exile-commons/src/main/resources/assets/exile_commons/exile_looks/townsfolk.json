@@ -334,6 +334,7 @@
    }
   },
   "grown": [
+   "physique",
    "beard",
    "makeup",
    "scar",
@@ -568,6 +569,10 @@
         "tint": "#e2c872"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ],
@@ -580,6 +585,10 @@
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim.png",
         "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
        },
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
@@ -701,12 +710,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#b45640"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -717,12 +724,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#5e7698"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -733,12 +738,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#aeaea0"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -842,6 +845,10 @@
         "tint": "#e2c872"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]
@@ -888,6 +895,10 @@
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim.png",
         "tint": "#d8bc4e"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
        },
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
@@ -1025,6 +1036,10 @@
         "tint": "#e2c872"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]
@@ -1036,12 +1051,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#7a925c"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -1094,6 +1107,10 @@
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim.png",
         "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
        },
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
@@ -1449,6 +1466,10 @@
         "tint": "#e2c872"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]
@@ -1466,6 +1487,10 @@
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim.png",
         "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
        },
        {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"

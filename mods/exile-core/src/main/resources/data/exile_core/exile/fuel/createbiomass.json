@@ -1,0 +1,7 @@
+{
+  "_comment": "Create: Biomass's solid fuels by energy (#2502; one unit is one furnace burn tick, 2.5 kJ, so coal's 1600 is 4 MJ). The mod gives its pellets and powder no burn time of its own and its biomassEfficiency setting is read by nothing, so this table is what makes them fuel, in furnaces, Create's blaze burner and Simulated's portable engine alike (all ask the item's burn time). The ledger's figures (create-power.csv): bio pellets 2.5 MJ, between wood and charcoal; powder 0.5 MJ. The bio-charged cake is cut (Create's blaze cake). Unknown ids are skipped.",
+  "items": {
+    "createbiomass:bio_pellet": 1000,
+    "createbiomass:biomass_powder": 200
+  }
+}

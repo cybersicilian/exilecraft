@@ -38,7 +38,7 @@ Tables:
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a
   missing mod never breaks a tag.
-- `exile/skills/<skill>.json`: a skill's table (core: `tools/skills/gen_skills_30.py`; the 76 niche skills, area
+- `exile/skills/<skill>.json`: a skill's table (core: edited by hand, `gen_skills_30.py` retired in #2803; the 76 niche skills, area
   `odd`: `tools/skills/gen_skills_niche.py` from docs/progression/skills-niche*.md). A file whose skill id is new
   registers that skill, so a niche skill is data only (#548).
 - `exile/furniture/<mod>.json` and `tags/block/work_blocks.json`: the room scanner. Mod rows use block ids, not tags,

@@ -3,12 +3,6 @@
   "bucket": "tide:mooneye_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#minecraft:is_river"
-      ]
-    },
-    {
       "type": "tide:time_of_day",
       "ranges": [
         {
@@ -37,6 +31,21 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:either",
+      "a": {
+        "type": "tide:found_in",
+        "biomes": [
+          "#minecraft:is_river"
+        ]
+      },
+      "b": {
+        "type": "tide:fluid_volume",
+        "min": 500,
+        "radius": 6,
+        "depth": 5
+      }
     }
   ],
   "display_data": {

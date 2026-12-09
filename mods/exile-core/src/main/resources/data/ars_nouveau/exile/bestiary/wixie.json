@@ -2,7 +2,7 @@
   "entity": "ars_nouveau:wixie",
   "kind": "creature",
   "act": 4,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:overworld"
   ],

@@ -2,15 +2,20 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.recipes.Patterns;
 import java.lang.reflect.Method;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -40,6 +45,20 @@ public final class MachineRuns {
             }
         }
     };
+    /**
+     * Machine recipe types that make by their own recipe what the grid makes, and so need the hand recipe's pattern
+     * (#2575): Oritech's assembler ({@code late-tech.csv}: "kept recipes run the grid's recipe faster").
+     */
+    private static final Set<ResourceLocation> GRID_MIRRORS = Set.of(ResourceLocation.fromNamespaceAndPath("oritech", "assembler"));
+    private static final ClassValue<Method> RESULTS = new ClassValue<>() {
+        @Override protected Method computeValue(Class<?> type) {
+            try {
+                return type.getMethod("getResults");
+            } catch (NoSuchMethodException e) {
+                return null;
+            }
+        }
+    };
     private static RecipeManager indexed;
     private static Map<Recipe<?>, ResourceLocation> ids = Map.of();
 
@@ -60,6 +79,57 @@ public final class MachineRuns {
     public static void rolled(RecipeHolder<?> holder) {
         BlockEntity be = TICKING.get();
         if (be != null) ranHolder(be, holder);
+    }
+
+    /**
+     * Whether the machine ticking on this thread may run {@code holder} (#2570): a crafting recipe only once the
+     * machine's owner knows its pattern ({@link Patterns#machineMay}). Nothing ticking (a call from outside a machine's
+     * tick) or a client: yes.
+     */
+    public static boolean mayRun(RecipeHolder<?> holder) {
+        BlockEntity be = TICKING.get();
+        return be == null || mayRun(be, holder);
+    }
+
+    /**
+     * Whether the machine {@code be} may run {@code holder} (#2570, #2575; AE2's molecular assembler names itself): a
+     * crafting recipe only once its owner knows the pattern. A client: yes.
+     */
+    public static boolean mayRun(BlockEntity be, RecipeHolder<?> holder) {
+        if (!(be.getLevel() instanceof ServerLevel level)) return true;
+        return Patterns.machineMay(level, be.getBlockPos(), owner(level, be), holder);
+    }
+
+    /**
+     * Whether the machine {@code be} may run its own {@code recipe} (#2575): only a recipe type that mirrors the grid
+     * ({@link #GRID_MIRRORS}) asks, and then {@link Patterns#machineMayMake} for what it makes. Anything else, or a
+     * client: yes.
+     */
+    public static boolean mayMake(BlockEntity be, Recipe<?> recipe) {
+        if (!(be.getLevel() instanceof ServerLevel level)) return true;
+        ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+        if (type == null || !GRID_MIRRORS.contains(type)) return true;
+        return Patterns.machineMayMake(level, be.getBlockPos(), owner(level, be), made(level, recipe));
+    }
+
+    /** What {@code recipe} makes first: the Oritech fork's {@code getResults()} (its result item is empty), else vanilla's. */
+    private static ItemStack made(ServerLevel level, Recipe<?> recipe) {
+        Method m = RESULTS.get(recipe.getClass());
+        if (m != null) {
+            try {
+                if (m.invoke(recipe) instanceof List<?> results && !results.isEmpty()
+                        && results.get(0) instanceof ItemStack first) return first;
+            } catch (ReflectiveOperationException ignored) {
+                // a fork change: fall back to the vanilla result
+            }
+        }
+        return recipe.getResultItem(level.registryAccess());
+    }
+
+    @Nullable
+    private static UUID owner(ServerLevel level, BlockEntity be) {
+        BlockEntity owned = owned(level, be);
+        return owned == null ? null : owned.getData(CompatAttachments.MACHINE_OWNER);
     }
 
     /** The machine {@code be} finished the recipe {@code holder} names: its owner's first run of it pays. */

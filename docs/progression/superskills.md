@@ -3,7 +3,7 @@
 Ian, 2 Dec 2026: "There should be 'superskills' that nest smaller skills together logically that also gain XP and have
 perks. Things like Combat, Magic, Naturalist, Collector, Architect, Criminal, etc.", and "skills should logically be
 grouped together as well underneath these superskills". So there are three layers: **superskill, group, skill**. Twelve
-superskills hold all 130 skills, each skill under exactly one. Calls made with defaults are in
+superskills hold all 149 skills, each skill under exactly one. Calls made with defaults are in
 [DESIGN-CALLS.md § Superskills](DESIGN-CALLS.md#superskills-2026-12-02).
 
 ## The rules
@@ -14,7 +14,7 @@ superskills hold all 130 skills, each skill under exactly one. Calls made with d
 | It is the average of its skills | Its XP is the average of theirs, each counted to 99's and no further, so it reaches 99 exactly when they all have (Ian, 2 Dec 2026). A Legendary skill counts as 99 | `SkillTree.xpOf`, `ExileXp.award` |
 | It teaches | Up to +25% XP in every skill under it, at 99 | `<id>.learning`, read in `ExileXp.award` |
 | It gives a head start | A skill you find under a superskill of level 20, 45, 70 or 99 starts at level 5, 10, 15 or 20 (the levels skipped never give character XP) | `SkillTree.headStart` |
-| Three perks each | One branch, at 15, 50 and 90. Each is a verb that reaches across the skills under it | `skills/superskill/` |
+| Seven perks each | One branch of three at 15, 40 and 90 (the capstone stays at 90), and four more at 5, 10, 25 and 65 once written (Ian, 2026-12-04, `tools/skills/ladder.py`). Each is a verb that reaches across the skills under it | `skills/superskill/` |
 | Old saves | Every superskill is set to its skills' average on load, so one that had run ahead drops; perks taken stay | `SkillTree.seed` |
 | Discovery first | A superskill shows once any skill under it is found; groups and skills you haven't found don't show | `LedgerView`, `SkillPages` |
 
@@ -32,7 +32,7 @@ sees them.
 |---|---|---|
 | **Combat** | Weapons | Warrior, Archery, Gunnery, Throwing, Improvised Weapons, Snowball Fights |
 |  | Defence | Sentinel, Dodging, Improvised Armour, Bravery |
-|  | Warfare | Siegecraft, Watchkeeping, Bomb Squad, Bounty Hunting, Pest Control, Coaching |
+|  | Warfare | Siegecraft, Watchkeeping, Bomb Squad, Bounty Hunting, Pest Control, Coaching, Commanding |
 | **Magic** | Casting | Channeling, Warding, Summoning |
 |  | Resonance | Arcana, Enchanting |
 |  | Laboratory | Alchemy, Chemistry |
@@ -41,12 +41,12 @@ sees them.
 |  | Beasts | Husbandry, Hunting, Petting, Bird Feeding |
 |  | Water | Fishing |
 |  | Seasons | Storm Chasing, Allergies |
-| **Wayfarer** | Roads | Exploration, Getting Lost, Caravaneering, Spelunking |
+| **Wayfarer** | Roads | Exploration, Getting Lost, Navigation, Caravaneering, Spelunking |
 |  | Footing | Agility, Swimming, Skating, Falling, Jumping, Sneaking, Sprinting |
 |  | Passage | Riding, Helm, Gliding, Hitchhiking |
 |  | Perils | Trapfinding, Getting Ambushed |
 | **Survivor** | Camp | Bushcraft, Firemaking |
-|  | Endurance | Resilience, Last Legs, Running Away, Fasting, Clumsiness |
+|  | Endurance | Resilience, Last Legs, Running Away, Fasting, Clumsiness, Self Awareness |
 |  | Affinities | Emberskin, Shivering, Grounding, Antivenom, Corrosion, Rotproof, Spellshock, Deep Breaths, Afterglow, Under Pressure |
 |  | Rest | Napping, Insomnia, Standing Still, Recovery |
 |  | Stomach | Eating, Licking |
@@ -62,7 +62,7 @@ sees them.
 | **Collector** | Finds | Rummaging, Looting, Digging |
 |  | Keeping | Hoarding, Curating, Hats, Photography |
 | **Scholar** | Letters | Reading, Linguistics, History |
-|  | Study | Stargazing, Teaching |
+|  | Study | Stargazing, Teaching, Precision |
 | **Socialite** | Market | Trade, Bartering, Middle Management |
 |  | Company | Hosting, Gossip, Carousing, Freeloading |
 |  | Kindness | Gift Giving, Hugging, Undertaking |
@@ -74,7 +74,9 @@ sees them.
 
 ## The perks
 
-| Superskill | 15 | 50 | 90 |
+Superskills hold seven perks too (Ian, 2026-12-04), on the perk ladder of 5, 10, 15, 25, 40, 65 and 90 (`tools/skills/ladder.py`, #2223). The three below sit at 15, 40 and 90; each superskill gets four more at 5, 10, 25 and 65, written into `tools/skills/ladder_perks.json` and listed under the table as they come. Until a superskill has its four, its three keep 15, 40 and 90.
+
+| Superskill | 15 | 40 | 90 |
 |---|---|---|---|
 | **Combat** | **Change of Hands**: the first blow you land on a foe with a second kind of weapon staggers it | **Rout**: kill a foe you hit with two kinds of weapon and every hostile within 8 blocks loses you for 5 seconds, or until you strike | **Master at Arms**: a third kind of weapon on the same foe goes through its armour |
 | **Magic** | **Backlash**: a spell that hurts you hurts its caster a quarter as much | **Unbind**: your spells strip one good effect from what they hit | **Steal Blessing**: the effect your spell strips becomes yours, for up to 30 seconds |
@@ -88,6 +90,15 @@ sees them.
 | **Scholar** | **Known Quantity**: sight a foe through a spyglass and its next blow at you misses, once per foe | **Weak Point**: your first blow on a foe you sighted goes through its armour | **Word of Warning**: what you learn through the spyglass serves everyone within 16 blocks of you |
 | **Socialite** | **Catch!**: throw a thing to someone you are looking at within 16 blocks and they catch it | **Make Peace**: use an empty hand on an angry wolf, bear, golem or bee and it calms down | **Ceasefire**: Make Peace calms every one of its kind within 16 blocks |
 | **Criminal** | **Soft Latch**: doors, gates and containers you open or shut make no vibration | **Cut and Run**: train a Criminal skill and you are off at a run for 6 seconds | **Nobody Saw a Thing**: train a Criminal skill while you sneak and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute |
+
+The ladder's new four, highest-importance superskills first (their verbs are #2233):
+
+| Superskill | 5 | 10 | 25 | 65 |
+|---|---|---|---|---|
+| **Artisan** | **Mend in Passing**: finish a piece at a station and the tool in your hand mends a little | **Off the Bench**: a townsperson who watches you finish a piece may offer to buy it on the spot | **Offcuts**: a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze | **Left to Set**: a piece you leave half-done at a station finishes itself while you're away |
+| **Combat** | **Hot Swap**: switching weapons in a fight doesn't cost you your swing | **Shake It Off**: switch weapons and a stagger or daze on you ends at once | **Scrapper**: a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms | **Reprisal**: block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged |
+| **Magic** | **Prickle**: your skin prickles when a spell is cast within 16 blocks, and you know which way | **Fine Print**: you see what a brew, scroll or enchantment does, and its catch, before you use it | **Shed**: sneak a moment on bare ground and one bad effect on you drains into it, once a minute | **Counterspell**: strike a caster while it readies a spell and the spell fizzles |
+| **Industrialist** | **Grinding Gears**: you hear a machine within 32 blocks grind to a stop, and which way it is | **Lockout**: tag a machine and it stops for everyone but you until you take the tag off | **Spoil Heap**: stone and dirt you dig never fill your pack; they pile in a heap where you stand | **Tailings**: what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements |
 
 "Loses you" is a truce (`superskill/Truce`): every mob within range but a boss drops you, and none takes you up again for
 5 seconds or until you strike. Magic's and Survivor's perks lift only an effect that milk would, so never a curse or a

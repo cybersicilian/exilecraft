@@ -18,15 +18,19 @@ import net.minecraft.nbt.Tag;
  * @param water   thirds of plain water left (3 once anything goes in): sets how high the liquid stands
  * @param mapId   the base's map id, which remembered recipes are keyed by (#1220)
  * @param fresh   nothing has gone in yet, so a recipe can be followed here
+ * @param stir    map units one stroke of the steersman's paddle moves the marker, for the scheme's stroke mark
+ * @param preview the steersman sees paths before they are stirred (Alchemy 10): the queued path and the hand's ghosts
+ * @param ready   the kind of the finished brew waiting to be bottled ({@code BrewKind.id()}), or "" while none is
+ * @param vials   doses still to bottle once bottling has begun, else -1
  */
 public record CauldronView(boolean liquid, String base, float inner, float outer, float depth, float clear, float markerX,
                            float markerY, float markerZ, boolean sludge, boolean bottling, int heat, int pumps, int[] path,
                            int[] nodes, String[] nodeIds, int[] curdles, int[] far, int effects, int water,
-                           String mapId, boolean fresh) {
+                           String mapId, boolean fresh, float stir, boolean preview, String ready, int vials) {
     /** Ints per node, per queued vertex and per curdle in the flattened arrays. */
     public static final int NODE = 6, POINT = 3, CURDLE = 5;
     public static final CauldronView EMPTY = new CauldronView(false, "", 1, 1, 0.5f, 0, 0, 0, 0, false, false, 0, 3,
-            new int[0], new int[0], new String[0], new int[0], new int[0], 0, 3, "", false);
+            new int[0], new int[0], new String[0], new int[0], new int[0], 0, 3, "", false, 0, false, "", -1);
 
     static CauldronView read(CompoundTag v) {
         if (!v.contains("base")) return EMPTY;
@@ -37,7 +41,8 @@ public record CauldronView(boolean liquid, String base, float inner, float outer
                 v.getInt("heat"), v.getInt("pumps"), v.getIntArray("path"), v.getIntArray("nodes"), ids(v),
                 v.getIntArray("curdles"), v.getIntArray("far"), v.getInt("effects"),
                 v.contains("water") ? v.getInt("water") : 3, v.contains("map") ? v.getString("map") : v.getString("base"),
-                v.getBoolean("fresh"));
+                v.getBoolean("fresh"), v.getFloat("stir"), v.getBoolean("preview"), v.getString("ready"),
+                v.contains("vials") ? v.getInt("vials") : -1);
     }
 
     private static String[] ids(CompoundTag v) {

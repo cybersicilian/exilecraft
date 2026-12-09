@@ -1,0 +1,34 @@
+{
+  "_comment": "The back of the fuel cycle (#2526; docs/plans/hbm-port.md keep rows 5-7 and 11): what radiates once fuel has been burnt or bred. Land contamination from a spilled drum or a melted pile channel is the area row in nuclear.json.",
+  "sources": [
+    {
+      "_comment": "Waste drums and RTGs: activity 0.01, a third of a reactor's fuel port: about a minute and a half on top of one unshielded, a quarter hour at three blocks; each wall halves it, lead or concrete thrice. Lead lining cuts it to a tenth. A drum sunk in its pond is behind water, which counts as a wall.",
+      "sickness": "radiation_sickness",
+      "trigger": "radiating",
+      "blocks": "#exile_core:exposure/fuel_cycle",
+      "radius": 10,
+      "amount": 0.01,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    },
+    {
+      "_comment": "Waste, irradiated uranium, Pu-238, RTG pellets and RBMK neutron source rods (#2805) in a pocket: the weapons-grade rate, about 17 minutes for one, a minute for a stack of 16.",
+      "sickness": "radiation_sickness",
+      "trigger": "carried",
+      "items": "#exile_core:exposure/fission_products",
+      "amount": 0.001,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    },
+    {
+      "_comment": "RBMK fuel and breeder rods carry their burnup (#2821): each rod adds the fission-products rate times the share of it burnt or bred (state exile_core:rbmk_burnup, read off the rod), on top of its kind's own row. A fresh MEU rod is the enriched rate; a spent one six times that; a half-bred U-238 breeder half the waste rate.",
+      "sickness": "radiation_sickness",
+      "trigger": "carried",
+      "items": "#exile_core:exposure/rbmk_burnup",
+      "state": "exile_core:rbmk_burnup",
+      "amount": 0.001,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    }
+  ]
+}

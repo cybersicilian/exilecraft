@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -59,11 +60,11 @@ class RaidForceTest {
         Random rng = new Random(3);
         for (int i = 0; i < 50; i++) {
             // Spitters come at Act 4 and burrowers at 5; at Act 3 those slots send small biters instead.
-            assertEquals(Optional.of("minetorio:small_biter"), f.raider(RaidDirector.Role.RANGED, 3, rng));
-            assertEquals(Optional.of("minetorio:small_biter"), f.raider(RaidDirector.Role.SAPPER, 3, rng));
-            assertTrue(f.raider(RaidDirector.Role.RANGED, 4, rng).orElseThrow().contains("spitter"));
-            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidDirector.Role.SAPPER, 5, rng));
-            assertFalse(f.raider(RaidDirector.Role.MELEE, 6, rng).orElseThrow().contains("behemoth"));
+            assertEquals(Optional.of("minetorio:small_biter"), f.raider(RaidRole.RANGED, 3, rng));
+            assertEquals(Optional.of("minetorio:small_biter"), f.raider(RaidRole.SAPPER, 3, rng));
+            assertTrue(f.raider(RaidRole.RANGED, 4, rng).orElseThrow().contains("spitter"));
+            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidRole.SAPPER, 5, rng));
+            assertFalse(f.raider(RaidRole.FIGHTER, 6, rng).orElseThrow().contains("behemoth"));
         }
         assertTrue(f.roles().values().stream().flatMap(List::stream)
                 .noneMatch(m -> m.entity().contains("worm") || m.entity().contains("flyer")), "worms and flyers stay home");

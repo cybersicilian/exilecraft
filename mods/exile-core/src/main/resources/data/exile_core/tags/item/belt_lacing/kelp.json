@@ -1,0 +1,7 @@
+{
+  "_comment": "Lacing for the kelp belt body (#2392): one a segment, fitted with a wrench in the main hand and this in the off hand (compat/belt/BeltBodies).",
+  "replace": false,
+  "values": [
+    "minecraft:dried_kelp"
+  ]
+}

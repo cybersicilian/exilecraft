@@ -1,0 +1,92 @@
+{
+  "skill": "commanding",
+  "area": "odd",
+  "importance": 3,
+  "discovered": "New skill: Commanding. You pointed at a hill from a tower, and somebody walked up it. Power is strange.",
+  "trained_by": "foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post",
+  "stations": "None",
+  "root": {
+    "name": "Commanding",
+    "text": "Free: names Commanding as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "commanding.harm_dealt_units",
+      "at99": 0.3,
+      "text": "harm dealt by units under your orders",
+      "kind": "custom"
+    },
+    {
+      "stat": "commanding.harm_taken_units",
+      "at99": 0.2,
+      "text": "less harm taken by units under your orders",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Read the Raid: the post's weak-points layer marks what each kind of raider goes for on the side they strike"
+    },
+    {
+      "level": 45,
+      "text": "Runners: your orders reach your units out of sight, as long as they stand on the town's land"
+    },
+    {
+      "level": 70,
+      "text": "Rally Cry: ring an alarm bell yourself, and every guard and unit under your orders within 32 blocks hits harder and moves faster for 30 seconds, once every five minutes"
+    },
+    {
+      "level": 99,
+      "text": "Veterans: a unit under your orders that kills a raider gains a heart of health for good, up to five"
+    }
+  ],
+  "branches": [
+    {
+      "id": "field_command",
+      "name": "Field Command",
+      "nodes": [
+        {
+          "id": "double_time",
+          "name": "Double Time",
+          "text": "units you send to a spot go there 30% faster",
+          "level": 5,
+          "needs": "units under your orders",
+          "how": "Send a unit to a spot and it runs there."
+        },
+        {
+          "id": "steady_ranks",
+          "name": "Steady Ranks",
+          "text": "units under your orders can't be knocked back",
+          "level": 25,
+          "needs": "units under your orders",
+          "how": "Works by itself: units under your orders cannot be knocked back."
+        },
+        {
+          "id": "pay_parade",
+          "name": "Pay Parade",
+          "text": "on a payday you spend at their town's post, squads take a quarter less pay",
+          "level": 40,
+          "needs": "a town's Command Post",
+          "how": "Works by itself: be at a town's Command Post on payday and its squads take a quarter less pay."
+        },
+        {
+          "id": "second_wind",
+          "name": "Second Wind",
+          "text": "a unit under your orders that kills a foe heals two hearts",
+          "level": 65,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit under your orders that kills a foe heals two hearts."
+        },
+        {
+          "id": "not_today",
+          "name": "Not Today",
+          "text": "once every five minutes for each unit, a unit under your orders that would die is left at one heart",
+          "level": 90,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit that would die is left at one heart, once every five minutes."
+        }
+      ]
+    }
+  ]
+}

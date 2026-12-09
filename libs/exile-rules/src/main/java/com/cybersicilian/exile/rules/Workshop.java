@@ -13,8 +13,8 @@ import java.util.function.Function;
 
 /**
  * A built workshop (docs/workshops.md): the pack's Cooking-for-Blockheads rule for every craft. Appliances, counters
- * and storage that touch a workshop's table, or touch one that does, join into one workshop, which the table reads as a
- * whole. A recipe lists the appliance kinds it needs; a workshop missing one cannot make it, and a workshop with more
+ * and storage that touch a workshop's table, or touch one that does, or stand in the same room, join into one
+ * workshop, which the table reads as a whole. A recipe lists the appliance kinds it needs; a workshop missing one cannot make it, and a workshop with more
  * kinds works faster. Bigger recipes need a bigger grid ring, which comes with the workshop's skill.
  *
  * <p>The kitchen ({@link Kitchen}) is one workshop; the Chemist's lab, the Arcana study, the smithy, the carpenter's
@@ -38,11 +38,21 @@ public final class Workshop {
      * {@code maxBlocks}. {@code kindsAt} gives a position's appliance kinds, or null or empty when it is not one.
      */
     public static Layout scan(Pos table, Function<Pos, Set<String>> kindsAt, int maxBlocks) {
+        return scan(table, List.of(), kindsAt, maxBlocks);
+    }
+
+    /**
+     * As {@link #scan(Pos, Function, int)}, with {@code sameRoom} joined too: the blocks of the table's room (the
+     * caller finds them), each joining when it is an appliance and bringing in whatever touches it. The table comes
+     * first, so its own chain is never crowded out by the room.
+     */
+    public static Layout scan(Pos table, Collection<Pos> sameRoom, Function<Pos, Set<String>> kindsAt, int maxBlocks) {
         Map<Pos, Set<String>> found = new LinkedHashMap<>();
         Set<Pos> seen = new HashSet<>();
         Deque<Pos> queue = new ArrayDeque<>();
         queue.add(table);
         seen.add(table);
+        for (Pos p : sameRoom) if (seen.add(p)) queue.add(p);
         Set<String> all = new HashSet<>();
         while (!queue.isEmpty() && found.size() < maxBlocks) {
             Pos p = queue.poll();

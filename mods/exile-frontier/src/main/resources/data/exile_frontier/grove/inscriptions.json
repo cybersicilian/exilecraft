@@ -1,0 +1,269 @@
+{
+  "about": "Written by tools/urun/urun.py --write from tools/urun/grove.py; do not edit.",
+  "inscriptions": {
+    "name_stone": {
+      "en": "Grove of Einhar",
+      "urun": "Einharun Hun",
+      "lines": [
+        "Grove of Einhar",
+        "Einharun Hun"
+      ],
+      "script": [
+        "plain",
+        "bound"
+      ]
+    },
+    "grave": {
+      "en": "Einhar, woodward of the order, planted oaks for bells.",
+      "urun": "Einhar Tamun hunur dunim ve rukimut piraka.",
+      "lines": [
+        "Einhar Tamun hunur dunim",
+        "ve rukimut piraka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "charm": {
+      "en": "Burn the wood to charcoal. Carry the charcoal up the road to the bells.",
+      "urun": "Kumur hunut kuro. Teru hal dunimur kumut dogo.",
+      "lines": [
+        "Kumur hunut kuro. Teru hal",
+        "dunimur kumut dogo."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "boundary": {
+      "en": "The wood of the order ends here. Do not cut the oaks.",
+      "urun": "Tamun hun ikla uls. Rukimut makeso.",
+      "lines": [
+        "Tamun hun ikla uls.",
+        "Rukimut makeso."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_1": {
+      "en": "The first cant was cut in year 57.",
+      "urun": "Dalo unta kavgurnevta yenul kesash eka.",
+      "lines": [
+        "Dalo unta kavgurnevta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_2": {
+      "en": "The second cant was cut in year 58.",
+      "urun": "Dalo taita kavgurpelta yenul kesash eka.",
+      "lines": [
+        "Dalo taita kavgurpelta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_3": {
+      "en": "The third cant was left uncut in year 59.",
+      "urun": "Dalo rinta kavgurlomta yenul makesash drosash eka.",
+      "lines": [
+        "Dalo rinta kavgurlomta",
+        "yenul makesash drosash",
+        "eka."
+      ],
+      "script": [
+        "bound",
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_4": {
+      "en": "The fourth cant was cut in year 46.",
+      "urun": "Dalo kavta ringurpelta yenul kesash eka.",
+      "lines": [
+        "Dalo kavta ringurpelta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_5": {
+      "en": "The fifth cant was cut in year 47.",
+      "urun": "Dalo masta ringurlomta yenul kesash eka.",
+      "lines": [
+        "Dalo masta ringurlomta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_6": {
+      "en": "The sixth cant was cut in year 48.",
+      "urun": "Dalo sefta kavgurta yenul kesash eka.",
+      "lines": [
+        "Dalo sefta kavgurta yenul",
+        "kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_7": {
+      "en": "The seventh cant was cut in year 49.",
+      "urun": "Dalo olta kavgurunta yenul kesash eka.",
+      "lines": [
+        "Dalo olta kavgurunta yenul",
+        "kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_8": {
+      "en": "The eighth cant was cut in year 50.",
+      "urun": "Dalo dusta kavgurtaita yenul kesash eka.",
+      "lines": [
+        "Dalo dusta kavgurtaita",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_9": {
+      "en": "The ninth cant was cut in year 51.",
+      "urun": "Dalo nevta kavgurrinta yenul kesash eka.",
+      "lines": [
+        "Dalo nevta kavgurrinta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_10": {
+      "en": "The tenth cant was cut in year 52.",
+      "urun": "Dalo pelta kavgurkavta yenul kesash eka.",
+      "lines": [
+        "Dalo pelta kavgurkavta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_11": {
+      "en": "The eleventh cant was cut in year 53.",
+      "urun": "Dalo lomta kavgurmasta yenul kesash eka.",
+      "lines": [
+        "Dalo lomta kavgurmasta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_12": {
+      "en": "The twelfth cant was cut in year 54.",
+      "urun": "Dalo gurta kavgursefta yenul kesash eka.",
+      "lines": [
+        "Dalo gurta kavgursefta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_13": {
+      "en": "The thirteenth cant was cut in year 55.",
+      "urun": "Dalo gurunta kavgurolta yenul kesash eka.",
+      "lines": [
+        "Dalo gurunta kavgurolta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cant_14": {
+      "en": "The fourteenth cant was cut in year 56.",
+      "urun": "Dalo gurtaita kavgurdusta yenul kesash eka.",
+      "lines": [
+        "Dalo gurtaita kavgurdusta",
+        "yenul kesash eka."
+      ],
+      "script": [
+        "bound",
+        "bound"
+      ]
+    },
+    "cairn_gepetto": {
+      "en": "Gepetto, loyal father.",
+      "urun": "Gepetto lurshel oda.",
+      "lines": [
+        "Gepetto",
+        "Loyal Father",
+        "Gepetto lurshel oda."
+      ],
+      "script": [
+        "plain",
+        "plain",
+        "bound"
+      ]
+    },
+    "key": {
+      "en": "",
+      "urun": "",
+      "lines": [
+        "a e i o u",
+        "a e i o u",
+        "k r n t d sh",
+        "k r n t d sh"
+      ],
+      "script": [
+        "plain",
+        "loose",
+        "plain",
+        "loose"
+      ]
+    },
+    "key_marks": {
+      "en": "",
+      "urun": "",
+      "lines": [
+        "ka ke ki",
+        "ka ke ki",
+        "ko ku",
+        "ko ku"
+      ],
+      "script": [
+        "plain",
+        "bound",
+        "plain",
+        "bound"
+      ]
+    }
+  }
+}

@@ -30,7 +30,7 @@ opens; the tab for act N ends on that boss.
 | The Wither's Nether Star | Act 8, The Ender Dragon | the beacon, the ME controller, the infusion altar (essence seeds) |
 
 A step that needs only the act's skill band, station and materials stays in its own act's tab: steel, the Undergarden
-(a steel Catalyst), the packager, core samples, Oritech's machines.
+(the Descent), the packager, core samples, Oritech's machines.
 
 ## Pillars by act
 
@@ -108,7 +108,7 @@ is a ritual chain. The required Magic step is the apprentice's book, the next pa
 | --- | --- | --- | --- |
 | The deep | **deep_dark** | echo_shards, soundproof, eldritch, echo_shelf | sculk_radar |
 | The sky | **aether** (from the gimbal) | icestone_room, ambrosium, skyroot, zanite | gravitite, moa, aether_dungeons, valkyrie_queen |
-| The vein | **core_sample** (from cinderite) | excavator | |
+| The vein | **core_sample** (from cinderite) | excavator | rich_ground (the resource scanner reads richness at Mining 45, #2370) |
 | The boss | **warden_falls** | | |
 
 `deep_dark` was one node asking for the biome and an echo shard; it is two now (reach the dark; open the city's chests).

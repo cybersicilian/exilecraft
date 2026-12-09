@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / 'datapacks/exile-progression/data/exile_core/exile/materials/materials.json'
 PACK = ROOT / 'datapacks/exile-progression/data'
 DESIGN = ROOT / 'tools/encyclopedia/src/materials.md'
+TINKERS = ROOT / 'mods/exile-tinkers/src/main/resources/data'
 ORE_TABLE = ROOT / 'datapacks/exile-ores/data/exile_ores/ore_table.json'
 
 
@@ -63,6 +64,20 @@ def validate(data, design, ore_table):
     return errors
 
 
+def tinkers_materials(root=TINKERS):
+    return {p.stem for p in root.glob('*/tinkering/materials/*/*.json')}
+
+
+def tinkers_coverage(data, names):
+    """(errors, pending rows, cut-but-still-defined) for Tinkers materials"""
+    cov = data.get('tinkers_coverage', {})
+    listed = {n for key in ('cut', 'organic_or_stone', 'pending') for n in cov.get(key, [])}
+    rows = {row['id'] for row in data['materials']}
+    errors = [f'tinkers material {n}: no materials row or coverage entry' for n in sorted(names - rows - listed)]
+    # Cut materials still shipping stats files, and metals owed a row, are reported, not failed (#52).
+    return errors, sorted(set(cov.get('pending', [])) & names), sorted(set(cov.get('cut', [])) & names)
+
+
 def duplicate_mixer_recipes(data, pack):
     """Audit local datapack mixer recipes for competing outputs, not upstream jars."""
     expected = {r['result']: r['recipe_id'] for r in data['alloys']}
@@ -98,9 +113,15 @@ def main():
         elif not path.exists() or json.loads(path.read_text()) != expected:
             errors.append(f'{row["recipe_id"]}: generated recipe differs')
     errors.extend(duplicate_mixer_recipes(data, PACK))
+    cover_errors, pending, uncut = tinkers_coverage(data, tinkers_materials())
+    errors.extend(cover_errors)
     if errors:
         print('\n'.join(errors))
         return 1
+    if pending:
+        print(f'pending rows (#52): {", ".join(pending)}')
+    if uncut:
+        print(f'cut but still defined (#52): {", ".join(uncut)}')
     print(f'OK: {len(data["materials"])} material rows, {len(data["ores"])} ore rows, {len(data["alloys"])} generated mixer recipes')
     return 0
 

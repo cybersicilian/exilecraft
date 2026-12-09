@@ -7,11 +7,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.joml.Matrix4f;
 
 /**
- * The cauldron's liquid: its base's colour (sludge goes murky, heat lightens it). The brew map itself is read off the
+ * The cauldron's liquid: its base's own fluid ({@link BaseFluids}; sludge goes murky, heat lightens it). The brew map itself is read off the
  * parchment scheme held up beside the cauldron ({@link SchemeOverlay}), Potion Craft style (Ian, 28 Nov 2026).
  *
  * <p>The cauldron's own volume is the brew's depth (#1219), no gauge: a brew a reagent has lifted shows as a bright mote
@@ -23,21 +26,45 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
     /** How far above the liquid, in blocks, the steam column reaches at the map's full depth. */
     private static final float STEAM = 0.55f;
     private static final int MOTE = 0xF0FFF4C8, VAPOUR = 0x30FFFFFF, GLINT = 0xFFE8C060;
+    /** What a spoiled brew turns toward: murky green-brown. */
+    private static final int SLUDGE = 0x4A5A2A;
 
     @Override
     public void render(AlchemistCauldronBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
         CauldronView v = be.view();
-        if (!v.liquid()) return;
-        VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
-        Matrix4f m = pose.last().pose();
-        int colour = v.sludge() ? 0xE04A5A2A : baseColour(v.base());
-        if (v.heat() > 0) colour = (colour & 0xFF000000) | (mix(colour & 0xFFFFFF, 0xFFE0C0, 0.25f));
+        if (!v.liquid() || be.getLevel() == null) return;
+        BaseFluids.Look look = BaseFluids.look(v.base(), be.getLevel(), be.getBlockPos(), baseColour(v.base()));
+        int tint = look.tint();
+        if (v.sludge()) tint = mix(tint, SLUDGE, 0.75f);
+        if (v.heat() > 0) tint = mix(tint, 0xFFE0C0, 0.25f);
         AlchemistCauldronBlock.Vessel vessel = AlchemistCauldronBlock.vessel(be.getBlockState());
-        // a third of water stands lower, as in the old cauldron: two sixteenths a third
-        float surface = vessel.surface() - 2f * (3 - Math.min(3, v.water()));
-        disc(vc, m, 0, 0, vessel.radius() / 16f, surface / 16f, colour);
-        if (!v.sludge()) depthCue(vc, m, v, vessel, surface / 16f, be.getLevel() == null ? 0 : be.getLevel().getGameTime() + partialTick);
+        // less plain water stands lower, between the hollow's floor and the brim
+        float surface = vessel.level(v.water()) / 16f;
+        surface(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), look.still(), vessel.radius() / 16f, surface, tint, light);
+        if (!v.sludge()) depthCue(buffers.getBuffer(RenderType.debugQuads()), pose.last().pose(), v, vessel, surface,
+                be.getLevel().getGameTime() + partialTick);
+    }
+
+    /**
+     * The liquid's top, drawn as the base's own fluid (its animated still texture and tint, lit by the block), filling
+     * the vessel's square mouth edge to edge, the way the vanilla cauldron draws its water.
+     */
+    private static void surface(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite still, float r, float y, int rgb,
+                                int light) {
+        float lo = 0.5f - r, hi = 0.5f + r;
+        corner(vc, pose, still, lo, y, lo, rgb, light);
+        corner(vc, pose, still, lo, y, hi, rgb, light);
+        corner(vc, pose, still, hi, y, hi, rgb, light);
+        corner(vc, pose, still, hi, y, lo, rgb, light);
+    }
+
+    /** One corner of the surface; the texture is laid by block position, as on a placed fluid. */
+    private static void corner(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite still, float x, float y, float z,
+                               int rgb, int light) {
+        vc.addVertex(pose, x, y, z).setColor((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, 0xFF)
+                .setUv(still.getU(x), still.getV(z)).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
+                .setNormal(pose, 0, 1, 0);
     }
 
     /** The marker's depth, shown in the vessel: a mote in the steam above, or a glint sinking into the sediment. */
@@ -83,6 +110,7 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         return (r << 16) | (g << 8) | bl;
     }
 
+    /** A base's colour on plain water's texture, for a base whose containers hold no registered fluid. */
     private static int baseColour(String base) {
         return switch (base) {
             case "tincture" -> 0xE0B07A30;

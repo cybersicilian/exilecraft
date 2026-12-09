@@ -76,7 +76,9 @@ public final class FirstAidBackend implements BodyBackend {
             left = model.getFromEnum(fa).damage(left, player, false);
         }
         model.scheduleResync();
-        if (model.isDead(player)) CommonUtils.killPlayer(model, player, source);
+        // First Aid's isDead is also true for a player who has already died, so a hurt landing in the tick of a death
+        // would kill them a second time (a second death message, body and grave).
+        if (player.isAlive() && model.isDead(player)) CommonUtils.killPlayer(model, player, source);
     }
 
     @Override

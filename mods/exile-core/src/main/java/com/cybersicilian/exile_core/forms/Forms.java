@@ -59,6 +59,7 @@ public final class Forms {
         NeoForge.EVENT_BUS.addListener(Forms::onKill);
         NeoForge.EVENT_BUS.addListener(Forms::onHurt);
         Werewolf.init();
+        BeastSync.init(modBus);   // the beast shape shows to everyone near (#1110)
         Vampire.init();
         Lich.init();
     }
@@ -94,7 +95,7 @@ public final class Forms {
 
     /** Whether silver oil bites this creature as it bites the undead: a player in a silver-bane form. */
     public static boolean silverBane(LivingEntity e) {
-        if (!(e instanceof ServerPlayer p)) return false;
+        if (!(e instanceof ServerPlayer p) || com.cybersicilian.exile_core.skills.WerewolfHunt.scarred(p)) return false;   // Silverscar (#2421)
         for (FormTable.Def d : held(p)) if (d.silverBane()) return true;
         return false;
     }

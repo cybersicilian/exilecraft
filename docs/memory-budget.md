@@ -97,7 +97,7 @@ The sixth row is the measured state with every fix in (load average about 38 fro
 collection. In the idle the heap cycled between 5.7 and 7.7 GB on young collections of 10 to 45 ms. The one idle full
 collection came when the tour switched to creative and opened the inventory: vanilla then builds its creative search
 trees, about 0.6 GB of suffix arrays at once, and that burst outran G1's concurrent marking (an evacuation failure, then
-the full collection). A survival player never builds them. Two things are still not smooth, and neither is the heap:
+the full collection). A survival player never builds them. Since #2590 (2026-12-07) Exile Core replaces those trees with a name-and-id index per tab (`CreativeIndex`), a few megabytes, so creative no longer makes this burst (not yet measured in a client). Two things are still not smooth, and neither is the heap:
 the flight stalls whenever world generation falls behind, because 1.21.1 generates through one serial queue (#1317);
 and the integrated server fell about 2 s behind every 80 s at idle, spread over ordinary tick work (butterflies, Enhanced
 Celestials, natural spawning), which is CPU on a shared machine, not memory. The run ended at 19:44 when Seamless Loading
@@ -148,8 +148,14 @@ What else holds memory, and where it is tracked:
   **Undone the same day:** the Every Compat Handcrafted trim (about 207,000 of those states, roughly 90 MB) came
   back: Ian, "Consistency and cohesion is a mandatory requirement"; a furniture set is whole for every wood or not in
   the pack (DESIGN-CALLS item 19). Expect the next census near 1.97 M states.
-- Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
-  try (#1361).
+- Mixin and ASM data kept after launch, about 130 MB on the client, and eager entity renderers: ModernFix options
+  `clear_mixin_classinfo` and `dynamic_entity_renderers` (#1361). **Dedicated server, 9 Dec** (worktree pack, load
+  average near 200, so the boot took 63 minutes): a histogram after Done holds 62 MB of `org.objectweb.asm` and 20 MB of
+  `org.spongepowered.asm` in a 3.34 GB live set. `clear_mixin_classinfo` frees none of it there. Its audit force-loads
+  every mixin target, and Sable's common-side `compatibility.create.frogports.ChainPackageInteractionHandlerMixin` needs
+  the client-only `LocalPlayer`, so Mixin throws `MixinTransformerError`. That is an `Error`, which ModernFix does not
+  catch, so the clear task dies before it frees anything ("Caught exception in thread Worker-ResourceReload-0",
+  no "Cleared mixin data structures"). The server keeps running. The client loads `LocalPlayer`, so its result is below.
 - GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session
   (`GeoVertex` 2.4 M between them). Two copies of one job; no option shrinks them.
 - `Object[]` 523 MB and `int[]` 427 MB: not yet attributed; a heap dump of a played save names their owners (#1358).

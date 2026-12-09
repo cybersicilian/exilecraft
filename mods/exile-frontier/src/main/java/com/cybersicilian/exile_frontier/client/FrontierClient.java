@@ -2,16 +2,34 @@ package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.client.model.CaretakerModel;
-import com.cybersicilian.exile_frontier.client.model.FoundryKeeperModel;
-import com.cybersicilian.exile_frontier.client.model.TollingBellModel;
-import com.cybersicilian.exile_frontier.client.model.TollingRingModel;
+import com.cybersicilian.exile_frontier.client.model.FoundryKeeperGeoModel;
+import com.cybersicilian.exile_frontier.client.model.KaplanGeoModel;
+import com.cybersicilian.exile_frontier.client.model.LooseStormGeoModel;
+import com.cybersicilian.exile_frontier.client.model.OrreryPlanetGeoModel;
+import com.cybersicilian.exile_frontier.client.model.SlagRegentGeoModel;
+import com.cybersicilian.exile_frontier.client.model.SplinterMatriarchGeoModel;
+import com.cybersicilian.exile_frontier.client.model.SplinterlingGeoModel;
+import com.cybersicilian.exile_frontier.client.model.TollingBellGeoModel;
+import com.cybersicilian.exile_frontier.client.model.TollingRingGeoModel;
+import com.cybersicilian.exile_frontier.client.model.MossbackEngineGeoModel;
+import com.cybersicilian.exile_frontier.client.model.OozeRegentGeoModel;
+import com.cybersicilian.exile_frontier.client.model.GuardDroneGeoModel;
+import com.cybersicilian.exile_frontier.client.model.ThrummotherGeoModel;
+import com.cybersicilian.exile_frontier.client.model.SelenarchGeoModel;
+import com.cybersicilian.exile_frontier.client.model.VohrYmTeratGeoModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class FrontierClient {
@@ -20,18 +38,51 @@ public final class FrontierClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), TollingRingRenderer::new);
-        event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), TollingBellRenderer::new);
-        event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperRenderer::new);
-        event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
-        event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), SlagRegentRenderer::new);
-        event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
-        event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), OrreryRenderer::orrery);
-        event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), OrreryRenderer::planet);
+        event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
+        event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.StarStreak.TYPE.get(), NoopRenderer::new); // drawn as its particles
+        event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), c -> new BossGeoRenderer<>(c, new FoundryKeeperGeoModel(), 1.3F));
+        event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));
+        event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new BossShotRenderer<>(c, "molten_glob"));
+        event.registerEntityRenderer(FrontierRegistries.FLUE_JET.get(), c -> new BossShotRenderer<>(c, "flue_jet"));
+        event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), c -> new BossGeoRenderer<>(c, new OrreryPlanetGeoModel(), 0.3F));
+        event.registerEntityRenderer(FrontierRegistries.LOOSE_STORM.get(), c -> new BossGeoRenderer<>(c, new LooseStormGeoModel(), 0.0F));
+        event.registerEntityRenderer(FrontierRegistries.SPLINTER_MATRIARCH.get(), c -> new BossGeoRenderer<>(c, new SplinterMatriarchGeoModel(), 1.4F));
+        event.registerEntityRenderer(FrontierRegistries.STRAND_PEG.get(), StrandPegRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.VOHR_YM_TERAT.get(), c -> new BossGeoRenderer<>(c, new VohrYmTeratGeoModel(), 1.1F));
+        event.registerEntityRenderer(FrontierRegistries.THRUMMOTHER.get(), c -> new BossGeoRenderer<>(c, new ThrummotherGeoModel(), 1.6F));
+        event.registerEntityRenderer(FrontierRegistries.GUARD_DRONE.get(), c -> new BossGeoRenderer<>(c, new GuardDroneGeoModel(), 0.4F));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.CURTAIN.get(), ThrumCurtainRenderer::new); // its wall of bees (#2652)
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.HEAT_BALL.get(), NoopRenderer::new); // drawn as its bees
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.HEAT_BALL.get(), ThrumHeatBallRenderer::new); // its pulsing shell (#2652)
+        event.registerEntityRenderer(FrontierRegistries.OOZE_REGENT.get(), c -> new BossGeoRenderer<>(c, new OozeRegentGeoModel(), 1.8F));
+        event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
+        event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.MOSSBACK_COG.get(),
+                c -> new BossShotRenderer<>(c, "mossback_cog"));
+        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));
+        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_GLOB.get(), c -> new BossShotRenderer<>(c, "matriarch_glob"));
+        event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,
+                new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "egg_sac")), 0.2F));
+        event.registerEntityRenderer(FrontierRegistries.SPLINTERLING.get(), c -> new BossGeoRenderer<>(c, new SplinterlingGeoModel(), 0.4F));
+        event.registerEntityRenderer(FrontierRegistries.SPLINTER.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.SplinterGeoModel(), 0.25F));
+        event.registerEntityRenderer(FrontierRegistries.KAPLAN.get(), c -> new BossGeoRenderer<>(c, new KaplanGeoModel(), 0.0F)
+                .withScale(2.0F)); // built at 19 blocks, drawn at his 38 (docs/bosses/README.md § Building a boss's look)
+        event.registerEntityRenderer(FrontierRegistries.SPAN_KEY.get(), SpanKeyRenderer::new);
+        // A boss's part hitboxes are seen through the boss's own model; they draw nothing themselves.
+        event.registerEntityRenderer(FrontierRegistries.BOSS_PART.get(), NoopRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.CARETAKER.get(), CaretakerRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.SPECIMEN_GLASS_ENTITY.get(), SpecimenGlassRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.WORKS_ENTITY.get(), FoundryWorksClient::renderer);
+        event.registerBlockEntityRenderer(FrontierRegistries.BOSS_OMEN_ENTITY.get(), BossOmenRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.LOOTED_CORPSE_ENTITY.get(), CorpseRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.CARVED_STONE_ENTITY.get(), CarvedStoneRenderer::new);
     }
 
     @SubscribeEvent
@@ -39,13 +90,25 @@ public final class FrontierClient {
         com.cybersicilian.exile_frontier.wake.ReckoningBoardBlock.openScreen =
                 board -> net.minecraft.client.Minecraft.getInstance().setScreen(new ReckoningBoardScreen(board));
         com.cybersicilian.exile_core.sky.client.ClientSky.hold(SandsTwilight.HOLD);
+        com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity.displays = BossOmenDisplay::new;
+    }
+
+    /** A boss omen's item draws its boss. */
+    @SubscribeEvent
+    public static void registerItemExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            private @Nullable BossOmenItemRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new BossOmenItemRenderer();
+                return renderer;
+            }
+        }, FrontierRegistries.BOSS_OMEN_ITEM.get());
     }
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(TollingRingModel.LAYER, TollingRingModel::createBodyLayer);
-        event.registerLayerDefinition(TollingBellModel.LAYER, TollingBellModel::createBodyLayer);
-        event.registerLayerDefinition(FoundryKeeperModel.LAYER, FoundryKeeperModel::createBodyLayer);
         event.registerLayerDefinition(CaretakerModel.LAYER, CaretakerModel::createBodyLayer);
     }
 
@@ -57,5 +120,6 @@ public final class FrontierClient {
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(CryopodRenderer.DOOR);
+        FoundryWorksClient.models(event::register);
     }
 }

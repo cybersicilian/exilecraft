@@ -841,6 +841,11 @@ public class SlayQuest extends Quest {
       }
    }
 
+   /** The kinds to slay, when the quest named them (empty for a hunt begun on one living target). */
+   public List<EntityType<? extends LivingEntity>> getTargetTypes() {
+      return this.targetTypes;
+   }
+
    public HuntState getHuntState() {
       return this.huntState;
    }

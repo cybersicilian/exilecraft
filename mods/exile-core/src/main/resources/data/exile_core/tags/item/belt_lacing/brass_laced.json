@@ -1,0 +1,10 @@
+{
+  "_comment": "Lacing for the brass_laced belt body (#2392): one a segment, fitted with a wrench in the main hand and this in the off hand (compat/belt/BeltBodies).",
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:plates/brass",
+      "required": false
+    }
+  ]
+}

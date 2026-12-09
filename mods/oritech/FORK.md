@@ -122,3 +122,10 @@ changes what data cannot:
    so the Redstone Addon never stopped it; it now stops like every other machine. Its item-in port cores asked
    `acceptsInput` against the assembler's recipes (its `getOwnRecipeType` placeholder); it now accepts what a smelting
    recipe takes. The audit table is in `docs/progression/design-calls-power-tiers.md`.
+15. **Beam processing (#1345, `docs/progression/design-calls-power-tiers.md` call 3).** Each tick an Enderic Laser
+   fires at blocks, it offers its beam's path (`LaserBeams.points`: the head, the first block, each mirror's next
+   block) and that tick's FE to the workers in `api/laser/BeamWork`. The first that works an item in the path takes
+   the FE, and the target gets none that tick; the beam still shines, burns and goes on to its target, so items never
+   stop it. The worker owns the recipes and the cost (Exile Core's `power/beam`: `exile_core:beam` recipes, then
+   blasting and smelting, 5,000 FE an item; it adds Create's depot and belt to `#oritech:laser_passthrough` so a beam
+   crosses them). JDK and Minecraft types only, so Exile Core registers through a `java.lang.reflect.Proxy`.

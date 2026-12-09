@@ -12,10 +12,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +30,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -39,16 +45,19 @@ public final class SuperskillsGameTest {
     private SuperskillsGameTest() {}
 
     static final int SUPERSKILLS = 12, NODES = 4, UNLOCKS = 4;
+    static final TagKey<DamageType> MACHINERY = TagKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machinery"));
 
     @GameTest(template = "empty")
     public static void everySkillNestsUnderOneSuperskill(GameTestHelper helper) {
         SkillTree tree = SkillTable.tree();
         if (tree.superskills().size() != SUPERSKILLS) { helper.fail("superskills: " + tree.superskills().size()); return; }
-        List<Skill> tabled = Arrays.stream(Skill.values()).filter(s -> SkillTable.def(s).isPresent()).toList();
+        // Bonus skills (Social, Overachiever: levelled false, #2104) feed no level and sit under no superskill.
+        List<Skill> tabled = Arrays.stream(Skill.values()).filter(s -> SkillTable.def(s).isPresent() && s.levelled()).toList();
         if (!tree.loose(tabled).isEmpty()) { helper.fail("under no superskill: " + tree.loose(tabled)); return; }
         for (SkillTree.Superskill s : tree.superskills()) {
             var def = SkillTable.def(s.skill()).orElseThrow();
-            boolean whole = s.skill().isSuper() && s.groups().size() > 1 && def.constellation().nodes().size() == NODES
+            boolean whole = s.skill().isSuper() && s.groups().size() > 1 && (def.constellation().nodes().size() == NODES || def.constellation().nodes().size() == NODES + 4) // three perks, or seven (ladder.py)
                     && def.unlocks().size() == UNLOCKS && def.bonuses().containsKey(s.skill().id() + ".learning");
             if (!whole) { helper.fail(s.skill() + " isn't whole"); return; }
             for (Skill n : s.skills()) if (SkillTable.def(n).isEmpty()) { helper.fail(n + " under " + s.skill() + " has no table"); return; }
@@ -160,9 +169,14 @@ public final class SuperskillsGameTest {
     @GameTest(template = "empty")
     public static void machineryNeverHurtsYou(GameTestHelper helper) {
         with(helper, "su_hat", "industrialist.hard_hat", (p, data) -> {
-            float before = p.getHealth();
-            p.hurt(p.damageSources().fallingBlock(p), 6);
-            return p.getHealth() == before ? null : "an anvil hurt";
+            if (p.hurt(p.damageSources().fallingBlock(p), 6)) return "an anvil hurt";
+            var machinery = helper.getLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getTag(MACHINERY);
+            int create = machinery.map(t -> (int) t.stream().filter(h -> h.is(k -> k.location().getNamespace().equals("create"))).count()).orElse(0);
+            if (ModList.get().isLoaded("create") && create != 6) return create + " of Create's six machine damage types in the tag";
+            for (var type : machinery.map(t -> t.stream().toList()).orElse(List.of())) {
+                if (p.hurt(new DamageSource(type), 2)) return type.getRegisteredName() + " hurt";
+            }
+            return p.hurt(p.damageSources().generic(), 1) ? null : "nothing hurts them at all";
         });
     }
 
@@ -178,13 +192,13 @@ public final class SuperskillsGameTest {
 
     // ---- helpers ------------------------------------------------------------------------------------------------
 
-    private static Zombie zombie(GameTestHelper helper, int x) {
+    static Zombie zombie(GameTestHelper helper, int x) {
         Zombie z = helper.spawn(EntityType.ZOMBIE, new BlockPos(x, 2, 1));
         z.setNoAi(true);
         return z;
     }
 
-    private static void strike(ServerPlayer p, LivingEntity at, net.minecraft.world.item.Item with) {
+    static void strike(ServerPlayer p, LivingEntity at, net.minecraft.world.item.Item with) {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(with));
         at.invulnerableTime = 0;
         at.hurt(p.damageSources().playerAttack(p), 1);
@@ -195,7 +209,7 @@ public final class SuperskillsGameTest {
     }
 
     /** A player with {@code perk} standing in the test; {@code act} returns what went wrong, or null. */
-    private static void with(GameTestHelper helper, String name, String perk, BiFunction<ServerPlayer, PlayerData, String> act) {
+    static void with(GameTestHelper helper, String name, String perk, BiFunction<ServerPlayer, PlayerData, String> act) {
         ServerPlayer p = MockPlayers.join(helper, name);
         helper.runAfterDelay(1, () -> {
             p.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));

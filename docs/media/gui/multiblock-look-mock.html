@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multiblock look and machine panels: mockup</title>
+<style>
+  :root { --bg:#14110d; --panel:#1b1510; --edge:#080504; --line:#8a6c37; --gilt:#c9a45a; --gilt-hi:#f0d58e;
+          --slot:#0e0a08; --slot-edge:#3b2f22; --text:#e8dcc0; --muted:#9c8b6b; --head:#d9b76c;
+          --ok:#86a84a; --warn:#d8a24a; --bad:#b8352b; --blue:#4f86d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 Georgia, serif; padding:22px; width:1240px; }
+  h1 { font-size:20px; margin:0 0 4px; color:var(--gilt); font-weight:normal; }
+  p.lede { margin:0 0 18px; color:var(--muted); max-width:1000px; }
+  h2 { font-size:14px; font-weight:normal; color:var(--gilt); margin:0; padding:8px 12px; border-bottom:1px solid #3a2f20; letter-spacing:.5px; }
+  .box { background:#0f0c09; border:1px solid #3a2f20; }
+  .row { display:grid; gap:18px; margin-bottom:18px; }
+  .note { padding:8px 12px; color:var(--muted); font-size:12px; border-top:1px solid #3a2f20; }
+  .note b { color:var(--text); font-weight:normal; }
+
+  /* eras */
+  .eras { display:grid; grid-template-columns:repeat(4,1fr); }
+  .era { padding:12px; border-right:1px solid #3a2f20; }
+  .era:last-child { border-right:none; }
+  .era .nm { color:var(--head); font-size:15px; } .era .acts { color:var(--muted); font-size:11px; margin-left:6px; }
+  .sw { display:flex; margin:8px 0; height:22px; border:1px solid #000; }
+  .sw i { flex:1; }
+  .era svg { width:100%; height:118px; display:block; background:linear-gradient(#232a36 0 70%, #2c2419 70%); image-rendering:pixelated; }
+  .era .trim { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .era .trim b { color:var(--text); font-weight:normal; }
+
+  /* before / after */
+  .ba { display:grid; grid-template-columns:1fr 1fr; }
+  .ba svg { width:100%; height:200px; display:block; background:linear-gradient(#202734 0 72%, #2c2419 72%); }
+  .ba .cap { position:relative; }
+  .ba .cap span { position:absolute; left:8px; top:6px; font:11px monospace; letter-spacing:1px; color:var(--muted); text-transform:uppercase; }
+  .ba .cap span.new { color:var(--gilt); }
+
+  /* dusk panel */
+  .dusk { background:var(--panel); border:1px solid var(--edge); outline:1px solid var(--line); outline-offset:-4px; padding:14px; position:relative; }
+  .dusk:before, .dusk:after { content:"◆"; position:absolute; color:var(--gilt); font-size:9px; top:-1px; }
+  .dusk:before { left:-1px; } .dusk:after { right:-1px; }
+  .title { letter-spacing:3px; color:var(--head); font-size:12px; text-transform:uppercase; text-align:center; margin-bottom:10px; }
+  .band { border-top:1px solid #3b2f22; padding:8px 0; display:flex; align-items:center; gap:10px; }
+  .lab { width:74px; color:var(--muted); font-size:10.5px; letter-spacing:2px; text-transform:uppercase; }
+  .slot { width:34px; height:34px; background:var(--slot); border:1px solid var(--slot-edge); position:relative; display:grid; place-items:center; font-size:16px; }
+  .slot b { position:absolute; right:2px; bottom:0; font:10px monospace; color:var(--text); font-weight:normal; }
+  .slot.lock { border-color:var(--gilt); }
+  .slot.ghost { opacity:.35; border-style:dashed; }
+  .tank { width:16px; height:34px; background:var(--slot); border:1px solid var(--slot-edge); position:relative; }
+  .tank i { position:absolute; left:0; right:0; bottom:0; }
+  .prog { flex:1; height:8px; background:var(--slot); border:1px solid var(--slot-edge); position:relative; }
+  .prog i { position:absolute; left:0; top:0; bottom:0; width:62%; background:var(--gilt); }
+  .state { display:flex; align-items:center; gap:10px; }
+  .big { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-size:20px; background:radial-gradient(circle at 35% 30%, #a8c86a, #4f6b26); box-shadow:0 0 0 2px #1d2a0d; }
+  .fig { font:12px monospace; color:var(--text); }
+  .fig.m { color:var(--muted); }
+  .tog { display:inline-flex; border:1px solid var(--slot-edge); }
+  .tog span { padding:3px 7px; font-size:11px; color:var(--muted); background:#120d0a; }
+  .tog span.on { background:#4a3b29; color:var(--text); }
+  .chip { font:11px monospace; padding:2px 6px; border:1px solid var(--slot-edge); background:#120d0a; }
+  .spark { height:30px; flex:1; }
+
+  /* brass plate (skeuomorphic skin) */
+  .plate { background:radial-gradient(circle at 30% 20%, #c79a4d, #8a6024 60%, #5a3d14); border:2px solid #2a1c08; border-radius:6px; padding:14px; position:relative; box-shadow:inset 0 0 0 2px #e4bf73aa, 0 4px 10px #000a; color:#2a1c08; }
+  .plate .rv { position:absolute; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #f0d58e, #6b4b1c); }
+  .gauge { width:84px; height:84px; border-radius:50%; background:#efe3c4; border:4px solid #3a2a10; position:relative; display:inline-block; margin:4px 8px; }
+  .gauge:before { content:""; position:absolute; left:50%; top:50%; width:2px; height:34px; background:#8a1c12; transform-origin:top center; transform:rotate(var(--a)); }
+  .gauge span { position:absolute; bottom:12px; width:100%; text-align:center; font:10px monospace; color:#3a2a10; }
+  .lever { display:inline-block; width:18px; height:46px; background:#2a1c08; border-radius:3px; margin:0 10px; position:relative; vertical-align:middle; }
+  .lever:after { content:""; position:absolute; left:3px; width:12px; height:12px; border-radius:50%; background:#b5483a; top:var(--t); }
+  .window { display:inline-grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#0c0906; border:4px solid #3a2a10; font-size:20px; vertical-align:middle; }
+  .plate .cap { font:10px monospace; letter-spacing:1px; text-transform:uppercase; text-align:center; }
+
+  /* works table */
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-weight:normal; color:var(--muted); font-size:10.5px; letter-spacing:2px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid var(--line); cursor:pointer; }
+  th.sorted:after { content:" ▼"; color:var(--gilt); }
+  td { padding:6px 8px; border-bottom:1px solid #2a2118; }
+  tr.hot td { background:#2a2118; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  .filters { display:flex; gap:6px; padding:8px; border-bottom:1px solid #2a2118; align-items:center; }
+  .search { flex:1; background:var(--slot); border:1px solid var(--slot-edge); color:var(--muted); padding:4px 8px; font-size:12px; }
+  .act { color:var(--gilt); font-size:11px; }
+</style>
+</head>
+<body>
+<h1>Multiblocks with a look of their own, and screens that work</h1>
+<p class="lede">Part 1: every formed machine gets its own art in one of four era looks, a signature moving part, and its state on its body.
+Part 2: a control part on each machine opens a panel that shows everything and lets you change it, and the Ledger's Works table lists every machine you own.
+Shapes and icons are stand-ins for layout; final art follows docs/sprite-style.md.</p>
+
+<!-- PART 1: eras -->
+<div class="row"><div class="box">
+  <h2>1 · Four eras: a machine's age reads at a glance</h2>
+  <div class="eras">
+    <div class="era"><span class="nm">Hearth</span><span class="acts">Acts 0-2</span>
+      <div class="sw"><i style="background:#6b4a2b"></i><i style="background:#8f6a43"></i><i style="background:#b9935e"></i><i style="background:#a24a32"></i><i style="background:#c9b48a"></i><i style="background:#3b2a1c"></i></div>
+      <svg viewBox="0 0 120 60" shape-rendering="crispEdges"><!-- bloomery: clay stack, timber, rope -->
+        <rect x="46" y="10" width="28" height="36" fill="#a24a32"/><rect x="46" y="10" width="28" height="3" fill="#7a3222"/>
+        <rect x="50" y="18" width="4" height="4" fill="#7a3222"/><rect x="62" y="26" width="4" height="4" fill="#7a3222"/><rect x="54" y="34" width="4" height="4" fill="#7a3222"/>
+        <rect x="56" y="38" width="8" height="8" fill="#1a0c06"/><rect x="57" y="40" width="6" height="5" fill="#f0a040"/>
+        <rect x="40" y="6" width="3" height="40" fill="#6b4a2b"/><rect x="77" y="6" width="3" height="40" fill="#6b4a2b"/><rect x="40" y="6" width="40" height="3" fill="#8f6a43"/>
+        <rect x="42" y="20" width="4" height="2" fill="#c9b48a"/><rect x="74" y="20" width="4" height="2" fill="#c9b48a"/>
+        <rect x="22" y="34" width="18" height="10" fill="#8f6a43"/><rect x="24" y="36" width="14" height="6" fill="#5a3b22"/>
+        <rect x="56" y="2" width="8" height="8" fill="#6668" /><rect x="58" y="0" width="6" height="3" fill="#7778"/>
+      </svg>
+      <div class="trim"><b>Lashings, pegged joints, soot.</b> Kiln, bloomery, fish weir, grain silo.</div></div>
+    <div class="era"><span class="nm">Mill</span><span class="acts">Acts 3-5</span>
+      <div class="sw"><i style="background:#5e4128"></i><i style="background:#8a6a42"></i><i style="background:#4b4d52"></i><i style="background:#b8873a"></i><i style="background:#b0653a"></i><i style="background:#2d6f6a"></i></div>
+      <svg viewBox="0 0 120 60" shape-rendering="crispEdges"><!-- power loom: oak frame, iron straps, brass -->
+        <rect x="24" y="8" width="72" height="4" fill="#8a6a42"/><rect x="24" y="8" width="4" height="40" fill="#5e4128"/><rect x="92" y="8" width="4" height="40" fill="#5e4128"/>
+        <rect x="24" y="12" width="4" height="2" fill="#4b4d52"/><rect x="92" y="12" width="4" height="2" fill="#4b4d52"/>
+        <rect x="34" y="16" width="52" height="2" fill="#b8873a"/><rect x="34" y="16" width="2" height="22" fill="#b8873a"/><rect x="84" y="16" width="2" height="22" fill="#b8873a"/>
+        <g fill="#c9b48a"><rect x="38" y="18" width="1" height="20"/><rect x="42" y="18" width="1" height="20"/><rect x="46" y="18" width="1" height="20"/><rect x="50" y="18" width="1" height="20"/><rect x="54" y="18" width="1" height="20"/><rect x="58" y="18" width="1" height="20"/><rect x="62" y="18" width="1" height="20"/><rect x="66" y="18" width="1" height="20"/><rect x="70" y="18" width="1" height="20"/><rect x="74" y="18" width="1" height="20"/><rect x="78" y="18" width="1" height="20"/></g>
+        <rect x="32" y="38" width="56" height="6" fill="#2d6f6a"/><rect x="32" y="38" width="56" height="1" fill="#4aa39b"/>
+        <rect x="8" y="30" width="16" height="16" fill="#4b4d52"/><circle cx="16" cy="38" r="5" fill="#b8873a"/><circle cx="16" cy="38" r="1.5" fill="#2a1c08"/>
+      </svg>
+      <div class="trim"><b>Rivets, banded hoops, painted lettering.</b> Power loom, great cauldron, greenhouse.</div></div>
+    <div class="era"><span class="nm">Foundry</span><span class="acts">Acts 6-7</span>
+      <div class="sw"><i style="background:#3a3d42"></i><i style="background:#5b6068"></i><i style="background:#8b9098"></i><i style="background:#c8a032"></i><i style="background:#9fd4e0"></i><i style="background:#c5452e"></i></div>
+      <svg viewBox="0 0 120 60" shape-rendering="crispEdges"><!-- trip hammer forge, steel -->
+        <rect x="30" y="34" width="34" height="14" fill="#3a3d42"/><rect x="30" y="34" width="34" height="2" fill="#8b9098"/>
+        <rect x="38" y="38" width="18" height="7" fill="#1a0e08"/><rect x="40" y="40" width="14" height="4" fill="#f07a30"/>
+        <rect x="70" y="6" width="6" height="42" fill="#5b6068"/><rect x="26" y="6" width="54" height="5" fill="#5b6068"/>
+        <rect x="26" y="11" width="54" height="1" fill="#c8a032"/><rect x="28" y="12" width="4" height="2" fill="#c8a032"/><rect x="74" y="12" width="4" height="2" fill="#c8a032"/>
+        <rect x="44" y="12" width="26" height="4" fill="#8b9098" transform="rotate(14 70 14)"/><rect x="40" y="18" width="8" height="10" fill="#3a3d42"/>
+        <rect x="42" y="28" width="12" height="5" fill="#5b6068"/>
+        <circle cx="90" cy="24" r="7" fill="#efe3c4" stroke="#3a3d42" stroke-width="2"/><rect x="89" y="18" width="1" height="6" fill="#c5452e" transform="rotate(40 90 24)"/>
+        <rect x="80" y="40" width="14" height="8" fill="#9fd4e0" opacity=".6"/><rect x="80" y="44" width="14" height="4" fill="#4a90a0"/>
+      </svg>
+      <div class="trim"><b>Bolted flanges, hazard paint, pressure dials.</b> Trip-hammer forge, gas-wash plant, Deep Bore.</div></div>
+    <div class="era"><span class="nm">Star</span><span class="acts">Acts 8-10</span>
+      <div class="sw"><i style="background:#e8e2d4"></i><i style="background:#b9b2a2"></i><i style="background:#d9b76c"></i><i style="background:#7fd8ff"></i><i style="background:#b98ae8"></i><i style="background:#2a2533"></i></div>
+      <svg viewBox="0 0 120 60" shape-rendering="crispEdges"><!-- teleporter pad: ceramic, gilt, light -->
+        <rect x="28" y="40" width="64" height="8" fill="#e8e2d4"/><rect x="28" y="40" width="64" height="1" fill="#fff"/><rect x="28" y="46" width="64" height="2" fill="#b9b2a2"/>
+        <rect x="34" y="42" width="52" height="1" fill="#d9b76c"/>
+        <rect x="30" y="10" width="6" height="30" fill="#e8e2d4"/><rect x="84" y="10" width="6" height="30" fill="#e8e2d4"/>
+        <rect x="32" y="12" width="2" height="26" fill="#7fd8ff"/><rect x="86" y="12" width="2" height="26" fill="#7fd8ff"/>
+        <rect x="30" y="6" width="60" height="4" fill="#d9b76c"/>
+        <rect x="40" y="14" width="40" height="26" fill="#7fd8ff" opacity=".18"/><rect x="58" y="14" width="4" height="26" fill="#b98ae8" opacity=".5"/>
+      </svg>
+      <div class="trim"><b>Inlay, glowing seams, no fasteners.</b> Fusion reactor, teleporter pads, cloning vat.</div></div>
+  </div>
+  <div class="note"><b>Rules on every formed machine:</b> its own texture sheet (no <code>minecraft:block/*</code>), a silhouette and a moving part, state on the body (fire, steam, sight-glasses, what it holds), forming plays as an event, counted upgrades bolt on visibly, its own sounds and particles.</div>
+</div></div>
+
+<!-- before / after -->
+<div class="row"><div class="box">
+  <h2>Before and after: the bloomery, formed</h2>
+  <div class="ba">
+    <div class="cap"><span>Today: the frame drawn back</span>
+      <svg viewBox="0 0 200 72" shape-rendering="crispEdges">
+        <g fill="#8a4a3a" stroke="#5a2a20" stroke-width=".6">
+          <rect x="84" y="10" width="12" height="12"/><rect x="96" y="10" width="12" height="12"/>
+          <rect x="84" y="22" width="12" height="12"/><rect x="108" y="22" width="12" height="12"/><rect x="72" y="22" width="12" height="12"/>
+          <rect x="72" y="34" width="12" height="12"/><rect x="108" y="34" width="12" height="12"/><rect x="84" y="46" width="12" height="12"/><rect x="108" y="46" width="12" height="12"/><rect x="72" y="46" width="12" height="12"/>
+        </g>
+        <rect x="96" y="22" width="12" height="12" fill="#555" /><rect x="96" y="46" width="12" height="12" fill="#3a3a3a"/>
+        <rect x="58" y="46" width="12" height="12" fill="#7a6a5a"/>
+      </svg></div>
+    <div class="cap" style="border-left:1px solid #3a2f20"><span class="new">Formed: one modelled furnace</span>
+      <svg viewBox="0 0 200 72" shape-rendering="crispEdges">
+        <polygon points="80,58 120,58 112,8 88,8" fill="#a24a32"/><polygon points="80,58 86,58 92,8 88,8" fill="#7a3222"/>
+        <rect x="88" y="6" width="24" height="3" fill="#6b4a2b"/>
+        <g fill="#c9b48a"><rect x="84" y="20" width="32" height="2"/><rect x="82" y="38" width="36" height="2"/></g>
+        <rect x="95" y="44" width="10" height="12" fill="#1a0c06"/><rect x="96" y="47" width="8" height="8" fill="#f0a040"/><rect x="98" y="49" width="4" height="4" fill="#fff1b0"/>
+        <rect x="104" y="54" width="18" height="2" fill="#5a3b22"/><rect x="120" y="55" width="8" height="3" fill="#f07a30"/>
+        <rect x="56" y="44" width="22" height="12" fill="#8f6a43"/><rect x="58" y="46" width="18" height="8" fill="#5a3b22"/><rect x="76" y="48" width="6" height="2" fill="#6b4a2b"/>
+        <g fill="#8888"><rect x="96" y="0" width="8" height="5"/><rect x="100" y="-4" width="10" height="5"/></g>
+        <rect x="114" y="28" width="10" height="10" fill="#b8873a" rx="2"/><rect x="117" y="31" width="4" height="4" fill="#efe3c4"/>
+      </svg></div>
+  </div>
+  <div class="note"><b>Right:</b> one tapered clay stack with rawhide bellows (the pump part), a glowing taphole (tap), slag running out, smoke by load, and a small brass plate: the <b>control part</b> that opens its panel.</div>
+</div></div>
+
+<!-- PART 2 -->
+<div class="row" style="grid-template-columns:420px 1fr">
+  <div class="box">
+    <h2>2a · The machine panel (Dusk skin)</h2>
+    <div style="padding:14px">
+    <div class="dusk">
+      <div class="title">Trip-hammer forge</div>
+      <div class="band" style="border-top:none"><div class="lab">State</div>
+        <div class="state"><div class="big">⚒</div><div><div class="fig">Working · 3 strokes/s</div><div class="fig m">⚙ 128 rpm · 🔥 1 240°</div></div></div></div>
+      <div class="band"><div class="lab">Flow</div>
+        <div class="slot lock">▭<b>12</b></div><div class="tank"><i style="height:70%;background:#d8a24a"></i></div>
+        <div class="prog"><i></i></div>
+        <div class="slot">▬<b>7</b></div><div class="slot ghost">▬</div></div>
+      <div class="band"><div class="lab">Recipe</div><span class="chip">◆ steel plate</span><span class="chip" style="opacity:.6">then ◆ steel rod ×8</span></div>
+      <div class="band"><div class="lab">Settings</div>
+        <span class="tog"><span class="on">Run</span><span>Hold</span></span>
+        <span class="tog"><span>⏻ always</span><span class="on">⏻ signal</span></span>
+        <span class="tog"><span class="on">→ S</span></span></div>
+      <div class="band"><div class="lab">Upgrades</div>
+        <div class="slot">⚡<b>+20%</b></div><div class="slot">♨<b>-15%</b></div><div class="slot ghost">+</div><div class="slot ghost">+</div><span class="fig m">core ★★★ · 2 of 4</span></div>
+      <div class="band"><div class="lab">Crew</div><span class="chip">☺ Odile · smith 14</span><span class="chip" style="color:var(--muted)">+ assign</span></div>
+      <div class="band"><div class="lab">Record</div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#c9a45a" stroke-width="1.5" points="0,22 10,20 20,18 30,12 40,14 50,8 60,9 70,16 80,10 90,7 100,8"/></svg>
+        <span class="fig">21/min</span></div>
+    </div></div>
+    <div class="note">Icons and figures, words on hover. One kit, filled from the machine's definition: every formed machine, the kiln and IE's kept machines read the same way. Hand verbs still happen at their parts.</div>
+  </div>
+
+  <div class="box">
+    <h2>2b · Or the machine's own plate (skeuomorphic skin, by era)</h2>
+    <div style="padding:18px; display:flex; gap:18px; align-items:center;">
+      <div class="plate" style="width:440px">
+        <span class="rv" style="left:6px;top:6px"></span><span class="rv" style="right:6px;top:6px"></span><span class="rv" style="left:6px;bottom:6px"></span><span class="rv" style="right:6px;bottom:6px"></span>
+        <div style="text-align:center">
+          <div class="gauge" style="--a:120deg"><span>HEAT</span></div>
+          <div class="gauge" style="--a:200deg"><span>RPM</span></div>
+          <div class="window">▬</div>
+        </div>
+        <div style="text-align:center; margin-top:6px">
+          <span class="lever" style="--t:4px"></span><span class="lever" style="--t:30px"></span><span class="lever" style="--t:4px"></span>
+          <span class="window" style="width:34px;height:34px;font-size:14px">⚡</span><span class="window" style="width:34px;height:34px;font-size:14px">♨</span>
+        </div>
+        <div class="cap" style="margin-top:6px">run · signal · out s &nbsp;&nbsp;&nbsp;&nbsp; upgrades</div>
+      </div>
+      <div style="color:var(--muted); font-size:12px; max-width:280px">The same bands as needles, levers and sample windows. Mill era brass shown; Hearth is carved wood and chalk, Foundry enamel and steel, Star ceramic and light.<br><br>Option 3 on the card: <b style="color:var(--text);font-weight:normal">this plate stands on the machine in the world for a glance</b>, and using it opens the Dusk panel for the rest.</div>
+    </div>
+  </div>
+</div>
+
+<div class="row"><div class="box">
+  <h2>2c · Works: every machine you own, in the Ledger</h2>
+  <div class="filters"><span class="search">⌕ search machines, places, items…</span>
+    <span class="tog"><span class="on">All</span><span>⚠ Stopped</span><span>Working</span></span>
+    <span class="tog"><span class="on">This base</span><span>Everywhere</span></span></div>
+  <table>
+    <tr><th class="sorted">State</th><th>Machine</th><th>Place</th><th>Making</th><th>Rate</th><th>Lacks</th><th>Upgrades</th><th></th></tr>
+    <tr class="hot"><td><span class="dot" style="background:#b8352b"></span>Starved</td><td>Bloomery (6)</td><td>Redfield · smithy</td><td>bloom iron</td><td class="fig">0/min</td><td>charcoal ×18</td><td>1 of 4</td><td class="act">◎ mark · ▸ panel</td></tr>
+    <tr><td><span class="dot" style="background:#d8a24a"></span>Blocked</td><td>Power loom</td><td>Redfield · textile room</td><td>linen bolt</td><td class="fig">0/min</td><td>output full</td><td>3 of 4</td><td class="act">◎ mark · ▸ panel</td></tr>
+    <tr><td><span class="dot" style="background:#86a84a"></span>Working</td><td>Trip-hammer forge</td><td>Redfield · smithy</td><td>steel plate</td><td class="fig">21/min</td><td>—</td><td>2 of 4</td><td class="act">◎ mark · ▸ panel</td></tr>
+    <tr><td><span class="dot" style="background:#86a84a"></span>Working</td><td>Kiln (4³)</td><td>Redfield · yard</td><td>fired brick</td><td class="fig">9/min</td><td>—</td><td>0 of 4</td><td class="act">◎ mark · ▸ panel</td></tr>
+    <tr><td><span class="dot" style="background:#9c8b6b"></span>Idle</td><td>Great cauldron</td><td>Redfield · apothecary</td><td>—</td><td class="fig">—</td><td>a recipe</td><td>1 of 4</td><td class="act">◎ mark · ▸ panel</td></tr>
+  </table>
+  <div class="note">Sort by any column, filters apply at once. <b>◎ mark</b> puts a beam on the machine in the world; <b>▸ panel</b> opens its panel when it's within reach. In the Ledger it is drawn on the journal's paper; shown here in dusk for layout.</div>
+</div></div>
+</body>
+</html>

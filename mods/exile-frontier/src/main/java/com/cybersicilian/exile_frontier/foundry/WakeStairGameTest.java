@@ -18,8 +18,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * You can walk out of the Wake Hall to the surface ({@link WakeStair}), against the Foundry the server built at
- * startup. The GameTest world is superflat, the worst case: the hall stands over a hundred blocks above the land, so
- * the way is a flight on piers and a tower. Run with {@code ./gradlew :exile-frontier:runGameTestServer}.
+ * startup. The GameTest world is superflat, the worst case: the hall stands some ninety blocks above the land, so the
+ * Foundry is heaped into a hill ({@link WakeGround#bury}, #1889) and the way out is down its slope. Run with {@code ./gradlew :exile-frontier:runGameTestServer}.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)

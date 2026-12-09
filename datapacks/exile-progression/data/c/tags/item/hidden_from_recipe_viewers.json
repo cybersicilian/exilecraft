@@ -3818,7 +3818,15 @@
       "required": false
     },
     {
+      "id": "apothic_enchanting:apothic_enchanting_table",
+      "required": false
+    },
+    {
       "id": "apothic_enchanting:inert_trident",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:raven_enchanting_table",
       "required": false
     },
     {
@@ -5430,6 +5438,18 @@
       "required": false
     },
     {
+      "id": "beachparty:coconut",
+      "required": false
+    },
+    {
+      "id": "beachparty:coconut_block",
+      "required": false
+    },
+    {
+      "id": "beachparty:coconut_open",
+      "required": false
+    },
+    {
       "id": "beachparty:crocs",
       "required": false
     },
@@ -5711,6 +5731,14 @@
     },
     {
       "id": "bloomingnature:bloomingnature_wall_banner",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dried_black_tea",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dried_oolong_tea",
       "required": false
     },
     {
@@ -7303,6 +7331,10 @@
     },
     {
       "id": "brewery:fried_chicken",
+      "required": false
+    },
+    {
+      "id": "brewery:gingerbread",
       "required": false
     },
     {
@@ -8914,6 +8946,10 @@
       "required": false
     },
     {
+      "id": "cgs:frag_grenade",
+      "required": false
+    },
+    {
       "id": "cgs:guano",
       "required": false
     },
@@ -9978,10 +10014,6 @@
       "required": false
     },
     {
-      "id": "chemlib:chlorine_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:chromium",
       "required": false
     },
@@ -10487,10 +10519,6 @@
     },
     {
       "id": "chemlib:hydrogen",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrogen_bucket",
       "required": false
     },
     {
@@ -11026,10 +11054,6 @@
       "required": false
     },
     {
-      "id": "chemlib:neptunium",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel",
       "required": false
     },
@@ -11118,10 +11142,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nitric_acid",
-      "required": false
-    },
-    {
       "id": "chemlib:nitric_acid_bucket",
       "required": false
     },
@@ -11174,10 +11194,6 @@
       "required": false
     },
     {
-      "id": "chemlib:oxygen_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:palladium",
       "required": false
     },
@@ -11207,6 +11223,10 @@
     },
     {
       "id": "chemlib:pentane_bucket",
+      "required": false
+    },
+    {
+      "id": "chemlib:periodic_table",
       "required": false
     },
     {
@@ -11715,10 +11735,6 @@
     },
     {
       "id": "chemlib:sodium_hydroxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:sodium_hydroxide_dust",
       "required": false
     },
     {
@@ -14622,10 +14638,6 @@
       "required": false
     },
     {
-      "id": "create_enchantment_industry:experience_lantern",
-      "required": false
-    },
-    {
       "id": "create_enchantment_industry:super_enchanting_template",
       "required": false
     },
@@ -15166,6 +15178,18 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:acacia_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:bamboo_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:birch_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:blaze_ballon",
       "required": false
     },
@@ -15182,6 +15206,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:cherry_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:chorus_sail",
       "required": false
     },
@@ -15190,7 +15218,15 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:crimson_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:crushed_magma",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:dark_oak_sail",
       "required": false
     },
     {
@@ -15210,11 +15246,27 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:jungle_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:magnifying_glass",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:mangrove_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:mending_rune",
       "required": false
     },
     {
       "id": "create_things_and_misc:netherite_portable_whistle",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:oak_sail",
       "required": false
     },
     {
@@ -15262,6 +15314,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:spruce_sail",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:sticky_boots_boots",
       "required": false
     },
@@ -15271,6 +15327,10 @@
     },
     {
       "id": "create_things_and_misc:train_stop",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:warped_sail",
       "required": false
     },
     {
@@ -23998,6 +24058,10 @@
       "required": false
     },
     {
+      "id": "exile_core:saltpeter",
+      "required": false
+    },
+    {
       "id": "exile_core:sea_salt",
       "required": false
     },
@@ -24318,6 +24382,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:selenarch_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:sinking_sand",
       "required": false
     },
@@ -24367,6 +24435,14 @@
     },
     {
       "id": "exile_tinkers:carving",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:iron_anvil",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:steel_anvil",
       "required": false
     },
     {
@@ -28754,6 +28830,14 @@
       "required": false
     },
     {
+      "id": "hapi:creature_net",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_debris",
+      "required": false
+    },
+    {
       "id": "hearth_and_timber:aged_thatch",
       "required": false
     },
@@ -28854,7 +28938,15 @@
       "required": false
     },
     {
+      "id": "herbalbrews:coffee",
+      "required": false
+    },
+    {
       "id": "herbalbrews:coffee_beans",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee_block",
       "required": false
     },
     {
@@ -28895,6 +28987,14 @@
     },
     {
       "id": "herbalbrews:herbalbrews_wall_banner",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:milk_coffee",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:milk_coffee_block",
       "required": false
     },
     {
@@ -29119,6 +29219,798 @@
     },
     {
       "id": "hybrid_birds:duck_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "iceandfire:amethyst_gem",
+      "required": false
+    },
+    {
+      "id": "iceandfire:amphithere_macuahuitl",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:banner_pattern_weezer",
+      "required": false
+    },
+    {
+      "id": "iceandfire:bestiary",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cannoli",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_ingot",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_pile",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:creative_dragon_meal",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_gauntlet_red",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_gauntlet_white",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_gauntlet_yellow",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deepslate_silver_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:diamond_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_debug_stick",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_bow",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword_fire",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword_ice",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword_lightning",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_knight_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_queen_staff",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_queen_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:epic_dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fishing_spear",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ghost_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:godly_dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gold_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippocampus_slapper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippogryph_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:iron_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:legendary_dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lich_staff",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:netherite_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:raw_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_gem",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_pile",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_amphithere",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_cockatrice",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_cyclops",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_death_worm",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_beast",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_ghoul",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_horse",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_knight",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_scuttler",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_thrall",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_fire_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_ghost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_gorgon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hippocampus",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hippogryph",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hydra",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_ice_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_lich",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_lightning_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_pixie",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_sea_serpent",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_siren",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_stymphalian_bird",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_troll",
+      "required": false
+    },
+    {
+      "id": "iceandfire:stymphalian_bird_dagger",
+      "required": false
+    },
+    {
+      "id": "iceandfire:tide_trident",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column_forest",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column_frost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_hammer",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_trunk",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_trunk_frost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:weezer_blue_album",
       "required": false
     },
     {
@@ -30471,6 +31363,10 @@
     },
     {
       "id": "immersiveengineering:gunpowder_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hammer",
       "required": false
     },
     {
@@ -31890,6 +32786,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:casters_tea",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:chronicle_open",
       "required": false
     },
@@ -32194,6 +33094,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:evasion_elixir",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:evocation_rune",
       "required": false
     },
@@ -32223,6 +33127,10 @@
     },
     {
       "id": "irons_spellbooks:fiery_dagger",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_ale",
       "required": false
     },
     {
@@ -32271,6 +33179,22 @@
     },
     {
       "id": "irons_spellbooks:greater_conjurers_talisman",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_evasion_elixir",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_healing_potion",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_invisibility_elixir",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_oakskin_elixir",
       "required": false
     },
     {
@@ -32355,6 +33279,10 @@
     },
     {
       "id": "irons_spellbooks:inscription_table_placeholder",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:invisibility_elixir",
       "required": false
     },
     {
@@ -32451,6 +33379,10 @@
     },
     {
       "id": "irons_spellbooks:netherite_mage_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:oakskin_elixir",
       "required": false
     },
     {
@@ -32807,6 +33739,10 @@
     },
     {
       "id": "kaleidoscope_cookery:diamond_kitchen_knife",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:dumpling",
       "required": false
     },
     {
@@ -34650,6 +35586,10 @@
       "required": false
     },
     {
+      "id": "manifold:merger",
+      "required": false
+    },
+    {
       "id": "manifold:multiblock_filler",
       "required": false
     },
@@ -34663,6 +35603,10 @@
     },
     {
       "id": "manifold:producer",
+      "required": false
+    },
+    {
+      "id": "manifold:splitter",
       "required": false
     },
     {
@@ -37094,6 +38038,10 @@
       "required": false
     },
     {
+      "id": "meadow:wheelbarrow",
+      "required": false
+    },
+    {
       "id": "meadow:woodcutter",
       "required": false
     },
@@ -37522,6 +38470,10 @@
       "required": false
     },
     {
+      "id": "minecraft:anvil",
+      "required": false
+    },
+    {
       "id": "minecraft:armadillo_spawn_egg",
       "required": false
     },
@@ -37582,6 +38534,10 @@
       "required": false
     },
     {
+      "id": "minecraft:cartography_table",
+      "required": false
+    },
+    {
       "id": "minecraft:cat_spawn_egg",
       "required": false
     },
@@ -37618,6 +38574,10 @@
       "required": false
     },
     {
+      "id": "minecraft:chipped_anvil",
+      "required": false
+    },
+    {
       "id": "minecraft:cod_spawn_egg",
       "required": false
     },
@@ -37651,6 +38611,10 @@
     },
     {
       "id": "minecraft:crossbow",
+      "required": false
+    },
+    {
+      "id": "minecraft:damaged_anvil",
       "required": false
     },
     {
@@ -37722,6 +38686,10 @@
       "required": false
     },
     {
+      "id": "minecraft:enchanting_table",
+      "required": false
+    },
+    {
       "id": "minecraft:ender_dragon_spawn_egg",
       "required": false
     },
@@ -37747,6 +38715,10 @@
     },
     {
       "id": "minecraft:fishing_rod",
+      "required": false
+    },
+    {
+      "id": "minecraft:fletching_table",
       "required": false
     },
     {
@@ -37815,6 +38787,10 @@
     },
     {
       "id": "minecraft:golden_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:grindstone",
       "required": false
     },
     {
@@ -37943,6 +38919,10 @@
     },
     {
       "id": "minecraft:llama_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:loom",
       "required": false
     },
     {
@@ -38126,6 +39106,14 @@
       "required": false
     },
     {
+      "id": "minecraft:smithing_table",
+      "required": false
+    },
+    {
+      "id": "minecraft:smoker",
+      "required": false
+    },
+    {
       "id": "minecraft:sniffer_spawn_egg",
       "required": false
     },
@@ -38175,6 +39163,10 @@
     },
     {
       "id": "minecraft:stone_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:stonecutter",
       "required": false
     },
     {
@@ -38558,6 +39550,14 @@
       "required": false
     },
     {
+      "id": "minetorio:biter_frame",
+      "required": false
+    },
+    {
+      "id": "minetorio:body",
+      "required": false
+    },
+    {
       "id": "minetorio:boiler",
       "required": false
     },
@@ -38647,6 +39647,10 @@
     },
     {
       "id": "minetorio:crude_oil_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:dimension_gate",
       "required": false
     },
     {
@@ -38778,6 +39782,10 @@
       "required": false
     },
     {
+      "id": "minetorio:gate_frame",
+      "required": false
+    },
+    {
       "id": "minetorio:ghost",
       "required": false
     },
@@ -38859,6 +39867,26 @@
     },
     {
       "id": "minetorio:locomotive",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_active_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_buffer",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_passive_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_requester",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_storage",
       "required": false
     },
     {
@@ -43126,6 +44154,10 @@
       "required": false
     },
     {
+      "id": "naturalist:cooked_crab_meat",
+      "required": false
+    },
+    {
       "id": "naturalist:cooked_duck",
       "required": false
     },
@@ -43135,6 +44167,10 @@
     },
     {
       "id": "naturalist:crab",
+      "required": false
+    },
+    {
+      "id": "naturalist:crab_meat",
       "required": false
     },
     {
@@ -43626,7 +44662,19 @@
       "required": false
     },
     {
+      "id": "neovitae:activation_crystal_weak",
+      "required": false
+    },
+    {
       "id": "neovitae:advanced_cutting_fluid",
+      "required": false
+    },
+    {
+      "id": "neovitae:air_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:air_scribe_tool",
       "required": false
     },
     {
@@ -44094,6 +45142,14 @@
       "required": false
     },
     {
+      "id": "neovitae:earth_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:earth_scribe_tool",
+      "required": false
+    },
+    {
       "id": "neovitae:ectoplasmic_residue",
       "required": false
     },
@@ -44123,6 +45179,14 @@
     },
     {
       "id": "neovitae:experience_tome",
+      "required": false
+    },
+    {
+      "id": "neovitae:fire_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:fire_scribe_tool",
       "required": false
     },
     {
@@ -44282,6 +45346,10 @@
       "required": false
     },
     {
+      "id": "neovitae:inverted_master_ritual_stone",
+      "required": false
+    },
+    {
       "id": "neovitae:iron_dust",
       "required": false
     },
@@ -44303,6 +45371,10 @@
     },
     {
       "id": "neovitae:lapis_gravel",
+      "required": false
+    },
+    {
+      "id": "neovitae:lava_crystal",
       "required": false
     },
     {
@@ -44722,6 +45794,10 @@
       "required": false
     },
     {
+      "id": "neovitae:master_ritual_stone",
+      "required": false
+    },
+    {
       "id": "neovitae:master_routing_node",
       "required": false
     },
@@ -44954,6 +46030,10 @@
       "required": false
     },
     {
+      "id": "neovitae:ritual_diviner",
+      "required": false
+    },
+    {
       "id": "neovitae:ritual_diviner_deus",
       "required": false
     },
@@ -44967,6 +46047,10 @@
     },
     {
       "id": "neovitae:ritual_reader",
+      "required": false
+    },
+    {
+      "id": "neovitae:ritual_stone",
       "required": false
     },
     {
@@ -45370,6 +46454,14 @@
       "required": false
     },
     {
+      "id": "neovitae:tenebrae_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:tenebrae_scribe_tool",
+      "required": false
+    },
+    {
       "id": "neovitae:test_energy_block",
       "required": false
     },
@@ -45770,6 +46862,14 @@
       "required": false
     },
     {
+      "id": "neovitae:water_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:water_scribe_tool",
+      "required": false
+    },
+    {
       "id": "neovitae:weak_blood_shard",
       "required": false
     },
@@ -46103,6 +47203,22 @@
     },
     {
       "id": "ntgl:workbench",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:geigercounter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:plutonium239",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:uraniumhexafluoride",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:yellowcake",
       "required": false
     },
     {
@@ -46722,11 +47838,1487 @@
       "required": false
     },
     {
+      "id": "oritech:uranium_gem",
+      "required": false
+    },
+    {
       "id": "oritech:white_paint",
       "required": false
     },
     {
       "id": "oritech:wrench",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:agaveitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:agaveseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:aridgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:asparagusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:asparagusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bakedsweetpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barleyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barleyseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barrelcactusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barrelcactusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:beanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:beanseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bellpepperitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bellpepperseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:blueberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:blueberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bokchoyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bokchoyseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cabbageitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cabbageseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cactusfruititem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cactusfruitseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:canolaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:canolaseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cantaloupeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cantaloupeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cassavaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cassavaseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cattailitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cattailseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:chilipepperitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:chilipepperseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:coffeebeanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:coffeebeanseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cornseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cottonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cottonseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cranberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cranberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cucumberitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cucumberseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:eggplantitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:eggplantseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:flaxitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:flaxseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:frostgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:garlicitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:garlicseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:gingeritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:gingerseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:grapeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:grapeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:greengrapeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:greengrapeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:guaranaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:guaranaseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:hotcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:hotnettleteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:juteitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:juteseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kenafitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kenafseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kiwiitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kiwiseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lettuceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lettuceseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lotusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lotusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nettlesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nettlesseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nopalesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nopalesseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:oatsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:oatsseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:onionitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:onionseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamagavecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamasparaguscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambarleycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambarrelcactuscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambellpeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblueberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambokchoycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcabbagecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcactusfruitcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcanolacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcantaloupecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcassavacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcattailcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchilipeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcoffeebeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcorncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcottoncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcranberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcucumbercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pameggplantcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamflaxcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgarliccrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgingercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgreengrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamguaranacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjutecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkenafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkiwicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamlettucecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamlotuscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamnettlescrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamnopalescrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamoatscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamonioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampapyruscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeanutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampineapplecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamricecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsisalcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamstrawberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsweetpotatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtealeafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtomatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtrufflecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:papyrusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:papyrusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:peanutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:peanutseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pineappleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pineappleseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:riceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:riceseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:shadedgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sisalitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sisalseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:soggygarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:strawberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:strawberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sweetpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sweetpotatoseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tealeafitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tealeafseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tomatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tomatoseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tropicalgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:truffleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:truffleseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:windygarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applepieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:baconandeggsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:basicchickensandwichitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:basichamburgeritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:batteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:beefjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:butteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:caramelappleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:caramelitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cheesecakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cheeseitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chickenjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatebaritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatecakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatemuffinitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cocoapowderitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cookingoilitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:doughitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fishandchipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:flouritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:friedchickenitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:friedeggitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fruitsaladitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:grilledcheeseitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:groundbeefitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:hotchocolateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:hotdogitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:icecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:jellybeansitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:marshmellowsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:mashedpotatoesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:muttonjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:noodlesoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pastaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:porkjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:potatosoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:potroastitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pumpkinbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pumpkinsoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:rabbitjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:saltitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:scrambledeggitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:softpretzelitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:stewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:toastitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:vinegaritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blackberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blueberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjellysandwichitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:durianjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:durianpieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:fishtacoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwijellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwijuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lycheejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mangojellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peachjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peanutbutteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:persimmonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplepieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pizzasliceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:popcornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:raspberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:refriedbeansitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sausageitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:spagettiandmeatballsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sweetberryjellysandwichitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tortillachipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tortillaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:acorn_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:acornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:almond_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:almonditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:apple_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:appleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:apricot_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:avocado_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:avocadoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:banana_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:bananaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:breadfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:candlenut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cashew_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cashewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cherry_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cherryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:chestnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:chestnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cinnamon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cinnamonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:coconut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:coconutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:date_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:dateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:dragonfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:durianitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:figitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:gooseberry_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:grapefruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:guava_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:hazelnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:hazelnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:jackfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lemon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lemonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lime_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lycheeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mangoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mapleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:nutmeg_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:olive_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:orangeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamacorn",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamalmond",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamapple",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamapricot",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamavocado",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambanana",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambreadfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcandlenut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcashew",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcherry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamchestnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcinnamon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcoconut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdragonfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdurian",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamfig",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamgooseberry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamgrapefruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamguava",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamhazelnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamjackfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlemon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlime",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlychee",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pammango",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pammaple",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamnutmeg",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamolive",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamorange",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampapaya",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampaperbark",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampassionfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampawpaw",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampeach",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampear",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampecan",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampeppercorn",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampersimmon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampinenut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampistachio",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamplum",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampomegranate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamrambutan",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamsoursop",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamspiderweb",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamstarfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamtamarind",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamvanillabean",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamwalnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:papaya_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:paperbark_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:passionfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pawpaw_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:peachitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pearitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pecan_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pecanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:peppercorn_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:persimmon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:persimmonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pinenut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pinenutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pistachio_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pistachioitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:plum_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pomegranate_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pomegranateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:rambutan_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedalmonditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedcashewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedchestnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedhazelnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedpecanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedpistachioitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedwalnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:soursop_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:spiderweb_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:starfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:tamarind_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:vanillabean_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:walnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:walnutitem",
       "required": false
     },
     {
@@ -50122,6 +52714,10 @@
       "required": false
     },
     {
+      "id": "rocketnautics:copper_anchor_boots",
+      "required": false
+    },
+    {
       "id": "rocketnautics:copper_leg_thrusters",
       "required": false
     },
@@ -50311,6 +52907,18 @@
     },
     {
       "id": "rusticdelight:wild_cotton",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk1",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk2",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk3",
       "required": false
     },
     {
@@ -52994,6 +55602,10 @@
       "required": false
     },
     {
+      "id": "supplementaries:altimeter",
+      "required": false
+    },
+    {
       "id": "supplementaries:bellows",
       "required": false
     },
@@ -53271,6 +55883,10 @@
     },
     {
       "id": "supplementaries:music_disc_heave_ho",
+      "required": false
+    },
+    {
+      "id": "supplementaries:notice_board",
       "required": false
     },
     {
@@ -53598,6 +56214,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:modifier_worktable",
+      "required": false
+    },
+    {
       "id": "tconstruct:molten_bendalloy_bucket",
       "required": false
     },
@@ -53766,6 +56386,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:part_builder",
+      "required": false
+    },
+    {
       "id": "tconstruct:pig_iron_block",
       "required": false
     },
@@ -53787,6 +56411,10 @@
     },
     {
       "id": "tconstruct:quartz_shuriken",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_anvil",
       "required": false
     },
     {
@@ -53815,6 +56443,10 @@
     },
     {
       "id": "tconstruct:steel_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinker_station",
       "required": false
     },
     {
@@ -57390,6 +60022,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:blackberry",
+      "required": false
+    },
+    {
       "id": "twilightforest:block_and_chain",
       "required": false
     },
@@ -58914,6 +61550,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:raspberry",
+      "required": false
+    },
+    {
       "id": "twilightforest:raven_spawn_egg",
       "required": false
     },
@@ -59522,6 +62162,10 @@
       "required": false
     },
     {
+      "id": "undergarden:catalyst",
+      "required": false
+    },
+    {
       "id": "undergarden:cloggrum_axe",
       "required": false
     },
@@ -59575,6 +62219,10 @@
     },
     {
       "id": "undergarden:cloggrum_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:crumbling_catalyst",
       "required": false
     },
     {
@@ -60174,6 +62822,10 @@
       "required": false
     },
     {
+      "id": "wildernature:brown_mushroom_colony",
+      "required": false
+    },
+    {
       "id": "wildernature:bunny_stalker_banner",
       "required": false
     },
@@ -60298,6 +62950,10 @@
       "required": false
     },
     {
+      "id": "wildernature:red_mushroom_colony",
+      "required": false
+    },
+    {
       "id": "wildernature:scorpion_spawn_egg",
       "required": false
     },
@@ -60358,6 +63014,10 @@
       "required": false
     },
     {
+      "id": "wok_and_bowl:pork_dumplings",
+      "required": false
+    },
+    {
       "id": "wok_and_bowl:rice",
       "required": false
     },
@@ -60378,6 +63038,10 @@
       "required": false
     },
     {
+      "id": "wok_and_bowl:vegetable_dumplings",
+      "required": false
+    },
+    {
       "id": "wok_and_bowl:wild_rice",
       "required": false
     },
@@ -60391,6 +63055,46 @@
     },
     {
       "id": "wok_and_bowl:wok_and_bowl_wall_banner",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:space_helmet",
+      "required": false
+    },
+    {
+      "id": "celestech:insulated_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iridium_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iridium_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iron_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:iron_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_alloy_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_alloy_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:steel_gas_pipe",
+      "required": false
+    },
+    {
+      "id": "celestech:steel_pipe",
       "required": false
     }
   ]

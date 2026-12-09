@@ -100,8 +100,9 @@ one click.
 | --- | --- | --- | --- |
 | Mender | builder, mechanic | Puts back blocks that mobs and explosions took out of the town, as they were | The block itself, from the stores within 32 blocks of the gap |
 | Hauler | farmer, herder, fisher, miner | Picks up loose items in town (a fight's drops, a blast's rubble) and carries them home into the stores | Stores, never takes |
-| Guard | smith, iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
+| Guard | iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
 | Medic | scribe | Tends hurt townspeople and players (below 3/4 health): one food from the stores near the patient heals 6 | One food per tending |
+| Worker | smith, cook, tailor, cartographer, cleric, fletcher, toolsmith, armorer, weaponsmith, salter, dyer, glassblower, brewer, preserver | In the work phase works a station of its town that trains its trade's skill (a smith at a forge), unpaid; while it does, its trade makes no abstract daily figure (#2467). With no such station it keeps its routine and the figure goes on | What the station takes, from the Work Crates beside it |
 | Civilian | everyone else | Its own routine | Nothing |
 
 Every role but the guard drops its work and goes home while hostiles are within 12 blocks. A standing order from
@@ -131,6 +132,11 @@ In peacetime the post is where the town is run from:
   row to look at that unit; click its role to change it (shift-select rows to change several at once). Above the
   table: how many units are idle, working or sheltering, how many repairs are waiting, and what the stores lack
   for them.
+- **The plan table** (2026-12-02, [plans/command-post-rts.md](plans/command-post-rts.md)): C lays a tray of the
+  blocks the stores near the post hold. Pick one and drag on the ground to plan a wall up to 6 high; shift-drag
+  clears plans. The town's builders (menders) raise plans after repairs, each block fetched from the stores near
+  it, and the roster shows them Building. Plans are saved with the world and shared by every commander, and they
+  show as gold outlines in the view. A plan the stores can't meet waits, and the town line lists what it lacks.
 - **The usual RTS controls**: squads (Ctrl+number to make or refill, the number to select, again to look; see
   "From Villager Recruits" below), shift to
   queue waypoints, attack-move, patrol, stances (aggressive, defensive, passive), select the next idle unit, select

@@ -1,7 +1,7 @@
 # exile-sim-rules
 
 The world simulation's rules in Rust ([docs/spacetime.md](../../../docs/spacetime.md), [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)):
-the realms so far, ported from `libs/exile-rules`' `realm` package. A snapshot and a world in, events out. It knows
+the realms, ported from `libs/exile-rules`' `realm` package, the economy and factory lines, and the sim core they share. A snapshot and a world in, events out. It knows
 nothing of SpacetimeDB, Minecraft, files or clocks, so it builds for wasm32 and any host can use it.
 
 Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
@@ -19,6 +19,13 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 | `realm::index`, `realm::calc` | Lookups over one frozen state |
 | `realm::config`, `realm::people`, `realm::world` | What the rules read: tuning, peoples and beasts as data, the lands and towns |
 | `dice` | Every roll, a counter hash |
+| `simcore` | What every system shares ([docs/spacetime.md § The sim core](../../../docs/spacetime.md)): one clock model, the determinism harness (any cut of time, a trip through rows, a second run), the contract with the game, and the realm's towns from the economy's |
+| `econ`, `factory` | The economy's townsfolk and caravans, and factory lines nobody is near |
+| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported, the pace (`story::pace`, the Java's `Pacing`) and adapting open questlines (`story::adapt`); events and letters, ties, delves and the facts' wording are not yet ([#2433](https://github.com/cybersicilian/exilecraft/issues/2433)-[#2435](https://github.com/cybersicilian/exilecraft/issues/2435)) |
+
+A new system goes in as a `simcore::harness::Stepper`, passes the harness in `simcore/tests.rs`, and gets a row in
+`simcore::contract::SYSTEMS`. Rows are JSON text, so serde_json's `float_roundtrip` stays on; maths goes through
+`libm` (a test fails otherwise).
 
 ## The Java is the truth until #1756
 
@@ -31,6 +38,29 @@ orders and sieges fought on-screen. `cargo test` reproduces every event, state a
 
 JSON is the Java's `RealmCodec` form, so either side reads the other's. Exponentials use `libm`, so native and Wasm give
 the same bits. Ids, rolls and lists keep the Java's order: the order of `new_id` calls is part of the rules.
+
+### The story director's goldens
+
+`tests/fixtures/story` are the plans the Java director printed at the realm goldens' snapshot turns (50 cuts, each the
+world's plan and one player's with three ties and a memory). `cargo test --test story` builds the story world from the
+realm golden at each cut and plans again; `StoryGoldenTest` (`:exile-rules:test`) fails when the Java no longer does.
+To write them again without Gradle, from libs/exile-rules:
+
+    find src/main/java -name '*.java' > /tmp/srcs
+    echo src/test/java/com/cybersicilian/exile/rules/story/StoryGolden.java >> /tmp/srcs
+    javac -nowarn -d /tmp/rules @/tmp/srcs && java -cp /tmp/rules com.cybersicilian.exile.rules.story.StoryGolden
+
+`tests/fixtures/story/adapt_*.jsonl.gz` are `Adapt`'s: at each of the same cuts, the plan the director made at the cut
+before, adapted to the world now (stands, recast or closed, and why). `cargo test --test adapt` checks them,
+`AdaptGoldenTest` holds the Java, and `AdaptGolden` (compiled as above) writes them.
+
+`tests/fixtures/story/pace.jsonl.gz` is the pace's: 24 seeded years at one place, every call the Java's `Pacing` took
+(days seen, missed and counted twice, blows, troubles going on under one id, hurts, relief) with the tension after it
+and the pace's answers. `cargo test --test pace` replays them; `PaceGoldenTest` holds the Java. Compiled as above with
+`PaceGolden.java` added to the sources, `java -cp /tmp/rules com.cybersicilian.exile.rules.story.PaceGolden` writes it.
+
+The director's reasons for turning a telling down name refs as the Java's records print (`PersonRef[id=PersonId[v=5]]`),
+so `Ref`'s `Display` keeps that form.
 
 ## Not ported
 

@@ -3,9 +3,11 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.CloakItem;
+import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
@@ -66,9 +68,17 @@ public final class Wardrobe {
         ItemStack out = new ItemStack(item);
         DyeColor colour = DyeColor.byName(g.colour(), null);
         if (colour != null && dyeable(item)) out.set(DataComponents.BASE_COLOR, colour);
+        DyeColor second = DyeColor.byName(g.second(), null);
+        if (second != null && item instanceof ClothesItem c && c.piece().second()) out.set(Clothes.SECOND_COLOUR.get(), second);
         if (item instanceof CloakItem) design(g, registries).ifPresent(d -> out.set(DataComponents.BANNER_PATTERNS,
                 new BannerPatternLayers.Builder().add(d, contrast(CloakItem.color(out))).build()));
+        if (item instanceof CloakItem) cut(g).ifPresent(c -> out.set(CloakItem.CUT.get(), c));
         return Optional.of(out);
+    }
+
+    /** A cloak garment's cut ({@link CloakItem.Cut} by name, #2151); empty for the plain cape or a name no cut has. */
+    public static Optional<CloakItem.Cut> cut(Garment g) {
+        return Arrays.stream(CloakItem.Cut.values()).filter(c -> c != CloakItem.Cut.CAPE && c.getSerializedName().equals(g.cut())).findFirst();
     }
 
     private static Optional<Holder<BannerPattern>> design(Garment g, HolderLookup.Provider registries) {

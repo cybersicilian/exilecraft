@@ -64,14 +64,26 @@ public final class BreakHooks {
         return Breaks.clock(s, p, data.folk, around(server.get(), s), Towns.day(server.get()));
     }
 
-    /** The roads out of this town and who in it is kin, as the rules ask. */
+    /** The roads out of this town, who in it is kin and who shares a home, as the rules ask. */
     static Breaks.Around around(MinecraftServer server, Settlement s) {
         FamilyTree tree = FamilyData.get(server).tree;
+        ServerLevel level = Towns.town(server, s).map(t -> Towns.level(server, t)).orElse(null);
         return new Breaks.Around(p -> {
             boolean stays = tree.spouse(p.id).flatMap(tree::get).filter(m -> m.player).isPresent()
                     || tree.expecting(p.id).isPresent();
             return stays ? Optional.empty() : Towns.town(server, s).flatMap(t -> RoadsManager.walkOutTo(server, t, p));
-        }, (a, b) -> tree.related(a, b) || tree.spouse(a).filter(b::equals).isPresent());
+        }, (a, b) -> tree.related(a, b) || tree.spouse(a).filter(b::equals).isPresent(),
+                (a, b) -> level != null && housemates(level, a, b));
+    }
+
+    /** Beds this near count as one house: the folk who sleep in them share a home. */
+    private static final double HOUSE_REACH = 6;
+
+    /** Both sleep in a bed of their own (Commons' {@code FolkDay} keeps it on the person) and the beds share a house. */
+    private static boolean housemates(ServerLevel level, UUID a, UUID b) {
+        BlockPos ba = level.getEntity(a) instanceof TownspersonEntity pa ? pa.bed() : null;
+        BlockPos bb = ba != null && level.getEntity(b) instanceof TownspersonEntity pb ? pb.bed() : null;
+        return bb != null && ba.closerThan(bb, HOUSE_REACH);
     }
 
     /** Posts word on the Census Board of a town from someone who went. */
@@ -198,7 +210,7 @@ public final class BreakHooks {
         Folk other = data.folk.get(f.breaking.other);
         if (other == null || !(level.getEntity(f.id) instanceof TownspersonEntity a)
                 || !(level.getEntity(other.id) instanceof TownspersonEntity b)) return;
-        DayPlan.Phase phase = DayPlan.at(level.getDayTime(), 0);
+        DayPlan.Phase phase = DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, town), 0); // #2758
         if (phase == DayPlan.Phase.SLEEP || phase == DayPlan.Phase.WAKE || a.isSleeping() || b.isSleeping()) return;
         if (a.distanceTo(b) > FIST_REACH) {
             a.getNavigation().moveTo(b, 0.8);
@@ -238,7 +250,7 @@ public final class BreakHooks {
         ServerLevel level = Towns.level(server, town);
         Settlement s = town.settlement;
         TownspersonEntity e = level.getEntity(f.id) instanceof TownspersonEntity p ? p : null;
-        boolean asleep = DayPlan.at(level.getDayTime(), 0) == DayPlan.Phase.SLEEP;
+        boolean asleep = DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, town), 0) == DayPlan.Phase.SLEEP;
         if (e != null && town.tavern != null) {
             e.setHaunt(town.tavern);
             AT_TAVERN.put(f.id, s.id);

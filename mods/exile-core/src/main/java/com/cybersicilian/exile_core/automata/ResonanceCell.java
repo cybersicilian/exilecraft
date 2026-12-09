@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.automata;
 
 import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -57,7 +58,7 @@ public final class ResonanceCell extends Item {
                 level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.2f);
                 Cue.glance(p, Cue.hands(p), Cue.Gauge.FUEL, (have + moved) / (double) Automaton.CAPACITY, stack);
             } else {
-                Cue.no(p);   // no mana to draw (or no mana mod at all)
+                Cue.no(p, Why.EMPTY);   // no mana to draw (or no mana mod at all)
             }
         }
         return stack;

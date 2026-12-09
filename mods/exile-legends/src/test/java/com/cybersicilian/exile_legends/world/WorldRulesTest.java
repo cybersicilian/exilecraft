@@ -104,6 +104,10 @@ class WorldRulesTest {
         assertEquals(HeatRules.Reaction.NONE, HeatRules.react(ice, HeatRules.Source.FIRE, t, false), "outdoors the weather decides");
         assertEquals(HeatRules.Reaction.NONE, HeatRules.react(foundry, HeatRules.Source.LAVA, t, true), "first row wins: Foundry stone never");
         assertEquals(HeatRules.Reaction.NONE, HeatRules.react(null, HeatRules.Source.LAVA, t, true));
+        HeatTable.Material hay = new HeatTable.Material("minecraft:hay_block", 250, HeatTable.NEVER);
+        assertEquals(HeatRules.Reaction.IGNITE, HeatRules.react(hay, HeatRules.Source.HEARTH, t, false), "hay catches from a stove");
+        assertEquals(HeatRules.Reaction.NONE, HeatRules.react(wood, HeatRules.Source.HEARTH, t, false), "a plank wall by a stove is safe");
+        assertEquals(HeatRules.Reaction.THAW, HeatRules.react(ice, HeatRules.Source.HEARTH, t, true), "a hearth thaws a warm hut");
     }
 
     // --- wanderers ---

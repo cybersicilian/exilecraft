@@ -1,0 +1,8 @@
+{
+  "_comment": "Timber props: one standing up to the roof holds a wide span within prop_reach (#321, mine/CaveIns).",
+  "replace": false,
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:wooden_fences"
+  ]
+}

@@ -48,6 +48,8 @@ public final class PollutionRegistry {
         BLOCK_ENTITIES.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, PollutionConfig.SPEC, "exile_core-pollution.toml");
         GarbageRegistry.init(modBus);
+        AirMap.init(modBus); // air and charted nests for the atlas (#2105)
+        com.cybersicilian.exile_core.contamination.ContaminationRegistry.init(modBus); // land contamination (#2524)
 
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SCRUBBER_ITEM);
@@ -61,6 +63,9 @@ public final class PollutionRegistry {
         // The pack's one radar (Create Things and Misc's) also finds the nests (NestRadar, 2026-11-30).
         if (net.neoforged.fml.ModList.get().isLoaded(NestRadar.MODID)) NeoForge.EVENT_BUS.register(new NestRadar());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PollutionTable.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(AirMixes.INSTANCE));   // smoke's makeup (#977)
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> e.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, SCRUBBER_BE.get(), (be, side) -> be.output()));
         ExileServices.installPollution(PollutionService.INSTANCE);
     }
 }

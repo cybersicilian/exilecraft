@@ -70,6 +70,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> VILLAGE =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
+    /** Their species, as their town's ledger gives it ({@code TownFolk}); "" draws a Human. */
+    private static final EntityDataAccessor<String> SPECIES =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     /** A body their definition gives them: {@link #SLENDER}, {@link #BROAD}, or 0 for the one their id gives. */
     private static final EntityDataAccessor<Byte> BUILD =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BYTE);
@@ -83,8 +86,12 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable private BlockPos bed;
     @Nullable private UUID migrationTown;
     private boolean bound;
+    /** Keeps a post away from town (#2746): home is the post, and the day never takes them into town. */
+    private boolean keepsPost;
     private final FolkDay day = new FolkDay(this);
     private Showing showing;
+    /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
+    private com.cybersicilian.exile_commons.law.watch.GuardWatch watch;
     @Nullable private Player customer;
     @Nullable private TownShop.Stall stall;
 
@@ -111,6 +118,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         builder.define(SPECIALIST, "");
         builder.define(OUTFIT, "");
         builder.define(VILLAGE, "");
+        builder.define(SPECIES, "");
         builder.define(BUILD, (byte) 0);
         builder.define(CHILD, false);
     }
@@ -119,17 +127,20 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         goalSelector.addGoal(0, new FloatGoal(this));
         showing = new Showing(this);
         goalSelector.addGoal(1, showing);
+        watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);
+        goalSelector.addGoal(1, watch.goal());
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
-            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75) {
-            @Override public boolean canUse() { return !isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return !fights() && super.canUse(); }
         });
         targetSelector.addGoal(1, new HurtByTargetGoal(this) {
-            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
                 e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
+        targetSelector.addGoal(2, watch.hunt());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(2, new MigrationGoal());
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.6));
@@ -167,6 +178,14 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     /** Their showing of a player's home, {@link Showing#on} or not. */
     public Showing showing() { return showing; }
 
+    /** Makes {@code post} their home for good: the day keeps them within {@link FolkDay#POST_REACH} of it. */
+    public void keepPost(BlockPos post) {
+        keepsPost = true;
+        setHome(post);
+    }
+
+    public boolean keepsPost() { return keepsPost; }
+
     public void setHome(BlockPos pos) {
         home = pos.immutable();
         restrictTo(home, 12);
@@ -190,6 +209,15 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public String village() { return entityData.get(VILLAGE); }
 
+    @Override public String species() {
+        String s = entityData.get(SPECIES);
+        return s.isEmpty() ? Looks.HUMAN : s;
+    }
+
+    public void setSpecies(@Nullable String species) {
+        entityData.set(SPECIES, species == null ? "" : species);
+    }
+
     /** The village type whose accent this person wears (#453), from their town; null or "" for none. */
     public void setVillage(@Nullable String village) {
         entityData.set(VILLAGE, village == null ? "" : village);
@@ -202,7 +230,16 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable public BlockPos home() { return home; }
 
     /** On a duty that fights: the town watch. */
-    public boolean isGuard() { return !bound && !isBaby() && Duties.is(outfit()); }
+    public boolean isGuard() { return !bound && !isBaby() && Duties.watches(outfit()); }
+
+    /**
+     * Stands and fights rather than fleeing: a guard, or a hand serving a day-hire contract (#2516), guard or companion.
+     * A hand answers whoever attacks them or their employer and, on an aggressive stance, goes after enemies
+     * ({@link HiredHands}); the town's own patrol near home stays the guards' alone.
+     */
+    public boolean fights() {
+        return isGuard() || level() instanceof ServerLevel sl && HiredHands.serving(sl.getServer(), getUUID());
+    }
 
     /** A child of the town (the ledger's {@code Townsperson#isChild}): drawn and sized as vanilla draws a baby. */
     @Override public boolean isBaby() { return entityData.get(CHILD); }
@@ -239,6 +276,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     }
 
     @Override public void choose(net.minecraft.server.level.ServerPlayer player, String option) {
+        if (watch.choose(player, option)) {   // a guard's stop holds the box, its Close included (law/watch)
+            listener = null;
+            return;
+        }
         TownTalk.choose(player, this, option);
     }
 
@@ -260,6 +301,14 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (!(level() instanceof ServerLevel server)) return InteractionResult.sidedSuccess(true);
         if (bound) {
             boundInteraction.accept(this, player);
+            return InteractionResult.sidedSuccess(false);
+        }
+        if (player instanceof net.minecraft.server.level.ServerPlayer stopped && watch.interact(stopped)) {
+            return InteractionResult.sidedSuccess(false);   // a guard stopping the wanted (law/watch)
+        }
+        // A rescued resident lodging at the Wake Hall: their board of towns to move to (#2483).
+        if (player instanceof net.minecraft.server.level.ServerPlayer lodgerHost
+                && com.cybersicilian.exile_commons.resident.Lodgings.interact(server, this, lodgerHost)) {
             return InteractionResult.sidedSuccess(false);
         }
         if (checkRefusal(server, player)) return InteractionResult.sidedSuccess(false);
@@ -285,7 +334,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 data.recordRefusal(Characters.id(player), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
             } else data.clearRefusal(Characters.id(player), t.settlement.id, getUUID());
         });
-        refusal.ifPresent(condition -> Cue.say(this, Component.literal("Waiting for: " + condition.detail())));
+        refusal.ifPresent(condition -> Cue.say(this, Component.translatable("exile_commons.refusal.waiting_for",   // as the Ledger has it (#26)
+                RefusalNotes.waitingFor(server.getServer(), new SettlementData.Refusal(getUUID(), getUUID(), condition.reasonKey(), condition.detail())))));
         return refusal.isPresent();
     }
 
@@ -323,7 +373,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 default -> conditions.add(new ServiceGate.LedgerObjective("unknown_service_gate"));
             }
         }
-        return ServiceGate.firstUnmet(conditions, context);
+        Optional<ServiceGate.Condition> unmet = ServiceGate.firstUnmet(conditions, context);
+        if (unmet.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer sp && com.cybersicilian.exile_core.skills.TradePerks
+                .waives(sp, getUUID(), unmet.get() instanceof ServiceGate.MinRelationship)) return Optional.empty();   // Trade's Beloved, Persuade (#2421)
+        return unmet;
     }
 
     // Merchant: the shop this person keeps (TownShop). Offers are priced afresh for each visit and held while it lasts.
@@ -447,6 +500,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
+        if (level() instanceof ServerLevel server) watch.tick(server);
     }
 
     @Override public boolean removeWhenFarAway(double distance) { return false; }
@@ -463,8 +517,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
         if (!village().isEmpty()) tag.putString("Village", village());
+        if (!entityData.get(SPECIES).isEmpty()) tag.putString("Species", entityData.get(SPECIES));
         if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
+        if (keepsPost) tag.putBoolean("KeepsPost", true);
         if (bed != null) tag.putLong("Bed", bed.asLong());
         if (migrationTown != null) tag.putUUID("MigrationTown", migrationTown);
     }
@@ -475,9 +531,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));
         entityData.set(VILLAGE, tag.getString("Village"));
+        entityData.set(SPECIES, tag.getString("Species"));
         residentId().map(ResidentDefinitions::get).ifPresent(this::build); // theirs to say, so never saved
         entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
+        keepsPost = tag.getBoolean("KeepsPost");
         if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));
         if (tag.hasUUID("MigrationTown")) migrateTo(tag.getUUID("MigrationTown"));
     }

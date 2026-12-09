@@ -66,6 +66,20 @@ lattice).
 Land generated before this keeps its biomes. New chunks next to old ones may change biome at the seam, as with any
 world update that changes biomes (worldgen.md § "World updates").
 
+**Measured** (`tools/worldgen/biome_audit.py --check`; effective count is the exponential of the land's biome entropy):
+
+| Export | Seed | Sea and coast | Wake | Settling | Frontier | Hardlands | Outlands | Ghosts |
+|---|---|---|---|---|---|---|---|---|
+| Before: 1 Dec 2026, no slot sharing, flat-map noise (`biome_targets.json` baseline) | | 68% | 5.8 (42% plains) | 29.4 | 43.5 | 49.2 | 55.7 | 69 |
+| Interim: 2 Dec 2026 globe export (`pack-run/globe-server`), slot sharing and the ball (#1614), before #1659's `like` rows | 1952937156 | 27% | 12.6 (lush valley 29%) | 23.4 | 35.5 | 57.1 | 51.6 | 71 (9, 12, 20, 23, 7) |
+| Target (`biome_targets.json`) | | 33% to 42% | 18+, top 15% | 30+, top 12% | 40+, top 10% | 45+, top 10% | 45+, top 10% | none |
+
+The interim run misses the Wake, Settling and Frontier counts, Wake and Settling top shares, the sea share and every
+ring's ghosts. Ghosts are counted against today's ring lists, so biomes added since the export (#1659 and later) count
+as ghosts there. Still to do in a game slot (#1653): a fresh export with this checkout, the audit, then `slot_sharing`
+tuned (`ecoregion_size`, `reach`, `most`) and the after row filled in. The Wake's count needs the new Wake biomes
+(#1661) before 18 is in reach.
+
 ## 2. Less sea, and the sea shared (#1657)
 
 Ian's call: both. Lower the sea a little and fill the rest.

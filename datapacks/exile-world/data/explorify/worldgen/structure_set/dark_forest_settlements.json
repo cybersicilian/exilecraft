@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 376.4 attempts on the ball at spacing 32: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -13,17 +13,12 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 10128856,
     "spacing": 32,
     "separation": 16,
     "spread_type": "linear",
-    "frequency": 0.8,
-    "exclusion_zone": {
-      "other_set": "minecraft:woodland_mansions",
-      "chunk_count": 16
-    },
-    "globe": "minecraft:overworld"
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:Explorify v1.6.6.mod.jar",

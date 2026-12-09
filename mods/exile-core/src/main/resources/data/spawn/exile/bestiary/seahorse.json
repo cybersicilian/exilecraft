@@ -2,7 +2,7 @@
   "entity": "spawn:seahorse",
   "kind": "critter",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "spawn:seagrass_meadow",
     "minecraft:warm_ocean",

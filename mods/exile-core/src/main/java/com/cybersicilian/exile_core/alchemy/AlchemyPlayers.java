@@ -24,11 +24,15 @@ public final class AlchemyPlayers {
     /** Whether the player has taken a perk node (e.g. "alchemy.steady_paddle"). */
     public static boolean hasPerk(ServerPlayer p, String nodeId) { return ExileSkills.has(p, nodeId); }
 
-    /** Who is steering, with Alchemy's flat bonuses read now and fixed for the brew (#744). */
+    /**
+     * Who is steering, with Alchemy's flat bonuses read now and fixed for the brew (#744), and the Cauldron perks
+     * Curdle Ward and Dead Centre (#2421).
+     */
     public static AlchemySkill.Brewer brewer(ServerPlayer p) {
         return new AlchemySkill.Brewer(level(p), hasPerk(p, "alchemy.steady_paddle"),
                 hasPerk(p, "alchemy.compound_lore"), ExileSkills.bonus(p, "alchemy.catch_radius"),
-                ExileSkills.bonus(p, "alchemy.brew_strength"));
+                ExileSkills.bonus(p, "alchemy.brew_strength"), hasPerk(p, "alchemy.curdle_ward"),
+                hasPerk(p, "alchemy.dead_centre"));
     }
 
     /** Vials one brew fills. */

@@ -179,9 +179,9 @@ add(CD + "salt_spike", "block", 0, "Grows on salt blocks", "", "mining", 1, note
 
 # ---- dishes and drinks (from the food table)
 ST = {"cooking": "farmersdelight:cooking_pot", "baking": "culturaldelights:oven", "fermenting": "brewinandchewin:keg",
-      "cutting": "farmersdelight:cutting_board", "smoking": "minecraft:smoker", "campfire_cooking": "minecraft:campfire"}
+      "cutting": "farmersdelight:cutting_board", "smoking": "smoker:smoking_station", "campfire_cooking": "minecraft:campfire"}
 GATE = {"cooking": "Cooking pot", "baking": "The oven", "fermenting": "Keg", "cutting": "Cutting board",
-        "smoking": "Smoker", "campfire_cooking": "Campfire", "smelting": "Furnace",
+        "smoking": "Smoking station", "campfire_cooking": "Campfire", "smelting": "Furnace",
         "crafting_shapeless": "Assembled from parts", "crafting_shaped": "Assembled from parts"}
 done = {r[1] for r in rows}
 for i, f in foods.items():

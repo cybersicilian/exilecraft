@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "tag": "exile_command:district_tools/road",
+      "rank": 10
+    },
+    {
+      "tag": "c:tools/shovel",
+      "rank": 5
+    }
+  ],
+  "tiers": [
+    "minecraft:dirt"
+  ]
+}

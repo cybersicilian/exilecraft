@@ -24,23 +24,31 @@ public final class Accessories {
     /**
      * Every slot kind a player has, by its Curios name: the pool, the back (pack or wings), Iron's spellbook (its mod
      * reads only its own slot), the arrow and bullet rows ({@link Ammo}), the shield, and the hidden slot a combined
-     * accessory's parts are worn in. The Linked Typewriter's slot is cut with its compat mod (Ian, 2026-11-30).
+     * accessory's parts are worn in, and the single-kind slots perks open ({@link SingleKind#SLOTS}, #265). The
+     * Linked Typewriter's slot is cut with its compat mod (Ian, 2026-11-30).
      */
     public static final Set<String> PLAYER_SLOTS =
-            Set.of(POOL, "back", "spellbook", "ammo", "bullets", SHIELD, "fused");
+            with(SingleKind.SLOTS, POOL, "back", "spellbook", "ammo", "bullets", SHIELD, "fused");
 
     /**
      * Slot kinds whose items stay out of the pool (Ian, 2026-11-30: the pool takes "any non wing, non ammo,
      * non-shield"): the back (packs and wings), the arrow and bullet rows, the shield, the hidden parts slot, and the
      * kinds whose mods read only their own slot (Iron's spellbook, Neo Vitae's sockets), where a
-     * worn item would do nothing. Blocking shields stay out by what they do, whatever their tags.
+     * worn item would do nothing, and the single-kind slots (ore and blocks are no accessories). Blocking shields stay
+     * out by what they do, whatever their tags.
      */
-    public static final Set<String> APART = Set.of("back", "spellbook", "ammo", "bullets", SHIELD,
+    public static final Set<String> APART = with(SingleKind.SLOTS, "back", "spellbook", "ammo", "bullets", SHIELD,
             "fused", "sentient_armour_socket");
     /** The pool's own names: Curios' and the Accessories Compatibility Layer's ({@code pocket}, or {@code any}). */
     public static final Set<String> POOL_NAMES = Set.of(POOL, "pocket", "any");
 
     private Accessories() {}
+
+    private static Set<String> with(Set<String> more, String... names) {
+        java.util.Set<String> all = new java.util.HashSet<>(more);
+        java.util.Collections.addAll(all, names);
+        return Set.copyOf(all);
+    }
 
     /** Whether an item made for slot kind {@code name} (a Curios or Accessories name) goes in the pool. */
     public static boolean poolTakes(String name) {

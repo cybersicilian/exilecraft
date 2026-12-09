@@ -1,6 +1,10 @@
 {
   "values": [
     "#c:rods/wooden",
-    "minecraft:bone"
+    "minecraft:bone",
+    "#exile_tinkers:carving_stock/wood_stock",
+    "#exile_tinkers:carving_stock/bone_stock",
+    "#exile_tinkers:carving_stock/hide",
+    "#exile_tinkers:carving_stock/fibre"
   ]
 }

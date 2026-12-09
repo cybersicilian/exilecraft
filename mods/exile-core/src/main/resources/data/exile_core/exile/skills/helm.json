@@ -1,6 +1,7 @@
 {
   "skill": "helm",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Helm. A ship is a boat that got ideas.",
   "trained_by": "distance steered in boats, ships and airships",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "helm.boat_ship_speed",
       "at99": 0.2,
-      "text": "boat and ship speed"
-    },
-    {
-      "stat": "helm.fuel_burned_helm",
-      "at99": 0.3,
-      "text": "less fuel burned at your helm"
+      "text": "boat and ship speed",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "steady_deck",
           "name": "Steady Deck",
           "text": "no sway or nausea aboard, in any weather",
-          "level": 15
+          "level": 5,
+          "needs": "a boat or ship",
+          "how": "Works by itself: nausea and seasickness wear off while you're aboard."
         },
         {
           "id": "ice_run",
           "name": "Ice Run",
           "text": "a boat on ice turns as sharp as on water",
-          "level": 30
+          "level": 25,
+          "needs": "a boat",
+          "how": "Steer a boat on ice and it turns as sharp as on water."
         },
         {
           "id": "man_overboard",
           "name": "Man Overboard",
           "text": "throw a lead to an ally in the water and haul them aboard",
-          "level": 50
+          "level": 40,
+          "needs": "a lead and a boat",
+          "how": "Aboard, use a lead on a player in the water: they're hauled into a free seat, or pulled to your side."
         },
         {
           "id": "hard_about",
           "name": "Hard About",
           "text": "turn a ship on the spot",
-          "level": 70
+          "level": 65,
+          "needs": "a ship",
+          "how": "Turn a ship on the spot."
         },
         {
           "id": "dark_running",
           "name": "Dark Running",
           "text": "at night with no lights lit, your ship can't be seen beyond 32 blocks",
-          "level": 90
+          "level": 90,
+          "needs": "a boat or ship",
+          "how": "Works by itself: at night, with no light in anyone's hand aboard, nothing more than 32 blocks off can see you."
         }
       ]
     }

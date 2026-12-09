@@ -1,0 +1,7 @@
+{
+  "values": [
+    {"id": "exile_frontier:splinter_matriarch", "required": false},
+    {"id": "exile_frontier:splinterling", "required": false},
+    {"id": "exile_frontier:splinter", "required": false}
+  ]
+}

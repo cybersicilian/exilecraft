@@ -3,7 +3,7 @@
   "kind": "creature",
   "act": 7,
   "habitat": [
-    "minecraft:mushroom_fields"
+    "exile_wilderness:foxfire_hollows"
   ],
   "drops": "minecraft:entities/mooshroom",
   "lore": "exile_core.bestiary.minecraft.mooshroom.lore",

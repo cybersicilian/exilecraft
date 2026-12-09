@@ -77,8 +77,10 @@ def main():
     p.add_argument("--java", default="java")
     p.add_argument("--xmx", default="8G")
     p.add_argument("--name", default="Tester")
-    p.add_argument("extra", nargs=argparse.REMAINDER)
-    a = p.parse_args()
+    # Options may come after GAME_DIR (boot-client.sh passes "GAME_DIR --xmx 4G"); an argparse.REMAINDER positional
+    # took everything after GAME_DIR, so --xmx and --name went to the game and the heap stayed 8G. Game args follow "--".
+    a, unknown = p.parse_known_args()
+    a.extra = unknown
 
     versions = os.path.join(a.mc_home, "versions")
     libdir = os.path.join(a.mc_home, "libraries")

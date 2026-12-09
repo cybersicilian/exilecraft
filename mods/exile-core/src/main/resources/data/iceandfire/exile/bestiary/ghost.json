@@ -1,0 +1,15 @@
+{
+  "entity": "iceandfire:ghost",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "iceandfire:graveyard",
+    "iceandfire:mausoleum"
+  ],
+  "drops": "iceandfire:entities/ghost",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.ghost.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.ghost.behaviour"
+}

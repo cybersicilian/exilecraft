@@ -1,0 +1,9 @@
+{
+  "_note": "The realms' toll posts (#1914, docs/realms.md R3): a process card standing by the post the first time a player looks at it or walks up to its boom (TollGate fires look).",
+  "toll_post": {
+    "trigger": "look",
+    "match": "exile_legends:toll_post|exile_legends:toll_bar",
+    "text": "exile_legends.hint.process.toll_post",
+    "tooltip": true
+  }
+}

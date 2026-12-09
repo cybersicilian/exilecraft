@@ -1,6 +1,7 @@
 {
   "skill": "under_pressure",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Under Pressure. It pushes. You push back. So far, a draw.",
   "trained_by": "pressure you live through",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "under_pressure.pressure_harm",
-      "at99": 0.4,
-      "text": "less pressure harm"
+      "at99": 0.45,
+      "text": "less pressure harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "equalise",
           "name": "Equalise",
           "text": "sneak and your ears clear, so rising fast does no harm",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and your ears clear, so rising fast does no harm."
         },
         {
           "id": "trench_legs",
           "name": "Trench Legs",
           "text": "you walk the deep floor at a land pace",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you walk the deep floor at a land pace."
         },
         {
           "id": "pass_the_air",
           "name": "Pass the Air",
           "text": "use an empty hand on an ally underwater to share your breath",
-          "level": 50
+          "level": 40,
+          "needs": "an empty hand",
+          "how": "Right-click an ally underwater with an empty hand to share your breath."
         },
         {
           "id": "tremor",
           "name": "Tremor",
           "text": "you feel big creatures move in the water",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you feel big creatures move in the water."
         },
         {
           "id": "pop_the_cork",
           "name": "Pop the Cork",
           "text": "surface fast and foes near you are thrown back",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Surface fast and foes near you are thrown back."
         }
       ]
     }

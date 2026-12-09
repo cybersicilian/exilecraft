@@ -68,13 +68,30 @@ public final class OthersBeds {
         return s.is(BlockTags.BEDS) && (!s.hasProperty(BedBlock.PART) || s.getValue(BedBlock.PART) == BedPart.HEAD);
     }
 
-    /** A townsperson lies down in this bed for the night: it is theirs for a while. */
+    /**
+     * A townsperson lies down in this bed for the night: it is theirs for a while. A bed the world was made with keeps
+     * that mark, and the night is kept on the block over it, in its room (#2784; {@link BedRights#slept}).
+     */
     public static void sleptIn(ServerLevel level, BlockPos bed) {
         LevelChunk chunk = level.getChunkAt(bed);
         Long2LongOpenHashMap beds = chunk.getData(ExileAttachments.OTHERS_BEDS);
         long until = today(level) + BedRights.SLEPT_DAYS;
-        if (beds.get(bed.asLong()) >= until) return;
-        beds.put(bed.asLong(), until);
+        long at = beds.get(bed.asLong()) == BedRights.ALWAYS ? bed.above().asLong() : bed.asLong();
+        if (beds.get(at) >= until) return;
+        beds.put(at, until);
+        chunk.setUnsaved(true);
+    }
+
+    /**
+     * A bed a town laid for itself, as a cavern room its growth dug or reopened (#2789): the town's, as one the world was
+     * made with is, so lettable and never a player's home. A night kept on the bed's own block moves above it.
+     */
+    public static void townMade(ServerLevel level, BlockPos bed) {
+        LevelChunk chunk = level.getChunkAt(bed);
+        Long2LongOpenHashMap beds = chunk.getData(ExileAttachments.OTHERS_BEDS);
+        long was = beds.put(bed.asLong(), BedRights.ALWAYS);
+        if (was == BedRights.ALWAYS) return;
+        if (was > beds.get(bed.above().asLong())) beds.put(bed.above().asLong(), was);
         chunk.setUnsaved(true);
     }
 
@@ -85,7 +102,9 @@ public final class OthersBeds {
             Pos p = room.interior().iterator().next();
             if (livedIn(level, new BlockPos(p.x(), p.y(), p.z()))) return true;
         }
-        return who != null && ExileServices.crimes().ownerOf(level, bed).filter(o -> !Characters.is(who, o)).isPresent();
+        // A housemate's building is the house's: a member may make a home in it (docs/companies.md § The house).
+        return who != null && ExileServices.crimes().ownerOf(level, bed)
+                .filter(o -> !Characters.is(who, o) && !com.cybersicilian.exile_core.company.Fellows.housemate(who, o)).isPresent();
     }
 
     /** Whether a townsperson sleeps in the bed's room, so it can't be claimed now. */

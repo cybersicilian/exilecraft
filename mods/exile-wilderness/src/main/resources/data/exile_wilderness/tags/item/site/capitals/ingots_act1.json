@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "chemlib:tin_ingot",
+      "required": false
+    },
+    {
+      "id": "create:brass_ingot",
+      "required": false
+    },
+    {
+      "id": "create:zinc_ingot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:bellbronze_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "required": false
+    },
+    {
+      "id": "pantographsandwires:graphite_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_ingot",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_ingot",
+      "required": false
+    }
+  ]
+}

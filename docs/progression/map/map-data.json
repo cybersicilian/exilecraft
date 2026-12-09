@@ -65,7 +65,7 @@
    "skill": 22,
    "band": "28–36",
    "tech": "Tinkers foundry and alloying, the forging step's quench",
-   "world": "The Descent, the only way into the Nether; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5)",
+   "world": "The Descent, the way down to the Undergarden and the Nether under it; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5)",
    "power": "",
    "storage": "Create logistics",
    "heat": "Blazing (a blaze)"
@@ -128,7 +128,7 @@
   },
   {
    "act": 9,
-   "name": "Second wave",
+   "name": "Second wave, then the Selenarch",
    "age": "Orbital Age",
    "opens": "the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall",
    "materials": "space metals, prometheum",
@@ -144,7 +144,7 @@
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
    "age": "Starfire Age",
-   "opens": "the Loom, Walker and Abbot Cores (the three war engines' drops)",
+   "opens": "the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md))",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "skill": 75,
    "band": "85–100",
@@ -170,16 +170,16 @@
    "act": 1,
    "side": true,
    "boss": "The Ooze Regent",
-   "status": "drafted (#55)",
-   "verb": "Go inside: dive into the gel to strike its regulator, out before it clenches",
-   "model": "Stepped sky-blue gel mound, brass heart, 4 blocks"
+   "status": "slice 1 built, uncompiled (#2579)",
+   "verb": "Go inside: dive into the gel to strike its nucleus, out before it clenches",
+   "model": "A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks"
   },
   {
    "rung": "2",
    "act": 2,
    "side": false,
    "boss": "The Splinter Matriarch",
-   "status": "drafted (#13)",
+   "status": "slice 1 built (#2046; arena #13)",
    "verb": "Unstring her: snap web pegs to choose her lanes, snap her strand to drop her",
    "model": "Ink-violet crystal spider, 5 blocks, multipart"
   },
@@ -188,7 +188,7 @@
    "act": 2,
    "side": true,
    "boss": "The Thrummother",
-   "status": "drafted (#53)",
+   "status": "slice 1 built, uncompiled (#2580, #2581)",
    "verb": "Read her dance: spoke and buzz count say where the swarm lands",
    "model": "Comb-crusted queen bee, 5.4 blocks long"
   },
@@ -197,9 +197,9 @@
    "act": 3,
    "side": false,
    "boss": "The Mossback Engine",
-   "status": "drafted (#13)",
-   "verb": "Lead its roll: mow the cogvines and break it on the piers",
-   "model": "Brass pill-bug machine that curls into a wheel"
+   "status": "slice 1 built, uncompiled (#2297, #2578)",
+   "verb": "Lead its burrow: plough out the cogvines and break it on the piers' footings",
+   "model": "Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels"
   },
   {
    "rung": "4",
@@ -208,14 +208,14 @@
    "boss": "The Foundry Keeper",
    "status": "built",
    "verb": "Quench it: lure it white-hot under a sluice",
-   "model": "Cast-iron furnace on legs, 3.6 blocks"
+   "model": "Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks"
   },
   {
    "rung": "5",
    "act": 5,
    "side": false,
    "boss": "The Slag Regent",
-   "status": "built (stand-in)",
+   "status": "built",
    "verb": "Choke its draught: crank the four flue dampers shut",
    "model": "Walking blast furnace, 4.4 blocks"
   },
@@ -229,6 +229,15 @@
    "model": "Brass armillary sphere, 6.5 blocks, detachable ring"
   },
   {
+   "rung": "5 side",
+   "act": 5,
+   "side": true,
+   "boss": "Anu",
+   "status": "new (2026-12-07, from Fossils and Archaeology by Ian's word; #2493)",
+   "verb": "Tip his scales: pile your blows on his heart's side until the pan grounds and spills his heart",
+   "model": "A gaunt seven-block piglin god in tar-black linen and a gold tusked mask, a balance beam across his shoulders, heart and feather in its pans"
+  },
+  {
    "rung": "6",
    "act": 6,
    "side": false,
@@ -236,6 +245,24 @@
    "status": "new (vanilla rework)",
    "verb": "Pass the noise: choose who is loud and who is silent",
    "model": "Vanilla Warden rig at 1.25, bone plates, Echo Heart"
+  },
+  {
+   "rung": "6 side",
+   "act": 6,
+   "side": true,
+   "boss": "The Dread Lich",
+   "status": "new (2026-12-06, from Ice and Fire by Ian's word; #2536)",
+   "verb": "Close the lid on him: he re-forms from one of nine graves, and a closed lid leaves him spent",
+   "model": "A hunched five-block skeleton in rotted linen, black-iron ribs, a cold-blue flame for a face, a lantern staff"
+  },
+  {
+   "rung": "6 side",
+   "act": 6,
+   "side": true,
+   "boss": "The Dread Queen",
+   "status": "new (2026-12-06, from Ice and Fire by Ian's word; #2537)",
+   "verb": "Unhorse her standards: four riders carry her colours, and she is Commanding while any flies",
+   "model": "A tall pale queen in black with an iron crown on a dread-stone throne, four knights on black horses carrying banners"
   },
   {
    "rung": "7",
@@ -265,31 +292,58 @@
    "model": "Violet gel cube under an enamel veil"
   },
   {
-   "rung": "9",
+   "rung": "9 side",
    "act": 9,
-   "side": false,
-   "boss": "The Siege Loom",
-   "status": "new",
-   "verb": "Edit its pattern: plug the punched card's holes before it is read",
-   "model": "Bridge-crane loom, 25-block beam"
+   "side": true,
+   "boss": "Vohr Ym Terat",
+   "status": "slice 1 built (#2069); placement Ian's (#2068)",
+   "verb": "Move the light: her reap falls along her shadow, so set the light that throws it off your friends",
+   "model": "Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe"
   },
   {
    "rung": "9",
    "act": 9,
    "side": false,
-   "boss": "The Cannon Walker",
-   "status": "new",
-   "verb": "Get under the guns: cover to cover into its dead zone",
-   "model": "Heron-legged gun deck, 8 blocks tall"
+   "boss": "The Sapper Leviathan",
+   "status": "new (2026-12-03, replaces the Siege Loom by Ian's card)",
+   "verb": "Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach",
+   "model": "An armoured living worm, bronze rings over oxblood flesh, chained in its stall, 48 blocks"
   },
   {
    "rung": "9",
    "act": 9,
    "side": false,
-   "boss": "The Drill Abbot",
-   "status": "new",
-   "verb": "Dig in: trench the spoil deck so its Undercut stalls in the floor",
-   "model": "Hooded monk on treads with a cone drill"
+   "boss": "The Crane Foreman",
+   "status": "new (2026-12-03, replaces the Cannon Walker)",
+   "verb": "Knot its booms: each head hunts whoever it chalked, so swap sides and make two strikes cross",
+   "model": "A blued-black crane on four outriggers, five arms each a tool in its own enamel, one amber lamp, 12 blocks"
+  },
+  {
+   "rung": "9",
+   "act": 9,
+   "side": false,
+   "boss": "The Iron Harrier",
+   "status": "new (2026-12-03, replaces the Drill Abbot)",
+   "verb": "Make it stall: get a quarry above its stall line and it climbs until its wings lose the air",
+   "model": "A barn-sized iron ornithopter on four sail-wings, 16 of wingspan"
+  },
+  {
+   "rung": "9 age",
+   "act": 9,
+   "side": false,
+   "boss": "The Selenarch",
+   "status": "new (2026-12-05, Act 9's own boss by Ian's card; #2290)",
+   "verb": "Drive it over the edge: push it while it is light (airborne or skidding) off the Shelf's Lip, and each fall breaks a plate",
+   "model": "A colossal lunar ram, anorthosite plates and ringed impact-glass horns, 9 blocks at the shoulder"
+  },
+  {
+   "rung": "9 side",
+   "act": 9,
+   "side": true,
+   "boss": "The Concord Engine",
+   "status": "to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's",
+   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card)",
+   "model": "The Walker, the Abbot and the Loom coupled, 12.3 blocks"
   },
   {
    "rung": "10 Reach",
@@ -335,6 +389,15 @@
    "status": "new",
    "verb": "Carry the stars home against its pull while the group covers",
    "model": "24-block Nullium cube, star of rays, 40 blocks"
+  },
+  {
+   "rung": "10 Core",
+   "act": 10,
+   "side": false,
+   "boss": "Kaplan, Lieutenant of Einhar",
+   "status": "arena built; fight slice 1 (floor, stride, lines, Fall, Climb, Felling Stroke) #1942; look #2067",
+   "verb": "Drop the floor under him: cut out the keys of the bays under his feet (one brings him low, both drop him), and lose that floor",
+   "model": "Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 38 blocks (as his colossi), axe, hand and clamp attacking at once"
   },
   {
    "rung": "10 Afterlight",
@@ -424,8 +487,8 @@
   {
    "act": 7,
    "label": "7 The Wither",
-   "Melee (and Sentinel)": "◇ Starsteel spends Resonance",
-   "Ranged (and Trapper, Rogue)": "✚ Wireless resupply",
+   "Melee (and Sentinel)": "◇ Starsteel spends Resonance; ✚ Flail",
+   "Ranged (and Trapper, Rogue)": "✚ Repeater; ✚ Wireless resupply",
    "Magic (and Healer)": "◇ legendary ink, Starcharm; trophy ✚ Starheart focus (Healer)",
    "Summoning (and Bard)": "◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here)"
   },
@@ -845,7 +908,7 @@
    "material": "Bronze",
    "act": 3,
    "acts": "3",
-   "role": "Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can)",
+   "role": "The Electric Age's core material (ages.md). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can)",
    "where": "gear, machine",
    "status": "ok (C2, C16 applied)"
   },
@@ -893,8 +956,8 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths)",
-   "where": "world",
+   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "where": "machine, world",
    "status": "ok (#621)"
   },
   {
@@ -1013,7 +1076,7 @@
    "material": "Cobalt",
    "act": 5,
    "acts": "5",
-   "role": "Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12)",
+   "role": "The Alloy Age's core material (ages.md): the base metal of the Nether alloys (manyullyn, hepatizon). Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12)",
    "where": "gear, world",
    "status": "ok (C12 applied)"
   },
@@ -1426,6 +1489,46 @@
    "status": "ok"
   },
   {
+   "material": "Fluorite",
+   "act": 1,
+   "acts": "1, 8",
+   "role": "Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2)",
+   "where": "alchemy (reagent)",
+   "status": "ok"
+  },
+  {
+   "material": "Depleted uranium",
+   "act": 8,
+   "acts": "8",
+   "role": "Fertile matrix for plutonium: the enrichment cascade's tails (#2523) are U-238, which becomes and carries plutonium fuel. The RBMK's U-238 breeder rod (2 depleted uranium) catches neutrons of any speed and comes out as a MOX rod; the MOX rod itself is plutonium in a depleted-uranium matrix; PUREX gives a spent MOX rod's depleted uranium back (#2775, #2805, #2763). Thorium breeds the other product (U-233, slow neutrons only); shielding stays lead's and casing steel's",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Thorium",
+   "act": 8,
+   "acts": "8",
+   "role": "Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel",
+   "where": "machine",
+   "status": "open: no thorium road (New Age's ore was cut); Ian's call, #2782"
+  },
+  {
+   "material": "Beryllium",
+   "act": 8,
+   "acts": "8-9",
+   "role": "Neutron reflector: it sends neutrons back into a core (the RBMK's reflector columns) and is the (alpha, n) target of the Ra-Be and Po-Be source rods that start a cold core or a pile (#2525, #2526). Its isolation from beryl is Act 9 (materials.csv)",
+   "where": "machine",
+   "status": "open: the reflector and sources need it at Act 8, before beryl is isolated; #2782"
+  },
+  {
+   "material": "Zirconium",
+   "act": 8,
+   "acts": "8",
+   "role": "Cladding: the tube that stands between fuel and water, transparent to neutrons (fuel rods). Not lead's shielding or steel's casing",
+   "where": "machine",
+   "status": "designed: no recipe takes it and no road makes it from zircon yet; #2782"
+  },
+  {
    "material": "Duratium",
    "act": 8,
    "acts": "8",
@@ -1488,6 +1591,54 @@
    "role": "Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade",
    "where": "machine",
    "status": "ok (C7 applied)"
+  },
+  {
+   "material": "Dragon bone (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead)",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
+   "material": "Dragon scale (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
+   "material": "Sea serpent scale (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
+   "material": "Gravewax (Dread Lich)",
+   "act": 6,
+   "acts": "6",
+   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`)",
+   "where": "gear",
+   "status": "designed (#2536)"
+  },
+  {
+   "material": "Dreadvelvet (Dread Queen)",
+   "act": 6,
+   "acts": "6",
+   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`)",
+   "where": "gear",
+   "status": "designed (#2537)"
+  },
+  {
+   "material": "Moonhorn",
+   "act": 9,
+   "acts": "9",
+   "role": "Unmoored: a hit on anything off the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. The Selenarch's drop, its lesson as a trait (`docs/bosses/26-selenarch.md`). Not Heavyweight's Wrecking (shove into a wall), gravitite's Uplift (the launch, which it pays off) or lead's mass; the boss's material, not Act 9's core (tungsten)",
+   "where": "gear",
+   "status": "ok (#2290)"
   },
   {
    "material": "Titanium, iridium, helium",
@@ -2495,11 +2646,6 @@
      "what": "nickel plates in the constructor, merger and grid interface"
     },
     {
-     "to": "satiscraftory:lanes",
-     "via": "material",
-     "what": "titanium plates in the lane belt Mk3 (Act 9)"
-    },
-    {
      "to": "minetorio:dimension",
      "via": "material",
      "what": "nickel and silicon in the gate"
@@ -3206,7 +3352,7 @@
     {
      "to": "create_things_and_misc:decor",
      "via": "part",
-     "what": "andesite alloy in the wood sails"
+     "what": "andesite casing in the casing trapdoors"
     },
     {
      "to": "createcobblestone:generator",
@@ -3472,9 +3618,29 @@
      "what": "belts, funnels and pipes reach through the shell's ports"
     },
     {
+     "to": "exile_core:beam_work",
+     "via": "host",
+     "what": "the depot or belt the item rides on, which the beam crosses"
+    },
+    {
+     "to": "exile_core:belt_pulleys",
+     "via": "host",
+     "what": "fitted to a Create belt in place of an end pulley"
+    },
+    {
      "to": "manifold:container",
      "via": "carry",
      "what": "Create funnels, chutes and belts move items in and out"
+    },
+    {
+     "to": "manifold:machines",
+     "via": "carry",
+     "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "carry",
+     "what": "its output leaves through Create funnels, belts and arms at its ports (#2369)"
     }
    ]
   },
@@ -3731,23 +3897,23 @@
    "family": "create-core",
    "mod": "create_things_and_misc",
    "modName": "Create: Misc and Things",
-   "name": "Wood sails, casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes",
+   "name": "Casing trapdoors, brass bricks and tiles, sturdy sheet blocks, train signs, neon tubes",
    "pillar": "build",
    "act": 0,
-   "role": "Industrial decor in Create's materials: windmill sails in every wood, casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
+   "role": "Industrial decor in Create's materials: casing trapdoors, brass and sturdy-sheet blocks, rail signs and neon.",
    "gap": "",
    "takes": [
     {
      "from": "create:kinetics",
      "via": "part",
-     "what": "andesite alloy in the wood sails",
+     "what": "andesite casing in the casing trapdoors",
      "known": true,
      "optional": false
     },
     {
      "from": "minecraft:wood",
      "via": "material",
-     "what": "planks for the sails",
+     "what": "wooden trapdoors under the casing trapdoors",
      "known": true,
      "optional": false
     }
@@ -4427,6 +4593,11 @@
      "to": "fruitsdelight:orchard",
      "via": "hook",
      "what": "each fruit tree is a Dynamic Trees species of its rootstock's family (#812)"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "each kept tree a species of its stock's family"
     },
     {
      "to": "dynamictreesplus:plants",
@@ -5511,6 +5682,26 @@
      "what": "calories and spoilage"
     },
     {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
      "to": "farm_and_charm:kitchen",
      "via": "hook",
      "what": "calories and spoilage"
@@ -6132,6 +6323,11 @@
      "what": "Smithing"
     },
     {
+     "to": "exile_wilderness:gardens",
+     "via": "hook",
+     "what": "foraging one trains Farming"
+    },
+    {
      "to": "exile_genomics:crop_genetics",
      "via": "gate",
      "what": "Farming 30 for carried alleles and vigor, 60 for true-bred"
@@ -6300,6 +6496,21 @@
      "to": "farmers_spell:gluttony",
      "via": "gate",
      "what": "Cooking 15, Channeling"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "harvesting trains Farming"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "gate",
+     "what": "Cooking 5"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "gate",
+     "what": "Cooking 10"
     },
     {
      "to": "tconstruct:tools",
@@ -7135,6 +7346,16 @@
      "what": "a kitchen station (exile:kitchen); the grill is iron at the workbench"
     },
     {
+     "to": "pamhc2foodcore:dishes",
+     "via": "gate",
+     "what": "the prep table owns grid dishes"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "gate",
+     "what": "the prep table"
+    },
+    {
      "to": "tconstruct:tools",
      "via": "gate",
      "what": "part builder, tinker station and pattern at the workbench"
@@ -7568,6 +7789,16 @@
      "to": "dropthemeat:meat",
      "via": "gate",
      "what": "Systema class and order pick the cut"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "a Systema name for every plant"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "a Systema name for every tree"
     }
    ]
   },
@@ -7786,7 +8017,7 @@
    "name": "The Sunken Foundry and the Descent",
    "pillar": "explore",
    "act": 0,
-   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether.",
+   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574).",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -7799,6 +8030,11 @@
      "to": "exile_frontier:bosses",
      "via": "place",
      "what": "boss halls"
+    },
+    {
+     "to": "undergarden:dimension",
+     "via": "gate",
+     "what": "the Descent lands here once the Foundry Keeper falls (Act 4)"
     },
     {
      "to": "minecraft:nether",
@@ -8104,6 +8340,47 @@
      "to": "exile_frontier:bosses",
      "via": "gate",
      "what": "gear good enough to win"
+    }
+   ]
+  },
+  {
+   "id": "exile_wilderness:gardens",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Wild gardens",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Forage a wild garden: one bush whose kind (windy, shaded, soggy, frost, arid, tropical) follows the biome, ripe in its local seasons; use it for that garden's seeds and crops, and from the Frontier out a second pool of rarer ones. Replaces HarvestCraft 2's six gardens (#2494).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terralith:biomes",
+     "via": "place",
+     "what": "biome tags pick the garden's kind",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "hook",
+     "what": "foraging one trains Farming",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "pamhc2crops:crops",
+     "via": "material",
+     "what": "the garden crops and their seeds",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2crops:crops",
+     "via": "place",
+     "what": "their seeds are foraged from wild gardens"
     }
    ]
   },
@@ -10124,11 +10401,6 @@
      "to": "satiscraftory:power",
      "via": "hook",
      "what": "the engine's power grid"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "hook",
-     "what": "lanes are engine components"
     }
    ]
   },
@@ -11731,11 +12003,6 @@
      "what": "vanilla items placed in the world"
     },
     {
-     "to": "undergarden:dimension",
-     "via": "place",
-     "what": "deepslate masonry for the portal frame, mined below the deep mine"
-    },
-    {
      "to": "minecraft:building",
      "via": "material",
      "what": "stone, clay, sand, copper"
@@ -11852,7 +12119,7 @@
     {
      "to": "create_things_and_misc:decor",
      "via": "material",
-     "what": "planks for the sails"
+     "what": "wooden trapdoors under the casing trapdoors"
     },
     {
      "to": "createbiomass:biofuel",
@@ -12354,6 +12621,114 @@
      "to": "minersdelight:cave_larder",
      "via": "material",
      "what": "tentacles (#c:foods/tentacles) in baked tentacles, takoyaki and the squid sandwich"
+    }
+   ]
+  },
+  {
+   "id": "pamhc2crops:crops",
+   "family": "food",
+   "mod": "pamhc2crops",
+   "modName": "Pam's HarvestCraft 2 - Crops",
+   "name": "The crops the pack lacked",
+   "pillar": "settle",
+   "act": 0,
+   "role": "Forty-two crops no other mod grows (amaranth to zucchini), planted from seed and foraged from wild gardens; its other thirty-six crops merge into the pack's own through c:crops and c:seeds tags (#2494).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_wilderness:gardens",
+     "via": "place",
+     "what": "their seeds are foraged from wild gardens",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "sereneseasons:seasons",
+     "via": "hook",
+     "what": "each crop grows in its seasons",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:taxonomy",
+     "via": "hook",
+     "what": "a Systema name for every plant",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "hook",
+     "what": "harvesting trains Farming",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_wilderness:gardens",
+     "via": "material",
+     "what": "the garden crops and their seeds"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "material",
+     "what": "its crops, by c: tags"
+    }
+   ]
+  },
+  {
+   "id": "pamhc2trees:fruit",
+   "family": "food",
+   "mod": "pamhc2trees",
+   "modName": "Pam's HarvestCraft 2 - Trees",
+   "name": "Fruit trees settled per fruit",
+   "pillar": "settle",
+   "act": 0,
+   "role": "Twenty-one fruits and spices the orchard lacked (apricot to vanilla), on trees becoming Dynamic Trees species on another wood's stock (#2522); twenty-six more merge into Fruits Delight's fruit, Garnished's nuts and the pack's own.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "dynamictrees:trees",
+     "via": "hook",
+     "what": "each kept tree a species of its stock's family",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "sereneseasons:seasons",
+     "via": "hook",
+     "what": "each tree fruits in one season",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:taxonomy",
+     "via": "hook",
+     "what": "a Systema name for every tree",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "material",
+     "what": "its fruit, by c: tags"
     }
    ]
   },
@@ -12940,6 +13315,16 @@
      "to": "fruitsdelight:orchard",
      "via": "hook",
      "what": "each tree sets fruit in one season"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "each crop grows in its seasons"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "each tree fruits in one season"
     },
     {
      "to": "dynamictrees:trees",
@@ -13777,6 +14162,11 @@
      "to": "exile_wilderness:redwoods",
      "via": "place",
      "what": "the biome map"
+    },
+    {
+     "to": "exile_wilderness:gardens",
+     "via": "place",
+     "what": "biome tags pick the garden's kind"
     },
     {
      "to": "alexsmobs:creatures",
@@ -15468,6 +15858,11 @@
      "what": "iron sheet in corrugated metal, copper nuggets in the copper light (Act 1)"
     },
     {
+     "to": "exile_core:belt_pulleys",
+     "via": "material",
+     "what": "brass and Create's casing"
+    },
+    {
      "to": "exile_tinkers:modifiers",
      "via": "material",
      "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks"
@@ -17001,7 +17396,7 @@
     {
      "to": "via_romana:roads",
      "via": "hook",
-     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)"
+     "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"
     }
    ]
   },
@@ -17922,7 +18317,7 @@
    "name": "Research: labs, kits and the tech tree",
    "pillar": "make",
    "act": 1,
-   "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from lanes or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
+   "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from Create belts or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
    "gap": "#1145",
    "takes": [
     {
@@ -18280,6 +18675,61 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "pamhc2foodcore:dishes",
+   "family": "food",
+   "mod": "pamhc2foodcore",
+   "modName": "Pam's HarvestCraft 2 - Food Core",
+   "name": "Staple dishes the Delights lack",
+   "pillar": "survive",
+   "act": 1,
+   "role": "Its dishes where no Delight makes the same one, at the prep table, with nine utensils kept as grid tools; ninety-six duplicates cut into the kept dish.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "pamhc2crops:crops",
+     "via": "material",
+     "what": "its crops, by c: tags",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "pamhc2trees:fruit",
+     "via": "material",
+     "what": "its fruit, by c: tags",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the prep table owns grid dishes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 5",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "part",
+     "what": "its staples and utensils"
+    }
+   ]
   },
   {
    "id": "pantographsandwires:graphite",
@@ -19152,7 +19602,7 @@
     {
      "to": "satiscraftory:power",
      "via": "material",
-     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner; rubber on the lane belt Mk2"
+     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner"
     },
     {
      "to": "minetorio:turrets",
@@ -19305,10 +19755,10 @@
    "family": "vehicles",
    "mod": "via_romana",
    "modName": "Via Romana",
-   "name": "Charted roads, signpost fast travel and the road map",
+   "name": "Charted roads, coach stops and the road map",
    "pillar": "move",
    "act": 1,
-   "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map, link signposts, and fast-travel between them only along roads; towns' own roads are charted onto it and traders walk them.",
+   "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map; towns' own roads are charted onto it, traders walk them, and a town road's signpost is a coach stop (a fare to any town the roads reach, Ian 2026-12-05: no fast travel by sign).",
    "gap": "",
    "takes": [
     {
@@ -19328,7 +19778,7 @@
     {
      "from": "exile_commons:towns",
      "via": "hook",
-     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)",
+     "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)",
      "known": true,
      "optional": false
     }
@@ -20409,6 +20859,48 @@
    "feeds": []
   },
   {
+   "id": "pamhc2foodextended:dishes",
+   "family": "food",
+   "mod": "pamhc2foodextended",
+   "modName": "Pam's HarvestCraft 2 - Food Extended",
+   "name": "The long dish list",
+   "pillar": "survive",
+   "act": 2,
+   "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table from Cooking 10.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "pamhc2foodcore:dishes",
+     "via": "part",
+     "what": "its staples and utensils",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the prep table",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 10",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "satiscraftory:build_gun",
    "family": "factory-sim",
    "mod": "satiscraftory",
@@ -20454,11 +20946,6 @@
      "to": "satiscraftory:power",
      "via": "gate",
      "what": "placed with the build gun for Act 6 materials"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "gate",
-     "what": "placed with the build gun for Act 7-9 materials"
     }
    ]
   },
@@ -20905,7 +21392,7 @@
     {
      "to": "satiscraftory:miner",
      "via": "material",
-     "what": "steel plates in the miner, the biomass burner and the lane belt Mk1"
+     "what": "steel plates in the miner and the biomass burner"
     },
     {
      "to": "minetorio:floors",
@@ -20971,11 +21458,6 @@
      "to": "ae2:network",
      "via": "material",
      "what": "steel in the inscriber and charger"
-    },
-    {
-     "to": "undergarden:dimension",
-     "via": "material",
-     "what": "#c:ingots/steel in the Catalyst (Act 4)"
     },
     {
      "to": "createbigcannons:artillery",
@@ -22445,6 +22927,11 @@
      "what": "FE from the first electricity"
     },
     {
+     "to": "exile_core:belt_pulleys",
+     "via": "power",
+     "what": "the drive pulley's wire (Act 3)"
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "part",
      "what": "a capacitor and copper wire"
@@ -22845,6 +23332,48 @@
      "what": "a Create item vault (Act 3)",
      "known": true,
      "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "exile_core:belt_pulleys",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "The one belt's grades: drive pulley, beam pulley, Lumen Lens",
+   "pillar": "store",
+   "act": 3,
+   "role": "Graded upgrades on Create's belt, up the power ladder (docs/plans/one-belt.md, #2369): the drive pulley drives a belt from a wire with speed control (Act 3), the beam pulley from a laser where no wire reaches (Act 7), the Lumen Lens carries anything through open space (Act 9).",
+   "gap": "#2383",
+   "takes": [
+    {
+     "from": "create:logistics",
+     "via": "host",
+     "what": "fitted to a Create belt in place of an end pulley",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "brass and Create's casing",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "power",
+     "what": "the drive pulley's wire (Act 3)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)",
+     "known": true,
+     "optional": true
     }
    ],
    "feeds": []
@@ -25457,20 +25986,13 @@
    "name": "The Undergarden",
    "pillar": "explore",
    "act": 4,
-   "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered through a deepslate-brick portal lit with a steel Catalyst; its rot is the hazard its utherium answers.",
+   "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered by the Descent (no portal is lit; #1573); its rot is the hazard its utherium answers.",
    "gap": "",
    "takes": [
     {
-     "from": "alloyed:alloys",
-     "via": "material",
-     "what": "#c:ingots/steel in the Catalyst (Act 4)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "minecraft:terrain",
-     "via": "place",
-     "what": "deepslate masonry for the portal frame, mined below the deep mine",
+     "from": "exile_frontier:foundry",
+     "via": "gate",
+     "what": "the Descent lands here once the Foundry Keeper falls (Act 4)",
      "known": true,
      "optional": false
     }
@@ -27121,6 +27643,13 @@
      "optional": false
     },
     {
+     "from": "manifold:machines",
+     "via": "carry",
+     "what": "a constructor's output",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "create:logistics",
      "via": "carry",
      "what": "Create funnels, chutes and belts move items in and out",
@@ -27147,11 +27676,6 @@
      "to": "manifold:machines",
      "via": "carry",
      "what": "inputs from a container"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "carry",
-     "what": "items from a container"
     }
    ]
   },
@@ -27297,7 +27821,14 @@
     {
      "from": "alloyed:alloys",
      "via": "material",
-     "what": "steel plates in the miner, the biomass burner and the lane belt Mk1",
+     "what": "steel plates in the miner and the biomass burner",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "carry",
+     "what": "its output leaves through Create funnels, belts and arms at its ports (#2369)",
      "known": true,
      "optional": false
     }
@@ -27305,11 +27836,6 @@
    "feeds": [
     {
      "to": "manifold:container",
-     "via": "carry",
-     "what": "a miner's output"
-    },
-    {
-     "to": "satiscraftory:lanes",
      "via": "carry",
      "what": "a miner's output"
     }
@@ -27364,7 +27890,7 @@
     {
      "from": "tfmg:industry",
      "via": "material",
-     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner; rubber on the lane belt Mk2",
+     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner",
      "known": true,
      "optional": false
     }
@@ -27922,6 +28448,34 @@
    "feeds": []
   },
   {
+   "id": "exile_core:beam_work",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Beam processing",
+   "pillar": "power",
+   "act": 7,
+   "role": "A laser beam works the items in its path (#1345): exile_core:beam recipes cut or engrave them (AE2 silicon into Oritech wafers), else it blasts them by their smelting recipes; on a Create depot, on a belt or lying on the ground, 5,000 FE (500 kJ) an item, one at a time, and the beam goes on to its target. Precision and range, not bulk: the fan keeps bulk cooking.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "host",
+     "what": "the depot or belt the item rides on, which the beam crosses",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "extendedae:addons",
    "family": "storage",
    "mod": "extendedae",
@@ -28057,9 +28611,9 @@
      "optional": false
     },
     {
-     "from": "satiscraftory:lanes",
+     "from": "create:logistics",
      "via": "carry",
-     "what": "inputs and outputs on lane belts",
+     "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)",
      "known": true,
      "optional": false
     },
@@ -28080,7 +28634,7 @@
    ],
    "feeds": [
     {
-     "to": "satiscraftory:lanes",
+     "to": "manifold:container",
      "via": "carry",
      "what": "a constructor's output"
     }
@@ -28457,9 +29011,14 @@
      "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
     },
     {
-     "to": "satiscraftory:lanes",
-     "via": "material",
-     "what": "plastic in every lane belt"
+     "to": "exile_core:beam_work",
+     "via": "power",
+     "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"
+    },
+    {
+     "to": "exile_core:belt_pulleys",
+     "via": "power",
+     "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
     },
     {
      "to": "minetorio:capsules",
@@ -28729,75 +29288,6 @@
     }
    ],
    "feeds": []
-  },
-  {
-   "id": "satiscraftory:lanes",
-   "family": "factory-sim",
-   "mod": "satiscraftory",
-   "modName": "Satiscraftory",
-   "name": "Lane belts Mk1-3, splitters and mergers",
-   "pillar": "store",
-   "act": 7,
-   "role": "Simulated long-haul throughput from Act 7 (Create's belts before): two lanes at a measured rate that keep moving while unloaded; Manifold's splitters and mergers route them.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "manifold:engine",
-     "via": "hook",
-     "what": "lanes are engine components",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "satiscraftory:build_gun",
-     "via": "gate",
-     "what": "placed with the build gun for Act 7-9 materials",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:machines",
-     "via": "material",
-     "what": "plastic in every lane belt",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "satiscraftory:miner",
-     "via": "carry",
-     "what": "a miner's output",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "manifold:machines",
-     "via": "carry",
-     "what": "a constructor's output",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "manifold:container",
-     "via": "carry",
-     "what": "items from a container",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "chemlib:elements",
-     "via": "material",
-     "what": "titanium plates in the lane belt Mk3 (Act 9)",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "manifold:machines",
-     "via": "carry",
-     "what": "inputs and outputs on lane belts"
-    }
-   ]
   },
   {
    "id": "tlc:castle",
@@ -30485,7 +30975,19 @@
     "gate": "Foundry Keeper; obsidian",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Dress stone in bulk: a stoneworks yard, a crusher bed, saw and mason tables driven by rotation, cuts rubble into bricks, polished stone or tiles by the stack for towns and roads.",
+      "materials": [],
+      "gate": "A bed, a mechanical saw and two mason tables on an andesite-casing frame, a shaft behind the saw, struck with any hammer",
+      "by": [
+       "minecraft:building",
+       "create:kinetics"
+      ],
+      "status": "wired",
+      "issue": "#2358"
+     }
+    ]
    },
    "5": {
     "verb": "Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there.",
@@ -30607,7 +31109,7 @@
     "also": null
    },
    "4": {
-    "verb": "Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst.",
+    "verb": "Cross into other worlds: the Descent opens the Undergarden, whose floor leads on to the Nether, and a Scorchsteel ingot opens the Twilight Forest.",
     "materials": [
      "cloggrum"
     ],
@@ -30731,7 +31233,7 @@
      "verdigris"
     ],
     "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30821,7 +31323,7 @@
      "elementium"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30852,7 +31354,7 @@
      "diamond"
     ],
     "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
-    "status": "designed",
+    "status": "built",
     "issue": "#934",
     "also": null
    },
@@ -30862,7 +31364,7 @@
      "enderite"
     ],
     "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30879,7 +31381,7 @@
     ]
    },
    "9": {
-    "verb": "Break the war engines: the Second Starfall brings the Siege Loom (plug its card), the Cannon Walker (get under the guns) and the Drill Abbot (dig in), and their metals come only from the wrecks: engine bronze, gunmetal and drill carbide.",
+    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
     "materials": [
      "engine bronze",
      "gunmetal",
@@ -30888,7 +31390,17 @@
     "gate": "the Second Starfall; Smithing 65",
     "status": "designed",
     "issue": "#563",
-    "also": null
+    "also": [
+     {
+      "verb": "Drive the Selenarch over the edge: on the Moon the colossal ram is light, so push it off the observatory Shelf while it is airborne or skidding; each fall breaks a plate, and its Lodestar opens Act 10. Moonhorn, its material, strikes harder at anything off the ground (Unmoored).",
+      "materials": [
+       "Moonhorn"
+      ],
+      "status": "designed",
+      "issue": "#2290",
+      "notes": "Act 9's own boss by Ian's card, 2026-12-05 (docs/bosses/ages.md, docs/bosses/26-selenarch.md)."
+     }
+    ]
    },
    "10": {
     "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
@@ -30919,7 +31431,7 @@
     ],
     "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
     "status": "wired",
-    "issue": "#736",
+    "issue": "#1528",
     "also": [
      {
       "verb": "Brew on the cauldron map: grind, stir, ladle and pump heat to land the marker on an effect over the water, brine and milk maps; a pinch of salt (saltpeter, sea or rock salt, alum) turns the marker, black powder makes a brew splash, beeswax seals it.",
@@ -30943,7 +31455,7 @@
     ],
     "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
     "status": "wired",
-    "issue": "#736",
+    "issue": "#1528",
     "also": [
      {
       "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed redstone ore, roasted in the retort) makes a flask act at once.",
@@ -30988,8 +31500,9 @@
        "exile_core:alchemy",
        "create:processing"
       ],
-      "status": "designed",
-      "issue": "#1082"
+      "status": "built",
+      "issue": "#1082",
+      "notes": "alchemy/BasinBrews: a card in a heated basin with a bucket of its base, its makings and a bottle a dose brews as a novice, 8 ticks a step, no XP; BasinBrewsGameTest. Not yet compiled or booted (2026-12-06)."
      }
     ]
    },
@@ -31151,7 +31664,7 @@
      "bone"
     ],
     "gate": "Splinter Matriarch (Act 2); lead from TFMG's deposits; a heated mixer",
-    "status": "designed",
+    "status": "built",
     "issue": "#1078",
     "also": null
    },
@@ -31236,6 +31749,30 @@
       ],
       "status": "built",
       "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+     },
+     {
+      "verb": "Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill.",
+      "materials": [],
+      "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
+      "by": [
+       "oritech:power",
+       "oritech:deep_drill"
+      ],
+      "status": "wired",
+      "issue": "#2347"
+     },
+     {
+      "verb": "Cure plantation latex into plastic: a formed latex works sets tapped latex with water in its coagulation tank, dries the batches on its racks and presses them into plastic sheets, a second road to plastic beside the oil refinery.",
+      "materials": [
+       "rubber"
+      ],
+      "gate": "A casing line with a cauldron tank, fence racks, a Create press over a depot, a water tank and two barrels, struck with any hammer; latex from rubber taps",
+      "by": [
+       "exile_core:stations",
+       "oritech:power"
+      ],
+      "status": "wired",
+      "issue": "#2351"
      }
     ]
    },
@@ -31357,7 +31894,7 @@
     "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
     "materials": [],
     "gate": "The Warden (Act 6); Agility 40",
-    "status": "wired",
+    "status": "built",
     "issue": "#933",
     "also": null
    },
@@ -31452,7 +31989,21 @@
     "gate": "Foundry Keeper (Act 4): blazes in the Nether",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Make gas from rot: a sealed iron biogas digester turns night soil, rot and scraps into methane in its dome for burners and engines, and its sludge into bone meal.",
+      "materials": [
+       "iron"
+      ],
+      "gate": "A 3x3x4 iron tank with a barrel hatch, a Create fluid tank dome and a barrel outlet, struck with any hammer",
+      "by": [
+       "create:fluids",
+       "chemlib:elements"
+      ],
+      "status": "wired",
+      "issue": "#2356"
+     }
+    ]
    },
    "5": {
     "verb": "Burn where fire won't: in the Aether every flame is snuffed, so ambrosium is the one light and fuel there (ambrosium torches, the Incubator).",
@@ -31495,7 +32046,8 @@
        "oritech:machines"
       ],
       "status": "designed",
-      "issue": "#1516"
+      "issue": "#1516",
+      "notes": "Blocked (6 Dec 2026): no ruby or sapphire exists in the pack yet; they come with the gem roster (#1517) and the lapidary wheel that grinds the rod (#683). Default for when they land: the ruby rod joins the laser arm's recipe, and sapphire glass replaces #c:glass_blocks and #c:glass_panes in #oritech:laser_passthrough, so a beam cuts ordinary glass and only a sapphire window lets it into a sealed room (as real high-power lasers use sapphire windows)."
      }
     ]
    },
@@ -31506,9 +32058,19 @@
      "lead"
     ],
     "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": [
+     {
+      "verb": "Enrich the fuel: uranium leached to yellowcake, fluorinated to UF6 with hydrogen fluoride distilled off fluorite, and spun a grade a pass through centrifuges piped in a row, to reactor grade for the reactor's pellets.",
+      "materials": [
+       "fluorite"
+      ],
+      "gate": "Act 8; Chemistry 55 at the Chemist's lab, Oritech's centrifuge with its fluid addon",
+      "status": "wired",
+      "issue": "#2523",
+      "notes": "HBM's Nuclear Tech port, slice 1 (mods/hbm-ntm, docs/plans/hbm-port.md keep rows 1-3). Code uncompiled, sprites placeholders."
+     },
      {
       "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
       "materials": [
@@ -31579,7 +32141,19 @@
     "gate": "Mossback Engine; bronze",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Take a herd's produce without slaughter: a milking parlour, a stall row with feeding troughs, a pail rack and a creep gate, milks, clips and gathers eggs from the animals that ate today and puts the young out.",
+      "materials": [],
+      "gate": "A stall row with three feeding troughs, a barrel rack and a fence gate, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "animal_feeding_trough:trough"
+      ],
+      "status": "wired",
+      "issue": "#2350"
+     }
+    ]
    },
    "4": {
     "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
@@ -31589,7 +32163,19 @@
     "gate": "Foundry Keeper; the Undergarden",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Slaughter penned livestock in bulk: an abattoir, a killing floor with a hook rail and cutting tables, kills adult livestock on its floor and dresses out meat, hide, bone and fat, with no XP.",
+      "materials": [],
+      "gate": "A 3x3 killing floor penned in iron bars, with cutting boards, a barrel bin, a chain hook rail and an iron post, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2352"
+     }
+    ]
    },
    "5": {
     "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
@@ -31600,12 +32186,26 @@
     "also": null
    },
    "6": {
-    "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
-    "materials": [],
+    "verb": "Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts.",
+    "materials": [
+     "echo shard"
+    ],
     "gate": "The Warden",
-    "status": "designed",
+    "status": "built",
     "issue": "#1074",
-    "also": null
+    "also": [
+     {
+      "verb": "Reap and resow a plot: a field gantry on girder rails over a fenced plot, driven by rotation, reaps each ripe row and resows it from its own seed as it rolls along.",
+      "materials": [],
+      "gate": "A plot 5 wide and 5, 9 or 13 long, girder rails, a shaft, a brass-casing head and a barrel, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "create:kinetics"
+      ],
+      "status": "wired",
+      "issue": "#2353"
+     }
+    ]
    },
    "7": {
     "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
@@ -31627,9 +32227,21 @@
     "verb": "Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum.",
     "materials": [],
     "gate": "Second wave; the Moon",
-    "status": "designed",
+    "status": "wired",
     "issue": "#1075",
-    "also": null
+    "also": [
+     {
+      "verb": "Reclaim waste on the Moon: a reclaimer, a glass settling tank, a composter drum and a press, settles sewage into water and presses scraps and the biogas digester's sludge into fertiliser or soil for the Hydroponic Bay.",
+      "materials": [],
+      "gate": "A settling tank, composter drum, press and barrels on an iron frame, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "create:fluids"
+      ],
+      "status": "wired",
+      "issue": "#2349"
+     }
+    ]
    },
    "10": {
     "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
@@ -31669,7 +32281,19 @@
     "gate": "Splinter Matriarch; the precision mechanism",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Store a harvest in bulk: a timber grain silo, formed with a hammer, holds one grain by the thousand, sealed from rot, read on a gauge outside.",
+      "materials": [],
+      "gate": "A 5x5 tower 5 to 9 high with a roof hatch and a base chute, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "exile_core:stockpiles"
+      ],
+      "status": "wired",
+      "issue": "#2355"
+     }
+    ]
    },
    "3": {
     "verb": "Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches.",
@@ -31700,10 +32324,12 @@
     "also": null
    },
    "6": {
-    "verb": "Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3.",
-    "materials": [],
+    "verb": "Find by ear: ask the listening shelf for an item, and every store within 32 blocks that holds it answers with a sculk vibration, a click and sculk souls. It points, never fetches.",
+    "materials": [
+     "echo shard"
+    ],
     "gate": "The Warden",
-    "status": "designed",
+    "status": "built",
     "issue": "#1589",
     "also": null
    },
@@ -31775,7 +32401,19 @@
     "gate": "Cooking 10; the Splinter Matriarch",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Trap a river: a fish weir of stakes across running water funnels the river's fish into a basket while you are away.",
+      "materials": [],
+      "gate": "A V of stakes and a basket set across flowing water, struck with any hammer",
+      "by": [
+       "tide:fishing",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2354"
+     }
+    ]
    },
    "3": {
     "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
@@ -31783,7 +32421,19 @@
     "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Hold a climate: a formed greenhouse of glass on a stove keeps its beds warm through frost and out of season, its cistern waters the soil, and the same house takes grow lights (Act 6) and an iron door with a fan (Act 7).",
+      "materials": [],
+      "gate": "A glass house on a base ring with a smoker or stove, a door, a trapdoor vent and a cauldron cistern, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "exile_core:climate"
+      ],
+      "status": "wired",
+      "issue": "#2381"
+     }
+    ]
    },
    "4": {
     "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
@@ -31804,12 +32454,10 @@
     "also": null
    },
    "6": {
-    "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
-    "materials": [
-     "amethyst"
-    ],
+    "verb": "Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it.",
+    "materials": [],
     "gate": "The Warden; the Ancient City and the Otherside",
-    "status": "designed",
+    "status": "built",
     "issue": "#1079",
     "also": null
    },
@@ -31827,7 +32475,7 @@
      "lead"
     ],
     "gate": "The Ender Dragon; uranium and the reactor",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": null
    },
@@ -31839,7 +32487,19 @@
     "gate": "Engineering 65; the implant table in a clean room",
     "status": "wired",
     "issue": "#942",
-    "also": null
+    "also": [
+     {
+      "verb": "Grow food with no soil on the Moon: hydroponic trays fitted into a formed greenhouse sealed in vacuum hold crops with no farmland, dosed with water and the reclaimer's fertiliser by its nutrient loop.",
+      "materials": [],
+      "gate": "A formed greenhouse sealed in vacuum; trays of plastic and a fluid pipe",
+      "by": [
+       "rocketnautics:space",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2348"
+     }
+    ]
    },
    "10": {
     "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
@@ -31849,7 +32509,19 @@
     "gate": "Each Reach's tech gate",
     "status": "designed",
     "issue": "#1076",
-    "also": null
+    "also": [
+     {
+      "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
+      "materials": [],
+      "gate": "A quartz-framed glass vat with a gene reader, a feed barrel and a door, struck with any hammer; an Enderic Laser on its roof port; bio-pellets",
+      "by": [
+       "exile_core:food",
+       "oritech:power"
+      ],
+      "status": "wired",
+      "issue": "#2360"
+     }
+    ]
    }
   }
  },
@@ -32149,157 +32821,159 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 515,
-   "links": 1777,
-   "mods": 261
+   "subsystems": 521,
+   "links": 1798,
+   "mods": 265
   },
   "ledger": {
-   "rows": 23868,
+   "rows": 25410,
    "byChange": {
-    "keep": 11033,
-    "loot": 529,
-    "cut": 5624,
-    "hide": 2330,
-    "hook": 554,
-    "merge": 952,
+    "keep": 11992,
+    "loot": 532,
+    "cut": 5841,
+    "hide": 2422,
+    "merge": 1214,
     "retag": 50,
-    "recipe": 1711,
+    "recipe": 1753,
     "config": 86,
-    "gate": 837,
-    "worldgen": 162
+    "gate": 853,
+    "hook": 501,
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2114,
-     "hook": 74,
-     "merge": 243,
-     "hide": 410,
-     "recipe": 397,
-     "loot": 54,
+     "keep": 2429,
+     "merge": 246,
+     "hook": 53,
+     "hide": 415,
+     "recipe": 420,
+     "loot": 56,
      "worldgen": 27,
      "retag": 13,
-     "gate": 71,
+     "gate": 72,
      "config": 4,
-     "cut": 1
+     "cut": 8
     },
     "2": {
-     "loot": 67,
-     "merge": 87,
-     "keep": 1176,
-     "hook": 38,
-     "recipe": 118,
-     "hide": 38,
-     "worldgen": 16,
+     "loot": 68,
+     "merge": 100,
+     "keep": 1222,
+     "hook": 37,
+     "recipe": 123,
+     "hide": 44,
+     "worldgen": 19,
      "config": 13,
-     "gate": 46,
+     "gate": 66,
+     "cut": 4,
      "retag": 1
     },
     "4": {
      "loot": 140,
-     "merge": 98,
-     "recipe": 200,
-     "keep": 963,
+     "merge": 100,
+     "recipe": 211,
+     "keep": 1026,
      "worldgen": 17,
-     "hook": 25,
-     "cut": 3,
+     "hook": 27,
+     "cut": 5,
      "hide": 94,
-     "gate": 113,
+     "gate": 115,
      "config": 14,
      "retag": 1
     },
     "5": {
      "loot": 81,
-     "keep": 657,
-     "hide": 156,
+     "keep": 734,
+     "hide": 172,
      "retag": 3,
-     "recipe": 90,
+     "recipe": 88,
      "config": 13,
      "merge": 47,
-     "gate": 85,
-     "hook": 37,
+     "gate": 66,
+     "hook": 35,
      "worldgen": 21
     },
     "8": {
      "loot": 26,
-     "keep": 426,
-     "recipe": 55,
-     "gate": 149,
-     "hide": 139,
+     "keep": 524,
+     "recipe": 54,
+     "gate": 155,
+     "hide": 150,
      "worldgen": 23,
+     "hook": 84,
      "config": 6,
      "merge": 85,
-     "hook": 74,
-     "retag": 2,
-     "cut": 4
+     "cut": 5,
+     "retag": 2
     },
     "cut": {
-     "cut": 5609
+     "cut": 5796
     },
     "0": {
-     "hide": 1096,
-     "hook": 74,
-     "keep": 3780,
-     "merge": 227,
+     "hide": 1110,
+     "keep": 3930,
+     "merge": 464,
      "loot": 52,
+     "hook": 39,
      "config": 24,
-     "recipe": 488,
-     "cut": 4,
+     "recipe": 486,
+     "cut": 17,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1034,
-     "merge": 64,
-     "hook": 47,
-     "recipe": 152,
-     "gate": 114,
-     "hide": 211,
+     "keep": 1167,
+     "merge": 70,
+     "recipe": 165,
+     "gate": 115,
+     "hide": 245,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
+     "hook": 32,
+     "cut": 3,
      "config": 10,
-     "cut": 1,
      "retag": 10
     },
     "6": {
-     "keep": 303,
+     "keep": 328,
      "retag": 1,
      "loot": 31,
-     "recipe": 50,
+     "recipe": 46,
+     "gate": 26,
      "worldgen": 7,
-     "hide": 7,
-     "gate": 22,
-     "hook": 18,
-     "merge": 1,
+     "hook": 15,
+     "hide": 12,
+     "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 386,
+     "keep": 428,
      "loot": 35,
-     "hide": 136,
-     "recipe": 100,
+     "hide": 137,
+     "recipe": 97,
      "worldgen": 4,
+     "hook": 25,
      "gate": 48,
      "config": 1,
      "cut": 2,
      "merge": 77,
-     "hook": 44,
      "retag": 4
     },
     "9": {
-     "hook": 66,
-     "recipe": 43,
-     "keep": 169,
+     "hook": 79,
+     "keep": 177,
+     "recipe": 45,
      "retag": 1,
      "hide": 42,
-     "gate": 142,
-     "merge": 22
+     "gate": 143,
+     "merge": 22,
+     "cut": 1
     },
     "10": {
-     "hook": 57,
+     "hook": 75,
      "gate": 38,
      "hide": 1,
-     "keep": 25,
+     "keep": 27,
      "merge": 1,
      "recipe": 18
     }
@@ -32316,62 +32990,62 @@
      "6": 1
     },
     "aether": {
-     "5": 88,
-     "6": 15,
+     "5": 87,
+     "6": 16,
      "7": 13,
      "0": 2
     },
     "ars": {
      "3": 137,
-     "5": 66,
+     "5": 65,
      "8": 30,
      "0": 64,
      "4": 28,
      "7": 24,
-     "6": 5,
-     "1": 1,
-     "2": 1
+     "6": 6,
+     "2": 3,
+     "1": 2
     },
     "automata": {
      "3": 3,
      "0": 2,
      "1": 93,
-     "6": 4,
+     "6": 6,
+     "7": 2,
      "2": 5,
      "4": 7,
      "8": 4,
-     "5": 3,
-     "7": 1
+     "5": 3
     },
     "bosses": {
-     "5": 111,
+     "5": 113,
      "0": 115,
-     "3": 102,
-     "1": 101,
-     "6": 10,
-     "4": 50,
-     "2": 69,
-     "8": 34,
-     "7": 20,
-     "9": 6,
-     "10": 9
+     "3": 101,
+     "1": 107,
+     "6": 14,
+     "4": 51,
+     "2": 72,
+     "8": 35,
+     "7": 22,
+     "9": 14,
+     "10": 15
     },
     "botania": {
-     "3": 84,
-     "8": 37,
+     "3": 83,
+     "8": 38,
      "7": 3,
      "0": 26,
      "1": 4,
-     "6": 47,
-     "4": 60,
+     "6": 46,
+     "4": 64,
      "9": 1
     },
     "brewing": {
-     "1": 29,
+     "1": 30,
      "4": 9,
      "2": 11,
      "7": 1,
-     "0": 9
+     "0": 8
     },
     "computers": {
      "3": 22,
@@ -32379,31 +33053,31 @@
     },
     "create-core": {
      "0": 162,
-     "1": 298,
-     "2": 107,
-     "4": 105,
-     "5": 31,
-     "3": 8,
-     "7": 13,
-     "8": 8,
+     "1": 330,
+     "4": 115,
+     "2": 108,
+     "5": 32,
+     "3": 9,
+     "7": 14,
+     "8": 24,
      "6": 6
     },
     "create-power": {
-     "3": 45,
-     "5": 3,
+     "3": 47,
+     "5": 1,
      "1": 52,
      "2": 7,
      "0": 3,
      "6": 1,
-     "4": 16,
-     "7": 15
+     "4": 19,
+     "7": 17
     },
     "decor": {
-     "0": 1184,
-     "2": 26,
-     "4": 248,
+     "0": 1168,
+     "1": 924,
+     "2": 32,
+     "4": 259,
      "5": 13,
-     "1": 857,
      "3": 60,
      "6": 1,
      "8": 17
@@ -32417,92 +33091,107 @@
      "2": 61,
      "8": 42
     },
+    "dragons": {
+     "5": 59,
+     "0": 15,
+     "8": 20,
+     "3": 26,
+     "2": 30,
+     "4": 4,
+     "6": 8
+    },
+    "explosives": {
+     "1": 7,
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
     "factory-sim": {
-     "7": 55,
+     "7": 49,
      "4": 18,
      "1": 20,
-     "6": 34,
+     "6": 30,
      "3": 24,
-     "0": 10,
+     "0": 9,
      "5": 15,
-     "8": 5,
-     "9": 3,
+     "8": 4,
+     "9": 2,
      "2": 1
     },
     "fauna": {
-     "0": 295,
-     "1": 141,
-     "5": 30,
-     "3": 136,
+     "0": 294,
+     "1": 151,
+     "4": 7,
+     "5": 31,
+     "3": 142,
      "8": 13,
-     "2": 68,
-     "4": 4,
-     "7": 4,
-     "6": 3,
+     "2": 72,
+     "6": 5,
      "9": 1
     },
     "fishing": {
-     "0": 195,
-     "6": 1,
+     "0": 193,
+     "3": 11,
+     "6": 3,
      "10": 38,
-     "8": 15,
-     "5": 36,
-     "1": 16,
+     "8": 16,
+     "5": 20,
+     "2": 156,
+     "1": 18,
      "4": 5,
-     "3": 5,
      "7": 2,
-     "2": 135,
      "9": 1
     },
     "food": {
-     "1": 377,
-     "3": 518,
-     "0": 479,
-     "4": 111,
-     "8": 65,
-     "2": 593,
-     "6": 37,
+     "1": 462,
+     "3": 634,
+     "4": 114,
+     "0": 772,
+     "8": 72,
+     "2": 602,
+     "6": 38,
      "7": 1,
-     "5": 88,
+     "5": 90,
      "9": 1
     },
     "frameworks": {
      "0": 21,
-     "3": 7,
-     "1": 10,
+     "3": 13,
+     "1": 17,
      "7": 6,
      "9": 1,
-     "8": 3
+     "8": 3,
+     "5": 6
     },
     "gear": {
-     "1": 172,
-     "0": 307,
-     "4": 87,
-     "8": 43,
-     "3": 53,
-     "2": 48,
-     "5": 49,
-     "6": 20,
-     "7": 9,
-     "9": 22,
-     "10": 1
+     "1": 202,
+     "0": 336,
+     "4": 114,
+     "8": 57,
+     "6": 34,
+     "5": 65,
+     "2": 68,
+     "3": 63,
+     "7": 26,
+     "9": 36,
+     "10": 15
     },
     "goety": {
-     "5": 256,
-     "8": 27,
+     "5": 254,
+     "8": 29,
      "3": 5,
-     "6": 59,
+     "6": 61,
      "7": 8,
      "9": 1,
      "2": 1
     },
     "guns": {
-     "2": 29,
+     "2": 28,
      "4": 14,
-     "3": 10,
+     "3": 11,
      "5": 4,
      "0": 10,
-     "1": 11
+     "1": 10
     },
     "hunt": {
      "2": 33,
@@ -32515,28 +33204,28 @@
     },
     "immersive-engineering": {
      "5": 6,
-     "9": 38,
+     "9": 39,
      "0": 28,
-     "4": 49,
-     "3": 60,
-     "6": 21,
+     "4": 47,
+     "3": 58,
+     "6": 22,
      "1": 21,
      "2": 27,
-     "7": 9,
+     "7": 10,
      "8": 9
     },
     "late-tech": {
-     "7": 145,
-     "8": 244,
+     "7": 146,
+     "8": 247,
      "9": 205,
      "0": 1,
      "10": 55
     },
     "letsdo": {
-     "0": 1514,
-     "1": 400,
+     "0": 1509,
+     "1": 402,
      "4": 9,
-     "3": 66,
+     "3": 68,
      "2": 131,
      "8": 2,
      "6": 1
@@ -32546,13 +33235,13 @@
      "4": 1
     },
     "magic": {
-     "1": 97,
-     "2": 41,
+     "1": 96,
+     "2": 34,
      "8": 10,
      "5": 49,
      "0": 25,
      "6": 7,
-     "3": 10,
+     "3": 11,
      "7": 3,
      "4": 19,
      "9": 1
@@ -32561,7 +33250,7 @@
      "0": 50,
      "3": 41,
      "9": 55,
-     "7": 61,
+     "7": 62,
      "8": 35,
      "1": 137,
      "5": 43,
@@ -32570,13 +33259,13 @@
      "6": 4
     },
     "nature": {
-     "0": 468,
+     "0": 543,
      "4": 55,
-     "1": 110,
-     "8": 215,
-     "2": 47,
-     "3": 36,
-     "7": 227,
+     "1": 124,
+     "8": 216,
+     "2": 50,
+     "3": 37,
+     "7": 231,
      "5": 15,
      "6": 2,
      "10": 21,
@@ -32586,81 +33275,87 @@
      "4": 18,
      "5": 4
     },
+    "nuclear": {
+     "8": 56,
+     "0": 7
+    },
     "pastimes": {
      "0": 18,
      "2": 7,
-     "1": 8,
+     "1": 10,
      "3": 4,
      "4": 2
     },
     "quark": {
-     "0": 212,
-     "1": 80,
+     "0": 200,
+     "1": 134,
      "8": 15,
-     "4": 37,
+     "4": 38,
      "3": 4,
      "2": 11,
      "5": 1
     },
     "storage": {
-     "7": 106,
+     "7": 110,
+     "8": 47,
      "1": 30,
-     "0": 12,
-     "8": 44,
-     "9": 26,
+     "0": 13,
+     "9": 29,
      "3": 30,
-     "4": 5,
-     "6": 2,
+     "4": 14,
+     "6": 3,
      "2": 1
     },
     "twilight": {
-     "4": 284,
-     "0": 41,
+     "4": 289,
+     "0": 39,
+     "1": 9,
      "5": 82,
      "6": 58,
-     "7": 46,
-     "1": 1
+     "7": 46
     },
     "undergarden": {
-     "4": 92,
-     "5": 12,
+     "4": 90,
+     "5": 13,
      "0": 1
     },
     "vanilla": {
-     "0": 356,
-     "1": 240,
-     "4": 76,
-     "3": 40,
-     "2": 40,
-     "8": 29,
-     "7": 8,
-     "6": 22,
-     "5": 22
+     "0": 355,
+     "1": 238,
+     "4": 78,
+     "3": 39,
+     "8": 28,
+     "2": 39,
+     "7": 7,
+     "6": 20,
+     "5": 23
     },
     "vehicles": {
-     "0": 42,
-     "3": 89,
-     "4": 73,
-     "5": 34,
-     "8": 17,
-     "1": 26,
+     "0": 43,
+     "3": 90,
+     "4": 76,
+     "5": 35,
+     "8": 19,
+     "1": 25,
+     "2": 3,
      "7": 6,
      "9": 4
     },
     "vitae": {
-     "5": 17,
-     "7": 42,
-     "0": 15,
+     "5": 19,
+     "7": 40,
+     "0": 13,
      "8": 8,
      "3": 6,
-     "4": 5,
-     "6": 8,
-     "9": 2
+     "4": 4,
+     "6": 4,
+     "9": 2,
+     "1": 1
     },
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 3,
+     "1": 4,
      "3": 13,
      "5": 9,
      "7": 8,
@@ -32669,8 +33364,8 @@
      "10": 16
     },
     "weathering": {
-     "0": 100,
-     "1": 8,
+     "0": 99,
+     "1": 18,
      "3": 4,
      "8": 2,
      "4": 4,

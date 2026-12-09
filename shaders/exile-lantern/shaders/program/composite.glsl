@@ -271,6 +271,6 @@ void main() {
     }
 #endif
 
-    outColor = vec4(col, 1.0);
+    outColor = vec4(finiteColor(col), 1.0); // final blooms from this buffer's mips
 }
 #endif

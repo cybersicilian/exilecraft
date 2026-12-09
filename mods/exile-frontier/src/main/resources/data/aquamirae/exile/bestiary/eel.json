@@ -2,7 +2,7 @@
   "entity": "aquamirae:eel",
   "kind": "monster",
   "act": 4,
-  "level": 32,
+  "level": 320,
   "habitat": [
     "minecraft:deep_frozen_ocean",
     "minecraft:deep_cold_ocean"

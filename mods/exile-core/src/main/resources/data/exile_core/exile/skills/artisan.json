@@ -1,6 +1,7 @@
 {
   "skill": "artisan",
   "area": "super",
+  "importance": 1,
   "discovered": "New skill: Artisan. It's meant to look like that.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -41,7 +42,8 @@
     {
       "stat": "artisan.learning",
       "at99": 0.25,
-      "text": "Artisan skills train faster"
+      "text": "Artisan skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -68,22 +70,60 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "mend_in_passing",
+          "name": "Mend in Passing",
+          "text": "finish a piece at a station and the tool in your hand mends a little",
+          "level": 5,
+          "needs": "a tool in hand and a station",
+          "how": "Finish a piece at a station and the tool in your hand mends a little."
+        },
+        {
+          "id": "off_the_bench",
+          "name": "Off the Bench",
+          "text": "a townsperson who watches you finish a piece may offer to buy it on the spot",
+          "level": 10,
+          "needs": "a station and a nearby townsperson",
+          "how": "Finish a piece while a townsperson watches; they may offer to buy it."
+        },
+        {
           "id": "absorbed",
           "name": "Absorbed in the Work",
           "text": "foes more than 4 blocks off take no notice of you while you have a station open",
-          "level": 15
+          "level": 15,
+          "needs": "a station open",
+          "how": "Open a crafting station and foes more than 4 blocks away stop picking you as a target."
+        },
+        {
+          "id": "offcuts",
+          "name": "Offcuts",
+          "text": "a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze",
+          "level": 25,
+          "needs": "a station",
+          "how": "Works by itself: a piece you make leaves a scrap another Artisan skill can use."
         },
         {
           "id": "in_the_swing",
           "name": "In the Swing",
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
-          "level": 50
+          "level": 40,
+          "needs": "a station",
+          "how": "Make five things in a row at one bench without walking off; you get Haste for a minute."
+        },
+        {
+          "id": "left_to_set",
+          "name": "Left to Set",
+          "text": "a piece you leave half-done at a station finishes itself while you're away",
+          "level": 65,
+          "needs": "a station",
+          "how": "Leave a half-done piece at a station; it finishes itself while you're away."
         },
         {
           "id": "full_workshop",
           "name": "Full Workshop",
           "text": "In the Swing gives Haste to everyone within 8 blocks",
-          "level": 90
+          "level": 90,
+          "needs": "a station",
+          "how": "Works by itself: In the Swing gives Haste to everyone within 8 blocks."
         }
       ]
     }

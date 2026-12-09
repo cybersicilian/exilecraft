@@ -3050,7 +3050,7 @@
       "id": "aether:zanite_gemstone",
       "act": 5,
       "change": "keep",
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "aether:zanite_gloves",
@@ -3276,10 +3276,10 @@
     },
     {
       "id": "ascended_quark:aerogel_vertical_slab",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 38,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3364,10 +3364,10 @@
     },
     {
       "id": "ascended_quark:angelic_vertical_slab",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 38,
       "station": "exile:carpentry_bench"
     },
     {
@@ -3682,10 +3682,10 @@
     },
     {
       "id": "ascended_quark:hellfire_vertical_slab",
-      "act": 5,
+      "act": 7,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 46,
       "station": "exile:carpentry_bench"
     },
     {

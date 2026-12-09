@@ -12,9 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * First Aid New's status layer ({@code firstaid:status_overlay}) without its words (#283; no-words HUD rule,
- * docs/feedback.md). Its vignettes, the death-danger overlay and the give-up and self-defibrillation bars stay; the
- * downed player's lines ("unconscious", "death in N s", "recovering", "waiting for rescue", the rescue help and the
- * give-up hint) and the bars' captions go. The countdown shows on the HUD plate instead, as the figure's torso draining
+ * docs/feedback.md): the downed player's lines ("unconscious", "death in N s", "recovering", "waiting for rescue", the
+ * rescue help and the give-up hint) go. What the layer draws goes too ({@code StatusOverlayMixin}). The countdown shows on the HUD plate instead, as the figure's torso draining
  * ({@code body/client/BodyClient#downed}). The rescuer's prompt ({@code renderRescuePrompt}) keeps its words: it is
  * how another player learns they can help. Applied only with First Aid ({@code CompatMixinPlugin}); {@code require = 0}
  * so a First Aid update loses the silencing, not the game.
@@ -26,10 +25,6 @@ abstract class StatusTextMixin {
 
     @Redirect(method = "render", require = 0, at = @At(value = "INVOKE", target = CENTRED))
     private void exile$noWords(GuiGraphics g, Font font, Component text, int x, int y, int colour) {}
-
-    /** The bars' captions; these two are static, so their redirect is too. */
-    @Redirect(method = {"renderGiveUpProgress", "renderSelfDefibProgress"}, require = 0, at = @At(value = "INVOKE", target = CENTRED))
-    private static void exile$noCaptions(GuiGraphics g, Font font, Component text, int x, int y, int colour) {}
 
     @Inject(method = "drawCenteredLines", at = @At("HEAD"), cancellable = true, require = 0)
     private static void exile$noLines(GuiGraphics g, Minecraft mc, Component[] lines, int x, int y, int width, int colour,

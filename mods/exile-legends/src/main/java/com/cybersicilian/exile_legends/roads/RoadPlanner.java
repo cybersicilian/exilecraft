@@ -38,7 +38,10 @@ public final class RoadPlanner {
     public static final double PILGRIM_BLOCKS_PER_DAY = 200;
     /** Copper a pilgrim group pays a guide per 100 blocks of the walk. */
     public static final long GUIDE_FEE_PER_100 = 6;
-    /** Most travelers on the roads of a server at once (keeps the save and the spawn checks small). */
+    /**
+     * Most refugees and pilgrims on the roads of a server at once (keeps the save and the spawn checks small);
+     * merchants have their own cap ({@link MerchantRules#MAX_MERCHANTS}).
+     */
     public static final int MAX_ON_ROAD = 48;
 
     /** A town as the roads see it. {@code surplus} is stock minus target per commodity (negative: short). */
@@ -108,7 +111,10 @@ public final class RoadPlanner {
         return out;
     }
 
-    /** The day's departures. {@code onRoad} is everyone already travelling; {@code lastRefugees} is town to day. */
+    /**
+     * The day's departures. {@code onRoad} is every refugee and pilgrim already travelling; {@code lastRefugees} is
+     * town to day.
+     */
     public static List<Traveler> plan(long day, Collection<TownView> towns, Collection<LinkView> links,
                                       Collection<Landmark> landmarks, Collection<Traveler> onRoad,
                                       Map<UUID, Long> lastRefugees, Random rng) {

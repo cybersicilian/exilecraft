@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -17,12 +18,15 @@ import net.minecraft.world.phys.AABB;
 /**
  * What the two Foundry captives do when you talk to them.
  *
- * <p>The Archivist is chained to the Keeper's ledgers. By day he only asks you to come back; after dark, talking
- * to him wakes the Foundry Keeper in the hall below. When the Keeper falls he is gone from his alcove and moves
- * into town like any resident (his arrival needs the {@code boss/foundry_keeper} flag).
+ * <p>The Archivist is locked in a cell, chained to the Keeper's ledgers; you speak to him through the hatch in its
+ * door, and the first sight of him plays his scene ({@link ArchivistSighting}). By day he only asks you to come
+ * back; after dark, talking to him wakes the Foundry Keeper in the hall below. When the Keeper falls he is gone
+ * from his cell and moves into town like any resident (his arrival needs the {@code boss/foundry_keeper} flag).
  *
  * <p>The Mechanist is locked in a cell beside the Descent. The Keeper holds the keys; once it falls, talking to
  * her sets {@code rescued/mechanist} and she leaves for town.
+ *
+ * <p>Other bound captives answer here too: the Delver in the Ancient City ({@link com.cybersicilian.exile_frontier.delver.DelverCaptive}).
  */
 public final class BoundCaptives {
     public static final String ARCHIVIST = "exile_frontier:archivist";
@@ -41,7 +45,9 @@ public final class BoundCaptives {
         switch (id) {
             case ARCHIVIST -> archivist(level, town, captive, player);
             case MECHANIST -> mechanist(level, town, captive, player);
-            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive); }
+            case com.cybersicilian.exile_frontier.delver.DelverCaptive.ID ->
+                    com.cybersicilian.exile_frontier.delver.DelverCaptive.interact(level, town, captive, player);
+            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED); }
         }
     }
 
@@ -80,5 +86,6 @@ public final class BoundCaptives {
         Cue.say(captive, Component.translatable("exile_frontier.captive.mechanist.freed"));
         level.sendParticles(ParticleTypes.CLOUD, captive.getX(), captive.getY() + 1.0, captive.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
         captive.discard();
+        com.cybersicilian.exile_commons.resident.Lodgings.sweep(level.getServer()); // to the Wake Hall's lodge
     }
 }

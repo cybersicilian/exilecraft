@@ -217,11 +217,11 @@ impl<'i, 'a> Ctx<'i, 'a> {
     }
 
     /// A claim citing `cause`, or (None) citing the very event that records it.
-    pub fn claim(&mut self, house: HouseId, on: HoldingId, kind: ClaimKind, strength: i32, cause: Option<Cause>) {
+    pub fn claim(&mut self, house: HouseId, on: HoldingId, kind: ClaimKind, strength: i32, cause: Option<Cause>) -> Cause {
         let at = self.ix.holding(on).map_or(LandId::NONE, |h| self.ix.seat(h));
         let head = self.head(10, at, cause.as_slice(), &[house.l(), on.l()]);
         let cause = cause.unwrap_or(head.cause());
         let claim = Claim { house, on, kind, strength, since_turn: self.turn, cause };
-        self.emit(head, Event::ClaimGained { claim });
+        self.emit(head, Event::ClaimGained { claim })
     }
 }

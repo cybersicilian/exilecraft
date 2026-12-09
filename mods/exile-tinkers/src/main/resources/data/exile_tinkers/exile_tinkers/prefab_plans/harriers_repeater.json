@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:harriers_repeater",
+  "act": 9,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "chemlib:titanium_ingot"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ]
+}

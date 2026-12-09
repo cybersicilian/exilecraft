@@ -24,14 +24,22 @@ public final class Creation {
 
     private Creation() {}
 
-    /** What creation chooses from: the loaded species, backgrounds, feat ids and flaws. */
+    /**
+     * What creation chooses from: the loaded species, backgrounds (classes), feat ids, flaws and origins (the sheet's
+     * Background page). With no origins loaded a sheet needs none.
+     */
     public record Catalog(Map<String, Species> species, Map<String, Background> backgrounds, Set<String> feats,
-                          Map<String, Flaw> flaws) {
+                          Map<String, Flaw> flaws, Map<String, Origin> origins) {
         public Catalog {
             species = ordered(species);
             backgrounds = ordered(backgrounds);
             feats = Collections.unmodifiableSet(new LinkedHashSet<>(feats));
             flaws = ordered(flaws);
+            origins = ordered(origins == null ? Map.of() : origins);
+        }
+
+        public Catalog(Map<String, Species> species, Map<String, Background> backgrounds, Set<String> feats, Map<String, Flaw> flaws) {
+            this(species, backgrounds, feats, flaws, Map.of());
         }
     }
 
@@ -52,6 +60,7 @@ public final class Creation {
 
     /**
      * The first thing wrong with the sheet, as a short key ({@code name}, {@code species}, {@code background},
+     * {@code origin},
      * {@code boon}, {@code boons}, {@code flaw}, {@code flaws}, {@code points}, {@code look}, {@code clothes}), or empty
      * when it can be made. The look is checked for shape only: what tones and parts exist is the client's art. So are
      * the clothes: the game leaves out a garment its data doesn't offer.
@@ -65,6 +74,7 @@ public final class Creation {
         if (species == null) return Optional.of("species");
         Background background = catalog.backgrounds().get(sheet.background());
         if (background == null) return Optional.of("background");
+        if (!catalog.origins().isEmpty() && !catalog.origins().containsKey(sheet.origin())) return Optional.of("origin");
         if (sheet.boons().size() > MAX_BOONS) return Optional.of("boons");
         if (!distinctAndKnown(sheet.boons(), catalog.feats()) || sheet.boons().contains(background.boon())) return Optional.of("boon");
         if (sheet.flaws().size() > MAX_FLAWS) return Optional.of("flaws");

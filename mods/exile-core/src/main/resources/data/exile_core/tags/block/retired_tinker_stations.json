@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:tinker_station",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinkers_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_anvil",
+      "required": false
+    }
+  ]
+}

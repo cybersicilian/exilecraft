@@ -1,0 +1,10 @@
+{
+  "entity": "iceandfire:deathworm",
+  "kind": "monster",
+  "act": 2,
+  "habitat": [
+    "#iceandfire:entity_gen/deathworm"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.deathworm.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.deathworm.behaviour"
+}

@@ -32,13 +32,14 @@ public record BestiaryView(List<Page> pages, int unstudied) {
      * @param track  kills and sketches so far, and what each count shows
      * @param shown  bit mask of {@link Field#ordinal()}s revealed
      * @param damage its blow, half hearts (0 when it strikes none or health is not yet known)
+     * @param read   its level against the viewer's, a {@link com.cybersicilian.exile.rules.LevelGap.Read} ordinal
      * @param armour its armour points
      * @param drops  what it drops
      * @param traits {@link BodyTrait#id()}s, rarest first
      * @param foods  item ids the player knows it likes
      * @param unfed  how many more it likes
      */
-    public record Page(String entity, String kind, StudyTrack track, int shown, int level, int health, int damage, int armour,
+    public record Page(String entity, String kind, StudyTrack track, int shown, int level, int read, int health, int damage, int armour,
                        List<String> habitat, List<Drop> drops, List<String> weaknesses, List<String> resistances,
                        List<String> traits, Ecology ecology, String lore, String behaviour,
                        List<String> foods, int unfed) {
@@ -74,6 +75,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
             t.putIntArray("unlock_shows", p.track.unlocks().stream().mapToInt(u -> mask(u.reveals())).toArray());
             t.putInt("shown", p.shown);
             t.putInt("level", p.level);
+            t.putInt("read", p.read);
             t.putInt("health", p.health);
             t.putInt("damage", p.damage);
             t.putInt("armour", p.armour);
@@ -103,7 +105,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
         ListTag list = tag.getList("pages", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag t = list.getCompound(i);
-            pages.add(new Page(t.getString("entity"), t.getString("kind"), track(t), t.getInt("shown"), t.getInt("level"),
+            pages.add(new Page(t.getString("entity"), t.getString("kind"), track(t), t.getInt("shown"), t.getInt("level"), t.getInt("read"),
                     t.getInt("health"), t.getInt("damage"), t.getInt("armour"),
                     strings(t.getList("habitat", Tag.TAG_STRING)), drops(t.getList("drops", Tag.TAG_COMPOUND)),
                     strings(t.getList("weaknesses", Tag.TAG_STRING)), strings(t.getList("resistances", Tag.TAG_STRING)),

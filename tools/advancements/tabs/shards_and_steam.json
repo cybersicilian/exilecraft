@@ -3,38 +3,64 @@
   "mod": "exile_frontier",
   "act": 2,
   "title": "Shards and Steam",
-  "description": "Steam turns the shafts now, and the grey metals have their uses. The deep water lets me breathe.",
+  "description": "Raise steam power and automate with arms and ejectors, smelt lead and silver, bind a spell book, and find the caves below and the Heart of the Sea.",
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
+  "signature": {
+    "node": "steam",
+    "type": "balancing",
+    "challenge": "A boiler runs at the lowest of its size, its water and its heat: two engines turn only when tanks, pumps and burners are matched.",
+    "keystones": [
+      "create:steam_engine"
+    ]
+  },
   "nodes": {
     "bellbronze": {
       "pillar": "fight",
       "frame": "goal",
       "icon": "exile_frontier:bellbronze_ingot",
       "title": "Bellbronze",
-      "description": "The broken bells are a metal I don't know, warm to the touch. And the core it rang around is still tuned.",
+      "description": "The Tolling Ring drops 6-12 Bellbronze Ingots, and every fighter gets a Tuned Core. Pick them up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:bellbronze_ingot"
+          "match": "exile_frontier:bellbronze_ingot",
+          "say": "A bellbronze ingot"
         },
         {
           "kind": "have",
-          "match": "exile_frontier:tuned_core"
+          "match": "exile_frontier:tuned_core",
+          "say": "The Tuned Core"
         }
       ]
+    },
+    "backpack": {
+      "pillar": "store",
+      "required": false,
+      "icon": "sophisticatedbackpacks:backpack",
+      "title": "Backpack",
+      "description": "String, leather, 2 iron ingots and a Tuned Core make a backpack: more room, with your hands free.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "sophisticatedbackpacks:backpack",
+          "say": "A backpack"
+        }
+      ],
+      "parent": "bellbronze"
     },
     "precision": {
       "pillar": "power",
       "parent": "bellbronze",
       "required": true,
       "icon": "create:precision_mechanism",
-      "title": "Precision",
-      "description": "Cogs set to a hair's width, built up on a sheet of gold one step at a time. Everything clever from here needs one.",
+      "title": "Precision Mechanism",
+      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:precision_mechanism"
+          "match": "create:precision_mechanism",
+          "say": "A precision mechanism"
         }
       ]
     },
@@ -42,26 +68,31 @@
       "pillar": "power",
       "after": [
         "bellbronze",
-        "precision"
+        "precision",
+        "grey_metals"
       ],
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "create:fluid_tank",
-      "title": "Steam",
-      "description": "The Ring's bronze took heat without warping. A sealed tank over a fire, water fed in, and the pressure has to go somewhere: into a piston, into a shaft.",
+      "title": "Steam Engine",
+      "description": "2 Steam Engines on one Fluid Tank boiler (2 lead ingots each). A boiler runs at its lowest of size, water and heat: two engines need more tanks, pumps feeding water and two Blaze Burners.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:fluid_tank"
+          "match": "create:fluid_tank",
+          "say": "Place a fluid tank"
         },
         {
           "kind": "have",
-          "match": "create:steam_engine"
+          "match": "create:steam_engine",
+          "say": "A steam engine"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:steam_engine"
+          "match": "create:steam_engine",
+          "say": "Place 2 steam engines on one boiler",
+          "count": 2
         }
       ],
       "flags": [
@@ -74,13 +105,14 @@
       "parent": "steam",
       "required": true,
       "icon": "create:mechanical_arm",
-      "title": "A hand that never tires",
-      "description": "An arm on a turning base picks from one box and sets in another, all day, wherever I point it.",
+      "title": "Mechanical Arm",
+      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:mechanical_arm"
+          "match": "create:mechanical_arm",
+          "say": "Place a mechanical arm"
         }
       ]
     },
@@ -88,13 +120,14 @@
       "pillar": "store",
       "parent": "arm",
       "icon": "create:weighted_ejector",
-      "title": "Across the gap",
-      "description": "The arm reaches only so far. A sprung plate throws a thing clean over a gap and onto the next belt, every time, without a bridge.",
+      "title": "Weighted Ejector",
+      "description": "Make one at the Workbench (brass sheets, lead, depots, cogwheels). Click a target before placing it, and it throws whatever lands on it there, across gaps.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:weighted_ejector"
+          "match": "create:weighted_ejector",
+          "say": "Place a weighted ejector"
         }
       ]
     },
@@ -102,13 +135,14 @@
       "pillar": "power",
       "parent": "steam",
       "icon": "create_connected:kinetic_battery",
-      "title": "Turning, saved",
-      "description": "When the engine runs and nothing needs it, the turning goes to waste. Wound into a battery, it waits for me.",
+      "title": "Kinetic Battery",
+      "description": "A precision mechanism, iron sheets, a brass casing, lead and a large cogwheel make 8. It stores turning when nothing uses it and gives it back later.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create_connected:kinetic_battery"
+          "match": "create_connected:kinetic_battery",
+          "say": "Place a kinetic battery"
         }
       ]
     },
@@ -118,16 +152,18 @@
         "bellbronze"
       ],
       "icon": "chemlib:lead_ingot",
-      "title": "Grey Metals",
-      "description": "Heavy grey ore in the deeper stone, and a brighter one beside it that tarnishes black in a day. Neither takes an edge. Both might be good for something else.",
+      "title": "Lead and Silver",
+      "description": "Mine lead ore (y -16 to 64, in limestone and sandstone) and smelt it. Silver has no ore: cupel lead at a Cupel Hearth, or mix crushed lead and bone meal in a heated mixer.",
       "criteria": [
         {
           "kind": "have",
-          "match": "chemlib:lead_ingot"
+          "match": "chemlib:lead_ingot",
+          "say": "A lead ingot"
         },
         {
           "kind": "have",
-          "match": "chemlib:silver_ingot"
+          "match": "chemlib:silver_ingot",
+          "say": "A silver ingot"
         }
       ],
       "parent": "bellbronze"
@@ -137,13 +173,14 @@
       "parent": "grey_metals",
       "required": false,
       "icon": "exile_core:cupel_hearth",
-      "title": "Silver from lead",
-      "description": "Lead burned off in a bone-ash cup leaves a bead of silver behind. The old assayers knew.",
+      "title": "Cupel Hearth",
+      "description": "4 bricks, bone ash and an iron ingot. Set it touching your Chemist's Bench with a fire lit: 4 lead ingots and a bone ash give 2 silver nuggets.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:cupel_hearth"
+          "match": "exile_core:cupel_hearth",
+          "say": "Place a cupel hearth"
         }
       ]
     },
@@ -152,13 +189,14 @@
       "parent": "grey_metals",
       "required": false,
       "icon": "chiselsandbits:chiseled_printer",
-      "title": "Carved twice",
-      "description": "Carving a detail once is art. Carving it forty times is a chore. The printer copies a carving from the bits I feed it.",
+      "title": "Chisel Station",
+      "description": "An iron chisel over 2 logs over 3 smooth stone slabs. It copies a chiselled block from the bits you feed it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "chiselsandbits:chiseled_printer"
+          "match": "chiselsandbits:chiseled_printer",
+          "say": "Place a chisel station"
         }
       ]
     },
@@ -170,16 +208,18 @@
       "frame": "goal",
       "required": true,
       "icon": "alexscaves:cave_map",
-      "title": "Down by the map",
-      "description": "The tablet's carving is a map of somewhere far below. Followed down, the caves open into a world of their own.",
+      "title": "Cave Biome Map",
+      "description": "Find an Underground Cabin near y 0 (mineshaft chests and cartographers sell maps). Solve a Cave Tablet at its Spelunkery Table, make the codex into a map, and follow it down.",
       "criteria": [
         {
           "kind": "have",
-          "match": "alexscaves:cave_map*"
+          "match": "alexscaves:cave_map*",
+          "say": "A cave biome map"
         },
         {
           "kind": "biome",
-          "match": "alexscaves:*"
+          "match": "alexscaves:*",
+          "say": "Enter a cave biome"
         }
       ]
     },
@@ -188,16 +228,18 @@
       "hidden": true,
       "required": false,
       "icon": "alexscaves:amber_curiosity",
-      "title": "Under the under",
-      "description": "Some caves go down into places that shouldn't fit under the world: an old jungle, rock that pulls at my tools. Each has something worth bringing back.",
+      "title": "Cave Biomes",
+      "description": "Each cave biome has something only it holds. Bring one back: amber or a Grottoceratops hide from the Primordial Caves, or neodymium, pearls, caramel or moth dust.",
       "criteria": [
         {
           "kind": "biome",
-          "match": "alexscaves:*"
+          "match": "alexscaves:*",
+          "say": "Enter a cave biome"
         },
         {
           "kind": "have",
-          "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust"
+          "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust",
+          "say": "A cave curio"
         }
       ],
       "parent": "deep_map"
@@ -207,8 +249,8 @@
       "parent": "deep_map",
       "required": false,
       "icon": "alexscaves:subterranodon_egg",
-      "title": "Wings below",
-      "description": "Hatched by hand and fed till it trusts me, the thing carries me over the cave floor and up into the light.",
+      "title": "Subterranodon",
+      "description": "In the Primordial Caves, take a Subterranodon egg, hatch it and raise the chick until it trusts you, then ride it.",
       "criteria": [
         {
           "kind": "raw",
@@ -225,28 +267,32 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Ride a subterranodon"
         }
       ]
     },
     "heart_of_the_sea": {
       "pillar": "explore",
       "after": [
-        "bellbronze"
+        "bellbronze",
+        "grey_metals"
       ],
       "frame": "goal",
       "icon": "minecraft:heart_of_the_sea",
-      "title": "The Heart of the Sea",
-      "description": "Old maps mark chests under the sand, and one held something that pulses like it's breathing. Ringed in prismarine, it might let me breathe too.",
+      "title": "Heart of the Sea",
+      "description": "Treasure maps from shipwrecks and ocean ruins lead to buried chests that hold it. 8 nautilus shells and 4 silver plates round it make a Conduit; place it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:heart_of_the_sea"
+          "match": "minecraft:heart_of_the_sea",
+          "say": "A heart of the sea"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:conduit"
+          "match": "minecraft:conduit",
+          "say": "Place a conduit"
         }
       ]
     },
@@ -256,11 +302,12 @@
       "required": false,
       "icon": "legendary_monsters:eye_of_many_ribs",
       "title": "The Ancient Guardian",
-      "description": "Something stands watch in the old stronghold under the dark trees. It has been waiting longer than I have been alive.",
+      "description": "It guards the Ancient Stronghold in dark forests and taigas. An Eye of Many Ribs (2 dripstone blocks, 2 iron ingots, an ender pearl) points the way.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "legendary_monsters:ancient_guardian"
+          "match": "legendary_monsters:ancient_guardian",
+          "say": "Kill the Ancient Guardian"
         }
       ]
     },
@@ -271,17 +318,19 @@
       ],
       "required": false,
       "icon": "minecraft:bell",
-      "title": "Held the line",
-      "description": "The Hollowed come in a muster under banners, and they don't stop at one wave. Standing my ground until the last of them falls would be worth something.",
+      "title": "Held the Line",
+      "description": "Win a village raid, or stay in a town through all four waves of a Hollowed Muster. Since the Ring fell, a Muster can come to any town.",
       "criteria": [
         {
           "kind": "raw",
-          "trigger": "minecraft:hero_of_the_village"
+          "trigger": "minecraft:hero_of_the_village",
+          "say": "Win a village raid"
         },
         {
           "kind": "hint",
           "trigger": "exile_core:event_survived",
-          "match": "exile_legends:hollowed_muster"
+          "match": "exile_legends:hollowed_muster",
+          "say": "Survive a Hollowed Muster"
         }
       ],
       "any": true
@@ -290,12 +339,16 @@
       "pillar": "settle",
       "required": false,
       "icon": "exile_core:peach_seed",
-      "title": "A tree that comes true",
-      "description": "A seed never grows its parent. A cutting bound onto living wood does.",
+      "exists": [
+        "exile_core:peach_seed"
+      ],
+      "title": "Fruit Graft",
+      "description": "Shear a wild fruit tree's leaves and pick up the stone it drops. At the Workbench, the leaves, the stone and straw make a graft that grows true to its parent.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:bayberry_seed|exile_core:durian_seed|exile_core:fig_seed|exile_core:hawberry_seed|exile_core:kiwi_seed|exile_core:lychee_seed|exile_core:mango_seed|exile_core:mangosteen_seed|exile_core:orange_seed|exile_core:peach_seed|exile_core:pear_seed|exile_core:persimmon_seed"
+          "match": "exile_core:bayberry_seed|exile_core:durian_seed|exile_core:fig_seed|exile_core:hawberry_seed|exile_core:kiwi_seed|exile_core:lychee_seed|exile_core:mango_seed|exile_core:mangosteen_seed|exile_core:orange_seed|exile_core:peach_seed|exile_core:pear_seed|exile_core:persimmon_seed",
+          "say": "A fruit graft"
         }
       ]
     },
@@ -304,12 +357,13 @@
       "hidden": true,
       "required": false,
       "icon": "exile_core:gravebell_bloom",
-      "title": "It rings for the dead",
-      "description": "It grows only where something was buried, and opens only under a full moon.",
+      "title": "Gravebell",
+      "description": "Gravebells grow wild in dark forests and other eerie places, and open only at night under a full moon, or with a coaxing draught. Use an open one to pick it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:gravebell_bloom"
+          "match": "exile_core:gravebell_bloom",
+          "say": "A gravebell bloom"
         }
       ]
     },
@@ -321,13 +375,14 @@
       "frame": "goal",
       "required": true,
       "icon": "farmersdelight:roast_chicken_block",
-      "title": "A table for everyone",
-      "description": "A whole roast set on the table, carved for whoever sits down. Everyone who eats it works a little better tomorrow.",
+      "title": "A Feast",
+      "description": "Make a feast at the Prep Table (Cooking 15), such as Roast Chicken, or a Stuffed Pumpkin in the Cooking Pot, and set it down for everyone to share.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "farmersdelight:roast_chicken_block|farmersdelight:stuffed_pumpkin_block|farmersdelight:honey_glazed_ham_block|farmersdelight:shepherds_pie_block|farmersdelight:rice_roll_medley_block"
+          "match": "farmersdelight:roast_chicken_block|farmersdelight:stuffed_pumpkin_block|farmersdelight:honey_glazed_ham_block|farmersdelight:shepherds_pie_block|farmersdelight:rice_roll_medley_block",
+          "say": "Set out a feast"
         }
       ]
     },
@@ -336,12 +391,13 @@
       "parent": "feast",
       "required": false,
       "icon": "exile_commons:outpost_deed",
-      "title": "A place kept for me",
-      "description": "A town that trusts me will keep a far camp standing while I'm away, if I pay its upkeep.",
+      "title": "Outpost Deed",
+      "description": "4 paper round an ink sac make an Outpost Deed. A town that trusts you will bind it to a far camp and keep the camp standing while you pay its upkeep.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_commons:outpost_deed"
+          "match": "exile_commons:outpost_deed",
+          "say": "An outpost deed"
         }
       ]
     },
@@ -351,11 +407,12 @@
       "required": true,
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
-      "description": "Red ore roasted in the retort sweats a metal that runs like water. A drop of it makes a brew work the moment it's drunk.",
+      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "chemlib:mercury"
+          "match": "chemlib:mercury",
+          "say": "Mercury"
         }
       ]
     },
@@ -363,12 +420,13 @@
       "pillar": "magic",
       "parent": "quicksilver",
       "icon": "irons_spellbooks:iron_spell_book",
-      "title": "Pages to keep",
-      "description": "A scroll burns up when I read it. Bound in iron, a page stays, and I can cast it again tomorrow.",
+      "title": "Ironbound Tome",
+      "description": "2 gold ingots, 4 leather, paper, Arcane Cloth and Uncommon Ink. Arcane Cloth is woven at the loom from wool and arcane essence. Uncommon Ink is common ink and a silver ingot in a heated mixer.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_spellbooks:iron_spell_book"
+          "match": "irons_spellbooks:iron_spell_book",
+          "say": "An ironbound tome"
         }
       ]
     },
@@ -376,12 +434,13 @@
       "pillar": "magic",
       "parent": "tome",
       "icon": "irons_spellbooks:frostward_ring",
-      "title": "A ward on the finger",
-      "description": "Silver takes a ward the way it takes a polish. A ring of it, set with the right reagent, turns frost or poison before either reaches me.",
+      "title": "Ward Ring",
+      "description": "Make an Arcana Bench on an inlaid stump (book, candle over 3 planks over 2 logs). There, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for Frostward.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_spellbooks:frostward_ring|irons_spellbooks:poisonward_ring"
+          "match": "irons_spellbooks:frostward_ring|irons_spellbooks:poisonward_ring",
+          "say": "A ward ring"
         }
       ]
     },
@@ -390,8 +449,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:sand",
-      "title": "Out past the shelf",
-      "description": "Far out where the water goes dark there's land nobody drew on a map: palms, crabs, birds that never learned to fly.",
+      "title": "Far Islands",
+      "description": "Sail out past the shelf to a far island: tropical, sandy, cold, or the one with dodos.",
       "criteria": [
         {
           "kind": "raw",
@@ -414,7 +473,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Land on a far island"
         }
       ]
     },
@@ -423,8 +483,8 @@
       "required": false,
       "hidden": true,
       "icon": "irons_spellbooks:scroll",
-      "title": "Someone else's spells",
-      "description": "A tower on the hill with lights in it at night. Whoever lives there reads the same kind of scrolls I do, and doesn't want visitors.",
+      "title": "A Mage's Lair",
+      "description": "Find where spellcasters live: a mountain tower, an evoker fort, a mangrove hut, an ice spider den or the Impaled Icebreaker.",
       "criteria": [
         {
           "kind": "raw",
@@ -447,7 +507,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find a mage's lair"
         }
       ]
     },
@@ -457,12 +518,13 @@
         "bellbronze"
       ],
       "icon": "tconstruct:crossbow",
-      "title": "A bow that waits",
-      "description": "A bow tires the arm that holds it drawn. Limbs on a stock, with a nut to hold the string, keep a bolt ready until I want it.",
+      "title": "Crossbow",
+      "description": "Make a bow limb, a bow grip and a bowstring at the Part Builder, then put them together at the Tinker Station.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:crossbow"
+          "match": "tconstruct:crossbow",
+          "say": "A crossbow"
         }
       ]
     },
@@ -491,11 +553,12 @@
       ],
       "icon": "exile_frontier:splinter_core",
       "title": "The Splinter Matriarch",
-      "description": "Hearts of violet glass chime in the Dissonance, down in their hollows. Break the third and something answers, dropping on a line of silk to string its web across the bowl.",
+      "description": "Break three Discord Hearts in the hollows of the Dissonance. The third calls her down on a line of silk.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:splinter_matriarch"
+          "match": "exile_frontier:splinter_matriarch",
+          "say": "Kill the Splinter Matriarch"
         }
       ]
     }

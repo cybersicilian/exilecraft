@@ -125,6 +125,8 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: a spawner, or a trial spawner after its cooldown, is a mob farm in a box before Act 7.
    - Where: Exile Core, a spawn budget per spawner block entity.
    - Done when: a spawner stops after N spawns. #16, #21.
+   - State: done (#2504, 2026-12-08). No world generation places a monster spawner (world/NeverGenerates, cave
+     dungeons removed); a trial spawner runs three trials and stays spent (world/DryTrialSpawners).
 4. **End portal gate**
    - What: the only End portal frames are in the Sealed Gate (the rebuilt stronghold), and each Gate's frames take
      eyes of ender only after that Gate's guardian has fallen. The guardian is the lock, not a world flag: the Wither
@@ -133,6 +135,10 @@ templates belong to the gear family, so this ledger has no rows for them.
      by a fight somewhere else.
    - Where: Exile Wilderness (the Sealed Gate landmark, #157) with the frame check in Exile Frontier.
    - Done when: an eye fails on a Sealed Gate frame while its guardian lives and fits once it is dead.
+   - State: the lock is built (#1543, `SealedGateLock` in Exile Frontier); a creature in
+     `#exile_frontier:sealed_gate_guardians` unseals the gate it dies in. The tag is empty until a guardian is built, so
+     for now every frame waits for the Wither (`killed/minecraft:wither`). The guardian is open in the Sealed Gate
+     (#157) and the Dragon rework (#2295), which the End rows cite.
 5. **Elytra in End ships**
    - What: the elytra in End ships' item frames becomes the Exile Tinkers wing membrane.
    - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
@@ -144,21 +150,27 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: the trident is cut, and drowned get it from spawn equipment, not loot.
    - Where: gear's spawn-equipment hook (#6).
    - Done when: drowned never hold a vanilla trident.
+   - State: settled another way (gear row `minecraft:trident`, 2026-12-01). Drowned keep the trident because their AI
+     checks for it; it never drops (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed.
 7. **Random Tinkers parts in loot**
    - What: a loot function that rolls a Tinkers part of a random material of the table's act.
    - Why: the casts standing in for vanilla gear in loot are dull; parts with act materials are better loot.
    - Where: Exile Core or Exile Tinkers; then vanilla_loot.py swaps its casts for the function (#6).
    - Done when: vanilla loot holds parts, not casts.
+   - State: open (#121/#127 audit, 2026-12-09): 40 vanilla tables still roll Tinkers casts; no part loot function yet.
 8. **Mob drops by ring**
    - What: a loot condition `exile_core:act_at_least` that reads the ring act (or the mob level) where a mob died.
    - Why: a mob's static table can't follow where it died, so a zombie drops copper even in the Act 5 ring.
    - Where: Exile Core (#106, #16).
    - Done when: mob and fishing tables can branch on the act.
+   - State: open (2026-12-09): no such condition yet. Mobs carry an Exile level from where they spawn
+     (event/MobLevels), which a condition can read.
 9. **No villager-summoned golems**
    - What: villagers never summon iron golems; golems become Commons town guards.
    - Why: golem farms are infinite iron.
    - Where: Exile Commons (#25).
    - Done when: no villager spawns a golem.
+   - State: done (#2504): automata/NoVillagerGolems; a village's own golem becomes the town's first guard.
 10. **Wither summon needs Ignitium** (new, Wave 2; bosses family's request)
     - What: the soul-sand T and three wither skulls summon the Wither only with Ignitium (a block of it, or an
       Ignitium ingot placed at the frame) as well.
@@ -167,11 +179,13 @@ templates belong to the gear family, so this ledger has no rows for them.
     - Where: Exile Core or Frontier, hooking the Wither's summoning pattern (`WitherSkullBlock.checkSpawn`); the vanilla
       ledger row `mechanic:wither_summon`.
     - Done when: a frame without Ignitium does nothing and one with it summons the Wither.
+    - State: open, moved to the Wither rework (#2293); Ignitium went with Cataclysm, so the summon's key is redecided there.
 11. **Stonecutter stands in for the masonry table** (ruling R8)
     - What: `minecraft:stonecutter` stays the masonry tool, as a `hook` row, until Core's masonry table lands.
     - Why: the stonecutting recipes have nowhere else to run yet.
     - Where: Exile Core's masonry table (#20); the vanilla ledger row `minecraft:stonecutter`.
     - Done when: the masonry table runs the stonecutting recipes and the stonecutter row moves to cut or hide.
+    - State: done (#2411): the mason table's sides run every stonecutting recipe; the stonecutter row reads cut.
 12. **Already-filed hooks this ledger points at** (no new issue needed)
     - Containers refuse blocks (#16).
     - Stations replace the crafting table and the stonecutter (#20).
@@ -214,6 +228,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   table; TFMG's is uncoloured structural concrete poured from a fluid. They do different jobs, so both stay.
 - nature's compostable Dynamic Trees seeds: `data/neoforge/data_maps/item/compostables.json` is outside this
   family's partition (the `neoforge` namespace). Request to the coordinator or Core: add the seeds at 0.3.
+  Done since: Exile Core's `data/neoforge/data_maps/item/compostables.json` holds `#dynamictrees:seeds` at 0.3.
 - gear's enchanting-table question: Apothic Enchanting re-implements the vanilla block, so `minecraft:enchanting_table`
   is the Apothic table. It stays at Act 6 (obsidian, diamonds, a book) at the arcana bench.
 

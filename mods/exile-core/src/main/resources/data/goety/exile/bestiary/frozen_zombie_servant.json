@@ -2,7 +2,7 @@
   "entity": "goety:frozen_zombie_servant",
   "kind": "creature",
   "act": 5,
-  "level": 25,
+  "level": 250,
   "habitat": [
     "#c:is_snowy"
   ],

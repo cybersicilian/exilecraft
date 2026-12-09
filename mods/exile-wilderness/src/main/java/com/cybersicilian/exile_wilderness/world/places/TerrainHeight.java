@@ -15,14 +15,26 @@ import net.minecraft.world.level.levelgen.RandomState;
  * lava or air), yet it costs about half of every probe (profiled on the world map, 2026-12-01). The one solid an aquifer
  * adds, the thin barrier between two aquifers, is ignored. A generator that isn't noise-based gets its own answer.
  * Pure in the seed, from any thread.
+ *
+ * <p>Answers are kept by column ({@link #at}; 16 MiB at most), and each thread keeps its last few noise cells open, so
+ * a column next to one already read costs only the interpolation, not a new fill of the noise (NoiseColumn#moveTo).
+ * The region survey reads mostly such neighbours (climbs, river and border scans), and the same columns many times.
  */
 public final class TerrainHeight {
+    /** Tiles of answers held at most: 4096 × 4 KiB. */
+    private static final int TILES = 4096;
+    /** Noise cells each thread keeps open. */
+    private static final int OPEN = 4;
+
     private final ChunkGenerator generator;
     private final RandomState random;
     private final LevelHeightAccessor heights;
     @Nullable
     private final NoiseGeneratorSettings bare;
     private final Aquifer.FluidPicker fluids;
+    private final ColumnCache tops = new ColumnCache(TILES, (x, z) -> scan(x, z, false));
+    /** This thread's open noise cells, the latest first. */
+    private final ThreadLocal<NoiseColumn[]> open = ThreadLocal.withInitial(() -> new NoiseColumn[OPEN]);
 
     public TerrainHeight(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
         this.generator = generator;
@@ -49,7 +61,7 @@ public final class TerrainHeight {
         if (bare == null) {
             return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
         }
-        return scan(x, z, false);
+        return tops.at(x, z);
     }
 
     /**
@@ -66,15 +78,38 @@ public final class TerrainHeight {
 
     private int scan(int x, int z, boolean belowRoof) {
         boolean open = !belowRoof;
-        try (NoiseColumn column = new NoiseColumn(random, bare, fluids, heights, x, z)) {
-            for (int y = column.maxY(); y >= column.minY(); y--) {
-                boolean solid = Heightmap.Types.OCEAN_FLOOR_WG.isOpaque().test(column.at(y));
-                if (solid && open) {
-                    return y + 1;
-                }
-                open |= !solid;
+        NoiseColumn column = column(x, z);
+        for (int y = column.maxY(); y >= column.minY(); y--) {
+            boolean solid = Heightmap.Types.OCEAN_FLOOR_WG.isOpaque().test(column.at(y));
+            if (solid && open) {
+                return y + 1;
             }
+            open |= !solid;
         }
         return open ? heights.getMinBuildHeight() : SOLID;
+    }
+
+    /** The column at (x, z) from one of this thread's open noise cells, opening its cell (and closing the oldest) if none holds it. */
+    private NoiseColumn column(int x, int z) {
+        NoiseColumn[] cells = open.get();
+        int found = cells.length - 1;
+        for (int i = 0; i < cells.length; i++) {
+            if (cells[i] != null && cells[i].holds(x, z)) {
+                found = i;
+                break;
+            }
+        }
+        NoiseColumn c = cells[found];
+        if (c == null || !c.holds(x, z)) {
+            if (c != null) {
+                c.close();
+            }
+            c = new NoiseColumn(random, bare, fluids, heights, x, z);
+        } else {
+            c.moveTo(x, z);
+        }
+        System.arraycopy(cells, 0, cells, 1, found);
+        cells[0] = c;
+        return c;
     }
 }

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.storage;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -10,7 +11,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-/** The stockpile's messages: its contents for the corner post's view, and a take from it. */
+/** The stockpile's messages: its contents for the corner post's view, a take from it, and the rope a player holds. */
 public final class StockpilePayloads {
     private StockpilePayloads() {}
 
@@ -43,6 +44,30 @@ public final class StockpilePayloads {
                         entries.add(new Entry(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readBoolean()));
                     }
                     return new View(pos, used, capacity, height, cap, entries);
+                });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /**
+     * Server to client: the rope player {@code holder} (an entity id) holds runs from the post at {@code post} into their
+     * hand, or they hold none ({@code post} null). {@code maxSide} is how much ground their Construction lets a stockpile
+     * cover each way, so the roping guide can tell a span that won't reach before it is tried.
+     */
+    public record HeldRope(int holder, @Nullable BlockPos post, int maxSide) implements CustomPacketPayload {
+        public static final Type<HeldRope> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_held_rope"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, HeldRope> CODEC = StreamCodec.of(
+                (buf, m) -> {
+                    buf.writeVarInt(m.holder);
+                    buf.writeBoolean(m.post != null);
+                    if (m.post != null) buf.writeBlockPos(m.post);
+                    buf.writeVarInt(m.maxSide);
+                },
+                buf -> {
+                    int holder = buf.readVarInt();
+                    BlockPos post = buf.readBoolean() ? buf.readBlockPos() : null;
+                    return new HeldRope(holder, post, buf.readVarInt());
                 });
 
         @Override

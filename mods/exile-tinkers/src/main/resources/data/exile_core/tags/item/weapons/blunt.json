@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#exile_tinkers:artefacts/mace",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/quarterstaff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    }
+  ]
+}

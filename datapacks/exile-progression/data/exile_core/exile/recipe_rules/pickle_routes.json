@@ -1,0 +1,7 @@
+{
+  "_comment": "Pickling has one route, the pickling crock (#980, #2461): a cucumber comes out of the brine a pickle and an egg a pickled egg (Pickling.BECOMES), marked pickled and stamped with the cook's grade. The keg's two pickle recipes (rewritten for the keg in data/culturaldelights/recipe/aging/fermenting/) go. Undo by deleting this file.",
+  "remove": [
+    "culturaldelights:aging/fermenting/pickle",
+    "culturaldelights:aging/fermenting/pickled_egg"
+  ]
+}

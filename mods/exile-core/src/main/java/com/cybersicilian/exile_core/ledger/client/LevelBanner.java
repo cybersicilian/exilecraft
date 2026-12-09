@@ -5,9 +5,10 @@ import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
 import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -16,15 +17,22 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 /**
- * The banner for a level gained (Ian, 2026-12-02: "We need banners for level ups"; docs/feedback.md): a dusk band under
- * the compass with the skill's icon, its name and the level reached. A skill at its last level says so in brighter gilt;
- * a character level has the crown's diamond and says how many level-ups wait to be chosen. Sounds are the server's
+ * The banner for a level gained (Ian, 2026-12-02: "We need banners for level ups"; docs/feedback.md): a
+ * {@link DuskBanner} under the compass with the skill's icon, its name and the level reached. A skill at its last level
+ * says so in brighter gilt; a character level has the crown's diamond and says how many level-ups wait to be chosen. It
+ * keeps below a location banner that is showing, gliding down and back up. Sounds are the server's
  * ({@code ExileXp.report}).
  */
 final class LevelBanner {
-    private static final int HALF = 96, TALL = 34, ICON = 16, TOP = 56;
+    private static final int ICON = 16, TOP = 56;
     private static final long FADE_MS = 350;
+    /** How quickly the banner glides to its place when a banner above it comes or goes. */
+    private static final float GLIDE_MS = 90f;
     private static final BannerQueue QUEUE = new BannerQueue();
+    private static float glideY = -1;
+    private static long drawnAt;
+    private static BannerQueue.Banner shownFor;
+    private static DuskBanner.Banner shown;
 
     private LevelBanner() {}
 
@@ -48,28 +56,25 @@ final class LevelBanner {
         BannerQueue.Banner b = QUEUE.at(now);
         if (b == null) return;
         long age = QUEUE.age(now);
-        float in = Mth.clamp(Math.min(age, BannerQueue.SHOW_MS - age) / (float) FADE_MS, 0f, 1f);
-        int a = Math.round(255 * in);
-        if (a <= 8) return;
-        draw(g, mc.font, b, g.guiWidth() / 2, Math.max(TOP, g.guiHeight() / 5), a, in);
+        float out = Mth.clamp((BannerQueue.SHOW_MS - age) / (float) FADE_MS, 0f, 1f);
+        // the banner's words are built once per banner (#1880); a character level's line reads the drafts, so it is rebuilt
+        if (b != shownFor || b.kind() == BannerQueue.Kind.CHARACTER) {
+            shown = banner(b);
+            shownFor = b;
+        }
+        DuskBanner.draw(g, mc.font, shown, g.guiWidth() / 2, glide(DuskBanner.below(Math.max(TOP, g.guiHeight() / 5)), now), age, age, out);
     }
 
-    private static void draw(GuiGraphics g, Font font, BannerQueue.Banner b, int cx, int y, int a, float in) {
+    /** Eases toward {@code target}, snapping to it when the banner starts showing after a pause. */
+    private static int glide(int target, long now) {
+        float dt = now - drawnAt;
+        drawnAt = now;
+        glideY = glideY < 0 || dt > 250 ? target : glideY + (target - glideY) * (1f - (float) Math.exp(-dt / GLIDE_MS));
+        return Math.round(glideY);
+    }
+
+    private static DuskBanner.Banner banner(BannerQueue.Banner b) {
         boolean skill = b.kind() != BannerQueue.Kind.CHARACTER, grand = b.kind() != BannerQueue.Kind.SKILL;
-        int half = Math.round(HALF * (0.6f + 0.4f * in)), gilt = grand ? Dusk.GILT_HI : Dusk.GILT;
-        band(g, cx, y, half, TALL, Dusk.PANEL, a * 205 / 255);
-        band(g, cx, y, half, 1, gilt, a);
-        band(g, cx, y + TALL - 1, half, 1, gilt, a);
-        DuskArt.diamond(g, cx, y, grand ? 10 : 9, DuskArt.argb(Dusk.EDGE, a));
-        if (skill) {
-            RenderSystem.enableBlend();
-            g.setColor(1f, 1f, 1f, a / 255f);
-            LedgerHud.skillIcon(g, b.skill(), cx - ICON / 2, y - ICON / 2, ICON);
-            g.setColor(1f, 1f, 1f, 1f);
-        } else {
-            DuskArt.diamond(g, cx, y, 8, DuskArt.argb(Dusk.GILT_HI, a));
-            DuskArt.diamond(g, cx, y, 6, DuskArt.argb(0xF06050, a));
-        }
         Component level = Component.translatable("exile_core.banner.level", b.level());
         Component over = skill ? SkillPages.skillName(b.skill()) : level;
         Component under = switch (b.kind()) {
@@ -78,17 +83,22 @@ final class LevelBanner {
             case CHARACTER -> LedgerHud.hud.waiting()
                     ? Component.translatable("exile_core.ledger.drafts_waiting", LedgerHud.hud.drafts()) : Component.empty();
         };
-        DuskArt.spaced(g, font, over, cx, y + 11, DuskArt.argb(grand ? Dusk.GILT_HI : Dusk.HEADING, a), 2);
-        g.drawString(font, under, cx - font.width(under) / 2, y + 22, DuskArt.argb(Dusk.TEXT, a), true);
+        return new DuskBanner.Banner(emblem(b, grand), over, List.of(DuskBanner.Line.plain(under)), grand);
     }
 
-    /** A bar {@code half} pixels each way from {@code cx} that thins out to nothing at both ends. */
-    private static void band(GuiGraphics g, int cx, int y, int half, int h, int rgb, int alpha) {
-        int step = 4;
-        for (int d = 0; d < half; d += step) {
-            int c = DuskArt.argb(rgb, Math.round(alpha * Math.min(1f, 1.6f * (1f - d / (float) half))));
-            g.fill(cx + d, y, cx + d + step, y + h, c);
-            g.fill(cx - d - step, y, cx - d, y + h, c);
-        }
+    /** A skill's icon in its diamond, or for a character level the crown's red diamond. */
+    private static DuskBanner.Emblem emblem(BannerQueue.Banner b, boolean grand) {
+        return (g, cx, cy, a) -> {
+            DuskArt.diamond(g, cx, cy, grand ? 10 : 9, DuskArt.argb(Dusk.EDGE, a));
+            if (b.kind() == BannerQueue.Kind.CHARACTER) {
+                DuskArt.diamond(g, cx, cy, 8, DuskArt.argb(Dusk.GILT_HI, a));
+                DuskArt.diamond(g, cx, cy, 6, DuskArt.argb(0xF06050, a));
+                return;
+            }
+            RenderSystem.enableBlend();
+            g.setColor(1f, 1f, 1f, a / 255f);
+            LedgerHud.skillIcon(g, b.skill(), cx - ICON / 2, cy - ICON / 2, ICON);
+            g.setColor(1f, 1f, 1f, 1f);
+        };
     }
 }

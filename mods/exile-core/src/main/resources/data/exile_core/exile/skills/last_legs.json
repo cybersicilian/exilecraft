@@ -1,6 +1,7 @@
 {
   "skill": "last_legs",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Last Legs. By our count you should be dead. Noted.",
   "trained_by": "surviving hits that leave you under a tenth of your health",
   "stations": "None",
@@ -11,13 +12,21 @@
   "bonuses": [
     {
       "stat": "last_legs.natural_healing_under",
-      "at99": 0.3,
-      "text": "natural healing under half health"
+      "at99": 0.4,
+      "text": "healing while you're under half health",
+      "kind": "heal",
+      "when": [
+        "hurt"
+      ]
     },
     {
       "stat": "last_legs.damage_resistance_under",
-      "at99": 0.2,
-      "text": "damage resistance under a tenth"
+      "at99": 0.45,
+      "text": "less harm while you're under a tenth of your health",
+      "kind": "harm",
+      "when": [
+        "dying"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +56,41 @@
           "id": "grit_teeth",
           "name": "Grit Teeth",
           "text": "eat and drink in a fight without slowing, under half health",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: under half health you eat and drink in a fight without slowing."
         },
         {
           "id": "bad_omen",
           "name": "Bad Omen",
           "text": "a mob that saw you survive at low health backs off a moment before it comes again",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a mob that saw you survive at low health backs off a moment."
         },
         {
           "id": "bite_the_bullet",
           "name": "Bite the Bullet",
           "text": "under a quarter health, wound slowness and fatigue don't apply",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: under a quarter health, wound slowness and fatigue don't apply."
         },
         {
           "id": "death_grip",
           "name": "Death Grip",
           "text": "under half health you can't be disarmed or knocked off a mount",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: under half health you can't be disarmed or knocked off a mount."
         },
         {
           "id": "not_today",
           "name": "Not Today",
           "text": "once a day, when you'd be downed, you're thrown to the nearest safe block with 1 health instead",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, when you'd be downed, you're thrown to the nearest safe block at 1 health."
         }
       ]
     }

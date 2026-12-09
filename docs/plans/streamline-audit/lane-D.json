@@ -1,0 +1,711 @@
+{
+ "close": [
+  {
+   "n": 2424,
+   "kind": "duplicate",
+   "by": [
+    2426
+   ],
+   "confidence": "high",
+   "evidence": "Both are the Selenarch's 4 icons + 7 sounds; #2424 only adds boss_checks/GameTest, fold into #2426."
+  },
+  {
+   "n": 1997,
+   "kind": "duplicate",
+   "by": [
+    2000
+   ],
+   "confidence": "medium",
+   "evidence": "#1740 softer-fights client checks; all need the same client boot as #2000."
+  },
+  {
+   "n": 1999,
+   "kind": "duplicate",
+   "by": [
+    2000
+   ],
+   "confidence": "medium",
+   "evidence": "Same #1740 softer-fights client-boot check as #2000."
+  },
+  {
+   "n": 2001,
+   "kind": "duplicate",
+   "by": [
+    2000
+   ],
+   "confidence": "medium",
+   "evidence": "Same #1740 softer-fights client-boot check as #2000."
+  },
+  {
+   "n": 2058,
+   "kind": "duplicate",
+   "by": [
+    2046
+   ],
+   "confidence": "medium",
+   "evidence": "Both a client look at the Matriarch (#2085 overlaps too)."
+  },
+  {
+   "n": 1954,
+   "kind": "duplicate",
+   "by": [
+    2097
+   ],
+   "confidence": "medium",
+   "evidence": "One Regent rebake gives stumps (geo_stumps) and the unclip."
+  },
+  {
+   "n": 325,
+   "kind": "superseded",
+   "by": [
+    1474
+   ],
+   "confidence": "high",
+   "evidence": "afd2cb1a made Monster Expansion's roll the one dodge."
+  },
+  {
+   "n": 238,
+   "kind": "superseded",
+   "by": [
+    933
+   ],
+   "confidence": "high",
+   "evidence": "ParCool is Agility's base (19efa03b); #933 closed."
+  },
+  {
+   "n": 1278,
+   "kind": "superseded",
+   "by": [
+    1399
+   ],
+   "confidence": "high",
+   "evidence": "#1399 records Ian chose pylons as the frame of IE's wire."
+  },
+  {
+   "n": 2153,
+   "kind": "superseded",
+   "by": [
+    2402,
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    2415,
+    2416
+   ],
+   "confidence": "high",
+   "evidence": "All 14 vanilla work blocks (loom, stonecutter...) cut by #2409-#2416 (closed); upgrades via MachineUpgrades #2402."
+  },
+  {
+   "n": 620,
+   "kind": "superseded",
+   "by": [
+    1866,
+    2417,
+    2418
+   ],
+   "confidence": "medium",
+   "evidence": "StructureRewrites (docs/structure-rewrites.md) swaps cut stations and ledger-cut blocks; #1866 closed."
+  },
+  {
+   "n": 602,
+   "kind": "superseded",
+   "by": [
+    1864,
+    1866
+   ],
+   "confidence": "medium",
+   "evidence": "Structure rewrite pass covers it; #1866 closed."
+  },
+  {
+   "n": 565,
+   "kind": "superseded",
+   "by": [
+    2296,
+    182
+   ],
+   "confidence": "high",
+   "evidence": "Hollow Star (#2296) and Echoes/Archon (#182) took its role."
+  },
+  {
+   "n": 564,
+   "kind": "superseded",
+   "by": [
+    2286
+   ],
+   "confidence": "medium",
+   "evidence": "Act 10 frozen pending the Reach redraft #2286."
+  },
+  {
+   "n": 461,
+   "kind": "superseded",
+   "by": [
+    2286
+   ],
+   "confidence": "medium",
+   "evidence": "Reach gates frozen under #2286."
+  },
+  {
+   "n": 462,
+   "kind": "superseded",
+   "by": [
+    2286
+   ],
+   "confidence": "medium",
+   "evidence": "Reach gates frozen under #2286."
+  },
+  {
+   "n": 463,
+   "kind": "superseded",
+   "by": [
+    2286,
+    1962
+   ],
+   "confidence": "medium",
+   "evidence": "Reach frozen (#2286); 'charges the Stellar Cannon' replaced by #1962 chargers (docs/stellar-cannon.md)."
+  },
+  {
+   "n": 1247,
+   "kind": "superseded",
+   "by": [
+    1962
+   ],
+   "confidence": "medium",
+   "evidence": "Cannon is now a fixed south-pole place charged by star matter + keys; CelesTech block is the Portable Stellar Cannon (docs/stellar-cannon.md)."
+  },
+  {
+   "n": 561,
+   "kind": "superseded",
+   "by": [
+    2167,
+    2168
+   ],
+   "confidence": "medium",
+   "evidence": "Regent GeckoLib model done (8913c68a rework); remaining moves live in #2167/#2168."
+  },
+  {
+   "n": 1139,
+   "kind": "superseded",
+   "by": [
+    2369,
+    2216,
+    2400
+   ],
+   "confidence": "medium",
+   "evidence": "Done-criteria rest on Resource Nodes and lane belts, both cut (#1142, #2369)."
+  },
+  {
+   "n": 1141,
+   "kind": "done",
+   "by": [
+    2369,
+    1142
+   ],
+   "confidence": "high",
+   "evidence": "Satiscraftory port landed (e3129bc6 and ~17 commits); lane-belt/Resource Node premises cut."
+  },
+  {
+   "n": 22,
+   "kind": "superseded",
+   "by": [
+    1145,
+    1230
+   ],
+   "confidence": "medium",
+   "evidence": "Wiring done by #1230 (closed); research moved to #1145; leftover pattern-gating conflicts with soft-gates rule."
+  },
+  {
+   "n": 1657,
+   "kind": "superseded",
+   "by": [
+    1673
+   ],
+   "confidence": "medium",
+   "evidence": "Part 1 (sea share) settled at 35% (globe.md, boundary_sea.sea_share 0.35); split part 2 if still wanted."
+  },
+  {
+   "n": 1549,
+   "kind": "superseded",
+   "by": [
+    1628,
+    1617
+   ],
+   "confidence": "medium",
+   "evidence": "Premised on the disc-world annulus; globe replaced it."
+  },
+  {
+   "n": 1095,
+   "kind": "superseded",
+   "by": [
+    1703
+   ],
+   "confidence": "medium",
+   "evidence": "EMI removed (#1758), Immersive Portals out of pack/mods; JEI wait folds into #1703."
+  },
+  {
+   "n": 1551,
+   "kind": "obsolete",
+   "by": [
+    1598
+   ],
+   "confidence": "high",
+   "evidence": "Disc-world square-torus check (wrap 10,256, border 22,560); sphere wrap #1598 replaced it."
+  },
+  {
+   "n": 1194,
+   "kind": "obsolete",
+   "by": [
+    1952
+   ],
+   "confidence": "high",
+   "evidence": "MineTorio biter Dimension Gate cut (#1952)."
+  },
+  {
+   "n": 1392,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "high",
+   "evidence": "MineTorio patches off: datapacks/exile-progression/data/minetorio/neoforge/biome_modifier/deposits.json is neoforge:none, plus NoStartingPatchesMixin."
+  },
+  {
+   "n": 960,
+   "kind": "obsolete",
+   "by": [
+    1115,
+    1146
+   ],
+   "confidence": "high",
+   "evidence": "Ignitium line stale (docs/bosses/10-wither.md:51, Cataclysm gone); pollution raids done by #1115/#1146."
+  },
+  {
+   "n": 681,
+   "kind": "obsolete",
+   "by": [
+    2375,
+    2344
+   ],
+   "confidence": "high",
+   "evidence": "Built on Immersive Portals (removed); Exile Portals omits mirrors/loops on purpose (docs/globe.md:319); Cyberspace is the one pocket world."
+  },
+  {
+   "n": 721,
+   "kind": "obsolete",
+   "by": [
+    2375,
+    2344
+   ],
+   "confidence": "high",
+   "evidence": "Same Fold premise as #681 (docs/globe.md:319)."
+  },
+  {
+   "n": 722,
+   "kind": "obsolete",
+   "by": [
+    2375
+   ],
+   "confidence": "medium",
+   "evidence": "Fold pocket conflicts with Cyberspace as sole pocket world; AE2 spatial moved to Cyberspace at Act 9 (design-calls-strategy-1205.md:13)."
+  },
+  {
+   "n": 1467,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "FastServerPings ported (mods/fast-server-pings, 70272351)."
+  },
+  {
+   "n": 1453,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Celestisynth port landed 26aaafe6; only a dev-client look left."
+  },
+  {
+   "n": 1328,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Ian answered both calls (DESIGN-CALLS.md:4153-4154, cebdf606)."
+  },
+  {
+   "n": 2093,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Shins break, boss kneels: boss/parts/Kneel, 21806d20, docs/bosses/README.md:315."
+  },
+  {
+   "n": 656,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Maple DT species by #1023, Cultural Delights trees by #812, both closed."
+  },
+  {
+   "n": 957,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Done by #654 (closed), 49bfd6e1."
+  },
+  {
+   "n": 1259,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Popups off: 5b80a196, a37776b2, 4a6d79d8."
+  },
+  {
+   "n": 1096,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "b37658cf works around CoroUtil."
+  },
+  {
+   "n": 1169,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "AREA trigger with ash air, 9330bf0d."
+  },
+  {
+   "n": 1236,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Pelts done in 22375e53."
+  },
+  {
+   "n": 1117,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Breakers in 3b80c71c; BreakerBlock exists."
+  },
+  {
+   "n": 1020,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "2bb7f23a lifts the cap; only a boot check pending."
+  },
+  {
+   "n": 2086,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "No BaseFireBlock/Blocks.FIRE placement in bosses; RegentSlag/RegentSlagBlock exist."
+  },
+  {
+   "n": 2057,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Spun Up in 4c1eccef."
+  },
+  {
+   "n": 2047,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "4446a398."
+  },
+  {
+   "n": 1017,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "boss/GroundTell, GroundMark, GroundLane, FrontierBoss.windup used by Regent and Orrery."
+  },
+  {
+   "n": 1144,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Adapters landed: 339fd18b, 6fcdb3ec, 3e85ae48."
+  },
+  {
+   "n": 1146,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "5e185a34 et al.; in-game checks tracked in #1335."
+  },
+  {
+   "n": 35,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "EnergyUnits, PowerUnits, LaserPower, fuel table (7959e25b, b18febad)."
+  },
+  {
+   "n": 129,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Landmark* classes exist."
+  },
+  {
+   "n": 485,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Voices, Regions, Geography exist."
+  },
+  {
+   "n": 1038,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "a7dca155 names places."
+  },
+  {
+   "n": 1612,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Globe generation booted on BC2027 (31ce07b1)."
+  },
+  {
+   "n": 1598,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "5d2b72fb; only an in-game crossing check left."
+  },
+  {
+   "n": 1573,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "15e1b7fb, 01344283 (plain teleports)."
+  },
+  {
+   "n": 1574,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "15e1b7fb, 01344283 (plain teleports)."
+  },
+  {
+   "n": 1575,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "15e1b7fb, 01344283 (plain teleports)."
+  },
+  {
+   "n": 80,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Remaining body work split to #1796 (765a643b)."
+  },
+  {
+   "n": 723,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Ring skill gates 0cde37a2; station tiers da45d9c3."
+  },
+  {
+   "n": 604,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "14508c09, 087a0a8a."
+  },
+  {
+   "n": 968,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "b6d38dcd creative tabs on demand."
+  },
+  {
+   "n": 447,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "libs/exile-rules/.../Shell.java is 'The shell rule (#447)' with Role/Spec/port tags; form step #2298 closed."
+  }
+ ],
+ "improvements": [
+  {
+   "title": "One machine-upgrade system, not two",
+   "issues": [
+    1116,
+    2402,
+    2405,
+    2407,
+    2408,
+    1399,
+    1274,
+    1303
+   ],
+   "code": [
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/boost/MachineBoosts.java",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/multiblock/upgrade/MachineUpgrades.java",
+    "docs/plans/multiblock-upgrades.md"
+   ],
+   "problem": "MachineBoosts (drive shards/echo cores, own Adapter registry) runs beside the Oritech-style MachineUpgrades footprint search; CelesTech chips and the Overclock perk add more routes. Ian wants one pack-wide upgrade system.",
+   "proposal": "Fold boosts into UpgradeTable as found-only grades behind one MachineUpgradeHost seam; adapters register once; perks read the same result.",
+   "size": "medium"
+  },
+  {
+   "title": "Pollution emitters follow the machine table",
+   "issues": [
+    945,
+    1115,
+    1146
+   ],
+   "code": [
+    "mods/exile-core/src/main/resources/data/exile_core/exile/pollution/pollution.json",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/boost/MachineBoosts.java"
+   ],
+   "problem": "pollution.json has 9 emitters incl. cut vanilla furnace/blast_furnace/smoker and none for Oritech, IE, TFMG, bloomery or kiln; Manifold sink and boost scaling are separate routes.",
+   "proposal": "Generate emitters from the machine/upgrade table (one row per working machine), drop cut blocks, add a check that every emitter id exists.",
+   "size": "small"
+  },
+  {
+   "title": "One FightBlocks for every boss-placed block",
+   "issues": [
+    1018,
+    2086,
+    2425,
+    2049
+   ],
+   "code": [
+    "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/boss/SlagRegentEntity.java",
+    "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/boss/kaplan/SpanBays.java"
+   ],
+   "problem": "Regent keeps its own fires map (SlagRegentEntity:182,845); only SpanBays uses FightBlocks; Selenarch shelf restore and Matriarch soured blocks each roll their own.",
+   "proposal": "Route all fight-placed blocks through FightBlocks (place, decay, restore on fight end/unload).",
+   "size": "medium"
+  },
+  {
+   "title": "Research/pattern unlocks vs the soft-gates rule",
+   "issues": [
+    22,
+    1145,
+    303
+   ],
+   "code": [
+    "docs/progression/README.md",
+    "docs/progression/DESIGN-CALLS.md"
+   ],
+   "problem": "Pattern gating (#22), labs/kits research (#1145) and forge patterns (#303) are unlock flags on mechanics, which the soft-gates rule forbids (hard locks only from skills and bosses).",
+   "proposal": "One recorded call: convert each to a skill or boss gate, or cut; close the rest.",
+   "size": "medium"
+  },
+  {
+   "title": "Stellar Cannon charging: keep one design",
+   "issues": [
+    1962,
+    1247,
+    463,
+    1961,
+    1963,
+    1964
+   ],
+   "code": [
+    "docs/stellar-cannon.md"
+   ],
+   "problem": "Three charging designs coexist: beam (#1247), Discharge Tower (#463), chargers with star matter and keys (#1962).",
+   "proposal": "Keep #1962; retarget laser/Discharge roles to the Portable Stellar Cannon or cut them.",
+   "size": "small"
+  },
+  {
+   "title": "One boss drop manifest",
+   "issues": [
+    543,
+    1484,
+    1539,
+    1529,
+    2485
+   ],
+   "code": [
+    "docs/bosses/README.md"
+   ],
+   "problem": "Trophy part, painting+disc, signature dye, boss material, trophies and Artefacts are specified across separate issues with no single checklist per boss.",
+   "proposal": "A per-boss drop manifest with fixed slots, checked by boss_checks.",
+   "size": "medium"
+  },
+  {
+   "title": "Cut the Fold; pocket spaces are delves or Cyberspace",
+   "issues": [
+    681,
+    721,
+    722,
+    2344,
+    2375
+   ],
+   "code": [
+    "docs/globe.md",
+    "docs/progression/design-calls-strategy-1205.md"
+   ],
+   "problem": "The Fold needs Immersive Portals features Exile Portals leaves out (globe.md:319) and a pocket dimension, while Cyberspace is the one pocket world and delves give bigger-inside huts.",
+   "proposal": "Close the Fold issues; move the Hinge arena idea into a delve or Cyberspace.",
+   "size": "small"
+  },
+  {
+   "title": "Sculk wireless vs four-colour wires",
+   "issues": [
+    1487,
+    1230,
+    1079
+   ],
+   "code": [
+    "docs/progression/README.md"
+   ],
+   "problem": "Sculk sensors as a wireless signal duplicate the four-colour wires; sculk muffling is cut.",
+   "proposal": "Decide by card: cut #1487 or give it a distinct verb.",
+   "size": "small"
+  },
+  {
+   "title": "Sealed rooms decided once",
+   "issues": [
+    942,
+    2367,
+    1075
+   ],
+   "code": [
+    "docs/multiblocks.md"
+   ],
+   "problem": "Hermetic seal (Cosmonautics), Deep Seas trial and #1075 each define a sealed room; the clean room is a fourth room rule.",
+   "proposal": "Let #2367's trial pick the one seal check; fold the others into it.",
+   "size": "medium"
+  },
+  {
+   "title": "One ore-cue system",
+   "issues": [
+    792,
+    793,
+    1271,
+    2370
+   ],
+   "code": [
+    "datapacks/exile-progression/data/minetorio/neoforge/biome_modifier/deposits.json"
+   ],
+   "problem": "Surface ore samples overlap Satiscraftory's deposit boulder tells and its scanner.",
+   "proposal": "One cue ladder: samples early, boulders mid, scanner late, sharing one deposit source.",
+   "size": "medium"
+  },
+  {
+   "title": "World-start performance under one umbrella",
+   "issues": [
+    968,
+    1095,
+    1317,
+    1703
+   ],
+   "code": [],
+   "problem": "Four overlapping issues on load/world-start time.",
+   "proposal": "Make #1703 the umbrella; close or link the rest.",
+   "size": "small"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
   "entity": "tide:judgment_fish",
   "kind": "critter",
   "act": 7,
-  "level": 35,
+  "level": 350,
   "habitat": [
     "minecraft:overworld"
   ],

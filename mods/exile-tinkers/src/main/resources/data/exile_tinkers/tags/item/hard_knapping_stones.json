@@ -3,6 +3,8 @@
     "minecraft:flint",
     "exile_tinkers:loose_basalt",
     "exile_tinkers:loose_andesite",
-    "exile_tinkers:loose_granite"
+    "exile_tinkers:loose_granite",
+    "#exile_tinkers:knapping_stock/crystal",
+    "#exile_tinkers:knapping_stock/hard_blocks"
   ]
 }

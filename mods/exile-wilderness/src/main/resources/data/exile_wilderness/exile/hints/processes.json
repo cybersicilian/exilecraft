@@ -1,0 +1,27 @@
+{
+  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "rubber_log": {
+    "trigger": "look",
+    "match": "exile_wilderness:rubber_log",
+    "text": "exile_wilderness.hint.process.rubber_log",
+    "tooltip": true
+  },
+  "spore_paper": {
+    "trigger": "look",
+    "match": "exile_wilderness:spore_paper",
+    "text": "exile_wilderness.hint.process.spore_paper",
+    "tooltip": true
+  },
+  "wild_garden": {
+    "trigger": "look",
+    "match": "exile_wilderness:wild_garden",
+    "text": "exile_wilderness.hint.process.wild_garden",
+    "tooltip": true
+  },
+  "wild_mushroom": {
+    "trigger": "look",
+    "match": "exile_wilderness:chanterelle|exile_wilderness:oyster|exile_wilderness:puffball|exile_wilderness:ink_cap|exile_wilderness:death_cap",
+    "text": "exile_wilderness.hint.process.wild_mushroom",
+    "tooltip": true
+  }
+}

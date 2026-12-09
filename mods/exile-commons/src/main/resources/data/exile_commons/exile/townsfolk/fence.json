@@ -1,0 +1,28 @@
+{
+  "_comment": "The fence (docs/crime/stores.md): the only buyer of stolen goods. Comes to a town or city once three crimes have reached its law (arrival kind 'underworld', law/fence/Fences). Their verb opens the sale, or washes a mark off at Fencing 45 (law/fence/FenceVerb).",
+  "name": "Fence",
+  "order": 65,
+  "arrival": {
+    "kind": "underworld"
+  },
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_commons.fence.greet.1",
+      "exile_commons.fence.greet.2",
+      "exile_commons.fence.greet.3"
+    ]
+  },
+  "likes": [
+    "exile_frontier:peddler",
+    "#c:is_swamp"
+  ],
+  "dislikes": [
+    "guard",
+    "exile_commons:locksmith"
+  ],
+  "verb": {
+    "id": "exile_commons:fence"
+  }
+}

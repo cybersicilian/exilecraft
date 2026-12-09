@@ -28,7 +28,7 @@ public final class AtlasPlaces {
 
     /** Whether a label names a place to list; regions, seas, lands and waters have no one spot to point at. */
     public static boolean listed(Label label) {
-        return label == Label.PEAK || label == Label.VILLAGE || label == Label.LANDMARK || label == Label.SITE;
+        return label == Label.PEAK || label == Label.VILLAGE || label == Label.CAVERN || label == Label.LANDMARK || label == Label.SITE;
     }
 
     /** Each place once, by name. */

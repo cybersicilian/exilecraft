@@ -7,6 +7,9 @@
     "exile_core:night_soil": {
       "chance": 1.0
     },
+    "fishofthieves:earthworms": {
+      "chance": 1.0
+    },
     "exile_core:rot": {
       "chance": 0.85
     },

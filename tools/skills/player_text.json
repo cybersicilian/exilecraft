@@ -22,6 +22,7 @@
     "channeling": "casting with staves, wands, tomes and spellcraft circles",
     "clumsiness": "hurting yourself with your own blasts, traps, fires and scaffolding",
     "coaching": "allies killing foes within 8 blocks while you hold back",
+    "commanding": "foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post",
     "construction": "building and furnishing rooms, repairing breaches, and carrying blocks whole",
     "cooking": "cooking at any kitchen, by hand or with Create",
     "corrosion": "acid harm you live through",
@@ -86,6 +87,7 @@
     "mining": "breaking ore and stone by hand, and prospecting",
     "musicianship": "playing songs outside a fight, more for new ones",
     "napping": "sleeping through the night, and sitting down for a while",
+    "observation": "looking at kinds of things you've never looked at, and watching a better hand work a station",
     "percussive_maintenance": "hitting broken Create machines back into place",
     "performance": "playing instruments in a fight",
     "pest_control": "killing vermin: silverfish, endermites, ants and cave spiders",
@@ -98,7 +100,7 @@
     "programming": "running programs you wrote",
     "property": "townsfolk moving into houses you built, and staying",
     "pyrotechnics": "launching fireworks, more for new shapes",
-    "reading": "opening books you've never read",
+    "reading": "opening books and looking at signs you've never read",
     "recovery": "health you get back",
     "resilience": "harm you take and live through",
     "riding": "distance ridden on a living mount",
@@ -137,7 +139,12 @@
     "warding": "healing, warding and shielding allies, and treating wounds",
     "warrior": "fighting with melee weapons",
     "waste_management": "burying garbage in landfills",
-    "watchkeeping": "standing watch at night on walls, towers and roofs near a town"
+    "watchkeeping": "standing watch at night on walls, towers and roofs near a town",
+    "social": "any skill XP you earn with a party member near; a tenth of it trains Social",
+    "overachiever": "skill XP you earn past level 99 in any other skill",
+    "navigation": "travelling with a compass carried or worn",
+    "self_awareness": "being hurt, and running your stamina dry",
+    "precision": "reading the figures on a card for an item you carry, once a kind a day"
   },
   "stations": {
     "cooking": "kitchen stations",
@@ -198,6 +205,11 @@
     "plundering": {"70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home"}
   },
   "bonuses": {
+    "social.party_xp": "more skill XP for party members near you",
+    "overachiever.legendary_xp": "more XP in Legendary skills",
+    "navigation.distance_found_places": "distance at which found places show on the compass bar",
+    "self_awareness.stamina_regained": "stamina regained",
+    "precision.critical_hit_damage": "critical hit damage",
     "alchemy.brew_strength": "brew strength and duration",
     "arcana.resonance_output": "output of Resonance Coils you build",
     "engineering.machine_speed": "speed of factory machines you build or open",

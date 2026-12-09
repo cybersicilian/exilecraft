@@ -41,6 +41,9 @@ ALLOWED = {
         "names the call as its injection target, to cancel First Aid's login chat line (#1808)",
     "mods/exile-lens/src/main/java/com/cybersicilian/exile_lens/LensClient.java":
         "Exile Lens is a dev capture tool; a chat line (overlay false) for a missing tour (docs/feedback.md)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/trial/FightLog.java":
+        "Boss trials are an operator tool (/exile trial, docs/bosses/trials.md): the chat line a recording tester asked "
+        "for, with a link to the fight file it wrote; nothing a player meets in play (#518)",
 }
 
 

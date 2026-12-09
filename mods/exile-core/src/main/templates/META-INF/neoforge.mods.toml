@@ -54,6 +54,40 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
+# Exile Core renames Terra Curio's kept items and the names Artifacts borrowed from Terraria (#2181,
+# tools/lang/terraria_names.py writes assets/terra_curio/ and assets/artifacts/). Loading after them puts our names on top.
+[[dependencies.${mod_id}]]
+    modId="terra_curio"
+    type="optional"
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="artifacts"
+    type="optional"
+    versionRange="[13.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Exile Core carries Complicated Bees' wild nest, redrawn (assets/complicated_bees/, tools/textures/bee_nests.py).
+# Loading after it puts our model and textures above its own. Checked against every jar's ordering: no cycle.
+[[dependencies.${mod_id}]]
+    modId="complicated_bees"
+    type="optional"
+    versionRange="[1.21.1-3.6,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Exile Core draws Naturalist's rat on its own model (remodel/, docs/creatures.md). Loading after it makes our renderer
+# the one kept for its mobs, besides the lowest-priority listener. Naturalist orders itself only after LambDynLights: no cycle.
+[[dependencies.${mod_id}]]
+    modId="naturalist"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
 # No ordering against Paragliders: ParCool loads before it and Core before ParCool, so "after Paragliders" was a cycle
 # that stopped the pack at load. Core's renames of its Zelda names are a top pack instead (compat/TopPacks).
 

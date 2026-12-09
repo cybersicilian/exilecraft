@@ -27,6 +27,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GAME="${1:-$ROOT/pack-run/client-test}"
+# Absolute, so the -Dexile.lens.tours path below still names lens-tours after `cd "$GAME"` (a relative GAME_DIR
+# reached the world but Exile Lens found no tour, took no screenshot and the run reported a failure, 2026-12-09).
+mkdir -p "$GAME" && GAME="$(cd "$GAME" && pwd)"
 MODS_FROM="${CLIENT_MODS:-$ROOT/pack-run/client/mods}"
 CONFIG_FROM="${CLIENT_CONFIG:-$ROOT/pack/config}"
 LENS_JAR="$(ls "$ROOT"/mods/exile-lens/build/libs/exile_lens-*.jar 2>/dev/null | grep -v sources | head -1 || true)"

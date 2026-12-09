@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.BodyClientState;
+import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.body.GeigerCounterItem;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.client.SprintGate;
 import com.cybersicilian.exile_core.hud.client.Bezel;
@@ -11,10 +13,12 @@ import java.util.function.Function;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 /**
@@ -35,6 +39,10 @@ public final class BodyClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
         SprintGate.add(p -> BodyClientState.get().noSprint());
+        // The Geiger counter's needle (#2769): its model overrides read the dial's reading in units.
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> ItemProperties.register(
+                BodyInit.GEIGER_COUNTER.get(), GeigerCounterItem.READING_PROPERTY,
+                (stack, level, entity, seed) -> GeigerCounterItem.dial(stack))));
     }
 
     /**

@@ -1,0 +1,16 @@
+{
+  "_comment": "Machine cores (#2404, #2602): frame blocks that set a machine's upgrade reach (quality) and lift its grade (exile/machine_upgrades/grades.json, oritech.json). The kiln and blast-furnace wall tags include this one, so a core can stand in those walls and lift a kiln or bloomery past Act 1.",
+  "replace": false,
+  "values": [
+    "exile_core:brass_machine_core",
+    "exile_core:bronze_machine_core",
+    "exile_core:cobalt_machine_core",
+    { "id": "oritech:machine_core_1", "required": false },
+    { "id": "oritech:machine_core_2", "required": false },
+    { "id": "oritech:machine_core_3", "required": false },
+    { "id": "oritech:machine_core_4", "required": false },
+    { "id": "oritech:machine_core_5", "required": false },
+    { "id": "oritech:machine_core_6", "required": false },
+    { "id": "oritech:machine_core_7", "required": false }
+  ]
+}

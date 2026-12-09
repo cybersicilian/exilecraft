@@ -1,6 +1,7 @@
 {
   "skill": "clumsiness",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Clumsiness. You did that to yourself. Again.",
   "trained_by": "hurting yourself with your own blasts, traps, fires and scaffolding",
   "stations": "None",
@@ -11,13 +12,19 @@
   "bonuses": [
     {
       "stat": "clumsiness.self_inflicted_damage",
-      "at99": 0.5,
-      "text": "less self-inflicted damage"
+      "at99": 0.6,
+      "text": "less harm from your own blasts, fires and traps",
+      "kind": "harm",
+      "when": [
+        "own"
+      ]
     },
     {
       "stat": "clumsiness.damage_foes_caught",
-      "at99": 0.3,
-      "text": "damage to foes caught in your mishaps"
+      "at99": 1.0,
+      "text": "harm your explosions do to foes caught in them",
+      "kind": "damage",
+      "damage": "#minecraft:is_explosion"
     }
   ],
   "unlocks": [
@@ -47,31 +54,41 @@
           "id": "trip",
           "name": "Trip",
           "text": "stumble into a foe and you both fall over, it worse than you",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: when you stumble into a foe, you both fall, it worse than you."
         },
         {
           "id": "fumble",
           "name": "Fumble",
           "text": "a tool you fumble flies at whatever is in front of you",
-          "level": 30
+          "level": 25,
+          "needs": "a tool",
+          "how": "Works by itself: a tool you fumble flies at whatever is in front of you."
         },
         {
           "id": "stop_drop_and_roll",
           "name": "Stop, Drop and Roll",
           "text": "roll on the ground and the fire on you goes out at once",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Roll on the ground and the fire on you goes out at once."
         },
         {
           "id": "chain_of_events",
           "name": "Chain of Events",
           "text": "a mishap of yours sets off your other traps and charges in a line",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a mishap of yours sets off your other traps and charges in a line."
         },
         {
           "id": "disaster_magnet",
           "name": "Disaster Magnet",
           "text": "foes near you share in every mishap you suffer",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: foes near you share in every mishap you suffer."
         }
       ]
     }

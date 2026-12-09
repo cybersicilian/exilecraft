@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "tconstruct:block/slime/sapling/blood"
+    "layer0": "exile_core:item/bloodshroom_seed"
   }
 }

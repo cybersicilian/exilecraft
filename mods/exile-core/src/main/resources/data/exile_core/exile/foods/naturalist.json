@@ -46,15 +46,6 @@
     "tier": "campfire",
     "group": "cooked"
   },
-  "naturalist:cooked_crab_meat": {
-    "calories": 200,
-    "carbs": 0,
-    "protein": 10,
-    "fat": 1,
-    "vitamins": 3,
-    "tier": "campfire",
-    "group": "cooked"
-  },
   "naturalist:cooked_drumstick": {
     "calories": 320,
     "carbs": 0,
@@ -99,16 +90,6 @@
     "vitamins": 0,
     "tier": "campfire",
     "group": "cooked"
-  },
-  "naturalist:crab_meat": {
-    "calories": 120,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 1,
-    "vitamins": 2,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.1
   },
   "naturalist:drumstick": {
     "calories": 220,

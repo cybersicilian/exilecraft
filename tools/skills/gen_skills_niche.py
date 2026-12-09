@@ -2,8 +2,9 @@
 """Writes Exile Core's niche skill tables (#836, #894, #903, #904, #905, #1501) from docs/progression/skills-niche*.md.
 
 Each "### Name" section with a "- **Line:**" bullet becomes data/exile_core/exile/skills/<id>.json in the Odd jobs
-area: the discovery line, what trains it, four fixed unlocks (20, 45, 70, 99), one branch of five perks (15 to 90)
-and the flat bonuses at 99. The skill id is the name in snake case. Stat ids are <skill>.<first words of the bonus>,
+area: the discovery line, what trains it, four fixed unlocks (20, 45, 70, 99), one branch of five perks, or seven on the full ladder (ladder.py)
+and the flat bonuses at 99. A "- **Character level:** no" bullet makes a bonus skill ("character_level": false, left out
+of level 999; skills-niche-11.md). The skill id is the name in snake case. Stat ids are <skill>.<first words of the bonus>,
 unless STATS names them; a "−N%" bonus is written as "less ..." with a positive figure, as the core files do.
 "Trained by" in the docs is a design note; what the Ledger prints comes from player_text.json (player_text.py).
 
@@ -19,14 +20,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_skills_30 import dump, figure, snake  # noqa: E402  (shared helpers)
 from player_text import apply  # noqa: E402
+from importance import ranked  # noqa: E402
+from ladder import levels_for, relevel  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "docs/progression" / f for f in
         ("skills-niche.md", "skills-niche-2.md", "skills-niche-3.md", "skills-niche-4.md", "skills-niche-5.md",
-         "skills-niche-6.md", "skills-niche-8.md", "skills-niche-9.md")]
+         "skills-niche-6.md", "skills-niche-8.md", "skills-niche-9.md", "skills-niche-10.md", "skills-niche-11.md",
+         "skills-niche-12.md", "skills-niche-observation.md",
+         "skills-niche-13.md")]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/skills"
 UNLOCK_LEVELS = [20, 45, 70, 99]
-NODE_LEVELS = [15, 30, 50, 70, 90]
 STAT_WORDS = 3
 FEWER = {"sneezes", "batches_spoiled"}
 WORDING = {"less wages": "lower wages", "less inn and tavern prices": "lower inn and tavern prices",
@@ -72,11 +76,11 @@ def branch(text, name):
     head, _, rest = text.partition(":")
     bname = head.strip()
     parts = [p.strip() for p in rest.split(" · ")]
-    if len(parts) != len(NODE_LEVELS):
+    if len(parts) not in (5, 7):
         raise SystemExit(f"{name}: branch has {len(parts)} nodes")
     nodes = []
-    for lvl, part in zip(NODE_LEVELS, parts):
-        m = re.match(rf"{lvl} (.+?) \((.*)\)\.?$", part, re.S)
+    for lvl, part in zip(levels_for(len(parts)), parts):
+        m = re.match(r"\d+ (.+?) \((.*)\)\.?$", part, re.S)
         if not m:
             raise SystemExit(f"{name}: can't read node {part!r}")
         nodes.append({"id": snake(m.group(1)), "name": m.group(1), "text": m.group(2), "level": lvl})
@@ -116,6 +120,7 @@ def skill_doc(name, body):
         "bonuses": bonuses(bullet(body, "Bonus"), sid),
         "unlocks": unl,
         "branches": [branch(br, name)],
+        **({"character_level": False} if re.search(r"^- \*\*Character level:\*\* no\b", body, re.M) else {}),
     }
 
 
@@ -126,7 +131,7 @@ def build():
             sid, d = skill_doc(name, body)
             if sid in files:
                 raise SystemExit(f"{sid} twice")
-            files[sid] = apply(d)
+            files[sid] = ranked(apply(d))   # its importance (tools/skills/importance.json)
     return files
 
 
@@ -138,7 +143,7 @@ def main():
     clash = core & set(files)
     if clash:
         raise SystemExit(f"niche ids clash with core skills: {sorted(clash)}")
-    writes = {OUT / f"{s}.json": dump(d) for s, d in files.items()}
+    writes = {OUT / f"{s}.json": dump(relevel(d)) for s, d in files.items()}
     stale = [p for p, t in writes.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
     if check:
         if stale:

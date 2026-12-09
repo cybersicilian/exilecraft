@@ -1,0 +1,6 @@
+{
+  "takes": "#exile_core:holder/creel",
+  "key": "item",
+  "capacity": 64,
+  "fold_at": 2
+}

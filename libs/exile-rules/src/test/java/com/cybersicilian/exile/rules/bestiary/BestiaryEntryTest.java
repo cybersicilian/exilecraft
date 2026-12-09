@@ -80,7 +80,7 @@ class BestiaryEntryTest {
                  "lore": "x.lore"}
                 """);
         assertEquals(Kind.MONSTER, e.kind());
-        assertEquals(10, e.level());
+        assertEquals(100, e.level());
         assertEquals(List.of("minecraft:overworld"), e.habitat());
         // Default monster stages at 1, 5, 10, 20, 30, trimmed to what the entry carries: no drops, so ten studies show
         // the further sketches and the traits only; no weaknesses or habits, so twenty show its prey and hunters only.
@@ -105,7 +105,7 @@ class BestiaryEntryTest {
         List<String> problems = e.problems();
         assertTrue(problems.contains("entity must be namespace:path, not 'bad'"), problems.toString());
         assertTrue(problems.contains("act 13 is outside 0 to 12"));
-        assertTrue(problems.contains("level 0 is outside 1 to 100"));
+        assertTrue(problems.contains("level 0 is outside 1 to 999"));
         assertTrue(problems.contains("no habitat"));
         assertTrue(problems.contains("stage at 2 does not come after 2"));
         assertTrue(problems.contains("name is revealed twice"));

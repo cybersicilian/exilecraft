@@ -1,108 +1,132 @@
 package com.cybersicilian.exile_wilderness.client.sky;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import it.unimi.dsi.fastutil.longs.LongSet;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The cloud deck's geometry, camera-relative: the overworld's blocky banks (a box per chunk, sides only where the bank
- * ends, shaded like vanilla's clouds) and the Welkin's sea (a grid round the camera, fine enough for per-vertex fog).
+ * The cloud layer's geometry, relative to an origin near the camera ({@link DeckBuffer} keeps it on the GPU): a square
+ * grid on whole cells round the camera, fine enough for per-vertex fog, cover and weather. The overworld sees the
+ * layer's underside, broken where the sky is open; the Welkin sees the sea's top, dark and swollen over the weather
+ * ({@link SeaWeather}).
  */
 final class DeckMesh {
-    private static final float BOTTOM = 0.7f;
-    private static final float SIDE_X = 0.9f;
-    private static final float SIDE_Z = 0.8f;
-    /** Cells across the Welkin's sea grid. */
-    private static final int GRID = 48;
+    /** Cells across the grid. */
+    private static final int GRID = 64;
+    /** The light of a flash inside the cloud. */
+    private static final float GLOW_R = 0.97f, GLOW_G = 0.97f, GLOW_B = 1f;
+    /** The underside's shade where the cloud is thick, and where it thins out. */
+    private static final float THICK = 0.72f, THIN = 0.92f;
+    /** Blocks the underside rises where the cloud thins out, so the layer's edges curl up into it. */
+    private static final float CURL = 6f;
+    /** The shader discards fragments fainter than this: a cell this faint all round is left out. */
+    private static final float FAINT = 0.1f;
+    /** The grid's points, one frame's: height, red, green, blue, alpha (render thread only). */
+    private static final float[] POINTS = new float[(GRID + 1) * (GRID + 1) * 5];
 
     private DeckMesh() {
     }
 
-    /** The overworld's banks: one box per chunk under cloud, from {@code base} to {@code top}. */
-    static void banks(VertexConsumer b, Vec3 cam, double drift, Vec3 c, LongSet cells, int base, int top) {
-        float y0 = (float) (base - cam.y);
-        float y1 = (float) (top - cam.y);
-        cells.forEach((long key) -> {
-            int cx = ChunkPos.getX(key);
-            int cz = ChunkPos.getZ(key);
-            float x0 = (float) ((cx << 4) - cam.x);
-            float z0 = (float) ((cz << 4) - cam.z);
-            float x1 = x0 + 16;
-            float z1 = z0 + 16;
-            double wx = cx << 4;
-            double wz = cz << 4;
-            // underside and top
-            quadY(b, x0, z0, x1, z1, y0, wx, wz, drift, c, BOTTOM, -1);
-            quadY(b, x0, z0, x1, z1, y1, wx, wz, drift, c, 1f, 1);
-            if (!cells.contains(ChunkPos.asLong(cx - 1, cz))) {
-                quadX(b, x0, z0, z1, y0, y1, wz, base, c, SIDE_X, -1);
-            }
-            if (!cells.contains(ChunkPos.asLong(cx + 1, cz))) {
-                quadX(b, x1, z0, z1, y0, y1, wz, base, c, SIDE_X, 1);
-            }
-            if (!cells.contains(ChunkPos.asLong(cx, cz - 1))) {
-                quadZ(b, z0, x0, x1, y0, y1, wx, base, c, SIDE_Z, -1);
-            }
-            if (!cells.contains(ChunkPos.asLong(cx, cz + 1))) {
-                quadZ(b, z1, x0, x1, y0, y1, wx, base, c, SIDE_Z, 1);
-            }
-        });
+    /** Blocks between the grid points for a grid of {@code radius}. */
+    static float cell(float radius) {
+        return 2 * radius / GRID;
     }
 
-    /** The Welkin's sea: a square grid of {@code radius} round the camera at {@code y}, seen from above. */
-    static void sea(VertexConsumer b, Vec3 cam, double drift, Vec3 c, float radius, int y) {
-        float yy = (float) (y - cam.y);
-        float cell = 2 * radius / GRID;
+    /** What the weather does to a point of the sea's top, into {@code out}: darkness and glow, 0 to 1; rise, blocks. */
+    @FunctionalInterface
+    interface Weather {
+        void at(double x, double z, float[] out);
+    }
+
+    /** How much cloud the layer holds over a point, 0 to 1. */
+    @FunctionalInterface
+    interface Cover {
+        float at(double x, double z);
+    }
+
+    /**
+     * The Welkin's sea, relative to (ox, 0, oz): a grid of {@code radius} round that point at {@code y}, seen from
+     * above, darkened, swollen and lit by the weather at each point, as opaque as {@code alpha}. The point stands on a
+     * whole {@link #cell}, so the grid stays put in the world as the camera moves.
+     */
+    static void sea(VertexConsumer b, double ox, double oz, double drift, Vec3 c, float radius, int y, float alpha,
+            Weather weather) {
+        float cell = cell(radius);
+        int n = GRID + 1;
+        float[] w = new float[3];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                weather.at(ox - radius + i * cell, oz - radius + j * cell, w);
+                float lit = 1 - w[0];
+                set((i * n + j) * 5, y + w[2], lerp((float) c.x * lit, GLOW_R, w[1]),
+                        lerp((float) c.y * lit, GLOW_G, w[1]), lerp((float) c.z * lit, GLOW_B, w[1]), alpha);
+            }
+        }
+        quads(b, ox, oz, drift, radius, 1, false);
+    }
+
+    /**
+     * The overworld's layer seen from below, relative to (ox, 0, oz): a grid of {@code radius} round that point at
+     * {@code base}, as much cloud as {@code cover} says at each point, darker where it is thick and curling up where it
+     * thins, faded by {@code alpha}. Cells of open sky all round are left out.
+     */
+    static void underside(VertexConsumer b, double ox, double oz, double drift, Vec3 c, float radius, int base,
+            float alpha, Cover cover) {
+        float cell = cell(radius);
+        int n = GRID + 1;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                float k = cover.at(ox - radius + i * cell, oz - radius + j * cell);
+                float shade = lerp(THIN, THICK, k);
+                set((i * n + j) * 5, base + CURL * (1 - k), (float) c.x * shade, (float) c.y * shade,
+                        (float) c.z * shade, k * alpha);
+            }
+        }
+        quads(b, ox, oz, drift, radius, -1, true);
+    }
+
+    private static void set(int k, float y, float r, float g, float bl, float a) {
+        POINTS[k] = y;
+        POINTS[k + 1] = r;
+        POINTS[k + 2] = g;
+        POINTS[k + 3] = bl;
+        POINTS[k + 4] = a;
+    }
+
+    /** The grid's quads from {@link #POINTS}; with {@code skipFaint}, cells too faint at every corner are left out. */
+    private static void quads(VertexConsumer b, double ox, double oz, double drift, float radius, int ny,
+            boolean skipFaint) {
+        float cell = cell(radius);
+        int n = GRID + 1;
+        float d = cell / CloudDeck.TILE;
         for (int i = 0; i < GRID; i++) {
             for (int j = 0; j < GRID; j++) {
+                int k00 = (i * n + j) * 5;
+                int k10 = ((i + 1) * n + j) * 5;
+                int k11 = ((i + 1) * n + j + 1) * 5;
+                int k01 = (i * n + j + 1) * 5;
+                if (skipFaint && POINTS[k00 + 4] < FAINT && POINTS[k10 + 4] < FAINT
+                        && POINTS[k11 + 4] < FAINT && POINTS[k01 + 4] < FAINT) {
+                    continue;
+                }
                 float x0 = -radius + i * cell;
                 float z0 = -radius + j * cell;
-                quadY(b, x0, z0, x0 + cell, z0 + cell, yy, cam.x + x0, cam.z + z0, drift, c, 1f, 1);
+                float u0 = (float) ((ox + x0 + drift) / CloudDeck.TILE % 1024);
+                float v0 = (float) ((oz + z0) / CloudDeck.TILE % 1024);
+                point(b, x0, z0, u0, v0, k00, ny);
+                point(b, x0 + cell, z0, u0 + d, v0, k10, ny);
+                point(b, x0 + cell, z0 + cell, u0 + d, v0 + d, k11, ny);
+                point(b, x0, z0 + cell, u0, v0 + d, k01, ny);
             }
         }
     }
 
-    private static void quadY(VertexConsumer b, float x0, float z0, float x1, float z1, float y, double wx, double wz,
-            double drift, Vec3 c, float shade, int ny) {
-        float u0 = (float) ((wx + drift) / CloudDeck.TILE % 1024);
-        float v0 = (float) (wz / CloudDeck.TILE % 1024);
-        float du = (x1 - x0) / CloudDeck.TILE;
-        float dv = (z1 - z0) / CloudDeck.TILE;
-        vertex(b, x0, y, z0, u0, v0, c, shade, 0, ny, 0);
-        vertex(b, x1, y, z0, u0 + du, v0, c, shade, 0, ny, 0);
-        vertex(b, x1, y, z1, u0 + du, v0 + dv, c, shade, 0, ny, 0);
-        vertex(b, x0, y, z1, u0, v0 + dv, c, shade, 0, ny, 0);
+    private static void point(VertexConsumer b, float x, float z, float u, float v, int k, int ny) {
+        b.addVertex(x, POINTS[k], z).setUv(u, v)
+                .setColor(POINTS[k + 1], POINTS[k + 2], POINTS[k + 3], POINTS[k + 4])
+                .setNormal(0, ny, 0);
     }
 
-    private static void quadX(VertexConsumer b, float x, float z0, float z1, float y0, float y1, double wz, int base,
-            Vec3 c, float shade, int nx) {
-        float u0 = (float) (wz / CloudDeck.TILE % 1024);
-        float du = (z1 - z0) / CloudDeck.TILE;
-        float v0 = (float) (base / CloudDeck.TILE);
-        float dv = (y1 - y0) / CloudDeck.TILE;
-        vertex(b, x, y0, z0, u0, v0, c, shade, nx, 0, 0);
-        vertex(b, x, y0, z1, u0 + du, v0, c, shade, nx, 0, 0);
-        vertex(b, x, y1, z1, u0 + du, v0 + dv, c, shade, nx, 0, 0);
-        vertex(b, x, y1, z0, u0, v0 + dv, c, shade, nx, 0, 0);
-    }
-
-    private static void quadZ(VertexConsumer b, float z, float x0, float x1, float y0, float y1, double wx, int base,
-            Vec3 c, float shade, int nz) {
-        float u0 = (float) (wx / CloudDeck.TILE % 1024);
-        float du = (x1 - x0) / CloudDeck.TILE;
-        float v0 = (float) (base / CloudDeck.TILE);
-        float dv = (y1 - y0) / CloudDeck.TILE;
-        vertex(b, x0, y0, z, u0, v0, c, shade, 0, 0, nz);
-        vertex(b, x1, y0, z, u0 + du, v0, c, shade, 0, 0, nz);
-        vertex(b, x1, y1, z, u0 + du, v0 + dv, c, shade, 0, 0, nz);
-        vertex(b, x0, y1, z, u0, v0 + dv, c, shade, 0, 0, nz);
-    }
-
-    private static void vertex(VertexConsumer b, float x, float y, float z, float u, float v, Vec3 c, float shade,
-            float nx, float ny, float nz) {
-        b.addVertex(x, y, z).setUv(u, v)
-                .setColor((float) c.x * shade, (float) c.y * shade, (float) c.z * shade, 1f)
-                .setNormal(nx, ny, nz);
+    private static float lerp(float from, float to, float t) {
+        return from + (to - from) * t;
     }
 }

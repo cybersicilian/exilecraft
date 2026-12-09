@@ -1,0 +1,162 @@
+{
+  "item": {
+    "exile:pickaxes": {
+      "match": {
+        "tags": [
+          "minecraft:pickaxes"
+        ],
+        "items": [
+          "tconstruct:pickaxe",
+          "tconstruct:sledge_hammer",
+          "tconstruct:vein_hammer",
+          "tconstruct:pickadze",
+          "tconstruct:war_pick"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "attack",
+          "var_1": "exile.hands.pick_swing_1",
+          "var_2": "exile.hands.pick_swing_2"
+        },
+        {
+          "type": "mining",
+          "name": "exile.hands.pick_mine"
+        }
+      ]
+    },
+    "exile:axes": {
+      "match": {
+        "tags": [
+          "minecraft:axes"
+        ],
+        "items": [
+          "tconstruct:hand_axe",
+          "tconstruct:broad_axe",
+          "tconstruct:minotaur_axe"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "attack",
+          "var_1": "exile.hands.axe_chop"
+        },
+        {
+          "type": "mining",
+          "name": "exile.hands.axe_fell"
+        }
+      ]
+    },
+    "exile:shovels": {
+      "match": {
+        "tags": [
+          "minecraft:shovels"
+        ],
+        "items": [
+          "tconstruct:mattock",
+          "tconstruct:excavator",
+          "tconstruct:melting_pan"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "mining",
+          "name": "exile.hands.shovel_dig"
+        }
+      ]
+    },
+    "exile:hoes": {
+      "match": {
+        "tags": [
+          "minecraft:hoes"
+        ],
+        "items": [
+          "tconstruct:kama",
+          "tconstruct:scythe"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "useItem",
+          "name": "exile.hands.hoe_till"
+        }
+      ]
+    },
+    "exile:blades": {
+      "match": {
+        "tags": [
+          "minecraft:swords"
+        ],
+        "items": [
+          "tconstruct:sword",
+          "tconstruct:dagger",
+          "tconstruct:cleaver",
+          "tconstruct:swasher"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "attack",
+          "var_1": "exile.hands.blade_cut_1",
+          "var_2": "exile.hands.blade_cut_2",
+          "var_3": "exile.hands.blade_thrust"
+        }
+      ],
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "exile.hands.blade_cut_1",
+          "attack_2": "exile.hands.blade_cut_2",
+          "attack_3": "exile.hands.blade_thrust",
+          "attack_4": "exile.hands.blade_cut_1",
+          "attack_5": "exile.hands.blade_cut_2",
+          "attack_6": "exile.hands.blade_thrust"
+        }
+      ]
+    },
+    "exile:brews": {
+      "match": {
+        "items": [
+          "exile_core:flask",
+          "exile_core:draught"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "drinking",
+          "start": "exile.hands.flask_raise",
+          "looping": "exile.hands.flask_swig",
+          "end": "exile.hands.flask_lower"
+        }
+      ]
+    },
+    "exile:coatings": {
+      "match": {
+        "items": [
+          "exile_core:coating"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "useItem",
+          "name": "exile.hands.coat_rub"
+        }
+      ]
+    },
+    "exile:drinks": {
+      "match": {
+        "tags": [
+          "c:drinks"
+        ]
+      },
+      "customAnimation": [
+        {
+          "type": "drinking",
+          "start": "exile.hands.flask_raise",
+          "looping": "exile.hands.sip",
+          "end": "exile.hands.flask_lower"
+        }
+      ]
+    }
+  }
+}

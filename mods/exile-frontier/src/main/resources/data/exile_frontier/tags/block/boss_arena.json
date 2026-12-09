@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "exile_frontier:royal_wax",
+    "exile_frontier:honeyed_wax",
+    "exile_frontier:glow_propolis",
+    "exile_frontier:comb_wall",
+    "exile_frontier:comb_light",
+    "exile_frontier:sealed_royal_comb",
+    "exile_frontier:smoke_pot"
+  ]
+}

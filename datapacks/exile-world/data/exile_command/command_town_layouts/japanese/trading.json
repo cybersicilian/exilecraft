@@ -1,0 +1,97 @@
+{
+ "style": "japanese",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_taiga",
+  "#c:is_hill",
+  "minecraft:meadow"
+ ],
+ "never": [
+  "japanesefort",
+  "japanesefarmbig",
+  "japaneseshintoshrine",
+  "bath",
+  "japanesekitchen",
+  "japanesearmyforge",
+  "japanesefarm",
+  "squidfarm"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:japanese/sakebrewery",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneselmh",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepaddy",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesegrove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneseinn",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepeasanth",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepeasanth",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesemarket",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesepagoda",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesecrafter",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesesamuraih",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesequarry",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneseforge",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japaneselookout",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesearchive",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/japanesezen",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/well",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:japanese/chickenfarm",
+   "tier": "secondary"
+  }
+ ]
+}

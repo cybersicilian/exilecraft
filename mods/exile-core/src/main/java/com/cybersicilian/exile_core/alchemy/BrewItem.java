@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
@@ -35,6 +36,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -67,7 +69,7 @@ public class BrewItem extends Item {
         switch (kind) {
             case FLASK -> {
                 if (brew.charges() <= 0) {
-                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // dry: the flask knocks hollow
+                    if (player instanceof ServerPlayer sp) Cue.no(sp, Why.EMPTY);   // dry: the flask knocks hollow
                     return InteractionResultHolder.fail(stack);
                 }
             }
@@ -83,7 +85,7 @@ public class BrewItem extends Item {
                     if (!AlchemySkill.canDrink(used, lvl, !stats.countsTolerance())) {
                         // too much in you already: your stomach turns it away (tolerance lives on the Ledger's Body page)
                         sp.playNotifySound(SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5f, 0.6f);
-                        Cue.no(sp);
+                        Cue.no(sp, Why.FULL);
                         return InteractionResultHolder.fail(stack);
                     }
                 }
@@ -92,7 +94,7 @@ public class BrewItem extends Item {
                 InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
                 ItemStack weapon = player.getItemInHand(other);
                 if (!coatable(weapon)) {
-                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // a coating goes on a blade held in the other hand
+                    if (player instanceof ServerPlayer sp) Cue.no(sp, Why.WRONG_TOOL);   // a coating goes on a blade held in the other hand
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!level.isClientSide()) {
@@ -111,7 +113,7 @@ public class BrewItem extends Item {
     }
 
     static boolean coatable(ItemStack weapon) {
-        return !weapon.isEmpty() && (weapon.isDamageableItem() || weapon.is(ItemTags.ARROWS))
+        return !weapon.isEmpty() && (weapon.isDamageableItem() || weapon.is(ItemTags.ARROWS) || ProjectileCoatings.launcher(weapon))
                 && !(weapon.getItem() instanceof BrewItem);
     }
 
@@ -126,6 +128,7 @@ public class BrewItem extends Item {
         level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (kind == BrewKind.FLASK) {
             stack.set(AlchemyRegistry.BREW.get(), brew.withCharges(brew.charges() - 1));
+            if (entity instanceof ServerPlayer sp) AlchemyPerks.secondFlask(sp, sp.getUsedItemHand());   // Grand Alchemist
             return stack;
         }
         if (entity instanceof Player p && p.getAbilities().instabuild) return stack;
@@ -158,6 +161,9 @@ public class BrewItem extends Item {
                 KeystoneHerbBlock.coax(level, BlockPos.containing(at), (int) Math.ceil(r) + 1);
             }
         }
+        // the reagent wave's place verbs act where it breaks (#2190): fumigate, fireproof, dissolve the struck block...
+        ReagentBrews.splash(level, at, hit instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK ? b.getBlockPos() : null,
+                brew, player);
         if (stats.lingering()) {
             List<MobEffectInstance> effects = new ArrayList<>();
             for (AlchemyComponents.BrewEffect e : brew.effects()) {

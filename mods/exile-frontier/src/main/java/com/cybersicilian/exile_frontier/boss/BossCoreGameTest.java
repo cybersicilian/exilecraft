@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
@@ -94,8 +95,9 @@ public final class BossCoreGameTest {
         ChunkPos centre = new ChunkPos(BlockPos.containing(pos));
         Mob boss = type.get().create(level);
         helper.assertTrue(boss != null, "the boss type made no entity");
+        ChunkHold[] hold = new ChunkHold[1];
         helper.runAtTickTime(at, () -> {
-            level.setChunkForced(centre.x, centre.z, true);
+            hold[0] = ChunkHold.around(level, centre, 0).untilEnd(helper);
             boss.moveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
             level.addFreshEntity(boss);
             boss.kill();
@@ -117,7 +119,7 @@ public final class BossCoreGameTest {
                     items(level, around, item).stream().noneMatch(e -> ownedBy(e, player)),
                     "the boss paid the player a second " + item));
             level.getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
-            level.setChunkForced(centre.x, centre.z, false);
+            hold[0].release();
             then.run();
         });
     }

@@ -28,6 +28,22 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.squads(msg);
     }
 
+    static void districts(DistrictNetwork.Book msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.DistrictBridge.received(msg);
+    }
+
+    static void spots(CommandNetwork.PlanSpots msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.spots(msg);
+    }
+
+    static void defence(DefenceView msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.defence(msg);
+    }
+
+    static void townView(TownView msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TownLayer.received(msg);
+    }
+
     static void close() {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.closeFromServer();
     }

@@ -1,5 +1,11 @@
 {
   "values": [
-    "exile_tinkers:thornbow"
+    "exile_tinkers:thornbow",
+    "exile_tinkers:tide_trident",
+    "exile_tinkers:dragonbone_bow",
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    }
   ]
 }

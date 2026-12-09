@@ -144,15 +144,15 @@ public final class Adapt {
                 x.carry());
         UnaryOperator<Deed> d = x -> new Deed(x.kind(), f.apply(x.subject()), x.object().map(f));
         List<Cast> cast = q.cast().stream().map(c -> new Cast(c.role(), f.apply(c.ref()))).toList();
+        UnaryOperator<Ending> e = x -> new Ending(x.key(), x.verb(), x.objectives().stream().map(o).toList(),
+                x.deeds().stream().map(d).toList(), x.rewards());
         List<Undertaking> us = q.undertakings().stream().map(u -> new Undertaking(u.beat(), u.key(),
                 u.stages().stream().map(s -> new Undertaking.Stage(s.objectives().stream().map(o).toList())).toList(),
-                u.rewards())).toList();
-        List<Ending> es = q.endings().stream().map(e -> new Ending(e.key(), e.verb(),
-                e.objectives().stream().map(o).toList(), e.deeds().stream().map(d).toList(), e.rewards())).toList();
-        return q.with(cast, us, es);
+                u.rewards(), u.choice().stream().map(e).toList())).toList();
+        return q.with(cast, us, q.endings().stream().map(e).toList());
     }
 
-    /** Drops the endings and stages that need someone dead (a witness to talk to, a claimant to escort). */
+    /** Drops the endings, choices and stages that need someone dead (a witness to talk to, a claimant to escort). */
     private static Questline dropDead(Questline q, StoryWorld w, List<String> dropped) {
         Predicate<Ref> dead = r -> r instanceof Ref.PersonRef && !w.alive(r);
         Predicate<Objective> needsDead = o -> dead.test(o.target()) || o.with().filter(dead).isPresent();
@@ -167,7 +167,12 @@ public final class Adapt {
             List<Undertaking.Stage> st = u.stages().stream()
                     .filter(s -> s.objectives().stream().noneMatch(needsDead)).toList();
             if (st.size() < u.stages().size()) gone.add(u.key());
-            if (!st.isEmpty()) us.add(new Undertaking(u.beat(), u.key(), st, u.rewards()));
+            List<Ending> choice = new ArrayList<>();
+            for (Ending e : u.choice()) {
+                if (e.objectives().stream().anyMatch(needsDead)) gone.add(e.key());
+                else choice.add(e);
+            }
+            if (!st.isEmpty()) us.add(new Undertaking(u.beat(), u.key(), st, u.rewards(), choice));
         }
         dropped.addAll(gone);
         if (gone.isEmpty()) return q;

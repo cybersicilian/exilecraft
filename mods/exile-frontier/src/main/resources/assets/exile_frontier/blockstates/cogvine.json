@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stage=sprout": {
+      "model": "exile_frontier:block/cogvine_sprout"
+    },
+    "stage=grown": {
+      "model": "exile_frontier:block/cogvine_grown"
+    },
+    "stage=burning": {
+      "model": "exile_frontier:block/cogvine_burning"
+    }
+  }
+}

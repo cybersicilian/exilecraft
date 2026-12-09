@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:cobweb",
+    { "id": "create:limestone", "required": false }
+  ]
+}

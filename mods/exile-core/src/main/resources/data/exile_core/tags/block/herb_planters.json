@@ -1,0 +1,15 @@
+{
+  "values": [
+    { "id": "supplementaries:planter", "required": false },
+    { "id": "supplementaries:planter_rich", "required": false },
+    { "id": "supplementaries:flower_box", "required": false },
+    { "id": "furniture:wooden_planter", "required": false },
+    { "id": "furniture:stone_brick_planter", "required": false },
+    { "id": "lilis_pottery:planter", "required": false },
+    { "id": "lilis_pottery:black_planter", "required": false },
+    { "id": "lilis_pottery:blue_planter", "required": false },
+    { "id": "lilis_pottery:red_planter", "required": false },
+    { "id": "lilis_pottery:white_planter", "required": false },
+    { "id": "lilis_pottery:yellow_planter", "required": false }
+  ]
+}

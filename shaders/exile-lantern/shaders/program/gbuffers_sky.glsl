@@ -63,11 +63,20 @@ void main() {
     // The End's sky box is replaced by our own void with its stars (composite paints it).
     discard;
   #else
-    DayState ds = dayState();
-    // Sun starglass-warm, moon platinum-cool; both dimmed by rain. Vanilla adds these, so this is additive.
+    // Sun starglass-warm, moon platinum-cool; both dimmed by rain. Vanilla's sprites are pixel squares on opaque
+    // black: drawn additively (shaders.properties) so the black adds nothing, and masked to a disc with a soft limb,
+    // so no square edge shows against our sky or blooms (#2087). The moon keeps its phase from its sprite.
     bool isSun = dot(worldDir, sunDirWorld()) > 0.0;
-    vec3 tint = isSun ? P_STARGLASS * 2.2 : P_PLATINUM * 1.1;
-    outColor = vec4(toLinear(tex.rgb) * tint * (1.0 - rainStrength * 0.9), tex.a);
+    vec3 c;
+    if (isSun) {
+        float r = length(texUV - 0.5) * 2.0; // 0 at the quad's centre, 1 at its edge; vanilla's sun spans 0.5
+        c = P_STARGLASS * 2.2 * (smoothstep(0.30, 0.22, r) + exp(-r * r * 14.0) * 0.5) * glColor.a;
+    } else {
+        vec2 cell = fract(texUV * vec2(4.0, 2.0)); // the phase's cell in moon_phases.png (4 x 2)
+        float r = length(cell - 0.5) * 2.0;
+        c = toLinear(tex.rgb) * P_PLATINUM * 1.1 * smoothstep(0.44, 0.36, r);
+    }
+    outColor = vec4(c * (1.0 - rainStrength * 0.9), 1.0);
   #endif
 #endif
 }

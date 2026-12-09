@@ -1,0 +1,316 @@
+package com.cybersicilian.exile_frontier.boss.vohr;
+
+import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * Vohr Ym Terat, Harlequin of Charon (docs/bosses/24-vohr-ym-terat.md): an Act 9 side boss on the crossing to the Vigil,
+ * a six-block persona of death in blazing white motley, a gold half-mask held to a mass of shadow by a long gold
+ * spike, a reaper's scythe taller than she is. Her verb is the player's: <b>move the light</b>. Her shadow
+ * ({@link VohrShadow}) falls away from the brightest light near her, and her reap comes down along it; a group that
+ * carries and places its torches decides where her shadow lies. A reap that takes no one leaves her <b>Unpaid</b>: she
+ * drops like a puppet with its strings cut for {@link #UNPAID_TICKS} ticks and takes half again from every blow.
+ *
+ * <p>Phase one: the reap, the sweep, the Turning and the long step ({@link VohrAttacks}). At half health she claps and
+ * every light on the stage dies (lights out): {@link #GREAT_REAP} ticks into the clip the Great Reap takes everyone
+ * near who holds no light and stands in none. Phase two adds the Twin Reap, Pierce, and longer strings: she dances her
+ * blows in combos that branch on where her partner dodged ({@link VohrCombos}), and bows after a string read clean,
+ * her mask low. Her body is
+ * monster parts ({@link VohrBody}): the mask a weak spot, the spike and the blade breakable. Her death sets
+ * {@code boss/vohr_ym_terat}.
+ *
+ * <p>Built so far: phases one and two (slice 1). Until the Masque Stage at the Vigil's shore is built she is called by
+ * Charon's Obol at night ({@link CharonsObolItem}), her egg or {@code /summon}, and plays wherever she stands. The
+ * Dissonant encore (her third act) is planned, not built.
+ */
+public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
+    public static final String FLAG = "boss/vohr_ym_terat";
+    /** Lights out: when the lights die and when the Great Reap goes round, in ticks into its clip; and its length. */
+    static final int LIGHTS_SNUFF = 40, GREAT_REAP = 100, LIGHTS_TICKS = 120;
+    /** Unpaid: how long she hangs from her cut strings, and how much more every blow takes from her meanwhile. */
+    static final int UNPAID_TICKS = 60;
+    static final float UNPAID_HURT = 1.5F;
+    /** The summon clip's length (12 beats at 90 bpm): a reveal this long plays it whole; a shorter one, the stamp. */
+    static final int SUMMON_TICKS = 160;
+    /** She keeps about this far from her target: inside her sweep, outside her own skirts. */
+    private static final double KEEP = 3.5;
+    /** Ticks between drawings of her shadow at rest. */
+    private static final int SHADOW_EVERY = 5;
+    private static final DustParticleOptions COUNT = new DustParticleOptions(new Vector3f(1.0F, 1.0F, 1.0F), 1.2F);
+
+    /**
+     * What the clients play, each by an entity event: a clip of the same name on her "action" controller. The last six
+     * are the links only her strings dance ({@link VohrCombos}), events 80 to 85.
+     */
+    enum Act {
+        SUMMON("summon"), REAP("shadow_reap"), SWEEP("sweep"), SWEEP2("sweep2"), TURNING("turning"),
+        LONG_STEP("long_step"), PIERCE("pierce"), LIGHTS_OUT("lights_out"), UNPAID("unpaid"), STAMP("stamp"),
+        SWEEP_BACK("sweep_back"), SWEEP_HELD("sweep_held"), PIROUETTE("pirouette"), FEINT("feint"), BOW("bow"),
+        FOUETTE("fouette"), KNEEL_STRIKE(Kneel.STRIKE);
+
+        final String clip;
+
+        Act(String clip) {
+            this.clip = clip;
+        }
+
+        byte event() {
+            return (byte) (70 + ordinal());
+        }
+    }
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final VohrShadow shadow = new VohrShadow(this);
+    private final VohrAttacks attacks = new VohrAttacks(this);
+    private boolean lightsDone;
+    private int unpaid;
+    /** A long step in the air: where from and to, how many ticks it takes, and how far through. */
+    private @Nullable Vec3 strideFrom, strideTo;
+    private int strideTicks, strideAt;
+    /** Client: when her last Pierce and her last Unpaid began (the model hides and shows the spike, gutters her glow). */
+    int pierceAt = -1000, unpaidAt = -1000;
+
+    public VohrYmTeratEntity(EntityType<? extends VohrYmTeratEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10, 24.0);
+    }
+
+    /**
+     * Act 9, level 84: the low end of Act 9's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. Her attack damage is the reap's
+     * blow, the unit her other attacks are weighed in ({@link VohrAttacks}).
+     */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 4100.0)
+                .add(Attributes.ARMOR, 10.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.FOLLOW_RANGE, 48.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.27)
+                .add(Attributes.STEP_HEIGHT, 1.5)
+                .add(Attributes.ATTACK_DAMAGE, 20.0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return VohrBody.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    @Override
+    protected @Nullable String musicTrack() {
+        return "B23";
+    }
+
+    // ---- what her attacks ask ----
+
+    VohrShadow shadow() {
+        return shadow;
+    }
+
+    VohrAttacks attacks() {
+        return attacks;
+    }
+
+    /** Busy: winding a blow, mid-stride, or hanging Unpaid. */
+    boolean busy() {
+        return windingUp() || strideFrom != null || unpaid > 0;
+    }
+
+    void face(Vec3 at) {
+        double dx = at.x - getX(), dz = at.z - getZ();
+        if (dx * dx + dz * dz < 1.0E-4) return;
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    /** Plays one of her clips everywhere: on every client by its event, and on her hitboxes here. */
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event());
+        parts().play(act.clip);
+    }
+
+    /** The long step's stride: she crosses to {@code to} over {@code ticks} ticks. */
+    void stride(Vec3 to, int ticks) {
+        strideFrom = position();
+        strideTo = to;
+        strideTicks = Math.max(1, ticks);
+        strideAt = 0;
+    }
+
+    /** A reap took no one: she hangs from cut strings, and every blow takes half again. Her dance stops there. */
+    void unpaid() {
+        attacks.cut();
+        unpaid = UNPAID_TICKS;
+        act(Act.UNPAID);
+        windup(UNPAID_TICKS, null, () -> {});
+        BossSound.play(level(), position(), "entity.vohr_ym_terat.unpaid", 2.5F, 0.6F);
+    }
+
+    // ---- her fight ----
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        shadow.tick(level);
+        if (unpaid > 0) unpaid--;
+        if (strideFrom != null && strideTo != null) {
+            Vec3 at = strideFrom.lerp(strideTo, Math.min(1.0, ++strideAt / (double) strideTicks));
+            setPos(at.x, at.y, at.z);
+            if (strideAt >= strideTicks) strideFrom = null;
+        }
+        LivingEntity target = getTarget();
+        if (tickCount % SHADOW_EVERY == 0) {
+            VohrShadow.draw(level, shadow.lanes(level, phase() >= 2 ? 2 : 1, target), VohrShadow.FX.get("mote"), 1.1);
+        }
+        if (!lightsDone && getHealth() <= getMaxHealth() * 0.5F && !busy()) {
+            lightsOut(level);
+            return;
+        }
+        if (target != null && target.isAlive() && !busy()) {
+            if (distanceTo(target) > KEEP + 1.0) getNavigation().moveTo(target, 1.0);
+            else getNavigation().stop();
+            getLookControl().setLookAt(target, 30.0F, 30.0F);
+        }
+        attacks.tick(level);
+    }
+
+    /** Lights out, at half health: the second act begins in the dark. */
+    private void lightsOut(ServerLevel level) {
+        lightsDone = true;
+        attacks.cut();
+        setPhase(2);
+        getNavigation().stop();
+        act(Act.LIGHTS_OUT);
+        windup(LIGHTS_SNUFF, null, () -> shadow.snuff(level));
+        windup(GREAT_REAP, new GroundMark(position(), VohrAttacks.GREAT_RADIUS, COUNT), () -> attacks.greatReap(level));
+        windup(LIGHTS_TICKS, null, () -> {});
+        BossSound.play(level, position(), "entity.vohr_ym_terat.lights_out", 4.0F, 0.6F);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (unpaid > 0 && !level().isClientSide && source.getEntity() != null) amount *= UNPAID_HURT;
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (level() instanceof ServerLevel level) VohrBody.broken(level, zone, at);
+    }
+
+    /** The reveal: the summon clip when the scene plays whole, the stamp when it is short. */
+    @Override
+    protected void onReveal(int ticks) {
+        act(ticks >= SUMMON_TICKS ? Act.SUMMON : Act.STAMP);
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.SUMMON.event());
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        attacks.clear();
+        if (level() instanceof ServerLevel server) {
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer());
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.vohr_ym_terat.defeated"), false);
+        }
+    }
+
+    /** Her death clip (3 s: a bow, the spike out, the mask falling, the costume folding) plays out before she goes. */
+    @Override
+    protected int deathTicks() {
+        return 60;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!VohrBody.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    /** Her spire stands two blocks over her head and her scythe sweeps wide. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(3.5, 2.5, 3.5);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("LightsOut", lightsDone);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        lightsDone = tag.getBoolean("LightsOut");
+    }
+
+    // ---- what the model reads ----
+
+    /** Client: ticks since her last Pierce began (the spike is out of her shadow from 12 to 60). */
+    public float sincePierce(float partial) {
+        return tickCount + partial - pierceAt;
+    }
+
+    /** Client: whether she hangs Unpaid now. */
+    public boolean unpaidNow(float partial) {
+        float t = tickCount + partial - unpaidAt;
+        return t >= 0 && t < UNPAID_TICKS;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        VohrBody.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

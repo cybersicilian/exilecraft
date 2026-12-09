@@ -2,7 +2,7 @@
   "entity": "species:goober",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "species:paleontology_dig_site"
   ],

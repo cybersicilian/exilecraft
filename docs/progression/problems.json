@@ -125,15 +125,39 @@
       ]
     },
     {
+      "id": "land-contamination",
+      "act": 8,
+      "problem": "Live and work on land a meltdown, a spilled drum or fallout has contaminated.",
+      "test": "the chunk's land contamination (exposure trigger area, min_contamination)",
+      "roads": [
+        {"lens": "knowledge", "how": "A Geiger counter clicks on hot ground, so you work where it is quiet.", "verb": "map the hot ground", "by": ["exile_core:body"], "status": "wired", "issue": "#2524"},
+        {"lens": "build", "how": "Dig each column's topsoil and bury it below Y 0 or keep it in a container: the chunk loses most of its level.", "verb": "scrape and bury the topsoil", "by": ["exile_core:body"], "status": "wired", "issue": "#2524"},
+        {"lens": "build", "how": "A sealed room keeps the land's dose off.", "verb": "seal a room", "by": ["exile_core:home"], "status": "wired", "issue": "#2524"},
+        {"lens": "tech", "how": "A sprinkler in the chunk washes it as rain does: two in-game days halve it.", "verb": "wash it", "by": ["create_things_and_misc:sprinkler"], "status": "wired", "issue": "#2524"},
+        {"lens": "gear", "how": "Lead-lined armour lands the dose at a tenth.", "verb": "wear lead", "by": ["exile_tinkers:modifiers"], "status": "built"},
+        {"lens": "alchemy", "how": "Iodine draught purges the dose you carry.", "verb": "purge the dose", "by": ["exile_core:alchemy"], "status": "built"}
+      ]
+    },
+    {
+      "id": "hydroactive-metals",
+      "act": 0,
+      "problem": "Handle the alkali metals, which burn or burst when wet.",
+      "test": "a hydroactive item (#exile_core:hydroactive/*, exile/hydroactive) wet: a dropped stack in water or rained on goes off, a loose one in the pocket burns its carrier in water",
+      "roads": [
+        {"lens": "build", "how": "Keep it in a chest or under a roof, and pack it in a backpack to carry it over water: rain never reaches a pocket, only loose stacks in the pocket burn in water, and dry metal is safe in any amount.", "verb": "keep it dry", "by": ["exile_core:chemistry"], "status": "wired", "issue": "#2768"}
+      ],
+      "notes": "No act gate: the rule holds from Act 0 whenever a metal exists. Per element (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (dust and ingot kept from Act 5, the first a player can make). Lithium only burns; sodium and potassium burst, harder with the stack (rules chemistry/Hydroactive)."
+    },
+    {
       "id": "vacuum",
       "act": 9,
       "problem": "Breathe on the Moon and in orbit.",
-      "test": "air",
+      "test": "standing where Create Cosmonautics marks the air as drowning (deep space, the Moon, airless heights): breath runs out unless the player wears air (#exile_core:air_supplies), checked last so nothing else overrules it (Exile Compat VacuumAir, #942)",
       "roads": [
-        {"lens": "tech", "how": "The hermetic seal implant.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
-        {"lens": "gear", "how": "A vacuum suit.", "verb": "wear a suit", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
+        {"lens": "tech", "how": "CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "built"},
+        {"lens": "gear", "how": "A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second.", "verb": "carry a tank of oxygen", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "built"},
         {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"},
-        {"lens": "alchemy", "how": "A held-breath draught: minutes of air from a bottle, for a dash across open vacuum.", "verb": "drink a held breath", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#942"}
+        {"lens": "alchemy", "how": "The clearbreath draught counts as worn air in vacuum, for a dash across it.", "verb": "drink before the dash", "by": ["exile_core:alchemy"], "status": "built"}
       ]
     },
     {
@@ -151,8 +175,8 @@
     {
       "id": "war-engines",
       "act": 9,
-      "problem": "Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and the Drill Abbot.",
-      "test": "each engine's lever, as a condition: the card's holes filled; inside the guns' minimum range; the bore baited into stone",
+      "problem": "Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier.",
+      "test": "each engine's lever, as a condition: the Leviathan at full stretch; the Foreman's booms crossed; the Harrier above its stall line",
       "roads": [
         {"lens": "fight", "how": "Work the lever by hand under fire.", "verb": "work the lever under fire", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#563"},
         {"lens": "summon", "how": "CelesTech's combat drones.", "verb": "send drones", "by": ["celestech:drones"], "status": "designed", "issue": "#563"},
@@ -201,7 +225,7 @@
         {"lens": "gear", "how": "Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1).", "verb": "wear a breathing helmet", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#1170"},
         {"lens": "gear", "how": "Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving).", "verb": "carry a tank of air", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "wired", "issue": "#1299"},
         {"lens": "build", "how": "A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness.", "verb": "build a pocket of air", "by": ["exile_core:home"], "status": "wired", "issue": "#1170"},
-        {"lens": "build", "how": "Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose.", "verb": "light the deep", "by": ["minecraft:building"], "status": "wired", "issue": "#1170"},
+        {"lens": "build", "how": "Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. Plain torches and lanterns drown in water (#exile_core:drowning_lights), so the lights that burn wet (#exile_core:wet_lights) are the road (what burns where, #2187).", "verb": "light the deep", "by": ["minecraft:building"], "status": "wired", "issue": "#1170"},
         {"lens": "alchemy", "how": "A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds.", "verb": "drink before the dive", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#1170"},
         {"lens": "tech", "how": "The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose.", "verb": "pilot down", "by": ["alexscaves:tech"], "status": "wired", "issue": "#1170"},
         {"lens": "knowledge", "how": "Tide's depth meter, held, reads the Deep's band beside the depth below sea level (\"-57 m, Deep band 4\"), by depth alone, so it reads from a diving bell too and the dive is planned band by band.", "verb": "chart the descent", "by": ["tide:fishing"], "status": "wired", "issue": "#1299"}
@@ -222,13 +246,13 @@
       "notes": "Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and drains stamina, never kills, and airs out below 600. Wrought bodies never take it."
     },
     {
-      "id": "muffling",
+      "id": "otherside-floor",
       "act": 6,
-      "problem": "Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.",
-      "test": "time spent near sculk (the exposure table's muffling dose)",
+      "problem": "Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and tendrils grab (Ian, 2026-12-06: this replaces sculk muffling and its ear-cups, #1079).",
+      "test": "stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)",
       "roads": [
-        {"lens": "gear", "how": "Amethyst-tuned ear-cups restore hearing while worn.", "verb": "wear tuned ear-cups", "by": ["exile_core:body"], "status": "designed", "issue": "#1079"},
-        {"lens": "build", "how": "Clear or wall off the sculk around a camp, so the dose falls while you rest.", "verb": "clear a quiet camp", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
+        {"lens": "knowledge", "how": "Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells.", "verb": "read the floor", "by": ["deeperdarker:otherside"], "status": "built", "issue": "#1079"},
+        {"lens": "build", "how": "Lay a path of placed blocks across the bad ground, and leave it for the party.", "verb": "pave a path", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
       ]
     },
     {

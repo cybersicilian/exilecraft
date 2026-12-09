@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "tag": "exile_command:district_tools/woodlot",
+      "rank": 10
+    },
+    {
+      "tag": "c:tools/axe",
+      "rank": 5
+    }
+  ],
+  "tiers": [
+    "#minecraft:logs"
+  ]
+}

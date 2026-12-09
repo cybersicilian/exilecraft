@@ -277,6 +277,8 @@ def _boxes(name: str, spec: dict, S: Shape, s: int):
                            paint=_plait if first is None else None, grow=(0.1, 0, 0.1))
         S.pair(("head", "head"), (-4.9, -1, -2.6), (1, 6, 1), mat="hair", seed=s + 4, paint=_plait, grow=(0.1, 0, 0.1))
         S.pair(("head", "head"), (-4.9, -1, 0.6), (1, 8, 1), mat="hair", seed=s + 5, paint=_plait, grow=(0.1, 0, 0.1))
+    if name in MORE_BOXES:
+        MORE_BOXES[name](box, S, s)
 
 
 def _spikes(L: Layer, box: Box):
@@ -401,3 +403,9 @@ def beard_forked(L, S, s):
 
 BEARDS: dict[str, Callable[[Layer, Shape, int], None]] = {
     k.removeprefix("beard_"): f for k, f in list(globals().items()) if k.startswith("beard_")}
+
+
+# the second set (hair_more.py), after the first so the first keep their seeds
+from hair_more import MORE, MORE_BOXES  # noqa: E402
+
+STYLES.update(MORE)

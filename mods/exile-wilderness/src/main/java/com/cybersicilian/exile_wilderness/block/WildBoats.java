@@ -23,6 +23,10 @@ public final class WildBoats {
     public static final EnumProxy<Boat.Type> DURIAN = boat("durian", () -> WildBlocks.DURIAN);
     public static final EnumProxy<Boat.Type> BAYBERRY = boat("bayberry", () -> WildBlocks.BAYBERRY);
     public static final EnumProxy<Boat.Type> FIG = boat("fig", () -> WildBlocks.FIG);
+    public static final EnumProxy<Boat.Type> OLIVE = boat("olive", () -> WildBlocks.OLIVE);   // HC2's woods (#2521)
+    public static final EnumProxy<Boat.Type> PAWPAW = boat("pawpaw", () -> WildBlocks.PAWPAW);
+    public static final EnumProxy<Boat.Type> GUAVA = boat("guava", () -> WildBlocks.GUAVA);
+    public static final EnumProxy<Boat.Type> STARFRUIT = boat("starfruit", () -> WildBlocks.STARFRUIT);
 
     private static EnumProxy<Boat.Type> boat(String name, Supplier<WoodSet> wood) {
         return new EnumProxy<>(Boat.Type.class,

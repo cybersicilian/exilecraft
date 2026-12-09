@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:smeltery_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct:foundry_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinkers_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_anvil",
+      "required": false
+    }
+  ]
+}

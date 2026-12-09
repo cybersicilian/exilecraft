@@ -40,8 +40,8 @@ public final class BiomeLightning {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) return;
         var level = player.serverLevel();
         int interval = MEAN_TICKS.get();
-        if (interval == 0 || !level.getBiome(player.blockPosition()).is(PRONE)
-                || level.random.nextInt(interval) != 0) return;
+        // the roll first: the biome lookup is the dearer test and the roll almost always fails (FPS pass, 4 Dec)
+        if (interval == 0 || level.random.nextInt(interval) != 0 || !level.getBiome(player.blockPosition()).is(PRONE)) return;
         int x = player.getBlockX() + level.random.nextInt(2 * RADIUS + 1) - RADIUS;
         int z = player.getBlockZ() + level.random.nextInt(2 * RADIUS + 1) - RADIUS;
         BlockPos sample = new BlockPos(x, player.getBlockY(), z);

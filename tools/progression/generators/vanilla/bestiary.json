@@ -211,14 +211,14 @@
   },
   "minecraft:zombie": {
     "kind": "monster",
-    "level": 3,
+    "level": 30,
     "weaknesses": ["fire"],
     "lore": "The walking dead. They attack villagers as well as players.",
     "behaviour": "Burns in sunlight, can turn the villagers it kills into zombie villagers, and breaks wooden doors on Hard; one that drowns becomes a drowned. Drops rotten flesh, and rarely copper."
   },
   "minecraft:skeleton": {
     "kind": "monster",
-    "level": 4,
+    "level": 40,
     "weaknesses": ["blunt"],
     "resistances": ["piercing"],
     "lore": "Dead archers. Their bones make fertiliser.",

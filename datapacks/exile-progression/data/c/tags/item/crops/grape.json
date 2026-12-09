@@ -4,6 +4,10 @@
     {
       "id": "#c:grapes",
       "required": false
+    },
+    {
+      "id": "vinery:red_grape",
+      "required": false
     }
   ]
 }

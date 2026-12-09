@@ -1,33 +1,61 @@
 # The Mossback Engine
 
 **Rung / act / level band:** rung 3, Act 3, levels 20-28. **Fight:** 2.5 to 3 minutes, 2 phases
-(a third in Dissonant). **Status:** drafted (First wave, #13; no code yet).
-**Signature verb:** lead its roll: aim the Engine's rolling charge so it mows the cogvines flat and breaks itself on the
-shrine's piers.
+(a third in Dissonant). **Status:** slices 1 and 2 built, not yet compiled or seen in a game (2026-12-07,
+`boss/mossback/`). Slice 1 (#2297): the burrow verb, cogvines and the root rule, slams, stamp, plough, exhaust, the
+Burn-off, reset, loot and four GameTests. Slice 2 (#2578): the shrine (`tools/structures/mossback_shrine.py`, the
+`mossback_shrine` jigsaw structure), the heart plinth and its mound (`MossbackPlinthBlockEntity`, `MossbackMound`), the
+cog toss with its own projectile (`MossbackCogToss`, `MossbackCog`), Dissonant's Gyre (`MossbackGyre`) and four more
+GameTests (`MossbackShrineGameTest`). Slice 2's second half, also #2578: the vent cycle (`MossbackVents`, the
+shrine's copper grates found on the ring), the burrow crushing blocks placed in the fight, the Burn-off burrowing to
+the plinth (a harmless marked lane, `MossbackBurrow.approach`), Hollow's arch walls and the arena block guard
+(`MossbackGuard`), with three more GameTests. #2653 finished the anti-cheese: blasts spare the arena as breaking
+does (`MossbackGuard.onDetonate`), and vines sprout on whoever stays dug in or on a pier top (`MossbackLinger`), with
+three more GameTests. A spawn egg still wakes one anywhere (no guard, no vents). The rolling
+plates are #2052; the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
+slab fly placeholder cubes until then).
+**Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
+breaks itself on the footings of the shrine's piers.
 
 ## Who it is
 
-We built the Mossback to keep the copper terraces clear. It rolled the cogvines flat every morning so the steam lines
-stayed open, and it did the job for ninety years without a complaint. When the order left, nobody shut it down; it
-curled up on its last instruction and the moss took it. Mend its heart and it remembers that one order: keep the floor
+We built the Mossback to keep the copper terraces clear, and it was the first thing the order ever built out of something
+alive. Inside it is a woodlouse the size of a cart, bred in the terrace damp: the order cased it in brass, geared its
+joints and set Resonance gears in its belly. The bell masters called it **the First Heresy**, because the order tuned
+metal and left living things to their own note (Ian, 2026-12-03: "the first biomechanical creation"). They let it work
+anyway, and it was not the last. Every morning it tunnelled under the terraces and ploughed the cogvine roots out so the
+steam lines stayed open, and it did the job for ninety years without a complaint. When the order left,
+nobody shut it down; it dug in on its last instruction and the moss took it. Mend its heart and it remembers that one order: keep the floor
 clear. You are standing on the floor.
 
-The Engine is a machine built on the plan of a pill bug: seven riveted shell plates over a brass keel, three pairs of
-piston legs, and a heart of Resonance-driven gears in its belly. It curls into a wheel to roll. Its grudge is not
-with you; you are one more thing growing where it was told nothing should.
+The Engine is a living pill bug inside a machine in Create's own look: seven segments of brass casing over an
+andesite keel, a Create cogwheel at every joint, three pairs of piston legs on wooden extension poles, two brass gauges
+for eyes over a stepped drill, copper pipes for antennae, two steam whistles on its tail, and a heart of Resonance-driven
+gears in its belly. It curls into a drill wheel and screws itself into the ground, and it travels under the floor with
+only its whistles showing (Ian, 2026-12-03: "a steampunk / create design aesthetic and be a burrowing enemy"). The
+animal shows where the casing parts: living chitin between the bands, its pale underside when it curls, its own legs in
+the piston sleeves, and shell under every crack (the model doesn't show it yet,
+[#2062](https://github.com/cybersicilian/exilecraft/issues/2062)). Its grudge is not with you; you are one more thing
+growing where it was told nothing should.
 
 ## Summon and arena
 
 **Where.** One Mossback shrine per Verdigris Wilds region (structure `exile_frontier:mossback_shrine`, placed by the
 worldgen thread like the biome's `verdigris_boulder`). From outside it is a sunken round courtyard with a moss-covered
-mound in its north quarter. The mound is the sleeping Engine, curled up, and it looks like one of the biome's verdigris
-boulders. It foreshadows the fight before anyone knows what it is.
+mound in its north quarter. The mound is the sleeping Engine, curled and dug in to its tail, and it looks like one of
+the biome's verdigris boulders with two brass pipes in its top. It foreshadows the fight before anyone knows what it is.
 
 **How it is called.** The heart plinth at the centre holds an open gear frame with three sockets. Fit two Create
 cogwheels, one Create shaft and one bronze ingot (`#c:ingots/bronze`, Act 3's alloy, so the fight ends Act 3 rather
 than opening it, #1326; it was a brass hand, an Act 1 part) (use each on the plinth; a missing part shows through Exile Core's
 `Cue.want` ghost). Then turn the frame with a Create hand crank for 3 seconds. The shaft spins, a line of gears in the
-floor lights up from the plinth to the mound, and the mound uncurls over 100 ticks (the wake, with no attacks).
+floor lights up from the plinth to the mound, and over 100 ticks the mound blows its whistles, heaves itself out of the
+ground and unrolls (the wake, with no attacks).
+*Built (#2578):* the crank is Create's hand crank worked on the plinth (held use, 60 ticks); the frame reads the
+parts by item tags (`exile_frontier:mossback/cogwheels`, `/shafts`, `/cranks`, and `#c:ingots/bronze`), so Exile
+Frontier needs no Create code. The gear line shows as sparks along the floor. The plinth heaps the mound 12 blocks
+along its `facing` whenever no Engine is awake and nobody is within 30 blocks; a reset sends the Engine back to sleep
+there (it is removed and the mound heaped again), so a retry is a fresh wake.
 Everyone within 30 blocks of the plinth when the wake ends sets the group size the boss health scales to.
 
 **Shape (all in blocks, the plinth is 0,0).**
@@ -35,14 +63,14 @@ Everyone within 30 blocks of the plinth when the wake ends sets the group size t
 | Feature | Size and place | Role |
 | --- | --- | --- |
 | Floor | Disc of radius 20, verdigris tile, sunk 3 below the land | Where cogvines grow |
-| Wall | Radius 20 to 21, 4 high, 4 open arches (3 wide, 4 high) at N, E, S, W | A roll that meets it bounces |
+| Wall | Radius 20 to 21, 4 high and 4 deep below the floor, 4 open arches (3 wide, 4 high) at N, E, S, W | A burrow that meets it erupts, dazed |
 | Heart plinth | 3×3, 1 high, at the centre; the floor within radius 3 never grows vines | Summon, phase-change dock, always-safe ground |
-| Piers | Four, 3×3, 5 high, at (±8, ±8), about 11 out on the diagonals | A roll that meets one flips the Engine; two crashes break a pier |
+| Piers | Four, 3×3, 5 high, at (±8, ±8), about 11 out on the diagonals; footings 4 deep under the floor | A burrow that meets a footing throws the Engine out onto its back; two strikes break a pier |
 | Steam vents | Eight 2×2 grates at radius 16, at 22.5° plus every 45° (never lined up with a pier) | Phase 2 eruptions |
 
 **Arena rule.** The Engine never goes more than 19 from the plinth; the wall keeps it in. Its leash is 28 from the
 plinth, as with the built bosses (Keeper 30, Regent 32). If no player has been within 30 blocks for 200 ticks it
-resets: it rolls back to its sleeping place and curls up, and its health refills. Vines wither, and broken piers set
+resets: it burrows back to its sleeping place and settles into its mound, and its health refills. Vines wither, and broken piers set
 back up over 200 ticks (the shrine stone is artificer work and holds its shape). A retry finds the same arena.
 
 **Anti-cheese.**
@@ -50,10 +78,13 @@ back up over 200 ticks (the shrine stone is artificer work and holds its shape).
   scoped to the arena). A player who stands 2 or more blocks below floor level for 60 ticks has vines sprout over
   them, with the normal 30-tick sprout tell, and then the normal root rule applies.
 - *Pillaring.* Standing on a pier top works for a while, since the Engine can't reach it. Vines grow where you linger,
-  though: 100 ticks on a pier top sprouts vines there (30-tick tell). A roll that crashes into a pier throws whoever
-  is on top 2 blocks outward, for no damage, with 20 ticks of grace.
-- *Blocks placed mid-fight.* They never stop a roll; the roll crushes any player-placed block in its lane (removed,
-  no drop). Only piers, the wall and Dissonant's toppled plates stop it.
+  though: 100 ticks on a pier top sprouts vines there (30-tick tell). A burrow that strikes a pier's footing throws
+  whoever is on top 2 blocks outward, for no damage, with 20 ticks of grace.
+- *Blocks placed mid-fight.* They never stop a burrow; the furrow heaves up and crushes any player-placed block in its
+  lane (removed, no drop). Only the piers' footings, the wall and Dissonant's toppled plates (they bite into the tile)
+  stop it.
+- *Hitting it underground.* While it tunnels it is under the floor and takes no damage; only the whistles show. Flips,
+  dazes and slams are the windows.
 - *Ranged from the arches.* The arches count as inside. Past the wall you are outside the boss bar's 30-block count,
   and cog tosses still reach you (see Attacks).
 
@@ -61,83 +92,98 @@ back up over 200 ticks (the shrine stone is artificer work and holds its shape).
 
 ## Model
 
-**Silhouette:** a low, wide, segmented brass pill bug with a moss-grown back, two long copper antennae and twin
-exhaust stacks on its tail. Standing it is 5.25 blocks long (6.5 counting the antennae), 3.5 wide and 2.25 tall at
-the back (3 to the stack tops). Curled, it is a 4.0-block wheel in phase 1 and 3.7 in phase 2, once the moss is gone.
-All parts are at scale 1, 1/16 texel, Box UV, on a **256×128** sheet.
+**Built 2026-12-03** on the GeckoLib pipeline (README § Building a boss's look): the rig is
+`tools/textures/boss_drafts/mossback_engine_rig.py`, its clips `mossback_engine_clips.py` (the toolkit) and
+`mossback_engine_moves.py` (the clips), its effects `mossback_engine.effects.json`; `bosses.py --only mossback_engine`
+bakes them into Exile Frontier (`geo/entity/mossback_engine.geo.json`, `animations/entity/mossback_engine.animation.json`,
+`textures/entity/mossback_engine.png` with its `_glowmask` and `_cracks`). Open it in the geo viewer with
+`?model=mossback_engine`.
 
-Model space: y 24 is the ground and the head faces −z. The spine runs from the middle plate out both ways, so the
-curl closes evenly: each of the six joints turns 51.4° about x, and the seventh gap closes the wheel.
+**Look: Create's.** Ian, 2026-12-03: "I'd like this to have a steampunk / create design aesthetic and be a burrowing
+enemy." The keel and the legs are andesite casing, the shell is brass casing in two bands (the upper band riveted and
+streaked with verdigris, the lower one dark), a Create cogwheel turns on its axle at every joint on both sides, the eyes
+are two brass-cased gauges with amber dials and red needles, the nose is a stepped steel drill on a brass mount over an
+iron plough, the antennae are copper pipes, and the tail carries two copper fluid pipes topped with Create steam
+whistles. The moss stays: mats and tufts over every plate until the Burn-off. HD skin (2× texels) painted from
+`palette.json`'s ramps; the casing finish draws Create's planked casing faces.
+
+**Silhouette:** a segmented brass pill bug with a mossy back, a drill for a nose and two whistles on its tail. Standing
+it is 98 px long (6.1 blocks; 7.6 with the antennae), 56 wide (3.5) and 35 tall at its mossy back (2.2; 50, 3.1 blocks,
+to the whistles). Curled it is a drill wheel 59 px across (3.7 blocks) with its moss, 53 (3.3) once the moss is gone:
+the drill on the rim, the twelve cogs ringing the hub like a planet gear set and the heart glowing in the middle.
+
+Model pixels, y up, front −z, feet at 0. Seven segments 14 long, jointed 20 up at their keels' edges; each joint turns
+360/7° (51.4°) about x to close the wheel, +x forward of the middle and −x behind it.
 
 ```
 root
-└ body              pivot (0, 12, 0)   anchor at plate 3 (the middle)
-  ├ plate3          plate 56×10×12, skirts 2×6×12 ×2, keel 40×6×12, moss3 (below)
-  │ ├ heart         gear 20×2×20 + hub 8×4×8 + teeth 4×2×4 ×4, underside of keel   [glow: Resonance blue-white]
-  │ ├ leg_l3/r3     hip 8×6×8, upper 6×14×6 (40° out), lower 4×14×4, rod 2×6×2, foot 8×2×10   pivot at hip
-  │ ├ plate2 ─ plate1 ─ head        each joined at its keel's front edge (pivot y 12, z −6)
-  │ │   plate2: same boxes as plate3, with leg_l2/r2;  plate1: plate, skirts, keel, moss1
-  │ │   head: shell 48×12×10, visor 32×8×2, lamps 6×4×1 ×2 [glow: amber], scoop 36×3×6,
-  │ │         antenna 2×2×20 ×2 (30° fore and out), bead 4×4×4 ×2
-  │ └ plate4 ─ plate5 ─ tail        each joined at its keel's back edge (pivot y 12, z +6)
-  │     plate4: with leg_l4/r4;  tail: shell 48×12×10, uropods 6×4×10 ×2,
-  │     stacks (pivot at the tail's top centre): stack 6×16×6 ×2, cap 8×2×8 ×2   [glow: orange mouths in P2]
-  └ (each plate N has a child mossN: mat 52×3×11, tufts 3×5×3 ×2 or 3; hidden from the phase change on)
+└ wheel                  pivot (0, 29.5, 0): the curled wheel's centre; turned to face its target when curled
+  └ body                 the middle; rises 24 px as it curls so the wheel stands on the ground
+    └ plate3             andesite keel 40×7×13.5, the middle segment
+      ├ plate3_shell     brass upper band 44×6 + lip 52×1; carries plate3_band (lower band 56×8) and moss3
+      ├ heart            brass gear 18×2×18 under the keel, teeth; heart_core [glow: Resonance]
+      ├ leg_l3 / leg_r3  hip, cylinder, knee (andesite) > _shin (wooden pole, rod) > _foot (pad, toes)
+      ├ plate2 ─ plate1 ─ head        each jointed at its keel's front edge (y 20)
+      │   plate2: with leg_l2/r2;  every joint: seam_N [glow: P2], cog_{l,r}N + _hub
+      │   head: drill_mount > drill (5 stepped tiers, spins about z); gauges > lamps [glow], lamps_lit,
+      │         needle_l/r; scoop (plough); cog_a/cog_b (inside, raised for a toss); antenna_{l,r} > _tip
+      └ plate4 ─ plate5 ─ tail        each jointed at its keel's back edge
+          plate4: with leg_l4/r4;  tail: uropods, stacks > stack_{l,r} (copper pipe) > whistle_{l,r}
+          > cap_{l,r} (hinged lid) and stack_{l,r}_mouth [glow: P2]
 ```
 
-- **Palette (Acts 1-3 look):** shell brass `#B5892E` streaked with verdigris `#4E9A7A`, riveted iron keel `#3A3530`,
-  copper antennae and stacks `#B8673A`, moss mats in three greens `#3F6B2E` `#5C8A3A` `#7BA84A`, lamp amber
-  `#F2C46B`. Shading follows vanilla, with no outlines.
-- **Glow layer** (`mossback_engine_glow.png`): the heart (Resonance's soft blue-white, because the heart runs on
-  Resonance), the two lamps, and in phase 2 the seams between plates and the stack mouths in heat orange. The phase 2
-  seams are a second glow texture the renderer swaps in by phase.
-- **Multipart, and why.** One square vanilla hitbox can't match a body twice as long as it is wide. Standing, the
-  Engine uses two NeoForge `PartEntity` boxes, each 3.5 wide and 2.25 high, at ±1.3 blocks along its facing. Curled,
-  it uses one 4.0 box (3.7 in phase 2). When it faces a diagonal the axis-aligned parts overhang by up to half a
-  block. That error favours the players, who can hit it a little outside the model. Its attacks on players are tested
-  against the drawn shape, as an oriented box or lane, never against the AABBs.
-
-```
- side view, standing (1 char ≈ 4 px)          curled (phase 1, 4.0 blocks)
-          ▄▄▄▄▄▄▄▄▄▄▄▄▄   ▌▌ stacks                 ▄▄▄▄▄
- ╲╲   ▄▄██▓▓▓▓▓▓▓▓▓▓▓██▄▄▌▌                       ▄██▓▓▓██▄
-  ╲▄██▓ moss on plates ▓██▄                      ██▓     ▓██
-  ███▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄███▀                      ██▓  ⊙  ▓██   ⊙ heart hidden inside
-   ╱╲    ╱╲    ╱╲    (legs)                       ▀██▓▓▓██▀
-```
+- **Glow:** the heart's core (Resonance blue-white), the gauge dials (amber; white when `lamps_lit` slides out over
+  them on a lock), and from phase 2 the heat seams at the joints and the whistles' mouths.
+- **Particles: its own** (Ian: "particle effects should be bespoke for bosses too"; #2061). The set is
+  `boss_particles/mossback_engine.json`, its sprites hand-pixeled in `boss_drafts/mossback_engine.particles.txt`:
+  `steam` off the whistles, `jet` (the exhaust's blast), `soot` (burning moss), `spark` and `swarf` (gears and drill),
+  `moss_fire`, `dust` (landings), `heave` (the floor breaking open), `chips` (casing and rivets), `clod` (the shrine's
+  soil as it digs) and `moss` (shreds off its back). The clips throw them; the fight's server effects send them with
+  `BossParticles.of("mossback_engine").get(name)`, never vanilla's.
+- **What the fight code sets** (none of it is in the clips): phase 2 hides the moss bones (`moss_head`, `moss1` ..
+  `moss5`, `moss_tail`) and shows `seam_1` .. `seam_6` and `stack_{l,r}_mouth`, hidden in phase 1. Without the moss a
+  curled or flipped pose stands 3 px high, so the GeoModel lowers `root` 3 px in those stances in phase 2. `whirr` (the
+  heart and cogs turning) runs on its own controller all fight. The buried clips (`dig`'s end, `lock`, `tunnel`) draw
+  the Engine sunk so only its whistles show; the entity's position stays on the floor. The heart cracks (the `heart`
+  zone) by its own hits, doubled while flipped; the shell cracks from the middle plate out; moss never cracks.
+- **Multipart, and why.** One square vanilla hitbox can't match a body nearly twice as long as it is wide. Standing,
+  the Engine uses two NeoForge `PartEntity` boxes, each 3.5 wide and 2.25 high, at ±1.5 blocks along its facing.
+  Curled above ground (flipped, gyre), one 3.7 box (3.3 in phase 2). Tunnelling, none: it is under the floor. Its
+  attacks on players are tested against the drawn shape, as an oriented box or lane, never against the AABBs.
 
 ## Animations
 
-Long states are synced data (`STANCE` byte: DORMANT, WALK, CURLING, LOCKED, ROLLING, FLIPPED, DOCKING, GYRE; plus
-`PHASE` int and `AIM_YAW` float for the lamp beam and lane), so a late joiner sees the right pose. One-shots are entity
-events: vanilla 4 for melee, Frontier's own numbers from 70. Event ids are per entity class, so they can overlap with
-the Ring's 70 or the Keeper's 71 and 72.
+Long states are synced data (`STANCE` byte: DORMANT, WALK, DIGGING, LOCKED, TUNNELLING, FLIPPED, DOCKING, GYRE; plus
+`PHASE` int and `AIM_YAW` float for the lane), so a late joiner sees the right pose. One-shots are entity events:
+vanilla 4 for melee, Frontier's own numbers from 70. Every clip below is in `mossback_engine.animation.json`; "hold"
+clips stop on their last frame until the next state.
 
-| Name | Trigger | Ticks | What moves |
+| Clip | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
-| idle | STANCE WALK, no target | 40 loop | Antennae sway ±10°, plates rise 0.5 px in turn, lamps pulse |
-| walk | limb swing | 20 loop | Legs step in a front-mid-back ripple, body bobs 1 px |
-| wake | STANCE DORMANT → WALK | 100 | Plates unroll one by one, legs unfold, moss sheds a few particles |
-| curl | STANCE CURLING | 20 | The six joints go 0 → 51.4°, legs fold flat, antennae tuck |
-| lock | STANCE LOCKED | 20 | The wheel rocks back 10°, lamps go from amber to white |
-| roll | STANCE ROLLING | loop | The root turns about x by distance rolled (renderer side) |
-| crash and flip | event 71 | 12 | It uncurls in the air and lands on its back (root z 180°) |
-| flipped | STANCE FLIPPED | 60 (P1) or 45 (P2) | Legs kick in pairs, heart exposed and bright |
-| right itself | event 72 | 14 | It rolls onto its side, then onto its feet |
-| wall bounce | event 73 | 20 | It uncurls and shakes its head, dazed |
-| shell slam | event 4 | 26 + 4 + 10 | Front plates and head rear up 35° with the front legs high (the heart shows), then slam |
-| double slam | event 74 | 26 + 4 + 16 + 4 + 10 | A slam, a 90° turn, a second slam |
-| cogvine stamp | event 75 | 10 | All six feet lift 3 px and stamp at once |
-| cog toss | event 76 | 15 + 5 | The head dips, a cog shows on the scoop, then it flicks |
-| exhaust breath | event 77 | 25 + 20 | The stacks swivel up to 70° toward their target and the caps chatter, then they blow |
-| dock and burn-off | STANCE DOCKING | 100 | It sits on the plinth, the floor gears spin, fire runs along the moss, the moss parts hide, legs push 2 px longer |
-| gyre (Dissonant) | STANCE GYRE | 30 | Curled, spinning in place at the wall, sparks |
-| shed plates (Dissonant) | event 78 | 20 | Plates 1 and 5 lift off and drop to the floor |
-| death | vanilla death, held 40 | 40 | It uncurls on its back, legs fold, the heart's light runs down and goes out |
+| `idle` | STANCE WALK, no target | 40 loop | Gauge needles twitch, plates rise in turn, a whistle lid ticks |
+| `walk` | limb swing | 20 loop | Legs step in a front-to-back wave, body bobs |
+| `summon` | STANCE DORMANT → WALK | 100 (11 beats at 132 bpm) | The mossy mound, tail up, raises its whistles and shrieks, heaves out of the ground rolling back, unrolls plate by plate, stands, lays its antennae out, revs its drill |
+| `dig` | STANCE DIGGING | 20, hold | It rears, the drill spins up, and it screws itself into the floor nose first, curling until only its whistles show |
+| `lock` | STANCE LOCKED | 20, hold | Buried; the whistles rise and shriek at tick 10, the lane fixed |
+| `tunnel` | STANCE TUNNELLING | 10 loop | The whistles plough along the lane, leaning into it |
+| `erupt` | event 73 (wall, lane end, Hollow brake) | 20 | It bursts up out of the floor, uncurls and lands, dazed (gauges stutter) |
+| `erupt_flip` | event 71 (pier footing) | 12, hold | It bursts up against the footing and lands on its back |
+| `flipped` | STANCE FLIPPED | 20 loop | On its back, legs kicking in pairs, heart to the sky |
+| `right_itself` | event 72 | 14 | Over onto its side, then its feet |
+| `slam` | event 4 | 40 (impact 30) | Head and front plates rear up, heart showing, drill spinning; the slam |
+| `double_slam_l` / `_r` | event 74 | 60 (impacts 30, 50) | A slam, a 90° grinding turn left or right, a second slam |
+| `stamp` | event 75 | 10 (impact 7) | All six feet lift and stamp at once |
+| `cog_toss` / `cog_toss_two` | event 76 | 20 (release 15) | The head dips, one or two cogs rise onto the plough, then it flicks them |
+| `exhaust` | event 77 | 45 (blow 25) | The stacks swivel back toward the target, the whistle lids chatter, then they blow |
+| `dock` | STANCE DOCKING | 100 | It sits astride the plinth, legs braced; the moss burns off plate by plate from the middle out; gauges pinned |
+| `gyre` (Dissonant) | STANCE GYRE | 10 loop | Curled, spinning in place at the wall, drill out |
+| `shed_plates` (Dissonant) | event 78 | 20 | Shells 1 and 5 tear off and fly clear |
+| `death` | vanilla death | 40, hold | It topples onto its back, kicks, folds its legs; the drill spins down and the needles fall |
+| `whirr` | always, own controller | 60 loop | The heart gear turns; the joint cogs turn, each opposite its neighbour |
 
 ## Attacks
 
-Shares are of an on-band player's total health. Exile Core's body places each hit by its cause: rolls on torso and
+Shares are of an on-band player's total health. Exile Core's body places each hit by its cause: burrows on torso and
 legs, slams on torso, vents and fire on legs. No attack lands on the head limb, so no hit is a head one-shot.
 Minimum tell at this rung is 20 ticks. At most two tells run at once, and never two that land on the same player in
 the same tick. After any hit from the Engine a player gets 20 ticks of grace from its damage.
@@ -153,13 +199,13 @@ tile you stood on withers. Sprinting across grown vine never roots you.
 
 | Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
-| **Lead roll** (every 200) | The lamp beam lands on one player and follows them while it curls (20, plate clatter, `curl`). Then it locks (20): the lamps go white with a click (`lock`) and crushed-moss dust marks a 3.5-wide lane to the first pier or wall, while a rumble rises | It rolls the lane at 0.9 blocks a tick, up to 30 blocks. It crushes all vines in the lane and any placed blocks. Into a pier: it **flips for 60 ticks**, its heart takes ×2 damage, and the pier cracks (the second crash breaks it into a 1-high rubble mound). Into the wall: it bounces 2 back and is dazed for 20 | The target picks the lane: stand so a pier is behind you, or with the vines between you, then step 2 blocks sideways after the click. Everyone else stays out of the dust lane | 40%, knocked 1.5 blocks sideways out of the lane |
+| **Lead burrow** (every 200) | The lamp beam lands on one player and follows them while it rears and screws itself into the floor (20, drill whine and grinding soil, `dig`). Then it locks (20): its whistles rise out of the floor and shriek (`lock`) and crushed-moss dust marks a 3.5-wide lane to the first pier or wall, while a rumble rises | It tunnels the lane at 0.9 blocks a tick, up to 30 blocks, the floor heaving over it. It tears out every vine in the lane by the root and crushes any placed blocks. Into a pier's footing: it **erupts onto its back and is flipped for 60 ticks**, its heart takes ×2 damage, and the pier cracks (the second strike breaks it into a 1-high rubble mound). Into the wall: it erupts 2 back and is dazed for 20 | The target picks the lane: stand so a pier is behind you, or with the vines between you, then step 2 blocks sideways after the shriek. Everyone else stays out of the dust lane | 40%, thrown 1.5 blocks sideways out of the lane |
 | **Shell slam** (cooldown 60, only with a player within 4.5 blocks in front) | It rears (26): the head and front plates go up, the heart shows, and gears grind (`slam_rear`) | The front comes down over the drawn area: 3.5 wide, from its middle to 2 blocks past its head | Step to its side or behind it. The flanks are always safe | 35% |
-| **Cogvine stamp** (every 240, 120 after each roll) | All six feet stamp (10, `stamp`), then sprouts appear (30, `vine_sprout`) | A ring of vine tiles from 4 to 9 blocks around it, about 40% of the tiles in that ring, grows in | Get off the sprouts before they grow, or plan a roll lane through them | None; it sets up roots |
-| **Cog toss** (every 100, never during a lock) | The head dips toward a player more than 8 blocks off who is not the roll target. A cog shows on the scoop with a clank (`cog_toss`, 15), audible from anywhere in the arena | A 1-block cog bounces along the ground toward them, twice, and stops at the wall | Sidestep or jump it. Range is not safe, but it reads | 15% |
+| **Cogvine stamp** (every 240, 120 after each burrow) | All six feet stamp (10, `stamp`), then sprouts appear (30, `vine_sprout`) | A ring of vine tiles from 4 to 9 blocks around it, about 40% of the tiles in that ring, grows in | Get off the sprouts before they grow, or plan a burrow lane through them | None; it sets up roots |
+| **Cog toss** (every 100, never during a lock) | The head dips toward a player more than 8 blocks off who is not the burrow target. A cog shows on the scoop with a clank (`cog_toss`, 15), audible from anywhere in the arena | A 1-block cog bounces along the ground toward them, twice, and stops at the wall | Sidestep or jump it. Range is not safe, but it reads | 15% |
 
-**At 75%: the Mow.** From here a stamp is followed 30 ticks later by a roll, and the roll goes for whoever is
-nearest the new sprouts. Done right, the roll mows the sprouts it just sowed. Done wrong, the target is still
+**At 75%: the Plough.** From here a stamp is followed 30 ticks later by a burrow, and the burrow goes for whoever is
+nearest the new sprouts. Done right, the burrow ploughs out the sprouts it just sowed. Done wrong, the target is still
 standing in them when the vines grow.
 
 **Phase change at 50%: the Burn-off** (see The memorable moment). During it the Engine makes no other attacks.
@@ -170,7 +216,7 @@ The moss is gone. The shell is hot brass with glowing seams, and the Engine is l
 
 | Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
-| **Hot roll, twice** (every 180) | First roll: the same curl (20) and lock (20). The second goes for a different player if there is one, with no curl, only a 25-tick lock: the lamps go white with a click and the dust lane appears | Same lane rules at 1.0 blocks a tick. Grown vines it crosses catch fire for 60 ticks, then are gone. Into a pier it **flips for 45 ticks** (×2 heart). If the first roll flips, the second is cancelled | As phase 1. Watch for the second click, and don't run into the burning lane the first roll left | 40% |
+| **Hot burrow, twice** (every 180) | First burrow: the same dig (20) and lock (20). The second goes for a different player if there is one; it never surfaces, it turns under the floor and gives only a 25-tick lock: the whistles rise and shriek and the dust lane appears | Same lane rules at 1.0 blocks a tick. Grown vines over its lane catch fire from the hot shell for 60 ticks, then are gone. Into a pier's footing it **erupts onto its back for 45 ticks** (×2 heart). If the first burrow flips it, the second is cancelled | As phase 1. Listen for the second shriek, and don't run into the burning lane the first burrow left | 40% |
 | **Double slam** (cooldown 80) | The same 26-tick rear, then after the first impact a 90° turn with a grind (16) | Two slams. The second lands on its new front, and its impact sows a stamp's ring of sprouts (30-tick tell) | Stay on a flank. After the turn, the flank you were on may be the new front, so move with it | 35% each |
 | **Exhaust breath** (cooldown 100, a player within 8 blocks behind it for 20 ticks) | The stacks swivel toward that player and the caps chatter as a whistle rises (`exhaust_whistle`, 25) | A steam cone 8 long and 60° wide behind it, for 20 ticks | Get to its flanks. Front and back are now both dangerous; the flanks still aren't | 30% over the 20 ticks |
 | **Vent cycle** (every 300) | Each grate rattles and gives off wisps 30 ticks before it bursts (`vent_rattle`). The bursts go clockwise, 10 ticks apart, starting at the vent nearest the Engine | Each bursts as a 2×2 column 6 high, and vines within 4 of a vent grow straight to grown, with no sprout stage (on that vent's 30-tick tell) | Inside radius 13 there are no vents. Follow the sequence round, or stand in the gap behind the burst | 25%, lifted 1 block (no fall damage) |
@@ -182,18 +228,19 @@ See Resonance modes.
 
 ## The memorable moment
 
-**The Burn-off, at 50%.** The Engine stops whatever it is doing and rolls to the centre. The lane it takes is marked
-like a roll's but does no damage. It docks on its own heart, the frame you fixed. The floor gears spin up with a rising
+**The Burn-off, at 50%.** The Engine stops whatever it is doing and burrows to the centre. The lane it takes is marked
+like a burrow's but does no damage, and it erupts beside the plinth. It docks on its own heart, the frame you fixed. The floor gears spin up with a rising
 whine, and every vine in the arena starts to smoke and glow orange. For 100 ticks (5 seconds) it sits there and its moss
 burns off its back, plate by plate. At tick 100 a wall of fire runs out from the plinth at 0.4 blocks a tick **along the
 vines only**. Anyone on vine when it arrives takes 45% and burns for 4 seconds. Bare tile does not carry it, so the
-lanes your rolls mowed are firebreaks. So are the plinth's 3-block clear ring, pier tops, rubble and the arches.
+furrows your burrows ploughed are firebreaks. So are the plinth's 3-block clear ring, pier tops, rubble and the arches.
 
-This is the payoff for phase 1's verb. A group that led the rolls well has a clear arena and watches the fire go round
+This is the payoff for phase 1's verb. A group that led the burrows well has a clear arena and watches the fire go round
 them. A group that didn't is running for the middle through smoking vines, and that is a story too. When the fire is
 out, the floor is scorched black (a `scorched_tile` blockstate on shrine tile). The vines are all gone, and the Engine
-gets up taller and glowing and comes off the plinth. The second set piece is flipping it: a 4-block wheel crashing into
-a pier, turning over and kicking its legs in the air with its blue heart shining. Everyone gets to that part.
+gets up with its seams and whistles glowing and comes off the plinth. The second set piece is flipping it: the drill
+wheel bursting up out of the floor against a pier's footing, turning over and kicking its legs in the air with its blue
+heart shining. Everyone gets to that part.
 
 Build: the docking is a `STANCE DOCKING` timer. The fire front is a Telegraph ring (see Build plan) that spreads by
 flood fill over the cogvine blocks at 0.4 blocks a tick, so its edge is exactly the vine edge. The scorch is a
@@ -202,47 +249,48 @@ blockstate, so every client sees the same floor.
 ## Difficulty and fairness
 
 **A first attempt.** A new group spreads out and hits it, and gets rooted in a stamp ring they didn't notice. The
-first roll locks on someone in vines and they learn the jump-to-struggle. They waste rolls into the wall. They reach
-50% with vines everywhere, and one or two die to the Burn-off because nobody mowed. In phase 2 the second hot roll's
-click catches someone running from a vent. A typical first try ends around 30%, with three of the four dead.
+first burrow locks on someone in vines and they learn the jump-to-struggle. They waste burrows into the wall. They reach
+50% with vines everywhere, and one or two die to the Burn-off because nobody ploughed. In phase 2 the second hot burrow's
+shriek catches someone running from a vent. A typical first try ends around 30%, with three of the four dead.
 
-**Mastery.** The roll target calls it ("rolling at me, NE pier"), stands with a pier at their back and steps clear
-on the click. That gives about four flips in phase 1 and three in phase 2. With each flip worth 3 seconds of ×2
+**Mastery.** The burrow target calls it ("digging at me, NE pier"), stands with a pier at their back and steps clear
+on the shriek. That gives about four flips in phase 1 and three in phase 2. With each flip worth 3 seconds of ×2
 damage, a skilled group finishes in about 2 minutes 20, against 3 minutes 30 for a group that only chips at it. A
 skilled group also spends its piers carefully. The piers are a finite resource (eight flips in all in Standard), and
 the end of phase 2 is hardest because by then the piers are rubble.
 
 **Why each death reads as yours.** Every damaging attack has a tell of 20 ticks or more, and the same tell always
-means the same attack. The lamp beam on you means a roll; the click means the lane is fixed; rearing means a slam to
+means the same attack. The lamp beam on you means a burrow; the whistles' shriek means the lane is fixed; rearing means a slam to
 the front; chattering stacks mean steam to the back; a rattling grate means that vent. The root rule is the same
 everywhere: a rustle and a pale shoot always come 30 ticks before a grown vine, and 10 more ticks before it can root
-you. A rooted player at the moment a roll picks them has 40 ticks of tell against about 14 needed (6 to struggle free,
+you. A rooted player at the moment a burrow picks them has 40 ticks of tell against about 14 needed (6 to struggle free,
 8 to step out). The biggest hit is the Burn-off at 45% plus fire, behind a 100-tick tell with nothing else happening.
 No hit kills a healthy player. Hitboxes are the drawn shape: the lane is the wheel's width, the slam is the front
 half that comes down, the cone comes from the stacks you can see.
 
-**The hardest combination and its way out.** Late phase 2 (35-50%): a vent cycle running, a double hot roll, a
+**The hardest combination and its way out.** Late phase 2 (35-50%): a vent cycle running, a double hot burrow, a
 double slam's sprout ring, and vines grown fast near the vents. The way out is the inner ring. There are no vents
 inside radius 13, vines never grow within 3 of the plinth, and the lanes and fire are drawn on the floor. Stand
-between the plinth and a surviving pier, take the roll into the pier, and the vents never reach you. Exhaust plus slam
+between the plinth and a surviving pier, take the burrow into the pier, and the vents never reach you. Exhaust plus slam
 is the other squeeze: front and back are both closed, but the two flanks, about 90° each, are never covered by either.
 
 ## Adds
 
 None in Standard. The fight is the Engine, the vines and the arena.
 
-**Dissonant: rolling plates** (cap 2 alive). When it sheds plates 1 and 5, each becomes a 1.5-block wheel (model: the
-plate's own boxes, 56×10×12 plus skirts, standing on edge; 32 health). A plate rolls a straight lane three times: a
-10-tick wobble, then a 20-tick dust lane and a smaller click. It rolls at 0.7 blocks a tick for 15% a hit. Then it
-topples flat as a 3.5×0.6×0.75 block slab, which stops the Engine's roll (one flip) and then cracks. Killing a plate
-early also topples it where it stands.
+**Dissonant: rolling plates** (cap 2 alive). When it sheds plates 1 and 5, each becomes a rolling plate (32 health;
+its model is not built yet, #2052: a shed shell is a 52 px brass band, so it rolls on edge as a hoop or tumbles end
+over end). A plate rolls a straight lane three times: a 10-tick wobble, then a 20-tick dust lane and a smaller click.
+It rolls at 0.7 blocks a tick for 15% a hit. Then it topples flat as a 3.5×0.6×0.75 block slab, which bites into the
+tile and stops the Engine's burrow (one flip) and then cracks. Killing a plate early also topples it where it stands.
 
 ## Resonance modes
 
 **Dissonant: phase 3, "Thrown gear" (25% to 0).** The heart overspins and its blue-white light flickers. It keeps
-every phase 2 attack (hot rolls every 140) and adds:
-- **Gyre.** It curls against the wall and spins in place, throwing sparks (`gyre_spin`, 30). Then it rolls three laps
-  of the arena at radius 15, along a ring of dust marked during the 30 ticks. Vines on its track burn for 100 ticks,
+every phase 2 attack (hot burrows every 140) and adds:
+- **Gyre.** It curls against the wall and spins in place, drill out, throwing sparks (`gyre_spin`, 30). Then it digs
+  in and tunnels three laps of the arena at radius 15, along a ring of dust marked during the 30 ticks, and erupts where
+  it started. Vines over its track burn for 100 ticks,
   so the arena's edge is on fire. Counterplay: be inside radius 12 or on a pier top. Damage 40%.
 - **Shed plates.** Once, as the phase starts (20-tick lift with a shriek of metal), it sheds two rolling plates (see
   Adds). The toppled plates are the new stalls once the piers are gone.
@@ -252,8 +300,8 @@ of your health or more lands, you take half and roll 3 blocks back along the gro
 defensive verb; Adrenaline's burst dodge is a different one.
 
 **Hollow counter: "Lead it into the same pier twice and it brakes short."** The Engine remembers each pier that has
-flipped it. A roll whose lane ends at a remembered pier stops 3 blocks short, braking with a shower of sparks and a
-squeal (`brake`). It uncurls facing the nearest player and goes straight into a Shell slam, with the normal 26-tick
+flipped it. A burrow whose lane ends at a remembered pier's footing stops 3 blocks short and erupts early, braking
+with a shower of sparks and a squeal (`brake`). It uncurls facing the nearest player and goes straight into a Shell slam, with the normal 26-tick
 rear. Each pier is good for one flip in Hollow, so the group has to spread its leads and use the toppled plates.
 Hollow also seals the arches with vine walls.
 
@@ -278,11 +326,11 @@ All `exile_frontier:boss.mossback.*`.
 | Event | What it is like |
 | --- | --- |
 | `ambient` | Slow gear ticking under a rustle of moss, like a clock in a hedge |
-| `wake` | A long rising crank-and-ratchet, then a hiss of old steam |
-| `curl` | Plates clattering shut, like a stack of tin trays |
-| `lock` | A sharp, loud brass click, the one sound every player learns |
-| `roll` | A deep rumble that follows the wheel, with crunching vines in it |
-| `crash` | A boom of stone and brass, then legs scrabbling on the shell |
+| `wake` | A long rising crank-and-ratchet, then a hiss of old steam and both whistles |
+| `dig` | A drill whining up, then soil and stone grinding as it screws itself in |
+| `lock` | Both steam whistles shrieking up out of the floor over a brass click, the one sound every player learns |
+| `tunnel` | A deep rumble under the floor that follows the whistles, with tearing roots in it |
+| `erupt` | The floor breaking open with a boom of stone and brass; on a flip, legs scrabbling on the shell |
 | `flipped` | Legs kicking: rhythmic piston thumps, faster as the timer runs out |
 | `brake` (Hollow) | A metal squeal with sparks |
 | `slam_rear`, `slam` | A gear grind as it rears, then a flat heavy impact with dust |
@@ -294,12 +342,16 @@ All `exile_frontier:boss.mossback.*`.
 | `gyre_spin`, `plate_shed` (Dissonant) | A grinding spin with sparks; a metal shriek and a ringing fall |
 | `hurt`, `death` | A dull brass knock; the gears running down to silence |
 
+Until these are made, the clips' sounds (`tools/textures/boss_drafts/mossback_engine.effects.json`) are vanilla
+stand-ins: pistons, a grindstone for the drill, rooted dirt breaking for the digging, an anvil for landings, a flute for
+the whistles. Its particles are already its own (see Model).
+
 ## Build plan
 
 **Classes (Exile Frontier, `boss/`):**
 - `MossbackEngineEntity`: phases, `STANCE`, attack timers, the root rule's scheduling, the Hollow pier memory.
   Built like `FoundryKeeperEntity` and `SlagRegentEntity` (a `ServerBossEvent`, `PHASE` synced, attributes on
-  `createAttributes`, flag and `Resonance.bossFell` on death), but with each attack in its own small class (`LeadRoll`,
+  `createAttributes`, flag and `Resonance.bossFell` on death), but with each attack in its own small class (`LeadBurrow`,
   `ShellSlam`, `VentCycle`, ...) so no file grows long.
 - `MossbackPart extends PartEntity<MossbackEngineEntity>`: the two standing boxes and the one curled box.
 - `RollingPlateEntity`: the Dissonant add.
@@ -309,19 +361,20 @@ All `exile_frontier:boss.mossback.*`.
   wake. `ShrinePierBlock` with `cracks` 0-2.
 - Data: structure `mossback_shrine` (template, structure set, biome tag `exile_frontier:has_mossback_shrine`);
   loot table `entities/mossback_engine`; the sound events; the lang entries.
-- Client (art branch style): `MossbackEngineModel` (`HierarchicalModel`), `MossbackEngineAnimations` (`Keys`),
-  renderer with the glow layer and the phase 2 seam swap, `RollingPlateModel`. Pose it offline first with
-  `tools/model-preview/`.
+- Client: GeckoLib on the shared `BossGeoRenderer`. The model, skin, glow mask, cracks and every clip are built (see
+  Model). Still to write: a `MossbackEngineGeoModel` that hides the moss and shows the seams and whistle mouths in
+  phase 2 and lowers `root` 3 px for curled poses without moss, a controller per stance plus `whirr`'s own, and the
+  rolling plate (#2052).
 
-**Attributes (four players, before Exile Core's level multiplier):** health 720 (solo 222, eight 1385, from
+**Attributes (before Exile Core's level multiplier):** health solo base 222 (720 for four, 1385 for eight, from
 ×(1 + 0.75 × (players − 1)) counted at the wake), armor 8, knockback resistance 1.0, walk speed 0.24 (0.3 in phase 2),
 follow range 48. Damage is given as health shares above; it is turned into points from the on-band player health at
 level 24.
 
-**One, four, eight.** Solo: the same patterns. The lead roll always picks the solo player, the struggle-free is the
-only escape from roots (3 jumps), the second hot roll waits 40 ticks instead of 25, and the stamp ring covers 25% of
+**One, four, eight.** Solo: the same patterns. The lead burrow always picks the solo player, the struggle-free is the
+only escape from roots (3 jumps), the second hot burrow waits 40 ticks instead of 25, and the stamp ring covers 25% of
 tiles instead of 40%. Eight: stamp coverage goes to 50%, three cog tosses instead of two in phase 2, and a third hot
-roll above six players. The pier count stays the same; flips become shorter in relative terms because damage per
+burrow above six players. The pier count stays the same; flips become shorter in relative terms because damage per
 second rises with the group.
 
 **Shared boss primitives this plan wants** (none of these should live in this class):
@@ -340,9 +393,9 @@ second rises with the group.
    checks stop being scattered through each boss.
 
 **GameTests** (`MossbackEngineTest`, Frontier's GameTest server through `tools/game-slot`):
-- A lead roll at a pier flips the Engine for 60 ticks; the second crash on that pier turns it to rubble; a roll at
-  the wall gives a 20-tick daze and no flip.
-- A roll clears every cogvine in its 3.5-wide lane and crushes a placed block in the lane.
+- A lead burrow at a pier flips the Engine for 60 ticks; the second strike on that pier turns it to rubble; a burrow
+  at the wall gives a 20-tick daze and no flip. It takes no damage while it tunnels.
+- A burrow tears out every cogvine in its 3.5-wide lane and crushes a placed block in the lane.
 - Grown vine roots after 10 ticks, never while sprinting; 3 jumps free you; root grace lasts 40 ticks.
 - The Burn-off front damages a player on vine and not one on cleared tile, in the plinth ring or on a pier top.
 - Every attack's tell is 20 ticks or more (read from the attack classes' constants); no two land on one player in
@@ -353,7 +406,7 @@ second rises with the group.
 
 **Bestiary:** a page in Core's format (`docs/bestiary.md`, #18), a line in Frontier's `BestiaryCheck.LIVING`, and a
 Systema row: *Volvomachina muscosa* (a new genus, *Volvomachina*, "rolling machine", in `genera.csv`), with the
-rolling plate as *V. muscosa*, shed plate. The study stages give lore, the root rule, "it rolls where it is led", and
+rolling plate as *V. muscosa*, shed plate. The study stages give lore, the root rule, "it digs where it is led", and
 the heart's ×2 weakness.
 
 ## Open questions

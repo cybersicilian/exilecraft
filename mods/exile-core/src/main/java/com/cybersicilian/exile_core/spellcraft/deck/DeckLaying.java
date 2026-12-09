@@ -1,0 +1,96 @@
+package com.cybersicilian.exile_core.spellcraft.deck;
+
+import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
+import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Laying cards along a vessel (docs/progression/spellcraft.md, Vessels), shared by every vessel item: the test wand
+ * and Exile Tinkers' wand and staff. No menu: right-click a card onto the vessel in the inventory to add it at the end,
+ * right-click the vessel with an empty hand to take the last one back; laying or taking starts the deck from the top.
+ * A Tinkers vessel's deck is edited only within {@link #BENCH_REACH} blocks of an Arcana bench (in the field the deck
+ * is fixed); the test wand edits anywhere.
+ */
+public final class DeckLaying {
+    private DeckLaying() {}
+
+    /** How near an Arcana bench must be, in blocks each way, to edit a vessel's deck. */
+    public static final int BENCH_REACH = 4;
+
+    /** Whether an Arcana bench stands within {@link #BENCH_REACH} of the player. */
+    public static boolean atBench(Player player) {
+        BlockPos at = player.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-BENCH_REACH, -BENCH_REACH, -BENCH_REACH),
+                at.offset(BENCH_REACH, BENCH_REACH, BENCH_REACH))) {
+            if (player.level().getBlockState(pos).getBlock() instanceof CraftingStumpBlock b
+                    && b.kind() == StationKind.ARCANA_BENCH) return true;
+        }
+        return false;
+    }
+
+    /**
+     * A right-click in the inventory with {@code other} on the vessel: lays it, takes the last card back, or refuses.
+     * Returns whether the click was the vessel's (so the inventory does nothing else with it).
+     */
+    public static boolean click(ItemStack vessel, Vessel.Stats stats, ItemStack other, Slot slot, ClickAction action,
+                                Player player, SlotAccess cursor, boolean benchOnly) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
+        boolean isCard = other.isEmpty() || DeckRuntime.card(other).isPresent();
+        if (!isCard) return false;
+        // Channeling's Field Shuffle (#2421): a campfire or a bed serves as the bench. The server decides; it syncs the slot.
+        if (benchOnly && !atBench(player) && !com.cybersicilian.exile_core.skills.ChannelingPerks.fieldShuffle(player)) {
+            no(player, Why.PLACE);   // the deck is fixed in the field
+            return true;
+        }
+        List<ItemStack> cards = DeckRuntime.cards(vessel);
+        if (other.isEmpty()) {
+            if (cards.isEmpty()) return false;
+            cursor.set(cards.remove(cards.size() - 1));
+        } else {
+            Optional<Card> card = DeckRuntime.card(other);
+            List<Card> laid = new ArrayList<>();
+            cards.forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
+            if (Vessel.accepts(stats, laid, card.orElseThrow(), Integer.MAX_VALUE, false).isPresent()) {
+                no(player, Why.FULL);   // the vessel won't take this card
+                return true;
+            }
+            cards.add(other.split(1));
+        }
+        DeckRuntime.store(vessel, cards);
+        vessel.set(DeckItems.STATE.get(), DeckItems.State.TOP);
+        player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.8f, 1.2f);
+        return true;
+    }
+
+    private static void no(Player player, Why why) {
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, why);
+    }
+
+    /** The vessel's tooltip lines: slots used of its capacity, then its cards, the next one to play marked. */
+    public static void tooltip(ItemStack vessel, Vessel.Stats stats, List<Component> lines) {
+        List<ItemStack> cards = DeckRuntime.cards(vessel);
+        int next = vessel.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP).cursor();
+        lines.add(Component.translatable("item.exile_core.test_wand.slots", cards.size(), stats.crystal().capacity())
+                .withStyle(ChatFormatting.GRAY));
+        for (int i = 0; i < cards.size(); i++) {
+            Component name = cards.get(i).getHoverName();
+            lines.add(Component.literal(i == next ? "▶ " : "  ").append(name)
+                    .withStyle(i == next ? ChatFormatting.WHITE : ChatFormatting.DARK_GRAY));
+        }
+    }
+}

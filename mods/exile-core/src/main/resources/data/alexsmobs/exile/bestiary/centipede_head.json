@@ -2,7 +2,7 @@
   "entity": "alexsmobs:centipede_head",
   "kind": "monster",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "minecraft:overworld"
   ],

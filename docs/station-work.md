@@ -116,14 +116,14 @@ Built in #693:
 ### 2. The Work Crate (Exile Core)
 
 Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `WorkCrates`, `WorkRegistry`; art from
-`tools/textures/work_crate.py`).
+`tools/textures/working_blocks.py`, #1838).
 
 - **The block:** one row of nine, made at the crafting stump from two planks, charcoal and cordage. It is Act 1
   (ledger `automata.csv`).
-- **The lid:** marked in charcoal, drawn in the block's texture. *In* is an arrow pointing down onto a bar; *out* is an
-  arrow rising off it. Sneak-use with an empty hand turns the mark over. A new crate is *in*.
-- **Lid sample:** sneak-use while holding an item sets one of it on the lid (a `Worktop` slot); sneak-use with an
-  empty hand takes it back first. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
+- **The mark:** a board on each side marked in charcoal. *In* is an arrow pointing down onto a bar; *out* is the same
+  board turned over, the arrow rising. Using the board turns it over (it swings round). A new crate is *in*.
+- **Lid sample:** using the small board on the lid while holding an item sets one of it there (a `Worktop` slot); using
+  it empty-handed takes it back. Using the rest of the crate opens it, and the lid lifts while it is open. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
   beside a crafting station it means "make this". `WorkCrates.sample` reads it.
 - **Which station:** a crate serves the station it touches. For multiblocks that is the kiln hatch or the
   blast-furnace hearth. `WorkCrates.supply(level, station)` and `output(level, station)` join all its *in* crates or
@@ -224,6 +224,34 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
 - A hauler takes the first job it finds, in this order: a loose item, an *out* crate that holds anything, then an *in*
   crate short of a stack of its sample that the stores can top up. Crates count only within 24 blocks of the hauler
   and inside a town. Each crate is claimed while a hauler is on its way, so two don't go for the same one.
+- **A station's wants (#2809).** Before any lid sample, a hauler stocks the first *in* crate of a station with what
+  the station's next step is short of: `Step.needs()` (a load's separate inputs when the station names them as its
+  `batch`, as the keg and the crafting grids do, else one of anything the load takes; a stroke's tool), less what its
+  *in* crates already hold (`StationWork.shortOf`, read through `CoreWork.wants`). That is one batch at most, so
+  nothing is hoarded; the next step's wants come once the worker lays these in. Test:
+  `CrateHaulGameTest.aHaulerStocksAStationsInCrateWithEveryInputOfOneBatch` (mushroom stew at the prep table).
+- **Counts and ghosts (#2813).** A want carries a count, and the hauler takes all of it from the stores in one trip.
+  A stroke that spends its tool names how many it will spend (`Step.Stroke.uses`: a keg's pour, one tankard a
+  serving still in the tank); a single-input load names its batch size with `Step.Load.batchOf` (the kiln hatch's
+  and the pit kiln's free places). As the hauler sets off, players near it see a ghost of the want over the station
+  (`CoreWork.showWant`, `Cue.show`).
+- **Every single-input station names its batch (#2818).** Crank stations want their bed's load (rung `batch`);
+  one-place hand stations (sawhorse, spalling stone, rocker box, bench vise, mason table) an armload
+  (`Step.Load.ARMLOAD`, 16); the blast furnace, crucible and kilns their room or fuel deficit (`FireRules.kilnLoad`).
+  The fetch ghost shows the count it brings. Tests: `KilnWorkGameTest.anEmptyPitKilnWantsEveryFreePlaceAtOnce`,
+  `CrateHaulGameTest.aHaulerBringsASawmillsWholeLoadInOneTrip`.
+- **One trip for a station's every want, of mixed kinds (#2824).** The hauler carries a stack a kind, up to
+  `Hauler.CARRY` (9) stacks: every want of the station whose in crate it stocks, and each want of as many kinds as
+  it takes when one runs short (two unfired bowls and two pots for one pit kiln). A kind that doesn't stack (a
+  bucket, the ladle) comes one a trip. The greenhouse stove's tell names its whole stoke (`Greenhouse.fuelToFill`).
+  Tests: `CrateHaulGameTest.aHaulerBringsAMixedKindWantInOneTrip`,
+  `CrateHaulGameTest.aHaulerBringsAKegsWholePourOfTankardsInOneTrip` (skips without `-PwithBrewin`).
+- **A one-kind batch stays one kind (#2827).** A station whose batch slot takes a single item (crank sawmill, stamp
+  mill, stone saw bed and sand, drawing bench, crucible) names it with `Step.Load.oneKind()`. Its want is held to the
+  kind its in crate already has (`StationWork.shortOf`); with none, the hauler tops the want up only with the kind it
+  first took, and the rest comes on a later trip. The fetch ghost over the station shows the whole load in turn, each
+  with its count (`CoreWork.showWants`, `Cue.showLoad`), and a hauler carrying several kinds turns them over in hand
+  on the way. Test: `CrateHaulGameTest.aHaulerKeepsASawmillsLoadToOneWood`.
 - An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
   up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
   anything else, so a crate sampled with copper keeps a worker's wages stocked.
@@ -231,6 +259,105 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   from another crate or stores into one.
 - Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
   crafting stations (#693).
+
+## The one worker loop (#2490 M6, 2026-12-06)
+
+Every townsperson who works, hired or not, runs one loop, Command's `role/work/Hand` (roles `worker` and `district`
+both map to it). It chooses the work in this order:
+
+1. **Duty** first: `RoleGoal` shelters from hostiles and answers the town's alarm (#1922) before any work.
+2. **The district they were hired onto** (a WORK order on district ground, #2465): `DistrictHand`.
+3. **The station they were hired at** (a WORK order on a station): `StationHand`, paid from the in crates.
+4. **Their own trade's district** (woodcutter, farmer, miner, shepherd, mason: `DistrictHand.TRADES`).
+5. **A station of their own trade** in their town (#2467, `TradeStations`), unpaid.
+6. Nothing: the trade keeps its abstract daily figure (`Settlement.REAL_WORK` is false).
+
+The district and station work stay in `DistrictHand` and `StationHand`; `Hand` only picks between them, so a new kind
+of work is a new step in this list, never a new role with its own loop. The trades still abstract with no block for
+their work are in docs/plans/districts.md § 9. New worker features (carts #1859, the workshop quarter #2451) are
+judged against this list.
+
+### Work goals (#2508, #2517)
+
+Steps 4 and 5, and leisure after them, follow Millénaire's goal engine, as data. Each file in
+`mods/exile-command/src/main/resources/data/exile_command/work_goals/<id>.json` is one goal (`WorkGoal` in
+`libs/exile-rules` `work/goal`, loaded by `role/work/WorkGoals`). Only `handler` is required:
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `handler` | (required) | A district kind's verb (`fell`, `sow`, `dig`, `raise`, `pave`), `station`, or `visit` |
+| `place` | `""` | For `station`, the skill the station trains (`cooking`, `smithing`) or `trade` for the worker's own; for `visit`, `town`, `home` or `district:<kind>` |
+| `trades` | anyone | Professions that may choose it |
+| `priority`, `priority_random` | 50, 10 | Order within a step: priority plus a random part up to `priority_random` |
+| `day`, `night`, `from`, `to` | day only | When in the day it may run (ticks 0-23999 for `from` and `to`); a goal ends when its hours do |
+| `reoccur_ticks` | 0 | Delay after a start before it may start again |
+| `town_limits` | none | Item id or `#tag` to the town stock above which it is not worth doing |
+| `max_per_place`, `max_in_town` | no cap | Most workers on one district or station, and on the goal in one town |
+| `tool` | the district kind's tag | A tool category in `work_tools` (below) |
+| `action_ticks` | the hand's pace | Base ticks between strokes at level 1 |
+| `stuck_ticks`, `range` | 200, 3.0 | Ticks without getting nearer before the walker recovers (a fresh path, then a hop, then drop it); reach |
+| `leisure`, `linger_ticks` | false, 100 | A leisure goal gives way as soon as work turns up; a visit lingers this long |
+| `icon` | what the worker holds | The item shown with the goal's name on the worker's look-at card |
+
+`Hand` orders the goals the worker's trade may take by step (own district, own station, leisure), then priority with
+its random part, and starts the first that can start. A goal whose walk keeps failing (three times in two minutes)
+rests for a minute. With no goal file loaded, a built-in set keeps the old fixed order. The shipped goals:
+`fell_woodlot`, `tend_field`, `dig_pit`, `tend_pasture`, `pave_road`, `cook`, `tend_furnace`, `craft`, and the
+leisure goals `visit_town`, `observe_fields` and `observe_woodlot`.
+
+**Tools by tier.** `work_tools/<id>.json` is a tool category: `entries` (each a `tag` or `item` with a `rank`) and
+`tiers`, probe blocks weakest gate first (a block id or a `#tag`, whose first block stands for it). The pack's tools
+are Tinkers tools, one item for every material, so a worker scores each tool the toolbox holds and takes the best: its
+tier first (one past the last probe it is the right tool for: the pickaxe probes stone, iron ore, diamond ore and
+obsidian), then its entry rank, then its speed on the first probe (`ToolCategory.Score`). Axes, hoes, shovels and
+shears have no block that gates their tier, so their one probe ranks them by speed, which is the head material's.
+The Act 8 tier (`#exile_tinkers:needs_tier_8_tool`) is a harvest-check event on players only, so a probe can't read it
+yet; enderite picks rank with the other top-tier picks by speed.
+
+**What the worker shows.** Looking at a worker busy with a goal shows the goal on its look-at card, under the name:
+the goal's `icon` and its name (`work_goal.exile_command.<id>` in Command's lang file), through Core's `LookLines`
+(`compat/jade/DoingJade`). Only the looker sees it; nothing goes to chat or the action bar. On the post's roster a
+worker on a leisure visit shows the task `VISITING` and counts with the idle, since work takes it off the visit.
+
+## Watching teaches
+
+Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if
+I'm a player watching them. Observing them, depending on some skill (Observing, Learning?) can give me XP depending on
+THEIR skill."
+
+A worker acts out the station's real steps through the shared format above (`Workable`, `Step`, `StationWork`): load,
+stroke, wait, take, one after another, paced by its level. Nothing is a separate animation, so a player and a
+townsperson work alike. Townsfolk who aren't hired still make their goods from the ledger; walking them to their own
+trade's station in a loaded town is [#2155](https://github.com/cybersicilian/exilecraft/issues/2155).
+
+Each stroke a worker that isn't a player lands pays every player who is watching (`work/Watchers`, rule
+`libs/exile-rules` `work/Watching`, `WatchingTest`):
+
+- **Who is watching:** within 8 blocks, looking at the station (within about 25 degrees), able to see the worker, and
+  not idle (some input in the last minute). Spectators don't count.
+- **What it pays:** XP in the station's own skill (a station that trains nothing, such as a kiln, teaches nothing),
+  plus 1 Observation XP. The craft XP is 1 a stroke at a ten-level gap, scaling with the gap up to 30 levels (3 a
+  stroke).
+- **Observation** is the watching skill (`docs/progression/skills-niche-observation.md`): it sharpens the lesson up to
+  twice as much at level 99, and watching is its second source of XP past the first looks
+  ([#2143](https://github.com/cybersicilian/exilecraft/issues/2143)).
+- **Limits** (defaults, DESIGN-CALLS § Watching teaches):
+  - Only a better artisan teaches. Nothing comes until the worker is 5 levels above you in the craft, so watching your
+    equal or worse pays nothing, and watching alone never brings you closer than 5 levels to the one you watch.
+  - The same artisan teaches less through the day: the 20th paying stroke pays half, and after 120 nothing more until
+    tomorrow. Another artisan starts fresh.
+  - Idle watchers get nothing.
+
+### Lessons
+
+Ian, 2026-12-03: "sufficiently skilled NPCs should also be able to teach you skills (for a price) too".
+
+A townsperson at least 5 levels above you in their trade's skill offers **a lesson** in their talk box, with its price
+in coins beside it (`world/TownLessons`, rule `libs/exile-rules` `work/Lessons`, `LessonsTest`). Paid, it gives XP in
+that skill: 25 at a ten-level gap, scaling with the gap up to 30 levels (75). It costs 2 copper a level of the teacher,
+times the price level, and the coin goes into the teacher's own purse (docs/economy.md § Purses). Each teacher gives
+each player one lesson a day. As with watching, nobody five levels or less above you has a lesson for you, so lessons
+never carry you closer than that.
 
 ## Feedback
 

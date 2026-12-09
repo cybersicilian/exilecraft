@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -16,8 +19,18 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class InvasionData extends SavedData {
     private static final String NAME = "exile_legends_invasions";
 
-    /** An invasion announced for the next night. */
-    public record Herald(String id, UUID town, long day, double angle) {
+    /**
+     * An invasion announced for the next night, from {@code angle}, with the {@code roles} its herald named (only those
+     * march; empty for a herald saved before they were named, which names them when it begins).
+     */
+    public record Herald(String id, UUID town, long day, double angle, List<RaidRole> roles) {
+        public Herald {
+            roles = List.copyOf(roles);
+        }
+
+        public Herald(String id, UUID town, long day, double angle) {
+            this(id, town, day, angle, List.of());
+        }
     }
 
     /** One invader still on the field: its points, the wave it came with, and where it was last seen. */
@@ -58,6 +71,10 @@ public final class InvasionData extends SavedData {
         /** The leader, once its wave is sent (#1166); it stays named after it falls. */
         @Nullable
         public UUID leader;
+        /** The roles its herald named: a muster's waves are bought only among these (docs/invasions-and-defense.md). */
+        public final List<RaidRole> named = new ArrayList<>();
+        /** The side (eighths round from {@link #firstAngle}) the last wave came from: the next comes from another. */
+        public int lastSide;
 
         public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
                       double firstAngle) {
@@ -112,6 +129,7 @@ public final class InvasionData extends SavedData {
             h.putUUID("town", herald.town());
             h.putLong("day", herald.day());
             h.putDouble("angle", herald.angle());
+            h.putString("roles", roles(herald.roles()));
             tag.put("herald", h);
         }
         if (active != null) {
@@ -144,6 +162,8 @@ public final class InvasionData extends SavedData {
             });
             c.put("alive", members);
             if (a.leader != null) c.putUUID("leader", a.leader);
+            c.putString("named", roles(a.named));
+            c.putInt("lastSide", a.lastSide);
             tag.put("active", c);
         }
         return tag;
@@ -156,7 +176,8 @@ public final class InvasionData extends SavedData {
         d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
         if (tag.contains("herald")) {
             CompoundTag h = tag.getCompound("herald");
-            d.herald = new Herald(h.getString("id"), h.getUUID("town"), h.getLong("day"), h.getDouble("angle"));
+            d.herald = new Herald(h.getString("id"), h.getUUID("town"), h.getLong("day"), h.getDouble("angle"),
+                    roles(h.getString("roles")));
         }
         if (tag.contains("active")) {
             CompoundTag c = tag.getCompound("active");
@@ -183,9 +204,30 @@ public final class InvasionData extends SavedData {
                             mt.getLong("at")));
                 }
                 if (c.hasUUID("leader")) a.leader = c.getUUID("leader");
+                a.named.addAll(roles(c.getString("named")));
+                a.lastSide = c.getInt("lastSide");
                 d.active = a;
             }
         }
         return d;
+    }
+
+    /** Roles as saved: their ids, comma-separated. */
+    static String roles(List<RaidRole> roles) {
+        return String.join(",", roles.stream().map(RaidRole::id).toList());
+    }
+
+    /** Roles read back; an id this version doesn't know is dropped rather than failing the load. */
+    static List<RaidRole> roles(String saved) {
+        List<RaidRole> out = new ArrayList<>();
+        for (String id : saved.split(",")) {
+            if (id.isBlank()) continue;
+            try {
+                out.add(RaidRole.parse(id));
+            } catch (IllegalArgumentException unknown) {
+                // a role from a newer or older build: left out
+            }
+        }
+        return out;
     }
 }

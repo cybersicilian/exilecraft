@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.recipes.Patterns;
 import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -39,6 +40,10 @@ public final class CrafterFirstRunGameTest {
         ServerPlayer p = MockPlayers.join(h, "crafter_owner");
         try {
             crafter.setData(CompatAttachments.MACHINE_OWNER, Characters.id(p));
+            // the owner knows the log's pattern already, so the crafter may run it (#2570; PatternGateGameTest)
+            ResourceLocation log = PatternGateGameTest.logRecipe(h);
+            if (log == null) { h.fail("no crafting recipe takes a lone oak log"); return; }
+            Patterns.learn(h.getLevel().getServer(), Characters.id(p), log);
             long before = ExileXp.of(p).xp(Skill.ENGINEERING);
             ItemStack first = craft(h, crafter);
             if (first.isEmpty()) { h.fail("a lone oak log crafted nothing in the crafter"); return; }

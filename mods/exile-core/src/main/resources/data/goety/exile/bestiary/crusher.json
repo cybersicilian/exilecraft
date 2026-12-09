@@ -2,7 +2,7 @@
   "entity": "goety:crusher",
   "kind": "monster",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "goety:ominous_blacksmith",
     "goety:wind_shrine"

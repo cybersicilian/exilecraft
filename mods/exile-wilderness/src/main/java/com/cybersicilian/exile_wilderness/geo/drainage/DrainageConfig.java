@@ -18,10 +18,12 @@ import com.google.gson.JsonObject;
  * @param widthScale  half-width added per square root of catchment over widthArea
  * @param widthArea   the catchment (in cells of full rain) that adds one widthScale; at streamArea, a headwater's width
  * @param maxHalf     the widest half-width
- * @param tunnelCover ground deeper than this over the water makes a tunnel rather than an open cut
+ * @param tunnelCover ground deeper than this over the water makes a tunnel rather than an open cut (a gorge up to
+ *                    this deep); the valley's sides are cut no deeper than this either
  * @param headroom    air over a tunnel's water
  * @param jitter      how far a cell's node wanders from its centre, as a share of the cell
- * @param bow         how far a reach bends off its chord, as a share of the cell
+ * @param bow         how much reaches wind from side to side: 0.15 the usual swing, 0 straight, at most 1.5 times
+ *                    the usual
  * @param current     the push a river biome's current gives what floats or swims in it, blocks per tick per tick (the
  *                    plan's own streams run by their water)
  * @param riverArea   catchment at its end that makes a stream's course a river, for its name
@@ -30,8 +32,8 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
                              int lakeMaxDepth, int lakeMaxCells, double minHalf, double widthScale, double widthArea,
                              double maxHalf, int tunnelCover, int headroom, double jitter, double bow, double current,
                              double riverArea) {
-    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 12, 0.15, 3, 2, 12, 600, 0.4, 1.7, 12, 16.0,
-            5, 2, 0.3, 0.15, 0.015, 200);
+    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 8, 0.15, 3, 2, 12, 600, 0.4, 1.7, 8, 16.0,
+            8, 2, 0.3, 0.15, 0.015, 200);
 
     public static DrainageConfig parse(JsonObject o) {
         DrainageConfig d = DEFAULT;
@@ -54,7 +56,7 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
 
     /** How deep a stream of that half-width runs below its water's top, the top block counted. */
     public static int depth(double halfWidth) {
-        return Math.max(1, Math.min(4, 1 + (int) Math.round(halfWidth * 0.5)));
+        return Math.max(1, Math.min(5, 1 + (int) Math.round(halfWidth * 0.5)));
     }
 
     private static int i(JsonObject o, String k, int d) {

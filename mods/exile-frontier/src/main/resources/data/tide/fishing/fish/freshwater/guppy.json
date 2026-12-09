@@ -3,12 +3,6 @@
   "bucket": "tide:guppy_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/wet"
-      ]
-    },
-    {
       "type": "tide:freshwater"
     },
     {
@@ -24,6 +18,12 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/wet"
+      ]
     }
   ],
   "display_data": {

@@ -7,6 +7,7 @@
     "#exile_core:workshop/arcana/lectern",
     "#exile_core:workshop/arcana/light",
     "#exile_core:workshop/arcana/storage",
+    "#exile_core:workshop/arcana/ritual",
     "minecraft:bookshelf",
     {
       "id": "#c:bookshelves",

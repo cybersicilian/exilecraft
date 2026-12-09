@@ -1,11 +1,15 @@
 {
  "_doc": "Block families built by tools/textures/build_families.py (see README.md). Members with \"draw\" are our own designs in designs.py, drawn by vanilla's construction rules (pixel_style.py); \"compare\" names the vanilla texture shown beside them on review sheets. Members with \"from\" re-colour a vanilla texture; only entity and item textures do that, because their UV layout must match vanilla's. Drawing ramps have exactly the shades used, darkest first; colours keep the hues Ian approved (S2b Foundry anchor, #71 redwood).",
  "ramps": {
-  "foundry": ["2b1716", "3d1f1e", "4f2826", "62312e", "733c38", "874a44", "9c5c55"],
-  "forge": ["140b0a", "1f1110", "2b1716", "381d1b", "462523", "552d2a", "66362f"],
+  "foundry": ["181b21", "232730", "2e333e", "383e4b", "434a58", "505867", "646d7e"],
+  "forge": ["150b0b", "221010", "301614", "3e1c19", "4c231e", "5b2b24", "6e352b"],
   "brick": ["5f3328", "733f31", "7c4536", "8f503f", "9b5643", "b1624d", "c66851"],
   "mortar": ["6f5852", "8b6e67", "a2867d", "a9948d", "b8a49c", "c4b2aa", "d2c2ba"],
   "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
+  "cobalt": ["171a3c", "1f2a56", "29386e", "334784", "405a9a", "5877b6"],
+  "bellbronze": ["42240f", "6b4020", "935c2a", "b47c36", "cd9b46", "e3bb5c", "f3dc98"],
+  "verdigris": ["203c35", "2f5a4e", "3a6b5e", "57937f", "82bba3"],
+  "cast_iron": ["1d1c1e", "2c2a2c", "3e3b3c", "54504f", "6d6866", "8a847f", "aca59d"],
   "bark": ["1c0a08", "2b110c", "3a1710", "4b1e14", "5c2619", "6e301e", "813c25"],
   "wood": ["5a2620", "7a3528", "95432f", "ad5238", "c26343", "d27450", "e08a60"],
   "heart": ["160506", "220909", "300e0d", "3f1511", "4f1d16", "61271b", "733222"],
@@ -14,6 +18,9 @@
   "needle": ["1d3b22", "2a5030", "3a6840", "4f8550"],
   "salt": ["6b6660", "8f8a82", "b3aea5", "d2cec6", "e8e5df", "f7f5f1"],
   "chalk": ["6c6d6e", "8a8a86", "a6a5a0", "bdbcb5", "d0cec6", "e0ded5", "eeece3"],
+  "petrified": ["3b2620", "5a372b", "7a4b37", "965f43", "b07852", "c99a6c", "e0c08f"],
+  "petrified_bark": ["2b2724", "3d3631", "524840", "685c51", "7d7062", "948573", "ab9c88"],
+  "opal": ["5f6f94", "8aa6c4", "b7cfe0", "dfe3f0", "f7f3fb"],
   "flint": ["14161b", "20242b", "2e343e", "414a58", "5d6878", "8893a3", "f5f3ea"],
   "hazel": ["302821", "42382f", "544a3f", "665b4e", "776c5d", "89806f", "9d9584"],
   "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
@@ -35,6 +42,7 @@
   "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
   "deepslate": ["1d1d21", "2c2c31", "3d3d43", "505057", "68686f", "84848a"],
   "echo": ["0a2a2e", "0e4246", "135d61", "1f7e80", "3aa3a0", "d9d6c3"],
+  "spent_resonance": ["1f232a", "2f353f", "434b57", "59626f", "717a86", "8c949e", "a9b0b8"],
   "end_stone": ["a9a26f", "c5be8b", "cdc68b", "d5da94", "dee6a4", "eef6b4", "f6fabd"],
   "enderite": ["17142b", "231d40", "302858", "3f3672", "52478c", "6d62a8", "9a90cc"],
   "tuff": ["2e2f2a", "45463f", "5d5e55", "737468", "8a8b7d", "a3a494"],
@@ -121,10 +129,15 @@
   "wax": ["a49c9a", "cbc4c1", "e9e4e0", "faf8f5"]
  },
  "elsewhere": [
+  {"glob": "mods/exile-wilderness/*/textures/block/cloudcotton_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-wilderness/*/textures/block/sunmelon_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-wilderness/*/textures/block/starmoss.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-core/*/textures/block/herb/stormbloom_*.png", "by": "tools/textures/keystone_herbs.py (stormbloom, #2701)"},
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
   {"glob": "mods/exile-wilderness/*/textures/block/log_strap.png", "by": "hand art, the log strap (ac4918c5, #1451)"},
   {"glob": "mods/exile-core/*/textures/block/head_mug_*.png", "by": "hand art, the head mugs (43c5a9cc)"},
   {"glob": "mods/exile-core/*/assets/mysticalagriculture/textures/block/*", "by": "tools/textures/mystical_agriculture*.py (Mystical Agriculture restyle)"},
+  {"glob": "mods/exile-core/*/assets/complicated_bees/textures/block/bee_nest_*", "by": "tools/textures/bee_nests.py (Complicated Bees' wild nest, a shell and a tinted wax layer)"},
   {"glob": "mods/exile-core/*/textures/block/conduit/*.png", "by": "tools/textures/wire_conduits.py"},
   {"glob": "mods/exile-core/*/textures/block/crate/*.png", "by": "mods/exile-core/tools/gen_crates.py (#1025): the pack's third-party woods, drawn from each wood's planks palette"},
   {"glob": "mods/exile-core/*/textures/block/*_crate_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d): each crate wears its vanilla wood's look on purpose"},
@@ -134,7 +147,26 @@
   {"glob": "mods/exile-core/*/textures/block/crafting_stump_inlay.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-compat/*/textures/block/snuffed/**", "by": "tools/extinguish/gen_snuffed.py (#639): each burning block's own texture with its flame charred, so it keeps that block's UV layout"},
   {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"},
-  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"}
+  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"},
+  {"glob": "mods/exile-wilderness/*/textures/block/apricot_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/breadfruit_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/candlenut_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/gooseberry_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/grapefruit_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/jackfruit_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/lime_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/nutmeg_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/papaya_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/plum_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/rambutan_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/soursop_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/tamarind_leaves.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: HC2 trees' own leaves"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*_vine_stage[0-3].png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: the trellis vines"},
+  {"glob": "mods/exile-wilderness/*/textures/block/dragonfruit_fruit.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: the dragon fruit on its cactus"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*olive_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of fig's wood art"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*pawpaw_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of durian's wood art"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*guava_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of mango's wood art"},
+  {"glob": "mods/exile-wilderness/*/textures/block/*starfruit_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of lychee's wood art"}
  ],
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:exile_frontier:foundry_breaker", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
@@ -213,6 +245,23 @@
    {"out": "block/chalk_bricks", "draw": "chalk_bricks", "compare": "block/stone_bricks"},
    {"out": "block/cassiterite_ore", "draw": "cassiterite_ore", "compare": "block/iron_ore"}
   ]},
+  {"name": "petrified_wood", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "chipped": "petrified_wood", "_doc": "The Stonewood Barrens' stone (#1711): designs_petrified.py. The log is the raw stone (a pillar), the heart a log that gives a specimen (gen_ring_biomes.py's stonewood specimens) and gives the log under Silk Touch.", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/RingBlocks.java", "tags": ["minecraft:mineable/pickaxe"], "shapes": {"cobbled_petrified_wood": "cobbled_petrified_wood", "polished_petrified_wood": "polished_petrified_wood", "petrified_wood_bricks": "petrified_wood_brick", "petrified_wood_tiles": "petrified_wood_tile"}, "drops": {"petrified_log": "cobbled_petrified_wood", "petrified_heart": "cobbled_petrified_wood"}, "silk": {"petrified_heart": "petrified_log"}, "smelting": {"cobbled_petrified_wood": "petrified_log", "petrified_wood_bricks": "cracked_petrified_wood_bricks"}, "mossy": {"mossy_petrified_wood_bricks": "petrified_wood_bricks"}, "crafting_2x2": {"polished_petrified_wood": "petrified_log", "petrified_wood_bricks": "polished_petrified_wood"}, "stonecutting": {"petrified_log": ["polished_petrified_wood", "petrified_wood_bricks", "petrified_wood_tiles", "petrified_wood_shingles", "petrified_wood_pillar", "chiseled_petrified_wood", "cut_petrified_wood"]}, "shape_cuts": true, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "petrified_wood", "stairs_of": "petrified_wood_brick", "chisel_variants": "chiseled_petrified_wood"}}, "members": [
+   {"out": "block/petrified_log", "block": "petrified_log", "draw": "petrified_log", "compare": "block/oak_log", "role": "raw", "kind": "pillar", "end": "block/petrified_log_top"},
+   {"out": "block/petrified_log_top", "draw": "petrified_log_top", "compare": "block/oak_log_top"},
+   {"out": "block/petrified_heart", "block": "petrified_heart", "draw": "petrified_heart", "compare": "block/oak_log", "kind": "pillar", "end": "block/petrified_heart_top", "chipped": false},
+   {"out": "block/petrified_heart_top", "draw": "petrified_heart_top", "compare": "block/oak_log_top"},
+   {"out": "block/cobbled_petrified_wood", "block": "cobbled_petrified_wood", "draw": "cobbled_petrified_wood", "compare": "block/cobblestone", "role": "cobbled", "chipped": false},
+   {"out": "block/polished_petrified_wood", "block": "polished_petrified_wood", "draw": "polished_petrified_wood", "compare": "block/polished_granite", "role": "polished", "ctm": true},
+   {"out": "block/petrified_wood_bricks", "block": "petrified_wood_bricks", "draw": "petrified_wood_bricks", "compare": "block/stone_bricks", "role": "bricks"},
+   {"out": "block/cracked_petrified_wood_bricks", "block": "cracked_petrified_wood_bricks", "draw": "cracked_petrified_wood_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
+   {"out": "block/mossy_petrified_wood_bricks", "block": "mossy_petrified_wood_bricks", "draw": "mossy_petrified_wood_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/petrified_wood_tiles", "block": "petrified_wood_tiles", "draw": "petrified_wood_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
+   {"out": "block/petrified_wood_shingles", "block": "petrified_wood_shingles", "draw": "petrified_wood_shingles", "compare": "block/deepslate_tiles", "role": "shingles"},
+   {"out": "block/petrified_wood_pillar", "block": "petrified_wood_pillar", "draw": "petrified_wood_pillar", "compare": "block/quartz_pillar", "role": "pillar", "kind": "pillar", "end": "block/petrified_wood_pillar_top"},
+   {"out": "block/petrified_wood_pillar_top", "draw": "petrified_wood_pillar_top", "compare": "block/quartz_pillar_top"},
+   {"out": "block/chiseled_petrified_wood", "block": "chiseled_petrified_wood", "draw": "chiseled_petrified_wood", "compare": "block/chiseled_stone_bricks", "role": "chiseled"},
+   {"out": "block/cut_petrified_wood", "block": "cut_petrified_wood", "draw": "cut_petrified_wood", "compare": "block/smooth_stone", "role": "create_cut"}
+  ]},
   {"name": "deep_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/echo_ore", "draw": "echo_ore", "compare": "block/deepslate_diamond_ore"}
   ]},
@@ -282,6 +331,9 @@
    {"out": "block/command_post_apron", "draw": "command_post_apron", "compare": "block/oak_planks"},
    {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
    {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
+  ]},
+  {"name": "alarm_bell", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "metal", "_doc": "The alarm bell's cast iron (#1922; designs_town.py); its oak arm and brass crown reuse the Command Post's sheets.", "members": [
+   {"out": "block/alarm_bell_iron", "draw": "alarm_bell_iron", "compare": "block/anvil"}
   ]},
   {"name": "prep_table", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "wood", "_doc": "The kitchen's Prep Table, a butcher's block (#709; designs_town.py). Its model is the crafting stump's shape: up and down sample the top at 1-15, the sides rows 4-15.", "members": [
    {"out": "block/prep_table_top", "draw": "butcher_block_top", "compare": "block/stripped_oak_log_top"},
@@ -472,6 +524,10 @@
    {"out": "entity/signs/hawthorn", "from": "entity/signs/birch", "ramp": "hawthorn_wood_tone", "pbr": "none"},
    {"out": "entity/signs/hanging/hawthorn", "from": "entity/signs/hanging/birch", "pbr": "none", "regions": [{"like": "block/stripped_birch_log", "ramp": "hawthorn_wood_tone"}]},
    {"out": "gui/hanging_signs/hawthorn", "from": "gui/hanging_signs/birch", "pbr": "none", "regions": [{"like": "block/stripped_birch_log", "ramp": "hawthorn_wood_tone"}]}
+  ]},
+  {"name": "resonance_geode", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "_doc": "The geode by the Wake Road (designs_geode.py): Resonance crystal with its glow spent; scenery, mined for building.", "blocks": {"loot": "plain", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["minecraft:mineable/pickaxe"]}, "members": [
+   {"out": "block/depleted_resonance_crystal", "block": "depleted_resonance_crystal", "draw": "depleted_resonance_crystal", "compare": "block/amethyst_block"},
+   {"out": "block/depleted_resonance_cluster", "block": "depleted_resonance_cluster", "kind": "cluster", "draw": "depleted_resonance_cluster", "compare": "block/amethyst_cluster", "pbr": "none"}
   ]}
  ]
 }

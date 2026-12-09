@@ -12,6 +12,10 @@
     {
       "id": "irons_spellbooks:amethyst_resonance_charm",
       "required": false
+    },
+    {
+      "id": "create_enchantment_industry:experience_bucket",
+      "required": false
     }
   ]
 }

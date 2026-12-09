@@ -1,0 +1,53 @@
+# Rows ledgered before their materials' act, left on purpose (#1652, #2512). act_audit.py --check fails
+# on any finding not listed here. family, item, row, act, material act, reason
+aether	aether:golden_amber	item	5	8	world source: Aether golden oak trees, Act 5 (the Mystical Agriculture essence recipe is Act 8); the recipe is a second, later road
+aether	aether:icestone	block	5	8	world source: mined in the Aether, Act 5 (the Mystical Agriculture essence recipe is Act 8); the recipe is a second, later road
+ars	ars_nouveau:blue_archwood_sapling	glob ars_nouveau:*archwood*	0	3	world source: archwood trees drop it (the recipe recolours a sapling with an essence); the recipe is a second, later road
+ars	ars_nouveau:green_archwood_sapling	glob ars_nouveau:*archwood*	0	3	world source: archwood trees drop it (the recipe recolours a sapling with an essence); the recipe is a second, later road
+ars	ars_nouveau:purple_archwood_sapling	glob ars_nouveau:*archwood*	0	3	world source: archwood trees drop it (the recipe recolours a sapling with an essence); the recipe is a second, later road
+ars	ars_nouveau:red_archwood_sapling	glob ars_nouveau:*archwood*	0	3	world source: archwood trees drop it (the recipe recolours a sapling with an essence); the recipe is a second, later road
+bosses	legendary_monsters:eye_of_annihilation	item	7	8	boss road: its ledger act is the fight's (design-calls-ledger-1206.md, Act audit flags 2)
+bosses	legendary_monsters:eye_of_chorus	item	7	8	boss road: its ledger act is the fight's (design-calls-ledger-1206.md, Act audit flags 2)
+bosses	legendary_monsters:eye_of_shulker	item	7	8	boss road: its ledger act is the fight's (design-calls-ledger-1206.md, Act audit flags 2)
+bosses	legendary_monsters:soul_candle	item	2	4	boss road: its ledger act is the fight's (design-calls-ledger-1206.md, Act audit flags 2)
+fauna	naturalist:glow_goop	item	0	1	drop: fireflies (design-calls-ledger-1206.md, Act audit flags 2)
+fishing	tide:abyss_bait	item	8	10	fishing loot (design-calls-ledger-1206.md, Act audit flags 2)
+fishing	tide:enchanted_pocket_watch	item	3	10	fishing loot (design-calls-ledger-1206.md, Act audit flags 2)
+fishing	tide:incandescent_bait	item	8	10	fishing loot (design-calls-ledger-1206.md, Act audit flags 2)
+fishing	tide:jelly_torch	block	0	5	fishing loot (design-calls-ledger-1206.md, Act audit flags 2)
+gear	apotheosis:augmenting_table	block	5	9	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+gear	apotheosis:gem_case	block	2	8	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+gear	apotheosis:god_fused_pearl	item	8	9	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+gear	apotheosis:reforging_table	block	4	6	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+gear	apotheosis:sigil_of_enhancement	item	5	9	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+gear	tconstruct:earth_enderbark_roots	glob tconstruct:earth_*	0	8	world source: grows on the slime islands; the recipe is a second, later road
+gear	tconstruct:ichor_enderbark_roots	glob tconstruct:ichor_*	4	8	world source: grows on the slime islands; the recipe is a second, later road
+gear	tconstruct:sky_enderbark_roots	glob tconstruct:sky_*	1	8	world source: grows on the slime islands; the recipe is a second, later road
+gear	tconstruct:tinkers_chest	block	0	3	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+guns	cgs:nail_steel	glob cgs:*	3	4	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+guns	cgs:round_gatling_piercing	glob cgs:*	3	4	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+materials	chemlib:sodium_chloride_dust	item	0	3	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+materials	tfmg:factory_floor	block	1	9	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+quark	quark:ender_watcher	block	1	4	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+quark	quark:redstone_randomizer	block	1	3	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+storage	ae2:sky_stone_block	glob ae2:*sky_stone*	1	7	world source: the Starfall craters; the recipe is a second, later road
+twilight	twilightforest:gelatinous_slime_drop	item	0	1	drop: Twilight slimes (design-calls-ledger-1206.md, Act audit flags 2)
+twilight	twilightforest:ore_map	item	5	6	hook row: its act follows the hook that builds it (#1093)
+twilight	twilightforest:travellers_wings	item	5	6	hook row: its act follows the hook that builds it (#1093)
+undergarden	undergarden:denizen_totem	glob undergarden:*	4	5	loot: Denizen camps
+vanilla	minecraft:amethyst_cluster	block	0	3	world source: geodes; the recipe is a second, later road
+vanilla	minecraft:budding_amethyst	block	2	8	world source: geodes; the recipe is a second, later road
+vanilla	minecraft:crimson_nylium	glob minecraft:crimson_*	4	7	world source: the Nether, Act 4; the recipe is a second, later road
+vanilla	minecraft:crimson_stem	glob minecraft:crimson_*	4	7	world source: Nether trees, Act 4; the recipe is a second, later road
+vanilla	minecraft:mangrove_propagule	block	1	7	world source: mangrove trees; the recipe is a second, later road
+vanilla	minecraft:nether_star	item	7	10	boss drop: the Wither
+vanilla	minecraft:sculk	block	6	7	world source: the deep dark; the recipe is a second, later road
+vanilla	minecraft:sculk_catalyst	block	6	7	world source: the deep dark; the recipe is a second, later road
+vanilla	minecraft:sculk_sensor	block	6	7	world source: the deep dark; the recipe is a second, later road
+vanilla	minecraft:sculk_shrieker	block	6	7	world source: the deep dark; the recipe is a second, later road
+vanilla	minecraft:sculk_vein	block	6	7	world source: the deep dark; the recipe is a second, later road
+vanilla	minecraft:sunflower	block	0	1	world source: sunflower plains; the recipe is a second, later road
+vanilla	minecraft:warped_nylium	glob minecraft:warped_*	4	7	world source: the Nether, Act 4; the recipe is a second, later road
+vanilla	minecraft:warped_stem	glob minecraft:warped_*	4	7	world source: Nether trees, Act 4; the recipe is a second, later road
+vehicles	horseman:copper_horn	item	0	3	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)
+warfare	superbwarfare:defuser	item	3	4	wrong recipe for its act, for the recipe lane: a reagent of its own act by data pack, or the row raised once settled (#1093; design-calls-ledger-1206.md, Act audit flags 3)

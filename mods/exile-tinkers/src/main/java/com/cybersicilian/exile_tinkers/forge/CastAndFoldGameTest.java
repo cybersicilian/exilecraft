@@ -1,0 +1,140 @@
+package com.cybersicilian.exile_tinkers.forge;
+
+import com.cybersicilian.exile.rules.HeatLevel;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.forging.FoldPattern;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+import slimeknights.tconstruct.library.tools.part.IMaterialItem;
+
+/**
+ * #301's and #302's done checks, headless. A steel pick head cast at the smeltery ({@link CastBlank#of}, what the
+ * casting mixin returns) is a blank, not a part: two steel ingots under way with their part set, which the anvil
+ * finishes into a steel pick head and won't turn to another part. Copper folded with silver comes off patterned
+ * (mokume-gane's rings in its marks), and a folded part's trait goes onto the tool built from it.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class CastAndFoldGameTest {
+    private CastAndFoldGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void theSmelteryCastsABlankTheAnvilFinishes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        ItemStack cast = TinkersParts.part(item("tconstruct:pick_head"), "tconstruct:steel");
+        ItemStack blank = CastBlank.of(cast, 2 * CastBlank.INGOT_MB);
+        Work work = blank.get(Forge.WORK.get());
+        if (!blank.is(ForgeTable.metal(ExileTinkers.id("steel")).orElseThrow().tag()) || blank.getCount() != 2 || work == null || !work.cast()
+                || !work.result().equals(ResourceLocation.parse("tconstruct:pick_head"))) {
+            helper.fail("a cast steel pick head should be a blank of two steel ingots, got " + blank + " " + work);
+            return;
+        }
+        ItemStack handle = TinkersParts.part(item("tconstruct:tool_handle"), "tconstruct:steel");
+        if (CastBlank.of(handle, CastBlank.INGOT_MB) != handle) {
+            helper.fail("a part off the anvil's wheel should still cast finished");
+            return;
+        }
+        long now = level.getGameTime();
+        ForgeEvents.heat(blank, HeatLevel.HOT.celsius(), 200, now, 0);
+        WorkpieceBlockEntity piece = ForgeGameTest.lay(helper, new BlockPos(1, 1, 1),
+                Forge.STEEL_ANVIL.get().defaultBlockState(), blank, now);
+        piece.cycle(smith, now);
+        Work after = piece.piece().get(Forge.WORK.get());
+        if (after == null || !after.equals(work)) {
+            helper.fail("the part wheel turned on a cast blank: " + after);
+            return;
+        }
+        ItemStack head = ForgeGameTest.forge(helper, smith, piece, now + 10);
+        if (head == null) {
+            return;
+        }
+        if (!head.is(item("tconstruct:pick_head"))
+                || !"tconstruct:steel".equals(IMaterialItem.getMaterialFromStack(head).toString())) {
+            helper.fail("the blank should forge into a steel pick head, got " + head);
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void copperFoldedWithSilverShowsItsRings(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        long now = level.getGameTime();
+        WorkpieceBlockEntity piece = ForgeGameTest.lay(helper, new BlockPos(1, 1, 1),
+                Blocks.STONE.defaultBlockState(),
+                new ItemStack(Items.COPPER_INGOT, 2), now);
+        Optional<Item> silverIngot = BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM,
+                ResourceLocation.parse("c:ingots/silver"))).flatMap(set -> set.stream().findFirst()).map(h -> h.value());
+        if (silverIngot.isEmpty()) {
+            helper.fail("no silver ingot in the pack");
+            return;
+        }
+        ItemStack silver = new ItemStack(silverIngot.get(), 2);
+        while (ExileSkills.level(smith, Skill.SMITHING) < Smith.FOLDING_LEVEL) {
+            ExileXp.grantLevel(smith, Skill.SMITHING);
+        }
+        if (!piece.fold(smith, silver, now) || silver.getCount() != 1) {
+            helper.fail("the fold should take one silver ingot");
+            return;
+        }
+        Work folded = piece.piece().get(Forge.WORK.get());
+        if (folded == null || !folded.fold().equals(Optional.of(ExileTinkers.id("mokume_gane")))) {
+            helper.fail("the piece should carry the mokume-gane fold, got " + folded);
+            return;
+        }
+        ItemStack head = ForgeGameTest.forge(helper, smith, piece, now + 1);
+        if (head == null) {
+            return;
+        }
+        Carved marks = head.get(Forge.CARVED.get());
+        if (marks == null || !marks.rough().and(FoldPattern.MOKUME_GANE.bands(marks.piece()))
+                .equals(FoldPattern.MOKUME_GANE.bands(marks.piece()).andNot(marks.missing()))) {
+            helper.fail("the folded head should show mokume-gane's rings, got " + marks);
+            return;
+        }
+        // The trait comes with the Damascus perk; a part stamped with the fold puts it on the tool.
+        ItemStack stamped = head.copy();
+        stamped.set(Forge.FORGED.get(), head.get(Forge.FORGED.get()).withFold(Optional.of(ExileTinkers.id("mokume_gane"))));
+        IModifiable pickaxe = (IModifiable) item("tconstruct:pickaxe");
+        ToolStack tool = ToolStack.from(ToolBuildHandler.buildItemRandomMaterials(pickaxe, level.random));
+        ForgedTools.apply(tool, List.of(stamped, ItemStack.EMPTY), Optional.of(ForgeQuality.SUPERIOR));
+        if (tool.getUpgrades().getLevel(Folds.modifier(ExileTinkers.id("mokume_gane"))) != 1) {
+            helper.fail("the tool should carry the fold's trait: " + tool.getUpgrades());
+            return;
+        }
+        helper.succeed();
+    }
+
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+    }
+}

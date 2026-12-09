@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "exile_tinkers:crystal": {
+      "capacity": 4,
+      "draw": 1,
+      "schools": [
+        "ice",
+        "nature",
+        "holy"
+      ]
+    }
+  }
+}

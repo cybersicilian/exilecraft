@@ -1,0 +1,141 @@
+{
+  "_note": "How-to cards for the processes that had none (docs/process-registry.md): the card is the process's goal, and its steps stand under it from the registry.",
+  "process_charcoal_pit": {
+    "trigger": "look",
+    "match": "exile_core:charcoal_pit|exile_core:charcoal_pile",
+    "text": "exile_core.process.charcoal_pit.goal",
+    "tooltip": true
+  },
+  "process_salt_line": {
+    "trigger": "look",
+    "match": "exile_core:salt_line",
+    "text": "exile_core.process.salt_line.goal",
+    "tooltip": true
+  },
+  "process_blast_furnace": {
+    "trigger": "look",
+    "match": "exile_core:blast_furnace",
+    "text": "exile_core.process.blast_furnace.goal",
+    "tooltip": true
+  },
+  "process_cooking_pot": {
+    "trigger": "look",
+    "match": "farmersdelight:cooking_pot",
+    "text": "exile_core.process.cooking_pot.goal",
+    "tooltip": true
+  },
+  "process_keg": {
+    "trigger": "look",
+    "match": "brewinandchewin:keg",
+    "text": "exile_core.process.keg.goal",
+    "tooltip": true
+  },
+  "process_fermentation_barrel": {
+    "trigger": "look",
+    "match": "vinery:fermentation_barrel",
+    "text": "exile_core.process.fermentation_barrel.goal",
+    "tooltip": true
+  },
+  "process_tea_kettle": {
+    "trigger": "look",
+    "match": "herbalbrews:tea_kettle|herbalbrews:copper_tea_kettle",
+    "text": "exile_core.process.tea_kettle.goal",
+    "tooltip": true
+  },
+  "process_stove": {
+    "trigger": "look",
+    "match": "farm_and_charm:stove",
+    "text": "exile_core.process.stove.goal",
+    "tooltip": true
+  },
+  "process_gear_racks": {
+    "trigger": "look",
+    "match": "exile_core:weapon_rack|exile_core:armour_rack",
+    "text": "exile_core.process.gear_racks.goal",
+    "tooltip": true
+  },
+  "process_ammo_stores": {
+    "trigger": "look",
+    "match": "exile_core:arrow_rack|exile_core:munitions_rack",
+    "text": "exile_core.process.ammo_stores.goal",
+    "tooltip": true
+  },
+  "process_storehouse": {
+    "trigger": "look",
+    "match": "exile_core:storehouse_controller|exile_core:storehouse_rack",
+    "text": "exile_core.process.storehouse.goal",
+    "tooltip": true
+  },
+  "process_rod_holder": {
+    "trigger": "look",
+    "match": "exile_core:rod_holder",
+    "text": "exile_core.process.rod_holder.goal",
+    "tooltip": true
+  },
+  "process_coppice": {
+    "trigger": "look",
+    "match": "exile_wilderness:coppice_stool",
+    "text": "exile_core.process.coppice.goal",
+    "tooltip": true
+  },
+  "process_wiring": {
+    "trigger": "look",
+    "match": "exile_core:wire_bundle|exile_core:breaker",
+    "text": "exile_core.process.wiring.goal",
+    "tooltip": true
+  },
+  "process_factory": {
+    "trigger": "look",
+    "match": "exile_core:factory_controller|exile_core:factory_port",
+    "text": "exile_core.process.factory.goal",
+    "tooltip": true
+  },
+  "process_pollution": {
+    "trigger": "look",
+    "match": "exile_core:scrubber|exile_core:landfill|exile_core:lined_landfill",
+    "text": "exile_core.process.pollution.goal",
+    "tooltip": true
+  },
+  "process_trade_post": {
+    "trigger": "look",
+    "match": "exile_commons:trade_post",
+    "text": "exile_core.process.trade_post.goal",
+    "tooltip": true
+  },
+  "process_memorial": {
+    "trigger": "look",
+    "match": "exile_legends:memorial_stone|exile_legends:memorial_plaque",
+    "text": "exile_core.process.memorial.goal",
+    "tooltip": true
+  },
+  "process_genomics": {
+    "trigger": "craft",
+    "match": "exile_genomics:breeders_loupe",
+    "text": "exile_core.process.genomics.goal",
+    "tooltip": true
+  },
+  "process_specimen_case": {
+    "trigger": "look",
+    "match": "exile_core:specimen_case",
+    "text": "exile_core.process.specimen_case.goal",
+    "tooltip": true
+  },
+  "process_critter_net": {
+    "trigger": "craft",
+    "match": "#exile_core:critter_nets",
+    "text": "exile_core.process.critter_net.goal",
+    "tooltip": true
+  },
+  "process_paint": {
+    "trigger": "craft",
+    "match": "exile_core:paint",
+    "text": "exile_core.process.paint.goal",
+    "tooltip": true
+  },
+  "process_explosives": {
+    "trigger": "craft",
+    "match": "exile_core:dynamite|exile_core:*_bomb|exile_core:bomb_fish|exile_core:beenade|exile_core:clay_grenade|exile_core:bore_charge|exile_core:confetti_popper",
+    "text": "exile_core.process.explosives.goal",
+    "tooltip": true
+  }
+}

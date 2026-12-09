@@ -1,0 +1,120 @@
+{
+ "_doc": "The Selenarch's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): regolith thrown in clean arcs (there is no air on the Moon to hold it), glassy sparks off its hooves in a skid, a ring of light peeling off a horn, its breath frosting, and chips of anorthosite off its plates. Each is exile_frontier:selenarch/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/selenarch/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/selenarch.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "selenarch"
+ ],
+ "particles": {
+  "regolith_arc": {
+   "_doc": "A clod of regolith thrown up: no air to slow it, so it flies a clean parabola and lands where it was thrown, then lies a moment.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.07,
+    0.13
+   ],
+   "alpha": [
+    1,
+    1,
+    0.9,
+    0
+   ],
+   "gravity": 0.012,
+   "friction": 1.0,
+   "collide": true,
+   "far": true
+  },
+  "glass_spark": {
+   "_doc": "A fleck of impact glass struck off a hoof in a skid: a teal star that flares and closes.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    8,
+    16
+   ],
+   "size": [
+    0.06,
+    0.12
+   ],
+   "gravity": 0.01,
+   "friction": 1.0,
+   "pop": [
+    0.06,
+    0.08
+   ],
+   "glow": true,
+   "collide": true
+  },
+  "horn_ring": {
+   "_doc": "A horn ring's light peeling off it: a teal-white ring that opens, thins and breaks.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    14,
+    22
+   ],
+   "size": [
+    0.35,
+    0.5
+   ],
+   "scale": [
+    0.6,
+    1.4,
+    2.0
+   ],
+   "alpha": [
+    1,
+    0.85,
+    0
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "frost_breath": {
+   "_doc": "Its breath freezing as it leaves it (it has not drawn breath in a thousand orbits): a pale puff that opens and scatters to frost.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    20,
+    36
+   ],
+   "size": [
+    0.12,
+    0.24
+   ],
+   "scale": [
+    0.6,
+    1.2,
+    1.6
+   ],
+   "alpha": [
+    0.85,
+    0.6,
+    0
+   ],
+   "gravity": 0.001,
+   "friction": 0.95
+  },
+  "plate_shard": {
+   "_doc": "A chip of anorthosite off a fleece plate, tumbling in a clean arc.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.08,
+    0.16
+   ],
+   "gravity": 0.014,
+   "friction": 1.0,
+   "spin": 0.25,
+   "collide": true
+  }
+ }
+}

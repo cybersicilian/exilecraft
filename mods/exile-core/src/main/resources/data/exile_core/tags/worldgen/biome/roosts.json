@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#c:is_cave",
+    {"id": "exile_wilderness:guano_caves", "required": false}
+  ]
+}

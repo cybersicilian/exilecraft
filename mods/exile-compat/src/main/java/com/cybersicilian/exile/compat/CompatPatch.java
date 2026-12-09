@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat;
 
+import com.cybersicilian.exile.compat.unload.CutAudit;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
@@ -14,6 +15,12 @@ import net.neoforged.fml.loading.LoadingModList;
 public enum CompatPatch {
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
     SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
+    /**
+     * Sable's physics block properties are written into the block states once per data read instead of once per level
+     * loaded, ~20 identical passes in a world of ~20 dimensions ({@code sable.BlockPropertiesOnceMixin}; fifth pass,
+     * #2261 item 13).
+     */
+    SABLE_BLOCK_PROPERTIES_ONCE("BlockPropertiesOnceMixin", null, Mods.SABLE),
     /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
@@ -64,10 +71,20 @@ public enum CompatPatch {
      */
     MANIFOLD_POLLUTION(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * Manifold's lines nobody is near run in the server's SpacetimeDB database and come back when a piece loads
+     * ({@code manifold.ManifoldKeeper}, #2216). No mixin: the bridge installs Manifold's line keeper.
+     */
+    MANIFOLD_LINES(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
      * Manifold's machines run at their engineer's Engineering machine speed ({@code manifold.ManifoldPace}, #1266). No
      * mixin: the bridge installs Manifold's pace source.
      */
     MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
+     * Satiscraftory's resource scanner reads richness from Mining 45, Act 6's prospecting, and presence only before
+     * ({@code satiscraftory.ScannerReading}, #2370). No mixin: the bridge installs the scanner's reading rule.
+     */
+    SATISCRAFTORY_SCAN_READING(Set.of(), Set.of(), Mods.SATISCRAFTORY, Mods.EXILE_CORE),
     /**
      * One dodge (Ian, 2026-12-01; #1474): Monster Expansion's roll is the pack's dodge. A full Adrenaline meter makes a
      * roll a burst, Dodging's bonuses widen and cheapen it, and a hit it evades trains Dodging
@@ -96,21 +113,67 @@ public enum CompatPatch {
      * ({@code moreculling.LazyCullShapesMixin}, #1047).
      */
     MORE_CULLING_LAZY_SHAPES("LazyCullShapesMixin", null, Mods.MORE_CULLING),
+    /** Cosy Critters skips the moth biome lookup during the existing daytime exclusion (#2870). */
+    COSY_CRITTERS_DAYTIME_MOTHS("DaytimeMothGateMixin", null, Mods.COSY_CRITTERS),
     /**
      * Seamless Loading Screen skips its leave screenshot when the world has no screenshot folder instead of crashing the
      * client on leaving the world ({@code seamless.LeaveScreenshotMixin}, #1319).
      */
     SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
     /**
-     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
-     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     * Create Cosmonautics' sun texture is redrawn five times a second instead of every tick (FPS pass of 30 Nov), on a
+     * background thread instead of the render thread, where it still took 15% at every graphics profile
+     * ({@code cosmonautics.StarPlasma}, FPS pass of 2 Dec).
      */
-    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
+    /**
+     * Create Cosmonautics draws its universe only in space: off the overworld, or above the build limit. The overworld's
+     * stars are the local sky's ({@code cosmonautics.GroundUniverseMixin}, #2490 M15, #1882).
+     */
+    COSMONAUTICS_GROUND_UNIVERSE("GroundUniverseMixin", null, Mods.COSMONAUTICS),
+    /**
+     * Breathing in Cosmonautics' vacuum tests the condition, worn air ({@code SicknessSources.AIR_SUPPLIES}), not a key
+     * item ({@code cosmonautics.VacuumAir}, #942): CelesTech's hermetic seal, a Tinkers air tank, the clearbreath draught.
+     */
+    COSMONAUTICS_VACUUM_AIR(Set.of(), Set.of(), Mods.COSMONAUTICS, Mods.EXILE_CORE),
     /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
      */
     BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
+    /**
+     * Snow Under Trees walks the ticking chunks every eighth tick instead of every tick it rains, with its odds raised to
+     * match; with Serene Seasons the melt walk does the same ({@code snowundertrees.SnowBatchMixin},
+     * {@code SnowMeltBatchMixin}; tick pass of 4 Dec, #1333).
+     */
+    SNOW_UNDER_TREES_BATCHED("SnowBatchMixin", null, Mods.SNOW_UNDER_TREES),
+    SNOW_UNDER_TREES_MELT_BATCHED("SnowMeltBatchMixin", null, Mods.SNOW_UNDER_TREES, Mods.SERENE_SEASONS),
+    /**
+     * Enhanced Celestials' current lunar event is kept for the tick on the server instead of scanned from the year's
+     * schedule on every spawn check ({@code enhancedcelestials.LunarEventMemoMixin}; tick pass of 4 Dec, #1333).
+     */
+    LUNAR_EVENT_MEMO("LunarEventMemoMixin", null, Mods.ENHANCED_CELESTIALS),
+    /**
+     * Each lunar event keeps its spawn multiplier per mob category instead of rebuilding an Optional, a map lookup and a
+     * boxed Double on every spawn check ({@code enhancedcelestials.SpawnMultiplierMemoMixin}; fifth pass, #2261 item 12).
+     */
+    LUNAR_SPAWN_MULTIPLIER_MEMO("SpawnMultiplierMemoMixin", null, Mods.ENHANCED_CELESTIALS),
+    /**
+     * Wither Reincarnated's flee-the-wither goal on every pathfinding mob searches only while the level holds a wither,
+     * looked for once a second ({@code witherreincarnated.AvoidWitherGateMixin}; tick pass of 4 Dec).
+     */
+    WITHER_AVOID_GATE(Set.of("AvoidWitherGateMixin", "AvoidEntityGoalAccess"), Set.of(), Mods.WITHER_REINCARNATED),
+    /**
+     * Curios builds its "is this item worn" cache key (a default stack and a string of its components) once per item
+     * instead of on every call ({@code curios.ItemKeyCacheMixin}; FPS pass of 4 Dec, #1394).
+     */
+    CURIOS_ITEM_KEY_CACHE("ItemKeyCacheMixin", null, Mods.CURIOS),
+    /**
+     * On the client, Curios lookups by a stateless predicate (Goety, Botania, CelesTech) go through Curios' own per-tick
+     * cache under a key per predicate class instead of walking every slot per call ({@code curios.PredicateKeyCacheMixin};
+     * fifth pass, #2261 item 14).
+     */
+    CURIOS_PREDICATE_KEY_CACHE("PredicateKeyCacheMixin", null, Mods.CURIOS),
     /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
@@ -160,6 +223,11 @@ public enum CompatPatch {
      */
     UNLOAD_CUT_IDS("RegisterEventUnloadMixin", null),
     /**
+     * Audit for {@link #UNLOAD_CUT_IDS}: reports the cut ids mods' own code reaches ({@code unload.CutAudit}, #1297).
+     * Only under {@code -Dexile.unload.audit=true}.
+     */
+    UNLOAD_AUDIT("DeferredHolderAuditMixin", null),
+    /**
      * Mystical Agriculture's cut crops are taken out of its crop map before it registers their blocks, essences and
      * seeds ({@code unload.CutCropsPlugin}, #1231). No mixin: MA calls the plugin.
      */
@@ -177,27 +245,67 @@ public enum CompatPatch {
      */
     GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
             Mods.GRAVESTONE, Mods.EXILE_CORE),
-    /** Other mods' books, letters and labels name the character, not the account ({@code names.ChosenNameMixin}). */
-    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin"), Set.of(), Mods.EXILE_CORE),
+    /**
+     * Other mods' books, letters, labels, bindings and owner lines name the character, not the account
+     * ({@code names.ChosenNameMixin}); a name typed into a present, parcel address or turret list matches either
+     * ({@code names.TypedNameMixin}; #1799).
+     */
+    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin", "BindableNameMixin", "BindingNameMixin",
+            "TypedNameMixin", "OwnerNameMixin"), Set.of(), Mods.EXILE_CORE),
     /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */
     MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
     /**
-     * MineTorio's hand crafting is gone (Ian, 2026-12-02): no key opens its screen
-     * ({@code minetorio.NoHandCraftKeyMixin}) and its tab is hidden ({@link #MINETORIO_HIDDEN_TABS}).
+     * MineTorio leaves no body block where a player dies ({@code minetorio.NoBodyMixin}, #1195): Gravestone keeps a
+     * dead player's things.
      */
-    MINETORIO_NO_HAND_CRAFTING("NoHandCraftKeyMixin", null, Mods.MINETORIO),
+    MINETORIO_NO_BODY("NoBodyMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's keys for what the pack cut are gone ({@code minetorio.CutKeysMixin}): hand crafting (Ian,
+     * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}), the minimap ({@link #MINETORIO_NO_MINIMAP})
+     * and M, the full map screen's only key (Ian, 2026-12-04).
+     */
+    MINETORIO_CUT_KEYS("CutKeysMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's minimap is gone (Ian, 2026-12-03): the Wilderness atlas does the pack's mapping. Its HUD layer and
+     * tile requests stop ({@code minetorio.NoMinimapMixin}); its full map screen lost its key ({@link #MINETORIO_CUT_KEYS}).
+     */
+    MINETORIO_NO_MINIMAP("NoMinimapMixin", null, Mods.MINETORIO),
     /**
      * MineTorio's tab row beside the inventory has no Hand crafting, Power suit or Research tab (Ian, 2026-12-02;
      * {@code minetorio.HiddenTabsMixin}).
      */
     MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's red and green circuit wires hop the grid's poles: a block in {@code #exile_core:circuit_relays} (the
+     * Satiscraftory power pole and transmission tower) relays them, reaching as far as its power span
+     * ({@code minetorio.CircuitRelaysMixin}, {@code minetorio.CircuitRelays}, #1351). No Create block ever relays.
+     */
+    MINETORIO_CIRCUIT_RELAYS("CircuitRelaysMixin", null, Mods.MINETORIO, Mods.MANIFOLD),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
-    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS);
+    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS),
+    /**
+     * Ars Nouveau draws the sky, clouds and rain a second time every frame into a full-screen target that only Sky
+     * Weave reads; it now does so only while a Sky Weave was drawn in the last second ({@code ars.SkyWeaveSky}, FPS
+     * pass of 2 Dec, #1393).
+     */
+    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU),
+    /**
+     * No fast travel on Via Romana: its signposts no longer warp, and the server drops warp requests (Ian, 2026-12-05);
+     * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
+     */
+    VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA),
+    /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
+    COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
+            "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
+            Mods.HANDCRAFTED),
+    COMPACT_BENCHES_CREATE("BenchContraptionMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, "create"),
+    COMPACT_BENCHES_CARRY_ON("BenchCarryOnMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, "carryon"),
+    COMPACT_BENCHES_SABLE("BenchSablePlotMixin", null, Mods.EVERY_COMPAT, Mods.HANDCRAFTED, Mods.SABLE);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -219,6 +327,8 @@ public enum CompatPatch {
     }
 
     public boolean active() {
+        if (name().startsWith("COMPACT_BENCHES") && !Boolean.getBoolean("exile.compactBenches")) return false;
+        if (this == UNLOAD_AUDIT && !Boolean.getBoolean(CutAudit.PROPERTY)) return false;
         LoadingModList mods = LoadingModList.get();
         return mods != null && requiredMods.stream().allMatch(id -> mods.getModFileById(id) != null);
     }
@@ -244,6 +354,7 @@ public enum CompatPatch {
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
+        public static final String SATISCRAFTORY = "satiscraftory";
         public static final String MONSTER_EXPANSION = "monsterexpansion";
         public static final String GNKINETICS = "gnkinetics";
         public static final String IRIS = "iris";
@@ -251,9 +362,17 @@ public enum CompatPatch {
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String QUARK = "quark";
         public static final String MORE_CULLING = "moreculling";
+        public static final String COSY_CRITTERS = "cosycritters";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
+        public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
+        public static final String SNOW_UNDER_TREES = "snowundertrees";
+        public static final String VIA_ROMANA = "via_romana";
+        public static final String SERENE_SEASONS = "sereneseasons";
+        public static final String ENHANCED_CELESTIALS = "enhancedcelestials2core";
+        public static final String WITHER_REINCARNATED = "witherreincarnated";
+        public static final String CURIOS = "curios";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
@@ -264,6 +383,9 @@ public enum CompatPatch {
         public static final String GRAVESTONE = "gravestone";
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
+
+        public static final String EVERY_COMPAT = "everycomp";
+        public static final String HANDCRAFTED = "handcrafted";
 
         private Mods() {
         }

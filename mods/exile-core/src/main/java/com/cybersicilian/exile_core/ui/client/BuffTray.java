@@ -89,7 +89,8 @@ public final class BuffTray {
     private static BuffLayout layout(AbstractContainerScreen<?> s, int n) {
         int top = InventoryViews.top(s), under = s instanceof CreativeModeInventoryScreen ? CREATIVE_TABS : 0;
         BuffLayout.Panel panel = new BuffLayout.Panel(s.getGuiLeft(), top, s.getXSize(), s.getGuiTop() + s.getYSize() + under - top);
-        return BuffLayout.of(n, panel, PurseClient.edge(s), NearbyPanel.right(s), s.width, s.height);
+        int left = com.cybersicilian.exile_core.ui.client.creative.CreativeTabList.left(s, PurseClient.edge(s));   // clear of creative's tab list
+        return BuffLayout.of(n, panel, left, NearbyPanel.right(s), s.width, s.height);
     }
 
     /** The tray's place on this screen, for a recipe viewer to keep clear of; null with none. */

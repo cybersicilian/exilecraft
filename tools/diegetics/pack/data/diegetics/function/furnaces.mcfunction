@@ -10,4 +10,4 @@ give @s exile_core:bellows
 give @s minecraft:raw_iron 16
 give @s tfmg:coal_coke 32
 give @s minecraft:coal 64
-give @s minecraft:flint_and_steel
+give @s tconstruct:flint_and_brick

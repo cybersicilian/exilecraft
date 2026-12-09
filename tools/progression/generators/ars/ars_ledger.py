@@ -12,6 +12,8 @@ import csv, difflib, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, ".."))
+import hook_issues  # noqa: E402
 from ars_data import AN, FIGHT, SUMMON, GLYPH_REP_OTHER, GLYPH_REPLACED, GLYPHS, LV, POOL, SCHOOL_ACT, glyph_act, glyph_item  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -187,7 +189,8 @@ arc("spell_prism", "Spell Prism", 4, "Gold, quartz block (Act 4), archwood", kin
 arc("void_prism", "Void Prism", 4, "Obsidian around a spell prism", kind="block")
 arc("redstone_relay", "Redstone Relay", 3, "Source block, gold and redstone", kind="block",
     notes="Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it")
-arc("item_detector", "Item Detector", 1, "Glass, an observer, archwood planks", kind="block", notes="Redstone from an inventory's count")
+arc("item_detector", "Item Detector", 2, "Glass, an observer, archwood planks", kind="block",
+    notes="Redstone from an inventory's count; paced: material-acts-2")
 r("recipe:ars_nouveau:spell_write", "Spell writing on the apparatus", "recipe", 4, "Apparatus", "keep", APP, "arcana", "none",
   notes="sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509")
 cut("recipe:ars_nouveau:*_armor_upgrade", "Armor upgrades", "recipe", TARM, "Ars armour is cut")
@@ -345,6 +348,10 @@ cut("dimension:ars_nouveau:jar", "Planarium dimension", "dimension", "Iron's poc
 # ====================================================================== the world: wood, plants, food, decor, mobs, structures
 r("*archwood*", "Archwood wood set", "block", 0, "Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",
   "keep", "exile:carpentry_bench", "logging", "none", notes="A wood like any other; Every Compat completes the set")
+# #2512: ids this glob places whose materials open later (act_audit.py --globs)
+r('ars_nouveau:archwood_chest', 'Archwood Chest', 'block', 2, 'Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench', 'keep', station='exile:carpentry_bench', skill='logging', level='10', mech='none', notes='Split from ars_nouveau:*archwood*: its materials open at Act 2 (#2512)')
+r('ars_nouveau:archwood_grate', 'Archwood Grate', 'block', 1, 'Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench', 'keep', station='exile:carpentry_bench', skill='logging', level='5', mech='none', notes='Split from ars_nouveau:*archwood*: its materials open at Act 1 (#2512)')
+r('ars_nouveau:archwood_hanging_sign', 'Archwood Hanging Sign', 'block', 1, 'Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench', 'keep', station='exile:carpentry_bench', skill='logging', level='5', mech='none', notes='Split from ars_nouveau:*archwood*: its materials open at Act 1 (#2512)')
 arc("archwood_sconce", "Archwood Sconce", 3, "A source gem and archwood", kind="block")
 r("biome:ars_nouveau:archwood_forest", "Archwood Forest", "biome", 0, "TerraBlender region, weight 2", "keep", mech="none",
   notes="World generation family places it in the act rings (#106)")
@@ -433,7 +440,7 @@ def render():
     if os.path.exists(OUT):
         raw = open(OUT, newline="", encoding="utf-8").read()
         others = [ln + "\n" for ln in raw.split("\n")[1:] if ln.strip() and ln.split(",", 1)[0] != AN]
-    return buf.getvalue() + "".join(others)
+    return hook_issues.tag_text(buf.getvalue() + "".join(others), OUT)
 
 
 def main():

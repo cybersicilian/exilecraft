@@ -1,0 +1,30 @@
+{
+  "values": [
+    {
+      "id": "#c:wither_bones",
+      "required": false
+    },
+    {
+      "id": "tconstruct:venombone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blazing_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:necronium_bone",
+      "required": false
+    },
+    "minecraft:goat_horn",
+    "minecraft:nautilus_shell",
+    "minecraft:shulker_shell",
+    "minecraft:turtle_scute",
+    {
+      "id": "tconstruct:dragon_scale",
+      "required": false
+    },
+    "#c:rods/blaze",
+    "minecraft:end_rod"
+  ]
+}

@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/dry",
+  "parent": "exile_core:landfall/copper",
   "display": {
     "icon": {
       "id": "tconstruct:travelers_chestplate"
@@ -33,7 +33,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/dry"
+          "exile_core:landfall/copper"
         ],
         "any": false
       }

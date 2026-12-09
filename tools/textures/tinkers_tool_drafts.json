@@ -42,6 +42,31 @@
        {"dir": "tool/warhammer", "layers": {"handle": "brown", "head": "green", "back": "red", "front": "blue"},
         "place": [0, 0.3, 14.6, 16], "top": {"back": 4}, "sizes": ["large/"],
         "broken": {"head": [1, 0, 8.5], "front": [0, -1, 4.0], "back": [0, 1, 5.0]}}]
+    ]},
+    "craft": {"grid": [2, 2], "cells": [
+      {"dir": "tool/saw", "layers": {"handle": "brown", "blade": "blue"}, "top": {"handle": 4}},
+      {"dir": "tool/file", "layers": {"handle": "brown", "ferrule": "green", "blade": "blue"}, "top": {"handle": 4}},
+      {"dir": "tool/wire_cutters", "layers": {"handles": "brown", "pivot": "green", "jaws": "blue"},
+       "top": {"handles": 4}},
+      {"dir": "tool/screwdriver", "layers": {"handle": "brown", "ferrule": "green", "shaft": "blue"},
+       "top": {"handle": 4}}
+    ]},
+    "craft2": {"grid": [2, 1], "cells": [
+      {"dir": "tool/chisel", "layers": {"handle": "brown", "ferrule": "green", "blade": "blue"}, "top": {"handle": 4}},
+      null
+    ]},
+    "craft3": {"grid": [1, 1], "cells": [
+      {"dir": "tool/soft_mallet", "layers": {"handle": "brown", "head": "blue"}, "top": {"handle": 4}}
+    ]},
+    "vessels": {"grid": [3, 2], "cells": [
+      {"dir": "tool/wand", "layers": {"shaft": "brown", "binding": "green", "crystal": "blue"}, "top": {"shaft": 4},
+       "bevel": ["shaft"]},
+      {"dir": "tool/staff", "layers": {"shaft": "brown", "binding": "green", "crystal": "blue"}, "top": {"shaft": 4},
+       "bevel": ["shaft"]},
+      {"dir": "tool/parts", "layers": {"focus_crystal": "blue"}, "place": [2.5, 1, 13.5, 15]},
+      {"dir": "tool/parts", "layers": {"wand_shaft": "brown"}, "top": {"wand_shaft": 4}, "bevel": ["wand_shaft"]},
+      {"dir": "tool/parts", "layers": {"wand_binding": "green"}, "place": [2, 2, 14, 14]},
+      null
     ]}
   }
 }

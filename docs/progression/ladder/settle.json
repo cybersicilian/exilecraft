@@ -46,7 +46,20 @@
       "by": [
         "complicated_bees:mellarium"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Take a herd's produce without slaughter: a milking parlour, a stall row with feeding troughs, a pail rack and a creep gate, milks, clips and gathers eggs from the animals that ate today and puts the young out.",
+          "materials": [],
+          "gate": "A stall row with three feeding troughs, a barrel rack and a fence gate, struck with any hammer",
+          "by": [
+            "minecraft:farming",
+            "animal_feeding_trough:trough"
+          ],
+          "status": "wired",
+          "issue": "#2350"
+        }
+      ]
     },
     "4": {
       "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
@@ -58,7 +71,20 @@
         "undergarden:stoneborn"
       ],
       "status": "built",
-      "notes": "A living fish tank, the terrarium's next size, opens at the same act (betterfishtanks:tanks)."
+      "notes": "A living fish tank, the terrarium's next size, opens at the same act (betterfishtanks:tanks).",
+      "also": [
+        {
+          "verb": "Slaughter penned livestock in bulk: an abattoir, a killing floor with a hook rail and cutting tables, kills adult livestock on its floor and dresses out meat, hide, bone and fat, with no XP.",
+          "materials": [],
+          "gate": "A 3x3 killing floor penned in iron bars, with cutting boards, a barrel bin, a chain hook rail and an iron post, struck with any hammer",
+          "by": [
+            "minecraft:farming",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2352"
+        }
+      ]
     },
     "5": {
       "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
@@ -73,15 +99,29 @@
       "notes": "Commons has the TRAIN link and rail migration; reporting the train_station feature from the world is owed."
     },
     "6": {
-      "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
-      "materials": [],
+      "verb": "Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts.",
+      "materials": ["echo shard"],
       "gate": "The Warden",
       "by": [
         "exile_frontier:residents",
         "deeperdarker:otherside"
       ],
-      "status": "designed",
-      "issue": "#1074"
+      "status": "built",
+      "issue": "#1074",
+      "notes": "exile_frontier/delver: DelverCaptive (seated once per world, freed by boss/warden), ChartDeep (exile_frontier:chart, an explorer map to an uncharted city), DelverGameTest. Not yet compiled or booted (2026-12-06). Repairing sculk gadgets became his sculk wares: nothing in the pack wears sculk gadgets out.",
+      "also": [
+        {
+          "verb": "Reap and resow a plot: a field gantry on girder rails over a fenced plot, driven by rotation, reaps each ripe row and resows it from its own seed as it rolls along.",
+          "materials": [],
+          "gate": "A plot 5 wide and 5, 9 or 13 long, girder rails, a shaft, a brass-casing head and a barrel, struck with any hammer",
+          "by": [
+            "minecraft:farming",
+            "create:kinetics"
+          ],
+          "status": "wired",
+          "issue": "#2353"
+        }
+      ]
     },
     "7": {
       "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
@@ -109,9 +149,22 @@
         "rocketnautics:space",
         "exile_core:home"
       ],
-      "status": "designed",
+      "status": "wired",
       "issue": "#1075",
-      "notes": "The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
+      "notes": "Wired 2026-12-06 (f2fc49a1, unbuilt): GrowRoom adds SEALED in vacuum (grow_room.json vacuum list), Houses.scan marks an unsealed room 'unsealed'. A barn needs no rule of its own: its animals live in the same sealed room. The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece.",
+      "also": [
+        {
+          "verb": "Reclaim waste on the Moon: a reclaimer, a glass settling tank, a composter drum and a press, settles sewage into water and presses scraps and the biogas digester's sludge into fertiliser or soil for the Hydroponic Bay.",
+          "materials": [],
+          "gate": "A settling tank, composter drum, press and barrels on an iron frame, struck with any hammer",
+          "by": [
+            "exile_core:food",
+            "create:fluids"
+          ],
+          "status": "wired",
+          "issue": "#2349"
+        }
+      ]
     },
     "10": {
       "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",

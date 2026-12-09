@@ -1,6 +1,7 @@
 {
   "skill": "antivenom",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Antivenom. Built up one sip at a time. Some of the sips were mistakes.",
   "trained_by": "poison and venom harm you live through",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "antivenom.poison_harm",
-      "at99": 0.4,
-      "text": "less poison harm"
+      "at99": 0.45,
+      "text": "less poison harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "strong_stomach",
           "name": "Strong Stomach",
           "text": "spoiled food can't poison you",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: spoiled food can't poison you."
         },
         {
           "id": "spit_it_out",
           "name": "Spit It Out",
           "text": "sneak and use an empty hand to spit your poison at a foe",
-          "level": 30
+          "level": 25,
+          "needs": "an empty hand",
+          "how": "Crouch and right-click a foe with an empty hand to spit your poison at it."
         },
         {
           "id": "milking",
           "name": "Milking",
           "text": "a venomous beast you kill gives its venom",
-          "level": 50
+          "level": 40,
+          "needs": "a bottle",
+          "how": "Kill a venomous beast to get its venom."
         },
         {
           "id": "suck_it_out",
           "name": "Suck It Out",
           "text": "use an empty hand on a poisoned ally to take the poison yourself",
-          "level": 70
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Right-click a poisoned ally with an empty hand to take their poison."
         },
         {
           "id": "venomous",
           "name": "Venomous",
           "text": "while you're poisoned, your bare hands poison",
-          "level": 90
+          "level": 90,
+          "needs": "bare hands",
+          "how": "Works by itself: while you're poisoned, your bare hands poison."
         }
       ]
     }

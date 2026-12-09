@@ -1,0 +1,11 @@
+{
+  "entity": "goety:neollager",
+  "kind": "creature",
+  "act": 5,
+  "level": 250,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.neollager",
+  "behaviour": "exile_core.bestiary.goety.neollager.behaviour"
+}

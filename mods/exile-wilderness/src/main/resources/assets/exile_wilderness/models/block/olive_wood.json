@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "exile_wilderness:block/olive_log",
+    "end": "exile_wilderness:block/olive_log"
+  }
+}

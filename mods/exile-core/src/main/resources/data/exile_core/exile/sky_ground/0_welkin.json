@@ -1,0 +1,8 @@
+{
+  "_comment": "docs/sky-life.md: the Welkin's own crops (sunmelon) grow only in the Welkin. Files are read in name order; the first whose tag holds a plant decides.",
+  "tag": "exile_core:crops/welkin",
+  "places": [
+    { "dimension": "exile_wilderness:welkin" }
+  ],
+  "shows": "minecraft:feather"
+}

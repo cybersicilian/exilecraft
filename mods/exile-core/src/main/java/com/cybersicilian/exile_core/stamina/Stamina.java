@@ -38,6 +38,8 @@ public final class Stamina {
     public static final float SPRINT_PER_SECOND = 8.0F;
     public static final float SWIM_PER_SECOND = 8.0F;
     public static final float JUMP_COST = 5.0F;
+    /** Jumping's Hop to It: a jump costs no stamina. */
+    public static final String HOP_TO_IT = "jumping.hop_to_it";
     public static final float MELEE_COST = 4.0F;
     public static final float REGEN_PER_SECOND = 20.0F;
     public static final int REGEN_DELAY_TICKS = 20;
@@ -52,6 +54,11 @@ public final class Stamina {
      * every other move still spend through {@link #spend}.
      */
     public static final String PACE_SETTER = "agility.pace_setter";
+    /** Self Awareness: Last Reserves (once a day a dry bar gets a quarter back), Steady Breathing (regen half a second sooner). */
+    public static final String LAST_RESERVES = "self_awareness.last_reserves", STEADY_BREATHING = "self_awareness.steady_breathing";
+    static final float RESERVE_SHARE = 0.25F;
+    static final int STEADY_SOONER = 10;
+    private static final String RESERVES_DAY = "exile_last_reserves";
     private static final float SYNC_STEP = 1.0F;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register("exileStamina",
@@ -109,7 +116,7 @@ public final class Stamina {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener(Stamina::tick);
         game.addListener((LivingEvent.LivingJumpEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer player) spend(player, JUMP_COST);
+            if (e.getEntity() instanceof ServerPlayer player && !ExileSkills.has(player, HOP_TO_IT)) spend(player, JUMP_COST);   // Jumping's Hop to It (#2421)
         });
         game.addListener((AttackEntityEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer player) melee(player);
@@ -169,9 +176,22 @@ public final class Stamina {
         boolean enough = value >= cost;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
+        if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {
+            com.cybersicilian.exile_core.data.ActXpTable.award(player, com.cybersicilian.exile_core.skills.Senses.WINDED, null, 0);   // Self Awareness
+            if (ExileSkills.has(player, LAST_RESERVES) && lastReservesToday(player)) meter.value = max(player) * RESERVE_SHARE;
+        }
         if (meter.value == 0.0F && !overreaches(player)) player.setSprinting(false);
         sync(player, !enough, false);
         return enough;
+    }
+
+    /** Whether today's Last Reserves is still to come; marks it taken. */
+    private static boolean lastReservesToday(ServerPlayer player) {
+        long day = player.level().getDayTime() / 24000L;
+        var data = player.getPersistentData();
+        if (data.contains(RESERVES_DAY) && data.getLong(RESERVES_DAY) == day) return false;
+        data.putLong(RESERVES_DAY, day);
+        return true;
     }
 
     /** The Overreach feat: sprint on past an empty bar. */
@@ -184,7 +204,8 @@ public final class Stamina {
     }
 
     private static float costFactor(ServerPlayer player) {
-        return (float) Math.clamp(1.0 - ExileSkills.bonus(player, "agility.stamina_cost"), 0.0, 1.0);
+        return (float) Math.clamp(1.0 - ExileSkills.bonus(player, "agility.stamina_cost"), 0.0, 1.0)
+                * com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaCost(player);   // stamina passives (Fasting, Coaching…)
     }
 
     /** Used at the sprint transition as well as each tick; remote client players are not our meter. */
@@ -214,6 +235,13 @@ public final class Stamina {
         meter.lastMelee = now;
         for (Predicate<ServerPlayer> free : FREE_SWINGS) if (free.test(player)) return;
         spend(player, MELEE_COST);
+    }
+
+    /** Gives back some stamina, never past the maximum (a lick of salt, Licking). */
+    public static void restore(ServerPlayer player, float amount) {
+        if (!enabled(player) || amount <= 0) return;
+        meter(player).value = Math.min(max(player), meter(player).value + amount);
+        sync(player, false, false);
     }
 
     /** Fills the meter to its maximum (the second-wind flask's kill, #718). */
@@ -248,14 +276,18 @@ public final class Stamina {
                 if (meter.value == 0.0F && player.isSprinting() && overreaches(player)) {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);
-                } else if (player.isSwimming() || !ExileSkills.has(player, PACE_SETTER)) {
+                } else if ((player.isSwimming() || !ExileSkills.has(player, PACE_SETTER))
+                        && (player.isSwimming() || !com.cybersicilian.exile_core.skills.HornPerks.freeSprint(player))) {   // Charge Call
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND
                             : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
             } else if (!FlawVerbs.tight(player)
-                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {
+                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)
+                            - (ExileSkills.has(player, STEADY_BREATHING) ? STEADY_SOONER : 0)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
-                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food);
+                food *= com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaRegen(player);   // Bushcraft, Hitchhiking
+                float paced = 1.0F + (float) ExileSkills.bonus(player, "self_awareness.stamina_regained");   // Self Awareness: up to +25%
+                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food * paced);
             }
         }
         sync(player, false, false);

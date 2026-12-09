@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.bestiary.client;
 
+import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ui.client.SketchFrame;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -28,6 +29,14 @@ public final class PlateInk {
         }
     }
 
+    /** Washes come in tenths, so a page with figures studied to many depths still inks in a few passes. */
+    private static final int WASH_STEPS = 10;
+
+    /** How much watercolour a page's sketches carry: its study from bare sketch (0) to full page (1), in tenths. */
+    public static float wash(StudyTrack track) {
+        return Math.round(track.progress() * WASH_STEPS) / (float) WASH_STEPS;
+    }
+
     /** The box round some points. */
     record Box(float x0, float y0, float x1, float y1) {
         static Box of(List<Vector2f> points) {
@@ -42,13 +51,21 @@ public final class PlateInk {
         }
     }
 
-    /** Inks what {@code draw} draws, inside the page box {@code x, y, w, h}; it draws unscaled, at the page's scaled size. */
+    /** Inks what {@code draw} draws in pencil alone ({@link #draw(GuiGraphics, int, int, int, int, float, BiConsumer)}). */
     public static void draw(GuiGraphics g, int x, int y, int w, int h, BiConsumer<GuiGraphics, Page> draw) {
+        draw(g, x, y, w, h, 0f, draw);
+    }
+
+    /**
+     * Inks what {@code draw} draws, inside the page box {@code x, y, w, h}, over {@code wash} of watercolour (0 to 1,
+     * {@link #wash}); it draws unscaled, at the page's scaled size.
+     */
+    public static void draw(GuiGraphics g, int x, int y, int w, int h, float wash, BiConsumer<GuiGraphics, Page> draw) {
         Matrix4f m = g.pose().last().pose();
         Page at = new Page(m.m00(), m.m30(), m.m31());
         g.pose().pushPose();
         g.pose().setIdentity();
-        SketchFrame.draw(g, Math.round(at.x(x)), Math.round(at.y(y)), Math.round(w * at.k), Math.round(h * at.k), LedgerScreen.INK, at.k,
+        SketchFrame.draw(g, Math.round(at.x(x)), Math.round(at.y(y)), Math.round(w * at.k), Math.round(h * at.k), LedgerScreen.INK, at.k, wash,
                 page -> draw.accept(page, at));
         g.pose().popPose();
     }

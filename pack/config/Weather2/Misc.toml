@@ -24,10 +24,10 @@
 	Cloud_Formation_MinDistBetweenSpawned = 300
 	#For a second layer of passive non storm progressing cloudOption
 	Cloud_Layer1_Enable = false
-	#-
+	#Exilecraft: 200, under the cloud deck's underside at 256 (docs/weather.md), so storm clouds hang below the overcast and their sprites never cut into it
 	# Default: 264
 	# Range: > -2147483648
-	Cloud_Layer0_Height = 264
+	Cloud_Layer0_Height = 200
 	#-
 	# Default: 414
 	# Range: > -2147483648

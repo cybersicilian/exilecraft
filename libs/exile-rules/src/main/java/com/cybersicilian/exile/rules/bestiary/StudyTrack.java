@@ -54,4 +54,15 @@ public record StudyTrack(int studies, List<Unlock> unlocks) {
 
     /** How near the next unlock is, 0 to 1; 1 when the page is full. */
     public double nextFilled() { return complete() ? 1 : filled(reached()); }
+
+    /**
+     * How far the page has come from its first unlock (the bare sketch) to its last, 0 to 1, rising with every study
+     * rather than by stage: how much watercolour the sketches carry. A page with one unlock, or none, is full.
+     */
+    public double progress() {
+        if (unlocks.isEmpty()) return 1;
+        int from = unlocks.get(0).at(), to = unlocks.get(unlocks.size() - 1).at();
+        if (studies >= to) return 1;
+        return to <= from ? 0 : Math.max(0, Math.min(1, (studies - from) / (double) (to - from)));
+    }
 }

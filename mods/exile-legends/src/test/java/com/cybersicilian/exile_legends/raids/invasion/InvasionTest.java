@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,7 @@ class InvasionTest {
         assertEquals(2, d.waves().size());
         assertEquals(8, d.waves().get(0).points());
         assertEquals(13, d.points());
-        assertEquals(InvasionDefinition.Role.BREACHER, d.waves().get(0).groups().get(1).role());
+        assertEquals(RaidRole.BREACHER, d.waves().get(0).groups().get(1).role());
         assertEquals("invasion/hollowed_muster", d.victoryFlag());
         assertEquals("boss/tolling_ring", d.unlock());
     }
@@ -41,7 +42,7 @@ class InvasionTest {
         assertTrue(d.waves().get(0).groups().stream().noneMatch(g -> g.entity().equals("irons_artifice:illificer")));
         assertTrue(d.waves().get(1).groups().stream().anyMatch(g -> g.entity().equals("irons_artifice:illificer")));
         assertTrue(d.waves().get(3).groups().stream().anyMatch(g -> g.entity().equals("irons_artifice:illificer")
-                && g.count() == 2 && g.role() == InvasionDefinition.Role.FIGHTER));
+                && g.count() == 2 && g.role() == RaidRole.FIGHTER));
     }
 
     @Test
@@ -130,7 +131,7 @@ class InvasionTest {
         assertTrue(d.fromWater());
         assertEquals(java.util.Optional.of(new InvasionDefinition.Drop("alexscaves:abyssmarine", 2)), d.drop());
         assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.entity().startsWith("alexscaves:deep_one")));
-        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).filter(g -> g.role() == InvasionDefinition.Role.BREACHER)
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).filter(g -> g.role() == RaidRole.BREACHER)
                 .allMatch(g -> g.entity().equals("alexscaves:deep_one_knight")), "knights breach the water gate");
         InvasionDefinition muster = InvasionDefinition.parse("exile_legends:hollowed_muster", json(MUSTER));
         assertEquals(InvasionDefinition.When.NIGHT, muster.when(), "any night by default");
@@ -167,11 +168,11 @@ class InvasionTest {
         assertEquals(java.util.List.of("#minecraft:is_ocean", "#minecraft:is_beach"), d.biomes(), "seaside towns only");
         assertTrue(d.fromWater(), "the herald points to the water");
         assertTrue(d.drop().isPresent(), "rule 4: one drop");
-        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.role() == InvasionDefinition.Role.LANDER));
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.role() == RaidRole.LANDER));
         assertTrue(d.landers(), "its herald lights the shore where they land (#1295)");
         InvasionDefinition muster = InvasionDefinition.parse("exile_legends:drowned_muster", json(java.nio.file.Files.readString(
                 java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/drowned_muster.json"))));
-        assertTrue(muster.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.role() == InvasionDefinition.Role.LANDER),
+        assertTrue(muster.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.role() == RaidRole.LANDER),
                 "the Muster rises at one spot on the water");
         assertEquals(InvasionDefinition.When.NEW_MOON, muster.when(), "and on another night");
         assertFalse(muster.landers(), "the Muster's herald is the horn and the smoke alone");
@@ -288,5 +289,17 @@ class InvasionTest {
         InvasionDefinition plain = InvasionDefinition.parse("a:b", json(MUSTER));
         assertEquals(plain.waves().size(), plain.waveCount(), "no climb: the file's waves");
         assertEquals(java.util.List.of(), plain.dropsFor(9));
+    }
+
+    /** Storm Night (#2702): Gale-riders, every one a flier, on a thunder night after the Gale Orrery, heralded any day. */
+    @Test
+    void stormNightBringsTheGaleRiders() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:storm_night", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/storm_night.json"))));
+        assertEquals("boss/gale_orrery", d.unlock(), "Act 5");
+        assertEquals(InvasionDefinition.When.THUNDER, d.when());
+        assertTrue(InvasionPlan.heralds(d.when(), 3), "heralded like a night one");
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream())
+                .allMatch(g -> g.entity().equals("exile_frontier:gale_rider") && g.role() == RaidRole.FLIER));
     }
 }

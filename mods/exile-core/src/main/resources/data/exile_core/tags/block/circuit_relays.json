@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "satiscraftory:power_pole_mk1",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:power_tower",
+      "required": false
+    }
+  ]
+}

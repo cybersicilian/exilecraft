@@ -17,13 +17,20 @@ public record Search(List<String> words) {
     public boolean empty() { return words.isEmpty(); }
 
     public boolean finds(String text) {
-        if (words.isEmpty()) return true;
-        String in = plain(text);
-        return words.stream().allMatch(in::contains);
+        return words.isEmpty() || findsPlain(plain(text));
+    }
+
+    /** {@link #finds} for text already made {@link #plain}: what an index that keeps its rows plain scans with. */
+    public boolean findsPlain(String plainText) {
+        for (String w : words) if (!plainText.contains(w)) return false;
+        return true;
     }
 
     /** Lower case without accents: the form both sides of a search are compared in. */
     public static String plain(String s) {
-        return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT);
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) >= 0x80) return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT);
+        }
+        return s.toLowerCase(Locale.ROOT);   // plain ASCII has no accents to strip
     }
 }

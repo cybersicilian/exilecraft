@@ -2,7 +2,7 @@
   "entity": "minetorio:small_spitter",
   "kind": "monster",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "minecraft:overworld",
     "minetorio:biter_dimension"

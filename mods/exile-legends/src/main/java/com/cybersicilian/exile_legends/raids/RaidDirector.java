@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile.rules.story.Pacing;
 import com.cybersicilian.exile.rules.story.Tension;
@@ -31,9 +32,6 @@ public final class RaidDirector {
     public static final int MAX_BAND = 10;
     public static final int LAIR_MIN = 300;
     public static final int LAIR_MAX = 600;
-
-    /** Raiders of a band, by what they are (the glue maps each to a vanilla mob). */
-    public enum Role { MELEE, SHIELDED, RANGED, CLIMBER, SAPPER }
 
     /** Why a raid ended. */
     public enum End { NONE, LEADER_ESCAPED, LEADER_SLAIN, BAND_FADED }
@@ -104,25 +102,25 @@ public final class RaidDirector {
     }
 
     /**
-     * The band: melee raiders, with a third of them (at least one) changed by the leader's trick. Fire ward
+     * The band: fighters (exile-rules' {@link RaidRole}, the invasions' list, #1906), with a third of them (at least one) changed by the leader's trick. Fire ward
      * changes no one's kind (the glue wards them all); sappers are at most two.
      */
-    public static List<Role> band(int size, Trick trick) {
-        List<Role> out = new ArrayList<>();
+    public static List<RaidRole> band(int size, Trick trick) {
+        List<RaidRole> out = new ArrayList<>();
         int changed = switch (trick) {
             case NONE, FIRE_WARD -> 0;
             case SAPPERS -> Math.min(2, Math.max(1, size / 3));
             case SHIELDS -> Math.max(1, size / 2);
             default -> Math.max(1, size / 3);
         };
-        Role special = switch (trick) {
-            case SHIELDS -> Role.SHIELDED;
-            case RANGED -> Role.RANGED;
-            case CLIMBERS -> Role.CLIMBER;
-            case SAPPERS -> Role.SAPPER;
-            default -> Role.MELEE;
+        RaidRole special = switch (trick) {
+            case SHIELDS -> RaidRole.SHIELD;
+            case RANGED -> RaidRole.RANGED;
+            case CLIMBERS -> RaidRole.CLIMBER;
+            case SAPPERS -> RaidRole.SAPPER;
+            default -> RaidRole.FIGHTER;
         };
-        for (int i = 0; i < size; i++) out.add(i < changed ? special : Role.MELEE);
+        for (int i = 0; i < size; i++) out.add(i < changed ? special : RaidRole.FIGHTER);
         return out;
     }
 

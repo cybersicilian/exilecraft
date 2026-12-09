@@ -2,7 +2,7 @@
   "entity": "species:fracture",
   "kind": "creature",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:overworld"
   ],

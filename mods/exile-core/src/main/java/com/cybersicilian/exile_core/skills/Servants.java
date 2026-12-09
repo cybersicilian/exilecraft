@@ -1,0 +1,197 @@
+package com.cybersicilian.exile_core.skills;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.function.BiConsumer;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * Creatures bound to a player for a while (#2421): the lich's raised dead, the vampire's thralls. A general mechanism;
+ * the perks that bind, order and spend servants live with their skills ({@link LichPerks}, {@link VampirePerks}).
+ * <ul>
+ *   <li>A servant never takes its master, the master's allies ({@link SentinelPerks#ally}), its fellow servants, or any
+ *       player as its mark, unless its master ordered it.</li>
+ *   <li>A servant that obeys goes for whatever its master strikes and whatever strikes its master.</li>
+ *   <li>With nothing to fight it follows its master: it walks back past 6 blocks and is drawn to them past 24.</li>
+ *   <li>Neither master nor servant harms the other; a servant drops nothing and no experience.</li>
+ *   <li>At its time it crumbles; {@link #FOREVER} servants stay until they fall.</li>
+ * </ul>
+ * The binding is kept on the creature (its persistent data), so it outlasts a reload.
+ */
+public final class Servants {
+    public static final long FOREVER = Long.MAX_VALUE;
+    public static final String LICH = "lich", THRALL = "thrall";
+    static final double ORDERS = 32, HEEL = 6, DRAW = 24;
+    static final int MOST = 8;
+    private static final String OWNER = "exile_servant_of", UNTIL = "exile_servant_until", KIND = "exile_servant_kind";
+
+    private static final Set<Mob> ALL = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final List<BiConsumer<ServerPlayer, Mob>> ON_FALL = new ArrayList<>();
+    /** Set while a master's order is being given, so the mark takes. */
+    private static boolean ordering;
+
+    private Servants() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(Servants::onJoin);
+        NeoForge.EVENT_BUS.addListener(Servants::onServerTick);
+        NeoForge.EVENT_BUS.addListener(Servants::onTarget);
+        NeoForge.EVENT_BUS.addListener(Servants::onIncoming);
+        NeoForge.EVENT_BUS.addListener(Servants::onHit);
+        NeoForge.EVENT_BUS.addListener(Servants::onDeath);
+        NeoForge.EVENT_BUS.addListener(Servants::onDrops);
+        NeoForge.EVENT_BUS.addListener(Servants::onXp);
+    }
+
+    /** Called with the master and the servant when a servant falls in a fight (not when it crumbles). */
+    public static void onFall(BiConsumer<ServerPlayer, Mob> hook) { ON_FALL.add(hook); }
+
+    /** Binds {@code m} to {@code owner} until game time {@code until}; false when the master already has {@link #MOST}. */
+    public static boolean bind(Mob m, ServerPlayer owner, String kind, long until) {
+        if (!isServant(m) && count(owner) >= MOST) return false;
+        CompoundTag d = m.getPersistentData();
+        d.putUUID(OWNER, owner.getUUID());
+        d.putLong(UNTIL, until);
+        d.putString(KIND, kind);
+        m.setPersistenceRequired();
+        m.setTarget(null);
+        ALL.add(m);
+        return true;
+    }
+
+    /** Moves a servant's time to {@code until}, never earlier. */
+    public static void extend(Mob m, long until) {
+        if (isServant(m)) m.getPersistentData().putLong(UNTIL, Math.max(until, m.getPersistentData().getLong(UNTIL)));
+    }
+
+    public static boolean isServant(Entity e) { return e instanceof Mob && e.getPersistentData().hasUUID(OWNER); }
+
+    public static UUID ownerOf(Entity e) { return isServant(e) ? e.getPersistentData().getUUID(OWNER) : null; }
+
+    public static boolean servantOf(Entity e, Player p) { return p != null && p.getUUID().equals(ownerOf(e)); }
+
+    public static String kind(Entity e) { return e.getPersistentData().getString(KIND); }
+
+    public static int count(ServerPlayer owner) {
+        int n = 0;
+        for (Mob m : ALL) if (m.isAlive() && servantOf(m, owner)) n++;
+        return n;
+    }
+
+    /** The master, when online in the servant's level. */
+    private static ServerPlayer master(Mob m) {
+        UUID id = ownerOf(m);
+        return id != null && m.level().getPlayerByUUID(id) instanceof ServerPlayer p ? p : null;
+    }
+
+    /** Whether this servant takes its master's orders: the raised dead always; thralls only with Command. */
+    private static boolean obeys(Mob m, ServerPlayer owner) {
+        return !THRALL.equals(kind(m)) || ExileSkills.has(owner, VampirePerks.COMMAND);
+    }
+
+    /** Turns every obedient servant of {@code owner} within reach on {@code foe}. */
+    public static void order(ServerPlayer owner, LivingEntity foe) {
+        if (foe == owner || servantOf(foe, owner) || !foe.isAlive()) return;
+        ordering = true;
+        try {
+            for (Mob m : ALL) {
+                if (m.isAlive() && m != foe && servantOf(m, owner) && m.level() == owner.level()
+                        && m.distanceToSqr(owner) < ORDERS * ORDERS && obeys(m, owner)) m.setTarget(foe);
+            }
+        } finally {
+            ordering = false;
+        }
+    }
+
+    private static void crumble(Mob m) {
+        if (m.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY(0.5), m.getZ(), 10, 0.3, 0.4, 0.3, 0.02);
+        }
+        m.discard();
+    }
+
+    private static void onJoin(EntityJoinLevelEvent e) {
+        if (e.getLevel() instanceof ServerLevel && e.getEntity() instanceof Mob m && isServant(m)) ALL.add(m);
+    }
+
+    private static void onServerTick(ServerTickEvent.Post e) {
+        if (ALL.isEmpty() || e.getServer().getTickCount() % 20 != 0) return;
+        for (Mob m : new ArrayList<>(ALL)) {
+            if (m.isRemoved() || !m.isAlive()) {
+                ALL.remove(m);
+                continue;
+            }
+            if (m.level().getGameTime() >= m.getPersistentData().getLong(UNTIL)) {
+                ALL.remove(m);
+                crumble(m);
+                continue;
+            }
+            ServerPlayer owner = master(m);
+            if (owner == null || (m.getTarget() != null && m.getTarget().isAlive())) continue;
+            double d = m.distanceToSqr(owner);
+            if (d > DRAW * DRAW) m.teleportTo(owner.getX(), owner.getY(), owner.getZ());
+            else if (d > HEEL * HEEL) m.getNavigation().moveTo(owner, 1.2);
+        }
+    }
+
+    private static void onTarget(LivingChangeTargetEvent e) {
+        if (ordering || !(e.getEntity() instanceof Mob m) || !isServant(m)) return;
+        LivingEntity to = e.getNewAboutToBeSetTarget();
+        if (to == null) return;
+        ServerPlayer owner = master(m);
+        boolean friend = to instanceof Player || (owner != null && servantOf(to, owner)) || ownerOf(to) != null && ownerOf(to).equals(ownerOf(m));
+        if (friend) e.setCanceled(true);
+    }
+
+    /** No harm between a master and their servants, or among servants of one master. */
+    private static void onIncoming(LivingIncomingDamageEvent e) {
+        Entity by = e.getSource().getEntity();
+        LivingEntity hurt = e.getEntity();
+        if (by == null) return;
+        UUID a = by instanceof Player ? by.getUUID() : ownerOf(by), b = hurt instanceof Player ? hurt.getUUID() : ownerOf(hurt);
+        if (a != null && a.equals(b) && (isServant(by) || isServant(hurt))) e.setCanceled(true);
+    }
+
+    /** Orders: what the master strikes, and what strikes the master. */
+    private static void onHit(LivingDamageEvent.Post e) {
+        if (ALL.isEmpty()) return;
+        Entity by = e.getSource().getEntity();
+        if (by instanceof ServerPlayer p && e.getEntity() != p) order(p, e.getEntity());
+        if (e.getEntity() instanceof ServerPlayer p && by instanceof LivingEntity foe && foe != p && !servantOf(foe, p)) order(p, foe);
+    }
+
+    private static void onDeath(LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof Mob m) || !isServant(m)) return;
+        ALL.remove(m);
+        ServerPlayer owner = master(m);
+        if (owner != null) for (BiConsumer<ServerPlayer, Mob> hook : ON_FALL) hook.accept(owner, m);
+    }
+
+    private static void onDrops(LivingDropsEvent e) {
+        if (isServant(e.getEntity())) e.setCanceled(true);
+    }
+
+    private static void onXp(LivingExperienceDropEvent e) {
+        if (isServant(e.getEntity())) e.setCanceled(true);
+    }
+}

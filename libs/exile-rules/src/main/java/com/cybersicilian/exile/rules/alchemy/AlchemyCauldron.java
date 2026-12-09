@@ -42,6 +42,8 @@ public final class AlchemyCauldron {
     /** Every ingredient id added, in the order first added (a recipe card's ingredient list). */
     private final Set<String> held = new LinkedHashSet<>();
     private boolean sludge;
+    /** The curdle patch Curdle Ward let this brew through, once entered (null until then). */
+    private AlchemyMap.Curdle warded;
     private String heatingNode;
     private int heatProgress;
 
@@ -183,7 +185,7 @@ public final class AlchemyCauldron {
         Vec3 prev = start;
         for (int i = 1; i <= n; i++) {
             Vec3 p = start.rotate(degrees * i / n);
-            double t = map.firstCurdleHit(prev, p);
+            double t = curdleHit(prev, p);
             if (t >= 0) {
                 marker = prev.lerp(p, t);
                 spoil();
@@ -232,8 +234,9 @@ public final class AlchemyCauldron {
             if (landings.size() >= brewer.maxEffects(cfg)) break;
             if (n != node && n.strength(marker, brewer.catchMultiplier()) < cfg.blendFloor()) continue;
             double d = marker.distance(n.pos());
-            double accuracy = Math.max(0, Math.min(1, 1 - d / n.catchRadius()));
-            landings.add(new Landing(n.id(), n.kind(), accuracy, d <= cfg.deadCentre() * n.catchRadius()));
+            boolean centre = d <= cfg.deadCentre() * n.catchRadius();
+            double accuracy = centre && brewer.wideCentre() ? 1 : Math.max(0, Math.min(1, 1 - d / n.catchRadius()));
+            landings.add(new Landing(n.id(), n.kind(), accuracy, centre));
             if (n != node) blended.add(n.id());
         }
         heatingNode = null;
@@ -250,8 +253,10 @@ public final class AlchemyCauldron {
     /**
      * The fields this brew may take at the marker, strongest first (ties by id): same kind as the brew (or, before its
      * first effect, as the strongest field), not brewed yet, and covering the marker at the brewer's catch multiplier.
+     * None until an ingredient is in: the bare base brews nothing, wherever the marker sits (Ian, 2026-12-03).
      */
     public List<AlchemyMap.Node> fields() {
+        if (held.isEmpty()) return List.of();
         double mult = brewer.catchMultiplier();
         List<AlchemyMap.Node> out = new ArrayList<>();
         for (AlchemyMap.Node n : map.nodes()) if (n.covers(marker, mult) && !brewed(n.id())) out.add(n);
@@ -297,7 +302,7 @@ public final class AlchemyCauldron {
             end = marker.lerp(to, t);
             edge = true;
         }
-        double hit = map.firstCurdleHit(marker, end);
+        double hit = curdleHit(marker, end);
         if (hit >= 0) {
             marker = marker.lerp(end, hit);
             spoil();
@@ -306,6 +311,27 @@ public final class AlchemyCauldron {
         marker = end;
         resetHeatOutside(marker);
         return edge ? StirOutcome.AT_EDGE : StirOutcome.MOVED;
+    }
+
+    /**
+     * The earliest entry along a to b into a curdle patch that spoils this brew, as a share, or -1. With Curdle Ward the
+     * first patch the brew enters is warded: it passes through that patch, in and out, for the rest of the brew.
+     */
+    private double curdleHit(Vec3 a, Vec3 b) {
+        while (true) {
+            double best = -1;
+            AlchemyMap.Curdle first = null;
+            for (AlchemyMap.Curdle c : map.curdles()) {
+                if (c.equals(warded)) continue;
+                double t = c.firstHit(a, b);
+                if (t >= 0 && (best < 0 || t < best)) {
+                    best = t;
+                    first = c;
+                }
+            }
+            if (first == null || !brewer.curdleWard() || warded != null) return best;
+            warded = first;   // the ward takes this patch; look again past it
+        }
     }
 
     private void resetHeatOutside(Vec3 position) {

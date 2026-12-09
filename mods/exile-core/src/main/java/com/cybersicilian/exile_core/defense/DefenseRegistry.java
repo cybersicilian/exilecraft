@@ -5,11 +5,13 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -17,8 +19,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Base defence ({@code docs/ammo-and-turrets.md}): the arrow turret (Act 1, draws arrows from the arrow racks touching
- * it) and CBC fire control (Act 3, lays and fires a Create Big Cannons mount, loading it from munitions racks).
- * ExileCore calls {@link #init} once.
+ * it) and CBC fire control (Act 3, lays and fires a Create Big Cannons mount, loading it from munitions racks); and the
+ * answers to the raider roles (docs/invasions-and-defense.md, #1907): barbed coping against climbers (Act 2) and the
+ * listening drum against sappers (Act 3, from the Undermining's rumble sacs). The bound chest, against thieves, is a
+ * store ({@code StorageRegistry}). ExileCore calls {@link #init} once.
  */
 public final class DefenseRegistry {
     private DefenseRegistry() {}
@@ -34,7 +38,7 @@ public final class DefenseRegistry {
     public static final DeferredItem<BlockItem> ARROW_TURRET_ITEM = ITEMS.registerSimpleBlockItem(ARROW_TURRET);
     public static final DeferredBlock<TurretBlock> FIRE_CONTROL = BLOCKS.registerBlock("fire_control",
             p -> new TurretBlock(TurretBlock.Kind.CANNON, p), BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+                    .strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> FIRE_CONTROL_ITEM = ITEMS.registerSimpleBlockItem(FIRE_CONTROL);
     /** Fires coins from the containers touching it (#505); its shot comes from Exile Commons ({@link CoinLauncher#install}). */
     public static final DeferredBlock<TurretBlock> COIN_TURRET = BLOCKS.registerBlock("coin_turret",
@@ -42,8 +46,23 @@ public final class DefenseRegistry {
                     .strength(3.0f).sound(SoundType.COPPER).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> COIN_TURRET_ITEM = ITEMS.registerSimpleBlockItem(COIN_TURRET);
 
+    /** A wall's top course with a lip of barbs out over its face: climbers can't pass it, and one that touches it falls, cut. */
+    public static final DeferredBlock<BarbedCopingBlock> BARBED_COPING = BLOCKS.registerBlock("barbed_coping", BarbedCopingBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f, 6.0f).sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> BARBED_COPING_ITEM = ITEMS.registerSimpleBlockItem(BARBED_COPING);
+    /** Hears sappers dig within 24 blocks: shivers, sounds, points at the digging and gives a redstone signal. */
+    public static final DeferredBlock<ListeningDrumBlock> LISTENING_DRUM = BLOCKS.registerBlock("listening_drum",
+            ListeningDrumBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f)
+                    .sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> LISTENING_DRUM_ITEM = ITEMS.registerSimpleBlockItem(LISTENING_DRUM);
+    /** The Undermining's cave creepers' gas bladder: the listening drum's hide. */
+    public static final DeferredItem<Item> RUMBLE_SAC = ITEMS.registerSimpleItem("rumble_sac");
+
     public static final Supplier<BlockEntityType<TurretBlockEntity>> TURRET_BE = BLOCK_ENTITIES.register("turret",
             () -> BlockEntityType.Builder.of(TurretBlockEntity::new, ARROW_TURRET.get(), FIRE_CONTROL.get(), COIN_TURRET.get()).build(null));
+    public static final Supplier<BlockEntityType<ListeningDrumBlockEntity>> DRUM_BE = BLOCK_ENTITIES.register("listening_drum",
+            () -> BlockEntityType.Builder.of(ListeningDrumBlockEntity::new, LISTENING_DRUM.get()).build(null));
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
@@ -54,7 +73,11 @@ public final class DefenseRegistry {
                 e.accept(ARROW_TURRET_ITEM);
                 e.accept(FIRE_CONTROL_ITEM);
                 e.accept(COIN_TURRET_ITEM);
+                e.accept(LISTENING_DRUM_ITEM);
             }
+            if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) e.accept(BARBED_COPING_ITEM);
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(RUMBLE_SAC);
         });
+        NeoForge.EVENT_BUS.addListener(BarbedCopingBlock::onTick);
     }
 }

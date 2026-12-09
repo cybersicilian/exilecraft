@@ -23,4 +23,14 @@ class XpCurveTest {
         assertEquals(99, XpCurve.levelForXp(200_000_000L));
         assertEquals(0, XpCurve.xpToNext(XpCurve.xpForLevel(99)));
     }
+
+    @Test
+    void onlyXpPastTheNinetyNineLineIsPastMax() {
+        long cap = XpCurve.xpForLevel(XpCurve.MAX_LEVEL);
+        assertEquals(0, XpCurve.pastMax(0, 1000));
+        assertEquals(0, XpCurve.pastMax(cap - 500, 500), "reaching 99 exactly is not past it");
+        assertEquals(200, XpCurve.pastMax(cap - 300, 500), "only what crosses the line");
+        assertEquals(500, XpCurve.pastMax(cap + 10, 500), "all of it once past");
+        assertEquals(0, XpCurve.pastMax(cap + 10, 0));
+    }
 }

@@ -1,6 +1,26 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/geiger_counter"
-  }
+    "layer0": "exile_core:item/geiger_counter_dial_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exile_core:reading": 1.0
+      },
+      "model": "exile_core:item/geiger_counter_dial_1"
+    },
+    {
+      "predicate": {
+        "exile_core:reading": 10.0
+      },
+      "model": "exile_core:item/geiger_counter_dial_10"
+    },
+    {
+      "predicate": {
+        "exile_core:reading": 100.0
+      },
+      "model": "exile_core:item/geiger_counter_dial_100"
+    }
+  ]
 }

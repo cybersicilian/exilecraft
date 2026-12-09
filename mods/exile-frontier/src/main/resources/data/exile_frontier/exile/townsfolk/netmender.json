@@ -1,0 +1,41 @@
+{
+  "name": "Netmender",
+  "order": 27,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:string",
+      "minecraft:cobweb",
+      "minecraft:lead"
+    ]
+  },
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.netmender.greet.1",
+      "exile_frontier.netmender.greet.2",
+      "exile_frontier.netmender.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:string",
+      "count": 8,
+      "copper": 20
+    },
+    {
+      "item": "minecraft:lead",
+      "count": 1,
+      "copper": 40
+    }
+  ],
+  "likes": [
+    "exile_frontier:angler",
+    "#minecraft:is_ocean"
+  ],
+  "dislikes": [
+    "exile_frontier:zoologist"
+  ]
+}

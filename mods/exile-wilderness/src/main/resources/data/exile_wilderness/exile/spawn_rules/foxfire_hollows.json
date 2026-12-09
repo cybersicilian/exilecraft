@@ -1,0 +1,10 @@
+{
+  "_comment": "The Foxfire Hollows' mushroom kin by depth (#2184; docs/biomes.md, Foxfire Hollows; Exile Core SpawnRules). Mushroom fields are retired, so the kin live under #c:is_mushroom (biome_modifier/foxfire_hollows_*.json). The upper hollows hold the Act 2 kin, the spore air below y -24 the Act 3 kin (docs/progression/ledger/fauna.csv).",
+  "rules": [
+    {"entity": "mobs_of_mythology:sporeling", "biomes": "#c:is_mushroom", "min_y": -24},
+    {"entity": "endermanoverhaul:mushroom_fields_enderman", "biomes": "#c:is_mushroom", "min_y": -24},
+    {"entity": "alexsmobs:mungus", "biomes": "#c:is_mushroom", "max_y": -25},
+    {"entity": "alexsmobs:bunfungus", "biomes": "#c:is_mushroom", "max_y": -25},
+    {"entity": "spawn:flukeshroom", "biomes": "#c:is_mushroom", "max_y": -25}
+  ]
+}

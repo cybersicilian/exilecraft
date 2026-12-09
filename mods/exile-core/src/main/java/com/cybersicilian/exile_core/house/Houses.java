@@ -14,8 +14,10 @@ import com.cybersicilian.exile.rules.RoomTyper;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.skills.ConstructionPerks;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
@@ -84,9 +86,11 @@ public final class Houses {
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> changed(e.getLevel(), e.getPos()));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (e.getServer().getTickCount() % 20 == 0) tick(e.getServer());
+            if (e.getServer().getTickCount() % 200 == 100) Leases.lapseAll(e.getServer());   // a lapsed bunk's spawn (#2765)
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
+                Leases.lapse(p);
                 HouseData.House h = HouseData.get(p.server).of(Characters.id(p));
                 setScore(p, h == null ? 0 : h.score);
                 if (h != null) h.rescanAtMs = System.currentTimeMillis();
@@ -122,6 +126,9 @@ public final class Houses {
         }
     }
 
+    /** A room's lack in vacuum: enclosed, but not behind an airlock (the clean room's SEALED test, #1075). */
+    public static final String UNSEALED = "unsealed";
+
     public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
         LevelBlockGrid grid = new LevelBlockGrid(level);
         HouseScan.House house = HouseScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
@@ -129,6 +136,7 @@ public final class Houses {
         if (!house.valid()) return Scanned.NONE;
         int[] b = house.bounds();
         String dim = level.dimension().location().toString();
+        boolean airless = com.cybersicilian.exile_core.world.GrowRooms.vacuum(level);
         RoomTyper typer = ExileServices.roomTyper();
         List<RoomSummary> summaries = new ArrayList<>();
         List<HouseData.Room> rooms = new ArrayList<>();
@@ -148,6 +156,11 @@ public final class Houses {
             boolean bed = room.furniture().stream().anyMatch(p -> p.spec().category().equals("bed"));
             RoomScore counted = RoomScore.of(room, 0);
             List<String> problems = HomeScore.problems(room);
+            if (airless && problems.isEmpty() && !com.cybersicilian.exile.rules.CleanRoom.sealed(summary,
+                    com.cybersicilian.exile_core.world.CleanRooms.INSTANCE.spec())) {
+                problems = new ArrayList<>(problems);
+                problems.add(UNSEALED);   // in vacuum a room is lived in only behind an airlock (#1075)
+            }
             double score = problems.isEmpty() ? counted.total() : 0;
             Pos s = room.interior().iterator().next();
             rooms.add(new HouseData.Room(new BlockPos(s.x(), s.y(), s.z()), typed.type(), typed.source(), score,
@@ -185,7 +198,7 @@ public final class Houses {
         boolean lodging = Leases.lodges(level, Characters.id(player), bed, s.house());
         if (!lodging && (OthersBeds.theirs(level, bed, s.house(), player)
                 || OthersBeds.slept(level, bed, s.house(), BedRights.firstRoom(s.house())))) {
-            Cue.no(player, bed);   // a guest here; any home of theirs stays
+            Cue.no(player, bed, Why.OWNED);   // a guest here; any home of theirs stays
             return;
         }
         if (lodging) s = s.lodging();
@@ -193,7 +206,7 @@ public final class Houses {
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         h.lodging = lodging;
-        apply(h, s);
+        apply(h, s, ConstructionPerks.of(h.owner, player));
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
@@ -207,17 +220,21 @@ public final class Houses {
         }
     }
 
-    /** Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. */
-    private static void apply(HouseData.House h, Scanned s) {
+    /**
+     * Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. The
+     * owner's Construction perks ({@link ConstructionPerks}: Leaded Lights, Skylights, Heirloom) score their rooms.
+     */
+    private static void apply(HouseData.House h, Scanned s, ConstructionPerks.Builder builder) {
         List<HouseData.Room> rooms = new ArrayList<>();
         List<HomeScore.HouseRoom> scored = new ArrayList<>();
         for (int i = 0; i < s.rooms().size(); i++) {
             HouseData.Room r = s.rooms().get(i);
-            RoomScore counted = s.scores().get(i);
+            RoomScore counted = ConstructionPerks.lit(s.scores().get(i), s.summaries().get(i), builder);
             Assessment a = h.assessment(r.bounds());
             RoomScore score = counted.assessed(a == null ? 0 : Aesthetics.worth(a.verdict().grade(), a.looks(), counted.looks()));
             boolean changed = a != null && !a.fingerprint().equals(s.summaries().get(i).fingerprint());
-            HouseData.Room read = r.read(r.problems().isEmpty() ? score.total() : 0, r.reading().judged(score, a, changed));
+            double total = score.total() + ConstructionPerks.heirloom(score, builder);
+            HouseData.Room read = r.read(r.problems().isEmpty() ? total : 0, r.reading().judged(score, a, changed));
             rooms.add(read);
             scored.add(new HomeScore.HouseRoom(read.type(), read.score(), read.bed()));
         }
@@ -278,7 +295,7 @@ public final class Houses {
         }
         if (lodging) s = s.lodging();
         h.lodging = lodging;
-        apply(h, s);
+        apply(h, s, ConstructionPerks.of(h.owner, owner));
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
             h.pendingChecks++;
@@ -362,6 +379,12 @@ public final class Houses {
     public static boolean homeHere(ServerPlayer owner) {
         HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
         return h != null && h.dimension.equals(owner.level().dimension().location().toString());
+    }
+
+    /** Whether this block is inside a room of the player's own home, in the dimension they stand in. */
+    public static boolean inHome(ServerPlayer owner, BlockPos at) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        return h != null && homeHere(owner) && h.rooms.stream().anyMatch(r -> r.holds(at));
     }
 
     /** The room of their own home the player stands in, if a Realtor has yet to see it as it is now. */

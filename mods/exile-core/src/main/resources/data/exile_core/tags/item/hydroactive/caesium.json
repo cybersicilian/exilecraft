@@ -1,0 +1,30 @@
+{
+  "_comment": "Metallic caesium in every form (#2801, ChemLib's cesium): hydroactive, it burns or bursts when wet (exile/hydroactive/alkali.json, chemistry/HydroactiveMetals). Its salts and hydroxides are not here: they are already reacted. Hidden with no source today, so the row waits for a source.",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:cesium",
+      "required": false
+    },
+    {
+      "id": "chemlib:cesium_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:cesium_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:cesium_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:cesium_plate",
+      "required": false
+    },
+    {
+      "id": "chemlib:cesium_metal_block",
+      "required": false
+    }
+  ]
+}

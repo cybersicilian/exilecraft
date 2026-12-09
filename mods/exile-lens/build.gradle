@@ -13,6 +13,11 @@ base {
 
 // -PlensPack=<dir> runs the client against a full pack install instead of the world generation stack alone.
 def lensPack = (project.findProperty('lensPack') ?: '').toString()
+// -PlensJars=<dir>: every jar in <dir> joins the run, e.g. a slim pack's mods (pack/slim/, pack/tools/slim-pack.py),
+// which carry their own GeckoLib and playerAnimator; an exile_core jar there stands in for the project's. Copy them
+// somewhere no build writes while the run reads them. (Shaders need a real install: tools/lens/make_boss_trailer.py.)
+def lensJars = (project.findProperty('lensJars') ?: '').toString()
+def jarsHoldCore = lensJars && file(lensJars).listFiles()?.any { it.name.startsWith('exile_core') }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -64,10 +69,23 @@ neoForge {
                 gameDirectory = file(lensPack)
             }
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // -PlensSize=960x540: the window's size in screen points (a Retina screen doubles it: 1920x1080 frames for
+            // "@record", LensRecorder).
+            if (project.hasProperty('lensSize')) {
+                def (w, h) = project.property('lensSize').toString().tokenize('x')
+                programArguments.addAll '--width', w, '--height', h
+            }
             // ./gradlew runClient -PlensTour=survey [-PlensSeed=2027] makes a fresh world, runs the tour and quits.
             systemProperty 'exile.lens.tours', file('tours').absolutePath
             systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
             systemProperty 'exile.lens.seed', (project.findProperty('lensSeed') ?: '2027').toString()
+            // -PlensPreset=minecraft:flat (or minecraft:amplified): the fresh world's preset, minecraft:normal unless named.
+            systemProperty 'exile.lens.preset', (project.findProperty('lensPreset') ?: '').toString()
+            // The same three as environment variables: the args file above is shared by every queued run in this
+            // checkout, the task's environment is not, so Lens reads the environment first (#1768).
+            environment 'EXILE_LENS_TOUR', (project.findProperty('lensTour') ?: '').toString()
+            environment 'EXILE_LENS_SEED', (project.findProperty('lensSeed') ?: '2027').toString()
+            environment 'EXILE_LENS_PRESET', (project.findProperty('lensPreset') ?: '').toString()
         }
         server {
             server()
@@ -127,7 +145,7 @@ dependencies {
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
         // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from the root build,
         // unless -PlensMods brings Core's own built jar (two copies would clash).
-        if (!(project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
+        if (!jarsHoldCore && !(project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
             localRuntime project(':exile-core')
         }
     }
@@ -135,6 +153,9 @@ dependencies {
     // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
+    }
+    if (lensJars) {
+        localRuntime fileTree(dir: lensJars, include: '*.jar', exclude: '*-sources.jar')
     }
     // A built jar carries none of its mod's dependencies, so Core's required playerAnimator (the pack's pin) comes
     // here; the project Core above brings it itself, and a -PlensPack install has it in its mods/.
@@ -147,6 +168,8 @@ dependencies {
         localRuntime project(':exile-core')
         localRuntime project(':exile-commons')
         localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
         localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
     }

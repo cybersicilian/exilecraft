@@ -23,6 +23,9 @@ over them at the same data path (datapacks/*/data, mods/*/src/*/resources/data),
   5. thins every other overworld minecraft:random_spread set on the ball (#1617): the same spread as
      exile_wilderness:globe_spread, which keeps each candidate with probability k = sin(r/R)/(r/R), so it stands as
      thick per area of ball from the Wake to the Outlands. Sets on a mod's own placement type are kept as they are.
+  6. switches off the sets in SWITCHED_OFF (vanilla and Terralith villages, #2698, and other sets whose houses hold
+     villagers, #2743: the generated settlements stand instead): each written as its own random spread at frequency
+     0, so it stays valid and places nothing.
 
 Skipped and listed in the report: strongholds (being removed), other concentric_rings sets, switched-off sets (no
 biomes, frequency 0), our exile_* sets, Twilight Forest's, sets spanning two dimensions or in one with no disc, and
@@ -73,9 +76,12 @@ CLEAR = {
 
 
 def discs():
-    """dimension -> (disc radius, clear centre): the overworld's world_border times each dimension's scale
-    (rings/dimensions.json, the rules DimensionBorders applies in game)."""
-    radius = json.load(open(RINGS))["world_border"]
+    """dimension -> (disc radius, clear centre): the overworld's disc times each dimension's scale (rings/dimensions.json,
+    the rules DimensionBorders applies in game). The overworld's disc is the sphere's map out to the south pole (pi x
+    boundary_sea's sphere_radius, rounded: 10,019, so the Nether's is 1,252), else world_border (#2258)."""
+    rings = json.load(open(RINGS))
+    r = (rings.get("boundary_sea") or {}).get("sphere_radius")
+    radius = round(math.pi * r) if r else rings["world_border"]
     rules = json.load(open(os.path.join(WILD, "rings", "dimensions.json")))
     out = {}
     for dim, clear in CLEAR.items():
@@ -107,6 +113,11 @@ KINDS = ("worldgen/structure_set", "worldgen/structure", "worldgen/biome", "tags
 DATA_RE = re.compile(r"^data/([^/]+)/(%s)/(.+)\.json$" % "|".join(re.escape(k) for k in KINDS))
 KEPT_FIELDS = ("frequency_reduction_method", "frequency", "exclusion_zone", "locate_offset")
 REMOVED_SETS = {"minecraft:strongholds", "betterstrongholds:stronghold"}  # an exclusion zone against these is dropped
+# set -> why nothing of it generates: written as its own random spread at frequency 0, so it stays valid (#2698)
+SETTLED = "the generated settlements (exile_command:settlement_*) stand instead (#131, #2698)"
+STRAY = "its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743)"
+SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED,
+                "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY}
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",
                  *KEPT_FIELDS}
 
@@ -567,6 +578,8 @@ def analyse(sid, entry, world):
         return row, None
 
     structure_text = " ".join([sid] + struct_ids)
+    if sid in SWITCHED_OFF:
+        return switch_off(row, eff, entry, world)
     if ns.startswith("exile_"):
         return done("skip", "ours: placed by our own code or the landmark placement")
     if ns == "twilightforest" or row["dimension"] in OWN_PLACEMENT:
@@ -656,6 +669,17 @@ def thin_on_ball(row, eff, entry, world):
     return row, override(row, eff, entry, world, placement, reason)
 
 
+def switch_off(row, eff, entry, world):
+    """A SWITCHED_OFF set at frequency 0 on a plain random spread: valid, places nothing, a rerun can put it back."""
+    p = eff["placement"]
+    placement = {"type": "minecraft:random_spread"}
+    placement.update((k, p[k]) for k in ("salt", "spacing", "separation", "spread_type") if k in p)
+    placement["frequency"] = 0.0
+    reason = SWITCHED_OFF[row["set"]]
+    row.update(decision="off", reason="switched off: " + reason)
+    return row, override(row, eff, entry, world, placement, reason)
+
+
 def override(row, eff, entry, world, placement, reason):
     """(path, json) of the file that puts this placement on the set: the repo's own override, else a new one in
     datapacks/exile-world, keeping what it replaced under _original."""
@@ -664,7 +688,7 @@ def override(row, eff, entry, world, placement, reason):
     target = entry.source if adopted else os.path.relpath(
         os.path.join(OUT, row["set"].split(":")[0], "worldgen", "structure_set", row["set"].split(":", 1)[1] + ".json"), ROOT)
     row["file"] = target
-    why = "on the ball" if row["decision"] == "thin" else "finite discs"
+    why = {"thin": "on the ball", "off": "switched off"}.get(row["decision"], "finite discs")
     out = {"_comment": f"{MARK} ({why}): {reason}. Rerun the script to change it; don't edit by hand."}
     conditions = list(eff.get("neoforge:conditions") or [])
     if not adopted:
@@ -831,10 +855,10 @@ def plan(mods_dir):
 
 
 def print_summary(report):
-    print(f"{'dimension':28} {'sets':>5} {'convert':>8} {'thin':>5} {'keep':>5} {'skip':>5}")
+    print(f"{'dimension':28} {'sets':>5} {'convert':>8} {'thin':>5} {'keep':>5} {'off':>4} {'skip':>5}")
     for d, c in report["summary"].items():
         print(f"{d:28} {sum(c.values()):5} {c.get('convert', 0):8} {c.get('thin', 0):5} {c.get('keep', 0):5} "
-              f"{c.get('skip', 0):5}")
+              f"{c.get('off', 0):4} {c.get('skip', 0):5}")
     conv = [r for r in report["sets"] if r["decision"] == "convert"]
     if conv:
         print(f"\nconverted to {LANDMARK} (spread even):")

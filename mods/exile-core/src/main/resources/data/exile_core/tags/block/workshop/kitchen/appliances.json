@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/kitchen/fire",
+    "#exile_core:workshop/kitchen/cooks_table",
+    "#exile_core:workshop/kitchen/oven",
+    "#exile_core:workshop/kitchen/cold",
+    "#exile_core:workshop/kitchen/smoker"
+  ]
+}

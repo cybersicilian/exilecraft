@@ -31,10 +31,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * native copper, copper nuggets or ore bits by using them on it: they melt one by one into molten metal, up to four
  * ingots' worth. Use it with an empty hand to see what it holds; sneak-use with an empty hand to lift it, metal and
  * all, and pour it into a clay mould on the ground.
+ *
+ * <p>Set on a heat source lower than a block (a campfire is 7 px tall), it sits down onto it instead of floating over
+ * it: its shape and its drawing ({@code PotteryRenderers.Crucible}) drop by {@link #seat}. The pot is drawn by its
+ * renderer, so it can sit in the fire, show the metal rising and the pieces still melting.
  */
 public class CrucibleBlock extends BaseEntityBlock {
     public static final MapCodec<CrucibleBlock> CODEC = simpleCodec(CrucibleBlock::new);
-    private static final VoxelShape SHAPE = box(4, 0, 4, 12, 8, 12);
+    /** By how many pixels it has sat down, 0 to 15. */
+    private static final VoxelShape[] SHAPES = new VoxelShape[16];
+    static {
+        for (int d = 0; d < SHAPES.length; d++) SHAPES[d] = box(4, -d, 4, 12, 8 - d, 12);
+    }
 
     public CrucibleBlock(Properties props) { super(props); }
 
@@ -42,10 +50,25 @@ public class CrucibleBlock extends BaseEntityBlock {
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    protected RenderShape getRenderShape(BlockState state) { return RenderShape.ENTITYBLOCK_ANIMATED; }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return SHAPES[seat(level, pos)];
+    }
+
+    /**
+     * How far, in pixels, the crucible sits down into the heat source under it: to that block's top, so it rests on a
+     * campfire's logs or a pit kiln's fuel. Nothing but a heat source lowers it.
+     */
+    public static int seat(BlockGetter level, BlockPos pos) {
+        BlockPos at = pos.below();
+        BlockState below = level.getBlockState(at);
+        if (!below.is(PotteryRegistry.CRUCIBLE_HEAT)) return 0;
+        VoxelShape shape = below.getShape(level, at);
+        double top = shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y);
+        return net.minecraft.util.Mth.clamp((int) Math.round((1 - top) * 16), 0, SHAPES.length - 1);
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new CrucibleBlockEntity(pos, state); }
@@ -108,7 +131,7 @@ public class CrucibleBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity c) || c.amount() <= 0 || random.nextInt(4) != 0) return;
-        level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() + 0.55,
+        level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() + 0.55 - seat(level, pos) / 16.0,
                 pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0, 0.02, 0);
     }
 }

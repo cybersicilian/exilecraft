@@ -1,0 +1,74 @@
+# name: Lirenna
+# Gender demo: two genders (m, f) by the list, an ending rule and a default; adjectives and determiners agree
+# (-o, -a), articles have a form per gender, and an adjective with no noun agrees with the subject. A relative
+# clause follows its noun, opened by the word ki (#2204).
+# order: SVOX
+# np: art det owner num N adj of
+# adposition: pre
+# case_on: phrase_end
+# verb_group: mod cop V
+# plural: -s
+# past: -it
+# genders: m f
+# gender.default: m
+# gender.ending.e: f
+# gender.m: -o
+# gender.f: -a
+# agree: adj det art
+# article.definite: lo
+# article.definite.f: sa
+# article.indefinite: ni
+# article.indefinite.f: nia
+# copula.present: es
+# copula.past: era
+# complementizer: ke+
+# relative.place: after
+# relative.mark: ki
+# base: 10
+# digits: _ un du tri kat pen ses set ot nov
+[nouns]
+king = rev
+queen = reine
+hall = sal (f)
+sword = gladd
+house = dom
+tower = torr (f)
+[verbs]
+build = fac
+see = vid
+say = dic
+know = sab
+sleep = dorm
+leave = lass
+find = trov
+[adjectives]
+old = vell
+great = grand
+empty = vac
+[determiners]
+many = mult
+[pronouns]
+she = ela (f)
+he = el (m)
+[prepositions]
+of = de
+in = en
+[examples]
+The king built the hall. => Lo rev facit sa sal.
+The queen built a great hall. => Sa reine facit nia sal granda.
+The old king saw many queens. => Lo rev vello vidit multa reines.
+The queen is old. => Sa reine es vella.
+The house was old. => Lo dom era vello.
+She was great. => Ela era granda.
+The king saw the sword of the queen. => Lo rev vidit lo gladd de sa reine.
+Two queens saw the old tower. => Du reines vidit sa torr vella.
+A great queen built the old house. => Nia reine granda facit lo dom vello.
+The king said that the queen slept. => Lo rev dicit ke sa reine dormit.
+The king knew the hall was old. => Lo rev sabit ke sa sal era vella.
+The king left the queen old. => Lo rev lassit sa reine vella.
+The queen found the house empty. => Sa reine trovit lo dom vaco.
+The king who built the hall slept. => Lo rev ki facit sa sal dormit.
+The king saw the hall that the queen built. => Lo rev vidit sa sal ki sa reine facit.
+The hall that the king built was old. => Sa sal ki lo rev facit era vella.
+The king saw the queen who was old. => Lo rev vidit sa reine ki era vella.
+The queens who built the house saw the king. => Sa reines ki facit lo dom vidit lo rev.

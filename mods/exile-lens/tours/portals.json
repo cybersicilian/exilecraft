@@ -1,5 +1,5 @@
 {
-  "_comment": "Immersive Portals in the full pack (#425, #48): first a see-through window to the End opened in front of the camera; then a Twilight Forest pool built in the sky at x=300, lit with a thrown diamond (Twilight Forest's default activator; the pack's is Scorchsteel, also thrown), shot from beside as a window, then dropped into in survival so the crossing, the surfacing in the Twilight Forest and Exile Core's /exile hop onto the rim are shot. Needs Exile Core: ../../gradlew runClient -PlensPack=<full client dir with exile_core in mods/> -PlensXmx=8G -PlensTour=portals. A crash on joining, a black or missing portal face, or a 'surfaced' shot still in the Overworld sky is a failure.",
+  "_comment": "Immersive Portals in the full pack (#425, #48): first a see-through window to the End opened in front of the camera; then a Twilight Forest pool built in the sky at x=300, lit with a thrown diamond (Twilight Forest's default activator; the pack's is Scorchsteel, also thrown), shot from beside as a window, then dropped into in survival so the crossing, the surfacing in the Twilight Forest and Exile Core's /exile hop onto the rim are shot. Needs Exile Core: ../../gradlew runClient -PlensPack=<full client dir with exile_core in mods/> -PlensXmx=8G -PlensTour=portals. A crash on joining, a black or missing portal face, or a 'surfaced' shot still in the Overworld sky is a failure. Last, a factory hall (#712, docs/factory-buildings.md) is built in stone bricks at x=400, its controller facing south, and left 240 ticks to form: 'factory-doorway' looks into its doorway, which must show the 32x12x32 room of riveted factory wall, not stone; 'factory-room' and 'factory-room-door' stand in plot 0 of exile_core:factory (a fresh world's first hall), the second looking back out through the room's door, which must show the overworld sky behind the hall's doorway. A plain stone doorway (no room) or a missing room is a failure.",
   "render_distance": 8,
   "wait_ticks": 200,
   "setup": [
@@ -48,6 +48,25 @@
       "settle": false
     },
     { "name": "surfaced-settled", "commands": ["gamemode spectator"], "wait_ticks": 200 },
-    { "name": "back-window", "commands": ["tp @s ~ ~1 ~ ~ 60"], "wait_ticks": 100 }
+    { "name": "back-window", "commands": ["tp @s ~ ~1 ~ ~ 60"], "wait_ticks": 100 },
+    {
+      "name": "factory-built",
+      "phases": [
+        {
+          "commands": [
+            "gamemode spectator",
+            "execute in minecraft:overworld run tp @s 403.5 203 16.5 180 15",
+            "execute in minecraft:overworld run fill 400 199 0 406 203 6 minecraft:stone_bricks",
+            "execute in minecraft:overworld run fill 403 200 6 403 201 6 minecraft:air",
+            "execute in minecraft:overworld run setblock 402 200 6 exile_core:factory_controller[facing=south]"
+          ],
+          "wait_ticks": 240
+        }
+      ]
+    },
+    { "name": "factory-doorway", "commands": ["execute in minecraft:overworld run tp @s 403.5 201.0 10.5 180 0"], "wait_ticks": 200 },
+    { "name": "factory-doorway-side", "commands": ["tp @s 406.5 201.2 9.5 150 5"], "wait_ticks": 100 },
+    { "name": "factory-room", "commands": ["execute in exile_core:factory run tp @s 17.5 66.6 20.5 180 0"], "wait_ticks": 240 },
+    { "name": "factory-room-door", "commands": ["execute in exile_core:factory run tp @s 17.5 66.6 29.5 0 0"], "wait_ticks": 200 }
   ]
 }

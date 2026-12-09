@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#c:leathers",
+    "minecraft:rabbit_hide",
+    "minecraft:phantom_membrane",
+    {
+      "id": "exile_tinkers:rawhide_strip",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cheese_ingot",
+      "required": false
+    }
+  ]
+}

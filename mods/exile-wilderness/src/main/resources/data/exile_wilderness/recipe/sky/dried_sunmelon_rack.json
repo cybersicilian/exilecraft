@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "twilightforest:drying",
+  "filter_time": 2400,
+  "input": {
+    "item": "exile_wilderness:sunmelon_slice"
+  },
+  "result": {
+    "id": "exile_wilderness:dried_sunmelon",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "exile_wilderness:block/guava_log",
+    "rings": "exile_wilderness:block/guava_log_top"
+  }
+}

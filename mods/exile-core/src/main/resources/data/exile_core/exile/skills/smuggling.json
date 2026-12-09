@@ -1,6 +1,7 @@
 {
   "skill": "smuggling",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Smuggling. Nothing to declare.",
   "trained_by": "selling banned goods past a town's guards",
   "stations": "None",
@@ -12,12 +13,8 @@
     {
       "stat": "smuggling.chance_guard_searches",
       "at99": 0.3,
-      "text": "less chance a guard searches you"
-    },
-    {
-      "stat": "smuggling.price_contraband",
-      "at99": 0.3,
-      "text": "price for contraband"
+      "text": "less chance a toll post searches you",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -46,32 +43,42 @@
         {
           "id": "nothing_to_see",
           "name": "Nothing to See",
-          "text": "a guard's search of you is quick and looks less hard",
-          "level": 15
+          "text": "a search of you misses each banned stack about one time in three",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: when a guard or a toll post searches you, each banned stack has a 35% chance to be missed."
         },
         {
           "id": "rum_run",
           "name": "Rum Run",
           "text": "by boat at night, no port guard stops you",
-          "level": 30
+          "level": 25,
+          "needs": "a boat",
+          "how": "At night, aboard a boat, a town's guards neither stop nor shadow you."
         },
         {
           "id": "mule",
           "name": "Mule",
           "text": "a pack animal's load is never searched",
-          "level": 50
+          "level": 40,
+          "needs": "a pack animal",
+          "how": "Works by itself: a chested pack animal you ride or lead is never searched."
         },
         {
           "id": "dead_drop",
           "name": "Dead Drop",
           "text": "leave contraband at a marked spot and the fence's runner pays you by morning",
-          "level": 70
+          "level": 65,
+          "needs": "a barrel and contraband",
+          "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves coins."
         },
         {
           "id": "smuggler_s_cove",
           "name": "Smuggler's Cove",
           "text": "a cellar or sea cave you build counts as a market for contraband",
-          "level": 90
+          "level": 90,
+          "needs": "a barrel in your home",
+          "how": "Place a barrel under cover in your own home: it works as a dead drop anywhere, paying the fence's premium for any banned good."
         }
       ]
     }

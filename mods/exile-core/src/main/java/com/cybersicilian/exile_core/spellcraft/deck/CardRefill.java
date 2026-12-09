@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.Optional;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +40,7 @@ public final class CardRefill {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (refill(e.getItemStack(), vessel) <= 0) {
-            Cue.no(p, e.getPos());
+            Cue.no(p, e.getPos(), Why.EMPTY);
             return;
         }
         ServerLevel level = p.serverLevel();

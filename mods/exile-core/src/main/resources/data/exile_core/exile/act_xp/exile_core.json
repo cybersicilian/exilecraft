@@ -4,6 +4,8 @@
   "exile_core:breed": { "skill": "husbandry", "xp": 8 },
   "exile_core:shear": { "skill": "husbandry", "xp": 3 },
   "exile_core:milk": { "skill": "husbandry", "xp": 2 },
+  "exile_core:tend_parlour": { "skill": "husbandry", "xp": 0, "per_level": 1, "_why": "a player within 6 blocks of a milking parlour's post as a round takes something: 1 per pail, fleece or egg, up to 8 (food/husbandry/Tending, #2605)" },
+  "exile_core:tend_abattoir": { "skill": "husbandry", "xp": 0, "per_level": 2, "_why": "a player within 6 blocks of an abattoir's post as it kills: 2 per carcass (food/husbandry/Tending, #2605)" },
   "exile_core:mount_trophy": { "skill": "hunting", "xp": 15 },
   "exile_core:mend": { "skill": "warding", "xp": 4, "per_level": 2 },
   "exile_core:horn": { "skill": "performance", "xp": 3, "per_level": 3 },
@@ -12,5 +14,12 @@
   "exile_core:drive": { "skill": ["exploration", "engineering"], "xp": 4 },
   "exile_core:minion_kill": { "skill": "summoning", "xp": 4 },
   "exile_core:dye_vat": { "skill": "tailoring", "xp": 2 },
-  "exile_core:tan": { "skill": "tailoring", "xp": 4 }
+  "exile_core:tan": { "skill": "tailoring", "xp": 4 },
+  "_hand_note": "Hand verbs that pay their skill (#2145, event/HandActs; each rationed per player): a wire side turned with a wrench, a tripped breaker thrown back, a factory port turned, the first walk into a finished factory; a ripe crop taken from a field kept watered in a dry place; a deal at a market stall or trade post, level = the deal's order of magnitude in garnets.",
+  "exile_core:wire_mode": { "skill": "engineering", "xp": 2 },
+  "exile_core:breaker_reset": { "skill": "engineering", "xp": 3 },
+  "exile_core:factory_port": { "skill": "engineering", "xp": 2 },
+  "exile_core:factory_enter": { "skill": "engineering", "xp": 40 },
+  "exile_core:field_watered": { "skill": "hydrology", "xp": 2 },
+  "exile_core:trade": { "skill": "trade", "xp": 2, "per_level": 2 }
 }

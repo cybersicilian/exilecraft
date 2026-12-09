@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashSet;
 import java.util.List;
@@ -226,7 +227,7 @@ public final class FlawVerbs {
         if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, PICKY_EATER) || !e.getItem().has(DataComponents.FOOD)) return;
         if (!BoonVerbs.kept(p).getString(ATE_TAG).equals(id(e.getItem()))) return;
         e.setCanceled(true);
-        Cue.no(p);
+        Cue.no(p, Why.TURNED);
     }
 
     @SubscribeEvent

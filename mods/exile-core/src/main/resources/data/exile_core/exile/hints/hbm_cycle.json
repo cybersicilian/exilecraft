@@ -1,0 +1,26 @@
+{
+  "purex": {
+    "trigger": "look",
+    "match": "hbm:purex",
+    "text": "hbm.hint.process.purex",
+    "tooltip": true
+  },
+  "waste_drum": {
+    "trigger": "look",
+    "match": "hbm:waste_drum",
+    "text": "hbm.hint.process.waste_drum",
+    "tooltip": true
+  },
+  "pile_channel": {
+    "trigger": "look",
+    "match": "hbm:pile_channel",
+    "text": "hbm.hint.process.pile_channel",
+    "tooltip": true
+  },
+  "rtg": {
+    "trigger": "look",
+    "match": "hbm:rtg",
+    "text": "hbm.hint.process.rtg",
+    "tooltip": true
+  }
+}

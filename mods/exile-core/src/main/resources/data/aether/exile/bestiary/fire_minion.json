@@ -2,7 +2,7 @@
   "entity": "aether:fire_minion",
   "kind": "monster",
   "act": 7,
-  "level": 55,
+  "level": 550,
   "habitat": [
     "aether:gold_dungeon",
     "integrated_aether:meridian_observatory"

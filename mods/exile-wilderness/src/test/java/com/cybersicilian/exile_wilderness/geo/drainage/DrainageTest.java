@@ -24,10 +24,11 @@ class DrainageTest {
         return g;
     }
 
+    /** The test terrains' rims are sized for water tunnelling under more than five blocks of ground. */
     static DrainageConfig config(double streamArea, int lakeMaxDepth) {
         DrainageConfig d = DrainageConfig.DEFAULT;
         return new DrainageConfig(true, 16, streamArea, d.dryFloor(), d.lakeDepth(), d.lakeCells(), lakeMaxDepth,
-                d.lakeMaxCells(), d.minHalf(), d.widthScale(), streamArea, d.maxHalf(), d.tunnelCover(), d.headroom(),
+                d.lakeMaxCells(), d.minHalf(), d.widthScale(), streamArea, d.maxHalf(), 5, d.headroom(),
                 d.jitter(), d.bow(), d.current(), d.riverArea());
     }
 
@@ -203,6 +204,32 @@ class DrainageTest {
         }
     }
 
+    /** A lake's shore wanders off its cells' squares (Ian, 2026-12-04: "your bodies of water have straight edges"). */
+    @Test
+    void lakeShoresAreNotTheGridsSquares() {
+        DrainageGrid g = grid(400, 16, DrainageTest::crater);
+        Channel ch = new Channel(DrainagePlan.solve(g, null, config(4, 40)), 42);
+        DrainagePlan plan = ch.plan();
+        int span = g.size() * g.cell();
+        Channel.Columns cols = ch.paint(g.origin(), g.origin(), span, span);
+        int past = 0;
+        int short_ = 0;
+        int lakes = 0;
+        for (int z = cols.z0; z < cols.z0 + cols.h; z++) {
+            for (int x = cols.x0; x < cols.x0 + cols.w; x++) {
+                boolean painted = cols.lake[cols.index(x, z)] != DrainagePlan.DRY;
+                boolean cell = plan.lake(ch.cellAt(x, z)) != DrainagePlan.DRY;
+                lakes += cell ? 1 : 0;
+                past += painted && !cell ? 1 : 0;
+                short_ += cell && !painted ? 1 : 0;
+            }
+        }
+        assertTrue(lakes > 0, "the crater holds a lake");
+        assertTrue(past > 0, "the shore never reaches past the lake's cells");
+        assertTrue(short_ > 0, "the shore never rounds a corner of the lake's cells");
+        assertTrue(past + short_ < lakes, "the shore strays further than the lake is big");
+    }
+
     @Test
     void aStreamIsPaintedAlongItsCourse() {
         DrainageGrid g = grid(400, 16, DrainageTest::cone);
@@ -213,9 +240,11 @@ class DrainageTest {
             if (plan.wet(k) && !plan.sea(plan.parent(k))) {
                 double[] n = ch.node(k);
                 Channel.Columns c = ch.paint((int) Math.floor(n[0]) - 6, (int) Math.floor(n[1]) - 6, 13, 13);
+                // At its node the water stands as high as the ground there, between the plan's level for the cell
+                // and the highest it could have come in at.
                 boolean near = false;
                 for (int v : c.level) {
-                    near |= v != DrainagePlan.DRY && v <= plan.level(k);
+                    near |= v != DrainagePlan.DRY && v >= plan.level(plan.parent(k)) && v <= plan.level(k) + 6;
                 }
                 assertTrue(near, "no water painted at the node of wet cell " + k);
                 painted++;

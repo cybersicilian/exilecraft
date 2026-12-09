@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "exile_core:apricot_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:arolla_pine_leaves",
       "required": false
     },
@@ -31,6 +35,14 @@
     },
     {
       "id": "exile_core:blue_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:breadfruit_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:candlenut_leaves",
       "required": false
     },
     {
@@ -110,6 +122,14 @@
       "required": false
     },
     {
+      "id": "exile_core:gooseberry_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:grapefruit_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:green_archwood_leaves",
       "required": false
     },
@@ -118,11 +138,19 @@
       "required": false
     },
     {
+      "id": "exile_core:guava_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:hawberry_leaves",
       "required": false
     },
     {
       "id": "exile_core:hazelnut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:jackfruit_leaves",
       "required": false
     },
     {
@@ -135,6 +163,10 @@
     },
     {
       "id": "exile_core:lemon_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:lime_leaves",
       "required": false
     },
     {
@@ -170,6 +202,14 @@
       "required": false
     },
     {
+      "id": "exile_core:nutmeg_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:olive_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:orange_leaves",
       "required": false
     },
@@ -179,6 +219,14 @@
     },
     {
       "id": "exile_core:palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:papaya_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:pawpaw_leaves",
       "required": false
     },
     {
@@ -206,11 +254,19 @@
       "required": false
     },
     {
+      "id": "exile_core:plum_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:purple_archwood_leaves",
       "required": false
     },
     {
       "id": "exile_core:rainbow_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:rambutan_leaves",
       "required": false
     },
     {
@@ -246,11 +302,23 @@
       "required": false
     },
     {
+      "id": "exile_core:soursop_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:starfruit_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:swamp_cypress_leaves",
       "required": false
     },
     {
       "id": "exile_core:swamp_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:tamarind_leaves",
       "required": false
     },
     {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm;
 
+import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -74,6 +75,8 @@ class RealmLawsTest {
         h.pacts.add(new Pact(a, allyA, Pact.Kind.ALLIANCE, until, false));
         h.pacts.add(new Pact(d, allyD, Pact.Kind.ALLIANCE, until, false));
         h.pacts.add(new Pact(allyA, allyD, Pact.Kind.ALLIANCE, until, false));
+        // A player's war needs a reason (docs/plans/ck3-layer.md): here a claim on the goal.
+        h.claims.add(new Claim(a, goal.id(), Claim.Kind.LOST, 1, Hand.TURN - 1, Cause.GENESIS));
         WorldView w = h.world();
         w = new WorldView(w.lands(), w.towns(), w.ties(), w.fought(), w.shocks(),
                 List.of(new PlayerOrder(a, PlayerOrder.Kind.DECLARE, goal.id().v())));

@@ -38,6 +38,8 @@ public final class FactoryControllerBlock extends MultiblockControllerBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         InteractionResult r = super.useWithoutItem(state, level, pos, player, hit);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FactoryControllerBlockEntity formed && formed.isFormed())
+            com.cybersicilian.exile_core.event.HandActs.factoryEntered(player, pos);   // Engineering, once per factory (#2145)
         if (SeeThroughPortals.get().isEmpty() && player instanceof ServerPlayer sp && level instanceof ServerLevel sl
                 && level.getBlockEntity(pos) instanceof FactoryControllerBlockEntity be && be.isFormed() && be.plotNumber() >= 0) {
             ServerLevel factory = sl.getServer().getLevel(FactoryRegistry.FACTORY_DIM);

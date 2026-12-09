@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": {"model": "exile_legends:block/disco_ball"},
+    "lit=true": {"model": "exile_legends:block/disco_ball"}
+  }
+}

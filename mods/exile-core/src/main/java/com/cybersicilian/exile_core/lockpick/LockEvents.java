@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.pickpocket.ThiefHints;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,10 +30,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The world side of locks (#1431): sneak-use a lock to fit it; a lock that keeps you out rattles and won't open; a
  * lockpick on it starts the pick ({@link LockPicking}); a player's lock can only be broken by its team, which gets the
  * lock back; breaking into a building locked against you, or breaking what someone else owns, is a crime
- * ({@link BuildingBreaks}); and stepping through a picked door is a {@link CrimeKind#TRESPASS}.
+ * ({@link BuildingBreaks}); and stepping through a picked door is a {@link CrimeKind#TRESPASS}. Every use of a locked
+ * block tells the user's client what the lock is to them ({@link LockNet}), and the first refusal writes a Diary hint.
  *
- * <p>Known gaps: locks aren't synced, so a client briefly predicts a locked door swinging before the server shuts it;
- * hoppers and pipes still reach a locked container.
+ * <p>Hoppers and pipes still reach a locked container: a lock keeps people out, not machines (docs/crime/thief.md,
+ * #1449 item 3).
  */
 final class LockEvents {
     /** After a door pick: report trespass once the picker is this far through it, on its other side. */
@@ -54,6 +56,7 @@ final class LockEvents {
             LockPicking.forget(id);
             BuildingBreaks.forget(id);
             Locks.forget(id);
+            LockNet.forget(id);
         });
     }
 
@@ -65,10 +68,13 @@ final class LockEvents {
         if (fitting.isPresent() && p.isShiftKeyDown() && Locks.lockable(level, pos)) {
             fit(level, pos, p, held, fitting.get());
             deny(e, InteractionResult.SUCCESS);
+            LockNet.tell(p, pos);
             return;
         }
         Optional<LockRecord> lock = Locks.at(level, pos);
-        if (lock.isEmpty() || !Locks.keepsOut(level, pos, lock.get(), p)) return;
+        if (lock.isEmpty()) return;
+        LockNet.tell(p, pos, lock);   // the client's view of it, fresh on every use
+        if (!Locks.keepsOut(level, pos, lock.get(), p)) return;
         deny(e, InteractionResult.FAIL);
         InteractionHand pickHand = LockItems.isPick(p.getItemInHand(e.getHand())) ? e.getHand()
                 : LockItems.isPick(p.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
@@ -77,6 +83,7 @@ final class LockEvents {
             return;
         }
         level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.8f, lock.get().player() ? 0.7f : 1f);
+        ThiefHints.locked(p, lock.get().player(), pos);
     }
 
     private static void deny(PlayerInteractEvent.RightClickBlock e, InteractionResult result) {

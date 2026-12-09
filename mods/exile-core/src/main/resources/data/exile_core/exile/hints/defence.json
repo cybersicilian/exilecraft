@@ -1,0 +1,21 @@
+{
+  "_note": "The answers to the raider roles (#1907, docs/invasions-and-defense.md): each stands as a card by its block the first time it is seen (docs/feedback.md, \"How a process is taught\").",
+  "barbed_coping": {
+    "trigger": "look",
+    "match": "exile_core:barbed_coping",
+    "text": "exile_core.hint.process.barbed_coping",
+    "tooltip": true
+  },
+  "listening_drum": {
+    "trigger": "look",
+    "match": "exile_core:listening_drum",
+    "text": "exile_core.hint.process.listening_drum",
+    "tooltip": true
+  },
+  "bound_chest": {
+    "trigger": "look",
+    "match": "exile_core:bound_chest",
+    "text": "exile_core.hint.process.bound_chest",
+    "tooltip": true
+  }
+}

@@ -137,7 +137,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Better Combat | Try first | Weapon-class swings suit the combat skills; needs a test with Tinkers tools |
 | A gravestone mod | Try first | Items wait where you died. The alternative is that death costs calories and durability |
 | Modonomicon | Dropped | Its books are screens. The Ledger is built instead as an Exile Core book held open in first person, as no-menus requires |
-| Ponder (from Create) | Conditional | Its scenes open full screen. Use them only if they can play in the world, on a Ledger page or a projector table; otherwise teach through ghost builds |
+| Ponder (from Create) | In | Ian, 6 Dec 2026: "use Create's ponder mechanism to help communicate". Every diegetic process gets a scene, opened with W over the item on a screen, or by holding H at the block or its process card (docs/diegetic-tells.md) |
 | Mekanism, Thermal | Skip, borrow | Redundant with Oritech; borrow Mekanism's tiered ore yields for the chemistry chain |
 | Waystones | Skip, borrow | Instant travel undercuts vehicles; borrow it as coach stops that Exile Commons runs for coins |
 | Sophisticated Backpacks | In, as the back-slot accessory | Ian, 28 Nov 2026, reversing skip-and-borrow: the worn backpack is how your inventory grows, in four tiers on the act ladder (Design tab, Inventory); its upgrades are kept or cut one by one |

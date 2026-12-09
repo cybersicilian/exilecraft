@@ -32,6 +32,9 @@ public final class WildFeatures {
     /** The globe's layer seams (#1574): bedrock turned to seam where a floor or roof opens onto another layer. */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature> LAYER_SEAMS =
             FEATURES.register("layer_seams", com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature::new);
+    /** A burrow down into the hive, MineTorio's biter world (2026-12-03): the Outlands' nests that are its doors. */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.BurrowFeature> BURROW =
+            FEATURES.register("burrow", com.cybersicilian.exile_wilderness.world.globe.BurrowFeature::new);
 
     /** The region's own rock in place of plain stone (#1775, rock.CountryRock). */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature> COUNTRY_ROCK =

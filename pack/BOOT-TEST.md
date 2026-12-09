@@ -218,7 +218,6 @@ Rain and Sound Physics Remastered are the two to watch.
 | 3D Skin Layers | client | under 1% with up to eight friends in view | |
 | FancyMenu, Drippy Loading Screen | client | none in a world; a second or two of launch and some memory | |
 | CreativeCore, Konkrete, Melody | client | libraries | |
-| Better Clouds | client | a few percent of GPU time: clouds drawn as instanced geometry, replacing vanilla's own cloud pass (Sodium's cloud renderer steps aside) | defaults: cloud distance a factor of view distance, so it shrinks with the 12-chunk budget |
 | Create: Train Perspective | client | none to speak of: one camera transform a frame while riding a train, nothing otherwise | defaults |
 
 ## Every Compat coverage (#88)
@@ -303,3 +302,6 @@ Covered since (#101): Exile Core's `event/HarvestEvents` harvests rice from its 
   nearby fills the storage that already holds an item. A tamed donkey with chests within 4 blocks shows its packs the
   same way and the stump crafts from them. A Storage Drawers controller within 4 blocks makes the sheet's title read
   8 blocks and reaches the drawers and chests that far.
+- Steam 'n' Rails (#128, the unofficial 1.21.1 port): build a short line and run a train on coal; pour Tinkers'
+  molten cast iron into a Big Cannons cast (`#c:molten_cast_iron`); string Pantographs & Wires catenary between two
+  poles and check it moves no FE until a tensioning device is fitted. A failure gets its own issue.

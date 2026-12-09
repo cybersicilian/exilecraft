@@ -94,7 +94,7 @@ public final class Discoveries extends SavedData {
                 kind, first ? " first on the server" : "", Math.round(xp));
         String by = d.firsts.getCompound(key).getString("by");
         Component line = label.copy();
-        String in = kind.equals("region") ? null : LandmarkDiscovery.regionOf(player, at);
+        String in = PlaceDiscovery.area(kind) ? null : LandmarkDiscovery.regionOf(player, at);
         if (in != null) { // places nest: a landmark, village, peak or river lies in a region
             line = Component.translatable("exile_wilderness.place_in", label, in);
         }

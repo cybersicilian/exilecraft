@@ -1,0 +1,56 @@
+{
+  "entity": "exile_frontier:ooze_regent",
+  "kind": "boss",
+  "act": 1,
+  "level": 100,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "exile_frontier:entities/ooze_regent",
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [
+    "blunt",
+    "blades"
+  ],
+  "lore": "exile_frontier.bestiary.ooze_regent.lore",
+  "behaviour": "exile_frontier.bestiary.ooze_regent.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 5,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 8,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

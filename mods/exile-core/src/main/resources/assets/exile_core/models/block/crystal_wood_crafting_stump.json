@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "trailandtales_delight:block/crystal_wood_log",
+    "end": "trailandtales_delight:block/crystal_wood_log_top"
+  }
+}

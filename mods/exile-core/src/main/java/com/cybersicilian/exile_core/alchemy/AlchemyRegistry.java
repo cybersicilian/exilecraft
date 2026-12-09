@@ -64,7 +64,7 @@ public final class AlchemyRegistry {
                     .requiresCorrectToolForDrops().strength(2.0f).sound(SoundType.METAL).noOcclusion());
     public static final DeferredBlock<AlchemyBenchBlock> BENCH = BLOCKS.registerBlock("alchemy_bench",
             AlchemyBenchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                    .strength(2.5f).sound(SoundType.WOOD));
+                    .strength(2.5f).sound(SoundType.WOOD).noOcclusion());   // a table: the floor under it still draws
 
     /** The Act 0 vessel: formed from clay, fired in the pit kiln, set over a campfire; water and basic draughts only. */
     public static final DeferredBlock<AlchemistCauldronBlock> CLAY_CAULDRON = BLOCKS.registerBlock("clay_cauldron",
@@ -74,6 +74,10 @@ public final class AlchemyRegistry {
     public static final Supplier<BlockEntityType<AlchemistCauldronBlockEntity>> CAULDRON_BE =
             BLOCK_ENTITIES.register("cauldron",
                     () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get(), CLAY_CAULDRON.get()).build(null));
+    /** The Alchemy bench, the apothecary's hub: its entity hosts the recipe-card rack (Ian, 2026-12-03). */
+    public static final Supplier<BlockEntityType<AlchemyBenchBlockEntity>> BENCH_BE =
+            BLOCK_ENTITIES.register("alchemy_bench",
+                    () -> BlockEntityType.Builder.of(AlchemyBenchBlockEntity::new, BENCH.get()).build(null));
 
     // --- items ---
     public static final DeferredItem<BlockItem> CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CAULDRON);
@@ -101,7 +105,7 @@ public final class AlchemyRegistry {
     /** Salts (Materials tab chemistry); placeholders until the chemistry thread adds the real ones. */
     public static final DeferredItem<Item> SEA_SALT = ITEMS.registerSimpleItem("sea_salt");
     public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
-    public static final DeferredItem<Item> SALTPETER = ITEMS.registerSimpleItem("saltpeter");
+    // Saltpeter is ChemLib's potassium nitrate (#c:dusts/saltpeter, the Chemist's lab nitre bed): one item per compound (#1651)
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
     /** Synthetic ultramarine (#1527): the blue rare ink and glazes take in lapis's place, mixed hot from alumina,
      *  quartz, salt, sulfur and charcoal (Guimet's process). A pigment, not a stone: it cuts nothing. */
@@ -110,7 +114,7 @@ public final class AlchemyRegistry {
     public static final DeferredItem<Item> GILT = ITEMS.registerSimpleItem("gilt");
 
     /**
-     * The seven keystone herbs (#1310): each a plant ({@code exile_core:<herb>}, replanted from its item) whose flower
+     * The eight keystone herbs (#1310; stormbloom, docs/sky-life.md): each a plant ({@code exile_core:<herb>}, replanted from its item) whose flower
      * opens only at its moment, and the picked flower ({@code exile_core:<herb>_bloom}), the cauldron's ingredient.
      * Flickerroot glows faintly while open, so a cave of it blinks.
      */
@@ -146,5 +150,8 @@ public final class AlchemyRegistry {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        // the bench's shelf (#1863) is a container like any other
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
+                com.cybersicilian.exile_core.storage.TableShelf.lend(e, BENCH_BE.get()));
     }
 }

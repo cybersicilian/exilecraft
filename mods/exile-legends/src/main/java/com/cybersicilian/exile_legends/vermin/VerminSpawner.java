@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.vermin;
 
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.StockpileAccess;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -7,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -34,8 +37,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The slow check (every 30 seconds per player, a 21-block box around them): open food stores, garbage and food on
- * the ground draw rats; thinned herds draw wolves to farms. Nothing here runs per tick or per block outside that box.
+ * The slow check (every 30 seconds per player, a 21-block box around them): open food stores, food in stockpiles,
+ * garbage and food on the ground draw rats; thinned herds draw wolves to farms. Nothing here runs per tick or per
+ * block outside that box.
  */
 public final class VerminSpawner {
     public static final TagKey<Block> GARBAGE = TagKey.create(Registries.BLOCK, id("garbage"));
@@ -47,6 +51,8 @@ public final class VerminSpawner {
     /** What the box around a player holds. */
     private static final class Scan {
         int storeFood, garbage, groundFood, traps, farmland;
+        /** Food in every container of the box, sealed ones too: what the stockpile count already holds of them. */
+        long inContainers;
         BlockPos target;
         int targetWeight;
     }
@@ -80,13 +86,13 @@ public final class VerminSpawner {
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     BlockPos p = be.getBlockPos();
                     if (!box.contains(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) || !(be instanceof Container c)) continue;
-                    if (be.getBlockState().is(VERMIN_PROOF)) continue;
                     int food = 0;
                     for (int i = 0; i < c.getContainerSize(); i++) {
                         ItemStack st = c.getItem(i);
                         if (VerminFood.isFood(st)) food += st.getCount();
                     }
-                    if (food < VerminRules.STORE_MIN) continue;
+                    s.inContainers += food;
+                    if (be.getBlockState().is(VERMIN_PROOF) || food < VerminRules.STORE_MIN) continue;
                     s.storeFood += food;
                     if (food > s.targetWeight) {
                         s.targetWeight = food;
@@ -95,6 +101,7 @@ public final class VerminSpawner {
                 }
             }
         }
+        piles(level, at, r, rv, s);
         // Garbage heaps, traps and farmland: a walk of the small box (about 5,000 block reads every 30 s).
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         BlockPos firstGarbage = null;
@@ -121,9 +128,35 @@ public final class VerminSpawner {
         return s;
     }
 
+    /**
+     * Food standing in stockpiles (Core's {@link StockpileAccess}: a pile of turnips, a stack of hay) draws rats as an
+     * open crate does. The stockpile count takes in the box's item containers too, which the walk above already counted,
+     * so only what lies beyond them adds; its spot is the rat's store when it outweighs the fullest crate.
+     */
+    private static void piles(ServerLevel level, BlockPos at, int r, int rv, Scan s) {
+        StockpileAccess piles = ExileServices.stockpiles();
+        BlockPos min = at.offset(-r, -rv, -r), max = at.offset(r, rv, r);
+        long food = 0;
+        for (Map.Entry<ResourceLocation, Long> e : piles.contents(level, min, max).entrySet()) {
+            if (VerminFood.isFood(new ItemStack(BuiltInRegistries.ITEM.get(e.getKey())))) food += e.getValue();
+        }
+        int piled = (int) Math.min(Integer.MAX_VALUE, Math.max(0, food - s.inContainers));
+        if (piled < VerminRules.STORE_MIN) return;
+        s.storeFood += piled;
+        if (piled <= s.targetWeight) return;
+        piles.locate(level, min, max, VerminFood::isFood)
+                .filter(p -> !(level.getBlockEntity(p) instanceof Container))   // a pile, not a crate the walk weighed
+                .ifPresent(p -> {
+                    s.target = p;
+                    s.targetWeight = piled;
+                });
+    }
+
     private static void spawnRat(ServerLevel level, BlockPos store, BlockPos player, RandomSource random) {
         BlockPos spot = standable(level, store, 6, random);
         if (spot == null || spot.distSqr(player) < 9) return;
+        // a room smoked with the brimstone fumigant keeps rats out for a day (Core alchemy, #2190)
+        if (com.cybersicilian.exile_core.alchemy.SplashMarks.in(level, com.cybersicilian.exile_core.alchemy.SplashMarks.Kind.FUMIGATED, store)) return;
         RatEntity rat = VerminInit.RAT.get().spawn(level, spot, MobSpawnType.EVENT);
         if (rat != null) rat.setStore(store);
     }

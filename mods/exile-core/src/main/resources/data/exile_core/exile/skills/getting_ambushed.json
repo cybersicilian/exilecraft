@@ -1,6 +1,7 @@
 {
   "skill": "getting_ambushed",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Getting Ambushed. Surprise! It was a skeleton.",
   "trained_by": "being hit by foes you couldn't see",
   "stations": "None",
@@ -11,13 +12,12 @@
   "bonuses": [
     {
       "stat": "getting_ambushed.damage_attackers_can",
-      "at99": 0.3,
-      "text": "less damage from attackers you can't see"
-    },
-    {
-      "stat": "getting_ambushed.speed_turning_face",
-      "at99": 0.3,
-      "text": "speed turning to face a threat"
+      "at99": 0.6,
+      "text": "less harm from attackers behind you",
+      "kind": "harm",
+      "when": [
+        "unseen"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +47,41 @@
           "id": "check_corners",
           "name": "Check Corners",
           "text": "peek round a corner and see what's behind it for a moment",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Peek round a corner to see what's behind it for a moment."
         },
         {
           "id": "back_to_the_wall",
           "name": "Back to the Wall",
           "text": "with your back to a wall, nothing can strike your back",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: with your back to a wall, nothing can strike your back."
         },
         {
           "id": "counter_ambush",
           "name": "Counter-Ambush",
           "text": "strike within a second of being ambushed and it's a critical",
-          "level": 50
+          "level": 40,
+          "needs": "a weapon",
+          "how": "Strike within a second of being ambushed for a critical hit."
         },
         {
           "id": "jumpy",
           "name": "Jumpy",
           "text": "any hostile within 6 blocks that you can't see makes a sound you can hear",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: any unseen hostile within 6 blocks makes a sound you can hear."
         },
         {
           "id": "i_knew_it",
           "name": "I Knew It",
           "text": "once a day, whatever ambushed you is marked for every ally",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, whatever ambushed you is marked for every ally."
         }
       ]
     }

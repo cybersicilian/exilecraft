@@ -45,6 +45,14 @@ class MaterialsTest(unittest.TestCase):
         self.assertEqual(3, materials.recipe(bronze)['ingredients'].count({'tag': 'c:ingots/copper'}))
         self.assertEqual({'id': 'alloyed:bronze_ingot', 'count': 4}, materials.recipe(bronze)['results'][0])
 
+    def test_every_tinkers_material_has_a_row_or_listing(self):
+        errors, _, _ = materials.tinkers_coverage(self.data, materials.tinkers_materials())
+        self.assertEqual([], errors)
+
+    def test_unlisted_tinkers_material_is_reported(self):
+        errors, _, _ = materials.tinkers_coverage(self.data, {'mystery_metal'})
+        self.assertEqual(['tinkers material mystery_metal: no materials row or coverage entry'], errors)
+
 
 if __name__ == '__main__':
     unittest.main()

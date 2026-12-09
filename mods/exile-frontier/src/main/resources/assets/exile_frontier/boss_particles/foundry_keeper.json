@@ -1,0 +1,64 @@
+{
+ "_doc": "The Foundry Keeper's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): the caster's matter, apart from the Slag Regent's slag and magma (docs/bosses/06 § Not the Regent). Clean molten iron off its crucible, a pale-gold crucible flame, the Mould Torch's blue-white jet, forked iron sparks, white-hot glints off its skin, black foundry soot, quench steam, the Whirligigs' gold stars and burst, and the floor's heat under its ground tells. Each is exile_frontier:foundry_keeper/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/foundry_keeper/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/foundry_keeper.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["foundry_keeper"],
+ "particles": {
+  "spatter": {
+   "_doc": "A bead of molten iron off the crucible: white-hot as it leaves, it cools through yellow and orange to a dull red as it falls, and lands.",
+   "replaces": ["minecraft:lava", "minecraft:falling_lava"],
+   "frames": 4, "pick": "random", "life": [20, 36], "size": [0.04, 0.08],
+   "tint": ["ffffff", "ffe7a0", "ff9a40", "a8301a"], "gravity": 0.03, "friction": 0.98, "collide": true, "glow": true
+  },
+  "flare": {
+   "_doc": "The crucible's flame: a crisp pale-gold tongue with a white heart (iron heat burns clean), licking up and out.",
+   "replaces": ["minecraft:flame", "minecraft:small_flame"],
+   "frames": 4, "pick": "age", "life": [10, 18], "size": [0.07, 0.12],
+   "scale": [1.0, 0.9, 0.5], "alpha": [1, 1, 0.2], "gravity": -0.003, "friction": 0.92, "glow": true
+  },
+  "torch": {
+   "_doc": "The Mould Torch's jet: a blue-white core that billows yellow and tears into orange wisps.",
+   "frames": 4, "pick": "age", "life": [8, 14], "size": [0.12, 0.2],
+   "scale": [0.6, 1.2, 1.6], "alpha": [1, 0.9, 0], "gravity": -0.002, "friction": 0.9, "glow": true
+  },
+  "spark": {
+   "_doc": "An iron spark: it bursts into forks, as hot iron does, and dies orange as it falls.",
+   "replaces": ["minecraft:crit", "minecraft:electric_spark"],
+   "frames": 4, "pick": "age", "life": [6, 14], "size": [0.06, 0.1],
+   "tint": ["ffffff", "fff1c4", "ffb050"], "gravity": 0.03, "friction": 0.9, "glow": true
+  },
+  "glint": {
+   "_doc": "White heat off its skin: a four-point glint that swells and fades as it rises.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 4, "pick": "age", "life": [14, 26], "size": [0.06, 0.1],
+   "alpha": [1, 1, 0], "gravity": -0.002, "friction": 0.92, "glow": true
+  },
+  "soot": {
+   "_doc": "Foundry soot: a black billow off the crucible and the nozzle that thins as it climbs.",
+   "replaces": ["minecraft:smoke", "minecraft:large_smoke"],
+   "frames": 4, "pick": "age", "life": [16, 30], "size": [0.15, 0.3],
+   "scale": [0.7, 1.1, 1.5], "alpha": [0.9, 0.7, 0], "gravity": -0.004, "friction": 0.9
+  },
+  "steam": {
+   "_doc": "Quench steam: a white billow boiling off the iron, rising fast and spreading.",
+   "replaces": ["minecraft:cloud"],
+   "frames": 4, "pick": "age", "life": [14, 24], "size": [0.2, 0.32],
+   "scale": [0.6, 1.2, 1.6], "alpha": [0.95, 0.7, 0], "gravity": -0.01, "friction": 0.88
+  },
+  "star": {
+   "_doc": "A gold star shed by a Whirligig's blades, twinkling as it drifts down.",
+   "replaces": ["minecraft:firework"],
+   "frames": 3, "pick": "flicker", "life": [10, 20], "size": [0.05, 0.08],
+   "gravity": 0.015, "friction": 0.92, "glow": true
+  },
+  "burst": {
+   "_doc": "A Whirligig's burst: a white-gold flash that opens into a ring and breaks into falling stars.",
+   "replaces": ["minecraft:explosion"],
+   "frames": 4, "pick": "age", "life": [8, 12], "size": [0.6, 0.8],
+   "scale": [0.6, 1.4, 1.8], "alpha": [1, 0.8, 0], "glow": true, "far": true
+  },
+  "mark": {
+   "_doc": "The floor's heat under a ground tell (the clap's arc, a pour's line, the torch's lane, a Whirligig's ring): it lies flat and glows, and is seen far off and at the fewest particles, since the tell is the fight's fairness.",
+   "frames": 2, "pick": "random", "life": [8, 14], "size": [0.12, 0.2],
+   "alpha": [0.3, 1, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  }
+ }
+}

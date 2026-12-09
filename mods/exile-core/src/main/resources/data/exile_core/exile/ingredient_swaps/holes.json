@@ -1,6 +1,13 @@
 {
-  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet.",
+  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet. The retired Tinker Station is a crafting stump (#2577: the Anvil's and the seared forge's recipes). #1368: the enchanting table is the Arcana bench (Apotheosis's augmenting and reforging tables, the Library, the Blaze Enchanter), chipped and damaged anvils the Anvil, the IE hammer any forming hammer (survey tools), and the Iron's elixirs the arcane kitchen still asks for an Exile draught or flask.",
   "swaps": {
+    "minecraft:enchanting_table": "exile_core:arcana_bench",
+    "minecraft:chipped_anvil": "tconstruct:tinkers_anvil",
+    "minecraft:damaged_anvil": "tconstruct:tinkers_anvil",
+    "immersiveengineering:hammer": "#exile_core:forming_hammers",
+    "irons_spellbooks:evasion_elixir": "exile_core:draught",
+    "irons_spellbooks:oakskin_elixir": "exile_core:flask",
+    "irons_spellbooks:greater_healing_potion": "exile_core:flask",
     "minecraft:shears": "tconstruct:kama",
     "minecraft:iron_hoe": "tconstruct:kama",
     "minecraft:shield": "tconstruct:travelers_shield",
@@ -11,6 +18,7 @@
     "irons_spellbooks:hogskin": "exile_core:raw_hide",
     "goety:brew": "exile_core:draught",
     "cccbridge:source_block": "create:display_link",
-    "minecraft:leather_helmet": "tconstruct:travelers_helmet"
+    "minecraft:leather_helmet": "tconstruct:travelers_helmet",
+    "tconstruct:tinker_station": "#exile_core:crafting_stumps"
   }
 }

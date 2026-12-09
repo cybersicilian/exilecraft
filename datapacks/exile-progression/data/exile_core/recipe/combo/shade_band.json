@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/shade_band",
+  "parts": [
+    "irons_spellbooks:invisibility_ring",
+    "irons_spellbooks:lurker_ring"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:topaz_bead"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+ "brown": {},
+ "black": {"swap": {"rat_fur": "rat_fur_black", "rat_belly": "rat_fur_black"}},
+ "white": {"swap": {"rat_fur": "rat_fur_white", "rat_belly": "rat_fur_white", "ink": "rat_eye_albino"}}
+}

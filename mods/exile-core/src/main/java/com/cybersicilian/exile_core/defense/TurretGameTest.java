@@ -6,6 +6,8 @@ import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
 import com.cybersicilian.exile_core.storage.StorageRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -14,6 +16,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -90,9 +93,10 @@ public final class TurretGameTest {
 
     /**
      * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
-     * crosses a chunk border, as many of the shoot test's runs did by chance before #530.
+     * crosses a chunk border, as many of the shoot test's runs did by chance before #530. It loads a chunk the other
+     * tests don't, so it gets twice their time: on a loaded machine 400 ticks ran out with it still loading (#2458).
      */
-    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 400)
+    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 800)
     public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
         BlockPos across = acrossBorder(helper);
         armed(helper, across, () -> {
@@ -163,5 +167,25 @@ public final class TurretGameTest {
             else if (spider.getHealth() < spider.getMaxHealth()) helper.fail("something hurt the spider");
             else helper.succeed();
         });
+    }
+
+    /**
+     * A fed turret asks the haulers for rounds only when no line feeds its crate (#2373): a hopper pouring into the rack
+     * stands in for a Create belt or funnel, which the dev run may lack.
+     */
+    @GameTest(template = "empty", batch = "defense_feed", timeoutTicks = 60)
+    public static void haulersSkipATurretWhoseCrateALineFeeds(GameTestHelper helper) {
+        claim(helper);
+        helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+        rack(helper, 0);
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(TURRET);
+        if (TurretBlock.feed(level, at).isEmpty()) {
+            helper.fail("an empty fed turret with a bare rack asked for no rounds");
+            return;
+        }
+        helper.setBlock(RACK.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+        if (TurretBlock.feed(level, at).isPresent()) helper.fail("haulers were asked to stock a rack a hopper already feeds");
+        else helper.succeed();
     }
 }

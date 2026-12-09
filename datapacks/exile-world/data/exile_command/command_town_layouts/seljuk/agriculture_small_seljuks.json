@@ -1,0 +1,141 @@
+{
+ "style": "seljuk",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_savanna"
+ ],
+ "never": [
+  "watchtower",
+  "mosque",
+  "armoury",
+  "inn",
+  "hamambath",
+  "mine_brick",
+  "weaver",
+  "toolsmith",
+  "barracks",
+  "stonecraftsman",
+  "cottonfield",
+  "cottonfarm",
+  "olivefarm",
+  "passnode"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:seljuk/hamlettownhall",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:seljuk/lumbermanshouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/mill",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/imamshouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/brick",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/wheatpaddy",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/wheatpaddy",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/wheatpaddy",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/sheepfarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/smallmosque",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:seljuk/lumbermanshouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/wheatpaddy",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/kitchen",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/cowfarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/pistachiotrees",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/sheepfarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/sugarcanefarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/peasanthouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/brick",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:seljuk/well",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/market",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/barrackssmall",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/abdesthane",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/cesme",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/golgealti",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/flowerplant",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/flowerplantsmall",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:seljuk/node",
+   "tier": "secondary"
+  }
+ ]
+}

@@ -179,3 +179,15 @@ timer; it is now a per-player window (`RollEventsServer.startIframes`) of the le
 `monsterexpansion/OneDodge` uses it: a full Adrenaline meter makes a burst roll, Dodging's bonuses widen and cheapen
 every roll, and an evaded hit trains Dodging. ParCool's dodge is off (exile-rules `AgilityRules.PARCOOL_OFF`), and
 Adrenaline's own dash and key are gone.
+
+## Added for the pack: part hitboxes for any mob
+
+Ian (2026-12-03) wants Exile Frontier's bosses to "use the monster parts system", so its part hitboxes no longer need
+an `AbstractLargeMonster`. `entity/custom/MonsterPartEntity<T extends Mob & MonsterPartHost>` holds what upstream's
+`LargeMonsterPartEntity` did (the weightless, unsaved hitbox the parent moves to a bone each tick, its push, its
+synced size), and a hit on it calls `MonsterPartHost.hurtPart` on the parent. `LargeMonsterPartEntity` now only adds
+the narrower parent type, so upstream's callers still read `part.parent` as an `AbstractLargeMonster`, which answers
+`hurtPart` with its own `onPartAttacked` (hitzones, part breaks, damage numbers) as before. Two changes in behaviour:
+the parent is synced by entity id instead of a UUID (upstream looked the UUID up among players only, so a client
+never found it), and `resize(width, height)` sizes a hitbox outright. Exile Frontier's `boss/parts` package is the
+other consumer: its `BossPartEntity` and `BedrockRig`, which feeds the server `AnimationPlayer` from a GeckoLib model.

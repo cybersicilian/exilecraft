@@ -1,0 +1,40 @@
+{
+  "name": "Tinker-Smith",
+  "order": 16,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:copper_ingot",
+      "minecraft:iron_ingot"
+    ]
+  },
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.tinker_smith.greet.1",
+      "exile_frontier.tinker_smith.greet.2",
+      "exile_frontier.tinker_smith.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4,
+      "copper": 80
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 8,
+      "copper": 40
+    }
+  ],
+  "likes": [
+    "mechanist",
+    "exile_frontier:sapper"
+  ],
+  "dislikes": [
+    "exile_frontier:herbalist"
+  ]
+}

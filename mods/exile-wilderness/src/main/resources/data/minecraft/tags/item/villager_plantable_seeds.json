@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_wilderness:passion_fruit_cutting",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:pepper_cutting",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:vanilla_cutting",
+      "required": false
+    }
+  ]
+}
