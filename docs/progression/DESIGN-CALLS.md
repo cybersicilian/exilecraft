@@ -10316,6 +10316,26 @@ out because a despawn would strand them. Defaults taken:
   mean length fell from 3.5 to 2.7 letters (longest 7 to 5), and nothing needs the Studio's old longer-lemma fallback.
   Words already coined keep their forms: a list's `[coined]` section holds them.
 
+## Alchemy scheme: the whole map stays, crowded icons give way to dots (#2109)
+
+- **Default taken for Ian's open choice** (follow the bottle, a zoom key, or keep the whole map): keep the whole map
+  and no new key, but no icon is ever hidden under another. Nearest the bottle first (the effect being steered for
+  before all), each known effect gets its 16 px icon unless an icon already placed sits within 13 px; the ones crowded
+  out show as ink dots on a speck of paper (`SchemeOverlay.icons`). The overview stays, the icons where you are working
+  all read, and nothing costs a press. A follow-the-bottle view would need the baked sheet and its fog re-cut around a
+  moving centre; it stays open as a later step if dots prove too little in play.
+
+## Drained water: lakes never stand as walls over lower water; shores take their water's climate (#2218)
+
+- **A lake beside lower planned water gets a levee of local ground** (`Carve.stepDown`): where a lake's still water
+  meets a column whose planned water is lower (another lake, or a stream reach below), the open side is filled with
+  ground down to the lower water, in whichever order the two chunks are carved. Streams keep stepping down by spills
+  and falls; only still lake water is walled. An outlet stream a block below its lake is dammed at the top block, not
+  spilled: with finite water a running lake edge would drain the lake.
+- **Within two blocks of planned water a cactus stays only if the water's biome is dry, a snow layer only if it is
+  cold enough to snow at the water** (`Shores.tidy`, read at the nearest water column's surface). Unconfirmed which
+  pass put them on Ian's swamp shore; this removes them whatever placed them.
+
 ## No monster spawners in structures; Apothic Spawners dropped (Ian, 2026-12-08)
 
 Ian: "get rid of all mob spawners in all structures (the specifically vanilla ones), and related content (apothic,
