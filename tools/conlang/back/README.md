@@ -84,6 +84,19 @@ prince" is said "the prince's hall", "the kings' halls"), which reads the same i
   so "king [queen [he slept ke] knew ke] said" nests. The network reads each clause on its own, and the English
   says the complement after its main clause's words with "that" in front. The decoder also says which source word
   each English word comes from, which is how it knows where the main clause ends.
+- **Relative clauses** ("the king who built the hall", #2957). `clauses.relatives` finds each from
+  `relative.mark`: from a mark on the clause's first word (Lirenna *ki*) it runs through its own verb group up to
+  the next, where the host resumes; from a mark on its last word (Hesk *-ne*) it runs back through its verb group
+  and the phrases before it, taking a bare phrase only when the clause has no object of its own and the host keeps
+  a bare subject. `clauses.gap` says which role the unsaid pronoun had (an object of its own or no bare phrase: the
+  subject; else, without an object case, the role the order puts on that side of the verb). The network reads the
+  host without the clause, and the clause on its own with "who" (subject) or "that" (object) put back where the
+  order puts that role; English says it, pronoun first, after the host noun. A mark on the far edge (a clause
+  after its noun marked on its last word, or before it marked on its first) is read only roughly, and a language
+  with no mark can't show where a relative clause is.
+- **Question words** (#2955, #2956). A question adverb in the list (`where = ...`) reads back fronted with
+  do-support. Where `wh.at: front` and there is no object case, a question word with another bare phrase before
+  the verb is the object ("Elav lo rev facit?", What did the king build?), when the order puts S before V before O.
 - **Speller.** It spells the English: irregular forms, plurals, "does" or "do", "was" or "were".
 
 The network has seven parts:

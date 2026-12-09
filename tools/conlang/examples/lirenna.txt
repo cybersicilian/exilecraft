@@ -1,7 +1,8 @@
 # name: Lirenna
 # Gender demo: two genders (m, f) by the list, an ending rule and a default; adjectives and determiners agree
 # (-o, -a), articles have a form per gender, and an adjective with no noun agrees with the subject. A relative
-# clause follows its noun, opened by the word ki (#2204).
+# clause follows its noun, opened by the word ki (#2204). A question word goes first, with no case to say it is
+# the object (#2956).
 # order: SVOX
 # np: art det owner num N adj of
 # adposition: pre
@@ -24,6 +25,7 @@
 # complementizer: ke+
 # relative.place: after
 # relative.mark: ki
+# wh.at: front
 # base: 10
 # digits: _ un du tri kat pen ses set ot nov
 [nouns]
@@ -50,6 +52,8 @@ many = mult
 [pronouns]
 she = ela (f)
 he = el (m)
+what = elav
+who = kel
 [prepositions]
 of = de
 in = en
@@ -72,3 +76,5 @@ The king saw the hall that the queen built. => Lo rev vidit sa sal ki sa reine f
 The hall that the king built was old. => Sa sal ki lo rev facit era vella.
 The king saw the queen who was old. => Lo rev vidit sa reine ki era vella.
 The queens who built the house saw the king. => Sa reines ki facit lo dom vidit lo rev.
+What did the king build? => Elav lo rev facit?
+Who built the hall? => Kel facit sa sal?

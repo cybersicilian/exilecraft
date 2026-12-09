@@ -28,7 +28,8 @@ LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", 
        "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword", "that_w",
        "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported", "wh", "relw"]
 WH = {"who", "whom", "what", "where", "when", "why", "how"}   # question words: where each goes is wh.at
-RELW = {"who", "whom", "which"}   # relative pronouns after a noun ("that" too, unless a verb of saying precedes it)
+ASKS = {"do", "aux_past", "be_pres", "be_past", "fut", "can", "must", "have"}  # what follows a question adverb
+RELW = {"who", "whom", "which"}  # relative pronouns after a noun ("that" too, unless a verb of saying precedes it)
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
 
@@ -178,6 +179,9 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             t.gender = s.gender_of(t.lemma if "pron" not in lx else low, word)
         if lx & {"pron", "demo"} and low in PERSON:
             t.person = PERSON[low]
+    for a, b in zip(toks[1:], toks[2:]):  # "where did he sleep?": a question adverb, not "where" opening a clause
+        if "wh" in a.lex and "can_adv" in a.lex and b.lex & ASKS:
+            a.lex -= {"conj", "joinconj"}
     if not toks[-1].lex & {"close"}:  # an unmarked end still closes the clause, but says nothing
         toks.append(Token(Word(".", ".", ".", {"punct"}), ".", {"close", "synth"}))
     if len(toks) > P:

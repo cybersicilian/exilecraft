@@ -50,6 +50,8 @@ them = ozh
 who = oth
 whom = oth
 what = atur
+[adverbs]
+where = ado
 [conjunctions]
 and = ta
 [examples]
@@ -73,6 +75,7 @@ What did the king build? => Aturu har dareka?
 Who built the hall? => Oth dovu dareka?
 Whom did the queen see? => Othu hrein veleke?
 What will the kings build? => Aturu hari darosan?
+Where did the king sleep? => Ado har snoreka?
 [culture]
 # Generated (#2176): only the seeds are written; classes, levels, titles and sayings come from them
 # (python3 tools/conlang/culture/cli.py show examples/varr.txt).

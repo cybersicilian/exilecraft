@@ -66,6 +66,8 @@ them = tai
 who = tov
 whom = tov
 what = sanel
+[adverbs]
+where = sadai
 [determiners]
 both = ul
 [prepositions]
@@ -101,6 +103,7 @@ What did the king build? => Tor sanelo makta?
 Who built the hall? => Tov mesko makta?
 Whom did the queen see? => Sav tovo hulta?
 What will the kings build? => Torek sanelo maksuru?
+Where did the king sleep? => Tor sadai nenta?
 The king who built the hall slept. => Mesko maktane tor nenta.
 The kings who built the hall slept. => Mesko maktarune torek nentaru.
 The king saw the hall that the queen built. => Tor sav maktane mesko hulta.

@@ -11036,6 +11036,20 @@ Defaults under README rule 10; Ian can overrule any.
    inside a relative, two relatives of one clause in an order English doesn't have, and a verb right after the
    clause's predicate adjective ("the queen who was old slept") are not handled yet.
 
+## Conlang read-back: question words and relative clauses (#2955, #2956, #2957, 2026-12-09)
+
+1. **A question adverb is said only when the list has it.** "where", "when", "why", "how" go under `[adverbs]`; a
+   question adverb followed by an auxiliary ("where did", "when is") is no longer read as a clause-opening
+   conjunction, which had dropped it. Back into English it is fronted with do-support like a question pronoun.
+   Goldens: Hesk (in situ) and Varr (front), "Where did the king sleep?".
+2. **No object case, question word fronted:** with another bare phrase before the verb, the question word is the
+   object, when the order has S before V before O (Lirenna now says `wh.at: front`). Where S and O sit on the same
+   side of the verb with no case, "what the king built" and "who built the king" stay ambiguous and read as subject.
+3. **The unsaid relative pronoun comes back as "who" for a subject and "that" for an object**, said first in the
+   clause, right after its host noun. English choice of who/which/that by animacy needs a person/thing mark the
+   lexicon doesn't carry; the round trip only needs the role. The clause's span is found from relative.mark; a
+   language with no mark (relative.mark none) can't show a relative clause and reads it as part of the host.
+
 ## No popups while a character spawns in (Ian, 2026-12-09)
 
 Ian: "get rid of all the popups when a character spawns in". Applied:

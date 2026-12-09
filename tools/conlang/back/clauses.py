@@ -82,3 +82,110 @@ def spans(spec, toks: list[Src]) -> list[tuple[int, int]]:
 def top(found: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """The clauses no other clause holds."""
     return [x for x in found if not any(o != x and o[0] <= x[0] and x[1] <= o[1] for o in found)]
+
+
+# --- relative clauses (#2957) ----------------------------------------------------------------------------------------
+def _nounish(t: Src) -> bool:
+    return bool(t.lemmas.keys() & {"noun", "pron"} or t.kind & {"name", "slot"}) and not _verbish(t)
+
+
+def _vslot(t: Src) -> str:
+    return "mod" if "mod" in t.kind else "cop" if "cop" in t.kind else "V"
+
+
+def groups(toks: list[Src], a: int, b: int, vg: list[str] | None = None) -> list[tuple[int, int]]:
+    """The verb groups (runs of verbish words) between a and b; with the spec's verb_group order, a word that can't
+    follow the one before it in a group starts a new one (Lirenna "facit era": built, then was)."""
+    out: list[tuple[int, int]] = []
+    for j in range(a, b + 1):
+        if _verbish(toks[j]):
+            fits = not vg or vg.index(_vslot(toks[j - 1])) < vg.index(_vslot(toks[j]))
+            if out and out[-1][1] == j - 1 and fits:
+                out[-1] = (out[-1][0], j)
+            else:
+                out.append((j, j))
+    return out
+
+
+def relatives(spec, toks: list[Src]) -> list[tuple[int, int, int]]:
+    """(first, last, host) token index of every relative clause relative.mark shows, its host noun's index too.
+
+    The mark is on the clause's first word (x+, x-; a bare word with place: after) or its last (+x, -x; a bare word
+    with place: before). From the first word the clause runs through its own verb group and up to the next one,
+    where the host clause resumes; from the last word it runs back through its verb group and the phrases before
+    it, taking a bare phrase (its subject: "the hall [that the queen built]") only when it has no object of its own
+    and the host clause keeps a bare subject without it ("[Sav nentane] toro hulta" is the queen who saw the king
+    who slept, since the host needs "sav")."""
+    rm = spec.relative_mark() if hasattr(spec, "relative_mark") else ""
+    if not rm:
+        return []
+    after = spec.g.get("relative", {}).get("place", "after") == "after"
+    post = spec.g["adposition"] == "post"
+    obj = spec.role("object")
+    np_ = spec.np_template() if hasattr(spec, "np_template") else spec.g["np"]
+    mods_before = any(np_.index(k) < np_.index("N") for k in ("adj", "det", "owner", "art") if k in np_)
+    found: list[tuple[int, int, int]] = []
+    for s, t in enumerate(toks):
+        if not t.rfirst:
+            continue
+        stop = next((j for j in range(s + 1, len(toks)) if toks[j].kind & HARD or
+                     ("conj" in toks[j].lemmas and groups(toks, s, j))), len(toks)) - 1
+        vg = groups(toks, s, stop, spec.g["verb_group"])
+        e = vg[1][0] - 1 if len(vg) > 1 else stop
+        if not after and vg:  # a clause before its noun ends with its verb group
+            e = vg[0][1]
+        found.append((s, e, _host(toks, s, e, after)))
+    for e, t in enumerate(toks):
+        if not t.rlast:
+            continue
+        lo = max((j for j in range(e) if toks[j].kind & HARD), default=0) + 1
+        s = e
+        while s - 1 >= lo and _verbish(toks[s - 1]):
+            s -= 1
+        host = _host(toks, s, e, after)
+        has_obj = False
+        while s - 1 >= lo and not _verbish(toks[s - 1]) and not (after and s - 1 <= host):
+            j = s - 1
+            if _bare_head(toks, j, post):
+                rest = [k for k in range(lo, j) if _bare_head(toks, k, post)]
+                if has_obj or not (rest or (0 <= host < len(toks) and _bare_head(toks, host, post))):
+                    break
+                s = j
+                while mods_before and s - 1 >= lo and toks[s - 1].case == "none" and toks[s - 1].lemmas and \
+                        not toks[s - 1].lemmas.keys() - MODIFIERS:
+                    s -= 1
+                break
+            has_obj |= obj != "none" and toks[j].case == obj
+            s = j
+        found.append((s, e, host))
+    return sorted(found)
+
+
+def _host(toks: list[Src], s: int, e: int, after: bool) -> int:
+    """The noun a relative clause belongs to: the nearest before it (place: after) or after it (before)."""
+    if after:
+        return next((j for j in range(s - 1, 0, -1) if _nounish(toks[j])), -1)
+    return next((j for j in range(e + 1, len(toks)) if _nounish(toks[j])), -1)
+
+
+def gap(spec, toks: list[Src], s: int, e: int) -> str:
+    """Which role the unsaid relative pronoun plays in toks[s..e]: "S" or "O". An object of its own, or no bare
+    phrase, leaves the subject; a bare phrase is the subject when the language has an object case, else it is
+    whichever role the spec's order puts on its side of the verb (the subject when that can't tell)."""
+    obj = spec.role("object")
+    post = spec.g["adposition"] == "post"
+    idx = range(s, e + 1)
+    if obj != "none" and any(toks[j].case == obj and _nounish(toks[j]) for j in idx):
+        return "S"
+    bare = [j for j in idx if _bare_head(toks, j, post)]
+    if not bare:
+        return "S"
+    if obj != "none":
+        return "O"
+    vg = groups(toks, s, e, spec.g["verb_group"])
+    if not vg:
+        return "O"
+    o = spec.g["order"]
+    before = bare[0] < vg[0][0]
+    side = {r for r in "SO" if (o.index(r) < o.index("V")) == before}
+    return "S" if side == {"O"} else "O"

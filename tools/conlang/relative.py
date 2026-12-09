@@ -18,7 +18,8 @@ it on its edge word (spec.relative_mark, spelled by words.inflect); the relative
      comes before the host noun's; after: those up to and including the host phrase.
 
 Not yet: a comma around the clause (", who built the hall,"), two relative clauses in one host clause placed out of
-English order, a complement clause inside a relative one, and reading relatives back into English."""
+English order, and a complement clause inside a relative one. Read back into English by
+back/clauses.py (relatives, gap) and back/reverse.py (#2957)."""
 from __future__ import annotations
 
 import numpy as np
