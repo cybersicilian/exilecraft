@@ -97,7 +97,8 @@ public final class TalkActions {
                 if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {
                     // What they know you did comes first (§ Word gets around), then what is on their mind.
                     c.voice().accept(WordHooks.say(c.server(), c.folk(), Characters.id(player), c.day())
-                            .orElseGet(() -> FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day()))));
+                            .orElseGet(() -> FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day(),
+                                    Characters.id(player), FolkHooks.players(c.server())))));
                 }
             }
             case "town" -> town(c);

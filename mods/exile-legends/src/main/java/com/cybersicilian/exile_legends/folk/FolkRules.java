@@ -353,11 +353,33 @@ public final class FolkRules {
     /** What is on their mind: {@code key} picks the line ("looming.walk_out", "memory.gift", "need.food", "content"). */
     public record Thought(String key, String detail) {}
 
+    /** What is on their mind for anyone to read (the Census Board): their strongest memory, whoever it is about. */
     public static Thought onMind(Folk f, Needs n, long day) {
+        return onMind(f, n, day, f.strongest(day));
+    }
+
+    /**
+     * What they say to one character's face (#1900): a memory about another player's character (their gift, courting,
+     * wedding) is not said to this one, and a memory about the asker comes before any other.
+     *
+     * @param asker the character talking to them
+     * @param isPlayer whether an id is a player's character rather than a townsperson
+     */
+    public static Thought onMind(Folk f, Needs n, long day, UUID asker, java.util.function.Predicate<UUID> isPlayer) {
+        Comparator<Memory> strength = Comparator.comparingDouble(m -> Math.abs(m.strength(day)));
+        List<Memory> mine = f.memories().stream().filter(m -> !m.faded(day) && Math.abs(m.strength(day)) >= SAID)
+                .filter(m -> m.about() == null || m.about().equals(asker) || !isPlayer.test(m.about())).toList();
+        Optional<Memory> theirs = mine.stream().filter(m -> asker.equals(m.about())).max(strength);
+        return onMind(f, n, day, theirs.isPresent() ? theirs : mine.stream().max(strength));
+    }
+
+    /** How strong a memory must be, either way, before they mention it. */
+    private static final double SAID = 3;
+
+    private static Thought onMind(Folk f, Needs n, long day, Optional<Memory> m) {
         Optional<Thought> brink = Breaks.said(f);
         if (brink.isPresent()) return brink.get();
-        Optional<Memory> m = f.strongest(day);
-        if (m.isPresent() && Math.abs(m.get().strength(day)) >= 3) {
+        if (m.isPresent() && Math.abs(m.get().strength(day)) >= SAID) {
             return new Thought("memory." + m.get().kind(), m.get().detail());
         }
         if (f.sulking(day)) return new Thought("sulking", "");

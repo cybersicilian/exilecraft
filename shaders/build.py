@@ -47,6 +47,7 @@ PROGRAMS = {
     "gbuffers_spidereyes": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
     "gbuffers_beaconbeam": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
     "gbuffers_armor_glint": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
+    "gbuffers_lightning": ("gbuffers_misc", ["PROGRAM_LIGHTNING"]),
     "gbuffers_skybasic": ("gbuffers_sky", ["PROGRAM_SKYBASIC"]),
     "gbuffers_skytextured": ("gbuffers_sky", ["PROGRAM_SKYTEXTURED"]),
     "gbuffers_terrain": ("gbuffers_lit", ["PROGRAM_TERRAIN"]),

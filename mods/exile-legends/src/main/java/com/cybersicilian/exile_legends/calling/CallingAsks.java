@@ -54,7 +54,12 @@ final class CallingAsks {
             int count = c.needs.stream().mapToInt(n -> n.count).sum();
             int done = c.needs.stream().mapToInt(n -> Math.min(n.delivered, n.count)).sum();
             // the deadline on the tracker's calendar: the Chronicle's day may run apart from the world calendar's
-            Ask ask = new Ask(Ask.Kind.CALLING, c.id.toString(), c.maker, null, next.what, count, done, today + (c.deadline() - day));
+            long left = c.deadline() - day;
+            // rated in stars like every ask (#2726): its count at a notional worth each, and its time left
+            int stars = com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(
+                    Ask.Kind.CALLING, 0, (long) count * 10, (int) Math.max(1, Math.min(Integer.MAX_VALUE, left + 1))),
+                    com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT);
+            Ask ask = new Ask(Ask.Kind.CALLING, c.id.toString(), c.maker, null, next.what, count, done, today + left, stars);
             boolean ready = c.needs.stream().anyMatch(n -> !n.met() && carries(player, n.what));
             out.add(new Asks.Held(ask, Component.translatableWithFallback("exile_legends.tracker.calling", "Calling: %s", c.skill),
                     Component.empty(), icon(next), ready));

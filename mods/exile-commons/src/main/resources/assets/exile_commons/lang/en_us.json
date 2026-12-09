@@ -1,4 +1,8 @@
 {
+  "exile_commons.errand.carry_spare_goods": "%4$s is short of %2$s and we've some to spare. Take these %1$s to %5$s there within %3$s days; they'll pay you.",
+  "exile_commons.errand.carry_to": "to %s, %s",
+  "exile_commons.errand.carried": "That's what I was waiting for. Here's what I owe.",
+  "exile_commons.errand.carry_short": "You haven't brought all of it.",
   "exile_commons.errand.clear_a_place": "There's trouble at %2$s. Clear it within %3$s days and I'll pay you.",
   "exile_commons.errand.clear": "Clear %2$s within %3$s days and I'll pay you.",
   "exile_commons.errand.place_at": "%1$s, %2$s of here, about %3$s blocks",

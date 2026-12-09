@@ -12,7 +12,8 @@ import org.joml.Quaternionf;
  * The Splinter Matriarch on the walls and ceiling of her hollow (Ian, 2026-12-03: "climb on walls and the ceiling,
  * and be properly rotated, legs properly positioned"). After she is Dropped she scrambles to the nearest wall, and
  * with no strand left to ride she lives on the walls and ceiling: she crawls to a perch about ten blocks from her
- * target with a clear view of it, dwells there 80 to 140 ticks while she spits, webs, lays and pounces
+ * target with a clear view of it, never out of her pounce's reach (4 to 14 blocks, #2085: on open ground a far post is
+ * no perch, and she fights from the floor), dwells there 80 to 140 ticks while she spits, webs, lays and pounces
  * ({@link MatriarchStrikes}), then moves on. With a strand standing again she goes back up to her web from the wall.
  *
  * <p>The players' answer is the wall's version of snapping her strand: 8% of her health dealt within three seconds
@@ -105,7 +106,8 @@ final class MatriarchWalls implements SurfaceCrawl.Climber {
         nextLook = her.tickCount + 40;
         LivingEntity target = her.getTarget();
         Vec3 centre = her.web().centre();
-        SurfaceCrawl.Perch perch = crawl.findPerch(target, centre != null ? centre : her.position(), her.getRandom());
+        SurfaceCrawl.Perch perch = crawl.findPerch(target, centre != null ? centre : her.position(), her.getRandom(),
+                MatriarchStrikes.POUNCE_MIN, MatriarchStrikes.POUNCE_MAX);
         if (perch == null) return false;
         crawl.crawlTo(perch);
         dwell = Mth.nextInt(her.getRandom(), DWELL_MIN, DWELL_MAX);
@@ -129,14 +131,28 @@ final class MatriarchWalls implements SurfaceCrawl.Climber {
         if (!crawl.clinging()) return Mode.FLOOR; // her surface ended under her: she drops and fights on the floor
         boolean there = crawl.arrived() || crawl.stuck();
         her.pose(false, !hold && !there);
+        if (there && !hold && outOfReach()) dwell = 0; // her target has left her pounce's reach: she moves (#2085)
         if (!there || hold || --dwell > 0) return Mode.WALL;
         if (her.web().anyWhole() && her.phase() < 2) { // in phase two she leaves a wall only by shattering
             letGo(); // up a silk line from here to the nearest strand
             return Mode.CLIMB;
         }
         nextLook = 0;
-        if (!scramble()) dwell = DWELL_MIN;
+        if (scramble()) return Mode.WALL;
+        if (outOfReach()) { // no wall near her target: she drops and fights from the floor (#2085)
+            letGo();
+            return Mode.FLOOR;
+        }
+        dwell = DWELL_MIN;
         return Mode.WALL;
+    }
+
+    /** Whether her target is out of her pounce's reach of where she clings. */
+    private boolean outOfReach() {
+        LivingEntity target = her.getTarget();
+        if (target == null) return false;
+        double d = Surface.centre(her).distanceTo(target.getEyePosition());
+        return d < MatriarchStrikes.POUNCE_MIN || d > MatriarchStrikes.POUNCE_MAX;
     }
 
     /**

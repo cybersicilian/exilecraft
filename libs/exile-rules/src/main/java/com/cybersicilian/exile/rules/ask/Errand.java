@@ -21,7 +21,8 @@ import java.util.UUID;
  * bounded rule's ({@code regard.Regard}). Pure: no Minecraft types.
  *
  * @param ask        what the board shows: what is wanted, how many, until when, and its stars
- * @param from       ERRAND only: the nearby town that has the good to spare (where the player is sent); else null
+ * @param from       ERRAND: the nearby town that has the good to spare; a carry: the town it is carried to; else null
+ * @param to         a carry only: the townsperson in {@code from} it is carried to (who takes it and pays); else null
  * @param pay        copper the giver pays on hand-in, already within their purse
  * @param regard     regard the giver gains for the player on hand-in
  * @param penalty    regard lost when a promised errand lapses
@@ -31,7 +32,7 @@ import java.util.UUID;
  * @param onDone     player tags set when it is met
  * @param onFailed   player tags set when a promise lapses
  */
-public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long gift, int townRegard, String lead,
+public record Errand(Ask ask, UUID from, UUID to, long pay, int regard, int penalty, long gift, int townRegard, String lead,
                      List<String> onDone, List<String> onFailed) {
     /** The fewest stars an errand needs to carry a lead to a questline. */
     public static final int LEAD_STARS = 4;
@@ -43,13 +44,13 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
 
     /** The same errand with {@code n} come in so far. */
     public Errand withDone(int n) {
-        return new Errand(ask.withDone(n), from, pay, regard, penalty, gift, townRegard, lead, onDone, onFailed);
+        return new Errand(ask.withDone(n), from, to, pay, regard, penalty, gift, townRegard, lead, onDone, onFailed);
     }
 
     /** The same errand pointing to {@code to}, when it has the stars for a lead; else unchanged. */
     public Errand withLead(String to) {
         return stars() < LEAD_STARS || to == null ? this
-                : new Errand(ask, from, pay, regard, penalty, gift, townRegard, to, onDone, onFailed);
+                : new Errand(ask, from, to, pay, regard, penalty, gift, townRegard, to, onDone, onFailed);
     }
 
     public int stars() {
@@ -57,7 +58,7 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
     }
 
     /** Who or where a template's step is with: the giver, a nearby town with the good to spare, or a place near the town. */
-    public enum Binding { GIVER, NEARBY_TOWN, PLACE }
+    public enum Binding { GIVER, NEARBY_TOWN, PLACE, PERSON }
 
     /**
      * A place a CLEAR errand sends the player to, filled from the world (#2726): its id (as the mod that knows it names
@@ -93,6 +94,7 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
             if (heads != (hunt != null)) throw new IllegalArgumentException("hunt and clear forms, and only they, have heads");
             if (kind == Ask.Kind.HUNT && to != Binding.GIVER) throw new IllegalArgumentException("a hunt is near the giver");
             if ((kind == Ask.Kind.CLEAR) != (to == Binding.PLACE)) throw new IllegalArgumentException("a clear, and only a clear, is at a place");
+            if (to == Binding.PERSON && kind != Ask.Kind.DELIVERY) throw new IllegalArgumentException("a carry is a delivery");
             requires = List.copyOf(requires);
             forbids = List.copyOf(forbids);
             onDone = List.copyOf(onDone);
@@ -146,7 +148,8 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
      */
     public static Optional<Errand> compile(Template t, Shortage s, UUID giver, UUID town, UUID from, double travel,
                                            long purse, long today, Set<String> tags, int regardOfGiver, Stars.Table stars) {
-        if (t.kind() == Ask.Kind.HUNT || !t.open(tags, regardOfGiver) || (t.to() == Binding.NEARBY_TOWN) != (from != null)) {
+        if (t.kind() == Ask.Kind.HUNT || t.to() == Binding.PERSON || !t.open(tags, regardOfGiver)
+                || (t.to() == Binding.NEARBY_TOWN) != (from != null)) {
             return Optional.empty();
         }
         int units = units(t, s);
@@ -165,6 +168,23 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
         long worth = t.hunt().heads() * t.hunt().perHead();
         return Optional.of(make(t, pest, t.hunt().heads(), worth, Math.round(worth * t.payShare()), giver, town, null, 0,
                 purse, today, stars));
+    }
+
+    /**
+     * A carry (#2726): the giver sends their town's spare goods to a named townsperson in a nearby town that is short of
+     * them ({@code s} is that town's shortage). The player is handed the goods, carries them, and hands them to
+     * {@code toPerson}, who pays from their own purse ({@code purse}). Empty when the form isn't a carry or isn't open.
+     */
+    public static Optional<Errand> compileCarry(Template t, Shortage s, UUID giver, UUID town, UUID toTown, UUID toPerson,
+                                                double travel, long purse, long today, Set<String> tags, int regardOfGiver,
+                                                Stars.Table stars) {
+        if (t.to() != Binding.PERSON || toTown == null || toPerson == null || !t.open(tags, regardOfGiver)) return Optional.empty();
+        int units = units(t, s);
+        long worth = units * s.unitCopper();
+        Errand e = make(t, s.good(), units, worth, Math.round(worth * t.payShare()), giver, town, toTown, travel, purse,
+                today, stars);
+        return Optional.of(new Errand(e.ask(), toTown, toPerson, e.pay(), e.regard(), e.penalty(), e.gift(), e.townRegard(),
+                null, e.onDone(), e.onFailed()));
     }
 
     /**
@@ -189,7 +209,7 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
         Ask ask = new Ask(t.kind(), id, giver, town, want, units, 0, start + t.days() - 1, rated);
         long pay = pay(basePay, step.pay(), purse);
         long gift = Math.round(basePay * step.gift());
-        return new Errand(ask, from, pay, (int) Math.round(t.regard() * step.regard()), t.penalty(), gift,
+        return new Errand(ask, from, null, pay, (int) Math.round(t.regard() * step.regard()), t.penalty(), gift,
                 step.townRegard(), null, t.onDone(), t.onFailed());
     }
 

@@ -39,7 +39,7 @@ public final class Errands extends SavedData {
      * from (null when brought from anywhere), the giver's name as the player met them, and what lapsing costs. The
      * quest tracker shows promises from this alone (#2683), so the giver need not be loaded.
      */
-    public record Promise(Ask ask, UUID from, String name, int penalty, List<String> onFailed) {
+    public record Promise(Ask ask, UUID from, UUID to, String name, int penalty, List<String> onFailed) {
         public UUID giver() {
             return ask.giver();
         }
@@ -79,7 +79,7 @@ public final class Errands extends SavedData {
     /** The player takes an errand on from {@code giverName}: it now costs regard if it lapses. */
     public void promise(UUID who, Errand e, String giverName) {
         promised.computeIfAbsent(who, k -> new HashMap<>()).put(e.ask().id(),
-                new Promise(e.ask(), e.from(), giverName, e.penalty(), e.onFailed()));
+                new Promise(e.ask(), e.from(), e.to(), giverName, e.penalty(), e.onFailed()));
         setDirty();
     }
 
@@ -91,7 +91,7 @@ public final class Errands extends SavedData {
         Promise p = promised.getOrDefault(who, Map.of()).get(askId);
         if (p == null || n <= 0 || p.ask().met()) return false;
         Ask a = p.ask();
-        promised.get(who).put(askId, new Promise(a.withDone(Math.min(a.amount(), a.done() + n)), p.from(), p.name(),
+        promised.get(who).put(askId, new Promise(a.withDone(Math.min(a.amount(), a.done() + n)), p.from(), p.to(), p.name(),
                 p.penalty(), p.onFailed()));
         setDirty();
         return true;
@@ -205,7 +205,8 @@ public final class Errands extends SavedData {
                 Ask ask = new Ask(kind(q.getString("kind")), id, q.getUUID("giver"),
                         q.hasUUID("town") ? q.getUUID("town") : null, q.getString("want"), q.getInt("amount"),
                         q.getInt("done"), q.getLong("due"), q.getInt("stars"));
-                pm.put(id, new Promise(ask, q.hasUUID("from") ? q.getUUID("from") : null, q.getString("name"),
+                pm.put(id, new Promise(ask, q.hasUUID("from") ? q.getUUID("from") : null,
+                        q.hasUUID("to") ? q.getUUID("to") : null, q.getString("name"),
                         q.getInt("penalty"), failed));
             }
             if (!pm.isEmpty()) e.promised.put(who, pm);
@@ -238,6 +239,7 @@ public final class Errands extends SavedData {
                 t.putInt("done", q.ask().done());
                 t.putInt("stars", q.ask().stars());
                 if (q.from() != null) t.putUUID("from", q.from());
+                if (q.to() != null) t.putUUID("to", q.to());
                 t.putString("name", q.name());
                 p.put(id, t);
             });

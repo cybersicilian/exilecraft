@@ -209,6 +209,24 @@ class FolkRulesTest {
         assertEquals(5, f.memoryMood(4), 1e-9);
     }
 
+    /** A's gift is thanked to A, never to B; the Census Board still reads the strongest memory (#1900). */
+    @Test
+    void memoriesAreSaidToTheRightCharacter() {
+        Folk f = folk();
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID();
+        java.util.function.Predicate<UUID> isPlayer = Set.of(a, b)::contains;
+        FolkRules.gift(f, a, "copper", 3);
+        assertEquals(new FolkRules.Thought("memory.gift", "copper"), FolkRules.onMind(f, new Needs(), 3, a, isPlayer));
+        assertEquals("content", FolkRules.onMind(f, new Needs(), 3, b, isPlayer).key());
+        assertEquals("memory.gift", FolkRules.onMind(f, new Needs(), 3).key(), "the Census Board says it");
+
+        Folk other = folk();
+        FolkRules.quarrel(f, other, 3);   // stronger than the gift, and about a townsperson: anyone may hear it
+        assertEquals("memory.gift", FolkRules.onMind(f, new Needs(), 3, a, isPlayer).key(), "the asker's own comes first");
+        assertEquals("memory.quarrel", FolkRules.onMind(f, new Needs(), 3, b, isPlayer).key());
+        assertEquals("memory.quarrel", FolkRules.onMind(f, new Needs(), 3).key());
+    }
+
     @Test
     void tiesLiftMoodOnlyWhileTheOtherLivesHere() {
         Folk a = folk(), b = folk(), c = folk();
