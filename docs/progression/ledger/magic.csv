@@ -193,10 +193,10 @@ irons_spellbooks,irons_spellbooks:furled_map_ice_spider_den,Ice spider den map,i
 irons_spellbooks,irons_spellbooks:wayward_compass,Wayward Compass,item,5,loot or crafted; points at an Iron's structure,,exploration,30,keep,none,,
 irons_spellbooks,irons_spellbooks:compass/*,compass models,item,5,-,,,,hide,datapack,,model ids
 irons_spellbooks,irons_spellbooks:chronicle,The Chronicle,item,2,loot (chronicle: gold + electrum),,,,recipe,datapack,,Lore book: logged in the Ledger
-irons_spellbooks,irons_spellbooks:ruined_book,Ruined Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #45.
-irons_spellbooks,irons_spellbooks:unchained_book,Unchained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #45.
-irons_spellbooks,irons_spellbooks:chained_book,Chained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #45.
-irons_spellbooks,irons_spellbooks:archevoker_logbook_*,Archevoker's Logbook,item,2,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #45.
+irons_spellbooks,irons_spellbooks:ruined_book,Ruined Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #2647 (#45 closed without it).
+irons_spellbooks,irons_spellbooks:unchained_book,Unchained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #2647 (#45 closed without it).
+irons_spellbooks,irons_spellbooks:chained_book,Chained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #2647 (#45 closed without it).
+irons_spellbooks,irons_spellbooks:archevoker_logbook_*,Archevoker's Logbook,item,2,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger. Tracked: #2647 (#45 closed without it).
 exile_core,exile_core:lore_book,Lore Book,item,0,"Structure loot (survey posts, cold camps, elder redwood cellars and the rest)",,,,keep,none,,"verb: tells and teaches: data-pack journals, letters, field notes and treatises (exile/books); read once, kept in the Ledger's library; a treatise raises its skill (#45)"
 irons_spellbooks,irons_spellbooks:dead_king_phylactery,Dead King Phylactery,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
 irons_spellbooks,irons_spellbooks:dead_king_phylactery_shard,Phylactery Shard,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
