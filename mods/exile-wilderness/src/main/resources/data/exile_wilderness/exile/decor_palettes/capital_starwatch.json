@@ -56,6 +56,6 @@
     "bell": [{"block": "minecraft:bell", "state": {"attachment": "floor"}, "fallback": true}],
     "coffin": ["exile_legends:coffin", {"block": "minecraft:smooth_quartz_slab", "fallback": true}],
     "headstone": ["exile_legends:headstone", {"block": "minecraft:quartz_pillar", "fallback": true}],
-    "notice_board": ["supplementaries:blackboard", "supplementaries:notice_board", {"block": "minecraft:lectern", "fallback": true}]
+    "notice_board": ["supplementaries:blackboard", "exile_legends:notice_board", {"block": "minecraft:lectern", "fallback": true}]
   }
 }

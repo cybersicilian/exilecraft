@@ -7,9 +7,13 @@ import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.skills.FightSync;
+import com.cybersicilian.exile_core.skills.Precision;
 import com.cybersicilian.exile_core.survey.Survey;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -51,6 +55,10 @@ public final class InstrumentRoll {
 
     private static boolean open;
     private static long turnedAt;
+    /** Each fixing instrument's last fix and the game tick it was read, for Dead Reckoning (Precision). */
+    private static final Map<Instrument, Fix> FIXES = new EnumMap<>(Instrument.class);
+
+    private record Fix(GeoText.Parts parts, long at) {}
 
     private InstrumentRoll() {}
 
@@ -58,7 +66,10 @@ public final class InstrumentRoll {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, InstrumentRoll::render));
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> open = false);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            open = false;
+            FIXES.clear();
+        });
     }
 
     /** Whether this player's F3 is the roll: survival and adventure. */
@@ -90,6 +101,7 @@ public final class InstrumentRoll {
             int x = x0 + FIRST + Math.round(i.ordinal() * STEP) - FACE / 2, y = y0 + HOLLOW_Y - FACE / 2;
             g.blitSprite(FACES[i.ordinal()], x, y, FACE, FACE);
             if (Readings.reads(i, carried, sight)) reading(g, mc.font, player, i, carried, sight, x, y, y0 + PLATE, tick);
+            else keptFix(g, mc.font, i, mc.level.getGameTime(), x + FACE / 2, y0 + PLATE);
         }
         g.disableScissor();
     }
@@ -129,11 +141,23 @@ public final class InstrumentRoll {
             case SEXTANT, THEODOLITE, GPS -> {
                 if (i == Instrument.SEXTANT) turn(g, HAND, cx, y + 3, 180 + 25 - 50 * level.getTimeOfDay(tick), 1.6f);
                 GeoText.Parts p = parts(player, Readings.decimals(i, carried, sight));
-                plate(g, font, cx, plate - 1, p.first(), 0.5f);
-                plate(g, font, cx, plate + 4, p.second(), 0.5f);
+                FIXES.put(i, new Fix(p, level.getGameTime()));
+                fix(g, font, cx, plate, p);
             }
             case STAR_CHART -> { }
         }
+    }
+
+    /** Dead Reckoning (Precision): under a closed sky an instrument keeps showing its last fix for a minute. */
+    private static void keptFix(GuiGraphics g, Font font, Instrument i, long now, int cx, int plate) {
+        Fix f = FIXES.get(i);
+        if (f != null && Readings.keepsFix(FightSync.clientHas(Precision.DEAD_RECKONING), f.at(), now)) fix(g, font, cx, plate, f.parts());
+    }
+
+    /** Latitude over longitude on an instrument's plate. */
+    private static void fix(GuiGraphics g, Font font, int cx, int plate, GeoText.Parts p) {
+        plate(g, font, cx, plate - 1, p.first(), 0.5f);
+        plate(g, font, cx, plate + 4, p.second(), 0.5f);
     }
 
     private static GeoText.Parts parts(LocalPlayer player, int decimals) {

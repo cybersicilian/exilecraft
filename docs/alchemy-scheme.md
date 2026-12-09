@@ -39,6 +39,9 @@ From Alchemy 10 (`AlchemySkill.previewsPath`):
 Always:
 
 - **The field ring** of the effect being steered for.
+- **Room for the icons near the bottle** (#2109): the whole map stays in view; nearest the bottle (the effect being
+  steered for first), each known effect gets its icon unless a nearer one would hide it, and the crowded-out ones
+  show as ink dots.
 - **Bookmarks**: on a fresh pot, the recipes you've bookmarked for its base hang as tags above the sheet, the rest
   wait in the Ledger.
 
@@ -64,5 +67,4 @@ fear face (too close to a famous painting).
 ## Open
 
 - Ledger pages in the same drawn look: [#2108](https://github.com/cybersicilian/exilecraft/issues/2108).
-- Icons crowd on a well-explored map: [#2109](https://github.com/cybersicilian/exilecraft/issues/2109).
 - Not yet seen in a client; fog density and icon scale want a look by eye.

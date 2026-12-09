@@ -709,7 +709,7 @@ minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,kee
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
 minecraft,mob:minecraft:enderman,Enderman,mob,1,Spawns: everywhere at night,,,,keep,none,,Pearls
 minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,"verb: scavenged with a knife for an arthropod (Miner's Delight's loot modifier), and jarred (#supplementaries:jar_catchable)"
-minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,datapack,,"Ian 2026-12-08: no mineshaft spawners; mineshafts spawn them naturally (neoforge/structure_modifier/*cave_spiders.json)"
+minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,datapack,,"Ian 2026-12-08: no mineshaft spawners; inside mineshafts they join the usual monsters (exile/structure_spawns/mineshafts.json, world/StructureSpawns)"
 minecraft,mob:minecraft:silverfish,Silverfish,mob,1,Spawns: infested stone in mountains and the Sealed Gates' walls,,,,keep,none,,
 minecraft,mob:minecraft:pillager,Pillager,mob,1,Spawns: outposts and patrols,,,,keep,none,,Raids become pollution raids (hook)
 minecraft,mob:minecraft:vindicator,Vindicator,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Coins, not emeralds"

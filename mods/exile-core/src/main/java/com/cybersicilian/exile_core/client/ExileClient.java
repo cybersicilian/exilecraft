@@ -55,6 +55,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.skills.client.PreciseCards.init();   // figures on cards read at your Precision
+        com.cybersicilian.exile_core.skills.client.RuleOfThumb.init();   // sneak-look distances, Precision (#2141)
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.combat.client.AimSway.init();   // the crosshair shows a shot's stray by skill (#2473)

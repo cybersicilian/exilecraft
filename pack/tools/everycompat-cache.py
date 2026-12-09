@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import tempfile
+import time
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PROVIDER = "everycomp-dynamic_resources"
@@ -66,28 +67,67 @@ def add_entry(archive, name, payload):
     archive.writestr(info, payload)
 
 
-def capture(args):
-    game = args.instance
-    jars = game_jars(game)
-    if not any(Path(name).name.startswith("everycomp-") for name in jars):
-        raise ValueError("Every Compat is absent from the capture instance")
-    configs = pack_files(game)
-    inputs = {}
+def release_inputs(args):
     source = pack_files(args.inputs)
     if args.overrides:
         source.update(pack_files(args.overrides))
     if not any(name.startswith("config/everycomp-") for name in source):
         raise ValueError("release inputs must include the Every Compat configuration")
-    for name, expected in source.items():
-        installed = configs.get(name)
-        if installed is None or digest(installed, "sha256") != digest(expected, "sha256"):
+    return {name: digest(path, "sha256") for name, path in source.items()}
+
+
+def verify_inputs(game, inputs, *, after_launch):
+    files = pack_files(game)
+    for name, expected in inputs.items():
+        installed = files.get(name)
+        mutable = name.startswith(("config/", "defaultconfigs/"))
+        if installed is None or ((not after_launch or not mutable) and digest(installed, "sha256") != expected):
             raise ValueError(f"capture does not have the exact release input {name}")
-        inputs[name] = digest(installed, "sha256")
+
+
+def capture_inputs(args):
+    game = args.instance
+    jars = game_jars(game)
+    if not any(Path(name).name.startswith("everycomp-") for name in jars):
+        raise ValueError("Every Compat is absent from the capture instance")
+    return {"instance": str(game.resolve()), "side": args.side, "jars": jars, "inputs": release_inputs(args)}
+
+
+def capture_sides(side):
+    return ("client", "server") if side == "integrated" else (side,)
+
+
+def prepare(args):
+    receipt = capture_inputs(args)
+    verify_inputs(args.instance, receipt["inputs"], after_launch=False)
+    for side in capture_sides(args.side):
+        root = args.instance / CACHE[side]
+        if (root / "hash.txt").exists() or (root / PROVIDER).exists():
+            raise ValueError(f"{side} cache already exists in the capture instance")
+    receipt["prepared_ns"] = time.time_ns()
+    with args.receipt.open("x", encoding="utf-8") as stream:
+        json.dump(receipt, stream, sort_keys=True)
+    print(f"Verified cold capture inputs ({args.side})")
+
+
+def capture(args):
+    game = args.instance
+    actual = capture_inputs(args)
+    prepared_ns = 0
+    if args.receipt:
+        receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
+        prepared_ns = receipt.pop("prepared_ns")
+        if receipt != actual or type(prepared_ns) is not int or prepared_ns <= 0:
+            raise ValueError("cold capture receipt does not match this instance, side, jars or release inputs")
+    verify_inputs(game, actual["inputs"], after_launch=bool(args.receipt))
 
     log_path = game / "logs/latest.log"
+    log_time = log_path.stat().st_mtime_ns
+    if log_time <= prepared_ns:
+        raise ValueError("capture log predates the cold capture receipt")
     log = log_path.read_text(encoding="utf-8", errors="replace")
     files = {}
-    sides = ("client", "server") if args.side == "integrated" else (args.side,)
+    sides = capture_sides(args.side)
     for side in sides:
         root = game / CACHE[side]
         regenerated = "CLIENT_RESOURCES" if side == "client" else "SERVER_DATA"
@@ -95,8 +135,8 @@ def capture(args):
         fingerprint = root / "hash.txt"
         if completed not in log or not re.fullmatch(r"[0-9a-f]{64}", fingerprint.read_text().strip()):
             raise ValueError(f"no completed cold Every Compat {side} generation in latest.log")
-        if fingerprint.stat().st_mtime_ns > log_path.stat().st_mtime_ns:
-            raise ValueError(f"{side} cache changed after the log")
+        if not prepared_ns < fingerprint.stat().st_mtime_ns <= log_time:
+            raise ValueError(f"{side} cache timestamp is outside the capture run")
         resources = sorted((root / PROVIDER / TREE[side]).rglob("*"))
         payload = [p for p in resources if p.is_file()]
         if not payload:
@@ -105,11 +145,13 @@ def capture(args):
             if path.is_symlink():
                 raise ValueError(f"symlink in cache: {path}")
             files[path.relative_to(game).as_posix()] = path
-    if re.search(r"\[Every Compat/\].*(?:failed to generate|Resource generation failures|failures across)", log, re.I):
+    generation_failure = (r"\[Every Compat/\].*(?:failed to generate|failed to get the \w*mask texture|"
+                          r"resource generation failures|failures across)")
+    if re.search(generation_failure, log, re.I):
         raise ValueError("Every Compat reported generation failures in latest.log")
     if re.search(r"crash report (?:has been saved|saved to)", log, re.I):
         raise ValueError("capture instance crashed")
-    manifest = {"format": 1, "side": args.side, "jars": jars, "inputs": inputs,
+    manifest = {"format": 1, "side": args.side, "jars": actual["jars"], "inputs": actual["inputs"],
                 "files": {name: digest(path, "sha256") for name, path in sorted(files.items())}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=args.output.parent, delete=False) as work:
@@ -186,13 +228,18 @@ def seed(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    verify = sub.add_parser("prepare", help="verify shipped inputs before the game can expand its configs")
     capt = sub.add_parser("capture")
+    verify.add_argument("instance", type=Path)
+    verify.add_argument("receipt", type=Path)
     capt.add_argument("instance", type=Path)
     capt.add_argument("output", type=Path)
-    capt.add_argument("--side", choices=("client", "integrated", "server"), required=True)
-    capt.add_argument("--inputs", type=Path, required=True,
-                      help="release assembly containing the config, defaultconfigs and global datapacks used for capture")
-    capt.add_argument("--overrides", type=Path, help="release overrides, including global datapacks")
+    capt.add_argument("--receipt", type=Path, help="pre-launch receipt from prepare")
+    for command in (verify, capt):
+        command.add_argument("--side", choices=("client", "integrated", "server"), required=True)
+        command.add_argument("--inputs", type=Path, required=True,
+                             help="release assembly containing the config, defaultconfigs and global datapacks")
+        command.add_argument("--overrides", type=Path, help="release overrides, including global datapacks")
     stage = sub.add_parser("seed")
     stage.add_argument("snapshot", type=Path)
     stage.add_argument("destination", type=Path)
@@ -204,7 +251,7 @@ def main():
     if args.command == "seed" and args.mrpack and (not args.inputs or not args.overrides):
         parser.error("--mrpack requires --inputs and --overrides")
     try:
-        (capture if args.command == "capture" else seed)(args)
+        {"prepare": prepare, "capture": capture, "seed": seed}[args.command](args)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Every Compat cache: {error}\n")
 

@@ -10350,7 +10350,9 @@ maybe?)".
 - **Vanilla's cave dungeons are removed** (`neoforge/biome_modifier/no_monster_rooms.json`): without the spawner they
   would be two chests in a mossy box.
 - **Cave spiders keep a home**: they came only from mineshaft spawners (and the Tinkers cave spider head from them),
-  so mineshafts spawn them naturally (`neoforge/structure_modifier/*cave_spiders.json`; inside a mineshaft's pieces the monsters are cave spiders).
+  so inside a mineshaft's pieces they join the monsters that already spawn there (`exile/structure_spawns/mineshafts.json`,
+  `world/StructureSpawns`, NeoForge's potential-spawns event). Not a structure spawn override: that replaces the
+  whole list, and Ian wants every other mob to keep spawning there.
 - **Apothic Spawners is out of the pack** (an optional dependency of Apotheosis; its spawner was already
   unharvestable and its modifiers cut).
 - **Kept:** trial spawners and their finite trials (#2504: "specifically vanilla" read as the monster spawner
@@ -10379,3 +10381,88 @@ rotational, absent things that take an electrical signal".
   (MineTorio's power switch or an FE breaker feeding an electric motor; redstone on electricity, #405).
 - **Defaults taken:** the tower reuses the pole's texture and item icon until it has its own sprite; MineTorio draws a
   circuit wire to the pole's base cell, not its head.
+## Caravans feel the ground and the winter (#2206, seasons N4)
+
+- **The ground's toll is the route's climb.** `Transport.relief` sums the height gained and lost along the route's
+  points per block walked; travel is `1 + 4 x` that, at most 3x (a road rising one block in eight takes half as long
+  again). Read from the terrain generator's heights when the route is surveyed (`RoadWorks.plan`), and from the laid
+  road's own heights once it is charted. A river bed under a ford counts as a dip, so fords cost a little too; swamps
+  are not read on their own (no second survey).
+- **Only feet climb.** Trails and roads pay the ground; boats, sea lanes and rails don't (graded, or on water).
+- **Winter flattens by swing, as the yields do.** In a town's winter (Frost to Hunger) a trail goes at `1 - 0.5 x
+  swing` of its pace and a road at `1 - 0.25 x swing`; the slower end of the two sets the pace. A river freezes
+  above swing 0.5 and sends no caravan; a sea lane never freezes; rails run all year.
+- **A pass is any route with a point at or above the snow line (y 256, the cloud line, #1888).** It is shut all
+  winter, whatever the swing: above the cloud line it snows everywhere.
+
+## The notice board is a world board (#2146, #1365)
+
+- **The Legends board is the one notice board.** `supplementaries:notice_board` was decor only (no code read it);
+  it is cut with `replaced_by exile_legends:notice_board`, and the settler and Starwatch capital palettes place
+  Legends' board.
+- **Cards, not a page.** Using the board stands the town's asks up on it (the card rack's look): relief first, then
+  the reeve's asks while the town has a reeve, then the watch's wanted notices (a paper card each, read only). A card
+  is the goods' picture and how many are still wanted, lit while you carry some.
+- **Pick takes, sneak-pick hands in.** Taking an ask puts it in the quest tracker (`Asks.Held`) until it is met or
+  lapses; sneak-picking hands in everything you carry for that ask, stack by stack. Using the board with the goods in
+  hand still delivers at once, as before (fewer clicks).
+- **Not yet:** the census board stays a plain read; it becomes the fourth board once a townsperson has a picture
+  (their trade's tool) to hang.
+
+## Kit swap at an armour stand (#2192)
+
+- **What swaps:** the four armour pieces (worn on the stand, where they show), every Curios slot but the hidden
+  `fused` mirrors (pool, shield, back, ammo, spellbook, perk slots), and all vanity rows with their dyes. Hands and the
+  bag stay yours.
+- **The stand keeps its accessories and looks in its own data** (`exile_kit`), one kit per stand. A broken stand
+  drops them with its armour; an unloaded one keeps them.
+- **Nothing lost, nothing doubled.** A piece you can't wear where the stand keeps it (a barred vanity place, a pool
+  slot you haven't opened, a cursed-on helmet of yours) stays where it is on both sides.
+- **Any armour stand**, vanilla's or Tinkers' (if theirs is a vanilla stand underneath), but never the mirage brew's
+  double.
+
+## Verbs for Social, Overachiever, Precision and Photographic Memory (#2104, #2140, #2141)
+
+- **Encore** keeps the highest-level branch perk you hold in the skill made Legendary (the first in table order on a
+  tie); it is not refunded as an offer. No picker: one fewer click, and the perk worth most is the one you'd keep.
+- **Warm Welcome** shares the host's map places (Exile Wilderness's landmark record) as *charted* entries, so the
+  joiner still finds each place, with its bell and credit, when they walk in.
+- **Measure Twice** reads "wastes 10% less" as a 10% chance each ingredient in a brew, or each unit a chemist's batch
+  takes, is not used up; a dropped ingredient spared comes back to the hand, not into the pot.
+- **Exact Change** rounds each copper, and each coin step, the customer's way at market stalls and shops.
+- **Photographic Memory** keeps only books read after taking it, in the Ledger's library as kind "written"; the
+  pages open as plain text there (the Ledger is UI, outside Reading's legibility).
+
+## Mods asked for 2026-12-08 (Ian)
+
+1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").
+   Client only; `config/DistantHorizons.toml` draws far terrain only from chunks that exist (`PRE_EXISTING_ONLY`) on 2
+   threads at half duty. Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
+   hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above.
+2. **Seamless Ores** is Ian's "Universal Ores" (card). Look only; it must never move ore off the globe's table (#2878).
+3. **Vampirism and Werewolves are afflictions** (card): caught in play on top of any species, never a creation pick;
+   their progress through our skills, their clans and hunters as factions, their looks through the one character
+   engine (#2881).
+4. **Punchy! and Punchy! Moves season every system** ("fan out and season the animation improvements across all
+   systems"). Systems call Exile Core's `anim/Moves` (moment, condition, play) and never name an animation mod;
+   clips live in Exile Core per lane (docs/animation.md, #2883-#2886). Fluid & Foolish is the base set, below our
+   clips. Not Enough Animations' overlap is decided in #2883.
+5. **The Roads More Travelled with Via Romana** ("interact this with via romana"): worn ground is a road block for
+   Via Romana charting and for `exile_core:roads`, so desire lines become roads a player can chart. Charted roads
+   keep their wear and traders wear their routes in (#2887).
+6. **The Sift, Burnt, Confluence** added; each gets a verdict pass by the content rules (#2879, #2880, #2882).
+
+## Nuclear Science: chemistry's radiochemistry branch (#2889)
+
+1. **Added as one extension of chemistry** (Ian, 2026-12-08: "add this for nuclear stuff as one extension of the
+   chemistry system"), and by card **the radiochemistry branch**: its chemistry machines join the Chemistry skill's
+   nuclear end (Act 8, Chemistry 55-60; iodine at Chemistry 40); its reactors, accelerator, fusion, RTG, hazmat,
+   radiation, antimatter and dark matter are cut or merged into the HBM port, Oritech and Exile Core. Design:
+   [nuclear-science.md](nuclear-science.md).
+2. **Kept verbs:** extract heavy water (a second, Earth-bound deuterium road beside CelesTech, rule 13); dissolve
+   radioactive matter in acid (thorium to thorianite for #2782, contaminated soil and wood washed); block uptake
+   (iodine tablet, before a dose, beside the cure brew after one); decontaminate by hand (foam) and on power (fallout
+   scrubber), the tools HBM's land contamination lacked; shield a room you can see out of (lead-lined glass).
+3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
+   Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
+   wire grid (power ladder).

@@ -389,7 +389,8 @@
   "exile_legends.hint.process.census_board": "Use it in a town to read who lives there, their work, and what is on their mind.",
   "exile_legends.hint.process.burial": "Set a filled coffin down in town within 2 blocks of a headstone. Use the headstone to carve the name and lay them to rest.",
   "exile_legends.hint.process.display_case": "Use an item on the empty case to set it inside. Use it with an empty hand to take it back out.",
-  "exile_legends.hint.process.notice_board": "Use it to read what the town is asking for. Use the goods it asks for on it to deliver them.",
+  "exile_legends.hint.process.notice_board": "Use it to pin the town's asks on it. Pick an ask to take it on; sneak-pick it to hand in what you carry for it.",
   "exile_legends.hint.process.rat_trap": "Set it on the floor near your stores; a rat that steps on it is caught. Use a sprung trap to set it again.",
-  "exile_legends.tracker.calling": "Calling: %s"
+  "exile_legends.tracker.calling": "Calling: %s",
+  "exile_legends.notice.taken": " (taken on)"
 }

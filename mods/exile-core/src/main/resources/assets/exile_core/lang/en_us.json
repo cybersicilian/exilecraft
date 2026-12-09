@@ -7329,5 +7329,9 @@
   "exile_core.recipes.plan.prices.dear": "Dearest: %s, %s, %s days ago",
   "exile_core.recipes.plan.prices.cheap": "Cheapest: %s, %s, %s days ago",
   "exile_core.ledger.fishing.water.cave": "Cave pools",
-  "exile_core.ledger.fishing.water.sky": "Sky lakes"
+  "exile_core.ledger.fishing.water.sky": "Sky lakes",
+  "exile_core.precision.blocks_away": "%s blocks",
+  "exile_core.ledger.skill_past": "Level %s  ·  %s XP past it",
+  "exile_core.ledger.skill_max": "Level %s",
+  "exile_core.ledger.library.kind.written": "Written books"
 }

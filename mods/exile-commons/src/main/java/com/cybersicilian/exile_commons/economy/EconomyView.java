@@ -73,6 +73,9 @@ public final class EconomyView {
             o.addProperty("carries", link.inRange());
             o.addProperty("cargoPerDay", link.built.cargoPerDay);
             o.addProperty("owed", link.owed);
+            o.addProperty("terrain", round(link.terrain, 3));
+            o.addProperty("sea", link.sea);
+            o.addProperty("pass", link.pass);
             l.add(o);
         }
         root.add("links", l);

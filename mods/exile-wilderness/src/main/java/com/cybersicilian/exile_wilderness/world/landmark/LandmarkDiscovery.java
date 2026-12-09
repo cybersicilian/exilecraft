@@ -86,7 +86,7 @@ public final class LandmarkDiscovery {
         BlockPos at = start.getBoundingBox().getCenter();
         String key = id + "@" + start.getChunkPos().toLong();
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(key)) {
+        if (found(all, key)) {
             return;
         }
         long seed = player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode();
@@ -107,12 +107,38 @@ public final class LandmarkDiscovery {
     /** Records and announces a named place the first time this player stands in it (a landmark, a capital). */
     static void discover(ServerPlayer player, String id, String name, String kind, BlockPos origin, ChunkPos start) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        if (all.contains(id)) {
+        if (found(all, id)) {
             return;
         }
         Charting.found(all, start); // a charted entry gives way to the found one
         record(player, all, id, name, kind, origin);
         announce(player, name, Discoveries.credit(player, id, "landmark", origin, Component.literal("Landmark")));
+    }
+
+    /** Whether the record holds {@code key} as found: a charted entry (a book's, or a party's welcome) is not found yet. */
+    static boolean found(CompoundTag all, String key) {
+        return all.contains(key) && !all.getCompound(key).getBoolean("charted");
+    }
+
+    /**
+     * Social's Warm Welcome (Exile Core, #2104): the places {@code host} has on their map that {@code joiner} has not
+     * go onto the joiner's, charted, so the map and compass bar show them and walking in still finds them.
+     */
+    public static void share(ServerPlayer host, ServerPlayer joiner) {
+        CompoundTag from = host.getPersistentData().getCompound(KEY), to = joiner.getPersistentData().getCompound(KEY);
+        boolean any = false;
+        for (String key : from.getAllKeys()) {
+            if (to.contains(key)) {
+                continue;
+            }
+            CompoundTag e = from.getCompound(key).copy();
+            e.putBoolean("charted", true);
+            to.put(key, e);
+            any = true;
+        }
+        if (any) {
+            joiner.getPersistentData().put(KEY, to);
+        }
     }
 
     /** Records a place on the player under all's key (the map's record): name, kind, position, day. */

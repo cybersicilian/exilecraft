@@ -109,6 +109,7 @@ public final class ExileXp {
 
     /** Raises a skill one level directly (a treatise): no multiplier, no calories needed. */
     public static void grantLevel(ServerPlayer player, Skill skill) {
+        skill = com.cybersicilian.exile_core.skills.Overachiever.extraCredit(player, skill);   // a skill at 99: Extra Credit
         Progress.Gain gain = of(player).progress().grantLevel(skill);
         report(player, gain);
         showBar(player, skill);

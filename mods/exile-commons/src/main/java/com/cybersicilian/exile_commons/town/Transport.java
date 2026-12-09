@@ -102,6 +102,12 @@ public final class Transport {
          * b). Paid down from the debtor's treasury before each day's trade (economy.trade.TownTrade, #1422).
          */
         public long owed;
+        /**
+         * How much longer the ground makes the way than the flat, 1 or more, and whether it climbs over the snow line
+         * ({@link #relief}, #2206). Read with the survey; the economy's caravans go by them.
+         */
+        public double terrain = 1;
+        public boolean pass;
 
         public Link(UUID a, UUID b, int length) {
             this.a = a;
@@ -276,6 +282,43 @@ public final class Transport {
             link.building = null;
             link.laid = 0;
         }
+    }
+
+    /** Extra way per block climbed or descended per block walked; the most the ground can cost; the snow line. */
+    public static final double CLIMB_COST = 4;
+    public static final double TERRAIN_MAX = 3;
+    public static final int SNOW_LINE = 256;
+
+    /** A route's ground: how much longer it makes the way than the flat, and whether it crosses the snow line. */
+    public record Relief(double terrain, boolean pass) {
+        public static final Relief FLAT = new Relief(1, false);
+    }
+
+    /**
+     * The relief of {@code route} given the ground height at each of its points ({@link Link#NO_HEIGHT} where
+     * unknown, skipped): 1 plus {@link #CLIMB_COST} times the height gained and lost per block walked, at most
+     * {@link #TERRAIN_MAX} (#2206). A road rising one block in eight takes half as long again; the flat costs nothing.
+     */
+    public static Relief relief(Route route, int[] heights) {
+        if (route == null || heights == null || heights.length != route.size()) return Relief.FLAT;
+        double climbed = 0, walked = 0;
+        boolean pass = false;
+        for (int i = 0; i < heights.length; i++) {
+            if (heights[i] == Link.NO_HEIGHT) continue;
+            pass |= heights[i] >= SNOW_LINE;
+            if (i == 0 || heights[i - 1] == Link.NO_HEIGHT) continue;
+            climbed += Math.abs(heights[i] - heights[i - 1]);
+            walked += Math.hypot(route.x(i) - route.x(i - 1), route.z(i) - route.z(i - 1));
+        }
+        double terrain = walked <= 0 ? 1 : Math.min(TERRAIN_MAX, 1 + CLIMB_COST * climbed / walked);
+        return new Relief(terrain, pass);
+    }
+
+    /** Sets a link's {@link Link#terrain} and {@link Link#pass} from the ground heights along its route. */
+    public static void relieve(Link link, int[] heights) {
+        Relief r = relief(link.route, heights);
+        link.terrain = r.terrain();
+        link.pass = r.pass();
     }
 
     // Trade along a link, priced and tolled, is economy.trade.TownTrade (#1422).

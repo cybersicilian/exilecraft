@@ -36,7 +36,8 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
     /** Every perk a client needs to know it holds. */
     static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
-            NavigationPerks.STAR_BEARING, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK);
+            NavigationPerks.STAR_BEARING, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
+            Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
     public static final StreamCodec<FriendlyByteBuf, FightSync> CODEC = StreamCodec.composite(

@@ -74,7 +74,7 @@ fn economy() -> World {
     let road = Road { a: 0, b: 1, cargo_per_day: 6.5, loss: 0.05, open: true, toll_permille: 0 };
     World {
         time: 0, price_level: 1.0 + ODD / 10.0, recipes, places: vec![a, b],
-        routes: vec![Route { road, length: 700.0, pace: 0.15, owed: [0, 0] }], caravans: vec![],
+        routes: vec![Route { road, length: 700.0, pace: 0.15, owed: [0, 0], terrain: 1.0, way: Default::default(), pass: false }], caravans: vec![],
         goods: vec![good("grain", 2, Kind::Need, true, 0.02), good("meals", 4, Kind::Need, true, 0.1), good("ale", 3, Kind::Want, false, 0.0)],
     }
 }

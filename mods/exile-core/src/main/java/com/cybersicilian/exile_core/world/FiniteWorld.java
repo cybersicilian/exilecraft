@@ -54,6 +54,7 @@ public final class FiniteWorld {
         DrySpawners.init();
         NeverSpawns.init();
         SpawnRules.init();       // spawn height and weather rules (#2184)
+        StructureSpawns.init();  // spawns added inside structures (mineshaft cave spiders, #2875)
         Roosts.init();           // a disturbed roost's bats wake and bite (#2184)
         RetiredStations.init();
         NameTagWriting.init();   // a name tag takes a sign's writing (#2481)

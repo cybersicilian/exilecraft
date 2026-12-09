@@ -65,26 +65,37 @@ public final class ShopLots {
      */
     public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack, double markup,
                                       double reserve) {
+        return sells(market, c, target, maxStack, markup, reserve, false);
+    }
+
+    /** As above; {@code exact} (Precision's Exact Change) rounds the price down, to the coin below, never up. */
+    public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack, double markup,
+                                      double reserve, boolean exact) {
         double stock = market.stock(c.id());
         double spare = Math.max(0, stock - Math.max(0, reserve));
         int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(spare));
         if (units < 1) return Optional.empty();
         long total = 0;
         for (int i = 0; i < units; i++) total += unit(c, stock - i, target);
-        long copper = value(cost(Math.max(1, Math.round(total * markup))));
+        long copper = value(cost(Market.charged(total * markup, exact), exact));
         int uses = (int) Math.min(MAX_LOTS, Math.floor(spare / units));
         return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
     }
 
     /** The lot a shopkeeper buys for the town, while the town wants more and its treasury can pay. */
     public static Optional<Lot> buys(Market market, Commodity c, double target, int maxStack) {
+        return buys(market, c, target, maxStack, false);
+    }
+
+    /** As above; {@code exact} (Precision's Exact Change) rounds the payout up to the next coin. */
+    public static Optional<Lot> buys(Market market, Commodity c, double target, int maxStack, boolean exact) {
         double stock = market.stock(c.id());
         double wanted = WANT * target - stock;
         int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(wanted));
         if (units < 1) return Optional.empty();
         long total = 0;
         for (int i = 0; i < units; i++) total += unit(c, stock + i, target);
-        long copper = payout(total).value();
+        long copper = payout(total, exact).value();
         long uses = Math.min(MAX_LOTS, Math.min((long) Math.floor(wanted / units), market.treasury() / copper));
         return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses));
     }
@@ -108,13 +119,18 @@ public final class ShopLots {
      * it reaches and the next one down, rounded up to the smaller coin.
      */
     public static List<Coin> cost(long copper) {
+        return cost(copper, false);
+    }
+
+    /** As {@link #cost(long)}; {@code exact} rounds down to the smaller coin instead, so the buyer never pays over. */
+    public static List<Coin> cost(long copper, boolean exact) {
         Coins.Kind[] kinds = Coins.Kind.values();
         int k = 0;
         while (k + 1 < kinds.length && kinds[k + 1].value <= copper) k++;
         long top = Math.max(1, copper / kinds[k].value);
         if (k == 0) return List.of(new Coin(kinds[0], (int) Math.min(top, COIN_STACK)));
         long rest = copper - top * kinds[k].value;
-        long low = (rest + kinds[k - 1].value - 1) / kinds[k - 1].value;
+        long low = exact ? rest / kinds[k - 1].value : (rest + kinds[k - 1].value - 1) / kinds[k - 1].value;
         if (low >= COIN_STACK) {
             top++;
             low = 0;
@@ -125,10 +141,15 @@ public final class ShopLots {
 
     /** The one stack a seller is paid for {@code copper}: the smallest kind that fits a stack, to the nearest coin. */
     public static Coin payout(long copper) {
+        return payout(copper, false);
+    }
+
+    /** As {@link #payout(long)}; {@code exact} rounds up to the next coin, so the seller is never paid under. */
+    public static Coin payout(long copper, boolean exact) {
         Coins.Kind[] kinds = Coins.Kind.values();
         int k = 0;
         while (k + 1 < kinds.length && copper > (long) COIN_STACK * kinds[k].value) k++;
-        long n = Math.round((double) copper / kinds[k].value);
+        long n = exact ? (copper + kinds[k].value - 1) / kinds[k].value : Math.round((double) copper / kinds[k].value);
         return new Coin(kinds[k], (int) Math.max(1, Math.min(COIN_STACK, n)));
     }
 

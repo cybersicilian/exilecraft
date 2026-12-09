@@ -221,6 +221,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         }
         List<ItemStack> taken = new ArrayList<>();
         WorkshopCraft.take(r, sources, false, who::receive, taken::add);
+        player.ifPresent(p -> com.cybersicilian.exile_core.skills.Precision.spareBatch(p, d.id(), taken, who::receive));   // Measure Twice
         double seconds = Workshop.workSeconds(r.seconds(), w, d.speedPerKind(), d.minTimeFactor())
                 * Workshop.timeFactor(w, r.needs(), d.boosts());
         if (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player.get(), id))) seconds /= 2;

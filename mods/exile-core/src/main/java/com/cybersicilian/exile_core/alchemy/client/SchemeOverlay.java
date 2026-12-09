@@ -37,7 +37,7 @@ import net.minecraft.world.phys.HitResult;
  * curdles as blots near their true size; the queued path as one ink line, red where it would cross a curdle, with a cross
  * where it ends; and the flask. Potion Craft's
  * conveniences (Ian: "nice to use"): the effect you're steering for shows its field, inked solid once the bellows
- * would brew it; icons nearest the bottle lie on top; what's in your hand shows as a ghost before you use it ({@link SchemeHand}); the effect the bellows would
+ * would brew it; icons nearest the bottle win the room and the ones they would hide shrink to ink dots (#2109); what's in your hand shows as a ghost before you use it ({@link SchemeHand}); the effect the bellows would
  * brew hangs on a parchment tag under the sheet with the bellows' pumps; depth is a glass tube at the left, shown only
  * while it matters ({@link SchemeDepth}, #1219). On a fresh pot your bookmarks for its base hang as tags above (#1220).
  */
@@ -67,6 +67,8 @@ public final class SchemeOverlay {
     private static final int MAX_MARKS = 4;
     /** Map units (squared) within which the nearest known effect is the one the depth tab lines up with. */
     private static final float STEER_NEAR = 9f;
+    /** Chart pixels two full icons keep between their centres (a 16 px icon may lap its frame by 3). */
+    private static final int CLEAR_GAP = ICON - 3;
 
     private static final Map<String, ResourceLocation> ICONS = new HashMap<>();
 
@@ -181,20 +183,54 @@ public final class SchemeOverlay {
             }
         });
         if (queued[0]) g.blit(CROSS, end[0] - CROSS_SIZE / 2, end[1] - CROSS_SIZE / 2, 0f, 0f, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE);
-        // known effects, farthest from the bottle first, so where it is stays on top when icons crowd
+        icons(g, v, p, remembered, steering);
+        return new Brew(label, labelKind, steerZ, ghost[0]);
+    }
+
+    /**
+     * Known effects (#2109). Nearest the bottle first, each gets its full icon unless one already placed would hide
+     * it; a crowded-out one stays on the map as an inked dot, so the whole map still shows where every known effect
+     * lies while the icons around the bottle all read. The one being steered for always gets its icon. Icons draw
+     * farthest first, so what overlaps at the edges lies under the nearer ones.
+     */
+    private static void icons(GuiGraphics g, CauldronView v, SchemeChart.Plot p, Set<String> remembered, int steering) {
+        int[] n = v.nodes();
+        String[] ids = v.nodeIds();
         List<Integer> known = new ArrayList<>();
         for (int i = 0, k = 0; i + CauldronView.NODE - 1 < n.length; i += CauldronView.NODE, k++) {
             if (k < ids.length && !ids[k].isEmpty()) known.add(k);
         }
-        known.sort(Comparator.comparingDouble((Integer k) -> -Math.hypot(n[k * CauldronView.NODE] / 100f - v.markerX(),
-                n[k * CauldronView.NODE + 1] / 100f - v.markerY())));
+        Comparator<Integer> near = Comparator.comparingDouble((Integer k) -> Math.hypot(
+                n[k * CauldronView.NODE] / 100f - v.markerX(), n[k * CauldronView.NODE + 1] / 100f - v.markerY()));
+        known.sort(near);
+        if (steering >= 0 && known.remove((Integer) (steering / CauldronView.NODE))) known.addFirst(steering / CauldronView.NODE);
+        List<Integer> placed = new ArrayList<>();
         for (int k : known) {
+            int i = k * CauldronView.NODE, x = p.x(n[i] / 100f), y = p.y(n[i + 1] / 100f);
+            boolean free = true;
+            for (int o : placed) {
+                int j = o * CauldronView.NODE;
+                if (Math.max(Math.abs(p.x(n[j] / 100f) - x), Math.abs(p.y(n[j + 1] / 100f) - y)) < CLEAR_GAP) {
+                    free = false;
+                    break;
+                }
+            }
+            if (free) placed.add(k);
+            else dot(g, x, y);
+        }
+        placed.sort(near.reversed());
+        for (int k : placed) {
             int i = k * CauldronView.NODE, x = p.x(n[i] / 100f), y = p.y(n[i + 1] / 100f);
             g.blit(iconFor(ids[k], n[i + 4]), x - 8, y - 8, 0f, 0f, ICON, ICON, ICON, ICON);
             if (n[i + 5] == 1) g.blit(SEAL, x + 2, y + 2, 0f, 0f, 8, 8, 8, 8);
             else if (remembered.contains(ids[k])) tick(g, x + 6, y - 4);   // inked in: you've brewed it before
         }
-        return new Brew(label, labelKind, steerZ, ghost[0]);
+    }
+
+    /** A known effect crowded out by nearer icons: an ink dot on a speck of paper. */
+    private static void dot(GuiGraphics g, int x, int y) {
+        g.fill(x - 2, y - 2, x + 2, y + 2, SchemeChart.PAPER);
+        g.fill(x - 1, y - 1, x + 1, y + 1, SchemeChart.INK);
     }
 
     /** Curdle blots at the drawn size nearest their true one; faint when keyed to a reagent this brew lacks. */
