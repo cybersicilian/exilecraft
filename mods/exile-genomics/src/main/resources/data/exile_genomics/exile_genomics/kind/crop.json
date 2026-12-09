@@ -23,6 +23,13 @@
         {"id": "frost_hardy", "dominance": 2, "traits": ["frost_hardy"]},
         {"id": "drought_hardy", "dominance": 2, "traits": ["drought_hardy"]}
       ]
+    },
+    {
+      "id": "flavor",
+      "alleles": [
+        {"id": "bland", "dominance": 1},
+        {"id": "savoury", "dominance": 2, "traits": ["savoury"]}
+      ]
     }
   ],
   "vigor": {"yield": 0.4, "growth": 0.25},
@@ -30,10 +37,17 @@
     {"weights": {
       "yield": {"fair": 0.86, "bountiful": 0.06, "meagre": 0.08},
       "growth": {"steady": 0.86, "brisk": 0.06, "sluggish": 0.08},
-      "hardiness": {"tender": 1.0}
+      "hardiness": {"tender": 1.0},
+      "flavor": {"bland": 0.92, "savoury": 0.08}
     }},
     {"warmth": ["freezing", "cold"], "weights": {"hardiness": {"tender": 0.7, "frost_hardy": 0.3}}},
     {"wetness": ["dry"], "weights": {"hardiness": {"tender": 0.7, "drought_hardy": 0.3}}}
   ],
-  "exclude_namespaces": ["mysticalagriculture", "mysticalagradditions"]
+  "exclude_namespaces": ["mysticalagriculture", "mysticalagradditions"],
+  "mutations": [
+    {"parents": ["minecraft:wheat", "pamhc2crops:pammilletcrop"], "child": "pamhc2crops:pamsorghumcrop",
+     "chance": 0.1, "conditions": ["warmth:hot", "wetness:dry"]},
+    {"parents": ["minecraft:wheat", "pamhc2crops:pamryecrop"], "child": "pamhc2crops:pamquinoacrop",
+     "chance": 0.1, "conditions": ["warmth:cold"]}
+  ]
 }

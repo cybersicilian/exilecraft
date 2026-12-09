@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.genome.Allele;
 import com.cybersicilian.exile.rules.genome.AllelePair;
 import com.cybersicilian.exile.rules.genome.Gene;
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile.rules.genome.Mutation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
@@ -43,4 +44,13 @@ public final class GenomeCodecs {
             Codec.STRING.fieldOf("id").forGetter(Gene::id),
             ALLELE.listOf().fieldOf("alleles").forGetter(Gene::alleles)
     ).apply(i, Gene::new));
+
+    /** {@code {"parents": [a, b], "child": c, "chance": 0.1, "conditions": ["warmth:hot"]}} (#1013). */
+    public static final Codec<Mutation> MUTATION = RecordCodecBuilder.create(i -> i.group(
+            Codec.STRING.listOf().validate(l -> l.size() == 2 ? com.mojang.serialization.DataResult.success(l)
+                    : com.mojang.serialization.DataResult.error(() -> "a mutation has two parents: " + l)).fieldOf("parents").forGetter(m -> List.of(m.parentA(), m.parentB())),
+            Codec.STRING.fieldOf("child").forGetter(Mutation::child),
+            Codec.DOUBLE.fieldOf("chance").forGetter(Mutation::chance),
+            Codec.STRING.listOf().optionalFieldOf("conditions", List.of()).forGetter(Mutation::conditions)
+    ).apply(i, (parents, child, chance, conditions) -> new Mutation(parents.get(0), parents.get(1), child, chance, conditions)));
 }

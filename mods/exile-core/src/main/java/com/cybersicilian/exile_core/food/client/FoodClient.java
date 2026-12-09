@@ -59,6 +59,8 @@ public final class FoodClient {
     static void onTooltip(ItemTooltipEvent event) {
         FoodStamp stamp = event.getItemStack().get(ExileFood.STAMP.get());
         Minecraft mc = Minecraft.getInstance();
+        if (event.getItemStack().has(ExileFood.SAVOURY.get()))   // a savoury crop (#1014)
+            event.getToolTip().add(Component.translatable("exile_core.food.savoury").withStyle(ChatFormatting.GOLD));
         if (stamp == null || mc.level == null) return;
         Spoilage.Stage stage = stamp.stage(FoodStacks.today(mc.level));
         ChatFormatting colour = switch (stage) {

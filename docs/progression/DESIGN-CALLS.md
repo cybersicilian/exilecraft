@@ -11308,3 +11308,9 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 1. **The rosters are pack mobs chosen by verb, not the five named guardians.** Upper halls: Quark's forgotten walks, the vex phases through walls, Friends&Foes' illusioner blinks and casts, a drowned carries a Cast Key. Deep halls: Ender Zoology's fallen knight and Goety's haunted armor in plate, Iron's necromancer and pyromancer casting, and the same key carrier. The Slag Thrall and the rest stay in #56 until they have art; each would replace the pack mob that holds its verb.
 2. **The key carrier is 1 guardian in 20, and its key always drops.** It holds the Cast Key in plain sight, so the player knows which one to chase. Tune the weight in `foundry_spawns/*.json` if vaults open too easily.
 3. **No harder roster after the Second Starfall yet.** The world doesn't record that event; `deep_act8` waits on #1198.
+
+## The flavor gene: savoury produce, one grade (2026-12-09, agent defaults, #1014)
+
+1. **One gene, two alleles: savoury (dominant) and bland (wild).** Landraces are 8% savoury everywhere. A fourth gene thins the hybrid-vigor share of crosses that agree on flavor (three differing genes of four is 0.75, not 1.0); crossing a savoury line back in restores it.
+2. **Savoury is a mark on the produce, not its genome.** Exile Core's `exile_core:savoury` component, stamped by Exile Genomics at harvest, so Core reads it without knowing genes. Savoury and bland produce don't stack together, which is the point of sorting a harvest.
+3. **One grade when at least half the ingredients are savoury,** capped at the top grade, at the Cook's Table and in handwork. Furnaces, the crafting grid, Create's mixer, the curing rack and tiered work don't see their inputs at grading and are left for a follow-up.

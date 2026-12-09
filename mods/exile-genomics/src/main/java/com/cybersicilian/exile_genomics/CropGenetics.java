@@ -34,7 +34,8 @@ public final class CropGenetics {
     public static final TagKey<Block> NO_GENES = TagKey.create(Registries.BLOCK, id("no_genes"));
     public static final TagKey<Item> CLONAL = TagKey.create(Registries.ITEM, id("clonal"));
     /** The stats and traits the crop kind's alleles name (data/exile_genomics/exile_genomics/kind/crop.json). */
-    public static final String YIELD = "yield", GROWTH = "growth", FROST_HARDY = "frost_hardy", DROUGHT_HARDY = "drought_hardy";
+    public static final String YIELD = "yield", GROWTH = "growth", FROST_HARDY = "frost_hardy", DROUGHT_HARDY = "drought_hardy",
+            SAVOURY = "savoury";
 
     private CropGenetics() {}
 

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_genomics;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.genome.Gene;
 import com.cybersicilian.exile.rules.genome.GeneSet;
+import com.cybersicilian.exile.rules.genome.Mutation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
@@ -25,8 +26,11 @@ import net.minecraft.resources.ResourceLocation;
  *                  rule whose bands match the place replaces the weights of the genes it names
  * @param excludeNamespaces mods whose organisms of this kind carry no genes (resource crops that make ore essence:
  *                  multiplying them would break the finite world)
+ * @param mutations species crosses that can make a new species (#1013, {@link CropMutations}); conditions are
+ *                  {@code warmth:<band>}, {@code wetness:<band>} and {@code soil:<block id>}
  */
-public record GenomeKind(List<Gene> genes, Map<String, Double> vigor, List<LandraceRule> landraces, List<String> excludeNamespaces) {
+public record GenomeKind(List<Gene> genes, Map<String, Double> vigor, List<LandraceRule> landraces, List<String> excludeNamespaces,
+                         List<Mutation> mutations) {
     public static final ResourceKey<Registry<GenomeKind>> REGISTRY =
             ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(ExileGenomics.MODID, "kind"));
     public static final ResourceKey<GenomeKind> CROP =
@@ -49,7 +53,8 @@ public record GenomeKind(List<Gene> genes, Map<String, Double> vigor, List<Landr
             GenomeCodecs.GENE.listOf().fieldOf("genes").forGetter(GenomeKind::genes),
             Codec.unboundedMap(Codec.STRING, Codec.DOUBLE).optionalFieldOf("vigor", Map.of()).forGetter(GenomeKind::vigor),
             LandraceRule.CODEC.listOf().optionalFieldOf("landraces", List.of()).forGetter(GenomeKind::landraces),
-            Codec.STRING.listOf().optionalFieldOf("exclude_namespaces", List.of()).forGetter(GenomeKind::excludeNamespaces)
+            Codec.STRING.listOf().optionalFieldOf("exclude_namespaces", List.of()).forGetter(GenomeKind::excludeNamespaces),
+            GenomeCodecs.MUTATION.listOf().optionalFieldOf("mutations", List.of()).forGetter(GenomeKind::mutations)
     ).apply(i, GenomeKind::new));
 
     public GenomeKind {
@@ -57,6 +62,7 @@ public record GenomeKind(List<Gene> genes, Map<String, Double> vigor, List<Landr
         vigor = Map.copyOf(vigor);
         landraces = List.copyOf(landraces);
         excludeNamespaces = List.copyOf(excludeNamespaces);
+        mutations = List.copyOf(mutations);
     }
 
     public GeneSet set() {

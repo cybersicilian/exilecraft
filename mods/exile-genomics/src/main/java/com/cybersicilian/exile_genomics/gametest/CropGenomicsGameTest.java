@@ -45,8 +45,13 @@ public final class CropGenomicsGameTest {
     private CropGenomicsGameTest() {}
 
     static Genome line(String species, String yield, String growth, String hardiness) {
+        return line(species, yield, growth, hardiness, "bland");
+    }
+
+    /** A true-bred line in every gene, flavor (#1014) too. */
+    static Genome line(String species, String yield, String growth, String hardiness, String flavor) {
         return new Genome(species, Map.of("yield", AllelePair.twice(yield), "growth", AllelePair.twice(growth),
-                "hardiness", AllelePair.twice(hardiness)));
+                "hardiness", AllelePair.twice(hardiness), "flavor", AllelePair.twice(flavor)));
     }
 
     static GeneSet set(GameTestHelper h) {
@@ -93,11 +98,12 @@ public final class CropGenomicsGameTest {
     public static void twoTrueLinesSideBySideGiveTheirHybrid(GameTestHelper h) {
         GeneSet set = set(h);
         Genome gold = line("minecraft:wheat", "bountiful", "steady", "tender");
-        Genome swift = line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+        Genome swift = line("minecraft:wheat", "fair", "brisk", "frost_hardy", "savoury");
         BlockPos a = ripe(h, new BlockPos(1, 2, 1), Blocks.WHEAT, gold);
         ripe(h, new BlockPos(2, 2, 1), Blocks.WHEAT, swift);
         Genome hybrid = new Genome("minecraft:wheat", Map.of("yield", AllelePair.of("bountiful", "fair"),
-                "growth", AllelePair.of("steady", "brisk"), "hardiness", AllelePair.of("tender", "frost_hardy")));
+                "growth", AllelePair.of("steady", "brisk"), "hardiness", AllelePair.of("tender", "frost_hardy"),
+                "flavor", AllelePair.of("bland", "savoury")));
         // Ripe wheat drops 0-3 bonus seeds, so harvest until some come (each time from the gold line again).
         int seeds = 0;
         for (int tries = 0; tries < 10 && seeds == 0; tries++) {

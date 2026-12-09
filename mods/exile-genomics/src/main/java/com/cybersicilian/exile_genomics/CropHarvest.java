@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.genome.Gene;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.food.ExileFood;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -43,6 +44,10 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  *   back the seed it was grown from.</li>
  *   <li><b>Replant.</b> The crop left standing (RightClickHarvest keeps it, at age 0) grows on from the first seed,
  *   the one RightClickHarvest takes back, so replanting a hybrid does not keep the hybrid.</li>
+ *   <li><b>Flavor.</b> A ripe crop showing the savoury flavor gene stamps its produce savoury (Exile Core's
+ *   {@code exile_core:savoury}), which grades a dish of it higher (#1014).</li>
+ *   <li><b>Mutation.</b> A ripe seed crop beside a crop of another species may also give a seed of a third
+ *   ({@link CropMutations}, #1013).</li>
  *   <li><b>Farming XP.</b> The first harvest of each true-bred line that isn't wild pays Farming XP.</li>
  * </ul>
  */
@@ -75,8 +80,14 @@ public final class CropHarvest extends LootModifier {
         boolean backcross = mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer bp && CropPerks.backcrosses(bp);
         Result r = harvest(set.get(), genome.get(), mature, CropGenetics.clonal(seed), seed, CropPerks.fathers(level, pos, state),
                 loot, level.random, backcross);
+        if (mature && set.get().has(genome.get(), CropGenetics.SAVOURY))   // savoury produce grades a dish higher (#1014)
+            for (ItemStack s : r.loot())
+                if (!s.is(seed) || CropGenetics.clonal(seed)) s.set(ExileFood.SAVOURY.get(), net.minecraft.util.Unit.INSTANCE);
         PlantedGenes.clearPollen(level, pos);   // hand-brushed pollen serves one harvest
         r.firstSeed().ifPresent(g -> PlantedGenes.put(level, pos, g));
+        if (mature && !CropGenetics.clonal(seed))   // beside another species, a seed of a third (#1013)
+            CropMutations.roll(level, pos, set.get(), genome.get(), CropMutations.table(level), CropGenetics.random(level.random))
+                    .ifPresent(r.loot()::add);
         if (mature) PinnedPackets.harvested(level, pos, state, seed, r.firstSeed());   // a pinned packet replants it
         if (mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p && !(p instanceof FakePlayer))
             payTrueLine(p, set.get(), genome.get());

@@ -289,7 +289,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         // the whole cooking time, as the table kept it alone: the hub adds the courier's walk and takes nothing off
         int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
         dishes.add(new Dish(r.id(), station.at(), Dish.job(worldPosition, station.at(), station.kind(), cookTicks),
-                player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), cookingLevel,
+                Cooking.withFlavor(player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), used),   // savoury crops (#1014)
+                cookingLevel,
                 com.cybersicilian.exile_core.food.GrownWhere.total(used),
                 com.cybersicilian.exile_core.contamination.LandContamination.total(used),
                 Characters.idOf(who.body()), player.isEmpty()));

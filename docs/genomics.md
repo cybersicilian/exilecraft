@@ -8,17 +8,19 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **The rules** (pure Java, tested): `libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/genome/`.
   `Allele`, `Gene`, `AllelePair`, `Genome`, `GeneSet` (stats, traits, hybrid vigor, true-bred), `Breeding` (Punnett
   odds, offspring), `BreedingSheet` (a cross's numbers for the Breeding page: per-gene odds, the chance each allele
-  shows, expected vigor, the chance of a true-bred child), `Landrace` (alleles by place), `MutationLuck` (the bad-luck
-  floor, for the mutations to come). Tests: `GenomeTest`, `BreedingSheetTest`. They ship in Exile Core's jar like every rule.
+  shows, expected vigor, the chance of a true-bred child), `Landrace` (alleles by place), `Mutation` and `MutationLuck` (species
+  crosses and their bad-luck floor). Tests: `GenomeTest`, `BreedingSheetTest`. They ship in Exile Core's jar like every rule.
 - **The mod**: `mods/exile-genomics` (`exile_genomics`, needs Exile Core).
   - `GenomeKind`: a datapack registry, synced to clients, one file per bred kind:
     `data/exile_genomics/exile_genomics/kind/crop.json` holds the crop genes, vigor, landrace weights and the
-    namespaces that carry no genes.
+    namespaces that carry no genes, and the `mutations` table (#1013).
   - `CropGenetics`: what counts as a bred crop, the seed item, clonal crops, landraces, planting.
   - `PlantedGenes`: a chunk attachment, so a planted crop (a block with no block entity) keeps its genome.
   - `CropEvents`: planting records the seed's genome, growth follows the growth stat, and the hardiness traits are
     installed into Exile Core's `ExileServices.cropTraits()` (Core's `FieldWater` asks them for frost and dry fields).
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
+  - `CropMutations`: species crosses (#1013): the conditions met where a crop grows, the tries per field (a chunk
+    attachment), and the mutant seed. `gametest/CropMutationGameTest` checks the floor and an unmet condition.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
   - Seed packets and bee boxes are holders (docs/holders.md): the items in `ExileGenomics`, their data in
     `data/exile_genomics/exile_core/holder/`, `SeedLines` (the loupe's note on each packet line) and
@@ -33,6 +35,7 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 | Yield | bountiful > fair (wild) > meagre | x1.5 / x1 / x0.75 of a ripe crop's produce |
 | Growth | brisk > steady (wild) > sluggish | grows x1.5 / x1 / x0.7 as fast |
 | Hardiness | frost-hardy = drought-hardy > tender (wild) | grows through frost / grows unwatered in a dry place |
+| Flavor | savoury > bland (wild) | its produce is savoury: a dish at least half savoury grades one higher (#1014) |
 
 - **Where alleles come from.** Seed with no genes is a *landrace* of the place it's planted: mostly wild, a few
   bountiful or brisk, and frost hardiness in cold places, drought hardiness in dry ones. Your first varieties come
@@ -40,6 +43,12 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **Crossing.** Each seed of a ripe seed crop is a child of the crop and one of the same-species crops beside it
   (north, south, east, west), or of itself when it stands alone. Plant two lines in a checkerboard and every seed is
   their cross. Keep a line pure by planting it on its own.
+- **Mutations (#1013).** A ripe seed crop beside a crop of another species may give one seed of a third species,
+  when the crop kind's `mutations` table lists the pair and every condition holds: `warmth:<band>` and
+  `wetness:<band>` (the climate where the crop grows, its glass room's when it stands in one) and `soil:<block id>`.
+  Each miss in a field raises the next try's chance there by the base chance, so a 10% mutation comes by the tenth
+  harvest. The mutant seed carries the parents' offspring genes. Today: wheat beside millet, hot and dry, gives
+  sorghum; wheat beside rye, cold, gives quinoa (both 10%).
 - **True-bred lines** (both alleles the same in every gene) come up the same from their own seed.
 - **Hybrid vigor.** Every gene whose two alleles differ adds a share of +40% yield and +25% growth. A cross of two
   true lines that differ in every gene is fully vigorous, and it shows the dominant traits of both. Its saved seed
@@ -56,6 +65,10 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **Bees too (#804).** The loupe reads Complicated Bees' genome the same way (`BeeGenes`, reached by name): species
   first, then each gene in the mod's own words, carried genes at Farming 30, true-bred at 60. The analyzer and
   autolyzer are cut. Bees keep their own genome until #810 joins them to this one.
+- **Flavor (#1014).** A ripe crop showing savoury stamps its produce `exile_core:savoury` (clonal crops: the
+  tubers themselves); the tooltip says so. At the Cook's Table and in handwork, a dish whose ingredients are at least
+  half savoury grades one higher (`Cooking.withFlavor`, `Cuisine.flavorGrades`); furnaces, the crafting grid and
+  Create's mixer don't read it yet. Savoury and bland produce don't stack together. Landraces are 8% savoury.
 - **Farming XP.** The first harvest of each new true-bred line that isn't wild.
 - **Not for resource crops.** Mystical Agriculture's and Agradditions' crops carry no genes (`exclude_namespaces`),
   so genes never multiply ore essence. Torchflowers carry none (`#exile_genomics:no_genes`).
@@ -111,8 +124,6 @@ Next.
 - #2713 farmhands replant from pinned packets
 - #2715 bees in a bee box are still discovered
 - #1012 the Ledger's Breeding page (odds before you plant; its model, `BreedingSheet`, is in the rules)
-- #1013 crop mutations (new crops from crosses, with the bad-luck floor)
-- #1014 a flavor gene that feeds dish quality
 - #1015 the Farming skill's breeding perks and the Farming 99 seed-saving unlock
 - #1016 the in-world check at the next boot
 - #54 bees, trees and livestock on the same genome

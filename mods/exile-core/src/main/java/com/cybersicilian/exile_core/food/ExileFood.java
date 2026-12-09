@@ -70,6 +70,14 @@ public final class ExileFood {
                     .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
     /**
+     * A crop's produce that tastes better (#1014): stamped by Exile Genomics when the crop shows the savoury flavor gene;
+     * a dish with savoury ingredients grades higher ({@link Cooking#withFlavor}).
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> SAVOURY =
+            COMPONENTS.registerComponentType("savoury", b -> b.persistent(com.mojang.serialization.Codec.unit(net.minecraft.util.Unit.INSTANCE))
+                    .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
+
+    /**
      * The mercury and arsenic a food carries out of smog ({@link GrownWhere}, #2385). Read by #981 for the body, the tell
      * and the cure; tainted stacks merge keeping the worse load ({@link FoodStacks}).
      */

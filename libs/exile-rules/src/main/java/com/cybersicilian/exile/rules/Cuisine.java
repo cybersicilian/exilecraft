@@ -85,6 +85,19 @@ public final class Cuisine {
         return Math.max(0, Math.min(cfg.maxGrade(), whole));
     }
 
+    /**
+     * Better taste raises a dish's quality (#1014, design doc 05): one grade more when at least half the ingredients
+     * that went in are savoury (a crop showing Exile Genomics' savoury flavor gene), none otherwise.
+     */
+    public static int flavorGrades(int savoury, int ingredients) {
+        return savoury > 0 && savoury * 2 >= ingredients ? 1 : 0;
+    }
+
+    /** A rolled grade with the ingredients' flavor added, still at most the top grade. */
+    public static int withFlavor(int grade, int savoury, int ingredients, FoodConfig cfg) {
+        return Math.max(0, Math.min(cfg.maxGrade(), grade + flavorGrades(savoury, ingredients)));
+    }
+
     /** "More nutrients from the same ingredients": a dish's nutrient share at a grade (1.0 at grade 0). */
     public static double gradeQuality(int grade, FoodConfig cfg) {
         return 1.0 + cfg.nutrientsPerGrade() * Math.max(0, Math.min(cfg.maxGrade(), grade));
