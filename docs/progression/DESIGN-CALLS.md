@@ -10576,3 +10576,60 @@ experimental stereo-only Vorbis encoder (positional sounds must be mono). Themes
   Champion 3, lead 4) and never fall; a rank's power is used only while the character keeps its standing (defaults 0,
   20, 45, 70). Standing is per character (`Characters.id`), -100 to 100. The Hollowed are sworn to first (kinship,
   defector, bargain); the sworn are spared by their bands. The Vigil's mark shows only to its ranks or the law's inquiry.
+
+## The Crown's and the Starwatch's order beats (#2113, #2115, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The lead rank is the ask's yes.** A new R8 title `LEAD` (core rank 4: Hand of the Crown, the Provost's voice) is
+  given only by the band-V ask's ending that sides with the faction. Declining the ask costs the house's standing and
+  leaves the character at Champion or Keeper of the Charts.
+- **The asks by each faction's verb.** The Crown's: hold its seat town at Afterlight (Defend) or decline by word
+  (Deliver a warning). The Watch's: chart the stars in their places from the far ring (Read) or decline by word. Two
+  verbs, two approaches each, as the Director's checks want.
+- **The log moves core standing, not only deeds.** Publishing (Deliver the proof to a neighbouring or rival ruler,
+  `BETRAYER_EXPOSED`) raises the Hollowed's standing 10 and lowers the Vigil's 10; burying it (Take it from the seat's
+  archive, `PROOF_BURIED`) does the reverse. The Hollowed and the Vigil are no houses in the realm ledger, so an
+  order ending carries a `standing` map by core faction id (`OrderBeats.End.standing`, looked up by ending key); the
+  Legends standing wiring reads it.
+- **The Crown's crisis stays the Director's.** Band IV is whatever crisis the Director chose for the Crown's house
+  from its realm ledger (a succession or court faction when it has one); the order file does not narrow it.
+
+## The Hollowed's and the Vigil's order beats, and the Vigil's cells (#2117, #2119, 2026-12-09)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **The Muster rides on another realm's town.** Band II's raid target is the most peopled town of a rival's realm
+  (else the nearest other house's: the `foe` pick). Two roads, both costing Crown standing: ride with the band
+  (Escort the levy on the town: Crown -15, the town's lord's house loses standing) or herald the muster at Hearthwatch
+  (Deliver the warning to its lord: Crown -5), as the calendar's "a town at odds with them is heralded a muster".
+- **The Wither moves core standing.** Freeing the bound star raises the Hollowed's 20 and lowers the Starwatch's 10;
+  keeping it bound does the reverse for both and raises the Crown's 5. Leading the Hollowed home to a town or into the
+  Dark Realm both make the character the Warlord's hand (`LEAD`); home raises the Crown's standing, the dark lowers it.
+- **The Vigil's member is a cadet.** The letter's sender, and the cell whose secret band II keeps, is a living member
+  of another house who is not its ruler (the `cadet` pick), so a member passes as anyone. Keeping the secret (Take the
+  cell's papers before the reeve) makes the character Keeper of a cell; confessing it (Deliver the proof to the ruler)
+  exposes the member, costs the Vigil 25 and gives no rank. The shot's charge makes the Ringer (`LEAD`); warning a
+  ruler instead costs the Vigil 30.
+- **Cells by seed, one town in three.** `order/VigilCells` plans a world's cells from its towns and a seed: hamlets
+  hide none; of villages and larger, one in three holds a cell (at least one per world), with a member per 25
+  residents, two to five, as resident slots. A letter's rumour chain runs from a gossip in the character's town, at
+  most one more in a town nearer the cell, to the cell's first member. Nothing is saved but the seed.
+
+## Fish in planned water, and other mods' fish on Tide (2026-12-09)
+
+Ian asked to explore Tide Extra Compatibility and to make sure fish reach the expanded rivers; he chose by card to
+port its files for our mods rather than ship the jar. Defaults under README rule 10; Ian can overrule any.
+
+- **Stream and lake fish swim, not only bite.** The drainage plan's water lies in land biomes, so Tide's 20 river
+  spawn entries are added to every land biome (Frontier's `fresh_spawns/`), and Tide fish may spawn above sea level in
+  surface water (Tide fork change 16). Each fish's own conditions still decide which fish, so a temperate brook holds
+  temperate fish.
+- **"River" fish come up in big water.** Sturgeon and mooneye bite in a river biome or where the water round the hook
+  is wide and deep (a planned river, a lake): lake sturgeon and mooneye are real lake fish too.
+- **One catch per animal.** Only fish whose item the pack keeps are ported: both squid mods' squid and Crabber's
+  Delight's crab are hidden; Naturalist's catfish was deduped for Tide's; Naturalist's bass stays a mob, and Tide's
+  two basses are the catch (rule 1). The C&C clam's journal stub is dropped (the journal is off).
+- **Placed by our world.** Koi and the C&C river clam also in the temperate, warm and wet regions (ponds and slow
+  streams); flying fish in warm seas and the barrier reef; bluefish also in the Boundary Seas; the Undergarden's
+  gwibling is a cave fish for the Fishing gates (Fishing 10), not open water.

@@ -12,6 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * A core faction's authored beats (docs/factions.md § The order lines, #2111): one per act band, written once, with
@@ -46,12 +47,19 @@ public record OrderBeats(String faction, int crisisBand, List<Spec> beats) {
     public record Step(Verb verb, Role target, Carry carry, Optional<Role> with) {
     }
 
-    /** One road out of a beat's choice. */
-    public record End(String key, List<Step> steps, List<Act> deeds, List<Gift> rewards) {
+    /**
+     * One road out of a beat's choice. {@code standing} is how it moves the character's standing with core factions
+     * (by faction id, {@code legends/core_factions/}), the ones its deeds touch that are no house in the ledger:
+     * publishing the Starwatch's log raises the Hollowed's and lowers the Vigil's, burying it the reverse.
+     */
+    public record End(String key, List<Step> steps, List<Act> deeds, List<Gift> rewards,
+                      Map<String, Integer> standing) {
         public End {
             steps = List.copyOf(steps);
             deeds = List.copyOf(deeds);
             rewards = List.copyOf(rewards);
+            standing = Map.copyOf(standing);
+            if (standing.containsValue(0)) throw new IllegalArgumentException(key + " moves a standing by 0");
         }
     }
 
@@ -90,6 +98,14 @@ public record OrderBeats(String faction, int crisisBand, List<Spec> beats) {
         return "story.order." + faction + "." + beat;
     }
 
+    /** The core-faction standing an ending moves, by its full key ({@code story.order.starwatch.log.publish}). */
+    public Map<String, Integer> standing(String ending) {
+        for (Spec s : beats) {
+            for (End e : s.choice()) if (key(s.key() + "." + e.key()).equals(ending)) return e.standing();
+        }
+        return Map.of();
+    }
+
     /** Reads a faction's order file. */
     public static OrderBeats parse(String json) {
         Map<String, Object> o = obj(Json.parse(json), "order file");
@@ -109,8 +125,13 @@ public record OrderBeats(String faction, int crisisBand, List<Spec> beats) {
         List<End> choice = new ArrayList<>();
         for (Object e : list(b, "choice")) {
             Map<String, Object> m = obj(e, "ending");
+            Map<String, Integer> standing = new TreeMap<>();
+            Object s = m.get("standing");
+            if (s != null) {
+                obj(s, "standing").forEach((f, d) -> standing.put(f, d instanceof Number n ? n.intValue() : 0));
+            }
             choice.add(new End(str(m, "key"), steps(m), list(m, "deeds").stream().map(d -> act(obj(d, "deed")))
-                    .toList(), gifts(m)));
+                    .toList(), gifts(m), standing));
         }
         return new Spec(num(b, "band", 0), str(b, "key"), cast, steps(b), gifts(b), choice);
     }

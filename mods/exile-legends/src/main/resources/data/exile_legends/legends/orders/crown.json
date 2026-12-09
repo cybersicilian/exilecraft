@@ -1,5 +1,5 @@
 {
-  "_comment": "The Crown's order line (#2111 mechanism, #2113 content; docs/factions.md § The order lines). Draft beats; the Director's crisis is band IV. Roles are cast per world by picks (story/OrderCast).",
+  "_comment": "The Crown's order line (#2111 mechanism, #2113 content; docs/factions.md § The order lines). Five bands: I the count, II the seal (Act 4), III the levy, IV the Director's crisis for the Crown's house (its succession or court, from the realm ledger), V the Crown's ask at Afterlight. Ranks: Friend of the Crown (I), Warden of a road (II), Champion of the Crown (III), Hand of the Crown (V, holding with the Crown). Roles are cast per world by picks (story/OrderCast).",
   "faction": "crown",
   "crisis_band": 4,
   "beats": [
@@ -9,7 +9,7 @@
       "steps": [{"verb": "TALK", "target": "LIEGE"}],
       "rewards": [{"kind": "title", "rank": "FRIEND"}],
       "choice": [
-        {"key": "swear", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "PETITION"}],
+        {"key": "swear", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "PETITION", "with": "TOWN"}],
          "deeds": [{"kind": "PETITION_CARRIED", "subject": "TOWN", "object": "HOUSE"}]},
         {"key": "charter", "steps": [{"verb": "REACH", "target": "PLACE"}],
          "rewards": [{"kind": "place", "of": "PLACE"}]}
@@ -29,12 +29,13 @@
     },
     {
       "band": 5, "key": "ask",
-      "cast": {"LIEGE": ["ruler", "patron"], "PLACE": ["far"]},
+      "cast": {"LIEGE": ["ruler", "patron"], "TOWN": ["home", "town"]},
       "steps": [{"verb": "TALK", "target": "LIEGE"}],
       "choice": [
-        {"key": "heed", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "WARNING"}],
-         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}]},
-        {"key": "refuse", "steps": [{"verb": "REACH", "target": "PLACE"}],
+        {"key": "hold", "steps": [{"verb": "DEFEND", "target": "TOWN"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}],
+         "rewards": [{"kind": "title", "rank": "LEAD"}]},
+        {"key": "decline", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "WARNING"}],
          "rewards": [{"kind": "standing_loss"}]}
       ]
     }
