@@ -262,6 +262,9 @@ dependencies {
     // Punchy! 3.2c (project 8aoMKplv, version UdhuOSin), as pack/mods/punchy-fpa.pw.toml: compat/punchy forwards anim/Moves
     // to punchy.api.PunchyApi behind ModList (#2883). Punchy! Moves has no Java API, so no dependency for it.
     compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
+    // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
+    // Nuclear Science's kept machines an FE face behind ModList (#2889).
+    compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
     // Complicated Bees 3.6.2 (project uhqEKIQS, version mgIcHfld; MIT), as pack/mods/complicated-bees.pw.toml: in the dev
     // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.

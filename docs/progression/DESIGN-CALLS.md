@@ -10466,6 +10466,10 @@ rotational, absent things that take an electrical signal".
 3. **Electrodynamics and Voltaic are hidden libraries.** Recipes that ran on Electrodynamics' machines move to the
    Chemist's lab and retort. Power stays FE: if Voltaic will not take FE, the answer is an adapter, never a second
    wire grid (power ladder).
+4. **On the FE grid** (Ian, 2026-12-09: "bring it into FE"). Voltaic's FE component is opt-in and Nuclear Science
+   never adds it, so Exile Core bridges it: `compat/voltaic/VoltaicFe` gives the blocks in `#exile_core:fe_bridged`
+   (extractor, radioactive processor, fallout scrubber) an FE input face, one FE to one joule at the machine's own
+   voltage. No Voltaic wire or generator is used. Voltaic's radiation system is off by config.
 
 ## One-pattern sleepers, outfit tabs and cuisine verbs (2026-12-08, agent defaults, #2193, #2152, #2191)
 

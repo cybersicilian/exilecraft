@@ -2821,3 +2821,7 @@ metafile = true
 file = "mods/dive-in.pw.toml"
 hash = "8723d56f6966e8fa4f71d3309df4c26b33eda2e81c5714df8c0e7605da50cc05"
 metafile = true
+
+[[files]]
+file = "config/voltaic-common.toml"
+hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
