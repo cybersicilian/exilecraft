@@ -97,7 +97,8 @@ in the Dissonant third phase; everything cools out over the 3 s death clip.
   so the iron vanished, and hot it showed only as flat full-bright glow. Now `skin.py` paints `heat` onto a separate
   sheet (`Skin.heat_image`), `bosses.py` writes it as `<model>_heat.png` when it has any, and `HeatSheet.Layer` (on
   every `BossGeoRenderer`) draws it emissive and translucent over the skin, per bone by the model's `GlowStrength`.
-  The glowmask keeps only what really glows.
+  The glowmask keeps only what really glows. A model that is no `GlowStrength` draws no sheet (it would stand
+  white-hot all fight), and the sheet cache clears on a resource reload (#2166).
 - **Look (2026-12-03, Ian: "the foundry keeper also looks like shit").** Kept the bones Java names; added a
   `visor` (a sooted cast plate with a brow and cheek flanges where the flat face plate was; the eyes burn through it),
   a gate and sprue stub and a parting fin on the crown, copper `*_pauldron` rims and ridges on the shoulder caps, an

@@ -17,11 +17,13 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoAnimatable;
@@ -66,6 +68,12 @@ public final class BossCracks {
             ExileFrontier.LOG.warn("Could not load the boss crack shader: {}", e.getMessage());
             shader = null;
         }
+    }
+
+    /** Forgets which skins have crack maps on a resource reload, as {@link HeatSheet} does its sheets (#2166). */
+    @SubscribeEvent
+    public static void onReload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) resources -> MAPS.clear());
     }
 
     /** The crack map beside {@code skin}, or null when the model has none. */
