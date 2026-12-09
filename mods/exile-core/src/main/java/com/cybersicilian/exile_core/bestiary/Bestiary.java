@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.bestiary.SpawnRange;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.MobLevels;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.ExplorationPerks;
 import java.util.ArrayList;
@@ -87,6 +88,18 @@ public final class Bestiary {
     }
 
     /**
+     * Studies of one creature seen in the flesh (a kill, a sketch): as {@link #study(ServerPlayer, ResourceLocation, int)},
+     * and its page then shows this one's own level ({@link MobLevels}) over the species' usual one (#242).
+     */
+    public static boolean study(ServerPlayer player, LivingEntity seen, int n) {
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(seen.getType());
+        if (!study(player, id, n)) return false;
+        MobLevels.levelOf(seen).ifPresent(lv -> BestiaryBook.of(id)
+                .ifPresent(e -> studies(player).noteLevel(ResourceLocation.parse(e.entity()), lv)));
+        return true;
+    }
+
+    /**
      * Fills an entity's whole page at once, every stage and its first, whatever the player's head or skill: what a boss
      * felled gives everyone who fought it (Ian, 2026-12-03: "beastiaries fully discovered on one defeat"). Returns false
      * when it has no page.
@@ -160,10 +173,12 @@ public final class Bestiary {
             }
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
             boolean body = shown.contains(Field.HEALTH);
+            int seenLevel = studies(p).level(e.getKey());   // the last one studied in the flesh, else the usual level
+            int level = seenLevel > 0 ? seenLevel : entry.level();
             List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
             pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
-                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
-                    com.cybersicilian.exile.rules.LevelGap.readForSkill(entry.level(), yours).ordinal(),
+                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? level : 0,
+                    com.cybersicilian.exile.rules.LevelGap.readForSkill(level, yours).ordinal(),
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
                     body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? (noted ? List.of(seenIn) : entry.habitat()) : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),

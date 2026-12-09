@@ -14,13 +14,14 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 
 /**
  * How many times a player has studied each creature, the foods they have seen it like, and (Observation's Field Notes)
- * the biome they first saw it in; kept through death.
+ * the biome they first saw it in, and the level of the last one they studied in the flesh (#242); kept through death.
  */
 public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
-    private static final String FOODS = "foods", SEEN = "seen";
+    private static final String FOODS = "foods", SEEN = "seen", LEVELS = "levels";
     private final Map<ResourceLocation, Integer> counts = new HashMap<>();
     private final Map<ResourceLocation, Set<String>> foods = new HashMap<>();
     private final Map<ResourceLocation, String> seen = new HashMap<>();
+    private final Map<ResourceLocation, Integer> levels = new HashMap<>();
 
     public int count(ResourceLocation entity) { return counts.getOrDefault(entity, 0); }
 
@@ -38,6 +39,12 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
     /** Notes where it was first seen; a later sighting changes nothing. */
     public void noteSeen(ResourceLocation entity, String biome) { seen.putIfAbsent(entity, biome); }
 
+    /** The level of the last one studied in the flesh (a kill, a sketch), or 0 when none was. */
+    public int level(ResourceLocation entity) { return levels.getOrDefault(entity, 0); }
+
+    /** Notes the level of the one just studied; the page shows it over the species' usual level. */
+    public void noteLevel(ResourceLocation entity, int level) { if (level > 0) levels.put(entity, level); }
+
     public Map<ResourceLocation, Integer> all() { return Map.copyOf(counts); }
 
     @Override
@@ -54,6 +61,9 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         CompoundTag where = new CompoundTag();
         seen.forEach((id, biome) -> where.putString(id.toString(), biome));
         tag.put(SEEN, where);
+        CompoundTag lv = new CompoundTag();
+        levels.forEach((id, n) -> lv.putInt(id.toString(), n));
+        tag.put(LEVELS, lv);
         return tag;
     }
 
@@ -62,6 +72,12 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         counts.clear();
         foods.clear();
         seen.clear();
+        levels.clear();
+        CompoundTag lv = tag.getCompound(LEVELS);
+        for (String key : lv.getAllKeys()) {
+            ResourceLocation id = ResourceLocation.tryParse(key);
+            if (id != null) noteLevel(id, lv.getInt(key));
+        }
         CompoundTag where = tag.getCompound(SEEN);
         for (String key : where.getAllKeys()) {
             ResourceLocation id = ResourceLocation.tryParse(key);
