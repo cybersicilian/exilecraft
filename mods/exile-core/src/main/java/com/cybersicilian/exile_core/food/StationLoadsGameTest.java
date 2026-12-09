@@ -20,6 +20,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -41,7 +43,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * contamination load ({@code FurnaceLoadMixin}); a potato roasted on a campfire comes off as tainted and hot as it went
  * on ({@code CampfireLoadMixin}); Twilight Forest's drying rack keeps the raw item's loads ({@code DryingRackKeepsMixin},
  * {@code -PwithTwilight}); Kaleidoscope's stockpot shares its inputs' loads over its servings, botched or not
- * ({@code StockpotBotchMixin}, {@code -PwithKaleidoscope}). The mod cases pass (skip) without their mod. The keg's cases
+ * ({@code StockpotBotchMixin}, {@code -PwithKaleidoscope}), and a skewer dipped in its syrup carries a dip's share and the
+ * fruit's own loads (#2825). The mod cases pass (skip) without their mod. The keg's cases
  * are {@code KegLoadsGameTest}. No station rounds a hot input's load away ({@code Contamination.batchShare}, #2822).
  */
 @GameTestHolder(ExileCore.MODID)
@@ -53,7 +56,7 @@ public final class StationLoadsGameTest {
     private static final double HOT = 0.6;
     private static final ResourceLocation RACK = ResourceLocation.fromNamespaceAndPath("twilightforest", "oak_drying_rack");
     private static final ResourceLocation DRYING = ResourceLocation.fromNamespaceAndPath("twilightforest", "drying");
-    private static final ResourceLocation STOCKPOT = ResourceLocation.fromNamespaceAndPath("kaleidoscopecookery", "stockpot");
+    private static final ResourceLocation STOCKPOT = ResourceLocation.fromNamespaceAndPath("kaleidoscope_cookery", "stockpot");   // the mod id has its underscore (#2825)
 
     private StationLoadsGameTest() {}
 
@@ -164,6 +167,69 @@ public final class StationLoadsGameTest {
         helper.assertTrue(GrownWhere.load(result).equals(want), "the pot's servings carry " + GrownWhere.load(result) + ", not " + want);
         close(helper, LandContamination.load(result), LandContamination.total(in) / result.getCount(), "the pot's contamination load");
         helper.succeed();
+    }
+
+    /**
+     * #2825: a fruit skewer dipped in a stockpot of tainted, hot syrup comes out candied carrying one dip's share of the
+     * syrup's inputs (a dip an input, at most nine) and the fruit's own loads ({@code getSyrupResult}, private: by name).
+     */
+    @GameTest(template = "empty")
+    public static void aSyrupSkewerCarriesADipsShare(GameTestHelper helper) {
+        Block pot = BuiltInRegistries.BLOCK.get(STOCKPOT);
+        if (pot == Blocks.AIR) {
+            ExileCore.LOGGER.info("StationLoadsGameTest: no stockpot without Kaleidoscope Cookery; run with -PwithKaleidoscope");
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        HolderLookup.Provider reg = level.registryAccess();
+        Optional<Recipe<?>> syrup = level.getRecipeManager().getRecipes().stream()
+                .sorted(java.util.Comparator.comparing((RecipeHolder<?> h) -> h.id().toString())).<Recipe<?>>map(RecipeHolder::value)
+                .filter(r -> r.getClass().getSimpleName().equals("StockpotRecipe") && Boolean.TRUE.equals(call(r, "syrup")))
+                .findFirst();
+        if (syrup.isEmpty()) {
+            helper.fail("Kaleidoscope Cookery has no syrup recipe");
+            return;
+        }
+        helper.setBlock(AT, pot);
+        BlockEntity be = helper.getBlockEntity(AT);
+        CompoundTag tag = be.saveWithoutMetadata(reg);
+        tag.putString("SoupBaseId", String.valueOf(call(syrup.get(), "soupBase")));   // the syrup's base, as the pot saves it
+        be.loadWithComponents(tag, reg);
+        List<ItemStack> in = syrup.get().getIngredients().stream().filter(i -> !i.isEmpty())
+                .map(i -> tainted(i.getItems()[0].copyWithCount(1))).toList();
+        ItemStack fruit = tainted(((Ingredient) call(syrup.get(), "carrier")).getItems()[0].copyWithCount(1));
+        ItemStack skewer;
+        try {   // after the load, which replaces the pot's input list
+            @SuppressWarnings("unchecked")
+            NonNullList<ItemStack> inputs = (NonNullList<ItemStack>) be.getClass().getMethod("getInputs").invoke(be);
+            for (int i = 0; i < in.size(); i++) inputs.set(i, in.get(i).copy());
+            java.lang.reflect.Method dip = be.getClass().getDeclaredMethod("getSyrupResult", Level.class, ItemStack.class);
+            dip.setAccessible(true);
+            skewer = (ItemStack) dip.invoke(be, level, fruit.copy());
+        } catch (ReflectiveOperationException e) {
+            helper.fail("the stockpot has no getInputs or getSyrupResult: " + e);
+            return;
+        }
+        helper.assertFalse(skewer.isEmpty(), "the syrup candied nothing");
+        int dips = Math.max(1, Math.min(9, in.size()));
+        if (FoodStacks.food(skewer) != null) {
+            Toxins.Load each = Toxins.Load.dish(List.of(GrownWhere.total(in)), dips).plus(GrownWhere.load(fruit));
+            Toxins.Load want = Toxins.Load.dish(List.of(each), skewer.getCount());
+            helper.assertTrue(GrownWhere.load(skewer).equals(want), "the candied skewer carries " + GrownWhere.load(skewer) + ", not " + want);
+        }
+        close(helper, LandContamination.load(skewer), (LandContamination.total(in) / dips + LandContamination.load(fruit)) / skewer.getCount(),
+                "the candied skewer's contamination load");
+        helper.succeed();
+    }
+
+    /** A public no-argument accessor of a recipe from a mod Exile Core does not compile against, or null. */
+    private static Object call(Object on, String method) {
+        try {
+            return on.getClass().getMethod(method).invoke(on);
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
     }
 
     /**

@@ -2,8 +2,10 @@ package com.cybersicilian.exile_core.food.larder;
 
 import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile.rules.world.Contamination;
+import com.cybersicilian.exile_core.contamination.ContaminationRegistry;
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Beverages;
+import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.GrownWhere;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -27,6 +29,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * {@link Beverages} row, else {@link #DEFAULT_MB}. A serving's contamination is pooled by {@link Contamination#batchShare},
  * so neither a big batch nor clean fluid piped or poured in can round a hot input's load away (#2822). Kept by the tank's block entity (Brewin' and Chewin's keg,
  * {@code KegLoadsMixin}) and saved with it; vessel-neutral, so another tank can hold one.
+ * <p>Fluid a pipe draws off carries one serving's loads as the drink's own components ({@link #stamp(FluidStack, FluidStack)},
+ * #2825), so piping a tainted drink into a clean tank and pouring it there launders nothing: the tank it reaches pools
+ * them ({@link #piped(FluidStack, int, FluidStack)}) and keeps its own fluid bare ({@link #unloaded(FluidStack)}), so its
+ * recipes still match. A clean drink's fluid stays bare and mixes with any.
  */
 public final class TankLoads {
     /** A serving when the drink has no {@link Beverages} row: a mug's quarter of a bucket. */
@@ -85,16 +91,61 @@ public final class TankLoads {
      * tank run dry, or now holding another fluid, forgets its loads.
      */
     public void piped(FluidStack tank, int before) {
-        if (fluid == null) return;
-        if (!holds(tank)) {
+        piped(tank, before, FluidStack.EMPTY);
+    }
+
+    /**
+     * As {@link #piped(FluidStack, int)}, but what came in is {@code in}, which may carry one serving's loads from the
+     * tank it was drawn from ({@link #stamp(FluidStack, FluidStack)}, #2825): its servings pool with these as they are.
+     * A tank of clean fluid that loaded fluid reaches starts keeping loads, its own servings counted clean.
+     */
+    public void piped(FluidStack tank, int before, FluidStack in) {
+        Toxins.Load inT = toxinsOf(in);
+        double inC = contaminationOf(in);
+        if (tank.isEmpty() || (fluid != null && !holds(tank))) {
             reset();
-            return;
+            if (tank.isEmpty()) return;
+            before = 0;   // the tank ran dry and took another fluid between two changes
+        }
+        if (fluid == null) {
+            if (inT.clean() && inC <= 0) return;
+            fluid = BuiltInRegistries.FLUID.getKey(tank.getFluid());
+            servingMb = servingMb(fluid);
         }
         int added = tank.getAmount() - before;
         if (added <= 0) return;
-        int kept = before > 0 ? Math.max(1, before / servingMb) : 0, in = Math.max(1, added / servingMb);
-        toxins = Toxins.Load.pooled(toxins, kept, Toxins.Load.NONE, in);
-        contamination = Contamination.batchShare(contamination * kept, kept + in);   // piped water never dilutes it away
+        int kept = before > 0 ? Math.max(1, before / servingMb) : 0, n = Math.max(1, added / servingMb);
+        toxins = Toxins.Load.pooled(toxins, kept, new Toxins.Load(inT.mercury() * n, inT.arsenic() * n), n);
+        contamination = Contamination.batchShare(contamination * kept + inC * n, kept + n);   // piped water never dilutes it away
+    }
+
+    /** One serving's loads onto fluid a pipe draws from {@code tank} (#2825): a copy, or {@code out} itself when clean. */
+    public FluidStack stamp(FluidStack out, FluidStack tank) {
+        if (out.isEmpty() || clean() || !holds(tank)) return out;
+        FluidStack s = out.copy();
+        if (!toxins.clean()) s.set(ExileFood.TOXINS.get(), toxins);
+        if (contamination > 0) s.set(ContaminationRegistry.LOAD.get(), contamination);
+        return s;
+    }
+
+    /** {@code out} carrying the serving loads {@code from} carries ({@link #stamp(FluidStack, FluidStack)}), if any. */
+    public static FluidStack withLoadsOf(FluidStack out, FluidStack from) {
+        Toxins.Load t = from.get(ExileFood.TOXINS.get());
+        Double c = from.get(ContaminationRegistry.LOAD.get());
+        if (out.isEmpty() || (t == null && c == null)) return out;
+        FluidStack s = out.copy();
+        if (t != null) s.set(ExileFood.TOXINS.get(), t);
+        if (c != null) s.set(ContaminationRegistry.LOAD.get(), c);
+        return s;
+    }
+
+    /** {@code fluid} without serving loads, as a tank keeps it (the stack itself when it carries none). */
+    public static FluidStack unloaded(FluidStack fluid) {
+        if (!fluid.has(ExileFood.TOXINS.get()) && !fluid.has(ContaminationRegistry.LOAD.get())) return fluid;
+        FluidStack s = fluid.copy();
+        s.remove(ExileFood.TOXINS.get());
+        s.remove(ContaminationRegistry.LOAD.get());
+        return s;
     }
 
     /** The tank ran dry: nothing waits in it. */
@@ -135,10 +186,37 @@ public final class TankLoads {
         contamination = Math.max(0, t.getDouble("load"));
     }
 
+    /**
+     * A tank's owner, asked as fluid moves through the tank's capability (#2825; Brewin's keg, {@code KegLoadsMixin}):
+     * the keg's own pours and ferments answer for themselves, so it stamps and pools only what a pipe moves.
+     */
+    public interface Vessel {
+        /** {@code contents} as a pipe draining the tank now would carry it off: one serving's loads on, or as it is. */
+        FluidStack exile$outgoing(FluidStack contents);
+
+        /** Fluid a pipe is putting in, read by the tank's change callback; empty once it is in. */
+        void exile$incoming(FluidStack in);
+    }
+
+    /** A tank that asks its {@link Vessel} (Brewin's keg tank, {@code KegTankLoadsMixin}). */
+    public interface Piped {
+        void exile$vessel(Vessel owner);
+    }
+
     /** The tank's contents through its fluid capability (empty without one). */
     public static FluidStack tank(Level level, BlockPos pos) {
         IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
         return h == null || h.getTanks() == 0 ? FluidStack.EMPTY : h.getFluidInTank(0);
+    }
+
+    private static Toxins.Load toxinsOf(FluidStack f) {
+        Toxins.Load t = f.get(ExileFood.TOXINS.get());
+        return t == null ? Toxins.Load.NONE : t;
+    }
+
+    private static double contaminationOf(FluidStack f) {
+        Double c = f.get(ContaminationRegistry.LOAD.get());
+        return c == null ? 0 : Math.max(0, c);
     }
 
     private static int servingMb(@Nullable ResourceLocation fluid) {

@@ -34,6 +34,7 @@
     "DinosaurChopBiteMixin",
     "KegFermentingMixin",
     "KegLoadsMixin",
+    "KegTankLoadsMixin",
     "StillwingAvoidMixin",
     "TreeStopGrowthMixin",
     "VineryBarrelMixin",
