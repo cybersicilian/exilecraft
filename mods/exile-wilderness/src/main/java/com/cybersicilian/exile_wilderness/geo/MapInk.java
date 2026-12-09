@@ -50,6 +50,19 @@ public final class MapInk {
         return parity == 0 && (!Objects.equals(regionHere, regionWest) || !Objects.equals(regionHere, regionNorth));
     }
 
+    /**
+     * Whether a pixel already on the map is finer work than an outline-only drawer can do, so that drawer leaves it
+     * (#520: a less skilled drawer never overwrites better work; a more skilled one redraws the outline). Finer is any
+     * land pixel the outline's own two inks ({@code outlineColour} at NORMAL or LOWEST) can't have made: blank and water
+     * pixels are not finer, since the outline draws over blank and vanilla keeps water.
+     */
+    public static boolean finerThanOutline(int colour, Shade shade, int outlineColour, int waterColour) {
+        if (colour == 0 || colour == waterColour) {
+            return false;
+        }
+        return colour != outlineColour || (shade != Shade.NORMAL && shade != Shade.LOWEST);
+    }
+
     /** The shade for a land pixel: ink on a contour or border, else the relief. */
     public static Shade land(double here, double west, double north, int blocksPerPixel, int parity, boolean onBorder) {
         if (onBorder || contour(here, west, north, interval(blocksPerPixel))) {

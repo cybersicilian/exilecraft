@@ -1285,6 +1285,9 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Region borders are dotted and ring edges solid.
   - Contours and borders use the darkest map shade, which vanilla never uses, so they read as ink.
   - Heights ignore leaves, so forests keep their contours; water keeps vanilla's ink.
+  - Drawing follows the drawer's survey layers (#1789): without the terrain layer only the outline goes down. A
+    drawer with the terrain layer redraws outline pixels; an outline-only drawer leaves finer pixels as they are
+    (`MapInk.finerThanOutline`, #520), so a shared map never loses detail.
 - **Names.** `world/places/PlaceMaps` letters an overworld map in your hand, or in your atlas, with the regions,
   seas, peaks, rivers and lakes it covers and the villages and landmarks you've found on it:
   - A name goes on only once the map is drawn there, and a river is lettered where it runs nearest the map's middle.

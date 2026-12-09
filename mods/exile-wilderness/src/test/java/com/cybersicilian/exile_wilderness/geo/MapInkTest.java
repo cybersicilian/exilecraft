@@ -52,4 +52,15 @@ class MapInkTest {
         assertEquals(Shade.LOWEST, MapInk.land(64, 63, 64, 1, 0, false), "64 is a contour height");
         assertEquals(Shade.NORMAL, MapInk.land(70, 70, 70, 1, 0, false));
     }
+
+    @Test
+    void anOutlineDrawerLeavesFinerWork() {
+        int sand = 2, water = 12, grass = 1;
+        assertTrue(MapInk.finerThanOutline(grass, Shade.NORMAL, sand, water), "terrain colour is finer work");
+        assertTrue(MapInk.finerThanOutline(sand, Shade.HIGH, sand, water), "a lit desert slope is finer work");
+        assertFalse(MapInk.finerThanOutline(sand, Shade.NORMAL, sand, water), "the outline's own land");
+        assertFalse(MapInk.finerThanOutline(sand, Shade.LOWEST, sand, water), "the outline's own ink");
+        assertFalse(MapInk.finerThanOutline(0, Shade.LOW, sand, water), "blank is drawn over");
+        assertFalse(MapInk.finerThanOutline(water, Shade.NORMAL, sand, water), "water is vanilla's");
+    }
 }
