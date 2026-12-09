@@ -2,7 +2,17 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "rolls": 1,
+      "name": "royal_comb_first",
+      "rolls": {
+        "type": "exile_frontier:fighters",
+        "radius": 24
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/thrummother"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -11,7 +21,33 @@
       ]
     },
     {
+      "name": "royal_comb_repeat",
       "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/thrummother"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:royal_comb"
+        }
+      ]
+    },
+    {
+      "name": "amberwax_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/thrummother"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -30,6 +66,36 @@
       ]
     },
     {
+      "name": "amberwax_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/thrummother"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:amberwax",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "propolis",
       "rolls": 1,
       "entries": [
         {
@@ -49,11 +115,94 @@
       ]
     },
     {
+      "name": "stinger_first",
       "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/thrummother"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "exile_frontier:royal_stinger"
+        }
+      ]
+    },
+    {
+      "name": "stinger_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/thrummother"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:royal_stinger",
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gem",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/thrummother_gems"
+        }
+      ]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/thrummother"
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "exile_coins_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/thrummother"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 60
+          }
         }
       ]
     }

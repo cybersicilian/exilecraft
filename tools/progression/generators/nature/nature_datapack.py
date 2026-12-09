@@ -67,8 +67,8 @@ def swap(name,key_now,key_r9,tag,pattern):
     empty={"type":"neoforge:tag_empty","tag":tag}
     w(f"{CB}/recipe/{name}.json",{"neoforge:conditions":[empty],"type":"minecraft:crafting_shaped","category":"misc","pattern":pattern,"key":key_now,"result":res})
     w(f"{CB}/recipe/{name}_r9.json",{"neoforge:conditions":[{"type":"neoforge:not","value":empty}],"type":"minecraft:crafting_shaped","category":"misc","pattern":pattern,"key":key_r9,"result":res})
-AP={"P":T("minecraft:planks"),"I":T("c:ingots/silver"),"C":T("complicated_bees:comb")}
-swap("apiary",{**AP,"G":T("c:glass_panes")},{**AP,"G":T("c:gems/shardglass")},"c:gems/shardglass",["PGP","ICI","PPP"])
+AP={"P":T("minecraft:planks"),"R":I("exile_frontier:royal_comb"),"C":T("complicated_bees:comb")}  # #806: the Royal Comb took the silver stand-in's place
+swap("apiary",{**AP,"G":T("c:glass_panes")},{**AP,"G":T("c:gems/shardglass")},"c:gems/shardglass",["PGP","CRC","PPP"])
 shaped("microscope",[" GI"," GI","SSS"],{"G":T("c:glass_panes"),"I":T("c:ingots/brass"),"S":T("c:ingots/silver")},"complicated_bees:microscope")
 shaped("apid_library",["IGI","PWP","III"],{"I":T("c:ingots/silver"),"G":T("c:glass_panes"),"P":I("complicated_bees:propolis"),"W":I("complicated_bees:wax_block")},"complicated_bees:apid_library")
 shaped("bee_sorter",["WIW","PCP","WDW"],{"W":I("complicated_bees:honeyed_planks"),"I":T("c:ingots/bronze"),"P":I("complicated_bees:propolis"),"C":T("c:plates/brass"),"D":T("c:plates/bronze")},"complicated_bees:bee_sorter")

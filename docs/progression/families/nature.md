@@ -21,7 +21,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | --- | --- |
 | 0 | Dynamic trees everywhere, whole-tree felling (Logging XP from Core), seeds, mega seeds, dynamic mushrooms and cacti; seasons and crop fertility; wild bee nests (princesses and drones), the scoop; the calendar |
 | 1 | The Breeder's Loupe reads bees (Exile Genomics, #804; the analyzer is cut); the Ledger's climate readout in place of the meter (#807); season sensor (brass); cocoa and arid trees |
-| 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
+| 2 | Apiary (the Thrummother's Royal Comb, glass), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
 | 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, ambrosia |
 | 4 | Nether trees and bees (infernal line), hot, twisting and deadly frames, twisted upgrade, steel frame housing, temporal simulator |
 | 5 | Large frame housing (cobalt) |
@@ -35,7 +35,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
   metal and mineral bee mutations. The first-join guide book loot table is emptied.
 - **New (24):** `complicated_bees:pressing/*`, one `create:pressing` recipe per comb and for propolis, with the old
   centrifuge chances. Ore combs press to wax and honey only.
-- **Rewritten (19):** apiary (silver, glass panes), analyzer (brass), microscope and Apid Library (silver), autolyzer and
+- **Rewritten (19):** apiary (Royal Comb, glass panes), analyzer (brass), microscope and Apid Library (silver), autolyzer and
   bee sorter (bronze, brass), every mellarium part (bronze at Act 3, copper wire on the energy cell, steel for the second
   frame housing and the temporal simulator, cobalt for the third, amethyst bronze in the mutator), the calendar (paper
   and ink, was a clock) and the season sensor (brass, was Nether quartz). All on `#c:` tags.
@@ -103,9 +103,10 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
 3. **Royal Comb gates the apiary**
    What: the apiary recipe takes the Royal Comb from the Thrummother (Exile Frontier, Waxen Hollow). Why: design Act 2
    row. Where: `data/complicated_bees/recipe/apiary*.json` (generator `tools/progression/generators/nature/`). Done when
-   the recipe uses the comb and the silver stand-in is gone. **Still waiting (2026-12-09):** the Thrummother and her
-   Royal Chamber are built (#2580), but she drops no Royal Comb yet (no `exile_frontier:royal_comb` item or loot
-   table, #53); then the apiary recipe and its `_r9` twin swap silver for the comb.
+   the recipe uses the comb and the silver stand-in is gone. **Done 2026-12-09 (#806):** `apiary.json` and its `_r9`
+   twin take `exile_frontier:royal_comb` where the silver was (`PGP / CRC / PPP`: two combs flank it). She drops it by
+   kill (`exile_frontier:entities/thrummother`: one per player present on the first kill, then one a kill), so each
+   apiary costs a Royal Comb. The skep's Breeding page and first royal jelly stay with #54.
 4. **Meter folds into the Ledger's climate readout**
    What: the Ledger shows temperature and humidity where you stand. Why: one climate source. Where: Exile Core climate
    (#21). Done when `complicated_bees:meter` is cut. **Done 2026-11-30:** the Home spread reads the climate where you
@@ -227,8 +228,8 @@ Requests: none new. Old worlds: none exist yet, so no conversion recipes for the
    redwood stays as Exile Wilderness has it, listed as a gap.
 2. **Ore bees.** Cut outright now (default applied), or keep the species in the data and gate them at Act 7 as the
    design's "few Resonant bees" allow. Recommend cutting now and adding one Resonant line in the fork.
-3. **The apiary's act gate.** Silver (Act 2, applied) as a stand-in for the Royal Comb. Recommend the Royal Comb once
-   Frontier ships the Thrummother.
+3. **The apiary's act gate.** Settled 2026-12-09 (#806): the Thrummother's Royal Comb replaced the silver stand-in;
+   each apiary takes one (DESIGN-CALLS § Royal Comb: each apiary takes one).
 - Integration (boot test): the six three-output comb recipes (stringy, royal, silky, mysterious, simmering, rotten) became create:milling, because Create pressing allows only two outputs. Carry this into the nature generator before re-running it.
 
 ## Mystical Agriculture (#332, 2026-11-29)

@@ -11193,3 +11193,7 @@ Calls made by default for the Act 0 rung of the ore-cue ladder (signatures.md):
    Eight a day, the same eight all day (rolled from the town and the day). Prices in copper: scrolls 120 to 1500 by
    the school's act, glyphs 150, 500 and 1500 by tier, deck cards 300 to 3000 by act. Balance is open (rule: don't
    block on balance).
+
+## Royal Comb: each apiary takes one (#806, 2026-12-09)
+
+Each apiary uses up a Royal Comb. The Thrummother drops one per player present on the first kill and one per repeat kill (her arena resets after 2400 ticks). No boss_shares core: a once-per-player core would cap every player at one apiary. The alternative, a kept key, would need a crafting remainder in Java.
