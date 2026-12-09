@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "parent": "exile_core:glyphcraft/apprentice",
+  "display": {
+    "icon": {
+      "id": "ars_nouveau:archmage_spell_book"
+    },
+    "title": {
+      "translate": "exile_core.adv.glyphcraft.archmage"
+    },
+    "description": {
+      "translate": "exile_core.adv.glyphcraft.archmage.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ars_nouveau:archmage_spell_book",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

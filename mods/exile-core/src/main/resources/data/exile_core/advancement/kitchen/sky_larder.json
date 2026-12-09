@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_core:kitchen/feast",
+  "display": {
+    "icon": {
+      "id": "aether:enchanted_berry"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.sky_larder"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.sky_larder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aether:blue_gummy_swet|aether:golden_gummy_swet|aether:gingerbread_man|aether:enchanted_berry",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

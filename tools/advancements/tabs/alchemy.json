@@ -90,6 +90,133 @@
           "count": 5
         }
       ]
+    },
+    "bench": {
+      "icon": "exile_core:alchemy_bench",
+      "title": "The alchemy bench",
+      "description": "A place to measure things out instead of guessing. The flask can come later; the bench comes first.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:alchemy_bench"
+        }
+      ]
+    },
+    "alum": {
+      "parent": "bench",
+      "icon": "exile_core:alum",
+      "title": "Alum",
+      "description": "A pale salt that fixes colour and holds a mixture together. Cheap, which is why nobody mentions it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:alum"
+        }
+      ]
+    },
+    "brine": {
+      "parent": "cauldron",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:brine_bucket",
+      "title": "Brine",
+      "description": "Salt water, strong enough to float an egg. It cures, pickles and preserves, and is the base for half of what comes next.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:brine_bucket|exile_core:brine"
+        }
+      ]
+    },
+    "coating": {
+      "parent": "flask",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:coating",
+      "title": "Coatings",
+      "description": "A blade dipped in the right thing does more than a clean one. I'd rather learn which than be surprised.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:coating"
+        }
+      ]
+    },
+    "bandolier": {
+      "parent": "flask",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:brew_bandolier",
+      "title": "The bandolier",
+      "description": "Flasks in a bag clink and break. In loops across the chest they're in reach, and the next one is always ready.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:brew_bandolier"
+        }
+      ]
+    },
+    "recipes": {
+      "parent": "bench",
+      "icon": "exile_core:recipe_card",
+      "title": "Recipe cards",
+      "description": "A brew that worked is a brew I'd like to make again. A card to write it on, and the bench remembers.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:recipe_card"
+        }
+      ]
+    },
+    "storm": {
+      "parent": "flask",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "irons_spellbooks:lightning_bottle",
+      "title": "A bottled storm",
+      "description": "Lightning in a flask. It doesn't need an explanation, but it does need a careful hand.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:lightning_bottle"
+        }
+      ]
+    },
+    "catalyst": {
+      "parent": "elixir",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "botania:alchemy_catalyst",
+      "title": "The catalyst",
+      "description": "A block of mana that speeds the change in whatever I put on it. Slow things, quick.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "botania:alchemy_catalyst"
+        }
+      ]
+    },
+    "nog": {
+      "parent": "many_brews",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "brewinandchewin:dread_nog",
+      "title": "Dread nog",
+      "description": "A drink brewed in the cellar that is, strictly speaking, also a potion. I've stopped arguing about which.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "brewinandchewin:dread_nog"
+        }
+      ]
     }
   }
 }

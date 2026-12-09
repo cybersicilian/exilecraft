@@ -6,7 +6,14 @@
     "exile_core:fields/vineyard",
     "exile_core:fields/season",
     "exile_core:fields/sprinkler",
-    "exile_core:fields/seed_crop"
+    "exile_core:fields/seed_crop",
+    "exile_core:fields/paddy",
+    "exile_core:fields/rich_soil",
+    "exile_core:fields/fertigation",
+    "exile_core:fields/inferium",
+    "exile_core:fields/imperium",
+    "exile_core:fields/harvester",
+    "exile_core:fields/supremium"
   ],
   "required": [
     "exile_core:fields/sow",
@@ -14,7 +21,14 @@
     "exile_core:fields/vineyard",
     "exile_core:fields/season",
     "exile_core:fields/sprinkler",
-    "exile_core:fields/seed_crop"
+    "exile_core:fields/seed_crop",
+    "exile_core:fields/paddy",
+    "exile_core:fields/rich_soil",
+    "exile_core:fields/fertigation",
+    "exile_core:fields/inferium",
+    "exile_core:fields/imperium",
+    "exile_core:fields/harvester",
+    "exile_core:fields/supremium"
   ],
   "notes": {},
   "flags": {}

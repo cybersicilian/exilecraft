@@ -127,7 +127,7 @@ Each trade gets a node at every act its trade opens a verb, from the ladder and 
 | Library | 3 | Acts 1-8, ~7 | library, apparatus, liquid resonance, blaze enchanter |
 | Commons | 6 | Acts 1-9, ~10 | market, deed, charter, each resident moved in, rail-linked town |
 
-That is roughly 130 trade nodes instead of 58, nearly all optional to the acts (trade tabs never feed act opening).
+That is roughly 130 trade nodes instead of 58 (#1409, 2026-12-09: the twelve tabs now hold 133, each at its verb's act, ids checked against the ledger), nearly all optional to the acts (trade tabs never feed act opening).
 
 ## Order of work
 

@@ -119,6 +119,80 @@
           "match": "aether:*_moa_egg"
         }
       ]
+    },
+    "field_guide": {
+      "parent": "net",
+      "icon": "butterflies:butterfly_book",
+      "title": "A field guide",
+      "description": "Every wing I catch is a new name. A book to write them down in turns a hobby into a record.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "butterflies:butterfly_book"
+        }
+      ]
+    },
+    "feeder": {
+      "parent": "jar",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "butterflies:butterfly_feeder",
+      "title": "The feeder",
+      "description": "Butterflies come to a flower for a moment. A feeder gives them a reason to stay.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "butterflies:butterfly_feeder"
+        }
+      ]
+    },
+    "lens": {
+      "parent": "feeder",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "butterflies:butterfly_microscope",
+      "title": "Under glass",
+      "description": "Two wings that look alike aren't, if I look closer. A lens settles it, and starts a breeding line.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "butterflies:butterfly_microscope"
+        }
+      ]
+    },
+    "ember_net": {
+      "parent": "net",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "butterflies:fireproof_butterfly_net",
+      "title": "The ember net",
+      "description": "The Nether has its own wings, and an ordinary net burns. One that doesn't would catch them.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "butterflies:fireproof_butterfly_net|butterflies:fireproof_butterfly_net_burnt"
+        }
+      ]
+    },
+    "wraptor": {
+      "parent": "dig_site",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "frame": "goal",
+      "icon": "species:wraptor_egg",
+      "title": "The wraptor",
+      "description": "The dig turned up an egg that wasn't stone. Warm, and moving. I kept it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "species:wraptor_egg"
+        }
+      ]
     }
   }
 }

@@ -7,7 +7,10 @@
     "exile_core:botany/infusion",
     "exile_core:botany/runes",
     "exile_core:botany/terrasteel",
-    "exile_core:botany/gaia"
+    "exile_core:botany/gaia",
+    "exile_core:botany/managlass",
+    "exile_core:botany/alfglass",
+    "exile_core:botany/elementium"
   ],
   "required": [
     "exile_core:botany/petals",
@@ -16,7 +19,10 @@
     "exile_core:botany/infusion",
     "exile_core:botany/runes",
     "exile_core:botany/terrasteel",
-    "exile_core:botany/gaia"
+    "exile_core:botany/gaia",
+    "exile_core:botany/managlass",
+    "exile_core:botany/alfglass",
+    "exile_core:botany/elementium"
   ],
   "notes": {},
   "flags": {

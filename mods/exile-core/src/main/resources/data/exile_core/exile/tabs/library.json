@@ -3,12 +3,20 @@
   "nodes": [
     "exile_core:library/library",
     "exile_core:library/liquid_resonance",
-    "exile_core:library/blaze_enchanter"
+    "exile_core:library/blaze_enchanter",
+    "exile_core:library/salvage",
+    "exile_core:library/gem_cutter",
+    "exile_core:library/reforge",
+    "exile_core:library/augment"
   ],
   "required": [
     "exile_core:library/library",
     "exile_core:library/liquid_resonance",
-    "exile_core:library/blaze_enchanter"
+    "exile_core:library/blaze_enchanter",
+    "exile_core:library/salvage",
+    "exile_core:library/gem_cutter",
+    "exile_core:library/reforge",
+    "exile_core:library/augment"
   ],
   "notes": {},
   "flags": {}

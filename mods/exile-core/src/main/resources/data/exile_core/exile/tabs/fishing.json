@@ -2,11 +2,29 @@
   "root": "exile_core:fishing/root",
   "nodes": [
     "exile_core:fishing/rod",
-    "exile_core:fishing/bait"
+    "exile_core:fishing/bait",
+    "exile_core:fishing/river",
+    "exile_core:fishing/hook",
+    "exile_core:fishing/gauge",
+    "exile_core:fishing/cave",
+    "exile_core:fishing/line",
+    "exile_core:fishing/finder",
+    "exile_core:fishing/lava_hook",
+    "exile_core:fishing/sea",
+    "exile_core:fishing/lava"
   ],
   "required": [
     "exile_core:fishing/rod",
-    "exile_core:fishing/bait"
+    "exile_core:fishing/bait",
+    "exile_core:fishing/river",
+    "exile_core:fishing/hook",
+    "exile_core:fishing/gauge",
+    "exile_core:fishing/cave",
+    "exile_core:fishing/line",
+    "exile_core:fishing/finder",
+    "exile_core:fishing/lava_hook",
+    "exile_core:fishing/sea",
+    "exile_core:fishing/lava"
   ],
   "notes": {},
   "flags": {}

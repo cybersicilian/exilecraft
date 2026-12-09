@@ -2,19 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "rocketnautics"
+      "modid": "create_things_and_misc"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/rocket",
+  "parent": "exile_core:fields/sprinkler",
   "display": {
     "icon": {
-      "id": "rocketnautics:space_helmet"
+      "id": "create_things_and_misc:diluted_bonemeal_bucket"
     },
     "title": {
-      "translate": "exile_frontier.adv.above_the_sky.space_suit"
+      "translate": "exile_core.adv.fields.fertigation"
     },
     "description": {
-      "translate": "exile_frontier.adv.above_the_sky.space_suit.desc"
+      "translate": "exile_core.adv.fields.fertigation.desc"
     },
     "frame": "task",
     "show_toast": true,
@@ -25,15 +25,17 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "rocketnautics:space_helmet",
+        "match": "create_things_and_misc:diluted_bonemeal_bucket",
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
+    "after": {
+      "trigger": "exile_core:earned",
       "conditions": {
-        "match": "rocketnautics:copper_anchor_boots",
-        "count": 1
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
       }
     }
   },
@@ -42,7 +44,7 @@
       "c0"
     ],
     [
-      "c1"
+      "after"
     ]
   ]
 }

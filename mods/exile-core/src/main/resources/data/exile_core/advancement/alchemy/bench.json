@@ -1,0 +1,33 @@
+{
+  "parent": "exile_core:alchemy/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:alchemy_bench"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.bench"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.bench.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:alchemy_bench",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

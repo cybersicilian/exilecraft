@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ],
+  "parent": "exile_core:kitchen/keg",
+  "display": {
+    "icon": {
+      "id": "brewinandchewin:scarlet_pierogi"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.pierogi"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.pierogi.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "brewinandchewin:scarlet_pierogi|brewinandchewin:scarlet_cheese_wedge|brewinandchewin:fiery_fondue",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -93,6 +93,68 @@
           "match": "ars_nouveau:ritual_brazier"
         }
       ]
+    },
+    "parchment": {
+      "parent": "glyphs",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "ars_nouveau:spell_parchment",
+      "title": "Spell parchment",
+      "description": "A spell on a page that anyone can cast. A way to hand someone else the work.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:spell_parchment|ars_nouveau:blank_parchment"
+        }
+      ]
+    },
+    "apprentice": {
+      "parent": "glyphs",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "frame": "goal",
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "title": "The apprentice book",
+      "description": "More room, more glyphs, and a lot more to go wrong.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:apprentice_spell_book"
+        }
+      ]
+    },
+    "orbit": {
+      "parent": "apprentice",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "icon": "ars_nouveau:glyph_orbit",
+      "title": "Orbit and wall",
+      "description": "The strong shapes only open to someone who's learned the small ones thoroughly. Orbiting, lingering, walled.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:glyph_orbit|ars_nouveau:glyph_linger|ars_nouveau:glyph_wall|ars_nouveau:glyph_burst"
+        }
+      ]
+    },
+    "archmage": {
+      "parent": "apprentice",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "frame": "goal",
+      "icon": "ars_nouveau:archmage_spell_book",
+      "title": "The archmage book",
+      "description": "Every glyph, every form. All that's left is to decide what to cast.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:archmage_spell_book"
+        }
+      ]
     }
   }
 }

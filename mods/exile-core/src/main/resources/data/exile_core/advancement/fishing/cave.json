@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "parent": "exile_core:fishing/hook",
+  "display": {
+    "icon": {
+      "id": "tide:glowfish"
+    },
+    "title": {
+      "translate": "exile_core.adv.fishing.cave"
+    },
+    "description": {
+      "translate": "exile_core.adv.fishing.cave.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tide:glowfish|tide:cave_eel|tide:anglerfish|tide:crystal_shrimp|tide:dripstone_darter|tide:echo_snapper|tide:iron_tetra",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

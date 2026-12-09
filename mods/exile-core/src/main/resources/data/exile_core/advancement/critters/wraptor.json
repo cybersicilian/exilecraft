@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "species"
+    }
+  ],
+  "parent": "exile_core:critters/dig_site",
+  "display": {
+    "icon": {
+      "id": "species:wraptor_egg"
+    },
+    "title": {
+      "translate": "exile_core.adv.critters.wraptor"
+    },
+    "description": {
+      "translate": "exile_core.adv.critters.wraptor.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "species:wraptor_egg",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

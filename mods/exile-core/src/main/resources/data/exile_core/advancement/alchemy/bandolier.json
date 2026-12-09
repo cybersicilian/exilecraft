@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:alchemy/flask",
+  "display": {
+    "icon": {
+      "id": "exile_core:brew_bandolier"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.bandolier"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.bandolier.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:brew_bandolier",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

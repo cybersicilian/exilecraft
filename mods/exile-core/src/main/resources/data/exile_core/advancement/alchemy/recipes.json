@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:alchemy/bench",
+  "display": {
+    "icon": {
+      "id": "exile_core:recipe_card"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.recipes"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.recipes.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:recipe_card",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

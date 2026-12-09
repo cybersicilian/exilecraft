@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    }
+  ],
+  "parent": "exile_core:apiary/frame",
+  "display": {
+    "icon": {
+      "id": "complicated_bees:twisted_upgrade"
+    },
+    "title": {
+      "translate": "exile_core.adv.apiary.twisted"
+    },
+    "description": {
+      "translate": "exile_core.adv.apiary.twisted.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "complicated_bees:hot_frame|complicated_bees:twisting_frame|complicated_bees:twisted_upgrade",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

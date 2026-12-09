@@ -6,7 +6,13 @@
     "exile_commons:commons/calling",
     "exile_commons:commons/shop",
     "exile_commons:commons/deed",
-    "exile_commons:commons/rail_town"
+    "exile_commons:commons/rail_town",
+    "exile_commons:commons/stall",
+    "exile_commons:commons/post",
+    "exile_commons:commons/ledger",
+    "exile_commons:commons/bank",
+    "exile_commons:commons/depositor",
+    "exile_commons:commons/banker"
   ],
   "required": [
     "exile_commons:commons/founding",
@@ -14,7 +20,13 @@
     "exile_commons:commons/calling",
     "exile_commons:commons/shop",
     "exile_commons:commons/deed",
-    "exile_commons:commons/rail_town"
+    "exile_commons:commons/rail_town",
+    "exile_commons:commons/stall",
+    "exile_commons:commons/post",
+    "exile_commons:commons/ledger",
+    "exile_commons:commons/bank",
+    "exile_commons:commons/depositor",
+    "exile_commons:commons/banker"
   ],
   "notes": {},
   "flags": {}

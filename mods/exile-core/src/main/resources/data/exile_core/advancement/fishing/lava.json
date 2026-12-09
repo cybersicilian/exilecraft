@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "parent": "exile_core:fishing/lava_hook",
+  "display": {
+    "icon": {
+      "id": "tide:magma_mackerel"
+    },
+    "title": {
+      "translate": "exile_core.adv.fishing.lava"
+    },
+    "description": {
+      "translate": "exile_core.adv.fishing.lava.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tide:magma_mackerel|tide:ember_koi|tide:volcano_tuna|tide:ash_perch|tide:inferno_guppy|tide:witherfin",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

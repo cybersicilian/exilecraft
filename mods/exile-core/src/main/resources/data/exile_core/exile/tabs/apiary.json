@@ -3,12 +3,24 @@
   "nodes": [
     "exile_core:apiary/wild_bee",
     "exile_core:apiary/hive",
-    "exile_core:apiary/mellarium"
+    "exile_core:apiary/mellarium",
+    "exile_core:apiary/nest",
+    "exile_core:apiary/frame",
+    "exile_core:apiary/jelly",
+    "exile_core:apiary/microscope",
+    "exile_core:apiary/sorter",
+    "exile_core:apiary/twisted"
   ],
   "required": [
     "exile_core:apiary/wild_bee",
     "exile_core:apiary/hive",
-    "exile_core:apiary/mellarium"
+    "exile_core:apiary/mellarium",
+    "exile_core:apiary/nest",
+    "exile_core:apiary/frame",
+    "exile_core:apiary/jelly",
+    "exile_core:apiary/microscope",
+    "exile_core:apiary/sorter",
+    "exile_core:apiary/twisted"
   ],
   "notes": {},
   "flags": {}

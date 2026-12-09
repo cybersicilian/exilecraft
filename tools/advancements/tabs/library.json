@@ -62,6 +62,71 @@
           "match": "create_enchantment_industry:blaze_enchanter"
         }
       ]
+    },
+    "salvage": {
+      "parent": "library",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "apotheosis:salvaging_table",
+      "title": "The salvage table",
+      "description": "A good item breaks, and I lose the part that made it good. A table to take it apart carefully gives some of it back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apotheosis:salvaging_table"
+        }
+      ]
+    },
+    "gem_cutter": {
+      "parent": "salvage",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "apotheosis:gem_cutting_table",
+      "title": "Gem cutting",
+      "description": "A gem is a stone until it's cut. After that it's a power, and it has a socket to go in.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apotheosis:gem_cutting_table"
+        }
+      ]
+    },
+    "reforge": {
+      "parent": "gem_cutter",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "apotheosis:reforging_table",
+      "title": "Reforging",
+      "description": "The same blade, rebuilt. A reforging table changes what an item is good at, at a cost.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apotheosis:reforging_table"
+        }
+      ]
+    },
+    "augment": {
+      "parent": "reforge",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "frame": "goal",
+      "icon": "apotheosis:augmenting_table",
+      "title": "Augmenting",
+      "description": "What the table gives, the table can change. I'd like to know what's possible before I commit.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apotheosis:augmenting_table"
+        }
+      ]
     }
   }
 }

@@ -37,6 +37,140 @@
           "match": "tide:bait|tide:lucky_bait"
         }
       ]
+    },
+    "river": {
+      "parent": "rod",
+      "icon": "tide:pike",
+      "title": "River fish",
+      "description": "The river has more in it than I thought. Pike, bass and bluegill, and a pan to cook them in.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:pike|tide:largemouth_bass|tide:bluegill|tide:brook_trout|tide:walleye|tide:carp|tide:rainbow_trout|tide:yellow_perch"
+        }
+      ]
+    },
+    "hook": {
+      "parent": "rod",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "tide:fishing_hook",
+      "title": "A better hook",
+      "description": "The hook is the part that does the work. A barbed one holds what bites, and a heavy one reaches what hides.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:fishing_hook|tide:permafrost_hook"
+        }
+      ]
+    },
+    "gauge": {
+      "parent": "hook",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "tide:depth_meter",
+      "title": "Reading the water",
+      "description": "Depth, climate, the hour of the day. A few gauges and I stop guessing where the fish are.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:depth_meter|tide:climate_gauge"
+        }
+      ]
+    },
+    "cave": {
+      "parent": "hook",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "tide:glowfish",
+      "title": "Cave fish",
+      "description": "The pools underground glow. Whatever lives in them has been in the dark long enough to be strange.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:glowfish|tide:cave_eel|tide:anglerfish|tide:crystal_shrimp|tide:dripstone_darter|tide:echo_snapper|tide:iron_tetra"
+        }
+      ]
+    },
+    "line": {
+      "parent": "hook",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "tide:golden_line",
+      "title": "A golden line",
+      "description": "Thread frays on a heavy fish. A line of gold doesn't, and costs more than the fish is worth.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:golden_line|tide:iron_line|tide:copper_line"
+        }
+      ]
+    },
+    "finder": {
+      "parent": "gauge",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "tide:fish_finder",
+      "title": "The fish finder",
+      "description": "A screen that tells me what is under the boat. I'd feel like I was cheating if I weren't so hungry.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:fish_finder"
+        }
+      ]
+    },
+    "lava_hook": {
+      "parent": "hook",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "tide:lavaproof_hook",
+      "title": "A hook for lava",
+      "description": "A normal hook melts before it reaches anything. One that doesn't would let me fish where nothing is supposed to live.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:lavaproof_hook|tide:fiery_hook"
+        }
+      ]
+    },
+    "sea": {
+      "parent": "line",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "frame": "goal",
+      "icon": "tide:tuna",
+      "title": "The open sea",
+      "description": "The deep water has tuna, marlin and sharks. A rod that holds is the difference between a meal and a story.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:tuna|tide:swordfish|tide:sailfish|tide:mahi_mahi|tide:great_white_shark|tide:manta_ray|tide:red_snapper"
+        }
+      ]
+    },
+    "lava": {
+      "parent": "lava_hook",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "frame": "goal",
+      "icon": "tide:magma_mackerel",
+      "title": "Fish from the fire",
+      "description": "Something swims in the lava, and it's good to eat. I don't ask how.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tide:magma_mackerel|tide:ember_koi|tide:volcano_tuna|tide:ash_perch|tide:inferno_guppy|tide:witherfin"
+        }
+      ]
     }
   }
 }

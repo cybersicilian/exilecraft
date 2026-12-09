@@ -110,6 +110,93 @@
           "count": 2
         }
       ]
+    },
+    "stall": {
+      "parent": "founding",
+      "icon": "exile_commons:market_stall",
+      "title": "A market stall",
+      "description": "A table and an awning. Not much, but it's where people start to leave things for each other.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:market_stall"
+        }
+      ]
+    },
+    "post": {
+      "parent": "founding",
+      "icon": "exile_commons:trade_post",
+      "title": "The trade post",
+      "description": "A place a stranger can stop and leave a price. It does half the work of a town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_commons:trade_post"
+        }
+      ]
+    },
+    "ledger": {
+      "parent": "town",
+      "icon": "exile_commons:town_ledger",
+      "title": "The town ledger",
+      "description": "Who is here, who owes what and who has left. A town needs a record.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_commons:town_ledger"
+        }
+      ]
+    },
+    "bank": {
+      "parent": "shop",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "numismatics:bank_terminal",
+      "title": "A bank terminal",
+      "description": "Coins in a pocket get stolen. In an account they are safe, and a terminal is where I find out how much I have.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "numismatics:bank_terminal"
+        }
+      ]
+    },
+    "depositor": {
+      "parent": "bank",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "numismatics:brass_depositor",
+      "title": "The depositor",
+      "description": "A brass slot in the wall. Whatever falls in gets counted, and I stop carrying it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "numismatics:brass_depositor"
+        }
+      ]
+    },
+    "banker": {
+      "parent": "depositor",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "frame": "goal",
+      "icon": "numismatics:blaze_banker",
+      "title": "The blaze banker",
+      "description": "A banker that pays interest in fire. It's honest, as far as I can tell.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "numismatics:blaze_banker"
+        }
+      ]
     }
   }
 }
