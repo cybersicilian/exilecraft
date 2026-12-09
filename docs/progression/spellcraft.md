@@ -253,6 +253,8 @@ Tier I words are made at the scribe's table, as in Ars now. Everything above tha
 - **Boss loot**: every boss drops one word, scroll or deck card of the school its act opens, as the Lich does now.
 - **Unravelling** (Skyrim's disenchanting): break a found wand, card, sentry or scroll at the Arcana bench to learn
   the words and cards in it. The item is gone; the knowledge is yours.
+  Built for Iron's scrolls (#1028, `compat/irons/ScrollUnravel`): use one on the bench and its spell goes on Iron's
+  learned list (Arcana's circle gate, a first's Arcana). Wands, sentries and Ars words are not unravelled yet.
 - **Copying** (D&D's wizard): copy a found scroll into a tome page with charged ink. An Arcana roll decides it; a
   failed copy spends the ink and keeps the scroll.
 - **Friends**: write any card you know onto a scroll and hand it over. In a pack for friends, spells are something

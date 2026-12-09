@@ -61,7 +61,8 @@ public final class IronsCards implements CardSource {
         return Circles.upperHalf(level, spell.getMinLevelForRarity(r), highest);
     }
 
-    private static Optional<SpellData> scrollSpell(ItemStack stack) {
+    /** The one spell on an Iron's scroll, if it carries one (also read by {@link ScrollUnravel}). */
+    static Optional<SpellData> scrollSpell(ItemStack stack) {
         if (!(stack.getItem() instanceof Scroll) || !ISpellContainer.isSpellContainer(stack)) return Optional.empty();
         SpellData d = ISpellContainer.get(stack).getSpellAtIndex(0);
         return d == null || d == SpellData.EMPTY || d.getSpell() == SpellRegistry.none() ? Optional.empty() : Optional.of(d);

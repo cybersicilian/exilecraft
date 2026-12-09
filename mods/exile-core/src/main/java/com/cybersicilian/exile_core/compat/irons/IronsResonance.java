@@ -42,7 +42,7 @@ public final class IronsResonance {
 
     /** The pool's, the scroll wash's and the lodestone portal's GameTests, registered with the compat (they need Iron's in the run). */
     public static void tests(IEventBus modBus) {
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(IronsResonanceGameTest.class); e.register(ScrollWashGameTest.class); e.register(WardingHealGameTest.class); e.register(LodestonePortalGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(IronsResonanceGameTest.class); e.register(ScrollWashGameTest.class); e.register(WardingHealGameTest.class); e.register(LodestonePortalGameTest.class); e.register(ScrollUnravelGameTest.class); });
     }
 
     private static void refresh(PlayerTickEvent.Post e) {

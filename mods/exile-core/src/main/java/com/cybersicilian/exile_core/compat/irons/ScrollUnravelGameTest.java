@@ -1,0 +1,71 @@
+package com.cybersicilian.exile_core.compat.irons;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Unravelling a found scroll at the Arcana bench (#1028), through the player's own use, as a right-click would: the
+ * scroll is used up and its spell goes on the player's Iron's learned list; on any other block the scroll stays whole.
+ * The spell is one that Iron's makes players learn, so "learned" means the unravelling taught it. Registered only by
+ * {@code IronsResonance.tests}, when Iron's is loaded (no {@code @GameTestHolder}, as ScrollWashGameTest).
+ */
+@PrefixGameTestTemplate(false)
+public final class ScrollUnravelGameTest {
+    private ScrollUnravelGameTest() {}
+
+    private static final BlockPos BENCH = new BlockPos(1, 1, 2);
+
+    private static ItemStack scroll(AbstractSpell spell) {
+        ItemStack s = new ItemStack(ItemRegistry.SCROLL.get());
+        ISpellContainer.set(s, ISpellContainer.createScrollContainer(spell, spell.getMinLevel(), s));
+        return s;
+    }
+
+    private static void use(GameTestHelper h, ServerPlayer p) {
+        BlockPos at = h.absolutePos(BENCH);
+        p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void unravellingAScrollTeachesItsSpell(GameTestHelper h) {
+        AbstractSpell spell = SpellRegistry.getEnabledSpells().stream().filter(AbstractSpell::requiresLearning)
+                .findFirst().orElse(null);
+        if (spell == null) { h.succeed(); return; } // no spell to learn in this run's config
+        ServerPlayer p = SpellcraftTestKit.caster(h, "exile_unravel");
+        p.gameMode.changeGameModeForPlayer(GameType.CREATIVE); // the circle gate is CircleGate's own test
+        MagicData.getPlayerMagicData(p).getSyncedData().forgetAllSpells();
+
+        h.setBlock(BENCH, Blocks.OAK_PLANKS);
+        p.setItemInHand(InteractionHand.MAIN_HAND, scroll(spell));
+        use(h, p);
+        h.assertTrue(p.getMainHandItem().is(ItemRegistry.SCROLL.get()), "planks unravelled the scroll");
+        h.assertFalse(MagicData.getPlayerMagicData(p).getSyncedData().isSpellLearned(spell), "planks taught the spell");
+
+        h.setBlock(BENCH, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
+        use(h, p);
+        h.assertTrue(p.getMainHandItem().isEmpty(), "the scroll is still whole: " + p.getMainHandItem());
+        h.assertTrue(MagicData.getPlayerMagicData(p).getSyncedData().isSpellLearned(spell),
+                "unravelling did not teach " + spell.getSpellId());
+        h.succeed();
+    }
+}
