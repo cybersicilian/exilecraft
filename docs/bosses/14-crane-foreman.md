@@ -26,8 +26,8 @@ Ledger margin: "It never forgets who it chalked. Make it reach across itself."
 
 - **Where.** The Raising Yard, sunk 16 deep into the dunes at the Stormglass Erg's edge where it meets the Outlands
   (the hangar row in the Act 9 plot), open to the storm sky, with the Foreman's bay in its east wall behind a Cast
-  Lock, opened by a hangar key cast from Resonant motes.
-- **Call.** A **work order**: four Resonant motes and a sheet of titanium alloy stamped in a Create mechanical press,
+  Lock, opened by a hangar key (what it is cast from is open: Resonant motes were dropped, #533 call 2).
+- **Call.** A **work order**: a sheet of titanium alloy stamped in a Create mechanical press,
   hung on the tally board at the yard's west stair. The bay door grinds up, the mast lamp lights, and the Foreman
   crawls out on its outriggers, booms folded, to the middle of the yard (100 ticks, invulnerable; the intro card
   stamps *The Crane Foreman, Grasping Taskmaster*).
@@ -219,7 +219,7 @@ it will not send that pair together again this fight. The group has to read the 
 
 | Drop | First kill | Repeat |
 | --- | --- | --- |
-| Foreman Core (keys the Act 10 tab, as the Walker Core did) | One per player present | One |
+| Foreman Core (goes into the Stellar Cannon's frame, Ian's card 2026-12-05 on #563) | One per player present | One |
 | Nethersteel plate off its booms (gunmetal is nethersteel's form, DESIGN-CALLS C8) | 14 to 18 ingots | 6 to 8 |
 | Trophy part: **Wrecking ball**, a nethersteel sledge-hammer head with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
@@ -299,4 +299,4 @@ Leviathan's collar in place of the goad-seat, driving it with its booms, and the
 ## Open questions
 
 1. **Titanium in the work order.** Default applied: the call needs a titanium alloy sheet (Cosmonautics, Act 9), as the
-   Walker's ranging charge did. Or keep it to motes and nethersteel only.
+   Walker's ranging charge did. Or keep it to nethersteel only (motes were dropped, #533 call 2).
