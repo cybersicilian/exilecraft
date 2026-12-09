@@ -77,6 +77,7 @@ public final class CritterNet {
     static void init(IEventBus modBus) {
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
+        SpecimenCase.init(modBus);
         NeoForge.EVENT_BUS.addListener(CritterNet::onAttack);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(CritterNetGameTest.class));
         if (FMLEnvironment.dist == Dist.CLIENT) CritterNetClient.init(modBus);
