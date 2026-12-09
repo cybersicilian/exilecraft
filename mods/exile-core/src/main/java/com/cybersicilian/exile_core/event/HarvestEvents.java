@@ -43,7 +43,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *       fall (age down, or berries gone) and pays the harvest.</li>
  * </ul>
  * <p>Green Thumb (a dish's table effect, #97): breaking a ripe crop harvests it in place instead, so it replants as
- * you harvest.
+ * you harvest. It also catches RightClickHarvest's break event: the crop is then harvested once, here, and paid once
+ * (through this class's own break event; RightClickHarvest's is cancelled and stops).
  *
  * <p>{@link RightClickHarvestGameTest} fails on any crop neither mod covers and {@code exile/right_click_harvest.json}
  * doesn't exempt.
@@ -117,6 +118,12 @@ public final class HarvestEvents {
         for (ItemStack d : drops) if (!d.isEmpty()) Block.popResource(level, pos, d);
         level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1f, 1f);
         return true;
+    }
+
+    /** A plant with a growth stage ({@code age}): the kind right-click harvest resets in place. */
+    static boolean aged(BlockState state) {
+        for (Property<?> p : state.getProperties()) if (p instanceof IntegerProperty && "age".equals(p.getName())) return true;
+        return false;
     }
 
     /** True when the same block lost its harvest: its age fell or its berries went. Growth (bone meal) never counts. */
