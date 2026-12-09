@@ -10813,3 +10813,17 @@ Defaults under README rule 10; Ian can overrule any.
 4. **Inventory rows and stockpile sizes stand as built.** Rows 2-3 open from Tailoring's pockets and the packrat
    boon, and the worn backpack is the main growth (#95, #1795). The Construction 15 and 30 stockpile rows (16 and 24
    a side, height 3) are kept: Ian's "scale the size as necessary", with rope cost the real limit.
+
+## Food in containers ages at the room's rate (#84, 2026-12-09)
+
+1. **Any container block ages its food at its room's rate** (`StoredFood`): chests, barrels and tray boxes read
+   `RoomClimate.Reading.storage()` (with the season) when used or opened, and credit each stamped stack the whole
+   days since the block was last settled, never before the stack's batch day. Applied: a per-block settled day, not a
+   per-slot one, so any mod's container works without a mixin. The price: a hopper pulling from a box nobody opens
+   takes its food at the warm rate, and food put in between openings counts from the last opening. Crocks, jars and
+   the larder keep their own per-slot days.
+2. **Stacks merge in containers and on a full-inventory pickup** through the inventory pass's own merge (older day,
+   lower grade), when a container is used, opened or closed. No mixin on `ItemStack.isSameItemSameComponents`: it
+   would make every mod's stacking code drop stamps.
+3. **Dishes are not research-gated.** The Cook's Table's ring already comes with Cooking level; a research unlock
+   would be an unlock flag on a mechanic (soft gates). Research by study (#22) may still teach a dish as a hint.

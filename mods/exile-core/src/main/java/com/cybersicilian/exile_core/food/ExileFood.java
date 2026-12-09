@@ -121,6 +121,7 @@ public final class ExileFood {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
+        StoredFood.register();   // its settled-day attachment joins ATTACHMENTS (#84)
         ATTACHMENTS.register(modBus);
         // the cook's table's shelf (#1863) is a container like any other
         modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
@@ -153,6 +154,7 @@ public final class ExileFood {
         game.register(new TautLine());
         game.register(new TableVerbs());   // the cuisine table effects (#2191)
         game.register(new Vessels());
+        game.register(new StoredFood());   // containers age food at the room's rate and merge stacks (#84)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);
