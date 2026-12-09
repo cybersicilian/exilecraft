@@ -11205,3 +11205,34 @@ Options: (a) any glyph; (b) only verbs no machine owns (Freeze, Grow, Light, Con
 glyph filter on the turret in Java. Recommend (a): a turret's Break or Harvest is a second road to a later-tier job
 (many roads, rule 13 over rule 1), and each cast costs Source, so Create's drills, harvesters and deployers stay the
 cheap road. No block, no code. Revisit if turrets displace Create lines in play.
+
+## XP sources wave two: field-dressing, crews and fight songs (#910, #915, 2026-12-09)
+
+Agent defaults, all hooks on events the game already fires (`event/SkillActs`, rows in `act_xp/exile_core.json`):
+- **Field-dressing is a knife kill.** A wild animal killed by your own blow with a `c:tools/knife` in hand is dressed
+  where it falls: Hunting on top of the hunt, and the hunter is grimy (#910). No separate carcass step; the Field
+  Dressing perk still only decides the pelt. The abattoir and sewers soil nobody (a machine's floor; no sewers exist).
+- **Siegecraft pays the crew, not the cannon.** A Create Big Cannons round pays the player in the seat of a cannon
+  within 24 blocks (CBC rounds carry no owner), once a second at most; loading by hand (ram rod, a breech by hand)
+  pays too. Redstone-fired and fire-control cannons pay nobody, as turrets pay nobody.
+- **Bees: the hand, not the apiary.** Breaking a wild nest and scooping a wild bee pay Husbandry; an apiary breeding on
+  its own pays nothing (a machine).
+- **Songs split by the fight.** An Immersive Melodies song out of a fight is Musicianship's; in a fight it is
+  Performance's, paid by the hostiles in earshot (none near, no pay). These instruments stand in for the Tinkers
+  horn and lute (above: "Immersive Melodies plays the Bard's songs").
+- **Dressing a wound trains Warding**, more on someone else; it replaces "treating trains nothing" in `TreatmentItem`.
+- **Runes** have no verb yet (`enchanting.runesmith` deferred, #1819); they pay when that verb exists.
+
+## Undermining, Gleaning, Wallwright and defector (#557, 2026-12-09)
+
+Agent defaults for the rosters whose mobs are in the pack:
+1. **The wild rumble sac stays.** Cave and dripstone creepers a player kills still drop one (`exile_core:rumble_sacs`),
+   so a town can hang its listening drum before its first Undermining. Each Undermining sapper killed leaves one more.
+2. **The Gleaning's elder is Enderman Overhaul's End enderman** at three times its health, a barred leader with no
+   verb yet. "Catch it before it blinks" needs a leader to carry the best stack, which is Java (follow-up).
+3. **The defector comes after the Wither to a town the Wallwright lives in.** Arrivals read world flags, not one
+   town's wins, so "a town that beat a Hollowed muster" is read as "the Wallwright moved in". It sells the illificers'
+   gun fittings (Iron's Artifice), the Hollowed's own make; no vanilla gear.
+4. **The Wallwright sells each act's defence piece at its act's boss flag** (portcullis, barbed coping, listening
+   drum, bound chest, iron portcullis, storm lens). Every piece stays craftable; this is a second road at a price.
+5. **Both reuse existing outfits** (master builder, hexer) until they have their own.

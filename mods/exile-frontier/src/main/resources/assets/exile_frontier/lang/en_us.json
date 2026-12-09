@@ -1634,5 +1634,13 @@
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/silicon": "After: Silicon",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/processor": "After: Printed in a clean room",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/catenary": "After: Under the wire",
-  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end"
+  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end",
+  "exile_frontier.wallwright.greet.1": "Stone holds. Wood argues.",
+  "exile_frontier.wallwright.greet.2": "They kept me in a cage to mend their own walls. Yours are worse.",
+  "exile_frontier.wallwright.greet.3": "Show me the lowest stretch of your wall. That's where they'll come.",
+  "exile_frontier.hollowed_defector.greet.1": "The Star promised us an end. I'd rather have a roof.",
+  "exile_frontier.hollowed_defector.greet.2": "We didn't choose the creed. Most of us were born in it.",
+  "exile_frontier.hollowed_defector.greet.3": "I made fittings for their guns. I can make them for yours.",
+  "exile_commons.arrival.flag.invasion.hollowed_muster": "the Hollowed Muster beaten",
+  "exile_commons.arrival.flag.killed.minecraft.wither": "the Wither put down"
 }

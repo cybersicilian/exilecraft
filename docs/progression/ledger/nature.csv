@@ -57,7 +57,7 @@ dtterralith,dtterralith:*_seed,Terralith tree seeds,item,0,Dropped by leaves,,fa
 dtterralith,dtterralith:mega_*_seed,Terralith mega seeds,item,0,Four seeds,,farming,5,keep,none,,
 dtterralith,dtterralith:*_branch,Mirage and moonlight branches,block,0,Part of a tree,,,,hide,datapack,,
 dtterralith,dtterralith:amethyst_*,Amethyst tree,block,2,Amethyst canyons and rainforests,,,,keep,none,,
-complicated_bees,complicated_bees:bee_nest,Wild bee nest,block,0,"Found in plains, deserts, jungles, forests (Overworld); Nether and End nests later",,farming,1,worldgen,datapack,,Tree-shaped nest features replaced by ground nests so no non-dynamic trees generate
+complicated_bees,complicated_bees:bee_nest,Wild bee nest,block,0,"Found in plains, deserts, jungles, forests (Overworld); Nether and End nests later",,husbandry,1,worldgen,datapack,,Tree-shaped nest features replaced by ground nests so no non-dynamic trees generate
 complicated_bees,complicated_bees:princess,Princess,item,0,From a wild nest,,farming,1,keep,none,,
 complicated_bees,complicated_bees:drone,Drone,item,0,From a wild nest,,farming,1,keep,none,,
 complicated_bees,complicated_bees:queen,Queen,item,2,A princess and a drone in an apiary,,farming,10,keep,none,,

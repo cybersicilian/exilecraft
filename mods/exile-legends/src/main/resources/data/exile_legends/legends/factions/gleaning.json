@@ -1,13 +1,17 @@
 {
-  "_comment": "The Gleaning (planned, Act 4, #557). Locked hostile (Ian). Enderman Overhaul's scarab and spirit and Eternal Nether's warped enderman among the thieves.",
+  "_comment": "The Gleaning (Act 4, #557; its invasion written, not compiled, with its elder leader). Locked hostile (Ian). Enderman Overhaul's scarab and spirit and Eternal Nether's warped enderman among the thieves.",
   "name": "The Gleaning",
   "members": [
     "minecraft:enderman",
     "endermanoverhaul:scarab",
     "endermanoverhaul:spirit",
+    "endermanoverhaul:cave_enderman",
+    "endermanoverhaul:end_enderman",
     "eternalnether:warped_enderman"
   ],
   "locked": true,
   "forces": [],
-  "invasions": []
+  "invasions": [
+    "exile_legends:gleaning"
+  ]
 }

@@ -633,6 +633,51 @@
      }
     }
    }
+  },
+  "exile_frontier:wallwright": {
+   "look": {
+    "tone": "brown",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "mutton_chops"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "face": {
+      "part": "broad_nose"
+     },
+     "outfit": {
+      "part": "master_builder"
+     }
+    }
+   }
+  },
+  "exile_frontier:hollowed_defector": {
+   "look": {
+    "tone": "fair",
+    "eyes": "black",
+    "picks": {
+     "hair": {
+      "part": "slicked",
+      "colour": "grey"
+     },
+     "face": {
+      "part": "hollow"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "hexer"
+     }
+    }
+   }
   }
  }
 }

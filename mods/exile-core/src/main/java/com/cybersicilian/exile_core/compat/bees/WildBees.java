@@ -54,6 +54,7 @@ public final class WildBees {
         List<ItemStack> caught = scoop(bee);
         if (caught.isEmpty()) return;
         for (ItemStack s : caught) if (!p.getInventory().add(s)) p.drop(s, false);
+        com.cybersicilian.exile_core.event.SkillActs.scooped(p, bee);   // Husbandry
         e.getItemStack().hurtAndBreak(1, p, e.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);

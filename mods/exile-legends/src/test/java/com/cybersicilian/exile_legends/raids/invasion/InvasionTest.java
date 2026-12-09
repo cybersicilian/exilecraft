@@ -140,6 +140,24 @@ class InvasionTest {
         assertEquals(java.util.Optional.empty(), muster.drop());
     }
 
+    /** The Undermining (Act 3) sends sappers who leave rumble sacs; the Gleaning (Act 4) thieves at new moon (#557). */
+    @Test
+    void theUnderminingDigsAndTheGleaningSteals() throws java.io.IOException {
+        String dir = "src/main/resources/data/exile_legends/legends/invasions/";
+        InvasionDefinition dig = InvasionDefinition.parse("exile_legends:undermining",
+                json(java.nio.file.Files.readString(java.nio.file.Path.of(dir + "undermining.json"))));
+        assertEquals("boss/mossback_engine", dig.unlock(), "Act 3");
+        assertEquals(java.util.Optional.of(new InvasionDefinition.Drop("exile_core:rumble_sac", 1)), dig.drop());
+        assertEquals(java.util.Set.of(RaidRole.SAPPER), dig.roles());
+        assertEquals("invasion/undermining", dig.victoryFlag());
+        InvasionDefinition glean = InvasionDefinition.parse("exile_legends:gleaning",
+                json(java.nio.file.Files.readString(java.nio.file.Path.of(dir + "gleaning.json"))));
+        assertEquals("boss/foundry_keeper", glean.unlock(), "Act 4");
+        assertEquals(InvasionDefinition.When.NEW_MOON, glean.when());
+        assertTrue(glean.roles().contains(RaidRole.THIEF));
+        assertEquals(glean.waves().size() - 1, glean.leader().orElseThrow().wave(), "the elder leads the last wave");
+    }
+
     /** A new-moon invasion is heralded only the night before the new moon (day % 8 == 4), so it comes on it. */
     @Test
     void aNewMoonInvasionIsHeraldedTheNightBefore() {
