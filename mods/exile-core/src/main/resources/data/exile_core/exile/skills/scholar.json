@@ -1,6 +1,7 @@
 {
   "skill": "scholar",
   "area": "super",
+  "importance": 4,
   "discovered": "New skill: Scholar. There will be a test.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -19,7 +20,9 @@
       "name": "Study",
       "skills": [
         "stargazing",
-        "teaching"
+        "teaching",
+        "precision",
+        "observation"
       ]
     }
   ],
@@ -31,7 +34,8 @@
     {
       "stat": "scholar.learning",
       "at99": 0.25,
-      "text": "Scholar skills train faster"
+      "text": "Scholar skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -61,19 +65,25 @@
           "id": "known_quantity",
           "name": "Known Quantity",
           "text": "sight a foe through a spyglass and its next blow at you misses, once per foe",
-          "level": 15
+          "level": 15,
+          "needs": "a spyglass",
+          "how": "Hold a spyglass on a foe so it is sighted; its first blow at you then misses."
         },
         {
           "id": "weak_point",
           "name": "Weak Point",
           "text": "your first blow on a foe you sighted goes through its armour",
-          "level": 50
+          "level": 40,
+          "needs": "a spyglass",
+          "how": "Sight a foe through a spyglass; your first blow on it ignores its armour."
         },
         {
           "id": "word_of_warning",
           "name": "Word of Warning",
           "text": "what you learn through the spyglass serves everyone within 16 blocks of you",
-          "level": 90
+          "level": 90,
+          "needs": "a spyglass",
+          "how": "Works by itself: what a spyglass-sighter learns serves everyone within 16 blocks."
         }
       ]
     }

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.ResidentBodies;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.Optional;
@@ -68,7 +69,7 @@ public final class EnvoyGameTest {
         if (!"resident".equals(body.getPersistentData().getString(FactionHooks.ROLE))) { h.fail("the envoy isn't marked a resident"); return; }
 
         // Its shop: using it opens the trade window, and a sale is trade with the faction.
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        ServerPlayer player = MockPlayers.join(h, "envoy_buyer");
         player.moveTo(body.position());
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         player.interactOn(body, InteractionHand.MAIN_HAND);
@@ -86,6 +87,7 @@ public final class EnvoyGameTest {
         if (town.settlement.person(person.id).isEmpty() || !body.isAlive()) { h.fail("a housed envoy should stay"); return; }
         while (!standings.tier(id, f).spares()) standings.apply(id, f, FactionStanding.Event.GIFT, day++);
         if (TownShop.open(level, person.id, player).offers().isEmpty()) { h.fail("the shop should reopen as standing climbs back"); return; }
+        MockPlayers.leave(player);
         h.succeed();
     }
 }

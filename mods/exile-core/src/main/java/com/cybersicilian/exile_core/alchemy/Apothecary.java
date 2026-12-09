@@ -23,15 +23,16 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The apothecary (#1184, docs/workshops.md): Alchemy's room, with the alchemist cauldron as its hub and no table. The
- * cauldron is worked by hand as before; the room is what touches it, or touches a block that does, by the workshop tags
- * {@code exile_core:workshop/apothecary/*}: drying racks ({@value #RACK}), the Alchemy bench, and storage, the reagent
- * shelves. The room only helps: a card or remembered brew repeated at the cauldron takes what the pack lacks off the
- * shelves, and herbs dried on a rack in the room pay Alchemy XP when taken. Nothing in it is required.
+ * The apothecary (#1184, docs/workshops.md): Alchemy's room. Its hub is the Alchemy bench (Ian, 2026-12-03, by card;
+ * {@link ApothecaryBench}); the room is what touches the bench, or touches a block that does, or stands in the same room, by the workshop tags
+ * {@code exile_core:workshop/apothecary/*}: cauldrons, drying racks ({@value #RACK}) and storage, the reagent shelves.
+ * The cauldron is worked by hand as before. The room only helps, and only with the bench in it: a card or remembered
+ * brew repeated at a cauldron of the room takes what the pack lacks off the shelves, and herbs dried on a rack in the
+ * room pay Alchemy XP when taken. Nothing in it is required.
  */
 public final class Apothecary {
     public static final String DOMAIN = "apothecary";
-    public static final String CAULDRON = "cauldron", RACK = "rack";
+    public static final String CAULDRON = "cauldron", RACK = "rack", BENCH = "bench";
     /** What a rack in the room pays Alchemy XP for when it is taken dry. */
     public static final TagKey<Item> DRIED =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/apothecary/dried"));
@@ -43,9 +44,15 @@ public final class Apothecary {
         return WorkshopScanner.room(level, at, DOMAIN);
     }
 
-    /** The reagent shelves a cauldron reaches: every storage block of its room. */
+    /** The reagent shelves a cauldron reaches: every storage block of its room, when the room has its bench. */
     public static List<IItemHandler> shelves(Level level, BlockPos cauldron) {
-        return WorkshopScanner.sources(level, room(level, cauldron), null, null);
+        Workshop.Layout room = room(level, cauldron);
+        return room.has(BENCH) ? shelvesOf(level, room) : List.of();
+    }
+
+    /** Every storage block of {@code room}. */
+    public static List<IItemHandler> shelvesOf(Level level, Workshop.Layout room) {
+        return WorkshopScanner.sources(level, room, null, null);
     }
 
     /** Whether the pack and the shelves together hold everything a repeat takes (in creative, always). */
@@ -86,11 +93,11 @@ public final class Apothecary {
     }
 
     /**
-     * A rack at {@code rack} handed {@code stack} to {@code p}: herbs it dried itself, in a room with a cauldron, pay
-     * Alchemy XP, as much as a finish at the bench. Hanging dried herbs up again pays nothing.
+     * A rack at {@code rack} handed {@code stack} to {@code p}: herbs it dried itself, in a room with the Alchemy bench,
+     * pay Alchemy XP, as much as a finish at the bench. Hanging dried herbs up again pays nothing.
      */
     public static boolean rackTaken(ServerPlayer p, Level level, BlockPos rack, ItemStack stack) {
-        if (!stack.is(DRIED) || !DryingRackTakes.fresh(stack) || !room(level, rack).has(CAULDRON)) return false;
+        if (!stack.is(DRIED) || !DryingRackTakes.fresh(stack) || !room(level, rack).has(BENCH)) return false;
         ExileXp.award(p, Skill.ALCHEMY, AlchemyXp.finish(AlchemyEffects.CFG) * stack.getCount());
         return true;
     }

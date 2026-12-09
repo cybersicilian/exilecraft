@@ -8,6 +8,14 @@
     {
       "id": "exile_tinkers:warhammer",
       "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/warhammer",
+      "required": false
     }
   ]
 }

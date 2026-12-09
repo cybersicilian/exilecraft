@@ -1,0 +1,28 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.spell_charge": {
+   "animation_length": 1.2,
+   "bones": {
+    "camera": {
+     "rotation": {
+      "0.00": [
+       -0.6,
+       0.0,
+       0.0
+      ],
+      "1.20": [
+       -0.6,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "loop": true,
+   "timeline": {
+    "0.0": "use_keyframes_v2;"
+   }
+  }
+ }
+}

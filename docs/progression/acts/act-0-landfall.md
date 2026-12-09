@@ -1,7 +1,7 @@
 # Act 0 node map: Landfall (2026-11-30)
 
 The core steps through Act 0 as advancement nodes, ending on the act's **capstone**, and how the act hands over to
-Act 1. Sources: `tools/advancements/tabs/landfall.json` (40 nodes), the first hour
+Act 1. Sources: `tools/advancements/tabs/landfall.json` (41 nodes), the first hour
 ([act0-first-hour.md](../../act0-first-hour.md)), the Act 0 ladder row of every pillar ([ladder.md](../ladder.md)).
 Advancements are record only (rule 12, [advancements.md](../advancements.md)): no node gates anything; the required
 nodes decide when the player's act turns.
@@ -21,9 +21,9 @@ shafts.
 | Beat | Job | Target time | Required | Optional |
 | --- | --- | --- | --- | --- |
 | 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
-| 2. Hand tools | an edge, a station cut with it, cordage, a hafted knife, a bound tool | first hour | edge, stump, twist, hafted, bound | spear, mortar |
-| 3. Camp | fire, food, storage, a roof, a field, a glider | first day and night | fire, keep, hunt, table, roof, sown, petals, dry, glide | ride, dressed, furnished |
-| 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist |
+| 2. Hand tools | an edge, a station cut with it, cordage, a hafted knife, a bound tool | first hour | edge, stump, twist, hafted, bound | spear |
+| 3. Camp | fire, food, storage, the inlaid stump, a roof, a field, a glider | first day and night | fire, keep, inlay, hunt, table, roof, sown, petals, dry, glide | furnished |
+| 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist, mortar, ride, dressed |
 | 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | flour, windmill |
 | Anywhere | ranging out | | | camp, lore, hum, ruins |
 
@@ -42,12 +42,12 @@ all of them. In Better Advancements (key L) the columns read left to right:
 | 2 | hands, first_night, *grave*, *camp* |
 | 3 | edge (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
 | 4 | stump |
-| 5 | twist, hafted, bound, *spear*, *mortar* |
+| 5 | twist, hafted, bound, *spear* |
 | 6 | fire (head: Camp) |
-| 7 | keep, roof, hunt, table, sown, petals, *furnished* |
-| 8 | charcoal (head: Kiln and casting), dry, *ride* |
-| 9 | clay, copper, glide, *dressed*, *bellows* |
-| 10 | *shingles*, *salt*, *chemist* (under clay) |
+| 7 | keep, inlay, roof, hunt, table, sown, petals, *furnished* |
+| 8 | charcoal (head: Kiln and casting), dry |
+| 9 | clay, copper, glide, *bellows* |
+| 10 | *shingles*, *salt*, *chemist*, *mortar* (under clay); *ride*, *dressed* (under copper) |
 | 11 | **turning** (capstone) |
 | 12 | *flour*, *windmill* |
 
@@ -62,6 +62,8 @@ flowchart LR
   stump --> bound[Bound]
   bound --> fire{{Fire}}
   fire --> keep{{A place to put things}}
+  fire --> inlay[Inlay the stump]
+  inlay --> charcoal
   fire --> roof[A roof]
   fire --> hunt[The hunt]
   fire --> table[Eat well]
@@ -86,10 +88,10 @@ flowchart LR
   hunt --> dry[Hide to leather]
   dry --> glide[Off the edge]
   glide --> turning
-  dry -.-> dressed[Dressed for the road]:::side
-  hunt -.-> ride[In the saddle]:::side
+  copper -.-> dressed[Dressed for the road]:::side
+  copper -.-> ride[In the saddle]:::side
   stump -.-> spear[A longer reach]:::side
-  stump -.-> mortar[Ground fine]:::side
+  clay -.-> mortar[Ground fine]:::side
   charcoal -.-> bellows[More air]:::side
   clay -.-> shingles[Fired shingles]:::side
   clay -.-> salt[Salt from the sea]:::side
@@ -116,12 +118,13 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | bound | stump | twist, hafted | task | yes | a hand axe; 2 bark strips |
 | fire | bound | twist, hafted | goal | yes | a bow drill; light a campfire |
 | keep | fire | | goal | yes | rope a stockpile; a basket, crate, sack, crock or jar |
-| roof | fire | keep | task | yes | a room the home score counts |
+| inlay | fire | | task | yes | inlay a stump cell (3 Garnet Beads; the bed, paraglider and water wheel need the outer ring) |
+| roof | fire | keep, inlay | task | yes | a room the home score counts |
 | hunt | fire | | task | yes | kill 2 grazers; 2 rawhide strips; a hide sack |
-| table | fire | | task | yes | eat 3 times; a clay cooking pot |
-| charcoal | table | keep, roof, hunt, sown, petals | goal | yes | place a charcoal pit or pile; hold charcoal |
+| table | fire | | task | yes | eat 3 times |
+| charcoal | table | keep, roof, hunt, sown, petals, inlay | goal | yes | light a charcoal pit; hold charcoal |
 | clay | charcoal | | goal | yes | clay, unfired ware, a pit kiln, a fired vessel |
-| copper | charcoal | clay | goal | yes | copper ore, a crucible, a mould, a cast pickaxe |
+| copper | charcoal | clay | goal | yes | copper ore, a crucible, a mould, a cast copper ingot |
 | **turning** | copper | clay, glide | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
 | first_kill | first_night | | task | no | kill a zombie, husk, skeleton, stray, spider or creeper |
 | bandage | first_night | | task | no | treat a hurt limb |
@@ -134,19 +137,32 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | petals | fire | | task | yes | 4 mystical petals |
 | furnished | roof | | task | no | place 3 Handcrafted furniture pieces |
 | ruins | awake | | task, hidden | no | stand in a Create LTAB ruin |
-| glide | dry | | task | yes | a paraglider |
-| dressed | dry | | task | no | any piece of Travelers' armour |
-| ride | hunt | | task, hidden | no | ride a horse; a copper horn |
+| glide | dry | inlay | task | yes | a paraglider |
+| dressed | copper | | task | no | any piece of Travelers' armour |
+| ride | copper | | task, hidden | no | ride a horse; a copper horn |
 | spear | stump | | task | no | a spear |
-| mortar | stump | | task | no | a mortar and pestle |
+| mortar | clay | | task | no | a mortar and pestle |
 | bellows | charcoal | | task | no | bellows |
 | shingles | clay | | task | no | roof shingles |
 | salt | clay | | task | no | place a salt pan |
 | chemist | clay | | task | no | place a Chemist's bench |
 | flour | turning | | task | no | wheat flour |
-| windmill | turning | | task | no | place a windmill bearing |
+| windmill | turning | | task | no | place a windmill bearing, the first step of a tower mill (docs/windmills.md) |
 
-21 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
+22 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` counts surviving a blood moon (`exile_core:event_survived`).
+
+## Made guiding (2026-12-02)
+
+Ian: "Make advancements for Acts 0 - 3 please, and make sure they feel useful and guiding." Every node's description
+now says what to do and how, and every criterion has a checklist line (`say`, [advancements.md](../advancements.md)).
+Three steps could not be earned and are fixed: lighting a charcoal pit and setting a pit kiln never fired the `place`
+hint their nodes wait on (both are set by code; `CharcoalPitBlockEntity.tryLight` and `PotteryEvents` fire it now), so
+Charcoal, and with it Clay, Copper and the capstone, never completed and Act 1 never opened. The stump's outer cells,
+which the bed, the paraglider and the water wheel need, were taught nowhere: **inlay** (the `exile_core:stump_inlaid`
+hint, fired by `CraftingStumpBlockEntity.buy`) is a required Camp step before the roof and the glider. `table` lost its
+clay cooking pot (a kiln piece the tree teaches two stages later, used by nothing), `copper` asks for a cast ingot
+(any pickaxe, the flint one included, met the old criterion), and `mortar`, `ride` and `dressed` hang where their parts
+first exist.
 
 ## Act 1, rebuilt to end on the Ring
 

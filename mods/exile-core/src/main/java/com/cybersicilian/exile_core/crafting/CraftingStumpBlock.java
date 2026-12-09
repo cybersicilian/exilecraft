@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.part.Part;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -33,13 +34,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * grand assembly table) are this block with another {@link StationKind}: a bigger cap, the same hands-on grid. Everything happens on the block (see {@link CraftingEvents}):
  * use a cell to lay an item on it or take it back, sneak-use a bare cell to inlay it with coins, use the side to
  * work the recipe on the grid, or, with nothing laid out, to look over the recipe-card rack. One block per wood.
+ * A bench with a shelf ({@link StationKind#shelf}) has two parts: its top (the grid, and the edge you work it from)
+ * and the shelf under it, where things are kept in sight.
  *
  * <p>The grid faces whoever placed the stump: row 0 is the far edge, column 0 the left, as on a page on a table.
  */
-public final class CraftingStumpBlock extends BaseEntityBlock {
+public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Parted {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /**
+     * A bench's slate, hung on its flank under the top (#2556): an empty-handed use opens the station's machine panel
+     * ({@link StationPanel}); a bench with no ladder (the Arcana bench) works that spot as any other side.
+     */
+    public static final String PLATE = "plate";
     private final StationKind kind;
     private final MapCodec<CraftingStumpBlock> codec;
+    private final List<Part> parts;
 
     /** A crafting stump. */
     public CraftingStumpBlock(Properties props) { this(props, StationKind.STUMP); }
@@ -49,8 +58,14 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
         super(props);
         this.kind = kind;
         this.codec = simpleCodec(p -> new CraftingStumpBlock(p, kind));
+        // the shelf first (where parts overlap the first is meant): its front face; every other side up to the top crafts (#2549)
+        this.parts = kind.shelf() == null ? List.of() : List.of(
+                kind.shelf().part(), Part.of(PLATE, 15, 4, 5, 16, 10, 11), Part.of("top", 0, 0, 0, 16, kind.top() * 16, 16));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
+
+    @Override
+    public List<Part> parts(BlockState state) { return parts; }
 
     public StationKind kind() { return kind; }
 
@@ -86,6 +101,7 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity be) {
             Containers.dropContents(level, pos, be.items());
+            if (be.shelf() != null) Containers.dropContents(level, pos, be.shelf());
         }
         super.onRemove(state, level, pos, newState, moved);
     }
@@ -124,5 +140,8 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
             lines.add(Component.translatable("block.exile_core.crafting_stump.cells", owned, kind.cap() * kind.cap()).withStyle(ChatFormatting.GOLD));
         }
         lines.add(Component.translatable("block." + kind.id().getNamespace() + "." + kind.id().getPath() + ".tip").withStyle(ChatFormatting.GRAY));
+        if (kind.shelf() != null) {
+            com.cybersicilian.exile_core.storage.TableShelf.tip(lines, kind.shelf());
+        }
     }
 }

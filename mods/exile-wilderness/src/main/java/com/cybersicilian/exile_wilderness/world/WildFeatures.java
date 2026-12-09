@@ -32,12 +32,22 @@ public final class WildFeatures {
     /** The globe's layer seams (#1574): bedrock turned to seam where a floor or roof opens onto another layer. */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature> LAYER_SEAMS =
             FEATURES.register("layer_seams", com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature::new);
+    /** A burrow down into the hive, MineTorio's biter world (2026-12-03): the Outlands' nests that are its doors. */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.BurrowFeature> BURROW =
+            FEATURES.register("burrow", com.cybersicilian.exile_wilderness.world.globe.BurrowFeature::new);
+
+    /** The region's own rock in place of plain stone (#1775, rock.CountryRock). */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature> COUNTRY_ROCK =
+            FEATURES.register("country_rock", com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature::new);
 
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ExileWilderness.MODID);
     /** Holds a placed feature to a ring and those beyond it. */
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<RingFilter>> RING_FILTER =
             PLACEMENTS.register("ring", () -> () -> RingFilter.CODEC);
+    /** Holds a placed feature to regions of some rocks (#1775). */
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<com.cybersicilian.exile_wilderness.world.rock.RockFilter>> ROCK_FILTER =
+            PLACEMENTS.register("country_rock", () -> () -> com.cybersicilian.exile_wilderness.world.rock.RockFilter.CODEC);
 
     private WildFeatures() {
     }

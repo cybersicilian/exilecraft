@@ -2,7 +2,7 @@
   "entity": "camping:mosquito_swarm",
   "kind": "monster",
   "act": 0,
-  "level": 2,
+  "level": 20,
   "habitat": [
     "minecraft:swamp",
     "minecraft:mangrove_swamp",

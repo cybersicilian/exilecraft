@@ -2,7 +2,7 @@
   "entity": "alexsmobs:flutter",
   "kind": "critter",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "minecraft:lush_caves"
   ],

@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:dragon_helmet",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonscales"
+    },
+    {
+      "item": "iceandfire:dragonscales"
+    },
+    {
+      "item": "iceandfire:dragonscales"
+    }
+  ]
+}

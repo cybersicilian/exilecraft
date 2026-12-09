@@ -5,6 +5,7 @@
     "exile_core:pewen_crate",
     "exile_core:thornwood_crate",
     "exile_core:arolla_pine_crate",
+    "exile_core:maple_crate",
     "exile_core:palm_crate",
     "exile_core:aspen_crate",
     "exile_core:baobab_crate",
@@ -21,6 +22,7 @@
     "exile_core:livingwood_crate",
     "exile_core:echo_crate",
     "exile_core:cinnamon_crate",
+    "exile_core:coconut_crate",
     "exile_core:nut_crate",
     "exile_core:sepia_crate",
     "exile_core:chorus_crate",
@@ -29,6 +31,9 @@
     "exile_core:marsh_crate",
     "exile_core:goety_rotten_crate",
     "exile_core:windswept_crate",
+    "exile_core:cottonwood_crate",
+    "exile_core:willow_crate",
+    "exile_core:charred_crate",
     "exile_core:meadow_pine_crate",
     "exile_core:ancient_crate",
     "exile_core:azalea_crate",
@@ -38,6 +43,10 @@
     "exile_core:bloodshroom_crate",
     "exile_core:enderbark_crate",
     "exile_core:greenheart_crate",
-    "exile_core:tconstruct_skyroot_crate"
+    "exile_core:tconstruct_skyroot_crate",
+    "exile_core:crystal_wood_crate",
+    "exile_core:grongle_crate",
+    "exile_core:smogstem_crate",
+    "exile_core:wigglewood_crate"
   ]
 }

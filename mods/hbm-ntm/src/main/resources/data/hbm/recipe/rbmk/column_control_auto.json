@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_blank"
+    },
+    {
+      "tag": "c:dusts/boron"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "id": "hbm:rbmk_control_auto",
+    "count": 1
+  }
+}

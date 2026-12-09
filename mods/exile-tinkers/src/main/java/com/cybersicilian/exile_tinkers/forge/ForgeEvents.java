@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Skill;
@@ -126,7 +129,7 @@ public final class ForgeEvents {
         }
         if (block.getDirection() == Direction.UP && ForgeTable.anvilAt(state).isPresent()
                 && level.getBlockState(pos.above()).canBeReplaced() && !held.has(Forge.FORGED.get())) {
-            lay(player, hand, metal.get(), ForgeTable.anvilAt(state).get(), pos.above(), now);
+            lay(player, hand, metal.get(), ForgeTable.anvilAt(level, pos).get(), pos.above(), now);
             return true;
         }
         return false;
@@ -171,7 +174,7 @@ public final class ForgeEvents {
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         if (anvil.tier() < metal.anvil()) {
-            Cue.no(player, at.below());
+            Cue.no(player, at.below(), Why.WRONG_TOOL);
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.
@@ -210,6 +213,7 @@ public final class ForgeEvents {
         held.remove(Forge.HEAT.get());
         ServerLevel level = player.serverLevel();
         level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.9F, 0.8F);
+        Beats.beat(player, WorkBeat.QUENCH, "smithy");   // the body's beat (#2884)
         level.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 8,
                 0.2, 0.1, 0.2, 0.02);
         Forged forged = held.get(Forge.FORGED.get());
@@ -219,7 +223,7 @@ public final class ForgeEvents {
         }
         if (!metal.quenchIn().contains(bath.id())) {
             held.set(Forge.FORGED.get(), forged.withTemper(Temper.SOFT));
-            Cue.no(player, at);
+            Cue.no(player, at, Why.WRONG_TOOL);
             return true;
         }
         Temper temper = Temper.at(temp, metal.workTemp());
@@ -228,7 +232,7 @@ public final class ForgeEvents {
         }
         ForgeQuality quality = forged.quality();
         boolean cracked = false;
-        if (temper == Temper.STRAW && player.getRandom().nextDouble() < bath.crackChance()
+        if (temper == Temper.STRAW && Smith.canCrack(player) && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
             level.playSound(null, at, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);

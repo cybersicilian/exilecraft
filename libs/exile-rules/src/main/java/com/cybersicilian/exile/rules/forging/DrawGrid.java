@@ -17,6 +17,11 @@ public final class DrawGrid {
     public static final int PUSH = 3;
     /** The lump's share of the piece, laid at the root before the first blow. */
     public static final double LUMP_SHARE = 0.25;
+    /**
+     * A smeltery blank's share (#301): the cast has run the metal roughly into the part's shape, so more of it lies in
+     * place before the first blow and less is left to draw.
+     */
+    public static final double CAST_SHARE = 0.6;
     /** Metal beyond what the piece needs: room for a burr or two. */
     public static final int SLACK = 2;
 
@@ -43,8 +48,17 @@ public final class DrawGrid {
                        PixelMask cracked, int reserve, int blows, int minBlows) {
         /** The piece laid on the anvil: its lump, the first quarter of it out from the root, already in place. */
         public static Work lay(PixelMask piece, int rootX, int rootY) {
+            return lay(piece, rootX, rootY, LUMP_SHARE);
+        }
+
+        /** A cast blank: {@link #CAST_SHARE} of the piece already in place out from the root, the rest to draw. */
+        public static Work cast(PixelMask piece, int rootX, int rootY) {
+            return lay(piece, rootX, rootY, CAST_SHARE);
+        }
+
+        private static Work lay(PixelMask piece, int rootX, int rootY, double share) {
             int root = closest(piece, rootX, rootY);
-            int lump = Math.min(piece.count(), Math.max(1, (int) Math.round(piece.count() * LUMP_SHARE)));
+            int lump = Math.min(piece.count(), Math.max(1, (int) Math.round(piece.count() * share)));
             PixelMask metal = PixelMask.EMPTY;
             if (root >= 0) {
                 metal = metal.with(root % PixelMask.SIZE, root / PixelMask.SIZE);

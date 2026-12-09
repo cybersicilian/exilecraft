@@ -67,10 +67,10 @@ def add(eff, ing):
 
     # -- completing Terraria
     eff("turnabout_draught", D, 2, ["meadowsweet", "chime_lily"], "Turnabout tonic",
-        "Splashed on a penned or tamed animal resting after breeding: it is ready to breed again, so a breeding line never stalls (Terraria: Genderchange)",
+        "Splashed on a resting animal: ready to breed again",
         instant="turnabout", base="milk")
     eff("ruddle", D, 3, ["gravebell", "cinderbloom"], "Ruddle",
-        "Deep in the curdle field: three random draughts at once, outside tolerance, and three banes (Terraria: Red Potion)",
+        "Three random draughts outside tolerance, and three banes",
         instant="ruddle", at=(-7.2, -7.2))
 
     # -- the body and its needs (water, tincture)
@@ -91,6 +91,8 @@ def add(eff, ing):
         seconds=300, attribute=att("minecraft:player.sneaking_speed", 0.4))
     eff("moonstep_draught", D, 4, ["starmoss", "chicken_feather"], "Moonstep draught", "Half gravity: long, floating jumps",
         seconds=180, attribute=att("minecraft:generic.gravity", -0.04))
+    eff("soaring_draught", D, 4, ["stormbloom", "sugar"], "Soaring draught",
+        "Under open sky an updraft rises under your paraglider", seconds=180, custom=True)  # #2704
     eff("shrinking_draught", D, 3, ["truffle", "eel_slime"], "Shrinking draught", "Shrink to half size, to fit through one-block gaps",
         seconds=180, attribute=att("minecraft:generic.scale", -0.5, "add_multiplied_base"))
     eff("growing_draught", D, 5, ["truffle", "goat_milk"], "Growing draught", "Grow half again: longer reach and stride, a bigger target",
@@ -102,7 +104,7 @@ def add(eff, ing):
     eff("dowsing_draught", D, 1, ["rainleaf", "copperleaf"], "Dowsing draught",
         "Groundwater and springs show through the ground within 32 blocks", seconds=300, custom=True)
     eff("weatherglass_draught", D, 1, ["rainleaf", "starmoss"], "Weatherglass draught",
-        "The sky to come shows around you: drips before rain, a far rumble before a storm, glints of sun before it clears",
+        "Shows the weather to come around you",
         seconds=180, custom=True)
     eff("lodestar_draught", D, 2, ["magnetite_dust", "sunwort"], "Lodestar draught",
         "Your bed and the place you last died show as stars on the horizon", seconds=480, custom=True)
@@ -112,7 +114,7 @@ def add(eff, ing):
         "Bees follow you and pollinate what you walk past", seconds=300, custom=True, base="milk")
     eff("quench", D, 1, ["kelp", "frostspine"], "Quench", "Puts out fire on you and every fire around you", instant="quench")
     eff("bats_draught", D, 4, ["sculk_bloom", "glow_berries"], "Bat's draught",
-        "Darkness can't take your sight: the Warden's pulse and black caves leave you clear-eyed", seconds=300, custom=True)
+        "Darkness can't take your sight", seconds=300, custom=True)
     eff("empath_draught", D, 2, ["chime_lily", "honey"], "Empath draught",
         "Read a townsperson's mood and wants at a glance", seconds=300, custom=True)
     eff("starwatch_draught", D, 2, ["starmoss", "fallen_star"], "Starwatch draught",
@@ -195,7 +197,7 @@ def add(eff, ing):
     eff("lichs_draught", D, 6, ["gravebell", "bone_ash"], "Lich's draught", "The undead take you for one of their own",
         seconds=180, custom=True, **G)
     eff("soulsight_draught", D, 5, ["soul_bead", "sculk_bloom"], "Soulsight draught",
-        "For a minute, hostile creatures nearby glow through walls, and the place you last died smokes",
+        "A minute: hostiles glow through walls, your last death smokes",
         seconds=60, custom=True, **G)
 
     # -- coatings (oil)
@@ -224,7 +226,7 @@ def add(eff, ing):
     eff("mirage_draught", D, 8, ["prismium_reagent", "glow_ink"], "Mirage draught",
         "Leaves a double made of light where you stood; creatures chase it for ten seconds", instant="mirage", far="prismium")
     eff("kindle_draught", D, 8, ["pyrrhium_reagent", "ember_pepper"], "Kindle draught",
-        "You count as a lit fire: kegs, cauldrons, kilns and frosted crops near you get your heat", seconds=480, custom=True,
+        "You heat kegs, cauldrons, kilns and frosted crops near you", seconds=480, custom=True,
         far="pyrrhium")
     eff("ashen", F, 9, ["pyrrhium_reagent", "cinderbloom"], "Ashen flask",
         "Once, a killing blow sets you alight instead and leaves you standing at one heart", seconds=60, charges=3, custom=True,
@@ -271,7 +273,7 @@ def add(eff, ing):
     eff("wolfsbane_draught", D, 2, ["gravebell", "silver_dust"], "Wolfsbane draught",
         "Lifts the werewolf's curse", instant="cure_lycanthropy")
     eff("sanguine_draught", D, 5, ["raw_meat", "cinderbloom"], "Sanguine draught",
-        "Drunk: your heart stops, and you become a vampire. No needs, but the sun burns and you must feed",
+        "You become a vampire: no needs, but the sun burns and you must feed",
         instant="turn_vampire", **G)
     eff("dawn_draught", D, 5, ["sunwort", "silver_dust"], "Dawn draught", "Lifts vampirism: your heart beats again",
         instant="cure_vampirism")

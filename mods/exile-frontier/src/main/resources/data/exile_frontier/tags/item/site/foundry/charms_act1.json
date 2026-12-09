@@ -25,6 +25,14 @@
       "required": false
     },
     {
+      "id": "hexalia:clarity_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:silk_idol",
+      "required": false
+    },
+    {
       "id": "species:birtday_cake_slice",
       "required": false
     },

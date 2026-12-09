@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:dragonsteel_fire_pickaxe",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:pick_head",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonsteel_fire_ingot"
+    },
+    {
+      "item": "iceandfire:dragonsteel_fire_ingot"
+    },
+    {
+      "item": "iceandfire:fire_dragon_blood"
+    }
+  ]
+}

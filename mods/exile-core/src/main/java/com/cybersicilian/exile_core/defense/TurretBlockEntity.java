@@ -1,12 +1,25 @@
 package com.cybersicilian.exile_core.defense;
 
+import net.minecraft.util.Mth;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.cybersicilian.exile_core.part.Turned;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 
 import com.cybersicilian.exile.rules.Turrets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -26,20 +39,95 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * A turret's brain: every {@link Turrets.Profile#interval()} ticks it looks for the hostile to shoot
  * ({@link Turrets#pick}: in range, in sight, raiders first), aims ({@link Turrets#aim}), draws one round from the
- * containers touching it and hands both to its {@link Launcher}. It keeps no ammo of its own.
+ * containers touching it and hands both to its {@link Launcher}. It keeps no ammo of its own. Its parts follow: the head's
+ * turn and pitch, the shot's kick, whether a round is ready, how many there are, and the lever.
+ *
+ * <p>What it keeps is its card's {@link Settings} (#1924), set from a Command Post: whom it shoots first, whether it
+ * stands down, and whether the town's haulers keep its crate fed. They travel on the item, so a turret moved keeps them.
  */
-@KeepsState.Exempt("saves nothing: rounds are drawn from the containers touching it")
-public final class TurretBlockEntity extends BlockEntity {
+public final class TurretBlockEntity extends BlockEntity implements Moves, KeepsState {
+    public static final int YAW = 0, PITCH = 1, KICK = 2, LOADED = 3, ROUNDS = 4, READY = 5, LEVER = 6;
+
     /**
      * Exile Legends tags each invader's persistent data with its run's UUID under this key
      * ({@code InvasionSpawner.TAG}); read by name so Core needs no Legends classes.
      */
     static final String INVADER = "exile_legends_invasion";
 
+    /** Rounds at which the dial and the hopper stand full. */
+    static final int FULL = 64;
+
+    /** A fed turret's crate is topped up to this many rounds, once it has fallen to {@link #FEED_BELOW}. */
+    public static final int FEED_TO = 64, FEED_BELOW = 32;
+
+    /**
+     * A turret's card (#1924): whom it shoots first, whether it stands down (holds fire), and whether the town's haulers
+     * keep the crate touching it stocked. A new turret is fed (fewer clicks: placing a turret with a crate beside it is
+     * asking for it to be kept in rounds); the card switches it off.
+     */
+    public record Settings(Turrets.Priority priority, boolean stoodDown, boolean fed) {
+        public static final Settings DEFAULT = new Settings(Turrets.Priority.RAIDERS, false, true);
+    }
+
+    private final PartState parts = new PartState(7).rest(PITCH, 0.5f);
     private long last = Long.MIN_VALUE / 2;
+    private Settings settings = Settings.DEFAULT;
 
     public TurretBlockEntity(BlockPos pos, BlockState state) {
         super(DefenseRegistry.TURRET_BE.get(), pos, state);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public float want(int part) {
+        return part == LEVER ? getBlockState().getValue(TurretBlock.POWERED) ? 1 : 0 : parts.target(part);
+    }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        parts.write(tag);
+        return tag;
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("parts")) parts.read(tag);
+        Turrets.Priority p = Turrets.Priority.RAIDERS;
+        try {
+            if (tag.contains("priority")) p = Turrets.Priority.valueOf(tag.getString("priority"));
+        } catch (IllegalArgumentException ignored) {
+            // an unknown name from a later version reads as the default
+        }
+        settings = new Settings(p, tag.getBoolean("stood_down"), !tag.contains("fed") || tag.getBoolean("fed"));
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (settings.equals(Settings.DEFAULT)) return; // a plain turret's item carries nothing, so it still stacks
+        tag.putString("priority", settings.priority().name());
+        tag.putBoolean("stood_down", settings.stoodDown());
+        tag.putBoolean("fed", settings.fed());
+    }
+
+    public Settings settings() { return settings; }
+
+    /** Sets the card's settings (from a Command Post); saved, and the head rests while it stands down. */
+    public void configure(Settings next) {
+        if (next.equals(settings)) return;
+        settings = next;
+        setChanged();
+        if (level instanceof ServerLevel server && next.stoodDown()) {
+            Launcher l = launcher();
+            if (l != null) l.idle(server, worldPosition);
+        }
     }
 
     private Launcher launcher() {
@@ -58,19 +146,26 @@ public final class TurretBlockEntity extends BlockEntity {
         if (!Turrets.ready(now, last, p.interval())) return;
         last = now;
         Vec3 muzzle = launcher.muzzle(level, pos);
-        if (muzzle == null || launcher.drawsRounds() && !hasRound(level, pos, launcher)) {
+        int rounds = rounds(level, pos, launcher);
+        parts.set(this, READY, muzzle == null ? 0 : 1);
+        parts.set(this, LOADED, rounds > 0 ? 1 : 0);
+        parts.set(this, ROUNDS, rounds / (float) FULL);
+        if (settings.stoodDown() || muzzle == null || launcher.drawsRounds() && !hasRound(level, pos, launcher)) {
             launcher.idle(level, pos);
             return;
         }
-        LivingEntity target = target(level, muzzle, p.range());
+        LivingEntity target = target(level, muzzle, p.range(), settings.priority());
         Turrets.Aim aim = target == null ? null : aimAt(muzzle, target, p);
         if (aim == null) {
             launcher.idle(level, pos);
             return;
         }
+        parts.set(this, YAW, Mth.positiveModulo((Turned.facing(getBlockState()).toYRot() - (float) aim.yaw()) / 360, 1));
+        parts.set(this, PITCH, ((float) aim.elevation() + 90) / 180);
         ItemStack round = launcher.drawsRounds() ? draw(level, pos, launcher) : ItemStack.EMPTY;
         if (launcher.drawsRounds() && round.isEmpty()) return;
-        if (!launcher.fire(level, pos, muzzle, target, aim, round) && !round.isEmpty()) giveBack(level, pos, round);
+        if (launcher.fire(level, pos, muzzle, target, aim, round)) parts.pulse(this, KICK);
+        else if (!round.isEmpty()) giveBack(level, pos, round);
     }
 
     static Turrets.Aim aimAt(Vec3 muzzle, LivingEntity target, Turrets.Profile p) {
@@ -80,15 +175,27 @@ public final class TurretBlockEntity extends BlockEntity {
 
     /** The hostile to shoot, or {@code null}. */
     static LivingEntity target(ServerLevel level, Vec3 muzzle, double range) {
+        return target(level, muzzle, range, Turrets.Priority.RAIDERS);
+    }
+
+    /** The hostile to shoot first by {@code priority}, or {@code null}. */
+    static LivingEntity target(ServerLevel level, Vec3 muzzle, double range, Turrets.Priority priority) {
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, AABB.ofSize(muzzle, range * 2, range * 2, range * 2),
                 m -> m.isAlive() && m instanceof Enemy);
         List<Turrets.Candidate> candidates = new ArrayList<>(mobs.size());
         for (Mob m : mobs) {
             Vec3 at = m.getBoundingBox().getCenter();
-            candidates.add(new Turrets.Candidate(at.x - muzzle.x, at.y - muzzle.y, at.z - muzzle.z, raider(m), inSight(level, muzzle, at)));
+            candidates.add(new Turrets.Candidate(at.x - muzzle.x, at.y - muzzle.y, at.z - muzzle.z, raider(m),
+                    inSight(level, muzzle, at), flier(m), m.getHealth()));
         }
-        int i = Turrets.pick(candidates, range);
+        int i = Turrets.pick(candidates, range, priority);
         return i < 0 ? null : mobs.get(i);
+    }
+
+    /** A mob that flies: a phantom or ghast, or anything that paths through the air. */
+    static boolean flier(Mob m) {
+        return m instanceof net.minecraft.world.entity.FlyingMob
+                || m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
     }
 
     /** An invasion's army, or a vanilla raid's. */
@@ -157,11 +264,74 @@ public final class TurretBlockEntity extends BlockEntity {
         return n;
     }
 
+    /**
+     * A fed turret's crate (#1924): the first container touching it, what the launcher takes, the round it holds most of
+     * (empty when it holds none, so the stores choose), and how many more it wants; empty when the turret isn't fed, has
+     * no container beside it, or holds {@link #FEED_BELOW} rounds or more.
+     */
+    public record Feed(BlockPos crate, Predicate<ItemStack> accepts, ItemStack sample, int missing) {
+    }
+
+    /** Create depots (and the like) a turret takes rounds from first, so a belt can feed it (#2373). */
+    static final TagKey<Block> DEPOTS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("exile_core", "turret_depots"));
+    /** Belt ends, funnels, chutes and arms: one beside a turret's crate means the belt feeds it and no hauler need. */
+    static final TagKey<Block> FEEDERS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("exile_core", "turret_feeders"));
+
+    static Optional<Feed> feed(ServerLevel level, BlockPos pos, Launcher launcher) {
+        if (!(level.getBlockEntity(pos) instanceof TurretBlockEntity be) || !be.settings.fed() || !launcher.drawsRounds()) return Optional.empty();
+        int rounds = rounds(level, pos, launcher);
+        if (rounds >= FEED_BELOW) return Optional.empty();
+        BlockPos crate = null;
+        IItemHandler held = null;
+        for (Direction d : Direction.values()) {
+            BlockPos at = pos.relative(d);
+            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, d.getOpposite());
+            if (h == null || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
+            boolean depot = level.getBlockState(at).is(DEPOTS);
+            if (crate == null || depot) {
+                crate = at.immutable();
+                held = h;
+            }
+            if (depot) break;   // a depot is the crate when the turret has one
+        }
+        if (crate == null || beltFed(level, crate, pos)) return Optional.empty();
+        ItemStack most = ItemStack.EMPTY;
+        for (int i = 0; i < held.getSlots(); i++) {
+            ItemStack st = held.getStackInSlot(i);
+            if (launcher.accepts(st) && st.getCount() > most.getCount()) most = st;
+        }
+        return Optional.of(new Feed(crate, launcher::accepts, most.copyWithCount(1), FEED_TO - rounds));
+    }
+
+    /**
+     * Whether a belt end, funnel, chute or arm touches the crate (other than from the turret's side), or a hopper
+     * points into it: the line feeds it, so no hauler need.
+     */
+    static boolean beltFed(ServerLevel level, BlockPos crate, BlockPos turret) {
+        for (Direction d : Direction.values()) {
+            BlockPos at = crate.relative(d);
+            if (at.equals(turret)) continue;
+            BlockState s = level.getBlockState(at);
+            if (s.is(FEEDERS)) return true;
+            if (s.getBlock() instanceof HopperBlock && s.getValue(HopperBlock.FACING) == d.getOpposite()) return true;
+        }
+        return false;
+    }
+
+    /** The stores touching the turret, then (Siegecraft's Ammo Chain) those touching the turrets chained to it, each once. */
     private static List<IItemHandler> neighbours(ServerLevel level, BlockPos pos) {
         List<IItemHandler> out = new ArrayList<>(6);
-        for (Direction d : Direction.values()) {
-            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.relative(d), d.getOpposite());
-            if (h != null) out.add(h);
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        List<BlockPos> turrets = new ArrayList<>();
+        turrets.add(pos);
+        turrets.addAll(com.cybersicilian.exile_core.skills.SiegePerks.chained(level, pos));
+        for (BlockPos t : turrets) {
+            for (Direction d : Direction.values()) {
+                BlockPos at = t.relative(d);
+                if (!seen.add(at) || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
+                IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, d.getOpposite());
+                if (h != null) out.add(h);
+            }
         }
         return out;
     }

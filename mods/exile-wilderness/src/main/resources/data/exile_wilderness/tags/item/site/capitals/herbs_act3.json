@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:magebloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:flickerroot_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:frostspine_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:gravebell_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:nightlace_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:rainleaf_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:sunwort_bloom",
+      "required": false
+    },
+    {
+      "id": "hexalia:heartseed",
+      "required": false
+    },
+    {
+      "id": "hexalia:lotus_blossom",
+      "required": false
+    },
+    {
+      "id": "hexalia:witchheart_cluster",
+      "required": false
+    }
+  ]
+}

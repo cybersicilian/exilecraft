@@ -1,19 +1,38 @@
 {
-  "exile_legends:memorial_stone": {
+  "_states": "A [prop=value] row scores the block in that state ahead of its plain row (#175): a blank memorial is plain decor, a case shows as a shelf until it holds a storied item.",
+  "exile_legends:memorial_stone[carved=true]": {
     "category": "carving",
     "value": 6,
     "room": "any",
     "act": 1
   },
-  "exile_legends:memorial_plaque": {
+  "exile_legends:memorial_stone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:memorial_plaque[carved=true]": {
     "category": "carving",
     "value": 4,
     "room": "any",
     "act": 1
   },
-  "exile_legends:display_case": {
+  "exile_legends:memorial_plaque": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:display_case[storied=true]": {
     "category": "trophy",
-    "value": 5,
+    "value": 10,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:display_case": {
+    "category": "shelf",
+    "value": 2,
     "room": "any",
     "act": 1
   },

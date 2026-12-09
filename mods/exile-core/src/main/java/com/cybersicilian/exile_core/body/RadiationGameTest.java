@@ -51,7 +51,7 @@ public final class RadiationGameTest {
         Source s = sources.get(0);
         helper.assertTrue(s.blocks().location().getPath().equals("exposure/radioactive"), "the fuel ports' tag");
         return new Source(s.sickness(), s.trigger(), BlockTags.SHULKER_BOXES, s.radius(), s.amount(), s.underground(),
-                s.protectedBy(), s.protection(), s.where());
+                s.protectedBy(), s.protection(), s.where(), s.items());
     }
 
     /** A player standing at {@link #AT} with a clear line to {@link #SOURCE} (nothing placed there yet). */

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BLB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_shield",
+    "count": 8
+  }
+}

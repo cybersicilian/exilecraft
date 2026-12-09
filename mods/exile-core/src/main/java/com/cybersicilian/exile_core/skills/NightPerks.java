@@ -1,0 +1,113 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.event.NicheActs;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Phantom;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.biome.Biome;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Perks of the dark and the cold (#2421):
+ * <ul>
+ *   <li><b>Insomnia's Phantom Bait</b>: at night, phantoms within 64 blocks come for you, and the ones you kill drop
+ *       twice the membrane.</li>
+ *   <li><b>Insomnia's Zombie Walk</b>: after two nights without sleep, zombies take you for one of their own.</li>
+ *   <li><b>Shivering's Frostbite</b>: while you stand in the cold (where it snows), your blows slow what they hit.</li>
+ *   <li><b>Shivering's Frosted Breath</b>: in a snowfall, foes more than 8 blocks off lose sight of you.</li>
+ *   <li><b>Spelunking's Deep Dweller</b>: in total darkness, hostiles can't see you beyond 4 blocks.</li>
+ * </ul>
+ */
+public final class NightPerks {
+    public static final String PHANTOM_BAIT = "insomnia.phantom_bait", ZOMBIE_WALK = "insomnia.zombie_walk",
+            FROSTBITE = "shivering.frostbite", FROSTED_BREATH = "shivering.frosted_breath",
+            DEEP_DWELLER = "spelunking.deep_dweller";
+    /** Zombie Walk: two days and nights without rest (ticks, as the rest statistic counts them). */
+    static final int SLEEPLESS = 48000;
+    static final double PHANTOM_CALL = 64, BLIZZARD_SIGHT = 8, DARK_SIGHT = 4;
+
+    private NightPerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(NightPerks::onTarget);
+        NeoForge.EVENT_BUS.addListener(NightPerks::onHit);
+        NeoForge.EVENT_BUS.addListener(NightPerks::onDrops);
+        NeoForge.EVENT_BUS.addListener(NightPerks::onTick);
+    }
+
+    static boolean cold(ServerPlayer p) {
+        BlockPos at = p.blockPosition();
+        return p.level().getBiome(at).value().getPrecipitationAt(at) == Biome.Precipitation.SNOW;
+    }
+
+    static boolean snowedOn(ServerPlayer p) {
+        return p.level().isRaining() && cold(p) && p.level().canSeeSky(p.blockPosition());
+    }
+
+    static boolean pitchDark(ServerPlayer p) {
+        BlockPos eyes = BlockPos.containing(p.getEyePosition());
+        return p.level().getBrightness(LightLayer.BLOCK, eyes) == 0 && p.level().getBrightness(LightLayer.SKY, eyes) == 0;
+    }
+
+    private static void onTarget(LivingChangeTargetEvent e) {
+        if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || e.getEntity().getType().is(Tags.EntityTypes.BOSSES)) return;
+        LivingEntity seeker = e.getEntity();
+        double dist = seeker.distanceTo(p);
+        if (seeker instanceof Zombie && p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) >= SLEEPLESS
+                && ExileSkills.has(p, ZOMBIE_WALK)) {
+            e.setCanceled(true);
+        } else if (dist > BLIZZARD_SIGHT && snowedOn(p) && ExileSkills.has(p, FROSTED_BREATH)) {
+            e.setCanceled(true);
+        } else if (dist > DARK_SIGHT && pitchDark(p) && ExileSkills.has(p, DEEP_DWELLER)) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** Frostbite: a cold player's blows slow. */
+    private static void onHit(LivingDamageEvent.Post e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p || !cold(p) || !NicheActs.real(p)) return;
+        if (ExileSkills.has(p, FROSTBITE)) e.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+    }
+
+    /** Phantom Bait: the membrane doubles. */
+    private static void onDrops(LivingDropsEvent e) {
+        if (!(e.getEntity() instanceof Phantom ph) || !(e.getSource().getEntity() instanceof ServerPlayer p) || !ExileSkills.has(p, PHANTOM_BAIT)) return;
+        int membrane = e.getDrops().stream().map(ItemEntity::getItem).filter(s -> s.is(Items.PHANTOM_MEMBRANE)).mapToInt(ItemStack::getCount).sum();
+        if (membrane > 0) {
+            e.getDrops().add(new ItemEntity(ph.level(), ph.getX(), ph.getY(), ph.getZ(), new ItemStack(Items.PHANTOM_MEMBRANE, membrane)));
+        }
+    }
+
+    /** Phantom Bait: every few seconds at night, the phantoms near turn on you; the others' sight fades as you hide. */
+    private static void onTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 60 != 0 || !NicheActs.real(p)) return;
+        ServerLevel level = p.serverLevel();
+        if (level.isNight() && ExileSkills.has(p, PHANTOM_BAIT)) {
+            for (Phantom ph : level.getEntitiesOfClass(Phantom.class, p.getBoundingBox().inflate(PHANTOM_CALL), ph -> ph.getTarget() == null)) {
+                ph.setTarget(p);
+            }
+        }
+        boolean blizzard = snowedOn(p) && ExileSkills.has(p, FROSTED_BREATH);
+        boolean dark = pitchDark(p) && ExileSkills.has(p, DEEP_DWELLER);
+        if (!blizzard && !dark) return;
+        double sight = dark ? DARK_SIGHT : BLIZZARD_SIGHT;
+        for (var m : MovePerks.chasers(p)) {
+            if (m.distanceTo(p) > sight && !m.getType().is(Tags.EntityTypes.BOSSES)) m.setTarget(null);
+        }
+    }
+}

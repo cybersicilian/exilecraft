@@ -1,0 +1,22 @@
+{
+  "_doc": "R reveal of the Ooze Regent (docs/score-and-scenes.md, R; docs/bosses/02-ooze-regent.md § Animations, summon), on its summon clip's clock: 120 bpm, 6 beats (60 ticks). Anchored at it, z toward the players. The still pool bulges (beats 0 to 1), a dome of gel climbs out of it (1 to 3), stacks into three tiers and the crown rises out of the top (3 to 5), the nucleus lights for its name (5 to 6). The camera starts low across the pool and climbs with the tiers to look up at the crown; a hard cut on beat 6, where the fight starts.",
+  "clock": "beats", "bpm": 120,
+  "length": 6,
+  "letterbox": {"in": 0.6, "out": 0.4, "style": "intro"},
+  "seen": 6,
+  "track": [
+    {"t": 0,   "pos": [1.5, 0.4, 9],  "look": [0, 0.5, 0]},
+    {"t": 1,   "pos": [1.2, 0.8, 8],  "look": [0, 1.2, 0], "fov": 0.95},
+    {"t": 3,   "pos": [-3, 1.4, 7.5], "look": [0, 2.0, 0], "fov": 0.92},
+    {"t": 5,   "pos": [-4, 1.2, 6.5], "look": [0, 3.0, 0], "fov": 0.9},
+    {"t": 5.8, "pos": [-4.1, 1.2, 6.6], "look": [0, 3.0, 0], "fov": 0.9},
+    {"t": 6, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "minecraft:block.bubble_column.upwards_ambient", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 1,   "sound": "minecraft:block.slime_block.place", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 3,   "sound": "minecraft:block.amethyst_block.chime", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.6},
+    {"t": 4.5, "card": "entity.exile_frontier.ooze_regent", "under": "entity.exile_frontier.ooze_regent.epithet", "length": 1.5},
+    {"t": 5,   "sound": "minecraft:entity.slime.squish", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5}
+  ]
+}

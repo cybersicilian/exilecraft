@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:ochrum",
+      "required": false
+    },
+    {
+      "id": "create:cut_ochrum",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_ochrum",
+      "required": false
+    },
+    {
+      "id": "create:cut_ochrum_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_ochrum_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_ochrum",
+      "required": false
+    },
+    {
+      "id": "create:ochrum_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:ochrum_tiles",
+      "required": false
+    }
+  ]
+}

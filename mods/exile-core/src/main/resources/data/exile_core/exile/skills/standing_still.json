@@ -1,6 +1,7 @@
 {
   "skill": "standing_still",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Standing Still. You did nothing, beautifully.",
   "trained_by": "standing and doing nothing for ten seconds or more",
   "stations": "None",
@@ -12,12 +13,21 @@
     {
       "stat": "standing_still.mana_regained_still",
       "at99": 0.5,
-      "text": "mana regained while still"
+      "text": "mana regained while you stand still",
+      "kind": "attribute",
+      "attribute": "irons_spellbooks:mana_regen",
+      "when": [
+        "still"
+      ]
     },
     {
       "stat": "standing_still.detection_range_still",
-      "at99": 0.3,
-      "text": "less detection range while still"
+      "at99": 0.6,
+      "text": "less distance hostiles notice you from while you stand still",
+      "kind": "unseen",
+      "when": [
+        "still"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +57,41 @@
           "id": "steady",
           "name": "Steady",
           "text": "standing still, sway and aim wobble stop",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: while you stand still, sway and aim wobble stop."
         },
         {
           "id": "moss",
           "name": "Moss",
           "text": "stand still for a minute and moss grows on you, hiding you in caves and forests",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Stand still for a minute and moss grows on you, hiding you in caves and forests."
         },
         {
           "id": "waiting_game",
           "name": "Waiting Game",
           "text": "a mob searching for you gives up sooner while you stand still",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a mob searching for you gives up sooner while you stand still."
         },
         {
           "id": "coiled",
           "name": "Coiled",
           "text": "after a minute standing still, your first hit staggers",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Stand still for a minute and your first hit staggers."
         },
         {
           "id": "immovable_object",
           "name": "Immovable Object",
           "text": "a charging mob that hits you while you stand still stops dead and falls over",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a charging mob that hits you while you stand still stops dead and falls over."
         }
       ]
     }

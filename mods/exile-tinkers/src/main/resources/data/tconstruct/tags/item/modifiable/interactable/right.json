@@ -14,6 +14,110 @@
     "exile_tinkers:chakram",
     "exile_tinkers:whip",
     "exile_tinkers:brass_horn",
-    "exile_tinkers:lute"
+    "exile_tinkers:lute",
+    "exile_tinkers:flail",
+    "exile_tinkers:dragonsteel_fire_sword",
+    "exile_tinkers:dragonsteel_fire_axe",
+    "exile_tinkers:dragonsteel_fire_pickaxe",
+    "exile_tinkers:dragonsteel_fire_shovel",
+    "exile_tinkers:dragonsteel_fire_hoe",
+    "exile_tinkers:dragonsteel_ice_sword",
+    "exile_tinkers:dragonsteel_ice_axe",
+    "exile_tinkers:dragonsteel_ice_pickaxe",
+    "exile_tinkers:dragonsteel_ice_shovel",
+    "exile_tinkers:dragonsteel_ice_hoe",
+    "exile_tinkers:dragonsteel_lightning_sword",
+    "exile_tinkers:dragonsteel_lightning_axe",
+    "exile_tinkers:dragonsteel_lightning_pickaxe",
+    "exile_tinkers:dragonsteel_lightning_shovel",
+    "exile_tinkers:dragonsteel_lightning_hoe",
+    "exile_tinkers:dragonbone_sword",
+    "exile_tinkers:stymphalian_bird_dagger",
+    "exile_tinkers:hippogryph_sword",
+    "exile_tinkers:amphithere_macuahuitl",
+    "exile_tinkers:ghost_sword",
+    "exile_tinkers:tide_trident",
+    "exile_tinkers:dread_sword",
+    "exile_tinkers:dread_knight_sword",
+    "exile_tinkers:dread_queen_sword",
+    "exile_tinkers:troll_weapon_axe",
+    "exile_tinkers:troll_weapon_hammer",
+    "exile_tinkers:troll_weapon_column",
+    "exile_tinkers:troll_weapon_trunk",
+    "exile_tinkers:dragonbone_pickaxe",
+    "exile_tinkers:dragonbone_axe",
+    "exile_tinkers:dragonbone_shovel",
+    "exile_tinkers:dragonbone_hoe",
+    "exile_tinkers:dragonbone_sword_fire",
+    "exile_tinkers:dragonbone_sword_ice",
+    "exile_tinkers:dragonbone_sword_lightning",
+    {
+      "id": "#exile_tinkers:artefacts/brass_horn",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/chakram",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/hand_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/lute",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/mace",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/quarterstaff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sling",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/spear",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sword",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/throwing_knife",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/warhammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/whip",
+      "required": false
+    }
   ]
 }

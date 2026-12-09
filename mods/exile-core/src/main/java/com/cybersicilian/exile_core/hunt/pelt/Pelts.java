@@ -70,6 +70,11 @@ public final class Pelts {
             COMPONENTS.registerComponentType("salted",
                     b -> b.persistent(Codec.unit(Unit.INSTANCE)).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
+    /** A salted raw meat cut rubbed with saltpeter too (the pink cure, #2455): once cured it keeps twice as long. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> NITRE =
+            COMPONENTS.registerComponentType("nitre",
+                    b -> b.persistent(Codec.unit(Unit.INSTANCE)).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+
     /** Species that drop a pelt. */
     public static final TagKey<EntityType<?>> PELTED = TagKey.create(Registries.ENTITY_TYPE, id("pelted"));
 
@@ -83,6 +88,8 @@ public final class Pelts {
             () -> BlockEntityType.Builder.of(PeltRugBlockEntity::new, RUG.get()).build(null));
     public static final Supplier<RecipeSerializer<SaltRecipe>> SALTING = SERIALIZERS.register("pelt_salting",
             () -> new SimpleCraftingRecipeSerializer<>(SaltRecipe::new));
+    public static final Supplier<RecipeSerializer<NitreRecipe>> NITRING = SERIALIZERS.register("nitre_curing",
+            () -> new SimpleCraftingRecipeSerializer<>(NitreRecipe::new));
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);

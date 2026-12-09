@@ -47,10 +47,20 @@ Aeroworks' are.
    number: rule 2).
 5. **Hidden:** the creative thrusters and the contraption tools (toolgun, super bucket, cloner, mover, remover, auto
    glue, assembler stick, gauge) are creative-only, and must never get a recipe: the super bucket copies fluids and the
-   cloner copies ships (rule 5). The legacy wings, reaction wheel, tilt adapters, lenses and the propulsion core's model
-   parts ship with no recipe, so they stay hidden until #1050 shows a way to make them.
-6. **Air density** (`data/minecraft/atmospheres`): wings and propellers lose lift as the air thins; thrusters don't.
-   Kept; #1050 checks it agrees with Sable's own.
+   cloner copies ships (rule 5). The legacy wings and tilt adapters are registered but ship no recipe, loot or other
+   way in, so they stay hidden. The reaction wheel, the lenses and the propulsion core's parts are only models in 2.0:
+   no such item is registered, so there is nothing to make or gate (checked in the jar's registries, #1050). The 8 m
+   and 12 m copycat wings need no recipe: sneak-using a copycat wing on a placed one widens it 4 to 8 to 12 m and uses
+   up the wing in hand (the symmetric ones the same way).
+6. **Air density is Sable's** (`data/<ns>/dimension_physics`; the pack ships none, so Sable's defaults hold): wings
+   and propellers lose lift as the air thins. Propulsion's own `data/minecraft/atmospheres` files are read by nothing
+   in 2.0 (no class in Propulsion, Simulated, Sable or Sable Companion names them), so nothing conflicts. Thrusters
+   ignore pressure: Propulsion's `useAtmosphericPressure` is off by default, and the pack leaves it off.
+7. **Checked in the jars (#1050):** `oritech:still_diesel` is Oritech's diesel (its `#c:diesel` tag), and the 1 Dec
+   client boot parsed the thruster fuel file; the one fuel file skipped there is Propulsion's own
+   `immersiveengineering:plant_oil` (IE's fluid is `plantoil`), which is harmless. No other jar in the pack has a
+   hydrazine. Propulsion's platinum comes only from its ore features (off), the gold washing and scorchia crushing
+   (both gone), and recipes that start from raw or crushed platinum, which only Act 8 ore gives.
 
 ## Clay Soldiers Reborn: Summoning's warband (automata family, Act 1)
 

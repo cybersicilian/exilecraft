@@ -19,8 +19,8 @@ name in the mod list and credits.
 | | What | Why |
 | --- | --- | --- |
 | **Act** | **4** for the dimension (band 28-36); **5** for its catacombs, the Forgotten and the Forgotten Guardian (band 36-45) | Act 4 is when the deep mine (#321) is worked and steel is made. Its metals (cloggrum, froststeel, utherium) sit at Act 4, and forgotten metal sits beside Act 5's netherite and cobalt |
-| **Gate** | The **Catalyst**, now steel, an ender pearl and stone (copper became `#c:ingots/steel`), used on a frame of **deepslate or depthrock masonry**. `undergarden:portal_frame_blocks` is replaced: stone bricks no longer work | You build the way down at the bottom of the deep mine, from the stone found there. Frontier's Nether lockout cancels `PortalSpawnEvent`. The Catalyst makes its portal itself (`UndergardenPortalShape`), so the lockout doesn't touch it |
-| **Core** | The **forgotten ingot**: the Forgotten Guardian's drop (custom table: 1-2 ingots, 4-12 nuggets, 4-8 gold coins, one in ten the Relict disc) | It is the layer's prize: an Exile Tinkers material (#616) and the Crumbling Catalyst, a second way home |
+| **Gate** | **The Descent** (Exile Frontier), since #1573. The Catalysts and the deepslate portal frame are cut; no portal is lit | The Descent lands in the Undergarden and its floor leads on to the Nether (#1574). Frontier's `NetherPortalLockout` makes both Catalysts do nothing on a block |
+| **Core** | The **forgotten ingot**: the Forgotten Guardian's drop (custom table: 1-2 ingots, 4-12 nuggets, 4-8 gold coins, one in ten the Relict disc) | It is the layer's prize: an Exile Tinkers material (#616) |
 
 The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a rung (design call 1).
 
@@ -32,7 +32,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   (utherium against `#undergarden:rotspawn`), and one for forgotten metal (its tools check `c:bosses`).
 - **Enchantments** Longevity, Ricochet and Self Sling go with the slingshot. They are not in the enchanting tags,
   which are `replace: true` lists.
-- **Materials kept:** cloggrum (building metal only: bars, tiles, lanterns, the Crumbling Catalyst; design
+- **Materials kept:** cloggrum (building metal only: bars, tiles, lanterns; design
   call 2), froststeel, utherium, regalium, rogdorium and forgotten metal.
 - **Ores:** they are Undergarden-only, so `exile-ores` stays the one Overworld ore table. Its coal, iron and gold ores
   drop vanilla's, which is fine at Act 4. Its **diamond ores are not generated**

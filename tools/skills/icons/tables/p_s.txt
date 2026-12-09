@@ -4,23 +4,23 @@ b:grudge_caught=purse_hand+down b:lifted_items_sell=purse_hand+coin
 20=purse_hand+eye 45=purse_hand+right 70=footprints+mask 99=purse_hand+crown
 bump=purse_hand+people clean_hands=hand+check pocket_a_mob=purse_hand+arrow innocent_face=purse_hand+heart reverse_pickpocket=purse_hand+bomb
 [plundering] crossbones_flag
-b:plunder_store=crossbones_flag+plus b:slow_full_sack=crossbones_flag+haste
+b:plunder_store=crossbones_flag+plus
 20=scales+skull 45=bundle+skull 70=strongbox+up 99=crossbones_flag+crown
 grab_and_go=backpack+haste load_up=boat+bag divide_the_spoils=crossbones_flag+people trophy=banner+house dread_name=crossbones_flag+alert
 [pottery] amphora
-b:kiln_speed=kiln+haste b:fired_pieces_sell=amphora+coin
+b:kiln_speed=kiln+haste
 20=kiln+eye 45=@preserved~x:fired_clay+lock 70=amphora+drop 99=amphora+star
 one_pull=amphora+loop kintsugi=amphora+bolt cool_pot=amphora+snow sherd_reader=amphora+magnify terracotta_guard=clay_golem+shield
 [preserving] pickle_jar
-b:spoilage_food_preserved=pickle_jar+clock b:smoker_drying_rack=rack+haste
+b:spoilage_food_preserved=pickle_jar+clock
 20=ham+eye 45=door+snow 70=bundle+food 99=candle+lock
 brine=bucket+fish jerky=ham+wing waxed_rind=cheese+lock cut_away=dagger+food siege_stores=pickle_jar+shield
 [programming] terminal
-b:fuel_item_turtles=turtle_bot+flame b:computers_built_boot=terminal+haste
+b:fuel_item_turtles=turtle_bot+flame
 20=terminal+alert 45=turtle_bot+eye 70=terminal+people 99=turtle_bot+three
 rubber_duck=terminal+speech watchdog=terminal+loop turtle_recall=turtle_bot+house puppet_show=doll+gear remote_hands=turtle_bot+hand
 [property] house_key
-b:rent=house+coin b:tenants_moods_rise=house+heart
+b:rent=house+coin
 20=sign+bed 45=strongbox+calendar 70=town+heart 99=house_key+scroll
 show_round=house+person fix_it=house+hammer rent_holiday=house_key+heart notice=scroll+right boarding_house=house+people
 [pyrotechnics] firework
@@ -28,15 +28,16 @@ b:firework_damage=firework+up b:gunpowder_rocket=firework+down
 20=firework+pin 45=firework+three 70=@unburdened+flame 99=firework+quill
 crowd_pleaser=firework+heart scatter=firework+out fuse_timing=firework+clock homing_rocket=firework+target finale=firework+moon
 [reading] read_book
-b:lore_found_books=read_book+plus b:ink_paper_used=ink_pot+half
+b:reach=read_book+out
 20=read_book+haste 45=read_book+quill 70=read_book+eye 99=bookshelf+eye
-bookmark=book+pin read_aloud=read_book+people photographic_memory=brain+book forbidden_text=grimoire+alert first_edition=read_book+coin
+bookmark=book+pin read_aloud=read_book+people photographic_memory=brain+book
+squint=sign+eye fine_hand=ledger_book+quill
 [riding] horse_head
-b:mount_speed=horse+haste b:mounts_tire_slower=horse+bolt
+b:mount_speed=horse+haste
 20=saddle+no 45=horse_head+note 70=horse+up 99=horse+arrow
 read_the_horse=horse+eye string=horse+three gallop=horseshoe+haste ride_down=horseshoe+skull bond=horse+shield
 [rummaging] loot_chest
-b:loot_rolls_structure=loot_chest+spark b:coin_found_them=loot_chest+coin
+b:finds=loot_chest+plus
 20=loot_chest+ear 45=loot_chest+down 70=loot_chest+magnify 99=loot_chest+two
 nose_for_it=nose+coin grab_bag=loot_chest+hand junk_sense=loot_chest+eye pawn=beer_mug+bag jackpot=dice+coin
 [running_away] white_flag
@@ -44,25 +45,30 @@ b:sprint_speed_hurt=white_flag+haste b:stamina_spent_fleeing=white_flag+bolt
 20=footprints+ear 45=door+haste 70=wall+mask 99=smoke+boot
 distraction=snowball+paw play_dead=sleeper+skull scream=lips+alert not_the_fastest=runner+two live_to_run_again=white_flag+heart
 [rustling] lasso
-b:speed_leading_animals=lasso+haste b:noise_them=lasso+ear
+b:speed_leading_animals=lasso+haste
 20=carrot+paw 45=sheep+swap 70=bull+out 99=lasso+three
 quiet_gate=gate+ear hush=cow_head+ear hide_in_the_herd=cow_head+mask horse_thief=horse+hand long_rope=lasso+plus
 [salvage] cracked_gear
-b:parts_salvage=cracked_gear+plus b:time_strip_wreck=cracked_gear+haste
+b:parts_salvage=cracked_gear+plus
 20=cracked_gear+eye 45=cuirass+gear 70=cracked_gear+swap 99=cracked_gear+star
 pick_clean=ship+hammer sort_the_scrap=cracked_gear+down jury_rig=cracked_gear+clock parts_catalogue=cracked_gear+scroll rebuilt=cracked_gear+loop
 [seed_spitting] melon_slice
-b:spit_range=melon_slice+right b:chance_spat_seed=seeds+up
+b:spit_range=melon_slice+right
 20=seeds+right 45=seeds+leaf 70=cherry+target 99=melon_slice+three
 trick_shot=seeds+loop peashooter=flute+right seed_bomb=seeds+bomb sticky_pit=cherry+slow seedstorm=melon_slice+out
+[self_awareness] inner_mirror
+b:stamina_regained=inner_mirror+wind
+20=inner_mirror+two 45=inner_mirror+three 70=inner_mirror+check 99=inner_mirror+clock
+gut_feeling=bread+alert pins_and_needles=inner_mirror+spark steady_breathing=lungs+loop body_clock=inner_mirror+sun last_reserves=lungs+burst
 [sentinel] tower_shield
 b:armor_efficiency=cuirass+up b:block=tower_shield+up
 20=crossed_swords+shield 45=round_shield+loop 70=tower_shield+haste
 shield_up=tower_shield+person bash=tower_shield+burst bulwark_stance=tower_shield+arrow rebuff=round_shield+bolt aegis=@aegis+star
 heavy_frame=greaves+haste anchor=anchor+person field_maintenance=cuirass+hammer iron_grip=mace+shield iron_will=cuirass+lock
 cover=tower_shield+right interpose=tower_shield+heart war_cry=war_horn+alert hold_fast=tower_shield+people thin_line=tower_shield+no
+shield_rest=tower_shield+wind lock_shields=tower_shield+link glancing_blow=cuirass+arrow dead_weight=cuirass+chain eyes_behind=eye+left drag_to_safety=hand+person
 [shivering] thermometer_cold
-b:chill_gained=thermometer_cold+down b:warmth_fires=thermometer_cold+flame
+b:chill_gained=thermometer_cold+down
 20=thermometer_cold+clock 45=sheep+heart 70=ice+drop 99=thermometer_cold+heart
 snow_angel=snowpile+person pity=goblet+heart frosted_breath=wind+snow brain_freeze=goblet+snow frostbite=blade+snow
 [siegecraft] field_cannon
@@ -72,7 +78,7 @@ ranging_shot=field_cannon+target crew_call=field_cannon+people clear_squib=field
 breaching_charge=dynamite+house fuse_lore=dynamite+clock mines=mine+down defuse=mine+no undermine=pit+bomb
 field_of_fire=turret+out ammo_chain=turret+chain priority=turret+target patch=turret+hammer killzone=turret+pin
 [skating] ice_skate
-b:speed_ice=ice_skate+haste b:fall_damage_onto=ice_skate+down
+b:speed_ice=ice_skate+haste
 20=ice_skate+bolt 45=ice_skate+no 70=ice_skate+right 99=ice_skate+loop
 slapshot=ice+right sled=sled+snow packed_snow=snowpile+right blade_kick=ice_skate+spark figure_eight=ice_skate+snow
 [smithing] anvil
@@ -81,12 +87,13 @@ b:quality=anvil+up b:heat_retention=anvil+flame
 forge_welding=ingot~g:iron+link edge_sense=blade+target damascus=blade+loop differential_hardening=blade+drop maker_s_mark=blade+scroll
 field_rivets=cuirass+pin articulation=cuirass+boot layering=cuirass+two tempered_shell=cuirass+flame bulwark=cuirass+plus
 lost_wax_casting=candle+gear alloy_lore=crucible+swap twin_cast=crucible+two slag_glass=window+flame bell_founding=crucible+bell
+spark_test=ingot+spark draw_out=ingot+right ringmaker=ring_band+chain padding=cloth+snow hand_crucible=crucible+hand remelt=crucible+loop
 [smuggling] false_crate
-b:chance_guard_searches=guard+down b:price_contraband=false_crate+coin
+b:chance_guard_searches=guard+down
 20=map+no 45=false_crate+lock 70=stall+moon 99=road+star
 nothing_to_see=guard+haste rum_run=boat+moon mule=horse+bag dead_drop=false_crate+pin smuggler_s_cove=cave_mouth+coin
 [snowball_fights] snowman
-b:snowball_range=snowball+right b:chill_being_hit=snowball+down
+b:snowball_range=snowball+right
 20=snowball+up 45=wall+snow 70=snowball+three 99=snowman+crown
 ice_core=snowball+gem down_the_collar=snowball+person snowman_decoy=snowman+target avalanche=mountain+snow truce=snowball+no
 [spelunking] cave_mouth
@@ -98,11 +105,11 @@ b:mana_regained_still=statue+mana b:detection_range_still=statue+down
 20=statue+leaf 45=statue+sword 70=statue+wing 99=statue+ear
 steady=scope+hand moss=statue+tree waiting_game=statue+clock coiled=statue+burst immovable_object=statue+shield
 [stargazing] telescope
-b:spyglass_zoom=telescope+up b:falling_star_chance=falling_star+up
+b:falling_star_chance=falling_star+up
 20=telescope+clock 45=moon_disc+eye 70=falling_star+gem 99=telescope+pin
 north_star=star_big+up make_a_wish=falling_star+heart meteor_watch=falling_star+clock lunar_calendar=calendar+moon star_crossed=telescope+people
 [storm_chasing] storm_cloud
-b:lightning_damage=bolt_big+shield b:movement_speed_storms=storm_cloud+haste
+b:movement_speed_storms=storm_cloud+haste
 20=bolt_big+eye 45=ingot~g:copper+bolt 70=@lightning_rod+target 99=blade+bolt
 rain_dance=rain+loop charged_up=@creeper_disguise+bolt static=hand+bolt eye_of_the_storm=storm_cloud+eye thunderclap=bolt_big+alert
 [summoning] clay_golem
@@ -115,3 +122,15 @@ pack_up=turret+bag tripline=tripwire+gear relay=antenna+two carried_post=turret+
 b:swim_speed=swimmer+haste b:breath=lungs+up
 20=swimmer+food 45=swimmer+down 70=great_fish+up 99=swimmer+heart
 breaststroke=swimmer+mask undertow=wave+down water_fight=swimmer+sword lungful=lungs+wind gills=lungs+fish
+[social] handshake
+b:party_xp=crowd+up
+20=compass_rose+heart 45=fork_knife+people 70=handshake+bolt 99=handshake+clock
+warm_welcome=handshake+pin watch_your_back=crowd+eye pass_it_over=parcel+right tag_team=crossed_swords+two never_alone=bandaged_heart+people
+[overachiever] trophy
+b:legendary_xp=trophy+up
+20=trophy+eye 45=trophy+book 70=trophy+loop 99=trophy+crown
+humblebrag=trophy+heart study_group=book+people muscle_memory=wrench+slow no_days_off=bread+slow encore=trophy+lock
+[precision] dial
+b:critical_hit_damage=dial+up
+20=dial+half 45=dial+check 70=dial+magnify 99=dial+swap
+rule_of_thumb=thumb_up+target exact_change=purse_hand+check measure_twice=test_tube+two dead_reckoning=sextant+clock hairline=target_ring+skull

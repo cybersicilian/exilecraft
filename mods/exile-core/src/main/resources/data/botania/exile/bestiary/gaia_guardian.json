@@ -2,7 +2,7 @@
   "entity": "botania:gaia_guardian",
   "kind": "boss",
   "act": 8,
-  "level": 66,
+  "level": 660,
   "habitat": [
     "minecraft:overworld"
   ],

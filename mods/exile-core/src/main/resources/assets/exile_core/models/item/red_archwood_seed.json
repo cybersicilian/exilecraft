@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "ars_nouveau:block/red_archwood_sapling"
+    "layer0": "exile_core:item/red_archwood_seed"
   }
 }

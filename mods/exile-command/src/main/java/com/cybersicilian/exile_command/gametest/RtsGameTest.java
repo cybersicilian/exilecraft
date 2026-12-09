@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_command.gametest;
 
+import com.cybersicilian.exile.rules.command.DrawnFormation;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.logic.Footprint;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.order.Lookout;
+import com.cybersicilian.exile_command.order.Order;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile_command.order.Sight;
@@ -240,5 +242,45 @@ public final class RtsGameTest {
         int on = drill(h, fenced, p, archer.getId(), OrderKind.VOLLEY, new BlockPos(4, 1, 4), Direction.NORTH);
         if (on != 1 || archer.getData(CommandRegistries.ORDER).kind() != OrderKind.VOLLEY) h.fail("A volley on the land was refused: " + on);
         else h.succeed();
+    }
+
+    /**
+     * A squad drawn into a ring (#2366) ends facing outward (#2619): each golem holds its slot with its body turned away
+     * from the ring's centre.
+     */
+    @GameTest(template = "field", timeoutTicks = 400)
+    public static void drawnRingEndsFacingOutward(GameTestHelper h) {
+        floor(h);
+        List<IronGolem> squad = List.of(golem(h, new BlockPos(2, 1, 10)), golem(h, new BlockPos(5, 1, 10)), golem(h, new BlockPos(8, 1, 10)));
+        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        Vec3 c = h.absoluteVec(new Vec3(6, 1, 5.5));
+        List<DrawnFormation.P> stroke = new ArrayList<>();
+        for (int k = 0; k <= 40; k++) {
+            double a = 2 * Math.PI * k / 40;
+            stroke.add(new DrawnFormation.P(c.x + 3 * Math.cos(a), c.z + 3 * Math.sin(a)));
+        }
+        DrawnFormation.Shape shape = DrawnFormation.reconcile(List.of(stroke));
+        if (shape.kind() != DrawnFormation.Kind.RING) {
+            h.fail("A drawn circle snapped to " + shape.kind());
+            return;
+        }
+        List<DrawnFormation.Slot> slots = DrawnFormation.slots(shape, squad.size(), Orders.SPACING);
+        Lookout look = PostRules.lookout(h.getLevel(), p, h.absolutePos(POST), RANGE);
+        int n = Orders.issue(h.getLevel(), look, p, squad.stream().map(IronGolem::getId).toList(), OrderKind.MOVE,
+                BlockPos.containing(c), -1, false, null, Direction.NORTH, Orders.spots(slots, c.y), Orders.faces(slots, c.y));
+        if (n != squad.size()) {
+            h.fail("The squad refused the drawn ring: " + n);
+            return;
+        }
+        h.succeedWhen(() -> {
+            for (IronGolem g : squad) {
+                Order o = g.getData(CommandRegistries.ORDER);
+                h.assertTrue(o.kind() == OrderKind.HOLD && o.aim().isPresent(), "not yet holding a faced slot: " + o.kind());
+                h.assertTrue(g.position().distanceTo(o.post().getBottomCenter()) < 1.8, "off its slot");
+                Vec3 out = new Vec3(g.getX() - c.x, 0, g.getZ() - c.z).normalize();
+                double dot = Vec3.directionFromRotation(0, g.getYRot()).dot(out);
+                h.assertTrue(dot > 0.7, "a golem faces " + g.getYRot() + " degrees, not outward (dot " + dot + ")");
+            }
+        });
     }
 }

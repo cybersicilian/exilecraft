@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "exile_tinkers:saw"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:small_blade"
+      },
+      "icon": "tconstruct:small_blade",
+      "translation_key": "item.tconstruct.small_blade",
+      "x": 44,
+      "y": 29
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tool_handle"
+      },
+      "icon": "tconstruct:tool_handle",
+      "translation_key": "item.tconstruct.tool_handle",
+      "x": 21,
+      "y": 52
+    }
+  ],
+  "sortIndex": 45,
+  "translation_key": "item.exile_tinkers.saw"
+}

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.landform;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -52,6 +53,14 @@ public record LandformSite(String kind, int x, int y, int z, int r) {
         }
     }
 
+    /** Kinds that lie in a cave, found only within {@link #CAVE} blocks of their height. */
+    private static final Set<String> CAVES = Set.of("flowstone");
+    private static final int CAVE = 12;
+
+    private boolean level(int y) {
+        return !CAVES.contains(kind) || Math.abs(y - this.y) <= CAVE;
+    }
+
     /** Whether (x, z) lies on this site: within its radius and a little more, never past the chunks it could reach. */
     public boolean covers(int px, int pz) {
         int reach = Math.min(r + MARGIN, REACH);
@@ -68,7 +77,7 @@ public record LandformSite(String kind, int x, int y, int z, int r) {
             for (int dz = -1; dz <= 1; dz++) {
                 LevelChunk chunk = level.getChunkSource().getChunkNow(cx + dx, cz + dz);
                 LandformSite s = chunk == null ? null : chunk.getExistingDataOrNull(ON_CHUNK.get());
-                if (s != null && !s.kind().isEmpty() && s.covers(pos.getX(), pos.getZ())) {
+                if (s != null && !s.kind().isEmpty() && s.covers(pos.getX(), pos.getZ()) && s.level(pos.getY())) {
                     return s;
                 }
             }

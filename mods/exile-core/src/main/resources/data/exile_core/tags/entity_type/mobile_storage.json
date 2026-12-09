@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "astikorcartsredux:supply_cart",
+      "required": false
+    },
+    {
+      "id": "astikorcartsredux:hand_cart",
+      "required": false
+    },
+    {
+      "id": "exile_core:wheelbarrow",
+      "required": false
+    }
+  ]
+}

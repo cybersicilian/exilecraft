@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#exile_core:workshop/storage"
+    "#exile_core:workshop/storage",
+    "exile_core:larder"
   ]
 }

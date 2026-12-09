@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "exile_wilderness:block/olive_planks",
+    "top": "exile_wilderness:block/olive_planks",
+    "side": "exile_wilderness:block/olive_planks"
+  }
+}

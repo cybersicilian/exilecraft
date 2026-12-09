@@ -30,3 +30,16 @@ Earlier history notes:
 - 2026-11-28: design bible written; #16 and #17 opened; journal backfill in docs/journal.
 - 2026-11-28: Exile Commons first slice merged (PR #33): builds and 25 tests green on the Mac; issues #24-#29 opened.
 Initial project scaffolding.
+
+- **2026-12-02 11:09 MST** · me · `h-0e1b61` — Foundry breaker drops now use the registered material predicate; generator emits the shared loot condition (#65). **Next:** #65 remains open: guard Tinkers secondary mining and verify actual tools, Create contraption drills and loot in game; Gradle wrapper lock denied by sandbox.
+- **2026-12-02 11:08 MST** · local-agent-mode-eng-journal · `h-9ebfc6` — Ian quit the client and jd_resource_nodes.jar moved out of fg27-test-all/mods to .jar-backups at 11:07; mods/.exile-ours is seeded (#1354). **Next:** #1354: Ian relaunches and joins localhost:25565; no join has been seen yet.
+
+- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
+
+- **2026-12-02 13:11 MST** · claude-code · `h-3ac01f` — Asked: The Jade popup is occluded by the compass, please fix Ended with: I'll find where each of the two overlays is placed.
+- **2026-12-02 13:11 MST** · claude-code · `h-f1f456` — Asked: Let's make sure everything is ready for me to go on Main!
+- **2026-12-02 13:11 MST** · claude-code · `h-ec1cac` — Asked: Background (from the session that started this one): Exilecraft is a large NeoForge 1.21.1 modpack (repo `cybersicilian/exilecraft`, checkout `~/Documents/Projects/exilecraft`, HANDOFF.md is the entry point).
+
+- **2026-12-08 06:15 MST** · local-agent-mode-eng-journal · `h-0f8c9c` — Sky life art drawn (#2701): cloudcotton and sunmelon 8 stages and starmoss in code (tools/textures/sky_crops.py), stormbloom bud/bloom as the eighth keystone herb (keystone_herbs.py), and the eight sky item icons from one ChatGPT sheet (item_drafts/sky_life_*… **Next:** Look at the sky crops and icons in a client on the next play-check (#2489). **Issues:** closed #2701.
+- **2026-12-08 06:14 MST** · local-agent-mode-eng-journal · `h-109146` — exile-core compiles (:exile-core:compileJava passes) with the Ledger Diary/History/Places journal pages (d34477fd). **Next:** Ian: look at Diary, History and Places in game.
+- **2026-12-08 06:09 MST** · local-agent-mode-eng-journal · `h-f3a55b` — Errands reworked (uncompiled, tests unrun). **Next:** #2726: compile exile-rules, Core, Commons and Legends and run ErrandTest/StarsTest when Ian asks for a build; PERSON slot (carry to a named townsperson elsewhere); lead raises the Director hook once… **Issues:** opened #2726.

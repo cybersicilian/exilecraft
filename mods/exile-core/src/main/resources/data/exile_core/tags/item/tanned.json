@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:leather",
+    {
+      "id": "twilightforest:tanned_leather",
+      "required": false
+    }
+  ]
+}

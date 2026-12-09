@@ -2,6 +2,7 @@ package io.github.stainlessstasis.manifold.network.clientbound;
 
 import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlockEntity;
+import io.github.stainlessstasis.manifold.factory_component.belt.BeltClientLane;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltLane;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
@@ -58,9 +59,10 @@ public record BeltSyncPacket(List<Entry> entries) implements CustomPacketPayload
         context.enqueueWork(() -> {
             Level level = context.player().level();
             for (Entry entry : packet.entries()) {
+                BeltClientLane lane = new BeltClientLane(entry.laneBlocks(), entry.items(), entry.syncTick());
                 for (BlockPos pos : entry.laneBlocks()) {
                     if (level.getBlockEntity(pos) instanceof BeltBlockEntity beltBE) {
-                        beltBE.applySync(entry.laneBlocks(), entry.items(), entry.syncTick(), entry.frontJammed());
+                        beltBE.applySync(lane, entry.frontJammed());
                     }
                 }
             }

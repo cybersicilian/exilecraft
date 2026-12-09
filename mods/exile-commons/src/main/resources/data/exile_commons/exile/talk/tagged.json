@@ -1,0 +1,30 @@
+{
+  "_doc": "Townsfolk answering dialogue tags (docs/characters.md \u00a7 Dialogue tags). greet: said for your kind on first meeting, and one time in four after. asks: a reply only that kind can make, labelled with the tag that opened it, answered once by each person; rapport warms them to you. if: a tag test (exile_core characters/dialogue_tags.json; 'a|b' any, '!a' not, space: and). who: trades (TopicLines.TRADES), none for anyone. Lines are lang keys.",
+  "greet": [
+    {"if": "stranger", "line": "exile_commons.tagged.greet.stranger"},
+    {"if": "undying", "line": "exile_commons.tagged.greet.undying"},
+    {"if": "notorious", "line": "exile_commons.tagged.greet.notorious"},
+    {"if": "beastfolk", "line": "exile_commons.tagged.greet.beastfolk"},
+    {"if": "arcane", "line": "exile_commons.tagged.greet.arcane"},
+    {"if": "soldier", "line": "exile_commons.tagged.greet.soldier"},
+    {"if": "faithful", "line": "exile_commons.tagged.greet.faithful"},
+    {"if": "seafolk", "line": "exile_commons.tagged.greet.seafolk"}
+  ],
+  "asks": [
+    {"id": "drill", "if": "soldier", "who": ["guard"], "label": "exile_commons.tagged.ask.drill", "line": "exile_commons.tagged.answer.drill", "rapport": true},
+    {"id": "vigil", "if": "faithful", "who": ["cleric"], "label": "exile_commons.tagged.ask.vigil", "line": "exile_commons.tagged.answer.vigil", "rapport": true},
+    {"id": "wards", "if": "arcane", "who": ["arcanist", "hexer"], "label": "exile_commons.tagged.ask.wards", "line": "exile_commons.tagged.answer.wards", "rapport": true},
+    {"id": "unread", "if": "scholar", "who": ["scribe", "archivist", "cartographer"], "label": "exile_commons.tagged.ask.unread", "line": "exile_commons.tagged.answer.unread", "rapport": true},
+    {"id": "quench", "if": "tradesfolk", "who": ["smith", "toolsmith", "armorer", "weaponsmith"], "label": "exile_commons.tagged.ask.quench", "line": "exile_commons.tagged.answer.quench", "rapport": true},
+    {"id": "game", "if": "outlander", "who": ["hunter", "woodcutter", "shepherd"], "label": "exile_commons.tagged.ask.game", "line": "exile_commons.tagged.answer.game", "rapport": true},
+    {"id": "tide", "if": "seafolk", "who": ["fisher", "angler"], "label": "exile_commons.tagged.ask.tide", "line": "exile_commons.tagged.answer.tide", "rapport": true},
+    {"id": "fence", "if": "outlaw", "who": ["peddler"], "label": "exile_commons.tagged.ask.fence", "line": "exile_commons.tagged.answer.fence", "rapport": false},
+    {"id": "spoken_of", "if": "stranger", "label": "exile_commons.tagged.ask.spoken_of", "line": "exile_commons.tagged.answer.spoken_of", "rapport": true},
+    {"id": "salt", "if": "undying", "who": ["mender", "cleric"], "label": "exile_commons.tagged.ask.salt", "line": "exile_commons.tagged.answer.salt", "rapport": true},
+    {"id": "tongue", "if": "linguist", "who": ["peddler", "wayfinder"], "label": "exile_commons.tagged.ask.tongue", "line": "exile_commons.tagged.answer.tongue", "rapport": true},
+    {"id": "known_face", "if": "notorious", "who": ["guard"], "label": "exile_commons.tagged.ask.known_face", "line": "exile_commons.tagged.answer.known_face", "rapport": false},
+    {"id": "shy", "if": "beastfolk", "who": ["zoologist", "shepherd"], "label": "exile_commons.tagged.ask.shy", "line": "exile_commons.tagged.answer.shy", "rapport": true},
+    {"id": "road", "if": "adventurer", "who": ["wayfinder"], "label": "exile_commons.tagged.ask.road", "line": "exile_commons.tagged.answer.road", "rapport": true},
+    {"id": "doors", "if": "smallfolk", "who": ["builder", "realtor"], "label": "exile_commons.tagged.ask.doors", "line": "exile_commons.tagged.answer.doors", "rapport": true}
+  ]
+}

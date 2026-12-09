@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "cold=false,facing=north": {"model": "exile_frontier:block/casting_ladle"},
+    "cold=false,facing=east": {"model": "exile_frontier:block/casting_ladle", "y": 90},
+    "cold=false,facing=south": {"model": "exile_frontier:block/casting_ladle", "y": 180},
+    "cold=false,facing=west": {"model": "exile_frontier:block/casting_ladle", "y": 270},
+    "cold=true,facing=north": {"model": "exile_frontier:block/casting_ladle_cold"},
+    "cold=true,facing=east": {"model": "exile_frontier:block/casting_ladle_cold", "y": 90},
+    "cold=true,facing=south": {"model": "exile_frontier:block/casting_ladle_cold", "y": 180},
+    "cold=true,facing=west": {"model": "exile_frontier:block/casting_ladle_cold", "y": 270}
+  }
+}

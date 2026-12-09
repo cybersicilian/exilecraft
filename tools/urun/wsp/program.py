@@ -1,0 +1,307 @@
+"""The weight-space program: every weight of the English-to-Urun transformer, written by hand from Urun's grammar
+(docs/urun.md; the rule translator in ../grammar.py is the reference it must match). No training, no fitting.
+
+The network is an encoder of six blocks and a one-head decoder. What each block computes, in native units:
+
+  A  read the neighbours   heads: previous token, next token.  MLP: word readings (is this "cut" a verb or a
+                           noun? "near" an adjective or a preposition?), from the word's classes and its neighbours.
+  B  find clause cuts      heads: nearest verb to the left, nearest verb to the right.  MLP: a comma or joining
+                           conjunction with a verb on each side opens a clause; governors (verb, preposition, "of").
+  C  place each word       heads: its clause, whether its clause's verb came before it, its outer governor (verb
+                           or preposition: object or place zone), its inner governor (the case it takes), the noun
+                           an "of" hangs on, the next token.
+  D  find phrase heads     heads: the noun a modifier belongs to; the "of" a word sits under.
+  E  decide each word      heads: the modifiers a noun has, the determiner its phrase has, and the clause's
+                           negation, tense auxiliaries, copula, main verb, modal, subject and question mark.
+                           MLP (staged): what the word becomes (root, plural, derivation, tense, case, negation),
+                           whether it is said at all, and its sort key: zone (subject, places, object, verb),
+                           anchor (its own place, its noun's, or its owner's) and offset.
+  F  rank                  heads: count the words said before it in its clause by key, and in earlier clauses.
+                           MLP: the two counts, read off 1/(n+1), summed to a position.
+  decoder                  output position t attends to the word ranked t and copies its root and endings.
+
+Scores use B = 2000 for a condition met, a recency slope of 20 per position and -1e5 for a masked position, so
+every softmax is saturated: attention picks exactly, and averages are exact fractions."""
+from __future__ import annotations
+
+import numpy as np
+
+from nn import DT, Block, HeadBuilder, Layout, Logic, Model
+from order import build_order, key_size
+from vocab import CASES, DERIVS, LEX, MORPH, P, SLOTS, TENSES, Token, Vocab
+
+B, BOSD, BOSX, SLOPE, MASK = 2000.0, 1000.0, 3000.0, 20.0, -1e5
+
+
+def table(kind: str, w: float = MASK, n: int = P) -> np.ndarray:
+    """Position tables over (query a, key b)."""
+    a, b = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    cond = {"before": b >= a, "after": b <= a, "upto": b > a, "prev": b == a - 1, "next": b == a + 1,
+            "eq": b == a, "lt": b < a}[kind]
+    return np.where(cond, w, 0.0).astype(DT)
+
+
+def layout(V: Vocab) -> Layout:
+    L = Layout()
+    for name, n in (("one", 1), ("bos", 1), ("pos_oh", P), ("pos_sc", 1), ("lemma", len(V.english)), ("slot", SLOTS),
+                    ("case_of", len(CASES)), ("synth", 1)):
+        L.add(name, n)
+    for f in LEX:
+        L.add(f)
+    for f in MORPH:
+        L.add("m_" + f)
+    flags = """p_inof p_time R_ger date after_n leadstop lone_adj ginn
+        p_bos p_art p_det p_adj p_num p_gen p_poss p_pron p_name p_casep p_postp p_to
+        n_be n_and n_noun n_adj n_slot n_name n_num n_close n_art n_det n_poss n_npstart iobj
+        vfree vok ingstart auxany n_nn drop_there leadc R_v R_p demo_det demo_pron own R_adj R_n m_det m_num R_adv vg
+        lv rv open R_pf conjw postp_tok gin gout hf modany vgopen be_any gc_acc
+        postv z_pp z_obj nx_open nx_and npand h_isn h_npand h_time inof
+        hm_adj hm_det hm_num hm_pldet nd_det c_neg c_fut c_past c_be c_have c_do c_main c_can c_must c_subj c_q
+        hmA hmD hmN hmPL ndD cNEG cFUT cPAST cBE cHAVE cDO cMAIN cCAN cMUST cSUBJ cQ d1 d2 d3 d4
+        rd_noun rd_pron rd_verb rd_adj rd_adv rd_det rd_conj rd_postp rd_punct
+        passive imp bemark copneg timehead bearer modh
+        z0 z1 z2 z3 plain ofb_word emitted o_neg o_pl x_same x_prev rank_sc o_end""".split()
+    for f in flags:
+        L.add(f)
+    for name, n in (("gcase", len(CASES)), ("gc", len(CASES)), ("clause_oh", P), ("clause_r", P), ("ofh_oh", P),
+                    ("head_oh", P), ("ofb_oh", P), ("prevpos", P), ("p_ofb", P), ("hm_oh", P), ("hd_oh", P), ("anchor", P), ("sub", 32), ("root", len(V.roots)),
+                    ("o_deriv", len(DERIVS)), ("o_tense", len(TENSES)), ("o_case", len(CASES)), ("key", key_size()),
+                    ("rank_oh", P), ("rank_e", P), ("outpos", P)):
+        L.add(name, n)
+    return L
+
+
+def embed(L: Layout, V: Vocab, toks: list[Token]) -> np.ndarray:
+    x = np.zeros((len(toks), L.d), DT)
+    eng = {w: i for i, w in enumerate(V.english)}
+    for i, t in enumerate(toks):
+        x[i, L.i("one")] = 1
+        x[i, L.i("pos_oh", i)] = 1
+        x[i, L.i("pos_sc")] = i
+        if t.word is None:
+            x[i, L.i("bos")] = 1
+            continue
+        if t.lemma in eng:
+            x[i, L.i("lemma", eng[t.lemma])] = 1
+        if t.slot >= 0:
+            x[i, L.i("slot", t.slot)] = 1
+        x[i, L.i("case_of", CASES.index(t.case_of))] = 1 if "casep" in t.lex else 0
+        for f in t.lex:
+            x[i, L.i(f)] = 1
+        for f in t.morph:
+            x[i, L.i("m_" + f)] = 1
+        if "synth" in t.lex:
+            x[i, L.i("synth")] = 1
+    return x
+
+
+BOS_MEMBERS = {"open", "vgopen", "gin", "gout", "hf", "ginn"}  # sets that hold BOS already (it opens the first clause)
+
+
+def nearest(L: Layout, name: str, member: str, where: str) -> HeadBuilder:
+    """The nearest token in `member` before (or after, or up to and including) this one; BOS when there is none."""
+    h = HeadBuilder(L, name).bilinear("pos_oh", "pos_oh", table(where)).const(member, B)
+    if member not in BOS_MEMBERS:
+        h.const("bos", BOSD)
+    return h.slope(-SLOPE if where == "after" else SLOPE)
+
+
+def routes(h: HeadBuilder, pairs: str) -> HeadBuilder:
+    for p in pairs.split():
+        src, dst = p.split(">")
+        h.route(src, dst)
+    return h
+
+
+def block_a(L: Layout) -> Block:
+    prev = routes(HeadBuilder(L, "prev").bilinear("pos_oh", "pos_oh", table("prev", B)),
+                  "bos>p_bos art>p_art det>p_det can_adj>p_adj num>p_num m_gen>p_gen posspron>p_poss pron>p_pron "
+                  "name>p_name casep>p_casep postp>p_postp to>p_to time>p_time pos_oh>prevpos")
+    nxt = routes(HeadBuilder(L, "next").bilinear("pos_oh", "pos_oh", table("next", B)),
+                 "be_pres>n_be be_past>n_be be_base>n_be and>n_and can_noun>n_noun can_adj>n_adj slotword>n_slot "
+                 "name>n_name num>n_num close>n_close art>n_art det>n_det posspron>n_poss")
+    s1 = Logic(L)
+    blockers = [("!", f) for f in ("p_art", "p_det", "p_adj", "p_num", "p_gen", "p_poss")]
+    s1.term(blockers + [("!", "p_casep"), ("!", "p_postp")], ("vfree", 0, 1))
+    s1.term(blockers + [("p_to",)], ("vfree", 0, 1))  # "to" + verb
+    s1.term([], ("vok", 0, 1))
+    s1.term([("!", f) for f in ("m_past", "m_3s", "p_bos", "p_pron", "p_name")], ("vok", 0, -1))
+    s1.term([("m_ing",), ("p_bos",)], ("ingstart", 0, 1))
+    for f in ("be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg"):
+        s1.term([(f,)], ("auxany", 0, 1))
+    s1.term([], ("n_nn", 0, 1))
+    s1.term([("!", f) for f in ("n_noun", "n_adj", "n_slot", "n_name", "n_num")], ("n_nn", 0, -1))
+    s1.term([("there",), ("n_be",)], ("drop_there", 0, 1))
+    s1.term([], ("n_npstart", 0, 1))
+    s1.term([("!", f) for f in ("n_art", "n_det", "n_poss", "n_noun", "n_adj", "n_num", "n_name", "n_slot")],
+            ("n_npstart", 0, -1))
+    s1.term([("conj",), ("p_bos",)], ("leadc", 0, 1))
+    s2 = Logic(L)
+    for ing, out in ((("!", "m_ing"), "R_v"), (("m_ing",), "R_ger")):  # an -ing form after the verb: a gerund
+        s2.term([("can_verb",), ("vfree",), ("!", "can_noun"), ("!", "ingstart"), ing], (out, 0, 1))
+        s2.term([("can_verb",), ("vfree",), ("can_noun",), ("vok",), ("!", "ingstart"), ing], (out, 0, 1))
+    no_art = [("!", "p_art"), ("!", "p_det"), ("!", "n_close")]
+    s2.term([("casep",), ("!", "of")] + no_art, ("R_p", 0, 1))
+    s2.term([("postp",), ("!", "casep")] + no_art, ("R_p", 0, 1))
+    s2.term([("demo",), ("n_nn",)], ("demo_det", 0, 1))
+    s2.term([("demo",), ("!", "n_nn")], ("demo_pron", 0, 1))
+    s2.term([("posspron",), ("!", "pron")], ("own", 0, 1))
+    s2.term([("posspron",), ("pron",), ("n_nn",)], ("own", 0, 1))  # "her" before a noun
+    s2.term([("m_gen",), ("!", "posspron")], ("own", 0, 1))
+    s3 = Logic(L)
+    free = [("!", "R_v"), ("!", "R_p"), ("!", "m_gen"), ("!", "R_ger")]
+    s3.term([("can_adj",), ("!", "can_noun"), ("!", "demo")] + free, ("R_adj", 0, 1))
+    s3.term([("can_adj",), ("can_noun",), ("n_nn",)] + free, ("R_adj", 0, 1))
+    s3.term([("can_noun",), ("!", "can_adj"), ("!", "det")] + free, ("R_n", 0, 1))
+    s3.term([("can_noun",), ("can_adj",), ("!", "n_nn")] + free, ("R_n", 0, 1))
+    s3.term([("pron",), ("!", "posspron"), ("!", "demo")], ("R_n", 0, 1))
+    s3.term([("pron",), ("posspron",), ("!", "n_nn")], ("R_n", 0, 1))
+    s3.term([("demo_pron",)], ("R_n", 0, 1))
+    s3.term([("name",), ("!", "m_gen")], ("R_n", 0, 1))
+    s3.term([("det",), ("!", "demo")], ("m_det", 0, 1))
+    s3.term([("demo_det",)], ("m_det", 0, 1))
+    s3.term([("num",), ("!", "p_time")], ("m_num", 0, 1))
+    s3.term([("num",), ("p_time",)], ("date", 0, 1))  # "year 59": an ordinal, before its noun
+    s3.term([("can_adv",), ("!", "conj"), ("!", "R_v"), ("!", "R_p"), ("!", "can_noun"), ("!", "can_adj"),
+             ("!", "drop_there"), ("!", "demo")], ("R_adv", 0, 1))
+    s3.term([("R_v",)], ("vg", 0, 1))
+    s3.term([("auxany",)], ("vg", 0, 1))
+    return Block("A", [prev.build(), nxt.build()], [s1.build(), s2.build(), s3.build()])
+
+
+def block_b(L: Layout) -> Block:
+    left = nearest(L, "verb_left", "vg", "before").const("bos", B - BOSD).route("vg", "lv")
+    right = nearest(L, "verb_right", "vg", "after").const("close", B).route("vg", "rv")
+    s1 = Logic(L)
+    s1.term([("bos",)], ("open", 0, 1))
+    s1.term([("joinconj",), ("lv",), ("rv",)], ("open", 0, 1))
+    s1.term([("comma",), ("lv",), ("rv",)], ("open", 0, 1))
+    s2 = Logic(L)
+    s2.term([("R_p",), ("!", "open"), ("!", "leadc")], ("R_pf", 0, 1))
+    s2.term([("conj",), ("!", "R_p"), ("!", "demo"), ("!", "pron")], ("conjw", 0, 1))
+    s2.term([("conj",), ("R_p",), ("open",), ("!", "demo"), ("!", "pron")], ("conjw", 0, 1))
+    s2.term([("conj",), ("R_p",), ("leadc",), ("!", "open"), ("!", "demo"), ("!", "pron")], ("conjw", 0, 1))
+    s2.term([("R_p",), ("postp",), ("!", "casep"), ("!", "open"), ("!", "leadc")], ("postp_tok", 0, 1))
+    for f in ("be_pres", "be_past", "be_base"):
+        s2.term([(f,)], ("be_any", 0, 1))
+    s2.term([("R_v",)], ("gc_acc", 0, 1))  # only a main verb takes an object; "did he" leaves "he" alone
+    s2.term([("R_adj",)], ("modany", 0, 1))
+    s2.term([("m_det",)], ("modany", 0, 1))
+    s2.term([("m_num",)], ("modany", 0, 1))
+    s3 = Logic(L)
+    for out, members in (("gin", ("vg", "R_pf", "of", "open")), ("gout", ("vg", "R_pf", "open")),
+                         ("vgopen", ("vg", "open")), ("ginn", ("vg", "R_pf", "of", "open", "R_n")),
+                         ("hf", ("R_n", "vg", "open", "close", "R_pf", "of", "conjw"))):
+        s3.term([], (out, 0, 1))
+        s3.term([("!", m) for m in members], (out, 0, -1))
+    s3.term([("gc_acc",)], ("gc", CASES.index("acc"), 1))
+    s3.term([("of",)], ("gc", CASES.index("gen"), 1))
+    for c in ("loc", "abl", "all", "ins"):
+        s3.term([("R_pf",), ("case_of", CASES.index(c))], ("gc", CASES.index(c), 1))
+    return Block("B", [left.build(), right.build()], [s1.build(), s2.build(), s3.build()])
+
+
+def block_c(L: Layout) -> Block:
+    clause = nearest(L, "clause", "open", "upto").route("pos_oh", "clause_oh")
+    postv = nearest(L, "verb_seen", "vgopen", "before").route("vg", "postv")
+    outer = routes(nearest(L, "outer_governor", "gout", "before"), "R_pf>z_pp vg>z_obj")
+    inner = nearest(L, "inner_governor", "gin", "before").route("gc", "gcase")
+    ofh = nearest(L, "of_noun", "R_n", "before").route("pos_oh", "ofh_oh")
+    after_n = nearest(L, "noun_or_governor", "ginn", "before").route("R_n", "after_n")
+    nxt = routes(HeadBuilder(L, "next2").bilinear("pos_oh", "pos_oh", table("next", B)), "open>nx_open and>nx_and")
+    s1 = Logic(L)
+    s1.term([("nx_and",), ("!", "nx_open")], ("npand", 0, 1))
+    for a in range(P):
+        s1.term([("clause_oh", a), ("!", "bos")], ("clause_r", a, 1))
+    return Block("C", [h.build() for h in (clause, postv, outer, inner, ofh, after_n, nxt)], [s1.build()])
+
+
+def block_d(L: Layout) -> Block:
+    head = routes(nearest(L, "phrase_head", "hf", "after"), "pos_oh>head_oh R_n>h_isn npand>h_npand time>h_time")
+    # under "of" only up to the owner's noun: "of year 59 the order" ends at "year"
+    inof = routes(nearest(L, "under_of", "ginn", "before"), "of>inof ofh_oh>ofb_oh")
+    s1 = Logic(L)  # what each modifier points at, kept only on modifiers, so BOS can never seem to point
+    for a in range(P):
+        s1.term([("head_oh", a), ("modany",), ("!", "bos")], ("hm_oh", a, 1))
+        s1.term([("head_oh", a), ("m_det",), ("!", "bos")], ("hd_oh", a, 1))
+    return Block("D", [head.build(), inof.build()], [s1.build()])
+
+
+def block_e(L: Layout, V: Vocab) -> Block:
+    mods = routes(HeadBuilder(L, "modifiers").bilinear("pos_oh", "hm_oh", np.eye(P) * B).const("bos", 0.5 * B), "R_adj>hm_adj m_det>hm_det m_num>hm_num pldet>hm_pldet")
+    dets = HeadBuilder(L, "phrase_det").bilinear("head_oh", "hd_oh", np.eye(P) * B).const("bos", 0.5 * B) \
+        .route("m_det", "nd_det")
+    prev_of = routes(HeadBuilder(L, "prev_of").bilinear("pos_oh", "pos_oh", table("prev", B)),
+                     "inof>p_inof ofb_oh>p_ofb")  # a date follows its noun into an of-phrase
+    heads = [mods.build(), dets.build(), prev_of.build()]
+    for flag, dst in (("neg", "c_neg"), ("fut", "c_fut"), ("aux_past", "c_past"), ("be_any", "c_be"),
+                      ("have", "c_have"), ("do", "c_do"), ("R_v", "c_main"), ("can", "c_can"), ("must", "c_must")):
+        heads.append(HeadBuilder(L, "clause_" + flag).bilinear("clause_r", "clause_r", np.eye(P) * B)
+                     .const(flag, B).const("bos", 1.5 * B).route(flag, dst).build())
+    heads.append(HeadBuilder(L, "clause_subject").bilinear("clause_r", "clause_r", np.eye(P) * B)
+                 .bilinear("pos_oh", "pos_oh", table("before")).const("R_n", B).const("bos", 1.5 * B)
+                 .route("R_n", "c_subj").build())
+    heads.append(HeadBuilder(L, "question").const("q", B).const("bos", 0.5 * B).route("q", "c_q").build())
+    return Block("E", heads, decide(L, V))
+
+
+def decide(L: Layout, V: Vocab) -> list:
+    s1 = Logic(L)  # soft averages to bits; distances to the phrase's noun; readings
+    for src, dst in (("hm_adj", "hmA"), ("hm_det", "hmD"), ("hm_num", "hmN"), ("hm_pldet", "hmPL"), ("nd_det", "ndD"),
+                     ("c_neg", "cNEG"), ("c_fut", "cFUT"), ("c_past", "cPAST"), ("c_be", "cBE"), ("c_have", "cHAVE"),
+                     ("c_do", "cDO"), ("c_main", "cMAIN"), ("c_can", "cCAN"), ("c_must", "cMUST"),
+                     ("c_subj", "cSUBJ"), ("c_q", "cQ")):
+        s1.ramp((src, 0), (dst, 0), 40.0)
+    for d in range(1, 5):
+        for a in range(P - d):
+            s1.term([("pos_oh", a), ("head_oh", a + d)], (f"d{d}", 0, 1))
+    s1.term([("R_n",), ("!", "pron"), ("!", "demo"), ("!", "slotword")], ("rd_noun", 0, 1))
+    s1.term([("R_n",), ("pron",)], ("rd_pron", 0, 1))
+    s1.term([("R_n",), ("demo",), ("!", "pron")], ("rd_pron", 0, 1))
+    s1.term([("own",), ("posspron",)], ("rd_pron", 0, 1))
+    s1.term([("m_det",), ("demo",)], ("rd_pron", 0, 1))
+    for f, dst in (("R_v", "rd_verb"), ("R_ger", "rd_verb"), ("R_adj", "rd_adj"), ("R_adv", "rd_adv")):
+        s1.term([(f,), ("!", "slotword")], (dst, 0, 1))
+    s1.term([("m_det",), ("!", "demo")], ("rd_det", 0, 1))
+    s1.term([("conjw",)], ("rd_conj", 0, 1))
+    s1.term([("postp_tok",), ("h_isn",)], ("rd_postp", 0, 1))
+    s1.term([("postp_tok",), ("!", "h_isn")], ("rd_adv", 0, 1))  # "went below and": no noun follows, an adverb
+    s1.term([("close",), ("!", "synth")], ("rd_punct", 0, 1))
+
+    s2 = Logic(L)  # roots; voice and mood; which word carries the phrase's case
+    eng = {w: i for i, w in enumerate(V.english)}
+    rix = {r: i for i, r in enumerate(V.roots)}
+    sec_reading = {"nouns": "rd_noun", "pronouns": "rd_pron", "verbs": "rd_verb", "adjectives": "rd_adj",
+                   "adverbs": "rd_adv", "determiners": "rd_det", "conjunctions": "rd_conj",
+                   "postpositions": "rd_postp", "punct": "rd_punct"}
+    for (lemma, sec), root in V.reading_root.items():
+        if lemma in eng and sec in sec_reading:
+            s2.term([("lemma", eng[lemma]), (sec_reading[sec],)], ("root", rix[root], 1))
+    s2.term([("R_v",), ("cBE",), ("m_part",), ("!", "m_ing")], ("passive", 0, 1))
+    s2.term([("R_v",)] + [("!", f) for f in ("cSUBJ", "cFUT", "cPAST", "cBE", "cHAVE", "cCAN", "cMUST",
+                                              "m_3s", "m_ing", "cQ")] + [("m_base",)], ("imp", 0, 1))
+    s2.term([("be_past",)], ("bemark", 0, 1))
+    s2.term([("be_base",), ("cFUT",)], ("bemark", 0, 1))
+    s2.term([("cNEG",), ("!", "cMAIN")], ("copneg", 0, 1))
+    s2.term([("R_n",), ("m_pl",), ("!", "hmN")], ("o_pl", 0, 1))
+    s2.term([("R_n",), ("hmPL",), ("!", "m_pl"), ("!", "hmN")], ("o_pl", 0, 1))
+    s2.term([("R_n",), ("time",)], ("timehead", 0, 1))
+    for f in ("R_adj", "m_det"):
+        s2.term([(f,), ("h_isn",), ("h_time",)], ("timehead", 0, 1))
+    s2.term([("R_n",), ("!", "hmA"), ("!", "hmD"), ("!", "npand")], ("bearer", 0, 1))
+    s2.term([("R_adj",), ("!", "h_isn")], ("bearer", 0, 1))
+    s2.term([("R_adj",), ("!", "h_isn")], ("lone_adj", 0, 1))  # "went cold": no case as an object
+    s2.term([("after_n",), ("!", "postv")], ("leadstop", 0, 1))  # "in the spring the woodward": a new phrase
+    s2.term([("R_adj",), ("h_isn",), ("d1",), ("!", "ndD"), ("!", "h_npand")], ("bearer", 0, 1))
+    s2.term([("m_det",), ("h_isn",), ("!", "h_npand")], ("bearer", 0, 1))
+    for f in ("pron", "name"):  # "told him the tale": a pronoun or name before a second object is the one it goes to
+        s2.term([("R_n",), (f,), ("n_npstart",)], ("iobj", 0, 1))
+    for f in ("R_adj", "m_det", "m_num", "own", "postp_tok"):
+        s2.term([(f,), ("h_isn",)], ("modh", 0, 1))
+    s2.term([("R_v",), ("cNEG",)], ("o_neg", 0, 1))
+    s2.term([("R_adv",), ("m_ly",)], ("o_deriv", DERIVS.index("adv"), 1))
+    s2.term([("R_adj",), ("m_cmp",)], ("o_deriv", DERIVS.index("cmp"), 1))
+    s2.term([("R_adj",), ("m_sup",)], ("o_deriv", DERIVS.index("sup"), 1))
+    s2.term([("R_ger",)], ("o_deriv", DERIVS.index("ger"), 1))
+    s2.term([("date",)], ("o_deriv", DERIVS.index("ord"), 1))
+    return [s1.build(), s2.build()] + build_order(L, V)

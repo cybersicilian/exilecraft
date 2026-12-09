@@ -36,7 +36,7 @@ VOID = 65535
 SPHERE_R = 3189.0
 POLE = 10019.0
 # Sea and coast pass through every ring (RingBiomeSource Kind.PASS); caves are read at the surface only by accident.
-WATER = ("ocean", "river", "beach", "shore", "boundary_sea", "seagrass_meadow", "tide_pool")
+WATER = ("ocean", "river", "beach", "shore", "boundary_sea", "seagrass_meadow", "tide_pool", "reef")
 CAVE = ("cave/", "caves", "foxfire_hollows", "deep_dark", "underground")
 
 
@@ -102,6 +102,12 @@ def ring_lists() -> dict[str, set[str]]:
             for r in data.get("rings", [])}
 
 
+def sea_shares() -> dict[str, str]:
+    """Each sea biome that shares another's slot, and that other (`slot_sharing.like`): no ring lists it as land."""
+    data = json.loads(RINGS.read_text()) if RINGS.exists() else {}
+    return {b: host for b, host in data.get("slot_sharing", {}).get("like", {}).items() if kind(b) == "water"}
+
+
 def audit(export: dict, ghost: float) -> dict:
     biomes = [b["id"] for b in export["biomes"]]
     kinds = [kind(b) for b in biomes]
@@ -115,6 +121,7 @@ def audit(export: dict, ghost: float) -> dict:
     weight = [0.0] * (size * size)
     ball = water = 0.0
     land_all: Counter = Counter()
+    sea_all: Counter = Counter()
     by_ring: dict[int, Counter] = defaultdict(Counter)
     for j in range(size):
         z = origin + j * step
@@ -129,6 +136,7 @@ def audit(export: dict, ghost: float) -> dict:
             ball += w
             if kinds[b] == "water":
                 water += w
+                sea_all[biomes[b]] += w
             elif kinds[b] == "land":
                 land_all[biomes[b]] += w
                 if rg is not None:
@@ -148,6 +156,8 @@ def audit(export: dict, ghost: float) -> dict:
         "ball_mkm2": round(ball / 1e6, 1), "sea_share": round(water / ball, 3) if ball else 0,
         "land": shares_stats(land_all), "patch_width": round(patches(g, size, land_ids, weight)),
         "rings": rings,
+        "sea": [{"biome": b, "host": host, "mkm2": round(sea_all[b] / 1e6, 2),
+                 "ghost": sea_all[b] <= ghost * (sea_all[b] + sea_all[host])} for b, host in sorted(sea_shares().items())],
         "commonest": [[b, round(a / sum(land_all.values()), 4)] for b, a in land_all.most_common(15)],
     }
 
@@ -166,6 +176,7 @@ def check(report: dict, targets: dict) -> list[str]:
             misses.append(f"{name}: {r['top']} holds {r['top_share']:.0%} > {t['top_share']:.0%}")
         if t.get("no_ghosts") and r["ghosts"]:
             misses.append(f"{name}: ghosts {', '.join(r['ghosts'])}")
+    misses += [f"sea: ghost {r['biome']} (shares {r['host']})" for r in report["sea"] if r["ghost"]]
     if report["patch_width"] < targets.get("patch_width_min", 0):
         misses.append(f"patch width {report['patch_width']} < {targets['patch_width_min']}")
     lo, hi = targets.get("sea_share", [0, 1])
@@ -191,6 +202,8 @@ def main() -> int:
         print(f"{r['ring']:<10} present {r['present']:>3}  effective {r['effective']:>5}  "
               f"top {r['top']} {r['top_share']:.0%}  land {r['land_mkm2']}M  ghosts {len(r['ghosts'])}"
               + (f": {', '.join(r['ghosts'])}" if r["ghosts"] else ""))
+    for r in report["sea"]:
+        print(f"sea        {r['biome']} (shares {r['host']})  {r['mkm2']}M" + ("  ghost" if r["ghost"] else ""))
     if args.json:
         args.json.write_text(json.dumps(report, indent=1))
     if args.check:

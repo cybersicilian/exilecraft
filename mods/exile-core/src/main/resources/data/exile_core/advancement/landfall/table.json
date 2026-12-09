@@ -23,13 +23,6 @@
         "count": 3
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "exile_core:clay_cooking_pot",
-        "count": 1
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -43,9 +36,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

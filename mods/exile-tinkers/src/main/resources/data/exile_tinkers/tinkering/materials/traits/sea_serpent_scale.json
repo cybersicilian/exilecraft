@@ -1,0 +1,12 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:respiration"
+    },
+    {
+      "level": 1,
+      "name": "tconstruct:depth_strider"
+    }
+  ]
+}

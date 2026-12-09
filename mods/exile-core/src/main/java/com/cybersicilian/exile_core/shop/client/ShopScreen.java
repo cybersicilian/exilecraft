@@ -40,7 +40,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * fill the gaps"): shift-click goods onto it and their worth shows as credit; Sell cashes it in, and clicking a tile
  * while it holds goods sells them and buys in one deal, the purse covering the gap and taking the change.
  * Ctrl-click sells a stack at once. Slots are tinted by what they fetch here: gold for market goods, green for
- * goods the merchant buys.
+ * goods the merchant buys, red with a red hand for stolen goods an honest merchant won't touch (docs/crime/stores.md).
+ *
+ * <p>While the stock scrolls, a search line with filters sits over the grid ({@link ShopSearch}, #1752).
  *
  * <p>The menu is vanilla's {@link MerchantMenu}; this screen hides its payment and result slots (the server fills
  * and empties them, {@link Shop#trade}) and moves the inventory slots under the grid. The purse panel hangs off the
@@ -59,6 +61,10 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     private final Slot[] originals;
     private final CounterView counter;
+    private final ShopSearch search;
+    /** Whether the search row shows, and the grid's top under it. */
+    private boolean searching;
+    private int top = TOP;
     private int rows;
     private int viewH;
     private int scroll;
@@ -70,23 +76,37 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         this.originals = menu.slots.toArray(new Slot[0]);
         this.imageWidth = W;
         this.counter = new CounterView(menu);
+        this.search = new ShopSearch(() -> scroll = 0);
     }
 
     /**
      * Tile rows to show: enough for every offer (the window shrinks for a small shop), at most five and at most what
-     * fits the screen; the rest scrolls.
+     * fits the screen; the rest scrolls. Counted without the search, so a search never resizes the window.
      */
     int rowsWanted() {
-        int fit = Mth.clamp((height - 131 - CounterView.H) / TILE_H, 2, 5);
-        int need = Math.max(2, (layout().height - LABEL_H + TILE_H - 1) / TILE_H);
-        return Math.min(fit, need);
+        return Math.min(fitRows(searching), needRows());
+    }
+
+    int fitRows(boolean withSearch) {
+        return Mth.clamp((height - 131 - CounterView.H - (withSearch ? ShopSearch.H : 0)) / TILE_H, 2, 5);
+    }
+
+    int needRows() {
+        return Math.max(2, (layout(false).height - LABEL_H + TILE_H - 1) / TILE_H);
+    }
+
+    /** The search line shows while the stock scrolls, and stays while it holds a search. */
+    boolean searchWanted() {
+        return search.active() || needRows() > fitRows(false);
     }
 
     @Override
     protected void init() {
+        searching = searchWanted();
+        top = TOP + (searching ? ShopSearch.H : 0);
         rows = rowsWanted();
         viewH = LABEL_H + rows * TILE_H;
-        imageHeight = TOP + viewH + CounterView.H + 14 + 76 + 7;
+        imageHeight = top + viewH + CounterView.H + 14 + 76 + 7;
         super.init();
         inventoryLabelX = 8;
         inventoryLabelY = counterY() + CounterView.H + 3;
@@ -98,11 +118,11 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void containerTick() {
         super.containerTick();
         counter.tick();
-        if (rowsWanted() != rows) rebuildWidgets();
+        if (searchWanted() != searching || rowsWanted() != rows) rebuildWidgets();
     }
 
     /** Top of the counter strip, under the grid. */
-    int counterY() { return TOP + viewH + 3; }
+    int counterY() { return top + viewH + 3; }
 
     /** Hides the payment and result slots, lays the counter out under the grid and the inventory under that. */
     private void placeSlots() {
@@ -138,10 +158,16 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     // ---- Layout --------------------------------------------------------------------------------------------
 
-    Layout layout() {
+    /** The tiles of the offers the search keeps. */
+    Layout layout() { return layout(searching); }
+
+    Layout layout(boolean searched) {
         MerchantOffers offers = menu.getOffers();
         List<Integer> sale = new ArrayList<>(), wanted = new ArrayList<>();
-        for (int i = 0; i < offers.size(); i++) (ShopPrice.buysFromPlayer(offers.get(i)) ? wanted : sale).add(i);
+        for (int i = 0; i < offers.size(); i++) {
+            if (searched && !search.keeps(offers.get(i))) continue;
+            (ShopPrice.buysFromPlayer(offers.get(i)) ? wanted : sale).add(i);
+        }
         List<Tile> tiles = new ArrayList<>();
         List<Label> labels = new ArrayList<>();
         int y = section(Component.translatable("exile_core.shop.for_sale"), sale, 0, tiles, labels);
@@ -162,17 +188,17 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     int maxScroll(Layout l) { return Math.max(0, l.height - viewH); }
 
     boolean inGrid(double mx, double my) {
-        return mx >= leftPos + PAD && mx < leftPos + PAD + GRID_W && my >= topPos + TOP && my < topPos + TOP + viewH;
+        return mx >= leftPos + PAD && mx < leftPos + PAD + GRID_W && my >= topPos + top && my < topPos + top + viewH;
     }
 
     boolean inBar(double mx, double my) {
-        return mx >= leftPos + BAR_X && mx < leftPos + BAR_X + BAR_W && my >= topPos + TOP && my < topPos + TOP + viewH;
+        return mx >= leftPos + BAR_X && mx < leftPos + BAR_X + BAR_W && my >= topPos + top && my < topPos + top + viewH;
     }
 
     int tileAt(double mx, double my) {
         if (!inGrid(mx, my)) return -1;
         for (Tile t : layout().tiles) {
-            int x = leftPos + t.x, y = topPos + TOP + t.y - scroll;
+            int x = leftPos + t.x, y = topPos + top + t.y - scroll;
             if (mx >= x && mx < x + TILE_W - 1 && my >= y && my < y + TILE_H - 1) return t.offer;
         }
         return -1;
@@ -183,6 +209,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
+        if (searching && menu.getCarried().isEmpty() && search.tooltip(g, font, mouseX, mouseY)) return;
         if (hovered >= 0 && hovered < menu.getOffers().size() && menu.getCarried().isEmpty()) {
             MerchantOffer o = menu.getOffers().get(hovered);
             g.renderComponentTooltipFromElements(font, tooltip(o), mouseX, mouseY, ShopPrice.shown(o));
@@ -200,23 +227,21 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         ShopDraw.panel(g, x, y, imageWidth, imageHeight);
-        ShopDraw.slot(g, x + PAD - 1, y + TOP - 1, GRID_W + 1, viewH + 2, 0xFF130E0A);
+        Inventory inv = minecraft.player.getInventory();
+        long purse = budget();
+        if (searching) search.draw(g, font, x + PAD, y + TOP + 1, W - 2 * PAD, menu.getOffers(), inv, purse);
+        ShopDraw.slot(g, x + PAD - 1, y + top - 1, GRID_W + 1, viewH + 2, 0xFF130E0A);
         Layout l = layout();
         scroll = Mth.clamp(scroll, 0, maxScroll(l));
         hovered = tileAt(mouseX, mouseY);
-        Inventory inv = minecraft.player.getInventory();
-        long purse = budget();
-        g.enableScissor(x + PAD, y + TOP, x + PAD + GRID_W, y + TOP + viewH);
-        for (Label lb : l.labels) g.drawString(font, lb.text, x + PAD + 2, y + TOP + lb.y - scroll + 3, ShopDraw.TEXT, false);
+        g.enableScissor(x + PAD, y + top, x + PAD + GRID_W, y + top + viewH);
+        for (Label lb : l.labels) g.drawString(font, lb.text, x + PAD + 2, y + top + lb.y - scroll + 3, ShopDraw.TEXT, false);
         for (Tile t : l.tiles) {
-            int ty = y + TOP + t.y - scroll;
-            if (ty + TILE_H < y + TOP || ty > y + TOP + viewH) continue;
+            int ty = y + top + t.y - scroll;
+            if (ty + TILE_H < y + top || ty > y + top + viewH) continue;
             tile(g, menu.getOffers().get(t.offer), x + t.x, ty, t.offer == hovered, inv, purse);
         }
-        if (l.tiles.isEmpty()) {
-            Component none = Component.translatable("exile_core.shop.empty");
-            g.drawString(font, none, x + PAD + (GRID_W - font.width(none)) / 2, y + TOP + viewH / 2 - 4, ShopDraw.TEXT, false);
-        }
+        if (l.tiles.isEmpty()) emptyLine(g, x, y);
         g.disableScissor();
         scrollbar(g, l);
         for (int i = FIRST_INV; i < ShopCounter.FIRST + ShopCounter.SIZE; i++) {
@@ -224,6 +249,17 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             ShopDraw.slot(g, x + s.x - 1, y + s.y - 1, 18, 18, counter.tint(s));
         }
         counter.drawHeader(g, font, x + 8, y + counterY(), W - 16, mouseX, mouseY);
+    }
+
+    /** What an empty grid says: nothing matches the search, or nothing is for sale and the counter is how to sell. */
+    private void emptyLine(GuiGraphics g, int x, int y) {
+        Component none = Component.translatable(search.active() ? "exile_core.shop.none_found" : "exile_core.shop.empty_counter");
+        List<net.minecraft.util.FormattedCharSequence> lines = font.split(none, GRID_W - 8);
+        int ly = y + top + (viewH - lines.size() * 9) / 2;
+        for (net.minecraft.util.FormattedCharSequence line : lines) {
+            g.drawString(font, line, x + PAD + (GRID_W - font.width(line)) / 2, ly, ShopDraw.TEXT, false);
+            ly += 9;
+        }
     }
 
     /** Spendable on a tile: the purse plus what the counter's goods fetch. */
@@ -269,7 +305,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     private void scrollbar(GuiGraphics g, Layout l) {
         int max = maxScroll(l);
-        int bx = leftPos + BAR_X, by = topPos + TOP;
+        int bx = leftPos + BAR_X, by = topPos + top;
         g.fill(bx, by, bx + BAR_W, by + viewH, 0xFF0E0A08);
         if (max == 0) return;
         int th = Math.max(10, viewH * viewH / l.height);
@@ -287,6 +323,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         g.drawString(font, Language.getInstance().getVisualOrder(font.substrByWidth(name, room)), PAD + 1, 6, ShopDraw.TEXT, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ShopDraw.TEXT, false);
         if (bar && level < 5 && VillagerData.canLevelUp(level)) xpBar(g, level);
+        counter.marks(g, FIRST_INV, ShopCounter.FIRST + ShopCounter.SIZE);
     }
 
     /** The trader's progress to the next level; hovering an offer previews the XP it would add. */
@@ -361,6 +398,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (searching && search.clicked(mx, my)) return true;
         if (button == 0 && inBar(mx, my) && maxScroll(layout()) > 0) {
             dragging = true;
             scrollTo(my);
@@ -370,7 +408,8 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             CounterView.Button b = counter.buttonAt(mx, my, leftPos + 8, topPos + counterY(), W - 16);
             if (b != CounterView.Button.NONE) {
                 if (!counter.empty()) {
-                    PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
+                    if (b == CounterView.Button.GIVE) PacketDistributor.sendToServer(new CounterTrade.Donate());
+                    else PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F));
                 }
                 return true;
@@ -412,8 +451,19 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         Layout l = layout();
         int max = maxScroll(l);
         int th = Math.max(10, viewH * viewH / Math.max(1, l.height));
-        double f = (my - (topPos + TOP) - th / 2.0) / Math.max(1, viewH - th);
+        double f = (my - (topPos + top) - th / 2.0) / Math.max(1, viewH - th);
         scroll = Mth.clamp((int) Math.round(f * max), 0, max);
+    }
+
+    /** Keys go to the search line first while it shows: Ctrl/Cmd+F goes to it, and typing never closes the window. */
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        return searching && search.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char ch, int modifiers) {
+        return searching && search.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
     }
 
     /**
@@ -429,11 +479,12 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             }
             if (type == ClickType.PICKUP && button == 0 && hasControlDown() && !ShopCounter.isCounter(slot.index)
                     && menu.getCarried().isEmpty()) {
-                if (counter.quotes().kindAt(slot.index) == CounterTrade.NONE) {
+                byte kind = counter.quotes().kindAt(slot.index);
+                if (kind == CounterTrade.NONE || kind == CounterTrade.MARKED) {
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
-                } else {
-                    PacketDistributor.sendToServer(new CounterTrade.SellNow(slot.index));
                 }
+                // Marked goods go too, so the server notes the refusal in the Diary.
+                if (kind != CounterTrade.NONE) PacketDistributor.sendToServer(new CounterTrade.SellNow(slot.index));
                 return;
             }
         }

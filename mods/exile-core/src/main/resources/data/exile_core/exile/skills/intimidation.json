@@ -1,6 +1,7 @@
 {
   "skill": "intimidation",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Intimidation. Nice shop. Shame if something happened to it.",
   "trained_by": "threatening witnesses, merchants and weak hostiles into backing down",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "intimidation.chance_threat_works",
       "at99": 0.3,
-      "text": "chance a threat works"
+      "text": "chance a threat works",
+      "kind": "custom"
     },
     {
       "stat": "intimidation.standing_lost_threats",
       "at99": 0.3,
-      "text": "less standing lost to threats"
+      "text": "less standing lost to threats",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -46,32 +49,42 @@
         {
           "id": "knuckle_crack",
           "name": "Knuckle Crack",
-          "text": "threats in the dark work better",
-          "level": 15
+          "text": "threats made in the dark get better odds",
+          "level": 5,
+          "needs": "",
+          "how": "Threaten a witness in the dark for better odds."
         },
         {
           "id": "good_cop",
           "name": "Good Cop",
           "text": "a groupmate who talks kindly after your threat gets twice the result",
-          "level": 30
+          "level": 25,
+          "needs": "a groupmate",
+          "how": "Have a groupmate talk kindly after your threat to double the result."
         },
         {
           "id": "warning_shot",
           "name": "Warning Shot",
           "text": "a shot past a foe makes it back down instead of charging",
-          "level": 50
+          "level": 40,
+          "needs": "a bow or gun",
+          "how": "Shoot past a foe to make it back down instead of charging."
         },
         {
           "id": "leave_town",
           "name": "Leave Town",
           "text": "a threatened witness leaves town for a week",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Threaten a witness and it leaves town for a week."
         },
         {
           "id": "bogeyman",
           "name": "Bogeyman",
           "text": "your name in a town's rumours keeps every witness there quiet",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: your name in a town's rumours keeps every witness there quiet."
         }
       ]
     }

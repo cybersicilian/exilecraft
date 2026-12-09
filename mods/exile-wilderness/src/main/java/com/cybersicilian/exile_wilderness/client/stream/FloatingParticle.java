@@ -81,7 +81,7 @@ public final class FloatingParticle extends TextureSheetParticle {
         }
         this.y = yo = surface + LIFT;
         alpha = 0;
-        if (kind.frames()) {
+        if (kind.frames() && lifetime > 0) { // with no lifetime (nothing to float on) the age frame divides by it
             setSpriteFromAge(sprites);
         } else {
             pickSprite(sprites);

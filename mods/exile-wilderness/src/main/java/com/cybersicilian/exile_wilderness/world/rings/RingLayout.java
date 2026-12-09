@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_wilderness.world.rock.CountryRock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -70,6 +71,16 @@ public final class RingLayout extends RingCells {
     }
 
     final Sharing sharing;
+    private volatile CountryRock rock = CountryRock.NONE;
+
+    /** The rock each region stands on (#1775). */
+    public CountryRock rock() {
+        return rock;
+    }
+
+    void setRock(CountryRock rock) {
+        this.rock = rock;
+    }
 
     /** The rings, centre out (read-only). */
     public List<Ring> rings() {

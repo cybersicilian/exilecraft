@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:guardians_lash",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:cinderite_ingot"
+    },
+    {
+      "item": "tconstruct:cobalt_ingot"
+    },
+    {
+      "item": "tconstruct:hepatizon_ingot"
+    }
+  ]
+}

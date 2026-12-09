@@ -1,6 +1,7 @@
 {
   "skill": "pest_control",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Pest Control. Somebody has to. Apparently it's you.",
   "trained_by": "killing vermin: silverfish, endermites, ants and cave spiders",
   "stations": "None",
@@ -11,13 +12,17 @@
   "bonuses": [
     {
       "stat": "pest_control.damage_vermin",
-      "at99": 0.5,
-      "text": "damage to vermin"
+      "at99": 1.0,
+      "text": "damage to vermin",
+      "kind": "damage",
+      "to": "#exile_core:vermin"
     },
     {
       "stat": "pest_control.poison_bite_damage",
-      "at99": 0.5,
-      "text": "less poison and bite damage from them"
+      "at99": 0.6,
+      "text": "less harm from vermin",
+      "kind": "harm",
+      "from": "#exile_core:vermin"
     }
   ],
   "unlocks": [
@@ -47,31 +52,41 @@
           "id": "swatter",
           "name": "Swatter",
           "text": "a book or paper in hand kills vermin in one swat",
-          "level": 15
+          "level": 5,
+          "needs": "a book or paper",
+          "how": "Hit vermin with a book or paper to kill it in one swat."
         },
         {
           "id": "smoke_out",
           "name": "Smoke Out",
           "text": "a campfire at a tunnel mouth drives vermin out of it",
-          "level": 30
+          "level": 25,
+          "needs": "a campfire",
+          "how": "Light a campfire at a tunnel mouth to drive vermin out of it."
         },
         {
           "id": "fumigate",
           "name": "Fumigate",
           "text": "a splash brew thrown into a nest clears it",
-          "level": 50
+          "level": 40,
+          "needs": "a splash brew",
+          "how": "Throw a splash brew into a nest to clear it."
         },
         {
           "id": "squeaky_clean",
           "name": "Squeaky Clean",
           "text": "a house you've cleared spawns no vermin",
-          "level": 70
+          "level": 65,
+          "needs": "a house you've cleared",
+          "how": "Works by itself: a house you've cleared spawns no vermin."
         },
         {
           "id": "pied_piper",
           "name": "Pied Piper",
           "text": "play any instrument and vermin follow wherever you lead",
-          "level": 90
+          "level": 90,
+          "needs": "an instrument",
+          "how": "Play any instrument and vermin follow wherever you lead."
         }
       ]
     }

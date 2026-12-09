@@ -6,15 +6,34 @@ import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.Tastes;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.PaceTable;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -25,6 +44,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -69,7 +89,17 @@ public final class FoodEvents {
 
         PlayerData data = ExileXp.of(player);
         data.calories().eat(food.calories());
-        data.stomach().eat(food, Cuisine.mealQuality(stage, grade, ExileFood.CFG));
+        com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());   // Social 45 (#2104)
+        // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
+        Tastes.Taste taste = Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
+        data.stomach().eat(food, Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));
+        if (taste != Tastes.Taste.PLAIN && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            // relished: a contented smack; can't stomach it: a sour gulp (the Meals page marks which, with the figure)
+            boolean relish = taste == Tastes.Taste.RELISH;
+            Cue.burst(sl, player.position().add(0, 1.5, 0), net.minecraft.sounds.SoundEvents.PLAYER_BURP, 0.5f,
+                    relish ? 1.3f : 0.6f, relish ? net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER
+                            : net.minecraft.core.particles.ParticleTypes.SMOKE, 3);
+        }
 
         FoodState state = player.getData(ExileFood.STATE);
         double heartsBefore = state.varietyHearts();
@@ -116,7 +146,8 @@ public final class FoodEvents {
             return;
         }
         boolean exerting = player.isSprinting() || player.isSwimming();
-        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0)));
+        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
+                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player));   // No Days Off (#2421)
 
         // The vanilla food level is a gauge only: 1..20, never 0, so vanilla's own starvation never runs.
         FoodData vanilla = player.getFoodData();
@@ -150,6 +181,89 @@ public final class FoodEvents {
         attr.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
     }
 
+    /** The tastes table loads with the other food data (#1791). */
+    @SubscribeEvent
+    public void onReload(AddReloadListenerEvent event) { event.addListener(Palates.INSTANCE); }
+
+    /**
+     * Tastes by species (#1791, DCSS-style; rules in {@link Tastes}): each playable species' palate, from
+     * {@code exile/tastes/*.json}, keyed by species id. The server's reload fills it. A client on someone else's
+     * server has no data packs, so the Meals page reads the pack's own table once instead; on a single-player or
+     * LAN host it shares the server's.
+     */
+    public static final class Palates extends SimpleJsonResourceReloadListener {
+        public static final Palates INSTANCE = new Palates();
+        static final String BUNDLED = "/data/" + ExileCore.MODID + "/exile/tastes/species.json";
+
+        /** Species id to palate; null until loaded. */
+        private volatile Map<String, Tastes.Palate> bySpecies;
+
+        private Palates() { super(new Gson(), "exile/tastes"); }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            Map<String, Tastes.Palate> out = new HashMap<>();
+            files.forEach((file, json) -> read(json, out, file.toString()));
+            bySpecies = Map.copyOf(out);
+            ExileCore.LOGGER.info("Exile Core: tastes for {} species", out.size());
+        }
+
+        private static void read(JsonElement json, Map<String, Tastes.Palate> out, String source) {
+            for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                if (e.getKey().startsWith("_")) continue;
+                try {
+                    JsonObject o = e.getValue().getAsJsonObject();
+                    out.put(e.getKey(), new Tastes.Palate(list(o, "relish"), list(o, "dislike")));
+                } catch (RuntimeException ex) {
+                    ExileCore.LOGGER.error("Bad tastes for {} in {}: {}", e.getKey(), source, ex.getMessage());
+                }
+            }
+        }
+
+        private static Set<String> list(JsonObject o, String key) {
+            Set<String> s = new HashSet<>();
+            if (o.has(key)) for (JsonElement m : o.getAsJsonArray(key)) s.add(m.getAsString());
+            return s;
+        }
+
+        /** A species' palate; {@link Tastes.Palate#NONE} for a species with no tastes (or none yet). */
+        public static Tastes.Palate of(String species) {
+            Map<String, Tastes.Palate> m = INSTANCE.bySpecies;
+            if (m == null) m = INSTANCE.bundled();
+            Tastes.Palate p = species == null ? null : m.get(species);
+            return p == null ? Tastes.Palate.NONE : p;
+        }
+
+        /** The pack's own table, read once, for a client with no server data of its own. */
+        private synchronized Map<String, Tastes.Palate> bundled() {
+            if (bySpecies != null) return bySpecies;
+            Map<String, Tastes.Palate> out = new HashMap<>();
+            try (InputStream in = Palates.class.getResourceAsStream(BUNDLED)) {
+                if (in != null) read(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)), out, BUNDLED);
+                else ExileCore.LOGGER.warn("Exile Core: no bundled tastes at {}", BUNDLED);
+            } catch (IOException | RuntimeException ex) {
+                ExileCore.LOGGER.error("Exile Core: could not read {}: {}", BUNDLED, ex.getMessage());
+            }
+            bySpecies = Map.copyOf(out);
+            return bySpecies;
+        }
+
+        /** A food's marks for {@link Tastes}: its item id, its item tags and its tier. */
+        public static List<String> marks(ItemStack stack, FoodTier tier) {
+            List<String> out = new ArrayList<>();
+            out.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+            stack.getTags().forEach(t -> out.add(Tastes.tag(t.location().toString())));
+            if (tier != null) out.add(Tastes.tier(tier));
+            return out;
+        }
+
+        /** What a diner of {@code species} makes of this food. */
+        public static Tastes.Taste taste(String species, ItemStack stack, FoodTier tier) {
+            Tastes.Palate p = of(species);
+            return p.isEmpty() || stack.isEmpty() ? Tastes.Taste.PLAIN : p.taste(marks(stack, tier));
+        }
+    }
+
     /** Salting a raw cut ({@code SaltRecipe}): the progression's "Salt" (#907). */
     @SubscribeEvent
     public void onSalted(PlayerEvent.ItemCraftedEvent event) {
@@ -158,6 +272,23 @@ public final class FoodEvents {
                 && FoodStacks.food(out) != null) {
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:salted", out);
         }
+    }
+
+    /**
+     * A meal crafted from tainted ingredients carries their load (#2456); the grid still holds them when this fires.
+     * Recipes that keep the ingredient itself (salting) already copy it.
+     */
+    @SubscribeEvent
+    public void onCraftedCarry(PlayerEvent.ItemCraftedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer)) return;
+        ItemStack out = event.getCrafting();
+        if (out.has(ExileFood.TOXINS.get()) || FoodStacks.food(out) == null) return;
+        java.util.List<ItemStack> in = new java.util.ArrayList<>();
+        for (int i = 0; i < event.getInventory().getContainerSize(); i++) {
+            ItemStack s = event.getInventory().getItem(i);
+            if (!s.isEmpty()) in.add(s.copyWithCount(1));
+        }
+        GrownWhere.carry(out, in);
     }
 
     /** Taking cooked food out of a furnace or smoker is cooking it. */

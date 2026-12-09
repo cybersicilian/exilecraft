@@ -1,6 +1,7 @@
 {
   "skill": "freeloading",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Freeloading. Your friends have noticed. They're talking about it.",
   "trained_by": "eating or sleeping in another player's home",
   "stations": "None",
@@ -12,12 +13,8 @@
     {
       "stat": "freeloading.inn_tavern_prices",
       "at99": 0.5,
-      "text": "lower inn and tavern prices"
-    },
-    {
-      "stat": "freeloading.borrowed_tools_wear",
-      "at99": 0.3,
-      "text": "borrowed tools wear slower"
+      "text": "lower inn and tavern prices",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "seconds",
           "name": "Seconds",
           "text": "eat twice from a friend's spread",
-          "level": 15
+          "level": 5,
+          "needs": "a friend's dish",
+          "how": "Eat twice from a friend's spread."
         },
         {
           "id": "doggy_bag",
           "name": "Doggy Bag",
           "text": "take a portion of a friend's dish to go",
-          "level": 30
+          "level": 25,
+          "needs": "a friend's dish",
+          "how": "Take a portion of a friend's dish to go."
         },
         {
           "id": "dine_and_dash",
           "name": "Dine and Dash",
           "text": "once a day, walk out on a tavern tab",
-          "level": 50
+          "level": 40,
+          "needs": "a tavern tab",
+          "how": "Walk out on a tavern tab, once a day."
         },
         {
           "id": "sob_story",
           "name": "Sob Story",
           "text": "a townsfolk who likes you lends you coin you never repay",
-          "level": 70
+          "level": 65,
+          "needs": "a townsfolk who likes you",
+          "how": "Tell a townsfolk who likes you a sob story; they lend you coin you never repay."
         },
         {
           "id": "guilt_trip",
           "name": "Guilt Trip",
           "text": "a friend who cooks while you're near makes one more portion, for you",
-          "level": 90
+          "level": 90,
+          "needs": "a friend cooking nearby",
+          "how": "Works by itself: a friend who cooks while you're near makes one more portion, for you."
         }
       ]
     }

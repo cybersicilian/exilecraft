@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:pyromancer",
   "kind": "townsfolk",
   "act": 4,
-  "level": 34,
+  "level": 340,
   "habitat": [
     "#minecraft:is_hill",
     "#minecraft:is_forest",

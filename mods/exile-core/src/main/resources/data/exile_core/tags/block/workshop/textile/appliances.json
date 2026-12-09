@@ -3,7 +3,9 @@
   "values": [
     "#exile_core:workshop/textile/loom",
     "#exile_core:workshop/textile/vat",
+    "#exile_core:workshop/textile/rack",
     "#exile_core:workshop/textile/bench",
-    "#exile_core:workshop/textile/storage"
+    "#exile_core:workshop/textile/storage",
+    "#exile_core:workshop/textile/drive"
   ]
 }

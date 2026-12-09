@@ -169,6 +169,38 @@
       "required": false
     },
     {
+      "id": "hexalia:clarity_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonward_ring",
+      "required": false
+    },
+    {
+      "id": "hexalia:purity_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:rainfall_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:sage_pendant",
+      "required": false
+    },
+    {
+      "id": "hexalia:seafoam_talisman",
+      "required": false
+    },
+    {
+      "id": "hexalia:silk_idol",
+      "required": false
+    },
+    {
+      "id": "hexalia:tempest_idol",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:amethyst_resonance_charm",
       "required": false
     },

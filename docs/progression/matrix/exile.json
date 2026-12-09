@@ -133,6 +133,12 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench (ring 4)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
           ]},
+        "beam_work": {"name": "Beam processing", "pillar": "power", "act": 7,
+          "role": "A laser beam works the items in its path (#1345): exile_core:beam recipes cut or engrave them (AE2 silicon into Oritech wafers), else it blasts them by their smelting recipes; on a Create depot, on a belt or lying on the ground, 5,000 FE (500 kJ) an item, one at a time, and the beam goes on to its target. Precision and range, not bulk: the fan keeps bulk cooking.",
+          "takes": [
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"},
+            {"from": "create:logistics", "via": "host", "what": "the depot or belt the item rides on, which the beam crosses", "optional": true}
+          ]},
         "facades": {"name": "Conduit facades (plain, transparent, hardened)", "pillar": "build", "act": 3,
           "role": "Hides wires inside a wall: a facade takes any block's look at the bench, a held wrench or worn goggles show the wires, and hardened facades (Act 4) are blast-proof.",
           "leaf": "Decor over the wires.",
@@ -212,6 +218,15 @@
             {"from": "chemlib:elements", "via": "material", "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Chemistry"},
             {"from": "exile_core:stations", "via": "gate", "what": "its pieces are made on the crafting stump"}
+          ]},
+        "belt_pulleys": {"name": "The one belt's grades: drive pulley, beam pulley, Lumen Lens", "pillar": "store", "act": 3,
+          "role": "Graded upgrades on Create's belt, up the power ladder (docs/plans/one-belt.md, #2369): the drive pulley drives a belt from a wire with speed control (Act 3), the beam pulley from a laser where no wire reaches (Act 7), the Lumen Lens carries anything through open space (Act 9).",
+          "gap": "#2383",
+          "takes": [
+            {"from": "create:logistics", "via": "host", "what": "fitted to a Create belt in place of an end pulley"},
+            {"from": "create:processing", "via": "material", "what": "brass and Create's casing"},
+            {"from": "createaddition:power", "via": "power", "what": "the drive pulley's wire (Act 3)"},
+            {"from": "oritech:machines", "via": "power", "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)", "optional": true}
           ]}
       }
     },
@@ -261,7 +276,7 @@
           ]},
         "foundry": {"name": "The Sunken Foundry and the Descent", "pillar": "explore", "act": 0,
           "root": "Built at world creation; the Wake Hall is spawn.",
-          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether."},
+          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574)."},
         "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
           "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [
@@ -431,6 +446,13 @@
           "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "stone, deepslate and the outer End's end stone"}
+          ]},
+        "gardens": {"name": "Wild gardens", "pillar": "survive", "act": 0,
+          "role": "Forage a wild garden: one bush whose kind (windy, shaded, soggy, frost, arid, tropical) follows the biome, ripe in its local seasons; use it for that garden's seeds and crops, and from the Frontier out a second pool of rarer ones. Replaces HarvestCraft 2's six gardens (#2494).",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "biome tags pick the garden's kind"},
+            {"from": "exile_core:skills", "via": "hook", "what": "foraging one trains Farming"},
+            {"from": "pamhc2crops:crops", "via": "material", "what": "the garden crops and their seeds"}
           ]}
       }
     },

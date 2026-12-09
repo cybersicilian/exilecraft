@@ -4,6 +4,10 @@
     {
       "id": "farm_and_charm:kernels",
       "required": false
+    },
+    {
+      "id": "farm_and_charm:corn",
+      "required": false
     }
   ]
 }

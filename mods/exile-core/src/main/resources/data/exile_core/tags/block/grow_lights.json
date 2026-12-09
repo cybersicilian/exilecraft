@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:glowstone",
+    "minecraft:shroomlight",
+    "minecraft:ochre_froglight",
+    "minecraft:verdant_froglight",
+    "minecraft:pearlescent_froglight",
+    "minecraft:sea_lantern",
+    "minecraft:redstone_lamp",
+    {"id": "immersiveengineering:electric_lantern", "required": false}
+  ]
+}

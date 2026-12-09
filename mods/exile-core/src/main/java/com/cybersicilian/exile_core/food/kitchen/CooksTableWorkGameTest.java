@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
 import com.cybersicilian.exile.rules.Cuisine;
+import com.cybersicilian.exile.rules.Kitchen;
+import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile_core.process.hub.Courier;
+import net.minecraft.world.level.block.Blocks;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -72,6 +76,58 @@ public final class CooksTableWorkGameTest {
             helper.assertTrue(stamp != null && stamp.cookLevel() == COOK_LEVEL, "stamped with the cook's level, got " + stamp);
             int floor = Math.min(ExileFood.CFG.maxGrade(), (int) Math.floor(Cuisine.expectedGrades(COOK_LEVEL, false, ExileFood.CFG)));
             helper.assertTrue(stamp.grade() >= floor, "graded at the cook's level (at least " + floor + "), got " + stamp.grade());
+        });
+    }
+
+    /** A pot dish of {@link #POT_SECONDS}: two kelp boiled down to dried kelp in a cauldron. */
+    private static final double POT_SECONDS = 10;
+    private static final BlockPos POT_A = new BlockPos(0, 1, 1), POT_B = new BlockPos(1, 1, 0);
+
+    private static WorkshopRecipes.Recipe potDish() {
+        WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("kitchen",
+                ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/boiled_kelp"), Items.DRIED_KELP, 1, List.of(),
+                List.of(new WorkshopRecipes.Ingredient("kelp", s -> s.is(Items.KELP), 2, Items.KELP, null)),
+                List.of("pot"), 0, POT_SECONDS, 0, 0.0, List.of(), 0, 0, Map.of());
+        KitchenRecipes.INSTANCE.putForTest(r);
+        return r;
+    }
+
+    /**
+     * The kitchen hub (#2671): two dishes started at the table go to the two pots, one each, show as two rows on the
+     * Jobs band, and each cooks for its whole time there (the time the table kept alone), so both are done in one
+     * dish's time plus the courier's walk, never sooner.
+     */
+    @GameTest(template = "empty", timeoutTicks = 800)
+    public static void twoDishesCookAtTheirOwnPotsInFullTime(GameTestHelper helper) {
+        WorkshopRecipes.Recipe r = potDish();
+        helper.setBlock(TABLE, ExileFood.COOKS_TABLE.get().defaultBlockState());
+        helper.setBlock(POT_A, Blocks.CAULDRON.defaultBlockState());
+        helper.setBlock(POT_B, Blocks.CAULDRON.defaultBlockState());
+        helper.setBlock(IN, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.IN));
+        ((WorkCrateBlockEntity) helper.getBlockEntity(IN)).setItem(0, new ItemStack(Items.KELP, 6));
+        CooksTableBlockEntity be = (CooksTableBlockEntity) helper.getBlockEntity(TABLE);
+        Worker cook = Worker.mob(helper.spawn(EntityType.ARMOR_STAND, new BlockPos(3, 1, 3)),
+                skill -> skill == Skill.COOKING ? COOK_LEVEL : 1, stack -> stack);
+        helper.assertTrue(be.start(cook, r), "the first dish starts");
+        helper.assertTrue(be.start(cook, r), "the second dish starts at the other pot");
+        helper.assertFalse(be.start(cook, r), "a third waits: both pots are busy");
+        List<Dish> dishes = be.dishes();
+        helper.assertTrue(dishes.size() == 2 && !dishes.get(0).station.equals(dishes.get(1).station), "one dish to each pot");
+        helper.assertTrue(new KitchenPanel(be).jobs().size() == 2, "both dishes show on the Jobs band");
+        int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(POT_SECONDS, KitchenScanner.scan(helper.getLevel(), be.getBlockPos()),
+                ExileFood.CFG) * 20);
+        for (Dish d : dishes)
+            helper.assertTrue(d.cookTotal() == cookTicks, "each pot cooks the dish's whole time " + cookTicks + ", got " + d.cookTotal());
+        BlockPos table = helper.absolutePos(TABLE);
+        int walk = 2 * Math.max(Courier.ticks(table, helper.absolutePos(POT_A)), Courier.ticks(table, helper.absolutePos(POT_B)));
+        long start = helper.getTick();
+        helper.succeedWhen(() -> {
+            List<Dish> now = be.dishes();
+            helper.assertTrue(!be.ready().isEmpty() && now.size() == 1 && now.get(0).job.at(ProcessJob.Kind.COLLECT),
+                    "one dish served onto the table, the other back and waiting its turn");
+            long took = helper.getTick() - start;
+            helper.assertTrue(took >= cookTicks, "never faster than by hand: " + took + " < " + cookTicks);
+            helper.assertTrue(took <= cookTicks + walk + 5, "both in one dish's time plus the walk: " + took);
         });
     }
 }

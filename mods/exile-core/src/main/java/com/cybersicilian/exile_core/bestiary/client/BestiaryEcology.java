@@ -82,6 +82,7 @@ final class BestiaryEcology {
             LedgerInk.text(g, font, name, tx + 10, ty, INK);
             long sharing = view.pages().stream().filter(o -> !o.entity().equals(p.entity()) && o.traits().contains(t.id())).count();
             List<Component> tip = new ArrayList<>(List.of(Component.translatable(t.key() + ".meaning")));
+            if (t == BodyTrait.TEMPT && (!p.foods().isEmpty() || p.unfed() > 0)) tip.addAll(BestiaryUses.foodTip(p));
             if (sharing > 0) tip.add(tr("shared", sharing).withStyle(ChatFormatting.GRAY));
             hot.add(tx, ty - 1, need, TRAIT, sharing > 0 ? () -> find.accept(name(t).getString()) : null, tip);
             at += need + 8;

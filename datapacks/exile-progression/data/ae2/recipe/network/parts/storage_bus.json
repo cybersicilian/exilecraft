@@ -1,19 +1,32 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
-  "ingredients": [
-    {
-      "item": "create:mechanical_piston"
+  "key": {
+    "I": {
+      "item": "ae2:interface"
     },
-    {
-      "tag": "ae2:interface"
+    "S": {
+      "tag": "c:plates/steel"
     },
-    {
+    "p": {
       "item": "create:mechanical_piston"
     }
+  },
+  "pattern": [
+    "SpIpS"
   ],
   "result": {
     "count": 1,
     "id": "ae2:storage_bus"
   },
-  "type": "minecraft:crafting_shapeless"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

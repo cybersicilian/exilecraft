@@ -3,14 +3,21 @@
 // a queue for the builds, 2026-12-01, after parallel builds rebooted the Mac):
 //  - The build slot (build-slot.sh beside this file): an exilecraft build (a directory with pack/pack.toml and mods/
 //    at or above where Gradle starts) takes a slot before its first task and frees it when the build ends; one build
-//    at a time in a checkout (#1706). The wait happens in the tasks' onlyIf, not while the build configures, so it
+//    at a time in a checkout (#1706), and one waiting there: a root build that would be a second waiter is told to
+//    fold into the next build instead (build.py beside this file, 2026-12-02). build.py holds the slot itself and
+//    names itself the owner in EXILE_BUILD_SLOT_OWNER (read when tasks run, so the configuration cache stays
+//    valid). The wait happens in the tasks' onlyIf, not while the build configures, so it
 //    works under the configuration cache (which forbids starting a process during configuration, and skips
 //    configuration on a cache hit). Not in an action: a task from the build cache writes its outputs without one,
 //    and up-to-date checks made before the wait would look at folders another build is still writing.
 //  - The game slot (game-slot.sh): every NeoForge ModDevGradle run task (runClient, runServer, runGameTestServer,
 //    runData) waits for this machine's game slot first. A run task frees its build slot before that wait, so a game
-//    never holds up the builds.
+//    never holds up the builds. That wait is an onlyIf too, so it comes before every action of the task: a build
+//    script's doFirst runs ahead of an init script's (Gradle runs the doFirst added last first), and Frontier's
+//    GameTest run wipes its world in one, so a queued run wiped the running one's world and then started on what that
+//    run left behind (#1750).
 // Builds of other projects are untouched. If a script is missing, the build goes on with a warning.
+// Loaded once per build: an installed copy plus `-I` (or two -I) would add every wait twice; the first copy wins.
 import org.gradle.api.logging.Logging
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
@@ -19,6 +26,12 @@ import org.gradle.api.services.BuildServiceParameters
 import org.gradle.api.specs.Spec
 
 def here = buildscript.sourceFile.canonicalFile.parentFile
+def loaded = gradle.extensions.extraProperties
+if (loaded.has('exileSlotsFrom')) {
+    logger.info("game-slot: ${buildscript.sourceFile} skipped; ${loaded.get('exileSlotsFrom')} is already loaded.")
+    return
+}
+loaded.set('exileSlotsFrom', buildscript.sourceFile.path)
 def slotScript = new File(here, 'game-slot.sh')
 def buildScript = new File(here, 'build-slot.sh')
 
@@ -41,9 +54,14 @@ class SlotScript {
         }
     }
 
-    /** Frees the build slot of this daemon's build; harmless when it holds none. */
+    /** Who holds this build's slot: build.py when it runs the build, else the daemon. */
+    static String owner() {
+        return System.getenv('EXILE_BUILD_SLOT_OWNER') ?: ProcessHandle.current().pid().toString()
+    }
+
+    /** Frees the build slot of this build; harmless when it holds none. */
     static void release(String script) {
-        new ProcessBuilder('bash', script, 'release', ProcessHandle.current().pid().toString()).start().waitFor()
+        new ProcessBuilder('bash', script, 'release', owner()).start().waitFor()
     }
 }
 
@@ -56,18 +74,25 @@ abstract class ExileBuildSlot implements BuildService<Params>, AutoCloseable {
         Property<String> getScript()
         Property<String> getLabel()
         Property<String> getDir()
+        Property<Boolean> getFold()
     }
 
     private boolean asked
+    private boolean holds
 
     synchronized void hold() {
         if (asked) {
+            if (!holds) {
+                throw new GradleException('This build got no slot; see the build-slot lines above.')
+            }
             return
         }
         asked = true
         String label = parameters.label.get()
-        SlotScript.run(['bash', parameters.script.get(), 'acquire', label, ProcessHandle.current().pid().toString()],
-                new File(parameters.dir.get()), "No free build slot for ${label}; see the build-slot lines above.")
+        SlotScript.run(['bash', parameters.script.get(), 'acquire', label, SlotScript.owner()]
+                + (parameters.fold.get() ? ['fold'] : []),
+                new File(parameters.dir.get()), "No build slot for ${label}; see the build-slot lines above.")
+        holds = true
     }
 
     @Override
@@ -93,6 +118,31 @@ class TakeBuildSlot implements Spec<Task> {
     }
 }
 
+/** The onlyIf that frees the build slot and waits for the game slot, always true; before any action of the run. */
+class TakeGameSlot implements Spec<Task> {
+    private final String gameScript
+    private final String buildScript
+
+    TakeGameSlot(File gameScript, File buildScript) {
+        this.gameScript = gameScript.path
+        this.buildScript = buildScript.path
+    }
+
+    @Override
+    boolean isSatisfiedBy(Task run) {
+        if (new File(buildScript).isFile()) {
+            SlotScript.release(buildScript)
+        }
+        if (!new File(gameScript).isFile()) {
+            Logging.getLogger('exile-slot').warn("game-slot: ${gameScript} is missing; starting ${run.path} without waiting.")
+            return true
+        }
+        SlotScript.run(['bash', gameScript, run.path], null,
+                "No free game slot for ${run.path}; see the game-slot lines above.")
+        return true
+    }
+}
+
 def exileRoot = { File from ->
     for (File d = from?.canonicalFile; d != null; d = d.parentFile) {
         if (new File(d, 'pack/pack.toml').isFile() && new File(d, 'mods').isDirectory()) {
@@ -114,10 +164,17 @@ def start = top.startParameter.currentDir
 if (exileRoot(start) != null && System.getenv('EXILE_BUILD_SLOT_OFF') == null) {
     if (buildScript.isFile()) {
         def requested = top.startParameter.taskNames.join(' ') ?: '(default tasks)'
+        // build.py runs the root build's tasks; a mod's own build (Tide, Oritech) and a run task wait their turn.
+        def ownBuild = false
+        for (File d = start.canonicalFile; d != exileRoot(start); d = d.parentFile) {
+            ownBuild |= new File(d, 'settings.gradle').isFile() || new File(d, 'settings.gradle.kts').isFile()
+        }
+        def folds = !ownBuild && !top.startParameter.taskNames.any { it ==~ /(.*:)?run[A-Z]\w*/ }
         def slot = gradle.sharedServices.registerIfAbsent('exileBuildSlot', ExileBuildSlot) {
             it.parameters.script = buildScript.path
             it.parameters.label = "${start.name}: ${requested}".toString()
             it.parameters.dir = start.path
+            it.parameters.fold = folds
         }
         def take = new TakeBuildSlot(slot)
         allprojects {
@@ -133,20 +190,9 @@ if (exileRoot(start) != null && System.getenv('EXILE_BUILD_SLOT_OFF') == null) {
     }
 }
 
+def takeGame = new TakeGameSlot(slotScript, buildScript)
 allprojects {
     plugins.withId('net.neoforged.moddev') {
-        tasks.matching { isRunTask(it) }.configureEach { run ->
-            run.doFirst {
-                if (buildScript.isFile()) {
-                    SlotScript.release(buildScript.path)
-                }
-                if (!slotScript.isFile()) {
-                    logger.warn("game-slot: ${slotScript} is missing; starting ${run.path} without waiting.")
-                    return
-                }
-                SlotScript.run(['bash', slotScript.path, run.path], null,
-                        "No free game slot for ${run.path}; see the game-slot lines above.")
-            }
-        }
+        tasks.matching { isRunTask(it) }.configureEach { Task run -> run.onlyIf(takeGame) }
     }
 }

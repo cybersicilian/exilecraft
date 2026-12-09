@@ -1,0 +1,7429 @@
+{
+  "pamhc2foodextended:aebleskiversitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:almondbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:anchovypepperonipizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:applecideritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:applefritteritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:applejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:applesnowitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:apricotglazedporkitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:apricotjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:apricotjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:apricotjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:apricotjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:apricotpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:apricotsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:apricotyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:asparagusquicheitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:avocadoburritoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:avocadotoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:babaganoushitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:baconmushroomburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:baconpancakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:baconwrappedchiliitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:baconwrappeddatesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bakedalaskaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bakedbeansitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bakedcactusitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bakedhamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:baklavaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bamboosteamedriceitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bananajellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bananajellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:bananajellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:bananajuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:banananutbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:bananapieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bananasmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:bananasplititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bananayogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bangersandmashitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:battenbergitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:batteredsausageitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bbqchickenbiscuititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bbqchickenpizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bbqjackfruititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bbqpotatochipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:bbqsauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:beanburritoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:beancornmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:beansandriceitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:beansontoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:beefwellingtonitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:beetburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bentoboxitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:berrymeringuenestitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:berryvinaigrettesaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bibimbapitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:biscuititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:biscuitsandgravyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:blackberrycobbleritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:blackberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:blackberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:blackberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:blackberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:blackberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:blackberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bltitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:blueberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:blueberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:blueberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:blueberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:blueberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:blueberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:bolognaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bolognasandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:braisedonionsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bratwurstitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:breadedporkchopitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breadfruitjellyitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breadfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breadfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breadfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:breadfruitpieitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breadfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:breadfruityogurtitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:breakfastburritoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:briochebunitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:broccolimacitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:broccolindipitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:brownieitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:bulgogiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:buttertartitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cactusfruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cactusfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cactusfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cactusfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cactusfruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cactusfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cactusfruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cactussoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:californiarollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:candiedgingeritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candiedlemonitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candiedpecansitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candiedsweetpotatoesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candiedwalnutsitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candleberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candleberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:candleberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:candleberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:candleberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candleberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:candleberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:candycornitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cantaloupejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cantaloupejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cantaloupepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cantaloupesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cantaloupeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cantonesegreensitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cantonesenoodlesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:capresesaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cashewbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cashewchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:ceasarsaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:celeryandpeanutbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cevicheitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chaiteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:charsiuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cheddarandsourcreampotatochipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cheesedanishitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cheeseontoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cheesesteakitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cheesytacotortillachipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cheezepuffsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cherrycoconutchocolatebaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cherryicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cherryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cherryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cherryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cherryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cherrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cherrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cherrysodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cherryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chestnutbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chickenalfredoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickenandwafflesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickenbiscuititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickencelerycasseroleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickenchowmeinitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickencordonbleuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickencurryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickengumboitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickenkatsuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickenparmasanitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickentendersitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chickentendersmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chikorollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:chilichocolateitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chilidogitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chiliitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chilipoppersitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chimichangaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chipsanddipitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:chipsandsalsaitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:chocolatecherryitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatechippancakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatecoconutbaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatemilkshakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolateorangebiscuititem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolateorangeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatepeanutbaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatesprinklecakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocolatestrawberryitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:chocovoxelsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:chorizoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cinnamonappleoatmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cinnamonbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cinnamonrollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cinnamonsugardonutitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cinnamontoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:citrussaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:coffeeconlecheitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:colasodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:coleslawburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:coleslawitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofabbititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofaconitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofeakitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofishitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookedtofuttonitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cookoutmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cornchipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:corndogitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornedbeefandcabbageitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornedbeefbreakfastitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornedbeefhashitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornedbeefitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornflakesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornishpastyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cornonthecobitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cottagepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:couscousitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cracklinsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cranberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:cranberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cranberrysauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:cranberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:cranberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:creamedbroccolisoupitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:creamedcornitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:creamofavocadosoupitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:creamofchickenitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:creamofmushroomitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:crispyricepuffbarsitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:crispyricepuffcerealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:croissantitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:cucumbersandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:curryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:currypowderitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:custarditem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:damperitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:dandelionteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:dangoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:datejellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:datejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:datejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:datejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:datepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:datesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:dateyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:delightedmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:deluxecheeseburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:deluxechickencurryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:deluxenachoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:deviledeggitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:dhalitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:dimsumitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:dragonfruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:dragonfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:dragonfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:dragonfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:dragonfruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:dragonfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:dragonfruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:driedsoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:durianjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:durianjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:durianjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:duriansmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:durianyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:earlgreyteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:ediblerootitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:eggnogitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:eggplantparmitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:eggrollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:eggsaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:eggsbenedictitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:eggtartitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:elderberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:elderberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:elderberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:elderberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:elderberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:elderberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:elderberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:enchiladaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:energydrinkitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:epicbltitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:espressoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:etonmessitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fairybreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:fajitaburritoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:festivalbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:fiestacornsaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:figbaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:figjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:figjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:figjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:figpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:figsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:figyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:firmtofuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fishcakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:fishdinneritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fishfingersandcustarditem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fishlettucewrapitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fivespiceitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:footlongitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:fortunecookieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:frenchtoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:friedbolognasandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:friedfeastitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:friedgreentomatoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:friedonionsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:friedpecanokraitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:friedriceitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:frosteddonutitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:fruitcakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:fruitcreamfestivalbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:futomakiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:garammasalaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gardensoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:garlicbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:garlicchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:garlicmashedpotatoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:garlicsteakitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:generaltsochickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gherkinitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gingerchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gingeredrhubarbtartitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gingersnapsitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:gingersodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:gooseberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:gooseberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:gooseberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:gooseberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:gooseberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:gooseberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:gooseberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:gourmetbeefburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gourmetbeefpattyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gourmetmuttonburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gourmetmuttonpattyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gourmetporkburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gourmetporkpattyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:grandmasmacaronicasseroleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:grapefruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:grapefruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:grapefruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:grapefruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapefruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:grapefruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapefruitsodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapefruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:grapejellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:grapejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:grapejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:grapejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:grapesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapesodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grapeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:gravyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:greenbeancasseroleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:greeneggsandhamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:greengrapejellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:greengrapejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:greengrapejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:greengrapejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:greengrapepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:greengrapesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:greengrapeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:greenteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:grilledcheesevegemitetoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:grilledskewersitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gritsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:groiledcheesesandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:groundcinnamonitem": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "pamhc2foodextended:groundnutmegitem": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "pamhc2foodextended:guacamoleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:guavajellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:guavajellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:guavajellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:guavajuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:guavapieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:guavasmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:guavayogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:guisoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:gyudonitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:haggisitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hamandcheesesandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:hamandpineapplepizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hamsweetpicklesandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:hashitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hazelnutbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:hazelnutchocolateitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:hazelnutcoffeeitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:heartybreakfastitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:herbbutterparsnipsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:herbcheeseballitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hoisinsauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:holidaycakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:homestylelunchitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:honeybunitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:honeycombchocolatebaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:honeyglazedcarrotsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:honeyglazedhamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:honeylemonlambitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:honeysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:honeysoyribsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hotandsoursoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hotdishcasseroleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hotsauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:hotwingsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:huckleberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:huckleberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:huckleberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:huckleberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:huckleberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:huckleberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:huckleberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:hummusitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:hushpuppiesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:imagawayakiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:imitationcrabsticksitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:jackfruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:jackfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:jackfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:jackfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:jackfruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:jackfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:jackfruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:jalapenoburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:jambalayaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:jellyrollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:juniperberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:juniperberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:juniperberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:juniperberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:juniperberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:juniperberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:juniperberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:kalechipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:ketchupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:keylimepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:kimchiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:kiwijellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:kiwijellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:kiwipieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:kiwismoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:kiwiyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:kohlundpinkelitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:koreandinneritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:kungpaochickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lambbarleysoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lambkebabitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lambwithmintsauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:lamingtonitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lasagnaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lavendershortbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:leafychickensandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:leafyfishsandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:leekbaconsoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lemonaideitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lemonchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lemondrizzlecakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:lemonjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:lemonjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:lemonlimesodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:lemonmeringueitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:lemonpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:lemonsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:lemonyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:limejellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:limejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:limejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:limejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:limepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:limesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:limeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:liverandonionsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:loadedbakedpotatoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:loxbagelsandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:lycheejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:lycheejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:lycheejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:lycheepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:lycheesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:lycheeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mangochutneyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mangojellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:mangojellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:mangojuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:mangopieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mangosmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:mangoyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:manjuuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:maplecandiedbaconitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mapleoatmealitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:maplesausageitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:maplesyruppancakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:maplesyrupwafflesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:marzipanitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mashedpotatoeschickenbiscuititem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mashedsweetpotatoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mcpamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meatfeastpizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meatloafsandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:meatpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:meatystirfryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meesuaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:melonjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:meringuebombeitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meringuebrownieitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meringuecookieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:meringueitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:meringuerouladeitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:merveilleuxitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mettbrotchenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mincepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mintchocolatechipicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:misopasteitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:misosoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mixedflowerssaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mixedsaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mochaicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mochicakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mochidessertitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mochiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:molasseschickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mozzerellasticksitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mulberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mulberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:mulberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:mulberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:mulberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:mulberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:mulberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:museliitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mushroomketchupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mushroomketchupomeletitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mushroomlasagnaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mushroomrisottoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mushroomsteakitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:mustarditem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:musubiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:naanitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:nachoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:neapolitanicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:nopalessaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:nuttoppedicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:oatmealraisincookiesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:okrachipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:okracreoleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:oldworldveggiesoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:omeletitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:omuriceitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:onigiriitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:onionhamburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:onionringsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:orangechickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:orangegingerbeefitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:orangejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:orangejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:orangepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:orangesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:orangesodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:orangeyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:ovenroastedcaulifloweritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:oystersauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:padthaiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pambitsboxitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pancakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:paneeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:paneertikkamasalaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:papayajellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:papayajellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:papayajellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:papayajuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:papayapieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:papayasmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:papayayogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:paradiseburgeritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:passionfruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:passionfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:passionfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:passionfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:passionfruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:passionfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:passionfruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pastagardeniaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pavlovaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pawpawjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pawpawjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pawpawjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pawpawjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pawpawpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pawpawsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pawpawyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peaandhamsoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:peachcobbleritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:peachesandcreamoatmealitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peachjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:peachjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:peachjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:peachpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peachsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:peachyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peanutbutterbananapancakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peanutbutterbananasandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:peanutbuttercookiesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peanutbuttercupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:peanutchocolatebaritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pearjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pearjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pearpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pearsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pearyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:peasandceleryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pecanbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pecanpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pemmicanitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:peppermintitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pepperoniitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pepperonipizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pepperstirfryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:persimmonjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:persimmonjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:persimmonjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:persimmonpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:persimmonsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:persimmonyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:phoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pickledonionsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:picklesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pinacoladaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pineapplehamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pineapplejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pineapplejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pineapplejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pineapplesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pineappleupsidedowncakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pineappleyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pinkelitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pistachiobutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pitepaltitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pizzasoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:ploughmanslunchitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:plumjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:plumjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:plumjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:plumjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:plumpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:plumsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:plumyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:poachedpearitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pokebowlitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pomegranatejellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pomegranatejellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pomegranatejellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:pomegranatejuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pomegranatepieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pomegranatesmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:pomegranateyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:porklettucewrapitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:porklomeinitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:porkrindsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potatoandcheesepirogiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potatoandleeksoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potatocakesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:potatoesobrienitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potatosaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potatoskinsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:potstickersitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:poutineitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pralinesitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:pumpkinoatsconesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:pumpkinspicelatteitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:quesadillaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rainbowcurryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:raisinsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rambutanjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:rambutanjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:rambutanjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:rambutanjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:rambutanpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:rambutansmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:rambutanyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:ramenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:ranchfriedchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:raspberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:raspberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:raspberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:raspberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:raspberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:raspberrytrifleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:raspberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:rawtofabbititem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rawtofaconitem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rawtofeakitem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rawtofickenitem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rawtofishitem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rawtofuttonitem": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:redvelvetcupcakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:relishitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:ricecakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:ricepuddingitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:rivermudcakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:roastchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:roastedrootveggiemedleyitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:roastpotatoesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:rootbeerfloatitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:rootbeersodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:rosepetalteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:rouxitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:saladdressingitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:salisburysteakitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:salsaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:saltedcaramelitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:saucedlambkebabitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sauerbratenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sausagebeanmeltitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sausageinbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:sausagerollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:scallionbakedpotatoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:schnitzelitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:seedsoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sesameballitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sesamesnapsitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:shepardspieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:silkentofuitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:slawdogitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sorbetitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sourcreamandonionpotatochipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:soursopjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:soursopjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:soursopjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:soursopjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:soursoppieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:soursopsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:soursopyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:southernstylebreakfastitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:soymilkitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:spagettiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:spaghettidinneritem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:spicebunitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:spicygreensitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:spicymustardporkitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:spinachpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:splitpeasoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:springfieldcashewchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:springrollitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:springsaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sprinklescupcakeitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:starfruitjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:starfruitjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:starfruitjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:starfruitjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:starfruitpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:starfruitsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:starfruityogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:steakandchipsitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:steakfajitaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:steaktartareitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:strawberryjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:strawberryjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:strawberryjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:strawberryjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:strawberrypieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:strawberryrhubarbpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:strawberrysmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:strawberrysodaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:strawberrysouffleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:strawberryyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:stuffedchilipeppersitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:stuffedeggplantitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:stuffedmushroomitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:stuffedpepperitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:stuffingitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:suaderoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:succotashitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sugarcookieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:summersquashwithradishitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sundayhighteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:sundayroastitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sunflowerbroccolisaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sunflowerseedsbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:sunflowerwheatrollsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:supremepizzaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:surfandturfitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sushiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:swedishmeatballsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sweetandsourchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sweetandsourmeatballsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sweetandsoursauceitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:sweetpickleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sweetpotatopieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:sweetpotatosouffleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:sweetteaitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:szechuaneggplantitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:tacoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:taiyakiitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:tamarindjellyitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:tamarindjellysandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:tamarindjellytoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:tamarindjuiceitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:tamarindpieitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:tamarindsmoothieitem": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "pamhc2foodextended:tamarindyogurtitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:tatertotsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:teriyakichickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:theatreboxitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:threebeansaladitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:timpanoitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:timtamitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:tiropitaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:toadintheholeitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:toastedwesternitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:toastsandwichitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:tomatoherbchickenitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:tomatosoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:turkishdelightitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:vanillaconchasbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:vanillaicecreamitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:vanillaitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:vegemiteitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:vegemiteontoastitem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:vegetablesoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:vegetarianlettucewrapitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:veggiestirfryitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:veggiestripsitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:vindalooitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:wafflesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:walnutbutteritem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:walnutraisinbreaditem": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "pamhc2foodextended:weekendpicnicitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:wontonsoupitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:yorkshirepuddingitem": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "pamhc2foodextended:zeppoleitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:zestyzucchiniitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:zucchinibakeitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "pamhc2foodextended:zucchinifriesitem": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  }
+}

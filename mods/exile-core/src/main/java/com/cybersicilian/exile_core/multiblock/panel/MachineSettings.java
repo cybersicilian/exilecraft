@@ -1,0 +1,85 @@
+package com.cybersicilian.exile_core.multiblock.panel;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+
+/**
+ * A machine's settings (#2552, the panel's Settings band): each a short list of options kept in its panel host's
+ * {@link PanelHost#data()} under {@code "machine_settings"} (a formed machine's own data, a station's attachment, #2556),
+ * so they save and survive a reload with no code of the machine's. A machine declares which it has ({@link MachinePanelSource#settings()}) and reads them where they
+ * matter; {@link #running} is the shared Run/Hold and redstone rule every machine can use as is.
+ */
+public final class MachineSettings {
+    static final String TAG = "machine_settings";
+
+    /**
+     * A setting: its id, icon, translation key ({@code key} names it, {@code key.0}, {@code key.1}... its options) and
+     * how many options it has. The first option is the default.
+     */
+    public record Def(String id, Item icon, String key, int options) {
+        public Def {
+            if (options < 2) throw new IllegalArgumentException("a setting needs two options or more");
+        }
+    }
+
+    /** Run (0) or Hold (1): a held machine stops where it is and keeps what it holds. */
+    public static final Def RUN = new Def("run", Items.LEVER, "exile_core.machine.setting.run", 2);
+    /** Always (0), only with a redstone signal (1), only without one (2), read at any cell of the machine. */
+    public static final Def REDSTONE = new Def("redstone", Items.REDSTONE, "exile_core.machine.setting.redstone", 3);
+
+    private MachineSettings() {}
+
+    /** The option chosen, the first when never set. */
+    public static int get(PanelHost machine, Def def) {
+        return Math.floorMod(machine.data().getCompound(TAG).getInt(def.id()), def.options());
+    }
+
+    /** Chooses an option (wrapped into range) and saves and syncs the machine. */
+    public static void set(PanelHost machine, Def def, int option) {
+        CompoundTag all = machine.data().getCompound(TAG);
+        all.putInt(def.id(), Math.floorMod(option, def.options()));
+        machine.data().put(TAG, all);
+        machine.changed();
+    }
+
+    /** Whether the machine should work now by its Run/Hold and redstone settings. */
+    public static boolean running(PanelHost machine) {
+        if (get(machine, RUN) == 1) return false;
+        int redstone = get(machine, REDSTONE);
+        if (redstone == 0) return true;
+        return powered(machine) == (redstone == 1);
+    }
+
+    /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
+    public static MachinePanel.State stopped(PanelHost machine) {
+        String why = get(machine, RUN) == 1 ? "held" : "signal";
+        return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why." + why));
+    }
+
+    /** Whether any of the host's {@link PanelHost#signalCells} has a redstone signal coming in. */
+    public static boolean powered(PanelHost machine) {
+        Level level = machine.level();
+        for (BlockPos cell : machine.signalCells()) {
+            if (level.hasNeighborSignal(cell)) return true;
+        }
+        return false;
+    }
+
+    /** The settings as the panel shows them. */
+    static List<MachinePanel.Setting> shown(PanelHost machine, List<Def> defs) {
+        List<MachinePanel.Setting> out = new ArrayList<>(defs.size());
+        for (Def d : defs) {
+            List<Component> options = new ArrayList<>(d.options());
+            for (int i = 0; i < d.options(); i++) options.add(Component.translatable(d.key() + "." + i));
+            out.add(new MachinePanel.Setting(d.id(), new ItemStack(d.icon()), Component.translatable(d.key()), options, get(machine, d)));
+        }
+        return out;
+    }
+}

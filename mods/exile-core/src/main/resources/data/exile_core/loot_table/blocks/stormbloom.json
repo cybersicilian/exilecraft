@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_core:blocks/stormbloom",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:stormbloom"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:stormbloom_bloom"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:stormbloom",
+              "properties": {
+                "bloom": "open"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:stormbloom",
+              "properties": {
+                "bloom": "coaxed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

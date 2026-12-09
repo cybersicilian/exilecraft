@@ -1,0 +1,55 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (switched off): its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "additionalstructures"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "additionalstructures:villager_house_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:villager_house_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:villager_house_3",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:villager_house_4",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:nether_villager_house_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:farm_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:farm_2",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 53095453,
+    "spacing": 30,
+    "separation": 10,
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 30,
+      "separation": 10,
+      "salt": 53095453
+    }
+  }
+}

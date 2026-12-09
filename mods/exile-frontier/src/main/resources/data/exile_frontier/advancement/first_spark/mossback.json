@@ -29,23 +29,136 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:first_spark/splinter_core": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/splinter_core",
-          "exile_frontier:first_spark/spark",
-          "exile_frontier:first_spark/wiring",
-          "exile_frontier:first_spark/bronze",
-          "exile_frontier:first_spark/facade",
-          "exile_frontier:first_spark/computer",
-          "exile_frontier:first_spark/drawers",
-          "exile_frontier:first_spark/drawer_controller",
-          "exile_frontier:first_spark/overhead",
-          "exile_frontier:first_spark/wheels",
-          "exile_frontier:first_spark/machine_kitchen",
-          "exile_frontier:first_spark/novice",
-          "exile_frontier:first_spark/vault",
+          "exile_frontier:first_spark/splinter_core"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/spark": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/spark"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/wiring": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/wiring"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/bronze": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/bronze"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/facade": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/facade"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/computer": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/computer"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/drawers": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/drawers"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/drawer_controller": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/drawer_controller"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/magnet": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/magnet"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/overhead": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/overhead"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/wheels": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/wheels"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/machine_kitchen": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/machine_kitchen"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/novice": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/novice"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/vault": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/vault"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:first_spark/monument": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:first_spark/monument"
         ],
         "any": false
@@ -57,7 +170,49 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:first_spark/splinter_core"
+    ],
+    [
+      "after:exile_frontier:first_spark/spark"
+    ],
+    [
+      "after:exile_frontier:first_spark/wiring"
+    ],
+    [
+      "after:exile_frontier:first_spark/bronze"
+    ],
+    [
+      "after:exile_frontier:first_spark/facade"
+    ],
+    [
+      "after:exile_frontier:first_spark/computer"
+    ],
+    [
+      "after:exile_frontier:first_spark/drawers"
+    ],
+    [
+      "after:exile_frontier:first_spark/drawer_controller"
+    ],
+    [
+      "after:exile_frontier:first_spark/magnet"
+    ],
+    [
+      "after:exile_frontier:first_spark/overhead"
+    ],
+    [
+      "after:exile_frontier:first_spark/wheels"
+    ],
+    [
+      "after:exile_frontier:first_spark/machine_kitchen"
+    ],
+    [
+      "after:exile_frontier:first_spark/novice"
+    ],
+    [
+      "after:exile_frontier:first_spark/vault"
+    ],
+    [
+      "after:exile_frontier:first_spark/monument"
     ]
   ]
 }

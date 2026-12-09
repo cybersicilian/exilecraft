@@ -1,0 +1,20 @@
+{
+  "_comment": "#2231: replaces handcrafted:yellow_sheet, which took the same items as another mod's recipe.",
+  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:yellow_carpet"
+    },
+    {
+      "item": "minecraft:yellow_carpet"
+    },
+    {
+      "item": "minecraft:yellow_carpet"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "handcrafted:yellow_sheet"
+  }
+}

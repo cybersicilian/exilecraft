@@ -1,0 +1,13 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./sky_01_raw.png in the current directory and stop. Do not write code to draw it.
+
+First open ../../../docs/art/sprite-style-draft.png with your image viewer: it is the style guide. Follow its drawing style.
+
+Draw six Minecraft-style pixel-art item icons, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels: one whole object by itself, bold silhouette filling about 85% of its cell, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise, details few and at least two sprite pixels wide so they still read at 16x16. A long thin thing lies on the diagonal, bottom-left to top-right.
+Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows. 3 columns by 2 rows, every icon centred in its own equal cell, none touching a neighbour.
+Icons, left to right, top to bottom:
+1 harpy feather: a long ragged flight feather, slate grey with dun-brown bars, a pale shaft, a torn, notched edge.
+2 roc plume: a huge broad primary feather, warm golden brown, with a cream-white band across its tip and a thick pale quill.
+3 wyvern scale: one broad leaf-shaped scale, pale sea-green to teal with a raised ridge down its middle and a pearly highlight.
+4 storm mote: a small bead of dark blue fused glass, rough like a fulgurite, with a bright white-violet spark in its heart.
+5 drift jelly: a soft lump of translucent pale cyan jelly, rounded and wobbly, with a faint glowing pale-green core.
+6 cloud bladder: a puffy pale grey-white air bladder like a fish's swim bladder, two lobes, thin pink veins, a knotted stalk.

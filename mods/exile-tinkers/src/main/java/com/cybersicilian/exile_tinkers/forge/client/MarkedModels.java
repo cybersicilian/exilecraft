@@ -10,14 +10,13 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.io.Reader;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
-import java.util.WeakHashMap;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -56,8 +55,8 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class MarkedModels {
-    private static final int CACHE = 256;
-    private static final Map<BakedModel, Map<Object, BakedModel>> BUILT = new WeakHashMap<>();
+    private static final int MAX_MARKED_MODELS = 256;
+    private static MarkedCache currentCache = new MarkedCache();
     /** A tool item's part index to the texture paths of that part's layers (from its model file). */
     private static final Map<Item, Map<Integer, List<ResourceLocation>>> LAYERS = new HashMap<>();
 
@@ -66,8 +65,10 @@ public final class MarkedModels {
 
     @SubscribeEvent
     public static void wrap(ModelEvent.ModifyBakingResult event) {
-        BUILT.clear();
         LAYERS.clear();
+        currentCache.retire();
+        MarkedCache cache = new MarkedCache();
+        currentCache = cache;
         int n = 0;
         for (Item item : BuiltInRegistries.ITEM) {
             if (!(item instanceof IMaterialItem) && !(item instanceof IModifiable)) {
@@ -76,7 +77,7 @@ public final class MarkedModels {
             ModelResourceLocation key = ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(item));
             BakedModel model = event.getModels().get(key);
             if (model != null) {
-                event.getModels().put(key, new Wrapped(model));
+                event.getModels().put(key, new Wrapped(model, cache));
                 n++;
             }
         }
@@ -87,9 +88,9 @@ public final class MarkedModels {
     private static final class Wrapped extends BakedModelWrapper<BakedModel> {
         private final ItemOverrides overrides;
 
-        Wrapped(BakedModel original) {
+        Wrapped(BakedModel original, MarkedCache cache) {
             super(original);
-            this.overrides = new Marking(original);
+            this.overrides = new Marking(original, cache);
         }
 
         @Override
@@ -100,9 +101,11 @@ public final class MarkedModels {
 
     private static final class Marking extends ItemOverrides {
         private final BakedModel original;
+        private final MarkedCache cache;
 
-        Marking(BakedModel original) {
+        Marking(BakedModel original, MarkedCache cache) {
             this.original = original;
+            this.cache = cache;
         }
 
         @Override
@@ -117,35 +120,52 @@ public final class MarkedModels {
             if ((part == null || !part.marked()) && tool == null) {
                 return resolved;
             }
-            Object key = part != null ? part : tool;
-            Map<Object, BakedModel> built = BUILT.computeIfAbsent(resolved, m -> lru());
-            return built.computeIfAbsent(key, k -> marked(resolved, stack.getItem(), part, tool));
+            return cache.mark(resolved, stack.getItem(), part, part == null ? tool : null);
         }
     }
 
-    private static Map<Object, BakedModel> lru() {
-        return Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75F, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<Object, BakedModel> eldest) {
-                return size() > CACHE;
-            }
-        });
+    // A bake creates one cache shared by all its wrappers and perspective models.
+    // These values delegate to their base models, so weak keys cannot release them.
+    private static final class MarkedCache {
+        private final Map<MarkedKey, BakedModel> models =
+                new LinkedHashMap<>(16, 0.75F, true) {
+                    @Override
+                    protected boolean removeEldestEntry(Map.Entry<MarkedKey, BakedModel> eldest) {
+                        return size() > MAX_MARKED_MODELS;
+                    }
+                };
+        private boolean retired;
+
+        synchronized void retire() {
+            retired = true;
+            models.clear();
+        }
+
+        synchronized BakedModel mark(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool) {
+            MarkedKey key = new MarkedKey(model, item, part, tool);
+            return retired ? rebuild(key) : models.computeIfAbsent(key, this::rebuild);
+        }
+
+        private BakedModel rebuild(MarkedKey key) {
+            return new Rebuilt(key.model(), quads(key.model(), key.item(), key.part(), key.tool()),
+                    view -> mark(view, key.item(), key.part(), key.tool()));
+        }
     }
 
-    /**
-     * The resolved model with the marks drawn in. A model may hand a different model back for a display context (Mantle's
-     * flat GUI model), so that one is marked too, once, when it is asked for.
-     */
-    private static BakedModel marked(BakedModel resolved, Item item, @Nullable Carved part,
-                                     @Nullable Carved.Parts tool) {
-        Map<BakedModel, BakedModel> views = new HashMap<>();
-        Function<BakedModel, BakedModel> mark = new Function<>() {
-            @Override
-            public BakedModel apply(BakedModel m) {
-                return views.computeIfAbsent(m, v -> new Rebuilt(v, quads(v, item, part, tool), this));
-            }
-        };
-        return mark.apply(resolved);
+    /** Model and item select the geometry and layers. Identical mark data can share the result. */
+    private record MarkedKey(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool) {
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof MarkedKey key && model == key.model && item == key.item
+                    && Objects.equals(part, key.part) && Objects.equals(tool, key.tool);
+        }
+
+        @Override
+        public int hashCode() {
+            int hash = 31 * System.identityHashCode(model) + System.identityHashCode(item);
+            hash = 31 * hash + Objects.hashCode(part);
+            return 31 * hash + Objects.hashCode(tool);
+        }
     }
 
     private static List<BakedQuad> quads(BakedModel resolved, Item item, @Nullable Carved part,

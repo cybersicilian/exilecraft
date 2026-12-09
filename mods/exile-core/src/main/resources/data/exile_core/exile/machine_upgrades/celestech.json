@@ -1,0 +1,18 @@
+{
+  "_comment": "CelesTech's machine chips as the Act 8-10 grades of the pack's one machine-upgrade system (#2490 M2, #1399): the same kinds and arithmetic as Oritech's Act 7 addons. Figures are agent defaults (DESIGN-CALLS § Streamlining merges). Reading them inside CelesTech's own machines needs a mixin on its upgrade effects (follow-up issue).",
+  "requires": ["celestech"],
+  "upgrades": [
+    { "items": "celestech:speed_chip_1", "kind": "speed", "act": 8, "speed": 0.75, "efficiency": -0.25 },
+    { "items": "celestech:speed_chip_2", "kind": "speed", "act": 9, "speed": 1.0, "efficiency": -0.25 },
+    { "items": "celestech:speed_chip_3", "kind": "speed", "act": 10, "speed": 1.25, "efficiency": -0.25 },
+    { "items": "celestech:efficiency_chip_1", "kind": "efficiency", "act": 8, "efficiency": 0.75 },
+    { "items": "celestech:efficiency_chip_2", "kind": "efficiency", "act": 9, "efficiency": 1.0 },
+    { "items": "celestech:efficiency_chip_3", "kind": "efficiency", "act": 10, "efficiency": 1.25 },
+    { "items": "celestech:capacity_chip_1", "kind": "capacity", "act": 8, "capacity": 1.0 },
+    { "items": "celestech:capacity_chip_2", "kind": "capacity", "act": 9, "capacity": 1.5 },
+    { "items": "celestech:capacity_chip_3", "kind": "capacity", "act": 10, "capacity": 2.0 },
+    { "items": "celestech:yield_chip_1", "kind": "yield", "act": 8, "yield": 0.15 },
+    { "items": "celestech:yield_chip_2", "kind": "yield", "act": 9, "yield": 0.2 },
+    { "items": "celestech:yield_chip_3", "kind": "yield", "act": 10, "yield": 0.25 }
+  ]
+}

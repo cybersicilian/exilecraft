@@ -49,7 +49,7 @@ public final class LogStumps {
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, log), pos.getX() + 0.5, pos.getY() + 1.0,
                 pos.getZ() + 0.5, 16, 0.25, 0.05, 0.25, 0.05);
         level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8f, 1.0f);
-        if (by != null) ExileHints.fire(by, "place", stump);
+        if (by != null) ExileHints.fire(by, "place", stump, pos);
     }
 
     /** {@code exile_core:stump_logs/<wood>}: the logs a knife cuts into that wood's stump (gen_crafting_stumps.py). */

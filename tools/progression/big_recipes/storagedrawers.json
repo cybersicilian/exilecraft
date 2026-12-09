@@ -15,7 +15,7 @@
     "C": "#c:ingots/brass",
     "X": "#storagedrawers:drawers",
     "M": "create:precision_mechanism",
-    "D": "#c:dusts/redstone"
+    "D": "#c:dusts/resonium"
    },
    "why": "The drawer network's controller: a brass mechanism sorts (brass's role: Create logistics) (4x3)."
   }

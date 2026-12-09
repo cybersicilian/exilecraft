@@ -1,0 +1,73 @@
+package com.cybersicilian.exile_core.world.structure;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.world.rewrite.StructureRewrites;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+
+/**
+ * The one hook every structure piece, from any mod, passes after its own processors ({@code
+ * mixin.world.StructureRewriteMixin}): the registered {@link PieceStage}s run in order over one {@link PieceView}, so a
+ * piece is read once and written once (#1869). Exile Core's structure rewrites go first ({@link #REWRITES}), so later
+ * stages read the pack's blocks; a mod that can't depend on another registers its stage here, as Exile Wilderness's
+ * decor motifs do ({@link #MOTIFS}). Only pieces placed into a world are touched: a Create schematic or a Ponder scene
+ * keeps its blocks.
+ */
+public final class PieceStages {
+    /** The order of Exile Core's structure rewrites (swaps, loot holds, stations). */
+    public static final int REWRITES = 900;
+    /** The order of Exile Wilderness's decor motifs, after the rewrites. */
+    public static final int MOTIFS = 1000;
+
+    private record Entry(int order, PieceStage stage) {
+    }
+
+    private static volatile List<Entry> stages = List.of();
+    private static final Set<Class<?>> FAILED = ConcurrentHashMap.newKeySet();
+
+    static {
+        register(REWRITES, StructureRewrites.STAGE);
+    }
+
+    private PieceStages() {
+    }
+
+    /** Adds a stage, once, from a mod's constructor; stages run by {@code order}, lowest first. */
+    public static synchronized void register(int order, PieceStage stage) {
+        List<Entry> next = new ArrayList<>(stages);
+        next.add(new Entry(order, stage));
+        next.sort(Comparator.comparingInt(Entry::order));
+        stages = List.copyOf(next);
+    }
+
+    /** A piece's processed blocks with every stage's work in; the same list when no stage changes anything. */
+    public static List<StructureBlockInfo> run(ServerLevelAccessor level, List<StructureBlockInfo> infos,
+                                               StructurePlaceSettings settings) {
+        if (!(level instanceof WorldGenRegion) && !(level instanceof ServerLevel)) return infos;
+        PieceView view = null;
+        List<StructureBlockInfo> piece = infos;
+        for (Entry e : stages) {
+            if (!e.stage().wants(piece)) continue;
+            if (view == null) view = new PieceView(infos, settings.getMirror(), settings.getRotation());
+            try {
+                e.stage().apply(view);
+                piece = view.settle();
+            } catch (RuntimeException ex) {
+                // A stage's own errors are its to log; this catches one that let an error out, or a failed settle.
+                view.discard();
+                if (FAILED.add(e.stage().getClass())) {
+                    ExileCore.LOGGER.error("Structure piece stage {} failed; pieces keep its input", e.stage().getClass().getName(), ex);
+                }
+            }
+        }
+        return piece;
+    }
+}

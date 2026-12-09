@@ -9,5 +9,15 @@
   "apothic_enchanting:endless_quiver": "tconstruct:crystalshot",
   "apothic_enchanting:rebounding": "tconstruct:springy",
   "apothic_enchanting:icy_thorns": "tconstruct:thorns",
-  "apothic_enchanting:reflective_defenses": "tconstruct:reflecting"
+  "apothic_enchanting:reflective_defenses": "tconstruct:reflecting",
+  "apothic_enchanting:berserkers_fury": "tconstruct:revenge",
+  "apothic_enchanting:worker_exploitation": "tconstruct:luck",
+  "minecraft:breach": "tconstruct:pierce",
+  "minecraft:density": "tconstruct:dragonfall",
+  "create_ltab:enchantment_luck": "tconstruct:luck",
+  "create_ltab:wanderer": "tconstruct:speedy",
+  "goetydelight:frost_aspect": "tconstruct:freezing",
+  "goetydelight:soul_drain": "tconstruct:necrotic",
+  "twilightforest:chill_aura": "tconstruct:freezing",
+  "twilightforest:fire_react": "tconstruct:fiery"
 }

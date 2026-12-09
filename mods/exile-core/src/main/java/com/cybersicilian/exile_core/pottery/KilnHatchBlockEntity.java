@@ -1,12 +1,20 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.FACING;
 import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
@@ -41,16 +49,26 @@ import net.neoforged.neoforge.items.IItemHandler;
  * walls. The chamber is any hollow box up to {@link KilnRules#MAX_INNER} a side; a bigger one holds more pieces and
  * fires each for less fuel ({@link KilnRules}). Loading is the pit kiln's: pieces, then fuel energy to the firing's
  * need with at least one kindling, then an igniter. The walls keep rain off; a wall broken mid-firing lets the heat
- * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out.
+ * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out. Upgrades standing
+ * against the walls count as on any machine (#2405, {@link MachineUpgrades}, Act 1 quality): speed shortens the firing,
+ * efficiency cuts the fuel it needs, capacity holds more pieces, yield sometimes fires an extra piece.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
-public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station {
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost,
+        com.cybersicilian.exile_core.pollution.Burner {
     private final List<ItemStack> pieces = new ArrayList<>();
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
     private boolean fired;
+    /**
+     * The damper shut (#2582): a formed kiln held from its panel, or by its redstone setting. A lit firing stops counting
+     * down and funnels neither load nor unload it; hands still do. Set by {@code KilnForm}.
+     */
+    private boolean damped;
     /** The chamber when last scanned (synced so the renderer can lay pieces on its floor). */
     @Nullable private Chamber.Box box;
+    /** The upgrades on the walls, read at each scan. */
+    private final UpgradeWatch ups = new UpgradeWatch();
     private final IItemHandler handler = new Handler();
 
     public KilnHatchBlockEntity(BlockPos pos, BlockState state) {
@@ -66,6 +84,42 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     int kindling() { return kindling; }
     public float progress() { return burnTotal <= 0 ? 0f : 1f - (float) burnLeft / burnTotal; }
 
+    // --- read by the formed kiln's panel (#2582, KilnPanel) -----------------------------------------------------
+
+    /** The fuel packed in, one stack per kind. */
+    public List<ItemStack> fuel() { return fuel; }
+
+    /** While lit, it smokes by the fuel packed in (#2640, {@code exile/pollution/air_mixes.json} inputs). */
+    @Override
+    public List<ItemStack> burning() { return lit() ? List.copyOf(fuel) : List.of(); }
+
+    /** Pieces in against the chamber's room. */
+    public int pieceCount() { return count(); }
+
+    public int room() { return capacity(); }
+
+    /** Ticks of firing left (0 unlit). */
+    public int burnLeft() { return burnLeft; }
+
+    public boolean damped() { return damped; }
+
+    /** Shuts or opens the damper; false when it already stood so. */
+    public boolean damp(boolean shut) {
+        if (damped == shut) return false;
+        damped = shut;
+        changed();
+        return true;
+    }
+
+    /** Fired stack {@code index} out, or empty (unfired, or no such stack). */
+    public ItemStack takeFired(int index) {
+        if (!fired || index < 0 || index >= pieces.size()) return ItemStack.EMPTY;
+        ItemStack s = pieces.remove(index);
+        if (pieces.isEmpty()) fired = false;
+        changed();
+        return s;
+    }
+
     private int count() {
         int n = 0;
         for (ItemStack s : pieces) n += s.getCount();
@@ -80,8 +134,23 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         Chamber.Box was = box;
         box = s != null && s.formed() ? s.box() : null;
         if (!java.util.Objects.equals(was, box)) changed();
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
+
+    /** The chamber's shell, its walls and inside (#2405); none while it isn't formed. */
+    @Override
+    public java.util.Collection<BlockPos> upgradeFootprint() { return box == null ? List.of() : MachineUpgradeHost.shell(box); }
+
+    /** A built kiln is an Act 1 machine. */
+    @Override
+    public int upgradeAct() { return 1; }
+
+    /** What the upgrades on the walls do to this kiln (none until the chamber is scanned). */
+    public UpgradeStats upgrades() { return ups.stats(); }
+
+    /** How many pieces the chamber holds, with its capacity upgrades. */
+    private int capacity() { return upgrades().scaled(KilnRules.capacity(volume())); }
 
     private int volume() { return box == null ? 0 : box.volume(); }
 
@@ -92,7 +161,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
             if (f != null) base = Math.max(base, f.energy() > 0 ? f.energy() : FuelTable.kilnDefaultEnergy());
         }
-        return KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
+        int need = KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
+        return Math.max(1, (int) Math.ceil(need * upgrades().fuel()));
     }
 
     // --- loading: the player's clicks and a worker's actions both come here (docs/station-work.md) --------------
@@ -108,14 +178,14 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         if (KilnRecipes.firing(level, stack, true) == null) {
             return say(who, KilnRecipes.refusal(level, stack, true));
         }
-        int room = KilnRules.capacity(volume()) - count();
+        int room = capacity() - count();
         if (room <= 0) return say(who, "exile_core.kiln.full");
         int n = Math.min(room, stack.getCount()); // one use sets the whole held stack in (fewer clicks)
         merge(pieces, stack.copyWithCount(n));
         if (who.spends()) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        double fill = count() / (double) KilnRules.capacity(volume());
+        double fill = count() / (double) capacity();
         ItemStack[] shown = pieces.toArray(ItemStack[]::new);
         who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, fill, shown));
         return true;
@@ -170,12 +240,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             status(who);
             return false;
         }
-        int ticks = 0;
-        for (ItemStack p : pieces) {
-            PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
-            if (f != null) ticks = Math.max(ticks, f.ticks());
-        }
-        burnTotal = KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS);
+        burnTotal = firingTicks(pieces);
         burnLeft = burnTotal;
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
@@ -183,9 +248,23 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         return true;
     }
 
+    /**
+     * The ticks this kiln fires {@code load} for: its slowest piece's pit time, scaled by the kiln and its upgrades. The
+     * one firing time, read by lighting and by the kiln yard's board (#2673), so a yard load fires as long as by hand.
+     */
+    int firingTicks(List<ItemStack> load) {
+        int ticks = 0;
+        for (ItemStack p : load) {
+            PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
+            if (f != null) ticks = Math.max(ticks, f.ticks());
+        }
+        return upgrades().ticks(KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS));
+    }
+
     /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
     public boolean ignite(Worker who, ItemStack igniter) {
         if (lit() || !light(who)) return false;
+        Beats.beat(who, WorkBeat.LIGHT, "kiln");   // the body's beat (#2884)
         if (!igniter.is(Items.TORCH)) who.use(igniter);
         return true;
     }
@@ -240,13 +319,15 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             return new Step.Blocked(s == null ? List.of() : List.of(new BlockPos(s.x(), s.y(), s.z())));
         }
         int need = need(), min = FuelTable.kilnMinKindling();
+        ItemStack[] fuels = kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)};
         Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min)
                 ? new Step.Stroke(st -> st.is(PotteryRegistry.IGNITERS), List.of(Cue.of(PotteryRegistry.IGNITERS)))
-                : Step.Load.of("fuel", st -> takesFuel(st, need, min),
-                        kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)});
-        boolean loading = energy == 0 && kindling == 0 && count() < KilnRules.capacity(volume());
+                : Step.Load.batchOf("fuel", st -> takesFuel(st, need, min),   // the whole fuel load a haul (#2818)
+                        FireRules.kilnLoad(energy, need, kindling, min, FuelTable.energyOfFirst(fuels)), fuels);
+        boolean loading = energy == 0 && kindling == 0 && count() < capacity();
         if (!loading) return fuelOrLight;
-        Step.Load pieceStep = Step.Load.of("piece", st -> KilnRecipes.firing(level, st, true) != null, Cue.of(PotteryRegistry.FIRABLE));
+        Step.Load pieceStep = Step.Load.batchOf("piece", st -> KilnRecipes.firing(level, st, true) != null,   // a kiln-load a haul (#2813)
+                capacity() - count(), Cue.of(PotteryRegistry.FIRABLE));
         return pieces.isEmpty() ? pieceStep : pieceStep.orElse(fuelOrLight);
     }
 
@@ -270,7 +351,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     private void status(Worker who) {
         int need = need(), min = FuelTable.kilnMinKindling();
-        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
         else {
             double share = energy / (double) Math.max(1, need);
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FUEL, share));
@@ -287,9 +368,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             ItemStack[] shown = pieces.toArray(ItemStack[]::new);
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 0, shown));
         } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
-            who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+            who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
         } else {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
         }
         return false;
     }
@@ -297,7 +378,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     // --- burning ----------------------------------------------------------------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, KilnHatchBlockEntity kiln) {
-        if (!state.getValue(LIT)) return;
+        if (!state.getValue(LIT) || kiln.damped) return;   // damped: the firing waits where it is (#2582)
         if (level.getGameTime() % 100 == 0) {
             Chamber.Scan s = kiln.scan();
             if (s == null || !s.formed()) {
@@ -323,7 +404,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         for (ItemStack s : pieces) {
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
             if (f == null) out.add(s);
-            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount()));
+            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount() + extra(s.getCount())));
         }
         pieces.clear();
         for (ItemStack s : out) splitInto(pieces, s);
@@ -332,6 +413,15 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         fired = true;
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
         setLit(false);
+    }
+
+    /** Extra pieces a yield upgrade fires out of {@code fired}: each has the yield's chance of a twin. */
+    private int extra(int fired) {
+        double y = upgrades().yield();
+        if (y <= 0 || level == null) return 0;
+        int n = 0;
+        for (int i = 0; i < fired; i++) if (level.random.nextDouble() < y) n++;
+        return n;
     }
 
     private void clearFuel() {
@@ -392,7 +482,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         }
 
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot != 0 || stack.isEmpty() || lit() || fired || level == null) return stack;
+            if (slot != 0 || stack.isEmpty() || lit() || fired || damped || level == null) return stack;
             if (FuelTable.burnable(stack) && !pieces.isEmpty()) {
                 int e = FuelTable.energy(stack), need = need();
                 boolean takes = FireRules.accepts(energy, e, need) || (FuelTable.kindling(stack) && kindling < FuelTable.kilnMinKindling());
@@ -407,7 +497,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             }
             if (energy > 0 || kindling > 0 || KilnRecipes.firing(level, stack, true) == null) return stack;
             if (box == null) scan();
-            int room = KilnRules.capacity(volume()) - count();
+            int room = capacity() - count();
             int n = Math.min(room, stack.getCount());
             if (n <= 0) return stack;
             if (!simulate) {
@@ -418,7 +508,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         }
 
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (!fired || slot == 0 || slot > pieces.size() || amount <= 0) return ItemStack.EMPTY;
+            if (!fired || damped || slot == 0 || slot > pieces.size() || amount <= 0) return ItemStack.EMPTY;
             ItemStack s = pieces.get(slot - 1);
             ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
             if (!simulate) {
@@ -447,6 +537,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         tag.putInt("burn_left", burnLeft);
         tag.putInt("burn_total", burnTotal);
         tag.putBoolean("fired", fired);
+        tag.putBoolean("damped", damped);
         if (box != null) {
             tag.putIntArray("box", new int[] {box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()});
         }
@@ -462,6 +553,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         burnLeft = tag.getInt("burn_left");
         burnTotal = tag.getInt("burn_total");
         fired = tag.getBoolean("fired");
+        damped = tag.getBoolean("damped");
         int[] b = tag.getIntArray("box");
         box = b.length == 6 ? new Chamber.Box(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
     }
@@ -486,4 +578,22 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): pieces against room, fuel against need, time left once lit. */
+    @Override
+    public List<Tell.Figure> figures() {
+        List<Tell.Figure> out = new ArrayList<>();
+        out.add(new Tell.Figure(Tell.Figure.COUNT, pieces.isEmpty() ? new ItemStack(Items.CLAY_BALL) : pieces.get(0).copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(count() + "/" + capacity())));
+        if (lit()) out.add(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(burnLeft)));
+        else out.add(Tell.Figure.of(Tell.Figure.FUEL, Items.CHARCOAL, energy + "/" + need()));
+        return out;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        if (lit()) return Tell.Dial.of(Cue.Gauge.PROGRESS, progress(), pieces);
+        return pieces.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.FILL, count() / (double) capacity(), pieces);
+    }
 }

@@ -1,11 +1,14 @@
 {
   "replace": false,
   "values": [
+    "#exile_core:machine_upgrades",
     "exile_core:cauldron",
+    "exile_core:hydroponic_tray",
     "exile_core:salt_pan",
     "exile_core:crucible",
     "exile_core:clay_cauldron",
     "exile_core:crock",
+    "exile_core:pickling_crock",
     "exile_core:storage_jar",
     "exile_core:pick_head_mould",
     "exile_core:axe_head_mould",
@@ -26,7 +29,14 @@
     "exile_core:retort",
     "exile_core:roasting_hearth",
     "exile_core:cupel_hearth",
+    "exile_core:electrolysis_cell",
     "exile_core:vent_cap",
-    {"id": "exile_core:electric_heater", "required": false}
+    {
+      "id": "exile_core:electric_heater",
+      "required": false
+    },
+    "exile_core:barbed_coping",
+    "exile_core:spalling_stone",
+    "exile_core:bench_vise"
   ]
 }

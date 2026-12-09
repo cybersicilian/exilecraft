@@ -198,7 +198,25 @@ impl RealmState {
                 if let Some(h) = self.houses.get_mut(house) {
                     h.ended_turn = turn;
                 }
+                self.companies.retain(|_, c| c.house != *house);
             }
+            Event::CompanyRaised { house, company } => {
+                self.houses.insert(house.id, house.clone());
+                let link = CompanyHouse { company: company.clone(), house: house.id };
+                self.companies.insert(company.clone(), link);
+                self.bump(house.id.l());
+            }
+            Event::PlayerSeated { seat, person } => {
+                self.people.insert(person.id, person.clone());
+                self.seats.insert(seat.character.clone(), seat.clone());
+                self.bump(person.id.l());
+            }
+            Event::HouseJoined { person, to, .. } => {
+                if let Some(p) = self.people.get_mut(person) {
+                    *p = p.in_house(*to);
+                }
+            }
+            Event::Chartered { barony } => self.put(barony),
             Event::HouseRaised { house, founder } => {
                 self.houses.insert(house.id, house.clone());
                 self.people.insert(founder.id, founder.clone());

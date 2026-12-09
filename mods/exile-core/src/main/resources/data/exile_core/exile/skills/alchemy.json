@@ -1,6 +1,8 @@
 {
   "skill": "alchemy",
   "area": "make",
+  "importance": 2,
+  "foundation": "chemistry",
   "trained_by": "steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews",
   "stations": "Alchemy bench",
   "root": {
@@ -11,12 +13,14 @@
     {
       "stat": "alchemy.brew_strength",
       "at99": 0.4,
-      "text": "brew strength and duration"
+      "text": "brew strength and duration",
+      "kind": "custom"
     },
     {
       "stat": "alchemy.catch_radius",
       "at99": 0.5,
-      "text": "node catch distance"
+      "text": "node catch distance",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -66,31 +70,41 @@
           "id": "steady_paddle",
           "name": "Steady Paddle",
           "text": "stirring moves the marker in finer steps",
-          "level": 15
+          "level": 5,
+          "needs": "a cauldron",
+          "how": "Stir at the cauldron; the marker moves in finer steps."
         },
         {
           "id": "counter_stir",
           "name": "Counter-stir",
           "text": "stir an ingredient's path backwards",
-          "level": 30
+          "level": 25,
+          "needs": "a cauldron",
+          "how": "Stir an ingredient's path backwards at the cauldron."
         },
         {
           "id": "salt_sense",
           "name": "Salt Sense",
-          "text": "the cauldron previews where a pinch of salt will turn the marker",
-          "level": 50
+          "text": "the salt ghost on the cauldron chart also shows where a second pinch would land",
+          "level": 40,
+          "needs": "a cauldron and a salt in hand",
+          "how": "Hold a salt by a cauldron: past the ghost of its turn, a fainter ghost shows where a second pinch of the same salt would land, so you can plan a two-salt turn."
         },
         {
           "id": "curdle_ward",
           "name": "Curdle Ward",
           "text": "the first curdle patch crossed in a brew doesn't spoil it",
-          "level": 70
+          "level": 65,
+          "needs": "a cauldron",
+          "how": "Works by itself: the first curdle patch you cross in a brew does not spoil it."
         },
         {
           "id": "dead_centre",
           "name": "Dead Centre",
           "text": "any landing in a node's inner ring counts as perfect",
-          "level": 90
+          "level": 90,
+          "needs": "a cauldron",
+          "how": "Land in a node's inner ring at the cauldron; it counts as perfect."
         }
       ]
     },
@@ -102,31 +116,41 @@
           "id": "mother_liquor",
           "name": "Mother Liquor",
           "text": "keep a brew's dregs to start the next batch of the same brew",
-          "level": 15
+          "level": 5,
+          "needs": "a cauldron",
+          "how": "Keep a brew's dregs at the cauldron to start the next batch of the same brew."
         },
         {
           "id": "compound_lore",
           "name": "Compound Lore",
           "text": "four effects per brew instead of three",
-          "level": 30
+          "level": 25,
+          "needs": "a cauldron",
+          "how": "Works by itself: each brew you steer can carry four effects instead of three."
         },
         {
           "id": "cask_ageing",
           "name": "Cask Ageing",
           "text": "age a draught in a cask; it gains a minor side effect you choose",
-          "level": 50
+          "level": 40,
+          "needs": "a cask and a draught",
+          "how": "Age a draught in a cask to add a minor side effect you choose."
         },
         {
           "id": "essences",
           "name": "Essences",
           "text": "distil one ingredient into an essence that moves the marker without side drift",
-          "level": 70
+          "level": 65,
+          "needs": "an ingredient and a still",
+          "how": "Distil one ingredient into an essence for the cauldron."
         },
         {
           "id": "grand_alchemist",
           "name": "Grand Alchemist",
           "text": "drink two flask effects at once",
-          "level": 90
+          "level": 90,
+          "needs": "two flasks",
+          "how": "Drink two flask effects at once."
         }
       ]
     },
@@ -138,31 +162,41 @@
           "id": "infusion",
           "name": "Infusion",
           "text": "finish a brew into a dish or a coating instead of a vial",
-          "level": 15
+          "level": 5,
+          "needs": "an alchemy bench",
+          "how": "Finish a brew into a dish or a coating at the alchemy bench instead of a vial."
         },
         {
           "id": "bottle_traps",
           "name": "Bottle Traps",
           "text": "rig splash brews on tripwires",
-          "level": 30
+          "level": 25,
+          "needs": "a splash brew and a strung tripwire hook",
+          "how": "Use a tripwire hook with a splash brew in hand to hang it; it bursts where the wire is crossed."
         },
         {
           "id": "fumigation",
           "name": "Fumigation",
           "text": "lingering clouds drift on air currents and fill rooms",
-          "level": 50
+          "level": 40,
+          "needs": "a lingering brew",
+          "how": "Works by itself: lingering clouds you make drift on air currents and fill rooms."
         },
         {
           "id": "volatile_mastery",
           "name": "Volatile Mastery",
           "text": "splash and lingering forms keep full strength",
-          "level": 70
+          "level": 65,
+          "needs": "an alchemy bench",
+          "how": "Finish a brew as splash or lingering; it keeps full strength."
         },
         {
           "id": "fourth_finish",
           "name": "Fourth Finish",
           "text": "one more finishing slot",
-          "level": 90
+          "level": 90,
+          "needs": "an alchemy bench",
+          "how": "Works by itself: the alchemy bench gives you one more finishing slot."
         }
       ]
     }

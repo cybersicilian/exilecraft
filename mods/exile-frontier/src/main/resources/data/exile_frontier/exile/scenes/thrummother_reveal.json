@@ -1,0 +1,19 @@
+{
+  "_doc": "R reveal of the Thrummother (docs/score-and-scenes.md, R; docs/bosses/04-thrummother.md § Animations, summon), on her summon clip's clock: 120 bpm, 4 beats (40 ticks). Anchored at her, z toward the players. She crawls out over the comb's lip (beats 0 to 2), spreads and shakes out her wings (2 to 3), the shard lights for her name (3 to 4). The camera starts low at her head and pulls back and up to show the comb mantle and shard; a hard cut on beat 4.",
+  "clock": "beats", "bpm": 120,
+  "length": 4,
+  "letterbox": {"in": 0.5, "out": 0.4, "style": "intro"},
+  "seen": 4,
+  "track": [
+    {"t": 0,   "pos": [1.0, 0.8, 5],   "look": [0, 1.0, 0]},
+    {"t": 2,   "pos": [-2.5, 1.6, 7],  "look": [0, 1.4, 0], "fov": 0.95},
+    {"t": 3.8, "pos": [-4.5, 2.4, 7.5], "look": [0, 1.8, 0.5], "fov": 0.9},
+    {"t": 4, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "minecraft:block.beehive.work", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.7},
+    {"t": 2,   "sound": "minecraft:entity.bee.loop_aggressive", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 2.6, "card": "entity.exile_frontier.thrummother", "under": "entity.exile_frontier.thrummother.epithet", "length": 1.4},
+    {"t": 3,   "sound": "minecraft:block.note_block.flute", "at": "anchor", "source": "hostile", "volume": 1.8, "pitch": 1.6}
+  ]
+}

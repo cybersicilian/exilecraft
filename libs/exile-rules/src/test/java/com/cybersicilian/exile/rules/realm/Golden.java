@@ -21,6 +21,7 @@ import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.CompanyView;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.Shock;
 import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
@@ -34,6 +35,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -55,7 +57,7 @@ final class Golden {
     }
 
     enum Case {
-        FEATURED_40, FEATURED_90, PLAIN_40, HEIRS_48, LIVE_48, LIVE_HEIRS_40;
+        FEATURED_40, FEATURED_90, PLAIN_40, HEIRS_48, LIVE_48, LIVE_HEIRS_40, COURT_40;
 
         String file() {
             return name().toLowerCase(Locale.ROOT) + ".jsonl.gz";
@@ -69,6 +71,7 @@ final class Golden {
                 case HEIRS_48 -> history(featured(5, 48, true), 300);
                 case LIVE_48 -> live(featured(18, 48, false).setup(), 80, 240);
                 case LIVE_HEIRS_40 -> live(featured(23, 40, true).setup(), 60, 240);
+                case COURT_40 -> court(featured(31, 40, false).setup(), 60, 160);
             };
         }
     }
@@ -181,6 +184,98 @@ final class Golden {
         List<TieView> ties = turn % 30 != 0 ? w.ties() : w.ties().stream().map(t -> Dice.roll(seed, turn, STEP, t.a().v(), 5) < 0.5
                 ? t : new TieView(t.a(), t.b(), -90)).toList();
         return new WorldView(w.lands(), towns, ties, fought, shocks, orders);
+    }
+
+    /**
+     * A <i>court</i> golden (docs/plans/ck3-layer.md): players' companies come into a running history. One house charters
+     * wild land, takes in a lone character, and hands its barony to a new leader; another disbands into lone
+     * characters. Every player house gives an order a season by the dice, the court's own kinds among them.
+     */
+    private static String court(RealmFixture.Setup f, int before, int turns) {
+        TurnConfig c = f.config();
+        Geo geo = Geo.of(f.lands());
+        History.Outcome o = History.run(f.genesis(), f.world(), c, before, (r, w) -> { });
+        RealmState s = o.state();
+        WorldView w = o.world();
+        Index ix0 = new Index(s, w, geo, c);
+        LandId wild = f.lands().stream().map(l -> l.id()).filter(l -> ix0.barony(l).isEmpty()).findFirst()
+                .orElse(f.lands().get(0).id());
+        LandId held = s.holdings().stream().filter(h -> !h.lands().isEmpty()).findFirst().orElseThrow().lands().get(0);
+        Writer out = new Writer(c, s, w, null);
+        for (int i = 0; i < turns; i++) {
+            w = courtInput(w, s, c, geo, i, wild, held);
+            TurnResult r = WorldTurn.run(s, w, c, geo);
+            boolean snap = (i + 1) % SNAPSHOT == 0 || i == turns - 1;
+            WorldView next = SyntheticTowns.advance(w, r, c, geo);
+            out.turn(r, w, snap ? next : null);
+            w = next;
+            s = r.next();
+        }
+        return out.text();
+    }
+
+    private static String who(int n) {
+        return "00000000-0000-4000-8000-00000000000" + n;
+    }
+
+    private static CompanyView.Member member(int n, boolean leader) {
+        return new CompanyView.Member(who(n), n % 2 == 0 ? Person.Sex.FEMALE : Person.Sex.MALE, leader);
+    }
+
+    /** The court golden's season: its roster of companies by the season, and an order for each player house. */
+    private static WorldView courtInput(WorldView w, RealmState s, TurnConfig c, Geo geo, int i, LandId wild,
+                                        LandId held) {
+        List<CompanyView> companies = new ArrayList<>();
+        List<CompanyView.Member> first = new ArrayList<>(List.of(member(1, i < 40), member(2, i >= 40)));
+        if (i >= 20) first.add(member(3, false));
+        companies.add(new CompanyView("house-1", Optional.of(wild), first));
+        if (i < 20) companies.add(new CompanyView("c:" + who(3), Optional.empty(), List.of(member(3, true))));
+        if (i < 100) {
+            companies.add(new CompanyView("house-2", Optional.of(held), List.of(member(4, i < 60), member(5, i >= 60))));
+        } else {
+            companies.add(new CompanyView("c:" + who(4), Optional.empty(), List.of(member(4, true))));
+            companies.add(new CompanyView("c:" + who(5), Optional.empty(), List.of(member(5, true))));
+        }
+        companies.sort(java.util.Comparator.comparing(CompanyView::company));
+        long seed = c.seed();
+        int turn = s.turn();
+        Index ix = new Index(s, w, geo, c);
+        List<PlayerOrder> orders = new ArrayList<>();
+        for (House h : s.houses()) {
+            if (!h.player() || !h.living()) continue;
+            PlayerOrder.Kind[] kinds = {PlayerOrder.Kind.FABRICATE, PlayerOrder.Kind.SCHEME, PlayerOrder.Kind.STEAL,
+                    PlayerOrder.Kind.DECLARE, PlayerOrder.Kind.MARRY, PlayerOrder.Kind.FABRICATE};
+            PlayerOrder.Kind k = kinds[Dice.pick(seed, turn, STEP, h.id().v(), 7, kinds.length)];
+            int target = switch (k) {
+                case FABRICATE -> near(ix, s, h, seed, turn, i == 0 ? held : wild);
+                case SCHEME -> victim(ix, s, h, seed, turn);
+                case STEAL -> s.artifacts().isEmpty() ? 0
+                        : s.artifacts().get(Dice.pick(seed, turn, STEP, h.id().v(), 8, s.artifacts().size())).id().v();
+                case DECLARE -> s.claims().stream().filter(cl -> cl.house().equals(h.id())).map(cl -> cl.on().v())
+                        .findFirst().orElse(0);
+                case MARRY -> match(ix, s, h, seed, turn);
+                default -> 0;
+            };
+            orders.add(new PlayerOrder(h.id(), k, target));
+        }
+        return new WorldView(w.lands(), w.towns(), w.ties(), List.of(), w.shocks(), orders, companies);
+    }
+
+    /** A holding within reach of the house's realm, or of {@code fallback} for a house without land. */
+    private static int near(Index ix, RealmState s, House h, long seed, int turn, LandId fallback) {
+        LandId home = ix.realm(h.id()).map(ix::seat).orElse(fallback);
+        List<Holding> in = s.holdings().stream().filter(g -> ix.geo.hops(home, ix.seat(g)) <= 2).toList();
+        return in.isEmpty() ? 0 : in.get(Dice.pick(seed, turn, STEP, h.id().v(), 9, in.size())).id().v();
+    }
+
+    /** The holder of something the house claims, else anyone of another house. */
+    private static int victim(Index ix, RealmState s, House h, long seed, int turn) {
+        for (var cl : s.claims()) {
+            Holding g = cl.house().equals(h.id()) ? ix.holding(cl.on()) : null;
+            if (g != null && g.holder().isPresent()) return g.holder().get().v();
+        }
+        List<Person> others = s.people().stream().filter(p -> p.alive() && !p.house().equals(h.id())).toList();
+        return others.isEmpty() ? 0 : others.get(Dice.pick(seed, turn, STEP, h.id().v(), 10, others.size())).id().v();
     }
 
     /** Someone a player's heir might wed. */

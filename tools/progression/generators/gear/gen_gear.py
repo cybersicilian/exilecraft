@@ -203,7 +203,8 @@ wjson("tconstruct/neoforge/biome_modifier/cobalt_ore.json", {"type": "neoforge:n
 # Better Combat weapon attributes for Tinkers weapons
 BC = {"sword": "sword", "dagger": "dagger", "cleaver": "claymore", "broad_axe": "double_axe", "hand_axe": "axe",
       "mattock": "axe", "minotaur_axe": "double_axe", "sledge_hammer": "hammer", "kama": "sickle", "scythe": "scythe",
-      "javelin": "spear", "war_pick": "mace", "battlesign": "mace", "swasher": "sword"}
+      "javelin": "spear", "war_pick": "mace", "battlesign": "mace", "swasher": "sword", "throwing_axe": "axe",
+      "melting_pan": "mace", "sky_staff": "wand", "earth_staff": "wand", "ichor_staff": "wand", "ender_staff": "wand"}
 for item, preset in BC.items():
     wjson(f"tconstruct/weapon_attributes/{item}.json", {"parent": f"bettercombat:{preset}"}, "weapon_attributes")
 

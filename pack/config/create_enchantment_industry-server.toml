@@ -1,8 +1,9 @@
 # Exilecraft: only the keys the pack changes; NeoForge fills in the rest with the mod's defaults.
-# Owner: the magic family (docs/progression/families/magic.md). Liquid experience is Liquid Resonance: it comes from
-# Resonance machines, never from mobs or players (design.md "What the pack removes"; Exile Core cancels vanilla XP).
+# Owner: the magic family (docs/progression/families/magic.md). Liquid experience is Liquid Resonance. Players never hold
+# vanilla XP and no orb spawns (Exile Core); what an orb would have carried fills a nearby Experience Lantern instead
+# (Exile Core compat/resonance/ExperienceLanterns, Ian 2026-12-05), so these machine paths, which drop nuggets, stay off.
 [kinetics]
-	# No XP from deployer or crushing-wheel kills: mob farms are not a Resonance source.
+	# No XP nuggets from deployer or crushing-wheel kills: the lantern is the one way a kill's XP is harvested.
 	deployerKillDropXp = false
 	deployerMineDropXp = false
 	deployerCollectXp = false

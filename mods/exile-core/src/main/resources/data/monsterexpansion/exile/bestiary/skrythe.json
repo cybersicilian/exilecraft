@@ -2,7 +2,7 @@
   "entity": "monsterexpansion:skrythe",
   "kind": "boss",
   "act": 2,
-  "level": 12,
+  "level": 120,
   "habitat": [
     "minecraft:plains",
     "minecraft:sunflower_plains",

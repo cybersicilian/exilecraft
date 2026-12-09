@@ -22,13 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class OritechRateMixin {
     @Inject(method = "getSpeedMultiplier()F", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$boostSpeed(CallbackInfoReturnable<Float> cir) {
-        MachineBoost b = MachineBoosts.get((BlockEntity) (Object) this);
-        if (!b.empty()) cir.setReturnValue((float) (cir.getReturnValueF() / b.speed()));
+        var u = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats((BlockEntity) (Object) this);
+        if (u.count() > 0) cir.setReturnValue((float) (cir.getReturnValueF() * u.workTime()));
     }
 
     @Inject(method = "getEfficiencyMultiplier()F", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$boostPower(CallbackInfoReturnable<Float> cir) {
-        MachineBoost b = MachineBoosts.get((BlockEntity) (Object) this);
-        if (!b.empty()) cir.setReturnValue((float) (cir.getReturnValueF() * b.power() / b.speed()));
+        var u = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats((BlockEntity) (Object) this);
+        if (u.count() > 0) cir.setReturnValue((float) (cir.getReturnValueF() * u.fuel()));
     }
 }

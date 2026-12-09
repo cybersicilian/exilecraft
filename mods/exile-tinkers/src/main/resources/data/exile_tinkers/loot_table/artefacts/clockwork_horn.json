@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_tinkers:clockwork_horn"
+    }
+  ],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:clockwork_horn",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 3,
+                    "max": 4
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 3,
+                    "max": 4
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            },
+            {
+              "function": "exile_core:artefact",
+              "artefact": "exile_tinkers:clockwork_horn"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

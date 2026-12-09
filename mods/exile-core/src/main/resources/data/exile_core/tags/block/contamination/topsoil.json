@@ -1,0 +1,13 @@
+{
+  "_comment": "Topsoil that carries a chunk's land contamination off when its column's top layer is dug (#2524, contamination/LandContamination): soils, sands, gravel, paths and farmland.",
+  "replace": false,
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:farmland",
+    "minecraft:dirt_path",
+    "minecraft:clay",
+    "minecraft:soul_soil"
+  ]
+}

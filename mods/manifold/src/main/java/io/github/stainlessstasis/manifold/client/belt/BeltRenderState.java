@@ -2,7 +2,6 @@ package io.github.stainlessstasis.manifold.client.belt;
 
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltShape;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -17,12 +16,12 @@ public class BeltRenderState {
     public float scrollOffset;
     public @Nullable BeltShape neighborBeforeShape;
     public @Nullable BeltShape neighborAfterShape;
-    public final List<BeltItemRenderData> items = new ArrayList<>();
+    List<BeltItemRenderData> items = new ArrayList<>();
+    List<BeltItemRenderData> nextItems = new ArrayList<>();
 
     public static class BeltItemRenderData {
         public long id;
         public double localT;
-        public ResourceLocation itemId;
         public ItemStack itemStack = ItemStack.EMPTY;
     }
 }

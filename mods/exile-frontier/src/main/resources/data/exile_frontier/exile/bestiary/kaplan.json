@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:kaplan",
+  "kind": "boss",
+  "act": 10,
+  "level": 950,
+  "habitat": ["exile_wilderness:core"],
+  "drops": "exile_frontier:entities/kaplan",
+  "weaknesses": ["cold"],
+  "resistances": ["fire", "piercing"],
+  "lore": "exile_frontier.bestiary.kaplan.lore",
+  "behaviour": "exile_frontier.bestiary.kaplan.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

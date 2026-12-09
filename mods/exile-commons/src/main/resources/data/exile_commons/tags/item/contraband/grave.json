@@ -1,0 +1,11 @@
+{
+  "_comment": "Goods banned wherever smuggling is a crime (#2645, docs/crime/contraband.md): blasting charges. Any brew with a harmful effect is grave too, by code (the poisons). Throwing charges that break no rock (grenades, smoke, wet, fill, honey bombs) are not banned.",
+  "replace": false,
+  "values": [
+    "minecraft:tnt",
+    "minecraft:tnt_minecart",
+    { "id": "exile_core:dynamite", "required": false },
+    { "id": "exile_core:bore_charge", "required": false },
+    { "id": "exile_core:magma_bomb", "required": false }
+  ]
+}

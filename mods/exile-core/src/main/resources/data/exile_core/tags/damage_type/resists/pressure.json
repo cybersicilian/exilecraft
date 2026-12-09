@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:barotrauma",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:decompression",
+      "required": false
+    }
+  ]
+}

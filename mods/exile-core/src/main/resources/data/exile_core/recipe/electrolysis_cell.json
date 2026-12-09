@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "G S G",
+    "P W P",
+    "PPPPP"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/graphite"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "W": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:electrolysis_cell"
+  }
+}

@@ -25,6 +25,8 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
  */
 public final class ItemModelLooks {
     private static final Map<Item, ItemStack> STAND_INS = new HashMap<>();
+    /** Each look's armour texture, built once instead of every frame (#1880). */
+    private static final Map<ResourceLocation, ResourceLocation> TEXTURES = new HashMap<>();
 
     private ItemModelLooks() {
     }
@@ -41,8 +43,8 @@ public final class ItemModelLooks {
         if (model == body) {
             return false;
         }
-        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(look.getNamespace(),
-                "textures/armor/" + look.getPath() + ".png");
+        ResourceLocation texture = TEXTURES.computeIfAbsent(look, l -> ResourceLocation.fromNamespaceAndPath(l.getNamespace(),
+                "textures/armor/" + l.getPath() + ".png"));
         model.renderToBuffer(pose, buffers.getBuffer(RenderType.armorCutoutNoCull(texture)), light,
                 OverlayTexture.NO_OVERLAY, -1);
         return true;

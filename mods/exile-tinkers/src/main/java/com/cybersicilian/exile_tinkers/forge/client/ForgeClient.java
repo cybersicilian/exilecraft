@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /** Forging's client side: the workpiece renderer and the heat, work and quality lines on tooltips. */
@@ -30,6 +31,12 @@ public final class ForgeClient {
         @SubscribeEvent
         public static void register(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(Forge.WORKPIECE_ENTITY.get(), WorkpieceRenderer::new);
+        }
+
+        /** Hot metal glows in its slot (#300). */
+        @SubscribeEvent
+        public static void decorators(RegisterItemDecorationsEvent event) {
+            HeatGlow.decorators(event);
         }
     }
 

@@ -10,18 +10,14 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
         },
         {
           "type": "minecraft:empty",
@@ -69,19 +65,16 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
         },
         {
           "type": "minecraft:empty",

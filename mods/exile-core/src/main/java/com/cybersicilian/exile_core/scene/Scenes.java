@@ -96,7 +96,7 @@ public final class Scenes {
     static final int SAFE_WAIT = 1200;
 
     private record Waiting(ResourceLocation id, Function<ServerPlayer, Anchor> anchor,
-            BiConsumer<ServerPlayer, Boolean> started, long until) {}
+            BiConsumer<ServerPlayer, Boolean> started, @Nullable Consumer<ServerPlayer> onEnd, long until) {}
 
     private static final Map<UUID, Long> HELD = new HashMap<>();
     private static final Map<UUID, List<Waiting>> WAITING = new HashMap<>();
@@ -117,6 +117,7 @@ public final class Scenes {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             HELD.remove(e.getEntity().getUUID());
             WAITING.remove(e.getEntity().getUUID());
+            FirstSight.forget(e.getEntity().getUUID());
         });
         SceneCommands.init();
     }
@@ -157,13 +158,20 @@ public final class Scenes {
      */
     public static void playWhenSafe(ServerPlayer player, ResourceLocation id, Function<ServerPlayer, Anchor> anchor,
             BiConsumer<ServerPlayer, Boolean> started) {
+        playWhenSafe(player, id, anchor, started, null);
+    }
+
+    /** {@link #playWhenSafe}, with {@code onEnd} run for the player when their view of the scene ends. */
+    public static void playWhenSafe(ServerPlayer player, ResourceLocation id, Function<ServerPlayer, Anchor> anchor,
+            BiConsumer<ServerPlayer, Boolean> started, @Nullable Consumer<ServerPlayer> onEnd) {
         SceneTable.Entry entry = SceneTable.INSTANCE.get(id);
         if (entry == null || viewLength(player, id, entry.spec()) <= 0) {
             started.accept(player, false);
             return;
         }
         long until = player.getServer().getTickCount() + SAFE_WAIT;
-        WAITING.computeIfAbsent(player.getUUID(), u -> new ArrayList<>()).add(new Waiting(id, anchor, started, until));
+        WAITING.computeIfAbsent(player.getUUID(), u -> new ArrayList<>())
+                .add(new Waiting(id, anchor, started, onEnd, until));
     }
 
     /** True while a scene holds this player (no damage, no new hunters). */
@@ -185,7 +193,8 @@ public final class Scenes {
         return Math.min(spec.seenLength(), spec.length());
     }
 
-    static boolean seen(ServerPlayer p, ResourceLocation id) { return p.getData(SEEN).contains(id.toString()); }
+    /** Whether this player has seen the scene (it is kept on them through death). */
+    public static boolean seen(ServerPlayer p, ResourceLocation id) { return p.getData(SEEN).contains(id.toString()); }
 
     static void markSeen(ServerPlayer p, ResourceLocation id) {
         List<String> seen = p.getData(SEEN);
@@ -233,7 +242,9 @@ public final class Scenes {
             SceneTable.Entry entry = SceneTable.INSTANCE.get(w.id());
             if (entry != null && safe(p, entry.spec().needsSky())) {
                 e.getValue().remove(0);
-                boolean played = play(w.id(), w.anchor().apply(p), List.of(p), null) > 0;
+                Consumer<ServerPlayer> onEnd = w.onEnd();
+                boolean played = play(w.id(), w.anchor().apply(p), List.of(p),
+                        onEnd == null ? null : () -> onEnd.accept(p)) > 0;
                 w.started().accept(p, played);
             } else if (entry == null || now >= w.until()) {
                 e.getValue().remove(0);

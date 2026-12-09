@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/crucible_mace"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/slagshot_sling"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/pyrometer_wand"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/foundry_whistle"
+        }
+      ]
+    }
+  ]
+}

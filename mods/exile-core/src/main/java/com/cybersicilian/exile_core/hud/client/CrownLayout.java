@@ -8,12 +8,15 @@ final class CrownLayout {
     /** A half of the crown: its bar's width, and how far its inner end stands from the middle. */
     static final int BAR_W = 85, INNER = 6, OUTER = INNER + BAR_W;
     static final int BIG_H = 5, THIN_H = 2;
-    /** The big bar's and the thin line's tops, up from the bottom of the window. */
-    static final int BIG_UP = 33, THIN_UP = 26;
-    /** A secondary row: a glyph and a short line beside the skill you're training, stacked upward. */
+    /** The big bar's and the thin line's tops, up from the bottom of the window; a clear row between their glyphs. */
+    static final int BIG_UP = 34, THIN_UP = 26;
+    /**
+     * A vital's bar: the half less its glyph at the outer end, so the vitals' glyphs stand in one column with the
+     * secondary rows' ({@link #rowGlyphX}).
+     */
+    static final int GLYPH_ROOM = HudGlyph.SIZE + 2, VITAL_W = BAR_W - GLYPH_ROOM;
+    /** A secondary row: a glyph and a short line, stacked upward. */
     static final int ROW_H = 7, ROW_W = 38, ROW_INNER = OUTER - 7 - ROW_W, ROWS_UP = 42;
-    /** The skill you're training: its icon, then a line. */
-    static final int SKILL_ICON = 8, SKILL_W = 64, SKILL_GAP = 4, SKILL_UP = 46;
     /** The off-hand slot and the attack indicator reach this far out from the hotbar's middle. */
     static final int HOTBAR_HALF = 91, HAND = 29, GAP = 4;
     static final int FIG_W = 16, FIG_H = 27, DROP_W = 6;
@@ -24,6 +27,14 @@ final class CrownLayout {
 
     /** The left x of a bar {@code w} wide on {@code side}, its outer end level with the others'. */
     static int barX(int guiW, boolean left) { return left ? guiW / 2 - OUTER : guiW / 2 + INNER; }
+
+    /** A vital bar's left x on its half, inside its glyph. */
+    static int vitalX(int guiW, boolean left) { return left ? guiW / 2 - OUTER + GLYPH_ROOM : guiW / 2 + INNER; }
+
+    /** A vital's glyph top, centred on its bar ({@code big}: the tall one, else the thin line). */
+    static int vitalGlyphY(int guiH, boolean big) {
+        return big ? bigY(guiH) + (BIG_H - HudGlyph.SIZE) / 2 : thinY(guiH) + (THIN_H - HudGlyph.SIZE) / 2;
+    }
 
     static int bigY(int guiH) { return guiH - BIG_UP; }
 
@@ -36,10 +47,6 @@ final class CrownLayout {
     static int rowGlyphX(int guiW, boolean left) { return left ? guiW / 2 - OUTER : guiW / 2 + OUTER - HudGlyph.SIZE; }
 
     static int rowLineX(int guiW, boolean left) { return left ? guiW / 2 - OUTER + 7 : guiW / 2 + ROW_INNER; }
-
-    static int skillX(int guiW) { return guiW / 2 - (SKILL_ICON + SKILL_GAP + SKILL_W) / 2; }
-
-    static int skillY(int guiH) { return guiH - SKILL_UP; }
 
     /** The limb figure's left x: outside the off-hand slot. */
     static int figureX(int guiW) { return guiW / 2 - HOTBAR_HALF - HAND - GAP - FIG_W; }

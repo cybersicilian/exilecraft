@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "exile.living.cart_bench_jolt": {
+      "animation_length": 0.8,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0": [
+              -5,
+              0,
+              0
+            ],
+            "0.4": [
+              -8,
+              0,
+              0
+            ],
+            "0.8": [
+              -5,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.4": [
+              2,
+              0,
+              0
+            ],
+            "0.8": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "loop": true
+    }
+  }
+}

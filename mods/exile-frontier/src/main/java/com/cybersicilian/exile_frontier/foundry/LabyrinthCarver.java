@@ -33,6 +33,8 @@ final class LabyrinthCarver {
     private final IntFunction<FoundryBuilder.Style> styleFor;
     /** The plain cast stone a lining may dress: never a step, slab, ladder or anything placed on purpose. */
     private final Set<Block> plain;
+    /** Corridor trim that may become a lava runnel once the maze is cut: {x, y, z, layer}. */
+    private final List<int[]> runnels = new ArrayList<>();
 
     LabyrinthCarver(FoundryLabyrinth maze) {
         this.m = maze;
@@ -137,6 +139,9 @@ final class LabyrinthCarver {
                 b.set(x, y, z, FoundryBuilder.stair(style.stairs(), travel, false));
             } else if (dy == 0 && col[5] == 1 && Math.floorMod(x + z, 3) == 0) {
                 b.set(x, y, z, trim);
+                if (style.layer().runnels) {
+                    runnels.add(new int[]{x, y, z, Math.max(lo.node.k(), hi.node.k())});
+                }
             } else {
                 floorAt(x, y, z, style);
             }
@@ -154,6 +159,14 @@ final class LabyrinthCarver {
                 b.set(mid[0], col[2] + 4, mid[1], FoundryBuilder.hanging(style.hangingLight()));
             }
         }
+    }
+
+    /** The pouring floor's lava runnels, laid once every room, passage and shaft is cut (FoundryAccents#runnel). */
+    void runnels(FoundryAccents accents) {
+        for (int[] r : runnels) {
+            accents.runnel(r[0], r[1], r[2], styleFor.apply(r[3]));
+        }
+        runnels.clear();
     }
 
     /** The cells from one point to another, along x then z (or z then x). */

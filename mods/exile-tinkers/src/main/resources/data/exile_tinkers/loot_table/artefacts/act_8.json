@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/rift_axe"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/starfall_sling"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/crystal_keepers_staff"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/wyrmling_horn"
+        }
+      ]
+    }
+  ]
+}

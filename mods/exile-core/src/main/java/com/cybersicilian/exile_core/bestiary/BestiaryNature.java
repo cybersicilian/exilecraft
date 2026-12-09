@@ -44,6 +44,7 @@ public final class BestiaryNature {
     private static final int EACH_TICK = 6;
     private static Map<String, List<String>> traits = Map.of();
     private static Map<String, Ecology> ecology = Map.of();
+    private static Map<String, List<String>> foods = Map.of();
     private static Reading reading;
 
     private BestiaryNature() {}
@@ -51,6 +52,9 @@ public final class BestiaryNature {
     public static List<String> traits(String entity) { return traits.getOrDefault(entity, List.of()); }
 
     public static Ecology ecology(String entity) { return ecology.getOrDefault(entity, Ecology.NONE); }
+
+    /** Every item it breeds on or comes to ({@link Diet}). */
+    public static List<String> foods(String entity) { return foods.getOrDefault(entity, List.of()); }
 
     static void onStarted(ServerStartedEvent e) { reading = new Reading(e.getServer()); }
 
@@ -63,6 +67,7 @@ public final class BestiaryNature {
         reading = null;
         traits = Map.of();
         ecology = Map.of();
+        foods = Map.of();
     }
 
     static void onTick(ServerTickEvent.Post e) {
@@ -82,7 +87,7 @@ public final class BestiaryNature {
         private final Iterator<ResourceLocation> toMake = List.copyOf(pages.keySet()).iterator();
         private Iterator<Map.Entry<String, LivingEntity>> toRead;
         private final Map<String, LivingEntity> bodies = new LinkedHashMap<>();
-        private final Map<String, List<String>> traitsOf = new HashMap<>();
+        private final Map<String, List<String>> traitsOf = new HashMap<>(), foodsOf = new HashMap<>();
         private final Map<String, Set<String>> hunts = new HashMap<>(), flees = new HashMap<>();
 
         Reading(MinecraftServer server) { level = server.overworld(); }
@@ -102,6 +107,7 @@ public final class BestiaryNature {
                 page.flees().forEach(p -> add(flees, id.toString(), p));
             });
             traits = traitsOf;
+            foods = foodsOf;
             ecology = Ecology.web(hunts, flees, WorldRange.groups());
             ExileCore.LOGGER.info("Bestiary: read {} creatures; {} have traits, {} hunt or flee another", bodies.size(), traits.size(),
                     ecology.values().stream().filter(e -> !e.hunts().isEmpty() || !e.flees().isEmpty()).count());
@@ -114,6 +120,8 @@ public final class BestiaryNature {
                     bodies.put(id.toString(), body);
                     List<String> found = BodyTrait.of(body);
                     if (!found.isEmpty()) traitsOf.put(id.toString(), found);
+                    List<String> eats = Diet.of(body);
+                    if (!eats.isEmpty()) foodsOf.put(id.toString(), eats);
                 }
             } catch (RuntimeException | LinkageError x) {
                 ExileCore.LOGGER.warn("Bestiary: {} can't be read: {}", id, x.toString());

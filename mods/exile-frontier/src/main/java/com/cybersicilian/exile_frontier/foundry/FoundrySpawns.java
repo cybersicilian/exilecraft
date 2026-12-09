@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ClipContext;
@@ -16,16 +17,20 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * The Foundry keeps its own spawns, so its lit halls still fill with danger: every few seconds, for each player
- * inside its bounds, it tops the area up to a handful of guardians, deeper levels sending harder ones.
+ * The Foundry keeps its own spawns, as its stone forbids the world's: every few seconds, for each player inside its
+ * bounds, it tops the area up to a handful of guardians, deeper levels sending harder ones, and to a few dwellers,
+ * the small life that makes it a lived-in place (DESIGN-CALLS § The Foundry, vibrant at every level).
  *
- * <p>Who comes is data: {@link FoundrySpawnTable}, by level. The shipped roster is vanilla stand-ins until the
- * Foundry's own guardians land (#56). Guardians carry the {@code exile_frontier.foundry} tag.
+ * <p>Who comes is data: {@link FoundrySpawnTable}, by level. The shipped guardians are vanilla stand-ins until the
+ * Foundry's own land (#56). Guardians carry the {@code exile_frontier.foundry} tag, dwellers
+ * {@code exile_frontier.foundry_dweller}.
  */
 public final class FoundrySpawns {
     static final String TAG = "exile_frontier.foundry";
     static final int RADIUS = FoundryLabyrinth.SPAN;
     static final int CAP = 5;
+    static final String DWELLER_TAG = "exile_frontier.foundry_dweller";
+    static final int DWELLER_CAP = 3;
 
     private FoundrySpawns() {
     }
@@ -52,12 +57,17 @@ public final class FoundrySpawns {
             int near = level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(32.0),
                     m -> m.getTags().contains(TAG)).size();
             if (near < CAP) {
-                trySpawn(level, player, at, town);
+                trySpawn(level, player, at, town, false);
+            }
+            int life = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0),
+                    m -> m.getTags().contains(DWELLER_TAG)).size();
+            if (life < DWELLER_CAP) {
+                trySpawn(level, player, at, town, true);
             }
         }
     }
 
-    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, FoundryData town) {
+    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, FoundryData town, boolean dweller) {
         int keeperFloor = town.keeperPos().getY() - 1;
         boolean deep = at.getY() <= keeperFloor + 2;
         for (int attempt = 0; attempt < 10; attempt++) {
@@ -70,14 +80,15 @@ public final class FoundrySpawns {
                     || seen(level, player, p)) {
                 continue;
             }
-            EntityType<?> type = FoundrySpawnTable.pick(
-                    deep ? FoundrySpawnTable.DEEP : FoundrySpawnTable.UPPER, level.random);
+            String depth = deep ? FoundrySpawnTable.DEEP : FoundrySpawnTable.UPPER;
+            EntityType<?> type = dweller ? FoundrySpawnTable.dweller(depth, level.random)
+                    : FoundrySpawnTable.pick(depth, level.random);
             if (type == null) {
                 return;
             }
             Entity mob = type.spawn(level, p, MobSpawnType.STRUCTURE);
             if (mob != null) {
-                mob.addTag(TAG);
+                mob.addTag(dweller ? DWELLER_TAG : TAG);
             }
             return;
         }

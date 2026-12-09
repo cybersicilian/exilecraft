@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:nether_wart",
+    "#minecraft:crops",
+    { "id": "#c:crops", "required": false }
+  ]
+}

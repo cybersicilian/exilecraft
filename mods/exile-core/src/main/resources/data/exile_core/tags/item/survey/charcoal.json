@@ -1,1 +1,6 @@
-{ "values": ["minecraft:charcoal"] }
+{
+  "values": [
+    "minecraft:charcoal",
+    { "id": "exile_wilderness:atlas", "required": false }
+  ]
+}

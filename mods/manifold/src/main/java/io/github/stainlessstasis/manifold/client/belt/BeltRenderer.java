@@ -1,6 +1,7 @@
 package io.github.stainlessstasis.manifold.client.belt;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.stainlessstasis.manifold.factory_component.belt.BeltClientLane;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltLane;
 import io.github.stainlessstasis.manifold.factory_component.PayloadItems;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
@@ -26,8 +27,6 @@ import org.joml.Vector3f;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -81,9 +80,10 @@ public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity> {
         }
         renderState.scrollOffset = (float) BeltRenderUtils.wrap01(baseOffset);
 
-        List<BlockPos> laneBlocks = blockEntity.getSyncedLaneBlocks();
+        BeltClientLane lane = blockEntity.getSyncedLane();
+        List<BlockPos> laneBlocks = lane.blocks();
         int laneSize = laneBlocks.size();
-        int index = laneBlocks.indexOf(blockEntity.getBlockPos());
+        int index = blockEntity.getSyncedSegment();
 
         renderState.neighborBeforeShape = null;
         renderState.neighborAfterShape = null;
@@ -105,92 +105,42 @@ public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity> {
             }
         }
 
-        List<BeltLane.ItemSnapshot> currentItems = blockEntity.getCurrentSyncedItems();
-        double[] rawPositions = extrapolateItemPositions(blockEntity, partialTick, laneSize);
-        double[] clampedPositions = clampPositions(rawPositions, laneSize);
-
-        rebuildAndFilterItems(blockEntity, renderState, currentItems, clampedPositions, index, laneSize);
-    }
-
-    private void rebuildAndFilterItems(
-            BeltBlockEntity blockEntity, BeltRenderState renderState, List<BeltLane.ItemSnapshot> currentItems,
-            double[] clampedPositions, int myIndex, int laneSize
-    ) {
-        Map<Long, BeltRenderState.BeltItemRenderData> reusable = new HashMap<>();
-        for (BeltRenderState.BeltItemRenderData data : renderState.items) reusable.put(data.id, data);
-
-        List<BeltRenderState.BeltItemRenderData> filtered = new ArrayList<>();
-        for (int i = 0; i < currentItems.size(); i++) {
-            double position = clampedPositions[i];
-            int blockIndex = (int) Math.min(Math.floor(position), laneSize - 1);
-            if (blockIndex != myIndex) continue;
-
-            BeltLane.ItemSnapshot snapshot = currentItems.get(i);
-            BeltRenderState.BeltItemRenderData data = reusable.get(snapshot.id());
-            if (data == null) data = buildItemRenderData(blockEntity, snapshot);
-            data.localT = Math.clamp(position - blockIndex, 0, 1);
-            filtered.add(data);
+        BeltClientLane.Motion motion = blockEntity.getSyncedMotion();
+        if (motion == null) {
+            renderState.items.clear();
+            return;
         }
-
-        renderState.items.clear();
-        renderState.items.addAll(filtered);
+        double elapsed = blockEntity.getTicksSinceSync() + partialTick;
+        updateItems(renderState, lane.items(), motion.sample(elapsed, blockEntity.getSpeed()), index);
     }
 
-    private double[] getItemVelocities(BeltBlockEntity belt, double totalLength) {
-        List<BeltLane.ItemSnapshot> current = belt.getCurrentSyncedItems();
-        List<BeltLane.ItemSnapshot> previous = belt.getPreviousSyncedItems();
-        long deltaTick = belt.getCurrentSyncTick() - belt.getPreviousSyncTick();
-
-        double[] velocities = new double[current.size()];
-        for (int i = 0; i < current.size(); i++) {
-            BeltLane.ItemSnapshot snapshot = current.get(i);
-            BeltLane.ItemSnapshot matched = findById(previous, snapshot.id());
-            velocities[i] = (matched != null && deltaTick > 0)
-                    ? (snapshot.position() - matched.position()) / deltaTick
-                    : belt.getSpeed();
+    private void updateItems(BeltRenderState state, List<BeltLane.ItemSnapshot> items,
+                             BeltClientLane.Frame frame, int segment) {
+        for (int i = frame.first(segment); i < frame.end(segment); i++) {
+            BeltLane.ItemSnapshot item = items.get(i);
+            BeltRenderState.BeltItemRenderData data = previousItem(state.items, item.id());
+            if (data == null) data = buildItemRenderData(item);
+            data.localT = frame.offset(i);
+            state.nextItems.add(data);
         }
-        return velocities;
+        List<BeltRenderState.BeltItemRenderData> previous = state.items;
+        state.items = state.nextItems;
+        state.nextItems = previous;
+        state.nextItems.clear();
     }
 
-    private BeltLane.@Nullable ItemSnapshot findById(List<BeltLane.ItemSnapshot> items, long id) {
-        for (BeltLane.ItemSnapshot snapshot : items) {
-            if (snapshot.id() == id) return snapshot;
+    private static BeltRenderState.@Nullable BeltItemRenderData previousItem(
+            List<BeltRenderState.BeltItemRenderData> items, long id) {
+        for (int i = items.size() - 1; i >= 0; i--) {
+            BeltRenderState.BeltItemRenderData item = items.get(i);
+            if (item.id == id) return item;
         }
         return null;
     }
 
-    private double[] extrapolateItemPositions(BeltBlockEntity belt, float partialTick, double totalLength) {
-        List<BeltLane.ItemSnapshot> current = belt.getCurrentSyncedItems();
-        double elapsed = Math.max(elapsedTicksSince(belt, partialTick), 0);
-        double[] velocities = getItemVelocities(belt, totalLength);
-
-        double[] positions = new double[current.size()];
-        for (int i = 0; i < current.size(); i++) {
-            positions[i] = current.get(i).position() + velocities[i] * elapsed;
-        }
-        return positions;
-    }
-
-    private double[] clampPositions(double[] raw, double totalLength) {
-        double[] clamped = new double[raw.length];
-        double previousClamped = totalLength;
-        for (int i = 0; i < raw.length; i++) {
-            double cap = (i == 0) ? totalLength : Math.max(previousClamped - BeltConstants.MIN_GAP, 0);
-            previousClamped = Math.clamp(raw[i], 0, cap);
-            clamped[i] = previousClamped;
-        }
-        return clamped;
-    }
-
-    private double elapsedTicksSince(BeltBlockEntity belt, float partialTick) {
-        return belt.getTicksSinceSync() + partialTick;
-    }
-
-    private BeltRenderState.BeltItemRenderData buildItemRenderData(BeltBlockEntity blockEntity, BeltLane.ItemSnapshot snapshot) {
+    private BeltRenderState.BeltItemRenderData buildItemRenderData(BeltLane.ItemSnapshot snapshot) {
         BeltRenderState.BeltItemRenderData itemRenderData = new BeltRenderState.BeltItemRenderData();
         itemRenderData.id = snapshot.id();
-        itemRenderData.localT = snapshot.position();
-        itemRenderData.itemId = snapshot.itemId();
 
         ItemStack itemStack = PayloadItems.toItemStack(snapshot.itemId(), 1);
         itemRenderData.itemStack = itemStack != null ? itemStack : ItemStack.EMPTY;

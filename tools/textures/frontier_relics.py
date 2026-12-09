@@ -9,7 +9,7 @@ its own material's darkest shade:
 - Cinderite Ingot: the pack's ingot drawing on its own cinder-red ramp, pitted like cooled slag.
 - Kindled Crucible: the Keeper's Crucible blackened by the Nether's heat, melt brimming and running down its side.
 
-And two blocks: the Descent Gate (#801), a cast-iron floor hatch over the drop into the Nether. Its top is a lid in a
+And two blocks: the Descent Gate (#801), a cast-iron floor hatch over the drop to the layer below (the Undergarden). Its top is a lid in a
 riveted frame with a four-spoked hand-wheel, the Nether's heat showing dull in the seam; its sides are the frame's
 riveted flange over ribbed casting; its underside is coffered casting. And the Keeper's Crucible set down (#930), on
 vanilla's cauldron model: a blackened-iron pot with a lit rim, a riveted brass band and dark feet, its inside in

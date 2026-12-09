@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:dragon_harpoon",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_wilderness:enderite_ingot"
+    },
+    {
+      "item": "tconstruct:dragon_scale"
+    },
+    {
+      "item": "minecraft:lead"
+    }
+  ]
+}

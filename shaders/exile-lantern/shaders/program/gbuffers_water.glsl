@@ -21,7 +21,7 @@ void main() {
     texUV = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
     lmUV = clamp((gl_TextureMatrix[1] * gl_MultiTexCoord1).xy * (33.05 / 32.0) - 1.05 / 32.0, 0.0, 1.0);
     glColor = gl_Color;
-    viewNormal = normalize(gl_NormalMatrix * gl_Normal);
+    viewNormal = safeNormalize(gl_NormalMatrix * gl_Normal, vec3(0.0, 0.0, 1.0));
     vec4 viewPos = gl_ModelViewMatrix * gl_Vertex;
     playerPos = (gbufferModelViewInverse * viewPos).xyz;
     mat = int(mc_Entity.x + 0.5);
@@ -48,7 +48,7 @@ void main() {
     vec4 tex = texture(gtexture, texUV) * glColor;
     DayState ds = dayState();
     Place pl = currentPlace();
-    vec3 n = normalize(viewNormal);
+    vec3 n = safeNormalize(viewNormal, vec3(0.0, 0.0, 1.0));
 
     if (mat == MAT_WATER) {
         // Only the top of the water ripples; sides and undersides stay flat.

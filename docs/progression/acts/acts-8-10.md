@@ -23,12 +23,12 @@ Act 8 is one short of fifteen and Act 10 is unchanged; both are explained under 
 | Settle | **essence_seeds** (the infusion altar) | ward_torch | none (#1074) |
 | Build | **cannon_interface** | **factory_building** | none (#1076) |
 | Make | deep_drill | **titanium_alloy** | none (#52) |
-| Power | reactor, battery | **star_radar**, nebula_condenser | **stellar_cannon** |
+| Power | reactor, battery | **star_radar**, nebula_condenser | none (the Cannon is found, not built: Explore) |
 | Store | **network, storage_bus, autocraft, requester, bulk_cell** | **ender_chest, shulker, spatial**, quantum_ring | none (#1077) |
 | Move | airship | **rocket** | none (#1081) |
 | Magic | none (see below) | **ender_jar** | none (#558) |
-| Fight | **nether_star, dragon_falls**, apostle *(hidden)* | **dragons_breath**, **siege_loom, cannon_walker, drill_abbot** *(exists)*, enderite, void_worm | **the three cores, escapement, crucible_wyrm, arc_tyrant, prism_choir, hollow_star** *(exists)* |
-| Explore | **eyes, stronghold, the_end**, shipyard | **outer_end, orbit, moon** | none (#1081) |
+| Fight | **nether_star, dragon_falls**, apostle *(hidden)* | **dragons_breath**, **sapper_leviathan, crane_foreman, iron_harrier** *(exists)*, enderite, void_worm | **the three cores, escapement, crucible_wyrm, arc_tyrant, prism_choir, hollow_star** *(exists)* |
+| Explore | **eyes, stronghold, the_end**, shipyard | **outer_end, orbit, moon** | **stellar_cannon** (reach it, 2026-12-03) |
 
 ## Act 8: The Ender Dragon, by strand
 
@@ -62,7 +62,7 @@ What changed in the old nodes:
 | The rocket | **titanium_alloy** | rocket, space_suit | |
 | Above | **orbit** | moon, star_radar, spatial | nebula_condenser, quantum_ring, implant, hermetic_seal |
 | Prometheum | **factory_building** | | ward_torch |
-| The bosses | **siege_loom, cannon_walker, drill_abbot** *(exists)* | | |
+| The bosses | **sapper_leviathan, crane_foreman, iron_harrier** *(exists)* | | |
 
 - `orbit` reads the dimension `rocketnautics:deep_space`, the id in the Cosmonautics jar. The old node (and the
   ledger's row) named `rocketnautics:space`, which no jar registers, so the node could never complete.
@@ -73,7 +73,8 @@ What changed in the old nodes:
 ## Act 10: The Hollow Star
 
 Nine nodes, as before: the three cores that open the act, the Stellar Cannon, the four Reach bosses and the Hollow
-Star. Only the cannon is live. The plan's Reach nodes (per Reach: entered, its hazard answered, its exotic alloyed,
+Star. Only the cannon is live: reaching the Stellar Cannon at the south pole ([../../stellar-cannon.md](../../stellar-cannon.md)),
+since 2026-12-03 (it was placing CelesTech's, now the Portable Stellar Cannon). The plan's Reach nodes (per Reach: entered, its hazard answered, its exotic alloyed,
 its resident rescued, its focus, its boss) need ids that do not exist yet: the ledger has the bosses and their keys
 (`bosses.csv`) but no dimension, item or mob row for the Gearward, the Kiln, the Stormwire or the Prism, and the only
 place the exotics appear is the alchemy map's reagents (`exile_core:<exotic>_reagent`, ingredient names, not items).

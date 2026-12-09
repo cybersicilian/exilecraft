@@ -1,0 +1,16 @@
+{
+  "_comment": "Naked flames that set firedamp off when lit (#321). The Davy lamp is not one: its flame is behind gauze.",
+  "replace": false,
+  "values": [
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:soul_torch",
+    "minecraft:soul_wall_torch",
+    "#minecraft:fire",
+    "#minecraft:campfires",
+    "#minecraft:candles",
+    "#minecraft:candle_cakes",
+    "minecraft:lantern",
+    "minecraft:soul_lantern"
+  ]
+}

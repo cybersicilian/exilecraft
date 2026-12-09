@@ -20,14 +20,19 @@ public final class RecordInit {
             e.addListener(RecordResources.SITES);
         });
         // LOWEST, so Frontier's own server-start listener has built the Foundry first; RecordJob retries if not.
-        game.addListener(EventPriority.LOWEST, (ServerStartedEvent e) -> RecordJob.serverStarted(e));
+        game.addListener(EventPriority.LOWEST, (ServerStartedEvent e) -> {
+            RecordShelves.install(e.getServer());   // this world's books for Exile Core, or none yet
+            RecordJob.serverStarted(e);
+        });
         game.addListener((ServerTickEvent.Post e) -> {
             RecordJob.serverTick(e);
             RecordSites.serverTick(e);
+            RecordShelves.serverTick(e);
         });
         game.addListener((ServerStoppedEvent e) -> {
             RecordJob.serverStopped();
             RecordSites.serverStopped();
+            RecordShelves.serverStopped();
         });
         game.addListener((ChunkEvent.Load e) -> RecordSites.chunkLoaded(e));
         game.addListener((RegisterCommandsEvent e) -> RecordCommand.register(e.getDispatcher()));

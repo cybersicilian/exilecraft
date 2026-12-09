@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "apothic_enchanting:scrap_tome",
+      "required": false
+    },
+    {
+      "id": "aquamirae:logbook",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:annotated_codex",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:worn_notebook",
+      "required": false
+    },
+    {
+      "id": "exile_core:sketching_kit",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:chronicle",
+      "required": false
+    },
+    {
+      "id": "minecraft:book",
+      "required": false
+    },
+    {
+      "id": "minecraft:writable_book",
+      "required": false
+    }
+  ]
+}

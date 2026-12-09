@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -43,9 +44,10 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Plays the scenes the server sends ({@link Scenes}): the camera follows the scene's track (through
  * {@link CameraDirector}), letterbox bars slide in, a fade to black and frost on the glass come and go, sounds and
- * names over the lower bar land on their ticks. While it plays nothing else is on the screen ({@link Cinematics}), the
- * player's body stays where it is and their input is held; holding Sneak for a second skips their own view. A scene
- * waits while the world is still loading, and takes over from a kill cam.
+ * names over the lower bar land on their ticks; a boss's intro card freezes the picture ({@link FreezeFrame}). While
+ * it plays nothing else is on the screen ({@link Cinematics}), the player's body stays where it is and their input is
+ * held; holding Sneak for a second skips their own view. A scene waits while the world is still loading, and takes
+ * over from a kill cam.
  */
 public final class SceneClient {
     private static final ResourceLocation FROST = ResourceLocation.withDefaultNamespace("textures/misc/powder_snow_outline.png");
@@ -88,6 +90,24 @@ public final class SceneClient {
 
     public static boolean active() { return now != null; }
 
+    /**
+     * True while a scene with its own music cue plays: the music director steps aside for it. A scene without one (a
+     * boss's reveal) plays over whatever the director plays, so the boss's track runs on unbroken into the fight.
+     */
+    public static boolean scored() {
+        Playing p = now;
+        return p != null && p.spec().cues().stream().anyMatch(c -> c instanceof SceneSpec.Sound s && s.music());
+    }
+
+    /**
+     * True while a scene's music cue of {@code track} still sounds, in the scene or after it (a cue plays on to its
+     * end). The director leaves it be rather than start the same track over it: the Wake's F02 is also the Wake Hall's.
+     */
+    public static boolean sounding(ResourceLocation track) {
+        SoundInstance m = music;
+        return m != null && m.getLocation().equals(track) && Minecraft.getInstance().getSoundManager().isActive(m);
+    }
+
     static void tick() {
         clock++;
         Minecraft mc = Minecraft.getInstance();
@@ -108,6 +128,7 @@ public final class SceneClient {
             now = null;
             card = null;
             sneakHeld = 0;
+            FreezeFrame.release();
         }
     }
 
@@ -126,6 +147,7 @@ public final class SceneClient {
                 mc.level, new HashSet<>());
         card = null;
         sneakHeld = 0;
+        FreezeFrame.release();
     }
 
     private static void fire(SceneSpec.Cue cue, Playing p, Minecraft mc, int t) {
@@ -220,6 +242,9 @@ public final class SceneClient {
         Playing p = now;
         if (p == null) return;
         double t = time(delta.getGameTimeDeltaPartialTick(false));
+        SceneSpec.Card c = card;
+        boolean intro = p.spec().letterbox() && p.spec().bars() == SceneSpec.Bars.INTRO;
+        FreezeFrame.hold(g, intro && c != null && IntroCard.holds(t - cardAt, c.length()));
         int w = g.guiWidth(), h = g.guiHeight();
         float frost = (float) Mth.clamp(p.spec().frost().at(t), 0, 1);
         if (frost > 0.01F) {
@@ -235,11 +260,17 @@ public final class SceneClient {
         double black = Mth.clamp(p.spec().black().at(t), 0, 1);
         if (black > 0.004) g.fill(0, 0, w, h, (int) Math.round(black * 255) << 24);
         if (!p.spec().letterbox()) return;
-        int bar = Letterbox.bars(g, SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()));
-        SceneSpec.Card c = card;
+        int bar = Letterbox.bars(g, SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()),
+                intro ? Letterbox.INTRO : Letterbox.THIN);
         if (bar <= 0 || c == null) return;
         double in = t - cardAt;
+        if (intro) {
+            IntroCard.draw(g, bar, in, c.length(), Component.translatable(c.key()),
+                    c.under() == null ? null : Component.translatable(c.under()));
+            return;
+        }
         double fade = Mth.clamp(Math.min(in, c.length() - in) / CARD_FADE, 0.0, 1.0);
-        Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()), null);
+        Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()),
+                c.under() == null ? null : Component.translatable(c.under()).withStyle(ChatFormatting.ITALIC));
     }
 }

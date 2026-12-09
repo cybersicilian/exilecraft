@@ -77,6 +77,12 @@
       "where": "End slime islands"
     },
     {
+      "id": "exile_frontier:gel_cork",
+      "name": "Gel Cork",
+      "holder": "jar",
+      "where": "a fallen Ooze Regent's pool: once it falls, its corks go quiet"
+    },
+    {
       "id": "mowziesmobs:lantern",
       "name": "Lantern",
       "holder": "jar",

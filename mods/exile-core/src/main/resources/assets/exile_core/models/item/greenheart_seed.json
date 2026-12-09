@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "tconstruct:block/slime/sapling/earth"
+    "layer0": "exile_core:item/greenheart_seed"
   }
 }

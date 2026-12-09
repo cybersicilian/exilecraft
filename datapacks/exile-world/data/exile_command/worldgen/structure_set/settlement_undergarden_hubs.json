@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "_comment": "Undergarden cavern hubs (#2662, docs/cavern-towns.md § Where they stand; agent default 2026-12-08, DESIGN-CALLS § Undergarden cavern towns): the layer's disc of 2,505 holds about 77,000 chunks, so a 90-chunk grid gives about 10 tries, and the site's needs keep about 3. The card's counts win over 'a quarter of the surface spacing', which would put thousands here. Tune on the boot tour.",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_undergarden_hub",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 90,
+    "separation": 30,
+    "salt": 131020108,
+    "globe": "undergarden:undergarden"
+  }
+}

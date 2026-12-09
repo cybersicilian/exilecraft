@@ -1,6 +1,7 @@
 {
   "skill": "bribery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bribery. This conversation never happened.",
   "trained_by": "paying off witnesses, guards, toll keepers and officials",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "bribery.coin_bribe_needs",
       "at99": 0.3,
-      "text": "less coin a bribe needs"
+      "text": "less coin a bribe needs",
+      "kind": "custom"
     },
     {
       "stat": "bribery.chance_bribe_taken",
       "at99": 0.3,
-      "text": "chance a bribe is taken"
+      "text": "chance a bribe is taken",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "no_hard_feelings",
           "name": "No Hard Feelings",
           "text": "a refused bribe doesn't make things worse",
-          "level": 15
+          "level": 5,
+          "needs": "coins",
+          "how": "Offer a bribe; if it is refused, things don't get worse."
         },
         {
           "id": "iou",
           "name": "IOU",
           "text": "bribe on credit; pay within a week or the mark doubles",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Offer a bribe on credit and pay within a week or the mark doubles."
         },
         {
           "id": "hush_money",
           "name": "Hush Money",
           "text": "one bribe quiets every witness to the same crime",
-          "level": 50
+          "level": 40,
+          "needs": "coins",
+          "how": "Bribe a witness to a crime and every witness to it goes quiet."
         },
         {
           "id": "wave_through",
           "name": "Wave Through",
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
-          "level": 70
+          "level": 65,
+          "needs": "coins",
+          "how": "Pay a gate guard and they wave your whole group through unsearched."
         },
         {
           "id": "bought",
           "name": "Bought",
           "text": "a guard captain you own sends the patrols elsewhere when you ask",
-          "level": 90
+          "level": 90,
+          "needs": "a guard captain you own",
+          "how": "Ask a guard captain you own to send the patrols elsewhere."
         }
       ]
     }

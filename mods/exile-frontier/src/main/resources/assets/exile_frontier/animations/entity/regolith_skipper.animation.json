@@ -1,0 +1,98 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.regolith_skipper.idle": {
+   "animation_length": 2.0,
+   "bones": {
+    "body": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "1": [
+       0,
+       0.3,
+       0
+      ],
+      "2": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.regolith_skipper.walk": {
+   "animation_length": 0.4,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       8
+      ],
+      "0.2": [
+       0,
+       0,
+       -8
+      ],
+      "0.4": [
+       0,
+       0,
+       8
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.regolith_skipper.crouch": {
+   "animation_length": 0.75,
+   "bones": {
+    "body": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": [
+       0,
+       -2,
+       0
+      ],
+      "0.75": [
+       0,
+       -2,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.regolith_skipper.leap": {
+   "animation_length": 1.0,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       -30,
+       0,
+       0
+      ],
+      "1": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

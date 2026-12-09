@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile.rules.Scaling;
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.combat.PartyScaling;
 import com.cybersicilian.exile_core.data.PlayerData;
@@ -67,7 +68,7 @@ public final class InvasionLeader {
     @Nullable
     static Mob spawn(ServerLevel level, BlockPos at, InvasionDefinition.Leader l, UUID run) {
         Mob m = InvasionSpawner.spawn(level, at,
-                new InvasionDefinition.Group(l.entity(), 1, l.points(), InvasionDefinition.Role.FIGHTER), run);
+                new InvasionDefinition.Group(l.entity(), 1, l.points(), RaidRole.FIGHTER), run);
         if (m == null) return null;
         AttributeInstance hp = m.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null && l.health() > 1) {

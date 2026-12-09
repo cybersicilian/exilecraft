@@ -1,0 +1,104 @@
+package com.cybersicilian.exile_core.wiring;
+
+import com.cybersicilian.exile.rules.wiring.WireColour;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.skills.EngineeringPerks;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * Test Lamp ({@code engineering.test_lamp}, #2421): a redstone lamp touched to a wire reads the line it is held to. The
+ * strand aimed at (else the tile's first colour) is walked like {@link WireGrid#inserts}, and every battery or source
+ * feeding it in is weighed: the lamp's glow over the wire is how full they are together. A live line sparks and chimes;
+ * a dead one (nothing feeding it, or a redstone signal cutting it) gives a wisp of smoke. No text (docs/feedback.md).
+ * Only on wires, so placing a lamp against anything else is untouched.
+ */
+public final class TestLamp {
+    private TestLamp() {}
+
+    /** The line's reading: FE stored in what feeds it, the most it could hold, and whether a signal cuts it. */
+    record Reading(long stored, long capacity, boolean cut) {
+        boolean live() { return stored > 0 && !cut; }
+
+        double share() { return capacity <= 0 || cut ? 0 : (double) stored / capacity; }
+    }
+
+    public static void onUse(PlayerInteractEvent.RightClickBlock e) {
+        if (!e.getItemStack().is(Items.REDSTONE_LAMP)) return;
+        if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof WireBundleBlockEntity be)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) {
+            if (e.getLevel().isClientSide) {   // the client can't see perks; let the server answer, and place nothing
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!ExileSkills.has(p, EngineeringPerks.TEST_LAMP)) {
+            Cue.no(p, e.getPos(), Why.UNSKILLED);
+            return;
+        }
+        Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(e.getPos())).scale(16);
+        WireGeometry.Part part = WireGeometry.aimed(be.look(), px);
+        WireColour c = part != null ? part.colour() : first(be);
+        if (c == null) return;
+        Reading r = read(level, e.getPos(), c);
+        Vec3 at = e.getHitVec().getLocation();
+        Cue.glance(p, at, Cue.Gauge.FUEL, r.share(), new ItemStack(Items.REDSTONE_LAMP));
+        if (r.live()) Cue.burst(level, at, SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 0.8f + 0.8f * (float) r.share(), ParticleTypes.ELECTRIC_SPARK, 2 + (int) (6 * r.share()));
+        else Cue.burst(level, at, SoundEvents.CANDLE_EXTINGUISH, 0.5f, 0.8f, ParticleTypes.SMOKE, 3);
+        p.swing(e.getHand(), true);
+    }
+
+    private static WireColour first(WireBundleBlockEntity be) {
+        for (WireColour c : WireColour.values()) if (be.has(c)) return c;
+        return null;
+    }
+
+    /** Walks colour {@code c}'s network through {@code from}, weighing what gives energy into it. */
+    static Reading read(ServerLevel level, BlockPos from, WireColour c) {
+        long stored = 0, capacity = 0;
+        boolean cut = false;
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> todo = new ArrayDeque<>();
+        todo.add(from);
+        seen.add(from);
+        while (!todo.isEmpty() && seen.size() <= WireGrid.MAX_TILES) {
+            BlockPos at = todo.poll();
+            if (!(level.getBlockEntity(at) instanceof WireBundleBlockEntity be)) continue;
+            WireLook look = be.look();
+            boolean feeds = false;
+            for (Direction d : Direction.values()) {
+                BlockPos n = at.relative(d);
+                if (look.toBlock(c, d) && be.mode(c, d).extracts() && level.isLoaded(n)) {
+                    IEnergyStorage src = level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
+                    if (src != null && src.canExtract()) {
+                        stored += src.getEnergyStored();
+                        capacity += src.getMaxEnergyStored();
+                        feeds = true;
+                    }
+                }
+                if (look.toWire(c, d) && level.isLoaded(n) && seen.add(n)) todo.add(n);
+            }
+            if (feeds && level.hasNeighborSignal(at)) cut = true;
+        }
+        return new Reading(stored, capacity, cut);
+    }
+}

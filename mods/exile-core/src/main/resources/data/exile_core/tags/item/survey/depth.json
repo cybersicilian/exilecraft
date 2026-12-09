@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "tide:depth_meter",
+      "required": false
+    }
+  ]
+}

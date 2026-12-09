@@ -1,0 +1,194 @@
+# The Dread Lich, Withered Conjurer
+
+**Rung / act / level band:** Act 6 side boss, in the Dread Land beside the Warden (not a ladder gate, so it stays off
+the Reckoning Board). Levels 450 to 550, fought at level 500. **Fight:** 4 to 5 minutes, 3 phases (Dissonant adds a
+fourth). **Status:** new (2026-12-06). Ian: "Dread bosses first" (#2497), after Ice and Fire joined the pack. It comes
+from Ice and Fire (`iceandfire:dread_lich`), whose fight is replaced whole: only the name, the Dread Land and the
+skeleton-conjurer idea are kept.
+**Signature verb:** close the lid on him. The Lich cannot be killed where he stands: each time he is broken he
+dissolves to ash and re-forms from one of nine graves. Close the lid of the grave he is making for and he re-forms
+spent, in the open.
+
+**Lever (a condition, #1130):** a grave counts as *closed* when its lid block is shut when he re-forms. A hand does it
+(hold use on the lid for 2 seconds), and so does a servant, a piston, a placed block or a thrown item that falls on
+it: the condition is the lid, never who shut it. A grave he re-forms from while closed fails: he is **Unmade** (below).
+
+## Who he is
+
+Before the Dread Land was a land it was a graveyard, and the first dead were its tenants. The Lich was the sexton who
+learned that the dead will rise for anyone who knows their names, and stopped digging. He is not angry. He is
+tidy: he keeps the register of everyone buried here and raises each when the book is open. Ledger margin: "Shut the
+book on him and he has no one to call."
+
+## Summon and arena
+
+- **Where.** **The Sepulchre**, a sunken crypt court at the middle of a Dread Land graveyard, one per Dread Land
+  region, placed by the structure pipeline ([structures-from-models.md](../structures-from-models.md)).
+- **The call.** The **Sexton's Register**, a ledger found in the Dread Land's mausoleums (loot, never crafted), laid
+  open on the crypt's lectern. The lectern's page turns by itself, the nine lids rattle, and he walks out of the
+  central tomb over 80 ticks. A summoner takes its own act's materials.
+- **The court.** 40 by 40 blocks, dread stone floor, 12 high. Nine graves in a ring of three by three, each with a
+  lid you can see move. Eight headstones (2 high) are the only cover.
+- **Arena rule and anti-cheese.**
+  - *Leash:* he never leaves the court; carried out, he dissolves and re-forms at a grave at once, healing 1% a second.
+  - *Height and digging:* ash (his dissolving) fills any pillar taller than 4 blocks and any hole deeper than 2;
+    placed blocks crumble to bone dust 400 ticks after placement (`FightBlocks`). The graves and floor are protected.
+  - *Creativity is allowed:* a lid shut by any contraption is a closed lid (the lever).
+- **Reset.** No player in the court for 300 ticks: the lids open, he re-forms whole and the register returns to the
+  lectern (a kill spends it).
+- **Hollow** seals the court's stair with a slab that lets nothing out.
+
+## Model
+
+**Silhouette in one line:** a hunched five-block skeleton in a hooded robe of grey funeral linen gone to rags, a
+black-iron ribcage showing through, a cold-blue flame for a face, a tall staff topped with a hanging lantern.
+
+- **Size:** 5 blocks to the crown of the hood. GeckoLib 4.9.5 (README § Building a boss's look), rigged with
+  `geo_rig.py`: many bones for the robe and a long blended dissolve chain, which keyframes do badly.
+- **Part tree:** `root` > `body` > `ribs`, `robe` (three tiers), `neck` > `head` > `flame` (the face), `hood`; `arm_l`,
+  `arm_r` (two bones each) > `hand_r` > `staff` > `lantern`; `chain` (a loop of keys at the belt).
+- **Texture:** one 1024² sheet. Ramps: `funeral_linen` (grey to brown, frayed), `black_iron` (ribs), `grave_flame`
+  (cold blue to white).
+- **Glow layer:** the face flame, the lantern, the nine lids' inscription as they open.
+- **Parts:** Monster Expansion parts on the bones (`PartedBoss`). The `ribs` are a ×0.3 plate that cracks off in
+  phase 2 showing the flame behind (×1.5). The `staff` is a part with health: broken, Raise the Shallow is gone. The
+  `lantern` takes ×1.0 and a hit on it reads from afar. Arms are organic: linen tears, then they wound. In phase 3
+  the **right arm breaks to a stump**, which ends Cold Skull (Limbs).
+- **Damage reads from afar:** the robe tears tier by tier, the ribs crack, and the flame gutters low.
+
+## Animations
+
+| Name | Trigger | Ticks | What moves |
+| --- | --- | --- | --- |
+| `rise` | summon scene | 80 | the central tomb lid slides, he stands out of it, linen unrolling |
+| `idle` | loop | 60 | sways, the lantern swinging, the flame flickering |
+| `skull_windup` | event 90 | 20 | the staff lifts, the lantern flares |
+| `chill` | event 91 | 24 | both arms sweep out, a cold fan spreads |
+| `raise` | event 92 | 26 | the staff strikes the floor, lids rattle |
+| `dissolve` | event 93 | 30 | he comes apart into ash that streams to the graves |
+| `reform` | event 94 | 40 | the ash gathers over the chosen grave and he stands |
+| `unmade` | event 95 | 30 | the re-forming fails: he falls in a heap of bones and kneels in it |
+| `rollcall` | event 96 | 120 | he opens the register and reads, and each lid slams open on a beat |
+| `death` | event 97 | 100 | the flame goes out and the robe drops, empty |
+
+Bespoke particles: `dread_lich:grave_fire`, `dread_lich:bone_dust`, `dread_lich:cold_wisp`. Own projectile:
+`dread_lich:cold_skull`, never the mod's. No vanilla stand-ins.
+
+## Attacks
+
+Damage is a share of an on-band player's health; every tell holds at least the Act 6 minimum.
+**The tension:** the verb sends players to the graves, and his attacks punish standing at a grave.
+
+### Phase 1, the Register (100 to 65%)
+
+- **Cold Skull:** a slow blue skull, 20-tick tell (staff lifts), 12%. It homes and can be struck out of the air by any
+  hit; it fades after 4 seconds.
+- **Chill:** a 100° cone, 24-tick tell, 16%, slows 3 seconds. Step behind a headstone.
+- **Raise the Shallow:** the dead of two open graves climb out as skeletons (the mod's), 26-tick tell. Shutting a
+  grave's lid sends its dead back. They die fast and their hits on his body count for nothing.
+- **He is not hit here:** in phase 1 he is ×0.5 while any lid is open: shutting lids is how the group gets to him.
+
+### Phase 2, the Roll (65 to 30%)
+
+The ribs crack off. A lid now takes 1.5 seconds to shut.
+- **Ossuary Rain:** bone shards fall in four marked circles, 30-tick tell, 14%. Stand outside.
+- **Dissolve:** at 65% he comes apart (30 ticks). Ghost-fire runs over the graves for 5 seconds, **nine, then three,
+  then one lit**: the three he might re-form at show at the 3-second mark, the one at 5 seconds. Close the lid of
+  every lit grave before it settles.
+  - Closed: he re-forms **Unmade**: stunned 100 ticks, ×2.5, no heal.
+  - Open: he re-forms whole and heals 8% (once per dissolve).
+- **Wail of Names:** a ring from him outward, 28-tick tell, 18%. Jump or find the gap.
+
+### Phase 3, the Last Page (30 to 0%)
+
+The robe is in tatters, the flame small and white.
+- The right arm breaks to a stump (if it hasn't): Cold Skull is gone.
+- Two dissolves: at 30% and at 12%. The second lights **two** graves at 3 seconds and one more at 5.
+- **The Roll Call** (set piece, once, at 20%): see below.
+
+### Dissonant (fourth phase)
+
+**Borrowed Lids:** he re-forms from a grave the group closed *last*, so a shut lid is no safe answer to the next
+dissolve: they reopen one lid each dissolve by themselves and the group must shut the one he lights.
+
+**Hollow counter:** if he is Unmade twice in one phase he reads from the register instead and the lids shut on their own,
+once, for the rest of the phase. The change is shown, never silent.
+
+## The memorable moment
+
+**The Roll Call** (20%). The ash settles, the lectern-sized register opens in his hands and he reads. On a slow drum
+count of nine the lids slam open one after another, a wraith pouring out of each and drifting to him. A wraith that
+reaches him heals him 1%. The group has the nine beats and a few more: shut a lid and its wraith is drawn back in. The
+drum is the tell: no hidden timer. Closing six or more leaves him Unmade at the end of the reading, which is
+usually the kill.
+
+## Difficulty and fairness
+
+- Every attack has a tell with a tick count; the largest single hit is 18% (Wail of Names).
+- **A first attempt** dies to the first dissolve: players chase the wrong graves, or only the lit one, and he re-forms
+  healed. **Mastery** is splitting the group before he dissolves so each takes a grave.
+- **The hardest combination** is Wail of Names while the dissolve's last grave lights. The way out: shut the grave on
+  the beat after the ring passes; the re-form takes 40 ticks.
+- His back is a dead angle, where a solo player can rest a beat.
+- **Solo:** the first lit grave is shown at 4 seconds, not 3, so one player can reach three. **Eight:** a second grave
+  lights in each dissolve and the lid takes 1 second.
+
+## Adds
+
+Skeletons from Raise the Shallow (two at a time, cap six) and the Roll Call's wraiths (nine, one per lid, a small
+box model each). The mod's skeleton and wraith models are reused; their behaviour is ours.
+
+## Resonance modes
+
+See Dissonant above. The Dissonant-only Tinkers modifier drop is **Interred** (a head modifier): a foe struck while it
+stands in a pit or a doorway takes a fifth more.
+
+## Drops
+
+- **Gravewax**, his material (below), as a few ingots: the boss's lesson as a trait.
+- **The Sexton's Hood**, a trophy and wall decor.
+- **The Register, shut**, for his bestiary page and the Recurrence.
+- His bestiary page (kind `boss`, scholarly voice), and a boss share row in `exile/boss_shares/`. No gear drops.
+
+### Gravewax: his material
+
+**Role: Hush.** A foe struck by it cannot heal for 4 seconds: regeneration, potions, lifesteal and its own mending all
+stop. A Tinkers head or binding material, Act 6.
+- Not Necrotic (heals the wielder), Withering (a wither effect), or the Sculk bone's Echolocation. Nothing in the
+  roster stops a foe's healing.
+- It is the wax of the Sexton's candles, which burn without a wick and are never put out. Its row goes in
+  [material-roles.md](../progression/material-roles.md) with the build issue.
+
+## Sound
+
+`dread_lich.rise` (a stone lid dragged), `.skull` (a low choir note), `.chill` (a breath in), `.dissolve` (dry rattle
+to hush), `.reform` (bones clicking in), `.unmade` (a clatter), `.rollcall` (a drum, nine strokes), `.death`. Each
+lid has its own creak so the ear tells which is moving.
+
+## Checked against the ladder
+
+- **Verb:** no other boss is beaten by shutting something. The Matriarch snaps pegs, the Regent's dampers are cranked,
+  Kaplan's keys are cut, Anu's beam is tipped by where you strike. Shutting a lid works no arena device: the grave is
+  his body. It is closed by choosing *where he will be*, as no other fight has the boss move without moving.
+- **Dissolve** is not the Archon's Count (it puts players back) or the Echoes' Fall (it shows blows early): it
+  hides *him*, then shows where.
+- **Raise the Shallow** raises adds as Anu's Call the Embalmed does; neither is a swallow or a grab.
+- **Epithet:** *Withered Conjurer*. No word repeats on the roster.
+
+## Finisher
+
+**Entomb.** He points the staff at a spent player and the nearest open lid drags them under; he shuts it. It uses the
+shared tell. **Freed by** shutting a *different* lid (his verb): the freed player is thrown out of the grave they were
+in.
+
+## Build plan
+
+Entity `exile_frontier:dread_lich` (replacing `iceandfire:dread_lich` in the Sepulchre), a `FrontierBoss` with a
+`GraveSet` (nine lid blocks and their state), reuse of `AttackDirector`, `GroundMark` and `FightBlocks`. Data:
+`boss_ladder` (no row: side boss), `boss_particles/dread_lich.json`, `boss_shares`, a bestiary page, the loot rows.
+Build issue: [#2536](https://github.com/cybersicilian/exilecraft/issues/2536). Planning only until Ian schedules it.
+
+## Open questions
+
+1. **Replace the mod's Lich, or keep it as a wandering mini-boss beside this one?** Default: replace (as Anu).
+2. **Do the nine graves also feed Dread Land loot?** Default: no; the register is the only key.

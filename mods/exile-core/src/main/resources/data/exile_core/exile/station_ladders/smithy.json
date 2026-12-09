@@ -1,0 +1,44 @@
+{
+  "_note": "The smithy's ladder (docs/crafting-stations.md § Smithy, #2132; formed tier #2396). No grid: the forge's strikes on the anvil (Exile Tinkers forge/) are the work. Every anvil tier stands on the Anvil, Tinkers' anvil named and tiered by its metal (Ian's card, 2026-12-06; exile_tinkers forge/AnvilMetal): an iron or bronze Anvil is forging tier 1, steel and harder tier 2, so the forge caps the tier the block reaches by its metal (exile_tinkers forge/SmithyTier, #2132): tier 1 on an Anvil softer than steel, the whole ladder on a steel-grade one (the forge's stone anvils are a tag of plain stone, which a ladder can't name). Tier 3 wants a quench trough beside it (exile_core:workshop/smithy/quench, a water cauldron for now); tier 4 a trip-hammer forge formed beside it, and unformed it falls back to tier 3. A part forged on the Anvil comes off no finer than the grade of the tier the smith works it at (and the anvil's own cap).",
+  "domain": "smithy",
+  "tiers": [
+    {
+      "station": "tconstruct:tinkers_anvil",
+      "act": 1,
+      "skill": "smithing",
+      "level": 0,
+      "grade": "plain",
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "tconstruct:tinkers_anvil",
+      "act": 3,
+      "skill": "smithing",
+      "level": 25,
+      "grade": "fine",
+      "parts": [],
+      "workroom": true
+    },
+    {
+      "station": "tconstruct:tinkers_anvil",
+      "act": 5,
+      "skill": "smithing",
+      "level": 50,
+      "grade": "superior",
+      "parts": [
+        "quench"
+      ],
+      "workroom": true
+    },
+    {
+      "formed": "exile_core:trip_hammer_forge",
+      "act": 7,
+      "skill": "smithing",
+      "level": 75,
+      "grade": "masterwork",
+      "parts": [],
+      "workroom": true
+    }
+  ]
+}

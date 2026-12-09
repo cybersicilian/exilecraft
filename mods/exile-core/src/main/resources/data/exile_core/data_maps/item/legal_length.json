@@ -1,5 +1,278 @@
 {
   "values": {
+    "alexscaves:lanternfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 5.0
+    },
+    "alexscaves:radgill": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 70.0
+    },
+    "alexscaves:sea_pig": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 12.0
+    },
+    "alexscaves:stinky_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 10.0
+    },
+    "alexscaves:sweetish_fish_blue": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 85.0
+    },
+    "alexscaves:sweetish_fish_green": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 85.0
+    },
+    "alexscaves:sweetish_fish_pink": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 85.0
+    },
+    "alexscaves:sweetish_fish_red": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 85.0
+    },
+    "alexscaves:sweetish_fish_yellow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 85.0
+    },
+    "alexscaves:tripodfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexscaves"
+        }
+      ],
+      "value": 90.0
+    },
+    "alexsmobs:blobfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": 55.0
+    },
+    "alexsmobs:cosmic_cod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": 70.0
+    },
+    "alexsmobs:flying_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": 10.0
+    },
+    "aquamirae:spinefish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aquamirae"
+        }
+      ],
+      "value": 80.0
+    },
+    "crabbersdelight:clam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crabbersdelight"
+        }
+      ],
+      "value": 10.0
+    },
+    "crabbersdelight:clawster": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crabbersdelight"
+        }
+      ],
+      "value": 3.0
+    },
+    "crabbersdelight:shrimp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crabbersdelight"
+        }
+      ],
+      "value": 3.0
+    },
+    "crittersandcompanions:koi_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crittersandcompanions"
+        }
+      ],
+      "value": 30.0
+    },
+    "spawn:angler_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spawn"
+        }
+      ],
+      "value": 35.0
+    },
+    "spawn:bluefish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spawn"
+        }
+      ],
+      "value": 20.0
+    },
+    "spawn:herring": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spawn"
+        }
+      ],
+      "value": 12.0
+    },
     "tide:abyss_angler": {
       "neoforge:conditions": [
         {
@@ -917,6 +1190,19 @@
         }
       ],
       "value": 15.0
+    },
+    "undergarden:raw_gwibling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": 12.0
     }
   }
 }

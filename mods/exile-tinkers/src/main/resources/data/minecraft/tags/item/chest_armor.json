@@ -6,6 +6,17 @@
     "exile_tinkers:bloomwrap_robes",
     "exile_tinkers:silkweave_mantle",
     "exile_tinkers:moonweave_mantle",
-    "exile_tinkers:ghostveil"
+    "exile_tinkers:ghostveil",
+    "exile_tinkers:dragonsteel_fire_chestplate",
+    "exile_tinkers:dragonsteel_ice_chestplate",
+    "exile_tinkers:dragonsteel_lightning_chestplate",
+    "exile_tinkers:dragon_chestplate",
+    "exile_tinkers:sea_serpent_chestplate",
+    "exile_tinkers:deathworm_red_chestplate",
+    "exile_tinkers:deathworm_white_chestplate",
+    "exile_tinkers:deathworm_yellow_chestplate",
+    "exile_tinkers:forest_troll_leather_chestplate",
+    "exile_tinkers:frost_troll_leather_chestplate",
+    "exile_tinkers:mountain_troll_leather_chestplate"
   ]
 }

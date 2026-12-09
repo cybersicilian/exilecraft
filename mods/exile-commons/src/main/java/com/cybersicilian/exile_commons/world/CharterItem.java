@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -31,15 +33,19 @@ public final class CharterItem extends BlockItem {
         if (context.getLevel() instanceof ServerLevel level) {
             SettlementData data = SettlementData.get(level.getServer());
             if (data.nearest(level, context.getClickedPos(), SettlementData.TOWN_RADIUS * 2.0).isPresent()) {
-                if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, context.getClickedPos());   // a town is already near
+                if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, context.getClickedPos(), Why.PLACE);   // a town is already near
                 return InteractionResult.FAIL;
             }
             Component customName = context.getItemInHand().get(DataComponents.CUSTOM_NAME);
             InteractionResult result = super.place(context);
             if (result.consumesAction()) {
                 String name = customName != null ? customName.getString()
-                        : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
-                data.found(level, context.getClickedPos(), name);
+                        : context.getPlayer() != null ? Characters.name(context.getPlayer()) + "'s Town" : "Town";
+                SettlementData.Town town = data.found(level, context.getClickedPos(), name);
+                if (town != null && context.getPlayer() != null) {   // its charterer's company seats here (#2309)
+                    town.charteredBy = Characters.id(context.getPlayer());
+                    data.setDirty();
+                }
                 Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
                 Item statue = BuiltInRegistries.ITEM.get(WAYSIDE_STATUE);
                 if (statue != Items.AIR) Block.popResource(level, context.getClickedPos().above(), new ItemStack(statue));

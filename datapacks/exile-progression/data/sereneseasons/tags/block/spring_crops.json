@@ -160,6 +160,94 @@
     {
       "id": "#culturaldelights:seasons/spring_crops",
       "required": false
+    },
+    {
+      "id": "ubesdelight:garlic_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_crop",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:budding_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rope_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:stick_beans",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamamaranthcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamartichokecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamelderberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamleekcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammustardseedscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamparsnipcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamradishcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamrhubarbcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamscallioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamspiceleafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamturnipcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwhitemushroomcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwintersquashcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamzucchinicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsunchokecrop",
+      "required": false
     }
   ]
 }

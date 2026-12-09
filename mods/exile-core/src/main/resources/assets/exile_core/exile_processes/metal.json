@@ -1,0 +1,187 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "metal",
+  "processes": {
+    "kiln": {
+      "act": 1,
+      "skill": "pottery",
+      "blocks": [
+        "exile_core:kiln_hatch"
+      ],
+      "hint": "exile_core.hint.process.kiln_hatch",
+      "kit": "furnaces",
+      "in": [
+        "exile_core:unfired_bricks"
+      ],
+      "out": [
+        "minecraft:brick",
+        "minecraft:glass"
+      ],
+      "feeds": [
+        "blast_furnace"
+      ],
+      "steps": 4,
+      "lit": {
+        "blocked": 1,
+        "load:piece": 2,
+        "load:fuel": 2,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
+      "icons": [
+        "minecraft:bricks",
+        "exile_core:unfired_bricks",
+        "#exile_core:pottery/igniters",
+        "minecraft:brick"
+      ],
+      "tests": [
+        "KilnGameTest",
+        "KilnWorkGameTest"
+      ],
+      "hub": "kiln_yard"
+    },
+    "blast_furnace": {
+      "act": 1,
+      "skill": "smithing",
+      "blocks": [
+        "exile_core:blast_furnace"
+      ],
+      "hint": "exile_core.process.blast_furnace.goal",
+      "kit": "furnaces",
+      "in": [
+        "minecraft:raw_iron"
+      ],
+      "out": [
+        "minecraft:iron_ingot"
+      ],
+      "feeds": [
+        "forge"
+      ],
+      "steps": 4,
+      "lit": {
+        "blocked": 1,
+        "load:fuel": 2,
+        "load:ore": 2,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
+      "icons": [
+        "exile_core:blast_furnace",
+        "tfmg:coal_coke",
+        "exile_core:bellows",
+        "minecraft:iron_ingot"
+      ],
+      "tests": [
+        "SmeltingGameTest"
+      ],
+      "hub": "smithy"
+    },
+    "forge": {
+      "act": 0,
+      "skill": "smithing",
+      "blocks": [
+        "exile_tinkers:workpiece",
+        "exile_tinkers:iron_anvil",
+        "exile_tinkers:steel_anvil"
+      ],
+      "hint": "exile_core.hint.process.workpiece",
+      "kit": "forging",
+      "in": [
+        "minecraft:iron_ingot"
+      ],
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 4,
+      "lit": {
+        "stroke:heat": 2,
+        "stroke": 3
+      },
+      "icons": [
+        "minecraft:iron_ingot",
+        "minecraft:campfire",
+        "#exile_core:forming_hammers",
+        "minecraft:water_bucket"
+      ],
+      "tests": [
+        "ForgeGameTest",
+        "ForgeHeatGameTest"
+      ],
+      "hub": "smithy"
+    },
+    "assembly": {
+      "act": 0,
+      "skill": "smithing",
+      "blocks": [
+        "exile_tinkers:assembly",
+        "tconstruct:tinker_station"
+      ],
+      "hint": "exile_core.hint.process.assembly",
+      "kit": "knapping",
+      "feeds": [
+        "vise"
+      ],
+      "steps": 5,
+      "icons": [
+        "tconstruct:pick_head",
+        "tconstruct:tool_handle",
+        "tconstruct:pickaxe",
+        "#exile_core:forming_hammers",
+        "#exile_core:forming_hammers"
+      ],
+      "tests": [
+        "AssemblyGameTest",
+        "GunAssemblyGameTest"
+      ],
+      "hub": "smithy"
+    },
+    "salvage": {
+      "act": 1,
+      "skill": "smithing",
+      "blocks": [
+        "exile_tinkers:assembly",
+        "tconstruct:tinker_station"
+      ],
+      "hint": "exile_core.hint.process.assembly",
+      "kit": "grindstone",
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 3,
+      "icons": [
+        "tconstruct:pickaxe",
+        "#exile_core:forming_hammers",
+        "tconstruct:pick_head"
+      ],
+      "tests": [
+        "AssemblyGameTest"
+      ],
+      "hub": "smithy"
+    },
+    "vise": {
+      "act": 1,
+      "skill": "gunsmithing",
+      "blocks": [
+        "exile_tinkers:gunsmith_vise"
+      ],
+      "hint": "exile_core.hint.process.vise",
+      "kit": "guns",
+      "steps": 4,
+      "icons": [
+        "exile_tinkers:gunsmith_vise",
+        "minecraft:emerald",
+        "#exile_core:forming_hammers",
+        "minecraft:wet_sponge"
+      ],
+      "tests": [
+        "ViseGameTest",
+        "GemSettingGameTest",
+        "WorktableWorkGameTest",
+        "StationWorkGameTest"
+      ],
+      "hub": "smithy"
+    }
+  }
+}

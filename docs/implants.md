@@ -1,7 +1,7 @@
 # Implants (Exile Core)
 
 One implant system, slotted per body part (design bible: Body, movement and implants; issue #19). Core owns the
-mechanism; CelesTech's fork and Oritech's augments join it as data and thin adapters.
+mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery and are scaled by Core's part health.
 
 ## Rules
 
@@ -31,9 +31,12 @@ mechanism; CelesTech's fork and Oritech's augments join it as data and thin adap
 
 - Key: the item that installs it. Any item with an entry works when used (right-click), from any mod.
 - `kind`: `optic`, `core` or `servo`; or `parts`: a list of `head`, `torso`, `arm`, `leg`.
-- `act`: information for progression and audits; not enforced.
+- `act`: information for progression and audits; never enforced. An implant reaches its act through its recipe and
+  station, as everything else does (soft gates; DESIGN-CALLS "Implants: act is a label, the recipe is the gate").
 - `modifiers[]`: `attribute` (registry id), `amount`, `operation` (`add_value`, `add_multiplied_base`,
   `add_multiplied_total`, or Minecraft's 0, 1, 2), optional `only` (part kinds the modifier applies to).
+- Skill stats: a modifier on `exile_core:skill_level.<skill>` (`SkillLevels`) gives bonus levels to that skill's flat
+  bonuses, e.g. `exile_core:skill_level.mining` raises `mining.dig_speed`, scaled by the part's health like any other.
 - Keys starting with `_` are comments. Bad entries are logged and skipped.
 - Modifiers are transient, one per part/slot/modifier (`exile_core:implant/<part>/<slot>/<n>`), rewritten once a
   second and after every change, scaled by the part's health.
@@ -52,10 +55,16 @@ Code API: `com.cybersicilian.exile_core.implant.Implants` (`install`, `remove`, 
 
 ## Plugging in other mods
 
-**CelesTech fork (Act 8).** Give each implant item an entry in a data file of the shape above (the fork's own item
-ids as keys). Nothing else is needed: using the item fits it through Core. The fork must stop doing its own
-slotting and effect application (remove its install/tick code) so there is one system, not two. If its implants have
-effects that are not attribute modifiers, the fork needs the stat hook below.
+**CelesTech (Acts 8-10, #939).** CelesTech has no fork; Exile Core bridges it by string
+(`implant/CelestechImplants`, mixins `celestech.ImplantStrengthMixin` and `LearningImplantMixin`). CelesTech keeps its
+surgery: the implant table, the surgery chair, its zones, one implant per family (tiers II and III upgrade it in place)
+and body energy. Core sets the strength: every attribute an implant writes passes through `CelestechImplants.scaled`,
+times the same `strength` as Core's own implants, by the part its zone sits in (cortex and nerves the head; torso the
+torso; arms and hands both arms, averaged; legs both legs; skeleton and skin the whole body). Once a second Core asks
+CelesTech to rewrite its modifiers when a part's health has moved. The learning implant raises skill XP
+(`ExileXp.boost`, its `xp` percent at the head's strength, paid per award from body energy) instead of vanilla XP.
+CelesTech's implants count for Cybernetics' credit (`Implants.count`) and Signal Boost (`Implants.inHead`). Effects
+that are code in CelesTech (climbing, magnetic hands, camouflage and the like) keep CelesTech's own on/off rule.
 
 **Oritech augments (Act 7).** Oritech's augments are not items: they are `oritech:augment_data` recipes
 (`data/oritech/recipe/augment/*.json`, e.g. `speedboost`: `minecraft:generic.movement_speed` +0.25 operation 1;
@@ -68,10 +77,9 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 
 ## Left
 
-- CelesTech fork adapter; Oritech augment adapter (above).
+- Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
 - Mirror block (shows slots, take-off without commands) and worn-on-body rendering.
-- Curios slots opened by the frame (the frame only adds implant slots so far).
-- Stat hook: Core has no writable stat store (`ExileSkills.bonus` only reads skill levels), so definitions write
-  attribute modifiers only. Exile stat keys such as `mining.dig_speed` need a "stat adder" the skills code reads.
-- Talent-like effects (an implant granting a perk/verb), act gating, real art and a recipe for each item.
+- Curios slots opened by the frame (the frame only adds implant slots so far); which slots is Ian's call.
+- Talent-like effects (an implant granting a perk/verb), real art and a recipe for each item; and whether Core's
+  placeholder implants stay beside CelesTech's at all (one mod per job).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.

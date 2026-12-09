@@ -1,0 +1,588 @@
+{
+  "values": [
+    {
+      "id": "alexscaves:gazing_pearl",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crocodile_scute",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spiked_scute",
+      "required": false
+    },
+    {
+      "id": "aquamirae:angler_fang",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_admiral",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_atlas",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_bluemoon",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_bluemoonmale",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_buckeye",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_cabbage",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_carpet",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_case-bearing-clothes",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_chalkhill",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_christmas",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clearwing-hummingbird",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipper",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperblack",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperblue",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperbrown",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clippercyan",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clippergray",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clippergreen",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperlightgray",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperlime",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clippermagenta",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperorange",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperpink",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperpurple",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperred",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperwhite",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clipperyellow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_clothes",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_codling",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_commander",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_common",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_common-crow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_common-mime",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_commonbirdwing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_commongrassyellow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_commongrassyellow-dry",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_diamondback",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_domestic_silk",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_emperor",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_forester",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_glasswing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_green-skirt-baron",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_hairstreak",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_heath",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_hummingbird",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_ice",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_indianmeal",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_lava",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_light",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_longwing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_luna",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_monarch",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_morpho",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_oak-silk",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_obsidian",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_orizaba",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peacemaker",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peacock",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peacock-pansy-aged",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peacock-pansy-dry",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peacock-pansy-wet",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_peppered",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_rainbow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_smile",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_spongy",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_spongymale",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_swallowtail",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_butterfly_white-lined-sphinx",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_admiral",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_atlas",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_bluemoon",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_bluemoonmale",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_buckeye",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_cabbage",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_carpet",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_case-bearing-clothes",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_chalkhill",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_christmas",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clearwing-hummingbird",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipper",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperblack",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperblue",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperbrown",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clippercyan",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clippergray",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clippergreen",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperlightgray",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperlime",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clippermagenta",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperorange",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperpink",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperpurple",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperred",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperwhite",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clipperyellow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_clothes",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_codling",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_commander",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_common",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_common-crow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_common-mime",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_commonbirdwing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_commongrassyellow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_commongrassyellow-dry",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_diamondback",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_domestic_silk",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_emperor",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_forester",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_glasswing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_green-skirt-baron",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_hairstreak",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_heath",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_hummingbird",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_ice",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_indianmeal",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_lava",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_light",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_longwing",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_luna",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_monarch",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_morpho",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_oak-silk",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_obsidian",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_orizaba",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peacemaker",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peacock",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peacock-pansy-aged",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peacock-pansy-dry",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peacock-pansy-wet",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_peppered",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_rainbow",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_smile",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_spongy",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_spongymale",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_swallowtail",
+      "required": false
+    },
+    {
+      "id": "butterflies:bottled_caterpillar_white-lined-sphinx",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth_black",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth_blue",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth_pink",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:naga_fang",
+      "required": false
+    },
+    {
+      "id": "twilightforest:naga_scale",
+      "required": false
+    }
+  ]
+}

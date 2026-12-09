@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:scoria",
+      "required": false
+    },
+    {
+      "id": "create:cut_scoria",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_scoria",
+      "required": false
+    },
+    {
+      "id": "create:cut_scoria_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_scoria_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_scoria",
+      "required": false
+    },
+    {
+      "id": "create:scoria_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:scoria_tiles",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:wild_olive",
+  "common_leaves": "exile_core:olive",
+  "primitive_log": "exile_wilderness:olive_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Olive Tree"
+  },
+  "primitive_stripped_log": "exile_wilderness:stripped_olive_log"
+}

@@ -1,0 +1,6 @@
+# Confluence: only the keys the pack changes; NeoForge fills in every other key.
+# No "Difficulty Selection" question ("You are in mediumcore! Do you want to change to softcore?") when a character
+# spawns in (Ian, 2026-12-09). What a death costs is the pack's own rule, not keepInventory.
+
+[Gameplay]
+	stopAskForSoftcore = true

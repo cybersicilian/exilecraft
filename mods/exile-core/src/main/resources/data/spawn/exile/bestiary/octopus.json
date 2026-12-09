@@ -2,7 +2,7 @@
   "entity": "spawn:octopus",
   "kind": "critter",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#c:is_ocean",
     "spawn:tide_pool"

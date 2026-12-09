@@ -1,0 +1,20 @@
+{
+  "_doc": "R reveal of the Foundry Keeper (docs/score-and-scenes.md, R), on B06's clock: 140 bpm, 4/4, 16 beats, its theme starting on the first frame. Anchored at the Keeper as it turns to the players who woke it: a low dolly in from behind them, its crucible's ring on bar 2's downbeat (the signature sound), its name on bar 3's, and a hard cut back on beat 16, where the fight starts.",
+  "clock": "beats", "bpm": 140,
+  "length": 16,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6,
+  "track": [
+    {"t": 0,  "pos": [2.5, 1.3, 13], "look": [0, 2.0, 0]},
+    {"t": 4,  "pos": [-3, 0.9, 8.5], "look": [0, 2.3, 0]},
+    {"t": 8,  "pos": [-3.6, 0.6, 5.5], "look": [0, 2.8, 0], "fov": 0.92},
+    {"t": 15, "pos": [-2.4, 0.5, 4.4], "look": [0, 2.9, 0], "fov": 0.88},
+    {"t": 16, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 4, "sound": "minecraft:block.anvil.land", "at": "anchor", "source": "hostile", "volume": 1.5, "pitch": 0.5},
+    {"t": 4, "sound": "minecraft:block.lava.extinguish", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.6},
+    {"t": 8, "card": "entity.exile_frontier.foundry_keeper", "under": "entity.exile_frontier.foundry_keeper.epithet", "length": 8},
+    {"t": 12, "sound": "minecraft:entity.iron_golem.step", "at": "anchor", "source": "hostile", "volume": 2.0, "pitch": 0.4}
+  ]
+}

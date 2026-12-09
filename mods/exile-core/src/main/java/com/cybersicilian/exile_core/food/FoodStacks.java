@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.world.Contamination;
+import com.cybersicilian.exile_core.contamination.ContaminationRegistry;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.world.PaceTable;
 import net.minecraft.core.NonNullList;
@@ -13,8 +16,12 @@ import net.minecraft.world.level.Level;
 /**
  * Batch days on food stacks (Design tab: Calories and cuisine, food spoils). A food stack with a shelf life gets
  * today's batch day the first time it reaches a player's inventory, or when a cook makes it. Rotten stacks become
- * rot. Stacks that differ only by batch day stack as they are moved ({@link FoodMerge}); the inventory pass also
- * merges any it finds apart, keeping the older day, and settles stacks just taken out of storage ({@link FoodKeeping}).
+ * rot. Stacks that differ only by batch day merge into one, keeping the older day: vanilla refuses to stack items
+ * whose components differ, so the inventory pass does the merging instead. Two tainted stacks ({@link GrownWhere})
+ * merge keeping the worse toxin load; a tainted stack never merges into a clean one. Stacks that differ by their
+ * contamination load ({@code LandContamination.load}, #2798), clean ones too, merge with the load averaged over the
+ * items (count-weighted), as a furnace pools it (#2797); a food that never spoils merges by load alone, and so does
+ * any other item carrying a load merges with another loaded stack of it, such as scraped soil (#2814).
  */
 public final class FoodStacks {
     public static final long TICKS_PER_DAY = 24000L;
@@ -30,7 +37,10 @@ public final class FoodStacks {
     /** The food profile of a stack, or null when it is not food. */
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        return FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        if (f != null && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.cured(f);
+        return f != null && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())
+                ? com.cybersicilian.exile.rules.Pickling.pickled(f) : f;
     }
 
     /** A food's shelf at the world's pace (docs/pacing.md): the food table's days times the pace's shelf life. */
@@ -41,9 +51,13 @@ public final class FoodStacks {
     /** Salt ({@code Pelts.SALTED}, from {@code SaltRecipe}) keeps a food this many times as long. */
     public static final double SALT_KEEPS = 3;
 
-    /** The shelf of this stack: its food's, lengthened when it is salted. */
+    /** The shelf of this stack: its food's, lengthened when it is cured (the larder) or salted. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
         Spoilage.Shelf s = shelf(f);
+        if (s.rots() && stack.has(ExileFood.CURED.get()))
+            return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));
+        if (s.rots() && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get()))
+            return com.cybersicilian.exile.rules.Pickling.pickledShelf(s);
         if (!s.rots() || !stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) return s;
         return new Spoilage.Shelf(s.freshDays() * SALT_KEEPS, s.rotDays() * SALT_KEEPS, true);
     }
@@ -78,31 +92,53 @@ public final class FoodStacks {
                 stack.set(ExileFood.STAMP.get(), FoodStamp.of(today, 0, 0, shelf));
                 continue;
             }
-            FoodStamp now = s.withShelf(shelf).settled(today); // a reload changed the shelf, or it left storage
-            if (!now.equals(s)) stack.set(ExileFood.STAMP.get(), s = now);
+            if (!s.equals(s.withShelf(shelf))) {   // the food table or the pace changed under a reload
+                s = s.withShelf(shelf);
+                stack.set(ExileFood.STAMP.get(), s);
+            }
             if (s.stage(today) == Spoilage.Stage.ROTTEN) items.set(i, new ItemStack(ExileFood.ROT.get(), stack.getCount()));
         }
-        merge(items, today);
+        merge(items);
     }
 
-    /** Merges stacks of one food that differ only by stamp, keeping the older batch day. */
-    static void merge(NonNullList<ItemStack> items, long today) {
+    /**
+     * Merges stacks of one food that differ only by stamp or load, keeping the older batch day and averaging the load;
+     * any other item (scraped soil) merges only loaded with loaded, averaged the same way, so clean soil never dilutes a
+     * load under the floor (#2814). A food merge that would round a load under the floor is refused, so a hot item
+     * keeps its own stack beside the clean ones ({@link Contamination#poolKeeps}, #2817).
+     */
+    static void merge(NonNullList<ItemStack> items) {
         for (int i = 0; i < items.size(); i++) {
             ItemStack a = items.get(i);
+            if (a.isEmpty() || a.getCount() >= a.getMaxStackSize()) continue;
             FoodStamp sa = a.get(ExileFood.STAMP.get());
-            if (sa == null || a.getCount() >= a.getMaxStackSize()) continue;
+            boolean food = sa != null || food(a) != null;
             for (int j = i + 1; j < items.size() && a.getCount() < a.getMaxStackSize(); j++) {
                 ItemStack b = items.get(j);
+                if (b.isEmpty()) continue;
+                if (!food && (a.getItem() != b.getItem() || !(loaded(a) && loaded(b)))) continue;
                 FoodStamp sb = b.get(ExileFood.STAMP.get());
-                if (sb == null || !sameButStamp(a, b)) continue;
+                if ((sa == null) != (sb == null) || !sameButStamp(a, b)) continue;
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
-                sa = FoodStamp.merge(sa, sb, today);
-                a.set(ExileFood.STAMP.get(), sa);
+                double load = LandContamination.load(b) * move;
+                if (!Contamination.poolKeeps(LandContamination.load(a) * a.getCount() + load, a.getCount() + move))
+                    continue;   // a hot item never vanishes into a clean stack (#2817)
+                if (sa != null) {
+                    sa = FoodStamp.merge(sa, sb);
+                    a.set(ExileFood.STAMP.get(), sa);
+                }
+                if (a.has(ExileFood.TOXINS.get())) a.set(ExileFood.TOXINS.get(),
+                        com.cybersicilian.exile.rules.Toxins.Load.worse(GrownWhere.load(a), GrownWhere.load(b)));
                 a.grow(move);
+                LandContamination.carryBatch(a, load, move);
                 b.shrink(move);
                 if (b.isEmpty()) items.set(j, ItemStack.EMPTY);
             }
         }
+    }
+
+    private static boolean loaded(ItemStack s) {
+        return s.has(ContaminationRegistry.LOAD.get());
     }
 
     static boolean sameButStamp(ItemStack a, ItemStack b) {
@@ -111,6 +147,12 @@ public final class FoodStacks {
         ItemStack cb = b.copyWithCount(1);
         ca.remove(ExileFood.STAMP.get());
         cb.remove(ExileFood.STAMP.get());
+        ca.remove(ContaminationRegistry.LOAD.get());   // loads pool, averaged (#2798)
+        cb.remove(ContaminationRegistry.LOAD.get());
+        if (a.has(ExileFood.TOXINS.get()) && b.has(ExileFood.TOXINS.get())) {   // two tainted stacks merge; clean never takes taint
+            ca.remove(ExileFood.TOXINS.get());
+            cb.remove(ExileFood.TOXINS.get());
+        }
         return ItemStack.isSameItemSameComponents(ca, cb);
     }
 }

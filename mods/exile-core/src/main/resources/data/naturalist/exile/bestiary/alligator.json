@@ -2,7 +2,7 @@
   "entity": "naturalist:alligator",
   "kind": "monster",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#c:is_swamp",
     "minecraft:mangrove_swamp",

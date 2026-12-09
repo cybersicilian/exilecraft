@@ -17,10 +17,14 @@ import net.saksolm.monsterexpansion.client.ShaderPackCompat;
 public class DistortionRenderEvents {
    @SubscribeEvent
    public static void onRenderLevelStage(RenderLevelStageEvent event) {
-      if (!ShaderPackCompat.isShaderPackActive()) {
-         if (event.getStage() == Stage.AFTER_CUTOUT_BLOCKS) {
+      // The cheap tests first: the shader-pack test is reflective, and most frames want no copy at all.
+      Stage stage = event.getStage();
+      if (stage == Stage.AFTER_CUTOUT_BLOCKS) {
+         if (DistortionFboManager.sceneWanted() && !ShaderPackCompat.isShaderPackActive()) {
             DistortionFboManager.captureScene();
-         } else if (event.getStage() == Stage.AFTER_ENTITIES) {
+         }
+      } else if (stage == Stage.AFTER_ENTITIES) {
+         if (DistortionFboManager.sceneWithEntitiesWanted() && !ShaderPackCompat.isShaderPackActive()) {
             DistortionFboManager.captureSceneAfterEntities();
          }
       }

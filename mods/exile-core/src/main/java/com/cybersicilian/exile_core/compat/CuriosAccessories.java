@@ -41,6 +41,8 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         AccessorySlots.provide(new CuriosAccessories());
         Concentrating.spellguard(p -> worn(p, Concentrating.SPELLGUARD));
         com.cybersicilian.exile_core.event.NicheActs.provideWornAccessory(CuriosAccessories::worn);   // Disguise, Improvised Armour
+        com.cybersicilian.exile_core.survey.Survey.provideWorn((e, test) ->
+                CuriosApi.getCuriosInventory(e).flatMap(h -> h.findFirstCurio(test)).isPresent());   // the F3 roll, the compass bar
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((top.theillusivec4.curios.api.event.CurioChangeEvent e) -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p) com.cybersicilian.exile_core.event.NicheMods.hatOn(p, e.getTo());
         });   // Hats

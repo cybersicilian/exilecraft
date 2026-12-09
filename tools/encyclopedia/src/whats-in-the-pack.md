@@ -55,7 +55,7 @@ The world gets a full overhaul, and ore placement follows the spine: where a met
 
 The Frontier biomes add three entries to the same data pack: Verdigris ore in veins in the Verdigris Wilds, Shardglass crystal clusters in the Dissonance, and Starglass, which the crater event places rather than ordinary veins (a Tuned Core opens the Starfall craters).
 
-**The Nether and the world's center.** Nether portals are turned off. The only way in is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds, and you arrive at a fixed spot under the Foundry. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
+**The Nether and the world's center.** Nether portals are turned off. The way down is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds: it lands at a fixed spot in the Undergarden under the Foundry, and the Nether lies under the Undergarden's floor. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
 
 Ore gets found with tech, not luck. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals. A test asserts that every ore item in the pack spawns in exactly one place in the table.
 
@@ -111,7 +111,7 @@ Every niche has a lead pick and alternates. Nothing is final until it passes the
 | Tech, early to mid | Create 6 plus Crafts & Additions, Enchantment Industry, Deco, Steam 'n' Rails | Create: New Age | To check |
 | Tech, late | Oritech (private fork, multiblocks) | Immersive Engineering | Decided: Oritech; Mekanism skipped |
 | Storage network | Applied Energistics 2 | Refined Storage 2 (pick one network, not both) | To check |
-| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | To check |
+| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | Tom's cut (#73); stockpiles and drawers early |
 | Tech, endgame (space) | [CelesTech](https://www.curseforge.com/minecraft/mc-mods/celestech) 0.1.8 alpha: star power, asteroid mining rockets, implants, drones | Oritech's top tier, if CelesTech isn't ready | Checked: NeoForge 1.21.1 only, All Rights Reserved, 9 days old |
 | Multiplayer and QoL | e4mc, FTB Teams and Chunks, JEI or EMI, Jade, Xaero's maps |  | To check |
 
@@ -140,7 +140,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Ponder (from Create) | Conditional | Its scenes open full screen. Use them only if they can play in the world, on a Ledger page or a projector table; otherwise teach through ghost builds |
 | Mekanism, Thermal | Skip, borrow | Redundant with Oritech; borrow Mekanism's tiered ore yields for the chemistry chain |
 | Waystones | Skip, borrow | Instant travel undercuts vehicles; borrow it as coach stops that Exile Commons runs for coins |
-| Sophisticated Backpacks | Skip, borrow | Clashes with inventory growth by frame; borrow upgrade modules for pack frames |
+| Sophisticated Backpacks | In, as the back-slot accessory | Ian, 28 Nov 2026, reversing skip-and-borrow: the worn backpack is how your inventory grows, in four tiers on the act ladder (Design tab, Inventory); its upgrades are kept or cut one by one |
 | Xaero's Minimap | Skip, borrow | Clashes with the paper map; borrow waypoints as pins on the map |
 | Tough As Nails, Cold Sweat | Skip, borrow | They overlap the climate layer; borrow clothing insulation |
 | Botania | Skip, borrow | Borrow functional flora: Arcana plants that run on Resonium |
@@ -158,7 +158,7 @@ A friend asked for Tinkers, AE2, Iron's Spells, Quark, MineColonies, Advent of A
 | Twilight Forest | 4.8 on NeoForge | In, as a dimension on the ladder | Already a candidate in the roster. Its boss chain (Naga to Snow Queen) sits beside the Act 5 Overworld bosses; its metals (ironwood, steeleaf, knightmetal, fiery) become Tinkers materials and its gear is converted, per the gear rule. Takes the Aether's slot |
 | Spice of Life: Onion | 1.5.5 on NeoForge, LGPL-3.0 | Out as a mod; its idea goes into Exile Core | Exile Core's meals already reward variety. Add max health for a varied diet there, so there is one food system; borrow its lunchbox (auto-picks the most varied food) and put its food book on a Ledger page |
 
-A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks is skipped and borrowed from). Proposed verdicts, waiting on Ian:
+A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks has since come in as the worn backpack). Proposed verdicts, waiting on Ian:
 
 | Mod | 1.21.1 | Verdict | Why |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ The bridges we write or configure:
 
 - **Material ladder:** one shared ore and alloy ladder across Create, Tinkers, AE2 and Oritech, unified with tags and recipe edits (KubeJS or a data pack).
 - **Boss keys:** each boss drops a core item that unlocks a tech tier (for example, the Wither's Nether Star goes into the AE2 controller recipe).
-- **Storage, early to late:** backpacks, then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
+- **Storage, early to late:** the worn backpack (what you carry), then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
 - **Magic:** Iron's Spells scaling reads Exile Core stats, so there's one stat system instead of two.
 - **Rebuilt mods:** where an existing mod fights the spine, we fork it or rebuild it, as Ian allowed. The Neo Tinkers' port is the first candidate to fork if it lags behind what we need.
 
@@ -372,7 +372,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Power and electricity | Crafts & Additions, New Age, Power Grid, Advanced Electricity, Diesel Generators, Better Motors, Stats & Power | Four electricity systems. All stay, but they convert through FE and sit at stated tech tiers |
 | Processing and industry | The Factory Must Grow, Metallurgy, Alloyed, Mechanical Extruder, Diamond & Factory, Biomass, Mad Lab, Broken Bad, Chromatic Return, Dreams & Desires, Ultimate Factory, Cobblestone | Alloys join the shared material ladder. Diamond & Factory and Extruder outputs are gated by tier |
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
-| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Contraption Terminals, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals ties into AE2 storage QoL |
+| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
 | Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
@@ -445,12 +445,12 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 1 | The Tolling Ring (ours) | Surface, at night, with a Cracked Tuning Fork | Tuned Core | Starfall craters begin; Create brass tier |
 | 2 | The Splinter Matriarch (ours) | Deep in the Dissonance, after three Discord Hearts are broken | Splinter Core | The Harmonizer (purifier); Shardglass Tinkers material |
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
-| 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
+| 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the way down to the Undergarden and the Nether under it |
 | 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
 | 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
-| 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |
+| 9 | Second wave (later): three war engines of the old artificer order: the Sapper Leviathan, the Crane Foreman and the Iron Harrier | Woken by the Second Starfall, each called at its buried hangar | One core each: Leviathan Core, Foreman Core, Harrier Core | Late tech, the CelesTech space tier |
 | 10 | The Hollow Star | In the Dark Realm, opened by the four Reach keys | None: the end of the pack | The ending |
 
 Later waves add bosses between rows 5 and 10 until the roster reaches Calamity and Thorium size. Each new boss must take a row with a core and a gate, or it doesn't go in.
@@ -465,7 +465,7 @@ The first wave is four bosses for the copper-to-brass era, each tied to one plac
 
 **3. The Mossback Engine.** A walking artificer machine, overgrown and asleep in a Verdigris Wilds shrine. You wake it by repairing its heart: Create cogwheels, a shaft and a brass hand fitted into the shrine. Phase one: it slams and rolls, crushing vines that root you in place. Phase two: its moss burns off and it vents steam across the arena. Drops: Verdigris alloy (Tinkers material, grows back durability in sunlight), Gearwork Heart.
 
-**4. The Foundry Keeper.** A rust-red automaton bound to guard the Sunken Foundry, the old order's forge. The Archivist stands cursed at the door. Talk to him at night and the Keeper comes for you. Phase one: it pours molten metal channels across the floor. Phase two: it casts copies of your own Tinkers tool and throws them. Drops: Keeper's Crucible, Scorchsteel (Tinkers material), a rare gem, and the lower halls open, with the Mechanist captive inside and the Descent into the Nether at the bottom.
+**4. The Foundry Keeper.** A grey cast-iron automaton with copper fittings, bound to guard the Sunken Foundry, the old order's forge. The Archivist is chained to his ledgers in the Archive above its hall. Talk to him at night and the Keeper comes for you. Phase one: it pours molten metal channels across the floor. Phase two: it casts copies of your own Tinkers tool and throws them. Drops: Keeper's Crucible, Scorchsteel (Tinkers material), a rare gem, and the lower halls open, with the Mechanist captive inside and the Descent to the Undergarden at the bottom.
 
 Numbers like health, damage and timing get set in the first playtest, scaled for four players.
 
@@ -499,7 +499,7 @@ The track adds two biomes, one world event and one dungeon. They're placed with 
 | Starfall craters (event) | After the Tolling Ring falls, a star may land at night. It leaves a hot crater for a few days | Glassed sand, starlight glow | Starglass, the first star-sourced material |
 | The Sunken Foundry (dungeon) | One per world, at the world's center (0, 0). The old order's great forge, sunk deep, its lowest furnaces opening into the Nether | Scorched brick, brass pipes, cold furnaces | The Foundry Keeper, the Archivist and Mechanist, dungeon loot |
 
-The Sunken Foundry is the pack's great dungeon and the only door to the Nether (Ian, 28 Nov 2026). Normal Nether portals are disabled: portal frames won't light. The Foundry sits at the world's center, its upper halls open from day one, and the Keeper guards the way down. Past him the lower halls hold harder rooms, loot and the Mechanist, and at the bottom the Descent drops into the reworked Nether. In the story, the old order dug the Foundry to reach the Nether's heat, and the Descent is the shaft they cut. The Nether's own terrain rework belongs to "World and ore generation"; the Foundry, the Descent and the portal lockout are built in Exile Frontier.
+The Sunken Foundry is the pack's great dungeon and the only door to the Nether (Ian, 28 Nov 2026). Normal Nether portals are disabled: portal frames won't light. The Foundry sits at the world's center, its upper halls open from day one, and the Keeper guards the way down. Past him the lower halls hold harder rooms, loot and the Mechanist, and at the bottom the Descent drops into the Undergarden, with the reworked Nether under it. In the story, the old order sank the Foundry on purpose, cutting its furnaces down toward the Nether's heat, and the Descent is the shaft they cut (canon: `docs/lore/foundry.md`). The Nether's own terrain rework belongs to "World and ore generation"; the Foundry, the Descent and the portal lockout are built in Exile Frontier.
 
 **The Foundry's shape (Ian, 28 Nov 2026).** The Sunken Foundry is also the pack's opening. From the top down:
 
@@ -607,7 +607,7 @@ Villages become settlements whose people eat, work, move and set prices from a s
 | Tier | Hamlet, village, town, city | Population plus tech-gated buildings |
 | Standing | The town's standing with each player, built from its townspeople's relationships | Trade, work orders, defense, crimes |
 
-**Stockpiles take space, as in Eco.** Chests, barrels, shulker boxes and backpacks no longer take placeable blocks (Ian, 28 Nov 2026). They hold items that can't be placed, such as ingots, tools, food and coins. Blocks go in a stockpile, a marked floor area where they stack as real blocks you can see, or in a storehouse block that holds one kind per cell. A town's timber, stone and ore is what sits in its stockpiles, so a rich town looks rich and a raid can carry off what's on the ground. Player inventories still carry blocks. Exile Core owns stockpiles and storehouses, so they work without a village, and Commons reads them as a town's stock (see Storage rules on the Design tab).
+**Stockpiles take space, as in Eco.** Chests, barrels, shulker boxes and placed backpacks no longer take placeable blocks (Ian, 28 Nov 2026). They hold items that can't be placed, such as ingots, tools, food and coins. Blocks go in a stockpile, a marked floor area where they stack as real blocks you can see, or in a storehouse block that holds one kind per cell. A town's timber, stone and ore is what sits in its stockpiles, so a rich town looks rich and a raid can carry off what's on the ground. Player inventories, and the backpack you wear, still carry blocks. Exile Core owns stockpiles and storehouses, so they work without a village, and Commons reads them as a town's stock (see Storage rules on the Design tab).
 
 How AE2, Create vaults and other storage hold blocks is being settled with the main plan thread. The proposal: they reach blocks only through a stockpile (an AE2 storage bus or a Create funnel on it), so blocks always take space somewhere.
 

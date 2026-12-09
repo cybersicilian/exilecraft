@@ -1,0 +1,22 @@
+# each species' verb (its gift) and price, by species id (characters/species.json)
+[species]
+human.verb=hand+three smallfolk.verb=croucher+half smallfolk.price=roast+no wrought.verb=lungs+gear wrought.price=anvil+wave
+mosskin.verb=sapling+sun mosskin.price=log+flame tidekin.verb=great_fish+bubbly tidekin.price=fish+sun
+starborn.verb=star_big+wing starborn.price=jumper+wind duskfolk.verb=cave_mouth+eye duskfolk.price=sun+down
+cinderborn.verb=ember_pile+shield cinderborn.price=fire+drop graven.verb=column+shield graven.price=greaves+down
+shardborn.verb=crystal+mana shardborn.price=crystal_cluster+eye deep_one.verb=wave+people deep_one.price=fish+eye
+kobold.verb=cave_mouth+people kobold.price=picked_lock+speech umvuthana.verb=tree+people umvuthana.price=cloak+question
+piglin.verb=ember_pile+people piglin.price=ember_pile+alert endling.verb=arch_portal+people endling.price=cloak+ghost
+illager.verb=axe+people illager.price=bandit+no grimalkin.verb=warding_heart+paw grimalkin.price=cuirass+paw
+aerieborn.verb=hang_glider+wing aerieborn.price=feathers+bone marshling.verb=frog+up marshling.price=frog+slow
+aurochs.verb=bull+burst aurochs.price=helm+no coilkin.verb=rope_coil+chain coilkin.price=greaves+no
+drakekin.verb=fang+flame drakekin.price=thermometer_cold+snow mantlefolk.verb=arm+plus mantlefolk.price=cuirass+no
+myrmid.verb=beetle+pick myrmid.price=metronome+lock barrowkin.verb=empty_bowl+check barrowkin.price=brew_flask+no
+gravewoken.verb=skull+heart gravewoken.price=bandage+no smokeborn.verb=bandaged_heart+flame smokeborn.price=candle+down
+fellborn.verb=vial+blood fellborn.price=vial+venom fenhulk.verb=needle_thread+heart fenhulk.price=empty_bowl+loop
+torfolk.verb=tower+up torfolk.price=door+no scentfolk.verb=nose+magnify scentfolk.price=storm_cloud+alert
+runehand.verb=rune+hand runehand.price=runed_tome+no
+shellback.verb=round_shield+arrow shellback.price=footprints+down sporeling.verb=spore_cloud+eye sporeling.price=mushroom+sun
+floekin.verb=snowpile+shield floekin.price=snowman+sun capran.verb=platform_stairs+up capran.price=war_horn+ear
+ursan.verb=sleeper+heart ursan.price=empty_bowl+two gnawling.verb=silverfish+people gnawling.price=bandage+fume
+possumkin.verb=open_coffin+eye possumkin.price=palm+burst ringtail.verb=big_paw+haste ringtail.price=sun+slow

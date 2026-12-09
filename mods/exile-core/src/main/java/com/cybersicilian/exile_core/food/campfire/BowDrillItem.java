@@ -6,7 +6,11 @@ import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
 import net.minecraft.advancements.CriteriaTriggers;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -43,6 +47,8 @@ import net.minecraft.world.phys.Vec3;
  * Campfires are placed cold. Hold use and draw the bow for a couple of seconds: smoke curls from the spot, and at the
  * end the tinder catches or it doesn't. The chance grows with Cooking (the campfire is the first kitchen); damp air
  * halves it, and rain on an open spot makes it hopeless. Each draw spends calories and wears the cord, lit or not.
+ * A fire laid by other means (a pit kiln, a kiln, a charcoal pile) registers a {@link Hearth}, so the drill lights it by
+ * the same draw and roll as a campfire (#2551) and the hearth only says what catching means.
  */
 public final class BowDrillItem extends Item {
     /** One full draw, in ticks. */
@@ -54,9 +60,34 @@ public final class BowDrillItem extends Item {
 
     /**
      * Where a draw would catch: {@code pos} is lit in place when {@code inPlace} (a campfire, candle or candle cake),
-     * otherwise fire is placed there. {@code origin} is where the smoke and embers rise from.
+     * otherwise fire is placed there. {@code origin} is where the smoke and embers rise from. A {@code hearth} spark is
+     * aimed at {@code face} of the hearth's block {@code pos}.
      */
-    record Spark(BlockPos pos, boolean inPlace, Vec3 origin) {}
+    record Spark(BlockPos pos, boolean inPlace, Vec3 origin, @Nullable Hearth hearth, Direction face) {}
+
+    /**
+     * A fire laid by other means that the drill lights by its draw: a pit kiln, a kiln hatch, a charcoal pile. The
+     * block takes the drill's use past its own ({@code ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION}), so the
+     * draw runs here and the roll is the campfire's.
+     */
+    public interface Hearth {
+        /**
+         * True when a draw at {@code face} of {@code pos} would light this hearth. Asked on both sides every tick of the
+         * draw, so it reads only the block state the client has.
+         */
+        boolean aimed(Level level, BlockPos pos, BlockState state, Direction face);
+
+        /**
+         * The tinder caught: light it (the hearth gives its own reasons when it can't, such as a gap in a kiln's lining).
+         * False hands the spark back, and the drill sets fire against the face as flint and steel would.
+         */
+        boolean light(ServerPlayer player, BlockPos pos);
+    }
+
+    private static final List<Hearth> HEARTHS = new CopyOnWriteArrayList<>();
+
+    /** Adds a fire the drill lights by its draw (at mod construction). */
+    public static void hearth(Hearth hearth) { HEARTHS.add(hearth); }
 
     /** Blocks the drill lights in place, flint-and-steel's list: unlit, dry campfires, candles and candle cakes. */
     static boolean lightable(BlockState state) {
@@ -108,7 +139,8 @@ public final class BowDrillItem extends Item {
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
-        boolean wet = Sky.precipitating(level, pos);
+        // Foraging's Tinder: dry tinder catches in the rain as in the dry
+        boolean wet = Sky.precipitating(level, pos) && !com.cybersicilian.exile_core.skills.ForagePerks.tinder(player);
         boolean open = CampWeather.openSky(level, pos);
         double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
         if (player.getRandom().nextDouble() < chance) {
@@ -126,6 +158,13 @@ public final class BowDrillItem extends Item {
     /** The tinder caught: light the block in place, or set fire as flint and steel does. */
     private static void ignite(Level level, ServerPlayer player, Spark spark, ItemStack stack) {
         BlockPos pos = spark.pos();
+        if (spark.hearth() != null) {
+            if (spark.hearth().light(player, pos)) return;
+            BlockPos beside = pos.relative(spark.face());
+            if (!BaseFireBlock.canBePlacedAt(level, beside, player.getDirection())) return;
+            spark = new Spark(beside, false, spark.origin(), null, spark.face());
+            pos = beside;
+        }
         if (spark.inPlace()) {
             BlockState state = level.getBlockState(pos);
             level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
@@ -170,9 +209,14 @@ public final class BowDrillItem extends Item {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
         if (hit.getType() != HitResult.Type.BLOCK) return null;
         BlockPos pos = hit.getBlockPos();
-        if (lightable(level.getBlockState(pos))) return new Spark(pos, true, Vec3.atBottomCenterOf(pos).add(0, 0.3, 0));
-        BlockPos beside = pos.relative(hit.getDirection());
+        BlockState state = level.getBlockState(pos);
+        Direction face = hit.getDirection();
+        for (Hearth hearth : HEARTHS) {
+            if (hearth.aimed(level, pos, state, face)) return new Spark(pos, true, hit.getLocation(), hearth, face);
+        }
+        if (lightable(state)) return new Spark(pos, true, Vec3.atBottomCenterOf(pos).add(0, 0.3, 0), null, face);
+        BlockPos beside = pos.relative(face);
         if (!BaseFireBlock.canBePlacedAt(level, beside, player.getDirection())) return null;
-        return new Spark(beside, false, hit.getLocation());
+        return new Spark(beside, false, hit.getLocation(), null, face);
     }
 }

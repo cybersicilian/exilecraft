@@ -361,7 +361,7 @@ public abstract class Quest {
             if (!pUuid.equals(uuid)) {
                ServerPlayer p = player.getServer().getPlayerList().getPlayer(pUuid);
                if (p != null) {
-                  members.add(new PartyMemberInfo(p.getName().getString(), p.getHealth(), p.getMaxHealth(), this.faintedPlayers.containsKey(pUuid)));
+                  members.add(new PartyMemberInfo(p.getDisplayName().getString(), p.getHealth(), p.getMaxHealth(), this.faintedPlayers.containsKey(pUuid)));
                }
             }
          }

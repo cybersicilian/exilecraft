@@ -1,6 +1,7 @@
 {
   "skill": "vandalism",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Vandalism. The dungeon's cleaning staff hate you specifically.",
   "trained_by": "smashing pots, barrels, windows and furniture in structures you didn't build",
   "stations": "None",
@@ -11,13 +12,10 @@
   "bonuses": [
     {
       "stat": "vandalism.loot_smashed_pots",
-      "at99": 0.3,
-      "text": "loot from smashed pots and crates"
-    },
-    {
-      "stat": "vandalism.tools_wear_slower",
-      "at99": 0.3,
-      "text": "tools wear slower on structure blocks"
+      "at99": 1.0,
+      "text": "chance of one more drop from pots, crates and windows you smash",
+      "kind": "drops",
+      "blocks": "#exile_core:niche/breakables"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "brick_through_the_window",
           "name": "Brick Through the Window",
           "text": "a thrown rock or egg shatters glass loudly and draws mobs there",
-          "level": 15
+          "level": 5,
+          "needs": "a rock or egg",
+          "how": "Throw a rock or egg at glass to shatter it loudly and draw mobs there."
         },
         {
           "id": "tip_over",
           "name": "Tip Over",
           "text": "shove a bookshelf, barrel or crate onto a foe to pin it",
-          "level": 30
+          "level": 25,
+          "needs": "a bookshelf, barrel or crate",
+          "how": "Shove a bookshelf, barrel or crate onto a foe to pin it."
         },
         {
           "id": "tag",
           "name": "Tag",
           "text": "paint a mark on any wall that only your group sees, as a waypoint",
-          "level": 50
+          "level": 40,
+          "needs": "paint",
+          "how": "Paint a mark on any wall that only your group sees, as a waypoint."
         },
         {
           "id": "demolition_derby",
           "name": "Demolition Derby",
           "text": "a mount or cart you drive smashes crates and fences",
-          "level": 70
+          "level": 65,
+          "needs": "a mount or cart",
+          "how": "Works by itself: a mount or cart you drive smashes crates and fences."
         },
         {
           "id": "bull_in_a_china_shop",
           "name": "Bull in a China Shop",
           "text": "sprint through a room and every pot and pane you touch breaks, each one healing you a little",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Sprint through a room and every pot and pane you touch breaks, healing you a little."
         }
       ]
     }

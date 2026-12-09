@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.implant;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.ImplantSpec;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -38,14 +39,14 @@ public final class ImplantEvents {
     private static boolean fitFrame(ServerPlayer player) {
         boolean fitted = Implants.fitFrame(player);
         if (fitted) player.playNotifySound(SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
-        else Cue.no(player);   // a frame is already fitted
+        else Cue.no(player, Why.DONE);   // a frame is already fitted
         return fitted;
     }
 
     private static boolean install(ServerPlayer player, ImplantSpec spec) {
         BodyPart part = Implants.placement(player, spec).orElse(null);
         if (part == null) {
-            Cue.no(player);   // no free place on the body (or none it fits); the body figure in the Ledger shows which
+            Cue.no(player, Why.FULL);   // no free place on the body (or none it fits); the body figure in the Ledger shows which
             return false;
         }
         Implants.install(player, part, spec);
@@ -55,7 +56,10 @@ public final class ImplantEvents {
 
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) Implants.apply(p);
+        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
+            Implants.apply(p);
+            CelestechImplants.tick(p);   // CelesTech's implants weaken with a hurt limb too (#939)
+        }
     }
 
     /** A new login or respawn entity has no transient modifiers yet; write them without waiting a second. */

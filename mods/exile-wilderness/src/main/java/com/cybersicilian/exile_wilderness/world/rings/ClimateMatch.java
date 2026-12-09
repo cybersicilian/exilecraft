@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  * How far apart two biomes' places in the world are, so a stand-in fits the climate and the ground of the biome it
@@ -55,7 +57,7 @@ public final class ClimateMatch {
      * fraction, plus a small floor), at most {@code max}. A caller picks among them per region so neighbouring regions
      * vary without leaving the climate. Empty when there are no candidates.
      */
-    public static <T> List<T> nearest(Niche original, Collection<T> candidates, java.util.function.Function<T, Niche> niche,
+    public static <T> List<T> nearest(Niche original, Collection<T> candidates, Function<T, Niche> niche,
                                       int max, double slack) {
         record Scored<T>(T value, double d) {
         }
@@ -83,18 +85,29 @@ public final class ClimateMatch {
      * {@code max}: the biomes that may share its climate slot (docs/biome-expansion.md). Unlike
      * {@link #nearest}, the limit is absolute, so the original itself (distance 0) doesn't shut its neighbours out.
      */
-    public static <T> List<T> within(Niche original, Collection<T> candidates, java.util.function.Function<T, Niche> niche,
+    public static <T> List<T> within(Niche original, Collection<T> candidates, Function<T, Niche> niche,
                                      double reach, int max) {
-        record Scored<T>(T value, double d) {
+        return within(original, candidates, niche, reach, max, c -> false);
+    }
+
+    /**
+     * As above, but the candidates {@code first} accepts take their places before the rest, nearest first among
+     * themselves. A palette-only biome (#1654) is placed by sharing alone, while a candidate the climate map never
+     * showed is judged on its own climate (doubled, {@link #distance}), so a rare biome with the slot's very
+     * temperature and rainfall scores 0 and would always beat it (#1659).
+     */
+    public static <T> List<T> within(Niche original, Collection<T> candidates, Function<T, Niche> niche,
+                                     double reach, int max, Predicate<T> first) {
+        record Scored<T>(T value, double d, boolean first) {
         }
         List<Scored<T>> scored = new ArrayList<>();
         for (T c : candidates) {
             double d = distance(original, niche.apply(c));
             if (d <= reach) {
-                scored.add(new Scored<>(c, d));
+                scored.add(new Scored<>(c, d, first.test(c)));
             }
         }
-        scored.sort(Comparator.comparingDouble(Scored::d));
+        scored.sort(Comparator.comparing((Scored<T> s) -> !s.first()).thenComparingDouble(Scored::d));
         List<T> out = new ArrayList<>();
         for (int i = 0; i < scored.size() && out.size() < max; i++) {
             out.add(scored.get(i).value());

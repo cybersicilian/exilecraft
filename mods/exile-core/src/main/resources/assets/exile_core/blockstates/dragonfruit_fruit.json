@@ -1,0 +1,249 @@
+{
+  "_comment": "PLACEHOLDER art (#2521): drawn by tools/textures/orchard_placeholders.py until the HC2 orchard's own art lands (#2770)",
+  "multipart": [
+    {
+      "when": {
+        "age": 0,
+        "is_offset": false
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age0"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age0",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age0",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age0",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 1,
+        "is_offset": false
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age1"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age1",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age1",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 2,
+        "is_offset": false
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age2"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age2",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age2",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age2",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 3,
+        "is_offset": false
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_a"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_a",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_a",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_a",
+          "y": 270
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_b"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_b",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_b",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_b",
+          "y": 270
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_c"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_c",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_c",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_age3_c",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 0,
+        "is_offset": true
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age0"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 1,
+        "is_offset": true
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age1"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 2,
+        "is_offset": true
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age2"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "age": 3,
+        "is_offset": true
+      },
+      "apply": [
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_a"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+          "y": 270
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_b"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+          "y": 270
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_c"
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+          "y": 90
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+          "y": 180
+        },
+        {
+          "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

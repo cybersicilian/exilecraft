@@ -18,18 +18,18 @@
     },
     {
       "id": "create_ltab:potion_of_luck",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_ltab:potion_of_luck_lore",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
-      "id": "exile_frontier:abbot_core",
+      "id": "exile_frontier:air_lure",
       "act": 9,
-      "change": "hook"
+      "change": "recipe"
     },
     {
       "id": "exile_frontier:ascent_gate",
@@ -37,8 +37,23 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:bell_jack",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bell_mould",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:bell_shard",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bell_spout",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -57,6 +72,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:casting_ladle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:chiseled_forge_stone",
       "act": 5,
       "change": "keep"
@@ -70,6 +90,11 @@
       "id": "exile_frontier:cinderite_ingot",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:clotted_gel",
+      "act": 1,
+      "change": "loot"
     },
     {
       "id": "exile_frontier:cobbled_forge_stone",
@@ -143,6 +168,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:cured_slime_binding",
+      "act": 1,
+      "change": "loot"
+    },
+    {
       "id": "exile_frontier:cut_forge_stone",
       "act": 5,
       "change": "keep"
@@ -150,6 +180,16 @@
     {
       "id": "exile_frontier:cut_foundry_stone",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:depleted_resonance_cluster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:depleted_resonance_crystal",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -161,6 +201,11 @@
       "id": "exile_frontier:egress_stone",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:foreman_core",
+      "act": 9,
+      "change": "hook"
     },
     {
       "id": "exile_frontier:forge_brick_slab",
@@ -293,6 +338,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:harrier_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
@@ -333,9 +383,19 @@
       "change": "recipe"
     },
     {
-      "id": "exile_frontier:loom_core",
+      "id": "exile_frontier:leviathan_core",
       "act": 9,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:lodestar",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:moonhorn",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:mossy_forge_bricks",
@@ -393,6 +453,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:queens_pipe",
+      "act": 2,
+      "change": "loot"
+    },
+    {
       "id": "exile_frontier:reckoning_board",
       "act": 0,
       "change": "hide"
@@ -413,9 +478,19 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:ringed_horn",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:scorchsteel_ingot",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:selenarch_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:sinking_sand",
@@ -438,6 +513,13 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:starlit_lens",
+      "act": 10,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 75
+    },
+    {
       "id": "exile_frontier:storm_lens",
       "act": 5,
       "change": "recipe"
@@ -458,9 +540,10 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:walker_core",
-      "act": 9,
-      "change": "hook"
+      "id": "exile_frontier:uncapping_knife",
+      "act": 2,
+      "change": "recipe",
+      "station": "exile:crafting_stump"
     },
     {
       "id": "exile_frontier:ziggurat_seal",

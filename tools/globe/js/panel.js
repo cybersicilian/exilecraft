@@ -78,6 +78,7 @@ export function renderReadout(table, info, world) {
     ['Biome', biomeText(world, s.biome)],
     s.biome && ['Climate', `<span class="mono">T ${s.biome.temperature.toFixed(2)} · downfall ${s.biome.downfall.toFixed(2)}</span> · ${esc(s.biome.ground)}`],
     ['Region', s.region ? `${esc(s.region.title)} <span class="muted">· ${esc(s.region.kind)} · ${esc(s.region.voice)}</span>` : '—'],
+    s.region && s.region.levels && ['Recommended', `levels ${esc(s.region.levels.replace('-', ' to '))}`],
     s.region && s.region.peak && ['Its peak', esc(typeof s.region.peak === 'string' ? s.region.peak : s.region.peak.name || '')],
   ]);
 }
@@ -204,7 +205,7 @@ export function renderLists(world, els, onPick) {
   const { ex, places } = world;
   const ringName = (i) => (ex.rings[i] ? cap(ex.rings[i].name) : '—');
   const land = ex.regions.filter((r) => r.kind !== 'Sea').sort((a, b) => a.ring - b.ring || a.title.localeCompare(b.title));
-  listTable(els.regions, ['Region', 'Kind', 'Ring'], land, (r) => [esc(r.title), esc(r.kind), ringName(r.ring)], onPick);
+  listTable(els.regions, ['Region', 'Kind', 'Ring', 'Levels'], land, (r) => [esc(r.title), esc(r.kind), ringName(r.ring), esc(r.levels ?? '—')], onPick);
   els.regionsCount.textContent = land.length;
   const towns = places.towns.map((t) => ({ ...t, label: t.name, what: `Town · ${esc(t.tier ?? '')}` }));
   const sites = places.sites.filter((s) => s.layer !== 'structure').sort((a, b) => a.r - b.r).map((s) => ({ ...s, label: s.name, what: cap(s.layer) }));

@@ -1,6 +1,7 @@
 {
   "skill": "fishing",
   "area": "settle",
+  "importance": 3,
   "trained_by": "catching fish and crates, and the Netmender's quest fish",
   "stations": "None",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "fishing.power",
       "at99": 30,
-      "text": "fishing power"
+      "text": "fishing power",
+      "kind": "custom"
     },
     {
       "stat": "fishing.bite_speed",
       "at99": 0.3,
-      "text": "faster bites"
+      "text": "faster bites",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -25,12 +28,20 @@
       "text": "river and lake fish"
     },
     {
+      "level": 10,
+      "text": "cave fish in the dark pools underground"
+    },
+    {
       "level": 15,
       "text": "bait from Create mixers"
     },
     {
+      "level": 20,
+      "text": "sky fish in the Welkin's island lakes"
+    },
+    {
       "level": 30,
-      "text": "sea and deep-water fish"
+      "text": "sea fish"
     },
     {
       "level": 45,
@@ -58,31 +69,41 @@
           "id": "fly_casting",
           "name": "Fly Casting",
           "text": "cast to a spot you can see and choose which fish to target",
-          "level": 15
+          "level": 5,
+          "needs": "a fishing rod",
+          "how": "Look at a spot of water and cast; hold a fish you've caught in your other hand to favour it."
         },
         {
           "id": "lure_making",
           "name": "Lure Making",
           "text": "tie lures that need no bait",
-          "level": 30
+          "level": 25,
+          "needs": "a fishing rod",
+          "how": "Make a lure and put it in the rod's bait slot."
         },
         {
           "id": "trophy_mounts",
           "name": "Trophy Mounts",
           "text": "mount a catch as furniture that counts for room value",
-          "level": 50
+          "level": 40,
+          "needs": "a fish display",
+          "how": "Place a fish display and mount a catch on it."
         },
         {
           "id": "night_lines",
           "name": "Night Lines",
           "text": "set lines overnight and check them in the morning",
-          "level": 70
+          "level": 65,
+          "needs": "a baited rod and a rod holder",
+          "how": "Set a baited rod in a rod holder on the bank and collect the catch in the morning."
         },
         {
           "id": "legend_seeker",
           "name": "Legend Seeker",
           "text": "legendary fish leave signs you can track on the map",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: legendary fish show ripples on their water, and a catch marks the deep ocean on maps you carry."
         }
       ]
     },
@@ -94,25 +115,33 @@
           "id": "cast_net",
           "name": "Cast Net",
           "text": "throw a net over a school of small fish",
-          "level": 15
+          "level": 5,
+          "needs": "a fishing net",
+          "how": "Place a fishing net on the water."
         },
         {
           "id": "salvage_hook",
           "name": "Salvage Hook",
           "text": "fish up anything dropped or lost in water, your own things included",
-          "level": 30
+          "level": 25,
+          "needs": "a fishing rod",
+          "how": "Catch a fish and it also brings up items lying in the water within 3 blocks of the hook."
         },
         {
           "id": "fish_traps",
           "name": "Fish Traps",
           "text": "passive traps, which slowly thin the local stock",
-          "level": 50
+          "level": 40,
+          "needs": "a fishing net set on a contraption",
+          "how": "Set a net on a contraption and leave it at rest: it fishes alone and thins the local stock."
         },
         {
           "id": "clean_gut",
           "name": "Clean Gut",
           "text": "every fish also gives fish meal and oil",
-          "level": 70
+          "level": 65,
+          "needs": "a fishing rod",
+          "how": "Catch a fish and you also get fish meal and oil."
         }
       ]
     },
@@ -124,31 +153,41 @@
           "id": "sea_legs",
           "name": "Sea Legs",
           "text": "fish from a moving boat",
-          "level": 15
+          "level": 5,
+          "needs": "a fishing rod",
+          "how": "Cast from a boat under way; without this the line snaps."
         },
         {
           "id": "tide_reader",
           "name": "Tide Reader",
           "text": "the Ledger shows the best hours to fish",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Open the Fishing page of the Ledger to see the best hours."
         },
         {
           "id": "cold_water",
           "name": "Cold Water",
-          "text": "fish through ice",
-          "level": 50
+          "text": "the permafrost hook chills the water so cold-water fish bite",
+          "level": 40,
+          "needs": "a fishing rod and a permafrost hook",
+          "how": "Clip the permafrost hook on your rod and cast: it chills the water so cold-water fish bite."
         },
         {
           "id": "wreck_diver",
           "name": "Wreck Diver",
           "text": "crates from shipwreck tables",
-          "level": 70
+          "level": 65,
+          "needs": "a fishing rod",
+          "how": "Reel in a crate and it also brings up a roll from the shipwreck tables."
         },
         {
           "id": "abyssal",
           "name": "Abyssal",
           "text": "fish the Reaches' strange fluids",
-          "level": 90
+          "level": 90,
+          "needs": "a fishing rod",
+          "how": "Cast into the strange fluid of the Reaches."
         }
       ]
     }

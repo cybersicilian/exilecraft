@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:vibration_bow",
+  "act": 6,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "deeperdarker:warden_carapace"
+    },
+    {
+      "item": "minecraft:sculk_sensor"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ]
+}

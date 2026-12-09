@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:frostmaw_tusk",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:broad_axe_head",
+    "tconstruct:tool_handle",
+    "tconstruct:pick_head",
+    "tconstruct:tough_binding"
+  ],
+  "fittings": [
+    {
+      "item": "tconstruct:cobalt_ingot"
+    },
+    {
+      "item": "exile_frontier:cinderite_ingot"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ]
+}

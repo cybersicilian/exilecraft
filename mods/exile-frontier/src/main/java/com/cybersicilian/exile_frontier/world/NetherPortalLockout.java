@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.world;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.Set;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,7 +46,7 @@ public final class NetherPortalLockout {
         event.setUseItem(TriState.FALSE);
         if (event.getEntity() instanceof ServerPlayer player) {
             Direction face = event.getFace();
-            Cue.no(player, face == null ? event.getPos() : event.getPos().relative(face)); // where the portal would be
+            Cue.no(player, face == null ? event.getPos() : event.getPos().relative(face), Why.PLACE); // where the portal would be
         }
     }
 

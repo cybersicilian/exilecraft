@@ -1,0 +1,11 @@
+{
+  "handler": "visit",
+  "place": "district:woodlot",
+  "leisure": true,
+  "priority": 5,
+  "priority_random": 20,
+  "reoccur_ticks": 2400,
+  "linger_ticks": 160,
+  "range": 6,
+  "icon": "minecraft:oak_sapling"
+}

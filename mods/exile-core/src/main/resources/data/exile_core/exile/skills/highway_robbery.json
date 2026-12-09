@@ -1,6 +1,7 @@
 {
   "skill": "highway_robbery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Highway Robbery. Stand and deliver. Please.",
   "trained_by": "holding up travellers on the road with a drawn weapon",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "highway_robbery.cargo_handed_over",
       "at99": 0.3,
-      "text": "cargo handed over"
-    },
-    {
-      "stat": "highway_robbery.grudge_standing_lost",
-      "at99": 0.3,
-      "text": "less grudge and standing lost for a robbery without blood"
+      "text": "cargo handed over",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "lie_in_wait",
           "name": "Lie in Wait",
           "text": "crouched by a road, you hear caravans coming from 64 blocks",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Crouch beside a road to hear caravans coming from 64 blocks."
         },
         {
           "id": "spook_the_horses",
           "name": "Spook the Horses",
           "text": "a shot over a caravan scatters its pack animals and their loads",
-          "level": 30
+          "level": 25,
+          "needs": "a bow or gun",
+          "how": "Shoot over a caravan to scatter its pack animals and their loads."
         },
         {
           "id": "toll_collector",
           "name": "Toll Collector",
           "text": "put up your own toll sign on a road; caravans pay a little rather than risk it",
-          "level": 50
+          "level": 40,
+          "needs": "a toll sign",
+          "how": "Put up your own toll sign on a road; caravans pay a little."
         },
         {
           "id": "over_the_hedge",
           "name": "Over the Hedge",
           "text": "a pursuing escort loses your trail once you leave the road",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a pursuing escort loses your trail once you leave the road."
         },
         {
           "id": "legend_of_the_road",
           "name": "Legend of the Road",
           "text": "your mask gets a name in the rumours; that region's caravans hand over without a fight, but ride with twice the escort",
-          "level": 90
+          "level": 90,
+          "needs": "a mask",
+          "how": "Wear your mask; that region's caravans hand over without a fight but ride with twice the escort."
         }
       ]
     }

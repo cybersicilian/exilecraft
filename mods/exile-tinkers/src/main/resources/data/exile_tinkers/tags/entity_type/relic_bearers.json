@@ -15,6 +15,10 @@
     {
       "id": "exile_frontier:gale_orrery",
       "required": false
+    },
+    {
+      "id": "exile_frontier:selenarch",
+      "required": false
     }
   ]
 }

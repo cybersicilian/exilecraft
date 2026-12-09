@@ -1,0 +1,625 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.exile_frontier.thrummother_drone",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "drone_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "drone_body",
+          "pivot": [
+            0,
+            5,
+            0
+          ],
+          "parent": "drone_root",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                2,
+                -4
+              ],
+              "size": [
+                6,
+                6,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                3,
+                -4.5
+              ],
+              "size": [
+                4,
+                5,
+                9
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_head",
+          "pivot": [
+            0,
+            5,
+            -4
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                3,
+                -7
+              ],
+              "size": [
+                4,
+                4,
+                3
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.5,
+                4,
+                -7.5
+              ],
+              "size": [
+                3,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_eyes",
+          "pivot": [
+            0,
+            5,
+            -6
+          ],
+          "parent": "drone_head",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                4,
+                -7.5
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                1.5,
+                4,
+                -7.5
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_abdomen",
+          "pivot": [
+            0,
+            4.5,
+            4
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                2,
+                4
+              ],
+              "size": [
+                5,
+                5,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                3,
+                9.5
+              ],
+              "size": [
+                4,
+                3,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_band",
+          "pivot": [
+            0,
+            4.5,
+            4
+          ],
+          "parent": "drone_abdomen",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                2,
+                5
+              ],
+              "size": [
+                5,
+                5,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_stinger",
+          "pivot": [
+            0,
+            4.5,
+            10
+          ],
+          "parent": "drone_abdomen",
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                4,
+                10
+              ],
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_wax",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                8,
+                -2.5
+              ],
+              "size": [
+                4,
+                1,
+                5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_wing_l",
+          "pivot": [
+            2.5,
+            7,
+            0
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                2.5,
+                7,
+                -1
+              ],
+              "size": [
+                6,
+                0.5,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                8.5,
+                7,
+                0
+              ],
+              "size": [
+                1,
+                0.5,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_wing_r",
+          "pivot": [
+            -2.5,
+            7,
+            0
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                -8.5,
+                7,
+                -1
+              ],
+              "size": [
+                6,
+                0.5,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -9.5,
+                7,
+                0
+              ],
+              "size": [
+                1,
+                0.5,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_veins_l",
+          "pivot": [
+            2.5,
+            7,
+            0
+          ],
+          "parent": "drone_wing_l",
+          "cubes": [
+            {
+              "origin": [
+                3,
+                7.5,
+                0
+              ],
+              "size": [
+                5.5,
+                0.5,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_veins_r",
+          "pivot": [
+            -2.5,
+            7,
+            0
+          ],
+          "parent": "drone_wing_r",
+          "cubes": [
+            {
+              "origin": [
+                -8.5,
+                7.5,
+                0
+              ],
+              "size": [
+                5.5,
+                0.5,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drone_legs",
+          "pivot": [
+            0,
+            2,
+            0
+          ],
+          "parent": "drone_body",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                1,
+                -2
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                -2.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                1,
+                0
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                -0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                1,
+                2
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                1.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                1,
+                -2
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                0,
+                -2.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                1,
+                0
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                0,
+                -0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                1,
+                2
+              ],
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                0,
+                1.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

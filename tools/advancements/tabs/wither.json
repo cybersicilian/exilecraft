@@ -10,6 +10,15 @@
     "survive": "The beacon takes the Wither's Nether Star, so the step is Act 8's: ender_dragon/beacon.",
     "settle": "Essence seeds take the star too (the infusion altar), so the step is Act 8's: ender_dragon/essence_seeds."
   },
+  "signature": {
+    "node": "processor",
+    "type": "purity",
+    "challenge": "The process fails unless the room is clean: the inscriber prints processors only inside a sealed, filtered clean room.",
+    "keystones": [
+      "ae2:inscriber",
+      "ae2:silicon"
+    ]
+  },
   "nodes": {
     "heart_of_the_deep": {
       "pillar": "fight",
@@ -198,7 +207,7 @@
     "processor": {
       "pillar": "make",
       "parent": "silicon",
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "ae2:logic_processor",
       "title": "Printed in a clean room",
       "description": "The inscriber presses a circuit into silicon, and a speck of dust ruins it. In a sealed room, filtered and lined, the prints come out whole.",

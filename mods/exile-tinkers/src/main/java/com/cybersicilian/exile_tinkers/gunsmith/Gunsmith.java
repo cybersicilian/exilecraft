@@ -21,6 +21,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import slimeknights.tconstruct.library.tools.part.PartCastItem;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 import slimeknights.tconstruct.tools.stats.HandleMaterialStats;
 import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
@@ -32,7 +33,8 @@ import slimeknights.tconstruct.tools.stats.StatlessMaterialStats;
  * at the gunsmith's vise ({@code vise/}). Each part may be made to a form ({@link GunForms}, docs/gun-forms.md): the
  * lock's form is the gun's house, and the forms' effects change every shot. The parts:
  * <ul>
- *   <li>{@link #BARREL}: head stats, any metal; forged and bored at the anvil (forging row {@code gun_barrel}).</li>
+ *   <li>{@link #BARREL}: head stats, any metal; forged and bored at the anvil (forging row {@code gun_barrel}), or cast
+ *   as a blank in the smeltery ({@link #BARREL_SAND_CAST}, {@link #BARREL_CAST}) and finished on the anvil.</li>
  *   <li>{@link #LOCK}: binding; forged small at the anvil (row {@code gun_lock}).</li>
  *   <li>{@link #STOCK}: handle stats, wood or bone; carved on the carving block (row {@code gun_stock}).</li>
  * </ul>
@@ -46,6 +48,15 @@ public final class Gunsmith {
 
     public static final DeferredItem<ToolPartItem> BARREL = ITEMS.register("gun_barrel",
             () -> new ToolPartItem(new Item.Properties(), HeadMaterialStats.ID));
+    /**
+     * The barrel's smeltery casts (#493): a sand cast pressed from a barrel on a sand or red sand blank (single use, Act 1)
+     * and a gold cast poured round one (reusable, Act 2). A barrel poured in a forging metal comes off as a blank for
+     * the anvil, where it is drawn out and bored ({@code forge/CastBlank}, row {@code gun_barrel}).
+     */
+    public static final DeferredItem<PartCastItem> BARREL_SAND_CAST = ITEMS.register("gun_barrel_sand_cast",
+            () -> new PartCastItem(new Item.Properties(), BARREL));
+    public static final DeferredItem<PartCastItem> BARREL_CAST = ITEMS.register("gun_barrel_cast",
+            () -> new PartCastItem(new Item.Properties(), BARREL));
     public static final DeferredItem<ToolPartItem> LOCK = ITEMS.register("gun_lock",
             () -> new ToolPartItem(new Item.Properties(), StatlessMaterialStats.BINDING.getIdentifier()));
     public static final DeferredItem<ToolPartItem> STOCK = ITEMS.register("gun_stock",
@@ -70,6 +81,7 @@ public final class Gunsmith {
             e.addListener(GunForms.INSTANCE);
         });
         ShotMemory.register();
+        GunsmithPerks.init();
         com.cybersicilian.exile_tinkers.modifier.GunHats.register();
         Salvage.register(modBus);
         if (ModList.get().isLoaded("irons_artifice")) {

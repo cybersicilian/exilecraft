@@ -2,14 +2,6 @@
   "bucket": "tide:catfish_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/warm",
-        "#exile_frontier:fishing/arid",
-        "#exile_frontier:fishing/wet"
-      ]
-    },
-    {
       "type": "tide:seasons",
       "seasons": [
         "spring",
@@ -42,6 +34,14 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/warm",
+        "#exile_frontier:fishing/arid",
+        "#exile_frontier:fishing/wet"
+      ]
     }
   ],
   "display_data": {

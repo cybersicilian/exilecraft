@@ -1,0 +1,157 @@
+package com.cybersicilian.exile_legends.realm;
+
+import com.cybersicilian.exile.rules.calendar.Reckoning;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
+import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.model.Site;
+import com.cybersicilian.exile.rules.realm.world.LandSurvey;
+import com.cybersicilian.exile.rules.sim.Prehistory;
+import com.cybersicilian.exile.rules.sim.SimService;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.calendar.CalendarEvents;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_core.sim.SimEvents;
+import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.world.ChronicleData;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
+/**
+ * The live world turn (docs/realms.md R4, #1423): each season the calendar passes is reported to the simulation, which
+ * turns the off-screen world on it; what comes back is told into the Chronicle by the calendar (where townsfolk pick it
+ * up as rumours, {@link RealmRumours}), and each hamlet it founded waits to be raised ({@link RealmHamlets}). A world
+ * without a history, or without a simulation, never turns.
+ */
+final class RealmSeasons {
+    /** Salience a season's event needs to be told. Lower than the history's: in play, a new hamlet is news. */
+    static final int TOLD = 30;
+    /** Salience past which a line is major. */
+    private static final int MAJOR = 80;
+    /** Seasons reported in one day at most, so a world far behind its calendar catches up without a flood. */
+    private static final int CATCH_UP = 4;
+    /** Blocks from a town's centre within which a player makes its siege an on-screen one. */
+    private static final double NEAR = 2.0 * SettlementData.TOWN_RADIUS;
+
+    /** The records the next season begins from, and the teller that has heard every season since. */
+    private static Optional<RealmState> opened = Optional.empty();
+    private static Prehistory.Teller teller;
+
+    private RealmSeasons() {}
+
+    static void init() {
+        CalendarEvents.register(RealmSeasons::dayTurned);
+        SimEvents.register(new SimEvents.Listener() {
+            @Override
+            public void opened(MinecraftServer server, SimService.Opened o) {
+                opened = Optional.of(o.state());
+                teller = null;
+            }
+
+            @Override
+            public void season(MinecraftServer server, SimService.Season s) {
+                told(server, s);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            opened = Optional.empty();
+            teller = null;
+        });
+    }
+
+    private static void dayTurned(MinecraftServer server, long day) {
+        turnTo(server, day, CATCH_UP);
+    }
+
+    /**
+     * Reports the seasons the calendar has passed since the last one reported, at most {@code most}; how many. Turns
+     * wait in the link's outbox while the simulation is out of reach.
+     */
+    static int turnTo(MinecraftServer server, long day, int most) {
+        SimService sim = ExileServices.sim();
+        Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages();
+        if (ages.isEmpty() || RealmData.get(server).made().isEmpty() || sim.records().isEmpty()) return 0;
+        int due = ages.get().turnOn(WorldCalendar.reckoning(), day);
+        int n = 0;
+        Optional<SimService.EconomyReport> economy = economy(server);
+        while (sim.turn() < due && n < most) {
+            if (economy.isPresent()) sim.turn(economy.get());
+            else sim.turn(Optional.<SimService.Report>empty());   // the rules' own towns while Commons runs its towns here
+            n++;
+        }
+        return n;
+    }
+
+    /**
+     * The season's towns when the database runs Commons' towns (#1845): it reads their people, treasuries, food and mood
+     * from its own economy, so the game names only the land each stands in and the towns a player is near. Empty while
+     * Commons runs its towns here, or none of them stands in a land the history surveyed.
+     */
+    static Optional<SimService.EconomyReport> economy(MinecraftServer server) {
+        Map<String, Integer> lands = new TreeMap<>();
+        Set<String> near = new TreeSet<>();
+        String overworld = Level.OVERWORLD.location().toString();
+        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+            if (!Settlement.SIMULATED.test(t.settlement) || !overworld.equals(t.dimension)) continue;
+            RealmTrade.land(server, t.settlement.id).ifPresent(l -> lands.put(t.settlement.id.toString(), l.v()));
+            BlockPos c = t.center;
+            if (server.overworld().getNearestPlayer(c.getX(), c.getY(), c.getZ(), NEAR, false) != null) {
+                near.add(t.settlement.id.toString());
+            }
+        }
+        if (lands.isEmpty()) return Optional.empty();
+        return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), lands, near,
+                RealmCompanies.report(server)));   // the players' houses and seats (#2309)
+    }
+
+    /** Forces the next season, whatever the calendar says ({@code /legends realm turn}). */
+    static boolean force(MinecraftServer server) {
+        if (RealmData.get(server).made().isEmpty() || ExileServices.sim().records().isEmpty()) return false;
+        Optional<SimService.EconomyReport> economy = economy(server);
+        if (economy.isPresent()) ExileServices.sim().turn(economy.get());
+        else ExileServices.sim().turn(Optional.<SimService.Report>empty());
+        return true;
+    }
+
+    private static void told(MinecraftServer server, SimService.Season s) {
+        RealmData data = RealmData.get(server);
+        Optional<RealmData.Made> made = data.made();
+        Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages().map(a ->
+                new Prehistory.Ages(a.before(), a.after(), a.starfall(), a.gap(), Math.min(a.told(), TOLD), a.beasts()));
+        if (made.isEmpty() || ages.isEmpty() || (teller == null && opened.isEmpty())) return;
+        LandSurvey survey = made.get().survey();
+        Reckoning reckoning = WorldCalendar.reckoning();
+        if (teller == null) {
+            SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
+                    PeopleNames.peoples(), ages.get());
+            teller = new Prehistory.Teller(opened.get(), spec, survey, ages.get(), reckoning).recall(data.titles());
+        }
+        List<Prehistory.Line> lines = teller.tell(new SimService.Past(s.turn(), s.events()));
+        data.titles(teller.titles());
+        String overworld = Level.OVERWORLD.location().toString();
+        int sea = server.overworld().getSeaLevel();
+        for (Prehistory.Line l : lines) {
+            ChronicleData.recordOn(server, l.day(), l.kind(), overworld, new BlockPos(l.at().x(), sea, l.at().z()),
+                    Map.of("line", l.text(), "place", l.place()), List.of(), l.salience() >= MAJOR);
+        }
+        for (RealmEvent e : s.events()) {
+            if (e instanceof RealmEvent.SiteMade m && m.site().kind() == Site.Kind.HAMLET) {
+                LandSurvey.Spot at = survey.at(m.site());
+                data.plan(new RealmData.Hamlet(m.site().id().v(), at.x(), at.z()));
+            }
+        }
+        ExileLegends.LOG.info("A season of the realms turned ({}): {} events, {} told, {} hamlets to raise", s.turn(),
+                s.events().size(), lines.size(), data.hamlets().size());
+    }
+}

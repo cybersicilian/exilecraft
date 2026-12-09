@@ -54,7 +54,7 @@ Key: ✓ built, ◇ designed elsewhere (named source), ✚ new in this pass.
 | 4 Foundry Keeper | ◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✚ **Obsidian-faced shield**; ◇ slimesuit | trophy ✚ **Keeper's mould** (Rogue); ◇ Create: Gunsmithing guns | ◇ Cinder wand, Ember brazier | ◇ Ember imp; ◇ Conductor's baton; ◇ Frost spire sentry (act set here); ✚ **Lute** (Bard) |
 | 5 Overworld bosses | ◇ cobalt, manyullyn, knightmetal; ◇ Cinderite (cuts Foundry stone); trophy ✚ **Slag maw**; ◇ Mowzie's Earthrend modifier (design call 2). Sentinel: ◇ hepatizon | trophy ✚ **Gale limb** | ◇ Grave lantern, Grimoire, Spellguard charm; ◇ Mowzie's Sol Visage and ice crystal modifiers (design call 2); ◇ Neo Vitae | ◇ Grave moth swarm; ◇ Grave bell sentry (act set here) |
 | 6 The Warden | ✓ **Hushed** (echo shard modifier) | ✚ **Lure arrow** (Trapper) | ◇ Lodestone staff, Mirror pendant | ◇ Stormwire drones; trophy ✚ **Sculk tine** (Bard) |
-| 7 The Wither | ◇ Starsteel spends Resonance | ✚ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
+| 7 The Wither | ◇ Starsteel spends Resonance; ✚ **Flail** | ✚ **Repeater**; ✚ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
 | 8 Ender Dragon | ✚ **Displace** (Enderite trait), on a lunge | ✚ **Displace** on an arrow | ◇ Void staff, Codex | trophy ✚ **Perch crystal** (sentry) |
 | 9 Second wave | trophy ✚ **Abbot's bore**. Sentinel: trophy ✚ **Loomed pavise** | trophy ✚ **Walker's breech** | ◇ mana implants (magic-by-act 8) | ◇ Starling |
 | 10 The four Reaches | ◇ Tensium (a stored strike). Sentinel: trophy ✚ **Escapement plate** | ◇ Fulgurium (energy weapons); trophy ✚ **Tyrant's coil** | ◇ Reach foci, Hollow seal. Healer: trophy ✚ **Choir prism** | trophy ✚ **Wyrm core** |
@@ -78,9 +78,10 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Obsidian-faced shield | 4 | Shield plating (obsidian) | A raised shield stops explosions and their knockback | Obsidian's blast-proof role, carried onto a shield |
 | Slag maw | 5 | Trophy axe or cleaver head | Hits coat a foe in slag. The third hit hardens it in place for a moment | Slag Regent (#181) |
 | Hushed | 6 | Trait (echo shard) | Kills and footsteps make no vibration: sculk, the Warden and listeners don't hear them | Gives Act 6 a gear verb (finding 1); on armour too, so the trait is one verb |
+| Flail | 7 | Exile Tinkers tool (ball, chain, haft) | Hold use to whirl it round you: each turn of the chain strikes every foe within 3 blocks, harder each turn up to a full blow; you walk slowly while it whirls | Better Combat's mace swing for the plain hit; `classtools/WhirlingModifier` (#2488) |
 | Displace | 8 | Trait (Enderite) | On a melee lunge you end up behind the target; on an arrow, the target is pulled toward you | Closes Enderite's open verb (material-roles C9) |
-| Abbot's bore | 9 | Trophy spear or war pick head | Hold a thrust to bore through a raised shield | Drill Abbot |
-| Loomed pavise | 9 | Trophy shield part | Plant the shield as a woven wall that stops projectiles for everyone behind it | Siege Loom |
+| Harrier's talon | 9 | Trophy scythe blade | Verb to set (the old Abbot's bore went with the old trio, #563) | Iron Harrier |
+| Sapper's jaw | 9 | Trophy pickaxe head | Verb to set (the old Loomed pavise went with the old trio, #563) | Sapper Leviathan |
 | Escapement plate | 10 | Trophy chest plating | Once a fight, after a heavy hit, your clock runs back three seconds: health and place | The Escapement (the Gearward) |
 
 ### Ranged, Trapper and Throwing
@@ -96,9 +97,14 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Keeper's mould | 4 | Trophy thrown head | A thrown blade sheds a molten copy that strikes a beat later and leaves a slowing puddle | Foundry Keeper's phase two, which throws copies of your tool |
 | Gale limb | 5 | Trophy bow limb | A shot loosed in mid-air throws you the other way on a gust | Gale Orrery (#181); its Gimbal still gives the wings |
 | Lure arrow | 6 | Arrow fitting (sculk sensor) | Where it lands it sounds like footsteps; sculk and blind mobs go there | Trapper; the Deep Dark's sound rules |
+| Repeater | 7 | Exile Tinkers tool (limb, grip, string: the crossbow's parts) | One slow draw loads a bolt and a magazine of four more; each shot racks the next from your ammo at once, until the magazine is spent | Tinkers' crossbow and ammo hooks; `classtools/RepeaterItem` (#2488) |
 | Wireless resupply | 7 | Core rule | With an AE2 wireless terminal worn, empty ammo slots refill from your network | `AmmoRefill`; AE2 opens at Act 7 |
-| Walker's breech | 9 | Trophy gun barrel | The round skips off the ground once, then bursts | Cannon Walker; gun plans |
+| Wrecking ball | 9 | Trophy sledge-hammer head | Verb to set (the old Walker's breech went with the old trio, #563) | Crane Foreman; gun plans |
 | Tyrant's coil | 10 | Trophy gun lock | A gun charged under lightning or at a Stormwire spire fires a beam that jumps along metal | Arc Tyrant (the Stormwire) |
+
+#### Aim
+
+Ian, 2026-12-06: ranged weapons are harder to aim until their skill is levelled, after Abiotic Factor. Each arrow, thrown weapon or gun round strays off the aimed line, in a random direction, as it leaves. The stray is drawn from a normal spread whose width follows the shooter's Archery, Throwing or Gunnery level. It starts at 6 degrees at level 1, falls along a square curve (fast at first), and reaches nothing at level 60. No stray goes past 2.5 spreads, and the weapon's own spread still applies on top. The rule is `exile.rules.AimSpread`, tested by `AimSpreadTest`; the game side is `combat/RangedAim`, which reads the shot's skill with `CombatEvents.shotSkill`. The crosshair shows the same room (#2473, `combat/client/AimSway`). While a ranged weapon is readied, four ticks stand round it at the spread's width on screen and drift on a slow wobble; they close up as the skill rises. The client learns the three levels from `combat/AimSync`.
 
 ### Magic and Healer
 
@@ -125,9 +131,9 @@ its own verb:
 | Lute | 4 | Exile Tinkers instrument (body, steel strings) | Held songs: the effect lasts while you keep playing | Steel is the first metal drawn to wire |
 | Sculk tine | 6 | Trophy instrument part | A song's last note sends a sonic boom along the line you face | The Warden |
 
-Immersive Melodies (in the pack since 2026-11-29, #576) plays the songs, sound and animation. Until #542 builds the
-Tinkers horn and lute, its trumpet and lute stand in for them (`hook` rows in the gear ledger); its other nine
-instruments are gated as extra voices of the same two verbs, from Act 1 (Performance still starts at Act 1).
+Immersive Melodies (in the pack since 2026-11-29) is a pastime: its eleven instruments play songs and train
+Musicianship (#1000), with no Bard effect. The Bard's calls and songs are the Exile Tinkers Brass horn and Lute (#542);
+its trumpet and lute stood in for them until those were built (#576).
 | Perch crystal | 8 | Trophy sentry | Its beam mends your constructs | The Ender Dragon's healing crystals |
 | Wyrm core | 10 | Trophy construct core | A construct that swims through stone and surfaces under foes | Crucible Wyrm (the Kiln) |
 
@@ -154,9 +160,13 @@ lash. It's the ladder's one hybrid step, and it needs no new item.
 | 6 | The Warden | Bard | Sculk tine |
 | 7 | The Wither | Healer | Starheart focus |
 | 8 | The Ender Dragon | Summoning | Perch crystal |
-| 9 | Siege Loom, Cannon Walker, Drill Abbot | Sentinel, Ranged, Melee | Loomed pavise, Walker's breech, Abbot's bore |
+| 9 | Sapper Leviathan, Crane Foreman, Iron Harrier | Sentinel, Ranged, Melee (to re-set) | Sapper's jaw, Wrecking ball, Harrier's talon |
 | 10 | Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir | Sentinel, Summoning, Ranged, Healer | Escapement plate, Wyrm core, Tyrant's coil, Choir prism |
 | 11 | The Echoes | Magic | Echo focus |
+
+Each boss's trophy is one slot of its drop manifest (the `slot` column of its row in `ledger/bosses.csv`, beside its
+painting, disc, dye, material and Artefact): an item id once the part exists, `todo #543` until then.
+`tools/textures/boss_checks.py --drops` checks it, and that a built loot table drops it (#2518).
 
 **Who gets which (fewer clicks).** Each player's drop is the trophy for their most-trained archetype: the one whose
 skills hold the most XP. The boss's trophy goes to that player if it matches; otherwise they get the boss's material
@@ -182,14 +192,17 @@ decision.
    spells (magic-by-act 6), and Performance with the Brass horn at Act 1 (Ian cut the Hide drum).
 5. **Melee gets no new tool type after Act 3.** That is by the rules: later acts give melee verbs through materials
    (steel's forging, knightmetal, Hushed, Displace, Tensium) and trophies. The mace and quarterstaff fill the early
-   blunt gap Ian named.
+   blunt gap Ian named. Ian's card (2026-12-06, #2488) allows a few new forms where an archetype has nothing new for
+   several acts: the content census (`balance/census.md`) found melee and ranged with no form or trophy part in Acts
+   6 to 8, so the Flail and the Repeater open at Act 7. Every archetype now gets a new form or trophy part at least
+   every third act.
 6. **The Stone warden is Summoning's tank.** It taunts, and so does the Challenge gorget. They don't collide: one is a
    construct you send, the other a block you make. Recorded so nobody merges them.
 
 ## What's needed to build it
 
 - **Exile Tinkers tool types:** Sling, Quarterstaff, Mace, Throwing knife, Chakram, whips, Brass horn and Lute (#542;
-  the Rogue and Bard verbs are #185).
+  the Rogue and Bard verbs are #185); Flail and Repeater (#2488).
 - **Skills:** the 30-skill layout's perk trees (#547) and its code (#548).
 - **Trophy parts:** one per boss as above, plus the drop rule and the Tinker-Smith swap (#543). The bosses that don't
   exist yet get their parts when they're built.

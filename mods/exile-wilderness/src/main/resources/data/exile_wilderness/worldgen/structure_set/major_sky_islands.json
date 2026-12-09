@@ -7,6 +7,18 @@
     {
       "structure": "exile_wilderness:sky_lake",
       "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:gale_sky_island",
+      "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:bloom_sky_island",
+      "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:fen_sky_island",
+      "weight": 2
     }
   ],
   "placement": {

@@ -12,7 +12,7 @@
       "item": "minecraft:dandelion"
     },
     {
-      "item": "exile_core:saltpeter"
+      "item": "chemlib:potassium_nitrate_dust"
     }
   ],
   "output": "hexalia:air_node",

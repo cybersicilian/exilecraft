@@ -1,0 +1,228 @@
+{
+ "_doc": "Vohr Ym Terat's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): the ink her shadow mass sheds and the motes it leaves on the ground, the glint of the gold mask, spike and blade, the crescent of her reap, white motley ash off her hems, the pale grave mist her long step raises, the fare (a soul) her reap takes, gold flakes off the mask, and the thin smoke off a light she puts out. Each is exile_frontier:vohr_ym_terat/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/vohr_ym_terat/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/vohr_ym_terat.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "vohr_ym_terat"
+ ],
+ "particles": {
+  "ink": {
+   "_doc": "A gobbet of the shadow mass: it falls, draws out into a drip and thins to threads.",
+   "replaces": [
+    "minecraft:squid_ink"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    16,
+    30
+   ],
+   "size": [
+    0.12,
+    0.2
+   ],
+   "scale": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "alpha": [
+    0.95,
+    0.8,
+    0
+   ],
+   "gravity": 0.01,
+   "friction": 0.94
+  },
+  "mote": {
+   "_doc": "A speck of her shadow lying on the ground where it falls; it hangs, flickers and goes.",
+   "frames": 3,
+   "pick": "flicker",
+   "life": [
+    20,
+    40
+   ],
+   "size": [
+    0.06,
+    0.1
+   ],
+   "alpha": [
+    0,
+    0.9,
+    0
+   ],
+   "gravity": -0.001,
+   "friction": 0.8
+  },
+  "glint": {
+   "_doc": "Light catching gold or steel: a four-point star that flares and closes.",
+   "replaces": [
+    "minecraft:end_rod"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    8,
+    16
+   ],
+   "size": [
+    0.08,
+    0.14
+   ],
+   "friction": 0.9,
+   "glow": true
+  },
+  "reap": {
+   "_doc": "The scythe's cut: a white crescent with her shadow on its inner edge, opening, passing and gone.",
+   "replaces": [
+    "minecraft:sweep_attack"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    5,
+    7
+   ],
+   "size": [
+    0.9,
+    1.1
+   ],
+   "scale": [
+    0.9,
+    1.05,
+    1.15
+   ],
+   "alpha": [
+    1,
+    0.95,
+    0
+   ],
+   "glow": true
+  },
+  "ash": {
+   "_doc": "White ash off her hems: lozenges of her motley, some with a gold pip, that tumble and drift down.",
+   "replaces": [
+    "minecraft:white_ash"
+   ],
+   "frames": 4,
+   "pick": "random",
+   "life": [
+    30,
+    60
+   ],
+   "size": [
+    0.05,
+    0.08
+   ],
+   "alpha": [
+    1,
+    1,
+    0
+   ],
+   "gravity": 0.004,
+   "friction": 0.96,
+   "spin": 0.15,
+   "jitter": 0.004
+  },
+  "pall": {
+   "_doc": "Pale grave mist, cold blue-white, that swells off the ground where she lands and thins away.",
+   "replaces": [
+    "minecraft:white_smoke"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    16,
+    30
+   ],
+   "size": [
+    0.2,
+    0.32
+   ],
+   "scale": [
+    0.7,
+    1.2,
+    1.5
+   ],
+   "alpha": [
+    0.8,
+    0.55,
+    0
+   ],
+   "gravity": -0.003,
+   "friction": 0.9
+  },
+  "fare": {
+   "_doc": "A fare her reap took: a small pale soul with hollow eyes that rises, gapes and fades.",
+   "replaces": [
+    "minecraft:soul"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    20,
+    36
+   ],
+   "size": [
+    0.12,
+    0.18
+   ],
+   "alpha": [
+    0.9,
+    0.8,
+    0
+   ],
+   "gravity": -0.01,
+   "friction": 0.92,
+   "jitter": 0.01,
+   "glow": true
+  },
+  "gilt": {
+   "_doc": "A flake of the mask's gold leaf, turning over as it falls and settling.",
+   "replaces": [
+    "minecraft:crit"
+   ],
+   "frames": 4,
+   "pick": "random",
+   "life": [
+    14,
+    28
+   ],
+   "size": [
+    0.05,
+    0.08
+   ],
+   "gravity": 0.02,
+   "friction": 0.96,
+   "spin": 0.3,
+   "collide": true
+  },
+  "snuff": {
+   "_doc": "The thread of smoke off a light she put out: grey-violet, curling up and breaking.",
+   "replaces": [
+    "minecraft:large_smoke"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    24,
+    44
+   ],
+   "size": [
+    0.16,
+    0.26
+   ],
+   "scale": [
+    0.6,
+    1.1,
+    1.4
+   ],
+   "alpha": [
+    0.85,
+    0.6,
+    0
+   ],
+   "gravity": -0.004,
+   "friction": 0.92,
+   "spin": 0.03
+  }
+ }
+}

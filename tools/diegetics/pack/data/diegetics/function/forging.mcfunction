@@ -1,9 +1,17 @@
-# Anvils, with lava and quenching water placed beside you.
+# The forge, built beside you: a stone anvil (tier 0), the iron anvil (1) and the steel anvil (2) in a row east,
+# a lit campfire to heat on (fire), a lava pit (hot) and a water pit to quench in, west.
+# Heat a part on the fire or over the lava, lay it on an anvil, strike its pixels with the hammer, dunk it in the
+# water; how long it stays in sets the temper. The vanilla anvil is cut (#2410): a placed one only shows a ghost.
 gamemode creative @s
-setblock ~2 ~ ~ minecraft:lava_cauldron
-setblock ~-2 ~ ~ minecraft:water_cauldron[level=3]
-give @s minecraft:anvil
-give @s exile_tinkers:steel_anvil
-give @s minecraft:iron_ingot 16
-give @s tconstruct:steel_ingot 16
+fill ~-4 ~-1 ~-1 ~4 ~-1 ~1 minecraft:stone_bricks
+fill ~-4 ~ ~-1 ~4 ~2 ~1 minecraft:air
+setblock ~2 ~ ~ minecraft:smooth_stone
+setblock ~3 ~ ~ tconstruct:tinkers_anvil
+setblock ~-2 ~ ~ minecraft:campfire[lit=true]
+setblock ~-3 ~-1 ~ minecraft:lava
+setblock ~-4 ~-1 ~ minecraft:water
+give @s tconstruct:sledge_hammer
 give @s exile_tinkers:loose_granite 16
+give @s minecraft:iron_ingot 16
+give @s alloyed:steel_ingot 16
+give @s minecraft:copper_ingot 16

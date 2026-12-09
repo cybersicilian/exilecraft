@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:carving_stock/bone_stock",
+  "medium": "bone",
+  "material": "*",
+  "display": "minecraft:bone_block",
+  "knappable": true
+}

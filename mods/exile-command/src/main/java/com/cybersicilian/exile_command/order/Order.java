@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 
@@ -14,7 +15,8 @@ import net.minecraft.core.UUIDUtil;
  * A standing order. {@code post} is where it walks to or holds; {@code target} the mob to attack (ATTACK);
  * {@code queue} the waypoints after {@code post} (MOVE, ATTACK_MOVE); {@code from} the other end of a patrol;
  * {@code stance} how readily it fights; {@code by} the commander who gave it last; {@code aim} the spot a VOLLEY looses
- * at, or the point a SHIELD_WALL bearer faces. The added fields are optional in the saved form, so orders saved
+ * at, the point a SHIELD_WALL bearer faces, or the point a MOVE or ATTACK_MOVE turns toward once it holds at its last
+ * waypoint (a drawn formation's facing, #2619; kept by the HOLD it becomes). The added fields are optional in the saved form, so orders saved
  * before them load as they were.
  */
 public record Order(OrderKind kind, BlockPos post, Optional<UUID> target, List<BlockPos> queue, Stance stance,
@@ -65,6 +67,11 @@ public record Order(OrderKind kind, BlockPos post, Optional<UUID> target, List<B
         return new Order(kind, post, target, queue, s, from, by, aim);
     }
 
+    /** This order turning toward {@code faces} once it holds at its last waypoint; null clears the facing. */
+    public Order facing(@Nullable BlockPos faces) {
+        return new Order(kind, post, target, queue, stance, from, by, Optional.ofNullable(faces));
+    }
+
     public Order by(UUID commander) {
         return new Order(kind, post, target, queue, stance, from, Optional.of(commander), aim);
     }
@@ -81,7 +88,8 @@ public record Order(OrderKind kind, BlockPos post, Optional<UUID> target, List<B
         }
         BlockPos next = OrderRules.next(queue);
         if (next != null) return new Order(kind, next, target, OrderRules.rest(queue), stance, from, by, aim);
-        return new Order(OrderKind.HOLD, post, Optional.empty(), List.of(), stance, Optional.empty(), by, Optional.empty());
+        Optional<BlockPos> faces = kind == OrderKind.MOVE || kind == OrderKind.ATTACK_MOVE ? aim : Optional.empty();
+        return new Order(OrderKind.HOLD, post, Optional.empty(), List.of(), stance, Optional.empty(), by, faces);
     }
 
     /** The last point this order walks to: where a queued waypoint's formation is measured from. */

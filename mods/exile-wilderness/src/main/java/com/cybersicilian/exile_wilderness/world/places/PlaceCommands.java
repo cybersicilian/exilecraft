@@ -56,7 +56,7 @@ public final class PlaceCommands {
         ServerLevel level = src.getLevel();
         Geography g = Places.of(level);
         if (g == null) {
-            src.sendFailure(Component.literal("This level has no named geography (only the ring-laid overworld does)."));
+            src.sendFailure(Component.literal("This level has no named geography (only the ring-laid overworld does)." + dimensionLevels(level)));
             return 0;
         }
         BlockPos at = BlockPos.containing(src.getPosition());
@@ -76,6 +76,14 @@ public final class PlaceCommands {
         return 1;
     }
 
+    /** A dimension's recommended levels, its mob band from exile/mob_levels (places.json, by act; #1825), or "". */
+    private static String dimensionLevels(ServerLevel level) {
+        String id = level.dimension().location().toString();
+        return com.cybersicilian.exile_core.event.MobLevelTable.INSTANCE.bands().stream()
+                .filter(b -> b.scope() == com.cybersicilian.exile.rules.LevelBands.Scope.DIMENSION && b.key().equals(id))
+                .findFirst().map(b -> " Its foes are levels " + b.min() + " to " + b.max() + ".").orElse("");
+    }
+
     static List<String> lines(Geography g, BlockPos at, int radius) {
         List<String> out = new ArrayList<>();
         Region here = g.regionAt(at.getX(), at.getZ());
@@ -88,7 +96,8 @@ public final class PlaceCommands {
         out.add(regions.size() + " regions:");
         for (Region r : regions) {
             String ring = g.regions().cells().ringName(r.key().ring());
-            out.add("  " + r.title() + " (" + r.kind().id + ", " + ring + ", " + r.voice() + ") at [" + r.x() + ", " + r.z() + "]"
+            var band = Places.levels(ring);
+            out.add("  " + r.title() + " (" + r.kind().id + ", " + ring + ", " + r.voice() + (band == null ? "" : ", " + band.text()) + ") at [" + r.x() + ", " + r.z() + "]"
                     + (r.peak() == null ? "" : "; " + r.peak().name() + " " + r.peak().y() + " at [" + r.peak().x() + ", " + r.peak().z() + "]"));
         }
         long t1 = System.nanoTime();

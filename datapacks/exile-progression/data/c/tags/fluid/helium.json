@@ -4,10 +4,6 @@
     {
       "id": "chemlib:helium_fluid",
       "required": false
-    },
-    {
-      "id": "celestech:helium",
-      "required": false
     }
   ]
 }

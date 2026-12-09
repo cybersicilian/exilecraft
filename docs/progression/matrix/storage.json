@@ -142,8 +142,6 @@
   },
   "excluded": {
     "sophisticatedcore": "Library for Sophisticated Backpacks; its two items are cut.",
-    "toms_storage": "Library pulled in by Contraption Terminals; its one block is hidden (a second storage network, #49).",
-    "createcontraptionterminals": "No items of its own; its terminal mechanic is inert until retooled onto Exile stockpiles and AE2 (#73).",
     "curios": "Library: the accessory and back slots (the backpack is worn there); no items of its own.",
     "polymorph": "QoL with no content: picks between recipes that unification leaves in conflict.",
     "trashslot": "An inventory-screen slot that deletes items; no items or blocks (the job of the cut Trash Cans)."

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hexalia:willow_log",
+      "required": false
+    },
+    {
+      "id": "hexalia:willow_wood",
+      "required": false
+    },
+    {
+      "id": "hexalia:stripped_willow_log",
+      "required": false
+    },
+    {
+      "id": "hexalia:stripped_willow_wood",
+      "required": false
+    }
+  ]
+}

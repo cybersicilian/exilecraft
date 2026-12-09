@@ -1,0 +1,12 @@
+{
+  "entity": "iceandfire:dread_beast",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "drops": "iceandfire:entities/dread_beast",
+  "lore": "exile_core.bestiary.iceandfire.dread_beast.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_beast.behaviour"
+}

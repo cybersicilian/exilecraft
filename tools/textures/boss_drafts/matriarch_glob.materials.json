@@ -1,0 +1,22 @@
+{
+ "venom_drop": {
+  "material": "sulfuric_acid",
+  "finish": [
+   "gel"
+  ]
+ },
+ "venom_fleck": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "web_ball": {
+  "material": "nightlace",
+  "finish": []
+ },
+ "web_threads": {
+  "material": "nightlace",
+  "finish": []
+ }
+}

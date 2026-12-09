@@ -1,12 +1,16 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.TableEffects;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.forge.ForgedTools;
+import com.cybersicilian.exile_tinkers.forge.Smith;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -75,11 +79,25 @@ public class AssemblyBlockEntity extends BlockEntity {
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     boolean add(ServerPlayer player, ItemStack stack) {
         if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.FULL);
             return false;
         }
         parts.add(stack.copyWithCount(1));
         stack.consume(1, player);
+        level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
+        replan(Optional.empty());
+        return true;
+    }
+
+    /**
+     * A smithy hub's courier sets a part down here (#2674), as a hand lays it: false when the bench won't take it (full,
+     * the head already seated, or a part no plan here uses). Seating stays the hand's (or the grand assembly table's).
+     */
+    public boolean layFromHub(ItemStack stack) {
+        if (stack.isEmpty() || joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
+            return false;
+        }
+        parts.add(stack.copyWithCount(1));
         level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
         replan(Optional.empty());
         return true;
@@ -92,7 +110,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             if (!preview.isEmpty()) {
                 Cue.show(player, worldPosition, preview);
             } else {
-                Cue.no(player, worldPosition);
+                Cue.no(player, worldPosition, Why.MISSING);
             }
             return;
         }
@@ -114,13 +132,14 @@ public class AssemblyBlockEntity extends BlockEntity {
     boolean strike(ServerPlayer player, double offset, long now) {
         Optional<Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
         if (chosen.isEmpty()) {
-            Cue.no(player, worldPosition);   // these parts don't make a tool yet
+            Cue.no(player, worldPosition, Why.MISSING);   // these parts don't make a tool yet
             return false;
         }
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
         joint = Fitting.strike(joint, Fitting.Side.of(offset), sway, steady);
+        Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         ServerLevel server = (ServerLevel) level;
         Vec3 at = Vec3.atCenterOf(worldPosition).add(0, -0.4, 0);
         if (seating) {
@@ -140,13 +159,28 @@ public class AssemblyBlockEntity extends BlockEntity {
         return true;
     }
 
+    /**
+     * A soft-mallet tap (#2690): trues a seated, undriven head one step toward straight without driving it
+     * ({@link Fitting#tap}); true when it moved (and so wears the mallet).
+     */
+    boolean tap(ServerPlayer player) {
+        if (!Fitting.trues(joint)) {
+            Cue.no(player, worldPosition, joint.seated() && joint.driven() > 0 ? Why.DONE : Why.MISSING);
+            return false;
+        }
+        joint = Fitting.tap(joint);
+        level.playSound(null, worldPosition, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.9F, 0.7F);
+        sync();
+        return true;
+    }
+
     /** The joint is locked: build the tool, grade it, and pop it up off the bench. */
     private void finish(ServerPlayer player, Plan chosen) {
         ForgeQuality fit = Fitting.grade(joint.tilt());
-        ItemStack tool = chosen.finish(fit);
+        ItemStack tool = Smith.bulwark(player, chosen.finish(fit));
         ServerLevel server = (ServerLevel) level;
         if (tool.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.MISSING);
             joint = Fitting.Joint.fresh(parts.size());
             sync();
             return;
@@ -158,6 +192,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
         Block.popResource(server, worldPosition, tool);
+        for (ItemStack more : chosen.byproducts()) Block.popResource(server, worldPosition, more.copy());
     }
 
     /** Everything laid here, for lifting back or for breaking the block. */

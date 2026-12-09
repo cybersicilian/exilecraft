@@ -43,7 +43,18 @@ public final class ExileFrontier {
 
     public ExileFrontier(IEventBus modBus, ModContainer container) {
         FrontierRegistries.register(modBus);
+        com.cybersicilian.exile_frontier.boss.StarStreak.register(modBus);
+        com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.register(modBus); // her curtain of bees
+        com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
+        com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
+        com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
+        com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
+        com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.register(modBus); // the desert's sand-swimmer (#2183)
+        com.cybersicilian.exile_frontier.dissonance.Shardlings.register(modBus); // the shardling and variant flags (#2182)
+        com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
@@ -52,23 +63,36 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.world.PortalLockoutGameTest.class);
             e.register(com.cybersicilian.exile_frontier.foundry.FoundryGameTest.class);
             e.register(com.cybersicilian.exile_frontier.ziggurat.ZigguratGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
         TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);
+        com.cybersicilian.exile_commons.resident.verbs.Verbs.register("exile_frontier:chart", new com.cybersicilian.exile_frontier.delver.ChartDeep());
         com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
                 (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
+        // Rescued residents lodge in the Wake Hall's lodge until the player gives them a town (#2483).
+        com.cybersicilian.exile_commons.resident.Lodgings.setBeds(com.cybersicilian.exile_frontier.foundry.WakeLodge::beds);
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.SealedGateLock.class); // End frames wait for the gate's guardian (#1543)
         NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.foundry.AscentDoorway.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);
         com.cybersicilian.exile_core.character.Characters.handOverAt(CryoWake.AT_POD);   // sleepers hand over at the pods
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
+        // The clearing refuses starts through Exile Core's one structure veto, which the world map asks too (#1683).
+        com.cybersicilian.exile_core.world.structure.StructureVetoes.register(FoundryClearing::refuses);
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
+        com.cybersicilian.exile_frontier.boss.BossCallTable.register(); // /exile boss <id>, sky and all (#2695)
+        // Observation's Weak Spot reads which part of a parted mob or boss breaks first (#2143).
+        com.cybersicilian.exile_core.skills.ObservationPerks.weakSpots(e -> e instanceof com.cybersicilian.exile_frontier.boss.parts.Parted parted
+                ? java.util.Optional.ofNullable(parted.weakSpot()) : java.util.Optional.empty());
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.AttackDirector.class);
         for (Class<?> zigguratEvents : com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.EVENTS) {
@@ -88,7 +112,29 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
         event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
         event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTER_MATRIARCH.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTERLING.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterlingEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTER.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity.createAttributes().build());
+        event.put(FrontierRegistries.VOHR_YM_TERAT.get(),
+                com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.createAttributes().build());
+        event.put(FrontierRegistries.THRUMMOTHER.get(),
+                com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity.createAttributes().build());
+        event.put(FrontierRegistries.GUARD_DRONE.get(),
+                com.cybersicilian.exile_frontier.boss.thrummother.GuardDroneEntity.createAttributes().build());
+        event.put(FrontierRegistries.OOZE_REGENT.get(),
+                com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity.createAttributes().build());
+        event.put(FrontierRegistries.MOSSBACK_ENGINE.get(),
+                com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity.createAttributes().build());
+        event.put(FrontierRegistries.SELENARCH.get(),
+                com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.createAttributes().build());
+        event.put(FrontierRegistries.KAPLAN.get(),
+                com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.createAttributes().build());
         event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());
+        event.put(FrontierRegistries.BOSS_PART.get(),
+                net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

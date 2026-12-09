@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:radiation",
+      "required": false
+    },
+    {
+      "id": "alexscaves:raygun",
+      "required": false
+    }
+  ]
+}

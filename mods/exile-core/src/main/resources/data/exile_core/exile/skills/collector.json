@@ -1,6 +1,7 @@
 {
   "skill": "collector",
   "area": "super",
+  "importance": 5,
   "discovered": "New skill: Collector. You'll need a bigger shelf.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -33,7 +34,8 @@
     {
       "stat": "collector.learning",
       "at99": 0.25,
-      "text": "Collector skills train faster"
+      "text": "Collector skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -62,20 +64,26 @@
         {
           "id": "eye_for_it",
           "name": "Eye for It",
-          "text": "a kind of thing you have never picked up glows when it falls within 16 blocks",
-          "level": 15
+          "text": "a dropped item of a kind you have never picked up glows within 16 blocks",
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: items you've never picked up glow when they fall within 16 blocks."
         },
         {
           "id": "clear_the_shelves",
           "name": "Clear the Shelves",
           "text": "break a chest or barrel and what is in it comes to you first",
-          "level": 50
+          "level": 40,
+          "needs": "a free inventory slot",
+          "how": "Break a chest or barrel and its contents go to your pack, as many as it can hold."
         },
         {
           "id": "handle_with_care",
           "name": "Handle with Care",
           "text": "what you drop lies for an hour, and fire, lava and blasts can't touch it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: what you drop lies for an hour and can't be burned or blown up."
         }
       ]
     }

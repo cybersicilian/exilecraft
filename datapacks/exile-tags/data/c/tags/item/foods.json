@@ -1070,6 +1070,14 @@
       "required": false
     },
     {
+      "id": "createcafe:coconut_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:coconut_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:coffee_fruit",
       "required": false
     },
@@ -1499,6 +1507,38 @@
     },
     {
       "id": "exile_scp:raw_carbuncle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chanterelle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:death_cap",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:ink_cap",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:oyster",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:puffball",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sulphur_shelf",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:truffle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:urchin_roe",
       "required": false
     },
     {

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "exile_wilderness:hawthorn_logs"
+  },
+  "leftover": "exile_wilderness:hawthorn_planks",
+  "material": "tconstruct:wood",
+  "needed": 1,
+  "value": 4
+}

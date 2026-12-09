@@ -40,7 +40,20 @@
       "by": [
         "farmersdelight:feasts"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Trap a river: a fish weir of stakes across running water funnels the river's fish into a basket while you are away.",
+          "materials": [],
+          "gate": "A V of stakes and a basket set across flowing water, struck with any hammer",
+          "by": [
+            "tide:fishing",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2354"
+        }
+      ]
     },
     "3": {
       "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
@@ -52,7 +65,20 @@
         "create_confectionery:chocolate",
         "createcafe:drinks"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Hold a climate: a formed greenhouse of glass on a stove keeps its beds warm through frost and out of season, its cistern waters the soil, and the same house takes grow lights (Act 6) and an iron door with a fan (Act 7).",
+          "materials": [],
+          "gate": "A glass house on a base ring with a smoker or stove, a door, a trapdoor vent and a cauldron cistern, struck with any hammer",
+          "by": [
+            "exile_core:food",
+            "exile_core:climate"
+          ],
+          "status": "wired",
+          "issue": "#2381"
+        }
+      ]
     },
     "4": {
       "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
@@ -77,17 +103,15 @@
       "notes": "Icestone joins #exile_core:room_cold through the data pack (#634). Storm fronts and the Deflector (WS&T) are the act's weather."
     },
     "6": {
-      "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
-      "materials": [
-        "amethyst"
-      ],
+      "verb": "Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it.",
+      "materials": [],
       "gate": "The Warden; the Ancient City and the Otherside",
       "by": [
-        "deeperdarker:otherside",
-        "exile_core:body"
+        "deeperdarker:otherside"
       ],
-      "status": "designed",
-      "issue": "#1079"
+      "status": "built",
+      "issue": "#1079",
+      "notes": "Ian, 2026-12-06: sculk muffling and its ear-cups cut (hazards only where they earn their place); the cell is the Otherside's own hazards, as Deeper and Darker ships them."
     },
     "7": {
       "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
@@ -109,12 +133,12 @@
         "oritech:reactor",
         "exile_core:body"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#938",
       "notes": "The dose rule and exposure row landed (#875); the lead-lining GameTest is owed. Geiger counter #1033, cure #1037."
     },
     "9": {
-      "verb": "Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit.",
+      "verb": "Breathe in vacuum: worn air keeps you alive on the Moon and in orbit, CelesTech's hermetic seal implant (its contacts body-safe platinum) for good, or a Tinkers tank of oxygen while it lasts.",
       "materials": [
         "platinum"
       ],
@@ -123,9 +147,21 @@
         "celestech:implants",
         "rocketnautics:vacuum_gear"
       ],
-      "status": "wired",
-      "issue": "#942",
-      "notes": "Space rations #926."
+      "status": "built",
+      "notes": "Space rations #926. Vacuum tests worn air (#exile_core:air_supplies; Exile Compat VacuumAir, #942); the space helmet is cut.",
+      "also": [
+        {
+          "verb": "Grow food with no soil on the Moon: hydroponic trays fitted into a formed greenhouse sealed in vacuum hold crops with no farmland, dosed with water and the reclaimer's fertiliser by its nutrient loop.",
+          "materials": [],
+          "gate": "A formed greenhouse sealed in vacuum; trays of plastic and a fluid pipe",
+          "by": [
+            "rocketnautics:space",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2348"
+        }
+      ]
     },
     "10": {
       "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
@@ -138,7 +174,20 @@
         "exile_core:climate"
       ],
       "status": "designed",
-      "issue": "#1076"
+      "issue": "#1076",
+      "also": [
+        {
+          "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
+          "materials": [],
+          "gate": "A quartz-framed glass vat with a gene reader, a feed barrel and a door, struck with any hammer; an Enderic Laser on its roof port; bio-pellets",
+          "by": [
+            "exile_core:food",
+            "oritech:power"
+          ],
+          "status": "wired",
+          "issue": "#2360"
+        }
+      ]
     }
   }
 }

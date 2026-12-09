@@ -1,7 +1,8 @@
 # The Splinter Matriarch
 
 **Rung / act / level band:** rung 2 / Act 2 (fought with Act 1 gear; boss level 12, drops item level 12 to 20).
-**Fight:** about 2.5 min, 2 phases (3 in Dissonant). **Status:** drafted (First wave, #13; nothing built).
+**Fight:** about 2.5 min, 2 phases (3 in Dissonant). **Status:** slice 1 built, not yet seen in a game (#2046):
+her look, the web, phase one's volley and drop-bite, snapping and Dropped; the rest is #2047 to #2050, the arena #13.
 **Signature verb:** unstring her: snap the pegs that hold her web, choosing which lanes she keeps, and snap the one
 she is riding to bring her down.
 
@@ -24,7 +25,9 @@ the hum is loudest. Break enough hearts and the lines go slack, and she comes do
 - **The web.** Six strands, each a straight chord across the bowl from a low peg (wall above the +4 terrace, 2 to 3
   blocks up) to a high peg on the far wall (above the +8 terrace), 6 to 12 blocks above the floor. The strands pass
   around a hub ring 3 blocks across at the centre, 9 blocks up: the knot. Every peg is reachable in melee from a
-  terrace and by any ranged attack from the floor.
+  terrace and by any ranged attack from the floor. It is drawn as an orb web (Ian, 2026-12-07: "should look more like
+  a web"): the strands are its twelve spokes, with a hub of fine rings at the knot and a sagging capture spiral from
+  spoke to spoke out to near the pegs. A snapped strand takes its spokes and the spiral across them, so tears show.
 - **Arena rule.** Damage from a player more than 20 blocks from the hollow's centre does nothing (a dull clink and
   a grey spark, so the rule is learned at once). She moves only on her web graph (strands, walls, floor), so she
   can't be dragged, and the leash is the bowl itself.
@@ -69,8 +72,12 @@ Part tree (model pixels, vanilla coordinates: y down, ground at y 24; pivots are
   hurt. Soured Resonance is still Resonance, so it keeps the one colour; the sourness is in the violet around it.
 - **Multipart:** yes. She hangs upside down from strands and stands sideways on walls, so one axis-aligned box can't
   fit her. Three hit parts (NeoForge `PartEntity`, as the Ender Dragon does) follow the head (0.75 × 0.65),
-  thorax (1.1 × 0.75) and abdomen (1.7 × 1.25) through every pose. Legs are drawn thin (2 to 4 px), are not hit
-  parts and never deal contact damage; only the fangs bite.
+  thorax (1.1 × 0.75) and abdomen (1.7 × 1.25) through every pose. Legs are drawn thin (2 to 4 px) and never deal
+  contact damage; only the fangs bite. Since 2026-12-03 each femur is a hit part of its own that breaks off (Ian:
+  "respond to the loss of limbs", `MatriarchBody.LIMBS`). A stump stays, she reels and slows 6% for each leg lost, and
+  her body leans toward the side she lost them on. **Legs are her grip** (Ian, 2026-12-03): with four gone she can't
+  hold a strand or a wall, so she falls Dropped (only to the floor within the drop lock) and fights from the floor; the
+  shatter's reform grows them back (`MatriarchBody.GRIP_LEGS`, `Limbs.regrow`).
 - **Pose** is synced data `ORIENT` (FLOOR, HANG, WALL_N/E/S/W); the renderer turns the whole model to it.
 - **Strands** render as a vanilla leash-style ribbon 2 px wide between peg pairs, Resonance blue-white when lit.
 - **Peg:** a crystal spike driven into the wall: shaft 6 × 6 × 12, collar 8 × 8 × 2, silk eye 2 × 2 × 2 (glow),
@@ -84,6 +91,100 @@ side view, standing                        hanging from a strand
    /_head_|_thorax____\__                        / core \
   /  /  \   /   \  \    \                        \______/          core window down
 ```
+
+## As built (slice 1, 2026-12-03)
+
+- **Look:** `tools/textures/boss_drafts/splinter_matriarch_rig.py` writes her GeckoLib model, materials and choreography;
+  `bosses.py --only splinter_matriarch` paints her (`violet_chitin`, `shardglass` and Resonance ramps), bakes 19 clips
+  with their effects and cuts her crack map (her chitin splits along glowing Resonance lines, `geo_cracks.py`'s
+  `resonant` style). `pounce`/`land`, `spit` and `web_shot` are for the wall, jump, venom and web abilities. The
+  splinterling's model is built too, and her egg sac (`egg_sac`: a see-through gel sac, a glowing clutch, a cut silk
+  tether; `pulse` and `hatch`, bursting at 0.7 s). See her in the geo viewer:
+  `tools/textures/geo_viewer/?model=splinter_matriarch`.
+- **Hanging:** she hangs inverted, legs up to the strand, spires pointing down at the floor, her Splinter Core facing
+  the strand. The `hang` clip (the root turned over and lifted 3 blocks) plays on its own controller under every other
+  clip, and on her server hitboxes, so they hang with her. Dropped, she lies on her back and the core faces the sky.
+  (The sketch above draws the core under her; as built it is bared by dropping her, or from a high terrace.)
+- **Parts:** head, thorax and abdomen are one plain zone (`carapace`, cracking with her health); the core is a weak spot
+  (×2); each spire breaks at 4% of her health taken on it, and a spire lost is a shard fewer in every volley.
+- **Web:** `MatriarchWeb` lays six strands from rays at 6 and 10 blocks over her feet; a wall nearer than 5 blocks or
+  none within 16 gets a crystal post 3 blocks tall at 11 or 13 blocks out. Pegs are `StrandPegEntity` (6% of her
+  health, three crack stages, drawn as an amethyst cluster chipping down to a small bud); the low peg draws the strand.
+- **Classes:** `boss/matriarch/` `SplinterMatriarchEntity` (modes ARRIVE, RIDE, DROP, FLOOR, DROPPED, CLIMB),
+  `MatriarchRider` (crawl, knot, climb), `MatriarchAttacks`, `MatriarchWeb`, `StrandPegEntity`, `MatriarchShard`;
+  client `SplinterMatriarchGeoModel`, `StrandPegRenderer`, `WebSilk` (spokes, hub, spiral; each low peg draws its
+  share, in one leash strip). GameTests in `MatriarchGameTest`.
+
+Walls and strikes (2026-12-03, Ian's abilities: climbing, a jump, venom, web, eggs):
+
+- **Walls and ceiling:** with no strand standing she scrambles to a wall or the ceiling near her target (`SurfaceCrawl`,
+  `MatriarchWalls`), clings 4 to 7 s, then pounces or drops. Her model and hitboxes turn to the surface (`BodyTurn`,
+  applied by the renderer and `BossParts`); her legs plant by IK (`client/legs/LegIk`, `Gait`: a tetrapod gait, feet
+  found by raycast, stride 0.9). 8% of her health taken within 3 s knocks her off, and she falls onto her back.
+- **Pounce:** from a wall or the floor. A 22-tick tell (the crouch, and a 1.5-block ring where she will land), a leap
+  of 4 to 14 blocks; anyone in the ring takes 7 and a 1-block shove. She then stays on the floor for 2 s.
+- **Venom spit:** a 21-tick tell, then a glob from her head: 3 and 3 s of Poison on a hit, and a 2-block puddle for
+  6 s (Poison 2 s).
+- **Web shot:** a 21-tick tell, then a glob from her spinnerets that leaves a 2.5-block web patch for 8 s: Slowness II
+  while you stand in it. It slows and never roots.
+- **Brood** (the brood half of #2048): a 20-tick lay tell and an egg sac on the floor, at most 2 at once. Each hatches 3
+  splinterlings at 5 s, at most 6 alive, and 2 hits pop one. A splinterling has 10 health, bites for 1.5 and climbs
+  walls; its crystal is a weak spot, and each leg knocked off slows it.
+- **Classes:** `Surface`, `SurfaceCrawl`, `Leap`, `MatriarchWalls`, `MatriarchStrikes`, `MatriarchGlob`,
+  `MatriarchBody`, `EggSac`, `SplinterlingEntity`; client `MatriarchLegs`, `SplinterlingGeoModel`, `client/legs`.
+  Modes add WALL and LEAP; acts add LAY, POUNCE, LAND, SPIT and WEB_SHOT (events 75 to 79, 70 + the act's ordinal).
+
+The shatter and phase two (2026-12-03, #2047):
+
+- **The shatter:** at half health, once any blow she has shown lands, she runs to the knot (60 ticks at most; to the
+  floor's centre if no strand stands), every standing strand glints and the hum climbs a fifth while she plays her 6 s
+  `shatter` clip, unhurt, and she bursts into 24 splinters on its 5.55 s frame: two thirds pour down the standing
+  strands to their low pegs, the rest out over the floor. They skitter 200 ticks (0.25 block/tick, one hit each); the
+  knot flares 20 ticks; then each splinter within 8 blocks of a standing strand's low peg runs up its line and home at
+  0.6 block/tick, the rest crawl home at 0.15. Any still away after 100 ticks breaks. She reforms (30 ticks). Each
+  splinter broken, by a blow or left away, takes 0.5% of her max health through a `SplitPool`, 12% at most. Only a
+  blow or her own call breaks one: never a wall, water or a fall.
+- **Phase two** (`MatriarchSwarm`, one attack per 40 ticks; she no longer crawls her web or climbs it, and leaves a wall
+  only by shattering):
+  - *Shatter-run:* a 1 s `burst` clip while the path lights faintly and its end flares and chimes (`GroundPath`); then
+    she streams along it at 0.8 block/tick (round the knot to another strand, up a wall to a strand's low peg, or, 30%
+    of the time or with no other strand, down to the floor 4 blocks short of her target) and reforms. The stream hurts
+    3.4 (12%) within a block of it; the reform 2.3 (8%) and a shove within 2 blocks. Both pegs of every strand a run goes
+    along crack by a tenth of their health.
+  - *Volley II:* her volley with two shards more, fired twice 15 ticks apart.
+  - *Converge* (at most every 300 ticks): she bursts; 12 shielded splinters run to points round the walls (40 ticks);
+    a ring 2.5 blocks across follows one player with a rising chord off by a semitone, and a line runs from every
+    splinter to it (30 ticks; the ring locks for the last 10); the splinters fly their lines (6 ticks, 2.8 to anyone
+    on one) and she reforms in the ring (8.5 and a 1.5-block shove).
+  - On the floor with someone at her fangs, her bite; otherwise her brood. Pounce, venom and web are phase one's
+    (Ian's card, 2026-12-03, below).
+  - For 30 ticks after any reform she takes ×1.25 from every blow (the plan has it for runs; the converge's reform
+    shares it).
+- **Splinters:** `SplinterEntity`, drawn from the splinterling's model without legs or back crystal round its tall
+  `shard` bone (`SplinterGeoModel`), 1 health, never saved; no bestiary page (a piece of her, not a creature).
+- **Classes:** `MatriarchShatter`, `MatriarchSwarm`, `SplinterEntity`; `MatriarchUnstring` (pegs, drops and the drop
+  lock, moved out of her entity) and the shared `boss/SplitPool` and `boss/GroundPath`. Modes add SHATTER and
+  STREAM; acts add SHATTER, REFORM and BURST. GameTest: `brokenSplintersTakeHerHealth`.
+
+Refined by Ian's cards (2026-12-03):
+
+- **Stances.** Each place she fights from has its own moves, so which strands a group leaves standing decides which of
+  her moves it faces. On her web: volley, drop-bite and brood (pluck with #2048). Off it, on a wall or the floor:
+  pounce, venom spit, web shot and brood, and on the floor her bite. She no longer volleys from the floor or spits and
+  webs from a strand (`MatriarchAttacks.fromFloor`, `MatriarchStrikes.fromWeb`).
+- **Legs are her grip** (above, under Multipart): four legs gone and she falls, so melee has its own road to Dropped
+  beside snapping pegs. The shatter regrows them, so phase two starts whole. Replaces #2096's "no pounce on four".
+- **Phase two is the swarm's own:** shatter-run, volley II, converge, pluck, brood, and her bite when you're at her
+  fangs (`MatriarchSwarm.start`). GameTest: `fourLegsGoneDropHer`.
+
+- **Fangs and spinnerets break (#2059):** both fangs gone and she can't spit and her bites do half; both spinnerets
+  gone and she can't shoot web (`MatriarchBody.fangless`, `dry`).
+- **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
+  material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
+  Every kill drops the repeat amounts for now (no first-kill table yet); Unbinding waits on Exile Tinkers.
+- **Not yet:** pluck, restring and ridges (#2048: ridges blocking the stream and converge lines, and a run breaking
+  ridge); arena rules, reset and Resonance modes (#2049); the peg's own model, the Dissonant gem and coins (#2050);
+  phase three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations
 
@@ -103,7 +204,7 @@ tick.
 | lay | event 75 | 20 | abdomen dips, a sac on a silk drop |
 | crack | synced `CRACKING` | 20 | crack glow fades in over the body |
 | shatter | event 76 | 120 | at the knot: legs splay, cracks spread, burst at 120 |
-| reform | event 77 | 30 | parts scale 0 to 1 in order: legs, thorax, head, abdomen, spires |
+| reform | event 77 | 30 | the shatter run backwards: thorax, head and abdomen fly in tumbling along the burst's lines and lock low on the ground (by tick 9); the legs grow out folded, unfold front pair first and push her up, feet kept on the ground (ticks 9 to 21); the spires grow from their roots, she settles once and flicks her fangs; at rest by tick 29 |
 | restring | event 78 | 40 | spinnerets aim at a wall point, line fires at 40 |
 | death | vanilla 3 | 60 | legs curl in, spires snap off one at a time, core window dims |
 
@@ -122,7 +223,10 @@ dropped again for 300 ticks (she clings to the wall, shown by her legs gripping 
 ### Phase one: the web (100% to 50%)
 
 She dwells on a strand 80 to 140 ticks, then crawls by strand, knot or wall to another. One attack starts at most
-every 50 ticks.
+every 50 ticks. Her moves depend on where she is (Ian, 2026-12-03): the web's below, then the walls' and floor's. Every
+strand a group snaps moves more of the fight to the second table.
+
+**On her web**
 
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
@@ -131,6 +235,20 @@ every 50 ticks.
 | Drop-bite | she stops, a silk line pays out, a shadow ring 2.5 blocks across under her target, 25 ticks | she drops onto the ring and bites; then stays on the floor 60 ticks before climbing | leave the ring; then it is the melee window | 30% in the ring, 1.5 block shove |
 | Brood | lay animation, a sac drops on silk and pulses, faster near hatching, 100 ticks | three splinterlings hatch (cap six alive) | pop the sac (one or two hits) | splinterling bite 5% |
 | Restring | spinnerets aim, the target wall point sparkles, 40 ticks | a new strand and two fresh pegs, only when fewer than four strands stand, twice per phase | deal 5% of her health during the 40 ticks and the line fails | none |
+
+**Off her web** (a wall, the ceiling or the floor: cut down, Dropped, or with no strand standing)
+
+| Attack | Tell | Effect | Counterplay | Damage |
+| --- | --- | --- | --- | --- |
+| Pounce | crouch, a ring 1.5 blocks across under her target, 22 ticks | a leap of 4 to 14 blocks into the ring; she stays down 40 ticks | leave the ring; then it is the melee window | 25%, 1-block shove |
+| Venom spit | head rears, fangs flare, 21 ticks | a glob at one player; a puddle 2 blocks across for 6 s | sidestep the glob, step out of the puddle | 11% and Poison 3 s |
+| Web shot | abdomen curls under, 21 ticks | a glob that lies as a web patch 2.5 blocks across for 8 s | sidestep; walk round the patch | none; Slowness II in it, never a root |
+| Bite (floor) | a ring before her fangs, 20 ticks | she lunges into it | step out of the ring | 21% |
+| Brood | as on her web | as on her web | as on her web | 5% |
+
+**Her grip.** She holds on with her legs. Each breaks at 3% of her health; with four gone she falls as from a snapped
+strand and stays off her web and walls until the shatter regrows them. Snapping pegs and breaking legs are two roads
+to the same Dropped: ranged players and terrace climbers take the pegs, melee takes the legs.
 
 ### The shatter (the transition at 50%)
 
@@ -144,7 +262,9 @@ wall routes home.
 
 ### Phase two: the swarm (50% to 0%)
 
-She no longer crawls; she moves by shattering. One attack starts at most every 40 ticks.
+She no longer crawls; she moves by shattering. One attack starts at most every 40 ticks. Her moves are the swarm's
+own, plus her bite when you're at her fangs; pounce, venom and web shot stay in phase one, so the shatter starts a new
+fight (Ian, 2026-12-03).
 
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
@@ -179,7 +299,7 @@ walls, and they catch it there. The second story players tell is the first time 
 riding and she crashes into the middle of the group.
 
 Built from the shared split-pool primitive (her health shared with the fragments), the rail graph (routes home and
-their speeds) and the reform animation (scale keyframes, no new geometry).
+their speeds) and the reform animation (keyframes only, no new geometry).
 
 ## Difficulty and fairness
 
@@ -303,14 +423,14 @@ ticks and returns its item; killing N fragments in the shatter removes N × 0.5%
 lands three attacks in 20 ticks over a 6000-tick soak with four fake players; no telegraph in the data file is under
 20 ticks; phase three only in Dissonant; Hollow straddle after the first drop; reset after 200 ticks alone.
 
-**Scaling.** Four players: 650 health raw (before Exile Core's level multiplier, ×1.62 at level 12). One player:
+**Scaling.** Solo base 200 health raw (before Exile Core's level multiplier, ×1.62 at level 12), so 650 for four players (code holds 360 solo, 1,170 for four; tuned in playtest). One player:
 200, brood cap three, converge and volley on the one player, two attacks never land within 30 ticks. Eight: 1250
 (×6.25), eight strands, two converge marks at least 8 blocks apart, two volley targets, brood cap eight. Pegs stay at
 6% of her max health, so they scale with her.
 
 ## Open questions
 
-**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+**Confirmed by Ian, 2026-12-03** (question cards; they were defaults from 2026-11-29, #566):
 
 - Arena: a fixed terraced heart-hollow at every Discord Heart (needs #13's worldgen).
 - Shatter payoff: killed fragments take her health, up to 12%.

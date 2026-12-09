@@ -69,6 +69,9 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
 15. **Check the sculk XP gap** (vanilla, depths). The sculk catalyst spreads only when a mob that dies drops vanilla
     XP. If rule 8's removal of XP also stops XP from dropping, ancient cities stop spreading. Done when the cause is
     found and catalysts spread on mob deaths in a test. Issue [#1491](https://github.com/cybersicilian/exilecraft/issues/1491).
+    **Checked (2026-12-08): no gap.** The catalyst reads the dying mob's XP reward at its death game event and consumes
+    it before any orb exists; rule 8 only cancels orbs as they join the level, so spreading is untouched. GameTest
+    `VanillaXpRemovalGameTest.sculkCatalystSpreadsOnAMobDeath`; notes in `families/depths.md`.
 
 ## Cut vanilla, every channel (2026-12-01)
 

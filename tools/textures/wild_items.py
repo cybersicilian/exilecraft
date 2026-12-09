@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from item_drafts import drawn  # noqa: E402
 from core_items_art import DIGITS, Legend, pal  # noqa: E402
 from oritech_items import draw  # noqa: E402
 from sprite_kit import ascii_canvas  # noqa: E402
@@ -63,7 +64,10 @@ def images() -> dict[str, "Image.Image"]:
 def main() -> int:
     check = "--check" in sys.argv
     stale = []
+    ours = drawn()  # redrawn from a draft (item_drafts.py)
     for name, img in images().items():
+        if f"exile_wilderness:item/{name}" in ours:
+            continue
         path = OUT / f"{name}.png"
         if check:
             from PIL import Image, ImageChops

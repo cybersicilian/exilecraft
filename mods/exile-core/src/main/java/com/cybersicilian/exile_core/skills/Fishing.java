@@ -3,12 +3,15 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
 import com.cybersicilian.exile_core.alchemy.DraughtVerbs;
+import com.cybersicilian.exile_core.alchemy.FieldVerbs;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.FishingRules.Water;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.AreaExposure;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.CritterBait;
+import com.cybersicilian.exile_core.fishing.FishRecords;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
 import com.cybersicilian.exile_core.fishing.LegendSeeker;
 import com.cybersicilian.exile_core.fishing.NightLines;
@@ -21,7 +24,9 @@ import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.ToDoubleBiFunction;
+import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -54,7 +59,8 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
  * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353), and Fly Casting's aim and target
  * ({@code fishing/FlyCasting}, #1150); Tide hands back its hookless catch roller for Night Lines ({@code fishing/NightLines},
- * #1152). Only JDK and Minecraft types cross, so
+ * #1152). A fish on the line is also a study of its Bestiary page, and its length is kept ({@code fishing/FishRecords},
+ * #2709). Only JDK and Minecraft types cross, so
  * neither mod compiles against the other.
  */
 public final class Fishing {
@@ -77,9 +83,11 @@ public final class Fishing {
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
         FishRelease.init(modBus);
+        FishRecords.init(modBus);
         FishingPerks.init();
         Tackle.init(modBus);
         LegendSeeker.init(modBus);
+        CritterBait.init();   // netted critters are live bait (#2188)
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
@@ -107,7 +115,10 @@ public final class Fishing {
         for (ItemStack stack : event.getDrops()) {
             if (stack.isEmpty()) continue;
             FishingRules.Catch kind = kindOf(stack);
-            if (kind == FishingRules.Catch.FISH) ExileHints.fire(player, "exile_core:catch", stack);
+            if (kind == FishingRules.Catch.FISH) {
+                ExileHints.fire(player, "exile_core:catch", stack);
+                FishRecords.caught(player, stack);   // a study of its Bestiary page, and its length (#2709)
+            }
             double xp = FishingRules.xp(kind, waterOf(stack.getItemHolder()));
             if (FishingRules.isSpecies(kind)) {
                 ExileXp.awardFirst(player, Skill.FISHING, xp, "catch:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));
@@ -128,6 +139,11 @@ public final class Fishing {
         InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
         InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);
         InterModComms.sendTo(TIDE, "lure_bonus", () -> lure);
+        // Alchemy's wrecker's and sounding draughts (#86, Tide FORK.md change 17): crates bite more, and what bit shows.
+        ToDoubleFunction<Player> crates = FieldVerbs::crateWeight;
+        Predicate<Player> sees = FieldVerbs::seesHook;
+        InterModComms.sendTo(TIDE, "crate_weight", () -> crates);
+        InterModComms.sendTo(TIDE, "sees_hook", () -> sees);
         Function<Player, Vec3> aim = FlyCasting::aim;
         ToDoubleBiFunction<Player, Item> target = FlyCasting::weight;
         InterModComms.sendTo(TIDE, "cast_aim", () -> aim);
@@ -140,6 +156,11 @@ public final class Fishing {
         BiFunction<Level, BlockPos, String> season = (level, at) ->
                 LocalSeasons.local(level) ? LocalSeasons.at(level, at).season().id() : null;
         InterModComms.sendTo(TIDE, "season", () -> season);
+        // Live bait (#2188, FORK.md change 15): a netted critter's bait levels, and the empty net it leaves when spent.
+        Function<ItemStack, int[]> bait = stack -> CritterBait.of(stack).map(CritterBait.Bait::forTide).orElse(null);
+        Function<ItemStack, ItemStack> left = CritterBait::left;
+        InterModComms.sendTo(TIDE, "bait", () -> bait);
+        InterModComms.sendTo(TIDE, "bait_left", () -> left);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

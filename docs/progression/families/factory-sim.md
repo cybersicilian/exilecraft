@@ -48,6 +48,11 @@ no special node blocks: ore is the world's ore.
   and the HUD draws the counts top-down, north up (`ResourceScanMap`), and marks chunks with at least twice the median
   on its bearing bar (`RichnessMap`). The pack has no world-map mod with an overlay API, so the scanner draws its own;
   a filter on the Wilderness minimap is #1329.
+- **Presence first, richness at Act 6 (#2370).** Seeing the unseen is Act 6's signature (prospecting), so at Act 1 the
+  scanner says only which chunks hold the kind: every such chunk shades alike and none is marked rich
+  (`RichnessMap.presence`). From Mining 45, where Act 6's band starts and the prospector's pick reads a vein's size,
+  the same scan reads the counts, beside IE's core sample. The rule is Satiscraftory's `ScanReading` hook, installed by
+  Exile Compat's `ScannerReading`: a skill level, never an unlock flag.
 - **What is left of "finite early".** Hand and Create drills still mine the ore table's finite veins. The miner is Act
   6 and endless on its patch, but a patch worth a miner is far out; whether a miner's ground should drain is Ian's
   call (DESIGN-CALLS, "Resource Nodes cut").
@@ -71,6 +76,7 @@ by hand works the same. MineTorio's kept pieces were already plain bench recipes
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
+| Transmission tower (#1351) | Keep: the grid's long span. Steel, 8 blocks tall, 2 connections; a cable between two towers spans 128 blocks, any other span stays 32 (`PowerLinkable.getMaxCableSpan`, the shorter end wins). Poles and towers relay MineTorio's red and green circuit wires as far as their power span (Exile Compat `minetorio.CircuitRelays`, `#exile_core:circuit_relays`); circuits never touch rotation directly | 6 | tech: carry the grid far |
 | Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7). Three marks, 60, 120 and 270 items a minute, at Acts 7, 8 and 9 (Ian, 2026-12-01, by card: belt marks stay as tiers) | 7 | tech: simulated long-haul throughput |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
 | Its resource nodes | Cut: miners read real ore and deposits form far out (#1271). Its worldgen stays off; node blocks kept for old worlds (no items) | - | |
@@ -94,7 +100,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | --- | --- | --- |
 | **Research**: labs, kits, a tech tree, a world-wide queue | Reimplemented on the engine: a lab is a consumer fed by lanes or containers, reading technologies in MineTorio's JSON format from `data/<ns>/technology/`; the tree is the pack's (one tree in the Ledger, #22), one kit per act: brass (1), Shardglass (2), gearwork (3), foundry (4), echo (6), star (7), seal (8), orbit (9). MineTorio's own research off (`ENABLE_RESEARCH=false`), its lab and 190 technologies hidden | 1-9 |
 | **Biters**: biters, spitters, worms, flyers, burrowers, bombardiers, chargers, tankers, nests that expand | Kept from the jar. The world's cumulative pollution (evolution, #1115) raises raid pressure, so bands grow and come more often (raids only, Ian); waves come through the raid framework (built: the biter raid force and Smog Night, below), drawn by Exile Core's air (MineTorio's pollution off), and **Smog Night** (raid 8) is theirs. Breaches stay repairable (`BITERS_DESTROY_MACHINES=false`) | 3 (small) to 7 (behemoth) |
-| **The biter dimension** and its gate | Kept: an expedition world, four times the nests and rich nodes, reached through the gate | 7 |
+| **The biter dimension** (the hive) | Kept: an expedition world, four times the nests and rich nodes. Its gate is cut (Ian, 2026-12-03): it is the globe's layer between the crust and the Undergarden at 1:2, reached down the Outlands' burrows, biter nests that lead into it, and its floor opens onto the Undergarden (docs/globe.md § Burrows, #1952) | 7 |
 | **Queen and overmind** | Bosses of the biter dimension; each gets a rung and a core in the bosses family | 7, 8 |
 | **Numeric signals**: arithmetic, decider and constant combinators, red and green wire, display panel, speaker | Kept as the numeric road beside the four boolean wire colours (#22) and CC: Tweaked's programs; a spike checks they read Create and engine containers | 4 |
 | **Combat drone capsules** (defender, distractor, destroyer) | Kept as Summoning's tech road | 5-7 |
@@ -119,6 +125,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | Hand guns, shotguns, rocket launcher, flamethrower (hand), grenades, uranium and shotgun rounds, cannon shells, tank, car | The gun line, Superb Warfare, Create Big Cannons |
 | Rocket silo and satellite | Cosmonautics; the satellite becomes the orbit kit's source |
 | Chunk loader, plain chests, lamps, pipes, landfill, wrench, copy tool, hand-craft queue | Create, Exile Core, stations (chunk loading is never offered) |
+| Minimap (2026-12-03) | The Wilderness atlas and its minimap |
 | Intermediates (plates, gears, sticks, cable, circuits, engines, battery) | Merged into the pack's `#c:` items by Almost Unified; the rest hidden |
 | Guide book, Factorio art from an installed copy | Hidden; art off (the Ledger explains) |
 
@@ -131,7 +138,7 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | Act | New |
 | --- | --- |
 | 0 | Unloaded Create lines keep running at measured rates |
-| 1 | The lab and brass kits; resource scanner (ore richness map); the planner |
+| 1 | The lab and brass kits; resource scanner (which kinds of ore lie where; richness from Mining 45, Act 6, #2370); the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
 | 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
@@ -158,20 +165,31 @@ recipe 19, merge 5, config 3. It also writes its `deposits` biome modifier as `n
 biter dimension too, whose biomes are the Overworld's; its starting patches and crude oil, laid round a new world's
 spawn on its first start, are cut by Exile Compat's `minetorio.NoStartingPatchesMixin`, 2026-12-01, #1703), twelve small recipes in pack materials
 (`datapacks/exile-progression/data/minetorio/recipe/`), and a recipe rule removing the jar's other 218 recipes
-(`recipe_rules/progression/minetorio.json`). The seven key pieces (two combinators, three capsules, the dimension gate,
-the spidertron) are big-grid specs, `tools/progression/big_recipes/minetorio.json` (#700); `big_recipes.py` writes
-them and the generator writes the same station and ring note, so the two agree. The Biter Frame keeps the jar's own
-crafting-table recipe (four horns, four carapace, a resin; synthetic biomass stands in for any).
+(`recipe_rules/progression/minetorio.json`). The seven key pieces (two combinators, three capsules, the dimension gate
+(cut 2026-12-03, #1952), the spidertron) are big-grid specs, `tools/progression/big_recipes/minetorio.json` (#700); `big_recipes.py` writes
+them and the generator writes the same station and ring note, so the two agree. The Biter Frame went with the gate it built
+(cut 2026-12-03); its horns, carapace and resin are alchemy ingredients now (`biter_parts.json`).
 
 **How its recipes load.** They are ordinary data: 238 files in `data/minetorio/recipe/`, 232 of type
 `minetorio:machine` (a `category`: crafting 175, crafting_with_fluid 22, chemistry 13, conversion 10, smelting 4,
 centrifuging 4, oil_processing 3, advanced_crafting 1), plus two `minecraft:smelting`, three vanilla crafting and one
 `minetorio:researched_shaped` (the dimensional converter, which a crafting table makes only after its research). So
 they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand crafting is
-removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.NoHandCraftKeyMixin`) and
+removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.CutKeysMixin`) and
 leaves its tab out of the row beside the inventory (`minetorio.HiddenTabsMixin`), so nothing opens its screen. The
 Power suit and Research tabs are hidden with it (Ian, the same day); their keys (V, Y) are not touched. Its 190
 technologies stay as data, unused with research off.
+
+**Its minimap is gone too** (Ian, 2026-12-03: "We need to rely on our atlas system to provide mapping"). Exile
+Compat stops its HUD layer and the tile requests that fed it (`minetorio.NoMinimapMixin`), and cuts its three keys
+(on/off, bigger, smaller) with the hand-craft key (`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap
+(docs/worldgen.md § The minimap) are the pack's mapping. Its full map screen lost its key, M, on 2026-12-04 (Ian: "The
+M key still shows a map"), and nothing else opens it. What it did folds into the atlas (Ian, 2026-12-04, "Fold into
+atlas", [#2105](https://github.com/cybersicilian/exilecraft/issues/2105)): its map tags and display panels are atlas
+marks, and a right-click on the atlas with a connected spidertron remote sends the spidertron (Exile Core
+`compat/client/MineTorioMapLayer`). Nests a radar charts and the air come from Exile Core (`pollution/NestChart`,
+`AirMap`). Its rail signals and stops left with its trains, and its pollution is off. The map data stays for the
+radar's nest charting and the artillery.
 
 **Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must
@@ -186,7 +204,8 @@ bombardiers 6, tankers 7, overminds 8 (they lead attack groups from 80% evolutio
 refined concrete (4) stay as paving floors, because MineTorio's floors make walkers faster, stop mob spawns, and
 burrowers can't dig under concrete. Its assemblers and the dimensional converter are cut (its walls and gate came
 back with the base defence, 2026-11-30). Its death
-"body" block is a `hook`: no config key turns it off, so it may compete with Gravestone.
+"body" block is cut: no config key turns it off, so Exile Compat's `minetorio.NoBodyMixin` stops its death listener
+and Gravestone alone keeps a dead player's things (#1195).
 
 **Pacing.** No moves were needed: the generator writes each row at its act, and `pacing.py check` passes (the
 material-acts audit moves none of these rows). `pacing.py report`, live rows before and after: Act 0 1426 to 1428,
@@ -205,10 +224,8 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 **Open.**
 - Do the combinators read other mods' containers (Create, engine containers)? Its guide says inserters work with any
   container, but says nothing about wires on a chest. Checked at the boot.
-- The dimension gate charges from FE: every MineTorio machine block, the gate included, registers NeoForge's
-  energy capability on its own blocks (read from the jar, 2026-11-30), so the energy wires feed it with no pole. At
-  `joulesPerFe = 100` its default 50 GJ charge is 500 million FE at up to 25,000 FE/t. An open gate keeps the ground
-  loaded at both ends, which is chunk loading. Engine adapters (#1144) or a hook may need to stop it.
+- (Closed 2026-12-03: the dimension gate, which charged 50 GJ from FE and kept both ends loaded while open, is cut;
+  burrows replace it, #1952.)
 - Evolution grows with time, pollution and nests killed. With its pollution off, #1115 drives raid pressure from
   Exile Core's cumulative air instead (Ian: raids only; it never scales invasion groups). Its own evolution still
   picks what its nests spawn, which nothing here touches.
@@ -306,7 +323,7 @@ rule (`recipe_rules/progression/minetorio.json`, 218 to 197 removals) and set in
 
 **How they run (read from the jar with `javap`).** Every MineTorio machine block registers NeoForge's item, fluid and
 energy capabilities (`registry/ModCapabilities`). The energy side only takes FE (`ElectricBuffer$1`), so the pack's
-energy wires power the roboport, laser turret and dimension gate straight into their side, and no pole comes
+energy wires power the roboport and laser turret straight into their side, and no pole comes
 back (a pole also gives FE out: a second wireless FE carrier). `joulesPerFe = 100` makes one FE 100 J, the pack's unit.
 Gun and artillery turrets take ammo through their item handler (hand, hopper, Create funnel, logistic robot). Biters'
 structure damage (`biter/StructureDamage`) lands only on MineTorio walls, gates, poles and machines, which crack and
@@ -328,7 +345,7 @@ are mended by a repair pack or a construction robot.
 | Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench, Engineering 38 | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
 | Uranium magazine (Ian, #1336) | 8 | Workbench, Engineering 55 | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
 
-**Still cut.** Electric poles and substations (the wires carry FE), the flying robot frame (the robots' recipes carry
+**Still cut.** MineTorio's own electric poles and substations (the wires carry FE; its circuit wires hop the Satiscraftory poles and towers instead, #1351), the flying robot frame (the robots' recipes carry
 their body: propellers, a lithium cell, a precision mechanism), the upgrade planner and personal roboports, hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
 MineTorio's oil fluids stay unpumped; the two mixing recipes are their only source.
 

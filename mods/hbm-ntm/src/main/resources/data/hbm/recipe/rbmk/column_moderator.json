@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_blank"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    }
+  ],
+  "result": {
+    "id": "hbm:rbmk_moderator",
+    "count": 1
+  }
+}

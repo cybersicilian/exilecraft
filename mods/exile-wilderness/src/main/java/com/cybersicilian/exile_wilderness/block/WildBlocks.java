@@ -48,6 +48,12 @@ public final class WildBlocks {
     public static final WoodSet DURIAN = wood("durian", "jungle", MapColor.TERRACOTTA_RED, MapColor.TERRACOTTA_PINK, () -> WildBoats.DURIAN.getValue());
     public static final WoodSet BAYBERRY = wood("bayberry", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.SAND, () -> WildBoats.BAYBERRY.getValue());
     public static final WoodSet FIG = wood("fig", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.WOOL, () -> WildBoats.FIG.getValue());
+    // HarvestCraft 2's fruit trees whose kin the pack had no wood of (#2521): the olive; the pawpaw (Annonaceae, with the
+    // soursop and the nutmeg on it); the guava; the star fruit.
+    public static final WoodSet OLIVE = wood("olive", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.SAND, () -> WildBoats.OLIVE.getValue());
+    public static final WoodSet PAWPAW = wood("pawpaw", "jungle", MapColor.COLOR_GRAY, MapColor.TERRACOTTA_WHITE, () -> WildBoats.PAWPAW.getValue());
+    public static final WoodSet GUAVA = wood("guava", "jungle", MapColor.TERRACOTTA_ORANGE, MapColor.TERRACOTTA_PINK, () -> WildBoats.GUAVA.getValue());
+    public static final WoodSet STARFRUIT = wood("starfruit", "jungle", MapColor.COLOR_BROWN, MapColor.TERRACOTTA_YELLOW, () -> WildBoats.STARFRUIT.getValue());
 
     public static final DeferredBlock<LeavesBlock> REDWOOD_LEAVES = block("redwood_leaves",
             () -> new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
@@ -59,9 +65,16 @@ public final class WildBlocks {
             () -> new LogStrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noCollission().strength(0.2F)
                     .sound(SoundType.WOOL).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
+    public static final DeferredBlock<Block> SALT_CRUST = block("salt_crust",
+            () -> new Block(copy(Blocks.SAND).strength(0.5F)));
+
     /** Running water: plain water that keeps its stream's heading, laid by the drainage carving (no item, no drops). */
     public static final DeferredBlock<StreamWaterBlock> STREAM_WATER = BLOCKS.register("stream_water",
             () -> new StreamWaterBlock(copy(Blocks.WATER).noLootTable()));
+
+    /** Running lava: plain lava that keeps its flow's heading, laid by the lava carving (no item, no drops). */
+    public static final DeferredBlock<StreamLavaBlock> STREAM_LAVA = BLOCKS.register("stream_lava",
+            () -> new StreamLavaBlock(copy(Blocks.LAVA).noLootTable()));
 
     private static BlockBehaviour.Properties copy(Block b) {
         return BlockBehaviour.Properties.ofFullCopy(b);

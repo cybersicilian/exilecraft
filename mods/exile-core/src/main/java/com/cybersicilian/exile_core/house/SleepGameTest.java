@@ -5,13 +5,17 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The home bonus counts only while rested: two missed nights drop it to x1.0, a night at home restores it (#854). */
+/**
+ * The home bonus counts only while rested: two missed nights drop it to x1.0, a night at home restores it (#854). A
+ * rented bed's spawn ends with its lease (#2765).
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class SleepGameTest {
@@ -34,6 +38,31 @@ public final class SleepGameTest {
             helper.assertFalse(d.rested(), "unrested");
             d.restOn(today + 2);
             helper.assertTrue(d.homeMultiplier() == full, "a night slept at home restores it");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(player);
+        }
+    }
+
+    /** #2765: a rented bed set as spawn stops being the spawn when the lease lapses; a running lease keeps it. */
+    @GameTest(template = "empty")
+    public static void aLapsedLeaseEndsItsBedsSpawn(GameTestHelper helper) {
+        ServerPlayer player = MockPlayers.join(helper, "lodger");
+        try {
+            HouseData data = HouseData.get(player.server);
+            java.util.UUID tenant = com.cybersicilian.exile_core.character.Characters.id(player);
+            String dim = helper.getLevel().dimension().location().toString();
+            BlockPos bed = helper.absolutePos(new BlockPos(1, 1, 1));
+            long today = OthersBeds.today(helper.getLevel());
+            player.setRespawnPosition(helper.getLevel().dimension(), bed, 0, true, false);
+            data.lease(tenant, new HouseData.Lease(dim, bed, today));
+            helper.assertFalse(Leases.lapse(player), "a running lease cleared the spawn");
+            helper.assertTrue(bed.equals(player.getRespawnPosition()), "a running lease lost its spawn");
+            data.lease(tenant, new HouseData.Lease(dim, bed, today - 1));
+            helper.assertTrue(Leases.lapse(player), "a lapsed lease kept the spawn");
+            helper.assertTrue(player.getRespawnPosition() == null, "the spawn is still at the rented bed");
+            helper.assertTrue(data.lease(tenant) == null, "the lapsed lease is still recorded");
+            helper.assertFalse(Leases.lapse(player), "lapsing twice did something");
             helper.succeed();
         } finally {
             MockPlayers.leave(player);

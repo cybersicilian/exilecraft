@@ -1,0 +1,98 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "land",
+  "processes": {
+    "genomics": {
+      "act": 0,
+      "skill": "farming",
+      "blocks": [],
+      "hint": "exile_core.process.genomics.goal",
+      "kit": "genomics",
+      "in": [
+        "exile_genomics:breeders_loupe"
+      ],
+      "feeds": [
+        "prep_table"
+      ],
+      "steps": 4,
+      "icons": [
+        "minecraft:wheat_seeds",
+        "minecraft:wheat",
+        "exile_genomics:breeders_loupe",
+        "minecraft:name_tag"
+      ],
+      "tests": [
+        "CropGenomicsGameTest",
+        "BeeLoupeGameTest"
+      ],
+      "hub": "greenhouse"
+    },
+    "critter_net": {
+      "act": 0,
+      "skill": "exploration",
+      "blocks": [],
+      "hint": "exile_core.process.critter_net.goal",
+      "kit": "critters",
+      "in": [
+        "exile_core:netted_critter"
+      ],
+      "steps": 3,
+      "icons": [
+        "#exile_core:critter_nets",
+        "exile_core:netted_critter",
+        "exile_core:gilt"
+      ],
+      "tests": [
+        "CritterNetGameTest",
+        "CritterCatchGameTest",
+        "GildingGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A catch in the field, not a staged job."
+    },
+    "specimen_case": {
+      "act": 0,
+      "skill": "curating",
+      "blocks": [
+        "exile_core:specimen_case"
+      ],
+      "hint": "exile_core.process.specimen_case.goal",
+      "kit": "critters",
+      "in": [
+        "exile_core:netted_critter"
+      ],
+      "steps": 3,
+      "icons": [
+        "#exile_core:critter_nets",
+        "exile_core:specimen_case",
+        "exile_core:specimen_case"
+      ],
+      "feeds": [],
+      "tests": [
+        "SpecimenCaseGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A collection kept at home, not a staged job."
+    },
+    "coppice": {
+      "act": 0,
+      "skill": "logging",
+      "blocks": [
+        "exile_wilderness:coppice_stool"
+      ],
+      "hint": "exile_core.process.coppice.goal",
+      "kit": "coppice",
+      "steps": 3,
+      "icons": [
+        "minecraft:oak_sapling",
+        "exile_wilderness:coppice_stool",
+        "exile_wilderness:rubber_log"
+      ],
+      "tests": [
+        "SapTappingGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A stool that regrows: one cut, no stages."
+    }
+  }
+}

@@ -31,9 +31,7 @@ class AlchemyRulesTest {
         assertEquals(4, AlchemySkill.fogRingsCleared(70));
         assertFalse(AlchemySkill.previewsPath(9));
         assertTrue(AlchemySkill.previewsPath(10));
-        assertEquals(1.0, AlchemySkill.catchMultiplier(29, false), 1e-9);
-        assertEquals(1.25, AlchemySkill.catchMultiplier(30, false), 1e-9);
-        assertEquals(1.5, AlchemySkill.catchMultiplier(30, true), 1e-9);
+        assertEquals(1.0, AlchemySkill.Brewer.of(30).catchMultiplier(), 1e-9, "no step at 30; the flat bonus widens");
         assertEquals(1, AlchemySkill.finishingSlots(1, false));
         assertEquals(2, AlchemySkill.finishingSlots(45, false));
         assertEquals(3, AlchemySkill.finishingSlots(85, false));
@@ -83,7 +81,9 @@ class AlchemyRulesTest {
         assertEquals(0.75, s.durationMult(), 1e-9);
         assertEquals(0.9, s.strengthMult(), 1e-9);
         assertEquals(1, s.gradeDelta());
-        assertEquals(2.0, AlchemyFinish.stats(List.of(AlchemyFinish.SEALED), true).durationMult(), 1e-9, "Clean Seal");
+        assertEquals(0.75, AlchemyFinish.stats(List.of(AlchemyFinish.SPLASH), false).strengthMult(), 1e-9);
+        assertEquals(1.0, AlchemyFinish.stats(List.of(AlchemyFinish.SPLASH), true).strengthMult(), 1e-9, "Volatile Mastery");
+        assertEquals(1.0, AlchemyFinish.stats(List.of(AlchemyFinish.LINGERING), true).strengthMult(), 1e-9, "Volatile Mastery");
         AlchemyFinish.Stats linger = AlchemyFinish.stats(List.of(AlchemyFinish.LINGERING, AlchemyFinish.RESONANT), false);
         assertTrue(linger.thrown());
         assertTrue(linger.lingering());

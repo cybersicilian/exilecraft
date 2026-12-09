@@ -124,6 +124,12 @@ final class AlchemyInstants {
                 return blink(player);
             }
             case "ruddle" -> ruddle(player);
+            case FieldVerbs.TETHER -> {   // to the nearest awake party member (#86)
+                return FieldVerbs.tether(player);
+            }
+            case FieldVerbs.ROUND_TRIP -> {   // home, and a rift back (#86)
+                return FieldVerbs.roundTrip(player);
+            }
             case "turnabout" -> {   // the pack has no animal sexes (#316's genome has none): a resting breeder is ready again
                 boolean any = false;
                 for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) any |= creature(a, action, grade);
@@ -138,6 +144,9 @@ final class AlchemyInstants {
                 return !near.isEmpty();
             }
             default -> {
+                if (ReagentBrews.pours(action)) return ReagentBrews.drunk(player, action, grade);   // the reagent wave (#2190)
+                Boolean done = ReagentDraughts.run(player, action, grade);
+                if (done != null) return done;
                 return com.cybersicilian.exile_core.forms.Forms.instant(player, action);   // a form's brew or cure
             }
         }
@@ -166,7 +175,7 @@ final class AlchemyInstants {
                 if (a.isBaby()) a.setAge(0);
             }
             default -> {
-                return false;
+                return ReagentDraughts.creature(a, action);   // the crocus tonic (#2190)
             }
         }
         return true;

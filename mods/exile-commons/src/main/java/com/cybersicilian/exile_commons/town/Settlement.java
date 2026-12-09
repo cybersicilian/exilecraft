@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.economy.SeasonYield;
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile.rules.sky.LocalSeason;
 import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
@@ -45,12 +47,26 @@ public final class Settlement {
     public final Set<String> biomes = new HashSet<>();
     /** Building features such as "mill" or "train_station", reported by the world glue. */
     public final Set<String> features = new HashSet<>();
+    /**
+     * The feature of a town whose site is a hollow underground (docs/cavern-towns.md, #2663): its folk carry the
+     * {@code site:cavern} trait (its appetites basket), it lets bunks and takes freed Runehands. Any {@code site:} feature
+     * is a trait of the town's folk ({@code TownWants.traits}); {@code cavern:} features say what its site scored.
+     */
+    public static final String CAVERN = "site:cavern";
     /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
     public double safety = 50;
     /** Safety each powered guard golem adds, and the most guards can add together. */
     public static final double SAFETY_PER_GUARD = 5, GUARD_SAFETY_CAP = 25;
     /** Powered guard golems in town today (Exile Core automata, guard duty), counted by the world glue each day. */
     public int guards;
+    /** Safety each manned guard post adds (#1923), within the guards' cap. */
+    public static final double SAFETY_PER_POST = 3;
+    /** Guard posts a commander set from a Command Post, and how many have a guard on them, reported by Exile Command. */
+    public int posts, postsManned;
+    /** A cavern town's lamps, reported by Exile Command ({@code LampDay}, #2758): the lamplighters it keeps. Not saved. */
+    public int lamps;
+    /** The season where the town stands, set by the world glue each day; null: the even year (docs/seasons.md). */
+    public LocalSeason season;
     /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
     public double community = 50;
     public Tier tier = Tier.HAMLET;
@@ -62,6 +78,8 @@ public final class Settlement {
      * nothing, and taking an exhibit down does not take the donation back.
      */
     public final Set<String> exhibited = new HashSet<>();
+    /** Who lives here, by species, largest share first; newcomers fill it ({@code Folk.next}). Empty until given one. */
+    public final List<com.cybersicilian.exile.rules.character.Folk.Share> folk = new ArrayList<>();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;
@@ -83,9 +101,13 @@ public final class Settlement {
         return people.size();
     }
 
-    /** Safety with the guards' share: each powered guard golem adds {@link #SAFETY_PER_GUARD}, up to the cap. */
+    /**
+     * Safety with the guards' share: each powered guard golem adds {@link #SAFETY_PER_GUARD} and each manned guard post
+     * {@link #SAFETY_PER_POST}, up to the cap together.
+     */
     public double safetyWithGuards() {
-        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, Math.max(0, guards) * SAFETY_PER_GUARD));
+        double watch = Math.max(0, guards) * SAFETY_PER_GUARD + Math.max(0, postsManned) * SAFETY_PER_POST;
+        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, watch));
     }
 
     public double averageMood() {
@@ -94,15 +116,16 @@ public final class Settlement {
 
     /** Days of a commodity at the town's current use (infinite when nobody uses it). */
     public double daysOfStock(Commodity c) {
-        double use = c.dailyUse() * population();
+        double use = com.cybersicilian.exile_commons.economy.TownWants.perDay(this, c);
         return use <= 0 ? Double.POSITIVE_INFINITY : market.stock(c.id()) / use;
     }
 
+    /**
+     * The stock this town wants of a good: days of what its people go through, by who they are (their trade, kind,
+     * climate; docs/economy.md, {@code economy/TownWants}); 0 above the town's tier.
+     */
     public double target(Commodity c) {
-        if (c.minTier().ordinal() > tier.ordinal()) {
-            return 0; // not wanted here yet
-        }
-        return Market.target(c, Math.max(1, population()), 0);
+        return com.cybersicilian.exile_commons.economy.TownWants.target(this, c);
     }
 
     /**
@@ -124,6 +147,27 @@ public final class Settlement {
         return people.stream().mapToInt(p -> p.relationship(player)).average().orElse(0);
     }
 
+    /** The preserved food, eaten last (the rules' `econ::life::STORES`). */
+    public static final String STORES = "stores";
+
+    /**
+     * Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). While it
+     * does, the database is the town's one economy and this class only acts it out: {@link #spoil}, {@link #produce}
+     * and the day's use of goods here are the offline fallback for a server with no link, and take no new rules. A new
+     * economy rule goes into the database's {@code econ::} rules first (libs/exile-sim, docs/spacetime.md).
+     */
+    public static java.util.function.Predicate<Settlement> SIMULATED = s -> false;
+
+    /** How fed the database's last day left the town's people, on average; NaN when it has not said (not saved). */
+    public double simFed = Double.NaN;
+
+    /**
+     * Whether the town works a trade in the world (#2453, docs/plans/districts.md § 9): its district is worked by real
+     * hands, whose goods reach the stores as items, so the trade makes no abstract figure. Exile Command answers it;
+     * without Command every trade keeps its figure.
+     */
+    public static java.util.function.BiPredicate<Settlement, String> REAL_WORK = (s, trade) -> false;
+
     /** Everything that happened in one daily step. */
     public record DayReport(Map<String, Double> produced, double fedFraction, int foodVariety,
                             Optional<UUID> newcomer, Optional<UUID> migrant, Tier tier, boolean tierChanged) {
@@ -141,12 +185,24 @@ public final class Settlement {
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
         day++;
-        Map<String, Double> produced = produce(goods, professions);
+        // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
+        // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
+        boolean simulated = SIMULATED.test(this);
+        if (!simulated) spoil(goods);
+        Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
+        Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
         double[] food = eat(goods);
-        useGoods(goods);
-        updateNeeds(goods, food[0], (int) food[1], food[2]);
+        if (simulated) {
+            stores.forEach(market::setStock);
+        } else {
+            useGoods(goods, professions);
+        }
+        // Run there, the town's fed share is the database's; the local meal above only gives its variety and meals.
+        double fed = simulated && !Double.isNaN(simFed) ? simFed : food[0];
+        updateNeeds(goods, fed, (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
+        keepLamps();
         drift();
         comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
@@ -154,9 +210,36 @@ public final class Settlement {
         Tier before = tier;
         tier = Tier.of(population(), features);
         newcomer.flatMap(this::person).ifPresent(p -> TownEvents.arrived(this, p));
-        DayReport report = new DayReport(produced, food[0], (int) food[1], newcomer, migrant, tier, tier != before);
+        DayReport report = new DayReport(produced, fed, (int) food[1], newcomer, migrant, tier, tier != before);
         TownEvents.dayStepped(this, report);
         return report;
+    }
+
+    /** The day's spoilage, each food at its rate scaled by the town's season (docs/seasons.md § N2). */
+    private void spoil(CommodityRegistry goods) {
+        double scale = SeasonYield.spoilScale(season);
+        for (Commodity c : goods.all()) {
+            double share = Math.min(1, c.spoil() * scale);
+            if (share > 0) market.addStock(c.id(), -market.stock(c.id()) * share);
+        }
+    }
+
+    /** The yield of a good from the land here this month. */
+    public double yieldOf(CommodityRegistry goods, String good) {
+        return goods.get(good).map(c -> SeasonYield.factor(c.seasonYield(), season)).orElse(1.0);
+    }
+
+    /**
+     * What a trade makes here this month and at what yield: a trade from the land makes its good at the month's
+     * yield, or its off-season product when that yield is too low; a craft follows its inputs (docs/seasons.md § N1).
+     */
+    public Map.Entry<String, Double> today(CommodityRegistry goods, Profession job) {
+        if (!job.fromLand()) return Map.entry(job.product(), 1.0);
+        double own = yieldOf(goods, job.product());
+        if (job.offSeason() != null && SeasonYield.offSeason(own) && goods.get(job.offSeason()).isPresent()) {
+            return Map.entry(job.offSeason(), yieldOf(goods, job.offSeason()));
+        }
+        return Map.entry(job.product(), own);
     }
 
     private Map<String, Double> produce(CommodityRegistry goods, Map<String, Profession> professions) {
@@ -167,17 +250,20 @@ public final class Settlement {
                 continue; // a hired hand works their station, not their trade
             }
             Profession job = professions.get(p.profession);
-            if (job == null) {
-                continue;
+            if (job == null || REAL_WORK.test(this, p.profession)) {
+                continue; // no such trade, or the town works it in the world: its goods come as items
             }
             int used = seats.merge(job.workRoom().name(), 1, Integer::sum);
             if (used > rooms.getOrDefault(job.workRoom(), 0) * WORKERS_PER_ROOM) {
                 continue; // no workplace left for them today
             }
+            Map.Entry<String, Double> work = today(goods, job);
             double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood());
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 if (in.getValue() > 0) {
-                    amount = Math.min(amount, market.stock(in.getKey()) / in.getValue());
+                    double spare = market.stock(in.getKey())
+                            - (job.surplus() ? goods.get(in.getKey()).map(this::target).orElse(0.0) : 0);
+                    amount = Math.min(amount, Math.max(0, spare) / in.getValue());
                 }
             }
             if (amount <= 0) {
@@ -186,9 +272,13 @@ public final class Settlement {
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 market.addStock(in.getKey(), -amount * in.getValue());
             }
-            market.addStock(job.product(), amount);
-            made.merge(job.product(), amount, Double::sum);
             p.addXp(job.skill(), Math.round(amount * 10));
+            amount *= work.getValue(); // the land's yield this month: the work is the same, the harvest is not
+            if (amount <= 0) {
+                continue;
+            }
+            market.addStock(work.getKey(), amount);
+            made.merge(work.getKey(), amount, Double::sum);
         }
         return made;
     }
@@ -211,7 +301,9 @@ public final class Settlement {
                 variety++;
             }
         }
-        List<Commodity> raw = goods.all().stream().filter(c -> c.food() && !c.id().equals("meals")).toList();
+        // Fresh food shared out, then the preserved stores, kept for when the fresh runs out (docs/seasons.md § N2).
+        List<Commodity> raw = goods.all().stream().filter(c -> c.food() && !c.id().equals("meals")
+                && !c.id().equals(STORES)).toList();
         double rawStock = raw.stream().mapToDouble(c -> market.stock(c.id())).sum();
         if (left > 0 && rawStock > 0) {
             double take = Math.min(left, rawStock);
@@ -225,15 +317,22 @@ public final class Settlement {
             }
             left -= take;
         }
+        double kept = Math.min(left, market.stock(STORES));
+        if (kept > 0) {
+            market.addStock(STORES, -kept);
+            left -= kept;
+            variety++;
+        }
         return new double[] {(need - left) / need, variety, meals / need};
     }
 
-    private void useGoods(CommodityRegistry goods) {
-        for (Commodity c : goods.all()) {
-            if (!c.food() && c.dailyUse() > 0 && c.minTier().ordinal() <= tier.ordinal()) {
-                market.addStock(c.id(), -c.dailyUse() * population());
-            }
-        }
+    /**
+     * Wages into townsfolk's purses, then the day's use of non-food goods, bought along each one's demand curve at
+     * today's price, needs first (docs/economy.md).
+     */
+    private void useGoods(CommodityRegistry goods, Map<String, Profession> professions) {
+        com.cybersicilian.exile_commons.economy.TownWants.payWages(this, goods, professions);
+        com.cybersicilian.exile_commons.economy.TownWants.use(this, goods);
     }
 
     private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {
@@ -258,9 +357,10 @@ public final class Settlement {
         return Needs.clamp(old * 0.5 + now * 0.5);
     }
 
-    /** Pay for a person in a job: the value of a day's output minus the inputs it eats. */
+    /** Pay for a person in a job: the value of a day's output (this month's, from the land) minus the inputs it eats. */
     public double pay(Townsperson p, Profession job, CommodityRegistry goods) {
-        Optional<Commodity> product = goods.get(job.product());
+        Map.Entry<String, Double> work = today(goods, job);
+        Optional<Commodity> product = goods.get(work.getKey());
         if (product.isEmpty()) {
             return 0;
         }
@@ -268,7 +368,7 @@ public final class Settlement {
         for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
             inputs += goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
         }
-        return Wages.dayValue(job.output(), Profession.levelFactor(p.level(job.skill())),
+        return Wages.dayValue(job.output() * work.getValue(), Profession.levelFactor(p.level(job.skill())),
                 market.price(product.get(), target(product.get())), inputs);
     }
 
@@ -329,10 +429,6 @@ public final class Settlement {
     }
 
     /**
-     * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
-     * newest guards down when there are too many.
-     */
-    /**
      * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
      * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
      */
@@ -350,11 +446,24 @@ public final class Settlement {
         }
     }
 
+    /** Keeps {@link Duties#guardsWanted} guards ({@link #keepDuty}). */
     public void keepWatch() {
-        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0));
-        List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();
-        int have = guards.size();
-        for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
+        keepDuty(Duties.GUARD, Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts));
+    }
+
+    /** Keeps {@link Duties#lamplightersWanted} lamplighters for the town's {@link #lamps} (#2758), as the watch is kept. */
+    public void keepLamps() {
+        keepDuty(Duties.LAMPLIGHTER, Duties.lamplightersWanted(lamps, population()));
+    }
+
+    /**
+     * Keeps {@code wanted} people on a duty: drafts the jobless first, then the lowest-skilled workers (never anyone on
+     * another duty); stands the newest down when there are too many.
+     */
+    private void keepDuty(String duty, int wanted) {
+        List<Townsperson> on = people.stream().filter(p -> duty.equals(p.profession)).toList();
+        int have = on.size();
+        for (int i = on.size() - 1; i >= 0 && have > wanted; i--, have--) on.get(i).profession = null;
         if (have >= wanted) return;
         List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !p.employed() && !Duties.is(p.profession) && !p.isChild(day))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
@@ -362,7 +471,7 @@ public final class Settlement {
                 .toList();
         for (Townsperson p : pool) {
             if (have >= wanted) break;
-            p.profession = Duties.GUARD;
+            p.profession = duty;
             have++;
         }
     }
@@ -395,6 +504,17 @@ public final class Settlement {
     /** The first core trade (by id) whose work site stands in town and that nobody here works yet. */
     public Optional<String> openTrade() {
         return workSites.stream().filter(t -> people.stream().noneMatch(p -> t.equals(p.profession))).findFirst();
+    }
+
+    /**
+     * Moves someone in from outside the daily step (a rescued specialist sent here from the Wake Hall's lodge,
+     * {@code Lodgings}): they take a free bedroom like any newcomer. False, and nobody moves, when none is free.
+     */
+    public boolean settle(Townsperson newcomer) {
+        if (freeBedrooms <= 0) return false;
+        arrive(newcomer);
+        TownEvents.arrived(this, newcomer);
+        return true;
     }
 
     private Optional<UUID> arrive(Townsperson newcomer) {

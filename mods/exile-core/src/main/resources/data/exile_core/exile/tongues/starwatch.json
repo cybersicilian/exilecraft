@@ -1,10 +1,12 @@
 {
   "name": "Vigil",
+  "script": "vigil",
   "culture": "starwatch",
   "cultures": [
     "starwatch"
   ],
   "kin": [
-    "cant"
+    "cant",
+    "urun"
   ]
 }

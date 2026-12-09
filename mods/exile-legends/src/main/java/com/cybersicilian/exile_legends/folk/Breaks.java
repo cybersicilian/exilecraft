@@ -85,9 +85,17 @@ public final class Breaks {
         }
     }
 
-    /** What the rules ask of the world: where someone could go (empty: nowhere, or they may not), and who is kin. */
-    public record Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin) {
+    /**
+     * What the rules ask of the world: where someone could go (empty: nowhere, or they may not), who is kin, and who
+     * shares a home (their beds in one house), which makes ties as shared work does.
+     */
+    public record Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin,
+                         BiPredicate<UUID, UUID> housemates) {
         public static final Around NOWHERE = new Around(p -> Optional.empty(), (a, b) -> false);
+
+        public Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin) {
+            this(road, kin, (a, b) -> false);
+        }
     }
 
     public enum Step { SIGN, BREAK, FOUGHT, HEADED_OFF }
@@ -284,7 +292,7 @@ public final class Breaks {
     /** Guards in town, leaving out those in it themselves. */
     static int watch(Settlement s, UUID... but) {
         List<UUID> out = List.of(but);
-        return (int) s.people.stream().filter(p -> Duties.is(p.profession) && !out.contains(p.id)).count();
+        return (int) s.people.stream().filter(p -> Duties.watches(p.profession) && !out.contains(p.id)).count();
     }
 
     // --- blows ---

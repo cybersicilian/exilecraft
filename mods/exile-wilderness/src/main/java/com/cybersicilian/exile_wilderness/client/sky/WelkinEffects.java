@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 
 /**
  * The Welkin's sky (dimension type effects {@code exile_wilderness:welkin}): the overworld's sun, moon and stars, and
- * its weather clouds (vanilla's or Better Clouds') drawn just over the cloud sea, so the sea has tops.
+ * vanilla's clouds drawn just over the cloud sea, so the sea has tops.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WelkinEffects extends DimensionSpecialEffects {

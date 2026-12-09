@@ -5,7 +5,7 @@ etc. to support a framework while also being easily manipulatable and distribuat
 modifications." His two conditions: the compiler into Java is written in TypeScript and can also compile to
 TypeScript, and Curve does the validation.
 
-"Skald" is a working name. Status: design, plus two throwaway Curve spikes (§ Curve). Nothing is in the repo yet. Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
+"Skald" is a working name. Status: P0 is in the repo at [tools/skald](../tools/skald/README.md) (#1723): the IR's meaning and laws in Curve, and the TypeScript compiler (lexer, parser, lowering, check). Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
 
 ## In short
 
@@ -57,9 +57,27 @@ It needs, and does not replace, the play-side runtime (#1660).
   JSON Schema, so a model in structured-output mode can write a quest directly and code checks it the same way.
 - A published grammar (EBNF and the GBNF form used for constrained decoding) ships with the compiler.
 
+**Measured (P0, 2026-12-03).** The sample quest file (two quests and a trigger) in three candidate surfaces, every one
+lowering to the same IR (same content hash). Tokens are Gemma 4's tokenizer, run locally (`tools/skald/bench/tokens.py`);
+parse time is Bun 1.3.12 on Ian's Mac, the median of 20,000 parses into the syntax tree (`bun bench/syntax.ts`).
+
+| Form | Bytes | Tokens | vs text | Parse, µs |
+| --- | ---: | ---: | ---: | ---: |
+| Indented keywords (`.skald`, the design above) | 1,558 | 434 | 1.00x | 25.5 |
+| S-expressions (the same tree in parentheses) | 1,664 | 530 | 1.22x | 35.7 |
+| JSON of the syntax tree, minified | 3,267 | 940 | 2.17x | 19.4 |
+| JSON of the syntax tree, indented | 9,175 | 2,283 | 5.26x | 22.5 |
+
+The indented keyword form is the cheapest for a model to write (S-expressions need 22% more tokens, JSON at least twice as
+many), and every form parses in tens of microseconds, so the surface stays as designed. JSON's time is `JSON.parse` alone,
+with no checking of the shape, while the text and S-expression times include the parser's checks; JSON stays the
+structured-output and datapack form (IR JSON), not an authoring surface. One tokenizer was measured; another model's
+tokenizer may shift the ratios but is unlikely to reorder them.
+
 The sample follows `Arcs.recovery` (goals, deeds, rewards and endings as the Java has them), with two things Skald adds
 (the letter cue and the lapse) and two it leaves out (the shape's reversal, and skipping `reach` in the site's own
-land). No parser has read it yet, and the facts and events in `bad_harvest` are placeholders for the vocabulary (P1).
+land). It is `tools/skald/samples/heirlooms.skald`, and the P0 compiler reads and checks it (`bun test` in `tools/skald`).
+The facts and events in `bad_harvest` are placeholders for the vocabulary (P1).
 
 ```
 package exile.heirlooms 1.0
@@ -144,6 +162,9 @@ Every road is an ending. Its goals come first, and its last goal is the ending's
 - **Vocabulary.** A vocabulary file declares the facts, triggers, verbs, cues, roles, deeds and rewards a package may
   use, with their types. The pack's is `exile.realm`, checked against the Java enums by a test, so the language core
   knows nothing about exilecraft and can serve another game or project.
+  Until P1 a vocabulary checks only the facts it names: `exile.realm` has `player.tag <gate>` (#2121), yes when
+  the character passes a dialogue-tag gate (`soldier`, `mage|zealot !notorious`; `CharacterTags.test`), and an
+  unknown tag is a compile error.
 
 ## Patches: localized modifications
 
@@ -260,6 +281,12 @@ Curve is the reference meaning. The TypeScript compiler and the Java runtime mus
 `not not c = c` and De Morgan proven for every condition and every set of facts, and patches on different keys proven
 to commute for every base. `curve PROOF.curve --verdict` passes both. The emitted module was called from Bun.
 
+**Proven so far (P0, `curve PROOF.curve --verdict`: ALL PROOFS CHECK).** L2 for conditions (`learn_keeps`: learning facts
+only turns unknowns into answers), two instances of L3 (`neg_neg`, `de_morgan`) and L6's commutation of patches on
+different keys (`commute`). L1, L4, L5, L10 and the rest of L3 and L6 are drafted in `LAWS.curve`'s header for Ian's
+review and are not claimed. L1 holds by construction (`eval` is total and its type has three values), but it is not
+stated as a law yet.
+
 **Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases; L11 and L12 came with § Variety and
 he has not seen them):
 
@@ -312,7 +339,7 @@ Riskiest first. Each names how it is checked.
 
 | Phase | What lands | Done when |
 | --- | --- | --- |
-| P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
+| P0 (done 2026-12-03, #1723) | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
 | P1 | Vocabulary `exile.realm` (tones and tenors with it) and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
 | P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10); the near-duplicate check and the coverage report (§ Variety, V10) | Laws proven; a seeded sample fails each check with a readable message |
 | P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |

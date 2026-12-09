@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "brass": "exile_core:block/works/brass", "plate": "exile_core:block/works/plate"},
+  "elements": [
+    {"from": [12, 8, 3], "to": [15, 10, 6], "faces": {"north": {"uv": [1, 6, 4, 8], "texture": "#brass"}, "south": {"uv": [12, 6, 15, 8], "texture": "#brass"}, "west": {"uv": [3, 6, 6, 8], "texture": "#brass"}, "east": {"uv": [10, 6, 13, 8], "texture": "#brass"}, "up": {"uv": [12, 3, 15, 6], "texture": "#brass"}, "down": {"uv": [12, 10, 15, 13], "texture": "#brass"}}},
+    {"from": [13, 10, 4], "to": [14, 11, 5], "faces": {"north": {"uv": [2, 5, 3, 6], "texture": "#plate"}, "south": {"uv": [13, 5, 14, 6], "texture": "#plate"}, "west": {"uv": [4, 5, 5, 6], "texture": "#plate"}, "east": {"uv": [11, 5, 12, 6], "texture": "#plate"}, "up": {"uv": [13, 4, 14, 5], "texture": "#plate"}, "down": {"uv": [13, 11, 14, 12], "texture": "#plate"}}}
+  ]
+}

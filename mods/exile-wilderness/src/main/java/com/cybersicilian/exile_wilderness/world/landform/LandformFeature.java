@@ -14,8 +14,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /**
- * A microbiome's landform (#503): a cone, bowl, shaft, boulder stack, fallen log or vent field, drawn from
- * {@link LandformConfig}. The shape is centred on its chunk so it stays inside the 3x3 chunks a feature may write, and its
+ * A microbiome's landform (#503): a cone, bowl, shaft, boulder stack, fallen log or vent field, or one of bare rock
+ * ({@link RockShapes}), drawn from {@link LandformConfig}. The shape is centred on its chunk so it stays inside the 3x3 chunks a feature may write, and its
  * outline wobbles with the angle so no two are perfect circles.
  */
 public class LandformFeature extends Feature<LandformConfig> {
@@ -29,6 +29,14 @@ public class LandformFeature extends Feature<LandformConfig> {
     @Override
     public boolean place(FeaturePlaceContext<LandformConfig> ctx) {
         BlockPos o = ctx.origin();
+        if (ctx.config().shape() == LandformConfig.Shape.FLOWSTONE) {
+            boolean took = RockShapes.flowstone(ctx.level(), ctx.random(), ctx.config(), o);
+            if (took) {
+                ctx.config().site().ifPresent(kind -> LandformSite.record(ctx.level(), kind, o.getX(), o.getY(), o.getZ(),
+                        ctx.config().radius().getMaxValue()));
+            }
+            return took;
+        }
         Site s = new Site(ctx.level(), ctx.random(), ctx.config(), (o.getX() & ~15) + 8, (o.getZ() & ~15) + 8);
         switch (s.c.shape()) {
             case CONE -> cone(s);
@@ -37,6 +45,9 @@ public class LandformFeature extends Feature<LandformConfig> {
             case BOULDERS -> boulders(s);
             case LOG -> log(s);
             case VENTS -> vents(s);
+            case TERRACES -> RockShapes.terraces(s);
+            case COLUMN -> RockShapes.columns(s);
+            case FLOWSTONE -> throw new IllegalStateException("placed in its cave, not at the chunk's centre");
         }
         if (s.c.thaw()) {
             thaw(s);
@@ -46,7 +57,7 @@ public class LandformFeature extends Feature<LandformConfig> {
     }
 
     /** Where one landform stands: its centre, ground height there, radius and the wobble of its outline. */
-    private static final class Site {
+    static final class Site {
         final WorldGenLevel level;
         final RandomSource random;
         final LandformConfig c;

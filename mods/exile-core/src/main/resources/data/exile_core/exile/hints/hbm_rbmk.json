@@ -1,0 +1,26 @@
+{
+  "rbmk_console": {
+    "trigger": "look",
+    "match": "hbm:rbmk_console",
+    "text": "hbm.hint.process.rbmk_console",
+    "tooltip": true
+  },
+  "rbmk_lever": {
+    "trigger": "look",
+    "match": "hbm:rbmk_lever",
+    "text": "hbm.hint.process.rbmk_lever",
+    "tooltip": true
+  },
+  "rbmk_lid": {
+    "trigger": "look",
+    "match": "hbm:rbmk_lid",
+    "text": "hbm.hint.process.rbmk_lid",
+    "tooltip": true
+  },
+  "rbmk_breeder": {
+    "trigger": "craft",
+    "match": "hbm:rbmk_fuel_u238|hbm:rbmk_fuel_th232",
+    "text": "hbm.hint.process.rbmk_breeder",
+    "tooltip": true
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Server-wide money. inflation: price level P = clamp((M / D)^elasticity, min, max), moving drift of the gap a day. M = treasuries + Ledger accounts + purses of players seen in active_days; D = each townsperson's daily spend at base prices x hold_days + player_reserve x characterLevel^reserve_exponent per active player (copper).",
+  "_comment": "Server-wide money. inflation: price level P = clamp((M / D)^elasticity, min, max), moving drift of the gap a day. M = treasuries + Ledger accounts + purses of players seen in active_days; D = each townsperson's daily spend at base prices x hold_days + player_reserve x step^reserve_exponent per active player (copper), the step running 1..reserve_steps as character level runs to level_cap (#2253).",
   "inflation": {
     "elasticity": 0.5,
     "min": 0.8,
@@ -8,6 +8,8 @@
     "hold_days": 30,
     "player_reserve": 500,
     "reserve_exponent": 2.0,
-    "active_days": 30
+    "active_days": 30,
+    "reserve_steps": 100,
+    "level_cap": 999
   }
 }

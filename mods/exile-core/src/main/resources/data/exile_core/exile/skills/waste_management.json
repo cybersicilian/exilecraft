@@ -1,6 +1,7 @@
 {
   "skill": "waste_management",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Waste Management. Glamorous? No. Essential? Also no. Yet here we are.",
   "trained_by": "burying garbage in landfills",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "waste_management.coin_garbage_requests",
       "at99": 0.5,
-      "text": "coin from garbage requests"
-    },
-    {
-      "stat": "waste_management.garbage_weighs",
-      "at99": 0.5,
-      "text": "garbage weighs less"
+      "text": "coin from garbage requests",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "litter_pick",
           "name": "Litter Pick",
           "text": "walk over dropped garbage and it goes straight into your bag",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: walk over dropped garbage and it goes straight into your bag."
         },
         {
           "id": "garbage_day",
           "name": "Garbage Day",
           "text": "once a week, townsfolk bring their garbage to your landfill and leave a coin",
-          "level": 30
+          "level": 25,
+          "needs": "a landfill",
+          "how": "Works by itself: once a week townsfolk bring their garbage to your landfill and leave a coin."
         },
         {
           "id": "stink_bomb",
           "name": "Stink Bomb",
           "text": "throw a stack of garbage and mobs flee from where it lands",
-          "level": 50
+          "level": 40,
+          "needs": "a stack of garbage",
+          "how": "Throw a stack of garbage; mobs flee from where it lands."
         },
         {
           "id": "hold_your_nose",
           "name": "Hold Your Nose",
           "text": "stink and foul gases don't sicken you",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: stink and foul gases don't sicken you."
         },
         {
           "id": "landlord",
           "name": "Landlord",
           "text": "every town keeps a standing request for you to haul its garbage",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: every town keeps a standing request for you to haul its garbage."
         }
       ]
     }

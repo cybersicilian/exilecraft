@@ -47,6 +47,7 @@ public final class TechniqueClient {
             ExileCore.LOGGER.warn("Technique animation {} is not loaded", msg.animation());
             return;
         }
+        if (player == Minecraft.getInstance().player) com.cybersicilian.exile_core.anim.Moves.moment("combat/technique_windup");   // first person (#2885)
         while (layer.size() > 0) layer.removeModifier(0);
         if (msg.speed() != 1f) layer.addModifierLast(new SpeedModifier(msg.speed()));
         layer.replaceAnimationWithFade(fade(msg.fade()), playable.playAnimation());

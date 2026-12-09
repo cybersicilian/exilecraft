@@ -1,0 +1,46 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.hands.blade_cut_2": {
+   "animation_length": 0.45,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.12": {
+       "post": [
+        -30,
+        -28,
+        -25
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.26": {
+       "post": [
+        20,
+        30,
+        25
+       ],
+       "easing": "easeOutCubic"
+      },
+      "0.45": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeOutCubic"
+      }
+     }
+    }
+   },
+   "timeline": {
+    "0.0": "use_keyframes_v2;anim_speed_1;"
+   }
+  }
+ }
+}

@@ -7,7 +7,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:baked_sweet_dough": {
     "calories": 40,
@@ -26,7 +26,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:bread": {
     "calories": 200,
@@ -36,7 +36,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:bread_with_jam": {
     "calories": 200,
@@ -46,7 +46,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "preserved",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:bun": {
     "calories": 200,
@@ -56,7 +56,7 @@
     "vitamins": 1,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:chocolate_truffle": {
     "calories": 120,
@@ -66,7 +66,7 @@
     "vitamins": 2,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "keen_nose"
+    "table_effect": "bee_friend"
   },
   "bakery:cornet_shell": {
     "calories": 200,
@@ -76,7 +76,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:croissant": {
     "calories": 200,
@@ -86,7 +86,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:crusty_bread": {
     "calories": 200,
@@ -96,7 +96,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:grilled_bacon_sandwich": {
     "calories": 200,
@@ -106,7 +106,7 @@
     "vitamins": 0,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:grilled_salmon_sandwich": {
     "calories": 300,
@@ -125,7 +125,7 @@
     "vitamins": 5,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:sandwich": {
     "calories": 320,
@@ -144,7 +144,7 @@
     "vitamins": 2,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:toast": {
     "calories": 200,
@@ -154,7 +154,7 @@
     "vitamins": 2,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   },
   "bakery:vegetable_sandwich": {
     "calories": 170,
@@ -173,6 +173,6 @@
     "vitamins": 1,
     "tier": "complex",
     "group": "bread",
-    "table_effect": "steady_hands"
+    "table_effect": "bee_friend"
   }
 }

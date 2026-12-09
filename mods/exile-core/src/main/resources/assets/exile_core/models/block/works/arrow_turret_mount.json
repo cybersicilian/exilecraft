@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "plate": "exile_core:block/works/plate", "timber": "exile_core:block/works/timber"},
+  "elements": [
+    {"from": [5, 8, 5], "to": [11, 9, 11], "faces": {"north": {"uv": [5, 7, 11, 8], "texture": "#plate"}, "south": {"uv": [5, 7, 11, 8], "texture": "#plate"}, "west": {"uv": [5, 7, 11, 8], "texture": "#plate"}, "east": {"uv": [5, 7, 11, 8], "texture": "#plate"}, "up": {"uv": [5, 5, 11, 11], "texture": "#plate"}, "down": {"uv": [5, 5, 11, 11], "texture": "#plate"}}},
+    {"from": [5, 9, 6], "to": [6.5, 13, 10], "faces": {"north": {"uv": [9.5, 3, 11.0, 7], "texture": "#timber"}, "south": {"uv": [5, 3, 6.5, 7], "texture": "#timber"}, "west": {"uv": [6, 3, 10, 7], "texture": "#timber"}, "east": {"uv": [6, 3, 10, 7], "texture": "#timber"}, "up": {"uv": [5, 6, 6.5, 10], "texture": "#timber"}, "down": {"uv": [5, 6, 6.5, 10], "texture": "#timber"}}},
+    {"from": [9.5, 9, 6], "to": [11, 13, 10], "faces": {"north": {"uv": [5, 3, 6.5, 7], "texture": "#timber"}, "south": {"uv": [9.5, 3, 11.0, 7], "texture": "#timber"}, "west": {"uv": [6, 3, 10, 7], "texture": "#timber"}, "east": {"uv": [6, 3, 10, 7], "texture": "#timber"}, "up": {"uv": [9.5, 6, 11.0, 10], "texture": "#timber"}, "down": {"uv": [9.5, 6, 11.0, 10], "texture": "#timber"}}}
+  ]
+}

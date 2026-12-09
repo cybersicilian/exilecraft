@@ -1,6 +1,7 @@
 {
   "skill": "bomb_squad",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bomb Squad. Your eyebrows will grow back. Statistically.",
   "trained_by": "surviving explosions, killing creepers mid-hiss, and snuffing lit charges",
   "stations": "None",
@@ -11,13 +12,16 @@
   "bonuses": [
     {
       "stat": "bomb_squad.explosion_damage",
-      "at99": 0.4,
-      "text": "less explosion damage"
+      "at99": 0.45,
+      "text": "less harm from explosions",
+      "kind": "harm",
+      "damage": "#minecraft:is_explosion"
     },
     {
       "stat": "bomb_squad.gunpowder_creepers_charges",
       "at99": 0.3,
-      "text": "gunpowder from creepers and charges you snuff"
+      "text": "gunpowder from creepers and charges you snuff",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +51,41 @@
           "id": "hit_the_deck",
           "name": "Hit the Deck",
           "text": "crouching halves blast knockback and limb damage",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Crouch when a blast goes off to halve its knockback and limb damage."
         },
         {
           "id": "hot_potato",
           "name": "Hot Potato",
           "text": "pick up a primed TNT and throw it",
-          "level": 30
+          "level": 25,
+          "needs": "an empty hand",
+          "how": "Right-click a primed TNT to pick it up and throw it."
         },
         {
           "id": "smother",
           "name": "Smother",
           "text": "a wool block set on a lit charge muffles it to a puff",
-          "level": 50
+          "level": 40,
+          "needs": "wool blocks",
+          "how": "Place a wool block against a lit charge or TNT to muffle it."
         },
         {
           "id": "chain_break",
           "name": "Chain Break",
           "text": "snuffing one charge stops the chain beside it",
-          "level": 70
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Snuff a lit charge with an empty hand and the ones within 3 blocks of it go out too."
         },
         {
           "id": "shaped_charge",
           "name": "Shaped Charge",
           "text": "relight a snuffed TNT facing one way and it blasts only forward",
-          "level": 90
+          "level": 90,
+          "needs": "a snuffed TNT",
+          "how": "Relight a snuffed TNT facing one way so it blasts only forward."
         }
       ]
     }

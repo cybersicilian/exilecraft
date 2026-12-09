@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:pixie",
+  "kind": "critter",
+  "act": 2,
+  "habitat": [
+    "iceandfire:pixie_village"
+  ],
+  "drops": "iceandfire:entities/pixie",
+  "lore": "exile_core.bestiary.iceandfire.pixie.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.pixie.behaviour"
+}

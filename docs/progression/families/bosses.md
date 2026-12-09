@@ -42,7 +42,7 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
 | 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
 
-| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Undergarden portal (a steel Catalyst on deepslate masonry, Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
+| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Descent (Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
 | 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
 | 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
@@ -111,19 +111,27 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    items (Frontier or Exile Tinkers), then `data/mowziesmobs/loot_table/entities/*.json` and magic's
    `data/irons_spellbooks/loot_table/entities/{dead_king,fire_boss}.json`. Done when each drops its core and a recipe of
    its act needs it.
+   **Still open (2026-12-09 sweep of #114):** no core items exist; Mowzie's four tables drop act materials and coins, Iron's
+   two drop Tinkers bones and essence. Moves to its own issue (core items, art, share files under `exile/boss_shares/`).
 2. **Structure starts follow the rings.**
    What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
    Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),
    Acropolis (6), monuments (5) and the Amethyst Nest (2) can sit by spawn. Where: Exile Wilderness. Done when the Lens
    survey shows each in its ring. The file's contents are drafted in "Ring edits" below. Landed for D&T and Trek (#618):
    the file holds the three entries from "Requests"; the Cataclysm and monument rings below wait on their rows.
+   **Landed:** `rings/structures.json` (`RingStructures`) now holds 142 structures, monuments and ancient cities in the
+   Hardlands (2e209c52). The Sunken City, Acropolis and Amethyst Nest left with Cataclysm (#541).
 3. **Ring-scaled loot.**
    What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated from `overworld.json`) and a Core loot modifier
    that adds a pool by ring. Why: dungeons and mineshafts sit under every ring, so their tables are capped at Act 1.
    Where: Exile Wilderness (tags), Exile Core loot rules (#16). Done when a Hardlands dungeon chest rolls Act 5 materials.
+   **Landed:** the `exile_wilderness:ring` loot condition (`world/rings/InRing`); `tools/progression/structure_loot.py`
+   writes each overworld chest with one copy of its pools per act behind it, so a chest rolls by the ring it stands in.
 4. **Tinkers gear in loot chests.**
    What: the Apotheosis-to-Tinkers bridge adds an affixed Tinkers gear pool to the chests that lost vanilla gear (today
    those slots give act materials). Where: gear family (#6). Done when the bridge adds the pool.
+   **Landed (gear family, #119, #2503):** Apotheosis' affix loot entries name Tinkers items, built of the world tier's
+   metal (`AffixLootBuildMixin`), and `scrub_gear_loot.py` rebuilds tables' swords and armour as Tinkers builds.
 5. **Wing membrane in the End-ship frame.**
    What: `lootr:chests/elytra` gives platinum and shulker shells until Exile Tinkers has a wing membrane. Where: Exile
    Tinkers, then that table. Done when the frame holds a membrane.
@@ -141,6 +149,7 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.
+   **Void:** the Ancient Factory and the Harbinger were Cataclysm's, which left the pack (#541).
 
 ## Requests to other families
 

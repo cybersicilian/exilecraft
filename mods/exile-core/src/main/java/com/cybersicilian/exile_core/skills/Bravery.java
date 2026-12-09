@@ -71,7 +71,7 @@ public final class Bravery {
 
     private static Skill skill() { return Skill.require(SKILL); }
 
-    /** The share of the shake and pale edge this player's Bravery takes off, 0 to 1. */
+    /** The share of the shake, blur and muffle this player's Bravery takes off, 0 to 1. */
     public static float calm(ServerPlayer p) {
         return ExileSkills.level(p, skill()) >= FEARLESS ? 1 : (float) ExileSkills.bonus(p, CALM);
     }
@@ -190,7 +190,7 @@ public final class Bravery {
             return lent.calm() > own.calm() && System.currentTimeMillis() < lentUntil ? lent : own;
         }
 
-        /** How much of a shake or a pale edge is left: 1 for none of the skill, 0 for Fearless. */
+        /** How much of a shake, blur or muffle is left: 1 for none of the skill, 0 for Fearless. */
         public static float left() { return 1 - now().calm(); }
 
         public static boolean has(int unlock) { return now().level() >= unlock; }

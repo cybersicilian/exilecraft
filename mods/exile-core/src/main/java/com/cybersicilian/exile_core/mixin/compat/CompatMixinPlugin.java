@@ -10,12 +10,12 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Applies a compat mixin only when its mod is installed: the package under {@code mixin.compat} names the mod
  * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code ae2} Applied
- * Energistics 2, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
+ * Energistics 2, {@code extendedae} ExtendedAE, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
  * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech,
  * {@code sodium} Sodium, {@code flywheel} Flywheel: paint's draw paths, #1554; {@code iris} Iris: the globe's sky in
- * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
+ * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
  * Trees' reading of it: local seasons, #1786). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
@@ -25,6 +25,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
     private static final String FIRST_AID = "com.cybersicilian.exile_core.mixin.compat.firstaid.";
     private static final String AE2 = "com.cybersicilian.exile_core.mixin.compat.ae2.";
+    private static final String EXTENDEDAE = "com.cybersicilian.exile_core.mixin.compat.extendedae.";
     private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
     private static final String GOETY = "com.cybersicilian.exile_core.mixin.compat.goety.";
     private static final String JUMP_OVER_FENCES = "com.cybersicilian.exile_core.mixin.compat.jumpoverfences.";
@@ -43,9 +44,17 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String IRIS = "com.cybersicilian.exile_core.mixin.compat.iris.";
     private static final String PERCEPTION = "com.cybersicilian.exile_core.mixin.compat.perception.";
     private static final String MONSTER_EXPANSION = "com.cybersicilian.exile_core.mixin.compat.monsterexpansion.";
+    private static final String QUARK = "com.cybersicilian.exile_core.mixin.compat.quark.";
+    private static final String APOTHIC = "com.cybersicilian.exile_core.mixin.compat.apothic.";
+    private static final String APOTHEOSIS = "com.cybersicilian.exile_core.mixin.compat.apotheosis.";
+    private static final String IE = "com.cybersicilian.exile_core.mixin.compat.ie.";
+    private static final String TFMG = "com.cybersicilian.exile_core.mixin.compat.tfmg.";
 
     private static final String SERENE_SEASONS = "com.cybersicilian.exile_core.mixin.compat.sereneseasons.";
     private static final String DYNAMIC_TREES = "com.cybersicilian.exile_core.mixin.compat.dynamictrees.";
+    private static final String DIESEL_GENERATORS = "com.cybersicilian.exile_core.mixin.compat.dieselgenerators.";
+    private static final String OFFROAD = "com.cybersicilian.exile_core.mixin.compat.offroad.";
+    private static final String EFFORTLESS = "com.cybersicilian.exile_core.mixin.compat.effortless.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -53,6 +62,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
+        if (mixinClassName.startsWith(EXTENDEDAE)) return loaded("extendedae") && loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
         if (mixinClassName.startsWith(GOETY)) return loaded("goety");
         if (mixinClassName.startsWith(JUMP_OVER_FENCES)) return loaded("jumpoverfences");
@@ -71,8 +81,18 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(IRIS)) return loaded("iris");
         if (mixinClassName.startsWith(PERCEPTION)) return loaded("perception");
         if (mixinClassName.startsWith(MONSTER_EXPANSION)) return loaded("monsterexpansion");
+        if (mixinClassName.startsWith(QUARK)) return loaded("quark");
+        if (mixinClassName.startsWith(APOTHIC)) return loaded("apothic_enchanting");
+        if (mixinClassName.startsWith(APOTHEOSIS)) return loaded("apotheosis");
+        if (mixinClassName.startsWith(IE)) return loaded("immersiveengineering");
+        if (mixinClassName.startsWith(TFMG)) return loaded("tfmg");
         if (mixinClassName.startsWith(SERENE_SEASONS)) return loaded("sereneseasons");
-        if (mixinClassName.startsWith(DYNAMIC_TREES)) return loaded("dynamictrees") && loaded("sereneseasons");
+        if (mixinClassName.startsWith(DYNAMIC_TREES)) {   // the season provider needs Serene Seasons too; rooty soil (#2501) only DT
+            return loaded("dynamictrees") && (mixinClassName.endsWith(".RootySoilNutrientsMixin") || loaded("sereneseasons"));
+        }
+        if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
+        if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
+        if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
         return true;
     }
 

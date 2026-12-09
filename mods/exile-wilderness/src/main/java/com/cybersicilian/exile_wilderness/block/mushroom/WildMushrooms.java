@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,10 +24,12 @@ import net.neoforged.neoforge.registries.DeferredItem;
 /**
  * The woodland mushrooms (#1776): one block and one item a species ({@link Species}), the truffle's a block of earth.
  * The death cap and the young puffball share the name "White Button", so only a spore print ({@link SporePaperBlock})
- * says which is food. Shares {@link WildBlocks}' registers.
+ * says which is food. The sulphur shelf ({@link SulphurShelfBlock}, #1709) is the Fogwood deadfall's bracket fungus;
+ * its item is the block. Shares {@link WildBlocks}' registers.
  */
 public final class WildMushrooms {
     private static final FoodProperties RAW = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build();
+    private static final FoodProperties SHELF = new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build();
 
     private static final Map<Species, DeferredBlock<WoodlandMushroomBlock>> BLOCKS = new EnumMap<>(Species.class);
     private static final Map<Species, DeferredItem<Item>> ITEMS = new EnumMap<>(Species.class);
@@ -46,6 +49,13 @@ public final class WildMushrooms {
     }
 
     public static final DeferredBlock<WoodlandMushroomBlock> TRUFFLE_EARTH = BLOCKS.get(Species.TRUFFLE);
+
+    public static final DeferredBlock<SulphurShelfBlock> SULPHUR_SHELF = WildBlocks.BLOCKS.register("sulphur_shelf",
+            () -> new SulphurShelfBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).noCollission()
+                    .instabreak().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY)));
+    /** Placed back on a log it grows there; eaten from the hand anywhere else. */
+    public static final DeferredItem<BlockItem> SULPHUR_SHELF_ITEM = WildBlocks.ITEMS.registerSimpleBlockItem(SULPHUR_SHELF,
+            new Item.Properties().food(SHELF));
 
     private WildMushrooms() {
     }

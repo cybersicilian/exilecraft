@@ -61,4 +61,15 @@ class KeystoneBloomTest {
         assertTrue(DAY_BY_LAVA.needsLava());
         assertFalse(NOON_SUN.needsLava());
     }
+
+    @Test
+    void stormbloomOpensUnderAStormHighUpOnly() {
+        assertTrue(KeystoneBloom.blooms(STORM_ALOFT, new Sky(6_000, 0, 0, 0, true, true, 16, false, true, true)));
+        assertTrue(KeystoneBloom.blooms(STORM_ALOFT, new Sky(18_000, 0, 0, 0, false, true, -5, false, true, true)),
+                "a dry thunderhead over the cloud sea, by night");
+        assertFalse(KeystoneBloom.blooms(STORM_ALOFT, new Sky(6_000, 0, 0, 0, true, true, 16, false, false, true)), "rain is not a storm");
+        assertFalse(KeystoneBloom.blooms(STORM_ALOFT, new Sky(6_000, 0, 0, 0, true, true, 16, false, true, false)), "too low");
+        assertFalse(KeystoneBloom.blooms(STORM_ALOFT, new Sky(6_000, 0, 0, 0, true, false, 16, false, true, true)), "under a roof");
+        assertFalse(KeystoneBloom.blooms(STORM_ALOFT, at(6_000)), "the short form is never stormy");
+    }
 }

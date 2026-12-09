@@ -1,6 +1,7 @@
 {
   "skill": "petting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Petting. This is the most important skill in the game. We are not joking.",
   "trained_by": "petting animals, once a day each",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "petting.taming_chance",
-      "at99": 0.3,
-      "text": "taming chance"
-    },
-    {
       "stat": "petting.tamed_animals_pet",
-      "at99": 0.3,
-      "text": "tamed animals you pet take less damage"
+      "at99": 0.6,
+      "text": "less harm to your tamed animals",
+      "kind": "harm",
+      "to": "pets"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "scritches",
           "name": "Scritches",
           "text": "a petted animal heals a little, and purrs or wags",
-          "level": 15
+          "level": 5,
+          "needs": "an animal",
+          "how": "Pet an animal and it heals a little and purrs or wags."
         },
         {
           "id": "trick",
           "name": "Trick",
           "text": "a pet you pet often learns sit, fetch or heel",
-          "level": 30
+          "level": 25,
+          "needs": "a pet",
+          "how": "Pet a pet often and it learns sit, fetch or heel."
         },
         {
           "id": "pack_leader",
           "name": "Pack Leader",
           "text": "wolves you've petted join your fights",
-          "level": 50
+          "level": 40,
+          "needs": "wolves you've petted",
+          "how": "Works by itself: wolves you've petted join your fights."
         },
         {
           "id": "emotional_support",
           "name": "Emotional Support",
           "text": "a petted animal beside you clears fear and tiredness",
-          "level": 70
+          "level": 65,
+          "needs": "an animal beside you",
+          "how": "Stay beside a petted animal to clear fear and tiredness."
         },
         {
           "id": "beast_talk",
           "name": "Beast Talk",
           "text": "hear one line of what an animal is thinking; sometimes useful, usually about food",
-          "level": 90
+          "level": 90,
+          "needs": "an animal",
+          "how": "Interact with an animal to hear a line of what it thinks."
         }
       ]
     }

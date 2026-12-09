@@ -50,20 +50,34 @@ public final class CommonsRegistries {
     public static final Supplier<net.minecraft.world.level.storage.loot.entries.LootPoolEntryType> COIN_LOOT =
             LOOT_ENTRIES.register("coins", () -> new net.minecraft.world.level.storage.loot.entries.LootPoolEntryType(
                     com.cybersicilian.exile_commons.world.CoinLoot.CODEC));
-    public static final DeferredBlock<Block> CHARTER = BLOCKS.registerSimpleBlock("charter",
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CharterBlock> CHARTER = BLOCKS.registerBlock("charter",
+            com.cybersicilian.exile_commons.world.CharterBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<CharterItem> CHARTER_ITEM = ITEMS.register("charter",
             () -> new CharterItem(CHARTER.get(), new Item.Properties()));
     public static final DeferredBlock<TownLedgerBlock> TOWN_LEDGER = BLOCKS.registerBlock("town_ledger",
-            TownLedgerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+            TownLedgerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> TOWN_LEDGER_ITEM = ITEMS.registerSimpleBlockItem(TOWN_LEDGER);
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_core.part.FixtureBlockEntity>> TOWN_LEDGER_ENTITY =
+            BLOCK_ENTITIES.register("town_ledger", () -> BlockEntityType.Builder.<com.cybersicilian.exile_core.part.FixtureBlockEntity>of(
+                    (pos, state) -> new com.cybersicilian.exile_core.part.FixtureBlockEntity(CommonsRegistries.TOWN_LEDGER_ENTITY.get(), pos, state, 2),
+                    TOWN_LEDGER.get()).build(null));
 
     public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> MARKET_STALL = BLOCKS.registerBlock("market_stall", com.cybersicilian.exile_commons.world.MarketStallBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> MARKET_STALL_ITEM = ITEMS.registerSimpleBlockItem(MARKET_STALL);
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_commons.world.MarketStallBlockEntity>> MARKET_STALL_ENTITY =
+            BLOCK_ENTITIES.register("market_stall", () -> BlockEntityType.Builder.of(com.cybersicilian.exile_commons.world.MarketStallBlockEntity::new,
+                    MARKET_STALL.get()).build(null));
 
-    public static final DeferredBlock<TradePostBlock> TRADE_POST = BLOCKS.registerBlock("trade_post", TradePostBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    /** The market board at the town square: today's prices chalked on a slate (#2123). */
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketBoardBlock> MARKET_BOARD = BLOCKS.registerBlock("market_board",
+            com.cybersicilian.exile_commons.world.MarketBoardBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> MARKET_BOARD_ITEM = ITEMS.registerSimpleBlockItem(MARKET_BOARD);
+
+    public static final DeferredBlock<TradePostBlock> TRADE_POST =BLOCKS.registerBlock("trade_post", TradePostBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> TRADE_POST_ITEM = ITEMS.registerSimpleBlockItem(TRADE_POST);
     public static final Supplier<BlockEntityType<TradePostBlockEntity>> TRADE_POST_ENTITY = BLOCK_ENTITIES.register("trade_post",
             () -> BlockEntityType.Builder.of(TradePostBlockEntity::new, TRADE_POST.get()).build(null));
@@ -150,6 +164,7 @@ public final class CommonsRegistries {
             event.accept(TOWN_LEDGER_ITEM.get());
             event.accept(TRADE_POST_ITEM.get());
             event.accept(MARKET_STALL_ITEM.get());
+            event.accept(MARKET_BOARD_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

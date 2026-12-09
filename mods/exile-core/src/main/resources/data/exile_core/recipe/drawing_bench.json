@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "LVL",
+    "PPP"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "V": {
+      "item": "exile_core:bench_vise"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "exile_core:drawing_bench",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:platinum",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:enderite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:moonhorn",
+      "required": false
+    }
+  ]
+}

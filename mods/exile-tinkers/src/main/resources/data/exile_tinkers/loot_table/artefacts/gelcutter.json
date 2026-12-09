@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_tinkers:gelcutter"
+    }
+  ],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:gelcutter",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 1,
+                    "max": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 1,
+                    "max": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 1,
+                    "max": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            },
+            {
+              "function": "exile_core:artefact",
+              "artefact": "exile_tinkers:gelcutter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "What the greenhouse's nutrient loop doses hydroponic trays with (#2348, greenhouse/HydroponicLoop): the reclaimer's fertiliser (#2349). IF's plant fertiliser folds in here.",
+  "replace": false,
+  "values": [
+    {
+      "id": "createbiomass:mechanical_fertilizer",
+      "required": false
+    }
+  ]
+}

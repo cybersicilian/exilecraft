@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.folk;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -188,6 +189,11 @@ public final class FolkHooks implements TownEvents.Listener {
         Random r = new Random(s.id.getLeastSignificantBits() ^ day * 31);
         FolkRules.DayResult result = FolkRules.day(s, data.folk, FolkTraits.book(), DailyTick.professions, day, r,
                 report.fedFraction(), BreakHooks.around(server, s));
+        for (Townsperson p : s.people) { // turned away at the market today (#1905)
+            Folk f = data.folk.get(p.id);
+            if (f != null) FolkRules.marketDay(f, com.cybersicilian.exile_commons.economy.TownWants.content(s, p), day);
+        }
+        WordHooks.spread(server, s, data, day);   // word of players' deeds to kin and friends (§ Word gets around)
         data.letters.removeIf(l -> l.town().equals(s.id) && !l.posted(day));
         data.setDirty();
         Optional<SettlementData.Town> town = Towns.town(server, s);
@@ -263,7 +269,7 @@ public final class FolkHooks implements TownEvents.Listener {
         }
         UUID me = Characters.id(player);   // townsfolk know the character, not the account
         if (f.refuses(me, day)) {
-            Cue.no(player, target);
+            Cue.no(player, target, Why.TURNED);
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             return;
@@ -295,7 +301,20 @@ public final class FolkHooks implements TownEvents.Listener {
             e.setCanceled(true);
             return;
         }
-        Cue.say(target, thought(FolkRules.onMind(f, p.needs, day)));
+        // What they know you did and haven't said to you yet comes first; then what is on their mind.
+        Cue.say(target, WordHooks.say(server, f, me, day)
+                .orElseGet(() -> thought(FolkRules.onMind(f, p.needs, day, me, players(server)))));
+    }
+
+    /**
+     * Whether an id is a player's character (#1900): one awake now, one asleep in an account's register, or an account's
+     * first character (its id is the account's, known to the profile cache). Townsfolk ids are none of these.
+     */
+    public static java.util.function.Predicate<UUID> players(MinecraftServer server) {
+        var register = com.cybersicilian.exile_core.character.SleeperRegister.get(server);
+        var profiles = server.getProfileCache();
+        return id -> Characters.awake(server, id) != null || register.find(id) != null || register.sleeper(id).isPresent()
+                || (profiles != null && profiles.get(id).isPresent());
     }
 
     /** Made of their liked material (in its item tag) or their liked food. */
@@ -340,7 +359,7 @@ public final class FolkHooks implements TownEvents.Listener {
 
     static String how(DamageSource source) {
         Entity by = source.getEntity();
-        if (by != null) return "slain by " + by.getName().getString();
+        if (by != null) return "slain by " + (by instanceof Player p ? Characters.name(p) : by.getName().getString());
         String id = source.getMsgId();
         return switch (id) {
             case "drown" -> "drowned";
@@ -390,6 +409,8 @@ public final class FolkHooks implements TownEvents.Listener {
             if (d.buried()) {
                 if (day - d.buriedDay <= 24) out.add(Component.translatable("exile_legends.census.resting", d.name)
                         .withStyle(ChatFormatting.DARK_GRAY));
+            } else if (d.risen) {
+                out.add(Component.translatable("exile_legends.census.risen", d.name).withStyle(ChatFormatting.DARK_AQUA));
             } else {
                 out.add(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
                         : "exile_legends.census.unburied", d.name, day - d.diedDay).withStyle(ChatFormatting.DARK_AQUA));
@@ -401,7 +422,7 @@ public final class FolkHooks implements TownEvents.Listener {
     public static void showCensus(Player player, ServerLevel level, BlockPos pos) {
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);
             return;
         }
         if (player instanceof ServerPlayer sp) {

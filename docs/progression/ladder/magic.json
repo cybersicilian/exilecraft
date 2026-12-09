@@ -23,8 +23,8 @@
         "exile_core:skills"
       ],
       "status": "wired",
-      "issue": "#736",
-      "notes": "Scrolls, common ink and the Starglass gem are in the data; the Tinkers wand whose crystal head is a Starglass shard is #736 (the deck runtime already casts on a test wand).",
+      "issue": "#1528",
+      "notes": "Scrolls, common ink and the Starglass gem are in the data. The Tinkers wand and staff are built (#736): a Starglass focus crystal takes lightning and evocation cards; Starglass is glass until the gem item lands (#1528).",
       "also": [
         {
           "verb": "Brew on the cauldron map: grind, stir, ladle and pump heat to land the marker on an effect over the water, brine and milk maps; a pinch of salt (saltpeter, sea or rock salt, alum) turns the marker, black powder makes a brew splash, beeswax seals it.",
@@ -53,8 +53,8 @@
         "irons_spellbooks:wards"
       ],
       "status": "wired",
-      "issue": "#736",
-      "notes": "Built: the Field tome (Ironbound Tome stand-in), uncommon ink and the ward rings. The Shardglass foci wait on the Tinkers wand and staff (#736).",
+      "issue": "#1528",
+      "notes": "Built: the Field tome (Ironbound Tome stand-in), uncommon ink, the ward rings, and the Shardglass focus crystal on the Tinkers wand and staff (#736; tinted glass until the gem item lands, #1528).",
       "also": [
         {
           "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed redstone ore, roasted in the retort) makes a flask act at once.",
@@ -107,8 +107,9 @@
             "exile_core:alchemy",
             "create:processing"
           ],
-          "status": "designed",
-          "issue": "#1082"
+          "status": "built",
+          "issue": "#1082",
+          "notes": "alchemy/BasinBrews: a card in a heated basin with a bucket of its base, its makings and a bottle a dose brews as a novice, 8 ticks a step, no XP; BasinBrewsGameTest. Not yet compiled or booted (2026-12-06)."
         }
       ]
     },

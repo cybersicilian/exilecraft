@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:treasure_chest",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ghost_chest",
+      "required": false
+    },
+    {
+      "id": "twilightforest:keepsake_casket",
+      "required": false
+    },
+    {
+      "id": "twilightforest:sinister_spawner",
+      "required": false
+    },
+    {
+      "id": "supplementaries:cannon",
+      "required": false
+    },
+    {
+      "id": "goety:pithos",
+      "required": false
+    },
+    {
+      "id": "spawn:ant_mound",
+      "required": false
+    }
+  ]
+}

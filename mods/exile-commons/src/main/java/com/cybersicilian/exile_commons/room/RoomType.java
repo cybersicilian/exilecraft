@@ -16,6 +16,8 @@ public enum RoomType {
     MARKET_HALL,
     /** Exhibits on show: hunt trophies, mounted fish, fossils, photographs (#365). */
     MUSEUM,
+    /** A town's jail cell: a small room with a bed behind iron bars or an iron door (docs/crime/watch.md, #1427). */
+    CELL,
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

@@ -29,6 +29,7 @@ public final class ExileTinkers {
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
+        com.cybersicilian.exile_tinkers.vessel.Vessels.register(modBus);   // wands and staves (#736)
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
@@ -36,20 +37,32 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
+        com.cybersicilian.exile_tinkers.artefact.ArtefactItems.register(modBus);   // the 132 Artefacts' items (#2509)
+        com.cybersicilian.exile_tinkers.prefab.LegendaryLoot.register(modBus);
+        com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.AccessoryUnmaking.INSTANCE);   // after gems, so they are pried first (#2421 gemcutting.unmake)
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.WorktableWork.INSTANCE);   // the modifier worktable's work, by hand (#2560)
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.StationWork.INSTANCE);   // the Tinker Station's: repair, modifiers, part swap (#2559)
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.Engraving.INSTANCE);   // naming, from a book and quill (#2559)
         modBus.addListener(TinkersModifiers::register);
+        modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
+        com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.BreathingTank::onTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.vessel.BladeCasting::onHit);   // Rune Strike, Spellblade (#2421)
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
+        com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.station.Worktops.register();
@@ -57,6 +70,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.WorldTiers.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.bridge.TinkersBuilds.register(NeoForge.EVENT_BUS);   // elites' and invaders' gear as Tinkers builds (#2503)
+        com.cybersicilian.exile_tinkers.modifier.Spectralibur.register();   // #2503
         com.cybersicilian.exile_tinkers.compat.TierEight.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
@@ -64,9 +79,11 @@ public final class ExileTinkers {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
+        com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
+        com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
     }
 
     public static ResourceLocation id(String path) {

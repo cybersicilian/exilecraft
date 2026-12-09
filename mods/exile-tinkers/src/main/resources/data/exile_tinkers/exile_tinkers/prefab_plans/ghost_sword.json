@@ -1,0 +1,18 @@
+{
+  "output": "exile_tinkers:ghost_sword",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:ghost_ingot"
+    },
+    {
+      "item": "iceandfire:ectoplasm"
+    }
+  ]
+}

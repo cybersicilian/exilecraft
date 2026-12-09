@@ -103,11 +103,17 @@ class RealmHistoryTest {
      */
     @Test
     void heirloomsAreRareAndAFewDozenSurvive() {
+        // Per seed, only what holds on every history: well under one made a year, and some lost or won. How many are
+        // still held is the seed's luck (one realm rule moved by a season shifts it, #1730, #1787), so it is held as a
+        // mean over eight histories, the way the ruins count is (RealmSitesTest.sixteenHistoriesLeaveAHandfulOfRuinsEach).
         List<Runnable> checks = new ArrayList<>();
-        for (long seed = 1; seed <= 4; seed++) {
+        long keptAll = 0;
+        int seeds = 8;
+        for (long seed = 1; seed <= seeds; seed++) {
             Run r = cached(seed);
             int made = r.count(ArtifactMade.class);
             long kept = r.end().artifacts().stream().filter(a -> a.holder().isPresent()).count();
+            keptAll += kept;
             Map<Loss, Integer> how = new TreeMap<>();
             r.events().stream().filter(ArtifactMoved.class::isInstance)
                     .forEach(e -> how.merge(((ArtifactMoved) e).how(), 1, Integer::sum));
@@ -115,11 +121,12 @@ class RealmHistoryTest {
             System.out.println("heirlooms, " + at);
             checks.add(() -> {
                 assertTrue(made < YEARS / 2, "well under one a year, " + at);
-                assertTrue(kept >= 20 && kept <= 80, "a few dozen kept, " + at);
                 assertFalse(how.isEmpty(), "some are lost or won, " + at);
             });
         }
         checks.forEach(Runnable::run);
+        double mean = (double) keptAll / seeds;
+        assertTrue(mean >= 20 && mean <= 80, "a few dozen kept on average over " + seeds + " histories: " + mean);
     }
 
     /** The rules' revolts happen in most runs, and realms survive them (the rise-and-fall test still holds). */

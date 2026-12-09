@@ -1,0 +1,14 @@
+{
+  "entity": "iceandfire:lightning_dragon",
+  "kind": "boss",
+  "act": 5,
+  "habitat": [
+    "iceandfire:lightning_dragon_cave",
+    "iceandfire:lightning_dragon_roost"
+  ],
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_core.bestiary.iceandfire.lightning_dragon.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.lightning_dragon.behaviour"
+}

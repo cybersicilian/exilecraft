@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:mite_lash",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_wilderness:enderite_ingot"
+    },
+    {
+      "item": "tconstruct:ender_slime_ball"
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    }
+  ]
+}

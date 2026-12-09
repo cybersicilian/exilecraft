@@ -91,7 +91,7 @@ public final class AlchemyVerbsGameTest {
         Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 3, 2, 3);
         Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 3);
         drink(p, SenseVerbs.SOULSIGHT);
-        SenseVerbs.soulsight(p);
+        SenseVerbs.sight(p);
         h.assertTrue(PrivateGlow.lit(p).contains(zombie.getId()), "a zombie near a soulsight drinker glows for them");
         h.assertFalse(PrivateGlow.lit(p).contains(sheep.getId()), "a sheep doesn't");
         h.assertFalse(zombie.hasEffect(MobEffects.GLOWING), "the glow is the drinker's alone, not vanilla Glowing");

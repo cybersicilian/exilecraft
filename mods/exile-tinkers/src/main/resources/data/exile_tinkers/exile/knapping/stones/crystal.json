@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:knapping_stock/crystal",
+  "medium": "stone",
+  "material": "*",
+  "display": "minecraft:amethyst_block",
+  "knappable": true
+}

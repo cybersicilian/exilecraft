@@ -1,14 +1,18 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.defence.Muster;
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_legends.raids.Eruption;
 import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * One invasion as data: {@code data/<ns>/legends/invasions/<path>.json}. The Terraria-style event above a raid band:
@@ -38,18 +42,26 @@ import java.util.Optional;
  * @param eruption     how its {@code erupter} groups come up out of the ground inside a smoky town ({@link Eruption})
  * @param darkOnly     {@code "dark_only": true}: waves come only in the dark; the wave on the field at first light is
  *                     its last (biters played for horror), as a summoned night's climb stops at dawn (#1171)
+ * @param muster       in place of {@code waves}: a budget per wave and a roster its waves are bought from at the town,
+ *                     against its walls (exile-rules' {@link Muster}; docs/invasions-and-defense.md, "The muster reads
+ *                     the walls"), if any
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
                                  Optional<Leader> leader, Optional<TargetBlock> block, Optional<Summon> summon,
                                  Optional<Climb> climb, List<WaveDrop> drops, Optional<Eruption> eruption,
-                                 boolean darkOnly) {
+                                 boolean darkOnly, Optional<MusterSpec> muster) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
         /** Moon phase 4: the herald goes up the night before. */
         NEW_MOON,
+        /**
+         * A thunderstorm night (Storm Night, #2702): heralded like a night one, and it brings its storm, a thunderstorm
+         * over the town as it begins ({@code Sky.summonThunder}), since a local storm over one town is too rare to wait for.
+         */
+        THUNDER,
         /** Never by chance and never heralded: a loud enough toll at a town at night calls it there and then (#1171). */
         SUMMONED
     }
@@ -103,27 +115,14 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
                          Optional<Drop> drop) {
     }
 
-    /** What a group does besides fighting. */
-    public enum Role {
-        /** Marches on the centre and fights what it meets. */
-        FIGHTER,
-        /** As a fighter, and breaks soft blocks (doors, planks, glass) that stand between it and the centre. */
-        BREACHER,
-        /**
-         * As a fighter, but comes ashore at its own landing point along the town's shoreline, not at the wave's muster
-         * (#1172, the Wreckers): the waterfront is the wall.
-         */
-        LANDER,
-        /**
-         * As a fighter, but where the town's air is over the invasion's {@code eruption} line it bursts up out of the
-         * ground inside the town after a tremor, never through burrow-proof floor (MineTorio's concrete); below the
-         * line, or with no open ground, it musters with its wave.
-         */
-        ERUPTER
-    }
-
-    /** {@code count} of {@code entity}, each worth {@code points} toward the bar. */
-    public record Group(String entity, int count, int points, Role role) {
+    /**
+     * {@code count} of {@code entity}, each worth {@code points} toward the bar, doing its {@link RaidRole} besides
+     * fighting. Roles with a behaviour so far: {@code breacher} (breaks soft blocks in its way), {@code lander} (comes
+     * ashore at its own landing point along the shore, #1172) and {@code erupter} (bursts up out of the earth inside a
+     * town over the {@code eruption} line, never through a built floor). The others march and fight as fighters until
+     * theirs lands (#555), and are named by the herald and read by the muster and the approach all the same.
+     */
+    public record Group(String entity, int count, int points, RaidRole role) {
     }
 
     public record Wave(List<Group> groups) {
@@ -132,11 +131,33 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
             for (Group g : groups) p += g.count() * g.points();
             return p;
         }
+
+        /** A wave of the kinds a muster bought, each worth its cost toward the bar. */
+        public static Wave of(List<Muster.Pick> picks) {
+            List<Group> gs = new ArrayList<>(picks.size());
+            for (Muster.Pick p : picks) gs.add(new Group(p.kind().entity(), p.count(), p.kind().cost(), p.kind().role()));
+            return new Wave(List.copyOf(gs));
+        }
+    }
+
+    /**
+     * A muster file's waves (in place of {@code waves}): wave {@code w} spends {@code budget.get(w)} points (for one
+     * player; more watching scale it as groups scale) on the {@code roster}, against the town's walls when it comes.
+     */
+    public record MusterSpec(List<Integer> budget, List<Muster.Kind> roster) {
     }
 
     /** Whether any wave brings landers (#1172): its herald lights the shore where they will land (#1295). */
     public boolean landers() {
-        return waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.LANDER));
+        return roles().contains(RaidRole.LANDER);
+    }
+
+    /** Every role its waves can bring: its file waves', or its muster roster's. */
+    public Set<RaidRole> roles() {
+        Set<RaidRole> out = EnumSet.noneOf(RaidRole.class);
+        for (Wave w : waves) for (Group g : w.groups()) out.add(g.role());
+        muster.ifPresent(m -> m.roster().forEach(k -> out.add(k.role())));
+        return out;
     }
 
     /** Whether its waves stop at first light: a summoned night's climb (#1171), or a dark-only invasion's. */
@@ -155,13 +176,17 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         return p;
     }
 
-    /** How many waves it can come in: the file's, or the climb's last. */
+    /** How many waves it can come in: the file's, the climb's last, or its muster's budgets. */
     public int waveCount() {
-        return climb.map(Climb::last).orElse(waves.size());
+        return muster.map(m -> m.budget().size()).orElseGet(() -> climb.map(Climb::last).orElse(waves.size()));
     }
 
-    /** Wave {@code w} (from 0): the file's, or past its last the last again with the climb's step up (#1171). */
+    /**
+     * Wave {@code w} (from 0): the file's, or past its last the last again with the climb's step up (#1171). A muster
+     * file's waves are bought at the town when they come ({@code InvasionMuster}), so it has none here.
+     */
     public Wave wave(int w) {
+        if (muster.isPresent()) throw new IllegalStateException(id + ": a muster's waves are bought at the town");
         if (w < waves.size()) return waves.get(w);
         double scale = 1 + climb.map(Climb::step).orElse(0.0) * (w - waves.size() + 1);
         List<Group> gs = new ArrayList<>();
@@ -171,9 +196,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         return new Wave(List.copyOf(gs));
     }
 
-    /** What wave {@code w} is worth toward the bar, its leader's points with it if the leader comes then. */
+    /**
+     * What wave {@code w} is worth toward the bar, its leader's points with it if the leader comes then; a muster's
+     * wave, its budget for one player.
+     */
     public int wavePoints(int w) {
-        return wave(w).points() + leader.filter(l -> l.wave() == w).map(Leader::points).orElse(0);
+        int bought = muster.map(m -> m.budget().get(w)).orElseGet(() -> wave(w).points());
+        return bought + leader.filter(l -> l.wave() == w).map(Leader::points).orElse(0);
     }
 
     /** What an invader of wave {@code w} (from 0) leaves: the invasion's drop and every drop by wave it has reached. */
@@ -196,9 +225,11 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         if (o.has("requires")) o.getAsJsonArray("requires").forEach(e -> requires.add(e.getAsString()));
         double line = o.has("min_pollution") ? o.get("min_pollution").getAsDouble() : 0;
         RaidTarget target = RaidTarget.parse(str(o, "target", "centre"));
-        if (!o.has("waves") || !o.get("waves").isJsonArray()) throw new IllegalArgumentException(id + ": no waves");
+        Optional<MusterSpec> muster = o.has("muster") ? Optional.of(muster(id, o.getAsJsonObject("muster"))) : Optional.empty();
+        if (muster.isPresent() == o.has("waves")) throw new IllegalArgumentException(id + ": give either waves or a muster");
+        if (muster.isEmpty() && !o.get("waves").isJsonArray()) throw new IllegalArgumentException(id + ": no waves");
         List<Wave> waves = new ArrayList<>();
-        for (JsonElement w : o.getAsJsonArray("waves")) {
+        for (JsonElement w : muster.isPresent() ? new JsonArray() : o.getAsJsonArray("waves")) {
             JsonArray groups = w.getAsJsonObject().getAsJsonArray("groups");
             if (groups == null || groups.isEmpty()) throw new IllegalArgumentException(id + ": a wave has no groups");
             List<Group> gs = new ArrayList<>();
@@ -208,18 +239,19 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
                 int count = go.has("count") ? go.get("count").getAsInt() : 1;
                 int points = go.has("points") ? go.get("points").getAsInt() : 1;
                 if (count < 1 || points < 0) throw new IllegalArgumentException(id + ": bad count or points");
-                Role role = Role.valueOf(str(go, "role", "fighter").toUpperCase(Locale.ROOT));
+                RaidRole role = RaidRole.parse(str(go, "role", "fighter"));
                 gs.add(new Group(go.get("entity").getAsString(), count, points, role));
             }
             waves.add(new Wave(List.copyOf(gs)));
         }
-        if (waves.isEmpty()) throw new IllegalArgumentException(id + ": no waves");
+        if (waves.isEmpty() && muster.isEmpty()) throw new IllegalArgumentException(id + ": no waves");
+        int waveCount = muster.map(m -> m.budget().size()).orElse(waves.size());
         When when = When.valueOf(str(o, "when", "night").toUpperCase(Locale.ROOT));
         List<String> biomes = new ArrayList<>();
         if (o.has("biomes")) o.getAsJsonArray("biomes").forEach(e -> biomes.add(e.getAsString()));
         Optional<Drop> drop = Optional.empty();
         if (o.has("drop")) drop = Optional.of(drop(id, o.getAsJsonObject("drop")));
-        Optional<Leader> leader = o.has("leader") ? Optional.of(leader(id, name, o.getAsJsonObject("leader"), waves.size(), line))
+        Optional<Leader> leader = o.has("leader") ? Optional.of(leader(id, name, o.getAsJsonObject("leader"), waveCount, line))
                 : Optional.empty();
         Optional<TargetBlock> block = Optional.empty();
         if (o.has("block")) {
@@ -237,6 +269,7 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         }
         Optional<Climb> climb = Optional.empty();
         if (o.has("climb")) {
+            if (muster.isPresent()) throw new IllegalArgumentException(id + ": a climb repeats the file's last wave; a muster has none");
             JsonObject c = o.getAsJsonObject("climb");
             double step = c.has("step") ? c.get("step").getAsDouble() : 0.25;
             int last = c.has("last") ? c.get("last").getAsInt() : waves.size();
@@ -253,12 +286,37 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
             }
         }
         Optional<Eruption> eruption = Eruption.parse(id, o);
-        boolean erupters = waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.ERUPTER));
+        boolean erupters = waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == RaidRole.ERUPTER))
+                || muster.stream().anyMatch(m -> m.roster().stream().anyMatch(k -> k.role() == RaidRole.ERUPTER));
         if (erupters && eruption.isEmpty()) throw new IllegalArgumentException(id + ": erupter groups need an \"eruption\"");
         boolean darkOnly = o.has("dark_only") && o.get("dark_only").getAsBoolean();
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
                 line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block, summon,
-                climb, List.copyOf(drops), eruption, darkOnly);
+                climb, List.copyOf(drops), eruption, darkOnly, muster);
+    }
+
+    /**
+     * The {@code muster} block: {@code "budget"}, the points of each wave for one player, and {@code "roster"}, the
+     * kinds its waves are bought from: {@code {"entity", "role" (default fighter), "points" (its cost, default 1),
+     * "act" (when it joins, default 0)}}.
+     */
+    private static MusterSpec muster(String id, JsonObject m) {
+        List<Integer> budget = new ArrayList<>();
+        if (m.has("budget")) m.getAsJsonArray("budget").forEach(e -> budget.add(e.getAsInt()));
+        if (budget.isEmpty() || budget.stream().anyMatch(b -> b < 1)) {
+            throw new IllegalArgumentException(id + ": a muster's budget lists one or more waves of 1 point or more");
+        }
+        List<Muster.Kind> roster = new ArrayList<>();
+        if (m.has("roster")) {
+            for (JsonElement e : m.getAsJsonArray("roster")) {
+                JsonObject k = e.getAsJsonObject();
+                if (!k.has("entity")) throw new IllegalArgumentException(id + ": a roster kind has no entity");
+                roster.add(new Muster.Kind(k.get("entity").getAsString(), RaidRole.parse(str(k, "role", "fighter")),
+                        k.has("points") ? k.get("points").getAsInt() : 1, k.has("act") ? k.get("act").getAsInt() : 0));
+            }
+        }
+        if (roster.isEmpty()) throw new IllegalArgumentException(id + ": a muster needs a roster");
+        return new MusterSpec(List.copyOf(budget), List.copyOf(roster));
     }
 
     private static Summon summon(String id, JsonObject s) {

@@ -2,7 +2,7 @@
 """No vanilla gear in loot (README rule 6, #145, #841-#843): every cut vanilla tool, weapon or armour piece a loot
 table can roll becomes the Tinkers build the gear ledger names as its replacement.
 
-    python3 tools/progression/scrub_gear_loot.py [--run PACK_RUN] [--check]
+    python3 tools/progression/scrub_gear_loot.py [--run PACK_RUN] [--index CONTENT_INDEX] [--check]
 
 A post-pass like fixup_datapack.py, run after the family generators (regen.sh runs it). It reads the effective loot
 tables (the pack-run jars' tables with the data pack's over them, as tools/pack-audit/no_vanilla_gear.py does) and,
@@ -80,9 +80,10 @@ def kept(table: dict) -> set:
 
 def main(argv):
     run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
+    index = argv[argv.index("--index") + 1] if "--index" in argv else audit._IDX   # jars of mods that left aren't read
     swap = replacements()
     written = []
-    for tid, table in sorted(audit.loot_tables(run).items()):
+    for tid, table in sorted(audit.loot_tables(run, index).items()):
         if audit.disabled(table):
             continue
         new, n = scrub(table, swap, kept(table))

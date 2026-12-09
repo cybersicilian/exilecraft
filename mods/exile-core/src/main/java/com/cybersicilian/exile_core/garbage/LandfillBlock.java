@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.garbage;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * it is full. Its capacity, and whether it is lined (takes tailings too), come from the sink row in
  * {@code data/<ns>/exile/garbage}; empty-handed use shows how full it is.
  */
-public final class LandfillBlock extends BaseEntityBlock {
+public final class LandfillBlock extends BaseEntityBlock implements Tell.Source {
     public static final MapCodec<LandfillBlock> CODEC = simpleCodec(LandfillBlock::new);
 
     public LandfillBlock(Properties props) { super(props); }
@@ -49,7 +51,7 @@ public final class LandfillBlock extends BaseEntityBlock {
             com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.LANDFILL, null, taken);
             glance(player, pos, landfill, held);
         } else if (player instanceof ServerPlayer sp) {
-            Cue.no(sp, pos);   // full, or the pit still wants its lining
+            Cue.no(sp, pos, Why.FULL);   // full, or the pit still wants its lining
         }
         return ItemInteractionResult.CONSUME;
     }
@@ -66,5 +68,12 @@ public final class LandfillBlock extends BaseEntityBlock {
         if (player instanceof ServerPlayer sp) {
             Cue.glance(sp, pos, Cue.Gauge.FILL, l.capacity() <= 0 ? 1 : l.fill() / (double) l.capacity(), holds);
         }
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the landfill shows how full it is, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof LandfillBlockEntity l)) return null;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, l.capacity() <= 0 ? 1 : l.fill() / (double) l.capacity()));
     }
 }

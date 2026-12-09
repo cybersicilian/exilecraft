@@ -1,0 +1,242 @@
+{
+ "root": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "hull": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "hull_bands": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "numerals": {
+  "material": "void_violet",
+  "cracks": "none"
+ },
+ "turret": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "rangefinder": {
+  "material": "void_violet"
+ },
+ "lenses": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "mantlet": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "breech": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "hatch": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "whistle": {
+  "material": "brass"
+ },
+ "cradle": {
+  "material": "engine_bronze"
+ },
+ "barrel": {
+  "material": "chrome"
+ },
+ "bolt_0": {
+  "material": "chrome"
+ },
+ "bolt_1": {
+  "material": "chrome"
+ },
+ "bolt_2": {
+  "material": "chrome"
+ },
+ "bolt_3": {
+  "material": "chrome"
+ },
+ "louvre_0": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "louvre_1": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "louvre_2": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "mortar_l": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "mortar_l_bore": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat"
+  ]
+ },
+ "mortar_l_stump": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "soot"
+  ]
+ },
+ "mortar_r": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "mortar_r_bore": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat"
+  ]
+ },
+ "mortar_r_stump": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "soot"
+  ]
+ },
+ "leg_fl": {
+  "material": "void_violet"
+ },
+ "leg_fl_thigh": {
+  "material": "chrome"
+ },
+ "leg_fl_shin": {
+  "material": "chrome"
+ },
+ "leg_fl_ram": {
+  "material": "void_violet"
+ },
+ "leg_fl_sleeve": {
+  "material": "void_violet"
+ },
+ "leg_fl_foot": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "leg_fl_spade": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "leg_fr": {
+  "material": "void_violet"
+ },
+ "leg_fr_thigh": {
+  "material": "chrome"
+ },
+ "leg_fr_shin": {
+  "material": "chrome"
+ },
+ "leg_fr_ram": {
+  "material": "void_violet"
+ },
+ "leg_fr_sleeve": {
+  "material": "void_violet"
+ },
+ "leg_fr_foot": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "leg_fr_spade": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "leg_bl": {
+  "material": "void_violet"
+ },
+ "leg_bl_thigh": {
+  "material": "chrome"
+ },
+ "leg_bl_shin": {
+  "material": "chrome"
+ },
+ "leg_bl_ram": {
+  "material": "void_violet"
+ },
+ "leg_bl_sleeve": {
+  "material": "void_violet"
+ },
+ "leg_bl_foot": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "leg_bl_spade": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "leg_br": {
+  "material": "void_violet"
+ },
+ "leg_br_thigh": {
+  "material": "chrome"
+ },
+ "leg_br_shin": {
+  "material": "chrome"
+ },
+ "leg_br_ram": {
+  "material": "void_violet"
+ },
+ "leg_br_sleeve": {
+  "material": "void_violet"
+ },
+ "leg_br_foot": {
+  "material": "engine_bronze",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "leg_br_spade": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ }
+}

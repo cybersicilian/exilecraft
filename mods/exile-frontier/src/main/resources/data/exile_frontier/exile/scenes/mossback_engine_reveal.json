@@ -1,0 +1,24 @@
+{
+  "_doc": "R reveal of the Mossback Engine (docs/score-and-scenes.md, R; docs/bosses/05-mossback-engine.md § Animations, summon), on its summon clip's clock: 132 bpm, 11 beats (100 ticks). Anchored at it, z toward the players. The mossy mound raises its whistles and shrieks (beats 0 to 2), heaves out of the ground rolling back (2 to 5), unrolls plate by plate and stands (5 to 8), lays its antennae out and revs its drill for its name (8 to 11). The camera starts low over the shrine tile, looking along the floor at the mound, climbs as it unrolls, and settles side-on so all six blocks of brass and moss read; a hard cut on beat 11, where the fight starts.",
+  "clock": "beats", "bpm": 132,
+  "length": 11,
+  "letterbox": {"in": 1.0, "out": 0.5, "style": "intro"},
+  "seen": 11,
+  "track": [
+    {"t": 0,    "pos": [2, 0.6, 12],    "look": [0, 1.5, 0]},
+    {"t": 2,    "pos": [1.5, 1.0, 10],  "look": [0, 2.5, 0], "fov": 0.95},
+    {"t": 5,    "pos": [-5, 2.5, 9],    "look": [0, 1.8, 0], "fov": 0.92},
+    {"t": 8,    "pos": [-9, 1.6, 4],    "look": [0, 1.6, -1], "fov": 0.9},
+    {"t": 10.8, "pos": [-9.2, 1.6, 4.2], "look": [0, 1.6, -1], "fov": 0.9},
+    {"t": 11, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "minecraft:block.note_block.flute", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 0.5, "sound": "minecraft:block.note_block.flute", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.8},
+    {"t": 2,   "sound": "minecraft:block.rooted_dirt.break", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 3.5, "sound": "minecraft:block.piston.extend", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.6},
+    {"t": 5,   "sound": "minecraft:block.piston.contract", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.7},
+    {"t": 8,   "card": "entity.exile_frontier.mossback_engine", "under": "entity.exile_frontier.mossback_engine.epithet", "length": 3},
+    {"t": 9,   "sound": "minecraft:block.grindstone.use", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.8}
+  ]
+}

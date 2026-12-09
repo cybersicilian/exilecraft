@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/ingot_mould"
-    }
+    "": {"model": "exile_core:block/ingot_mould"}
   }
 }

@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_core.critters;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -51,12 +54,13 @@ public final class GiltBrushing {
         long now = critter.level().getGameTime();
         CompoundTag data = critter.getPersistentData();
         if (data.contains(LAST) && now - data.getLong(LAST) < EVERY_TICKS) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, critter);   // its gilt hasn't grown back
+            if (player instanceof ServerPlayer sp) Cue.no(sp, critter, Why.TIME);   // its gilt hasn't grown back
             return false;
         }
         data.putLong(LAST, now);
         critter.spawnAtLocation(new ItemStack(AlchemyRegistry.GILT.get()));
         critter.level().playSound(null, critter, SoundEvents.ARMADILLO_BRUSH, SoundSource.NEUTRAL, 1.0f, 1.0f);
+        Beats.beat(player, WorkBeat.BRUSH, "husbandry");   // the body's beat (#2884)
         player.getItemInHand(hand).hurtAndBreak(BRUSH_WEAR, player, LivingEntity.getSlotForHand(hand));
         critter.gameEvent(GameEvent.ENTITY_INTERACT, player);
         return true;

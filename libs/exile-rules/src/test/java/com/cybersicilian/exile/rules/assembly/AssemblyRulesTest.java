@@ -89,4 +89,21 @@ class AssemblyRulesTest {
         assertEquals(P, ToolGrade.ofParts(List.of(F, P)));     // 1.5 rounds half down
         assertEquals(S, ToolGrade.ofParts(List.of(M, F)));
     }
+
+    @Test
+    void aSoftMalletTruesTheSeatButNotADrivenHead() {
+        Fitting.Joint seated = Fitting.strike(Fitting.Joint.fresh(3), Fitting.Side.MIDDLE, 1.0, false);
+        assertEquals(Fitting.SEAT_SWING, seated.tilt());
+        Fitting.Joint tapped = Fitting.tap(seated);
+        assertEquals(Fitting.SEAT_SWING - 1, tapped.tilt());
+        assertEquals(0, tapped.driven(), "a tap drives nothing");
+        Fitting.Joint straight = Fitting.tap(Fitting.tap(tapped));
+        assertEquals(0, straight.tilt());
+        assertFalse(Fitting.trues(straight), "a straight head needs no truing");
+        assertEquals(straight, Fitting.tap(straight));
+        Fitting.Joint driven = Fitting.strike(seated, Fitting.Side.MIDDLE, 0.0, false);
+        assertFalse(Fitting.trues(driven), "once driven, only the hammer moves it");
+        assertEquals(driven, Fitting.tap(driven));
+        assertFalse(Fitting.trues(Fitting.Joint.fresh(3)), "nothing seated, nothing to true");
+    }
 }

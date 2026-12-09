@@ -1,0 +1,11 @@
+{
+  "tag": "c:ingots/starsteel",
+  "material": "exile_tinkers:starsteel",
+  "work_temp": 1500,
+  "anvil": 2,
+  "treatment": "quench",
+  "quench_in": [
+    "exile_tinkers:water",
+    "exile_tinkers:brine"
+  ]
+}

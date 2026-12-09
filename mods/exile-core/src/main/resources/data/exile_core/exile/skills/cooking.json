@@ -1,6 +1,8 @@
 {
   "skill": "cooking",
   "area": "make",
+  "importance": 2,
+  "foundation": "farming",
   "trained_by": "cooking at any kitchen, by hand or with Create",
   "stations": "kitchen stations",
   "root": {
@@ -11,12 +13,14 @@
     {
       "stat": "cooking.quality",
       "at99": 2,
-      "text": "quality grades on dishes"
+      "text": "quality grades on dishes",
+      "kind": "custom"
     },
     {
       "stat": "cooking.waste",
       "at99": 0.3,
-      "text": "less waste"
+      "text": "less waste",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -58,31 +62,41 @@
           "id": "butchery",
           "name": "Butchery",
           "text": "break a carcass into cuts, each its own ingredient",
-          "level": 15
+          "level": 5,
+          "needs": "a knife and a carcass",
+          "how": "Break a carcass into cuts at a butcher's block."
         },
         {
           "id": "seasoning",
           "name": "Seasoning",
           "text": "season a dish to suit one diner's favourite foods",
-          "level": 30
+          "level": 25,
+          "needs": "a dish and seasonings",
+          "how": "Season a dish at the kitchen to suit one diner's favourite foods."
         },
         {
           "id": "signature_dish",
           "name": "Signature Dish",
           "text": "invent a named dish of your own; you choose its table effect",
-          "level": 50
+          "level": 40,
+          "needs": "a kitchen",
+          "how": "Invent a named dish at the kitchen and choose its table effect."
         },
         {
           "id": "remedy_cook",
           "name": "Remedy Cook",
           "text": "dishes that splint, settle or warm a hurt limb",
-          "level": 70
+          "level": 65,
+          "needs": "a kitchen",
+          "how": "Works by itself: a dish you cook at the kitchen splints the eater's worst limb, settles their stomach and warms off frost."
         },
         {
           "id": "master_chef",
           "name": "Master Chef",
           "text": "dishes carry two table effects",
-          "level": 90
+          "level": 90,
+          "needs": "a kitchen",
+          "how": "Works by itself: dishes you cook carry two table effects."
         }
       ]
     },
@@ -93,32 +107,42 @@
         {
           "id": "curing_chamber",
           "name": "Curing Chamber",
-          "text": "cure hams and cheeses into aged goods that improve with time",
-          "level": 15
+          "text": "cured cuts and cheese wheels left on a larder age: a grade for each further 7 cool days, up to 2",
+          "level": 5,
+          "needs": "a larder",
+          "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
         },
         {
           "id": "clamp_storage",
           "name": "Clamp Storage",
           "text": "keep roots in field clamps outdoors",
-          "level": 30
+          "level": 25,
+          "needs": "roots and a spade",
+          "how": "Dig a field clamp outdoors and store roots in it."
         },
         {
           "id": "live_cultures",
           "name": "Live Cultures",
           "text": "keep yeast, sourdough and vinegar mothers that make new ferments",
-          "level": 50
+          "level": 40,
+          "needs": "a jar",
+          "how": "Keep yeast, sourdough and vinegar mothers in jars and use them to start new ferments."
         },
         {
           "id": "canner",
           "name": "Canner",
           "text": "can whole meals, keeping their table effects",
-          "level": 70
+          "level": 65,
+          "needs": "a kitchen and jars",
+          "how": "Can a whole meal in jars; it keeps its table effects."
         },
         {
           "id": "larder_lord",
           "name": "Larder Lord",
           "text": "food in your storehouse never passes Good",
-          "level": 90
+          "level": 90,
+          "needs": "a storehouse",
+          "how": "Works by itself: food in your storehouse never falls below Good."
         }
       ]
     },
@@ -130,31 +154,41 @@
           "id": "trail_rations",
           "name": "Trail Rations",
           "text": "pack meals into rations that keep in any bag",
-          "level": 15
+          "level": 5,
+          "needs": "a kitchen and meals",
+          "how": "Pack meals into rations at the kitchen so they keep in any bag."
         },
         {
           "id": "big_pot",
           "name": "Big Pot",
           "text": "one pot serves four",
-          "level": 30
+          "level": 25,
+          "needs": "a cooking pot",
+          "how": "Works by itself: a meal you cook in a cooking pot serves four."
         },
         {
           "id": "tavern_keeper",
           "name": "Tavern Keeper",
           "text": "run a tavern room where townsfolk eat and trade rumours (requests, prices)",
-          "level": 50
+          "level": 40,
+          "needs": "a tavern room",
+          "how": "Run a tavern room where townsfolk eat and trade rumours."
         },
         {
           "id": "banquet",
           "name": "Banquet",
           "text": "a shared meal counts as variety for everyone who eats",
-          "level": 70
+          "level": 65,
+          "needs": "company within 6 blocks",
+          "how": "Eat a dish with others near you; it counts as variety for each of them too."
         },
         {
           "id": "feastmaker",
           "name": "Feastmaker",
           "text": "everyone at a feast picks one table effect from the dishes served",
-          "level": 90
+          "level": 90,
+          "needs": "a feast table",
+          "how": "Serve a feast and everyone picks one table effect from the dishes."
         }
       ]
     }

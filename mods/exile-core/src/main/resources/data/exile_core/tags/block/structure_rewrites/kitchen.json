@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:smoker",
+    "#minecraft:cauldrons",
+    "exile_core:cauldron",
+    {
+      "id": "farmersdelight:cutting_board",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooking_pot",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:skillet",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:basket",
+      "required": false
+    }
+  ]
+}

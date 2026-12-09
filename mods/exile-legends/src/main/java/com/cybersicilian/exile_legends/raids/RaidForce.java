@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -24,7 +25,9 @@ import java.util.Random;
  *   "leader": [{"entity": "minetorio:small_biter", "act": 3}, {"entity": "minetorio:big_biter", "act": 6}],
  *   "roles": {"melee": [{"entity": "minetorio:small_biter", "act": 3}],
  *             "ranged": [{"entity": "minetorio:small_spitter", "act": 4}]} }</pre>
- * Roles are {@link RaidDirector.Role}s; a role with nobody whose act has come sends a melee member instead. The
+ * Roles are {@link RaidRole}s by their ids, the invasions' list (#1906); {@code "melee"} is the fighters and
+ * {@code "shielded"} the shield bearers, as the files first named them. A role with nobody whose act has come sends a
+ * melee member instead. The
  * leader is the latest-act entry whose act has come. {@code requires} names mods the file waits for (checked by the
  * loader, {@code RaidsInit.Forces}). An optional {@code "lair": {"core": "minetorio:biter_spawner", "ground":
  * "minecraft:coarse_dirt"}} is what an escaped leader's lair is built from (#1277): the core block at its middle on a
@@ -36,7 +39,7 @@ import java.util.Random;
  * polluted town, from its {@code sapper} role, once a sapper's act has come.
  */
 public record RaidForce(String id, String name, List<String> requires, double minPollution, RaidTarget target,
-                        List<Member> leader, Map<RaidDirector.Role, List<Member>> roles, Optional<Lair> lair,
+                        List<Member> leader, Map<RaidRole, List<Member>> roles, Optional<Lair> lair,
                         List<String> biomes, Optional<String> snare, Optional<Eruption> eruption) {
     /** An entity id and the act it joins the force at. */
     public record Member(String entity, int act) {
@@ -48,7 +51,7 @@ public record RaidForce(String id, String name, List<String> requires, double mi
 
     /** Whether a town with this air pressure (0 to 1), watched at this act, draws the force. */
     public boolean draws(double pollution, int act) {
-        return pollution >= minPollution && leader(act).isPresent() && !open(RaidDirector.Role.MELEE, act).isEmpty();
+        return pollution >= minPollution && leader(act).isPresent() && !open(RaidRole.FIGHTER, act).isEmpty();
     }
 
     /** The leader's entity at this act: the latest whose act has come. */
@@ -59,9 +62,9 @@ public record RaidForce(String id, String name, List<String> requires, double mi
     }
 
     /** One raider's entity for a role at this act, any of those whose act has come; melee when the role has none. */
-    public Optional<String> raider(RaidDirector.Role role, int act, Random rng) {
+    public Optional<String> raider(RaidRole role, int act, Random rng) {
         List<Member> open = open(role, act);
-        if (open.isEmpty()) open = open(RaidDirector.Role.MELEE, act);
+        if (open.isEmpty()) open = open(RaidRole.FIGHTER, act);
         return open.isEmpty() ? Optional.empty() : Optional.of(open.get(rng.nextInt(open.size())).entity());
     }
 
@@ -70,11 +73,11 @@ public record RaidForce(String id, String name, List<String> requires, double mi
      * {@code act}: the eruption's share when the town is over its line and a sapper's act has come, else none.
      */
     public int erupting(int band, double pollution, int act) {
-        if (eruption.isEmpty() || !eruption.get().erupts(pollution) || open(RaidDirector.Role.SAPPER, act).isEmpty()) return 0;
+        if (eruption.isEmpty() || !eruption.get().erupts(pollution) || open(RaidRole.SAPPER, act).isEmpty()) return 0;
         return eruption.get().count(band);
     }
 
-    private List<Member> open(RaidDirector.Role role, int act) {
+    private List<Member> open(RaidRole role, int act) {
         return roles.getOrDefault(role, List.of()).stream().filter(m -> m.act() <= act).toList();
     }
 
@@ -91,11 +94,11 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         RaidTarget target = o.has("target") ? RaidTarget.parse(o.get("target").getAsString()) : RaidTarget.CENTRE;
         if (target == RaidTarget.BLOCK) throw new IllegalArgumentException(id + ": only an invasion goes for a block");
         if (!o.has("leader") || !o.has("roles")) throw new IllegalArgumentException(id + ": needs leader and roles");
-        Map<RaidDirector.Role, List<Member>> roles = new EnumMap<>(RaidDirector.Role.class);
+        Map<RaidRole, List<Member>> roles = new EnumMap<>(RaidRole.class);
         for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("roles").entrySet()) {
-            roles.put(RaidDirector.Role.valueOf(e.getKey().toUpperCase(Locale.ROOT)), members(id, e.getValue().getAsJsonArray()));
+            roles.put(role(id, e.getKey()), members(id, e.getValue().getAsJsonArray()));
         }
-        if (!roles.containsKey(RaidDirector.Role.MELEE)) throw new IllegalArgumentException(id + ": no melee role");
+        if (!roles.containsKey(RaidRole.FIGHTER)) throw new IllegalArgumentException(id + ": no melee role");
         String name = o.has("name") ? o.get("name").getAsString() : id;
         Optional<Lair> lair = Optional.empty();
         if (o.has("lair")) {
@@ -108,6 +111,21 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         Optional<String> snare = o.has("snare") ? Optional.of(o.get("snare").getAsString()) : Optional.empty();
         return new RaidForce(id, name, List.copyOf(requires), line, target, members(id, o.getAsJsonArray("leader")),
                 Map.copyOf(roles), lair, List.copyOf(biomes), snare, Eruption.parse(id, o));
+    }
+
+    /** A role key: {@code "melee"} and {@code "shielded"} as the files first named them, else a {@link RaidRole} id. */
+    static RaidRole role(String id, String key) {
+        return switch (key.toLowerCase(Locale.ROOT)) {
+            case "melee" -> RaidRole.FIGHTER;
+            case "shielded" -> RaidRole.SHIELD;
+            default -> {
+                try {
+                    yield RaidRole.parse(key);
+                } catch (IllegalArgumentException e) {
+                    throw new IllegalArgumentException(id + ": " + e.getMessage());
+                }
+            }
+        };
     }
 
     private static List<Member> members(String id, JsonArray a) {

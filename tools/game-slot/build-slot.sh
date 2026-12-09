@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build-slot.sh acquire <label> <owner-pid> | release <owner-pid> | status
+# build-slot.sh acquire <label> <owner-pid> [fold] | release <owner-pid> | status
 # A queue for this project's Gradle builds: at most EXILE_BUILD_SLOTS (default 2) run at once on this machine, counted
 # across every checkout, worktree and clone, and one at a time in any one checkout, whose builds share their build/
 # folders (#1706); the rest wait their turn in arrival order. A build waiting only for its checkout keeps nobody else
@@ -8,6 +8,8 @@
 # it back when it ends, or when a run task starts (the game slot governs the game). The owner is the build's Gradle
 # daemon, which runs one build at a time; a slot whose daemon has died (a crash, a reboot) is free again. `status`
 # lists who builds, who waits, and why.
+# One build runs in a checkout and one waits: `acquire ... fold` refuses when another build already waits there, and
+# says to fold into it with build.py (Ian, 2026-12-02: "Let's not stack up so many builds at once").
 #
 #   EXILE_BUILD_SLOTS          how many builds may run at once (default 2)
 #   EXILE_BUILD_SLOT_WAIT      seconds to wait for a slot before giving up (default 3600)
@@ -29,12 +31,13 @@ began="$(exec date +%s)"; SECONDS=0
 tick() { now=$(( began + SECONDS )); }
 tick
 
-# An entry is a file: pid, the pid's start time (so a reused pid isn't taken for it), label, directory, epoch seconds.
+# An entry is a file: pid, the pid's start time (so a reused pid isn't taken for it), label, directory, epoch seconds,
+# and for a waiting one the owner it waits for.
 # It is moved into place whole, because waiting builds read entries without the lock.
 started() { ps -o lstart= -p "$1" 2>/dev/null | tr -s ' '; }
 write() {
   tick
-  printf '%s\n%s\n%s\n%s\n%s\n' "$2" "$(started "$2")" "$3" "$4" "$now" > "$dir/.new-$$" && mv -f "$dir/.new-$$" "$1"
+  printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$2" "$(started "$2")" "$3" "$4" "$now" "$5" > "$dir/.new-$$" && mv -f "$dir/.new-$$" "$1"
 }
 # The checkout a directory is in, into r: the nearest folder at or above it with pack/pack.toml and mods/, else itself.
 root() {
@@ -53,11 +56,11 @@ root() {
 # Fails when `ps` did (it has to list this script too): nothing counts as dead then, so prune and take nothing.
 look() {
   local f i n=0 pid born p s r owners pids=$$ procs=$'\n' busy=$'\n' ok=1 free
-  file=() name=() where=() since=() what=() owners=() spent=() building=0 waiting=0
+  file=() name=() where=() since=() what=() roots=() ownedby=() owners=() spent=() building=0 waiting=0
   for f in "$dir"/held/* "$dir"/queue/*; do
     [ -e "$f" ] || continue
     pid="" born=""
-    { read -r pid; read -r born; IFS= read -r name[n]; IFS= read -r where[n]; read -r since[n]; } 2>/dev/null < "$f"
+    { read -r pid; read -r born; IFS= read -r name[n]; IFS= read -r where[n]; read -r since[n]; read -r ownedby[n]; } 2>/dev/null < "$f"
     case "$pid" in *[!0-9]*) pid="" ;; ?*) pids="$pids,$pid" ;; esac
     # An entry whose owner died before its start was written has a blank one: no running process matches it.
     owners[n]="${pid:-?} ${born:-?}"
@@ -73,7 +76,7 @@ look() {
       *$'\n'"${owners[i]}"$'\n'*) ;;
       *) if [ "$ok" ]; then what[i]=dead; spent[${#spent[@]}]="$f"; continue; fi ;;
     esac
-    root "${where[i]}"
+    root "${where[i]}"; roots[i]="$r"
     if [ "$f" != "${f#"$dir/held/"}" ]; then
       if [ $(( now - ${since[i]:-$now} )) -ge "$max_hold" ]; then
         what[i]=abandoned; spent[${#spent[@]}]="$f"; continue
@@ -147,10 +150,10 @@ case "${1:-status}" in
     rm -f "$dir/held/${2:?owner pid}"
     exit 0 ;;
   acquire) ;;
-  *) echo "usage: build-slot.sh acquire <label> <owner-pid> | release <owner-pid> | status" >&2; exit 2 ;;
+  *) echo "usage: build-slot.sh acquire <label> <owner-pid> [fold] | release <owner-pid> | status" >&2; exit 2 ;;
 esac
 
-label="${2:?label}"; owner="${3:?owner pid}"
+label="${2:?label}"; owner="${3:?owner pid}"; fold="${4:-}"
 held="$dir/held/$owner"
 # This daemon's build already holds one.
 if [ -e "$held" ] && look; then
@@ -161,7 +164,20 @@ fi
 ticket="$dir/queue/$(printf '%010d' "$now")-$$"
 trap 'rm -f "$ticket" "$dir/.new-$$"' EXIT
 trap 'exit 1' INT TERM HUP
-write "$ticket" "$$" "$label" "$here"
+# One waits in a checkout already: fold into it. An included build's own tree (the same owner) doesn't count.
+if [ "$fold" = fold ] && look; then
+  root "$here"; mine="$r"
+  for (( i = 0; i < ${#file[@]}; i++ )); do
+    [ "${roots[i]}" = "$mine" ] && [ "${ownedby[i]}" != "$owner" ] || continue
+    case "${what[i]}" in go|checkout|slots) ;; *) continue ;; esac
+    echo "build-slot: not queued: a build already waits in this checkout (${name[i]}). Don't stack another. Fold yours"
+    echo "into the next build: the same tasks (${label#*: }), from the same folder, through"
+    echo "  ${0%/*}/build.py"
+    echo "which waits for that build and gives you its log and exit code. What you have saved is in it."
+    exit 1
+  done
+fi
+write "$ticket" "$$" "$label" "$here" "$owner"
 
 deadline=$(( now + wait_s ))
 said=""

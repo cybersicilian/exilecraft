@@ -97,7 +97,7 @@ class RoomViewsTest {
             askedAt.add(where);
             return CompletableFuture.completedFuture(RoomViews.clean(List.of(png(800), png(900))));
         };
-        RoomJudge rj = new RoomJudge(judge, cams, () -> 1_000_000L, 50);
+        RoomJudge rj = new RoomJudge(judge, cams, () -> 1_000_000L);
         assertEquals(RoomJudge.Source.PENDING, rj.type(mixed(), 0, HERE).source());
         assertEquals(List.of(HERE), askedAt);
         assertEquals(2, seen.get().size());
@@ -122,7 +122,7 @@ class RoomViewsTest {
             }
         };
         RoomViews.Source cams = (room, where) -> CompletableFuture.completedFuture(RoomViews.clean(List.of(png(800))));
-        RoomJudge rj = new RoomJudge(judge, cams, () -> 1_000_000L, 50);
+        RoomJudge rj = new RoomJudge(judge, cams, () -> 1_000_000L);
         rj.type(mixed(), 0, HERE);
         assertNotEquals(RoomJudge.Source.JUDGE, rj.type(mixed(), 0, HERE).source());
     }
@@ -136,11 +136,11 @@ class RoomViewsTest {
             return CompletableFuture.completedFuture(Optional.empty());
         };
         RoomViews.Source failing = (room, where) -> CompletableFuture.failedFuture(new IllegalStateException("nobody there"));
-        RoomJudge rj = new RoomJudge(judge, failing, () -> 1_000_000L, 50);
+        RoomJudge rj = new RoomJudge(judge, failing, () -> 1_000_000L);
         rj.type(mixed(), 0, HERE);
         assertEquals(1, textCalls[0]);
 
-        RoomJudge noPlace = new RoomJudge(judge, (r, w) -> fail("no place, no pictures"), () -> 1_000_000L, 50);
+        RoomJudge noPlace = new RoomJudge(judge, (r, w) -> fail("no place, no pictures"), () -> 1_000_000L);
         noPlace.type(mixed(), 0);
         assertEquals(2, textCalls[0]);
     }

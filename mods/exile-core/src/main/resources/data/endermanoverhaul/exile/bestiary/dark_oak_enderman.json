@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:dark_oak_enderman",
   "kind": "monster",
   "act": 4,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "#endermanoverhaul:dark_oak_spawns"
   ],

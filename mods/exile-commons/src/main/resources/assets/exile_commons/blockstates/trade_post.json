@@ -1,1 +1,8 @@
-{"variants":{"":{"model":"exile_commons:block/trade_post"}}}
+{
+  "variants": {
+    "facing=north": {"model": "exile_commons:block/trade_post"},
+    "facing=east": {"model": "exile_commons:block/trade_post", "y": 90},
+    "facing=south": {"model": "exile_commons:block/trade_post", "y": 180},
+    "facing=west": {"model": "exile_commons:block/trade_post", "y": 270}
+  }
+}

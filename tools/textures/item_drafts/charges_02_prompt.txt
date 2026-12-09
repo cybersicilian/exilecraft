@@ -1,0 +1,7 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./charges_02.png in the current directory and stop. Do not write code to draw it.
+
+One image is attached: the style guide. Follow its drawing style.
+The image: a sprite sheet of Minecraft-style pixel-art ITEM ICONS for a cosy crafting game's quarry supplies, as if each were a 16x16 pixel item drawn by Mojang and enlarged with hard square pixels: every sprite pixel is a big square block of one flat colour, about 1/16 of the icon's width. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 2 columns by 2 rows, every icon centred in its own equal cell; only the first cell holds an icon, leave every other cell empty magenta.
+The icon: one whole object by itself, a bold readable silhouette filling about 85% of its cell, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. No magenta or pink in the icon.
+Icons, left to right, top to bottom:
+1 a round ball of MID-GREY volcanic basalt rock (medium grey, clearly lighter than the black outline, lit pale grey at the top left), with three or four thick bright orange-yellow glowing cracks across it like cooling lava; a short twisted tan cord sticking up from its top right ending in a tiny yellow tuft.

@@ -1,6 +1,8 @@
 {
   "skill": "cybernetics",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Cybernetics. Parts of you are under warranty now.",
   "trained_by": "living with implants and using them",
   "stations": "None",
@@ -12,12 +14,9 @@
     {
       "stat": "cybernetics.implant_strength_floor",
       "at99": 0.2,
-      "text": "implant strength at the floor"
-    },
-    {
-      "stat": "cybernetics.part_wear_implants",
-      "at99": 0.3,
-      "text": "less part wear from implants"
+      "text": "implant strength at the floor",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +46,41 @@
           "id": "phantom_feel",
           "name": "Phantom Feel",
           "text": "feel when an implant is about to fail",
-          "level": 15
+          "level": 5,
+          "needs": "an implant",
+          "how": "Works by itself: you feel when an implant is about to fail."
         },
         {
           "id": "interface",
           "name": "Interface",
           "text": "work a terminal or computer by touch, without a keyboard",
-          "level": 30
+          "level": 25,
+          "needs": "a terminal or computer",
+          "how": "Use a terminal or computer by touch, without a keyboard."
         },
         {
           "id": "hardened",
           "name": "Hardened",
           "text": "lightning and electric shocks can't knock your implants out",
-          "level": 50
+          "level": 40,
+          "needs": "an implant",
+          "how": "Works by itself: lightning and electric shocks cannot knock your implants out."
         },
         {
           "id": "signal_boost",
           "name": "Signal Boost",
           "text": "an optic implant picks out hostiles through walls within 8 blocks",
-          "level": 70
+          "level": 65,
+          "needs": "an optic implant",
+          "how": "Works by itself: your optic implant picks out hostiles through walls within 8 blocks."
         },
         {
           "id": "uplink",
           "name": "Uplink",
           "text": "allies with implants within 16 blocks see what your optic implant sees",
-          "level": 90
+          "level": 90,
+          "needs": "an optic implant",
+          "how": "Works by itself: allies with implants within 16 blocks see what your optic implant sees."
         }
       ]
     }

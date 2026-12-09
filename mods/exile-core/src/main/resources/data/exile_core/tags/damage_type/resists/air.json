@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:sandstorm",
+    {
+      "id": "goety:choke",
+      "required": false
+    }
+  ]
+}

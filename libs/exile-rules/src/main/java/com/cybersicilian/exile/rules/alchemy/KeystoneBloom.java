@@ -3,7 +3,8 @@ package com.cybersicilian.exile.rules.alchemy;
 /**
  * When a keystone herb blooms (design doc 06-alchemy, "Keystone herbs"; #1310). Each of the seven herbs opens only at
  * its moment: sunwort at noon in full sun, nightlace at night, flickerroot blinking every few minutes, rainleaf while it
- * rains, frostspine the morning after a frost, gravebell under a full moon, cinderbloom by day beside lava. The block
+ * rains, frostspine the morning after a frost, gravebell under a full moon, cinderbloom by day beside lava, and the
+ * eighth, stormbloom (docs/sky-life.md), under a thunderstorm high up. The block
  * reads the world into a {@link Sky}; this decides. Times are Minecraft day ticks: 0 is 06:00, 6000 noon, 18000
  * midnight.
  */
@@ -21,9 +22,11 @@ public final class KeystoneBloom {
     /** A frost: open air at or below this, °C (ground frost forms a few degrees above freezing). */
     public static final double FROST_C = 4.0;
 
-    /** The seven moments, one per keystone herb. */
+    /** The moments, one per keystone herb. */
     public enum Moment {
-        NOON_SUN, NIGHT, BLINK, RAIN, FROST_MORNING, FULL_MOON, DAY_BY_LAVA;
+        NOON_SUN, NIGHT, BLINK, RAIN, FROST_MORNING, FULL_MOON, DAY_BY_LAVA,
+        /** A thunderstorm over the plant high up: a storm over a minor island, or a Welkin thunderhead. */
+        STORM_ALOFT;
 
         /** Only cinderbloom looks for lava, so only it pays for the search. */
         public boolean needsLava() { return this == DAY_BY_LAVA; }
@@ -32,10 +35,17 @@ public final class KeystoneBloom {
     /**
      * What the herb can tell about its spot: the day clock (0-23999), the game clock and a per-plant offset (blinking
      * plants keep their own rhythm), the moon phase (0 full), rain, whether the sky is open above it, the open-air
-     * temperature in °C and whether lava is beside it.
+     * temperature in °C, whether lava is beside it, whether a thunderstorm stands over it and whether it stands
+     * high up, where the sky crops grow (Exile Core's {@code SkyGround}).
      */
     public record Sky(long dayTime, long gameTime, long offset, int moonPhase, boolean raining, boolean openSky,
-                      double celsius, boolean lavaNear) {}
+                      double celsius, boolean lavaNear, boolean thundering, boolean aloft) {
+        /** A spot with no storm over it and grounded: the seven earth-bound herbs never ask more. */
+        public Sky(long dayTime, long gameTime, long offset, int moonPhase, boolean raining, boolean openSky,
+                   double celsius, boolean lavaNear) {
+            this(dayTime, gameTime, offset, moonPhase, raining, openSky, celsius, lavaNear, false, false);
+        }
+    }
 
     private KeystoneBloom() {}
 
@@ -50,6 +60,7 @@ public final class KeystoneBloom {
             case FROST_MORNING -> (t >= MORNING_FROM || t < MORNING_TO) && s.celsius() <= FROST_C;
             case FULL_MOON -> night(t) && Math.floorMod(s.moonPhase(), 8) == 0;
             case DAY_BY_LAVA -> t < DAY_TO && s.lavaNear();
+            case STORM_ALOFT -> s.thundering() && s.aloft() && s.openSky();
         };
     }
 

@@ -2,7 +2,7 @@
   "entity": "exile_frontier:slag_regent",
   "kind": "boss",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": ["minecraft:the_nether"],
   "drops": "exile_frontier:entities/slag_regent",
   "weaknesses": ["cold", "ranged"],

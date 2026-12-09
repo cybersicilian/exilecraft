@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.multiblock.Facing;
 import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
@@ -35,9 +38,14 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     private boolean formed;
     private int rotation;
     private Map<String, Integer> addons = Map.of();
+    /** The upgrades standing against the formed structure (read on every check; not saved, the first check re-reads them). */
+    private UpgradeSearch.Result upgrades = UpgradeSearch.Result.NONE;
     /** Whether the hooks have run since this block entity loaded (the first good check after a load re-fires onFormed). */
     private boolean synced;
     private long nextCheck;
+
+    /** Extra watch reach, so an upgrade set against the outside (or along an extender chain) wakes the controller. */
+    private static final int UPGRADE_WATCH = 4;
 
     protected MultiblockControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ResourceLocation definitionId) {
         super(type, pos, state);
@@ -80,6 +88,12 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     @Override
     public Map<String, Integer> addons() { return formed ? addons : Map.of(); }
 
+    @Override
+    public UpgradeStats upgrades() { return formed ? upgrades.stats() : UpgradeStats.NONE; }
+
+    /** Where the counted upgrades stand and which slots are open (for cues); empty when unformed. */
+    public UpgradeSearch.Result upgradeSearch() { return formed ? upgrades : UpgradeSearch.Result.NONE; }
+
     /** The last good match as the rotation it was found in; only meaningful while formed. */
     protected MultiblockMatch match() {
         return new MultiblockMatch(rotation, Facing.ofRotation(rotation), addons, addons);
@@ -115,6 +129,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
             if (formed) {
                 formed = false;
                 addons = Map.of();
+                clearUpgrades(sl);
                 setBlockState(sl, false, facingOfState());
                 setChanged();
                 onUnformed();
@@ -123,7 +138,13 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
             return;
         }
         MultiblockMatch now = m.get();
-        boolean was = formed, changed = !was || now.rotation() != rotation || !now.addons().equals(addons);
+        UpgradeSearch.Result ups = MachineUpgrades.read(sl, footprint(def.get(), now.rotation()), def.get().upgrades().slots(), def.get().upgrades().act());
+        boolean upsChanged = !ups.found().equals(upgrades.found());
+        boolean was = formed, changed = !was || now.rotation() != rotation || !now.addons().equals(addons) || upsChanged;
+        if (upsChanged) {
+            MachineUpgrades.mark(sl, upgrades, ups);
+            upgrades = ups;
+        }
         formed = true;
         rotation = now.rotation();
         addons = new LinkedHashMap<>(now.addons());
@@ -134,12 +155,26 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         synced = true;
     }
 
+    /** The blocks the structure occupies in a rotation: the controller and every checked cell. */
+    private List<BlockPos> footprint(MultiblockDefinition def, int rot) {
+        List<BlockPos> out = new ArrayList<>();
+        out.add(worldPosition);
+        for (MultiblockPattern.Cell c : def.pattern().cells(rot)) out.add(worldPosition.offset(c.dx(), c.dy(), c.dz()));
+        return out;
+    }
+
+    private void clearUpgrades(ServerLevel sl) {
+        MachineUpgrades.mark(sl, upgrades, UpgradeSearch.Result.NONE);
+        upgrades = UpgradeSearch.Result.NONE;
+    }
+
     /** Block removed: the structure is no longer this controller's. */
     void dispose() {
         if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
         if (formed) {
             formed = false;
             addons = Map.of();
+            if (level instanceof ServerLevel sl) clearUpgrades(sl);
             onUnformed();
         }
     }
@@ -162,7 +197,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level instanceof ServerLevel sl) definition().ifPresentOrElse(d -> MultiblockWatcher.track(sl, worldPosition, d.reach()),
+        if (level instanceof ServerLevel sl) definition().ifPresentOrElse(d -> MultiblockWatcher.track(sl, worldPosition, d.reach() + UPGRADE_WATCH),
                 () -> MultiblockWatcher.track(sl, worldPosition, 8));
     }
 

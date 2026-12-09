@@ -151,6 +151,33 @@
                 "minecraft:saplings"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/redwood_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/redwood_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/redwood_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/redwood_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/redwood_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/redwood_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:redwood_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/redwood.json"
+            },
             "crafting_stump": {
               "item": "exile_core:redwood_crafting_stump",
               "tags": [
@@ -167,6 +194,90 @@
         },
         "oak": {
           "members": {
+            "log": {
+              "item": "minecraft:oak_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_oak_log"
+            },
+            "wood": {
+              "item": "minecraft:oak_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_oak_wood"
+            },
+            "planks": {
+              "item": "minecraft:oak_planks"
+            },
+            "stairs": {
+              "item": "minecraft:oak_stairs"
+            },
+            "slab": {
+              "item": "minecraft:oak_slab"
+            },
+            "fence": {
+              "item": "minecraft:oak_fence"
+            },
+            "gate": {
+              "item": "minecraft:oak_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:oak_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:oak_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:oak_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:oak_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:oak_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:oak_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:oak_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:oak_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:oak_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:oak_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:oak_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:oak_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:oak_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:oak_cabinet"
+            },
+            "create_window": {
+              "item": "create:oak_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:oak_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:oak_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:oak_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:oak_crafting_stump",
               "tags": [
@@ -183,6 +294,90 @@
         },
         "spruce": {
           "members": {
+            "log": {
+              "item": "minecraft:spruce_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_spruce_log"
+            },
+            "wood": {
+              "item": "minecraft:spruce_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_spruce_wood"
+            },
+            "planks": {
+              "item": "minecraft:spruce_planks"
+            },
+            "stairs": {
+              "item": "minecraft:spruce_stairs"
+            },
+            "slab": {
+              "item": "minecraft:spruce_slab"
+            },
+            "fence": {
+              "item": "minecraft:spruce_fence"
+            },
+            "gate": {
+              "item": "minecraft:spruce_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:spruce_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:spruce_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:spruce_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:spruce_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:spruce_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:spruce_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:spruce_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:spruce_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:spruce_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:spruce_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:spruce_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:spruce_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:spruce_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:spruce_cabinet"
+            },
+            "create_window": {
+              "item": "create:spruce_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:spruce_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:spruce_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:spruce_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:spruce_crafting_stump",
               "tags": [
@@ -199,6 +394,90 @@
         },
         "birch": {
           "members": {
+            "log": {
+              "item": "minecraft:birch_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_birch_log"
+            },
+            "wood": {
+              "item": "minecraft:birch_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_birch_wood"
+            },
+            "planks": {
+              "item": "minecraft:birch_planks"
+            },
+            "stairs": {
+              "item": "minecraft:birch_stairs"
+            },
+            "slab": {
+              "item": "minecraft:birch_slab"
+            },
+            "fence": {
+              "item": "minecraft:birch_fence"
+            },
+            "gate": {
+              "item": "minecraft:birch_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:birch_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:birch_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:birch_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:birch_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:birch_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:birch_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:birch_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:birch_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:birch_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:birch_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:birch_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:birch_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:birch_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:birch_cabinet"
+            },
+            "create_window": {
+              "item": "create:birch_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:birch_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:birch_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:birch_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:birch_crafting_stump",
               "tags": [
@@ -215,6 +494,90 @@
         },
         "jungle": {
           "members": {
+            "log": {
+              "item": "minecraft:jungle_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_jungle_log"
+            },
+            "wood": {
+              "item": "minecraft:jungle_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_jungle_wood"
+            },
+            "planks": {
+              "item": "minecraft:jungle_planks"
+            },
+            "stairs": {
+              "item": "minecraft:jungle_stairs"
+            },
+            "slab": {
+              "item": "minecraft:jungle_slab"
+            },
+            "fence": {
+              "item": "minecraft:jungle_fence"
+            },
+            "gate": {
+              "item": "minecraft:jungle_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:jungle_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:jungle_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:jungle_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:jungle_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:jungle_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:jungle_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:jungle_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:jungle_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:jungle_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:jungle_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:jungle_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:jungle_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:jungle_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:jungle_cabinet"
+            },
+            "create_window": {
+              "item": "create:jungle_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:jungle_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:jungle_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:jungle_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:jungle_crafting_stump",
               "tags": [
@@ -231,6 +594,90 @@
         },
         "acacia": {
           "members": {
+            "log": {
+              "item": "minecraft:acacia_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_acacia_log"
+            },
+            "wood": {
+              "item": "minecraft:acacia_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_acacia_wood"
+            },
+            "planks": {
+              "item": "minecraft:acacia_planks"
+            },
+            "stairs": {
+              "item": "minecraft:acacia_stairs"
+            },
+            "slab": {
+              "item": "minecraft:acacia_slab"
+            },
+            "fence": {
+              "item": "minecraft:acacia_fence"
+            },
+            "gate": {
+              "item": "minecraft:acacia_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:acacia_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:acacia_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:acacia_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:acacia_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:acacia_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:acacia_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:acacia_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:acacia_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:acacia_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:acacia_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:acacia_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:acacia_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:acacia_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:acacia_cabinet"
+            },
+            "create_window": {
+              "item": "create:acacia_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:acacia_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:acacia_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:acacia_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:acacia_crafting_stump",
               "tags": [
@@ -247,6 +694,90 @@
         },
         "dark_oak": {
           "members": {
+            "log": {
+              "item": "minecraft:dark_oak_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_dark_oak_log"
+            },
+            "wood": {
+              "item": "minecraft:dark_oak_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_dark_oak_wood"
+            },
+            "planks": {
+              "item": "minecraft:dark_oak_planks"
+            },
+            "stairs": {
+              "item": "minecraft:dark_oak_stairs"
+            },
+            "slab": {
+              "item": "minecraft:dark_oak_slab"
+            },
+            "fence": {
+              "item": "minecraft:dark_oak_fence"
+            },
+            "gate": {
+              "item": "minecraft:dark_oak_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:dark_oak_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:dark_oak_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:dark_oak_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:dark_oak_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:dark_oak_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:dark_oak_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:dark_oak_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:dark_oak_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:dark_oak_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:dark_oak_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:dark_oak_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:dark_oak_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:dark_oak_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:dark_oak_cabinet"
+            },
+            "create_window": {
+              "item": "create:dark_oak_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:dark_oak_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:dark_oak_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:dark_oak_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:dark_oak_crafting_stump",
               "tags": [
@@ -263,6 +794,90 @@
         },
         "mangrove": {
           "members": {
+            "log": {
+              "item": "minecraft:mangrove_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_mangrove_log"
+            },
+            "wood": {
+              "item": "minecraft:mangrove_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_mangrove_wood"
+            },
+            "planks": {
+              "item": "minecraft:mangrove_planks"
+            },
+            "stairs": {
+              "item": "minecraft:mangrove_stairs"
+            },
+            "slab": {
+              "item": "minecraft:mangrove_slab"
+            },
+            "fence": {
+              "item": "minecraft:mangrove_fence"
+            },
+            "gate": {
+              "item": "minecraft:mangrove_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:mangrove_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:mangrove_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:mangrove_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:mangrove_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:mangrove_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:mangrove_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:mangrove_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:mangrove_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:mangrove_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:mangrove_propagule"
+            },
+            "handcrafted": {
+              "item": "handcrafted:mangrove_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:mangrove_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:mangrove_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:mangrove_cabinet"
+            },
+            "create_window": {
+              "item": "create:mangrove_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:mangrove_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:mangrove_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:mangrove_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:mangrove_crafting_stump",
               "tags": [
@@ -273,12 +888,96 @@
               "item": "exile_core:mangrove_crate"
             },
             "drying_rack": {
-              "item": "twilightforest:mangrove_drying_rack"
+              "open": "#1832"
             }
           }
         },
         "cherry": {
           "members": {
+            "log": {
+              "item": "minecraft:cherry_log"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_cherry_log"
+            },
+            "wood": {
+              "item": "minecraft:cherry_wood"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_cherry_wood"
+            },
+            "planks": {
+              "item": "minecraft:cherry_planks"
+            },
+            "stairs": {
+              "item": "minecraft:cherry_stairs"
+            },
+            "slab": {
+              "item": "minecraft:cherry_slab"
+            },
+            "fence": {
+              "item": "minecraft:cherry_fence"
+            },
+            "gate": {
+              "item": "minecraft:cherry_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:cherry_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:cherry_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:cherry_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:cherry_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:cherry_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:cherry_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:cherry_boat"
+            },
+            "chest_boat": {
+              "item": "minecraft:cherry_chest_boat"
+            },
+            "leaves": {
+              "item": "minecraft:cherry_leaves"
+            },
+            "sapling": {
+              "item": "minecraft:cherry_sapling"
+            },
+            "handcrafted": {
+              "item": "handcrafted:cherry_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:cherry_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:cherry_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:cherry_cabinet"
+            },
+            "create_window": {
+              "item": "create:cherry_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:cherry_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:cherry_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:cherry_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:cherry_crafting_stump",
               "tags": [
@@ -295,6 +994,87 @@
         },
         "bamboo": {
           "members": {
+            "log": {
+              "item": "minecraft:bamboo_block"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_bamboo_block"
+            },
+            "wood": {
+              "cut": "bamboo has no bark-on wood block: the bamboo block is already its log form"
+            },
+            "stripped_wood": {
+              "cut": "bamboo has no bark-on wood block: the stripped bamboo block is already its stripped form"
+            },
+            "planks": {
+              "item": "minecraft:bamboo_planks"
+            },
+            "stairs": {
+              "item": "minecraft:bamboo_stairs"
+            },
+            "slab": {
+              "item": "minecraft:bamboo_slab"
+            },
+            "fence": {
+              "item": "minecraft:bamboo_fence"
+            },
+            "gate": {
+              "item": "minecraft:bamboo_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:bamboo_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:bamboo_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:bamboo_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:bamboo_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:bamboo_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:bamboo_pressure_plate"
+            },
+            "boat": {
+              "item": "minecraft:bamboo_raft"
+            },
+            "chest_boat": {
+              "item": "minecraft:bamboo_chest_raft"
+            },
+            "leaves": {
+              "cut": "bamboo has no leaves"
+            },
+            "sapling": {
+              "item": "minecraft:bamboo"
+            },
+            "handcrafted": {
+              "item": "handcrafted:bamboo_chair"
+            },
+            "macaw_furniture": {
+              "open": "#1832"
+            },
+            "roof": {
+              "item": "mcwroofs:bamboo_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:bamboo_cabinet"
+            },
+            "create_window": {
+              "item": "create:bamboo_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:bamboo_planks_panel"
+            },
+            "tinkers_handle": {
+              "data": "tinkering/tconstruct:materials/definition/bamboo"
+            },
+            "dynamic_tree": {
+              "cut": "bamboo is a grass, not a tree: it grows as vanilla bamboo"
+            },
             "crafting_stump": {
               "item": "exile_core:bamboo_crafting_stump",
               "tags": [
@@ -311,6 +1091,90 @@
         },
         "crimson": {
           "members": {
+            "log": {
+              "item": "minecraft:crimson_stem"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_crimson_stem"
+            },
+            "wood": {
+              "item": "minecraft:crimson_hyphae"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_crimson_hyphae"
+            },
+            "planks": {
+              "item": "minecraft:crimson_planks"
+            },
+            "stairs": {
+              "item": "minecraft:crimson_stairs"
+            },
+            "slab": {
+              "item": "minecraft:crimson_slab"
+            },
+            "fence": {
+              "item": "minecraft:crimson_fence"
+            },
+            "gate": {
+              "item": "minecraft:crimson_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:crimson_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:crimson_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:crimson_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:crimson_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:crimson_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:crimson_pressure_plate"
+            },
+            "boat": {
+              "cut": "vanilla makes no nether-wood boats: the Nether has no water to float them"
+            },
+            "chest_boat": {
+              "cut": "vanilla makes no nether-wood boats: the Nether has no water to float them"
+            },
+            "leaves": {
+              "item": "minecraft:nether_wart_block"
+            },
+            "sapling": {
+              "item": "minecraft:crimson_fungus"
+            },
+            "handcrafted": {
+              "item": "handcrafted:crimson_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:crimson_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:crimson_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:crimson_cabinet"
+            },
+            "create_window": {
+              "item": "create:crimson_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:crimson_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:crimson_stem",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:crimson_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:crimson_crafting_stump",
               "tags": [
@@ -327,6 +1191,90 @@
         },
         "warped": {
           "members": {
+            "log": {
+              "item": "minecraft:warped_stem"
+            },
+            "stripped_log": {
+              "item": "minecraft:stripped_warped_stem"
+            },
+            "wood": {
+              "item": "minecraft:warped_hyphae"
+            },
+            "stripped_wood": {
+              "item": "minecraft:stripped_warped_hyphae"
+            },
+            "planks": {
+              "item": "minecraft:warped_planks"
+            },
+            "stairs": {
+              "item": "minecraft:warped_stairs"
+            },
+            "slab": {
+              "item": "minecraft:warped_slab"
+            },
+            "fence": {
+              "item": "minecraft:warped_fence"
+            },
+            "gate": {
+              "item": "minecraft:warped_fence_gate"
+            },
+            "door": {
+              "item": "minecraft:warped_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:warped_trapdoor"
+            },
+            "sign": {
+              "item": "minecraft:warped_sign"
+            },
+            "hanging_sign": {
+              "item": "minecraft:warped_hanging_sign"
+            },
+            "button": {
+              "item": "minecraft:warped_button"
+            },
+            "pressure_plate": {
+              "item": "minecraft:warped_pressure_plate"
+            },
+            "boat": {
+              "cut": "vanilla makes no nether-wood boats: the Nether has no water to float them"
+            },
+            "chest_boat": {
+              "cut": "vanilla makes no nether-wood boats: the Nether has no water to float them"
+            },
+            "leaves": {
+              "item": "minecraft:warped_wart_block"
+            },
+            "sapling": {
+              "item": "minecraft:warped_fungus"
+            },
+            "handcrafted": {
+              "item": "handcrafted:warped_chair"
+            },
+            "macaw_furniture": {
+              "item": "mcwfurnitures:warped_wardrobe"
+            },
+            "roof": {
+              "item": "mcwroofs:warped_roof"
+            },
+            "cabinet": {
+              "item": "farmersdelight:warped_cabinet"
+            },
+            "create_window": {
+              "item": "create:warped_window"
+            },
+            "chisel_variants": {
+              "item": "chipped:warped_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "minecraft:warped_stem",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "item": "dynamictrees:warped_seed"
+            },
             "crafting_stump": {
               "item": "exile_core:warped_crafting_stump",
               "tags": [
@@ -342,7 +1290,29 @@
           }
         },
         "rubber": {
-          "members": {}
+          "required": [
+            "log",
+            "tinkers_handle",
+            "dynamic_tree"
+          ],
+          "note": "A jungle log (DESIGN-CALLS, rubber trees #7): it saws to jungle planks, so jungle's family is its family.",
+          "members": {
+            "log": {
+              "item": "exile_wilderness:rubber_log",
+              "tags": [
+                "minecraft:jungle_logs"
+              ]
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:rubber_log",
+              "tags": [
+                "minecraft:jungle_logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/families/rubber.json"
+            }
+          }
         },
         "date_palm": {
           "required": [
@@ -440,6 +1410,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -546,6 +1524,33 @@
               "tags": [
                 "minecraft:chest_boats"
               ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/mango_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/mango_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/mango_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/mango_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/mango_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/mango_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:mango_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/mango.json"
             },
             "crafting_stump": {
               "item": "exile_core:mango_crafting_stump",
@@ -945,6 +1950,7 @@
             "boat",
             "chest_boat",
             "leaves",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -1003,6 +2009,10 @@
             },
             "leaves": {
               "item": "beachparty:palm_leaves"
+            },
+            "sapling": {
+              "item": "exile_core:palm_seed",
+              "requires": "beachparty"
             },
             "crafting_stump": {
               "item": "exile_core:palm_crafting_stump",
@@ -1589,6 +2599,7 @@
             "boat",
             "chest_boat",
             "leaves",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -1647,6 +2658,10 @@
             },
             "leaves": {
               "item": "bloomingnature:fan_palm_leaves"
+            },
+            "sapling": {
+              "item": "exile_core:fan_palm_seed",
+              "requires": "bloomingnature"
             },
             "crafting_stump": {
               "item": "exile_core:fan_palm_crafting_stump",
@@ -2374,7 +3389,8 @@
               "item": "expandeddelight:cinnamon_leaves"
             },
             "sapling": {
-              "item": "expandeddelight:cinnamon_sapling"
+              "item": "exile_core:cinnamon_seed",
+              "requires": "expandeddelight"
             },
             "crafting_stump": {
               "item": "exile_core:cinnamon_crafting_stump",
@@ -2504,6 +3520,7 @@
             "hanging_sign",
             "button",
             "pressure_plate",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -2553,6 +3570,10 @@
             },
             "pressure_plate": {
               "item": "garnished:sepia_pressure_plate"
+            },
+            "sapling": {
+              "item": "exile_core:sepia_seed",
+              "requires": "garnished"
             },
             "crafting_stump": {
               "item": "exile_core:sepia_crafting_stump",
@@ -3574,6 +4595,7 @@
             "hanging_sign",
             "button",
             "pressure_plate",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -3618,6 +4640,10 @@
             "pressure_plate": {
               "item": "tconstruct:bloodshroom_pressure_plate"
             },
+            "sapling": {
+              "item": "exile_core:bloodshroom_seed",
+              "requires": "tconstruct"
+            },
             "crafting_stump": {
               "item": "exile_core:bloodshroom_crafting_stump",
               "tags": [
@@ -3647,6 +4673,7 @@
             "hanging_sign",
             "button",
             "pressure_plate",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -3691,6 +4718,10 @@
             "pressure_plate": {
               "item": "tconstruct:enderbark_pressure_plate"
             },
+            "sapling": {
+              "item": "exile_core:enderbark_seed",
+              "requires": "tconstruct"
+            },
             "crafting_stump": {
               "item": "exile_core:enderbark_crafting_stump",
               "tags": [
@@ -3720,6 +4751,7 @@
             "hanging_sign",
             "button",
             "pressure_plate",
+            "sapling",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -3763,6 +4795,10 @@
             },
             "pressure_plate": {
               "item": "tconstruct:greenheart_pressure_plate"
+            },
+            "sapling": {
+              "item": "exile_core:greenheart_seed",
+              "requires": "tconstruct"
             },
             "crafting_stump": {
               "item": "exile_core:greenheart_crafting_stump",
@@ -3870,6 +4906,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -3977,6 +5021,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/pear_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/pear_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/pear_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/pear_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/pear_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/pear_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:pear_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/pear.json"
+            },
             "crafting_stump": {
               "item": "exile_core:pear_crafting_stump",
               "tags": [
@@ -4010,6 +5081,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4117,6 +5196,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/peach_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/peach_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/peach_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/peach_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/peach_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/peach_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:peach_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/peach.json"
+            },
             "crafting_stump": {
               "item": "exile_core:peach_crafting_stump",
               "tags": [
@@ -4150,6 +5256,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4257,6 +5371,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/hawthorn_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/hawthorn_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/hawthorn_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/hawthorn_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/hawthorn_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/hawthorn_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:hawthorn_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/wild_hawthorn.json"
+            },
             "crafting_stump": {
               "item": "exile_core:hawthorn_crafting_stump",
               "tags": [
@@ -4290,6 +5431,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4397,6 +5546,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/lychee_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/lychee_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/lychee_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/lychee_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/lychee_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/lychee_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:lychee_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/lychee.json"
+            },
             "crafting_stump": {
               "item": "exile_core:lychee_crafting_stump",
               "tags": [
@@ -4430,6 +5606,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4537,6 +5721,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/mangosteen_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/mangosteen_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/mangosteen_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/mangosteen_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/mangosteen_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/mangosteen_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:mangosteen_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/mangosteen.json"
+            },
             "crafting_stump": {
               "item": "exile_core:mangosteen_crafting_stump",
               "tags": [
@@ -4570,6 +5781,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4677,6 +5896,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/durian_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/durian_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/durian_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/durian_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/durian_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/durian_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:durian_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/durian.json"
+            },
             "crafting_stump": {
               "item": "exile_core:durian_crafting_stump",
               "tags": [
@@ -4710,6 +5956,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4817,6 +6071,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/bayberry_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/bayberry_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/bayberry_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/bayberry_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/bayberry_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/bayberry_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:bayberry_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/bayberry.json"
+            },
             "crafting_stump": {
               "item": "exile_core:bayberry_crafting_stump",
               "tags": [
@@ -4850,6 +6131,14 @@
             "pressure_plate",
             "boat",
             "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
             "crafting_stump",
             "crate",
             "drying_rack"
@@ -4957,6 +6246,33 @@
                 "minecraft:chest_boats"
               ]
             },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/fig_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/fig_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/fig_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/fig_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/fig_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/fig_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:fig_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/fig.json"
+            },
             "crafting_stump": {
               "item": "exile_core:fig_crafting_stump",
               "tags": [
@@ -4968,6 +6284,1503 @@
             },
             "drying_rack": {
               "item": "everycomp:tf/exile_wilderness/fig_drying_rack"
+            }
+          }
+        },
+        "maple": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "autumnity:maple_log"
+            },
+            "stripped_log": {
+              "item": "autumnity:stripped_maple_log"
+            },
+            "wood": {
+              "item": "autumnity:maple_wood"
+            },
+            "stripped_wood": {
+              "item": "autumnity:stripped_maple_wood"
+            },
+            "planks": {
+              "item": "autumnity:maple_planks"
+            },
+            "stairs": {
+              "item": "autumnity:maple_stairs"
+            },
+            "slab": {
+              "item": "autumnity:maple_slab"
+            },
+            "fence": {
+              "item": "autumnity:maple_fence"
+            },
+            "gate": {
+              "item": "autumnity:maple_fence_gate"
+            },
+            "door": {
+              "item": "autumnity:maple_door"
+            },
+            "trapdoor": {
+              "item": "autumnity:maple_trapdoor"
+            },
+            "sign": {
+              "item": "autumnity:maple_sign"
+            },
+            "hanging_sign": {
+              "item": "autumnity:maple_hanging_sign"
+            },
+            "button": {
+              "item": "autumnity:maple_button"
+            },
+            "pressure_plate": {
+              "item": "autumnity:maple_pressure_plate"
+            },
+            "boat": {
+              "item": "autumnity:maple_boat"
+            },
+            "chest_boat": {
+              "item": "autumnity:maple_chest_boat"
+            },
+            "leaves": {
+              "item": "autumnity:maple_leaves"
+            },
+            "sapling": {
+              "item": "autumnity:maple_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:maple_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:maple_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/autumnity/maple_drying_rack"
+            }
+          }
+        },
+        "coconut": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "fishofthieves:coconut_log"
+            },
+            "stripped_log": {
+              "item": "fishofthieves:stripped_coconut_log"
+            },
+            "wood": {
+              "item": "fishofthieves:coconut_wood"
+            },
+            "stripped_wood": {
+              "item": "fishofthieves:stripped_coconut_wood"
+            },
+            "planks": {
+              "item": "fishofthieves:coconut_planks"
+            },
+            "stairs": {
+              "item": "fishofthieves:coconut_stairs"
+            },
+            "slab": {
+              "item": "fishofthieves:coconut_slab"
+            },
+            "fence": {
+              "item": "fishofthieves:coconut_fence"
+            },
+            "gate": {
+              "item": "fishofthieves:coconut_fence_gate"
+            },
+            "door": {
+              "item": "fishofthieves:coconut_door"
+            },
+            "trapdoor": {
+              "item": "fishofthieves:coconut_trapdoor"
+            },
+            "sign": {
+              "item": "fishofthieves:coconut_sign"
+            },
+            "hanging_sign": {
+              "item": "fishofthieves:coconut_hanging_sign"
+            },
+            "button": {
+              "item": "fishofthieves:coconut_button"
+            },
+            "pressure_plate": {
+              "item": "fishofthieves:coconut_pressure_plate"
+            },
+            "boat": {
+              "item": "fishofthieves:coconut_boat"
+            },
+            "chest_boat": {
+              "item": "fishofthieves:coconut_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:coconut_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:coconut_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/fishofthieves/coconut_drying_rack"
+            }
+          }
+        },
+        "cottonwood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "hexalia:cottonwood_log"
+            },
+            "stripped_log": {
+              "item": "hexalia:stripped_cottonwood_log"
+            },
+            "wood": {
+              "item": "hexalia:cottonwood_wood"
+            },
+            "stripped_wood": {
+              "item": "hexalia:stripped_cottonwood_wood"
+            },
+            "planks": {
+              "item": "hexalia:cottonwood_planks"
+            },
+            "stairs": {
+              "item": "hexalia:cottonwood_stairs"
+            },
+            "slab": {
+              "item": "hexalia:cottonwood_slab"
+            },
+            "fence": {
+              "item": "hexalia:cottonwood_fence"
+            },
+            "gate": {
+              "item": "hexalia:cottonwood_fence_gate"
+            },
+            "door": {
+              "item": "hexalia:cottonwood_door"
+            },
+            "trapdoor": {
+              "item": "hexalia:cottonwood_trapdoor"
+            },
+            "sign": {
+              "item": "hexalia:cottonwood_sign"
+            },
+            "hanging_sign": {
+              "item": "hexalia:cottonwood_hanging_sign"
+            },
+            "button": {
+              "item": "hexalia:cottonwood_button"
+            },
+            "pressure_plate": {
+              "item": "hexalia:cottonwood_pressure_plate"
+            },
+            "boat": {
+              "item": "hexalia:cottonwood_boat"
+            },
+            "chest_boat": {
+              "item": "hexalia:cottonwood_chest_boat"
+            },
+            "leaves": {
+              "item": "hexalia:cottonwood_leaves"
+            },
+            "sapling": {
+              "item": "hexalia:cottonwood_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:cottonwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:cottonwood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/hexalia/cottonwood_drying_rack"
+            }
+          }
+        },
+        "willow": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "hexalia:willow_log"
+            },
+            "stripped_log": {
+              "item": "hexalia:stripped_willow_log"
+            },
+            "wood": {
+              "item": "hexalia:willow_wood"
+            },
+            "stripped_wood": {
+              "item": "hexalia:stripped_willow_wood"
+            },
+            "planks": {
+              "item": "hexalia:willow_planks"
+            },
+            "stairs": {
+              "item": "hexalia:willow_stairs"
+            },
+            "slab": {
+              "item": "hexalia:willow_slab"
+            },
+            "fence": {
+              "item": "hexalia:willow_fence"
+            },
+            "gate": {
+              "item": "hexalia:willow_fence_gate"
+            },
+            "door": {
+              "item": "hexalia:willow_door"
+            },
+            "trapdoor": {
+              "item": "hexalia:willow_trapdoor"
+            },
+            "sign": {
+              "item": "hexalia:willow_sign"
+            },
+            "hanging_sign": {
+              "item": "hexalia:willow_hanging_sign"
+            },
+            "button": {
+              "item": "hexalia:willow_button"
+            },
+            "pressure_plate": {
+              "item": "hexalia:willow_pressure_plate"
+            },
+            "boat": {
+              "item": "hexalia:willow_boat"
+            },
+            "chest_boat": {
+              "item": "hexalia:willow_chest_boat"
+            },
+            "leaves": {
+              "item": "hexalia:willow_leaves"
+            },
+            "sapling": {
+              "item": "hexalia:willow_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:willow_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:willow_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/hexalia/willow_drying_rack"
+            }
+          }
+        },
+        "charred": {
+          "required": [
+            "log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "immersive_weathering:charred_log"
+            },
+            "planks": {
+              "item": "immersive_weathering:charred_planks"
+            },
+            "stairs": {
+              "item": "immersive_weathering:charred_stairs"
+            },
+            "slab": {
+              "item": "immersive_weathering:charred_slab"
+            },
+            "fence": {
+              "item": "immersive_weathering:charred_fence"
+            },
+            "gate": {
+              "item": "immersive_weathering:charred_fence_gate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:charred_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:charred_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/immersive_weathering/charred_drying_rack"
+            }
+          }
+        },
+        "crystal_wood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "trailandtales_delight:crystal_wood_log"
+            },
+            "stripped_log": {
+              "item": "trailandtales_delight:stripped_crystal_wood_log"
+            },
+            "planks": {
+              "item": "trailandtales_delight:crystal_wood_planks"
+            },
+            "stairs": {
+              "item": "trailandtales_delight:crystal_wood_stairs"
+            },
+            "slab": {
+              "item": "trailandtales_delight:crystal_wood_slab"
+            },
+            "fence": {
+              "item": "trailandtales_delight:crystal_wood_fence"
+            },
+            "gate": {
+              "item": "trailandtales_delight:crystal_wood_fence_gate"
+            },
+            "door": {
+              "item": "trailandtales_delight:crystal_wood_door"
+            },
+            "trapdoor": {
+              "item": "trailandtales_delight:crystal_wood_trapdoor"
+            },
+            "sign": {
+              "item": "trailandtales_delight:crystal_wood_sign"
+            },
+            "hanging_sign": {
+              "item": "trailandtales_delight:crystal_wood_hanging_sign"
+            },
+            "button": {
+              "item": "trailandtales_delight:crystal_wood_button"
+            },
+            "pressure_plate": {
+              "item": "trailandtales_delight:crystal_wood_pressure_plate"
+            },
+            "boat": {
+              "item": "trailandtales_delight:crystal_wood_boat"
+            },
+            "chest_boat": {
+              "item": "trailandtales_delight:crystal_wood_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:crystal_wood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:crystal_wood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/trailandtales_delight/crystal_wood_drying_rack"
+            }
+          }
+        },
+        "grongle": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "undergarden:grongle_log"
+            },
+            "stripped_log": {
+              "item": "undergarden:stripped_grongle_log"
+            },
+            "wood": {
+              "item": "undergarden:grongle_wood"
+            },
+            "stripped_wood": {
+              "item": "undergarden:stripped_grongle_wood"
+            },
+            "planks": {
+              "item": "undergarden:grongle_planks"
+            },
+            "stairs": {
+              "item": "undergarden:grongle_stairs"
+            },
+            "slab": {
+              "item": "undergarden:grongle_slab"
+            },
+            "fence": {
+              "item": "undergarden:grongle_fence"
+            },
+            "gate": {
+              "item": "undergarden:grongle_fence_gate"
+            },
+            "door": {
+              "item": "undergarden:grongle_door"
+            },
+            "trapdoor": {
+              "item": "undergarden:grongle_trapdoor"
+            },
+            "sign": {
+              "item": "undergarden:grongle_sign"
+            },
+            "hanging_sign": {
+              "item": "undergarden:grongle_hanging_sign"
+            },
+            "button": {
+              "item": "undergarden:grongle_button"
+            },
+            "pressure_plate": {
+              "item": "undergarden:grongle_pressure_plate"
+            },
+            "boat": {
+              "item": "undergarden:grongle_boat"
+            },
+            "chest_boat": {
+              "item": "undergarden:grongle_chest_boat"
+            },
+            "leaves": {
+              "item": "undergarden:grongle_leaves"
+            },
+            "sapling": {
+              "item": "undergarden:grongle_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:grongle_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:grongle_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/undergarden/grongle_drying_rack"
+            }
+          }
+        },
+        "smogstem": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "undergarden:smogstem_log"
+            },
+            "stripped_log": {
+              "item": "undergarden:stripped_smogstem_log"
+            },
+            "wood": {
+              "item": "undergarden:smogstem_wood"
+            },
+            "stripped_wood": {
+              "item": "undergarden:stripped_smogstem_wood"
+            },
+            "planks": {
+              "item": "undergarden:smogstem_planks"
+            },
+            "stairs": {
+              "item": "undergarden:smogstem_stairs"
+            },
+            "slab": {
+              "item": "undergarden:smogstem_slab"
+            },
+            "fence": {
+              "item": "undergarden:smogstem_fence"
+            },
+            "gate": {
+              "item": "undergarden:smogstem_fence_gate"
+            },
+            "door": {
+              "item": "undergarden:smogstem_door"
+            },
+            "trapdoor": {
+              "item": "undergarden:smogstem_trapdoor"
+            },
+            "sign": {
+              "item": "undergarden:smogstem_sign"
+            },
+            "hanging_sign": {
+              "item": "undergarden:smogstem_hanging_sign"
+            },
+            "button": {
+              "item": "undergarden:smogstem_button"
+            },
+            "pressure_plate": {
+              "item": "undergarden:smogstem_pressure_plate"
+            },
+            "boat": {
+              "item": "undergarden:smogstem_boat"
+            },
+            "chest_boat": {
+              "item": "undergarden:smogstem_chest_boat"
+            },
+            "leaves": {
+              "item": "undergarden:smogstem_leaves"
+            },
+            "sapling": {
+              "item": "undergarden:smogstem_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:smogstem_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:smogstem_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/undergarden/smogstem_drying_rack"
+            }
+          }
+        },
+        "wigglewood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "undergarden:wigglewood_log"
+            },
+            "stripped_log": {
+              "item": "undergarden:stripped_wigglewood_log"
+            },
+            "wood": {
+              "item": "undergarden:wigglewood_wood"
+            },
+            "stripped_wood": {
+              "item": "undergarden:stripped_wigglewood_wood"
+            },
+            "planks": {
+              "item": "undergarden:wigglewood_planks"
+            },
+            "stairs": {
+              "item": "undergarden:wigglewood_stairs"
+            },
+            "slab": {
+              "item": "undergarden:wigglewood_slab"
+            },
+            "fence": {
+              "item": "undergarden:wigglewood_fence"
+            },
+            "gate": {
+              "item": "undergarden:wigglewood_fence_gate"
+            },
+            "door": {
+              "item": "undergarden:wigglewood_door"
+            },
+            "trapdoor": {
+              "item": "undergarden:wigglewood_trapdoor"
+            },
+            "sign": {
+              "item": "undergarden:wigglewood_sign"
+            },
+            "hanging_sign": {
+              "item": "undergarden:wigglewood_hanging_sign"
+            },
+            "button": {
+              "item": "undergarden:wigglewood_button"
+            },
+            "pressure_plate": {
+              "item": "undergarden:wigglewood_pressure_plate"
+            },
+            "boat": {
+              "item": "undergarden:wigglewood_boat"
+            },
+            "chest_boat": {
+              "item": "undergarden:wigglewood_chest_boat"
+            },
+            "leaves": {
+              "item": "undergarden:wigglewood_leaves"
+            },
+            "sapling": {
+              "item": "undergarden:wigglewood_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:wigglewood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:wigglewood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/undergarden/wigglewood_drying_rack"
+            }
+          }
+        },
+        "olive": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:olive_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_olive_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:olive_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_olive_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:olive_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:olive_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:olive_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:olive_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:olive_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:olive_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:olive_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:olive_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:olive_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:olive_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:olive_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:olive_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:olive_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/olive_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/olive_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/olive_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/olive_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/olive_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/olive_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:olive_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/olive.json"
+            },
+            "crafting_stump": {
+              "item": "exile_core:olive_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:olive_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/olive_drying_rack"
+            }
+          }
+        },
+        "pawpaw": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:pawpaw_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_pawpaw_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:pawpaw_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_pawpaw_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:pawpaw_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:pawpaw_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:pawpaw_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:pawpaw_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:pawpaw_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:pawpaw_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:pawpaw_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:pawpaw_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:pawpaw_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:pawpaw_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:pawpaw_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:pawpaw_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:pawpaw_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/pawpaw_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/pawpaw_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/pawpaw_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/pawpaw_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/pawpaw_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/pawpaw_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:pawpaw_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/pawpaw.json"
+            },
+            "crafting_stump": {
+              "item": "exile_core:pawpaw_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:pawpaw_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/pawpaw_drying_rack"
+            }
+          }
+        },
+        "guava": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:guava_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_guava_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:guava_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_guava_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:guava_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:guava_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:guava_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:guava_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:guava_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:guava_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:guava_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:guava_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:guava_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:guava_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:guava_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:guava_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:guava_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/guava_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/guava_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/guava_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/guava_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/guava_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/guava_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:guava_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/guava.json"
+            },
+            "crafting_stump": {
+              "item": "exile_core:guava_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:guava_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/guava_drying_rack"
+            }
+          }
+        },
+        "starfruit": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:starfruit_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_starfruit_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:starfruit_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_starfruit_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:starfruit_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:starfruit_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:starfruit_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:starfruit_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:starfruit_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:starfruit_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:starfruit_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:starfruit_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:starfruit_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:starfruit_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:starfruit_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:starfruit_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:starfruit_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/starfruit_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/starfruit_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/starfruit_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/starfruit_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/starfruit_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/starfruit_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:starfruit_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/starfruit.json"
+            },
+            "crafting_stump": {
+              "item": "exile_core:starfruit_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:starfruit_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/starfruit_drying_rack"
             }
           }
         }
@@ -5350,6 +8163,9 @@
               "tags": [
                 "chipped:basalt"
               ]
+            },
+            "create_cut": {
+              "item": "dndecor:cut_basalt"
             }
           }
         },
@@ -5399,6 +8215,9 @@
               "tags": [
                 "chipped:blackstone"
               ]
+            },
+            "create_cut": {
+              "item": "dndecor:cut_blackstone"
             }
           }
         },
@@ -5523,6 +8342,431 @@
               "item": "exile_frontier:cut_forge_stone"
             }
           }
+        },
+        "asurine": {
+          "members": {
+            "raw": {
+              "item": "create:asurine"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_asurine"
+            },
+            "bricks": {
+              "item": "create:cut_asurine_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:asurine_tiles"
+            },
+            "pillar": {
+              "item": "create:asurine_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_asurine_stairs"
+            },
+            "slab": {
+              "item": "create:cut_asurine_slab"
+            },
+            "wall": {
+              "item": "create:cut_asurine_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_asurine",
+              "tags": [
+                "chipped:exile/stone/asurine"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_asurine"
+            }
+          }
+        },
+        "crimsite": {
+          "members": {
+            "raw": {
+              "item": "create:crimsite"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_crimsite"
+            },
+            "bricks": {
+              "item": "create:cut_crimsite_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:crimsite_tiles"
+            },
+            "pillar": {
+              "item": "create:crimsite_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_crimsite_stairs"
+            },
+            "slab": {
+              "item": "create:cut_crimsite_slab"
+            },
+            "wall": {
+              "item": "create:cut_crimsite_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_crimsite",
+              "tags": [
+                "chipped:exile/stone/crimsite"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_crimsite"
+            }
+          }
+        },
+        "limestone": {
+          "members": {
+            "raw": {
+              "item": "create:limestone"
+            },
+            "cobbled": {
+              "item": "meadow:cobbled_limestone"
+            },
+            "polished": {
+              "item": "create:polished_cut_limestone"
+            },
+            "bricks": {
+              "item": "create:cut_limestone_bricks"
+            },
+            "cracked_bricks": {
+              "item": "meadow:cracked_limestone_bricks"
+            },
+            "mossy_bricks": {
+              "item": "meadow:mossy_limestone_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:limestone_tiles"
+            },
+            "pillar": {
+              "item": "create:limestone_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "item": "meadow:chiseled_limestone"
+            },
+            "stairs": {
+              "item": "create:cut_limestone_stairs"
+            },
+            "slab": {
+              "item": "create:cut_limestone_slab"
+            },
+            "wall": {
+              "item": "create:cut_limestone_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_limestone",
+              "tags": [
+                "chipped:exile/stone/limestone"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_limestone"
+            }
+          }
+        },
+        "ochrum": {
+          "members": {
+            "raw": {
+              "item": "create:ochrum"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_ochrum"
+            },
+            "bricks": {
+              "item": "create:cut_ochrum_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:ochrum_tiles"
+            },
+            "pillar": {
+              "item": "create:ochrum_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_ochrum_stairs"
+            },
+            "slab": {
+              "item": "create:cut_ochrum_slab"
+            },
+            "wall": {
+              "item": "create:cut_ochrum_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_ochrum",
+              "tags": [
+                "chipped:exile/stone/ochrum"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_ochrum"
+            }
+          }
+        },
+        "scorchia": {
+          "members": {
+            "raw": {
+              "item": "create:scorchia"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_scorchia"
+            },
+            "bricks": {
+              "item": "create:cut_scorchia_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:scorchia_tiles"
+            },
+            "pillar": {
+              "item": "create:scorchia_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_scorchia_stairs"
+            },
+            "slab": {
+              "item": "create:cut_scorchia_slab"
+            },
+            "wall": {
+              "item": "create:cut_scorchia_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_scorchia",
+              "tags": [
+                "chipped:exile/stone/scorchia"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_scorchia"
+            }
+          }
+        },
+        "scoria": {
+          "members": {
+            "raw": {
+              "item": "create:scoria"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_scoria"
+            },
+            "bricks": {
+              "item": "create:cut_scoria_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:scoria_tiles"
+            },
+            "pillar": {
+              "item": "create:scoria_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_scoria_stairs"
+            },
+            "slab": {
+              "item": "create:cut_scoria_slab"
+            },
+            "wall": {
+              "item": "create:cut_scoria_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_scoria",
+              "tags": [
+                "chipped:exile/stone/scoria"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_scoria"
+            }
+          }
+        },
+        "veridium": {
+          "members": {
+            "raw": {
+              "item": "create:veridium"
+            },
+            "cobbled": {
+              "open": "#2932"
+            },
+            "polished": {
+              "item": "create:polished_cut_veridium"
+            },
+            "bricks": {
+              "item": "create:cut_veridium_bricks"
+            },
+            "cracked_bricks": {
+              "open": "#2932"
+            },
+            "mossy_bricks": {
+              "open": "#2932"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:veridium_tiles"
+            },
+            "pillar": {
+              "item": "create:veridium_pillar"
+            },
+            "shingles": {
+              "open": "#2932"
+            },
+            "chiseled": {
+              "open": "#2932"
+            },
+            "stairs": {
+              "item": "create:cut_veridium_stairs"
+            },
+            "slab": {
+              "item": "create:cut_veridium_slab"
+            },
+            "wall": {
+              "item": "create:cut_veridium_wall"
+            },
+            "chisel_variants": {
+              "item": "create:polished_cut_veridium",
+              "tags": [
+                "chipped:exile/stone/veridium"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_veridium"
+            }
+          }
+        },
+        "petrified_wood": {
+          "members": {
+            "raw": {
+              "item": "exile_wilderness:petrified_log"
+            },
+            "cobbled": {
+              "item": "exile_wilderness:cobbled_petrified_wood"
+            },
+            "polished": {
+              "item": "exile_wilderness:polished_petrified_wood"
+            },
+            "bricks": {
+              "item": "exile_wilderness:petrified_wood_bricks"
+            },
+            "cracked_bricks": {
+              "item": "exile_wilderness:cracked_petrified_wood_bricks"
+            },
+            "mossy_bricks": {
+              "item": "exile_wilderness:mossy_petrified_wood_bricks"
+            },
+            "tiles": {
+              "item": "exile_wilderness:petrified_wood_tiles"
+            },
+            "pillar": {
+              "item": "exile_wilderness:petrified_wood_pillar"
+            },
+            "shingles": {
+              "item": "exile_wilderness:petrified_wood_shingles"
+            },
+            "chiseled": {
+              "item": "exile_wilderness:chiseled_petrified_wood"
+            },
+            "stairs": {
+              "item": "exile_wilderness:petrified_wood_brick_stairs",
+              "tags": [
+                "minecraft:stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:petrified_wood_brick_slab",
+              "tags": [
+                "minecraft:slabs"
+              ]
+            },
+            "wall": {
+              "item": "exile_wilderness:petrified_wood_brick_wall",
+              "tags": [
+                "minecraft:walls"
+              ]
+            },
+            "chisel_variants": {
+              "item": "exile_wilderness:chiseled_petrified_wood",
+              "tags": [
+                "exile_wilderness:chipped/petrified_wood"
+              ]
+            },
+            "create_cut": {
+              "item": "exile_wilderness:cut_petrified_wood"
+            }
+          }
         }
       }
     },
@@ -5557,37 +8801,1119 @@
       ],
       "variants": {
         "copper": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "minecraft:copper_ore",
+              "tags": [
+                "c:ores/copper"
+              ]
+            },
+            "deepslate_ore": {
+              "item": "minecraft:deepslate_copper_ore"
+            },
+            "raw": {
+              "item": "minecraft:raw_copper",
+              "tags": [
+                "c:raw_materials/copper"
+              ]
+            },
+            "raw_block": {
+              "item": "minecraft:raw_copper_block",
+              "tags": [
+                "c:storage_blocks/raw_copper"
+              ]
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_copper"
+            },
+            "dust": {
+              "item": "chemlib:copper_dust",
+              "tags": [
+                "c:dusts/copper"
+              ]
+            },
+            "nugget": {
+              "item": "create:copper_nugget",
+              "tags": [
+                "c:nuggets/copper"
+              ]
+            },
+            "ingot": {
+              "item": "minecraft:copper_ingot",
+              "tags": [
+                "c:ingots/copper"
+              ]
+            },
+            "block": {
+              "item": "minecraft:copper_block",
+              "tags": [
+                "c:storage_blocks/copper"
+              ]
+            },
+            "sheet": {
+              "item": "create:copper_sheet",
+              "tags": [
+                "c:plates/copper"
+              ]
+            },
+            "rod": {
+              "item": "createaddition:copper_rod",
+              "tags": [
+                "c:rods/copper"
+              ]
+            },
+            "wire": {
+              "item": "createaddition:copper_wire",
+              "tags": [
+                "c:wires/copper"
+              ]
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_copper_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/copper"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/copper/ingot_gold_cast"
+            },
+            "cut": {
+              "item": "minecraft:cut_copper"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "item": "create:copper_tiles"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "item": "minecraft:copper_grate"
+            },
+            "bars": {
+              "item": "create:copper_bars"
+            },
+            "chain": {
+              "item": "mcwlights:copper_chain"
+            },
+            "door": {
+              "item": "minecraft:copper_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:copper_trapdoor"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "tin": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "exile_wilderness:cassiterite_ore"
+            },
+            "deepslate_ore": {
+              "open": "#1826"
+            },
+            "raw": {
+              "open": "#1826"
+            },
+            "raw_block": {
+              "open": "#1826"
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_tin"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "chemlib:tin_nugget",
+              "tags": [
+                "c:nuggets/tin"
+              ]
+            },
+            "ingot": {
+              "item": "chemlib:tin_ingot",
+              "tags": [
+                "c:ingots/tin"
+              ]
+            },
+            "block": {
+              "item": "chemlib:tin_metal_block",
+              "tags": [
+                "c:storage_blocks/tin"
+              ]
+            },
+            "sheet": {
+              "item": "chemlib:tin_plate",
+              "tags": [
+                "c:plates/tin"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_tin_bucket"
+            },
+            "tinkers_material": {
+              "open": "#1827"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/tin/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "open": "#1826"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "open": "#1826"
+            },
+            "trapdoor": {
+              "open": "#1826"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "zinc": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "create:zinc_ore",
+              "tags": [
+                "c:ores/zinc"
+              ]
+            },
+            "deepslate_ore": {
+              "item": "create:deepslate_zinc_ore"
+            },
+            "raw": {
+              "item": "create:raw_zinc",
+              "tags": [
+                "c:raw_materials/zinc"
+              ]
+            },
+            "raw_block": {
+              "item": "create:raw_zinc_block",
+              "tags": [
+                "c:storage_blocks/raw_zinc"
+              ]
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_zinc"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "create:zinc_nugget",
+              "tags": [
+                "c:nuggets/zinc"
+              ]
+            },
+            "ingot": {
+              "item": "create:zinc_ingot",
+              "tags": [
+                "c:ingots/zinc"
+              ]
+            },
+            "block": {
+              "item": "create:zinc_block",
+              "tags": [
+                "c:storage_blocks/zinc"
+              ]
+            },
+            "sheet": {
+              "item": "chemlib:zinc_plate",
+              "tags": [
+                "c:plates/zinc"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_zinc_bucket"
+            },
+            "tinkers_material": {
+              "open": "#1827"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/zinc/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "item": "dndecor:zinc_bricks"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "createdeco:zinc_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "item": "createdeco:zinc_door"
+            },
+            "trapdoor": {
+              "item": "createdeco:zinc_trapdoor"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "lead": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "tfmg:lead_ore",
+              "tags": [
+                "c:ores/lead"
+              ]
+            },
+            "deepslate_ore": {
+              "item": "tfmg:deepslate_lead_ore"
+            },
+            "raw": {
+              "item": "tfmg:raw_lead",
+              "tags": [
+                "c:raw_materials/lead"
+              ]
+            },
+            "raw_block": {
+              "item": "tfmg:raw_lead_block",
+              "tags": [
+                "c:storage_blocks/raw_lead"
+              ]
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_lead"
+            },
+            "dust": {
+              "item": "chemlib:lead_dust",
+              "tags": [
+                "c:dusts/lead"
+              ]
+            },
+            "nugget": {
+              "item": "chemlib:lead_nugget",
+              "tags": [
+                "c:nuggets/lead"
+              ]
+            },
+            "ingot": {
+              "item": "chemlib:lead_ingot",
+              "tags": [
+                "c:ingots/lead"
+              ]
+            },
+            "block": {
+              "item": "chemlib:lead_metal_block",
+              "tags": [
+                "c:storage_blocks/lead"
+              ]
+            },
+            "sheet": {
+              "item": "chemlib:lead_plate",
+              "tags": [
+                "c:plates/lead"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_lead_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/lead"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/lead/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "tfmg:lead_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "open": "#1826"
+            },
+            "trapdoor": {
+              "open": "#1826"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "silver": {
-          "members": {}
+          "members": {
+            "ore": {
+              "open": "#1826"
+            },
+            "deepslate_ore": {
+              "open": "#1826"
+            },
+            "raw": {
+              "open": "#1826"
+            },
+            "raw_block": {
+              "open": "#1826"
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_silver"
+            },
+            "dust": {
+              "item": "chemlib:silver_dust",
+              "tags": [
+                "c:dusts/silver"
+              ]
+            },
+            "nugget": {
+              "item": "chemlib:silver_nugget",
+              "tags": [
+                "c:nuggets/silver"
+              ]
+            },
+            "ingot": {
+              "item": "chemlib:silver_ingot",
+              "tags": [
+                "c:ingots/silver"
+              ]
+            },
+            "block": {
+              "item": "chemlib:silver_metal_block",
+              "tags": [
+                "c:storage_blocks/silver"
+              ]
+            },
+            "sheet": {
+              "item": "chemlib:silver_plate",
+              "tags": [
+                "c:plates/silver"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_silver_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/silver"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/silver/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "open": "#1826"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "open": "#1826"
+            },
+            "trapdoor": {
+              "open": "#1826"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "gold": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "minecraft:gold_ore",
+              "tags": [
+                "c:ores/gold"
+              ]
+            },
+            "deepslate_ore": {
+              "item": "minecraft:deepslate_gold_ore"
+            },
+            "raw": {
+              "item": "minecraft:raw_gold",
+              "tags": [
+                "c:raw_materials/gold"
+              ]
+            },
+            "raw_block": {
+              "item": "minecraft:raw_gold_block",
+              "tags": [
+                "c:storage_blocks/raw_gold"
+              ]
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_gold"
+            },
+            "dust": {
+              "item": "chemlib:gold_dust",
+              "tags": [
+                "c:dusts/gold"
+              ]
+            },
+            "nugget": {
+              "item": "minecraft:gold_nugget",
+              "tags": [
+                "c:nuggets/gold"
+              ]
+            },
+            "ingot": {
+              "item": "minecraft:gold_ingot",
+              "tags": [
+                "c:ingots/gold"
+              ]
+            },
+            "block": {
+              "item": "minecraft:gold_block",
+              "tags": [
+                "c:storage_blocks/gold"
+              ]
+            },
+            "sheet": {
+              "item": "create:golden_sheet"
+            },
+            "rod": {
+              "item": "createaddition:gold_rod",
+              "tags": [
+                "c:rods/gold"
+              ]
+            },
+            "wire": {
+              "item": "createaddition:gold_wire",
+              "tags": [
+                "c:wires/gold"
+              ]
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_gold_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/gold"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/gold/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "item": "ars_nouveau:gold_grate"
+            },
+            "bars": {
+              "item": "quark:gold_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "item": "supplementaries:gold_door"
+            },
+            "trapdoor": {
+              "item": "supplementaries:gold_trapdoor"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "iron": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "minecraft:iron_ore",
+              "tags": [
+                "c:ores/iron"
+              ]
+            },
+            "deepslate_ore": {
+              "item": "minecraft:deepslate_iron_ore"
+            },
+            "raw": {
+              "item": "minecraft:raw_iron",
+              "tags": [
+                "c:raw_materials/iron"
+              ]
+            },
+            "raw_block": {
+              "item": "minecraft:raw_iron_block",
+              "tags": [
+                "c:storage_blocks/raw_iron"
+              ]
+            },
+            "crushed_ore": {
+              "item": "create:crushed_raw_iron"
+            },
+            "dust": {
+              "item": "chemlib:iron_dust",
+              "tags": [
+                "c:dusts/iron"
+              ]
+            },
+            "nugget": {
+              "item": "minecraft:iron_nugget",
+              "tags": [
+                "c:nuggets/iron"
+              ]
+            },
+            "ingot": {
+              "item": "minecraft:iron_ingot",
+              "tags": [
+                "c:ingots/iron"
+              ]
+            },
+            "block": {
+              "item": "minecraft:iron_block",
+              "tags": [
+                "c:storage_blocks/iron"
+              ]
+            },
+            "sheet": {
+              "item": "create:iron_sheet",
+              "tags": [
+                "c:plates/iron"
+              ]
+            },
+            "rod": {
+              "item": "createaddition:iron_rod",
+              "tags": [
+                "c:rods/iron"
+              ]
+            },
+            "wire": {
+              "item": "createaddition:iron_wire",
+              "tags": [
+                "c:wires/iron"
+              ]
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_iron_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/iron"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/iron/ingot_gold_cast"
+            },
+            "cut": {
+              "item": "immersive_weathering:cut_iron"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "item": "quark:iron_pillar"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "minecraft:iron_bars"
+            },
+            "chain": {
+              "item": "minecraft:chain"
+            },
+            "door": {
+              "item": "minecraft:iron_door"
+            },
+            "trapdoor": {
+              "item": "minecraft:iron_trapdoor"
+            },
+            "lantern": {
+              "item": "minecraft:lantern"
+            }
+          }
         },
         "bronze": {
-          "members": {}
+          "members": {
+            "ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "deepslate_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw_block": {
+              "cut": "an alloy: made, not mined"
+            },
+            "crushed_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "alloyed:bronze_nugget",
+              "tags": [
+                "c:nuggets/bronze"
+              ]
+            },
+            "ingot": {
+              "item": "alloyed:bronze_ingot",
+              "tags": [
+                "c:ingots/bronze"
+              ]
+            },
+            "block": {
+              "item": "alloyed:bronze_block",
+              "tags": [
+                "c:storage_blocks/bronze"
+              ]
+            },
+            "sheet": {
+              "item": "alloyed:bronze_sheet",
+              "tags": [
+                "c:plates/bronze"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_bronze_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/bronze"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/bronze/ingot_gold_cast"
+            },
+            "cut": {
+              "item": "alloyed:cut_bronze"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "item": "alloyed:bronze_pillar"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "open": "#1826"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "open": "#1826"
+            },
+            "trapdoor": {
+              "open": "#1826"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "brass": {
-          "members": {}
+          "members": {
+            "ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "deepslate_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw_block": {
+              "cut": "an alloy: made, not mined"
+            },
+            "crushed_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "create:brass_nugget",
+              "tags": [
+                "c:nuggets/brass"
+              ]
+            },
+            "ingot": {
+              "item": "create:brass_ingot",
+              "tags": [
+                "c:ingots/brass"
+              ]
+            },
+            "block": {
+              "item": "create:brass_block",
+              "tags": [
+                "c:storage_blocks/brass"
+              ]
+            },
+            "sheet": {
+              "item": "create:brass_sheet",
+              "tags": [
+                "c:plates/brass"
+              ]
+            },
+            "rod": {
+              "item": "createaddition:brass_rod",
+              "tags": [
+                "c:rods/brass"
+              ]
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "item": "gnkinetics:brass_gear"
+            },
+            "molten": {
+              "item": "tconstruct:molten_brass_bucket"
+            },
+            "tinkers_material": {
+              "open": "#1827"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/brass/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "item": "create_things_and_misc:brass_bricks"
+            },
+            "tiles": {
+              "item": "create_things_and_misc:brass_tiles"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "create:brass_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "item": "create:brass_door"
+            },
+            "trapdoor": {
+              "item": "createdeco:brass_trapdoor"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "steel": {
-          "members": {}
+          "members": {
+            "ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "deepslate_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw_block": {
+              "cut": "an alloy: made, not mined"
+            },
+            "crushed_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "alloyed:steel_nugget",
+              "tags": [
+                "c:nuggets/steel"
+              ]
+            },
+            "ingot": {
+              "item": "alloyed:steel_ingot",
+              "tags": [
+                "c:ingots/steel"
+              ]
+            },
+            "block": {
+              "item": "alloyed:steel_block",
+              "tags": [
+                "c:storage_blocks/steel"
+              ]
+            },
+            "sheet": {
+              "item": "alloyed:steel_sheet",
+              "tags": [
+                "c:plates/steel"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "item": "immersiveengineering:wire_steel",
+              "tags": [
+                "c:wires/steel"
+              ]
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "item": "tconstruct:molten_steel_bucket"
+            },
+            "tinkers_material": {
+              "data": "tinkering/tconstruct:materials/definition/steel"
+            },
+            "casts": {
+              "recipe": "tconstruct:smeltery/casting/metal/steel/ingot_gold_cast"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "alloyed:steel_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "item": "alloyed:steel_door"
+            },
+            "trapdoor": {
+              "item": "alloyed:steel_trapdoor"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         },
         "cast_iron": {
-          "members": {}
+          "members": {
+            "ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "deepslate_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw": {
+              "cut": "an alloy: made, not mined"
+            },
+            "raw_block": {
+              "cut": "an alloy: made, not mined"
+            },
+            "crushed_ore": {
+              "cut": "an alloy: made, not mined"
+            },
+            "dust": {
+              "open": "#1826"
+            },
+            "nugget": {
+              "item": "tfmg:cast_iron_nugget",
+              "tags": [
+                "c:nuggets/cast_iron"
+              ]
+            },
+            "ingot": {
+              "item": "tfmg:cast_iron_ingot",
+              "tags": [
+                "c:ingots/cast_iron"
+              ]
+            },
+            "block": {
+              "item": "tfmg:cast_iron_block",
+              "tags": [
+                "c:storage_blocks/cast_iron"
+              ]
+            },
+            "sheet": {
+              "item": "tfmg:cast_iron_sheet",
+              "tags": [
+                "c:plates/cast_iron"
+              ]
+            },
+            "rod": {
+              "open": "#1826"
+            },
+            "wire": {
+              "open": "#1826"
+            },
+            "gear": {
+              "open": "#1826"
+            },
+            "molten": {
+              "open": "#1827"
+            },
+            "tinkers_material": {
+              "open": "#1827"
+            },
+            "casts": {
+              "open": "#1827"
+            },
+            "cut": {
+              "open": "#1826"
+            },
+            "bricks": {
+              "open": "#1826"
+            },
+            "tiles": {
+              "open": "#1826"
+            },
+            "pillar": {
+              "open": "#1826"
+            },
+            "grate": {
+              "open": "#1826"
+            },
+            "bars": {
+              "item": "tfmg:cast_iron_bars"
+            },
+            "chain": {
+              "open": "#1826"
+            },
+            "door": {
+              "open": "#1826"
+            },
+            "trapdoor": {
+              "open": "#1826"
+            },
+            "lantern": {
+              "open": "#1826"
+            }
+          }
         }
       }
     },
@@ -5603,16 +9929,101 @@
       ],
       "variants": {
         "quartz": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "minecraft:nether_quartz_ore",
+              "tags": [
+                "c:ores/quartz"
+              ]
+            },
+            "raw_gem": {
+              "item": "minecraft:quartz",
+              "tags": [
+                "c:gems/quartz"
+              ]
+            },
+            "cut_gem": {
+              "open": "#683"
+            },
+            "shard": {
+              "open": "#1517"
+            },
+            "block": {
+              "item": "minecraft:quartz_block",
+              "tags": [
+                "c:storage_blocks/quartz"
+              ]
+            },
+            "growth": {
+              "item": "ae2:quartz_cluster"
+            },
+            "decor": {
+              "item": "minecraft:quartz_bricks"
+            }
+          }
         },
         "amethyst": {
-          "members": {}
+          "members": {
+            "ore": {
+              "cut": "grows in geodes: budding amethyst is its source, not an ore"
+            },
+            "raw_gem": {
+              "item": "minecraft:amethyst_shard",
+              "tags": [
+                "c:gems/amethyst"
+              ]
+            },
+            "cut_gem": {
+              "open": "#683"
+            },
+            "shard": {
+              "item": "minecraft:amethyst_shard"
+            },
+            "block": {
+              "item": "minecraft:amethyst_block",
+              "tags": [
+                "c:storage_blocks/amethyst"
+              ]
+            },
+            "growth": {
+              "item": "minecraft:budding_amethyst"
+            },
+            "decor": {
+              "item": "dndecor:amethyst_pillar"
+            }
+          }
         },
         "resonium": {
+          "cut": "Resonium is a tag, #c:gems/resonium over amethyst and the salts (DESIGN-CALLS: amethyst counts as Resonium), so amethyst's family is its family",
           "members": {}
         },
         "echo": {
-          "members": {}
+          "members": {
+            "ore": {
+              "item": "exile_wilderness:echo_ore",
+              "tags": [
+                "c:ores/echo"
+              ]
+            },
+            "raw_gem": {
+              "item": "minecraft:echo_shard"
+            },
+            "cut_gem": {
+              "open": "#683"
+            },
+            "shard": {
+              "item": "minecraft:echo_shard"
+            },
+            "block": {
+              "open": "#1517"
+            },
+            "growth": {
+              "open": "#1517"
+            },
+            "decor": {
+              "open": "#1517"
+            }
+          }
         }
       }
     },
@@ -5633,52 +10044,644 @@
       ],
       "variants": {
         "white": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:white_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:white_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:white_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:white_wool"
+            },
+            "carpet": {
+              "item": "minecraft:white_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:white_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:white_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:white_candle"
+            },
+            "bed": {
+              "item": "minecraft:white_bed"
+            },
+            "banner": {
+              "item": "minecraft:white_banner"
+            },
+            "cloth": {
+              "item": "create:white_table_cloth"
+            }
+          }
         },
         "orange": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:orange_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:orange_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:orange_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:orange_wool"
+            },
+            "carpet": {
+              "item": "minecraft:orange_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:orange_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:orange_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:orange_candle"
+            },
+            "bed": {
+              "item": "minecraft:orange_bed"
+            },
+            "banner": {
+              "item": "minecraft:orange_banner"
+            },
+            "cloth": {
+              "item": "create:orange_table_cloth"
+            }
+          }
         },
         "magenta": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:magenta_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:magenta_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:magenta_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:magenta_wool"
+            },
+            "carpet": {
+              "item": "minecraft:magenta_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:magenta_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:magenta_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:magenta_candle"
+            },
+            "bed": {
+              "item": "minecraft:magenta_bed"
+            },
+            "banner": {
+              "item": "minecraft:magenta_banner"
+            },
+            "cloth": {
+              "item": "create:magenta_table_cloth"
+            }
+          }
         },
         "light_blue": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:light_blue_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:light_blue_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:light_blue_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:light_blue_wool"
+            },
+            "carpet": {
+              "item": "minecraft:light_blue_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:light_blue_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:light_blue_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:light_blue_candle"
+            },
+            "bed": {
+              "item": "minecraft:light_blue_bed"
+            },
+            "banner": {
+              "item": "minecraft:light_blue_banner"
+            },
+            "cloth": {
+              "item": "create:light_blue_table_cloth"
+            }
+          }
         },
         "yellow": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:yellow_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:yellow_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:yellow_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:yellow_wool"
+            },
+            "carpet": {
+              "item": "minecraft:yellow_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:yellow_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:yellow_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:yellow_candle"
+            },
+            "bed": {
+              "item": "minecraft:yellow_bed"
+            },
+            "banner": {
+              "item": "minecraft:yellow_banner"
+            },
+            "cloth": {
+              "item": "create:yellow_table_cloth"
+            }
+          }
         },
         "lime": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:lime_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:lime_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:lime_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:lime_wool"
+            },
+            "carpet": {
+              "item": "minecraft:lime_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:lime_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:lime_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:lime_candle"
+            },
+            "bed": {
+              "item": "minecraft:lime_bed"
+            },
+            "banner": {
+              "item": "minecraft:lime_banner"
+            },
+            "cloth": {
+              "item": "create:lime_table_cloth"
+            }
+          }
         },
         "pink": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:pink_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:pink_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:pink_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:pink_wool"
+            },
+            "carpet": {
+              "item": "minecraft:pink_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:pink_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:pink_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:pink_candle"
+            },
+            "bed": {
+              "item": "minecraft:pink_bed"
+            },
+            "banner": {
+              "item": "minecraft:pink_banner"
+            },
+            "cloth": {
+              "item": "create:pink_table_cloth"
+            }
+          }
         },
         "gray": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:gray_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:gray_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:gray_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:gray_wool"
+            },
+            "carpet": {
+              "item": "minecraft:gray_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:gray_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:gray_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:gray_candle"
+            },
+            "bed": {
+              "item": "minecraft:gray_bed"
+            },
+            "banner": {
+              "item": "minecraft:gray_banner"
+            },
+            "cloth": {
+              "item": "create:gray_table_cloth"
+            }
+          }
         },
         "light_gray": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:light_gray_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:light_gray_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:light_gray_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:light_gray_wool"
+            },
+            "carpet": {
+              "item": "minecraft:light_gray_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:light_gray_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:light_gray_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:light_gray_candle"
+            },
+            "bed": {
+              "item": "minecraft:light_gray_bed"
+            },
+            "banner": {
+              "item": "minecraft:light_gray_banner"
+            },
+            "cloth": {
+              "item": "create:light_gray_table_cloth"
+            }
+          }
         },
         "cyan": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:cyan_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:cyan_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:cyan_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:cyan_wool"
+            },
+            "carpet": {
+              "item": "minecraft:cyan_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:cyan_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:cyan_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:cyan_candle"
+            },
+            "bed": {
+              "item": "minecraft:cyan_bed"
+            },
+            "banner": {
+              "item": "minecraft:cyan_banner"
+            },
+            "cloth": {
+              "item": "create:cyan_table_cloth"
+            }
+          }
         },
         "purple": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:purple_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:purple_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:purple_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:purple_wool"
+            },
+            "carpet": {
+              "item": "minecraft:purple_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:purple_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:purple_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:purple_candle"
+            },
+            "bed": {
+              "item": "minecraft:purple_bed"
+            },
+            "banner": {
+              "item": "minecraft:purple_banner"
+            },
+            "cloth": {
+              "item": "create:purple_table_cloth"
+            }
+          }
         },
         "blue": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:blue_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:blue_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:blue_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:blue_wool"
+            },
+            "carpet": {
+              "item": "minecraft:blue_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:blue_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:blue_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:blue_candle"
+            },
+            "bed": {
+              "item": "minecraft:blue_bed"
+            },
+            "banner": {
+              "item": "minecraft:blue_banner"
+            },
+            "cloth": {
+              "item": "create:blue_table_cloth"
+            }
+          }
         },
         "brown": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:brown_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:brown_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:brown_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:brown_wool"
+            },
+            "carpet": {
+              "item": "minecraft:brown_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:brown_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:brown_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:brown_candle"
+            },
+            "bed": {
+              "item": "minecraft:brown_bed"
+            },
+            "banner": {
+              "item": "minecraft:brown_banner"
+            },
+            "cloth": {
+              "item": "create:brown_table_cloth"
+            }
+          }
         },
         "green": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:green_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:green_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:green_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:green_wool"
+            },
+            "carpet": {
+              "item": "minecraft:green_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:green_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:green_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:green_candle"
+            },
+            "bed": {
+              "item": "minecraft:green_bed"
+            },
+            "banner": {
+              "item": "minecraft:green_banner"
+            },
+            "cloth": {
+              "item": "create:green_table_cloth"
+            }
+          }
         },
         "red": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:red_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:red_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:red_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:red_wool"
+            },
+            "carpet": {
+              "item": "minecraft:red_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:red_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:red_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:red_candle"
+            },
+            "bed": {
+              "item": "minecraft:red_bed"
+            },
+            "banner": {
+              "item": "minecraft:red_banner"
+            },
+            "cloth": {
+              "item": "create:red_table_cloth"
+            }
+          }
         },
         "black": {
-          "members": {}
+          "members": {
+            "glass": {
+              "item": "minecraft:black_stained_glass"
+            },
+            "pane": {
+              "item": "minecraft:black_stained_glass_pane"
+            },
+            "leaded_glass": {
+              "open": "#1832"
+            },
+            "framed_glass": {
+              "item": "createframed:black_stained_framed_glass"
+            },
+            "wool": {
+              "item": "minecraft:black_wool"
+            },
+            "carpet": {
+              "item": "minecraft:black_carpet"
+            },
+            "concrete": {
+              "item": "minecraft:black_concrete"
+            },
+            "terracotta": {
+              "item": "minecraft:black_terracotta"
+            },
+            "candle": {
+              "item": "minecraft:black_candle"
+            },
+            "bed": {
+              "item": "minecraft:black_bed"
+            },
+            "banner": {
+              "item": "minecraft:black_banner"
+            },
+            "cloth": {
+              "item": "create:black_table_cloth"
+            }
+          }
         }
       }
     },
@@ -5695,13 +10698,93 @@
       ],
       "variants": {
         "banana": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "alexsmobs:banana",
+              "tags": [
+                "c:fruits/banana"
+              ]
+            },
+            "dried": {
+              "open": "#1830"
+            },
+            "jam": {
+              "open": "#1830"
+            },
+            "juice": {
+              "open": "#1830"
+            },
+            "pie_filling": {
+              "open": "#1830"
+            },
+            "tart": {
+              "open": "#1830"
+            },
+            "plant": {
+              "open": "#1830"
+            },
+            "gene_line": {
+              "open": "#1830"
+            }
+          }
         },
         "mango": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "fruitsdelight:mango"
+            },
+            "dried": {
+              "open": "#1830"
+            },
+            "jam": {
+              "item": "fruitsdelight:mango_jam"
+            },
+            "juice": {
+              "open": "#1830"
+            },
+            "pie_filling": {
+              "open": "#1830"
+            },
+            "tart": {
+              "open": "#1830"
+            },
+            "plant": {
+              "item": "exile_core:mango_seed",
+              "requires": "exile_wilderness"
+            },
+            "gene_line": {
+              "item": "exile_core:wild_mango_seed",
+              "requires": "fruitsdelight"
+            }
+          }
         },
         "date": {
-          "members": {}
+          "members": {
+            "raw": {
+              "open": "#1830"
+            },
+            "dried": {
+              "open": "#1830"
+            },
+            "jam": {
+              "open": "#1830"
+            },
+            "juice": {
+              "open": "#1830"
+            },
+            "pie_filling": {
+              "open": "#1830"
+            },
+            "tart": {
+              "open": "#1830"
+            },
+            "plant": {
+              "item": "spawn:date_seed"
+            },
+            "gene_line": {
+              "open": "#1830"
+            }
+          }
         }
       }
     },
@@ -5715,7 +10798,8 @@
         "stock",
         "bestiary_drop"
       ],
-      "variants": {}
+      "variants": {},
+      "open": "#1833"
     },
     "grain": {
       "required": [
@@ -5728,21 +10812,93 @@
       ],
       "variants": {
         "wheat": {
-          "members": {}
+          "members": {
+            "grain": {
+              "item": "minecraft:wheat",
+              "tags": [
+                "c:crops/wheat"
+              ]
+            },
+            "flour": {
+              "item": "create:wheat_flour",
+              "tags": [
+                "c:flours/wheat"
+              ]
+            },
+            "dough": {
+              "item": "create:dough"
+            },
+            "bread": {
+              "item": "minecraft:bread"
+            },
+            "porridge": {
+              "open": "#1828"
+            },
+            "straw": {
+              "item": "farmersdelight:straw"
+            }
+          }
         },
         "rye": {
+          "cut": "no such crop is in the pack; a grain added later joins with its full family (#1828)",
           "members": {}
         },
         "barley": {
-          "members": {}
+          "members": {
+            "grain": {
+              "item": "farm_and_charm:barley",
+              "tags": [
+                "c:crops/barley"
+              ]
+            },
+            "flour": {
+              "open": "#1828"
+            },
+            "dough": {
+              "open": "#1828"
+            },
+            "bread": {
+              "open": "#1828"
+            },
+            "porridge": {
+              "open": "#1828"
+            },
+            "straw": {
+              "open": "#1828"
+            }
+          }
         },
         "rice": {
-          "members": {}
+          "members": {
+            "grain": {
+              "item": "farmersdelight:rice",
+              "tags": [
+                "c:crops/rice"
+              ]
+            },
+            "flour": {
+              "open": "#1828"
+            },
+            "dough": {
+              "open": "#1828"
+            },
+            "bread": {
+              "open": "#1828"
+            },
+            "porridge": {
+              "open": "#1828"
+            },
+            "straw": {
+              "open": "#1828"
+            }
+          }
         },
         "ash_wheat": {
+          "cut": "no such crop is in the pack; a grain added later joins with its full family (#1828)",
           "members": {}
         },
         "starbarley": {
+          "cut": "no such crop is in the pack; a grain added later joins with its full family (#1828)",
           "members": {}
         }
       }
@@ -5756,16 +10912,68 @@
       ],
       "variants": {
         "cow": {
-          "members": {}
+          "members": {
+            "milk": {
+              "item": "minecraft:milk_bucket"
+            },
+            "butter": {
+              "open": "#1829"
+            },
+            "cream": {
+              "open": "#1829"
+            },
+            "cheese": {
+              "open": "#1829"
+            }
+          }
         },
         "goat": {
-          "members": {}
+          "members": {
+            "milk": {
+              "item": "expandeddelight:goat_milk_bucket"
+            },
+            "butter": {
+              "open": "#1829"
+            },
+            "cream": {
+              "open": "#1829"
+            },
+            "cheese": {
+              "item": "expandeddelight:goat_cheese_wheel"
+            }
+          }
         },
         "sheep": {
-          "members": {}
+          "members": {
+            "milk": {
+              "item": "meadow:wooden_sheep_milk_bucket"
+            },
+            "butter": {
+              "open": "#1829"
+            },
+            "cream": {
+              "open": "#1829"
+            },
+            "cheese": {
+              "open": "#1829"
+            }
+          }
         },
         "buffalo": {
-          "members": {}
+          "members": {
+            "milk": {
+              "item": "meadow:wooden_buffalo_milk_bucket"
+            },
+            "butter": {
+              "open": "#1829"
+            },
+            "cream": {
+              "open": "#1829"
+            },
+            "cheese": {
+              "open": "#1829"
+            }
+          }
         }
       }
     },
@@ -5776,7 +10984,8 @@
         "lingering",
         "other_finishes"
       ],
-      "variants": {}
+      "variants": {},
+      "open": "#1833"
     },
     "magic_school": {
       "required": [
@@ -5788,10 +10997,42 @@
       ],
       "variants": {
         "holy": {
-          "members": {}
+          "members": {
+            "wand": {
+              "open": "#1831"
+            },
+            "staff": {
+              "open": "#1831"
+            },
+            "construct": {
+              "open": "#1831"
+            },
+            "sentry": {
+              "open": "#1831"
+            },
+            "pages": {
+              "open": "#1831"
+            }
+          }
         },
         "blood": {
-          "members": {}
+          "members": {
+            "wand": {
+              "open": "#1831"
+            },
+            "staff": {
+              "open": "#1831"
+            },
+            "construct": {
+              "open": "#1831"
+            },
+            "sentry": {
+              "open": "#1831"
+            },
+            "pages": {
+              "open": "#1831"
+            }
+          }
         }
       }
     },
@@ -5804,10 +11045,36 @@
       ],
       "variants": {
         "water": {
-          "members": {}
+          "members": {
+            "bucket": {
+              "item": "minecraft:water_bucket"
+            },
+            "tank_display": {
+              "cut": "any tank shows any fluid: the pack has no per-fluid tank"
+            },
+            "finite_source_rule": {
+              "source": "datapacks/exile-world/data/exile_world/function/load.mcfunction"
+            },
+            "ae2_cell": {
+              "cut": "an AE2 fluid cell holds any fluid: there is no per-fluid cell"
+            }
+          }
         },
         "lava": {
-          "members": {}
+          "members": {
+            "bucket": {
+              "item": "minecraft:lava_bucket"
+            },
+            "tank_display": {
+              "cut": "any tank shows any fluid: the pack has no per-fluid tank"
+            },
+            "finite_source_rule": {
+              "source": "datapacks/exile-world/data/exile_world/function/load.mcfunction"
+            },
+            "ae2_cell": {
+              "cut": "an AE2 fluid cell holds any fluid: there is no per-fluid cell"
+            }
+          }
         }
       }
     }

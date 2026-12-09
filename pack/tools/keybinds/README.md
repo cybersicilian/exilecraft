@@ -29,6 +29,9 @@ Balm). Default Options sets defaults only: a player's own changed keys stay, Res
 
 ## When mods change
 
+0. `python3 pack/tools/keybinds/scan_jars.py --missing pack-run/client/mods` lists every binding in the jars that
+   `defaults.txt` lacks, with the mod's constant default key (`?` where it is not a constant). Append the ones worth
+   checking to `defaults.txt` so `keybinds.py` sees their clashes before a boot does (#2219).
 1. Launch the pack client once. Exile Core writes `logs/exile-keys.tsv` (every binding, key, default, own context,
    rule) and logs how many pairs still share a key.
 2. `python3 pack/tools/keybinds/keybinds.py --report <instance>/logs/exile-keys.tsv` takes the real contexts and adds
@@ -40,6 +43,10 @@ Balm). Default Options sets defaults only: a player's own changed keys stay, Res
 Left Alt, Left Shift and Left Ctrl as hold keys (Create's toolbelt, Iron's spell bar, Steam 'n' Rails menus; the
 tool-specific Alt keys have rules), Space (jump, glider boost, jetpack flight), and the mouse buttons (ParCool hang
 and slide near ledges, middle click in storage screens).
+
+Pairs (`PAIRS` in `keybinds.py`) share one key and fire together by design: Superb Warfare's driving keys mirror
+W A S D, Immersive Engineering's magnet glove is a double tap of S, and Scholar's page delete and the trash slot's
+delete-all live in different screens.
 
 ## Limits
 

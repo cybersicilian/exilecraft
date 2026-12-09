@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "create:raw_zinc",
+      "required": false
+    },
+    {
+      "id": "minecraft:coal",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_gold",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_iron",
+      "required": false
+    },
+    {
+      "id": "tfmg:coal_coke",
+      "required": false
+    },
+    {
+      "id": "tfmg:raw_lead",
+      "required": false
+    }
+  ]
+}

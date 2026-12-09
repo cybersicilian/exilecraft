@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.Function;
 
 /**
  * One page of the Herbarium or the Lapidary: a plant, or a mineral, gem, ore or rock. Generated from
@@ -43,6 +45,13 @@ public record Specimen(String id, Kind kind, String latin, int act, List<String>
         public Book book() { return book; }
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
+
+        /**
+         * Whether its scientific name shows in the world (Jade's look-at panel, the item's tooltip) only once the
+         * reader's page shows it: grass, ferns, vines, moss and shrubs grow everywhere and go unlabelled until studied
+         * (Ian, 2026-12-04). Every other kind wears its name from the start.
+         */
+        public boolean namedByStudy() { return this == SHRUB || this == WILD; }
 
         static Kind byId(String id) {
             for (Kind k : values()) if (k.id().equals(id)) return k;
@@ -82,6 +91,18 @@ public record Specimen(String id, Kind kind, String latin, int act, List<String>
     public static Set<Field> shown(StudyTrack track) {
         EnumSet<Field> out = EnumSet.noneOf(Field.class);
         track.unlocks().stream().limit(track.reached()).forEach(u -> out.addAll(u.reveals()));
+        return out;
+    }
+
+    /**
+     * The scientific names a reader has not yet learned of the kinds that are {@linkplain Kind#namedByStudy named by
+     * study}: those whose page has not reached its {@link Field#TAXON} stage on the reader's {@code track}.
+     */
+    public static Set<String> unlearned(Collection<Specimen> all, Function<Specimen, StudyTrack> track) {
+        Set<String> out = new TreeSet<>();
+        for (Specimen s : all) {
+            if (s.kind.namedByStudy() && !shown(track.apply(s)).contains(Field.TAXON)) out.add(s.latin);
+        }
         return out;
     }
 

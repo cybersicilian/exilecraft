@@ -17,14 +17,13 @@
     "exile_frontier:above_the_sky/nebula_condenser",
     "exile_frontier:above_the_sky/spatial",
     "exile_frontier:above_the_sky/quantum_ring",
-    "exile_frontier:above_the_sky/space_suit",
     "exile_frontier:above_the_sky/implant",
     "exile_frontier:above_the_sky/hermetic_seal",
     "exile_frontier:above_the_sky/factory_building",
     "exile_frontier:above_the_sky/ward_torch",
-    "exile_frontier:above_the_sky/siege_loom",
-    "exile_frontier:above_the_sky/cannon_walker",
-    "exile_frontier:above_the_sky/drill_abbot"
+    "exile_frontier:above_the_sky/sapper_leviathan",
+    "exile_frontier:above_the_sky/crane_foreman",
+    "exile_frontier:above_the_sky/iron_harrier"
   ],
   "required": [
     "exile_frontier:above_the_sky/dragons_breath",
@@ -38,11 +37,10 @@
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
     "exile_frontier:above_the_sky/spatial",
-    "exile_frontier:above_the_sky/space_suit",
     "exile_frontier:above_the_sky/factory_building",
-    "exile_frontier:above_the_sky/siege_loom",
-    "exile_frontier:above_the_sky/cannon_walker",
-    "exile_frontier:above_the_sky/drill_abbot"
+    "exile_frontier:above_the_sky/sapper_leviathan",
+    "exile_frontier:above_the_sky/crane_foreman",
+    "exile_frontier:above_the_sky/iron_harrier"
   ],
   "notes": {},
   "flags": {}

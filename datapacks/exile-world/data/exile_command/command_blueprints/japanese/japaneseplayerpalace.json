@@ -1,0 +1,830 @@
+{
+ "style": "japanese",
+ "id": "japaneseplayerpalace",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [],
+ "residents": 0,
+ "town_hall": true,
+ "tags": [
+  "leisure",
+  "playerth"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "leisure",
+    "playerth"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_0",
+     "size": [
+      29,
+      10,
+      37
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        1,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        14,
+        2,
+        0
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        19,
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        20,
+        2,
+        26
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        4,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        4,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        4,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        4,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        4,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        4,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        4,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        12,
+        4,
+        15
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        13,
+        4,
+        15
+       ]
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        14,
+        4,
+        15
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        5,
+        14
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        5,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        5,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        5,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        5,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        5,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        5,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        5,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        5,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        6,
+        14
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        6,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        9,
+        6,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        6,
+        14
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_1",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        8,
+        17
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        8,
+        16
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        8,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        8,
+        17
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_2",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        26,
+        1,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        26,
+        1,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        26,
+        1,
+        7
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        5
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        4,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        4,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        4,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        19,
+        4,
+        8
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_3",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        5,
+        24
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        5,
+        28
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        25,
+        5,
+        24
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        25,
+        5,
+        28
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_4",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        8,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        8,
+        20
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        8,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        8,
+        21
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_5",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        9
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        10
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        13
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        17
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        18
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        22
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_6",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 480,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        30
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        2,
+        31
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        10,
+        4,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        10,
+        4,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        19,
+        4,
+        6
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_7",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 460,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        5,
+        12
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        5,
+        12
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "act": 0,
+     "structure": "exile_command:blueprints/japanese/japaneseplayerpalace/a_8",
+     "size": [
+      29,
+      12,
+      37
+     ],
+     "priority": 440,
+     "move_in": 0,
+     "ground": -2,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        6,
+        12
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        6,
+        12
+       ],
+       "facing": "north"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

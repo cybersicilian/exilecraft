@@ -1,5 +1,6 @@
 {
   "block.tconstruct.potted_sky_slime_sapling": "Potted Skybark Sapling",
+  "block.tconstruct.scorched_anvil": "Anvil",
   "block.tconstruct.sky_slime_sapling": "Skybark Sapling",
   "block.tconstruct.skyroot_button": "Skybark Button",
   "block.tconstruct.skyroot_door": "Skybark Door",
@@ -17,5 +18,7 @@
   "block.tconstruct.skyroot_wall_sign": "Skybark Sign",
   "block.tconstruct.skyroot_wood": "Skybark Wood",
   "block.tconstruct.stripped_skyroot_log": "Stripped Skybark Log",
-  "block.tconstruct.stripped_skyroot_wood": "Stripped Skybark Wood"
+  "block.tconstruct.stripped_skyroot_wood": "Stripped Skybark Wood",
+  "block.tconstruct.tinkers_anvil": "Anvil",
+  "jei.tconstruct.tinkering.tool_building.anvil": "Broad tools need an Anvil to be made or to swap parts"
 }

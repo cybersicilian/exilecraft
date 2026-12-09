@@ -25,5 +25,10 @@ FTB Ultimine, CelesTech, Chisels & Bits and two Create addons) are added by `too
   machine needs 16 GB in all: the client's process measured 8.7 GB in a world and peaked at 14.5 GB while loading
   textures, which live outside the heap. `boot-test.sh` boots inside
   the same budget (`BOOT_XMX`, default 8G). Measurements and levers: `docs/memory-budget.md`.
+- Slim packs: a few of the pack's mods alone, as a launcher instance with a profile of its own, for testing one part
+  without the other 400 mods. `pack/slim/<name>.toml` names our mods by mod id and pinned mods by their `.pw.toml`;
+  `python3 pack/tools/slim-pack.py <name>` makes `fg27-build/instances/<instance>` hold exactly those jars (`--check`
+  first says what would change) and adds the launcher profile. It builds nothing: build the mods first with
+  `tools/game-slot/build.py`. `bosses` is the Frontier bosses and what they need (profile "Exilecraft · bosses (test)").
 - Sides: server-only worldgen mods (YUNG's, Lithostitched and so on) are marked `both`, because the group hosts from a
   client over e4mc, where the integrated server needs them. Only rendering mods are `client`.

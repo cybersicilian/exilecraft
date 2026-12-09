@@ -33,11 +33,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *       paragliders ({@code compat/movement/GliderGusts} reads {@link #tailwind}).</li>
  *   <li>sidestep: the drinker strafes half again as fast ({@code client/MotionClient} pushes them sideways while a
  *       left or right key is held on the ground; #972, the crab shell's verb).</li>
+ *   <li>soaring: under open sky an updraft rises under the drinker's paraglider ({@code compat/movement/GliderGusts}
+ *       reads {@link #soaring}; #2704, Stormbloom's brew).</li>
  * </ul>
  * The client learns which brews its player has through {@link Brews}, sent when the set changes.
  */
 public final class MotionVerbs {
-    public static final String STRIDE = "stride_draught", TAILWIND = "tailwind_draught", SIDESTEP = "sidestep_draught";
+    public static final String STRIDE = "stride_draught", TAILWIND = "tailwind_draught", SIDESTEP = "sidestep_draught",
+            SOARING = "soaring_draught";
     /** A dash: stamina spent, horizontal speed, lift, and the rest before the next. */
     static final float DASH_STAMINA = 15;
     static final double DASH_SPEED = 1.1, DASH_LIFT = 0.2;
@@ -88,6 +91,9 @@ public final class MotionVerbs {
 
     /** Whether the local player has this brew active (client side). */
     public static boolean clientHas(String id) { return client.contains(id); }
+
+    /** Whether a paraglider rides an updraft of its own under open sky (#2704). */
+    public static boolean soaring(Player p) { return p instanceof ServerPlayer sp && AlchemyEffects.level(sp, SOARING) > 0; }
 
     /** Whether a paraglider rides the tailwind. */
     public static boolean tailwind(Player p) { return p instanceof ServerPlayer sp && AlchemyEffects.level(sp, TAILWIND) > 0; }

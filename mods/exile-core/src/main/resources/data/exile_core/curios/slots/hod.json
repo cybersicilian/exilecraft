@@ -1,0 +1,7 @@
+{
+  "size": 0,
+  "operation": "SET",
+  "icon": "minecraft:item/empty_slot_ingot",
+  "add_cosmetic": false,
+  "render_toggle": false
+}

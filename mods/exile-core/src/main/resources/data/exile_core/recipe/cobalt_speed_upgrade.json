@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/cobalt"
+    },
+    "K": {
+      "item": "exile_core:bronze_speed_upgrade"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_speed_upgrade",
+    "count": 1
+  }
+}

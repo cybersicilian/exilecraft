@@ -2,7 +2,7 @@
   "entity": "goety:endersent",
   "kind": "monster",
   "act": 8,
-  "level": 66,
+  "level": 660,
   "habitat": [
     "goety:final_terminal"
   ],

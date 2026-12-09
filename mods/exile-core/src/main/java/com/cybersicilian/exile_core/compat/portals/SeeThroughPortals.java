@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -68,6 +69,13 @@ public interface SeeThroughPortals {
         public static Face floor(Vec3 center, double width, double depth) {
             // W x H = (1,0,0) x (0,0,-1) = (0,1,0): the front faces up.
             return new Face(center, new Vec3(1, 0, 0), new Vec3(0, 0, -1), width, depth, null);
+        }
+
+        /** A doorway in a vertical plane at {@code center} (its middle), entered from the {@code facing} side. */
+        public static Face wall(Vec3 center, Direction facing, double width, double height) {
+            Vec3 f = new Vec3(facing.getStepX(), 0, facing.getStepZ());
+            // W = up x facing, H = up, so W x H = facing: the front faces the way you enter from.
+            return new Face(center, new Vec3(0, 1, 0).cross(f), new Vec3(0, 1, 0), width, height, null);
         }
 
         /** A floor face over these block columns, its plane at height {@code y}. */

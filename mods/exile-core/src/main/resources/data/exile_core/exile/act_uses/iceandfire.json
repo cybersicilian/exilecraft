@@ -1,0 +1,8 @@
+{
+  "_comment": "Riding a dragon and calling or storing one wait for Act 8, which opens with the Nether Star (Ian, 2026-12-06, #2497: riding waits for Act 8; flight stays finite early). Taming, feeding and fighting are open. The hippogryph is the earlier mount.",
+  "act": 8,
+  "shows": "minecraft:nether_star",
+  "mount": ["iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon"],
+  "item": ["iceandfire:dragon_flute", "iceandfire:summoning_crystal_fire", "iceandfire:summoning_crystal_ice",
+           "iceandfire:summoning_crystal_lightning"]
+}

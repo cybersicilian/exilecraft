@@ -1,0 +1,11 @@
+{
+  "kind": "errand",
+  "with": "nearby_town",
+  "days": 7,
+  "days_of_use": 3,
+  "below": 0.5,
+  "min_regard": 0,
+  "reward": { "pay": 1.5, "regard": 6 },
+  "penalty": 4,
+  "tags": { "done": ["errands:carried_for_town"], "failed": ["errands:let_town_down"] }
+}

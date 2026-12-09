@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "exile_wilderness:sky_isle",
+    "exile_wilderness:bloom_isle",
+    "exile_wilderness:sky_fen"
+  ],
+  "spawners": [
+    {
+      "type": "alexsmobs:crow",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 4
+    }
+  ]
+}

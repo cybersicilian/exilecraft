@@ -18,17 +18,21 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 
 /**
  * The furniture value table (design bible: Cosmetics and furniture), from {@code data/<ns>/exile/furniture/*.json}:
  * <pre>{ "#minecraft:beds": { "category": "bed", "value": 10, "room": "bedroom", "act": 0 } }</pre>
  * Handcrafted, Macaw's and Chisels &amp; Bits entries live in the pack's data, not here. A key {@code "<ns>:*"} is
- * every block of that namespace no row or tag names (Chipped's thousands of variants as decoration, #921).
+ * every block of that namespace no row or tag names (Chipped's thousands of variants as decoration, #921). A key
+ * {@code "<ns>:<block>[prop=value,...]"} scores that block only in those states, ahead of its plain row (a display
+ * case holding a storied item, a carved memorial; #175).
  */
 public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     public static final FurnitureTable INSTANCE = new FurnitureTable();
 
     private final Map<ResourceLocation, FurnitureSpec> byBlock = new HashMap<>();
+    private final Map<ResourceLocation, List<Map.Entry<Map<String, String>, FurnitureSpec>>> byState = new HashMap<>();
     private final List<Map.Entry<TagKey<Block>, FurnitureSpec>> byTag = new ArrayList<>();
     private final Map<String, FurnitureSpec> byNamespace = new HashMap<>();
 
@@ -40,6 +44,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     /** Fills the table: from the server's data, and on a remote client from {@code ViewerTables}. */
     public void load(Map<ResourceLocation, JsonElement> files) {
         byBlock.clear();
+        byState.clear();
         byTag.clear();
         byNamespace.clear();
         files.forEach((file, json) -> {
@@ -52,6 +57,16 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
                             (int) JsonTables.num(o, "act", 0));
                     if (e.getKey().endsWith(":*")) {
                         byNamespace.put(e.getKey().substring(0, e.getKey().length() - 2), spec);
+                    } else if (e.getKey().endsWith("]") && e.getKey().indexOf('[') > 0) {
+                        String key = e.getKey();
+                        int open = key.indexOf('[');
+                        Map<String, String> props = new HashMap<>();
+                        for (String pair : key.substring(open + 1, key.length() - 1).split(",")) {
+                            String[] kv = pair.split("=", 2);
+                            if (kv.length == 2) props.put(kv[0].trim(), kv[1].trim());
+                        }
+                        byState.computeIfAbsent(ResourceLocation.parse(key.substring(0, open)), k -> new ArrayList<>())
+                                .add(Map.entry(Map.copyOf(props), spec));
                     } else if (JsonTables.isTag(e.getKey())) {
                         byTag.add(Map.entry(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), spec));
                     } else {
@@ -75,9 +90,24 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
 
     public FurnitureSpec forBlock(BlockState state) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        List<Map.Entry<Map<String, String>, FurnitureSpec>> states = byState.get(id);
+        if (states != null) for (Map.Entry<Map<String, String>, FurnitureSpec> e : states) if (matches(state, e.getKey())) return e.getValue();
         FurnitureSpec s = byBlock.get(id);
         if (s != null) return s;
         for (Map.Entry<TagKey<Block>, FurnitureSpec> t : byTag) if (state.is(t.getKey())) return t.getValue();
         return byNamespace.isEmpty() ? null : byNamespace.get(id.getNamespace());
+    }
+
+    /** True when every named property of the state reads the given value; an unknown property never matches. */
+    private static boolean matches(BlockState state, Map<String, String> props) {
+        for (Map.Entry<String, String> p : props.entrySet()) {
+            Property<?> prop = state.getBlock().getStateDefinition().getProperty(p.getKey());
+            if (prop == null || !p.getValue().equals(name(state, prop))) return false;
+        }
+        return true;
+    }
+
+    private static <T extends Comparable<T>> String name(BlockState state, Property<T> prop) {
+        return prop.getName(state.getValue(prop));
     }
 }

@@ -1,0 +1,122 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "power",
+  "processes": {
+    "wiring": {
+      "act": 3,
+      "skill": "engineering",
+      "blocks": [
+        "exile_core:wire_bundle",
+        "exile_core:breaker"
+      ],
+      "hint": "exile_core.process.wiring.goal",
+      "kit": "wiring",
+      "feeds": [
+        "factory"
+      ],
+      "steps": 4,
+      "icons": [
+        "exile_core:red_wire",
+        "create:wrench",
+        "exile_core:conduit_facade",
+        "exile_core:breaker"
+      ],
+      "tests": [
+        "WireGameTest",
+        "BreakerGameTest",
+        "PowerGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Infrastructure, not a staged job."
+    },
+    "factory": {
+      "act": 9,
+      "skill": "engineering",
+      "blocks": [
+        "exile_core:factory_controller",
+        "exile_core:factory_port"
+      ],
+      "hint": "exile_core.process.factory.goal",
+      "kit": "machines",
+      "feeds": [
+        "trade_post"
+      ],
+      "steps": 3,
+      "icons": [
+        "exile_core:factory_controller",
+        "exile_core:factory_port",
+        "exile_core:factory_wall"
+      ],
+      "tests": [
+        "FactoryGameTest"
+      ],
+      "hub": "factory"
+    },
+    "pollution": {
+      "act": 3,
+      "skill": "waste_management",
+      "blocks": [
+        "exile_core:scrubber",
+        "exile_core:landfill",
+        "exile_core:lined_landfill"
+      ],
+      "hint": "exile_core.process.pollution.goal",
+      "kit": "pollution",
+      "steps": 2,
+      "icons": [
+        "exile_core:scrubber",
+        "exile_core:landfill"
+      ],
+      "tests": [
+        "PollutionGameTest",
+        "GarbageGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Infrastructure, not a staged job."
+    },
+    "explosives": {
+      "act": 1,
+      "skill": "throwing",
+      "blocks": [],
+      "hint": "exile_core.process.explosives.goal",
+      "kit": "explosives",
+      "steps": 3,
+      "icons": [
+        "exile_core:dynamite",
+        "exile_core:clay_grenade",
+        "exile_core:bore_charge"
+      ],
+      "tests": [
+        "ExplosivesGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Thrown or placed: no stages."
+    },
+    "defence": {
+      "act": 0,
+      "skill": "sentinel",
+      "blocks": [
+        "exile_core:arrow_turret",
+        "exile_core:coin_turret",
+        "exile_command:alarm_bell",
+        "exile_core:barbed_coping",
+        "exile_core:listening_drum"
+      ],
+      "hint": "exile_core.hint.process.listening_drum",
+      "kit": "defence",
+      "steps": 3,
+      "icons": [
+        "exile_core:arrow_turret",
+        "exile_core:barbed_coping",
+        "exile_core:listening_drum"
+      ],
+      "tests": [
+        "TurretGameTest",
+        "AlarmGameTest",
+        "ListeningDrumGameTest"
+      ],
+      "hub": "none",
+      "standalone": "Placed and works alone: no stages."
+    }
+  }
+}

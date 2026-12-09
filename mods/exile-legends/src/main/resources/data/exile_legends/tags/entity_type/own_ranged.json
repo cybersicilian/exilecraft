@@ -1,0 +1,8 @@
+{
+  "values": [
+    {"id": "minetorio:small_spitter", "required": false},
+    {"id": "minetorio:medium_spitter", "required": false},
+    {"id": "minetorio:big_spitter", "required": false},
+    {"id": "minetorio:behemoth_spitter", "required": false}
+  ]
+}

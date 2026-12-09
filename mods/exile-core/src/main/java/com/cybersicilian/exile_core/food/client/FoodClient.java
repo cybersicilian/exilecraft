@@ -4,13 +4,13 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.Beverages;
 import com.cybersicilian.exile_core.food.ExileFood;
-import com.cybersicilian.exile_core.food.FoodMerge;
 import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.cue.client.CueRenderer;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
+import com.cybersicilian.exile_core.hud.client.InnerEar;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -37,12 +37,9 @@ public final class FoodClient {
     public static void init(IEventBus modBus) {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
-        FoodMerge.clientClock(() -> {
-            Minecraft mc = Minecraft.getInstance();
-            return mc.level == null ? FoodMerge.NO_DAY : FoodStacks.today(mc.level);
-        });
         modBus.addListener(FoodClient::drinkFluids);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, VesselRenderer::register);
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, LarderRenderer::register);
     }
 
     static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
@@ -72,12 +69,13 @@ public final class FoodClient {
             case ROTTEN -> ChatFormatting.DARK_RED;
         };
         event.getToolTip().add(Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(colour));
-        if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
+        boolean nitre = event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get());
+        if (event.getItemStack().has(ExileFood.CURED.get())) {
+            event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));
+        } else if (nitre) {
+            event.getToolTip().add(Component.translatable("exile_core.food.nitre").withStyle(ChatFormatting.GRAY));
+        } else if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
             event.getToolTip().add(Component.translatable("exile_core.food.salted").withStyle(ChatFormatting.GRAY));
-        }
-        if (stamp.stored()) {
-            String pct = String.valueOf(Math.round(stamp.storedRate() * 100));
-            event.getToolTip().add(Component.translatable("exile_core.food.kept", pct).withStyle(ChatFormatting.GRAY));
         }
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
@@ -87,12 +85,14 @@ public final class FoodClient {
     /**
      * Calories, the plate's bottom vital bar. Too tired for that (a cue), the bar shudders; empty (no
      * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
+     * Self Awareness's Gut Feeling pulses it from a minute before it turns red ({@link InnerEar#gutFeeling}).
      */
     static HudGauge.Reading calories(LocalPlayer player, long now) {
         float fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19f);
         int colour = fraction < 0.10f ? 0xFFB03A2E : fraction < 0.25f ? 0xFFD08A2E : 0xFFD9B44A;
+        boolean gut = InnerEar.gutFeeling(fraction, now);
         HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
-                : fraction <= 0 ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
+                : fraction <= 0 || gut ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
         return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
     }
 }

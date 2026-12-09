@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "exile_wilderness:cloudcotton", "required": false},
+    {"id": "exile_core:stormbloom", "required": false}
+  ]
+}

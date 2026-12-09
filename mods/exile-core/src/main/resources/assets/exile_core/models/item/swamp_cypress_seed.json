@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "bloomingnature:item/swamp_cypress_sapling"
+    "layer0": "exile_core:item/swamp_cypress_seed"
   }
 }

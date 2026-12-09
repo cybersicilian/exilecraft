@@ -1,0 +1,100 @@
+{
+  "values": [
+    {
+      "id": "chemlib:arsenic_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:calcium_hydroxide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:calcium_oxide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:copper_carbonate_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:copper_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:gold_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:iodine_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:iron_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:iron_ii_sulfate_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:iron_oxide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:lead_oxide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:mercury_sulfide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:phosphorus_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:potassium_carbonate_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:potassium_hydroxide_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:potassium_nitrate_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:sodium_chloride_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:sulfur_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:tin_oxide_dust",
+      "required": false
+    },
+    {
+      "id": "exile_core:tannin",
+      "required": false
+    },
+    {
+      "id": "minecraft:blaze_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:glowstone_dust",
+      "required": false
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "required": false
+    },
+    {
+      "id": "minecraft:redstone",
+      "required": false
+    }
+  ]
+}

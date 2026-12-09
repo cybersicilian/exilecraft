@@ -49,7 +49,7 @@
   ],
   "verb": {
     "id": "exile_commons:fish_request",
-    "tag": "exile_core:fishing/sea",
+    "tag": "exile_core:fishing/quest",
     "exclude": "exile_core:fishing/legendary",
     "copper": 60,
     "rewards": [

@@ -1,0 +1,53 @@
+{
+  "_note": "The textile room's ladder (docs/crafting-stations.md § Textile, #2135). No grid: the loom table (Chipped's, #2413; the vanilla loom is cut) is the room's hub, its sides weave banners in the loom's own menu (rule 4), and its picks send a courier to dry, dye and shelve hides (workshop/TextileHub). Every tier is the same loom table and the room around it is the machine. Tier 2 wants a dye vat (Amendments' dye cauldron) in the textile room's own room; tier 3 Let's Do's sewing kit (bench) and a drying rack there too; tier 4 a Create drive in the room besides (drive: a shaft, cogwheel, gearbox or chain drive, the power loom's line shaft; the spinning wheel and power loom blocks are not built yet). A pick a player sends is graded by the tier (one grade lower per 10 Tailoring levels short), and the grade is its chance of one more product (Fine 10%, Superior 20%, Masterwork 30%), workshop/TextileRoom.spare. Parts are kinds of the workshop domain textile (tags exile_core:workshop/textile/<kind>); the workroom is exile_core:workroom/textile.",
+  "domain": "textile",
+  "tiers": [
+    {
+      "station": "chipped:loom_table",
+      "act": 1,
+      "skill": "tailoring",
+      "level": 0,
+      "grade": "plain",
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "chipped:loom_table",
+      "act": 2,
+      "skill": "tailoring",
+      "level": 20,
+      "grade": "fine",
+      "parts": [
+        "vat"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "chipped:loom_table",
+      "act": 4,
+      "skill": "tailoring",
+      "level": 45,
+      "grade": "superior",
+      "parts": [
+        "vat",
+        "bench",
+        "rack"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "chipped:loom_table",
+      "act": 6,
+      "skill": "tailoring",
+      "level": 70,
+      "grade": "masterwork",
+      "parts": [
+        "vat",
+        "bench",
+        "rack",
+        "drive"
+      ],
+      "workroom": true
+    }
+  ]
+}

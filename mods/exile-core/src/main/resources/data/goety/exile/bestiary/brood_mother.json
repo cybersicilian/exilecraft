@@ -2,7 +2,7 @@
   "entity": "goety:brood_mother",
   "kind": "boss",
   "act": 3,
-  "level": 26,
+  "level": 260,
   "habitat": [
     "goety:spider_den"
   ],

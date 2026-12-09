@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "crabbersdelight:coconut",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:coconut",
+      "required": false
+    }
+  ]
+}

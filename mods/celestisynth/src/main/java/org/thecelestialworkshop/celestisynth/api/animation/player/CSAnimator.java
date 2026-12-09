@@ -13,14 +13,29 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
 import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
+import org.thecelestialworkshop.celestisynth.Celestisynth;
 
+/**
+ * Each player's three animation layers live on the player, in playerAnimator's per-player data, and go when the player
+ * does. Before (Exilecraft FPS pass, 2 Dec) they sat in three static maps that were never emptied, so every player the
+ * client ever saw, the worlds those players stood in and the layers' lambdas stayed in memory for the whole session.
+ */
 public class CSAnimator {
-    public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> animationData = new IdentityHashMap<>();
-    public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> otherAnimationData = new IdentityHashMap<>();
-    public static final Map<AbstractClientPlayer, ModifierLayer<IAnimation>> mirroredAnimationData = new IdentityHashMap<>();
+    private static final ResourceLocation[] LAYERS = {
+            Celestisynth.prefix("layer_main"), Celestisynth.prefix("layer_low"), Celestisynth.prefix("layer_mirrored")};
+
+    /** The player's layer at {@code index} ({@link LayerManager}), or null if it has none. */
+    @SuppressWarnings("unchecked")
+    public static @Nullable ModifierLayer<IAnimation> layer(AbstractClientPlayer player, int index) {
+        if (index < 0 || index >= LAYERS.length) {
+            throw new IllegalStateException("Invalid layer index!");
+        }
+        return PlayerAnimationAccess.getPlayerAssociatedData(player).get(LAYERS[index]) instanceof ModifierLayer<?> layer
+                ? (ModifierLayer<IAnimation>) layer : null;
+    }
 
     public static void registerAnimationLayer(FMLClientSetupEvent event) {
         PlayerAnimationAccess.REGISTER_ANIMATION_EVENT.register(CSAnimator::registerPlayerAnimation);
@@ -95,11 +110,12 @@ public class CSAnimator {
             ));
         }), 0);
         stack.addAnimLayer(6900, layer);
-        CSAnimator.animationData.put(player, layer);
+        var data = PlayerAnimationAccess.getPlayerAssociatedData(player);
+        data.set(LAYERS[LayerManager.MAIN_LAYER], layer);
 
         var layerOther = new ModifierLayer<>();
         stack.addAnimLayer(1, layerOther);
-        CSAnimator.otherAnimationData.put(player, layerOther);
+        data.set(LAYERS[LayerManager.LOW_PRIORITY_LAYER], layerOther);
 
         var layerMirrored = new ModifierLayer<>();
         layerMirrored.addModifier(new MirrorModifier(), 0);
@@ -117,7 +133,7 @@ public class CSAnimator {
             return Optional.of(new AdjustmentModifier.PartModifier(new Vec3f(xRotMod, yRotMod, zRotMod), new Vec3f(xMod, yMod, zMod)));
         }), 1);
         stack.addAnimLayer(6899, layerMirrored);
-        CSAnimator.mirroredAnimationData.put(player, layerMirrored);
+        data.set(LAYERS[LayerManager.MIRRORED_LAYER], layerMirrored);
     }
 
     public static float rotationSplit(float faceRotation, float faceUpValue, float faceDownValue) {

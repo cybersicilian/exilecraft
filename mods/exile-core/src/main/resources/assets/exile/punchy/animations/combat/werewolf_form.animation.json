@@ -1,0 +1,28 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "exile.combat.werewolf_form": {
+   "animation_length": 2.0,
+   "bones": {
+    "camera": {
+     "rotation": {
+      "0.00": [
+       -1.25,
+       0.0,
+       0.0
+      ],
+      "2.00": [
+       -1.25,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "loop": true,
+   "timeline": {
+    "0.0": "use_keyframes_v2;"
+   }
+  }
+ }
+}

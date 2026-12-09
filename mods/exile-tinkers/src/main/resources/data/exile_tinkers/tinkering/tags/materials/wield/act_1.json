@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pig_iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimewood",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:starglass",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:bellbronze",
+      "required": false
+    }
+  ]
+}

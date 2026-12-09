@@ -11,6 +11,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +23,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.fml.ModList;
@@ -29,12 +32,16 @@ import net.neoforged.fml.ModList;
  * Emitters, scrubbers and the model parameters, from {@code data/<ns>/exile/pollution/*.json}:
  * <pre>{ "params": { "step_seconds": 30, "half_life_seconds": 900, "spread": 0.15, "prune": 0.01,
  *                  "clean": 20, "heavy": 400, "min_crop_growth": 0.25 },
- *   "emitters": { "minecraft:furnace": { "per_minute": 2, "when": { "lit": "true" } },
+ *   "emitters": { "exile_core:kiln_hatch": { "per_minute": 2, "when": { "lit": "true" } },
  *                 "#minecraft:campfires": { "per_minute": 0.5, "when": { "lit": "true" } },
  *                 "exile_core:scrubber": { "per_minute": -6 } } }</pre>
  * {@code per_minute} is air added to the block's chunk per minute while the block matches {@code when} (every
  * listed property must have one of the {@code |}-separated values; no {@code when} means always); negative scrubs.
- * Emitters are found among block entities, so a row only matches blocks that have one. Every key of {@code params}
+ * Emitters are found among block entities, so a row only matches blocks that have one. A row with
+ * {@code "working": true} counts only while its block entity is at work, for machines whose block state doesn't say
+ * (Oritech's): a {@link #workProbe} that knows the entity answers, and an entity no probe knows counts as working.
+ * The emitter rows are generated: tools/pollution/emitters.csv is the one table, and tools/pollution/emitters.py
+ * writes it out as {@code emitters_<namespace>.json} and checks every id (#2490 M19). Every key of {@code params}
  * is optional; files merge, a later row for the same key replacing an earlier one.
  *
  * <p>Land absorption (#1115): {@code "absorbers": { "#minecraft:leaves": 1.5, "minecraft:grass_block": 0.6 }} is air
@@ -57,7 +64,9 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
     public static final PollutionTable INSTANCE = new PollutionTable();
 
     /** A row: amount per minute and the block state it needs ({@code when}), empty for always. */
-    public record Row(double perMinute, Map<String, List<String>> when) {
+    public record Row(double perMinute, Map<String, List<String>> when, boolean working) {
+        public Row(double perMinute, Map<String, List<String>> when) { this(perMinute, when, false); }
+
         public boolean matches(BlockState state) {
             for (Map.Entry<String, List<String>> w : when.entrySet()) {
                 boolean ok = false;
@@ -177,6 +186,32 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         return r != null ? r : absorbDefault;
     }
 
+    private record Probe(Predicate<BlockEntity> knows, Predicate<BlockEntity> working) {}
+
+    private static final List<Probe> PROBES = new CopyOnWriteArrayList<>();
+
+    /**
+     * Teaches the table whether a kind of machine is at work, for rows marked {@code "working": true}: {@code knows}
+     * picks the entities this probe speaks for, {@code working} says whether one is running now (a compat adapter
+     * registers one per mod, #945).
+     */
+    public static void workProbe(Predicate<BlockEntity> knows, Predicate<BlockEntity> working) {
+        PROBES.add(new Probe(knows, working));
+    }
+
+    /** Whether a probe says this entity is idle; an entity no probe knows is taken as working. */
+    static boolean idle(BlockEntity be) {
+        for (Probe probe : PROBES) if (probe.knows().test(be)) return !probe.working().test(be);
+        return false;
+    }
+
+    /** The row for a block entity that counts now: its state matches and, for a working row, it is at work. */
+    @Nullable
+    public Row rowFor(BlockEntity be) {
+        Row r = rowFor(be.getBlockState());
+        return r != null && r.working() && idle(be) ? null : r;
+    }
+
     /** The row for a block state that currently counts (its {@code when} holds), or null. */
     @Nullable
     public Row rowFor(BlockState state) {
@@ -250,7 +285,7 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
                 if (!root.has("emitters")) return;
                 for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(root, "emitters").entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
-                    Row row = new Row(GsonHelper.getAsDouble(o, "per_minute"), when(o));
+                    Row row = new Row(GsonHelper.getAsDouble(o, "per_minute"), when(o), GsonHelper.getAsBoolean(o, "working", false));
                     if (e.getKey().startsWith("#")) {
                         tags.put(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), row);
                     } else {

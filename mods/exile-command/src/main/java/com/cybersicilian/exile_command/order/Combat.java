@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.order;
 import com.cybersicilian.exile.rules.command.Volley;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -133,7 +134,7 @@ final class Combat {
 
     void walk(BlockPos to) {
         if (repath <= 0 || mob.getNavigation().isDone()) {
-            mob.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, SPEED);
+            mob.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, Commanding.pace(mob, SPEED));
             repath = 20;
         }
     }
@@ -204,6 +205,18 @@ final class Combat {
     }
 
     /**
+     * Stands at {@code at} square to {@code faces}: body, head and look turned toward it (a wall bearer, a drawn
+     * formation's unit on arrival, #2619).
+     */
+    void face(BlockPos at, BlockPos faces) {
+        float yaw = (float) (Mth.atan2(-(faces.getX() - at.getX()), faces.getZ() - at.getZ()) * Mth.RAD_TO_DEG);
+        mob.setYRot(yaw);
+        mob.yBodyRot = yaw;
+        mob.setYHeadRot(yaw);
+        mob.getLookControl().setLookAt(faces.getX() + 0.5, mob.getEyeY(), faces.getZ() + 0.5);
+    }
+
+    /**
      * Shield wall slot {@code slot}: walk there shield down, then stand square to {@code faces} with the shield
      * raised, chasing nothing. False once the off hand holds no shield.
      */
@@ -219,11 +232,7 @@ final class Combat {
             return true;
         }
         mob.getNavigation().stop();
-        float yaw = (float) (Mth.atan2(-(faces.getX() - slot.getX()), faces.getZ() - slot.getZ()) * Mth.RAD_TO_DEG);
-        mob.setYRot(yaw);
-        mob.yBodyRot = yaw;
-        mob.setYHeadRot(yaw);
-        mob.getLookControl().setLookAt(faces.getX() + 0.5, mob.getEyeY(), faces.getZ() + 0.5);
+        face(slot, faces);
         if (!mob.isUsingItem()) {
             mob.startUsingItem(InteractionHand.OFF_HAND);
             braced = true;

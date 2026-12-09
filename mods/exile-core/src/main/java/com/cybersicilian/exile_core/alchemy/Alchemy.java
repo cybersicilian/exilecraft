@@ -26,10 +26,16 @@ public final class Alchemy {
         NeoForge.EVENT_BUS.register(new SenseVerbs());
         NeoForge.EVENT_BUS.register(new OilVerbs());
         NeoForge.EVENT_BUS.register(new WildVerbs());
+        NeoForge.EVENT_BUS.register(new FieldVerbs());
+        NeoForge.EVENT_BUS.register(new ReagentDraughts());
+        ReagentBrews.init();
+        ReagentOils.init();
+        ProjectileCoatings.init();
         MotionVerbs.init(modBus);
         AlchemyInstants.init();
         BrewWares.register();
         RememberedBrews.init(modBus);
+        HandTable.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);
@@ -55,7 +61,6 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.FLASK_BODY);
             e.accept(AlchemyRegistry.SEA_SALT);
             e.accept(AlchemyRegistry.ROCK_SALT);
-            e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
             e.accept(AlchemyRegistry.ULTRAMARINE);
             e.accept(AlchemyRegistry.GILT);

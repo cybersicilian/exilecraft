@@ -1420,11 +1420,8 @@
     },
     {
       "id": "immersiveengineering:hammer",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "immersiveengineering:hatch",
@@ -2001,10 +1998,10 @@
     },
     {
       "id": "immersiveengineering:redstone_breaker",
-      "act": 3,
+      "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 15,
+      "level": 65,
       "station": "exile:workbench"
     },
     {
@@ -2034,10 +2031,10 @@
     },
     {
       "id": "immersiveengineering:reinforced_window",
-      "act": 4,
+      "act": 7,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 46,
       "station": "exile:masonry_table"
     },
     {
@@ -3012,10 +3009,10 @@
     },
     {
       "id": "immersiveengineering:steel_slope",
-      "act": 4,
+      "act": 6,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 38,
       "station": "exile:masonry_table"
     },
     {

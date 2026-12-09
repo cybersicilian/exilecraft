@@ -1,0 +1,248 @@
+package com.cybersicilian.exile_commons.economy;
+
+import com.cybersicilian.exile.rules.economy.Appetite;
+import com.cybersicilian.exile.rules.economy.PriceCurve;
+import com.cybersicilian.exile.rules.economy.Provisioning;
+import com.cybersicilian.exile.rules.work.StationPace;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_commons.town.Profession;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.town.Transport;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.util.Collection;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * The economy as one JSON document, for the web view outside the game ({@code libs/exile-sim/view/economy.html},
+ * docs/economy.md § Seeing it outside the game): every town's market (stock, target, price, need or want, how much of
+ * it the last day met), who in town drives its demand, the links and what went along them. The same rows are what a
+ * town sends up to the off-screen simulation as its aggregate (#1920), so there is one shape for both. Pure: no
+ * Minecraft types.
+ */
+public final class EconomyView {
+    /** Bumped when the document's shape changes; the page says when it reads a newer one. */
+    public static final int VERSION = 1;
+
+    /** A town as the view needs it: its ledger and where it stands. */
+    public record Place(Settlement settlement, String dimension, int x, int z) {}
+
+    private EconomyView() {
+    }
+
+    public static JsonObject snapshot(String world, long day, double priceLevel, CommodityRegistry goods,
+                                      Map<String, Profession> professions, Collection<Place> towns, Collection<Transport.Link> links,
+                                      Collection<TownTrade.Shipment> shipments) {
+        JsonObject root = new JsonObject();
+        root.addProperty("version", VERSION);
+        root.addProperty("world", world);
+        root.addProperty("day", day);
+        root.addProperty("priceLevel", round(priceLevel, 3));
+        JsonArray g = new JsonArray();
+        for (Commodity c : goods.all()) {
+            JsonObject o = new JsonObject();
+            o.addProperty("id", c.id());
+            o.addProperty("base", c.baseValue());
+            o.addProperty("kind", lower(c.kind().name()));
+            o.addProperty("food", c.food());
+            o.addProperty("minTier", lower(c.minTier().name()));
+            o.addProperty("spoil", c.spoil());
+            if (!c.seasonYield().isEmpty()) {
+                JsonArray y = new JsonArray();
+                c.seasonYield().forEach(y::add);
+                o.add("seasonYield", y);
+            }
+            g.add(o);
+        }
+        root.add("goods", g);
+        root.add("recipes", recipes(professions));
+        JsonArray t = new JsonArray();
+        for (Place p : towns) t.add(town(p, goods, professions));
+        root.add("towns", t);
+        JsonArray l = new JsonArray();
+        for (Transport.Link link : links) {
+            JsonObject o = new JsonObject();
+            o.addProperty("a", link.a.toString());
+            o.addProperty("b", link.b.toString());
+            o.addProperty("kind", lower(link.built.name()));
+            o.addProperty("length", link.length);
+            o.addProperty("carries", link.inRange());
+            o.addProperty("cargoPerDay", link.built.cargoPerDay);
+            o.addProperty("owed", link.owed);
+            o.addProperty("terrain", round(link.terrain, 3));
+            o.addProperty("sea", link.sea);
+            o.addProperty("pass", link.pass);
+            l.add(o);
+        }
+        root.add("links", l);
+        JsonArray s = new JsonArray();
+        for (TownTrade.Shipment sh : shipments) {
+            JsonObject o = new JsonObject();
+            o.addProperty("from", sh.from().toString());
+            o.addProperty("to", sh.to().toString());
+            o.addProperty("good", sh.commodity());
+            o.addProperty("units", sh.units());
+            o.addProperty("received", round(sh.received(), 2));
+            o.addProperty("paid", sh.paid());
+            o.addProperty("owed", sh.owed());
+            o.addProperty("toll", sh.toll());
+            s.add(o);
+        }
+        root.add("shipments", s);
+        return root;
+    }
+
+    static JsonObject town(Place place, CommodityRegistry goods, Map<String, Profession> professions) {
+        Settlement s = place.settlement();
+        Map<String, Double> makes = makes(s, professions);
+        JsonObject o = new JsonObject();
+        o.addProperty("id", s.id.toString());
+        o.addProperty("name", s.name);
+        o.addProperty("tier", lower(s.tier.name()));
+        o.addProperty("population", s.population());
+        o.addProperty("treasury", s.market.treasury());
+        o.addProperty("mood", round(s.averageMood(), 1));
+        o.addProperty("dimension", place.dimension());
+        o.addProperty("x", place.x());
+        o.addProperty("z", place.z());
+        if (s.season != null) { // the town's local month and swing, for the database's yields (docs/seasons.md)
+            o.addProperty("month", s.season.month());
+            o.addProperty("swing", round(s.season.swing(), 3));
+        }
+        Provisioning.Day last = TownWants.lastDay(s);
+        JsonArray market = new JsonArray();
+        for (Commodity c : goods.all()) {
+            double target = s.target(c), stock = s.market.stock(c.id());
+            if (target <= 0 && stock < 0.01) continue;
+            Appetite.Portion p = TownWants.portion(s, c);
+            JsonObject m = new JsonObject();
+            m.addProperty("good", c.id());
+            m.addProperty("stock", round(stock, 2));
+            m.addProperty("target", round(target, 2));
+            m.addProperty("perDay", round(p.perDay(), 3));
+            m.addProperty("makes", round(makes.getOrDefault(c.id(), 0.0), 3));
+            m.addProperty("need", p.kind() == Appetite.Kind.NEED);
+            m.addProperty("ratio", round(PriceCurve.multiplier(stock, target), 3));
+            m.addProperty("price", s.market.price(c, target));
+            m.addProperty("reserve", round(TownWants.reserve(s, c), 2));
+            if (last.met().containsKey(c.id())) m.addProperty("met", round(last.met(c.id()), 3));
+            market.add(m);
+        }
+        o.add("market", market);
+        o.add("demand", drivers(s));
+        long[] spentAlms = TownWants.spentAndAlms(s);
+        o.addProperty("spent", spentAlms[0]);
+        o.addProperty("alms", spentAlms[1]);
+        JsonArray people = new JsonArray();
+        long purses = 0, wages = 0;
+        for (Townsperson p : s.people) {
+            JsonObject f = new JsonObject();
+            f.addProperty("id", p.id.toString());
+            if (p.profession != null) f.addProperty("trade", p.profession);
+            if (p.specialist != null) f.addProperty("specialist", p.specialist);
+            f.addProperty("child", p.isChild(s.day));
+            Profession prof = p.profession == null ? null : professions.get(p.profession);
+            f.addProperty("level", prof == null ? 1 : p.level(prof.skill()));
+            f.addProperty("offset", DayPlan.offset(p.id));
+            JsonObject appetite = new JsonObject();
+            TownWants.appetite(s, p, goods).forEach((good, portion) -> {
+                JsonObject a = new JsonObject();
+                a.addProperty("perDay", round(portion.perDay(), 4));
+                a.addProperty("kind", lower(portion.kind().name()));
+                appetite.add(good, a);
+            });
+            f.add("appetite", appetite);
+            f.addProperty("purse", p.purse);
+            long wage = TownWants.wage(s, p);
+            f.addProperty("wage", wage);
+            f.addProperty("mood", round(p.needs.mood(), 1));
+            Provisioning.Content c = TownWants.content(s, p);
+            if (c != null) {
+                f.addProperty("needsMet", round(c.needs(), 3));
+                if (c.hasWants()) f.addProperty("wantsMet", round(c.wants(), 3));
+            }
+            people.add(f);
+            purses += p.purse;
+            wages += wage;
+        }
+        o.addProperty("purses", purses);
+        o.addProperty("wages", wages);
+        o.add("people", people);
+        // Trades worked in the world today (#2467): the database makes no figure for their people either.
+        JsonArray real = new JsonArray();
+        s.people.stream().map(p -> p.profession).filter(java.util.Objects::nonNull).distinct().sorted()
+                .filter(trade -> Settlement.REAL_WORK.test(s, trade)).forEach(real::add);
+        o.add("realWork", real);
+        return o;
+    }
+
+    /**
+     * Each trade's work as the economy's database runs it (rules crate `econ::life::Recipe`): its product, a level-1
+     * worker's pieces a day, inputs per piece, and a level-1 stroke ({@link StationPace#DEFAULT_STROKE_TICKS}).
+     */
+    static JsonArray recipes(Map<String, Profession> professions) {
+        JsonArray out = new JsonArray();
+        for (Profession prof : new TreeMap<>(professions).values()) {
+            if (prof.product() == null || prof.output() <= 0) continue;
+            JsonObject r = new JsonObject();
+            r.addProperty("trade", prof.id());
+            r.addProperty("product", prof.product());
+            r.addProperty("output", prof.output());
+            JsonObject inputs = new JsonObject();
+            prof.inputs().forEach(inputs::addProperty);
+            r.add("inputs", inputs);
+            r.addProperty("strokeTicks", StationPace.DEFAULT_STROKE_TICKS);
+            if (prof.offSeason() != null) r.addProperty("offSeason", prof.offSeason());
+            if (prof.surplus()) r.addProperty("surplus", true);
+            out.add(r);
+        }
+        return out;
+    }
+
+    /** Units a day the town's working trades make of each good at their level (inputs aside): what the off-screen day makes. */
+    static Map<String, Double> makes(Settlement s, Map<String, Profession> professions) {
+        Map<String, Double> out = new TreeMap<>();
+        for (Townsperson p : s.people) {
+            Profession prof = p.profession == null || p.isChild(s.day) ? null : professions.get(p.profession);
+            if (prof == null || prof.product() == null) continue;
+            out.merge(prof.product(), prof.output() * Profession.levelFactor(p.level(prof.skill())), Double::sum);
+        }
+        return out;
+    }
+
+    /** Who drives the town's demand: each trait with a basket and how many here carry it. */
+    static JsonArray drivers(Settlement s) {
+        Map<String, Integer> count = new TreeMap<>();
+        for (Townsperson p : s.people) {
+            for (String trait : TownWants.traits(s, p)) {
+                if (TownWants.table().basket(trait) != null) count.merge(trait, 1, Integer::sum);
+            }
+        }
+        JsonArray out = new JsonArray();
+        count.forEach((trait, n) -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("trait", trait);
+            o.addProperty("people", n);
+            JsonObject adds = new JsonObject();
+            TownWants.table().basket(trait).adds().forEach((good, portion) ->
+                    adds.addProperty(good, round(portion.perDay(), 3)));
+            o.add("adds", adds);
+            o.addProperty("scale", TownWants.table().basket(trait).scale());
+            out.add(o);
+        });
+        return out;
+    }
+
+    private static String lower(String s) {
+        return s.toLowerCase(Locale.ROOT);
+    }
+
+    private static double round(double v, int places) {
+        double f = Math.pow(10, places);
+        return Math.round(v * f) / f;
+    }
+}

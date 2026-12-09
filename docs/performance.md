@@ -131,3 +131,116 @@ a latency-critical activity; Dynamic FPS is off in tours), a client with no disp
 NeoForge's dialog, and Auto graphics no longer applies before models are baked (it crashed fresh first launches).
 Left as issues: MineTorio resource patches 8-13% of worldgen (#1392), Ars Nouveau's second sky pass (#1393), allocation
 leftovers (#1394), `processUnloads` chains (#1395), mods to try (#1396), Ian's content calls (#1397), G1 flags (#1450).
+
+**2 Dec 2026, third FPS pass (3823b55e; compiled, not measured: no boots that day).** Ian: "your primary objective is
+to improve FPS across all performance bands". The costs below hit every graphics profile, because they sit on the
+render thread or feed the GC whatever the settings. In the 30 Nov and 1 Dec JFRs the stutter was long G1 young pauses
+(20-30 ms median, up to 300 ms) with the old generation near full (5.5-6.4 GB live of 8 GB), so leaks and per-frame
+garbage count as well as CPU.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Star plasma drawn off the render thread (pixel-exact port; the render thread only uploads) | 22.5% render thread on 30 Nov; the 4-tick throttle left a spike every fourth tick | Exile Compat `COSMONAUTICS_STAR_PLASMA` |
+| Ars' second sky pass only while a Sky Weave block drew in the last second | a whole second sky render per frame (#1393) | Exile Compat `ARS_SKY_PASS_ON_DEMAND` |
+| Monster Expansion's two full-screen scene copies only while a distortion drew in the last second | two framebuffer blits per frame | `DistortionFboManager` |
+| A cloaked mob's shadow hidden per renderer | a reflective write to every renderer's shadow on every living render | `CloakedEffectInvisibilityEvents` |
+| Cloud deck mesh kept on the GPU, rebuilt only on change; bank cover counted per chunk | the whole deck rebuilt and uploaded every frame; the bank set rebuilt per chunk load | exile-wilderness `DeckBuffer`, `DeckFootprint` |
+| Celestisynth's animation layers on each player, not in static maps | every player seen, and their worlds, kept for the session | `CSAnimator` |
+| Townsfolk body drawn as cutout with its overlays | one draw and a translucent sort per person | exile-commons `FolkRenderer` |
+| Baked looks kept five minutes and their ids reused | a town re-baked in one frame when you turn round; render-type caches growing per bake | exile-core `LookBaker` |
+| Zombie townsfolk's wearer worked out once a tick | 6-8 registry lookups per zombie per frame | `ZombieFolkRenderer` |
+| Bench shelf and grid items only within 24 blocks; crates skip the rack renderer | up to 35 item draws per bench in view; a light read per crate per frame | `StumpRenderer`, `GearRackRenderer` |
+
+Left as issues: townsfolk, bench and HUD costs from the review (#1880), the ~370 exceptions a second (#1881),
+Cosmonautics' second overworld sky (#1882, Ian's call), a night stop for perf.json (#1883), and CelesTech's sky
+sprites (#1362, plan on the issue). Measure with #1332.
+
+**4 Dec 2026, fourth pass: server tick and client frame (compiled, not measured).** Ian: "let's figure out how we can
+improve tick rate, fps, and all the other performance metrics". Three read-only surveys (third-party server tick,
+third-party client render, our own tick and frame handlers) re-read the 30 Nov, 1201c and 1201e JFRs and the code; the
+machine sat at load ~100, so no tour ran. Decisions: DESIGN-CALLS § "The 8 GB client budget" items 31-33.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| `LocalSky.local` answered without the cache lock; darkness read once a second per chunk; chunk lat/lon kept per frame | a lock on every entity and block-entity tick; globe trig redone for every spawn, burn and brightness check every tick | exile-core `LocalSky` |
+| Snow Under Trees walks chunks every 8th tick at 8x the odds; Serene Seasons melt the same | 4-7% server | Exile Compat `SNOW_UNDER_TREES_BATCHED`, `SNOW_UNDER_TREES_MELT_BATCHED` |
+| Enhanced Celestials' lunar event kept for the tick on the server | 3.4-6.2% server (a year's schedule scanned per spawn check) | Exile Compat `LUNAR_EVENT_MEMO` |
+| Wither Reincarnated's flee goal searches only while a wither is loaded | ~2% server, billed to Sable and Butterflies | Exile Compat `WITHER_AVOID_GATE` |
+| Hotbar maps drawn one a tick, only where you stand | every carried map updated every tick, each pixel through the map inking | exile-wilderness `PlaceMaps` |
+| Redstone signal reads check needs-power only for a signal above 0 | a callback allocation and tag check on every block's every signal read | exile-core `SignalNeedsPowerMixin` |
+| Wire bundles with no extracting face return before the breaker | six signal reads per bundle per tick | exile-core `WireEnergy` |
+| River currents every other tick, twice the push; multiblock watcher reads packed positions | block and biome reads per swimmer per tick; a BlockPos per controller per block update | `Currents`, `MultiblockWatcher` |
+| Lightning rolls before the biome lookup | a biome read per player per tick | `BiomeLightning` |
+| Cloud deck rebuilt five times a second, its fade in 1/64ths | 65x65 cover noise, 4,096 quads and an upload every tick | exile-wilderness `CloudDeck` |
+| Townsfolk look worked out once per draw; worn meshes through the fast vertex path (positions and UVs pre-divided) | 3-5 `Looks.Who` per person per frame; 3-4x a player's vertices through the slow `addVertex` chain | exile-commons `FolkRenderer`, `FolkLayer`; exile-core `WornMesh` (#1880 items 2, 5) |
+| Bench shelf list, cell offsets and cell art cached; what blocks hold drawn within 24 blocks | a list, `float[2]`s and two atlas lookups per bench per frame; stall, post and store items to 64 blocks | `Shelf`, `StumpRenderer`, `PartRenderer` (#1880 item 4) |
+| Clothes layers, Immersive Armors piece ids and item-model textures kept | strings, ids and lists per worn piece per frame | `ClothesLayer`, `ImmersiveArmorsLooks`, `ItemModelLooks` (#1880 item 6) |
+| HUD right rows read once, skill-row text laid out on change, level banner built once, marks' values cached | repeated small work every frame | `HudPlate`, `SkillRows`, `LevelBanner`, `MarkRenderer` (#1880 item 7) |
+| Survey instruments read once a tick on the client; instrument faces' ids kept | 4-8 inventory and Curios walks per frame (compass bar, minimap, roll) | exile-core `Survey`, `InstrumentRoll` |
+| Curios builds each item's cache key once | a default stack and a component string per "is it worn" call (1.3% allocation) | Exile Compat `CURIOS_ITEM_KEY_CACHE` |
+
+Found and left: Species' `DisguiseTickContext.runQueuedTask` and Sable's `SubLevelInclusiveLevelEntityGetter.get` are
+wrappers that the profiles charge for other work (#1290's Species line is a misreading), and Cosmonautics' `StarNoise` is
+already off the render thread (`COSMONAUTICS_STAR_PLASMA`). Follow-ups are filed as issues: CelesTech's sky sprites need
+pooling, not a static buffer, because every star twinkles (#1362); Quark's per-event wrappers (#1394); Weather2 particle
+counts (Ian's call, #1397); Incendium's every-tick entity selectors; `jfr_hot.py` should skip wrapper frames; and the
+smaller own-code items. Measure the pass with #1332.
+
+## Chunk generation
+
+**7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**
+Read from `pack-run/perf-1204-before.jfr`, the `Worker-Main-*` threads (9,789 samples; 6,070 once Streams Reflowing's
+samples are taken out, since that mod is cut). The globe's noise on the ball (`SphereNoise.compute`) was 47% of worker
+time without Streams. Much of it re-read flat (2D) fields for a column it had just read: the aquifer's surface probe
+(`NoiseChunk.computePreliminarySurfaceLevel`, 16%) steps down a column eight blocks at a time past the chunk's flat
+cache and re-ran every 2D field at each step, and the climate sampler reads temperature and humidity at every biome
+height. Structure starts' `getBaseHeight` was 15%: each ask builds a one-column noise chunk and scans it.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Flat globe reads memoised per thread and column (exact: an entry answers only its own function instance and column) | the 2D fields and their warp re-run at every height of a column outside a chunk's caches | exile-wilderness `FlatMemo`, `SphereNoise`, `SphereShift` |
+| `getBaseHeight` answers kept per world noise, dropped when the globe replaces the router; `-Dexile.baseHeightCache=false` turns it off | a noise chunk and a column scan per repeated ask (jigsaw targets per candidate and turn, start corners, landmark floors) | exile-core `BaseHeights`, `BaseHeightCacheMixin` |
+| Play server writes regions with LZ4 | deflate on every chunk load and save | `pack/tools/play-server.sh` |
+
+What a flat read is: no vertical scale and a warp built only from flat shifts, constants and vanilla's pass-through
+wrappers (`FlatMemo.flat`). A chunk's copy of a function (mapAll) takes a new memo id, because its warp sits behind
+the chunk's flat cache, which snaps to quart corners. Features ran one chunk at a time through vanilla's worldgen queue
+(#1317: the next entry), and the other large shares were other mods' (Goety's wind shrine planner
+about 7%, Blueprint's and Lithostitched's biome-source layers about 7%).
+Measure it with #2691.
+
+**7 Dec 2026, chunk steps in parallel (#1317, road 1 done in our own code; compiled: no).** Vanilla 1.21.1 sends every
+generation step through `ChunkMap`'s one "worldgen" queue. Noise and biomes hand back futures that run on the worker
+pool, but structure starts, surface, carvers and features did their work in place, one chunk at a time, on whichever
+worker held the queue: in the Dec 4 run those four were about 47% of worker samples, and jstack during Chunky showed
+1 of 17 workers busy. Exile Core now runs them on the pool (`ParallelSteps`, `ParallelStepsMixin`): the step hands
+back an unfinished future, which frees the queue, and the chunk's task carries on when it completes, as it does after
+noise. Each step holds the chunks it writes while it runs (`WriteAreas`): its own chunk, and for features the 3x3 round
+it (Mojang's `blockStateWriteRadius`), so no two steps write one chunk at once; steps queue first come, first served
+per chunk, and nothing blocks a worker. Which steps run in parallel is `config/exile_core-worldgen.toml`'s
+`parallel_steps` (default all four; empty is vanilla). Loading saved chunks is untouched. The risk is another mod's
+worldgen code that kept state assuming one queue; what was checked: our own static worldgen state is concurrent or
+synchronized, Dynamic Trees' disc cache is a concurrent map with a synchronized generator, and Goety's wind shrine
+planner already runs on the noise workers. If new chunks crash or come out wrong, drop `features`, then
+`structure_starts`, from the list.
+
+**7 Dec 2026, fifth pass: resources and leftovers (not compiled, not measured).** Ian: "a resource and performance
+optimization passthrough". The machine sat at load ~290 (other tools' processes, not the game), so no build or tour
+ran. Each change below is a leftover named on an issue, with the cost it was filed against.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Incendium's 1-tick clock folded from ~11 whole-entity scans to 4 (same work per entity, moved into helper functions) | 3.3% server thread (#2257) | `datapacks/exile-world` `incendium:clocks/main` override, `exile_world:incendium/*` |
+| Each lunar event keeps one spawn multiplier per mob category | 2.7% server: an Optional, a map lookup and a boxed Double per spawn check (#2261 item 12) | Exile Compat `LUNAR_SPAWN_MULTIPLIER_MEMO` |
+| Sable's physics block properties written once per data read, not once per level loaded | ~20 identical 0.3-0.5 s passes at world load (#2261 item 13) | Exile Compat `SABLE_BLOCK_PROPERTIES_ONCE` |
+| Client Curios lookups by a stateless predicate go through Curios' per-tick cache | every slot walked per call, several times a frame, from Goety, Botania, CelesTech (#2261 item 14, #1394) | Exile Compat `CURIOS_PREDICATE_KEY_CACHE`, `CuriosPredicateKeys` |
+| Wire bundles keep a `BlockCapabilityCache` per own face and per network end | two uncached capability lookups per transfer (#2261 item 4, first half) | exile-core `WireEnergy` |
+| Monster Expansion's 29 long sounds (boss themes and the like) streamed: `stream` moved from the event, where Minecraft ignores it, onto each sound entry | each loaded fully decoded into sound memory at resource load | `monsterexpansion/sounds.json` (its misplaced `attenuation_distance` is #2724) |
+
+The Incendium override changes one thing: an entity summoned by a mob's init is first checked on the next tick instead
+of later in the same tick. Diff Incendium's `clocks/main.mcfunction` against ours on every Incendium update.
+
+Left, with reasons on their issues: the Quark/Zeta wrapper memo (#1394: each handler has its own wrapper function, so a
+per-function memo saves nothing; sharing wrappers across handlers needs every wrapper class checked first), Curios
+mirrors (#2261 item 1, dupe-sensitive), per-network wire versions (#2261
+item 4, second half) and the EntityTick dispatcher (#2261 item 7). Measure the pass with #1332.

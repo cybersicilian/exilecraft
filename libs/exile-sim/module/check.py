@@ -102,13 +102,19 @@ a.ok("turn", wid, n + 2, report)
 assert a.rows("my_seasons")[0]["events"] == second[0]["events"]
 for k in range(3, 13):
     a.ok("turn", wid, n + k, "")
+a.ok("do_deed", wid, "deed-1", order)  # retry after the eight-turn rewind window
+a.ok("turn", wid, n + 13, "")
+late_retry = a.rows("my_seasons")[0]["events"]
+a.ok("open", wid, n + 12)
+a.ok("turn", wid, n + 13, "")
+assert a.rows("my_seasons")[0]["events"] == late_retry, "an old deed was applied again"
 print("too old a save:", a.refused("open", wid, n))
 print("a save ahead of the ledger:", a.refused("open", wid, n + 99))
-a.ok("open", wid, n + 4)
+a.ok("open", wid, n + 5)
 
 # Someone else sees nothing and changes nothing.
 assert b.rows("my_worlds") == b.rows("my_ledgers") == b.rows("my_seasons") == []
-for reducer, *args in [("turn", wid, n + 5, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
+for reducer, *args in [("turn", wid, n + 6, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
     assert "no such world" in b.refused(reducer, *args)
 print("a slice from outside:", b.refused("run_slice", {"id": 0, "scheduled_at": {"Time": 0}, "world": wid})[:90])
 for table in ["world", "ground", "ledger", "season", "deed", "slice"]:
@@ -117,3 +123,45 @@ for table in ["world", "ground", "ledger", "season", "deed", "slice"]:
 b.ok("create_world", "wake", json.dumps(spec))  # the same name is another world
 assert b.rows("my_worlds")[0]["id"] != wid and len(a.rows("my_worlds")) == 1
 print("a second identity sees only its own world")
+
+# The gate (#1773): once a key is set, only an identity that shows it may make worlds.
+c, d = Caller(), Caller()
+assert "16 characters" in c.refused("set_gate", "short")
+c.ok("set_gate", "a-test-key-of-some-length")
+assert "someone else" in d.refused("set_gate", "d-wants-the-gate-for-itself")
+assert "not admitted" in d.refused("create_world", "gated", json.dumps(spec))
+assert "wrong key" in d.refused("admit", "not-the-key-at-all")
+d.ok("admit", "a-test-key-of-some-length")
+d.ok("create_world", "gated", json.dumps(spec))
+assert any(w["name"] == "gated" for w in d.rows("my_worlds"))
+print("the gate: refused without the key, let in with it")
+
+# The economy lives in the same database (one per server) and its new worlds pass the same gate.
+sample = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "view", "economy-sample.json")).read()
+name = json.loads(sample)["world"]
+e = Caller()
+assert "not admitted" in e.refused("econ_push", name, sample)
+e.ok("admit", "a-test-key-of-some-length")
+e.ok("econ_push", name, sample)
+e.ok("econ_beat", name, 1000)
+print("the economy: a new world refused without the key, pushed and beaten with it")
+
+# A trade with a station-step file works its acts (#2155): the smith's file makes ingots from ore at a forge and anvil.
+doc = json.loads(sample)
+doc["world"] = "steps"
+doc["items"] = {"minecraft:raw_iron": "ore", "minecraft:iron_ingot": "ingots"}
+doc["processes"] = [{
+    "family": "smithy", "skill": "exile_core:smithing", "station": "#exile_core:workroom/smithy", "tier": 1,
+    "product": {"item": "minecraft:iron_ingot", "count": 2},
+    "steps": [
+        {"id": "heat", "action": "fire", "part": "forge", "ticks": 60, "inputs": [{"item": "minecraft:raw_iron", "count": 2}]},
+        {"id": "draw", "action": "strike", "part": "anvil", "ticks": 10, "repeat": 4, "tool": "#c:tools/hammer"},
+        {"id": "take", "action": "take", "part": "anvil", "ticks": 20, "outputs": [{"item": "minecraft:iron_ingot", "count": 2}]}],
+}]
+e.ok("econ_push", "steps", json.dumps(doc))
+procs = [p for p in e.rows("econ_process") if p["trade"] == "smith"]
+assert len(procs) == 1, procs
+acts = json.loads(procs[-1]["acts"])
+assert [a["action"] for a in acts] == ["fire", "strike", "strike", "strike", "strike", "take"], acts
+assert acts[0]["inputs"] == {"ore": 2.0} and acts[-1]["outputs"] == {"ingots": 2.0}, acts
+print("station steps: the smith's step file laid out as acts for the simulation")

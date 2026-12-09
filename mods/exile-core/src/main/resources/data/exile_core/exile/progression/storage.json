@@ -87,18 +87,18 @@
     },
     {
       "id": "ae2:black_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:black_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -151,18 +151,18 @@
     },
     {
       "id": "ae2:blue_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:blue_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -207,18 +207,18 @@
     },
     {
       "id": "ae2:brown_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:brown_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -633,18 +633,18 @@
     },
     {
       "id": "ae2:cyan_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:cyan_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1067,18 +1067,18 @@
     },
     {
       "id": "ae2:gray_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:gray_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1123,18 +1123,18 @@
     },
     {
       "id": "ae2:green_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:green_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1300,18 +1300,18 @@
     },
     {
       "id": "ae2:light_blue_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:light_blue_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1364,18 +1364,18 @@
     },
     {
       "id": "ae2:light_gray_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:light_gray_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1428,18 +1428,18 @@
     },
     {
       "id": "ae2:lime_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:lime_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1500,18 +1500,18 @@
     },
     {
       "id": "ae2:magenta_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:magenta_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1603,7 +1603,7 @@
     {
       "id": "ae2:molecular_assembler",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1619,7 +1619,7 @@
     {
       "id": "ae2:mysterious_cube",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "ae2:name_press",
@@ -1703,18 +1703,18 @@
     },
     {
       "id": "ae2:orange_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:orange_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1798,18 +1798,18 @@
     },
     {
       "id": "ae2:pink_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:pink_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1953,18 +1953,18 @@
     },
     {
       "id": "ae2:purple_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:purple_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -2168,18 +2168,18 @@
     },
     {
       "id": "ae2:red_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:red_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -2632,18 +2632,18 @@
     },
     {
       "id": "ae2:white_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:white_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -2733,18 +2733,18 @@
     },
     {
       "id": "ae2:yellow_lumen_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "ae2:yellow_paint_ball",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -2843,6 +2843,16 @@
       "id": "exile_core:factory_wall",
       "act": 9,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:letter_bundle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:listening_shelf",
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "exile_core:munitions_rack",
@@ -3175,7 +3185,7 @@
     },
     {
       "id": "extendedae:ex_interface",
-      "act": 7,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -3209,7 +3219,7 @@
     },
     {
       "id": "extendedae:ex_pattern_provider",
-      "act": 7,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -3277,7 +3287,7 @@
     },
     {
       "id": "extendedae:machine_frame",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
       "level": 55,
@@ -3362,10 +3372,10 @@
     },
     {
       "id": "extendedae:precise_export_bus",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -3434,10 +3444,10 @@
     },
     {
       "id": "extendedae:vacuum_interface",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "engineering",
-      "level": 55,
+      "level": 65,
       "station": "exile:engineering_bench"
     },
     {
@@ -3528,18 +3538,18 @@
     },
     {
       "id": "megacells:bulk_cell_component",
-      "act": 8,
+      "act": 9,
       "change": "recipe",
       "skill": "engineering",
-      "level": 55,
+      "level": 65,
       "station": "exile:engineering_bench"
     },
     {
       "id": "megacells:bulk_item_cell",
-      "act": 8,
+      "act": 9,
       "change": "recipe",
       "skill": "engineering",
-      "level": 55,
+      "level": 65,
       "station": "exile:engineering_bench"
     },
     {
@@ -4213,7 +4223,7 @@
     {
       "id": "sophisticatedbackpacks:backpack",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 5,
       "station": "exile:loom"
@@ -4279,7 +4289,7 @@
     {
       "id": "sophisticatedbackpacks:crafting_upgrade",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 5,
       "station": "exile:loom"
@@ -4423,7 +4433,7 @@
     {
       "id": "sophisticatedbackpacks:smoking_upgrade",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 5,
       "station": "exile:loom"
@@ -4588,7 +4598,7 @@
     {
       "id": "storagedrawers:acacia_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4596,7 +4606,7 @@
     {
       "id": "storagedrawers:acacia_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4604,7 +4614,7 @@
     {
       "id": "storagedrawers:acacia_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4612,7 +4622,7 @@
     {
       "id": "storagedrawers:acacia_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4620,7 +4630,7 @@
     {
       "id": "storagedrawers:acacia_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4628,7 +4638,7 @@
     {
       "id": "storagedrawers:acacia_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4643,16 +4653,16 @@
     },
     {
       "id": "storagedrawers:balance_fill_upgrade",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:bamboo_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4660,7 +4670,7 @@
     {
       "id": "storagedrawers:bamboo_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4668,7 +4678,7 @@
     {
       "id": "storagedrawers:bamboo_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4676,7 +4686,7 @@
     {
       "id": "storagedrawers:bamboo_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4684,7 +4694,7 @@
     {
       "id": "storagedrawers:bamboo_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4692,7 +4702,7 @@
     {
       "id": "storagedrawers:bamboo_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4708,7 +4718,7 @@
     {
       "id": "storagedrawers:birch_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4716,7 +4726,7 @@
     {
       "id": "storagedrawers:birch_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4724,7 +4734,7 @@
     {
       "id": "storagedrawers:birch_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4732,7 +4742,7 @@
     {
       "id": "storagedrawers:birch_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4740,7 +4750,7 @@
     {
       "id": "storagedrawers:birch_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4748,7 +4758,7 @@
     {
       "id": "storagedrawers:birch_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4764,7 +4774,7 @@
     {
       "id": "storagedrawers:cherry_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4772,7 +4782,7 @@
     {
       "id": "storagedrawers:cherry_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4780,7 +4790,7 @@
     {
       "id": "storagedrawers:cherry_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4788,7 +4798,7 @@
     {
       "id": "storagedrawers:cherry_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4796,7 +4806,7 @@
     {
       "id": "storagedrawers:cherry_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4804,7 +4814,7 @@
     {
       "id": "storagedrawers:cherry_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4893,64 +4903,64 @@
     },
     {
       "id": "storagedrawers:crimson_full_drawers_1",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_full_drawers_2",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_full_drawers_4",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_half_drawers_1",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_half_drawers_2",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_half_drawers_4",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:crimson_trim",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:dark_oak_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4958,7 +4968,7 @@
     {
       "id": "storagedrawers:dark_oak_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4966,7 +4976,7 @@
     {
       "id": "storagedrawers:dark_oak_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4974,7 +4984,7 @@
     {
       "id": "storagedrawers:dark_oak_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4982,7 +4992,7 @@
     {
       "id": "storagedrawers:dark_oak_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -4990,7 +5000,7 @@
     {
       "id": "storagedrawers:dark_oak_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5191,7 +5201,7 @@
     {
       "id": "storagedrawers:jungle_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5199,7 +5209,7 @@
     {
       "id": "storagedrawers:jungle_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5207,7 +5217,7 @@
     {
       "id": "storagedrawers:jungle_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5215,7 +5225,7 @@
     {
       "id": "storagedrawers:jungle_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5223,7 +5233,7 @@
     {
       "id": "storagedrawers:jungle_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5231,7 +5241,7 @@
     {
       "id": "storagedrawers:jungle_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5246,10 +5256,10 @@
     },
     {
       "id": "storagedrawers:keybutton_concealment",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -5410,7 +5420,7 @@
     {
       "id": "storagedrawers:mangrove_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5418,7 +5428,7 @@
     {
       "id": "storagedrawers:mangrove_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5426,7 +5436,7 @@
     {
       "id": "storagedrawers:mangrove_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5434,7 +5444,7 @@
     {
       "id": "storagedrawers:mangrove_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5442,7 +5452,7 @@
     {
       "id": "storagedrawers:mangrove_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5450,7 +5460,7 @@
     {
       "id": "storagedrawers:mangrove_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5696,7 +5706,7 @@
     {
       "id": "storagedrawers:oak_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5704,7 +5714,7 @@
     {
       "id": "storagedrawers:oak_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5712,7 +5722,7 @@
     {
       "id": "storagedrawers:oak_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5720,7 +5730,7 @@
     {
       "id": "storagedrawers:oak_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5728,7 +5738,7 @@
     {
       "id": "storagedrawers:oak_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5736,7 +5746,7 @@
     {
       "id": "storagedrawers:oak_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5874,16 +5884,16 @@
     },
     {
       "id": "storagedrawers:shroud_key",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:spruce_full_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5891,7 +5901,7 @@
     {
       "id": "storagedrawers:spruce_full_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5899,7 +5909,7 @@
     {
       "id": "storagedrawers:spruce_full_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5907,7 +5917,7 @@
     {
       "id": "storagedrawers:spruce_half_drawers_1",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5915,7 +5925,7 @@
     {
       "id": "storagedrawers:spruce_half_drawers_2",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5923,7 +5933,7 @@
     {
       "id": "storagedrawers:spruce_half_drawers_4",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 15,
       "station": "exile:carpentry_bench"
@@ -5987,169 +5997,59 @@
     },
     {
       "id": "storagedrawers:warped_full_drawers_1",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_full_drawers_2",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_full_drawers_4",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_half_drawers_1",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_half_drawers_2",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_half_drawers_4",
-      "act": 1,
-      "change": "hook",
+      "act": 4,
+      "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "storagedrawers:warped_trim",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 22,
       "station": "exile:carpentry_bench"
-    },
-    {
-      "id": "toms_storage:adv_wireless_terminal",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:basic_inventory_hopper",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:crafting_terminal",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:filing_cabinet",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_cable",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_cable_connector",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_cable_connector_framed",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_cable_framed",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_configurator",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_connector",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_interface",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:inventory_proxy",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:item_filter",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:level_emitter",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:open_crate",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:paint_kit",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:painted_trim",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:polymorphic_item_filter",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:storage_terminal",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:tag_item_filter",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:trim",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "toms_storage:wireless_terminal",
-      "act": 0,
-      "change": "hide"
     }
   ]
 }

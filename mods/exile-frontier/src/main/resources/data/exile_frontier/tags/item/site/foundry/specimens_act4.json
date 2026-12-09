@@ -853,6 +853,18 @@
       "required": false
     },
     {
+      "id": "hexalia:bottled_moth_black",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth_blue",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth_pink",
+      "required": false
+    },
+    {
       "id": "mowziesmobs:glowing_jelly",
       "required": false
     },

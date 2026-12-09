@@ -27,12 +27,14 @@ import org.slf4j.Logger;
  * that hides, so {@code mixin.unload.RegisterEventUnloadMixin} refuses these ids at NeoForge's {@code RegisterEvent}.
  *
  * <p>Read once, at the first registration, from {@code config/exile_compat/unload.json}:
- * <pre>{"enabled": ["tfmg", ...], "cut": {"tfmg": ["path", ...], ...}, "crops": ["mysticalagriculture:zombie", ...]}</pre>
+ * <pre>{"enabled": ["tfmg", ...], "keep": ["tfmg:path", ...], "cut": {"tfmg": ["path", ...], ...},
+ *  "crops": ["mysticalagriculture:zombie", ...]}</pre>
  * {@code cut} and {@code crops} are generated from the ledger by {@code tools/progression/unload.py}; {@code enabled}
- * is kept by hand and survives regeneration.
- * A namespace is pruned only once it is listed in {@code enabled}: a mod whose own code reaches a refused id (a block
- * entity type naming the block, a block item, a creative tab) crashes at start-up, so each mod goes in after a boot
- * shows it starts without them. Without the file nothing is refused.
+ * and {@code keep} are kept by hand and survive regeneration.
+ * A namespace is pruned only once it is listed in {@code enabled}. A mod whose own code reaches a refused id (a block
+ * entity type naming the block, a block item, a creative tab) fails with "Trying to access unbound value", so such ids
+ * go in {@code keep}: they stay registered, still cut from recipes and hidden (#1297). {@link CutAudit} finds them in
+ * one run instead of a boot per id. Without the file nothing is refused.
  */
 public final class CutIds {
     public static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("exile_compat/unload.json");
@@ -42,14 +44,22 @@ public final class CutIds {
 
     private CutIds() {}
 
-    /** True when {@code id} is a cut block or item of an enabled namespace; counts each refusal. */
+    /**
+     * True when {@code id} is a cut block or item of an enabled namespace; counts each refusal. Under {@link CutAudit}
+     * nothing is refused, so the audit sees which of them the mods' own code reaches.
+     */
     public static boolean refuse(ResourceKey<? extends Registry<?>> registry, ResourceLocation id) {
-        if (!registry.equals(Registries.BLOCK) && !registry.equals(Registries.ITEM)) return false;
-        Set<String> paths = cut().get(id.getNamespace());
-        if (paths == null || !paths.contains(id.getPath())) return false;
+        if (CutAudit.on() || !isCut(registry, id)) return false;
         int n = REFUSED.incrementAndGet();
         if (n == 1 || n % 500 == 0) LOG.info("Exile Compat: {} cut ids left unregistered so far ({})", n, FILE);
         return true;
+    }
+
+    /** Whether {@code id} is a block or item that pruning leaves unregistered (enabled, cut and not kept). */
+    public static boolean isCut(ResourceKey<? extends Registry<?>> registry, ResourceLocation id) {
+        if (!registry.equals(Registries.BLOCK) && !registry.equals(Registries.ITEM)) return false;
+        Set<String> paths = cut().get(id.getNamespace());
+        return paths != null && paths.contains(id.getPath());
     }
 
     /** Whether a namespace is pruned (for hooks that remove whole entries, as {@link CutCrops} does). */
@@ -77,7 +87,7 @@ public final class CutIds {
         return t;
     }
 
-    /** The enabled namespaces' cut paths, and the cut crops. */
+    /** The enabled namespaces' cut paths less the kept ones, and the cut crops. */
     record Table(Map<String, Set<String>> cut, Set<ResourceLocation> crops) {
         static final Table EMPTY = new Table(Map.of(), Set.of());
     }
@@ -96,8 +106,15 @@ public final class CutIds {
                 if (table.has(ns)) for (JsonElement e : table.getAsJsonArray(ns)) paths.add(e.getAsString());
                 out.put(ns, paths);
             }
+            int kept = 0;
+            if (root.has("keep")) for (JsonElement e : root.getAsJsonArray("keep")) {
+                ResourceLocation id = ResourceLocation.parse(e.getAsString());
+                Set<String> paths = out.get(id.getNamespace());
+                if (paths != null && paths.remove(id.getPath())) kept++;
+            }
             if (root.has("crops")) for (JsonElement e : root.getAsJsonArray("crops")) crops.add(ResourceLocation.parse(e.getAsString()));
-            LOG.info("Exile Compat: pruning cut ids of {} namespaces: {}", out.size(), enabled);
+            LOG.info("Exile Compat: pruning cut ids of {} namespaces ({} kept registered{}): {}", out.size(), kept,
+                    CutAudit.on() ? "; audit on, nothing refused" : "", enabled);
         } catch (IOException | RuntimeException e) {
             LOG.warn("Exile Compat: could not read {}; nothing is pruned", file, e);
             return Table.EMPTY;

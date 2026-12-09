@@ -47,6 +47,14 @@ public final class NightLines {
         return r -> roller = r;
     }
 
+    /**
+     * One roll of Tide's tables with {@code params} (fishing context: origin, tool, optional angler), or nothing
+     * without Tide. Other unattended traps share it (the fish weir, #2354); they take from {@link TrapWater} themselves.
+     */
+    public static List<ItemStack> roll(LootParams params) {
+        return roller.apply(params);
+    }
+
     /** Whether {@code stack} is a rod a holder takes. */
     public static boolean isRod(ItemStack stack) {
         return stack.getItem() instanceof FishingRodItem || stack.is(RODS);

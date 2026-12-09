@@ -1,0 +1,57 @@
+{
+ "_doc": "The Tolling Ring's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): hot sparks off struck bell bronze, the toll's peal running out in rings, bronze and verdigris flakes shaken loose, shards of a broken bell, and the dust of an old bell tower. Each is exile_frontier:tolling_ring/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/tolling_ring/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/tolling_ring.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["tolling_ring", "tolling_bell"],
+ "particles": {
+  "spark": {
+   "_doc": "A spark off struck bronze: white-hot, it cools to orange as it falls.",
+   "replaces": ["minecraft:electric_spark"],
+   "frames": 4, "pick": "age", "life": [6, 14], "size": [0.06, 0.1],
+   "tint": ["ffffff", "ffffff", "ffb070"], "gravity": 0.02, "friction": 0.9, "glow": true
+  },
+  "peal": {
+   "_doc": "The toll made visible: a ring of light that widens, thins and breaks as the sound runs out.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 3, "pick": "age", "life": [10, 16], "size": [0.12, 0.18],
+   "scale": [0.4, 1.0, 1.5], "alpha": [1, 0.8, 0], "friction": 0.86, "glow": true
+  },
+  "flake": {
+   "_doc": "Bronze and verdigris flakes shaken off by the stroke, drifting down.",
+   "replaces": ["minecraft:dust"],
+   "frames": 4, "pick": "random", "life": [30, 60], "size": [0.03, 0.05],
+   "gravity": 0.004, "friction": 0.98, "spin": 0.15
+  },
+  "shard": {
+   "_doc": "A shard of bell: green weathered outside, bright bronze at the break; it tumbles and lands.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:raw_copper_block\"}"],
+   "frames": 4, "pick": "random", "life": [30, 60], "size": [0.06, 0.1],
+   "gravity": 0.04, "friction": 0.98, "spin": 0.25, "collide": true
+  },
+  "dust": {
+   "_doc": "Old bell-tower dust and grit, knocked loose as the crown comes apart.",
+   "replaces": ["minecraft:poof"],
+   "frames": 4, "pick": "age", "life": [10, 24], "size": [0.2, 0.3],
+   "scale": [0.8, 1.1, 1.3], "alpha": [0.9, 0.8, 0], "friction": 0.9, "gravity": -0.002
+  },
+  "mark": {
+   "_doc": "Its ground tells (the toll's ring round each player: jump): a bronze ripple lying flat on the ground, lit and seen from afar, that cools as the toll nears.",
+   "frames": 3, "pick": "age", "life": [10, 20], "size": [0.14, 0.18],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "strike": {
+   "_doc": "Where the Ring itself will come down (the crown drop's circle, the swoop's lane): a Resonance-white ripple lying flat on the ground, so its own body's blows read apart from the toll's bronze rings.",
+   "frames": 3, "pick": "age", "life": [10, 20], "size": [0.16, 0.2],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "line": {
+   "_doc": "The toll line (#2592): blue-white sparks on the ground every 1.5 blocks round the anchor, drawn again every 10 ticks; past them the Peal takes you, on the ground or off it. A burst of them marks a Peal's hit. Sprites: the spark's for now, tinted (art in the follow-up).",
+   "frames": 4, "pick": "flicker", "life": [10, 14], "size": [0.08, 0.12],
+   "tint": ["ffffff", "cfe8ff", "7fb8ff"], "friction": 0.8, "glow": true, "far": true
+  },
+  "star": {
+   "_doc": "A star's trail across the night sky, one with each of the Last Hour's strokes and a long one at its death (StarStreak): white at the head, cooling to blue as the tail thins. Sprites: the spark's for now, tinted (art in the follow-up).",
+   "frames": 4, "pick": "age", "life": [12, 20], "size": [0.5, 0.8],
+   "scale": [1.0, 0.7, 0.3], "alpha": [1, 0.8, 0], "tint": ["ffffff", "e8f2ff", "9fc4ff"], "friction": 0.9,
+   "glow": true, "far": true
+  }
+ }
+}

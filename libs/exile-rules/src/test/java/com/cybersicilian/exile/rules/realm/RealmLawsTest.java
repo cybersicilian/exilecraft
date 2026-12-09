@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm;
 
+import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -31,6 +32,33 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Laws the review of #1419 pinned: sides never allied, coins never made, everyone named. */
 class RealmLawsTest {
     @Test
+    void foundingCouplesAndParentageMatch() {
+        for (int seed = 0; seed < 20; seed++) {
+            List<Person> people = RealmFixture.setup(seed, 40).genesis().people();
+            Map<PersonId, Person> byId = new HashMap<>();
+            people.forEach(p -> byId.put(p.id(), p));
+            long couples = 0;
+            for (Person p : people) {
+                if (p.spouse().isPresent()) {
+                    Person spouse = byId.get(p.spouse().orElseThrow());
+                    assertNotNull(spouse);
+                    assertEquals(Optional.of(p.id()), spouse.spouse());
+                    assertNotEquals(p.sex(), spouse.sex());
+                    couples++;
+                }
+                if (p.mother().isPresent()) {
+                    Person mother = byId.get(p.mother().orElseThrow());
+                    Person father = byId.get(p.father().orElseThrow());
+                    assertEquals(Person.Sex.FEMALE, mother.sex());
+                    assertEquals(Person.Sex.MALE, father.sex());
+                    assertEquals(Optional.of(father.id()), mother.spouse());
+                }
+            }
+            assertEquals(24, couples);
+        }
+    }
+
+    @Test
     void aDefendersAllyBoundToAnAttackersAllyStaysHome() {
         Hand h = new Hand(config(1), 4);
         HouseId a = h.house(SETTLER);
@@ -47,6 +75,8 @@ class RealmLawsTest {
         h.pacts.add(new Pact(a, allyA, Pact.Kind.ALLIANCE, until, false));
         h.pacts.add(new Pact(d, allyD, Pact.Kind.ALLIANCE, until, false));
         h.pacts.add(new Pact(allyA, allyD, Pact.Kind.ALLIANCE, until, false));
+        // A player's war needs a reason (docs/plans/ck3-layer.md): here a claim on the goal.
+        h.claims.add(new Claim(a, goal.id(), Claim.Kind.LOST, 1, Hand.TURN - 1, Cause.GENESIS));
         WorldView w = h.world();
         w = new WorldView(w.lands(), w.towns(), w.ties(), w.fought(), w.shocks(),
                 List.of(new PlayerOrder(a, PlayerOrder.Kind.DECLARE, goal.id().v())));

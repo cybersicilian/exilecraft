@@ -88,6 +88,9 @@ public final class ReeveData extends SavedData {
             CompoundTag g = new CompoundTag();
             a.givers.forEach((who, n) -> g.putInt(who.toString(), n));
             if (!g.isEmpty()) t.put("givers", g);
+            ListTag takers = new ListTag();
+            a.takers.forEach(who -> takers.add(StringTag.valueOf(who.toString())));
+            if (!takers.isEmpty()) t.put("takers", takers);
             list.add(t);
         }
         tag.put("asks", list);
@@ -112,6 +115,7 @@ public final class ReeveData extends SavedData {
             a.delivered = t.getInt("delivered");
             CompoundTag g = t.getCompound("givers");
             for (String k : g.getAllKeys()) a.givers.put(UUID.fromString(k), g.getInt(k));
+            for (Tag who : t.getList("takers", Tag.TAG_STRING)) a.takers.add(UUID.fromString(who.getAsString()));
             d.asks.add(a);
         }
         for (Tag m : tag.getList("met", Tag.TAG_STRING)) d.met.add(m.getAsString());

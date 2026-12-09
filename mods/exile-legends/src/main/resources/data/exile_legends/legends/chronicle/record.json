@@ -13,6 +13,7 @@
   "record_village_founded": "{who} founded {place} with {count} others who were done with wandering.",
   "record_left_for_foundry": "{who} left {from} for the Foundry and did not write again.",
   "record_died": "{who}, {role}, died {how}.",
+  "record_einhar_buried": "Einhar, the order's last woodward, was buried under the first oak he planted, beside the Foundry road; the order named the wood for him: {place}.",
   "record_foundry_sealed": "the last {count} of the order went down into the Foundry and sealed the doors behind them.",
   "record_town_remembered": "the folk of {town} still name {who} as the one who founded it."
 }

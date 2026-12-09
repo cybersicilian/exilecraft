@@ -24,8 +24,9 @@ import org.joml.Matrix4f;
 /**
  * Draws anything in a book's hand: a scene (a creature, a plant, a block) is rendered offscreen as usual, then laid on
  * the page as a pencil sketch by the {@code exile_core:sketch} shader (outline and creases from edges, shading from
- * cross-hatching, graphite grain). Only ink reaches the page, so the paper shows through. Used by the Ledger's Bestiary;
- * any page with a picture can use it.
+ * cross-hatching, graphite grain), over as much watercolour of its own colours as the caller asks for (a bestiary page
+ * paints more of its creature the more it has been studied). Only ink and paint reach the page, so the paper shows
+ * through. Used by the Ledger's Bestiary; any page with a picture can use it.
  *
  * <p>The scene draws at its real screen position into a window-sized buffer, so it needs no projection of its own and
  * scissoring still works. If the shader failed to load, the scene is drawn plainly.
@@ -55,15 +56,22 @@ public final class SketchFrame {
 
     /** {@link #draw(GuiGraphics, int, int, int, int, int, float, Consumer)} at the GUI's own size. */
     public static void draw(GuiGraphics g, int x, int y, int w, int h, int ink, Consumer<GuiGraphics> scene) {
-        draw(g, x, y, w, h, ink, 1f, scene);
+        draw(g, x, y, w, h, ink, 1f, 0f, scene);
+    }
+
+    /** {@link #draw(GuiGraphics, int, int, int, int, int, float, float, Consumer)} in pencil alone. */
+    public static void draw(GuiGraphics g, int x, int y, int w, int h, int ink, float pen, Consumer<GuiGraphics> scene) {
+        draw(g, x, y, w, h, ink, pen, 0f, scene);
     }
 
     /**
      * Draws {@code scene} inside the box at ({@code x}, {@code y}), {@code w} by {@code h} GUI pixels, as a sketch in
      * {@code ink} (ARGB). The scene draws with {@code g} as it would on the page; the box is in the pose's units, which
      * must be unscaled GUI pixels. {@code pen} widens the hatching for a page drawn enlarged (the Ledger's book scale).
+     * {@code wash}, 0 to 1, is how much of the scene is painted in watercolour under the pencil: 0 a bare sketch, then a
+     * few pale blotches, then more of it, truer and deeper, until 1 paints it all.
      */
-    public static void draw(GuiGraphics g, int x, int y, int w, int h, int ink, float pen, Consumer<GuiGraphics> scene) {
+    public static void draw(GuiGraphics g, int x, int y, int w, int h, int ink, float pen, float wash, Consumer<GuiGraphics> scene) {
         ShaderInstance sketch = shader;
         Minecraft mc = Minecraft.getInstance();
         if (sketch == null) {
@@ -82,7 +90,7 @@ public final class SketchFrame {
         } finally {
             mc.getMainRenderTarget().bindWrite(true);
         }
-        blit(g, sketch, target, window, x, y, w, h, ink, pen);
+        blit(g, sketch, target, window, x, y, w, h, ink, pen, wash);
     }
 
     private static RenderTarget canvas(int width, int height) {
@@ -96,7 +104,8 @@ public final class SketchFrame {
         return c;
     }
 
-    private static void blit(GuiGraphics g, ShaderInstance sketch, RenderTarget target, Window window, int x, int y, int w, int h, int ink, float pen) {
+    private static void blit(GuiGraphics g, ShaderInstance sketch, RenderTarget target, Window window, int x, int y, int w, int h, int ink, float pen,
+            float wash) {
         double scale = window.getGuiScale();
         float u0 = (float) (x * scale / target.width), u1 = (float) ((x + w) * scale / target.width);
         float v0 = 1f - (float) (y * scale / target.height), v1 = 1f - (float) ((y + h) * scale / target.height);
@@ -106,6 +115,7 @@ public final class SketchFrame {
         sketch.safeGetUniform("Spacing").set((float) (SPACING * scale * pen));
         sketch.safeGetUniform("InkColor").set((ink >> 16 & 0xFF) / 255f, (ink >> 8 & 0xFF) / 255f, (ink & 0xFF) / 255f,
                 (ink >>> 24) / 255f);
+        sketch.safeGetUniform("Wash").set(Math.max(0f, Math.min(1f, wash)));
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableDepthTest();

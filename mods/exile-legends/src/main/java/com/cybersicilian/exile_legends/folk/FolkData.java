@@ -44,6 +44,7 @@ public final class FolkData extends SavedData {
             t.putUUID("id", f.id);
             if (f.town != null) t.putUUID("town", f.town);
             t.putString("name", f.name);
+            if (!f.family.isEmpty()) t.putString("family", f.family);
             ListTag traits = new ListTag();
             f.traits.forEach(s -> traits.add(StringTag.valueOf(s)));
             t.put("traits", traits);
@@ -83,6 +84,7 @@ public final class FolkData extends SavedData {
             if (f.looming != null) t.put("looming", saveLooming(f.looming));
             if (f.breaking != null) t.put("breaking", saveBreaking(f.breaking));
             if (f.moves > 0) t.putInt("moves", f.moves);
+            if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
             list.add(t);
         }
         tag.put("folk", list);
@@ -147,6 +149,7 @@ public final class FolkData extends SavedData {
         for (Tag raw : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             Folk f = new Folk(t.getUUID("id"), t.hasUUID("town") ? t.getUUID("town") : null, t.getString("name"));
+            f.family = t.getString("family");   // "" for folk named before #2516: no family passes from them
             for (Tag s : t.getList("traits", Tag.TAG_STRING)) f.traits.add(s.getAsString());
             CompoundTag l = t.getCompound("likes");
             f.likes = new Likes(l.getString("material"), l.getString("materialName"), l.getString("food"),
@@ -168,6 +171,7 @@ public final class FolkData extends SavedData {
             if (t.contains("looming", Tag.TAG_COMPOUND)) f.looming = loadLooming(t.getCompound("looming"));
             if (t.contains("breaking", Tag.TAG_COMPOUND)) f.breaking = loadBreaking(t.getCompound("breaking"));
             f.moves = t.getInt("moves");
+            f.words = WordHooks.load(t.getList("words", Tag.TAG_COMPOUND));
             d.folk.put(f.id, f);
         }
         for (Tag raw : tag.getList("letters", Tag.TAG_COMPOUND)) {

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "tag": "exile_command:district_tools/mine",
+      "rank": 10
+    },
+    {
+      "tag": "c:tools/pickaxe",
+      "rank": 5
+    }
+  ],
+  "tiers": [
+    "minecraft:stone",
+    "minecraft:iron_ore",
+    "minecraft:diamond_ore",
+    "minecraft:obsidian"
+  ]
+}

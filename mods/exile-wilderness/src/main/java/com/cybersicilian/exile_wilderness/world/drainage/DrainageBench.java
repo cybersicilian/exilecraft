@@ -12,11 +12,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * {@code /exile_wilderness drainage bench [cells]} (op 2): the plan's terrain read, plain against column-cached
- * ({@link LandSurface#forThread}), on the same cells of the running overworld, one thread each: time a cell, how often
- * they differ (they do where a {@code flat_cache} hides a y, which the cached read takes as chunk fill does), and how
- * far each strays from the real ground ({@code baseHeight}), which is what says whether the cached read is the better
- * one. Reports to the caller and the log ({@code [bench]}).
+ * {@code /exile_wilderness drainage bench [cells]} (op 2): the plan's terrain read, the point density bisected to the
+ * block ({@link LandSurface#pointSurface}, before #1619) against the noise cells' corners interpolated as chunk fill
+ * does ({@link LandSurface#surface}), both column-cached ({@link LandSurface#forThread}), on the same cells of the
+ * running overworld, one thread: time a cell, how often they differ, and how far each strays from the real ground
+ * ({@code baseHeight}), which is what says which reading is the better one. Reports to the caller and the log
+ * ({@code [bench]}).
  */
 final class DrainageBench {
     private static final int WARM = 100;
@@ -51,11 +52,11 @@ final class DrainageBench {
         }, "Exile Wilderness drainage bench");
         t.setDaemon(true);
         t.start();
-        src.sendSuccess(() -> Component.literal("Drainage bench: reading " + cells + " cells twice, plain then cached..."), false);
+        src.sendSuccess(() -> Component.literal("Drainage bench: reading " + cells + " cells twice, by points then by corners..."), false);
         return cells;
     }
 
-    private static String bench(LandSurface plain, int radius, int cells) {
+    private static String bench(LandSurface land, int radius, int cells) {
         int[] xs = new int[cells];
         int[] zs = new int[cells];
         Random random = new Random(1637);
@@ -65,56 +66,50 @@ final class DrainageBench {
             xs[i] = Math.floorDiv((int) (r * Math.cos(a)), CELL) * CELL + CELL / 2;
             zs[i] = Math.floorDiv((int) (r * Math.sin(a)), CELL) * CELL + CELL / 2;
         }
-        LandSurface cached = plain.forThread();
+        LandSurface read = land.forThread();
         for (int i = 0; i < Math.min(WARM, cells); i++) {
-            plain.surface(xs[i], zs[i]);
-            cached.surface(xs[i], zs[i]);
+            read.pointSurface(xs[i], zs[i]);
+            read.surface(xs[i], zs[i]);
         }
         // Interleaved in blocks, so the machine's load (other games, builds) falls on both alike.
-        long plainNs = 0;
-        long cachedNs = 0;
+        long pointNs = 0;
+        long cornerNs = 0;
         int heightOff = 0;
         int heightFar = 0;
-        int rainOff = 0;
-        Stray plainStray = new Stray();
-        Stray cachedStray = new Stray();
+        Stray pointStray = new Stray();
+        Stray cornerStray = new Stray();
         for (int from = 0; from < cells; from += BLOCK) {
             int to = Math.min(cells, from + BLOCK);
-            int[] heights = new int[to - from];
-            float[] rain = new float[to - from];
-            int[] cachedHeights = new int[to - from];
+            int[] points = new int[to - from];
+            int[] corners = new int[to - from];
             long t0 = System.nanoTime();
             for (int i = from; i < to; i++) {
-                heights[i - from] = plain.surface(xs[i], zs[i]);
-                rain[i - from] = plain.rain(xs[i], zs[i]);
+                points[i - from] = read.pointSurface(xs[i], zs[i]);
             }
             long t1 = System.nanoTime();
             for (int i = from; i < to; i++) {
-                cachedHeights[i - from] = cached.surface(xs[i], zs[i]);
-                if (cached.rain(xs[i], zs[i]) != rain[i - from]) {
-                    rainOff++;
-                }
+                corners[i - from] = read.surface(xs[i], zs[i]);
             }
             long t2 = System.nanoTime();
-            plainNs += t1 - t0;
-            cachedNs += t2 - t1;
+            pointNs += t1 - t0;
+            cornerNs += t2 - t1;
             for (int i = from; i < to; i++) {
-                int off = Math.abs(cachedHeights[i - from] - heights[i - from]);
+                int off = Math.abs(corners[i - from] - points[i - from]);
                 heightOff += off > 0 ? 1 : 0;
                 heightFar += off > 1 ? 1 : 0;
                 if (i < TRUTH) {
-                    int truth = plain.baseHeight(xs[i], zs[i]);
-                    plainStray.add(heights[i - from] - truth);
-                    cachedStray.add(cachedHeights[i - from] - truth);
+                    int truth = land.baseHeight(xs[i], zs[i]);
+                    pointStray.add(points[i - from] - truth);
+                    cornerStray.add(corners[i - from] - truth);
                 }
             }
         }
-        double plainMs = plainNs / 1e6 / cells;
-        double cachedMs = cachedNs / 1e6 / cells;
-        return String.format("Drainage bench: %d cells; plain %.3f ms a cell, column-cached %.3f ms (%.1fx); "
-                        + "%d heights differ (%d by more than a block) and %d rains differ; from the real ground over %d "
-                        + "cells plain strays %s, cached %s.", cells, plainMs, cachedMs,
-                plainMs / Math.max(1e-9, cachedMs), heightOff, heightFar, rainOff, plainStray.n, plainStray, cachedStray);
+        double pointMs = pointNs / 1e6 / cells;
+        double cornerMs = cornerNs / 1e6 / cells;
+        return String.format("Drainage bench: %d cells; by points %.3f ms a cell, by corners %.3f ms (%.1fx); "
+                        + "%d heights differ (%d by more than a block); from the real ground over %d cells by points "
+                        + "strays %s, by corners %s.", cells, pointMs, cornerMs, pointMs / Math.max(1e-9, cornerMs),
+                heightOff, heightFar, pointStray.n, pointStray, cornerStray);
     }
 
     /** How far a reading is from the real ground: mean absolute, mean signed and worst, in blocks. */

@@ -18,7 +18,7 @@ public final class TalkRules {
     }
 
     /** What the conditions are asked of: the listener and the player, as the server sees them now. */
-    public record Facts(boolean child, boolean spouse, boolean playerMarried, boolean listenerTaken, int regard) {}
+    public record Facts(boolean child, boolean spouse, boolean playerMarried, boolean listenerTaken, boolean shop, int regard) {}
 
     private TalkRules() {}
 
@@ -30,7 +30,7 @@ public final class TalkRules {
 
     /**
      * {@code adult}, {@code child}, {@code spouse}, {@code not_spouse}, {@code single} (neither of you is married),
-     * or {@code regard:<level>} (at least that Commons relationship level, e.g. {@code regard:trusted}).
+     * {@code shop} (they keep one and are awake), or {@code regard:<level>} (at least that Commons relationship level, e.g. {@code regard:trusted}).
      */
     public static boolean holds(String condition, Facts f) {
         return switch (condition) {
@@ -39,6 +39,7 @@ public final class TalkRules {
             case "spouse" -> f.spouse();
             case "not_spouse" -> !f.spouse();
             case "single" -> !f.playerMarried() && !f.listenerTaken();
+            case "shop" -> f.shop();
             default -> {
                 if (!condition.startsWith("regard:")) yield false;
                 try {

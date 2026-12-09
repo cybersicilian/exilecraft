@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "exile_core:block/fire_control_side_on",
-    "top": "exile_core:block/fire_control_top",
-    "bottom": "exile_core:block/munitions_rack_top"
-  }
-}

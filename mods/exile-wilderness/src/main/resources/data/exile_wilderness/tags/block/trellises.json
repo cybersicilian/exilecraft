@@ -1,0 +1,19 @@
+{
+  "_comment": "What a trellis vine climbs (#2521, TrellisCropBlock): planted beside one of these, or under it, a pepper, vanilla or passion fruit vine grows past its fourth stage and fruits.",
+  "replace": false,
+  "values": [
+    "#minecraft:fences",
+    "#minecraft:walls",
+    "minecraft:scaffolding",
+    "minecraft:chain",
+    "minecraft:iron_bars",
+    {
+      "id": "farmersdelight:rope",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope",
+      "required": false
+    }
+  ]
+}

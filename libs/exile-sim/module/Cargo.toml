@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 [dependencies]
 exile-sim-rules = { path = "../rules" }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 spacetimedb = "=2.4.1"
 
 [profile.release]

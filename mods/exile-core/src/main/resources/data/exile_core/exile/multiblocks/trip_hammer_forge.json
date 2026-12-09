@@ -1,0 +1,24 @@
+{
+  "_comment": "The trip-hammer forge (#2299; docs/multiblocks.md, docs/crafting-stations.md § Smithy, tier 4): a hearth (F) with a fan for bellows (B) beside it, a frame (R) holding a cam shaft (S, the controller: rotation comes in from behind) and the tilt-hammer's fulcrum. The anvil is not part of the frame: it stands in the blank cell in front of the hearth (south row, bottom layer) and stays a real anvil, so the hand forge's workpiece laid on it works unchanged; formed, the hammer strikes that workpiece while rotation turns the shaft (exile_tinkers forge/trip/TripHammerForge). Each key's first matcher is an exact block id. The shaft is the control part (#2552): its plate on the front shows heat and drive speed, and an empty hand on it opens the machine panel. Act 6 (Foundry era) for its upgrades' core grade and its plate.",
+  "controller": "S",
+  "layers": [
+    ["BFR", "   "],
+    ["RSR", "   "],
+    ["RRR", "   "]
+  ],
+  "keys": {
+    "S": "create:shaft",
+    "F": ["minecraft:campfire", "minecraft:soul_campfire", "create:blaze_burner"],
+    "B": "create:encased_fan",
+    "R": ["minecraft:iron_block", "#c:storage_blocks/steel", "#c:storage_blocks/iron"]
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers",
+    "model": "exile_core:formed/trip_hammer_forge",
+    "parts": { "S": "shaft", "F": "forge", "B": "bellows" },
+    "control": { "part": "shaft", "face": "south" },
+    "signature": { "part": "hammer", "model": "exile_core:formed/trip_hammer_forge_arm", "pivot": [8, 13.5, 9], "axis": "x", "motion": "lift", "swing": -20, "cycle": "period", "beat": "struck" },
+    "working": { "sound": "exile_core:machine.trip_hammer_forge", "particle": "exile_core:forge_spark", "every": 20 }
+  },
+  "upgrades": { "slots": 4, "act": 6 }
+}

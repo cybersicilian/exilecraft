@@ -1,0 +1,136 @@
+{
+ "style": "norman",
+ "id": "largefort_a_armoury",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [
+  "smith"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "armoury"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "armoury"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/largefort_a_armoury/a_0",
+     "size": [
+      31,
+      19,
+      35
+     ],
+     "priority": 800,
+     "move_in": 15,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "stall",
+       "pos": [
+        19,
+        1,
+        18
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        1,
+        17
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        23,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        24,
+        1,
+        17
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        24,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        25,
+        1,
+        19
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        26,
+        1,
+        17
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        27,
+        1,
+        17
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        27,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        21,
+        3,
+        18
+       ],
+       "facing": "west"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sub_of": "largefort"
+}

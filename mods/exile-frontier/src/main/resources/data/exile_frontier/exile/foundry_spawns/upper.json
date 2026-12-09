@@ -4,5 +4,9 @@
     {"entity": "minecraft:zombie", "weight": 35},
     {"entity": "minecraft:spider", "weight": 15},
     {"entity": "minecraft:silverfish", "weight": 10}
+  ],
+  "dwellers": [
+    {"entity": "minecraft:bat", "weight": 3},
+    {"entity": "alexsmobs:cockroach", "weight": 2}
   ]
 }

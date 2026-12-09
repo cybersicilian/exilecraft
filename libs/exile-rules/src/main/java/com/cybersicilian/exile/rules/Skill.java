@@ -94,6 +94,12 @@ public final class Skill implements Comparable<Skill> {
     private final String id;
     /** A data skill's area follows its skill table, the latest {@link #of}; a core skill's never changes. */
     private volatile Area area;
+    /** Whether this skill feeds the character level; false for a bonus skill such as Social or Overachiever. */
+    private volatile boolean levelled = true;
+    /** 1 (most) to 5 (least): how much its levels weigh on the character level ({@link #importance()}). */
+    private volatile int importance = DEFAULT_IMPORTANCE;
+    /** The skill this one is built on ({@link #foundation()}), or null. */
+    private volatile Skill foundation;
     private final int order;
     private final boolean core;
 
@@ -124,6 +130,17 @@ public final class Skill implements Comparable<Skill> {
     public static Skill of(String id, Area area) {
         Skill s = register(checked(id), area == null ? Area.ODD : area, false);
         if (!s.core && area != null) s.area = area;
+        return s;
+    }
+
+    /**
+     * {@link #of}, also saying whether the skill feeds the character level. A bonus skill ({@code levelled} false: Social,
+     * Overachiever) is left out of what level 999 takes and gives no character XP, so 999 is reached without it
+     * (Ian, 2026-12-03). A core skill always feeds it.
+     */
+    public static Skill of(String id, Area area, boolean levelled) {
+        Skill s = of(id, area);
+        if (!s.core) s.levelled = levelled;
         return s;
     }
 
@@ -193,6 +210,47 @@ public final class Skill implements Comparable<Skill> {
 
     /** The Fight skills (weapons, spells, constructs, armour, songs): the ones monster level gaps scale. */
     public boolean isCombat() { return area == Area.FIGHT; }
+
+    /** Whether this skill counts toward the character level (and what level 999 takes); see {@link #of(String, Area, boolean)}. */
+    public boolean levelled() { return levelled; }
+
+    /** The most important rank, the one that weighs most on the character level. */
+    public static final int MOST_IMPORTANT = 1;
+    /** The least important rank. */
+    public static final int LEAST_IMPORTANT = 5;
+    /** The rank of a skill whose table names none: the middle, which weighs what every skill once did. */
+    public static final int DEFAULT_IMPORTANCE = 3;
+
+    /** How much this skill matters to the character's progression, 1 (most) to 5 (least); see {@link CharacterLevel#weight}. */
+    public int importance() { return importance; }
+
+    /**
+     * Sets the rank from the skill's table (docs/progression/skill-importance.md; Ian, 2026-12-03: "not every skill should
+     * weight equally"). Core skills take theirs from the table too.
+     *
+     * @throws IllegalArgumentException for a rank outside 1..5
+     */
+    public Skill importance(int rank) {
+        if (rank < MOST_IMPORTANT || rank > LEAST_IMPORTANT) {
+            throw new IllegalArgumentException("skill " + id + ": importance " + rank + " is not 1 to 5");
+        }
+        importance = rank;
+        return this;
+    }
+
+    /** The skill this one is built on, which speeds or brakes its learning ({@link Foundation}); empty for most. */
+    public Optional<Skill> foundation() { return Optional.ofNullable(foundation); }
+
+    /**
+     * Sets the foundation from the skill's table; {@code null} clears it.
+     *
+     * @throws IllegalArgumentException for a skill named as its own foundation
+     */
+    public Skill foundation(Skill on) {
+        if (on == this) throw new IllegalArgumentException("skill " + id + " can't be its own foundation");
+        foundation = on;
+        return this;
+    }
 
     /** Whether other skills nest under this one (a superskill): nothing trains it but their XP. */
     public boolean isSuper() { return area == Area.SUPER; }

@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:apothecarist",
   "kind": "townsfolk",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "irons_spellbooks:mangrove_hut"
   ],

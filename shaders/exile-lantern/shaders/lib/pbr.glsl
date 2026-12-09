@@ -133,7 +133,7 @@ Material readMaterial(int mat, vec3 albedo, vec2 uv, vec4 sprite, mat3 tbn, floa
 #else
     fallbackSpecular(mat, albedo, m);
 #endif
-    m.normal = normalize(tbn * tn);
+    m.normal = safeNormalize(tbn * tn, tbn[2]);
     return m;
 }
 

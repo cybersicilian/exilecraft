@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-kept (factory-sim, #1146; its generator tools/progression/generators/minetorio/gen_minetorio.py is retired): every MineTorio recipe but the kept pieces'. The bot network and base defence came back on 2026-11-30 (Ian), so their ids are no longer removed; their recipes are the data pack's, at the same ids. The radar is removed again: Create Things and Misc's is the pack's one radar (DESIGN-CALLS \"One radar\", 2026-11-30).",
+  "_comment": "Hand-kept (factory-sim, #1146; its generator tools/progression/generators/minetorio/gen_minetorio.py is retired): every MineTorio recipe but the kept pieces'. The bot network and base defence came back on 2026-11-30 (Ian), so their ids are no longer removed; their recipes are the data pack's, at the same ids. The radar is removed again: Create Things and Misc's is the pack's one radar (DESIGN-CALLS \"One radar\", 2026-11-30). The dimension gate is cut (2026-12-03): the Outlands' burrows are the way into the biter world (docs/globe.md \u00a7 Burrows).",
   "remove": [
     "minetorio:accumulator",
     "minetorio:advanced_circuit",
@@ -40,6 +40,7 @@
     "minetorio:copper_plate",
     "minetorio:copper_plate_from_vanilla_smelting",
     "minetorio:copper_plate_to_copper_ingot",
+    "minetorio:dimension_gate",
     "minetorio:dimensional_converter",
     "minetorio:dirt_to_landfill",
     "minetorio:discharge_defense_equipment",

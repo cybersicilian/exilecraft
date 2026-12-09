@@ -7,15 +7,28 @@ import math
 import numpy as np
 from PIL import Image
 
+import carve
 from shapes import OVER, SHELL
 from skin_kit import BODY, HAT, HEAD, JACKET, L_LEG, L_PANTS, R_LEG, R_PANTS, Box, arms, build, sleeves
 
 # Each shell stands clear of the layers under it: a skin's overlays (3D Skin Layers' 0.72 on the head, 0.3 below it), and
 # the shells of the places it is worn over.
-INFLATE = {"legs": 0.36, "feet": 0.44, "chest": 0.5, "head": 0.78}
+INFLATE = {"legs": 0.36, "feet": 0.44, "chest": 0.5, "head": 0.78, "hands": 0.62, "neck": 0.64, "waist": 0.66,
+           "face": 0.92}
 SKIN_THICK = {"head": 0.6}
 PIVOTS = {"head": (0, 0, 0), "body": (0, 0, 0), "right_arm": (-5, 2, 0), "left_arm": (5, 2, 0), "right_leg": (-1.9, 12, 0),
           "left_leg": (1.9, 12, 0)}
+
+
+def built(b: dict):
+    """A build's bones: where each hangs and how it is scaled (Build.java and SpeciesBody.java: keep them alike)."""
+    head, body, arms, legs = b["head"], b["body"], b["arms"], b["legs"]
+    hips = 24 - 12 * legs[1]
+    neck = hips - 12 * body[1]
+    span, hip, shoulder = 4 * body[0] + arms[0], 1.9 * (body[0] + legs[0]) / 2, neck + 2 * arms[1]
+    return ({"head": (0, neck, 0), "body": (0, neck, 0), "right_arm": (-span, shoulder, 0), "left_arm": (span, shoulder, 0),
+             "right_leg": (-hip, hips, 0), "left_leg": (hip, hips, 0)},
+            {"head": head, "body": body, "right_arm": arms, "left_arm": arms, "right_leg": legs, "left_leg": legs})
 
 
 def bones(slim: bool) -> dict[str, tuple[Box, Box, tuple[float, float, float]]]:
@@ -85,7 +98,10 @@ def _turned(p, pivot, turn):
 
 
 class Scene:
-    def __init__(self, width=96, height=150, scale=4.2, yaw=28, pitch=12):
+    def __init__(self, width=96, height=150, scale=4.2, yaw=28, pitch=12, build=None):
+        self.pivots, self.scales = PIVOTS, {}
+        if build:
+            self.pivots, self.scales = built(build)
         self.w, self.h, self.scale = width, height, scale
         self.yaw, self.pitch = math.radians(yaw), -math.radians(pitch)  # a pitch above nought looks down
         self.img = np.zeros((height, width, 4), np.uint8)
@@ -136,8 +152,9 @@ class Scene:
             for q in thick_quads(tex, over, at, 0.0, SKIN_THICK.get(bone, 0.28)) if thick else box_quads(over, at, (0.25,) * 3):
                 self._bone(bone, q, tex)
 
-    def worn(self, worn: Image.Image, cubes: list[dict], slim=False, place=None):
-        """A worn piece: for a garment its shell and thick overlays, and for anything its boxes."""
+    def worn(self, worn: Image.Image, cubes: list[dict], slim=False, place=None, around=()):
+        """A worn piece: for a garment its shell and thick overlays, and for anything its boxes, cut round the boxes of
+        the firmer parts worn with it (`around`, carve.py)."""
         tex = np.array(worn.convert("RGBA"))
         if place:
             for bone, (base, over, at) in bones(slim).items():
@@ -149,15 +166,13 @@ class Scene:
                     for q in thick_quads(tex, over, at, inflate, inflate + 0.55):
                         self._bone(bone, q, tex)
         for c in cubes:
-            box = Box(*c["uv"], *c["size"])
-            for pts, uvs, n in box_quads(box, c["at"], c.get("grow", (0, 0, 0))):
-                pivot, turn = c.get("pivot", (0, 0, 0)), c.get("turn", (0, 0, 0))
-                self._bone(c["bone"], ([_turned(p, pivot, turn) for p in pts], uvs, _turned(n, (0, 0, 0), turn)), tex)
+            for q in carve.quads(c, list(around)):
+                self._bone(c["bone"], q, tex)
 
     def _bone(self, bone, quad, tex):
         pts, uvs, n = quad
-        o = PIVOTS[bone]
-        self.quad([tuple(a + b for a, b in zip(p, o)) for p in pts], uvs, n, tex)
+        o, k = self.pivots[bone], self.scales.get(bone, (1, 1, 1))
+        self.quad([tuple(a * s + b for a, b, s in zip(p, o, k)) for p in pts], uvs, n, tex)
 
     def image(self) -> Image.Image:
         return Image.fromarray(self.img, "RGBA")

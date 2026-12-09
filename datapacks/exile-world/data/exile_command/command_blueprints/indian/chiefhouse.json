@@ -1,0 +1,1231 @@
+{
+ "style": "indian",
+ "id": "chiefhouse",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [],
+ "residents": 2,
+ "town_hall": true,
+ "tags": [
+  "leisure"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 1,
+   "tags": [
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_0",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        13
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        14
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        3,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        3,
+        1,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        1,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        7,
+        1,
+        13
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        8,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        13,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        6,
+        4,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        5,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        5,
+        9
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_1",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        3
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_2",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_3",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_4",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/a_5",
+     "size": [
+      16,
+      10,
+      16
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        1,
+        3
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        11,
+        4,
+        6
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        11,
+        4,
+        9
+       ],
+       "facing": "west"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "variant": "b",
+   "orientation": 1,
+   "tags": [
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_0",
+     "size": [
+      15,
+      9,
+      22
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        13
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        14
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        3,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        3,
+        1,
+        11
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        7
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        8
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        13
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        8,
+        1,
+        16
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        9,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        10,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        12
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        12
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        7,
+        4,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        5,
+        8
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_1",
+     "size": [
+      15,
+      9,
+      22
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_2",
+     "size": [
+      15,
+      13,
+      22
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -5,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_3",
+     "size": [
+      15,
+      9,
+      22
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        13
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        14
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        3,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        3,
+        1,
+        11
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        7
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        8
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        13
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        8,
+        1,
+        16
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        9,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        10,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        12
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        10
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        3,
+        12
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_4",
+     "size": [
+      15,
+      10,
+      22
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        11
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_5",
+     "size": [
+      15,
+      25,
+      22
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        10,
+        4,
+        12
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        5,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        5,
+        7
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        5,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        7,
+        5,
+        12
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/chiefhouse/b_6",
+     "size": [
+      15,
+      29,
+      22
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "sign",
+       "pos": [
+        5,
+        3,
+        19
+       ],
+       "facing": "south"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

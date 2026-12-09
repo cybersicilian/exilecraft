@@ -144,6 +144,66 @@
       "id": "light_step",
       "name": "Light Step",
       "text": "Pressure plates and tripwires don't feel you, and you never trample crops."
+    },
+    {
+      "id": "cats_feet",
+      "name": "Cat's Feet",
+      "text": "Falls of up to 10 blocks never hurt you."
+    },
+    {
+      "id": "wader",
+      "name": "Wader",
+      "text": "Water doesn't slow you down."
+    },
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "text": "Townsfolk start 20 points warmer to you."
+    },
+    {
+      "id": "quick_draw",
+      "name": "Quick Draw",
+      "text": "Your blows on a foe that isn't after you hit twice as hard."
+    },
+    {
+      "id": "hard_headed",
+      "name": "Hard-headed",
+      "text": "Falling blocks, anvils and dripstone never hurt you."
+    },
+    {
+      "id": "always_room",
+      "name": "Always Room",
+      "text": "You can eat when you're full."
+    },
+    {
+      "id": "idle_mending",
+      "name": "Idle Mending",
+      "text": "Stand still for 10 seconds and your wounds start to close."
+    },
+    {
+      "id": "terrier",
+      "name": "Terrier",
+      "text": "Silverfish, endermites, rats and cave spiders die to one blow from you."
+    },
+    {
+      "id": "marked",
+      "name": "Marked",
+      "text": "A foe you strike shows through walls to you for a minute."
+    },
+    {
+      "id": "ward_of_faith",
+      "name": "Ward of Faith",
+      "text": "Harming brews, witches and evoker fangs do you half harm."
+    },
+    {
+      "id": "road_hardened",
+      "name": "Road-hardened",
+      "text": "Soul sand, honey and other dragging ground don't slow you."
+    },
+    {
+      "id": "stingproof",
+      "name": "Stingproof",
+      "text": "Bee stings never hurt you, and smoke never gives you lung sickness."
     }
   ]
 }

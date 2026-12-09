@@ -1,0 +1,36 @@
+{
+  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "carving": {
+    "trigger": "look",
+    "match": "exile_tinkers:carving",
+    "text": "exile_tinkers.hint.process.carving",
+    "tooltip": true
+  },
+  "knapping_surface": {
+    "trigger": "look",
+    "match": "exile_tinkers:knapping_surface",
+    "text": "exile_tinkers.hint.process.knapping_surface",
+    "tooltip": true
+  },
+  "trip_hammer_forge": {
+    "trigger": "look",
+    "match": "formed:exile_core:trip_hammer_forge",
+    "text": "exile_tinkers.hint.process.trip_hammer_forge",
+    "tooltip": true
+  },
+  "quench": {
+    "trigger": "exile_tinkers:quench",
+    "text": "exile_tinkers.hint.process.quench",
+    "tooltip": true
+  },
+  "press_pattern_unknown": {
+    "trigger": "exile_tinkers:press_pattern_unknown",
+    "match": "*",
+    "text": "exile_tinkers.hint.press_pattern_unknown"
+  },
+  "socket": {
+    "trigger": "exile_tinkers:socket",
+    "text": "exile_tinkers.hint.process.socket",
+    "tooltip": true
+  }
+}

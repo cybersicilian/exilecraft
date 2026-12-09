@@ -136,6 +136,7 @@ public final class SpecimenPage {
             forms = SpecimenScene.forms(p);
         }
         int w = x1 - x, half = (w - 10) / 2;
+        plates.wash(PlateInk.wash(p.track()));   // the sketch washed in watercolour as far as the specimen is studied
         title(g, font, p, x, x1, top);
         STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 

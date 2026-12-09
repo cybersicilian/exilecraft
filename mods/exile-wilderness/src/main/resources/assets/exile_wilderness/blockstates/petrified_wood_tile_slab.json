@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_wilderness:block/petrified_wood_tile_slab"
+    },
+    "type=top": {
+      "model": "exile_wilderness:block/petrified_wood_tile_slab_top"
+    },
+    "type=double": {
+      "model": "exile_wilderness:block/petrified_wood_tiles"
+    }
+  }
+}

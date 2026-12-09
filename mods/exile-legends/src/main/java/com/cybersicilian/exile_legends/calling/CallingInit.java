@@ -28,6 +28,7 @@ public final class CallingInit {
         com.cybersicilian.exile_commons.town.Absences.register(CallingManager::away);
         com.cybersicilian.exile_commons.town.MoodModifiers.register(CallingManager::moodOffset);
         game.addListener(CallingManager::onRightClickBlock);
+        CallingAsks.install();   // a player's own calling on the quest tracker (#2711)
         game.addListener(RelicVerbs::onRightClickItem);
         game.addListener(RelicVerbs::onPlayerTick);
         game.addListener(RelicVerbs::onLogout);

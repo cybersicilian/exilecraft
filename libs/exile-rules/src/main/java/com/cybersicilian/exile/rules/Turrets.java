@@ -33,9 +33,34 @@ public final class Turrets {
     /** The coin turret (#505): the Coin Cannon's flat shot (gravity 0.01), a little quicker than the arrow turret, 16 blocks. */
     public static final Profile COIN = new Profile(16, 15, 2.5, 0.01);
 
-    /** Someone a turret might shoot: the offset from the muzzle to them, whether they are a raider, whether in sight. */
-    public record Candidate(double dx, double dy, double dz, boolean raider, boolean visible) {
+    /**
+     * Someone a turret might shoot: the offset from the muzzle to them, whether they are a raider, whether in sight,
+     * whether they fly, and their health (for {@link Priority#STRONGEST}).
+     */
+    public record Candidate(double dx, double dy, double dz, boolean raider, boolean visible, boolean flier, double health) {
+        public Candidate(double dx, double dy, double dz, boolean raider, boolean visible) {
+            this(dx, dy, dz, raider, visible, false, 0);
+        }
+
         double distSq() { return dx * dx + dy * dy + dz * dz; }
+    }
+
+    /**
+     * Whom a turret shoots first, set on its card in the Command Post (docs/plans/command-post-rts.md §3, #1924). Ties
+     * fall to raiders, then the nearest, under every priority.
+     */
+    public enum Priority {
+        /** An invasion's army before any other hostile (the default). */
+        RAIDERS,
+        /** Whoever is nearest. */
+        NEAREST,
+        /** Fliers first: the answer to Storm Night's fliers before the storm lens. */
+        FLIERS,
+        /** The most health first: the leader, the ravager, the ogre at the gate. */
+        STRONGEST;
+
+        /** The next priority round, as the card's peg steps. */
+        public Priority next() { return values()[(ordinal() + 1) % values().length]; }
     }
 
     /**
@@ -43,16 +68,34 @@ public final class Turrets {
      * army) before any other hostile; then the nearest.
      */
     public static int pick(List<Candidate> candidates, double range) {
+        return pick(candidates, range, Priority.RAIDERS);
+    }
+
+    /** As {@link #pick(List, double)}, first by {@code priority}. */
+    public static int pick(List<Candidate> candidates, double range, Priority priority) {
         int best = -1;
         for (int i = 0; i < candidates.size(); i++) {
             Candidate c = candidates.get(i);
             if (!c.visible() || c.distSq() > range * range) continue;
-            if (best < 0 || better(c, candidates.get(best))) best = i;
+            if (best < 0 || better(c, candidates.get(best), priority)) best = i;
         }
         return best;
     }
 
-    private static boolean better(Candidate a, Candidate b) {
+    private static boolean better(Candidate a, Candidate b, Priority priority) {
+        switch (priority) {
+            case FLIERS -> {
+                if (a.flier() != b.flier()) return a.flier();
+            }
+            case STRONGEST -> {
+                if (a.health() != b.health()) return a.health() > b.health();
+            }
+            case NEAREST -> {
+                return a.distSq() < b.distSq();
+            }
+            case RAIDERS -> {
+            }
+        }
         if (a.raider() != b.raider()) return a.raider();
         return a.distSq() < b.distSq();
     }
