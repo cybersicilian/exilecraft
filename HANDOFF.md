@@ -67,6 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-08, what is true now.** `main` carries a large amount of code landed **unbuilt and unbooted** under the monolith rule (AGENTS.md: no Gradle builds unless Ian asks). Every play check from these passes is a line on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489); compile errors are expected on the first build and are the first job when Ian asks for one.
 
+- **Town refusals on the Ledger** (2026-12-09, unbuilt, closes #26): each outstanding service refusal is a live Diary line (resident, town, what they wait for) through Core's new `LedgerNotes.source` (live lines, never stored; notes take translation arguments); the counter cue and Wayfinder Help say the same. Play check: [#2942](https://github.com/cybersicilian/exilecraft/issues/2942).
 - **Warband GameTests pass** (2026-12-09, #1050): run with `-PwithWarband`; the client checks are on #2489.
 - **Startup window** (2026-12-08, #2869): NeoForge's loading window is the pack's own (`mods/exile-earlywindow`, `pack/config/fml.toml`); landed uncompiled (javac only), needs one build and launch.
 - **Sleep share 50%** (2026-12-09, unbuilt): Exile Core `sky/SleepShare` starts new worlds at `playersSleepingPercentage` 50 in place of Morpheus (no 1.21.1 build). Drippy Early Loading Module skipped (our startup window stays); Jump Over Fences was already in. DESIGN-CALLS "Three mods asked for".
