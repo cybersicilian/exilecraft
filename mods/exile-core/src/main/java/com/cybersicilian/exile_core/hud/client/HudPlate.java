@@ -332,12 +332,15 @@ public final class HudPlate {
         }
     }
 
-    /** The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. */
+    /**
+     * The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. At rest
+     * Self Awareness's Body Clock tints it with the time of day ({@link InnerEar#bodyClock}).
+     */
     static void middle(GuiGraphics g, int cx, int cy, long now) {
         boolean waiting = LedgerHud.draftWaiting();
         DuskArt.diamond(g, cx, cy, 4, DuskArt.argb(Dusk.EDGE, 220));
         DuskArt.diamond(g, cx, cy, 3, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT));
-        int core = !waiting ? DuskArt.opaque(Dusk.SLOT_HI) : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
+        int core = !waiting ? InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI)) :Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
         DuskArt.diamond(g, cx, cy, 2, core);
     }
 

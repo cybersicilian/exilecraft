@@ -1,22 +1,34 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.bestiary.Bestiary;
+import java.util.Optional;
+import java.util.function.Function;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Creeper;
 
 /**
- * Observation's perks (#2421). Appraiser and Long Look live on the look-at panel ({@code compat/jade/ObservationJade},
- * {@code ObservationClient}); Long Look is known on the client through {@link FightSync}.
+ * Observation's perks (#2421, #2143). Tells, Weak Spot, Appraiser and Long Look live on the look-at panel
+ * ({@code compat/jade/ObservationJade}, {@code ObservationClient}); Long Look is known on the client through
+ * {@link FightSync}.
  * <ul>
  *   <li><b>Field Notes</b>: the first look at a creature notes the biome you saw it in; its Bestiary page shows that as
  *       its habitat until study reveals the whole range, and the page is there from that first look.</li>
+ *   <li><b>Tells</b>: a creature about to strike at you shows a red mark on the panel ({@link #tell}).</li>
+ *   <li><b>Weak Spot</b>: the panel names the part of a parted creature that breaks first ({@link #weakSpot}).</li>
  * </ul>
- * Tells (a creature's coming blow marked on the panel) and Weak Spot (the part that breaks first) wait in
- * perk_status/deferred.json.
  */
 public final class ObservationPerks {
     public static final String FIELD_NOTES = "observation.field_notes", APPRAISER = "observation.appraiser",
-            LONG_LOOK = "observation.long_look";
+            LONG_LOOK = "observation.long_look", TELLS = "observation.tells", WEAK_SPOT = "observation.weak_spot";
+
+    /**
+     * Which part of a creature breaks first, by its own part system: Exile Frontier's parted mobs and bosses install
+     * theirs ({@code boss/parts/Parted#weakSpot}). Empty for a creature with no breakable parts.
+     */
+    private static volatile Function<Entity, Optional<String>> weakSpots = e -> Optional.empty();
 
     private ObservationPerks() {}
 
@@ -27,5 +39,25 @@ public final class ObservationPerks {
         if (entity == null) return;
         p.level().getBiome(p.blockPosition()).unwrapKey()
                 .ifPresent(biome -> Bestiary.studies(p).noteSeen(entity, biome.location().toString()));
+    }
+
+    /**
+     * Tells: whether {@code e} is about to strike at {@code p}, who holds the perk. It is after them and in reach of
+     * its blow, drawing a bow or the like at them, or a creeper swelling.
+     */
+    public static boolean tell(ServerPlayer p, Entity e) {
+        if (!(e instanceof Mob m) || m.getTarget() != p || !m.isAlive() || !ExileSkills.has(p, TELLS)) return false;
+        return m.isWithinMeleeAttackRange(p) || m.isUsingItem() && m.isAggressive()
+                || m instanceof Creeper c && c.getSwellDir() > 0;
+    }
+
+    /** Weak Spot: the id of {@code e}'s part that breaks first, when {@code p} holds the perk. */
+    public static Optional<String> weakSpot(ServerPlayer p, Entity e) {
+        return ExileSkills.has(p, WEAK_SPOT) ? weakSpots.apply(e) : Optional.empty();
+    }
+
+    /** Installs the reading of which part breaks first (Exile Frontier, at startup). */
+    public static void weakSpots(Function<Entity, Optional<String>> reader) {
+        weakSpots = reader;
     }
 }

@@ -7350,5 +7350,7 @@
   "exile_core.process.specimen_case.step.1": "Net an insect.",
   "exile_core.process.specimen_case.step.2": "Use the full net on a specimen case to pin it.",
   "exile_core.process.specimen_case.step.3": "Pin every insect of one family (or six of a big one) in one case.",
-  "attribute.exile_core.construction_build": "Construction (building)"
+  "attribute.exile_core.construction_build": "Construction (building)",
+  "config.jade.plugin_exile_core.tell": "Coming blows",
+  "config.jade.plugin_exile_core.weak_spot": "Weak spots"
 }

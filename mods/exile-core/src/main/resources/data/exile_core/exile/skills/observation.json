@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Observation. You looked at a thing. Really looked. Gold star.",
-  "trained_by": "looking at kinds of things you've never looked at",
+  "trained_by": "looking at kinds of things you've never looked at, and watching a better hand work a station",
   "stations": "None",
   "root": {
     "name": "Observation",
