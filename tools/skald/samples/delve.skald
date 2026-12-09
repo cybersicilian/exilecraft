@@ -18,6 +18,7 @@ quest restless_dead on delve.entered
     goal read place
   beat burial
     cue talk dead delve.risen.wrath dead fallen
+    cue talk dead delve.risen.kinship dead when player.tag undying|faithful
     goal find dead
   choose
     road rest
