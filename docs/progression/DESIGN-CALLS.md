@@ -10646,10 +10646,11 @@ Defaults under README rule 10; Ian can overrule any.
 Ian asked to explore Tide Extra Compatibility and to make sure fish reach the expanded rivers; he chose by card to
 port its files for our mods rather than ship the jar. Defaults under README rule 10; Ian can overrule any.
 
-- **Stream and lake fish swim, not only bite.** The drainage plan's water lies in land biomes, so Tide's 20 river
-  spawn entries are added to every land biome (Frontier's `fresh_spawns/`), and Tide fish may spawn above sea level in
-  surface water (Tide fork change 16). Each fish's own conditions still decide which fish, so a temperate brook holds
-  temperate fish.
+- **Stream and lake fish swim, not only bite.** Open water in a land biome borrows a river biome's fish (frozen,
+  warm or plain river by the land's temperature; Wilderness `WaterLife`), every mod's river fish, not Tide's alone
+  (Ian: "make sure you extend this to other fish"). Vanilla's surface-water fish rule and Tide's take running stream
+  water and hill water. Each fish's own conditions still decide which fish, so a temperate brook holds temperate fish.
+  Only fish (water_ambient) are borrowed: river squid and dolphins stay in rivers.
 - **"River" fish come up in big water.** Sturgeon and mooneye bite in a river biome or where the water round the hook
   is wide and deep (a planned river, a lake): lake sturgeon and mooneye are real lake fish too.
 - **One catch per animal.** Only fish whose item the pack keeps are ported: both squid mods' squid and Crabber's

@@ -30,9 +30,13 @@ banks' region. The table is `tools/fishing/frontier_waters.json`; `python3 tools
 writes the tags and Frontier's copies of the fish files and fails if a ring biome has no region.
 
 Planned water (2026-12-09): Exile Wilderness's streams, rivers and lakes are carved through land biomes, not river
-biomes, so the same script also adds Tide's 20 river spawn entries to every land biome (`exile_frontier/neoforge/
-biome_modifier/fresh_spawns/`), and the Tide fork lets water fish spawn above sea level in surface water (FORK.md,
-change 16). A stream's fish swim in it as well as bite. "River" in the table now means a river biome or big water
+biomes, and a stream's water is its own running-water block, so no fish ever spawned in them. Now open water that the
+sky reaches in a land biome borrows a river biome's water_ambient spawns (`world/drainage/WaterLife`, data
+`exile_wilderness/exile/water_life/overworld.json`: frozen river at base temperature 0.15 or less, Terralith's warm
+river at 1.0 or more, else the river), so every mod's river fish swims there: Tide's, vanilla salmon, Fish of Thieves'
+pondies, Naturalist's bass, Critters and Companions' koi and the rest. Vanilla's surface-water rule, which most fish
+use, and the Tide fork (FORK.md, change 16) both take running stream water overhead and surface water above sea level
+(`SurfaceWaterFishMixin`, `SurfaceWater`). Each fish's own rule still decides which fish. "River" in the table now means a river biome or big water
 (500 water blocks in the 13 x 13 x 5 round the hook: a wide river or a lake), so sturgeon and mooneye come up in the
 planned rivers and big lakes too.
 

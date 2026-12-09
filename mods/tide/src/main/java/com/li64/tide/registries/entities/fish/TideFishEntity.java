@@ -27,6 +27,8 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -69,10 +71,12 @@ public class TideFishEntity extends AbstractSchoolingFish {
     @SuppressWarnings("deprecation")
     public static <T extends Mob> boolean checkWaterFishSpawnRules(EntityType<T> entityType, ServerLevelAccessor level,
                                                                    MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        // Exilecraft fork (FORK.md, change 16): above sea level, surface water only (a stream or lake in the hills).
+        // Exilecraft fork (FORK.md, change 16): above sea level, surface water only (a stream or lake in the hills);
+        // any water block overhead, so another mod's running water (a stream's) counts, a waterlogged block does not.
+        BlockState over = level.getBlockState(pos.above());
         if ((pos.getY() > level.getSeaLevel() && !inSurfaceWater(level, pos))
                 || !level.getFluidState(pos.below()).is(FluidTags.WATER)
-                || !level.getBlockState(pos.above()).is(Blocks.WATER)) return false;
+                || !(over.getBlock() instanceof LiquidBlock && over.getFluidState().is(FluidTags.WATER))) return false;
 
         return checkTideFishSpawnRules(entityType, level, pos, random, FishingMedium.WATER);
     }

@@ -132,9 +132,10 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
 16. **Fish spawn in hill water.** Upstream's water fish spawned only at or below sea level, which left Exile
     Wilderness's planned streams and lakes in the hills empty. `TideFishEntity.checkWaterFishSpawnRules` now also
     takes a spot above sea level when it is surface water (`inSurfaceWater`: the water over it reaches open air that
-    the sky lights, within 16 blocks), so a pool in a cave above sea level stays empty. Which fish come still follows
-    each fish's conditions. Exile Frontier's biome modifiers (`neoforge/biome_modifier/fresh_spawns/`, from
-    `tools/fishing/gen_frontier_fish.py`) add Tide's river fish to the land biomes those streams and lakes run through.
+    the sky lights, within 16 blocks), so a pool in a cave above sea level stays empty, and any water block overhead
+    counts (a stream's running water is Exile Wilderness's own `StreamWaterBlock`, not `Blocks.WATER`; a waterlogged
+    block still does not). Which fish come still follows each fish's conditions. Exile Wilderness's `WaterLife` lends
+    the streams and lakes, which lie in land biomes, a river biome's spawn list.
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
