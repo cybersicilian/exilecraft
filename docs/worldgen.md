@@ -405,7 +405,7 @@ structure's content stays where the ledger put it.
 | Desert pyramid | **Reliquary**: an Artificer tomb half drowned in sand | Artificer | Frontier (3) | Brushable sand, a sealed vault, four chests, the plate | Built |
 | Igloo | **Trapper's Lodge**: a sunk log cabin with a cold cellar | Settler | Hardlands (5) | Igloo chest in the cellar; the trapper's journal | Built |
 | Jungle temple | Overgrown Reliquary | Artificer | Frontier (3) | Traps and puzzles | Planned |
-| Woodland mansion | Hollowed Hall | Hollowed | Settling to Frontier (2) | Evokers and vindicators | Planned |
+| Woodland mansion | **Hollowed Hall**: a dark-oak manor with a shuttered gallery | Hollowed | Settling to Frontier (2) | Evokers and vindicators; mansion chests; the creed of the Hollow Star | Built |
 | Trail ruins | Ash-Buried Village | Settler | Frontier (3) | Archaeology | Planned (buried siting) |
 | Shipwrecks | Foundered barge | Settler | Settling (1) | Supply and map chests | Planned (ocean siting) |
 | Ocean ruins | Drowned Quarter | Artificer | Settling (1) | Archaeology, drowned | Planned (ocean siting) |

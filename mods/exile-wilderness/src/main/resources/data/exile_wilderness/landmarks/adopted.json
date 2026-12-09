@@ -9,14 +9,6 @@
       ],
       "label": "Jungle Temple"
     },
-    "minecraft:mansion": {
-      "culture": "hollowed",
-      "titles": [
-        "%s Manor",
-        "Hollowed Hall of %s"
-      ],
-      "label": "Woodland Mansion"
-    },
     "minecraft:monument": {
       "culture": "artificer",
       "titles": [

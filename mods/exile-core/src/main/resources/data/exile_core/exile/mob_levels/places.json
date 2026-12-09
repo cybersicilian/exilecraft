@@ -66,6 +66,7 @@
     {"structure": "exile_wilderness:gale_sky_island", "act": 4},
     {"structure": "exile_wilderness:hedge_hut", "act": 1},
     {"structure": "exile_wilderness:hollowed_watch", "act": 1},
+    {"structure": "exile_wilderness:hollowed_hall", "act": 2},
     {"structure": "exile_wilderness:hunters_stand", "act": 0},
     {"structure": "exile_wilderness:lost_expedition", "act": 3},
     {"structure": "exile_wilderness:major_sky_island", "act": 4},

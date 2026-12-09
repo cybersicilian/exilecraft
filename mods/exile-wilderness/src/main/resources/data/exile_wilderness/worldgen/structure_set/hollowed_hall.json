@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:hollowed_hall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405820,
+    "inner_radius": 2400,
+    "outer_radius": 5400,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2,
+    "preferred_biomes": "#minecraft:has_structure/woodland_mansion"
+  }
+}

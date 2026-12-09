@@ -28,6 +28,9 @@ public enum LandmarkKind {
     /** Replaces the pillager outpost: a Hollowed watchtower, its sigil, its tents and its captive. */
     HOLLOWED_WATCH("hollowed_watch", LandmarkNames.Culture.HOLLOWED, List.of("%s Watch", "Hollowed Watch at %s", "Watchtower of %s"),
             13, 10, 26, 0, HollowedWatchBuilder::build),
+    /** Replaces the woodland mansion: a Hollowed manor of dark oak, held by evokers and vindicators. */
+    HOLLOWED_HALL("hollowed_hall", LandmarkNames.Culture.HOLLOWED, List.of("%s Manor", "Hollowed Hall of %s", "%s Hall"),
+            13, 8, 20, 0, HollowedHallBuilder::build),
     /** Replaces the desert pyramid: an Artificer reliquary half drowned in sand, its vault sealed with a trap. */
     RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "Sand Reliquary at %s", "%s Tomb"),
             13, 16, 14, 0, ReliquaryBuilder::build),

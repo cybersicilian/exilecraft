@@ -1,0 +1,17 @@
+{
+  "_comment": "Switched off: rebuilt as an Exile Wilderness landmark (docs/worldgen.md, 'Vanilla structures, rebuilt').",
+  "structures": [
+    {
+      "structure": "minecraft:mansion",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10387319,
+    "spacing": 80,
+    "separation": 20,
+    "frequency": 0.0,
+    "spread_type": "triangular"
+  }
+}
