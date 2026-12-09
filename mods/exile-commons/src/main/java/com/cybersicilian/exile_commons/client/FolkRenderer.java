@@ -57,7 +57,7 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
     }
 
     protected FolkRenderer(EntityRendererProvider.Context context, Function<T, ? extends Wearer> wearers) {
-        this(context, wearers, PlayerModel::new);
+        this(context, wearers, com.cybersicilian.exile_core.anim.client.WorkingModel::new);   // folk play work beats (#2884)
     }
 
     /** {@code models} makes the body, wide and slim. */

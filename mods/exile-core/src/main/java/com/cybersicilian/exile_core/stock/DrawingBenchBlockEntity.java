@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.stock;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stock;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -129,6 +131,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             return false;
         }
         turns++;
+        Beats.beat(who, WorkBeat.CRANK, "smithy");   // the body's beat (#2884)
         setChanged();
         ItemStack out = made(sl, piece);
         sl.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7f, 0.6f + 0.3f * turns / Stock.CRANK_BENCH.strokes());

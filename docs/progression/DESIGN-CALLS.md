@@ -10501,3 +10501,13 @@ hang in shade at its end; the hovered line names the mark in words. Read only: p
 2. **Punchy! adapter calls only the documented API** (version 3): moments, pushed conditions, first-person clips.
    Third-person clips come from Moves' compat files only, as Moves has no Java API.
 3. **Clip names** are `exile.<lane>.<beat>` for the clip `Moves.play("<lane>/<beat>")` asks for (docs/animation.md).
+
+## Flowing Fluids in, our streams held (2026-12-09, Ian's ask, agent defaults, #2894-#2896)
+
+Ian, 2026-12-09, of Flowing Fluids: "ooh we like this too". Its one verb: placed water moves as finite volume. It fits the finite world (no source conversion, no springs, hose pulley never infinite) and is now the one owner of how placed water flows.
+
+- **Our streams hold still** (default). Flowing Fluids can exempt only whole fluids, and it would have emptied every stream laid above the sea and turned each block it touched into plain water. Running water and lava keep the drainage's picture: Flowing Fluids leaves them alone, an amount it sets on one keeps the heading, and opening a bank or bed turns that block plain. Rejected: letting streams drain (breaks the drainage plan); refilling streams from the plan (water poured over the banks downstream); spring-fed heads only (thin, and every heading lost).
+- **Its river currents off**: ours run currents along the plan; its grid assumes vanilla noise rivers.
+- **Its farmland drain off**: FieldWater (#475) owns field water. Animal breeding drinking water stays.
+- **Flowing texture shown, full speed; players and boats pushed**: its defaults hide the flowing texture and halve the push, which would undo our streams' look and currents.
+- **Its part buckets are ours too**: Core reads its eighths as a part bucket, so a puddle never stands in for a whole one. Pouring and FieldWater in eighths: #2895.

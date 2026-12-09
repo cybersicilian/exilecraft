@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.dressing;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -131,6 +133,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack crushed = OreDressing.broken(level, ore, Dressing.SPALLING);
         level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.7f + 0.4f * done / Dressing.SPALLING.strokes());
+        Beats.beat(who, WorkBeat.STRIKE, "dressing");   // the body's beat (#2884)
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ore), pos.getX() + 0.5, pos.getY() + 0.75, pos.getZ() + 0.5,
                 6, 0.15, 0.05, 0.15, 0.08);
         if (done < Dressing.SPALLING.strokes()) {

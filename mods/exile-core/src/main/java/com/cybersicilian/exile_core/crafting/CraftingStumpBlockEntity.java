@@ -503,6 +503,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 TrayWork.upgrade(this);
                 return;
             }
+            if (made == 0 && !kind.tray()) StumpWork.beat(com.cybersicilian.exile_core.work.Worker.of(player), kind);   // the body's beat (#2884)
             int used = spent.used();
             List<ItemStack> consumed = spent.consumed();
             out.onCraftedBy(level, player, out.getCount());

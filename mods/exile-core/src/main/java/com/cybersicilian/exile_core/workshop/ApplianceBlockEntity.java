@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -135,6 +137,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
         if (batch == null || batch.carrying() || !(level instanceof ServerLevel sl)) return false;   // nothing to work yet
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(batch.domain());
         if (!batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1))) return false;
+        Beats.beat(who, WorkBeat.forWorkshop(batch.domain()), batch.domain());   // the body's beat (#2884)
         sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
         sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
                 3, 0.2, 0.05, 0.2, 0.01);

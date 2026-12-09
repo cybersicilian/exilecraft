@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -41,6 +43,7 @@ final class SpecimenModifier extends LootModifier {
             if (!row.fits(state, pos, biome) || !Specimens.rolls(row, context.getRandom())) continue;
             loot.add(new ItemStack(BuiltInRegistries.ITEM.get(row.result())));
             Specimens.found(player, row);
+            Beats.beat(player, WorkBeat.EXAMINE, "field");   // the body's beat (#2884)
         }
         return loot;
     }

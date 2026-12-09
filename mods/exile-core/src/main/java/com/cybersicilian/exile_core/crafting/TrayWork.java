@@ -212,6 +212,7 @@ final class TrayWork {
     static boolean stroke(ServerPlayer player, CraftingStumpBlockEntity be, Fit fit) {
         int need = strokesFor(be, fit);
         int done = strokeOnce(be, fit);
+        StumpWork.beat(com.cybersicilian.exile_core.work.Worker.of(player), be.kind());   // the body's beat (#2884)
         if (done >= need) {
             be.resetStrokes();
             return true;

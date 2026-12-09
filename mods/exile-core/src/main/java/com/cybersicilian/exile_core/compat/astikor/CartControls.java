@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.astikor;
 
+import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.mixin.compat.astikor.DrawnInventoryAccess;
 import com.jusipat.astikorcartsredux.entity.AbstractCargoCart;
 import com.jusipat.astikorcartsredux.entity.AbstractDrawnEntity;
@@ -53,7 +54,11 @@ public final class CartControls {
         if (!sneak && vehicle instanceof SupplyCartEntity && player.getMainHandItem().getItem() instanceof BannerItem) return null;
         Entity drawer = player.getVehicle() != null ? player.getVehicle() : player;
         if (sneak) return sneakUse(vehicle, player, drawer, client);
-        if (client) return InteractionResult.SUCCESS;
+        if (client) {
+            Moves.moment("living/take_hold");   // grip the handles or let go (#2886)
+            Moves.play("living/take_hold");
+            return InteractionResult.SUCCESS;
+        }
         Entity drawing = vehicle.getPulling();
         if (drawing == drawer) {
             vehicle.setPulling(null);
@@ -69,7 +74,13 @@ public final class CartControls {
     @Nullable
     private static InteractionResult sneakUse(AbstractDrawnEntity vehicle, Player player, Entity drawer, boolean client) {
         if (vehicle instanceof AbstractCargoCart cart && CargoHolds.kind(cart).isPresent()) {
-            if (client) return InteractionResult.SUCCESS;
+            if (client) {
+                if (cart instanceof WheelbarrowEntity barrow && barrow.getPulling() == player) {   // #2886
+                    Moves.moment("living/tip_barrow");
+                    Moves.play("living/tip_barrow");
+                }
+                return InteractionResult.SUCCESS;
+            }
             boolean tipped = cart instanceof WheelbarrowEntity barrow && barrow.getPulling() == player && barrow.tip();
             if (!tipped && player instanceof ServerPlayer server) CargoHolds.open(server, cart);
             return InteractionResult.CONSUME;

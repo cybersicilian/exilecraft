@@ -19,6 +19,10 @@ file="META-INF/accesstransformer.cfg"
 # The Boundary Seas' coast (SeaHolderMixin), the disc border and landmark locating.
 [[mixins]]
     config="exile_wilderness.mixins.json"
+# Running water and lava hold still under Flowing Fluids; a water wheel in a stream reads its heading (block/RunningFluid).
+# Each mixin applies only when its mod is installed (mixin/compat/WildCompatMixinPlugin).
+[[mixins]]
+    config="exile_wilderness.compat.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
