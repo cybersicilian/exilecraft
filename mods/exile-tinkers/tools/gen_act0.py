@@ -183,13 +183,17 @@ w(f"data/{NS}/recipe/act0/arrow_shaft.json", {"type": "minecraft:crafting_shapel
 w(f"data/{NS}/recipe/act0/fletching.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:feathers"}], "result": part("tconstruct:fletching", "tconstruct:feather")})
 
-# Redwood (Exile Wilderness) as Tinkers wood: logs leave redwood planks, as vanilla logs leave their own.
-w(f"data/{NS}/recipe/act0/materials/wood_redwood_logs.json", {
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
-  "type": "tconstruct:material", "ingredient": {"tag": "exile_wilderness:redwood_logs"},
-  "leftover": "exile_wilderness:redwood_planks", "material": "tconstruct:wood", "needed": 1, "value": 4})
+# Exile Wilderness's woods as Tinkers wood: logs leave their own planks, as vanilla logs do. Every wood of the mod
+# that has planks, so the family's tinkers_handle member is whole (#88): redwood and the fruitwoods (#2521).
+WILD_WOODS = ["redwood", "mango", "pear", "peach", "hawthorn", "lychee", "mangosteen", "durian", "bayberry", "fig",
+              "olive", "pawpaw", "guava", "starfruit"]
+for wood in WILD_WOODS:
+    w(f"data/{NS}/recipe/act0/materials/wood_{wood}_logs.json", {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
+      "type": "tconstruct:material", "ingredient": {"tag": f"exile_wilderness:{wood}_logs"},
+      "leftover": f"exile_wilderness:{wood}_planks", "material": "tconstruct:wood", "needed": 1, "value": 4})
 w("data/tconstruct/tags/item/wood_variants/logs.json", {"replace": False, "values": [
-  {"id": "#exile_wilderness:redwood_logs", "required": False}]})
+  {"id": f"#exile_wilderness:{wood}_logs", "required": False} for wood in WILD_WOODS]})
 
 # No part builder override: the Part Builder is retired (#2574) and ledger_cuts removes its recipe (#2584).
 
