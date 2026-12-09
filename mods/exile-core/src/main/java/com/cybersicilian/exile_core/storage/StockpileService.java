@@ -101,10 +101,14 @@ public final class StockpileService implements StockpileAccess {
         for (Pos p : allCells(area)) {
             BlockPos bp = StockpileData.block(p);
             if (!level.isLoaded(bp)) continue;
-            Held h = held(level, bp, level.getBlockState(bp));
-            if (h != null) out.merge(BuiltInRegistries.ITEM.getKey(h.item()), (long) h.count(), Long::sum);
+            countHeld(out, level, bp, level.getBlockState(bp));
         }
         return out;
+    }
+
+    static void countHeld(Map<ResourceLocation, Long> counts, Level level, BlockPos pos, BlockState state) {
+        Held h = held(level, pos, state);
+        if (h != null) counts.merge(BuiltInRegistries.ITEM.getKey(h.item()), (long) h.count(), Long::sum);
     }
 
     /** What one stockpile holds, kind by kind, most first: the corner post's view. A kind is on top if one is. */
