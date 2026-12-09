@@ -1,0 +1,76 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "rituals",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "rituals/ritual_diviner"
+  },
+  "description": "book.neovitae.guide.rituals.activation_crystals.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "neovitae:activation_crystal_weak"
+  },
+  "name": "book.neovitae.guide.rituals.activation_crystals.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.rituals.activation_crystals.intro.text",
+      "title": "book.neovitae.guide.rituals.activation_crystals.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:ara_vitae_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ara_vitae/weak_activation_crystal",
+      "text": "book.neovitae.guide.rituals.activation_crystals.weak_recipe.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "neovitae:ara_vitae_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:ara_vitae/awakened_activation_crystal",
+      "text": "book.neovitae.guide.rituals.activation_crystals.awakened_recipe.text",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "neovitae:hellfire_forge_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:hellfire_forge/divinus_activation_crystal",
+      "text": "book.neovitae.guide.rituals.activation_crystals.divinus_recipe.text",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "rituals/ritual_diviner",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 3,
+  "x": 1,
+  "y": -5,
+  "load_condition": {
+    "type": "modonomicon:false"
+  }
+}
