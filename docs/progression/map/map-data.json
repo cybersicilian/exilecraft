@@ -3618,6 +3618,11 @@
      "what": "belts, funnels and pipes reach through the shell's ports"
     },
     {
+     "to": "exile_core:beam_work",
+     "via": "host",
+     "what": "the depot or belt the item rides on, which the beam crosses"
+    },
+    {
      "to": "exile_core:belt_pulleys",
      "via": "host",
      "what": "fitted to a Create belt in place of an end pulley"
@@ -28443,6 +28448,34 @@
    "feeds": []
   },
   {
+   "id": "exile_core:beam_work",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Beam processing",
+   "pillar": "power",
+   "act": 7,
+   "role": "A laser beam works the items in its path (#1345): exile_core:beam recipes cut or engrave them (AE2 silicon into Oritech wafers), else it blasts them by their smelting recipes; on a Create depot, on a belt or lying on the ground, 5,000 FE (500 kJ) an item, one at a time, and the beam goes on to its target. Precision and range, not bulk: the fan keeps bulk cooking.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "host",
+     "what": "the depot or belt the item rides on, which the beam crosses",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "extendedae:addons",
    "family": "storage",
    "mod": "extendedae",
@@ -28976,6 +29009,11 @@
      "to": "exile_core:heater",
      "via": "power",
      "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
+    },
+    {
+     "to": "exile_core:beam_work",
+     "via": "power",
+     "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"
     },
     {
      "to": "exile_core:belt_pulleys",
@@ -32783,23 +32821,23 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 520,
-   "links": 1796,
+   "subsystems": 521,
+   "links": 1798,
    "mods": 265
   },
   "ledger": {
-   "rows": 25405,
+   "rows": 25410,
    "byChange": {
-    "keep": 11988,
+    "keep": 11992,
     "loot": 532,
-    "cut": 5839,
+    "cut": 5840,
     "hide": 2422,
     "merge": 1214,
     "retag": 50,
-    "recipe": 1751,
+    "recipe": 1753,
     "config": 86,
-    "gate": 854,
-    "hook": 503,
+    "gate": 853,
+    "hook": 502,
     "worldgen": 166
    },
    "byActChange": {
@@ -32858,7 +32896,7 @@
      "loot": 26,
      "keep": 524,
      "recipe": 54,
-     "gate": 156,
+     "gate": 155,
      "hide": 150,
      "worldgen": 23,
      "hook": 84,
@@ -32868,14 +32906,14 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5794
+     "cut": 5795
     },
     "0": {
      "hide": 1110,
-     "keep": 3928,
+     "keep": 3930,
      "merge": 464,
      "loot": 52,
-     "hook": 41,
+     "hook": 40,
      "config": 24,
      "recipe": 486,
      "cut": 17,
@@ -32900,7 +32938,7 @@
      "keep": 328,
      "retag": 1,
      "loot": 31,
-     "recipe": 45,
+     "recipe": 46,
      "gate": 26,
      "worldgen": 7,
      "hook": 15,
@@ -32909,10 +32947,10 @@
      "config": 1
     },
     "7": {
-     "keep": 426,
+     "keep": 428,
      "loot": 35,
      "hide": 137,
-     "recipe": 96,
+     "recipe": 97,
      "worldgen": 4,
      "hook": 25,
      "gate": 48,
@@ -33032,10 +33070,10 @@
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 15
+     "7": 17
     },
     "decor": {
-     "0": 1167,
+     "0": 1168,
      "1": 924,
      "2": 32,
      "4": 259,
@@ -33072,7 +33110,7 @@
      "7": 49,
      "4": 18,
      "1": 20,
-     "6": 29,
+     "6": 30,
      "3": 24,
      "0": 10,
      "5": 15,
@@ -33177,8 +33215,8 @@
      "8": 9
     },
     "late-tech": {
-     "7": 145,
-     "8": 248,
+     "7": 146,
+     "8": 247,
      "9": 205,
      "0": 1,
      "10": 55
@@ -33221,7 +33259,7 @@
      "6": 4
     },
     "nature": {
-     "0": 542,
+     "0": 543,
      "4": 55,
      "1": 124,
      "8": 216,
@@ -33306,7 +33344,7 @@
     "vitae": {
      "5": 19,
      "7": 40,
-     "0": 14,
+     "0": 13,
      "8": 8,
      "3": 6,
      "4": 4,

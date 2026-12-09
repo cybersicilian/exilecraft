@@ -72,7 +72,8 @@ public final class StationLadders extends SimpleJsonResourceReloadListener {
             station = t.has("formed") && !t.has("station") && station != null ? station : GsonHelper.getAsString(t, "station");
             int ring = GsonHelper.getAsInt(t, "ring", 3);
             tiers.add(new StationTier(rank++, station, GsonHelper.getAsInt(t, "act", 0),
-                    Skill.require(GsonHelper.getAsString(t, "skill")), GsonHelper.getAsInt(t, "level", 0),
+                    // named, not require: a data skill (the lab's Chemistry) may load after the ladders
+                    Skill.named(GsonHelper.getAsString(t, "skill")), GsonHelper.getAsInt(t, "level", 0),
                     GsonHelper.getAsInt(t, "places", ring * ring), ring,
                     ForgeQuality.valueOf(GsonHelper.getAsString(t, "grade", "plain").toUpperCase(Locale.ROOT)),
                     GsonHelper.getAsInt(t, "units_per_stroke", 4), parts, GsonHelper.getAsBoolean(t, "workroom", false)));

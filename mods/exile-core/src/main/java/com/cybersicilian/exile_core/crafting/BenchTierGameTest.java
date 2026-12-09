@@ -36,7 +36,7 @@ public final class BenchTierGameTest {
     private BenchTierGameTest() {}
 
     /** Where the station stands in {@link #room}. */
-    static final BlockPos BENCH = new BlockPos(3, 2, 3);
+    public static final BlockPos BENCH = new BlockPos(3, 2, 3);
 
     /** Joinery tier 2's part: Chipped's carpenter's table (#2415), air where Chipped isn't loaded. */
     private static Block carpentersTable() {
@@ -161,7 +161,7 @@ public final class BenchTierGameTest {
      * A stone box 7 x 5 x 7 from (0, 1, 0), interior 5 x 3 x 5, with a door and a torch: an enclosed room. Shared by the
      * tray families' ladder tests (PrepTableGameTest, ArcanaStudyGameTest).
      */
-    static void room(GameTestHelper h) {
+    public static void room(GameTestHelper h) {
         for (int x = 0; x < 7; x++) for (int y = 1; y < 6; y++) for (int z = 0; z < 7; z++) {
             boolean shell = x == 0 || x == 6 || y == 1 || y == 5 || z == 0 || z == 6;
             h.setBlock(new BlockPos(x, y, z), shell ? Blocks.STONE : Blocks.AIR);

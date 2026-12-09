@@ -10357,6 +10357,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:specimen_tray",
       "act": 0,
       "change": "keep",

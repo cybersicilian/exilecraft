@@ -4863,10 +4863,8 @@
     },
     {
       "id": "oritech:silicon_wafer",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55
+      "act": 7,
+      "change": "recipe"
     },
     {
       "id": "oritech:simple_augment_station",

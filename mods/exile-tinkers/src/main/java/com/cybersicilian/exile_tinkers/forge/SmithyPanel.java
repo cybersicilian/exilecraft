@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,9 +59,9 @@ public final class SmithyPanel extends BlockEntityHost<TinkerStationBlockEntity>
     static Optional<MachineHost> at(ServerLevel level, BlockPos pos) { return of(level, pos).map(MachineHost.class::cast); }
 
     private static Optional<SmithyPanel> of(Level level, BlockPos pos) {
-        if (!(level.getBlockEntity(pos) instanceof TinkerStationBlockEntity anvil) || ForgeTable.anvilAt(level.getBlockState(pos)).isEmpty())
-            return Optional.empty();
-        return StationTiers.at(level, pos, BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock())).map(s -> new SmithyPanel(anvil, s));
+        Optional<ForgeTable.Anvil> metal = ForgeTable.anvilAt(level, pos);
+        if (!(level.getBlockEntity(pos) instanceof TinkerStationBlockEntity anvil) || metal.isEmpty()) return Optional.empty();
+        return SmithyTier.at(level, pos, metal.get()).map(s -> new SmithyPanel(anvil, s));   // a soft anvil reads tier 1 (#2132)
     }
 
     /** Reads the plate of the anvil at {@code anvil} again (a piece laid, struck or lifted). Server side. */

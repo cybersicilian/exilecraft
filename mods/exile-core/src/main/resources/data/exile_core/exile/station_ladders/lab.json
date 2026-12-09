@@ -1,0 +1,54 @@
+{
+  "_note": "The Chemist's lab ladder (docs/crafting-stations.md § Lab, #2133). No grid: the lab is already appliance-based (batches in its appliances, workshop/WorkshopTableBlockEntity, domain lab); every tier is the same Chemist's bench and the room around it is the machine. Tier 1 is the bench with whatever stands by it (the tub and hearth are what its first recipes ask for). Tier 2 wants a retort and a cupel hearth in the lab's own room; tier 3 a vent (a chimney or hood, the workshop/vent tag) there too; tier 4 the electrolysis cell besides. ChemLib has no glassware block, so the cell is the full lab's part. A batch a player works is graded by the tier (one grade lower per 10 Chemistry levels short), and the grade's chance of one more product is its yield (Fine 10%, Superior 20%, Masterwork 30%). Parts are kinds of the workshop domain lab (tags exile_core:workshop/lab/<kind>); the workroom is exile_core:workroom/lab.",
+  "domain": "lab",
+  "tiers": [
+    {
+      "station": "exile_core:chemists_bench",
+      "act": 0,
+      "skill": "chemistry",
+      "level": 0,
+      "grade": "plain",
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:chemists_bench",
+      "act": 2,
+      "skill": "chemistry",
+      "level": 20,
+      "grade": "fine",
+      "parts": [
+        "retort",
+        "cupel"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:chemists_bench",
+      "act": 4,
+      "skill": "chemistry",
+      "level": 45,
+      "grade": "superior",
+      "parts": [
+        "retort",
+        "cupel",
+        "vent"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:chemists_bench",
+      "act": 6,
+      "skill": "chemistry",
+      "level": 70,
+      "grade": "masterwork",
+      "parts": [
+        "retort",
+        "cupel",
+        "vent",
+        "electrolysis"
+      ],
+      "workroom": true
+    }
+  ]
+}
