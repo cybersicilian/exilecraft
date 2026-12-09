@@ -690,5 +690,12 @@
   "exile_commons.market_board.price": "%s: %s",
   "exile_commons.market_board.price_was": "%s: %s (yesterday %s)",
   "exile_commons.market_board.short": ". Short: the town buys.",
-  "exile_commons.market_board.glut": ". Glutted: the town sells cheap."
+  "exile_commons.market_board.glut": ". Glutted: the town sells cheap.",
+  "exile_commons.refusal.waiting_for": "Waiting for %s.",
+  "exile_commons.ledger.objective.line": "%s in %s won't serve you yet: waiting for %s.",
+  "exile_commons.ledger.objective.relationship": "you to be %s with them",
+  "exile_commons.ledger.objective.objective": "you to reach %s",
+  "exile_commons.ledger.objective.town_need": "the town to hold %s for %s days",
+  "exile_commons.ledger.objective.other": "%s",
+  "exile_commons.ledger.objective.someone": "A resident"
 }

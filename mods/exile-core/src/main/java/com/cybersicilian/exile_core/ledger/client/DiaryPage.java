@@ -102,7 +102,7 @@ final class DiaryPage {
     /** The notes, and one entry a day for the places found that day; newest first, a day's places after its notes. */
     private static List<Entry> entries(LedgerView v) {
         List<Entry> out = new ArrayList<>();
-        for (LedgerNotes.Note n : v.notes()) out.add(new Entry(n.day(), "note", Component.translatable(n.key()), null));
+        for (LedgerNotes.Note n : v.notes()) out.add(new Entry(n.day(), "note", n.text(), null));
         Map<Long, List<LedgerPlaces.Place>> byDay = new LinkedHashMap<>();
         for (LedgerPlaces.Place p : v.places()) byDay.computeIfAbsent(CalendarSync.clientDated(p.day()), d -> new ArrayList<>()).add(p);
         byDay.forEach((day, places) -> {

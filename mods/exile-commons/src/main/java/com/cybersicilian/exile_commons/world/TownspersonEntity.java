@@ -334,7 +334,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 data.recordRefusal(Characters.id(player), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
             } else data.clearRefusal(Characters.id(player), t.settlement.id, getUUID());
         });
-        refusal.ifPresent(condition -> Cue.say(this, Component.literal("Waiting for: " + condition.detail())));
+        refusal.ifPresent(condition -> Cue.say(this, Component.translatable("exile_commons.refusal.waiting_for",   // as the Ledger has it (#26)
+                RefusalNotes.waitingFor(server.getServer(), new SettlementData.Refusal(getUUID(), getUUID(), condition.reasonKey(), condition.detail())))));
         return refusal.isPresent();
     }
 

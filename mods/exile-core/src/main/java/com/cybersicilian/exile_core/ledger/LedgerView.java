@@ -352,6 +352,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         // the Diary's notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has
         // met, newest first, as translation keys with their day (never shown on screen; the book is where they are written)
         ListTag notes = new ListTag();
+        for (LedgerNotes.Note n : LedgerNotes.live(player)) notes.add(n.save());   // outstanding objectives first (#26)
         for (LedgerNotes.Note n : LedgerNotes.of(player.server, Characters.id(player))) notes.add(n.save());
         com.cybersicilian.exile_core.hints.HintsSeen met = player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN);
         List<String> seen = new ArrayList<>(met.ids());
