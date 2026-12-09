@@ -95,6 +95,7 @@ public final class DescentDrop {
             return false;
         }
         town.setDescentOpen(true);
+        AscentDoorway.open(below, landing, town, portals); // the way back up; the click gate stays if it fails
         ExileFrontier.LOG.info("The Descent floor opened at {}, falling to {} in {}", gate, destination,
                 below.dimension().location());
         openingEffects(overworld, gate);
