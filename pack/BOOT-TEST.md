@@ -302,3 +302,6 @@ Covered since (#101): Exile Core's `event/HarvestEvents` harvests rice from its 
   nearby fills the storage that already holds an item. A tamed donkey with chests within 4 blocks shows its packs the
   same way and the stump crafts from them. A Storage Drawers controller within 4 blocks makes the sheet's title read
   8 blocks and reaches the drawers and chests that far.
+- Steam 'n' Rails (#128, the unofficial 1.21.1 port): build a short line and run a train on coal; pour Tinkers'
+  molten cast iron into a Big Cannons cast (`#c:molten_cast_iron`); string Pantographs & Wires catenary between two
+  poles and check it moves no FE until a tensioning device is fitted. A failure gets its own issue.
