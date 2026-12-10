@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
  * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
+ * A crop outside its climate band grows slower ({@link CropBands}, #3006).
  * Sky crops ({@link SkyGround}) grow only high up (the Welkin, or the overworld from y 150), and need no watering (they are {@code crops/dry}).
  * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
@@ -61,6 +62,7 @@ public final class FieldWater {
         NeoForge.EVENT_BUS.addListener(FieldWater::onHarvest);
         GrowRooms.init();
         SkyGround.init();
+        CropBands.init();   // crops grow slower outside their climate band (#3006)
     }
 
     /** A ripe crop taken by hand from a field kept watered in a dry place trains Hydrology (#2145). */

@@ -1,0 +1,6 @@
+{
+  "_comment": "Rustic Delight's bell pepper crop: 'hot and wet, wild only in jungles' in its food.csv notes (#21).",
+  "crops": {
+    "rusticdelight:bell_peppers": "hot-humid"
+  }
+}

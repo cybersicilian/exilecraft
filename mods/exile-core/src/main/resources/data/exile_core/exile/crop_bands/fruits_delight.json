@@ -1,0 +1,21 @@
+{
+  "_comment": "Fruits Delight's plants by the climate band in their food.csv notes (#21, #696; tools/progression/generators/food/fit_fruits_delight.py band()). Its trees are Dynamic Trees species, so the band sits on Exile Core's fruit block; bushes, the pineapple and the melon stem are Fruits Delight's own. Lemon keeps Fruits Delight's warm band (its trees now grow in savannas, #661).",
+  "crops": {
+    "exile_core:pear_fruit": "warm",
+    "exile_core:orange_fruit": "warm",
+    "exile_core:fig_fruit": "warm",
+    "exile_core:kiwi_fruit": "warm",
+    "exile_core:lemon_fruit": "warm",
+    "exile_core:peach_fruit": "hot-humid",
+    "exile_core:lychee_fruit": "hot-humid",
+    "exile_core:mango_fruit": "hot-humid",
+    "exile_core:mangosteen_fruit": "hot-humid",
+    "exile_core:bayberry_fruit": "hot-humid",
+    "exile_core:durian_fruit": "hot-humid",
+    "exile_core:hawberry_fruit": "cold",
+    "exile_core:persimmon_fruit": "cold",
+    "fruitsdelight:blueberry_bush": "cold",
+    "fruitsdelight:hamimelon_stem": "desert",
+    "fruitsdelight:pineapple": "beach"
+  }
+}

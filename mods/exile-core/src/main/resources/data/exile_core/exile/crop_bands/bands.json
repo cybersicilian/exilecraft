@@ -1,0 +1,11 @@
+{
+  "_comment": "Crop climate bands (#3006, from #21): the warmth (freezing, cold, cool, warm, hot) and wetness (dry, normal, damp) bands of RoomClimate each band grows at full speed in; an empty list means any. Outside its band a crop keeps the 'outside' share of its growth chances (a soft gate). A formed greenhouse is exempt; another closed room is judged by its own climate. Crops join a band in the other files here. Read by exile_core.world.CropBands.",
+  "outside": 0.5,
+  "bands": {
+    "warm": {"warmth": ["cool", "warm", "hot"], "wetness": []},
+    "hot-humid": {"warmth": ["warm", "hot"], "wetness": ["damp"]},
+    "cold": {"warmth": ["freezing", "cold", "cool"], "wetness": []},
+    "desert": {"warmth": ["warm", "hot"], "wetness": ["dry"]},
+    "beach": {"warmth": ["warm", "hot"], "wetness": ["normal", "damp"]}
+  }
+}
