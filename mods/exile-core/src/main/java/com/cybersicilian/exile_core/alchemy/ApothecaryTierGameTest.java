@@ -27,8 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The apothecary's ladder (#2134, exile/station_ladders/apothecary.json): an Alchemy bench with a clay cauldron in its
  * room stands at tier 1 and bottles no stronger than grade II; with a drying rack and a chest in its own room it is tier 2
- * (grade III); with an iron Cauldron and a fire there too tier 3 (IV); with three iron Cauldrons tier 4 (V); with the
- * door open it is tier 1 again. A grade V brew bottled at the tier 2 room comes out at grade III. The rack is Twilight
+ * (grade III); with an iron Cauldron and a fire there too tier 3 (IV), and three loose iron Cauldrons stay tier 3 (tier 4
+ * is the formed great cauldron, #2302); with the door open it is tier 1 again. A grade V brew bottled at the tier 2 room comes out at grade III. The rack is Twilight
  * Forest's ({@code -PwithTwilight}); without it, tiers 2 and up are skipped with a log line.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -70,7 +70,7 @@ public final class ApothecaryTierGameTest {
                 expect(h, brewer, 3, 4, "an iron Cauldron and a fire");
                 h.setBlock(BENCH.south().west(), AlchemyRegistry.CAULDRON.get());
                 h.setBlock(BENCH.north().east(), AlchemyRegistry.CAULDRON.get());
-                expect(h, brewer, 4, 5, "the great cauldron: three iron Cauldrons and a fire");
+                expect(h, brewer, 3, 4, "three loose iron Cauldrons: tier 4 is the formed great cauldron (#2302, GreatCauldronGameTest)");
                 h.setBlock(new BlockPos(3, 2, 0), Blocks.AIR);   // the door out: no longer the apothecary's own room
                 h.setBlock(new BlockPos(3, 3, 0), Blocks.AIR);
                 expect(h, brewer, 1, 2, "the same room with its door open");

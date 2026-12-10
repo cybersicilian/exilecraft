@@ -1,0 +1,57 @@
+{
+  "_comment": "The great cauldron (#2302; docs/crafting-stations.md § Apothecary tier 4, docs/multiblocks.md): Act 6, Alchemy 65, the apothecary's top tier. An iron Cauldron (V, kept, so its brew map, steps and bottling work exactly as before) walled in brick (C, the controller, and B) over a brick firebox round a kept campfire hearth (H, kept, so the vat stays heated by it), under an iron-bar gantry (G) with a chain ladle (L) over the vat. Formed, the vat bottles three times the batch (alchemy/GreatCauldron), and the Alchemy bench against it stands at tier 4 (apothecary.json's \"formed\"); unformed, or three loose iron Cauldrons, the room is tier 3. An item on the firebox goes to the hearth (light it, feed it); an empty hand on the ladle ladles the vat. Formed with any hammer; no model yet, so it is drawn as its own blocks. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "BHB"
+    ],
+    [
+      "CVB"
+    ],
+    [
+      "GLG"
+    ]
+  ],
+  "keys": {
+    "C": [
+      "minecraft:bricks",
+      "minecraft:mud_bricks",
+      "minecraft:nether_bricks"
+    ],
+    "B": [
+      "minecraft:bricks",
+      "minecraft:mud_bricks",
+      "minecraft:nether_bricks"
+    ],
+    "H": [
+      "minecraft:campfire",
+      "#minecraft:campfires"
+    ],
+    "V": "exile_core:cauldron",
+    "G": "minecraft:iron_bars",
+    "L": "minecraft:chain"
+  },
+  "form": {
+    "keep": [
+      "H",
+      "V"
+    ],
+    "parts": {
+      "C": "firebox",
+      "B": "firebox",
+      "H": "hearth",
+      "V": "vat",
+      "G": "ladle",
+      "L": "ladle"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 6
+  },
+  "properties": {
+    "great_cauldron": {
+      "batch": 3
+    }
+  }
+}

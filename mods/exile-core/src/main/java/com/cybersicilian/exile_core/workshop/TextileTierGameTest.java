@@ -23,8 +23,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The textile room's ladder (#2135, exile/station_ladders/textile.json): Chipped's loom table stands at tier 1 alone,
- * at tier 2 with a dye vat in its own room, at tier 3 with a sewing kit and a drying rack there too, at tier 4 with a
- * Create shaft besides; with the door open it is tier 1 again. A pick a tailor at Tailoring 70 sends there comes out at
+ * at tier 2 with a dye vat in its own room, at tier 3 with a sewing kit and a drying rack there too, and a loose Create
+ * shaft besides leaves it at tier 3 (tier 4 is the formed power loom, #2300); with the door open it is tier 1 again. A pick a tailor at Tailoring 70 sends there comes out at
  * that tier's grade ({@link TextileRoom#grade}), which sets its chance of one more. Needs Chipped and Amendments
  * ({@code -PwithChipped -PwithAmendments}); tiers 3 and 4 also need Let's Do Furniture, Twilight Forest and Create.
  * Whatever is missing is logged and its tiers skipped.
@@ -66,7 +66,7 @@ public final class TextileTierGameTest {
                     h.setBlock(LOOM.north(), rack);
                     expectTier(h, tailor, 3, ForgeQuality.SUPERIOR, "a sewing kit and a drying rack");
                     h.setBlock(LOOM.south(), shaft);
-                    expectTier(h, tailor, 4, ForgeQuality.MASTERWORK, "the power loom's shaft in the room");
+                    expectTier(h, tailor, 3, ForgeQuality.SUPERIOR, "a loose shaft in the room: tier 4 is the formed power loom (#2300, PowerLoomGameTest)");
                 } else {
                     ExileCore.LOGGER.info("TextileTierGameTest: no sewing kit, drying rack or shaft is loaded; tiers 3 and 4 are skipped");
                 }

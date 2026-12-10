@@ -1,0 +1,65 @@
+{
+  "_comment": "The power loom (#2300; docs/crafting-stations.md § Textile tier 4, docs/multiblocks.md): Act 6, Tailoring 70, the textile room's top tier. A warp beam (W) and a cloth beam (C) either side of a casing frame (H, the controller) under a row of fence heddles (F); Create rotation comes in through a kept shaft (K) behind the frame, so the drive stays a real shaft on its network. Yarn loads on the warp, the loom weaves it at 16 RPM or more (properties.power_loom.weaves: what a bolt takes and what it makes), and the cloth lands on the cloth beam. The loom table standing against the formed loom counts it as its tier 4 (textile.json's \"formed\"); unformed, the room works as tier 3. Formed with any hammer; no model yet, so it is drawn as its own blocks. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "H",
+  "layers": [
+    [
+      " K ",
+      "WHC"
+    ],
+    [
+      "   ",
+      "FFF"
+    ]
+  ],
+  "keys": {
+    "K": "create:shaft",
+    "H": [
+      "create:andesite_casing",
+      "#minecraft:logs"
+    ],
+    "W": [
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
+    ],
+    "C": [
+      "minecraft:stripped_spruce_log",
+      "#minecraft:logs"
+    ],
+    "F": [
+      "minecraft:oak_fence",
+      "#minecraft:wooden_fences"
+    ]
+  },
+  "form": {
+    "keep": [
+      "K"
+    ],
+    "parts": {
+      "K": "shaft",
+      "H": "heddles",
+      "F": "heddles",
+      "W": "warp",
+      "C": "cloth"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 6
+  },
+  "properties": {
+    "power_loom": {
+      "weaves": {
+        "minecraft:string": {
+          "in": 4,
+          "out": "minecraft:white_wool",
+          "count": 1
+        },
+        "farmersdelight:straw": {
+          "in": 4,
+          "out": "farmersdelight:canvas",
+          "count": 1
+        }
+      }
+    }
+  }
+}
