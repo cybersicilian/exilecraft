@@ -88,6 +88,7 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 | scythe, scythe_fittings | right_hand | (-9.5, 28, 0) | the haft 1.5x98x1.5 from the floor to over her head, gold bands and a spur ring |
 | blade, blade_spine, blade_edge | scythe | (-9.5, 98, 0) | the blade, an arc of 20 boxes (radius 22) from the haft's top forward and down; a raised spine; the cutting edge |
 | held_spike | left_hand | (9.5, 27, -1) | the spike in her left fist, shown only through Pierce |
+| `vohr_spike` (its own model) | | | the spike in flight: the same gold shaft, knop and point laid along its run, point first, twisting once a second (`vohr_spike_rig.py`, a `BossShot` that `VohrAttacks` carries down the lane and back, #2065) |
 | mask_stump, spike_stump, blade_stump, left_forearm_stump | | | what is left when each breaks (`BossWear`) |
 
 - **Palette:** `wraith_white` (a new ramp, blazing white with cool blue-grey shadows) for the coat, bodice, ruff,

@@ -54,6 +54,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.SPLINTER_MATRIARCH.get(), c -> new BossGeoRenderer<>(c, new SplinterMatriarchGeoModel(), 1.4F));
         event.registerEntityRenderer(FrontierRegistries.STRAND_PEG.get(), StrandPegRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.VOHR_YM_TERAT.get(), c -> new BossGeoRenderer<>(c, new VohrYmTeratGeoModel(), 1.1F));
+        event.registerEntityRenderer(FrontierRegistries.VOHR_SPIKE.get(), c -> new BossShotRenderer<>(c, "vohr_spike"));
         event.registerEntityRenderer(FrontierRegistries.THRUMMOTHER.get(), c -> new BossGeoRenderer<>(c, new ThrummotherGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.GUARD_DRONE.get(), c -> new BossGeoRenderer<>(c, new GuardDroneGeoModel(), 0.4F));
         event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.CURTAIN.get(), ThrumCurtainRenderer::new); // its wall of bees (#2652)

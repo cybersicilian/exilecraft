@@ -183,6 +183,7 @@ SHOTS = {"slag_regent": ["molten_glob", "flue_jet"], "splinter_matriarch": ["mat
          "ooze_regent": ["gel_glob"]}
 SHOTS["dread_lich"] = ["cold_skull"]  # the Dread Lich's Cold Skull, homing and swatted out of the air (plan 28)
 SHOTS["dread_queen"] = ["crown_bolt"]  # her Crown Bolt (crown_bolt_rig.py)
+SHOTS["vohr_ym_terat"] = ["vohr_spike"]  # the gold spike she throws in Pierce (vohr_spike_rig.py, #2065)
 # The Gleam Consort (docs/bosses/12-gleam-consort.md, #3025) and its gleamlet: its eight veil plates, two doors and
 # crown spike crack by their own hits (a plate cracked through falls and bares the gel); its gel never cracks.
 BOSSES["gleam_consort"] = ["gleam_consort", "gleamlet"]

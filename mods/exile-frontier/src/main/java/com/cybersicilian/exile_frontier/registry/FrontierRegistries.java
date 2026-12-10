@@ -117,6 +117,12 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<VohrYmTeratEntity>> VOHR_YM_TERAT = ENTITIES.register("vohr_ym_terat",
             () -> EntityType.Builder.<VohrYmTeratEntity>of(VohrYmTeratEntity::new, MobCategory.MONSTER)
                     .sized(1.6F, 6.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":vohr_ym_terat"));
+    // Her gold spike in Pierce (#2065), carried down the lane and back by VohrAttacks; never saved.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.vohr.VohrSpike>> VOHR_SPIKE =
+            ENTITIES.register("vohr_spike", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.vohr.VohrSpike>of(
+                    com.cybersicilian.exile_frontier.boss.vohr.VohrSpike::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().noSave().clientTrackingRange(10).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":vohr_spike"));
     // The Selenarch, Weightless Juggernaut (Act 9's Moon boss, docs/bosses/26-selenarch.md): a ram nine blocks at the
     // shoulder, its plates and horns carried as parts, and the regolith slab it flings off its horns.
     public static final DeferredHolder<EntityType<?>, EntityType<SelenarchEntity>> SELENARCH = ENTITIES.register("selenarch",

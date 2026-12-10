@@ -93,6 +93,8 @@ final class VohrAttacks {
     private @Nullable Vec3 spikeFrom, spikeRun;
     private int spikeFor;
     private final Set<UUID> spikeHit = new HashSet<>();
+    /** Its body in the air ({@code vohr_spike}, #2065), carried along the run by {@link #flySpike}. */
+    private @Nullable VohrSpike spike;
     /** A reap winding up, its line not yet set: how many shadows it reaps along, and whose it aims at in the dark. */
     private int reapTelling, reapLanes;
     private @Nullable LivingEntity reapAim;
@@ -432,13 +434,23 @@ final class VohrAttacks {
         if (spikeFor == half) spikeHit.clear(); // the return pass hits afresh
         double t = spikeFor < half ? (double) spikeFor / half : (double) (2 * half - spikeFor) / half;
         Vec3 at = spikeFrom.add(spikeRun.scale(Mth.clamp(t, 0.0, 1.0)));
-        level.sendParticles(GOLD, at.x, at.y, at.z, 4, 0.12, 0.12, 0.12, 0.0);
+        if (spike == null || spike.isRemoved()) spike = VohrSpike.throwFrom(level, her, at, spikeRun);
+        else spike.carry(at);
+        level.sendParticles(GOLD, at.x, at.y, at.z, 1, 0.08, 0.08, 0.08, 0.0); // a trail behind it
         level.sendParticles(VohrShadow.FX.get("glint"), at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         for (Player p : players(level, PIERCE_REACH + 2)) {
             Vec3 c = p.position().add(0, p.getBbHeight() / 2, 0);
             if (c.distanceToSqr(at) < 1.6 * 1.6 && spikeHit.add(p.getUUID())) strike(p, PIERCE);
         }
-        if (++spikeFor > 2 * half) spikeFrom = null;
+        if (++spikeFor > 2 * half) {
+            spikeFrom = null;
+            dropSpike(); // home in her hand
+        }
+    }
+
+    private void dropSpike() {
+        if (spike != null) spike.discard();
+        spike = null;
     }
 
     // ---- lights out and the Great Reap ----
@@ -454,6 +466,7 @@ final class VohrAttacks {
     /** Nothing of hers in flight: the spike comes home if she is cut off mid-throw, and her string ends. */
     void clear() {
         spikeFrom = null;
+        dropSpike();
         walking.clear();
         walkingUntil.clear();
         reapTelling = 0;
