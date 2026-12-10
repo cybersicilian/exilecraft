@@ -284,6 +284,37 @@ public final class TollingRingGameTest {
     }
 
     /**
+     * #3097, plan 01's test 7: four loose bells at half health, and when the last of them falls the Ring falters for
+     * {@link TollingRingResonance#FALTER_TICKS}, its shield down, then rises and goes on.
+     */
+    @GameTest(template = "empty", timeoutTicks = 700, batch = "tolling_ring_falter")
+    public static void lastLooseBellFallingStartsTheFalter(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "falter");
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> {
+                    TollingRingEntity ring = arena.summon(arena.grounded);
+                    ring.setHealth(ring.getMaxHealth() / 2.0F - 1.0F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(arena.loose().size() == 4,
+                        "expected four loose bells at half health, found " + arena.loose().size()))
+                .thenExecute(() -> {
+                    helper.assertFalse(arena.ring().faltering(), "it faltered while its bells still rang");
+                    arena.heal();
+                    for (TollingBellEntity b : arena.loose()) b.kill();
+                })
+                .thenExecuteAfter(3, () -> {
+                    helper.assertTrue(arena.ring().faltering(), "the last loose bell fell and it did not falter");
+                    float before = arena.ring().getHealth();
+                    arena.ring().hurt(arena.level.damageSources().generic(), 10.0F);
+                    helper.assertTrue(before - arena.ring().getHealth() > 3.0F, "its shield held through the Falter"); // shielded: a fifth
+                })
+                .thenExecuteAfter(TollingRingResonance.FALTER_TICKS + 2, () -> helper.assertFalse(arena.ring().faltering(),
+                        "the Falter outlasted its " + TollingRingResonance.FALTER_TICKS + " ticks"))
+                .thenSucceed();
+    }
+
+    /**
      * #2165: a loose bell keeps its Ring across a save and reload, even when its chunk loads before the Ring's. The bell
      * is read back first and waits; the Ring follows within the bell's grace ({@link TollingBellEntity#MISSING_TICKS});
      * past that grace the bell still hunts, the Ring's, and the Ring's shield still counts it.

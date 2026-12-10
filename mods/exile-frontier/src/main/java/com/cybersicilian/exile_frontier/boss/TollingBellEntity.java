@@ -103,6 +103,8 @@ public class TollingBellEntity extends Monster implements GeoEntity {
     private int stageTicks;
     private int huntTicks;
     private int lungeIn = FIRST_LUNGE;
+    /** Dissonant's Chords: ticks it holds still as one end of a chord line ({@link TollingRingResonance}). */
+    private int chordLeft;
     private int missing;
     private int fallIn;
     private double orbit = Double.NaN;
@@ -334,8 +336,32 @@ public class TollingBellEntity extends Monster implements GeoEntity {
         }
     }
 
+    /** A loose bell free to hold a chord: hunting, circling, not humming, lunging or resting. */
+    boolean freeForChord() {
+        return stage == Stage.LOOSE && hunt == Hunt.CIRCLE && chordLeft <= 0 && isAlive();
+    }
+
+    /** Holds still for {@code ticks} as one end of a chord, its lip glowing. */
+    void chord(int ticks) {
+        chordLeft = ticks;
+        entityData.set(LOOK, HUMMING);
+    }
+
+    /** It holds a chord now. */
+    boolean chording() {
+        return chordLeft > 0;
+    }
+
     /** A loose bell's hunt: circling its player, then a hum, a dash down the line it drew and a rest at its end. */
     private void hunt(TollingRingEntity r) {
+        if (chordLeft > 0) { // one end of a chord: still where it stopped until the line fades
+            setDeltaMovement(getDeltaMovement().scale(0.5));
+            if (--chordLeft == 0) {
+                entityData.set(LOOK, PLAIN);
+                lungeIn = LUNGE_GAP;
+            }
+            return;
+        }
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive() || target instanceof Player p && (p.isCreative() || p.isSpectator())) {
             setDeltaMovement(getDeltaMovement().scale(0.8));

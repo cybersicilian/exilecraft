@@ -61,8 +61,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     static final BossParticles.Set FX = BossParticles.of("tolling_ring");
     public static final String FLAG = "boss/tolling_ring";
     private static final int TELEGRAPH_TICKS = 20;
-    /** Dissonant: the echo toll lands this long after the first, about when a jump comes down. */
-    private static final int ECHO_TICKS = 13;
+    /** Dissonant: the echo toll lands this long after the first: a held jump or a second press clears it (plan 01). */
+    private static final int ECHO_TICKS = 16;
 
     private int tollTimer;
     /** Its first fall in this world: once its death plays out, a fresh Starfall crater comes down near it (#2534). */
@@ -99,6 +99,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static final int LUNGE_CLEAR = 12;
     /** The phase beat: it reels this long while every bell on the hoop rings out in turn, a note every two ticks. */
     private static final int PHASE_REEL = 40;
+    /** How high over the anchor it hangs through a Falter: low enough for every blade. */
+    private static final double FALTER_UP = 1.5;
 
     private final TollingRingDrop drop = new TollingRingDrop(this);
     private final TollingRingSwoop swoop = new TollingRingSwoop(this);
@@ -121,6 +123,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static final EntityDataAccessor<Integer> SORTIE = SynchedEntityData.defineId(TollingRingEntity.class,
             EntityDataSerializers.INT);
     private final TollingRingSorties sorties = new TollingRingSorties(this);
+    /** Sympathy, the Falter and Dissonant's Chords: the loose bells' part in the Peal (#3097). */
+    private final TollingRingResonance resonance = new TollingRingResonance(this, sorties);
     /** Its Last Hour: {@link TollingRingLastHour#NONE}, {@code STRIKING} or {@code STRUCK}, for the model's tenor. */
     private static final EntityDataAccessor<Integer> HOUR = SynchedEntityData.defineId(TollingRingEntity.class,
             EntityDataSerializers.INT);
@@ -187,6 +191,11 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
 
     TollingRingLine line() {
         return line;
+    }
+
+    /** It falters now: low and limp, its shield down ({@link TollingRingResonance}). */
+    boolean faltering() {
+        return resonance.faltering();
     }
 
     TollingRingSorties sorties() {
@@ -261,6 +270,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (now < nextLungeAt || combos.telling() || revealing() || !isAlive()) return false;
         if (!combos.busy()) {
             int toToll = tollPeriod() + lateBy - tollTimer;
+            if (toToll <= TELEGRAPH_TICKS + lateBy) return false; // the draw: loose bells glow for Sympathy, never lunge
             if (Math.abs(toToll - tell) < LUNGE_CLEAR) return false;
             if (phase() >= 3 && Math.abs(toToll + ECHO_TICKS - tell) < LUNGE_CLEAR) return false;
         }
@@ -268,6 +278,21 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (!director().admit(target.getUUID(), now, tell)) return false;
         nextLungeAt = now + LUNGE_CLEAR;
         return true;
+    }
+
+    /** Hollow: the next toll lands late, so its draw holds and the swing-through waits ({@link #release}). */
+    boolean holdsDraw() {
+        return lateBy > 0 && !shieldOff();
+    }
+
+    /**
+     * Hollow's honest tell: the draw held at its top through the late ticks, the toll clip (draw and swing) starts
+     * {@code TELEGRAPH_TICKS} before the late impact, so the swing-through always comes the same ticks before it lands.
+     */
+    private void release(ServerLevel level) {
+        level.broadcastEntityEvent(this, TOLL_EVENT);
+        parts().play("toll");
+        playSound(SoundEvents.BELL_BLOCK, 2.0F, 0.6F);
     }
 
     private int tollPeriod() {
@@ -391,7 +416,17 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (lastHour.due(dissonant)) {
             combos.stop();
             echoIn = 0;
+            lateBy = 0;
             lastHour.start(level);
+        }
+        int toll = tollPeriod();
+        boolean drawing = tollTimer >= toll - TELEGRAPH_TICKS && notes.told() == TollingRingNotes.Note.TOLL;
+        if (resonance.tick(level, drawing, shieldOff())) { // the Falter: low and limp, no attacks, no shield
+            combos.stop();
+            echoIn = 0;
+            tollTimer = 0;
+            steer(line.orbit(0.0, 0.0, FALTER_UP));
+            return;
         }
         if (lastHour.tick(level)) { // the twelve: low over the anchor, nothing else
             steer(lastHour.hang());
@@ -434,8 +469,13 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             if (tollTimer == period - TELEGRAPH_TICKS) {
                 notes.telegraph(level);
             }
+            if (lateBy > 0 && tollTimer == period + lateBy - TELEGRAPH_TICKS && notes.told() == TollingRingNotes.Note.TOLL) {
+                release(level); // Hollow: the held draw swings through on time for the late impact
+            }
             if (tollTimer >= period + lateBy) {
-                boolean allCleared = notes.strike(level, notes.told());
+                TollingRingNotes.Note struck = notes.told();
+                boolean allCleared = notes.strike(level, struck);
+                if (struck == TollingRingNotes.Note.TOLL) resonance.sympathy(level);
                 lateBy = Resonance.hollow(level.getServer()) && allCleared ? 4 + random.nextInt(8) : 0;
                 tollTimer = 0;
                 tolls++;
@@ -453,6 +493,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
         if (echoIn > 0 && --echoIn == 0) {
             notes.strike(level, notes.told());
+            if (notes.told() == TollingRingNotes.Note.TOLL) resonance.sympathy(level);
         }
         // its punishes ({@link TollingRingPunish}), never while a toll is told
         punish.tick(!windingUp() && echoIn == 0 && tollTimer < period - TELEGRAPH_TICKS - 5);

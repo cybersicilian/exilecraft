@@ -236,7 +236,7 @@ final class TollingRingSorties {
     }
 
     /** Its loose bells still hunting, the Ring's own. */
-    private List<TollingBellEntity> loose() {
+    List<TollingBellEntity> loose() {
         return ring.level().getEntitiesOfClass(TollingBellEntity.class, ring.getBoundingBox().inflate(48.0),
                 b -> b.ringing() && b.ownedBy(ring));
     }

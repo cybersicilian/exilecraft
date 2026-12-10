@@ -75,8 +75,10 @@ final class TollingRingNotes {
         told = note;
         if (told == Note.TOLL) {
             ring.playSound(SoundEvents.BELL_BLOCK, 3.0F, 0.5F);
-            level.broadcastEntityEvent(ring, TollingRingEntity.TOLL_EVENT);
-            ring.parts().play("toll");
+            if (!ring.holdsDraw()) { // Hollow holds the draw: the clip waits for the release, on time for the late toll
+                level.broadcastEntityEvent(ring, TollingRingEntity.TOLL_EVENT);
+                ring.parts().play("toll");
+            }
         } else {
             ring.playSound(SoundEvents.BELL_RESONATE, 3.0F, 2.0F);
             ring.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3.0F, 1.6F);

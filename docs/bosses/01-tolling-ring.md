@@ -1,7 +1,8 @@
 # The Tolling Ring
 
 **Rung / act / level band:** rung 1, Act 1, levels 5 to 12 (bestiary level 10). **Fight:** about 2.5 minutes,
-2 phases (3 in Dissonant). **Status:** built (phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; the
+2 phases (3 in Dissonant). **Status:** built (Sympathy, the Falter, Dissonant Chords, the echo at 16 ticks and
+Hollow's held draw, `TollingRingResonance`, 2026-12-10, #3097, uncompiled; phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; the
 GeckoLib model, its idle, toll, break, death and summon clips and the bells as part hitboxes, 2026-12-03, below;
 bell sorties from phase 1 and a breakable frame, #2038, 2026-12-03; the Hush, from 75% Toll, Toll, Hush, with its
 bells turning out in model code (`TollingRingNotes`, 2026-12-07, #561), and the loose bell's lunge drawing back through
@@ -146,7 +147,7 @@ Ids from 70 up are per entity class, so they don't clash with the Keeper's.
 | idle | client, always (built) | 40, loops | Bells sway ±6° in a ripple a beat apart; hub glow pulses on each beat (from synced `BEAT_ORIGIN`) |
 | arrival | synced `STATE` ARRIVING | 60 | Ring level, bells hanging still, sky chain taut, glow at 30% rising to 100% |
 | toll | event 70 (built) | 32, impact at 20 | Bells draw back −24° by tick 10, swing through +42° at 20, settle (built) |
-| toll hold (Hollow) | event 70, then 73 | hold, then 10 | Bells hold at −24°, quivering ±2°; on 73 they swing through, landing 10 ticks later |
+| toll hold (Hollow) | tell at 20 + late, event 70 at 20 before impact (built, #3097) | late, then 32 | The tell (sound, circles) comes on time; the toll clip waits, so the swing-through lands as always. A quivering hold clip is art (#3097) |
 | hush | event 71 | 32, impact at 20 | Bells turn mouths out to 75° and shiver ±3° at 4 Hz; tenor rises 4 px into the hub |
 | hourstrike | event 72 | 40, impact at 30 | Ring leans 12° toward the mark, bells flare out 20°; it drops at 30 and bounces 2 px |
 | drop (built, the Hourstrike) | event 72 | 81, impact at 36 | Bells drawn out −28° and quivering, a −12° flare as it falls, a +38° ring on landing, the tenor drawn up 3 px; it bounces and hangs limp from 42 |
@@ -234,8 +235,8 @@ A bar is now 50 ticks; the low hang is 20 ticks and the phrase is the same. Hour
 | **Toll / Hush** | As in phase 1, still 20 ticks | As in phase 1, on the 50-tick bar | As in phase 1 | 30% / 30% |
 | **Bell sortie** (built) | As in phase 1, every bar, by the bells still on the hoop | As in phase 1. A cracked bell out at the Breaking snaps its chain and hunts as a loose bell from where it is | As in phase 1 | 20% |
 | **Loose bells** (four; the Ring takes a fifth of damage while any rings, built) | A bell shivers, its lip glows, and a rising hum comes from where it is (`bell_hum`, positional): 15 ticks | It lunges 6 blocks in a straight line in 8 ticks, then rests 30 ticks where it stopped | Sidestep the line. Hit it while it rests: 51 health for four players | 20% |
-| **Sympathy** | During each toll's 20-tick draw, every loose bell's lip glows blue-white and it rings with the draw | When the toll lands, each loose bell rings too, in a 3-block sphere | Be 3 blocks from any bell at impact. Jumping doesn't save you, distance does | 15% |
-| **Falter** (when the last loose bell falls) | The Ring cries a cracked hum (`falter`) and drops | 100 ticks low and limp: no attacks, no shield | Everyone in, the big damage window | none |
+| **Sympathy** (built, #3097) | During each toll's 20-tick draw, every loose bell's lip glows blue-white and it rings with the draw | When the toll lands, each loose bell rings too, in a 3-block sphere | Be 3 blocks from any bell at impact. Jumping doesn't save you, distance does | 15% |
+| **Falter** (when the last loose bell falls; built, #3097, no clip yet) | The Ring cries a cracked hum (`falter`) and drops | 100 ticks low and limp: no attacks, no shield | Everyone in, the big damage window | none |
 
 Loose bells never start a lunge in the 20 ticks before a toll; they glow for Sympathy instead. You never have to
 sidestep a lunge and jump at once. After the Falter the Ring rises back to its orbit and runs the phase 2 phrase
@@ -344,13 +345,13 @@ clock.
 ## Resonance modes
 
 **Dissonant (built in part): phase 3 at 25%, then the Last Hour at 10%.**
-- **Echo tolls (built):** every toll rings twice. The echo moves from 13 to 16 ticks after the first, so a held
+- **Echo tolls (built):** every toll rings twice. The echo moved from 13 to 16 ticks (2026-12-10) after the first, so a held
   jump or a second press clears it. Its tell is a second ring of sparks just outside the first. 20%.
 - **Two more bells (built):** bells 1 and 5 snap off, and the shield returns while they ring.
-- **Chords (new):** two loose bells stop, and over 20 ticks a dotted blue-white line draws between them at knee
+- **Chords (built, #3097):** two loose bells stop, and over 20 ticks a dotted blue-white line draws between them at knee
   height (0.5 blocks), up to 10 blocks long. The line holds solid for 100 ticks and then fades. Jump over it or go
   round it. 15%. Only one chord is up at a time; this is the roster's "bells ring in pairs".
-- When both bells fall, there is a second Falter of 60 ticks.
+- When both bells fall, there is a second Falter of 60 ticks (built).
 - Adrenaline (Exile Core, on in Dissonant) gives every player one dodge through any of it.
 - **Dissonant-only Tinkers modifier: Afterring.** A hit rings again on the same target 16 ticks later for 25% of
   its damage. Bellbronze's own trait, Tolling, rings nearby enemies, so Afterring is the delayed repeat on one
@@ -418,9 +419,10 @@ and `claude/frontier-playtest-9` (`TollingRingGameTest`, `TestPlayers`). This pl
   - `toll()` uses "touching the world" instead of `onGround()`.
   - The first toll gets 40 ticks; the 70/50 periods stay.
   - Replaces `bellsRinging()` (any bell within 48 blocks) with the Ring's own list of bell UUIDs.
-  - `ECHO_TICKS` goes from 13 to 16. Hollow's `lateBy` gets the hold and release (event 73).
+  - `ECHO_TICKS` goes from 13 to 16 (built). Hollow's `lateBy` gets the hold and release (built: the toll clip
+    starts at the release, event 70, since 73 is the swoop's).
   - Health goes from 320 to 1000 before scaling (the yardstick's low end, 2026-12-06). `ATTACK_DAMAGE` is unused and goes.
-- `TollingBellEntity`: hum, lunge, rest, Sympathy and chord behaviours replace its contact hit. It keeps its
+- `TollingBellEntity`: hum, lunge, rest, Sympathy and chord behaviours replace its contact hit (built). It keeps its
   owner's UUID, and no longer expires while the owner is awake.
 - `TollingRingBells` becomes `TollingRingGeometry`: bell vertex positions, part offsets turned by the ring's
   rotation and pose, and which bells break when (built). It is shared by the server parts, the model and the tests.
@@ -429,8 +431,8 @@ and `claude/frontier-playtest-9` (`TollingRingGameTest`, `TestPlayers`). This pl
 - Client: the final `TollingRingModel` and `TollingBellModel` geometry (above); `TollingRingAnimations` gains
   hush, hourstrike, hold, falter, last hour and death.
 - Data:
-  - `exile/boss/tolling_ring.json`: tells, periods, damage shares, radii, read into a typed `TollingRingTuning`
-    record, so playtest tunes data, not code.
+  - Cut (2026-12-10, #3097): `exile/boss/tolling_ring.json`. No boss reads a tuning file; the tells and shares stay
+    as named constants beside the code that uses them, as every other boss keeps them.
   - Damage types `toll`, `hush`, `peal`, `hourstrike`, `sympathy`, `bell`, with death messages.
   - The loot table gains the trophy, charm, gem, coins and Afterring rows.
   - `sounds.json` and lang.

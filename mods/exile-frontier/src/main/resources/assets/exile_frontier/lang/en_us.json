@@ -714,6 +714,8 @@
   "death.attack.exile_frontier.toll": "%1$s was on the ground when %2$s tolled",
   "death.attack.exile_frontier.hush": "%1$s was in the air when %2$s hushed",
   "death.attack.exile_frontier.peal": "%1$s stood past the toll line when %2$s rang",
+  "death.attack.exile_frontier.sympathy": "%1$s stood beside a bell that rang with %2$s",
+  "death.attack.exile_frontier.chord": "%1$s walked into a chord of %2$s's bells",
   "death.attack.exile_frontier.ooze_regent": "%1$s was flattened by %2$s",
   "death.attack.exile_frontier.ooze_regent_glob": "%1$s was pinned by a glob spat by %2$s",
   "death.attack.exile_frontier.ooze_regent_press": "%1$s was crushed inside %2$s",
