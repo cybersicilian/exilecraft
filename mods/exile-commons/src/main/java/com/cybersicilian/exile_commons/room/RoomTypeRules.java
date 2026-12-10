@@ -249,6 +249,11 @@ public final class RoomTypeRules {
             }
             scores.add(new Score(type, s));
         }
+        // A catalogued room that has its fixture is the specific kind of its parent (three beds are a Bunkroom, an altar
+        // and pews a Chapel): the parent steps aside, so its furniture hints don't outvote the child (2026-12-10).
+        java.util.Set<RoomType> outranked = java.util.EnumSet.noneOf(RoomType.class);
+        for (Score sc : scores) if (sc.score() > 0 && RoomCatalog.has(sc.type()) && sc.type().parent() != null) outranked.add(sc.type().parent());
+        scores.replaceAll(sc -> outranked.contains(sc.type()) ? new Score(sc.type(), 0) : sc);
         scores.sort(Comparator.comparingDouble(Score::score).reversed());
         double top = scores.get(0).score();
         double second = scores.size() > 1 ? scores.get(1).score() : 0;

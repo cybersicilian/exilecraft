@@ -17,7 +17,7 @@ room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms
 - **Counts as.** A room counts as its parent for a town (`TownRooms`), so a parent's trades work there today: a Sawmill
   is a Workshop to the Woodcutter, a Menagerie a Museum to the Zoologist, a Barracks a Guardhouse to the watch.
 - **Opens.** Each room names who in town gains which verb. These are design data (`unlocks`); the town code does not
-  read them yet beyond the parent counts ([#ISSUE](https://github.com/cybersicilian/exilecraft/issues/ISSUE)).
+  read them yet beyond the parent counts ([#3198](https://github.com/cybersicilian/exilecraft/issues/3198)).
 - **Act** is when its fixture first comes to hand, not a gate: the room is judged the same in any act.
 
 Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core's kilns,

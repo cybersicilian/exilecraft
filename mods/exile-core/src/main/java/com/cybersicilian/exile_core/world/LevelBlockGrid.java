@@ -57,9 +57,11 @@ public final class LevelBlockGrid implements BlockGrid {
         if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
-        // decoration (a Chipped variant) is wall too, scored as the shell's detail work (#921).
+        // decoration (a Chipped variant, a timber frame) is wall too, scored as the shell's detail work (#921). The
+        // furniture table files most of these under "decor", so both names count (2026-12-10: timber-framed town
+        // houses leaked through their own frames and never read as rooms).
         FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(s);
-        if (spec != null && (solid && HomeScore.DECORATION.equals(spec.category())
+        if (spec != null && (solid && (HomeScore.DECORATION.equals(spec.category()) || "decor".equals(spec.category()))
                 || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits"))) return Kind.WALL;
         // A lamp or torch is a light the fill walks through; a glowing full block is part of the wall.
         if (s.getLightEmission(level, cursor) > 0 && !solid) return Kind.LIGHT;
