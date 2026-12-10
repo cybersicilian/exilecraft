@@ -77,7 +77,7 @@ a tag or share naming an unregistered entity or item would fail to load):
 | --- | --- | --- |
 | `exile/boss_ladder/frontier.json` (Reckoning Board) | every ladder boss through Act 10, with the Act 9 trio as Sapper Leviathan, Crane Foreman, Iron Harrier (#2080) | nothing; unregistered rungs stay off the board |
 | `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
-| `exile/boss_shares/` | Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Matriarch (her Splinter Core item is unbuilt), Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
+| `exile/boss_shares/` | Matriarch, Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
 
 ## Cross-boss review
 
