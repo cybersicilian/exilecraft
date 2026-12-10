@@ -8,6 +8,11 @@
 # Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and the two quality keys DH says
 # cost memory sit at its LOW preset (DH's default is MEDIUM). Measuring its heap share with the smooth tour is the
 # open check (see docs/memory-budget.md).
+# Login chat (Ian, 2026-12-10: "so many messages on login!"): the mod-compatibility notice (Alex's Caves) and the
+# G1 notice are off. The pack picks G1 on purpose under the 8 GB cap, and Alex's Caves only changes fog inside its
+# cave biomes, where DH has nothing to draw. Both still go to the log. Generic rendering (DH's own clouds and
+# far beacon beams) is off: Exile Lantern has no dh_generic program, so with the shader on, Iris handed DH a null
+# program and DH shut its whole renderer down with a NullPointerException. The pack draws its own cloud layer.
 
 [common]
 
@@ -18,7 +23,20 @@
 	[common.worldGenerator]
 		chunkGeneratorMode = "PRE_EXISTING_ONLY"
 
+	[common.logging]
+
+		[common.logging.warning]
+			showModCompatibilityWarningsOnStartup = false
+			showGarbageCollectorWarning = false
+
 [client]
+
+	[client.advanced]
+
+		[client.advanced.graphics]
+
+			[client.advanced.graphics.genericRendering]
+				enableGenericRendering = false
 
 			[client.advanced.graphics.quality]
 				lodChunkRenderDistanceRadius = 128
