@@ -290,6 +290,22 @@ def turned_wrist(rig: Rig, pose: dict, hand: str, hold: Hold, along: np.ndarray,
     return [float(v) for v in euler_near(local[None], ref + rest)[0] - rest], target, need
 
 
+def thinned(frames: dict[str, list[float]], tol: float = 0.05) -> dict[str, list[float]]:
+    """Per-frame keys less the ones the keys either side give by straight interpolation (within ``tol``): a held
+    pose is two keys, not one a frame, and the motion between is unchanged."""
+    keys = sorted(frames.items(), key=lambda kv: float(kv[0]))
+    if len(keys) < 3:
+        return dict(keys)
+    out = [keys[0]]
+    for (t, v), (t1, v1) in zip(keys[1:-1], keys[2:]):
+        t0, v0 = float(out[-1][0]), out[-1][1]
+        x = (float(t) - t0) / (float(t1) - t0)
+        if any(abs(a + (c - a) * x - b) > tol for a, b, c in zip(v0, v, v1)):
+            out.append((t, v))
+    out.append(keys[-1])
+    return dict(out)
+
+
 def posed(geo: dict, clips: dict, spec: Spec) -> dict:
     """``clips`` (baked, ``{name: clip}``) with every hand posed frame by frame as ``spec`` says (see the module)."""
     from geo_grip import place  # noqa: PLC0415
@@ -362,6 +378,6 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
                 written.setdefault((bone, "rotation"), {})[key] = [
                     round(o + f + link.gain * d, 3) for o, f, d in zip(own, link.offset, driver)]
         for (bone, kind), frames in written.items():
-            bones.setdefault(bone, {})[kind] = frames
+            bones.setdefault(bone, {})[kind] = thinned(frames)
         out[name] = clip
     return out
