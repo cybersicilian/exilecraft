@@ -115,7 +115,7 @@ class InvasionMusterTest {
         InvasionDefinition.Wave fighters = new InvasionDefinition.Wave(List.of(
                 new InvasionDefinition.Group("minecraft:vindicator", 4, 2, RaidRole.FIGHTER)));
         assertEquals(0, InvasionMuster.side(a, 0, fronts, fighters), "the first wave comes on the herald's side");
-        InvasionMuster.lure(a, new net.minecraft.core.BlockPos(0, 64, -30));
+        InvasionMuster.lure(a, 0, -30);
         assertEquals(6, a.lure, "north is three quarters round from east");
         assertEquals(6, InvasionMuster.side(a, 1, fronts, fighters), "the lured wave comes on the bell's side");
         assertEquals(-1, a.lure, "the lure is spent");

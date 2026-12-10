@@ -82,6 +82,11 @@ public final class InvasionMuster {
      * the town, the side nearest its bearing from the centre. The last ring before a wave is sent is the one it heeds.
      */
     public static void lure(InvasionData.Active a, BlockPos bell) {
-        a.lure = Approach.nearest(a.firstAngle, Math.atan2(bell.getZ() - a.centerZ, bell.getX() - a.centerX));
+        lure(a, bell.getX(), bell.getZ());
+    }
+
+    /** {@link #lure(InvasionData.Active, BlockPos)} by column, so plain tests need no Minecraft classes. */
+    static void lure(InvasionData.Active a, int bellX, int bellZ) {
+        a.lure = Approach.nearest(a.firstAngle, Math.atan2(bellZ - a.centerZ, bellX - a.centerX));
     }
 }
