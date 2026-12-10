@@ -7675,5 +7675,11 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "The last book. It holds more than I can read in a night, and doesn't mind waiting.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "Hold netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "item.exile_core.resonium_dust": "Resonium Dust",
+  "item.exile_core.tensium_dust": "Tensium Dust",
+  "item.exile_core.pyrrhium_dust": "Pyrrhium Dust",
+  "item.exile_core.fulgurium_dust": "Fulgurium Dust",
+  "item.exile_core.prismium_dust": "Prismium Dust",
+  "item.exile_core.nullium_dust": "Nullium Dust"
 }
