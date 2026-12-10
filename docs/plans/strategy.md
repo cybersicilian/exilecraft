@@ -52,7 +52,7 @@ An act is complete when each slot below is filled by something no earlier act ha
 |---|---|---|
 | The factory rung of each processing ladder | **Both, by act** | At Acts 1-2, the factory rung is Create's machine on a belt (the saw on a belt, after the sawhorse and crank sawmill). From Act 4, a formed factory built on the Exile form step adds a **new step**, never only more throughput: grading by quality, offcuts into parts, or sorting by species. Owners: processing tiers plus multiblocks (#2365). |
 | Mekanism and Industrial Foregoing | **Borrow designs** | No jars. Their machines become our own formed multiblocks on the form step. Ian's later card in the multiblocks session: "All 17 stand" (#2340-#2360, including the Act 6 ore tier). |
-| Create: Deep Seas | **Trial it** | Pin it, and check at the next boot that its hulls seal and hold air. If they do, it covers sealed rooms (#1075) and the empty underwater-travel slot (#868). Cosmonautics: Deep Air only with it (#2367). |
+| Create: Deep Seas | **Trial it** (pinned 2026-12-09) | Pinned; check at the next boot that its hulls seal and hold air. If they do, it covers sealed rooms (#1075) and the empty underwater-travel slot (#868). Cosmonautics: Deep Air only with it (#2367). |
 | Factory Gauge and Redstone Requester | **Act 8, second road** | They move from Act 4 to Act 8 as Create's road to recursion beside AE2 (rule 13: many roads). AE2's assembler and pattern provider move from ledger Act 7 to Act 8 to match their signature (#2368). |
 | Create's belts under all item logistics (new) | **Ian's ask** | See § 3. |
 
