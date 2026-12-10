@@ -44,6 +44,7 @@ import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -159,7 +160,10 @@ public final class TalkActions {
         int worst = 0;
         for (int i = 1; i < 5; i++) if (sum[i] < sum[worst]) worst = i;
         boolean fine = sum[worst] / Math.max(1, c.town().population()) >= 45;
-        c.voice().accept(Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]));
+        MutableComponent said = Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]);
+        // The season's work where the town stands, and how far its stores would carry it (#2241).
+        SeasonTalk.season(c.town(), DailyTick.goods).ifPresent(season -> said.append(" ").append(season));
+        c.voice().accept(said);
     }
 
     private static void work(Ctx c) {
@@ -184,7 +188,9 @@ public final class TalkActions {
         BlockPos at = c.found().town().center;
         // The world turn's news, pinned once heard (#1423); else the world's old stories (#1658): what folk say of
         // the lord of these lands, or a story of a place near, by turns from one teller to the next.
+        // Word of dear grain in a town near comes next (#2241): it is what folk talk of when the stores are thin.
         Optional<Component> rumour = RealmRumours.tell(c.player(), at, teller)
+                .or(() -> SeasonTalk.dearGrain(SettlementData.get(c.server()), c.found().town(), DailyTick.goods))
                 .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))
                         : RealmRumours.story(c.player(), at, teller).or(() -> RealmLore.talk(c.player(), at)));
         if (rumour.isPresent()) {

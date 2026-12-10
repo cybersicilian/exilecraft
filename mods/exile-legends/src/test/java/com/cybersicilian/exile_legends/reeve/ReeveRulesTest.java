@@ -86,4 +86,26 @@ class ReeveRulesTest {
         assertEquals("sixty", ReeveRules.words(60));
         assertEquals("128", ReeveRules.words(128));
     }
+
+    @Test
+    void theSeasonAsksForWhatItNeedsLaidIn() {
+        Settlement s = village(8);
+        for (var c : GOODS.all()) s.market.setStock(c.id(), s.target(c) * 2);
+        s.market.setStock("grain", s.target(GOODS.require("grain")));   // enough for today, not for the sowing
+        int thaw = com.cybersicilian.exile.rules.calendar.Reckonings.FALL.monthIndex("thaw");
+        int highsun = com.cybersicilian.exile.rules.calendar.Reckonings.FALL.monthIndex("highsun");
+        s.season = com.cybersicilian.exile.rules.sky.LocalSeason.at(thaw * 14 + 3, 45);
+        assertEquals(java.util.Optional.of("grain"), ReeveRules.seasonal(s));
+        AtomicInteger n = new AtomicInteger();
+        List<Ask> asks = ReeveRules.post(s, GOODS, List.of(), 10, () -> "s" + n.incrementAndGet());
+        assertEquals(List.of("grain"), asks.stream().map(a -> a.commodity).toList());
+        assertEquals(0, asks.get(0).amount % 4);
+        assertTrue(ReeveRules.post(s, GOODS, asks, 11, () -> "again").isEmpty(), "one seasonal ask at a time");
+        s.season = com.cybersicilian.exile.rules.sky.LocalSeason.at(highsun * 14 + 3, 45);
+        assertTrue(ReeveRules.seasonal(s).isEmpty());
+        assertTrue(ReeveRules.post(s, GOODS, List.of(), 10, () -> "x").isEmpty(), "Highsun lays nothing in");
+        // In the south the same day is half a year on: Cider's, which asks for nothing.
+        s.season = com.cybersicilian.exile.rules.sky.LocalSeason.at(thaw * 14 + 3, -45);
+        assertTrue(ReeveRules.seasonal(s).isEmpty());
+    }
 }

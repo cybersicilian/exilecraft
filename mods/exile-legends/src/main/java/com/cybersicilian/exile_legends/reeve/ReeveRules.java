@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.reeve;
 
+import com.cybersicilian.exile.rules.calendar.Reckonings;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Tier;
@@ -18,7 +19,8 @@ import java.util.stream.Collectors;
 /**
  * The reeve and their asks (Living world, idea 9). From village tier up the town picks a reeve: the townsperson
  * best thought of, by players and by their neighbours. The reeve posts up to {@link #MAX_ASKS} asks for what the
- * town is actually short of (commodity stock below Commons' target). Pure Java.
+ * town is actually short of (commodity stock below Commons' target), and first what its season needs laid in
+ * ({@link #SEASON_ASKS}, docs/seasons.md § N6). Pure Java.
  */
 public final class ReeveRules {
     public static final int MAX_ASKS = 3;
@@ -28,6 +30,15 @@ public final class ReeveRules {
     public static final int MAX_AMOUNT = 64;
     /** A neighbour's tie counts this much toward being picked, next to players' regard. */
     public static final int TIE_WEIGHT = 5;
+    /**
+     * What a town lays in for the month ahead, by the month where it stands (its {@code Settlement.season}, ids of the
+     * pack's reckoning): seed grain in Thaw, before Sowing; salt in Leaffall, before Salting; fuel in Salting, before
+     * Frost; grain in Hunger. Barrels have no commodity, so Salting's ask is the salt alone.
+     */
+    public static final Map<String, String> SEASON_ASKS = Map.of("thaw", "grain", "leaffall", "salt", "salting", "fuel",
+            "hunger", "grain");
+    /** A seasonal good is laid in up to this many times the town's everyday target of it. */
+    public static final double LAY_IN = 2.0;
 
     private ReeveRules() {}
 
@@ -66,6 +77,19 @@ public final class ReeveRules {
         return out.stream().map(Short::id).collect(Collectors.toList());
     }
 
+    /** The good the town's season asks for now ({@link #SEASON_ASKS}); empty off those months or with no season. */
+    public static Optional<String> seasonal(Settlement s) {
+        if (s.season == null) return Optional.empty();
+        return Optional.ofNullable(SEASON_ASKS.get(Reckonings.FALL.months().get(s.season.month()).id()));
+    }
+
+    /** How much of the season's good to lay in: up to {@link #LAY_IN} times its target, as {@link #amount} rounds. */
+    static int layIn(Settlement s, Commodity c) {
+        double shortfall = s.target(c) * LAY_IN - s.market.stock(c.id());
+        int n = (int) Math.ceil(Math.max(0, shortfall) / 4.0) * 4;
+        return Math.max(MIN_AMOUNT, Math.min(MAX_AMOUNT, n));
+    }
+
     /** How many to ask for: the shortfall rounded up to a multiple of four, between four and sixty-four. */
     public static int amount(Settlement s, Commodity c) {
         double shortfall = s.target(c) - s.market.stock(c.id());
@@ -80,8 +104,18 @@ public final class ReeveRules {
     public static List<Ask> post(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids) {
         List<Ask> made = new ArrayList<>();
         if (!hasReeve(s)) return made;
-        Set<String> asked = open.stream().map(a -> a.commodity).collect(Collectors.toSet());
+        Set<String> asked = open.stream().map(a -> a.commodity).collect(Collectors.toCollection(java.util.HashSet::new));
         int room = MAX_ASKS - open.size();
+        // The season's good first: laid in ahead of the month that needs it, even before the town runs short.
+        Optional<Commodity> season = seasonal(s).flatMap(goods::get);
+        if (room > 0 && season.isPresent()) {
+            Commodity c = season.get();
+            double target = s.target(c);
+            if (target > 0 && s.market.stock(c.id()) < target * LAY_IN && asked.add(c.id())) {
+                made.add(new Ask(ids.get(), s.id, c.id(), layIn(s, c), day, day + ASK_DAYS));
+                room--;
+            }
+        }
         for (String id : shortages(s, goods)) {
             if (room <= 0) break;
             if (asked.contains(id)) continue;

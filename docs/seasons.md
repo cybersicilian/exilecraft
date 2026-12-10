@@ -174,6 +174,13 @@ seed before Sowing, salt and barrels before Salting, firewood before Frost, grai
 famines ("grain is dear in Saltmarsh"). Townsfolk talk names the season's work and their stores ("we'll eat well till
 Longnight"). Exile AI's seasonal narrative events (#1662) read the same stores and famines.
 
+Built (#2241): `reeve/ReeveRules.SEASON_ASKS` posts the season's good first (grain in Thaw, salt in Leaffall, fuel in
+Salting, grain in Hunger, by the month where the town stands), laid in up to twice its target; barrels have no
+commodity, so Salting asks for salt alone. `talk/SeasonTalk` adds the month's work and how far the stores carry
+("we'd eat till Longnight") to the town topic, and "grain is dear in X" (a town within 3,000 blocks under half its
+grain target) to the news after the world turn's own rumours. Still to come: the famine mandate and famine rumours
+(with #2239's famine), and Exile AI reading the stores.
+
 ### N7. The history keeps the same year ([#2242](https://github.com/cybersicilian/exilecraft/issues/2242))
 
 The deep history (#1421) runs four turns a year. Its towns (`history/towns.rs`) get a harvest each autumn turn, rolled
