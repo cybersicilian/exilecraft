@@ -127,6 +127,11 @@ public enum CompatPatch {
      */
     COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
     /**
+     * CelesTech's sky sprites (stars, planets, glows) are built in reused storage instead of fresh vectors, arrays and
+     * lists every frame, with the same floats drawn ({@code celestech.SkySprites}, #1362).
+     */
+    CELESTECH_SKY_SPRITES(Set.of("SkySpritesMixin", "SkySpritesFrameMixin", "TexturaAccess"), Set.of(), Mods.CELESTECH),
+    /**
      * Create Cosmonautics draws its universe only in space: off the overworld, or above the build limit. The overworld's
      * stars are the local sky's ({@code cosmonautics.GroundUniverseMixin}, #2490 M15, #1882).
      */
@@ -370,6 +375,7 @@ public enum CompatPatch {
         public static final String COSY_CRITTERS = "cosycritters";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
+        public static final String CELESTECH = "celestech";
         public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
         public static final String SNOW_UNDER_TREES = "snowundertrees";

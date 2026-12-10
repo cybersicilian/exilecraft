@@ -128,6 +128,9 @@ dependencies {
     // multiblock plans (plan/, #2376): its blueprint tag, stamping, ghosts and tooltip preview. In the dev run only with
     // -PwithMinetorio (runs PlanGameTest).
     compileOnly 'curse.maven:minetorio-1771001:9862268'
+    // CelesTech 0.1.10 (CurseForge 1797008, file 9858526: the jar pack/mods/celestech.pw.toml pins), only compiled
+    // against: its sky sprites built in reused storage (celestech.SkySprites, mixin/celestech, #1362).
+    compileOnly 'curse.maven:celestech-1797008:9858526'
     // Curios API, for the Terra Curio Demon Heart guard (terracurio.DemonHeartSlotGuardMixin)
     compileOnly "maven.modrinth:curios:9.6.1+1.21.1"
     compileOnly "maven.modrinth:create:${create_version}"
