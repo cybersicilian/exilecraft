@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.part.client.PartRenderer;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.cybersicilian.exile_core.spellcraft.deck.VesselHolder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -25,6 +27,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix4f;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -141,6 +144,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
                 // a ghost is drawn small, raised and in shade, so it never reads as a laid ingredient
                 items.renderStatic(stack, ItemDisplayContext.FIXED, ghost ? LightTexture.pack(2, 2) : light, overlay, pose,
                         buffers, be.getLevel(), (int) be.getBlockPos().asLong() + r * size + c);
+                if (!ghost) cardsAlong(be, stack, pose, buffers, light, overlay, r * size + c);
                 pose.popPose();
             }
         }
@@ -166,6 +170,29 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             pose.mulPose(Axis.YP.rotationDegrees(t * 2f));
             pose.scale(0.4f, 0.4f, 0.4f);
             items.renderStatic(result, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
+            pose.popPose();
+        }
+    }
+
+    /**
+     * A vessel lying on an Arcana bench's cell (#1518, {@link com.cybersicilian.exile_core.spellcraft.deck.DeckWorktop}):
+     * its deck drawn small along it, in order from the first card to the last, just above it. Drawn in the cell item's
+     * own flat pose (item units, -0.5 to 0.5).
+     */
+    private void cardsAlong(CraftingStumpBlockEntity be, ItemStack vessel, PoseStack pose, MultiBufferSource buffers,
+                            int light, int overlay, int cell) {
+        if (be.kind() != StationKind.ARCANA_BENCH || VesselHolder.of(vessel) == null) return;
+        List<ItemStack> cards = DeckRuntime.cards(vessel);
+        int n = cards.size();
+        if (n == 0) return;
+        float step = Math.min(0.3f, 0.9f / n), scale = Math.min(0.35f, step * 1.25f);
+        for (int k = 0; k < n; k++) {
+            pose.pushPose();
+            // along the item's width, toward one edge, and lifted off it (lying flat, the item's -z is up)
+            pose.translate(-step * (n - 1) / 2f + step * k, -0.3f, -0.05f - 0.01f * k);
+            pose.scale(scale, scale, scale);
+            items.renderStatic(cards.get(k), ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(),
+                    (int) be.getBlockPos().asLong() + cell * 31 + k);
             pose.popPose();
         }
     }

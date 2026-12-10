@@ -249,6 +249,8 @@ Built (#2401, `vessel/VesselTraits`): each trait is a data modifier on one part,
 no menu (the Exile Tinkers fletching table's way). In the field the deck is fixed. An Expert-rank verb or a Sanctum
 lets you edit anywhere (Noita's shrine perk).
 
+Built (#1518, `spellcraft/deck/DeckWorktop`): lay the wand or staff on a cell of the Arcana bench like any item, then use a card on that cell to set it along the vessel at the end of its deck (a logic card is laid there, not written); sneak-use the cell with an empty hand to take the last card back into the hand, and a plain empty hand takes the vessel up, deck and all. A card past the vessel's slots or of the wrong school is refused with the grid's knock and stays in hand. The bench draws the cards small along the vessel, in order. Right-clicking a card onto a vessel in the inventory near the bench (`DeckLaying`) still works too.
+
 **Found wands** (Noita, Terraria): wands drop as Apotheosis loot, like every Tinkers tool now (random materials,
 rarity, affixes), with a deck already in them rolled from the act's cards. A found wand is a gamble and a lesson:
 play it, or unravel it to learn what's on it.
@@ -433,7 +435,7 @@ Each slice is checked by itself and can be cut without breaking the others. The 
 3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
 4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
    (2026-12-05): see Status. Staff charge landed (#2399; Ars cards take no Empowered yet). Left: material traits (#2401), found wands (#2403), cast metal
-   parts (#2395), the bench worktop (#1518).
+   parts (#2395). The bench worktop is built (#1518).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.

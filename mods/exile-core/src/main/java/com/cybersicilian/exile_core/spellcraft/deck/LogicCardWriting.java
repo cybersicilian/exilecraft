@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * turn its test to the next on the list; sneak-use to turn its setting (plain or inverted; Repeat's count). The card's
  * face shows the test's sigil. The first time a player writes each kind of card with each test, Arcana trains (a first:
  * {@link ExileXp#awardFirst}, as Automata's cell slots do), and only then, so turning one card round pays nothing.
+ * Used on a cell where a vessel lies, the card is laid along the vessel instead ({@link DeckWorktop}).
  */
 final class LogicCardWriting {
     private LogicCardWriting() {}
@@ -35,6 +36,7 @@ final class LogicCardWriting {
         LogicCard card = stack.get(DeckItems.LOGIC.get());
         if (card == null || !e.getLevel().getBlockState(e.getPos())
                 .is(CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get())) return;
+        if (DeckWorktop.onVessel(e.getLevel(), e.getPos(), e.getHitVec())) return;   // laid along a wand there (#1518)
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         if (!(e.getEntity() instanceof ServerPlayer p)) return;

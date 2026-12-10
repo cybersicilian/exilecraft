@@ -64,6 +64,8 @@ public final class CraftingEvents {
             } else if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
                 else stump.showCost(sp, r, c);
+            } else if (com.cybersicilian.exile_core.spellcraft.deck.DeckWorktop.use(sp, stump, held, r, c, sneak)) {
+                // a card set along the vessel lying on an Arcana bench's cell, or the last one taken off (#1518)
             } else if (held.isEmpty()) {
                 stump.take(sp, r, c);
             } else if (com.cybersicilian.exile_core.food.kitchen.Handwork.work(sp, stump, held, r, c)) {

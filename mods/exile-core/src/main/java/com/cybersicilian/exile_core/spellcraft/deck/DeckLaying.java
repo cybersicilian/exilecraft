@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -24,7 +23,8 @@ import net.minecraft.world.item.ItemStack;
  * and Exile Tinkers' wand and staff. No menu: right-click a card onto the vessel in the inventory to add it at the end,
  * right-click the vessel with an empty hand to take the last one back; laying or taking starts the deck from the top.
  * A Tinkers vessel's deck is edited only within {@link #BENCH_REACH} blocks of an Arcana bench (in the field the deck
- * is fixed); the test wand edits anywhere.
+ * is fixed); the test wand edits anywhere. On the bench itself the vessel can also lie on the worktop with its cards set
+ * along it ({@link DeckWorktop}, #1518).
  */
 public final class DeckLaying {
     private DeckLaying() {}
@@ -62,19 +62,28 @@ public final class DeckLaying {
             if (cards.isEmpty()) return false;
             cursor.set(cards.remove(cards.size() - 1));
         } else {
-            Optional<Card> card = DeckRuntime.card(other);
-            List<Card> laid = new ArrayList<>();
-            cards.forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
-            if (Vessel.accepts(stats, laid, card.orElseThrow(), Integer.MAX_VALUE, false).isPresent()) {
+            if (!takes(vessel, stats, DeckRuntime.card(other).orElseThrow())) {
                 no(player, Why.FULL);   // the vessel won't take this card
                 return true;
             }
             cards.add(other.split(1));
         }
-        DeckRuntime.store(vessel, cards);
-        vessel.set(DeckItems.STATE.get(), DeckItems.State.TOP);
+        relay(vessel, cards);
         player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.8f, 1.2f);
         return true;
+    }
+
+    /** Whether {@code vessel} takes {@code card} at the end of its deck ({@link Vessel#accepts}: capacity and school). */
+    static boolean takes(ItemStack vessel, Vessel.Stats stats, Card card) {
+        List<Card> laid = new ArrayList<>();
+        DeckRuntime.cards(vessel).forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
+        return Vessel.accepts(stats, laid, card, Integer.MAX_VALUE, false).isEmpty();
+    }
+
+    /** Lays {@code cards} on {@code vessel} in place of its deck and starts the deck from the top. */
+    static void relay(ItemStack vessel, List<ItemStack> cards) {
+        DeckRuntime.store(vessel, cards);
+        vessel.set(DeckItems.STATE.get(), DeckItems.State.TOP);
     }
 
     private static void no(Player player, Why why) {
