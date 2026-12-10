@@ -338,6 +338,13 @@ What #1572 takes from the spike:
 change, 2.3 to 3.7 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
 screen trick hides it. The way out is Ian's call (#1611).
 
+**Recommendation for #1611 (proposed 2026-12-10, awaiting Ian's pick; nothing built).** Take option 2 now: accept the
+~2 s freeze with shaders on. Sodium-only crossings stay seamless, and portals are not yet booted (#1572), so a patch
+against Iris would be guarded by nothing. Revisit option 1 (a narrow client mixin skipping `destroyPipeline()` between
+linked globe worlds, pre-warmed at login) only once windows boot and Iris users report the stall as a problem; its
+open checks are per-world shadow map, `worldTime`/dimension uniforms and `allChanged` on a reused pipeline, plus
+measured VRAM. Option 3 (upstream) can be filed in parallel at no cost.
+
 **Consumers:** the Descent and Ascent; the seams, the Core's floor and the Rising; realm portals (the Twilight Forest
 pool and the other realm gates); the ziggurat's lit Egress Stone, which shows the foot. Factory doors keep their
 teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this design leaves out on purpose.
