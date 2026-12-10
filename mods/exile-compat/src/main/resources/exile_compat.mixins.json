@@ -15,6 +15,7 @@
     "benches.BenchStateMixin",
     "benches.BenchStructureMixin",
     "benches.EveryCompatBenchFactoryMixin",
+    "everycomp.DedicatedTabOnlyMixin",
     "sable.BlockPropertiesOnceMixin",
     "numismatics.CoinAccessor",
     "numismatics.CoinMixin",

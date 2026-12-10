@@ -314,6 +314,11 @@ public enum CompatPatch {
      * {@code trmt.ChartedRoadHoldsMixin}, asking Exile Commons' road network).
      */
     TRMT_CHARTED_ROADS("ChartedRoadHoldsMixin", null, Mods.TRMT, Mods.EXILE_COMMONS, Mods.VIA_ROMANA),
+    /**
+     * Every Compat builds its dedicated tab's default stacks only for that tab's own contents event, not for every tab's
+     * ({@code everycomp.DedicatedTabOnlyMixin}; slow Creative opens, #3076, #3082).
+     */
+    EVERY_COMPAT_DEDICATED_TAB("DedicatedTabOnlyMixin", null, Mods.EVERY_COMPAT, Mods.MOONLIGHT),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
     COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
             "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
@@ -403,6 +408,7 @@ public enum CompatPatch {
         public static final String DUSTY_DECORATIONS = "dustydecorations";
 
         public static final String EVERY_COMPAT = "everycomp";
+        public static final String MOONLIGHT = "moonlight";
         public static final String HANDCRAFTED = "handcrafted";
 
         private Mods() {
