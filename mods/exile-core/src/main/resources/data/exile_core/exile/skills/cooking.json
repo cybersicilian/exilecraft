@@ -79,8 +79,8 @@
           "name": "Signature Dish",
           "text": "invent a named dish of your own; you choose its table effect",
           "level": 40,
-          "needs": "a kitchen",
-          "how": "Invent a named dish at the kitchen and choose its table effect."
+          "needs": "a kitchen and a book and quill",
+          "how": "Write the dish's name on the first line of a book and quill, set it on the Cook's Table's shelf, pick the effect under Signature effect on the kitchen's panel, then cook the dish: that dish is your signature from then on."
         },
         {
           "id": "remedy_cook",
@@ -96,7 +96,7 @@
           "text": "dishes carry two table effects",
           "level": 90,
           "needs": "a kitchen",
-          "how": "Works by itself: dishes you cook carry two table effects."
+          "how": "Works by itself once the kitchen's panel has a Signature effect: your signature dish also carries the Second effect, and your other dishes carry their own effect and the signature one."
         }
       ]
     },

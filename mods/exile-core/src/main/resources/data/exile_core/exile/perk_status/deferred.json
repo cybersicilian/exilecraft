@@ -62,8 +62,6 @@
   "trade.patron": "townsfolk standing lives in Exile Commons, which has no refusal of service or disputes yet (#1818)",
   "trade.mediator": "townsfolk standing lives in Exile Commons, which has no refusal of service or disputes yet (#1818)",
   "trade/merchant": "price ledgers, caravans, investments and guilds are Commons town features not built (#1818)",
-  "cooking.signature_dish": "a named dish with a chosen table effect is a feature of its own (#1822)",
-  "cooking.master_chef": "two table effects per dish come with Signature Dish (#1822)",
   "alchemy.counter_stir": "no verb yet; the make area's follow-up (#1819)",
   "alchemy.mother_liquor": "no verb yet; the make area's follow-up (#1819)",
   "alchemy.cask_ageing": "no verb yet; the make area's follow-up (#1819)",

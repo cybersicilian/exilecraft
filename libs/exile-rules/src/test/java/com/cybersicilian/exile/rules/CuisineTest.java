@@ -142,18 +142,17 @@ class CuisineTest {
 
     @Test
     void cookingLevelRaisesQualityGrades() {
-        assertEquals(0, Cuisine.rollGrade(1, false, 0.0, 1.0, food));
-        assertEquals(1, Cuisine.rollGrade(10, false, 0.99, 1.0, food), "Cooking 10: one grade better");
-        assertEquals(3.0, Cuisine.expectedGrades(99, false, food), 1e-9, "Cooking 99: +2 more grades");
-        assertEquals(3, Cuisine.rollGrade(99, false, 0.5, 0.5, food));
-        assertEquals(food.maxGrade(), Cuisine.rollGrade(99, false, 0.5, 0.05, food), "a chance of a perfect dish");
-        assertEquals(4, Cuisine.rollGrade(99, true, 0.5, 0.5, food), "Signature Dish: one grade better");
-        assertEquals(Cuisine.expectedGrades(99, false, food), Cuisine.expectedGrades(99, false, 2.0, food), 1e-9,
+        assertEquals(0, Cuisine.rollGrade(1, 0.0, 1.0, food));
+        assertEquals(1, Cuisine.rollGrade(10, 0.99, 1.0, food), "Cooking 10: one grade better");
+        assertEquals(3.0, Cuisine.expectedGrades(99, food), 1e-9, "Cooking 99: +2 more grades");
+        assertEquals(3, Cuisine.rollGrade(99, 0.5, 0.5, food));
+        assertEquals(food.maxGrade(), Cuisine.rollGrade(99, 0.5, 0.05, food), "a chance of a perfect dish");
+        assertEquals(Cuisine.expectedGrades(99, food), Cuisine.expectedGrades(99, 2.0, food), 1e-9,
                 "the skill file's cooking.quality (2 at 99) reads the same as the config's");
-        assertEquals(1, Cuisine.rollGrade(99, false, 0.0, 0.5, 0.5, food), "no flat bonus: only the level's grade");
+        assertEquals(1, Cuisine.rollGrade(99, 0.0, 0.5, 0.5, food), "no flat bonus: only the level's grade");
         // At Cooking 40 the flat bonus is part of a grade, so the roll decides the next one.
-        int low = Cuisine.rollGrade(40, false, 0.99, 1.0, food);
-        int high = Cuisine.rollGrade(40, false, 0.0, 1.0, food);
+        int low = Cuisine.rollGrade(40, 0.99, 1.0, food);
+        int high = Cuisine.rollGrade(40, 0.0, 1.0, food);
         assertEquals(1, high - low);
         assertEquals(1.0, Cuisine.gradeQuality(0, food), 1e-9);
         assertEquals(1.3, Cuisine.gradeQuality(3, food), 1e-9);
@@ -180,6 +179,14 @@ class CuisineTest {
         assertTrue(Cuisine.tableEffect(hands, FoodTier.CAMPFIRE, 99, 0, food).isEmpty());
         assertTrue(Cuisine.tableEffect(null, FoodTier.COMPLEX, 99, 0, food).isEmpty());
         assertThrows(IllegalArgumentException.class, () -> new Cuisine.TableEffectSpec(" ", 10));
+    }
+
+    @Test
+    void signatureDishCarriesItsChosenEffects() {
+        List<Cuisine.TableEffect> two = Cuisine.signatureEffects(List.of("keen_nose", "sea_legs", "keen_nose"), 10, FoodTier.COOKED, 100);
+        assertEquals(List.of("keen_nose", "sea_legs"), two.stream().map(Cuisine.TableEffect::effect).toList(), "repeats dropped");
+        assertEquals(100 + 10 * 60 * 20, two.get(0).untilTick());
+        assertTrue(Cuisine.signatureEffects(List.of("keen_nose"), 10, FoodTier.CAMPFIRE, 0).isEmpty(), "campfire food carries none");
     }
 
     @Test

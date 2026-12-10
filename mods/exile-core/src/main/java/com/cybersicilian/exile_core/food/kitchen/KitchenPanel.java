@@ -33,12 +33,12 @@ import net.minecraft.world.item.Items;
  * ({@code house/RoomFacts}, #2454): State is the dish on the fire, the one waiting or what the kitchen lacks; Flow the
  * waiting dish, which a click takes; Recipe the dish on the board, then every dish this kitchen makes, a click putting
  * one on the board (a use on the board cooks it, as before); Settings Run/Hold, which stops a townsperson starting
- * dishes; Crew the table; Record the dishes served. The kitchen reads no upgrades, so that band stays empty. The plate
- * shows the three gauges in the world (#2589).
+ * dishes, and the signature dish's two table effects ({@link Signature}, #1822); Crew the table; Record the dishes
+ * served. The kitchen reads no upgrades, so that band stays empty. The plate shows the three gauges in the world (#2589).
  */
 final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     static final String KEY = "exile_core.kitchen.panel.";
-    static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN);
+    static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, Signature.EFFECT, Signature.SECOND);   // #1822
     /** The most dishes the Recipe band lists after the one on the board (the panel shows eight). */
     static final int LISTED = 7;
     @Nullable private Workshop.Layout kitchen;

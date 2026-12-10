@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -53,17 +54,17 @@ public final class Cuisine {
 
     /**
      * The quality grades a cook's Cooking level gives on average: one at Cooking 10, plus the flat bonus that grows
-     * to +2 at 99, plus one for a signature dish. The cook's own Cooking level only: nothing boosts it.
+     * to +2 at 99. The cook's own Cooking level only: nothing boosts it. (A signature dish is no grade better: it
+     * carries its cook's chosen table effects instead, {@link #signatureEffects}, #1822.)
      */
-    public static double expectedGrades(int cookingLevel, boolean signatureDish, FoodConfig cfg) {
-        return expectedGrades(cookingLevel, signatureDish, FlatBonus.at(cfg.gradesAt99(), cookingLevel), cfg);
+    public static double expectedGrades(int cookingLevel, FoodConfig cfg) {
+        return expectedGrades(cookingLevel, FlatBonus.at(cfg.gradesAt99(), cookingLevel), cfg);
     }
 
     /** As above, with the flat bonus already read ({@code flatGrades}: the skill file's {@code cooking.quality}). */
-    public static double expectedGrades(int cookingLevel, boolean signatureDish, double flatGrades, FoodConfig cfg) {
+    public static double expectedGrades(int cookingLevel, double flatGrades, FoodConfig cfg) {
         double g = cookingLevel >= cfg.gradeLevel() ? 1 : 0;
         g += flatGrades;
-        if (signatureDish) g += 1;
         return g;
     }
 
@@ -71,15 +72,14 @@ public final class Cuisine {
      * Rolls a dish's grade: the whole grades always, the fraction as a chance of one more. At Cooking 99 a dish
      * also has a chance to be perfect (the top grade). {@code roll} and {@code perfectRoll} are uniform in [0, 1).
      */
-    public static int rollGrade(int cookingLevel, boolean signatureDish, double roll, double perfectRoll, FoodConfig cfg) {
-        return rollGrade(cookingLevel, signatureDish, FlatBonus.at(cfg.gradesAt99(), cookingLevel), roll, perfectRoll, cfg);
+    public static int rollGrade(int cookingLevel, double roll, double perfectRoll, FoodConfig cfg) {
+        return rollGrade(cookingLevel, FlatBonus.at(cfg.gradesAt99(), cookingLevel), roll, perfectRoll, cfg);
     }
 
     /** As above, with the flat bonus already read (the skill file's {@code cooking.quality}, so there is one source). */
-    public static int rollGrade(int cookingLevel, boolean signatureDish, double flatGrades, double roll, double perfectRoll,
-                                FoodConfig cfg) {
+    public static int rollGrade(int cookingLevel, double flatGrades, double roll, double perfectRoll, FoodConfig cfg) {
         if (cookingLevel >= XpCurve.MAX_LEVEL && perfectRoll < cfg.perfectChanceAt99()) return cfg.maxGrade();
-        double g = expectedGrades(cookingLevel, signatureDish, flatGrades, cfg);
+        double g = expectedGrades(cookingLevel, flatGrades, cfg);
         int whole = (int) Math.floor(g);
         if (roll < g - whole) whole++;
         return Math.max(0, Math.min(cfg.maxGrade(), whole));
@@ -136,6 +136,20 @@ public final class Cuisine {
         boolean carries = tier == FoodTier.COMPLEX || (tier == FoodTier.COOKED && cookLevel >= cfg.tableEffectLevel());
         if (!carries) return Optional.empty();
         return Optional.of(new TableEffect(spec.effect(), nowTick + Math.round(spec.minutes() * 60 * 20)));
+    }
+
+    /** Minutes a signature dish's effects last when its food row names no table effect of its own (#1822). */
+    public static final double SIGNATURE_MINUTES = 10;
+
+    /**
+     * A signature dish's table effects (#1822): every effect its cook chose (one for Signature Dish, two for Master
+     * Chef), each for {@code minutes}. A cooked or complex dish carries them whatever its cook's level (the perk is
+     * the reason it carries); campfire and raw food never do. Blank and repeated ids are dropped.
+     */
+    public static List<TableEffect> signatureEffects(List<String> effects, double minutes, FoodTier tier, long nowTick) {
+        if (tier != FoodTier.COOKED && tier != FoodTier.COMPLEX) return List.of();
+        long until = nowTick + Math.round(Math.max(0, minutes) * 60 * 20);
+        return effects.stream().filter(e -> e != null && !e.isBlank()).distinct().map(e -> new TableEffect(e, until)).toList();
     }
 
     // ---- Variety hearts ------------------------------------------------------------------------------------

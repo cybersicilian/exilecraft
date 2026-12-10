@@ -31,10 +31,10 @@ public final class Cooking {
 
     /**
      * Rolls a grade for this cook; the flat grades come from the Cooking skill file's {@code cooking.quality} (#744).
-     * A signature dish (the Hearth perk) joins when the perk verbs land.
+     * A signature dish is no grade better: it carries its cook's chosen table effects ({@link SignatureDish}, #1822).
      */
     public static int rollGrade(ServerPlayer cook) {
-        return Cuisine.rollGrade(baseLevel(cook), false, ExileSkills.bonus(cook, QUALITY),
+        return Cuisine.rollGrade(baseLevel(cook), ExileSkills.bonus(cook, QUALITY),
                 cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
     }
 
@@ -43,7 +43,7 @@ public final class Cooking {
      * own grades and its share of the flat bonus, with no perks; the same roll a player of that level makes without them.
      */
     public static int gradeAt(int cookingLevel, RandomSource random) {
-        return Cuisine.rollGrade(cookingLevel, false, random.nextDouble(), random.nextDouble(), ExileFood.CFG);
+        return Cuisine.rollGrade(cookingLevel, random.nextDouble(), random.nextDouble(), ExileFood.CFG);
     }
 
     /**

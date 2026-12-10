@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -26,6 +27,10 @@ public final class TableEffects {
     public static final String BEE_FRIEND = "bee_friend";
     public static final String THORN_WALK = "thorn_walk";
     public static final String STRONG_GUT = "strong_gut";
+
+    /** Every table effect, in the order the kitchen panel's signature settings list them (#1822). */
+    public static final List<String> ALL = List.of(STEADY_HANDS, GREEN_THUMB, TAUT_LINE, WARM_BELLY, SURE_FOOT, KEEN_NOSE,
+            STONE_BROW, GRAVE_BLOOD, SEA_LEGS, BEE_FRIEND, THORN_WALK, STRONG_GUT);
 
     private TableEffects() {}
 

@@ -113,18 +113,22 @@ public final class FoodEvents {
         }
 
         FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
-        if (row != null && row.tableEffect() != null) {
+        SignatureDish signature = eaten.get(ExileFood.SIGNATURE.get());
+        List<Cuisine.TableEffect> effects = new ArrayList<>(2);
+        if (signature != null) {   // the cook's own choice replaces the row's (Signature Dish, Master Chef: #1822)
+            effects.addAll(Cuisine.signatureEffects(signature.effects(), signature.minutes(), food.tier(), now));
+        } else if (row != null && row.tableEffect() != null) {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
+            Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG).ifPresent(effects::add);
+        }
+        for (Cuisine.TableEffect effect : effects) {
             // eaten in a dining room the effect lasts half as long again (house/RoomUses, 2026-12-09)
-            Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG)
-                    .map(t -> com.cybersicilian.exile_core.house.RoomUses.dine(player, t, now)).ifPresent(t -> {
-                state.addTableEffect(t);
-                // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
-                if (player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
-                    Cue.burst(sl, player.position().add(0, 1.2, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 0.9f,
-                            net.minecraft.core.particles.ParticleTypes.WAX_ON, 5);
-                }
-            });
+            state.addTableEffect(com.cybersicilian.exile_core.house.RoomUses.dine(player, effect, now));
+        }
+        if (!effects.isEmpty() && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
+            Cue.burst(sl, player.position().add(0, 1.2, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 0.9f,
+                    net.minecraft.core.particles.ParticleTypes.WAX_ON, 5);
         }
 
         double poison = com.cybersicilian.exile.rules.body.Hygiene.poisonChance(Cuisine.poisonChance(food, stage, ExileFood.CFG),

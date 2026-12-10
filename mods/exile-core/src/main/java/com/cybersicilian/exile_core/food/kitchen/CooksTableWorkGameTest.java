@@ -74,7 +74,7 @@ public final class CooksTableWorkGameTest {
             helper.assertTrue(dish.is(Items.DRIED_KELP), "the dish went into the out crate");
             FoodStamp stamp = dish.get(ExileFood.STAMP.get());
             helper.assertTrue(stamp != null && stamp.cookLevel() == COOK_LEVEL, "stamped with the cook's level, got " + stamp);
-            int floor = Math.min(ExileFood.CFG.maxGrade(), (int) Math.floor(Cuisine.expectedGrades(COOK_LEVEL, false, ExileFood.CFG)));
+            int floor = Math.min(ExileFood.CFG.maxGrade(), (int) Math.floor(Cuisine.expectedGrades(COOK_LEVEL, ExileFood.CFG)));
             helper.assertTrue(stamp.grade() >= floor, "graded at the cook's level (at least " + floor + "), got " + stamp.grade());
         });
     }

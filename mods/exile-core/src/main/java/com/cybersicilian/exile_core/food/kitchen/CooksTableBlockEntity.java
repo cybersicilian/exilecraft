@@ -336,6 +336,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         ServerPlayer player = d.cook == null || level.getServer() == null ? null : Characters.awake(level.getServer(), d.cook);
         if (player != null) {
             Cooking.dishCooked(player, dish, level, r.xp(), d.grade, d.cookLevel);
+            Signature.sign(player, this, r.id(), dish);   // Signature Dish, Master Chef (#1822)
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
         } else {
             Cooking.dishCooked(null, dish, level, null);   // the cook left or sleeps: the dish still comes out, no XP

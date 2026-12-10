@@ -95,6 +95,11 @@ public final class ExileFood {
             COMPONENTS.registerComponentType("toxins",
                     b -> b.persistent(GrownWhere.LOAD_CODEC).networkSynchronized(GrownWhere.LOAD_STREAM));
 
+    /** A dish's cook-chosen table effects and, for a signature dish, its name ({@link SignatureDish}, #1822). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SignatureDish>> SIGNATURE =
+            COMPONENTS.registerComponentType("signature_dish",
+                    b -> b.persistent(SignatureDish.CODEC).networkSynchronized(SignatureDish.STREAM_CODEC));
+
     /** The food system's player state; kept through death like PlayerData. */
     public static final Supplier<AttachmentType<FoodState>> STATE =
             ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());

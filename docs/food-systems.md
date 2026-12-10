@@ -37,7 +37,7 @@ The core is deep, and most of it is built. This proposal does not rebuild any of
 | 3 | Getting | **Husbandry gives produce without care** (#316 is designed, not built; the trough-first cut is built, #2357). Livestock milk, lay and shear whether fed or not. | Ian wants husbandry; animals are scenery with drops. |
 | 4 | Getting | **Wild food does not follow the season** (built, #2361). Crops do, migrants do, fish do; berry bushes, nut trees and wild greens fruit all year. | Foraging is the Act 0 road to food and should be seasonal like everything else. |
 | 5 | Cooking | **Most vessels still open menus:** the pot is by hand (#704), the keg, kettle and barrels are not (#498, #1097). | Rule 4, skeuomorphic first. |
-| 6 | Cooking | **Signature Dish and Master Chef are deferred** (#1822). | The cook's late perks; the main reason to keep levelling Cooking past 60. |
+| 6 | Cooking | **Signature Dish and Master Chef** (built, #1822): a written book on the Cook's Table's shelf names the dish, the kitchen panel picks its effect (and a Master Chef's second); `food/kitchen/Signature`, `food/SignatureDish`. | The cook's late perks; the main reason to keep levelling Cooking past 60. |
 | 7 | Eating | **Six table effects serve hundreds of dishes** (#2191). | Dishes differ by calories, not by what they let you do. |
 | 8 | Eating | **No tastes or cravings** (tastes by species built, #1791); the Seasoning perk has nothing to suit. | Ian: tastes by species (#1791). |
 | 9 | Eating | **A lopsided diet is only a smaller XP multiplier.** Nothing on the body shows it. | Ian: keep it so; no body tell. |
@@ -58,7 +58,7 @@ One verb per piece, each in its act. Small additions that plug into systems alre
 | Feeding trough and produce | **tend** | 0-1 | Animal Feeding Trough (in the pack), #316's genome | #2357 (Ian: trough first), #316 |
 | Wild food in season | **forage** | 0 | Serene Seasons' crop tags on wild plants, the local season | #2361 |
 | Vessels by hand: keg, kettle, barrel | **stir and serve** | 1-2 | `HandFed`, `Vessels`, `VesselRenderer` | #498, #1097 |
-| Signature Dish, Master Chef | **name a dish** | 3+ | `TableEffects`, the Cook's Table | #1822 |
+| Signature Dish, Master Chef (built) | **name a dish** | 3+ | `kitchen/Signature`, `SignatureDish`, the kitchen panel | #1822 |
 | Twelve table effects by cuisine | (each its own work verb) | 1-4 | `TableEffects`, `refine_foods.py` | #2191 |
 | Aged cheese on the larder | **age** | 1 | The larder; Expanded Delight's cheese wheels (built) | #2362 |
 | Tastes by species | **savour** | 0 | `FoodState`, `Cuisine`, the species table | #1791 (Ian: by species) |
@@ -93,7 +93,7 @@ One verb per piece, each in its act. Small additions that plug into systems alre
 ### Cooking
 
 - Vessels by hand (#498): the keg, kettle and barrels follow the pot's in-world rule.
-- Signature Dish and Master Chef (#1822): a named dish and two table effects.
+- Signature Dish and Master Chef (#1822), built 2026-12-10: a book and quill on the Cook's Table's shelf names the dish (first line, or a signed book's title) and binds to the first recipe its cook makes there; the kitchen panel's Signature effect and Second effect settings choose what it carries. A signature dish is no grade better (the old +1 grade is gone). A Master Chef's other dishes carry their own effect and the signature effect.
 - The rest of the kitchen follow-ups are in #1792.
 
 ### Eating
