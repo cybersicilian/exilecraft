@@ -96,6 +96,32 @@ public final class CavernSite {
         });
     }
 
+    /**
+     * A cavern town's ground at generation (#2847). Its chamber ({@link CavernPiece#chamber}) is cut round the buildings,
+     * levelled and paved at {@code floor}, so every lot stands on that floor, filled, whatever the cave's own floor did
+     * there; what the chamber cannot cut is the roof over it. {@code keep} gives, per column, the lowest block that must
+     * stay whole (a layer's own roof, or the rock under the ground over the town): a building's top, with the chamber's
+     * headroom and roof over it ({@link CavernPiece#CLEAR}), must stay under it ({@link TownPlan#origin}).
+     */
+    static TownPlan.Ground ground(int floor, IntBinaryOperator keep) {
+        return new TownPlan.Ground() {
+            @Override
+            public int surface(int x, int z) {
+                return floor;
+            }
+
+            @Override
+            public boolean wet(int x, int z) {
+                return false;
+            }
+
+            @Override
+            public int roof(int x, int z) {
+                return keep.applyAsInt(x, z) - CavernPiece.CLEAR - 1;
+            }
+        };
+    }
+
     /** The first cave floor going down the column from {@code hi} to {@code lo}: two open blocks over solid rock. */
     static OptionalInt floor(Rock rock, int x, int z, int lo, int hi) {
         for (int y = hi; y >= lo; y--) {

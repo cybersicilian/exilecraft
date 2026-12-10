@@ -45,6 +45,9 @@ public final class SettlementStructure extends Structure {
             SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface)
     ).apply(i, SettlementStructure::new));
 
+    /** A layer with a roof of its own keeps this much of the world's top whole: its bedrock roof (#2662). */
+    static final int CEILING = 8;
+
     final Settlements.Size size;
     final String culture;
     final int minRadius, maxRadius, act;
@@ -88,8 +91,7 @@ public final class SettlementStructure extends Structure {
             boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
                     || SiteScore.near(ctx, this.cavern.shelterFrom(), SiteScore.SHELTER_CHUNKS);
             pick = CavernSite.choose(rock, mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
-                    (gx, gz) -> this.cavern.ceiling() ? Math.min(this.cavern.maxFloor(), height.getMaxBuildHeight() - 8)
-                            : Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
+                    (gx, gz) -> Math.min(this.cavern.maxFloor(), keep(gen, height, noise, gx, gz) - (this.cavern.ceiling() ? 0 : CavernPiece.ROOF)),
                     size, shelter);
             if (pick.isEmpty()) return Optional.empty();
         } else {
@@ -106,7 +108,8 @@ public final class SettlementStructure extends Structure {
                 QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler());
         Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed);
         if (layout.isEmpty()) return Optional.empty();
-        TownPlan.Ground ground = cavern ? TownPlan.flat(floor) : new TownPlan.Ground() {
+        // A cavern's lots stand on its chamber's paved floor, each building under what the chamber may not cut (#2847).
+        TownPlan.Ground ground = cavern ? CavernSite.ground(floor, (gx, gz) -> keep(gen, height, noise, gx, gz)) : new TownPlan.Ground() {
             @Override
             public int surface(int gx, int gz) {
                 return gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) + 1;
@@ -140,6 +143,16 @@ public final class SettlementStructure extends Structure {
             buildings.forEach(builder::addPiece);
             streets.ifPresent(builder::addPiece);
         }));
+    }
+
+    /**
+     * The lowest block over a cavern town's column that its chamber must leave whole: under a layer's own roof
+     * ({@link CavernSite.Settings#ceiling}) the band {@link #CEILING} under the world's top, where the layer's bedrock
+     * lies; else the ground over it. The site's floor is chosen {@link CavernPiece#ROOF} under the ground (#2661).
+     */
+    private int keep(ChunkGenerator gen, LevelHeightAccessor height, RandomState noise, int x, int z) {
+        return cavern.ceiling() ? height.getMaxBuildHeight() - CEILING
+                : gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
     }
 
     @Override

@@ -81,7 +81,9 @@ first guess, tuned like the surface ones.
 - **Under a roof of its own.** The `cavern` block's `ceiling` reads the floor from `max_floor` (110; the layer runs y
   -64 to 127) down, not 40 under the world's surface, which there is the layer's roof; no stair is cut, the town is
   reached as the Undergarden is. Walls and floor are depthrock and polished depthrock (`wall`, `paving`). Bedrock is
-  never cut, so the roof stays whole.
+  never cut, so the roof stays whole, and generation leaves out a building whose top, with the chamber's headroom
+  and roof, would reach the 8 blocks under the world's top where it lies (`CavernSite.ground`, `TownPlan.origin`,
+  #2847). Its lots stand on the chamber's levelled, paved floor, so none stands over a hollow.
 - **Shelter.** The Undergarden's catacombs and depleted mines (its forgotten vestiges stand every few chunks, too thick
   to mean anything). A hub carves its own ruin hall (`ruin_hall`), so it counts as sheltered until the Artificer
   delve-ruins exist (#43).

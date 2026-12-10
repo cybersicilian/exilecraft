@@ -98,6 +98,29 @@ public final class SettlementGameTest {
     }
 
     /**
+     * #2847: a cavern town at generation leaves out a building that would cut what its chamber may not (a layer's roof):
+     * under a roof too low for its hall nothing is laid, and where the roof comes low on one side no building stands there.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aCavernTownStaysUnderItsRoof(GameTestHelper h) {
+        for (long seed = 0; seed < 8; seed++) {
+            String at = "seed " + seed + ": ";
+            if (!TownPlan.layout(layout(), Settlements.Size.HAMLET, 0, 0, 1, seed, LOOKUP, CavernSite.ground(64, (x, z) -> 66)).lots().isEmpty()) {
+                h.fail(at + "a roof two blocks over the floor leaves no room for a hall");
+                return;
+            }
+            TownPlan.Ground halfLow = CavernSite.ground(64, (x, z) -> x < 0 ? 70 : 200);
+            for (TownPlan.Lot lot : TownPlan.layout(layout(), Settlements.Size.HAMLET, 0, 0, 1, seed, LOOKUP, halfLow).lots()) {
+                if (lot.rect().x0() < 0) {
+                    h.fail(at + lot.blueprint() + " stands where the roof is lower than it: " + lot.rect());
+                    return;
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    /**
      * #2804: a hamlet's and a hub's houses stand beside the street from the hall's door, off it, fronts to it: the cell
      * {@link Sites#GAP} past each front's middle is a road cell. The street starts at the hall's door and is drawn as
      * the founded road will be.

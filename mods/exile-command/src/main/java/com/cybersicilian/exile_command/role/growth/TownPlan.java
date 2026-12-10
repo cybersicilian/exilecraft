@@ -217,7 +217,7 @@ public final class TownPlan {
             for (int[] e : edges) {
                 Sites.Beside b = Sites.beside(e, v.orientation(), st.size());
                 if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN + 1)) || Sites.onRoad(b.rect(), roads())) continue;
-                Optional<Integer> y = level(b.rect(), ground);
+                Optional<Integer> y = origin(b.rect(), ground, st);
                 if (y.isEmpty()) continue;
                 if (across) {
                     lo = Math.min(lo, across(e));
@@ -226,7 +226,7 @@ public final class TownPlan {
                     reach = used ? Math.max(reach, along(e)) : along(e);
                     used = true;
                 }
-                return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(b.rect().x0(), y.get() + st.ground(), b.rect().z0()), b.rotation(), tier));
+                return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(b.rect().x0(), y.get(), b.rect().z0()), b.rotation(), tier));
             }
             return Optional.empty();
         }
@@ -349,8 +349,8 @@ public final class TownPlan {
         for (int ring = 0; ring <= 4; ring++) {
             for (int[] at : Sites.ring(x - fp[0] / 2, z - fp[1] / 2, ring * Sites.STRIDE * 2)) {
                 Sites.Rect rect = new Sites.Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
-                Optional<Integer> y = level(rect, ground);
-                if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.get().name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
+                Optional<Integer> y = origin(rect, ground, st);
+                if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.get().name(), st, new BlockPos(at[0], y.get(), at[1]), r, tier));
             }
         }
         return Optional.empty();
@@ -372,8 +372,8 @@ public final class TownPlan {
                     int[] fp = StageSteps.footprint(st.size(), r);
                     Sites.Rect rect = new Sites.Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
                     if (taken.stream().anyMatch(t -> t.overlaps(rect, Sites.MARGIN + 1)) || Sites.onRoad(rect, roads)) continue;
-                    Optional<Integer> y = level(rect, ground);
-                    if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
+                    Optional<Integer> y = origin(rect, ground, st);
+                    if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(at[0], y.get(), at[1]), r, tier));
                     break; // the ground here suits no turn better than the first: move on
                 }
             }
@@ -386,6 +386,24 @@ public final class TownPlan {
         List<Blueprint.Variant> ok = new ArrayList<>();
         for (Blueprint.Variant v : bp.variants()) if (v.stage(0).filter(s -> s.act() <= act).isPresent()) ok.add(v);
         return ok.isEmpty() ? Optional.empty() : Optional.of(ok.get(rng.nextInt(ok.size())));
+    }
+
+    /**
+     * The origin's y for a building of {@code first} on the footprint: its {@link #level} plus the stage's ground, or empty
+     * when no level is found or, at any of the samples, the ground's {@link Ground#roof} comes down into the building's
+     * height, so generation leaves out a building that would cut a cavern's roof (#2847), as growth does ({@link Sites#origin}).
+     */
+    static Optional<Integer> origin(Sites.Rect r, Ground ground, Blueprint.Stage first) {
+        return level(r, ground).map(base -> base + first.ground()).filter(y -> {
+            int top = y + first.size().getY();
+            for (int i = 0; i < SAMPLES; i++) {
+                int x = r.x0() + (r.x1() - 1 - r.x0()) * i / (SAMPLES - 1);
+                for (int j = 0; j < SAMPLES; j++) {
+                    if (ground.roof(x, r.z0() + (r.z1() - 1 - r.z0()) * j / (SAMPLES - 1)) < top) return false;
+                }
+            }
+            return true;
+        });
     }
 
     /**
