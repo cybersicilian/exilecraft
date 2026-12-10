@@ -56,7 +56,7 @@ with belts, for any other implementation to reproduce; after a deliberate change
 
 `crates/annald` is one process per world: `annald LOG_FOLDER SOCKET_PATH` serves that world's log on a Unix socket
 until a client calls `daemon.stop`. The calls are listed at the top of `crates/annald/src/lib.rs`; the wire is
-`crates/annal-proto`. Keep the socket outside the log folder.
+`crates/annal-proto`. Keep the socket outside the log folder. One daemon serves a world at a time: it holds a lock on `<LOG_FOLDER>.lock` while it lives, and a second one started on the same folder, or on a socket another daemon answers on, stops at once. The lock goes with the process, so a daemon that was killed leaves nothing to clear.
 
 `jvm/AnnalClient.java` is the host's end in plain Java (no libraries). To check it against the real daemon:
 `cargo build --release -p annald && jvm/client.sh`.

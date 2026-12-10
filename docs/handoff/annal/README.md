@@ -288,6 +288,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: one daemon per world: `annald` holds an operating-system lock on `<folder>.lock` for its life and refuses a socket another daemon answers on (`crates/annald/src/guard.rs`). Tried with two real daemons; `cargo test -p annald`: 2 passed; `jvm/client.sh` passed.
 - 2026-12-10: belts landed in `manifold-core` (`belt.rs`, `vectors/belts.txt`). Whole-workspace `cargo test`: 65 passed (det 9, model 2, proto 4, sim 5, store 23, annald 1, manifold-core 21).
 - 2026-12-10: `annal-model` landed with the first derived indexes and queries (U5 begun). `cargo test -p annal-store -p annal-model`: 23 and 2 passed.
 - 2026-12-10: `annal-sim` landed with the clock and the schedule function (U4's first box). `cargo test -p annal-sim -p manifold-core`: 5 and 9 passed.

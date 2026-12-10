@@ -21,6 +21,7 @@
 //! Not here yet: the rules that turn deeds into events (they run above the log), and identity and signed batches.
 #![forbid(unsafe_code)]
 
+pub mod guard;
 #[cfg(unix)]
 pub mod net;
 
