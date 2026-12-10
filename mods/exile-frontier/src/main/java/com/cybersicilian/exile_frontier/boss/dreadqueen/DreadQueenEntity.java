@@ -84,6 +84,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final DreadQueenAttacks attacks = new DreadQueenAttacks(this);
+    private final DreadThralls thralls = new DreadThralls(this);
     /** Her riders, this load's (they are not saved: she calls them out again when she loads). */
     private final List<DreadRiderEntity> riders = new ArrayList<>();
     private int empty;
@@ -180,6 +181,10 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         parts().play(now.clip);
     }
 
+    DreadThralls thralls() {
+        return thralls;
+    }
+
     List<Player> players(double radius) {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius, 8.0, radius),
                 p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
@@ -226,6 +231,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide) return super.hurt(source, amount);
+        if (DreadThralls.ours(source.getEntity())) return false; // her thralls' blows count for nothing
         if (commanding() && staggered <= 0) amount *= COMMANDING;
         if (staggered > 0) amount *= STAGGER_HIT;
         return super.hurt(source, amount);
@@ -322,6 +328,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         riders.forEach(DreadRiderEntity::discard);
         riders.clear();
         attacks.reset();
+        thralls.clear(level);
         discard();
         return true;
     }
@@ -360,6 +367,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         riders.forEach(DreadRiderEntity::fall);
         if (level() instanceof ServerLevel server) {
+            thralls.clear(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(

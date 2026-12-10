@@ -207,6 +207,12 @@ fall on the dais. It uses the shared tell. **Freed by** unseating any rider (her
 
 ## Build plan
 
+**Built, slice 2 part 1 (2026-12-10, #3113, not yet compiled).** Command: she points (24 ticks) and two dread
+thralls climb out at the walls, on the players' side, up to six standing. They are Ice and Fire's `dread_thrall` when
+that mod is loaded, and zombies otherwise. Their blows on her count for nothing, and they go when she falls or resets.
+The thralls come from `boss/RaisedAdds`, a shared helper for marked and capped adds that other raising bosses can use
+(the Lich's `ShallowDead` is a candidate). The rest of #3113 is still to do.
+
 Entity `exile_frontier:dread_queen` (replacing `iceandfire:dread_queen` in the Hall of Standards), a `FrontierBoss` with
 a `Standards` set (four riders, four poles, each state), reuse of `AttackDirector`, `GroundMark` and `FightBlocks`;
 the riders are `PartedMob`s. Data: `boss_particles/dread_queen.json`, `boss_shares`, a bestiary page, the loot rows.

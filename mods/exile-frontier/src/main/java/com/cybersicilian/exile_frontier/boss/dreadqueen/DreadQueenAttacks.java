@@ -29,10 +29,11 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Throne's Reach</b> (phase two on, 20%): a line of black light along the floor from her (28 ticks); step across
  *   it sideways.</li>
  * </ul>
- * Command plays its clip once Command's thralls come in (the next slice, #3113).
+ * <b>Command</b> (no blow of its own): she points (24 ticks) and two dread thralls climb from the floor at the walls
+ * ({@link DreadThralls}, cap six).
  */
 final class DreadQueenAttacks {
-    enum Move { SWEEP, BOLT, CHARGE, REACH }
+    enum Move { SWEEP, BOLT, CHARGE, REACH, COMMAND }
 
     static final int REST = 34, REST_LATE = 26;
     static final float SWEEP = 0.8F, BOLT = 0.6F, CHARGE = 0.9F, REACH = 1.0F;
@@ -67,6 +68,7 @@ final class DreadQueenAttacks {
         add(deck, Move.BOLT, d > 4.0 ? 2 : 1);
         add(deck, Move.CHARGE, !queen.mounted().isEmpty() && hoofbeats < 0 ? 3 : 0);
         add(deck, Move.REACH, queen.phase() >= 2 ? 2 : 0);
+        add(deck, Move.COMMAND, queen.level() instanceof ServerLevel s && queen.thralls().can(s) ? 2 : 0);
         return deck.isEmpty() ? null : deck.get(queen.getRandom().nextInt(deck.size()));
     }
 
@@ -80,6 +82,7 @@ final class DreadQueenAttacks {
             case BOLT -> crownBolt(level, target);
             case CHARGE -> charge(level, target);
             case REACH -> thronesReach(target);
+            case COMMAND -> command(level);
         };
     }
 
@@ -147,6 +150,15 @@ final class DreadQueenAttacks {
     }
 
     /** Throne's Reach: a line of black light from her through the player, along the floor. */
+    private boolean command(ServerLevel level) {
+        if (!queen.director().admit(null, now(), DreadQueenRig.COMMAND_TELL)) return false;
+        queen.act(Act.COMMAND);
+        level.playSound(null, queen.getX(), queen.getY() + 3.0, queen.getZ(), SoundEvents.RAID_HORN.value(),
+                SoundSource.HOSTILE, 2.0F, 0.6F); // dread_queen.command to come
+        queen.windUp(DreadQueenRig.COMMAND_TELL, null, () -> queen.thralls().command(level));
+        return true;
+    }
+
     private boolean thronesReach(LivingEntity target) {
         if (!queen.director().admit(null, now(), REACH_TELL)) return false;
         queen.face(target.position());
