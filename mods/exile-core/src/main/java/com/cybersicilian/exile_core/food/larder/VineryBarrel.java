@@ -7,17 +7,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
- * Let's Do Vinery's fermentation barrel on the cellar's board (#2731). Its clock is its {@code fermentationTime} of
- * {@code totalFermentationTime} (else its screen's data); a finished wine lands in its output slot, as
- * {@code VineryBarrelMixin} reads it, and that bottle is what the row shows.
+ * Let's Do Vinery's fermentation barrel on the cellar's board (#2731). Its clock is its {@code fermentationTime}, an
+ * int field counting up, of a whole that is no field: Vinery reads it from its config
+ * ({@code PlatformHelper.getTotalFermentationTime()}), and the barrel's screen data hands it on as slot 1 after the
+ * time in slot 0, so the whole comes from there (read off Vinery 1.5.6's class, #2739). A finished wine lands in its
+ * output slot ({@code OUTPUT_SLOT_GENERAL}), as {@code VineryBarrelMixin} reads it, and that bottle is what the row
+ * shows.
  */
 final class VineryBarrel extends Ferment {
-    /** Where a finished wine lands (as {@code VineryBarrelMixin}). */
+    /** Where a finished wine lands: Vinery's {@code OUTPUT_SLOT_GENERAL} (as {@code VineryBarrelMixin}). */
     static final int OUTPUT_SLOT = 5;
 
     VineryBarrel() {
-        super("vinery", "fermentation_barrel", List.of("fermentationTime", "fermentTime"),
-                List.of("totalFermentationTime", "maxFermentationTime", "fermentationTimeTotal"));
+        super("vinery", "fermentation_barrel", List.of("fermentationTime"), List.of());
     }
 
     @Override

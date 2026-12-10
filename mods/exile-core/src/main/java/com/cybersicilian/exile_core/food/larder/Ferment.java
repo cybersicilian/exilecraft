@@ -24,8 +24,9 @@ import org.jetbrains.annotations.Nullable;
  * needs no compile dependency, as their mixins don't.
  *
  * <p>The vessel keeps its own time: the cellar only reads it. Its clock is read by name from the block entity's own
- * int fields (the adapter's candidates), else from its screen's {@link ContainerData} (0 done, 1 whole, the
- * Farmer's Delight family's order); a clock that can't be read leaves the row off until the ferment is ready. What is
+ * int fields (the names each adapter read off its mod's jar, #2739), else from its screen's {@link ContainerData}
+ * (0 done, 1 whole, the order both mods use; Vinery's whole is only there); a clock that can't be read leaves the
+ * row off until the ferment is ready. What is
  * finished is what its bottom face gives, as by hand ({@code HandFed}), so the courier takes only finished goods.
  */
 abstract class Ferment {
