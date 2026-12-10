@@ -293,7 +293,7 @@ public final class Blasts {
      * Sets a block the way a placing player would be judged: the block's place event is fired, and a cancelled one
      * puts the old block back. False when it was refused.
      */
-    static boolean place(ServerLevel level, @Nullable Entity who, BlockPos pos, BlockState state) {
+    public static boolean place(ServerLevel level, @Nullable Entity who, BlockPos pos, BlockState state) {
         BlockSnapshot before = BlockSnapshot.create(level.dimension(), level, pos);
         if (!level.setBlock(pos, state, 3)) return false;
         if (EventHooks.onBlockPlace(who, before, Direction.UP)) {

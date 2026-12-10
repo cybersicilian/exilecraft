@@ -70,7 +70,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li>Backdraft: opening a door on a burning room throws a gout of flame at the creatures before it (never a player).</li>
  *   <li>Burn It Down: a hostile camp you set alight breaks: its fighters within 32 blocks flee, its banners fall.</li>
  * </ul>
- * Firebomb (45), its radius and Fuse Trail wait on the still's ethanol (#1552), and Not Me on the law (#1427).
+ * Firebomb (45) and its radius are {@link Firebomb}, Fuse Trail is {@link FuseTrail} (#1552); Not Me waits on the law (#1427).
  */
 public final class Arson {
     public static final String STRIKE_ANYWHERE = "arson.strike_anywhere", BACKDRAFT = "arson.backdraft",

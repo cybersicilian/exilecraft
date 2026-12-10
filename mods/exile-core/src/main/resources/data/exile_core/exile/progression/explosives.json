@@ -57,6 +57,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:firebomb",
+      "act": 3,
+      "change": "keep",
+      "skill": "arson",
+      "level": 45,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:honey_bomb",
       "act": 2,
       "change": "keep",

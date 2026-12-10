@@ -20,6 +20,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:plunder_sack",
+      "act": 1,
+      "change": "keep",
+      "skill": "plundering",
+      "level": 45,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:steel_lock",
       "act": 4,
       "change": "keep",

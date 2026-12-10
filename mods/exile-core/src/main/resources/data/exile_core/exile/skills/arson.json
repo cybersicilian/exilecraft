@@ -20,8 +20,7 @@
       "stat": "arson.firebomb_radius",
       "at99": 0.3,
       "text": "firebomb radius",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -31,7 +30,7 @@
     },
     {
       "level": 45,
-      "text": "Firebomb: a bottle of the still's ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"
+      "text": "Firebomb: a bottle of ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"
     },
     {
       "level": 70,
@@ -60,8 +59,8 @@
           "name": "Fuse Trail",
           "text": "pour ethanol in a line; light one end and the flame runs along it",
           "level": 25,
-          "needs": "ethanol",
-          "how": "Pour ethanol in a line, then light one end."
+          "needs": "a bucket of ethanol",
+          "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 blocks ahead of you. Light one end."
         },
         {
           "id": "backdraft",

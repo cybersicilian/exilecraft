@@ -15,6 +15,12 @@
       "at99": 0.3,
       "text": "plunder in a store",
       "kind": "custom"
+    },
+    {
+      "stat": "plundering.slow_full_sack",
+      "at99": 0.3,
+      "text": "less slow from a full plunder sack",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -24,7 +30,7 @@
     },
     {
       "level": 45,
-      "text": "Plunder Sack: a sack (made at the tailor's) that holds a chest's worth and slows you while it's full"
+      "text": "Plunder Sack: a hide sack (made at the workbench) that holds a chest's worth and slows you while it's full"
     },
     {
       "level": 70,

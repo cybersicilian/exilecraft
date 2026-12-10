@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"tag": "exile_core:ethanol"},
+    {"item": "minecraft:glass_bottle"},
+    {"item": "minecraft:glass_bottle"},
+    {"item": "minecraft:glass_bottle"},
+    {"item": "minecraft:glass_bottle"},
+    {"tag": "c:strings"},
+    {"tag": "c:strings"},
+    {"tag": "c:strings"},
+    {"tag": "c:strings"}
+  ],
+  "result": {
+    "id": "exile_core:firebomb",
+    "count": 4
+  }
+}

@@ -2,6 +2,7 @@
   "values": [
     "#exile_core:projectiles/polearms",
     "exile_core:thrown_charge",
+    "exile_core:firebomb",
     {
       "id": "tconstruct:thrown_tool",
       "required": false

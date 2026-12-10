@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "createdieselgenerators:ethanol_bucket",
+      "required": false
+    }
+  ]
+}
