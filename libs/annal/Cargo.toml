@@ -2,7 +2,7 @@
 # A crate imports only lower tiers (tools/deps_check.py holds it to that).
 [workspace]
 resolver = "3"
-members = ["crates/annal-det", "crates/annal-store", "crates/annal-wasm", "crates/manifold-core", "crates/annal-proto", "crates/annald", "crates/annal-sim", "crates/annal-model"]
+members = ["crates/annal-det", "crates/annal-store", "crates/annal-wasm", "crates/manifold-core", "crates/annal-proto", "crates/annald", "crates/annal-sim", "crates/annal-model", "crates/annal-std-demography", "crates/annal-std-faith-tales", "crates/annal-std-artifacts", "crates/annal-slice"]
 
 [workspace.package]
 version = "0.0.1"

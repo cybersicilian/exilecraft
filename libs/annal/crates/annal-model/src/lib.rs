@@ -9,9 +9,11 @@
 pub mod claims;
 pub mod index;
 pub mod legend;
+pub mod provenance;
 pub mod schema;
 
 pub use claims::{ask, believed, held, Answer, Claim, ClaimKind, ModelError, Rank};
 pub use index::{why, Index};
 pub use legend::{legend, Legend};
+pub use provenance::{trace, verify_record, Provenance, Root, Step};
 pub use schema::{Kind, Read, Schema, SchemaError, Upcast};

@@ -1,0 +1,13 @@
+# TIER 2 (WORLD-RECORD MODEL) LAWS. DRAFT FOR IAN'S REVIEW: none is accepted until he says so.
+# Strength of each, per the paper: proven over a model, conformed by vectors every build must match, or guarded by
+# an audit of real archives. No model or proof yet: each is conformed by the named tests.
+#
+# M1 Indexes are functions of the log: an index built a batch at a time is the snapshot built at once, and "as
+#    of" a point answers as the log cut there.                                                                [conformed: annal-model index tests]
+# M2 Three-valued answers never reverse: what a holder believes is the replay of what they said.              [conformed: belief_is_the_replay_of_what_was_said]
+# M3 A distortion is never a fact: the record's own claims rest on no distorted chain; a claim heard and
+#    changed is held by its hearer and never moves the record's answer.                                       [conformed: a_distortion_is_never_a_fact, a_ballad_traces_through_its_distortion_to_the_fire, no_claim_of_the_record_rests_on_a_distortion_and_every_claim_has_a_source]
+# M4 Every claim has a provenance that ends in a fact or an authored anchor; an unsourced claim is refused.     [conformed: anchors_end_a_chain_and_an_unsourced_claim_is_refused]
+# M5 References point backward along every provenance chain.                                                  [conformed: no_claim_of_the_record_rests_on_a_distortion_and_every_claim_has_a_source]
+# Still to state: handles resolve; generation is pure (lazy generation, U7); query results are independent of
+# join order and threads (Lorelog, U10); standing aggregates equal recomputation (U10).

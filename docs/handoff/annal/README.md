@@ -235,6 +235,15 @@ Cohorts with promotion and culling between levels of detail; claims and verifica
 one faith, tales, one layered site, one work, end to end. **Done when:** a ruin's strata, its shrine, a wrong ballad
 and a chronicle all trace to events.
 
+- [x] **Check passed 2026-12-10** (`cargo test -p annal-slice`): seed 2027, 30 regions, 300 years, 4,805 rows; a ruin with 8 strata, a shrine in one, a ballad whose year is wrong and a chronicle of the site, each traced by `why` and `trace` to the settling, the faith's founding and the fire itself. Built and run.
+- [x] Provenance (T2, `annal-model/src/provenance.rs`): a claim's first cause is its parent; `trace` follows parents to a fact or an authored anchor, marking each step witness, copy or distortion; `verify_record` refuses a record claim that rests on a distorted chain; a claim with no parent is refused as unsourced.
+- [x] Proposals and the sorted merge (T3, `annal-sim/src/proposal.rs`): lanes per target, local causes resolved at commit, `run_lanes` on any number of threads; the log is the same for 1 to 50 threads.
+- [x] The spread kernel (`annal-sim/src/spread.rs`) and levels of detail (`annal-sim/src/lod.rs`: promote, cull unless referenced, totals conserved).
+- [x] Three standard packs, setting-free: `annal-std-demography` (settled, census, promoted, died, culled back), `annal-std-faith-tales` (founded, converted, told, work; distortion operators Shift and Swap; `record` goes through `verify_record`), `annal-std-artifacts` (site, laid, closed, made, destroyed, ruined; `dig` reports a site's strata as handles).
+- [x] `annal-slice` composes them: a local phase per region on threads, then a spread phase for faith and tales; sealed each year. Every row is admitted by the schema before it is written.
+- [x] Draft laws: T2 M1-M5 (`laws/T2/LAWS.curve`, new), T3 S4-S6.
+- [ ] Lazily generated relations (A11) and alibi backstories; demotion of whole cohorts to aggregates past the fine window. Carried to U8 lane 1 ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173)).
+
 ### U7 Planet plan, raster pages, deltas ([#3171](https://github.com/cybersicilian/exilecraft/issues/3171), W, 5 weeks)
 The `geo` pack: region graph, plan raster, ore bodies, caves, terrain deltas, calendars as data; the Minecraft
 adapter applies plan deltas at chunk generation and never deletes a player's block (T7 law). Reuse the globe work
@@ -299,6 +308,8 @@ campaign runs with no Exilecraft content.
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
+
+- 2026-12-10: U6 (#3170) landed: provenance, proposals and merge, the spread kernel, levels of detail, three standard packs and the 30-region slice. `cargo test` on the six touched crates: model 14 passed (1 ignored), sim 10, demography 1, faith-tales 2, artifacts 1, slice 4. `deps_check.py`: 12 crates, 0 findings.
 
 - 2026-12-10: the read-only view and follow landed in `annal-store`. Whole-workspace `cargo test`: 86 passed, 1 ignored (store 31).
 - 2026-12-10: after the segment reader changed, the wasm module was rebuilt and the JVM checks re-run: `jvm/decode.sh` (3 segments, same text from module and native) and the pinned digest `bc36b207…14ee34` both hold.

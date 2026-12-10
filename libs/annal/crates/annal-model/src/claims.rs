@@ -57,6 +57,10 @@ pub enum ModelError {
     Schema(SchemaError),
     /// A claim row whose roles or body are not a claim's.
     NotAClaim(u64),
+    /// A claim that names no parent: nothing it came from, so it cannot be shown.
+    Unsourced(u64),
+    /// A record claim that would rest on this claim, whose chain holds a distortion or says something else.
+    Distorted(u64),
 }
 
 impl From<StoreError> for ModelError {

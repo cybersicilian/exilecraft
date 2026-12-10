@@ -1,0 +1,17 @@
+[package]
+name = "annal-std-artifacts"
+description = "Standard pack: sites, their strata and the artifacts in them; destruction, rebuilding and ruin, read back as dig reports. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }

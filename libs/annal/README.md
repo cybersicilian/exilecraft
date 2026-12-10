@@ -12,6 +12,12 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-det` | T1 | Q32.32 fixed point, exact share splitting, counter-based randomness, a sorted merge, the canonical encoding, BLAKE3 |
 | `annal-store` | T1 | The event row, sealed columnar segments on a hash chain, the write-ahead tail, the log, a seeded fixture |
 | `annal-wasm` | T1 | The fixture and the bundled decoder (`annal_decode`: a sealed segment as text) as a WebAssembly module; `jvm/decode.sh` checks the decoder against native (empty on other targets) |
+| `annal-model` | T2 | Derived indexes, the schema and upcasters, claims with ranks and three-valued answers, provenance (witness, copy, distortion), the legends query |
+| `annal-sim` | T3 | Clock and schedule; proposals with a sorted merge independent of threads; the spread kernel; levels of detail for people |
+| `annal-std-demography` | T4 | Cohorts and figures: settling, census, promotion, death, culling back |
+| `annal-std-faith-tales` | T4 | Faiths and conversions, tales as claims retold with distortion operators, works (ballads, chronicles) |
+| `annal-std-artifacts` | T4 | Sites, strata, artifacts, destruction and ruin; `dig` reports |
+| `annal-slice` | T4 | U6's vertical slice: the three packs over 30 regions for 300 years (`cargo test -p annal-slice -- --nocapture`) |
 
 `laws/T<n>/` holds each tier's Curve model, `LAWS.curve` (Ian's; agents add drafts only) and `PROOF.curve`.
 

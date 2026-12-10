@@ -27,6 +27,53 @@ dependencies = [
 [[package]]
 name = "annal-sim"
 version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-slice"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-std-artifacts",
+ "annal-std-demography",
+ "annal-std-faith-tales",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-artifacts"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-demography"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-faith-tales"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
 
 [[package]]
 name = "annal-store"

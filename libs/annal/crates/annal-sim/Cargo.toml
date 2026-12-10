@@ -1,6 +1,6 @@
 [package]
 name = "annal-sim"
-description = "The simulation runtime's clock: how a world's time follows the wall clock, and which slices of work are due after any stretch of it, attended or not."
+description = "The simulation runtime: the clock and schedule, proposals with a sorted merge independent of threads, the spread kernel, and levels of detail for people."
 version.workspace = true
 edition.workspace = true
 license = "MIT"
@@ -11,3 +11,5 @@ tier = 3
 may = ["annal-det", "annal-store"]
 
 [dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
