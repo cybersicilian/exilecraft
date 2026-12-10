@@ -1,0 +1,10 @@
+{
+  "entity": "the_sift:singer",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:sift_wastes"
+  ],
+  "lore": "exile_core.bestiary.the_sift.singer.lore",
+  "behaviour": "exile_core.bestiary.the_sift.singer.behaviour"
+}

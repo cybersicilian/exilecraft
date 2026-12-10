@@ -1,0 +1,13 @@
+{
+  "entity": "the_sift:pollinator",
+  "kind": "monster",
+  "act": 6,
+  "level": 500,
+  "habitat": [
+    "the_sift:overgrown_clearing",
+    "the_sift:overgrown_forest"
+  ],
+  "drops": "the_sift:entities/pollinator",
+  "lore": "exile_core.bestiary.the_sift.pollinator.lore",
+  "behaviour": "exile_core.bestiary.the_sift.pollinator.behaviour"
+}

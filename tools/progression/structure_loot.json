@@ -60,6 +60,17 @@
       ]
     },
     {
+      "place": "the Sift",
+      "tables": [
+        "the_sift:chests/*",
+        "the_sift:barrels/*"
+      ],
+      "acts": [
+        6,
+        6
+      ]
+    },
+    {
       "place": "the Otherside",
       "tables": [
         "deeperdarker:*"
@@ -124,7 +135,8 @@
   ],
   "skip": [
     "creatingspace:*",
-    "exile_*:*", "vampirism:inject/*", "werewolves:inject/*"
+    "exile_*:*", "vampirism:inject/*", "werewolves:inject/*",
+    "exile_*:*", "vampirism:inject/*", "the_sift:chests/sculkers_lair_guaranteed"
   ],
   "tiers": [
     [

@@ -1,5 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Sift, Act 6.",
   "type": "minecraft:chest",
+  "random_sequence": "the_sift:chests/abandoned_portal_snowy_peaks",
   "pools": [
     {
       "rolls": {
@@ -284,13 +286,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#the_sift:structure_random_loot"
-            }
-          ]
+          "weight": 2
         }
       ]
     },
@@ -306,6 +302,21 @@
         {
           "type": "minecraft:item",
           "name": "the_sift:music_disc_rift"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard"
         }
       ]
     },
@@ -363,7 +374,56 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 25,
+            "max": 70
+          }
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 400
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 10000
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ]
     }
-  ],
-  "random_sequence": "the_sift:chests/abandoned_portal_snowy_peaks"
+  ]
 }

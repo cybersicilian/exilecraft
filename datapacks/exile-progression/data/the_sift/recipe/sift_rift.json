@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SES",
+    "CKC",
+    "SES"
+  ],
+  "key": {
+    "S": {"item": "the_sift:siftite_ingot"},
+    "C": {"item": "the_sift:charoite"},
+    "E": {"item": "minecraft:echo_shard"},
+    "K": {"item": "minecraft:sculk_catalyst"}
+  },
+  "result": {"id": "the_sift:sift_rift", "count": 1},
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "the_sift"}]
+}

@@ -8044,6 +8044,14 @@ Defaults settled while building the last hook rows; change any by editing the co
 - **The target designator stays.** It is the only way to aim the Enderic Laser and to link power poles in the Oritech fork, so it outlives the drone port's cut.
 - **Moon rams carry moonhorn.** Moonrams (1 in 5, player kills) and Ringhorns (1-2, always) drop moonhorn, a second road to the Act 9 material besides the Selenarch (#2654). Skippers give coins only. Moon fauna spawn in any light: the Moon's beasts are abroad by day.
 
+## The Sift at Act 6 (#3069)
+
+- **Singer barter.** Its later-act rewards become Sift goods: netherite ingot to charoite, ancient debris and the netherite template to siftite nuggets, end stone to sculkflower seeds, chorus to echo shards (`exile-compat` `thesift.SingerBarterMixin`). The rest of its table stands.
+- **Rift and elytra.** The Sift Rift is made at the Arcana bench (four siftite ingots, two charoite, two echo shards, a sculk catalyst). The Monarch Elytra is a grid recipe (an elytra and four membranes), since no grid forge exists; it is Act 8 by its elytra.
+- **Names.** Ichor is Soulwater (Soulsnow, Soulglass) in a lang override; Systema names and bestiary pages for its eleven creatures (the Monarch stays with the bosses).
+- **Soil.** Healthy sculk is rich soil, dry healthy sculk poor.
+- **The Sculkers' Lair** keeps a ritual piece as its sure find: a soulshale totem where the cut template was.
+
 ## Afflictions worldgen (#3062)
 
 Defaults settled finishing the #2881 audit.

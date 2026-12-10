@@ -10,10 +10,13 @@
     { "blocks": "immersive_weathering:silty_farmland", "base": [0.7, 0.6, 0.5], "recovery": 0.05, "drainage": 0.75, "ph": 6.8 },
     { "blocks": "immersive_weathering:sandy_farmland", "base": [0.35, 0.4, 0.5], "recovery": 0.04, "drainage": 2.5, "ph": 6.0 },
     { "blocks": "immersive_weathering:earthen_clay_farmland", "base": [0.5, 0.8, 0.8], "recovery": 0.03, "drainage": 0.5, "ph": 7.2 },
-    { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05, "ph": 6.0 }
+    { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05, "ph": 6.0 },
+    { "blocks": "the_sift:healthy_sculk", "base": [0.85, 0.8, 0.8], "recovery": 0.06, "ph": 6.5 },
+    { "blocks": "the_sift:dry_healthy_sculk", "base": [0.35, 0.35, 0.4], "recovery": 0.03, "drainage": 1.5, "ph": 6.5 }
   ],
   "crops": [
     { "blocks": "minecraft:wheat", "demand": [0.04, 0.02, 0.02] },
+    { "blocks": "the_sift:sculkflower_crop", "demand": [0.03, 0.03, 0.03] },
     { "blocks": "minecraft:potatoes", "demand": [0.02, 0.02, 0.05], "ph_min": 4.8 },
     { "blocks": "minecraft:carrots", "demand": [0.02, 0.02, 0.04] },
     { "blocks": "minecraft:beetroots", "demand": [0.03, 0.02, 0.04], "ph_min": 6.0 },

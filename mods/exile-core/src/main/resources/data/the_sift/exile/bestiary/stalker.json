@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:stalker",
+  "kind": "monster",
+  "act": 6,
+  "level": 500,
+  "habitat": [
+    "the_sift:corrupted_sift"
+  ],
+  "drops": "the_sift:entities/stalker",
+  "lore": "exile_core.bestiary.the_sift.stalker.lore",
+  "behaviour": "exile_core.bestiary.the_sift.stalker.behaviour"
+}

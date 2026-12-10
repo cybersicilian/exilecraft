@@ -1,15 +1,16 @@
 {
  "summary": {
-  "tables": 1114,
+  "tables": 1139,
   "by_place": {
    "overworld": 875,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
    "the Otherside": 6,
+   "the Sift": 25,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 81,
+  "hand_made_bases": 92,
   "graded_by_ring": 807
  },
  "tables": {
@@ -22271,6 +22272,344 @@
     "late vampirism:vampire_blood_bottle",
     "late vampirism:vampire_book"
    ]
+  },
+  "the_sift:barrels/abandoned_camp_coral_barrel": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "gear minecraft:arrow"
+   ]
+  },
+  "the_sift:barrels/abandoned_camp_overgrown_barrel": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "gear minecraft:arrow"
+   ]
+  },
+  "the_sift:barrels/abandoned_camp_wastes_barrel": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "gear minecraft:arrow"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_coral_common_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_coral_secret_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_overgrown_common_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_overgrown_secret_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_wastes_common_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel"
+   ]
+  },
+  "the_sift:chests/abandoned_camp_wastes_secret_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": []
+  },
+  "the_sift:chests/abandoned_portal_coral": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_corrupted_sift": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_organic_desert": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_overgrown": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_siftslate_caves": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_snowy_peaks": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_soulshale_caves": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/abandoned_portal_wastes": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:siftite_upgrade_smithing_template",
+    "emerald->coin",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/ichor_dome": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/sculkers_lair": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:arrow"
+   ]
+  },
+  "the_sift:chests/sculkers_lair_guaranteed": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "cut the_sift:monarch_upgrade_smithing_template"
+   ]
+  },
+  "the_sift:chests/soulshale_shelter_barrel": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "gear minecraft:arrow"
+   ]
+  },
+  "the_sift:chests/soulshale_shelter_chest": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/soulshale_shelter_chest_secondary": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "saved base",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "the_sift:chests/soulshale_tower": {
+   "from": "mielon's-the-sift-2.0.6-mc1.21.1-neo.jar",
+   "base": "mod",
+   "place": "the Sift",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    6
+   ],
+   "changes": []
   }
  }
 }

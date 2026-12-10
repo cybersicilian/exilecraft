@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:slabber",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:organic_desert",
+    "the_sift:sift_wastes"
+  ],
+  "drops": "the_sift:entities/slabber",
+  "lore": "exile_core.bestiary.the_sift.slabber.lore",
+  "behaviour": "exile_core.bestiary.the_sift.slabber.behaviour"
+}

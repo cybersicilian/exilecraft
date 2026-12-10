@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:blub",
+  "kind": "critter",
+  "act": 6,
+  "habitat": [
+    "the_sift:coral_forest",
+    "the_sift:coral_meadow"
+  ],
+  "drops": "the_sift:entities/blub",
+  "lore": "exile_core.bestiary.the_sift.blub.lore",
+  "behaviour": "exile_core.bestiary.the_sift.blub.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:dark_sniffer",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:corrupted_sift",
+    "the_sift:sift_wastes"
+  ],
+  "drops": "the_sift:entities/dark_sniffer",
+  "lore": "exile_core.bestiary.the_sift.dark_sniffer.lore",
+  "behaviour": "exile_core.bestiary.the_sift.dark_sniffer.behaviour"
+}

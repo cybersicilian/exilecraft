@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:nester",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:overgrown_forest",
+    "the_sift:overgrown_caves"
+  ],
+  "drops": "the_sift:entities/nester",
+  "lore": "exile_core.bestiary.the_sift.nester.lore",
+  "behaviour": "exile_core.bestiary.the_sift.nester.behaviour"
+}

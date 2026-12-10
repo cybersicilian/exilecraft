@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:scavenger",
+  "kind": "monster",
+  "act": 6,
+  "level": 500,
+  "habitat": [
+    "the_sift:corrupted_sift",
+    "the_sift:siftslate_caves"
+  ],
+  "lore": "exile_core.bestiary.the_sift.scavenger.lore",
+  "behaviour": "exile_core.bestiary.the_sift.scavenger.behaviour"
+}

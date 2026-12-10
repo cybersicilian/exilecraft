@@ -6,10 +6,10 @@ the_sift,mechanic:the_sift_natural_rifts,Natural rifts,mechanic,0,As the mod has
 the_sift,mechanic:the_sift_tides,"Tides and sleep (Flow, Thrive, Endure)",mechanic,6,In the Sift,,,,keep,none,,Its own sun and weather; beds work in Endure Tide or a thunderstorm. Exile Sky must skip the dimension (check)
 the_sift,mechanic:the_sift_update_ping,Update notifier,mechanic,6,As the mod has it,,,,hook,core-hook,,"Client mixin in exile_compat cancels SiftUpdateNotifier: no Modrinth call, no ""[The Sift]"" chat line (no mod names) (#3069)"
 the_sift,mechanic:the_sift_singer_barter,Singer barter (Soul Block trade),mechanic,6,A Soul Block from a befriended Echo Golem,,,,hook,core-hook,,"Hard-coded list gives netherite ingot, debris, netherite template, end stone, chorus (Act 8 leaks). Mixin swaps in Sift goods and Act 6 materials (#3069)"
-the_sift,mechanic:the_sift_soil,Living sculk soil,mechanic,6,Healthy sculk in the Sift,,,,hook,datapack,,Add the_sift:healthy_sculk and dry_healthy_sculk to exile_core soil/default.json (N-P-K) so seeds on sculk read the soil system (#3069)
+the_sift,mechanic:the_sift_soil,Living sculk soil,mechanic,6,Healthy sculk in the Sift,,,,keep,datapack,,"Healthy sculk is rich soil and dry healthy sculk poor (exile_core soil/default.json, N-P-K); the sculkflower crop draws from it (#3069)"
 the_sift,the_sift:sonorous_deepslate,Sonorous Deepslate,block,6,Ancient City centres only (drops nothing),,,,keep,none,,The console the song is played on
 the_sift,the_sift:sift_portal,Sift Portal,block,6,Lit by the song,,,,hide,datapack,,Technical portal block
-the_sift,the_sift:sift_rift,Sift Rift,item,6,"Siftite ingots, charoite, an echo shard and a sculk catalyst (design call)",exile:arcana_bench,arcana,38,hook,datapack,,"Verb of siftite: rifting, a placed one-use way into the Sift for those far from their city. No recipe in the jar today (creative only) The pack recipe is not written yet (#3069)"
+the_sift,the_sift:sift_rift,Sift Rift,item,6,"Siftite ingots, charoite, an echo shard and a sculk catalyst (design call)",exile:arcana_bench,arcana,38,keep,datapack,,"Verb of siftite: rifting, a placed one-use way into the Sift for those far from their city. No recipe in the jar today (creative only). Recipe: datapacks the_sift/recipe/sift_rift.json (#3069)"
 the_sift,the_sift:*siftslate*,Siftslate palette,block,6,Sift stone; pieces at the masonry table,exile:masonry_table,construction,38,keep,none,,Decor (rule 6)
 the_sift,the_sift:*soulshale*,Soulshale palette,block,6,Sift cave stone; pieces at the masonry table,exile:masonry_table,construction,38,keep,none,,Decor; the soulshale totem is a Monarch ritual piece
 the_sift,the_sift:reinforced_*,Reinforced siftslate and soulshale,block,0,Structure frames,,,,hide,datapack,,Unbreakable structure blocks
@@ -45,7 +45,7 @@ the_sift,the_sift:sifter_hide,Sifter Hide,item,6,Sifters,,,,keep,none,,Hide for 
 the_sift,the_sift:sifter_cap,Sifter Cap,item,6,Sifter hide,exile:loom,,,keep,none,,"Verb: disguise (Sifters take you for one of their own). If it carries armour points, set them to 0 (prefab rule: not a gear tier)"
 the_sift,the_sift:pollinator_drool,Pollinator Drool,item,6,Pollinators,,,,keep,none,,Alchemy reagent candidate; check its use
 the_sift,the_sift:monarch_membrane,Monarch Membrane,item,6,The Monarch,,,,keep,none,,Boss material
-the_sift,the_sift:monarch_elytra,Monarch Elytra,item,8,An elytra (the End) and 2 Monarch membranes at the forge,exile:forge,smithing,,hook,datapack,,Verb: climb. Flap to fly higher. Act 8 by its input Its smithing recipe is removed; the forge recipe is not written yet (#3069)
+the_sift,the_sift:monarch_elytra,Monarch Elytra,item,8,An elytra (the End) and 4 Monarch membranes,exile:workbench,smithing,,gate,datapack,,Verb: climb. Flap to fly higher. Act 8 by its input . Its smithing recipe is removed; a grid recipe takes its place (no grid forge exists to hold it; #3069)
 the_sift,the_sift:monarch_upgrade_smithing_template,Monarch upgrade template,item,-,cut,,,,cut,datapack,the monarch elytra recipe at exile:forge (#3069),Smithing table cut; the membrane goes straight into the elytra recipe
 the_sift,the_sift:music_disc_*,"Music discs (Rift, Wellspring)",item,6,Sift chests; the Singer,,,,keep,none,,collectibles
 the_sift,the_sift:*_map,Sift explorer maps,item,6,Sift chests; the Singer,,,,keep,none,,They point to camps and the Sculkers' Lair
@@ -54,16 +54,16 @@ the_sift,the_sift:*_boat,Willow boats,item,6,Willow planks at the carpentry benc
 the_sift,recipe:the_sift:*_from_cobbled_siftslate,Vanilla redstone parts from Sift stone,recipe,-,Cut,,,,cut,datapack,"the pack's own dispenser, dropper, lever, observer and piston recipes","Dispenser, dropper, lever, observer, piston: the pack's own recipes rule (also *_from_soulshale)"
 the_sift,loot:the_sift:chests/*,Sift structure chests and barrels,loot,6,In Sift structures,,,,loot,datapack,,"Rebuilt by structure_loot.py at Act 6 by ring: vanilla diamond and iron gear out (rule 6), emeralds to coins or nothing, ominous bottles and templates out"
 the_sift,loot:minecraft:chests/ancient_city,Chiseled soulshale in Ancient City chests,loot,6,As the mod has it,,,,keep,none,,The Sift adds it at runtime on top of our rebuilt table; decor
-the_sift,mob:the_sift:singer,Singer,mob,6,Summoned by a goat horn in an Ancient City centre; sings the portal song; barters; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Cantrix sepulcralis
-the_sift,mob:the_sift:echo_golem,Echo Golem,mob,6,"Built from polished soulshale and a carved pumpkin; befriended, it makes a Soul Block; level band 450-550",,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Simulacrum resonans (construct)
-the_sift,mob:the_sift:dark_sniffer,Dark Sniffer,mob,6,An infected sniffer; digs up sculkflower seeds; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): variant of the sniffer: fold under its page
-the_sift,mob:the_sift:blub,Blub,mob,6,Tameable; stacks into towers; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Bulla turrita
-the_sift,mob:the_sift:seedling,Seedling,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Cribrator germinans
-the_sift,mob:the_sift:nester,Nester,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Cribrator nidificans
-the_sift,mob:the_sift:pollinator,Pollinator,mob,6,Sifter family; spits drool; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Cribrator pollinifer
-the_sift,mob:the_sift:slabber,Slabber,mob,6,Grazer that licks; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Lambens latus
-the_sift,mob:the_sift:nuzzle,Nuzzle,mob,6,Woolly grazer; wool of 16 colours; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Lanicula mollis
-the_sift,mob:the_sift:stalker,Stalker,mob,6,Sculker; hostile; the Corrupted Sift and the Sculkers' Lair; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Sculcus insidiator
-the_sift,mob:the_sift:scavenger,Scavenger,mob,6,Sculker; shoots; level band 450-550,,,,keep,none,,Bestiary page in Exile Frontier; Systema name (proposal): Sculcus vespillo
+the_sift,mob:the_sift:singer,Singer,mob,6,Summoned by a goat horn in an Ancient City centre; sings the portal song; barters; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cantrix sepulcralis
+the_sift,mob:the_sift:echo_golem,Echo Golem,mob,6,"Built from polished soulshale and a carved pumpkin; befriended, it makes a Soul Block; level band 450-550",,,,keep,none,,Bestiary page in Exile Core; Systema name Simulacrum resonans (construct)
+the_sift,mob:the_sift:dark_sniffer,Dark Sniffer,mob,6,An infected sniffer; digs up sculkflower seeds; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name variant of the sniffer: fold under its page
+the_sift,mob:the_sift:blub,Blub,mob,6,Tameable; stacks into towers; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Bulla turrita
+the_sift,mob:the_sift:seedling,Seedling,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator germinans
+the_sift,mob:the_sift:nester,Nester,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator nidificans
+the_sift,mob:the_sift:pollinator,Pollinator,mob,6,Sifter family; spits drool; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator pollinifer
+the_sift,mob:the_sift:slabber,Slabber,mob,6,Grazer that licks; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Lambens latus
+the_sift,mob:the_sift:nuzzle,Nuzzle,mob,6,Woolly grazer; wool of 16 colours; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Lanicula mollis
+the_sift,mob:the_sift:stalker,Stalker,mob,6,Sculker; hostile; the Corrupted Sift and the Sculkers' Lair; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Sculcus insidiator
+the_sift,mob:the_sift:scavenger,Scavenger,mob,6,Sculker; shoots; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Sculcus vespillo
 the_sift,mob:the_sift:monarch,The Monarch,mob,6,"Summoned by the ritual: royal sculk, sculkflowers, a soulshale totem and a Soul Block",,,,keep,none,,"Optional Act 6 side boss: own page in docs/bosses, epithet (proposal ""the Echo Crown""), intro card. Systema (proposal): Monarcha resonans. Drops the membrane; its echo drops echo shards"
 the_sift,mob:the_sift:rift,"Rifts, mini rifts, siftite return, projectiles, boats",mob,0,Not offered,,,,hide,none,,Technical; no bestiary page

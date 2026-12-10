@@ -1,0 +1,11 @@
+{
+  "entity": "the_sift:echo_golem",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:soulshale_caves"
+  ],
+  "drops": "the_sift:entities/echo_golem",
+  "lore": "exile_core.bestiary.the_sift.echo_golem.lore",
+  "behaviour": "exile_core.bestiary.the_sift.echo_golem.behaviour"
+}

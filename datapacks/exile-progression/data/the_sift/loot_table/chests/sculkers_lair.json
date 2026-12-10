@@ -1,4 +1,5 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Sift, Act 6.",
   "type": "minecraft:chest",
   "pools": [
     {
@@ -48,25 +49,6 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.65
-        }
-      ],
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 100,
-            "max": 1000
-          }
         }
       ]
     },
@@ -206,14 +188,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:arrow",
+          "name": "minecraft:echo_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 24
+                "max": 2
               }
             }
           ]
@@ -448,13 +430,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#the_sift:structure_random_loot"
-            }
-          ]
+          "weight": 1
         }
       ],
       "conditions": [
@@ -470,21 +446,63 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": [
-                "the_sift:soul_absorption"
-              ]
-            }
-          ]
+          "weight": 1
         }
       ],
       "conditions": [
         {
           "condition": "minecraft:random_chance",
           "chance": 0.2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 25,
+            "max": 70
+          }
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 400
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 10000
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
         }
       ]
     }

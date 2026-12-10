@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:nuzzle",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:coral_meadow",
+    "the_sift:ichor_snowy_peaks"
+  ],
+  "drops": "the_sift:entities/nuzzle",
+  "lore": "exile_core.bestiary.the_sift.nuzzle.lore",
+  "behaviour": "exile_core.bestiary.the_sift.nuzzle.behaviour"
+}

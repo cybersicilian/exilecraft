@@ -5,6 +5,7 @@
   "plugin": "com.cybersicilian.exile.compat.CompatMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "thesift.SingerBarterMixin",
     "SableIdlePhysicsMixin",
     "benches.BenchBlockMixin",
     "benches.BenchCarryOnMixin",
@@ -85,6 +86,7 @@
     "weather2.LeafColorMixin",
     "moreculling.LazyCullShapesMixin",
     "cosycritters.DaytimeMothGateMixin",
+    "thesift.SiftUpdateNotifierMixin",
     "seamless.LeaveScreenshotMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",

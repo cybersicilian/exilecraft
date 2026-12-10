@@ -1,0 +1,12 @@
+{
+  "entity": "the_sift:seedling",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "the_sift:overgrown_forest",
+    "the_sift:overgrown_clearing"
+  ],
+  "drops": "the_sift:entities/seedling",
+  "lore": "exile_core.bestiary.the_sift.seedling.lore",
+  "behaviour": "exile_core.bestiary.the_sift.seedling.behaviour"
+}

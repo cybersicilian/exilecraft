@@ -439,9 +439,9 @@
     {
       "id": "the_sift:monarch_elytra",
       "act": 8,
-      "change": "hook",
+      "change": "gate",
       "skill": "smithing",
-      "station": "exile:forge"
+      "station": "exile:workbench"
     },
     {
       "id": "the_sift:monarch_elytra_broken",
@@ -791,7 +791,7 @@
     {
       "id": "the_sift:sift_rift",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 38,
       "station": "exile:arcana_bench"

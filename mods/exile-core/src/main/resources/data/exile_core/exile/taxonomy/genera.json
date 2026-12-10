@@ -713,6 +713,12 @@
     "Anura",
     "Bufonidae"
   ],
+  "Bulla": [
+    "Sculcata",
+    "Auditoria",
+    "Bulliformes",
+    "Bullidae"
+  ],
   "Buthus": [
     "Animalia",
     "Arachnida",
@@ -826,6 +832,12 @@
     "Astrozoa",
     "Fictiliformes",
     "Cantoridae"
+  ],
+  "Cantrix": [
+    "Animae",
+    "Umbrae",
+    "Spectrales",
+    "Cantricidae"
   ],
   "Capra": [
     "Animalia",
@@ -1240,6 +1252,12 @@
     "Magnoliopsida",
     "Crepusculales",
     "Crepusculaceae"
+  ],
+  "Cribrator": [
+    "Sculcata",
+    "Auditoria",
+    "Cribratoriformes",
+    "Cribratoridae"
   ],
   "Crimsomyces": [
     "Fungi",
@@ -2518,6 +2536,18 @@
     "Mammalia",
     "Artiodactyla",
     "Camelidae"
+  ],
+  "Lambens": [
+    "Sculcata",
+    "Auditoria",
+    "Pascentiformes",
+    "Lambentidae"
+  ],
+  "Lanicula": [
+    "Sculcata",
+    "Auditoria",
+    "Pascentiformes",
+    "Laniculidae"
   ],
   "Lantana": [
     "Plantae",
@@ -4360,6 +4390,12 @@
     "Auditoria",
     "Repentes",
     "Sculcopendridae"
+  ],
+  "Sculcus": [
+    "Sculcata",
+    "Auditoria",
+    "Custodiformes",
+    "Sculcidae"
   ],
   "Sebastes": [
     "Animalia",

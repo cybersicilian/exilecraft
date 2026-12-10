@@ -463,6 +463,12 @@
       "Anura",
       "Bufonidae"
     ],
+    "Bulla": [
+      "Sculcata",
+      "Auditoria",
+      "Bulliformes",
+      "Bullidae"
+    ],
     "Buthus": [
       "Animalia",
       "Arachnida",
@@ -528,6 +534,12 @@
       "Astrozoa",
       "Fictiliformes",
       "Cantoridae"
+    ],
+    "Cantrix": [
+      "Animae",
+      "Umbrae",
+      "Spectrales",
+      "Cantricidae"
     ],
     "Capra": [
       "Animalia",
@@ -774,6 +786,12 @@
       "Aves",
       "Galliformes",
       "Phasianidae"
+    ],
+    "Cribrator": [
+      "Sculcata",
+      "Auditoria",
+      "Cribratoriformes",
+      "Cribratoridae"
     ],
     "Crocodylus": [
       "Animalia",
@@ -1614,6 +1632,18 @@
       "Mammalia",
       "Artiodactyla",
       "Camelidae"
+    ],
+    "Lambens": [
+      "Sculcata",
+      "Auditoria",
+      "Pascentiformes",
+      "Lambentidae"
+    ],
+    "Lanicula": [
+      "Sculcata",
+      "Auditoria",
+      "Pascentiformes",
+      "Laniculidae"
     ],
     "Lapillus": [
       "Fae",
@@ -2754,6 +2784,12 @@
       "Auditoria",
       "Repentes",
       "Sculcopendridae"
+    ],
+    "Sculcus": [
+      "Sculcata",
+      "Auditoria",
+      "Custodiformes",
+      "Sculcidae"
     ],
     "Sebastes": [
       "Animalia",
@@ -4601,6 +4637,17 @@
     "terramity:blue_fairy": "Pixia versicolor",
     "terramity:green_fairy": "Pixia versicolor",
     "terramity:pink_fairy": "Pixia versicolor",
+    "the_sift:blub": "Bulla turrita",
+    "the_sift:dark_sniffer": "Olfactorius antiquus",
+    "the_sift:echo_golem": "Simulacrum resonans",
+    "the_sift:nester": "Cribrator nidificans",
+    "the_sift:nuzzle": "Lanicula mollis",
+    "the_sift:pollinator": "Cribrator pollinifer",
+    "the_sift:scavenger": "Sculcus vespillo",
+    "the_sift:seedling": "Cribrator germinans",
+    "the_sift:singer": "Cantrix sepulcralis",
+    "the_sift:slabber": "Lambens latus",
+    "the_sift:stalker": "Sculcus insidiator",
     "tide:abyss_angler": "Melanocetus abyssorum",
     "tide:alpha_fish": "Protopiscis primus",
     "tide:amber_rockfish": "Petrichthys succineus",
