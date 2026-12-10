@@ -8,8 +8,10 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHAD
 
 import com.cybersicilian.exile.rules.text.Search;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Hot;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -62,6 +64,10 @@ public class ListSearch<T> {
     private List<T> kept = List.of();
     /** Each row's words, put together once for each search. */
     private final Map<T, String> found = new IdentityHashMap<>();
+    /** The filters on as one test, compiled when they change rather than per row (#3083); and what it was compiled from. */
+    private Predicate<T> filtering = row -> true;
+    private List<Filter<T>> compiledFrom;
+    private int edits, compiledAt = -1;
 
     /** {@code words}: everything a row can be found by. {@code columns}: how many columns the list scrolls on their own. */
     public ListSearch(Component hint, Function<T, String> words, int columns) {
@@ -94,7 +100,7 @@ public class ListSearch<T> {
     /** Draws the line and the filters across {@code w} and sifts {@code all}; returns the y under them. */
     public int draw(GuiGraphics g, Font font, int x, int y, int w, List<T> all, List<Filter<T>> filters, Hot hot) {
         List<Filter<T>> useful = filters.stream().filter(f -> on.contains(f.key()) || splits(count(f, all), all)).toList();
-        on.retainAll(useful.stream().map(Filter::key).collect(Collectors.toSet()));
+        if (on.retainAll(useful.stream().map(Filter::key).collect(Collectors.toSet()))) edits++;
         int chips = useful.size() * CHIP;
         boolean beside = w - chips - 6 >= LEAST_FIELD;
         int field = beside && chips > 0 ? w - chips - 6 : w;
@@ -104,7 +110,12 @@ public class ListSearch<T> {
             chip(g, f, all, cx, cy, hot);
             cx += CHIP;
         }
-        kept = sift(all, typed, row -> passes(row, useful));
+        if (compiledAt != edits || compiledFrom != filters) {
+            filtering = compile(filters);
+            compiledAt = edits;
+            compiledFrom = filters;
+        }
+        kept = sift(all, typed, filtering);
         return y + (chips == 0 || beside ? 14 : 28);
     }
 
@@ -157,15 +168,29 @@ public class ListSearch<T> {
 
     private static boolean splits(long kept, List<?> all) { return kept > 0 && kept < all.size(); }
 
-    /** Kept by at least one filter of every group that has one on. */
-    private boolean passes(T row, List<Filter<T>> filters) {
-        Set<String> asked = new HashSet<>(), met = new HashSet<>();
+    /**
+     * The filters on as one test: kept by at least one filter of every group that has one on. The same object until the
+     * filters on change, so a list can tell a new set of filters by identity.
+     */
+    private Predicate<T> compile(List<Filter<T>> filters) {
+        Map<String, List<Predicate<T>>> groups = new LinkedHashMap<>();
         for (Filter<T> f : filters) {
-            if (!on.contains(f.key())) continue;
-            asked.add(f.group());
-            if (f.keeps().test(row)) met.add(f.group());
+            if (on.contains(f.key())) groups.computeIfAbsent(f.group(), g -> new ArrayList<>()).add(f.keeps());
         }
-        return met.containsAll(asked);
+        List<List<Predicate<T>>> asked = List.copyOf(groups.values());
+        return row -> {
+            for (List<Predicate<T>> group : asked) {
+                boolean met = false;
+                for (Predicate<T> keeps : group) {
+                    if (keeps.test(row)) {
+                        met = true;
+                        break;
+                    }
+                }
+                if (!met) return false;
+            }
+            return true;
+        };
     }
 
     private void toggle(Filter<T> f) {
@@ -194,6 +219,7 @@ public class ListSearch<T> {
 
     /** The words or the filters changed. */
     protected void changed() {
+        edits++;
         scrolls.forEach(ListScroll::home);
         reread();
     }

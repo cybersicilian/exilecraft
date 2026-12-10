@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.recipes.Query;
 import com.cybersicilian.exile.rules.text.Search;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.Util;
@@ -87,24 +88,34 @@ public final class Catalogue {
         return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(s -> !s.isEmpty()).map(s -> (Thing) ItemThing.of(s)).toList();
     }
 
-    /** A search under way: finds more each time it is asked, until it has read every entry. */
+    /**
+     * A search under way: finds more each time it is asked, until it has read every entry. One cursor reads each entry
+     * once, through the filters first (cheap, and they spare reading the words of an entry they drop) and then the
+     * words, all inside the frame's slice (#3083).
+     */
     public static final class Sift {
         private final List<Entry> in, found = new ArrayList<>();
         private final Query query;
+        private final Predicate<? super Entry> keep;
         private int read;
 
-        public Sift(List<Entry> in, Query query) {
+        public Sift(List<Entry> in, Query query) { this(in, query, null); }
+
+        /** {@code keep}: the filters on, or null for none. */
+        public Sift(List<Entry> in, Query query, Predicate<? super Entry> keep) {
             this.in = in;
             this.query = query;
+            this.keep = keep;
         }
 
         public boolean over(List<Entry> list) { return in == list; }
 
         /** What has been found so far; the same list, growing. */
         public List<Entry> found() {
-            if (query.empty()) return in;
+            if (query.empty() && keep == null) return in;
             for (long until = Util.getNanos() + SLICE_NS; read < in.size() && Util.getNanos() < until; read++) {
-                if (query.finds(in.get(read))) found.add(in.get(read));
+                Entry e = in.get(read);
+                if ((keep == null || keep.test(e)) && query.finds(e)) found.add(e);
             }
             return found;
         }

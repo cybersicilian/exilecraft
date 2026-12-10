@@ -12,7 +12,12 @@ import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
@@ -22,11 +27,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * <ul>
  *   <li><b>Vessels</b>, counted as raises of an {@link Attribute} and worth a little less as they stack
  *       ({@link Attribute#worth}): Heart Containers and Stamina Vessels bought from Goddess Statues with Spirit Orbs
- *       (Paraglider's own counts, read through {@link #provideVessels} by {@code compat/movement}), and Mana Crystals
- *       ({@code spellcraft/FallenStars}), kept per character in {@code Progress}.</li>
+ *       (Paraglider's own counts, read through {@link #provideVessels} by {@code compat/movement}), and the three
+ *       {@link PoolCrystal}s, kept per character in {@code Progress}: Life Crystals in underground dungeon chests,
+ *       Stamina Crystals in overland ruins and forts (loot modifiers {@code life_crystals}, {@code stamina_crystals}),
+ *       Mana Crystals from fallen stars ({@code spellcraft/FallenStars}).</li>
  *   <li><b>Gear and implants</b>: flat points from {@link #LIMB_HEALTH} and {@link #MAX_STAMINA}, on every player, so
  *       anything that grants attributes grants them with no code of its own (Apotheosis affixes, implants, Curios,
- *       Tinkers modifiers). Mana's gear attribute is Iron's own max mana, which Iron's applies itself.</li>
+ *       Tinkers modifiers). Mana's gear attribute is Iron's own max mana, which Iron's applies itself. A crystal can
+ *       instead be set into Tinkers armour (Lifebound, Tireless, Starlit in Exile Tinkers) for more while worn.</li>
  * </ul>
  * The body ({@code ExileBody}), the stamina bar ({@code Stamina}) and the mana bar ({@code IronsResonance}) read their
  * bonus here and nowhere else.
@@ -47,6 +55,15 @@ public final class Vitals {
     public static final DeferredHolder<net.minecraft.world.entity.ai.attributes.Attribute, net.minecraft.world.entity.ai.attributes.Attribute> MAX_STAMINA =
             ATTRIBUTES.register("max_stamina", () -> new RangedAttribute("attribute.exile_core.max_stamina", 0, 0, MOST_STAMINA).setSyncable(true));
 
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    public static final DeferredItem<Item> LIFE_CRYSTAL = crystal("life_crystal", Attribute.VITALITY);
+    public static final DeferredItem<Item> STAMINA_CRYSTAL = crystal("stamina_crystal", Attribute.STAMINA);
+    public static final DeferredItem<Item> MANA_CRYSTAL = crystal("mana_crystal", Attribute.FOCUS);
+
+    private static DeferredItem<Item> crystal(String id, Attribute pool) {
+        return ITEMS.registerItem(id, p -> new PoolCrystal(pool, p), new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    }
+
     /** Vessels a player holds outside {@code Progress} (Paraglider's statue bargains), by attribute. */
     @FunctionalInterface
     public interface VesselSource {
@@ -59,6 +76,13 @@ public final class Vitals {
 
     public static void init(IEventBus modBus) {
         ATTRIBUTES.register(modBus);
+        ITEMS.register(modBus);
+        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+            e.accept(LIFE_CRYSTAL.get());
+            e.accept(STAMINA_CRYSTAL.get());
+            e.accept(MANA_CRYSTAL.get());
+        });
         modBus.addListener((EntityAttributeModificationEvent e) -> {
             if (!e.has(EntityType.PLAYER, LIMB_HEALTH)) e.add(EntityType.PLAYER, LIMB_HEALTH);
             if (!e.has(EntityType.PLAYER, MAX_STAMINA)) e.add(EntityType.PLAYER, MAX_STAMINA);
@@ -91,7 +115,7 @@ public final class Vitals {
         return Attribute.points(r, Attribute.FOCUS.mana) + Attribute.points(r, Attribute.FOCUS.resonance);
     }
 
-    /** Takes in one vessel the character keeps (a Mana Crystal): true when it counted, false at {@link Attribute#MOST}. */
+    /** Takes in one vessel the character keeps (a crystal): true when it counted, false at {@link Attribute#MOST}. */
     public static boolean takeIn(ServerPlayer player, Attribute pool) {
         return ExileXp.of(player).progress().raise(pool);
     }

@@ -140,19 +140,22 @@ given) feats; anything unknown is listed back as left out.
     {"slot": "hotbar.0", "item": {"id": "minecraft:iron_sword", "count": 1}},
     {"slot": "hotbar.1", "item": {"id": "minecraft:cooked_beef", "count": 16}},
     {"slot": "chest", "item": {"id": "minecraft:iron_chestplate", "count": 1}},
-    {"slot": "offhand", "item": {"id": "minecraft:shield", "count": 1}}
+    {"slot": "offhand", "item": {"id": "minecraft:shield", "count": 1}},
+    {"slot": "curios.ammo.0", "item": {"id": "minecraft:arrow", "count": 64}}
   ]
 }
 ```
 
-Slots: `hotbar.0` to `hotbar.8`, `pack.9` to `pack.35`, `head`, `chest`, `legs`, `feet`, `offhand`. Items are
+Slots: `hotbar.0` to `hotbar.8`, `pack.9` to `pack.35`, `head`, `chest`, `legs`, `feet`, `offhand`, and the
+accessory slots as `curios.<kind>.<n>` (`curios.curio.0` the accessory pool, `curios.ammo.2`; kinds are Curios' slot
+ids). Accessories are saved, loaded, kept in the trial backup and listed in a fight's `loadout.items` like the rest
+(#2076); one that can't be worn there, or a slot not open (an ammo slot past the loadout's perks), is listed back as
+left out. Items are
 vanilla's item codec (`id`, `count`, `components`), so Tinkers tools and prefabs keep their materials: save one from
 the game to see its form. Perk ids autocomplete in `/exile trial perk`.
 
 ## Limits
 
-- Curios slots (rings, ammo) are not in loadouts, backups or the fight log yet
-  ([#2076](https://github.com/cybersicilian/exilecraft/issues/2076)).
 - The screen's words are plain English literals (an operator tool), not lang keys.
 - Not yet played: [#2077](https://github.com/cybersicilian/exilecraft/issues/2077) is the first recorded fight.
 - Blow names come from the code (`FoundryKeeperEntity.startClap`): readable to an assistant with the repo, terse

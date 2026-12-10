@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Kit swap at an armour stand (#2192; Ian's card, 2026-12-04: Terraria's loadouts as a thing in the world). Sneak-use
@@ -58,6 +59,9 @@ public final class KitSwap {
     private static volatile Slots slots = null;
 
     public static void provide(Slots s) { slots = s; }
+
+    /** The accessory mod's slots, or null without one (boss-trial loadouts read and write them too, #2076). */
+    public static @Nullable Slots slots() { return slots; }
 
     @SubscribeEvent
     public void use(PlayerInteractEvent.EntityInteractSpecific event) {
@@ -125,13 +129,13 @@ public final class KitSwap {
     }
 
     /** Stacks from a list where each sits at its own index; a gap is an empty stack. */
-    static List<ItemStack> read(ListTag list, HolderLookup.Provider reg) {
+    public static List<ItemStack> read(ListTag list, HolderLookup.Provider reg) {
         List<ItemStack> out = new java.util.ArrayList<>();
         for (int i = 0; i < list.size(); i++) out.add(ItemStack.parseOptional(reg, list.getCompound(i)));
         return out;
     }
 
-    static ListTag write(List<ItemStack> stacks, HolderLookup.Provider reg) {
+    public static ListTag write(List<ItemStack> stacks, HolderLookup.Provider reg) {
         ListTag out = new ListTag();
         for (ItemStack s : stacks) out.add(s.isEmpty() ? new CompoundTag() : s.save(reg));
         return out;

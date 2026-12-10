@@ -11,6 +11,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.gear.AmmoSlots;
+import com.cybersicilian.exile_core.gear.KitSwap;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import com.google.gson.Gson;
@@ -46,13 +48,16 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Trial loadouts (docs/bosses/trials.md): a character's combat power as a file a person or an assistant can read and
- * write: skill levels, perks, vessel raises, feats and every item in the inventory, worn and held. A loadout replaces
- * all of these when loaded; the character's own state is kept first ({@link #backupOnce}) and comes back with
+ * write: skill levels, perks, vessel raises, feats and every item in the inventory, worn and held, accessory slots
+ * (Curios' rings, ammo rows and the rest, through {@link KitSwap#slots}) included. A loadout replaces all of these when
+ * loaded; the character's own state is kept first ({@link #backupOnce}) and comes back with
  * {@link #restore}. Background, firsts and everything else outside combat power stay as they are.
  */
 final class Loadouts {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final String[] ARMOR = {"feet", "legs", "chest", "head"};
+    /** An accessory slot's name: {@code curios.<kind>.<index>}, e.g. {@code curios.curio.0} (the pool), {@code curios.ammo.2}. */
+    private static final String CURIOS = "curios.";
 
     private Loadouts() {}
 
@@ -100,18 +105,24 @@ final class Loadouts {
         RegistryOps<JsonElement> ops = p.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         Inventory inv = p.getInventory();
         JsonArray out = new JsonArray();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack stack = inv.getItem(i);
-            if (stack.isEmpty()) continue;
-            int slot = i;
-            ItemStack.CODEC.encodeStart(ops, stack).result().ifPresent(json -> {
-                JsonObject o = new JsonObject();
-                o.addProperty("slot", slotName(slot));
-                o.add("item", json);
-                out.add(o);
-            });
+        for (int i = 0; i < inv.getContainerSize(); i++) add(out, ops, slotName(i), inv.getItem(i));
+        KitSwap.Slots acc = KitSwap.slots();
+        if (acc != null) {
+            for (String kind : acc.kinds(p)) {
+                for (int i = 0; i < acc.size(p, kind); i++) add(out, ops, CURIOS + kind + "." + i, acc.get(p, kind, i));
+            }
         }
         return out;
+    }
+
+    private static void add(JsonArray out, RegistryOps<JsonElement> ops, String slot, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        ItemStack.CODEC.encodeStart(ops, stack).result().ifPresent(json -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("slot", slot);
+            o.add("item", json);
+            out.add(o);
+        });
     }
 
     private static JsonObject stats(ServerPlayer p) {
@@ -228,16 +239,45 @@ final class Loadouts {
         RegistryOps<JsonElement> ops = p.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         Inventory inv = p.getInventory();
         inv.clearContent();
+        clearAccessories(p);
+        AmmoSlots.refresh(p);  // the loadout's own perks may open ammo slots its items fill
         for (JsonElement e : arr(o, "items")) {
             JsonObject entry = e.getAsJsonObject();
             String slot = entry.get("slot").getAsString();
-            int index = slotIndex(slot);
             ItemStack stack = ItemStack.CODEC.parse(ops, entry.get("item")).result().orElse(ItemStack.EMPTY);
+            if (slot.startsWith(CURIOS)) {
+                if (!wear(p, slot, stack)) missed.add("item in " + slot);
+                continue;
+            }
+            int index = slotIndex(slot);
             if (index < 0 || index >= inv.getContainerSize() || stack.isEmpty()) missed.add("item in " + slot);
             else inv.setItem(index, stack);
         }
         p.inventoryMenu.broadcastChanges();
         return missed;
+    }
+
+    /** Puts {@code stack} in the accessory slot named {@code curios.<kind>.<index>}; false where it can't be worn. */
+    private static boolean wear(ServerPlayer p, String slot, ItemStack stack) {
+        KitSwap.Slots acc = KitSwap.slots();
+        int dot = slot.lastIndexOf('.');
+        if (acc == null || stack.isEmpty() || dot <= CURIOS.length()) return false;
+        String kind = slot.substring(CURIOS.length(), dot);
+        int index;
+        try {
+            index = Integer.parseInt(slot.substring(dot + 1));
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        if (index < 0 || index >= acc.size(p, kind) || !acc.fits(p, kind, index, stack)) return false;
+        acc.set(p, kind, index, stack);
+        return true;
+    }
+
+    private static void clearAccessories(ServerPlayer p) {
+        KitSwap.Slots acc = KitSwap.slots();
+        if (acc == null) return;
+        for (String kind : acc.kinds(p)) for (int i = 0; i < acc.size(p, kind); i++) acc.set(p, kind, i, ItemStack.EMPTY);
     }
 
     private static JsonObject obj(JsonObject o, String key) {
@@ -254,12 +294,22 @@ final class Loadouts {
         return FightReport.dir(p.server).resolve("backups").resolve(p.getStringUUID() + ".dat");
     }
 
-    /** Keeps the character's progress and inventory exactly, once, before a trial first changes them. */
+    /** Keeps the character's progress, inventory and accessories exactly, once, before a trial first changes them. */
     static void backupOnce(ServerPlayer p) {
         if (Trials.backedUp(p)) return;
         CompoundTag tag = new CompoundTag();
         tag.put("progress", ExileXp.of(p).serializeNBT(p.registryAccess()).getCompound("progress"));
         tag.put("inventory", p.getInventory().save(new ListTag()));
+        KitSwap.Slots acc = KitSwap.slots();
+        if (acc != null) {
+            CompoundTag worn = new CompoundTag();
+            for (String kind : acc.kinds(p)) {
+                List<ItemStack> stacks = new ArrayList<>();
+                for (int i = 0; i < acc.size(p, kind); i++) stacks.add(acc.get(p, kind, i).copy());
+                worn.put(kind, KitSwap.write(stacks, p.registryAccess()));
+            }
+            tag.put("curios", worn);
+        }
         Path file = backupFile(p);
         try {
             Files.createDirectories(file.getParent());
@@ -278,6 +328,19 @@ final class Loadouts {
         setProgress(p, tag.getCompound("progress"));
         p.getInventory().clearContent();
         p.getInventory().load(tag.getList("inventory", Tag.TAG_COMPOUND));
+        KitSwap.Slots acc = KitSwap.slots();
+        if (acc != null && tag.contains("curios")) {  // a backup from before #2076 has none: leave the slots as they are
+            clearAccessories(p);
+            AmmoSlots.refresh(p);
+            CompoundTag worn = tag.getCompound("curios");
+            for (String kind : worn.getAllKeys()) {
+                List<ItemStack> stacks = KitSwap.read(worn.getList(kind, Tag.TAG_COMPOUND), p.registryAccess());
+                for (int i = 0; i < stacks.size(); i++) {  // a slot not open (yet) hands its stack back to the inventory
+                    if (i < acc.size(p, kind)) acc.set(p, kind, i, stacks.get(i));
+                    else if (!stacks.get(i).isEmpty()) p.getInventory().placeItemBackInInventory(stacks.get(i));
+                }
+            }
+        }
         p.inventoryMenu.broadcastChanges();
         Trials.setBackedUp(p, false);
         return true;

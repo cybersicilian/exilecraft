@@ -26,31 +26,30 @@ final class CataloguePage extends ThingPage {
     /** Kept while the game runs, so the Catalogue opens where it was left. */
     private static final Lines LINES = new Lines();
 
-    /** The search over the Catalogue: it reads a {@link Query}, over as many frames as its words take. */
+    /**
+     * The search over the Catalogue: it reads a {@link Query}, over as many frames as its words take. The filters on ride
+     * the same scan, so each entry is tested once within the frame's slice (#3083); a new query, a new set of filters
+     * (a new compiled predicate) or a new list (things met, a reload) starts the scan over.
+     */
     static final class Lines extends ListSearch<Entry> {
         private Catalogue.Sift sift;
         private Query query = Query.of("");
-        private List<Entry> narrowed, counted;
-        private int found;
+        private Predicate<Entry> keeping;
+        private List<Entry> counted;
         private final Map<String, Long> counts = new HashMap<>();
-        private boolean narrows;
 
         Lines() { super(Component.translatable("exile_core.recipes.search"), Entry::name, 1); }
 
         @Override
         protected List<Entry> sift(List<Entry> all, String typed, Predicate<Entry> filters) {
-            if (sift == null || !sift.over(all) || !query.equals(Query.of(typed))) {
-                query = Query.of(typed);
-                sift = new Catalogue.Sift(all, query);
-                narrowed = null;
+            Query asked = Query.of(typed);
+            Predicate<Entry> keep = narrowing() ? filters : null;
+            if (sift == null || !sift.over(all) || !query.equals(asked) || keep != keeping) {
+                query = asked;
+                keeping = keep;
+                sift = new Catalogue.Sift(all, asked, keep);
             }
-            List<Entry> now = sift.found();
-            if (!narrows) return now;
-            if (narrowed == null || found != now.size()) {
-                narrowed = now.stream().filter(filters).toList();
-                found = now.size();
-            }
-            return narrowed;
+            return sift.found();
         }
 
         @Override
@@ -58,13 +57,6 @@ final class CataloguePage extends ThingPage {
             if (all != counted) counts.clear();
             counted = all;
             return counts.computeIfAbsent(f.key(), k -> super.count(f, all));
-        }
-
-        @Override
-        protected void changed() {
-            super.changed();
-            narrows = narrowing();
-            narrowed = null;
         }
     }
 

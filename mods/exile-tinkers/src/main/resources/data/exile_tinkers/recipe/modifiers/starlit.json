@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "exile_core:mana_crystal"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "exile_tinkers:starlit",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/worn"
+  }
+}
