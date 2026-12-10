@@ -11972,3 +11972,9 @@ Ian, 2026-12-10, after seeing no villages or Via Romana roads: "improve the plac
    within 256 blocks of both seats, the road opens whatever the distance, toward the seat that held more people, and is
    built like a realm road (charted on Via Romana's map once paved). The settlement tree (#2699) still joins the rest.
    A world with no seats file places and links as before.
+
+## Infinite Railways review (#1322, 2026-12-10)
+
+**Cut:** Ian’s later 1 Dec instruction to remove the infinite railway (#1463) supersedes the 30 Nov trial request. Infinite Railways generates a connected network and a starting train; that conflicts with the chosen roads and player-built Act 5 railways. Its [author’s description](https://modrinth.com/mod/create-infinite-railways) says it requires Create 6.0.10+ and Railways Untold 1.2.2 and supports Steam ’n’ Rails track and signals. Transcontinental was already removed; there is no reason to run both generators. This is a desk review, not a boot or gameplay trial: compatibility with this pack and its tagged Commons settlements remains untested.
+
+The `minecraft:villages` set is already at frequency zero (#2698); Commons settlement placement still needs the fresh-world check (#2697). The vanilla ledger’s village rows now reflect the switch. Camel availability needs investigation: the old ledger names desert villages, and no replacement spawn was established in this review. #1322 remains open for the placement and progression checks.

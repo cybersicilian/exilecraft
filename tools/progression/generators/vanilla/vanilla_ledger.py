@@ -488,9 +488,9 @@ R("mob:minecraft:wither", "The Wither", "boss", 7, "The Nether fortress altar", 
 R("mob:minecraft:ender_dragon", "The Ender Dragon", "boss", 8, "The End", change="hook", mech="core-hook", rep="Frontier boss fight; its death starts Hardmode (the Second Starfall)", notes="The Act 8 boss")
 
 # ---------------------------------------------------------------- structures and dimensions
-STRUCT = [("village_plains", 0, "Replaced by Commons-ready pools (#44); vanilla village chests are act 1", "worldgen"),
-          ("village_desert", 1, "Commons pools (#44)", "worldgen"), ("village_savanna", 1, "Commons pools (#44)", "worldgen"),
-          ("village_snowy", 1, "Commons pools (#44)", "worldgen"), ("village_taiga", 1, "Commons pools (#44)", "worldgen"),
+STRUCT = [("village_plains", 0, "Generation off (#2698); Commons settlements replace villages", "worldgen"),
+          ("village_desert", 1, "Generation off (#2698); Commons settlements replace villages", "worldgen"), ("village_savanna", 1, "Generation off (#2698); Commons settlements replace villages", "worldgen"),
+          ("village_snowy", 1, "Generation off (#2698); Commons settlements replace villages", "worldgen"), ("village_taiga", 1, "Generation off (#2698); Commons settlements replace villages", "worldgen"),
           ("pillager_outpost", 1, "Loot act 1: crossbows become bow-limb casts", "loot"),
           ("ruined_portal", 1, "Loot act 1: gold gear becomes casts, gold becomes iron; frames can't be lit", "loot"),
           ("ruined_portal_desert", 1, "As ruined portals", "loot"), ("ruined_portal_jungle", 1, "As ruined portals", "loot"),
@@ -577,7 +577,7 @@ MECH = [
  ("beacon_effects", 7, "Beacon pyramids", "keep", "none", "", ""),
  ("food_cooking_routes", 0, "Furnace, smoker and campfire all cook the same raw foods", "hook", "core-hook", "the exile:kitchen food table (food family)", "Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"),
  ("sleep", 0, "Sleeping skips the night", "keep", "none", "", "Fatigue folds into the home multiplier (#16)"),
- ("villages", 0, "Generated villages", "worldgen", "datapack", "", "Commons-ready pools (#44): world generation's"),
+ ("villages", 0, "Vanilla villages off (#2698)", "worldgen", "datapack", "exile_command settlements (#131)", "Commons settlements replace vanilla villages"),
  ("iron_golem_farms", "-", "Villagers summon golems", "hook", "core-hook", "Commons guards only (#25)", ""),
 ]
 for m, act, gate, ch, mech, rep, notes in MECH:
