@@ -204,7 +204,8 @@ public final class CuringRack {
             Cooking.dishCooked(null, cut, level, null);
         } else {
             int aged = Curing.agedGrades(h.coolDays(), ExileSkills.has(cook, CURING_CHAMBER));
-            int grade = Math.min(ExileFood.CFG.maxGrade(), Cooking.rollGrade(cook) + aged);
+            int flavoured = Cooking.withFlavor(Cooking.rollGrade(cook), java.util.List.of(cut));   // a savoury or spiced cut (#3032)
+            int grade = Math.min(ExileFood.CFG.maxGrade(), flavoured + aged);
             Cooking.dishCooked(cook, cut, level, null, grade, Cooking.baseLevel(cook));
             NicheActs.credit(cook, NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(cut.getItem()), 0);
         }

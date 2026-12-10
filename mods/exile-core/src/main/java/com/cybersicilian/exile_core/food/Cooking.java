@@ -19,6 +19,9 @@ import net.minecraft.world.level.Level;
  * Cooking, even at a Create mixer"). Every kitchen, the Cook's Table, a furnace or a Create machine run by a player,
  * goes through {@link #dishCooked}: it stamps the dish with today's batch day and the cook's quality grade, and
  * trains Cooking through {@link ExileXp#award}. A machine running on its own passes no cook and trains nothing.
+ * Every path with a cook rolls the grade through {@link #withFlavor} on what went in (#3032): the Cook's Table,
+ * handwork, the prep table and stump, the crafting grid, the furnace and smoker ({@link FurnaceFlavor}), Create's
+ * mixer and press ({@code compat.BasinCooking}) and the curing rack.
  */
 public final class Cooking {
     private Cooking() {}
@@ -53,9 +56,22 @@ public final class Cooking {
         for (ItemStack s : used) {
             if (s.isEmpty()) continue;
             all += s.getCount();
-            if (s.has(ExileFood.SAVOURY.get()) || s.has(ExileFood.SPICED.get())) savoury += s.getCount();
+            if (flavoured(s)) savoury += s.getCount();
         }
-        return Cuisine.withFlavor(grade, savoury, all, ExileFood.CFG);
+        return withFlavor(grade, savoury, all);
+    }
+
+    /**
+     * As {@link #withFlavor(int, java.util.List)}, from counts already kept: a station that no longer holds its
+     * ingredients (the furnace's output slot, {@link FurnaceFlavor}) tallies them as they go in (#3032).
+     */
+    public static int withFlavor(int grade, int flavoured, int all) {
+        return Cuisine.withFlavor(grade, flavoured, all, ExileFood.CFG);
+    }
+
+    /** An ingredient that flavours the dish it goes into: savoury produce (#1014) or spiced meat (#1402). */
+    public static boolean flavoured(ItemStack s) {
+        return !s.isEmpty() && (s.has(ExileFood.SAVOURY.get()) || s.has(ExileFood.SPICED.get()));
     }
 
     /** The Cooking skill file's flat bonus that adds quality grades. */

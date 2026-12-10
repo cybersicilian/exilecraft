@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile_core.contamination.LandContamination;
+import com.cybersicilian.exile_core.food.Cooking;
+import com.cybersicilian.exile_core.food.FurnaceFlavor;
 import com.cybersicilian.exile_core.food.GrownWhere;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,7 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Smelting keeps the contamination load (#2797): what the input item carried goes onto what it cooks into, pooled over
  * the output stack ({@link LandContamination#carryBatch}), so a hot potato bakes into a hot baked potato. The furnace's
  * "same as my output?" checks ignore the load, so hot and clean food of a kind still share the output slot instead of
- * stalling the furnace. The toxin load ({@link GrownWhere}) is kept and pooled the same way (#2811). Covers every
+ * stalling the furnace. The toxin load ({@link GrownWhere}) is kept and pooled the same way (#2811), and the input's
+ * flavor is tallied for the dish's grade ({@link FurnaceFlavor}, #3032). Covers every
  * furnace, smoker and blast furnace built on vanilla's (the vanilla ones are retired,
  * {@link RetiredFurnaceMixin}, but other mods' subclasses work).
  */
@@ -34,6 +37,8 @@ abstract class FurnaceLoadMixin {
     private static Toxins.Load exile$inTaint = Toxins.Load.NONE;
     @Unique
     private static int exile$outBefore;
+    @Unique
+    private static boolean exile$inFlavoured;
 
     @WrapOperation(method = {"canBurn", "burn"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
@@ -47,6 +52,7 @@ abstract class FurnaceLoadMixin {
         exile$inLoad = LandContamination.load(inv.get(0));
         exile$inTaint = GrownWhere.load(inv.get(0));
         exile$outBefore = inv.get(2).getCount();
+        exile$inFlavoured = Cooking.flavoured(inv.get(0));
     }
 
     @Inject(method = "burn", at = @At("RETURN"))
@@ -57,5 +63,6 @@ abstract class FurnaceLoadMixin {
         int made = out.getCount() - exile$outBefore;
         LandContamination.carryBatch(out, exile$inLoad, made);
         GrownWhere.carryBatch(out, exile$inTaint, made);   // one input item's toxin load, pooled (#2811)
+        FurnaceFlavor.smelted(furnace, exile$inFlavoured, made, exile$outBefore == 0);   // its flavor, tallied (#3032)
     }
 }

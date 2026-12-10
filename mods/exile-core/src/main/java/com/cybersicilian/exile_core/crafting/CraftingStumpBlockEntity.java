@@ -510,7 +510,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
             boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
                     && com.cybersicilian.exile_core.food.FoodStacks.food(out) != null;
-            if (dish) TierWork.cookDish(player, this, out);   // its grade capped by the kitchen's tier (#2129)
+            if (dish) TierWork.cookDish(player, this, out, consumed);   // flavoured (#3032), capped by the kitchen's tier (#2129)
             if (dish) com.cybersicilian.exile_core.food.GrownWhere.carry(out, consumed);   // tainted ingredients taint it (#2456)
             com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797)
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece

@@ -59,11 +59,13 @@ final class TierWork {
 
     /**
      * A dish made here (the prep table): stamped and trained as at any cooking station, its grade the cook's roll capped
-     * by the tier the kitchen stands at (#2129: "the tier raises the grade cap").
+     * by the tier the kitchen stands at (#2129: "the tier raises the grade cap"), after the flavor of what went in
+     * ({@code consumed}, #3032).
      */
-    static void cookDish(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out) {
+    static void cookDish(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out, java.util.List<ItemStack> consumed) {
         int cap = StationTiers.gradeCap(be.getLevel(), be.getBlockPos(), be.station(), player, ExileFood.CFG.maxGrade());
-        Cooking.dishCooked(player, out, be.getLevel(), null, Math.min(Cooking.rollGrade(player), cap), Cooking.baseLevel(player));
+        int grade = Math.min(Cooking.withFlavor(Cooking.rollGrade(player), consumed), cap);
+        Cooking.dishCooked(player, out, be.getLevel(), null, grade, Cooking.baseLevel(player));
     }
 
     static Optional<StationTiers.Standing> standing(CraftingStumpBlockEntity be) {

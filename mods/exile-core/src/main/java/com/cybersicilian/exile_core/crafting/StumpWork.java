@@ -213,7 +213,9 @@ final class StumpWork {
         Skill trains = StationAssignments.INSTANCE.station(stump.station()).skill();
         if (trains == Skill.COOKING && FoodStacks.food(out) != null) {
             ServerPlayer cook = who.asPlayer().orElse(null);
-            Cooking.dishCooked(cook, out, level, null);
+            if (cook == null) Cooking.dishCooked(null, out, level, null);
+            else Cooking.dishCooked(cook, out, level, null, Cooking.withFlavor(Cooking.rollGrade(cook), consumed),
+                    Cooking.baseLevel(cook));   // the flavor of what went in (#3032)
         }
         Worktop.place(level, pos(), MADE, out, MADE_AT);
         beat(who, stump.kind());   // the body's beat (#2884)

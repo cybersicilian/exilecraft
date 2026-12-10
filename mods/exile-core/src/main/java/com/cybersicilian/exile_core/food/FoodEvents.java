@@ -293,14 +293,41 @@ public final class FoodEvents {
         GrownWhere.carry(out, in);
     }
 
-    /** Taking cooked food out of a furnace or smoker is cooking it. */
+    /**
+     * Taking cooked food out of a furnace or smoker is cooking it; the grade takes the flavor of what the output slot
+     * was smelted from ({@link FurnaceFlavor}, #3032).
+     */
     @SubscribeEvent
     public void onSmelted(PlayerEvent.ItemSmeltedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack out = event.getSmelting();
         Food food = FoodStacks.food(out);
         if (food == null || !food.tier().isDish()) return;
-        Cooking.dishCooked(player, out, player.level(), null);
+        var furnace = FurnaceFlavor.open(player);
+        int grade = Cooking.rollGrade(player);
+        if (furnace != null) grade = FurnaceFlavor.grade(furnace, grade);
+        Cooking.dishCooked(player, out, player.level(), null, grade, Cooking.baseLevel(player));
+    }
+
+    /**
+     * A dish made at a crafting grid is cooked like one made at any station (#3032): stamped, graded with the flavor of
+     * the grid's ingredients (one of each slot goes in), and trained as Cooking. The grid still holds the set when this
+     * fires. A shift-click craft hands the event a copy, so that dish is stamped plain on pickup, but still trains.
+     */
+    @SubscribeEvent
+    public void onCraftedDish(PlayerEvent.ItemCraftedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
+        if (!(event.getInventory() instanceof net.minecraft.world.inventory.CraftingContainer grid)) return;
+        ItemStack out = event.getCrafting();
+        Food food = FoodStacks.food(out);
+        if (food == null || !food.tier().isDish()) return;
+        List<ItemStack> in = new ArrayList<>();
+        for (int i = 0; i < grid.getContainerSize(); i++) {
+            ItemStack s = grid.getItem(i);
+            if (!s.isEmpty()) in.add(s.copyWithCount(1));
+        }
+        Cooking.dishCooked(player, out, player.level(), null, Cooking.withFlavor(Cooking.rollGrade(player), in),
+                Cooking.baseLevel(player));
     }
 
     /** Putting raw food on a campfire is campfire cooking; the campfire drops it later with no cook to credit. */
