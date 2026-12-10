@@ -1,9 +1,0 @@
-{
-  "_comment": "Fish of Thieves' mango tree as a Dynamic Trees species (#812; Ian, 30 Nov 2026: \"All dynamic, orchards too\"): on Exile Wilderness's mango wood, like the grafted mango (#1458; Ian, 1 Dec 2026: no vanilla trunks), with its own mango leaves, its mangos hanging as Dynamic Trees fruit blocks that ripen in summer (they no longer fall on heads). Its mangos are Fruits Delight's (rule 1, one mango, #1314): it hangs the grafted mango's fruit block (exile_core:mango_fruit, fruitsdelight.json), and fishofthieves:mango is merged into fruitsdelight:mango. Its tropical island and sparse jungle; world generation in trees/exile_core/world_gen/default.json. Its banana is not a tree: a herb on a soft stem, kept as Fish of Thieves' plant (exile_core:banana_plants, in #dynamictrees:feature_canceller_exclusions). The coconut palm is in fishofthieves.json. Numbers start from Dynamic Trees' apple oak.",
-  "leaves": {
-    "thieves_mango": {"primitive": "fishofthieves:mango_leaves"}
-  },
-  "species": {
-    "thieves_mango": {"family": "mango", "mod": "fishofthieves", "leaves": "thieves_mango", "sapling": "fishofthieves:mango_sapling", "name": "Island Mango", "seed_name": "Island Mango Pit", "fruit": "mango", "season": "summer", "extra": {"tapering": 0.4, "signal_energy": 12.0, "up_probability": 1, "lowest_branch_height": 3, "growth_rate": 0.7, "preferred_climate": "tropical", "climate_tolerance": 0.4}}
-  }
-}

@@ -1,9 +1,0 @@
-{
- "written": [
-  "datapacks/exile-progression/data/underground_bunkers/worldgen/processor_list/underground_bunker_processor.json",
-  "datapacks/exile-progression/data/underground_bunkers/worldgen/structure_set/minor_structures.json",
-  "docs/progression/ledger/bosses.csv",
-  "mods/exile-wilderness/src/main/resources/data/exile_wilderness/landmarks/adopted.json",
-  "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/structures.json"
- ]
-}

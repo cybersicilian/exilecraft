@@ -1,6 +1,0 @@
-Use your image generation tool to make two PNG images and save them in this folder. Do not write code to draw them.
-
-Subject: THE MINES OF THANOK, a vast subterranean forge-city for a Minecraft modpack. A cavern miles wide carved into dark basalt and deepslate, lit only by rivers of flowing magma channelled through stone aqueducts into great forges. Tiers of mine galleries and cramped worker warrens line the cavern walls; chain lifts, ore carts on rails, bellows the size of houses, anvils and drop hammers. Above, on a fortified rock spur, the overseers' gilded black hall looks down on everything. Short, stocky, bearded dwarven labourers in rags and iron collars haul ore under guard: an oppressed underclass. Smoke, sparks, heat haze, oppressive scale. Original design; nothing from an existing game or film.
-
-1. concept.png: a painterly establishing shot across the cavern, 16:9.
-2. elevation.png: a clean orthographic three-quarter view of one great forge-hall with its magma aqueduct alone on a flat plain light-grey background, no text, crisp silhouette, square. This image will be turned into a 3D model.

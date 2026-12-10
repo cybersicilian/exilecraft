@@ -1,8 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./material_swatches_raw.png in the current directory and stop. Do not write code to draw it.
-
-A material sheet for hand-painted HD Minecraft entity textures: a 4 x 4 grid of sixteen square, seamless, tileable texture swatches, each exactly 256 x 256 pixels, the tiles touching edge to edge with no borders, gaps, labels or text. Painterly game-art style: soft shapes in clean clusters of 5 to 8 shades, crisp small details, light baked only faintly from the top left so each tile stays even overall and tiles cleanly; not photoreal, no noise, no blur.
-
-Row 1, left to right: worn gilt brass (warm gold, soft hammer marks); old brass with verdigris settled in fine grooves; dark blackened iron with faint brushed streaks; riveted iron plate (a few round rivets on a dark plate).
-Row 2: pale teal storm glass (smooth, faint inner reflections and a few bubbles); dark grey-violet thundercloud curls with faint blue-white lightning veins; sun-bleached canvas weave with a tar-dark stitched seam; cobalt-blue enamel with fine crazing.
-Row 3: copper-green verdigris patina; slag crust (dark porous clinker with a few rust-brown pits); sooty cast iron with casting texture; molten ember (glowing orange-yellow cracks across black crust).
-Row 4: warm bell bronze; hammered copper; pale blue-white star light (soft glowing swirls on near-white); dark furnace brick with ash in the joints.

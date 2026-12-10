@@ -1,7 +1,0 @@
-Use your image generation tool to make one PNG image and save it in this folder as orthographic.png. Do not write code to draw it.
-
-Look at elevation.jpg in this folder: the Basilica of the Lens, a white domed temple with a gilded dome and an open lantern holding a lens. Draw an architect's orthographic sheet of THIS SAME building so a 3D modeller can build it to scale: three views on a white background, thin dark linework with flat light fills, no perspective, no shadows, no text except the view labels:
-- top-left: FRONT elevation (the portico with columns, the stairs, the dome and lantern behind),
-- top-right: SIDE elevation (the long nave with its windows and buttress piers, the transept, the dome),
-- bottom: PLAN (roof plan from directly above: Latin-cross footprint, portico, transept arms, apse, the round drum under the dome).
-All three views at the same scale and aligned (front and side share the same ground line and heights). Square image.
