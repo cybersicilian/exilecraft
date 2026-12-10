@@ -62,6 +62,7 @@ public final class Dyes {
         modBus.addListener((DataPackRegistryEvent.NewRegistry e) -> e.dataPackRegistry(DyeKind.REGISTRY, DyeKind.CODEC, DyeKind.CODEC));
         modBus.addListener(Dyes::creativeTab);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(DyeGameTest.class));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Mordanting::onUseBlock);   // mordants on placed blocks (#985)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.dye.client.DyeClient.init(modBus);
     }
 

@@ -79,6 +79,25 @@ anything the body can't wear goes back to it as for any barred place. The unworn
 swaps, and the worn one travels with the vanity payload. An armour stand's kit swap (`gear/KitSwap`) trades the worn
 outfit only.
 
+## Mordants on blocks
+
+The same salts work on placed blocks ([#985](https://github.com/cybersicilian/exilecraft/issues/985),
+`vanity/dye/Mordanting`). Use a mordant on a placed block of one of the 16 colours (wool, carpet, concrete, concrete
+powder, terracotta, glazed terracotta, stained glass and panes, candles) and it shifts the colour within the 16, one
+mordant per block; the block keeps its state, and Dyeing trains (act `exile_core:mordant`). A colour the mordant does
+not move is left alone and the mordant is kept.
+
+| Mordant | Does | Shifts |
+| --- | --- | --- |
+| Alum | lifts | black to grey, grey to light grey, light grey to white, brown to orange, red to pink, purple to magenta, magenta to pink, blue and cyan to light blue, green to lime |
+| Green vitriol | saddens | white to light grey, light grey to grey, grey to black, pink to red, magenta to purple, light blue and cyan to blue, lime and yellow to green (weld and iron make olive), orange and red to brown, brown to black (tannin and iron make ink) |
+| Tannin | browns | yellow to orange, orange to brown, red to brown, pink to orange, lime to green |
+
+So tannin then green vitriol takes a red wall to black, as the ink-makers did. Nacre has no block shift: its sheen is
+drawn, and blocks take no drawn looks. Beds, banners and shulker boxes are left out (two halves or a block entity).
+Paint on a block is lost when a mordant shifts it, as with any change of block. Unmordanted cloth does not fade (see
+design-calls-dyes.md): builds stay as built.
+
 ## Wearable dyes
 
 One item, `exile_core:wearable_dye`, a small vial. Its kind is a data component (`exile_core:dye_kind`, an id in the
@@ -289,5 +308,5 @@ colour (a blend and a status dye keep their colours; animated and glowing looks 
 | [#1539](https://github.com/cybersicilian/exilecraft/issues/1539) | A signature dye from every boss |
 | [#1554](https://github.com/cybersicilian/exilecraft/issues/1554) | Paint coverage spike: a tint on every way a block is drawn |
 | [#1555](https://github.com/cybersicilian/exilecraft/issues/1555) | Paint: pot, roller, sprayer, soap, Glow and Ghost coats |
-| [#985](https://github.com/cybersicilian/exilecraft/issues/985) | Mordants on cloth and blocks (the wearable side is here) |
+| [#985](https://github.com/cybersicilian/exilecraft/issues/985) | Mordants on placed blocks: alum lifts, green vitriol saddens, tannin browns, within the 16 |
 | [#1188](https://github.com/cybersicilian/exilecraft/issues/1188) | The textile room's dye vat (wearable dyes move there when it is built) |

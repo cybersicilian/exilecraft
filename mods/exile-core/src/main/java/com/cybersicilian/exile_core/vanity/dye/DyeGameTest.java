@@ -29,7 +29,7 @@ import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Kinds load; a dye in a slot keeps through save and the payload; shift-click finds the dye slots; the recipes make the right dyes. */
+/** Kinds load; a dye in a slot keeps through save and the payload; shift-click finds the dye slots; the recipes make the right dyes; mordants shift placed blocks. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class DyeGameTest {
@@ -116,6 +116,23 @@ public final class DyeGameTest {
         // without the bottle two dyes are vanilla's dye mixing (red and blue make purple), never a blend
         ItemStack mixed = craft(helper, List.of(new ItemStack(Items.RED_DYE), new ItemStack(Items.BLUE_DYE)));
         helper.assertFalse(mixed.is(Dyes.WEARABLE_DYE.get()), "a blend needs its bottle, made " + mixed);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aMordantShiftsAPlacedBlockWithinTheSixteen(GameTestHelper helper) {
+        var bright = Mordanting.shifted(net.minecraft.world.level.block.Blocks.RED_WOOL.defaultBlockState(), Mordanting.Mordant.BRIGHT);
+        helper.assertTrue(bright != null && bright.is(net.minecraft.world.level.block.Blocks.PINK_WOOL), "alum lifts red wool to pink: " + bright);
+        var candle = net.minecraft.world.level.block.Blocks.BROWN_CANDLE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.CandleBlock.LIT, true).setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 3);
+        var ink = Mordanting.shifted(candle, Mordanting.Mordant.DEEP);
+        helper.assertTrue(ink != null && ink.is(net.minecraft.world.level.block.Blocks.BLACK_CANDLE)
+                && ink.getValue(net.minecraft.world.level.block.CandleBlock.LIT) && ink.getValue(net.minecraft.world.level.block.CandleBlock.CANDLES) == 3,
+                "green vitriol takes brown to black and keeps the candle's state: " + ink);
+        helper.assertTrue(Mordanting.shifted(net.minecraft.world.level.block.Blocks.WHITE_WOOL.defaultBlockState(), Mordanting.Mordant.AGED) == null,
+                "tannin leaves white alone");
+        helper.assertTrue(Mordanting.shifted(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), Mordanting.Mordant.BRIGHT) == null,
+                "stone is no coloured block");
         helper.succeed();
     }
 

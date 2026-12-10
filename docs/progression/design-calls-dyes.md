@@ -64,3 +64,13 @@ below took the sensible default (rule 10); Ian can overturn any of them.
     block: blocks while they move (the build carries paint through pistons, contraptions and falling, #1555), parts a
     block entity draws outside its buffer, overlays and wire spans. Flywheel's path was compiled and read, not run (this
     Mac's OpenGL 4.1 has no Flywheel backend).
+
+## Mordants on blocks (#985, 2026-12-09 sweep, default calls)
+
+18. **On blocks a mordant shifts within the 16.** Alum lifts (red to pink), green vitriol saddens (yellow to green,
+    brown to black), tannin browns (red to brown), on a placed block of a 16-colour family, one mordant per block. Why:
+    call 13 keeps blocks to the 16, so a mordant's verb there is the shift, not a new shade; the shifts follow the real
+    chemistry (weld and iron make olive, tannin and iron make ink). Nacre has no block shift (its sheen is drawn).
+19. **Unmordanted cloth does not fade.** Fading would decay every wool build in a pack played multiplayer, and makes
+    the mordant a tax rather than a verb. Ian may reverse this; it would want a per-block mark the chunk keeps, as paint
+    does.

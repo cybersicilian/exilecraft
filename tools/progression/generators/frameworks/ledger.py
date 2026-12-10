@@ -191,6 +191,11 @@ row(F, "mechanic:wearable_dyes", "Wearable dyes", "mechanic", 0,
     mechanism="core-hook",
     notes="#1532: 64 mordanted (alum Bright, green vitriol Deep, tannin Aged, nacre Lustre), blends of 2-4 dyes, 48 "
           "effect dyes over 18 programs (docs/progression/dyes.json)")
+row(F, "mechanic:block_mordants", "Mordants on placed blocks", "mechanic", 0,
+    "Alum, green vitriol or tannin used on a placed block of the 16 colours shifts it within them", "keep",
+    mechanism="core-hook", skill="dyeing",
+    notes="#985: alum lifts, green vitriol saddens, tannin browns (vanity/dye/Mordanting); one mordant per block, "
+          "pays Dyeing (act_xp exile_core:mordant); no fading of unmordanted cloth (design-calls-dyes.md 19)")
 row(F, "exile_core:wearable_dye", "Wearable Dye", "item", 0,
     "A plain dye and a mordant, two to four dyes, or a rare plant or creature part, with a glass bottle", "hook",
     mechanism="core-hook", station="exile:workbench",

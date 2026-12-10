@@ -24,6 +24,7 @@
   "exile_core:minion_kill": { "skill": "summoning", "xp": 4 },
   "exile_core:dye_vat": { "skill": "tailoring", "xp": 2 },
   "exile_core:tan": { "skill": "tailoring", "xp": 4 },
+  "exile_core:mordant": { "skill": "dyeing", "xp": 3, "_why": "a mordant (alum, green vitriol, tannin) used on a placed block of the 16 colours shifts it within them (vanity/dye/Mordanting, #985)" },
   "_hand_note": "Hand verbs that pay their skill (#2145, event/HandActs; each rationed per player): a wire side turned with a wrench, a tripped breaker thrown back, a factory port turned, the first walk into a finished factory; a ripe crop taken from a field kept watered in a dry place; a deal at a market stall or trade post, level = the deal's order of magnitude in garnets.",
   "exile_core:wire_mode": { "skill": "engineering", "xp": 2 },
   "exile_core:breaker_reset": { "skill": "engineering", "xp": 3 },
