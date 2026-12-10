@@ -9,8 +9,12 @@ Each kind has its own profile (Ian, 2026-12-09: "They should have distinct visua
 elements so the shape reads before the colour does:
   Life     a squat, wide geode clump crowned by two round lobes, a heart seen side-on; warm and heavy.
   Stamina  a tuft of tall thin needles all leaning one way, as grass in a wind; light and quick.
-  Mana     a small cradle on the ground and a diamond gem hanging free above it, with motes; still and strange.
-Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp.
+  Mana     a cluster of pointed sapphire prisms, a tall one turned to show an edge and three smaller ones splayed
+           out, hanging from cave roofs (Ian, 2026-12-10: "the crystals don't look very crystal like and shouldn't be
+           surface common"; it was a tumbled cube over a cradle, one chunk in twelve on open ground).
+Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp. Mana's
+face is a prism side (vertical facet bands, lit edge left, shadowed edge right), and each prism face is mapped onto a
+band of it one texel to a unit, so the points read as cut crystal rather than squashed noise.
 """
 import json
 import pathlib
@@ -39,11 +43,12 @@ def pool(entry):
     return {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}
 
 
-def box(x0, y0, z0, x1, y1, z1, axis=None, angle=0, origin=None):
-    """One cuboid; an optional single-axis turn (vanilla allows -45, -22.5, 0, 22.5, 45)."""
-    face = {"texture": "#crystal"}
+def box(x0, y0, z0, x1, y1, z1, axis=None, angle=0, origin=None, uv=None):
+    """One cuboid; an optional single-axis turn (vanilla allows -45, -22.5, 0, 22.5, 45). `uv` maps a face name to
+    its explicit [u0, v0, u1, v1]; faces it leaves out take the game's default from the box's position."""
     e = {"from": [round(v, 2) for v in (x0, y0, z0)], "to": [round(v, 2) for v in (x1, y1, z1)],
-         "faces": {f: dict(face) for f in ("north", "south", "east", "west", "up", "down")}}
+         "faces": {f: {"texture": "#crystal", **({"uv": [round(v, 2) for v in uv[f]]} if uv and f in uv else {})}
+                   for f in ("north", "south", "east", "west", "up", "down")}}
     if axis:
         o = origin or [(x0 + x1) / 2, y0, (z0 + z1) / 2]
         e["rotation"] = {"origin": [round(v, 2) for v in o], "axis": axis, "angle": angle}
@@ -75,31 +80,52 @@ def stamina(k):
     return parts
 
 
-def mana(k):
-    """A low cradle and a diamond hanging free above it (two cubes turned on different axes), with four motes."""
-    c = 2.5 * k
-    gem_y = 3 + 5 * k
-    parts = [box(8 - 3 * k, 0, 8 - 3 * k, 8 + 3 * k, 1.5, 8 + 3 * k, "y", 45),
-             box(8 - c, gem_y - c, 8 - c, 8 + c, gem_y + c, 8 + c, "z", 45, [8, gem_y, 8]),
-             box(8 - c * .7, gem_y - c * .7, 8 - c * .7, 8 + c * .7, gem_y + c * .7, 8 + c * .7, "x", 45, [8, gem_y, 8])]
-    if k >= 0.8:
-        for x, y, z in ((3.5, gem_y + 2, 8), (12.5, gem_y - 1, 8), (8, gem_y + 3.5, 3.5), (8, gem_y - 2, 12.5)):
-            parts.append(box(x - .5, y - .5, z - .5, x + .5, y + .5, z + .5))
+# Where each side of a prism starts on the prism face (bands of 4: pale, bright, mid, navy). Each side straddles a
+# seam, so it shows a one-texel lit edge against its body colour; the east side sits in the shadowed band.
+BAND = {"north": 3, "west": 7, "south": 9, "east": 12}
+
+
+def prism(cx, cz, w, h, axis=None, angle=0, tip=1.25):
+    """A crystal point standing on (cx, cz): a w x w body h tall, then a stepped tip one texel narrower a step up to
+    a single texel, every step turned about the same root so a leaning point stays whole. Each side face samples its
+    own band of the prism texture, one texel to a unit, so the facets keep their width; the tip's tops take the lit
+    corner and the root's underside the dark one."""
+    origin = [cx, 0, cz]
+    parts, y, s = [], 0.0, w
+    while s >= 1:
+        top = h if s == w else y + tip
+        off = (w - s) / 2
+        uv = {f: [min(b + off, 16 - s), 16 - top, min(b + off, 16 - s) + s, 16 - y] for f, b in BAND.items()}
+        uv["up"], uv["down"] = [0, 0, s, s], [16 - s, 16 - s, 16, 16]
+        parts.append(box(cx - s / 2, y, cz - s / 2, cx + s / 2, top, cz + s / 2, axis, angle, origin, uv))
+        y, s = top, s - 1
     return parts
+
+
+def mana(k):
+    """A cluster of sapphire points: a tall one turned 45 degrees to show an edge, and three smaller ones splayed out
+    from it on different sides, so the outline reads as a crystal cluster from every side."""
+    return (prism(8, 8, 4, 9 * k, "y", 45)
+            + prism(5.5, 7.5, 3, 7 * k, "z", 22.5)
+            + prism(10, 10.5, 3, 6 * k, "x", 22.5)
+            + prism(10, 5.5, 2, 4.5 * k, "x", -22.5))
 
 
 SHAPE = {"life": life, "stamina": stamina, "mana": mana}
 
 
 def worldgen(kind):
-    crystal = {"Name": f"exile_core:{kind}_crystal", "Properties": {"facing": "up", "waterlogged": "false"}}
+    facing = "down" if kind == "mana" else "up"
+    crystal = {"Name": f"exile_core:{kind}_crystal", "Properties": {"facing": facing, "waterlogged": "false"}}
     write(f"data/exile_core/worldgen/configured_feature/{kind}_crystal.json", {
         "type": "minecraft:simple_block",
         "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": crystal}}})
-    scan = {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 64,
+    scan = {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 32,  # the game allows 1 to 32
             "target_condition": {"type": "minecraft:solid"},
             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}
     above = {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}
+    roof = {**scan, "direction_of_search": "up", "max_steps": 24}
+    below = {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": -1}
     def band(lo, hi):
         return {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
                 "min_inclusive": {"absolute": lo}, "max_inclusive": {"absolute": hi}}}
@@ -110,15 +136,17 @@ def worldgen(kind):
         # Stamina: one mountain chunk in four, high in the open wind.
         "stamina": [{"type": "minecraft:rarity_filter", "chance": 4}, {"type": "minecraft:in_square"},
                     band(150, 260), scan, above],
-        # Mana: one chunk in twelve, on open ground under the sky.
-        "mana": [{"type": "minecraft:rarity_filter", "chance": 12}, {"type": "minecraft:in_square"},
-                 {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}],
+        # Mana: one try in four chunks, hanging from a cave roof in the middle depths, a blue glint in the dark; a try
+        # that starts in rock finds no roof and places nothing, so it lands only in caves. Never on open ground (Ian,
+        # 2026-12-10: "shouldn't be surface common").
+        "mana": [{"type": "minecraft:rarity_filter", "chance": 4}, {"type": "minecraft:in_square"},
+                 band(-8, 40), roof, below],
     }[kind] + [{"type": "minecraft:biome"}]
     write(f"data/exile_core/worldgen/placed_feature/{kind}_crystal.json",
           {"feature": f"exile_core:{kind}_crystal", "placement": placement})
     biomes, step = {"life": ("#minecraft:is_overworld", "underground_decoration"),
                     "stamina": ("#minecraft:is_mountain", "vegetal_decoration"),
-                    "mana": ("#minecraft:is_overworld", "vegetal_decoration")}[kind]
+                    "mana": ("#minecraft:is_overworld", "underground_decoration")}[kind]
     write(f"data/exile_core/neoforge/biome_modifier/{kind}_crystal.json", {
         "type": "neoforge:add_features", "biomes": biomes, "features": f"exile_core:{kind}_crystal", "step": step})
 

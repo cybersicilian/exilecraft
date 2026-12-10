@@ -11573,6 +11573,13 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
    chest loot of point 6, the star drop, and the shards and growing of point 8: those are cut. The placed block and
    its aura (point 8), the shapes and art (point 9) and the Tinkers modifiers (point 7) stay. Paraglider's Heart
    Containers and Stamina Vessels are their own road and stay.
+11. **Mana in cave roofs, cut as crystal** (Ian, 2026-12-10, from a screenshot: "the crystals don't look very
+   crystal like and shouldn't be surface common"). Mana no longer generates on open ground: it hangs from cave roofs
+   in the middle depths (y -8 to 40, one try in four chunks, as Life), a blue glint in the dark between Life's deep floors and
+   Stamina's peaks. Its shape is now a cluster of pointed sapphire prisms (a tall one turned to show an edge, three
+   smaller ones splayed out) in place of the tumbled cube over a cradle, with a new ChatGPT-drafted prism face mapped
+   one texel to a unit, so the facets keep their width. Each kind's outline is now as tall as its model, and the
+   whole crystals' block names and lore lines were fixed (Jade showed the raw key; lore still named chests and stars).
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'

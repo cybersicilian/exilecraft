@@ -6,7 +6,7 @@
       "state": {
         "Name": "exile_core:mana_crystal",
         "Properties": {
-          "facing": "up",
+          "facing": "down",
           "waterlogged": "false"
         }
       }

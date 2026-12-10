@@ -27,30 +27,34 @@ import org.joml.Vector3f;
 /**
  * The crystals as blocks. They come only from the world (Ian, 2026-12-09, by card: "Only from the world"; no chests,
  * no fallen stars, no growing): whole crystals generate where their kind belongs, Life on deep cave floors, Stamina
- * high on mountains, Mana on open ground ({@code tools/vitals/gen_crystals.py}), and one broken drops its crystal.
+ * high on mountains, Mana hanging from cave roofs in the middle depths (Ian, 2026-12-10: not surface common;
+ * {@code tools/vitals/gen_crystals.py}), and one broken drops its crystal.
  * A finite thing to explore for, as Terraria's Life Crystals are.
  * <p>
  * A crystal item sneak-used on a face stands as the same block (Ian: "we'll want placeables for such crystals"), and
  * by card it gives a small aura: every {@link #AURA_TICKS} ticks each player within {@link #AURA_RADIUS} blocks takes a
  * little of its pool back ({@link CrystalAura}); one crystal of a kind counts per player. Each kind has its own shape
  * (Ian: "They should have distinct visual profiles"): Life a squat heart-shaped geode, Stamina needles leaning in a
- * wind, Mana a gem hanging over a cradle, each with its own ambient motes.
+ * wind, Mana a cluster of pointed sapphire prisms, each with its own ambient motes.
  */
 public final class Crystals {
-    /** A crystal kind: its pool and its colour (its palette ramp's middle, for motes). */
+    /** A crystal kind: its pool, its colour (its palette ramp's middle, for motes), its glow and its model's height
+     * in texels, which sizes its outline ({@link PlacedCrystal}). */
     public enum Kind {
-        LIFE(Attribute.VITALITY, 0xE84A58, 8),
-        STAMINA(Attribute.STAMINA, 0x5CC86A, 6),
-        MANA(Attribute.FOCUS, 0x4F86E6, 9);
+        LIFE(Attribute.VITALITY, 0xE84A58, 8, 10),
+        STAMINA(Attribute.STAMINA, 0x5CC86A, 6, 14),
+        MANA(Attribute.FOCUS, 0x4F86E6, 9, 13);
 
         public final Attribute pool;
         public final int colour;
         final int light;
+        final int height;
 
-        Kind(Attribute pool, int colour, int light) {
+        Kind(Attribute pool, int colour, int light, int height) {
             this.pool = pool;
             this.colour = colour;
             this.light = light;
+            this.height = height;
         }
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
@@ -95,7 +99,7 @@ public final class Crystals {
 
     /**
      * Each kind's own air, shown while it stands (client, from {@code animateTick}): Life beats, a red mote rising
-     * slowly from its heart; Stamina sheds ash blown the way its needles lean; Mana's hanging gem sparks.
+     * slowly from its heart; Stamina sheds ash blown the way its needles lean; Mana's points spark.
      */
     static void ambient(Kind kind, Level level, BlockPos pos, RandomSource r) {
         if (r.nextFloat() > 0.35f) return;

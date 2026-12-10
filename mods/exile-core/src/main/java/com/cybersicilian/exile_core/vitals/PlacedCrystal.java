@@ -11,12 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** A whole crystal standing as a block, found in the world or set from the item: it glows, gives its aura
- * ({@link CrystalAura}) and breaks into its crystal. Sized as vanilla's amethyst cluster. */
+ * ({@link CrystalAura}) and breaks into its crystal. Its outline is as tall as its kind's model. */
 public class PlacedCrystal extends AmethystClusterBlock implements EntityBlock {
     final Crystals.Kind kind;
 
     public PlacedCrystal(Crystals.Kind kind, Properties properties) {
-        super(7, 3, properties);
+        super(kind.height, 3, properties);
         this.kind = kind;
     }
 
