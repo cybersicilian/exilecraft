@@ -49,6 +49,7 @@ iceandfire,iceandfire:hippogryph_egg,Hippogryph egg,item,3,Laid in nests; hatche
 iceandfire,iceandfire:hippogryph_talon,Hippogryph talon,item,3,Dropped by hippogryphs,,,,keep,none,,
 iceandfire,mob:iceandfire:pixie,Pixie,mob,2,Lives in pixie villages in forests; houses and jars; level band 120-200,,,,keep,none,,Verb: a captured pixie is a tiny lamp and a guide; its dust is a fae reagent for the alchemy chart
 iceandfire,iceandfire:pixie_*,Pixie items,item,2,"Pixie dust, wings and a wand from its village",,,,keep,none,,
+iceandfire,iceandfire:pixie_wand,Pixie wand,item,6,"Pixie wings, fire rods and a diamond",,,,keep,none,,Split from iceandfire:pixie_*: its diamond opens at Act 6 (#1093)
 iceandfire,iceandfire:pixie_house_*,Pixie houses,block,2,Found in forests; a pixie's home,,,,keep,none,,
 iceandfire,iceandfire:pixie_jar_*,Pixie jars,block,2,A pixie in a jar,,,,keep,none,,
 iceandfire,structure:iceandfire:pixie_village,Pixie village,structure,2,Birch and dark oak forests,,,,keep,datapack,,
@@ -68,6 +69,7 @@ iceandfire,iceandfire:sea_serpent_*,Sea serpent drops,item,5,Dropped by sea serp
 iceandfire,iceandfire:sea_serpent_scale_block*,Scale blocks,block,5,"Scales, nine to the block, every colour",,,,keep,none,,
 iceandfire,mob:iceandfire:siren,Siren,mob,4,Siren islands in the ocean from Act 4; level band 280-360,,,,keep,none,,Verb: a song that pulls the boat in; earplugs answer
 iceandfire,iceandfire:siren_*,Siren items,item,4,Siren tear and flute,,,,keep,none,,
+iceandfire,iceandfire:siren_flute,Siren flute,item,8,"A dragon flute, shiny scales and a siren tear",,,,keep,none,,Split from iceandfire:siren_*: built on the Act 8 dragon flute (#1093)
 iceandfire,structure:iceandfire:siren_island,Siren island,structure,4,Open ocean,,,,keep,datapack,,
 iceandfire,iceandfire:earplugs,Earplugs,item,4,Wax and string,,,,keep,none,,
 iceandfire,mob:iceandfire:cyclops,Cyclops,mob,5,Cyclops caves and wandering ones in hills from Act 5; level band 360-450,,,,keep,none,,Verb: a sheep-eating giant with one weak eye
@@ -159,6 +161,23 @@ iceandfire,iceandfire:hippocampus_slapper,Hippocampus slapper,item,2,A joke weap
 iceandfire,iceandfire:fishing_spear,Fishing spear,item,2,Vanilla-material spear,,,,cut,datapack,a Tinkers build (no vanilla gear),A Tinkers spear does it
 iceandfire,iceandfire:custom_banner*,Banner patterns,item,0,"Many patterns, one family",,,,keep,none,,All twenty or none (consistency)
 iceandfire,iceandfire:banner_pattern_*,Banner patterns,item,0,Banner patterns,,,,keep,none,,
+iceandfire,iceandfire:banner_pattern_amphithere,Banner pattern (amphithere),item,3,Paper and an amphithere feather,,,,keep,none,,Split from iceandfire:banner_pattern_*: an amphithere feather opens at Act 3 (#1093)
+iceandfire,iceandfire:banner_pattern_bird,Banner pattern (bird),item,3,Paper and a stymphalian bird feather,,,,keep,none,,Split from iceandfire:banner_pattern_*: a stymphalian bird feather opens at Act 3 (#1093)
+iceandfire,iceandfire:banner_pattern_dread,Banner pattern (dread),item,6,Paper and a dread shard,,,,keep,none,,Split from iceandfire:banner_pattern_*: a dread shard opens at Act 6 (#1093)
+iceandfire,iceandfire:banner_pattern_eye,Banner pattern (eye),item,5,Paper and a cyclops eye,,,,keep,none,,Split from iceandfire:banner_pattern_*: a cyclops eye opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_fae,Banner pattern (fae),item,2,Paper and pixie wings,,,,keep,none,,Split from iceandfire:banner_pattern_*: pixie wings opens at Act 2 (#1093)
+iceandfire,iceandfire:banner_pattern_fire,Banner pattern (fire),item,8,Paper and a fire dragon heart,,,,keep,none,,Split from iceandfire:banner_pattern_*: a fire dragon heart opens at Act 8 (#1093)
+iceandfire,iceandfire:banner_pattern_fire_head,Banner pattern (fire head),item,5,Paper and a fire dragon skull,,,,keep,none,,Split from iceandfire:banner_pattern_*: a fire dragon skull opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_gorgon,Banner pattern (gorgon),item,5,Paper and a gorgon head,,,,keep,none,,Split from iceandfire:banner_pattern_*: a gorgon head opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_hippocampus,Banner pattern (hippocampus),item,2,Paper and a hippocampus fin,,,,keep,none,,Split from iceandfire:banner_pattern_*: a hippocampus fin opens at Act 2 (#1093)
+iceandfire,iceandfire:banner_pattern_hippogryph_head,Banner pattern (hippogryph head),item,5,Paper and a hippogryph skull,,,,keep,none,,Split from iceandfire:banner_pattern_*: a hippogryph skull opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_ice,Banner pattern (ice),item,8,Paper and an ice dragon heart,,,,keep,none,,Split from iceandfire:banner_pattern_*: an ice dragon heart opens at Act 8 (#1093)
+iceandfire,iceandfire:banner_pattern_ice_head,Banner pattern (ice head),item,5,Paper and an ice dragon skull,,,,keep,none,,Split from iceandfire:banner_pattern_*: an ice dragon skull opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_lightning,Banner pattern (lightning),item,8,Paper and a lightning dragon heart,,,,keep,none,,Split from iceandfire:banner_pattern_*: a lightning dragon heart opens at Act 8 (#1093)
+iceandfire,iceandfire:banner_pattern_lightning_head,Banner pattern (lightning head),item,5,Paper and a lightning dragon skull,,,,keep,none,,Split from iceandfire:banner_pattern_*: a lightning dragon skull opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_mermaid,Banner pattern (mermaid),item,4,Paper and a siren tear,,,,keep,none,,Split from iceandfire:banner_pattern_*: a siren tear opens at Act 4 (#1093)
+iceandfire,iceandfire:banner_pattern_sea_serpent,Banner pattern (sea serpent),item,5,Paper and a sea serpent fang,,,,keep,none,,Split from iceandfire:banner_pattern_*: a sea serpent fang opens at Act 5 (#1093)
+iceandfire,iceandfire:banner_pattern_troll,Banner pattern (troll),item,3,Paper and a troll tusk,,,,keep,none,,Split from iceandfire:banner_pattern_*: a troll tusk opens at Act 3 (#1093)
 iceandfire,iceandfire:banner_pattern_weezer,,item,-,Cut,,,,cut,datapack,nothing (a joke pattern),"Its one recipe needs the cut Weezer disc: recipe removed (weave_holes.json, #1368)"
 iceandfire,iceandfire:bestiary,Bestiary,item,0,The Ledger's Bestiary replaces its guide book,,,,hide,datapack,,Guide books are hidden
 iceandfire,iceandfire:manuscript,Manuscript,item,0,Loot,,,,keep,none,,
