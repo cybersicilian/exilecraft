@@ -16,7 +16,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The Moon's own fauna (#2654, the first slice of the Act 9-10 roster in docs/progression/balance/roster.json): the
  * regolith skippers, the Moon rams, the vacuum drifters and the Mare Lurker, their attributes and where they may
- * spawn. Kept here so the Frontier's main
+ * spawn, and the Surveyor (#1164), the chase miniboss that comes up near a Starwatch observatory
+ * ({@code surveyor_spawns}). Kept here so the Frontier's main
  * registry does not grow. They spawn by the biome modifier {@code exile_frontier:moon_fauna_spawns} and
  * {@code moon_lurker_spawns} (only with Cosmonautics, mod id {@code rocketnautics}, loaded), and the Airleech in the
  * End too ({@code airleech_end_spawns}), in any light: the Moon's beasts are abroad by day.
@@ -45,6 +46,10 @@ public final class MoonFauna {
     public static final DeferredHolder<EntityType<?>, EntityType<LurkerEntity>> MARE_LURKER = ENTITIES.register("mare_lurker",
             () -> EntityType.Builder.<LurkerEntity>of(LurkerEntity::new, MobCategory.MONSTER)
                     .sized(1.8F, 1.2F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":mare_lurker"));
+    /** The Surveyor (#1164), the Moon's chase miniboss: tracked far, since the chase runs long. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SurveyorEntity>> SURVEYOR = ENTITIES.register("surveyor",
+            () -> EntityType.Builder.<SurveyorEntity>of(SurveyorEntity::new, MobCategory.MONSTER)
+                    .sized(1.2F, 1.4F).clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":surveyor"));
 
     private MoonFauna() {
     }
@@ -63,6 +68,7 @@ public final class MoonFauna {
         event.put(AIRLEECH.get(), DrifterEntity.airleech().build());
         event.put(TIDEWRAITH.get(), DrifterEntity.tidewraith().build());
         event.put(MARE_LURKER.get(), LurkerEntity.mareLurker().build());
+        event.put(SURVEYOR.get(), SurveyorEntity.createAttributes().build());
     }
 
     private static void placements(RegisterSpawnPlacementsEvent event) {
@@ -73,6 +79,8 @@ public final class MoonFauna {
         place(event, AIRLEECH.get());
         place(event, TIDEWRAITH.get());
         place(event, MARE_LURKER.get());
+        event.register(SURVEYOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                SurveyorEntity::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     private static <T extends Monster> void place(RegisterSpawnPlacementsEvent event, EntityType<T> type) {

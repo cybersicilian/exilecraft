@@ -1,0 +1,7 @@
+{
+  "_comment": "The Starwatch observatory's placements, each with the dish the Surveyor reports to (#1164; StarwatchDish). The Moon's Shelf for now; the outer End island placement joins when it is built.",
+  "replace": false,
+  "values": [
+    "exile_frontier:selenarch_shelf"
+  ]
+}

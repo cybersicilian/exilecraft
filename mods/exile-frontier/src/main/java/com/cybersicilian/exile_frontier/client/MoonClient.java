@@ -39,6 +39,7 @@ public final class MoonClient {
                 .withScale(com.cybersicilian.exile_frontier.moon.MoonParts.AIRLEECH_SCALE));
         event.registerEntityRenderer(MoonFauna.TIDEWRAITH.get(), c -> new BossGeoRenderer<>(c, new Model<DrifterEntity>("vacuum_drifter"), 0.0F));
         event.registerEntityRenderer(MoonFauna.MARE_LURKER.get(), c -> new BossGeoRenderer<>(c, new Model<LurkerEntity>("mare_lurker"), 0.9F));
+        event.registerEntityRenderer(MoonFauna.SURVEYOR.get(), SurveyorRenderer::new); // from blocks until modelled (#1164)
     }
 
     /** A family's model and clips, the form's own skin. */

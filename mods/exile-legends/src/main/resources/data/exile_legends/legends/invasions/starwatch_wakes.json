@@ -1,0 +1,56 @@
+{
+  "_comment": "The Starwatch wakes (#1164; docs/progression/terraria/bosses.md, thin spot 2). The Surveyor, the observatory's old survey craft on the Moon, flies for the dish when it sees the group; if its report lands, Frontier sets the world flag starwatch/woken and the observatory sends its drones and a hangar-crew-sized muster for the group's Moon base at once (first_on), then by night now and again. Nobody dies of the report itself. Only towns with Moon highlands or maria near are heralded. Until the Starwatch's crew is modelled, Mobs of Mythology's brass automaton stands in for the crew (as for the Engine Crews) and the Thrummother's guard drone for the observatory's drones; swapping the entity ids is all the change needs.",
+  "name": "The Starwatch Wakes",
+  "requires": [
+    "rocketnautics",
+    "mobs_of_mythology"
+  ],
+  "unlock": "starwatch/woken",
+  "when": "first_on",
+  "biomes": [
+    "#exile_frontier:has_selenarch_shelf"
+  ],
+  "min_tier": 0,
+  "chance": 0.1,
+  "cooldown_days": 8,
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:guard_drone",
+          "count": 4,
+          "points": 1,
+          "role": "flier"
+        },
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 2,
+          "points": 3,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:guard_drone",
+          "count": 6,
+          "points": 1,
+          "role": "flier"
+        },
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 3,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 1,
+          "points": 3,
+          "role": "climber"
+        }
+      ]
+    }
+  ]
+}
