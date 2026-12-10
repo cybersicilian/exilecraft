@@ -41,6 +41,8 @@
     "exile_core:rain_cistern",
     "exile_core:dew_cairn",
     "exile_core:well",
+    "exile_core:sapphire_glass",
+    "exile_core:sapphire_glass_pane",
     "exile_core:starglass"
   ]
 }

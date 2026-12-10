@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "#c:buds",
+    {"id": "exile_core:sapphire_glass", "required": false},
+    {"id": "exile_core:sapphire_glass_pane", "required": false},
+    {"id": "create:depot", "required": false},
+    {"id": "create:belt", "required": false}
+  ]
+}

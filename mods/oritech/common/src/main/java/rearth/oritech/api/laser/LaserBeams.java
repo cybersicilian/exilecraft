@@ -20,7 +20,8 @@ import java.util.function.Consumer;
 /**
  * A beam's path (pack change 13, #1104). The Enderic Laser aims at its first block; while that block is a laser
  * mirror ({@code #oritech:laser_mirrors}), the beam leaves through the mirror's FACING side and goes on to the first
- * block in that line it can't pass (air, fluids and {@code #oritech:laser_passthrough}, glass among them, let it by).
+ * block in that line it can't pass (air, fluids and {@code #oritech:laser_passthrough} let it by: buds, and Exile Core's
+ * sapphire glass, the one window a beam crosses; ordinary glass it cuts, pack change 16).
  * A powered Laser Mirror sends it out of its switched face instead ({@link #face}, #1346).
  */
 public final class LaserBeams {

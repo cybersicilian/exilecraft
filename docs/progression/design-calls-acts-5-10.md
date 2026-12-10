@@ -81,10 +81,11 @@ bizzare, rifts erupting everywhere, etc." Direction page: [eldritch-end.md](eldr
   terrasteel throws a beam, so the three stay apart. Parts: head, handle, binding, limb, grip (no armour: a melee
   verb). Forged at 1500 C and quenched like steel. The ingot sprite is a recolour placeholder until a ChatGPT draft is
   fitted (docs/sprite-style.md). Numbers are tuned in play.
-- **The ruby rod and sapphire glass (#1516) wait for the gems.** No ruby or sapphire exists yet (#1517), nor the wheel
-  that grinds the rod (#683). When they land: the rod joins the laser arm's recipe, and sapphire glass takes the place
-  of plain glass in `#oritech:laser_passthrough`, so a beam cuts ordinary glass and only a sapphire window lets it into
-  a sealed room. This changes laser-power call 5 ("glass lets it through"); overturn it if plain glass should stay.
+- **The ruby rod and sapphire glass (#1516), built 2026-12-10.** The rod sits in the Enderic Laser's recipe between its
+  silver mirrors, and sapphire glass takes the place of plain glass in `#oritech:laser_passthrough`, so a beam cuts
+  ordinary glass and only a sapphire window lets it into a sealed room. This changes laser-power call 5 ("glass lets
+  it through"); overturn it if plain glass should stay. Until the lapidary wheel (#683) exists, Create's saw cuts the
+  rod from a red corundum crystal; sapphire glass is four blue or white corundum crystals on the superheated press.
 
 ## One place per act (#2289): default calls
 

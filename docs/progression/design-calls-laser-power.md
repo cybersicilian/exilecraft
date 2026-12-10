@@ -38,7 +38,8 @@ separate unit.
    powers the first block in that line, up to the laser's range per hop. This is the routing verb: getting a beam
    around a hill or into a sealed room. Made of silver (material roles: silver is optics) and clear glass. One
    block only; a splitter waits until play shows it is needed.
-5. **The beam is a physical thing.** Opaque blocks stop it, glass lets it through, and a living thing crossing it
+5. **The beam is a physical thing.** Solid blocks stop it, sapphire glass lets it through (ordinary glass it cuts,
+   #1516), and a living thing crossing it
    burns (reuse Oritech's laser damage). That danger is why a beam is not a wire: you route it, guard it and keep
    people out of its path.
 6. **The Laser Receiver (new, in the Oritech fork, Act 8; Ian, 2026-11-30).** Beam in, FE out to wires at about 75%, like a

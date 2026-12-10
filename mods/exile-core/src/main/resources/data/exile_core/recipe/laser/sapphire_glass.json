@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    [
+      {
+        "item": "quark:blue_corundum_cluster"
+      },
+      {
+        "item": "quark:white_corundum_cluster"
+      }
+    ],
+    [
+      {
+        "item": "quark:blue_corundum_cluster"
+      },
+      {
+        "item": "quark:white_corundum_cluster"
+      }
+    ],
+    [
+      {
+        "item": "quark:blue_corundum_cluster"
+      },
+      {
+        "item": "quark:white_corundum_cluster"
+      }
+    ],
+    [
+      {
+        "item": "quark:blue_corundum_cluster"
+      },
+      {
+        "item": "quark:white_corundum_cluster"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "exile_core:sapphire_glass",
+      "count": 1
+    }
+  ]
+}

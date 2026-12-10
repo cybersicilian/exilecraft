@@ -3180,6 +3180,23 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:ruby_rod",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_saw"
+    },
+    {
+      "id": "exile_core:sapphire_glass",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
+      "id": "exile_core:sapphire_glass_pane",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "oritech:accelerator_controller",
       "act": 8,
       "change": "gate",

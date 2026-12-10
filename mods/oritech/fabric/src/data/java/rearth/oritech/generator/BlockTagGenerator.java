@@ -131,9 +131,8 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
           .add(BlockContent.RESOURCE_NODE_URANIUM)
           .add(BlockContent.RESOURCE_NODE_PLATINUM);
         
+        // pack change 16 (#1516): a beam cuts ordinary glass; Exile Core adds sapphire glass, the only window it crosses
         getOrCreateTagBuilder(TagContent.LASER_PASSTHROUGH)
-          .forceAddTag(ConventionalBlockTags.GLASS_BLOCKS)
-          .forceAddTag(ConventionalBlockTags.GLASS_PANES)
           .forceAddTag(ConventionalBlockTags.BUDS);
         getOrCreateTagBuilder(ConventionalBlockTags.BUDS)
           .addOptional(ResourceLocation.fromNamespaceAndPath("clutter", "small_onyx_bud"))

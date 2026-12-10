@@ -100,8 +100,8 @@
    "item": "oritech:laser_arm_block",
    "id": "oritech:crafting/laserarm",
    "pattern": [
-    "f s f",
-    "mLcLm",
+    "fcscf",
+    "mLrLm",
     "bbPbb"
    ],
    "key": {
@@ -109,11 +109,12 @@
     "s": "oritech:enderic_lens",
     "m": "oritech:motor",
     "L": "#c:plates/silver",
+    "r": "exile_core:ruby_rod",
     "c": "#c:ingots/copper",
     "b": "#oritech:plating",
     "P": "oritech:processing_unit"
    },
-   "why": "Silver mirrors (silver's role: optics) steer the beam; copper feeds it and a processing unit aims it (5x3, open top)."
+   "why": "A ruby rod (ruby's role: the gain medium, #1516) between silver mirrors (silver's role: optics) is the laser's cavity; copper feeds it and a processing unit aims it (5x3)."
   },
   {
    "item": "oritech:powered_furnace_block",

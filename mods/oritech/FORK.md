@@ -119,7 +119,7 @@ The fork only changes what data cannot:
    the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the
    Stellar Cannon). Anything else it hits, energy store or not, it cuts, so a beam is never a wireless wire. Two new
    blocks: the **Laser Mirror** (`block/blocks/laser`, `#oritech:laser_mirrors`) sends a beam on out of its FACING
-   side to the first block it can't pass (glass passes), up to `maxMirrorHops` bounces, and draws that segment
+   side to the first block it can't pass (sapphire glass passes; see 16), up to `maxMirrorHops` bounces, and draws that segment
    (`LaserMirrorRenderer`); the **Laser Receiver** takes a beam on its side-less store, keeps `receiverPercent` (75%)
    of it, and pushes it out to wires on every side, which can never push back. The path logic is `api/laser/LaserBeams`;
    a beam burns any living thing crossing one of its segments, at the hunter laser's damage. The accelerator's motors
@@ -143,3 +143,7 @@ The fork only changes what data cannot:
    stop it. The worker owns the recipes and the cost (Exile Core's `power/beam`: `exile_core:beam` recipes, then
    blasting and smelting, 5,000 FE an item; it adds Create's depot and belt to `#oritech:laser_passthrough` so a beam
    crosses them). JDK and Minecraft types only, so Exile Core registers through a `java.lang.reflect.Proxy`.
+16. **Sapphire glass is the beam window (#1516).** `#oritech:laser_passthrough` no longer takes `#c:glass_blocks` or
+   `#c:glass_panes` (generated tag and `BlockTagGenerator`), so a beam cuts ordinary glass like any block. Exile Core
+   adds its sapphire glass and pane (`power/LaserOptics`), the one window a beam crosses into a sealed room; the
+   exile-progression datapack replaces the tag with the same list, so the upstream jar the pack ships behaves alike.

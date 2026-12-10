@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:sapphire_glass_pane",
+    "count": 16
+  }
+}

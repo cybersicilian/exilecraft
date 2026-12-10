@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "exile_core:sapphire_glass",
+    "exile_core:sapphire_glass_pane",
     {"id": "create:depot", "required": false},
     {"id": "create:belt", "required": false}
   ]

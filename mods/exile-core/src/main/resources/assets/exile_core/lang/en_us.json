@@ -7907,5 +7907,8 @@
   "exile_core.water.table": " (water table %s%%)",
   "item.exile_core.arborix_egg": "Arborix Egg",
   "block.exile_core.hay_arborix_nest": "Hay Nest of Arborix Eggs",
-  "block.exile_core.twig_arborix_nest": "Twig Nest of Arborix Eggs"
+  "block.exile_core.twig_arborix_nest": "Twig Nest of Arborix Eggs",
+  "block.exile_core.sapphire_glass": "Sapphire Glass",
+  "block.exile_core.sapphire_glass_pane": "Sapphire Glass Pane",
+  "item.exile_core.ruby_rod": "Ruby Rod"
 }

@@ -21,13 +21,16 @@
     "m": {
       "item": "oritech:motor"
     },
+    "r": {
+      "item": "exile_core:ruby_rod"
+    },
     "s": {
       "item": "oritech:enderic_lens"
     }
   },
   "pattern": [
-    "f s f",
-    "mLcLm",
+    "fcscf",
+    "mLrLm",
     "bbPbb"
   ],
   "result": {
