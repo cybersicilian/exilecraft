@@ -6,7 +6,9 @@ entire progression system." His calls (question cards, same day):
 - **Tabs**: one tab per act (Landfall … The Hollow Star), each rooted at the act's opening and ending at its boss (the
   kill is the last required node and the boss's drop heads the next tab; Ian, 2026-11-30, #1326), plus
   **trade tabs** (Kitchen, Fields, Apiary, Critters, Fishing, Alchemy, Spellcraft, Glyphcraft, Botany, the Dark Arts,
-  the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them.
+  the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them, and one per skill that had none
+  (Husbandry, Foraging, Hunting, Smithing, Gunsmithing, Gemcutting, Mining, Engineering, Construction; #1411): its
+  verbs by act, with a node at its skill's fixed unlocks and a challenge at its top level.
 - **Record only.** Advancements track and guide. The player's act now comes from them, and what already read the act
   (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
   advancement: soft gates stay skill-based (README rule 12).

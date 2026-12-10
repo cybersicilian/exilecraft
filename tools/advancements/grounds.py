@@ -35,6 +35,10 @@ TABS = {
     "critters": ("trade", 28, 6), "fishing": ("trade", 188, 11), "alchemy": ("trade", 95, 2),
     "botany": ("trade", 120, 4), "dark_arts": ("trade", 345, 7), "glyphcraft": ("trade", 292, 13),
     "spellcraft": ("trade", 265, 19), "library": ("trade", 20, 16), "commons": ("trade", 32, 5),
+    # the nine skill tabs (#1411)
+    "husbandry": ("trade", 55, 24), "foraging": ("trade", 150, 25), "hunting": ("trade", 82, 26),
+    "smithing": ("trade", 205, 27), "gunsmithing": ("trade", 2, 28), "gemcutting": ("trade", 318, 29),
+    "mining": ("trade", 248, 30), "engineering": ("trade", 168, 31), "construction": ("trade", 228, 32),
 }
 
 

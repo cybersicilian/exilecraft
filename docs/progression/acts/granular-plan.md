@@ -15,7 +15,8 @@ skill-based (README rule 12, [advancements.md](../advancements.md)).
 4. **Nine new trade tabs**, one per skill that has none: Husbandry, Foraging, Hunting, Smithing, Gunsmithing,
    Gemcutting, Mining, Engineering, Construction. Defaults (ours): Apiary stays its own tab and Husbandry covers
    livestock and animal genetics; Critters keeps kept critters (jars, terrariums, companions) and Foraging the wild
-   plants, herbs and mushrooms; a new tab's nodes are its skill's verbs by act, never levels alone.
+   plants, herbs and mushrooms; a new tab's nodes are its skill's verbs by act, never levels alone. Done
+   2026-12-10 (#1411): the nine tabs hold 134 nodes, each at its verb's act, ids checked against the ledger.
 
 The tables below are the floor (one node per pillar). Each act lane adds the second and third verbs a pillar's
 subsystems bring that act (from the matrix, `matrix/`) until the act has 15 required.
@@ -35,7 +36,7 @@ subsystems bring that act (from the matrix, `matrix/`) until the act has 15 requ
 | Ender Dragon | 8 | 20 | 14 | 8 / 6 | Magic (its cell needs the End: Act 9); Make, Power and Move are optional |
 | Above the Sky | 9 | 23 | 16 | 13 / 8 | none (Settle is optional) |
 | The Hollow Star | 10 | 9 | 9 | 9 / 9 | everything but Fight and Power: the Reach ids do not exist yet |
-| Trades (12 tabs) | - | 2-8 each, 60 in all | all | 58 | most trades stop by Act 3 (#1409, #1411) |
+| Trades (12 tabs) | - | 2-8 each, 60 in all | all | 58 | most trades stop by Act 3 (#1409, #1411; since 2026-12-10: 21 tabs, 267 nodes) |
 
 Acts 2-7 and 9 turn on 15 or more required nodes; Act 8 on 14 and Act 10 on 9 (why, and what would close them:
 [acts-8-10.md](acts-8-10.md)). The maps are [acts-1-3.md](acts-1-3.md), [acts-4-7.md](acts-4-7.md) and
