@@ -4,22 +4,26 @@ import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.blockentity.misc.InscriberRecipes;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import com.cybersicilian.exile.rules.CleanRoom.Test;
+import com.cybersicilian.exile.rules.CleanRoom.Verdict;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.TestRooms;
 import com.cybersicilian.exile_core.world.CleanRooms;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
  * The body of {@link Ae2BeamGameTest#inscriberMakesNoProcessorOutsideACleanRoom} (#450, {@code InscriberCleanRoomMixin});
  * only loaded when AE2 is. An inscriber in a sealed stone box (not clean: no filter, stone walls) loaded for a logic
  * processor has no task, though AE2 finds the recipe; loaded for printed silicon (not a precision part) it has one.
- * The clean case's numbers are the rule's own tests ({@code libs/exile-rules} {@code CleanRoomTest}).
+ * In a room the clean room data calls clean ({@link TestRooms#cleanBox}, #3038) the logic processor has its task;
+ * that room's filter is Create's encased fan, so that case needs Create in the run too ({@code -PwithMagic}).
  */
 final class Ae2CleanRoomChecks {
     private static final int TOP = 0, BOTTOM = 1, MIDDLE = 2;
@@ -30,20 +34,12 @@ final class Ae2CleanRoomChecks {
         ServerLevel level = h.getLevel();
         BlockPos o = h.absolutePos(new BlockPos(1, 1, 1));
         try {
-            stoneBox(level, o);
-            BlockPos at = o.offset(2, 1, 2);
-            level.setBlock(at, AEBlocks.INSCRIBER.block().defaultBlockState(), Block.UPDATE_ALL);
-            if (!(level.getBlockEntity(at) instanceof InscriberBlockEntity inscriber)) {
-                h.fail("no inscriber block entity at " + at);
-                return;
-            }
-            h.assertTrue(!CleanRooms.judge(level, at).clean(), "a stone box with no filter judged clean");
+            TestRooms.stoneBox(level, o);
+            BlockPos at = o.offset(TestRooms.MACHINE);
+            InscriberBlockEntity inscriber = inscriber(level, at);
+            h.assertFalse(CleanRooms.judge(level, at).clean(), "a stone box with no filter judged clean");
 
-            ItemStack top = AEItems.LOGIC_PROCESSOR_PRINT.stack(), bottom = AEItems.SILICON_PRINT.stack();
-            ItemStack middle = new ItemStack(Items.REDSTONE);
-            h.assertTrue(InscriberRecipes.findRecipe(level, middle, top, bottom, true) != null,
-                    "AE2 has no inscriber recipe for a logic processor (printed logic, redstone, printed silicon)");
-            load(inscriber, top, bottom, middle);
+            loadLogicProcessor(h, level, inscriber);
             h.assertTrue(inscriber.getTask() == null, "the inscriber took a logic processor task outside a clean room");
 
             ItemStack press = AEItems.SILICON_PRESS.stack(), silicon = AEItems.SILICON.stack();
@@ -53,8 +49,47 @@ final class Ae2CleanRoomChecks {
             h.assertTrue(inscriber.getTask() != null, "the inscriber refused printed silicon, which needs no clean room");
             h.succeed();
         } finally {
-            for (BlockPos p : BlockPos.betweenClosed(o, o.offset(4, 4, 4))) level.removeBlock(p, false);
+            TestRooms.clear(level, o);
         }
+    }
+
+    /** The pass case (#3038): in a room the clean room data calls clean, the inscriber takes the logic processor. */
+    static void inscriberMakesAProcessorInACleanRoom(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos o = h.absolutePos(new BlockPos(1, 1, 1));
+        try {
+            Optional<String> cannot = TestRooms.cleanBox(level, o);
+            if (cannot.isPresent()) { // the filter's mod is not in this run: skip, with the reason in the log
+                ExileCore.LOGGER.info("inscriberMakesAProcessorInACleanRoom skipped: can't build a clean room in this run: {}", cannot.get());
+                h.succeed();
+                return;
+            }
+            BlockPos at = o.offset(TestRooms.MACHINE);
+            InscriberBlockEntity inscriber = inscriber(level, at);
+            Verdict verdict = CleanRooms.judge(level, at);
+            h.assertTrue(verdict.clean(), "the clean box failed " + verdict.failed().map(Test::id).orElse("?") + ": " + verdict);
+
+            loadLogicProcessor(h, level, inscriber);
+            h.assertTrue(inscriber.getTask() != null, "the inscriber refused a logic processor in a clean room");
+            h.succeed();
+        } finally {
+            TestRooms.clear(level, o);
+        }
+    }
+
+    private static InscriberBlockEntity inscriber(ServerLevel level, BlockPos at) {
+        level.setBlock(at, AEBlocks.INSCRIBER.block().defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(at) instanceof InscriberBlockEntity inscriber) return inscriber;
+        throw new GameTestAssertException("no inscriber block entity at " + at);
+    }
+
+    /** Loads printed logic, redstone and printed silicon, after checking AE2 has that recipe. */
+    private static void loadLogicProcessor(GameTestHelper h, ServerLevel level, InscriberBlockEntity inscriber) {
+        ItemStack top = AEItems.LOGIC_PROCESSOR_PRINT.stack(), bottom = AEItems.SILICON_PRINT.stack();
+        ItemStack middle = new ItemStack(Items.REDSTONE);
+        h.assertTrue(InscriberRecipes.findRecipe(level, middle, top, bottom, true) != null,
+                "AE2 has no inscriber recipe for a logic processor (printed logic, redstone, printed silicon)");
+        load(inscriber, top, bottom, middle);
     }
 
     /** Sets the three input slots; each change drops the inscriber's cached task. */
@@ -63,18 +98,5 @@ final class Ae2CleanRoomChecks {
         inv.setItemDirect(TOP, top.copy());
         inv.setItemDirect(BOTTOM, bottom.copy());
         inv.setItemDirect(MIDDLE, middle.copy());
-    }
-
-    /** A stone box 3x3x3 inside with one iron door: sealed, but not clean. */
-    private static void stoneBox(ServerLevel level, BlockPos o) {
-        for (BlockPos p : BlockPos.betweenClosed(o, o.offset(4, 4, 4))) {
-            boolean shell = p.getX() == o.getX() || p.getX() == o.getX() + 4 || p.getY() == o.getY() || p.getY() == o.getY() + 4
-                    || p.getZ() == o.getZ() || p.getZ() == o.getZ() + 4;
-            level.setBlock(p, shell ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        }
-        BlockPos door = o.offset(2, 1, 0);
-        level.setBlock(door, Blocks.IRON_DOOR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        level.setBlock(door.above(), Blocks.IRON_DOOR.defaultBlockState()
-                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
     }
 }

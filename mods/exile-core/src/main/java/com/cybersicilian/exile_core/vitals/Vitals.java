@@ -77,6 +77,7 @@ public final class Vitals {
     public static void init(IEventBus modBus) {
         ATTRIBUTES.register(modBus);
         ITEMS.register(modBus);
+        Crystals.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
             e.accept(LIFE_CRYSTAL.get());

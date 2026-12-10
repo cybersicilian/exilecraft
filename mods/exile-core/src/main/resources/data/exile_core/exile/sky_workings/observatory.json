@@ -1,0 +1,7 @@
+{
+  "_note": "The observatory's workings (docs/crafting-stations.md § Arcana, #2904; crafting/SkyWorkings). They come off only when it is night over the bench, by the place's own sun. Agent default: the archmage book (Ars' tier III words, Act 8) is written under the stars.",
+  "recipes": [
+    "ars_nouveau:archmage_book_upgrade"
+  ],
+  "night": true
+}

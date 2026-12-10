@@ -1,0 +1,227 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crystal": "minecraft:block/calcite",
+    "particle": "minecraft:block/calcite"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        0,
+        5.0
+      ],
+      "to": [
+        12.0,
+        2.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        0,
+        4.0
+      ],
+      "to": [
+        11.0,
+        2.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        0,
+        5.6
+      ],
+      "to": [
+        10.4,
+        4.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        4.32,
+        4.3,
+        6.08
+      ],
+      "to": [
+        8.16,
+        8.14,
+        9.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.24,
+          6.22,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        7.84,
+        4.3,
+        6.08
+      ],
+      "to": [
+        11.68,
+        8.14,
+        9.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.76,
+          6.22,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    }
+  ]
+}

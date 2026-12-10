@@ -1,0 +1,253 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.gleam_shard",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "shard",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "shard_spin",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "parent": "shard"
+    },
+    {
+     "name": "shard_crystal",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "parent": "shard_spin",
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        -1.5,
+        -3.0
+       ],
+       "size": [
+        3.0,
+        3.0,
+        7.0
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        0.5
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      },
+      {
+       "origin": [
+        -1.0,
+        -1.0,
+        -5.25
+       ],
+       "size": [
+        2.0,
+        2.0,
+        2.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        -4.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        -0.5,
+        -6.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        -5.75
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      },
+      {
+       "origin": [
+        0.25,
+        0.25,
+        -0.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        4.0
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0.75,
+        0.75,
+        1.5
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shard_collar",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "parent": "shard_spin",
+     "cubes": [
+      {
+       "origin": [
+        -2.0,
+        -2.0,
+        3.75
+       ],
+       "size": [
+        4.0,
+        4.0,
+        1.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        4.5
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        -1.25,
+        5.25
+       ],
+       "size": [
+        2.5,
+        2.5,
+        1.0
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        5.75
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shard_core",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "parent": "shard_spin",
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        -0.5,
+        -4.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        9.0
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        45.0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

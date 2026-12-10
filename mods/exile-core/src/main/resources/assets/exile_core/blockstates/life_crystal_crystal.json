@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "exile_core:block/life_crystal_crystal"
+    },
+    "facing=down": {
+      "model": "exile_core:block/life_crystal_crystal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "exile_core:block/life_crystal_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "exile_core:block/life_crystal_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_core:block/life_crystal_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "exile_core:block/life_crystal_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

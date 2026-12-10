@@ -1,7 +1,7 @@
 {
   "key": {
     "A": {
-      "item": "create:wheat_flour"
+      "tag": "c:flours/wheat"
     },
     "B": {
       "item": "minecraft:bricks"

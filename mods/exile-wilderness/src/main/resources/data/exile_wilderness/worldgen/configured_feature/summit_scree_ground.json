@@ -1,0 +1,46 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:summit_scree",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1670,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:gravel"
+            },
+            {
+              "Name": "minecraft:andesite"
+            },
+            {
+              "Name": "minecraft:snow_block"
+            },
+            {
+              "Name": "minecraft:gravel"
+            },
+            {
+              "Name": "minecraft:tuff"
+            },
+            {
+              "Name": "minecraft:snow_block"
+            }
+          ]
+        },
+        "depth": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 1,
+          "max_inclusive": 3
+        }
+      }
+    ]
+  }
+}

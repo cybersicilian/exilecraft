@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crystal": "minecraft:block/quartz_block_side",
+    "particle": "minecraft:block/quartz_block_side"
+  },
+  "elements": [
+    {
+      "from": [
+        6.2,
+        0,
+        6.2
+      ],
+      "to": [
+        9.8,
+        1.5,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        6.5,
+        4.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        7.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.0,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        6.95,
+        4.95,
+        6.95
+      ],
+      "to": [
+        9.05,
+        7.05,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#crystal",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#crystal",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.0,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    }
+  ]
+}

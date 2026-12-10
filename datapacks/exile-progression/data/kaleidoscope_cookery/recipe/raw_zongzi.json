@@ -2,7 +2,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     },
     {
       "item": "minecraft:lily_pad"

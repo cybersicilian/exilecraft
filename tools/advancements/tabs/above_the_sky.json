@@ -409,6 +409,25 @@
           "match": "exile_frontier:iron_harrier"
         }
       ]
+    },
+    "engine_crews": {
+      "pillar": "fight",
+      "after": [
+        "sapper_leviathan"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "mobs_of_mythology:gear",
+      "title": "The Engine Crews",
+      "description": "The first war engine is down, and its hands have nothing left to drive. Goad-hands break doors, riggers climb walls and the merlins fly over them. Hold the town until the last crew is scrap.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:engine_crews",
+          "say": "Repel the Engine Crews"
+        }
+      ]
     }
   }
 }

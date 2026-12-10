@@ -239,4 +239,28 @@ public final class InvasionGameTest {
         z.discard();
         helper.succeed();
     }
+
+    /**
+     * The Act 8 and Act 9 rosters load from data (#2287): the Eclipse always, the Engine Crews with Mobs of Mythology on
+     * the runtime. An Eclipse invader comes Starborn, though invaders spawn as events the variant rules never touch.
+     */
+    @GameTest(template = "empty")
+    public static void theEclipseAndTheEngineCrewsLoadAndTheEclipseComesStarborn(GameTestHelper helper) {
+        Optional<InvasionDefinition> eclipse = InvasionDefinitions.INSTANCE.get("exile_legends:eclipse");
+        if (eclipse.isEmpty()) throw new net.minecraft.gametest.framework.GameTestAssertException("the Eclipse should load from data");
+        boolean myth = net.neoforged.fml.ModList.get().isLoaded("mobs_of_mythology");
+        if (myth != InvasionDefinitions.INSTANCE.get("exile_legends:engine_crews").isPresent()) {
+            helper.fail("the Engine Crews load exactly when Mobs of Mythology does");
+        }
+        Mob m = InvasionSpawner.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1, 2, 1)),
+                new InvasionDefinition.Group("minecraft:vindicator", 1, 1, RaidRole.FIGHTER), UUID.randomUUID());
+        if (m == null) throw new net.minecraft.gametest.framework.GameTestAssertException("a vindicator should spawn");
+        InvasionSpawner.variant(helper.getLevel(), m, eclipse.get().variant());
+        if (!com.cybersicilian.exile_core.variant.MobTraits.variant(m).equals(Optional.of("starborn"))) {
+            helper.fail("an Eclipse invader comes Starborn");
+        }
+        if (com.cybersicilian.exile_core.variant.MobTraits.traits(m).size() != 1) helper.fail("one trick each");
+        m.discard();
+        helper.succeed();
+    }
 }

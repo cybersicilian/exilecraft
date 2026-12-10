@@ -4,7 +4,7 @@
   "cookingtime": 600,
   "experience": 0.0,
   "ingredient": {
-    "item": "create:dough"
+    "tag": "c:foods/dough/wheat"
   },
   "result": {
     "count": 1,

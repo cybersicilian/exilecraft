@@ -15,7 +15,7 @@
       "item": "alexscaves:toxic_paste"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     }
   ],
   "recipe_book_tab": "meals",

@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in until its own sprite is drawn by docs/sprite-style.md (#2983, needs-art): then layer0 becomes exile_command:item/spotters_glass.",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/spyglass"
+  }
+}

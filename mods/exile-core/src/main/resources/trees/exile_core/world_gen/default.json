@@ -148,6 +148,16 @@
     "apply": { "density": 0, "chance": 0 }
   },
   {
+    "_comment": "The altitude bands (#1668, gen_ring_biomes.py): the Krummholz is the treeline, a wind-dwarfed spruce now and then over juniper ground.",
+    "select": { "names": [ "exile_wilderness:krummholz" ] },
+    "apply": { "species": "spruce", "density": "noise() * 0.1", "chance": 0.06 }
+  },
+  {
+    "_comment": "Above the treeline (#1668): the Alpine Tundra and the Summit Scree grow no trees.",
+    "select": { "names": [ "exile_wilderness:alpine_tundra", "exile_wilderness:summit_scree" ] },
+    "apply": { "density": 0, "chance": 0 }
+  },
+  {
     "_comment": "The redwood grove's young and mature redwoods (#1374; Ian's split by size, #71), at the grove's old mix of two young to one mature (redwood_young placed 2 a chunk, redwood_mature 1). Its great and elder redwoods stay Exile Wilderness' own features in the biome.",
     "select": { "names": [ "exile_wilderness:redwood_grove" ] },
     "apply": { "species": { "random": { "exile_core:redwood": 2, "exile_core:mature_redwood": 1 } }, "density": "noise() * 0.6", "chance": 0.9 }

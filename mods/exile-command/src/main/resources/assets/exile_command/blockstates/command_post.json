@@ -1,1 +1,4 @@
-{ "variants": { "": { "model": "exile_command:block/command_post" } } }
+{ "variants": {
+  "spotter=false": { "model": "exile_command:block/command_post" },
+  "spotter=true": { "model": "exile_command:block/command_post" }
+} }

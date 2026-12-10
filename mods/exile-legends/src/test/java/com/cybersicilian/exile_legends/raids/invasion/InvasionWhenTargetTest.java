@@ -68,4 +68,29 @@ class InvasionWhenTargetTest {
         assertEquals(RaidTarget.STORES, shipped("gleaning").target());
         assertEquals(RaidTarget.PLAYERS, shipped("storm_night").target());
     }
+
+    /** Act 8's Eclipse and Act 9's Engine Crews (#2287): both rosters load, with an unlock, waves and a leader. */
+    @Test
+    void theEclipseHuntsByDayAndTheEngineCrewsRaidAtAct9() throws java.io.IOException {
+        InvasionDefinition eclipse = shipped("eclipse");
+        assertEquals("killed/minecraft:ender_dragon", eclipse.unlock(), "after the Seal breaks");
+        assertEquals(InvasionDefinition.When.DAY, eclipse.when());
+        assertEquals(RaidTarget.PLAYERS, eclipse.target(), "a hunt, not a siege");
+        assertEquals("starborn", eclipse.variant(), "every one of them Starborn");
+        assertEquals(0.1, eclipse.chance(), 1e-9, "one day in ten");
+        InvasionDefinition.Leader starfallen = eclipse.leader().orElseThrow();
+        assertEquals(InvasionDefinition.Verb.CRATER, starfallen.verb());
+        assertEquals(eclipse.waves().size() - 1, starfallen.wave());
+        assertTrue(eclipse.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.entity().contains("zombie")
+                || g.entity().contains("skeleton")), "nothing that burns by day");
+        InvasionDefinition crews = shipped("engine_crews");
+        assertEquals("boss/sapper_leviathan", crews.unlock(), "Act 9, once the first war engine falls");
+        assertEquals(InvasionDefinition.When.NIGHT, crews.when());
+        assertEquals("", crews.variant());
+        assertTrue(crews.leader().isPresent());
+        assertTrue(crews.roles().containsAll(java.util.Set.of(com.cybersicilian.exile.rules.defence.RaidRole.BREACHER,
+                com.cybersicilian.exile.rules.defence.RaidRole.CLIMBER, com.cybersicilian.exile.rules.defence.RaidRole.FLIER)),
+                "goad-hands breach, riggers climb, merlins fly");
+        assertEquals("", InvasionDefinition.parse("a:b", json("{" + WAVES + "}")).variant(), "no variant by default");
+    }
 }

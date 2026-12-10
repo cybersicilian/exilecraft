@@ -41,6 +41,13 @@ public final class CommandRegistries {
     public static final DeferredItem<BlockItem> COMMAND_POST_ITEM =
             ITEMS.register("command_post", () -> new BlockItem(COMMAND_POST.get(), new Item.Properties()));
 
+    /**
+     * The spotter's glass (#2983, Act 8; the Starfall Muster's drop): fitted to a command post, its view can mark a spot
+     * that every fire control in range shells.
+     */
+    public static final DeferredItem<Item> SPOTTERS_GLASS = ITEMS.register("spotters_glass",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
     /** How far the alarm bell's toll carries (blocks): across a town. */
     public static final float TOLL_RANGE = 96;
     /** The alarm bell (#1922): hung on a wall, rung by hand, arrow, wire or a guard, it calls the town to arms. */

@@ -23,7 +23,8 @@
     "exile_frontier:above_the_sky/ward_torch",
     "exile_frontier:above_the_sky/sapper_leviathan",
     "exile_frontier:above_the_sky/crane_foreman",
-    "exile_frontier:above_the_sky/iron_harrier"
+    "exile_frontier:above_the_sky/iron_harrier",
+    "exile_frontier:above_the_sky/engine_crews"
   ],
   "required": [
     "exile_frontier:above_the_sky/dragons_breath",

@@ -1,0 +1,82 @@
+package com.cybersicilian.exile_core.crafting;
+
+import com.cybersicilian.exile.rules.recipes.IdPatterns;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+/**
+ * Workings that come off a station only under the night sky, or only under a phase of the moon (the observatory,
+ * docs/crafting-stations.md § Arcana, #2904), from {@code data/<ns>/exile/sky_workings/*.json}:
+ * <pre>{ "recipes": ["ars_nouveau:archmage_book_upgrade"], "night": true, "moon_phases": [0, 1, 7] }</pre>
+ * Night is the sun over the station ({@link LocalSky#nightAt}: the place's own sun under the globe's sky). A phase is
+ * vanilla's moon phase (0 full, 4 new); a phase rule is a night rule too, since the moon is read off the night sky.
+ * By day, or under the wrong moon, the work is refused with the {@code TIME} mark. Recipes are ids or globs
+ * ({@link IdPatterns}); the first rule naming a recipe wins. Any station reads it; the Arcana bench is the one whose
+ * recipes are named.
+ */
+public final class SkyWorkings extends SimpleJsonResourceReloadListener {
+    public static final SkyWorkings INSTANCE = new SkyWorkings();
+
+    /** One rule: night only, and if {@code phases} is not empty, only under one of those moon phases. */
+    public record Rule(boolean night, Set<Integer> phases, IdPatterns recipes) {
+        public Rule(boolean night, Set<Integer> phases) { this(night, phases, IdPatterns.NONE); }
+
+        /** Whether the sky over {@code pos} lets the working come off now. */
+        public boolean holds(ServerLevel level, BlockPos pos) {
+            if ((night || !phases.isEmpty()) && !LocalSky.nightAt(level, pos)) return false;
+            return phases.isEmpty() || phases.contains(level.getMoonPhase());
+        }
+    }
+
+    private final List<Rule> rules = new ArrayList<>();
+
+    private SkyWorkings() { super(new Gson(), "exile/sky_workings"); }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        rules.clear();
+        files.forEach((file, json) -> {
+            try {
+                JsonObject o = json.getAsJsonObject();
+                List<String> ids = new ArrayList<>();
+                GsonHelper.getAsJsonArray(o, "recipes").forEach(r -> ids.add(r.getAsString()));
+                Set<Integer> phases = new TreeSet<>();
+                if (o.has("moon_phases")) GsonHelper.getAsJsonArray(o, "moon_phases").forEach(p -> phases.add(Math.floorMod(p.getAsInt(), 8)));
+                rules.add(new Rule(GsonHelper.getAsBoolean(o, "night", false), Set.copyOf(phases), new IdPatterns(ids)));
+            } catch (RuntimeException ex) {
+                ExileCore.LOGGER.error("Bad sky working file {}: {}", file, ex.getMessage());
+            }
+        });
+        ExileCore.LOGGER.info("Exile Core: {} sky working rules", rules.size());
+    }
+
+    /** The rule naming this recipe, or null. */
+    @Nullable
+    public Rule rule(ResourceLocation recipe) {
+        String id = recipe.toString();
+        for (Rule r : rules) if (r.recipes().matches(id)) return r;
+        return null;
+    }
+
+    /** Whether {@code recipe} may come off at {@code pos} now: true when no rule names it. */
+    public boolean allows(ServerLevel level, BlockPos pos, ResourceLocation recipe) {
+        Rule r = rule(recipe);
+        return r == null || r.holds(level, pos);
+    }
+}

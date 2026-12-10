@@ -8,7 +8,7 @@
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     }
   ],
   "result": {

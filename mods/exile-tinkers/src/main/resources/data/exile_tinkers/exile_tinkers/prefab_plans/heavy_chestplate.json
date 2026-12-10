@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:heavy_chestplate",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "c:ingots/lead"
+    },
+    {
+      "tag": "c:ingots/lead"
+    },
+    {
+      "tag": "c:ingots/lead"
+    }
+  ]
+}

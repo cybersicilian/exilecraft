@@ -54,6 +54,22 @@ public final class CoreTurrets {
         return true;
     }
 
+    /** How long a spotter's call is shelled (#2983): a big cannon's few shots, then the spotter calls again. */
+    public static final int FIRE_MISSION = 20 * 20;
+
+    /**
+     * A spotter's call (#2983): every Core fire control within a cannon's range of {@code spot} shells it for
+     * {@link #FIRE_MISSION} ticks. How many took the call (none without Core, or with no cannon that reaches).
+     */
+    public static int shell(ServerLevel level, net.minecraft.world.phys.Vec3 spot) {
+        if (!present()) return 0;
+        int n = 0;
+        for (BlockPos p : near(level, BlockPos.containing(spot), (int) Turrets.CANNON.range() + 2)) {
+            if (level.getBlockEntity(p) instanceof com.cybersicilian.exile_core.defense.TurretBlockEntity be && be.call(spot, FIRE_MISSION)) n++;
+        }
+        return n;
+    }
+
     /** The Core turrets among the loaded block entities within {@code range} of {@code center}, in chunk order. */
     public static List<BlockPos> near(ServerLevel level, BlockPos center, int range) {
         List<BlockPos> out = new ArrayList<>();

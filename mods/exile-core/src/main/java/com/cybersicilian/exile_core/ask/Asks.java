@@ -2,16 +2,23 @@ package com.cybersicilian.exile_core.ask;
 
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.company.CompanyConfig;
+import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Marks;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Every quest giver's asks in one place (#2490 M4, {@link Ask}). Each system that asks things of players (Legends'
@@ -103,6 +110,31 @@ public final class Asks {
         long day = WorldCalendar.today(player.server);
         for (Source s : SOURCES) {
             for (Ask a : s.of(player, giver)) if (a.stands(day) && !s.canHandIn(player, a)) s.take(player, giver, a);
+        }
+    }
+
+    /**
+     * Who an ask of {@code kind} met or advanced by {@code player} at {@code at} credits (#1847, {@link Ask#share}):
+     * {@code player} and their party's members within the party's share range for a shared kind (bounties, hunts,
+     * undertakings, clears), else {@code player} alone; {@code player} first. Every source credits through this.
+     */
+    public static List<ServerPlayer> credited(ServerPlayer player, Ask.Kind kind, Vec3 at) {
+        return Ask.share(kind) == Ask.Share.PARTY ? Fellows.partyNear(player, at, CompanyConfig.shareRange()) : List.of(player);
+    }
+
+    /**
+     * One more towards every promised errand of {@code kind} that {@code counts} takes (a hunt's head, a place
+     * cleared), for each character {@link #credited} names: a party's members each count their own promise.
+     */
+    public static void advance(ServerPlayer player, Ask.Kind kind, Vec3 at, Predicate<Ask> counts) {
+        Errands book = Errands.get(player.server);
+        long today = WorldCalendar.today(player.server);
+        for (ServerPlayer p : credited(player, kind, at)) {
+            UUID who = Characters.id(p);
+            for (Map.Entry<String, Errands.Promise> e : book.promises(who).entrySet()) {
+                Ask a = e.getValue().ask();
+                if (a.kind() == kind && a.stands(today) && counts.test(a)) book.count(who, e.getKey(), 1);
+            }
         }
     }
 

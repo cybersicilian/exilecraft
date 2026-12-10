@@ -379,7 +379,7 @@ bands from that force (below).
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |
-| Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
+| Starfall Muster | Spotter's glass (its drop waits on this roster, #557) | Fitted to the Command Post: mark a spot and every fire control in range shells it (written, not compiled, #2983) | |
 | The Eclipse | Open: Resonant motes were dropped (Ian, 2026-12-05, #533 call 2) | | |
 | ~~Hangar crews~~ (struck, #533 call 4) | | | |
 | Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
@@ -503,8 +503,12 @@ Each of the three shows its how-to card, standing by it, the first time you look
   compiled (#2980): `defense/PitchArrowItem`, an `ArrowItem` in `#minecraft:arrows` that leaves bow, dispenser or turret
   alight as a Flame bow's arrow does, so vanilla's arrow sets what it hits burning for 5 s.
 - **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
-- **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
-  in range shells it.
+- **Spotter's glass** (Act 8, Exile Command). Fitted to a post: mark a spot in the view and every fire control
+  in range shells it. Written, not compiled (#2983): used on a command post, the glass fits it (`CommandPostBlock.SPOTTER`;
+  broken, the post gives it back). The prep list's pegs then hold the glass: click it, then a spot the post sees, and
+  every Core fire control within a cannon's range (48) of the spot lays its cannon on it and fires for 20 s
+  (`TurretBlockEntity.call`, `CoreTurrets.shell`); no sight line of its own is needed. It drops from the Starfall
+  Muster once that roster is written (#557).
 
 And one view (built, #1908): the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
 fails each role the herald named: soft blocks for breachers, faces with no lip for climbers, shallow foundations for

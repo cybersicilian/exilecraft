@@ -159,6 +159,7 @@ public final class CraftingRegistry {
         RoleMaterials.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SkyWorkings.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_core.crafting.tier.StationLadders.INSTANCE));
         if (FMLEnvironment.dist == Dist.CLIENT) CraftingClient.init(modBus);
     }

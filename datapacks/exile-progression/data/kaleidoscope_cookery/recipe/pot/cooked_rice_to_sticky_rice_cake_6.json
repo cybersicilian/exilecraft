@@ -1,22 +1,22 @@
 {
   "ingredients": [
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     }
   ],
   "result": {

@@ -28,6 +28,11 @@ public final class StationTiers {
     static final int KEEP_TICKS = 40;
     /** The part kind a formed machine beside a station counts as: {@code formed:<multiblock id>} (#2396). */
     public static final String FORMED = "formed:";
+    /**
+     * The part kind of the open sky over a station (the observatory, Arcana tier 4, #2904): full sky light just above it,
+     * so a glass roof or skylight counts and a stone or wooden one doesn't. Any ladder may name it.
+     */
+    public static final String OPEN_SKY = "open_sky";
 
     /**
      * A station's reading: its ladder, the highest tier its block can reach, the tier its room carries now, and the
@@ -105,13 +110,14 @@ public final class StationTiers {
     }
 
     /**
-     * The part kinds touching the station at {@code pos}: its room's, by a workshop scan of the ladder's domain, and the
-     * formed machines beside it. What a tier's {@code parts} are checked against (the station panel names the missing).
+     * The part kinds touching the station at {@code pos}: its room's, by a workshop scan of the ladder's domain, the
+     * formed machines beside it, and {@link #OPEN_SKY} when the sky is open over it. What a tier's {@code parts} are checked against (the station panel names the missing).
      */
     public static java.util.Set<String> kinds(Level level, BlockPos pos, StationLadder ladder) {
         Workshop.Layout room = WorkshopScanner.room(level, pos, ladder.domain());
         java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
         kinds.addAll(formedBeside(level, pos));
+        if (level.canSeeSky(pos.above())) kinds.add(OPEN_SKY);
         for (int r = 1; r <= ladder.top(); r++) {
             for (String part : ladder.tier(r).parts()) if (counted(room, part)) kinds.add(part);
         }

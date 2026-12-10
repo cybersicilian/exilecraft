@@ -1,0 +1,9 @@
+{
+  "_note": "A working under a full or gibbous moon (vanilla phases 0, 1 and 7: three nights in eight), at night over the bench (#2904; crafting/SkyWorkings). Agent default: the end crystal, a star's light caught in glass (ender, Act 8).",
+  "recipes": [
+    "minecraft:end_crystal",
+    "tconstruct:common/glass/vanilla/end_crystal"
+  ],
+  "night": true,
+  "moon_phases": [0, 1, 7]
+}

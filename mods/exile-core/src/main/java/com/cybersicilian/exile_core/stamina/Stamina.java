@@ -183,6 +183,7 @@ public final class Stamina {
         boolean enough = value >= cost;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
+        com.cybersicilian.exile_core.vitals.Crystals.spent(player, value - meter.value);   // charges a carried Stamina Shard
         if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {
             com.cybersicilian.exile_core.data.ActXpTable.award(player, com.cybersicilian.exile_core.skills.Senses.WINDED, null, 0);   // Self Awareness
             if (ExileSkills.has(player, LAST_RESERVES) && lastReservesToday(player)) meter.value = max(player) * RESERVE_SHARE;

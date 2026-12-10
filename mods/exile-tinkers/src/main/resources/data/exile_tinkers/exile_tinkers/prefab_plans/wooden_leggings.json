@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:wooden_leggings",
+  "act": 0,
+  "skill": "construction",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    }
+  ]
+}

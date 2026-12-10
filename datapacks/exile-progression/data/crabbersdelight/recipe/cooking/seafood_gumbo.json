@@ -16,7 +16,7 @@
       "tag": "c:foods/onion"
     },
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     },
     {
       "item": "minecraft:porkchop"

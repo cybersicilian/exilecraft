@@ -6,7 +6,7 @@
       "type": "fluid_stack"
     },
     {
-      "tag": "c:dusts/sodium_chloride"
+      "tag": "c:dusts/salt"
     },
     {
       "item": "minecraft:wheat"

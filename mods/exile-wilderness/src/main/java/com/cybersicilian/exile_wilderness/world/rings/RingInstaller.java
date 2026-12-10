@@ -118,7 +118,12 @@ public final class RingInstaller {
             rings.setSea(sea);
             double sphere = RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             Map<String, Holder<Biome>> laid = privileged(server, biomes, rings, sphere);
-            rings.setLike(likes(biomes, json, rings, laid.values()));
+            AltitudeBands bands = AltitudeBands.parse(json.has("altitude_bands") ? json.getAsJsonObject("altitude_bands")
+                    : null, id -> one(biomes, id, rings));
+            rings.setBands(bands);
+            List<Holder<Biome>> placed = new ArrayList<>(laid.values()); // laid by a place or a band: never shared
+            bands.bands().forEach(b -> placed.add(b.biome()));
+            rings.setLike(likes(biomes, json, rings, placed));
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     sphere,
@@ -195,6 +200,14 @@ public final class RingInstaller {
         rings.delegate().possibleBiomes().forEach(h -> h.unwrapKey().ifPresent(k -> ids.add(k.location().toString())));
         ids.sort(null);
         return ((seed * 31 + config.hashCode()) * 31 + ids.hashCode()) * 31 + RingCells.GEOMETRY;
+    }
+
+    /** One biome id's holder when the climate map has it, else null (warned, as {@link #resolve} does). */
+    private static Holder<Biome> one(Registry<Biome> biomes, String id, RingBiomeSource source) {
+        JsonArray ids = new JsonArray();
+        ids.add(id);
+        List<Holder<Biome>> h = resolve(biomes, ids, source);
+        return h.isEmpty() ? null : h.get(0);
     }
 
     /** Ids and #tags; a biome the climate map can't produce (a mod not installed, say) is skipped with a warning. */

@@ -85,7 +85,11 @@ public final class Prefabs {
      * with.
      */
     public static final List<Set> SETS = List.of(
-            Set.full("divine", ResourceLocation.fromNamespaceAndPath("immersive_armors", "divine")),
+            Set.full("divine", immersive("divine")),
+            // Immersive Armors' Wither, Warrior, Heavy and Wooden sets (#3018, tools/gen_immersive_armors_prefabs.py):
+            // Withering, Raging on armour (RagingPlate), Immovable and Arrow-catching
+            Set.full("wither", immersive("wither")), Set.full("warrior", immersive("warrior")),
+            Set.full("heavy", immersive("heavy")), Set.full("wooden", immersive("wooden")),
             Set.full("fur", null),
             Set.worn("bloomwrap", "hexalia", prefixed("bloomwrap", slots("hat", "robes", "leggings", "boots"))),
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),
@@ -229,6 +233,11 @@ public final class Prefabs {
     private static Set iaf(String set, String pattern, String look) {
         return new Set(set, Stream.of(ModifiableArmorMaterial.ARMOR_TYPES).map(t -> new Piece(
                 pattern.formatted(t.getName()), t, iafId(look.formatted(t.getName())))).toList());
+    }
+
+    /** An Immersive Armors set's look, {@code immersive_armors:<set>} (look/Looks, compat/immersive). */
+    private static ResourceLocation immersive(String set) {
+        return ResourceLocation.fromNamespaceAndPath("immersive_armors", set);
     }
 
     private static ResourceLocation iafId(String path) {

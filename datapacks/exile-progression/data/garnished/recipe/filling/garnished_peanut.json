@@ -5,7 +5,7 @@
         "item": "garnished:ungarnished_peanut"
       },
       {
-        "item": "expandeddelight:peanut"
+        "tag": "c:crops/peanut"
       }
     ],
     {

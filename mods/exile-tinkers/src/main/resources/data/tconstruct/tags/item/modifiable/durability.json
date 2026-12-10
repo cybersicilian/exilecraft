@@ -216,6 +216,22 @@
     "exile_tinkers:wire_cutters",
     "exile_tinkers:chisel",
     "exile_tinkers:screwdriver",
-    "exile_tinkers:soft_mallet"
+    "exile_tinkers:soft_mallet",
+    "exile_tinkers:wither_helmet",
+    "exile_tinkers:wither_chestplate",
+    "exile_tinkers:wither_leggings",
+    "exile_tinkers:wither_boots",
+    "exile_tinkers:warrior_helmet",
+    "exile_tinkers:warrior_chestplate",
+    "exile_tinkers:warrior_leggings",
+    "exile_tinkers:warrior_boots",
+    "exile_tinkers:heavy_helmet",
+    "exile_tinkers:heavy_chestplate",
+    "exile_tinkers:heavy_leggings",
+    "exile_tinkers:heavy_boots",
+    "exile_tinkers:wooden_helmet",
+    "exile_tinkers:wooden_chestplate",
+    "exile_tinkers:wooden_leggings",
+    "exile_tinkers:wooden_boots"
   ]
 }

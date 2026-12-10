@@ -9,7 +9,7 @@
       "item": "ae2:smooth_sky_stone_block"
     },
     "b": {
-      "item": "ae2:fluix_crystal"
+      "tag": "c:gems/fluix"
     },
     "c": {
       "item": "ae2:engineering_processor"

@@ -1,0 +1,78 @@
+{
+ "model": "gleam_shard",
+ "fps": 20,
+ "springs": {},
+ "clips": {
+  "flight": {
+   "loop": true,
+   "length": 1.0,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "shard_spin": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.25,
+     "ease": "linear",
+     "pose": {
+      "shard_spin": {
+       "rotation": [
+        0,
+        0,
+        90.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "linear",
+     "pose": {
+      "shard_spin": {
+       "rotation": [
+        0,
+        0,
+        180.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.75,
+     "ease": "linear",
+     "pose": {
+      "shard_spin": {
+       "rotation": [
+        0,
+        0,
+        270.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "linear",
+     "pose": {
+      "shard_spin": {
+       "rotation": [
+        0,
+        0,
+        360.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

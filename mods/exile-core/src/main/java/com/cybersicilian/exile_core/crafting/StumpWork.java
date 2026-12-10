@@ -188,6 +188,10 @@ final class StumpWork {
         if (target.isEmpty() || m == null || !m.holder().id().equals(target.get().id())) return false;
         CraftingStumpBlockEntity.Layout layout = m.layout();
         RecipeHolder<CraftingRecipe> h = m.holder();
+        if (!stump.underItsSky(h)) {   // a night or moon working waits for its sky (#2904)
+            who.cue(p -> Cue.no(p, pos(), Why.TIME));
+            return false;
+        }
         if (m.fit() != null) {
             if (m.fit().self()) return false;   // an upgrade in place is a player's to make
             if (!TrayWork.workerStroke(stump, m.fit())) return true;   // a stroke of the work, the set not done yet

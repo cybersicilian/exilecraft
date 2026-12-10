@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "seat": "starwatch",
     "salt": 1701405841,
     "inner_radius": 3400,
     "outer_radius": 5000,

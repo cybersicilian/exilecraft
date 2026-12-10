@@ -8,13 +8,13 @@
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
-      "item": "farmersdelight:raw_pasta"
+      "tag": "c:foods/pasta"
     },
     {
       "item": "minecraft:egg"
     },
     {
-      "item": "farm_and_charm:lettuce"
+      "tag": "c:crops/lettuce"
     }
   ],
   "result": {

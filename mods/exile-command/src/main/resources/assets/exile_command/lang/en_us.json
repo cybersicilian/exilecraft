@@ -1,5 +1,6 @@
 {
   "block.exile_command.command_post": "Command Post",
+  "item.exile_command.spotters_glass": "Spotter's Glass",
   "screen.exile_command.tactical": "Command Post",
   "screen.exile_command.selected": "%s selected, %s in sight",
   "screen.exile_command.help": "Drag: select  Right-click: move/attack (shift queues)  A: attack-move  P: patrol  V: stance  H: hold  R: release",
@@ -140,6 +141,8 @@
   "prep.exile_command.peg.battle": "Battle: rings the bell nearest the post. Townsfolk and workers shelter, guards hold the bell or the rally point, menders skip gaps near foes, haulers fetch nothing loose",
   "prep.exile_command.peg.rally": "Rally point: click here, then the ground or a roof (a roofed room shelters the townsfolk). Right-click takes it up",
   "prep.exile_command.placing_rally": "Click the ground or a roof for the rally point (right-click or Esc cancels)",
+  "prep.exile_command.peg.spotter": "Spotter's glass: click here, then a spot the post sees. Every fire control within a cannon's range shells it for 20 seconds",
+  "prep.exile_command.placing_fire": "Click the spot to shell (right-click or Esc cancels)",
   "prep.exile_command.heralded": "A herald named this town: they come tomorrow night",
   "prep.exile_command.against": "Against: %s",
   "prep.exile_command.look": "Click to look at the %s side",

@@ -18,7 +18,7 @@
       "item": "minecraft:carrot"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     }
   ],
   "recipe_book_tab": "meals",

@@ -146,6 +146,17 @@ public final class InvasionSpawner {
         return m;
     }
 
+    /**
+     * Makes an invader the mob variant its invasion names (the Eclipse's Starborn, #2287): Exile Core's rule by name,
+     * its traits rolled, a band up and a glow if the rule says. Invaders spawn as events, which the variant rules
+     * never touch on their own. No variant, or one the data doesn't hold: left as it is.
+     */
+    static void variant(ServerLevel level, Mob m, String variant) {
+        if (variant.isEmpty()) return;
+        com.cybersicilian.exile_core.variant.VariantRules.INSTANCE.named(variant)
+                .ifPresent(r -> com.cybersicilian.exile_core.variant.MobTraits.apply(m, r, level));
+    }
+
     /** Makes a mob an invader of {@code run}: kept, tagged, after townsfolk too. */
     private static void enlist(Mob m, java.util.UUID run) {
         m.setPersistenceRequired();

@@ -72,6 +72,9 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     private final PartState parts = new PartState(7).rest(PITCH, 0.5f);
     private long last = Long.MIN_VALUE / 2;
     private Settings settings = Settings.DEFAULT;
+    /** A spot a spotter called fire on (#2983), shelled until {@link #calledUntil}; not saved, a fire mission is short. */
+    @javax.annotation.Nullable private Vec3 called;
+    private long calledUntil;
 
     public TurretBlockEntity(BlockPos pos, BlockState state) {
         super(DefenseRegistry.TURRET_BE.get(), pos, state);
@@ -134,6 +137,23 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         return getBlockState().getBlock() instanceof TurretBlock t ? t.launcher() : null;
     }
 
+    /**
+     * A spotter's call (#2983): fire control shells {@code spot} for {@code ticks}, in place of picking a target, as long
+     * as its cannon can reach it. Only fire control takes a call (the arrow turret shoots what it sees); a turret standing
+     * down, with no cannon on it, or out of range of the spot refuses. No sight line is needed: the spotter sees for it.
+     */
+    public boolean call(Vec3 spot, int ticks) {
+        if (!(level instanceof ServerLevel server) || settings.stoodDown()) return false;
+        Launcher launcher = launcher();
+        if (!(launcher instanceof CannonFireControl)) return false;
+        Vec3 muzzle = launcher.muzzle(server, worldPosition);
+        Turrets.Profile p = launcher.profile();
+        if (muzzle == null || spot.distanceToSqr(muzzle) > p.range() * p.range() || aimAt(muzzle, spot, p) == null) return false;
+        called = spot;
+        calledUntil = server.getGameTime() + ticks;
+        return true;
+    }
+
     static void serverTick(net.minecraft.world.level.Level lvl, BlockPos pos, BlockState state, TurretBlockEntity be) {
         if (lvl instanceof ServerLevel level) be.tick(level, pos);
     }
@@ -154,8 +174,9 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
             launcher.idle(level, pos);
             return;
         }
-        LivingEntity target = target(level, muzzle, p.range(), settings.priority());
-        Turrets.Aim aim = target == null ? null : aimAt(muzzle, target, p);
+        if (called != null && now >= calledUntil) called = null;
+        LivingEntity target = called != null ? null : target(level, muzzle, p.range(), settings.priority());
+        Turrets.Aim aim = called != null ? aimAt(muzzle, called, p) : target == null ? null : aimAt(muzzle, target, p);
         if (aim == null) {
             launcher.idle(level, pos);
             return;
@@ -169,7 +190,11 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     }
 
     static Turrets.Aim aimAt(Vec3 muzzle, LivingEntity target, Turrets.Profile p) {
-        Vec3 at = target.getBoundingBox().getCenter();
+        return aimAt(muzzle, target.getBoundingBox().getCenter(), p);
+    }
+
+    /** The aim at a point, or {@code null} when the round can't reach it. */
+    static Turrets.Aim aimAt(Vec3 muzzle, Vec3 at, Turrets.Profile p) {
         return Turrets.aim(at.x - muzzle.x, at.y - muzzle.y, at.z - muzzle.z, p.speed(), p.gravity());
     }
 

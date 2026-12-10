@@ -1,14 +1,10 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.ask.Ask;
-import com.cybersicilian.exile_core.ask.Errands;
-import com.cybersicilian.exile_core.calendar.WorldCalendar;
-import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.ask.Asks;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +21,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  * The pests a town's hunt errands name, and the heads counted towards them (2026-12-07). A radiant hunt's target is
  * filled from what is true where the town stands: the monsters that come up in the biome at its centre, so a desert
  * town asks after husks and a swamp town after what crawls out of the swamp. A kill counts for a promised hunt when the
- * player (or their arrow) kills that kind within {@link #RANGE} blocks of the giver's town while the hunt stands.
+ * player (or their arrow) kills that kind within {@link #RANGE} blocks of the giver's town while the hunt stands, and for
+ * each party member near the body on the same hunt (a hunt is shared, #1847).
  */
 final class TownPests {
     /** How near the giver's town, in blocks from its centre, a kill must be to count. */
@@ -70,16 +67,10 @@ final class TownPests {
         if (!(e.getSource().getEntity() instanceof ServerPlayer player)) return;
         if (!(e.getEntity().level() instanceof ServerLevel level)) return;
         String kind = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
-        UUID who = Characters.id(player);
-        Errands book = Errands.get(player.server);
-        long today = WorldCalendar.today(player.server);
-        for (Map.Entry<String, Errands.Promise> p : book.promises(who).entrySet()) {
-            Ask a = p.getValue().ask();
-            if (a.kind() != Ask.Kind.HUNT || !a.want().equals(kind) || !a.stands(today) || a.town() == null) continue;
-            boolean near = SettlementData.get(player.server).town(a.town())
-                    .filter(t -> t.dimension.equals(level.dimension().location().toString()))
-                    .filter(t -> t.center.distToCenterSqr(e.getEntity().position()) <= RANGE * RANGE).isPresent();
-            if (near) book.count(who, p.getKey(), 1);
-        }
+        String dim = level.dimension().location().toString();
+        // a hunt is shared (#1847): the head counts for the killer's party near the body too, each on their own promise
+        Asks.advance(player, Ask.Kind.HUNT, e.getEntity().position(), a -> a.want().equals(kind) && a.town() != null
+                && SettlementData.get(player.server).town(a.town()).filter(t -> t.dimension.equals(dim))
+                        .filter(t -> t.center.distToCenterSqr(e.getEntity().position()) <= RANGE * RANGE).isPresent());
     }
 }
