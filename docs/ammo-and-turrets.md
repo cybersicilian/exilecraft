@@ -71,7 +71,7 @@ neighbours) is general; what it fires is a `Launcher` per `Ammo.Kind`:
 
 | Turret | Kind | Act | Mod | State |
 |---|---|---|---|---|
-| Arrow turret | ARROWS | 1 | Exile Core | Built: fires the arrow item it draws (tipped and spectral arrows keep their effects) |
+| Arrow turret | ARROWS | 1 | Exile Core | Built: fires the arrow item it draws (tipped and spectral arrows keep their effects; pitch arrows fly alight and set the target burning, #2980) |
 | CBC fire control | munitions | 3 | Exile Core, CBC by reflection | Built: aims the mount, powers its firing side, loads it from munitions racks; pack-run check [#477](https://github.com/cybersicilian/exilecraft/issues/477) |
 | Coin turret | coins (`#exile_core:coins/*`) | 3 | Exile Core, shot by Exile Commons | Built (#505): fires the Coin Cannon's shot, each coin spent; Commons installs the shot (`CoinLauncher.install`) and owns the recipe (Coin Cannon, iron, repeater); `CoinTurretGameTest` |
 | Gun turret | BULLETS | 1 | Exile Core with Iron's Arms | [#478](https://github.com/cybersicilian/exilecraft/issues/478): after `claude/gunsmithing` merges, a launcher over Iron's Arms' bullet entity |

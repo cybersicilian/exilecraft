@@ -23,7 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Base defence ({@code docs/ammo-and-turrets.md}): the arrow turret (Act 1, draws arrows from the arrow racks touching
  * it) and CBC fire control (Act 3, lays and fires a Create Big Cannons mount, loading it from munitions racks); and the
  * answers to the raider roles (docs/invasions-and-defense.md, #1907): barbed coping against climbers (Act 2) and the
- * listening drum against sappers (Act 3, from the Undermining's rumble sacs). The bound chest, against thieves, is a
+ * listening drum against sappers (Act 3, from the Undermining's rumble sacs); and the pitch arrow, the arrow turret's fire
+ * round against the Cinder Host (Act 5, from its cinder pitch). The bound chest, against thieves, is a
  * store ({@code StorageRegistry}). ExileCore calls {@link #init} once.
  */
 public final class DefenseRegistry {
@@ -60,6 +61,10 @@ public final class DefenseRegistry {
     public static final DeferredItem<BlockItem> LISTENING_DRUM_ITEM = ITEMS.registerSimpleBlockItem(LISTENING_DRUM);
     /** The Undermining's cave creepers' gas bladder: the listening drum's hide. */
     public static final DeferredItem<Item> RUMBLE_SAC = ITEMS.registerSimpleItem("rumble_sac");
+    /** The Cinder Host's drop (#2980): the tar its blazes and brutes carry, what pitch arrows are dipped in. */
+    public static final DeferredItem<Item> CINDER_PITCH = ITEMS.registerSimpleItem("cinder_pitch");
+    /** The arrow kind's fire round (#2980): it flies alight and sets what it hits burning, from bow, dispenser or turret. */
+    public static final DeferredItem<PitchArrowItem> PITCH_ARROW = ITEMS.registerItem("pitch_arrow", PitchArrowItem::new);
 
     public static final Supplier<BlockEntityType<TurretBlockEntity>> TURRET_BE = BLOCK_ENTITIES.register("turret",
             () -> BlockEntityType.Builder.of(TurretBlockEntity::new, ARROW_TURRET.get(), FIRE_CONTROL.get(), COIN_TURRET.get()).build(null));
@@ -78,7 +83,11 @@ public final class DefenseRegistry {
                 e.accept(LISTENING_DRUM_ITEM);
             }
             if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) e.accept(BARBED_COPING_ITEM);
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(RUMBLE_SAC);
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                e.accept(RUMBLE_SAC);
+                e.accept(CINDER_PITCH);
+            }
+            if (e.getTabKey() == CreativeModeTabs.COMBAT) e.accept(PITCH_ARROW);
         });
         EntityTicks.server(LivingEntity.class, BarbedCopingBlock::onTick);
     }

@@ -4274,6 +4274,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:cinder_pitch",
+      "act": 5,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:coin_turret",
       "act": 3,
       "change": "keep"
@@ -4286,6 +4291,11 @@
     {
       "id": "exile_core:listening_drum",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pitch_arrow",
+      "act": 5,
       "change": "keep"
     },
     {

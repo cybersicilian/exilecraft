@@ -76,9 +76,13 @@ public final class TurretGameTest {
     }
 
     private static StorageBoxBlockEntity rack(GameTestHelper helper, int arrows) {
+        return rack(helper, new ItemStack(Items.ARROW, arrows));
+    }
+
+    private static StorageBoxBlockEntity rack(GameTestHelper helper, ItemStack arrows) {
         helper.setBlock(RACK, StorageRegistry.ARROW_RACK.get());
         StorageBoxBlockEntity rack = (StorageBoxBlockEntity) helper.getBlockEntity(RACK);
-        if (arrows > 0) rack.setItem(0, new ItemStack(Items.ARROW, arrows));
+        if (!arrows.isEmpty()) rack.setItem(0, arrows);
         return rack;
     }
 
@@ -88,6 +92,22 @@ public final class TurretGameTest {
             helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
             StorageBoxBlockEntity rack = rack(helper, 16);
             succeedOnHit(helper, rack, target(helper));
+        });
+    }
+
+    /** Pitch arrows (#2980) leave the turret alight and set what they hit burning: the Cinder Host's answer. */
+    @GameTest(template = "empty", batch = "defense_pitch", timeoutTicks = 400)
+    public static void arrowTurretSetsItsTargetAlightWithPitchArrows(GameTestHelper helper) {
+        armed(helper, TARGET, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+            StorageBoxBlockEntity rack = rack(helper, new ItemStack(DefenseRegistry.PITCH_ARROW.get(), 16));
+            Spider spider = target(helper);
+            helper.succeedWhen(() -> {
+                helper.assertTrue(rack.getItem(0).getCount() < 16, "the turret drew no pitch arrow from the rack: "
+                        + TurretBlockEntity.explain(helper.getLevel(), helper.absolutePos(TURRET)));
+                helper.assertTrue(spider.getRemainingFireTicks() > 0, "the spider was not set alight: " + arrows(helper));
+                disarm(helper);
+            });
         });
     }
 
