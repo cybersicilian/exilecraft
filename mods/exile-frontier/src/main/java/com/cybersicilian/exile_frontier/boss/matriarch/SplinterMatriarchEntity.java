@@ -57,8 +57,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>At half health she {@link MatriarchShatter shatters} into two dozen splinters, each broken a little of her
  * health; in phase two she moves only by shattering ({@link MatriarchSwarm}: shatter-runs, volley II, converge).
- * Until the Dissonance's heart hollows (#13) she is called by her egg or {@code /summon}, and strings her web wherever
- * she stands: pegs go into whatever walls rays from her find, and onto crystal posts where none are near.
+ * The third Discord Heart broken since she last fell calls her to its hollow
+ * ({@link com.cybersicilian.exile_frontier.dissonance.HeartCall}, #3004); until the hollows themselves land (#3003) she
+ * also comes by her egg or {@code /summon}. She strings her web wherever she stands: pegs go into whatever walls rays
+ * from her find, and onto crystal posts where none are near.
  */
 public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, BodyTurn {
     /** Her own particles (boss_particles/splinter_matriarch.json). */
@@ -509,6 +511,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         if (level() instanceof ServerLevel server) {
             web.clear(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
+            com.cybersicilian.exile_frontier.dissonance.HeartCall.fell(server.getServer()); // the hearts count again
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.splinter_matriarch.defeated"), false);

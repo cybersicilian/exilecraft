@@ -154,6 +154,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:shards_and_steam/discord_hearts": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/discord_hearts"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -201,6 +210,9 @@
     ],
     [
       "after:exile_frontier:shards_and_steam/crossbow"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/discord_hearts"
     ]
   ]
 }

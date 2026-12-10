@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "placed=false": {
+      "model": "exile_frontier:block/discord_heart"
+    },
+    "placed=true": {
+      "model": "exile_frontier:block/discord_heart"
+    }
+  }
+}

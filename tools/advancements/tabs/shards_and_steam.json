@@ -528,6 +528,23 @@
         }
       ]
     },
+    "discord_hearts": {
+      "pillar": "explore",
+      "exists": [
+        "exile_frontier:discord_heart"
+      ],
+      "icon": "exile_frontier:discord_heart",
+      "title": "Discord Hearts",
+      "description": "In the Dissonance, follow the sour chiming down into a heart hollow and mine its Discord Heart with a pickaxe. The third heart you break calls the Splinter Matriarch. A heart you set down calls no one.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:discord_heart",
+          "count": 3,
+          "say": "Three Discord Hearts"
+        }
+      ]
+    },
     "matriarch": {
       "pillar": "fight",
       "parent": "steam",
@@ -545,7 +562,8 @@
         "quicksilver",
         "tome",
         "ward_ring",
-        "crossbow"
+        "crossbow",
+        "discord_hearts"
       ],
       "frame": "challenge",
       "exists": [

@@ -1,4 +1,16 @@
 {
+  "block.discord_heart.chime": {
+    "subtitle": "subtitles.exile_frontier.block.discord_heart.chime",
+    "sounds": ["exile_frontier:block/discord_heart/chime_1", "exile_frontier:block/discord_heart/chime_2"]
+  },
+  "block.discord_heart.break": {
+    "subtitle": "subtitles.exile_frontier.block.discord_heart.break",
+    "sounds": ["exile_frontier:block/discord_heart/break_1"]
+  },
+  "block.discord_heart.call": {
+    "subtitle": "subtitles.exile_frontier.block.discord_heart.call",
+    "sounds": ["exile_frontier:block/discord_heart/call_1"]
+  },
   "entity.ooze_regent.squelch": {
     "subtitle": "subtitles.exile_frontier.entity.ooze_regent.squelch",
     "sounds": ["exile_frontier:entity/ooze_regent/squelch_1", "exile_frontier:entity/ooze_regent/squelch_2"]

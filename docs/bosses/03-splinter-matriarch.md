@@ -19,6 +19,11 @@ the hum is loudest. Break enough hearts and the lines go slack, and she comes do
   12 blocks. A world counter (`DiscordHearts`, SavedData) counts hearts broken since she last fell; the third one
   calls her to the hollow it sat in. She arrives 100 ticks later (a rising chord, the hollow's crystals flicker),
   drops from the sky on a silk line and strings her web (the arrival scene, 120 ticks, invulnerable, no attacks).
+  **Built** (#3004): the `discord_heart` block and item (`dissonance/DiscordHeartBlock`, chimes within 12 blocks,
+  drops itself; one a player set down counts for nothing), the counter and the call (`dissonance/HeartCall`, reset by
+  her death), the rising chord, and Act 2's required `discord_hearts` node before `matriarch`. Its sounds are
+  synthesised (`tools/sounds/discord_heart_sounds.py`). Still owed: the hollows that grow the hearts (#3003) and the
+  heart's own block art (it wears the depleted Resonance crystal's texture until then).
 - **The hollow.** A terraced bowl (worldgen structure owned by the Dissonance work in #13): rim 31 blocks across,
   floor 19 across, 14 deep, Dissonance stone. Three terraces 2 blocks wide at +4, +8 and +12 above the floor, so
   melee players can climb to high pegs and ranged players have perches.

@@ -33,7 +33,7 @@ Act 1 counts 16 since its press and brass were split (#1406). Acts 4-7 are in [a
 | Move | **glide**, ride | **cart** | flight | **wheels** |
 | Magic | **petals**, hum, chemist | **brew** | **quicksilver, tome, ward_ring** | **novice**, resonance |
 | Fight | **edge, bound, hunt**, spear, first_kill | **ring_falls**, first_gun, socket | **crossbow, matriarch**, ancient_guardian, raid | **bronze, monument, mossback**, cannon, cumulonimbus, brood_mother |
-| Explore | camp, lore, ruins *(hidden)* | **delve** (a mineshaft or dungeon), meteor, tavern *(hidden)* | **deep_map, heart_of_the_sea**, cave_biomes, islands, mage_tower *(hidden)* | frozen_sea, jungle_temple, magnetic *(hidden)* |
+| Explore | camp, lore, ruins *(hidden)* | **delve** (a mineshaft or dungeon), meteor, tavern *(hidden)* | **deep_map, heart_of_the_sea, discord_hearts**, cave_biomes, islands, mage_tower *(hidden)* | frozen_sea, jungle_temple, magnetic *(hidden)* |
 
 Act 0's Explore and Act 2-3's Settle stay optional on purpose: the first hour's ranging is the whole act, and an
 outpost deed or a mellarium is a long chain (a friendly village with a Scribe; bee genetics) that shouldn't hold an
@@ -75,7 +75,7 @@ act. Act 2's Move (subterranodon flight) and Build (the bit printer) are optiona
 | The caves | **deep_map** | | cave_biomes, flight |
 | The table | **feast** | | deed |
 | The sea | **heart_of_the_sea** | | islands |
-| The boss | **crossbow**, **matriarch** | | ancient_guardian, raid, graft, gravebell, mage_tower |
+| The boss | **crossbow**, **discord_hearts**, **matriarch** | | ancient_guardian, raid, graft, gravebell, mage_tower |
 
 ## Act 3: First Spark, by strand
 
@@ -100,8 +100,9 @@ wire and the item vault became required. The resonance cell's node moved from Ac
 - **Acts 4-10** have their own maps: [acts-4-7.md](acts-4-7.md), [acts-8-10.md](acts-8-10.md).
 - **Fight 3's amethyst broadhead** and **Magic 1-2's Starglass and Shardglass foci** (ladder ○/◐) are owed code or
   art; they get nodes once they exist.
-- **Act 2's Dissonance** (Discord Hearts, #13) is unbuilt; when its items register, a required `exists`-keyed node for
-  the third heart goes before `matriarch`.
+- **Act 2's Dissonance** biome and its heart hollows are unbuilt (#3003). The Discord Heart is registered (#3004), so
+  the required `discord_hearts` node (hold three hearts: the third broken calls her) stands before `matriarch`; until
+  the hollows grow hearts it can't be earned in survival, as `matriarch` couldn't be without her egg.
 - Everything here is compile-checked only; #1372 confirms the new criteria fire at #1251's boot.
 - **Mineshafts and LTAB ruins** need no new node (2026-12-08): Act 1's required `delve` keys on
   `#bettermineshafts:better_mineshafts` and Landfall's hidden `ruins` on the fifteen `create_ltab` ruins, every id
