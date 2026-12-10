@@ -10,7 +10,7 @@
    "the Sift": 25,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 92,
+  "hand_made_bases": 93,
   "graded_by_ring": 807
  },
  "tables": {
@@ -8478,6 +8478,8 @@
     3
    ],
    "changes": [
+    "late fossilslegacy:relic_scrap",
+    "late fossilslegacy:stone_tablet",
     "late minecraft:archer_pottery_sherd",
     "late minecraft:lapis_lazuli",
     "late minecraft:miner_pottery_sherd",
@@ -8488,7 +8490,7 @@
   },
   "minecraft:archaeology/desert_well": {
    "from": "[1.3support]trailandtales_delight-2.40.jar",
-   "base": "mod",
+   "base": "saved base",
    "place": "overworld",
    "kind": "archaeology",
    "tier": 3,
@@ -8504,6 +8506,8 @@
     "cut trailandtales_delight:pottery_cooking_pot",
     "emerald->coin",
     "filler minecraft:stick",
+    "late fossilslegacy:relic_scrap",
+    "late fossilslegacy:stone_tablet",
     "late minecraft:arms_up_pottery_sherd",
     "late minecraft:brewer_pottery_sherd"
    ]
@@ -8574,6 +8578,8 @@
    "changes": [
     "cast->part tconstruct:tool_binding_cast",
     "filler minecraft:dead_bush",
+    "late fossilslegacy:relic_scrap",
+    "late fossilslegacy:stone_tablet",
     "late minecraft:blue_stained_glass_pane",
     "late minecraft:gold_nugget",
     "late minecraft:light_blue_stained_glass_pane",

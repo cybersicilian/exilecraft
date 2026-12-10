@@ -93,6 +93,17 @@
             }
           ],
           "name": "minecraft:suspicious_stew"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "rolls": 1.0,
@@ -195,6 +206,15 @@
             }
           ],
           "name": "minecraft:suspicious_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stone_tablet"
         }
       ],
       "rolls": 1.0,
@@ -297,6 +317,15 @@
             }
           ],
           "name": "minecraft:suspicious_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stone_tablet"
         }
       ],
       "rolls": 1.0,
@@ -398,6 +427,15 @@
             }
           ],
           "name": "minecraft:suspicious_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stone_tablet"
         }
       ],
       "rolls": 1.0,
@@ -500,6 +538,15 @@
             }
           ],
           "name": "minecraft:suspicious_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stone_tablet"
         }
       ],
       "rolls": 1.0,

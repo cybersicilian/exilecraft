@@ -140,6 +140,15 @@
         {
           "name": "minecraft:lead",
           "type": "minecraft:item"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:relic_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stone_tablet"
         }
       ],
       "rolls": 1.0
