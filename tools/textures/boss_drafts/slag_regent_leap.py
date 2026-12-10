@@ -45,27 +45,31 @@ def key(t: float, pose: dict, ease: str = "in_out") -> dict:
 
 # Rotations as tools/textures/geo_preview.py draws them: +X tips a bone's top forward (a hanging arm swings back, so
 # -X raises it in front), -X on a thigh lifts the knee forward, +X on a shin folds the heel back.
-CROUCH = {**legs(-46, 78, -32), "body": {"position": [0, -1, 0]}, "torso": [22, 6, 0], "head": [-22, -4, 0],
+# The legs hang from the root, not from ``body`` (the pelvis), so lowering the pelvis or lifting a thigh past about 50
+# degrees sinks the legs into the belly (#2963). The crouch keeps the pelvis 2 px up on the legs instead (``HIPS``),
+# the ground (``"on"`` the feet) brings the whole furnace down, and the knees come up no higher than 50 degrees.
+HIPS = {"position": [0, 2, 0]}
+CROUCH = {**legs(-46, 78, -32), "body": HIPS, "torso": [22, 6, 0], "head": [-22, -4, 0],
           "right_arm": [-168, -10, 16], "right_forearm": [-40, 0, 0], "maul": [-20, 0, 0], "left_arm": [-42, 0, -28]}
-COIL = {**legs(-54, 88, -34), "body": {"position": [0, -1.5, 0]}, "torso": [28, 8, 0], "head": [-26, -4, 0],
+COIL = {**legs(-50, 84, -34), "body": HIPS, "torso": [28, 8, 0], "head": [-26, -4, 0],
         "right_arm": [-176, -12, 18], "right_forearm": [-46, 0, 0], "maul": [-24, 0, 0], "left_arm": [-50, 0, -32]}
 # The push-off: legs straight, toes down, the whole furnace stretched upright, the maul at the top of its reach.
 PUSH = {**legs(8, 6, 22), "torso": [-6, 0, 0], "head": [-14, 0, 0], "right_arm": [-186, -6, 10],
         "right_forearm": [-22, 0, 0], "maul": [-10, 0, 0], "left_arm": [-64, 0, -40]}
 # The top of the arc: knees tucked, the furnace arched back, the maul cocked behind its head.
-TUCK = {**legs(-62, 74, -12), "torso": [-12, 0, 0], "head": [-8, 0, 0], "right_arm": [-204, -6, 10],
+TUCK = {**legs(-50, 70, -12), "body": HIPS, "torso": [-12, 0, 0], "head": [-8, 0, 0], "right_arm": [-204, -6, 10],
         "right_forearm": [-52, 0, 0], "maul": [-32, 0, 0], "left_arm": [-34, 0, -50]}
-SWING = {**legs(-40, 50, -10), "torso": [12, 0, 0], "head": [4, 0, 0], "right_arm": [-150, -4, 8],
+SWING = {**legs(-40, 50, -10), "body": HIPS, "torso": [12, 0, 0], "head": [4, 0, 0], "right_arm": [-150, -4, 8],
          "right_forearm": [-30, 0, 0], "maul": [-6, 0, 0], "left_arm": [-10, 0, -40]}
 # The landing: the maul driven into the floor ahead, both knees deep, the ladle arm flung back for balance. The head
-# bites 3 px into the floor as it lands, 7 as the body sinks onto it and about 4 while it stays stuck there
+# bites about 4 px into the floor as it lands, 6 as the body sinks onto it and about 4 while it stays stuck there
 # (``anim.py --ground`` reads that as the maul, not the feet, which bear the weight).
-SMASH = {**legs(-56, 86, -30, back=12), "body": {"position": [0, -1.5, 0]}, "torso": [30, 0, 2], "head": [16, 0, 0],
-         "right_arm": [-60, 0, 4], "right_forearm": [-20, 0, 0], "maul": [10, 0, 0], "left_arm": [24, 0, -22]}
-SINK = {**legs(-60, 92, -32, back=12), "body": {"position": [0, -2, 0]}, "torso": [33, 0, 3], "head": [18, 0, 0],
-        "right_arm": [-57, 0, 4], "right_forearm": [-18, 0, 0], "maul": [13, 0, 0], "left_arm": [20, 0, -20]}
-STUCK = {**legs(-50, 80, -30, back=10), "body": {"position": [0, -1.8, 0]}, "torso": [30, 0, 2], "head": [10, 0, 0],
-         "right_arm": [-59, 0, 4], "right_forearm": [-20, 0, 0], "maul": [12, 0, 0], "left_arm": [16, 0, -18]}
+SMASH = {**legs(-48, 80, -32, back=12), "body": HIPS, "torso": [36, 0, 2], "head": [16, 0, 0],
+         "right_arm": [-56, 0, 4], "right_forearm": [-20, 0, 0], "maul": [10, 0, 0], "left_arm": [24, 0, -22]}
+SINK = {**legs(-50, 84, -34, back=12), "body": HIPS, "torso": [39, 0, 3], "head": [18, 0, 0],
+        "right_arm": [-53, 0, 4], "right_forearm": [-18, 0, 0], "maul": [13, 0, 0], "left_arm": [20, 0, -20]}
+STUCK = {**legs(-46, 76, -30, back=10), "body": HIPS, "torso": [36, 0, 2], "head": [10, 0, 0],
+         "right_arm": [-55, 0, 4], "right_forearm": [-20, 0, 0], "maul": [12, 0, 0], "left_arm": [16, 0, -18]}
 # It wrenches the maul out of the floor with a twist of the furnace.
 WRENCH = {**legs(-24, 36, -12, back=6), "torso": [12, 14, 0], "head": [2, 8, 0], "right_arm": [-84, -10, 12],
           "right_forearm": [-42, 0, 0], "maul": [-8, 0, 0], "left_arm": [4, 0, -14]}

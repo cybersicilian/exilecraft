@@ -161,6 +161,10 @@ CRACKS["kaplan"] = {"zones": ["clamp", "hoop_0", "hoop_1", "hoop_2", "mask", "ax
 # self-collision pass (``geo_unclip.py``) and check (``boss_checks.py``) leave out.
 HIDDEN: dict[str, list[str]] = {}
 HIDDEN["iron_harrier"] = ["afterburner", "grapnel"]  # Dissonant's burn; phase two's line, dropped in its own clips
+# The Regent's lazy tongs are one linkage keyed every frame with the maul at its end (slag_regent_arm.py), folded inside
+# the forearm by design: turning any of it clear (unclip turned ``tongs`` 40 degrees through the pummel) parts the
+# tongs from the fist, so they never collide.
+HIDDEN["slag_regent"] = ["tongs"]
 # model: clips the self-collision pass leaves as drafted, where parts are meant to pass through (say why on the line).
 UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
@@ -171,7 +175,8 @@ UNCLIP_SKIP["kaplan"] = {"idle", "walk", "plant", "fell", "axe_stuck", "axe_wren
 for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
     UNCLIP_SKIP.setdefault(_model, set()).update(
         f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
-for _model in ("slag_regent", "foundry_keeper"):
+# Vohr's fallen clips hold both fists on the scythe's haft every frame (hook_haul.py, #2736): the same holds.
+for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
     UNCLIP_SKIP[_model].update({"topple", "downed", "push_up", "prone", "crawl", "lie", "trail", "prone_strike"})
 # model: clip: the bones it plants on the floor, pinned by the self-collision pass (``geo_unclip`` ``pins``, #2961). The
 # wounded gaits are turned clear after all, but only by limbs that carry no planted hand or foot (a coat's tail, a
@@ -232,6 +237,8 @@ SHOTS["iron_harrier"] = ["harrier_bomb"]
 BOSSES["arc_tyrant"] = ["arc_tyrant"]
 CRACKS["arc_tyrant"] = {"zones": ["left_forearm", "right_forearm", "coil"] + [f"crown_seg_{i}" for i in range(8)],
                         "origins": ["chest", "crown"]}
+SHOTS["dread_lich"] = ["cold_skull"]  # the Dread Lich's Cold Skull, homing and swatted out of the air (plan 28)
+SHOTS["dread_queen"] = ["crown_bolt"]  # her Crown Bolt (crown_bolt_rig.py)
 
 
 def retimed(clip: dict, factor: float) -> dict:
