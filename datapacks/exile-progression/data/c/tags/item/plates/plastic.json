@@ -4,6 +4,10 @@
     {
       "id": "tfmg:plastic_sheet",
       "required": false
+    },
+    {
+      "id": "cyberspace:polymer",
+      "required": false
     }
   ]
 }

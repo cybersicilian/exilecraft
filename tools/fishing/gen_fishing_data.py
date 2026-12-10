@@ -17,6 +17,9 @@ town lies in one of Exile Frontier's fishing regions (frontier_waters.json), fro
 fresh fish, the river's, the fish that bite in any fresh water, and Tide's own regional fish whose biome tag falls in
 it (QUEST_REGIONS). quest.json is every such fresh fish plus the sea's. Never a fish of a water above the sea
 (cave, sky, lava, night and storm, void) nor a legendary, so the ask stays in Acts 0-5.
+Other mods' fish data that the Tide fork ships itself (TIDE_SHIPPED: data/<mod>/fishing/fish, for mods in the pack, #1398)
+take their water by folder too, with their legal lengths loading only with their mod; their food rows (raw, and the
+mod's own cooked fish) go to exile/foods/<mod>.json at one of the Tide dish sizes (SHIPPED_FOOD).
 Other mods' fish ported from Tide Extra Compatibility (tools/fishing/port_tide_compat.py, listed in
 tide_compat_ported.json) take their water the same way, by folder, and their legal lengths load only with their own mod;
 their food stays their mod's own.
@@ -38,6 +41,11 @@ TIDE = ROOT / "mods/tide/src/generated-1.21.1/resources/data/tide"
 CORE = ROOT / "mods/exile-core/src/main/resources/data/exile_core"
 OUT = CORE / "tags/item/fishing"
 COMPAT = ROOT / "tools/fishing/tide_compat_ported.json"  # paths under mods/exile-core/src/main/resources/data/
+# Other mods' fish data the Tide fork ships under data/<mod>/: only the mods the pack carries. Vanilla's (data/minecraft)
+# stays out on purpose: cod and the rest must keep biting at Fishing 1.
+TIDE_SHIPPED = ["fishofthieves"]
+# Their food: raw and cooked rows (exile/foods/<mod>.json) at one of DISHES' sizes; cooked = the mod's cooked item id.
+SHIPPED_FOOD = {"fishofthieves": ("cooked_fish", "fishofthieves:cooked_{}")}  # every Fish of Thieves fish is 25-60 cm
 # dish -> (raw kcal, cooked kcal, protein raw/cooked, fat raw/cooked, kitchen seconds); vanilla cod is 200 raw, 300 cooked
 DISHES = {
     "small_cooked_fish": (90, 150, 4, 6, 1, 2, 4),
@@ -79,6 +87,15 @@ def write_food(all_fish):
     foods["tide:fish_slice"] = food(60, 3, 1, "raw", "raw_fish", 0.1)
     foods["tide:cooked_fish_slice"] = food(100, 4, 1, "campfire", "cooked")
     (CORE / "exile/foods/tide.json").write_text(json.dumps(dict(sorted(foods.items())), indent=2) + "\n")
+    for ns, (dish, cooked) in SHIPPED_FOOD.items():
+        rk, ck, rp, cp, rf, cf, _ = DISHES[dish]
+        rows = {}
+        for f in sorted((TIDE.parent / ns / "fishing/fish").glob("*/*.json")):
+            fish = json.loads(f.read_text())["fish"]
+            rows[fish] = food(rk, rp, rf, "raw", "raw_fish", 0.1)
+            rows[cooked.format(fish.split(":", 1)[1])] = food(ck, cp, cf, "campfire", "cooked")
+        (CORE / f"exile/foods/{ns}.json").write_text(json.dumps(dict(sorted(rows.items())), indent=2) + "\n")
+        print(f"foods/{ns}: {len(rows)}")
     (CORE / "exile/kitchen_recipes/tide.json").write_text(json.dumps(kitchen, indent=2) + "\n")
     print(f"foods: {len(foods)}, kitchen dishes: {len(kitchen)}")
 NIGHT = (12000, 24000)
@@ -138,12 +155,13 @@ def main():
     folder_water = {"saltwater": "sea", "underground": "cave", "lava": "lava", "void": "void"}
     sky = set(json.loads((ROOT / "tools/fishing/frontier_waters.json").read_text()).get("sky", {}).get("fish", []))
     ported = [CORE.parent / rel for rel in json.loads(COMPAT.read_text()) if "/fishing/fish/" in rel]
+    ported += [f for ns in TIDE_SHIPPED for f in sorted((TIDE.parent / ns / "fishing/fish").glob("*/*.json"))]
     for f in sorted((TIDE / "fishing/fish").glob("*/*.json")) + ported:
         data = json.loads(f.read_text())
         if f.is_relative_to(TIDE):
             all_fish.add(data["fish"])
         if "size" in data:
-            legal[data["fish"]] = (data["size"]["typical_low_cm"], data.get("associated_mods") or ["tide"])
+            legal[data["fish"]] = (data["size"]["typical_low_cm"], data.get("associated_mods") or [data["fish"].split(":")[0]])
         water = "sky" if data["fish"] in sky else folder_water.get(f.parent.name)
         if water:
             tags[water].append(data["fish"])

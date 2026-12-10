@@ -1,0 +1,192 @@
+{
+  "fishofthieves:ancientscale": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:battlegill": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:cooked_ancientscale": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_battlegill": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_devilfish": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_islehopper": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_plentifin": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_pondie": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_splashtail": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_stormfish": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_wildsplash": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:cooked_wrecker": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fishofthieves:devilfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:islehopper": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:plentifin": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:pondie": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:splashtail": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:stormfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:wildsplash": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "fishofthieves:wrecker": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  }
+}

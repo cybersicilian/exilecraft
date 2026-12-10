@@ -1,0 +1,21 @@
+{
+  "_comment": "Graphite from the pack's carbon (rule 7, #1398): the pack's graphite ingot (#c:ingots/graphite, Create Pantographs' pressed coke dust) spun with string, in place of Cyberspace's own graphite blend, which is cut. Same shape and yield as Cyberspace 5.0.2; the string still takes any cordage (ingredient_roles/cordage.json).",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab",
+    "bb"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:string"
+    },
+    "b": {
+      "tag": "c:ingots/graphite"
+    }
+  },
+  "result": {
+    "id": "cyberspace:graphite_fiber",
+    "count": 4
+  }
+}

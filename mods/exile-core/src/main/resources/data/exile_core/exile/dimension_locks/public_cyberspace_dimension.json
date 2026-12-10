@@ -1,0 +1,6 @@
+{
+  "_comment": "Cyberspace opens at Act 7 (Ian, 2026-11-29; DESIGN-CALLS 'Unledgered mods fitted' call 7, #1398): its Virtual Machine is Act 7 at the engineering bench, and the lock holds the pocket world itself to Act 7 (the Wither act's tab root), however a terminal was come by.",
+  "dimension": "cyberspace:public_cyberspace_dimension",
+  "advancement": "exile_frontier:wither/root",
+  "shows": "minecraft:nether_star"
+}

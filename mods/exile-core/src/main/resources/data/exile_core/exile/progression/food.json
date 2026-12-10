@@ -2986,17 +2986,26 @@
     {
       "id": "createcafe:pomegranate_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:pomegranate_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:pomegranate_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:pomelo_milk_tea",
@@ -12222,8 +12231,7 @@
     {
       "id": "fishofthieves:half_pineapple",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:mango",
@@ -12233,8 +12241,7 @@
     {
       "id": "fishofthieves:pineapple",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:pomegranate",

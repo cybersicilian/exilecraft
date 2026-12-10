@@ -13028,14 +13028,12 @@
     {
       "id": "fishofthieves:crownless_pineapple",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:crownless_ripe_pineapple_block",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:hanging_mango_fruit",
@@ -13085,14 +13083,12 @@
     {
       "id": "fishofthieves:pineapple_crown",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:pineapple_seeds",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:pink_plumeria",
@@ -13179,8 +13175,7 @@
     {
       "id": "fishofthieves:ripe_pineapple_block",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:small_coconut_log",
@@ -13257,8 +13252,7 @@
     {
       "id": "fishofthieves:underripe_pineapple_block",
       "act": 0,
-      "change": "hook",
-      "skill": "farming"
+      "change": "merge"
     },
     {
       "id": "fishofthieves:vertical_banana_leaves",

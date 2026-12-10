@@ -335,6 +335,17 @@
     "table_effect": "warm_belly",
     "variety": "milk_tea"
   },
+  "createcafe:pomegranate_milk_tea": {
+    "calories": 350,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 3,
+    "vitamins": 5,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly",
+    "variety": "milk_tea"
+  },
   "createcafe:pumpkin_milk_tea": {
     "calories": 350,
     "carbs": 12,

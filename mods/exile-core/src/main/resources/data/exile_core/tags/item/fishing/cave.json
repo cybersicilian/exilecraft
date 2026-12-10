@@ -25,6 +25,10 @@
       "required": false
     },
     {
+      "id": "fishofthieves:devilfish",
+      "required": false
+    },
+    {
       "id": "tide:abyss_angler",
       "required": false
     },

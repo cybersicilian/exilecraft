@@ -16058,18 +16058,6 @@
       "required": false
     },
     {
-      "id": "createcafe:pomegranate_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:pomegranate_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:pomegranate_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:pomelo_milk_tea",
       "required": false
     },
@@ -20110,6 +20098,14 @@
       "required": false
     },
     {
+      "id": "cyberspace:graphite_blend",
+      "required": false
+    },
+    {
+      "id": "cyberspace:polymer",
+      "required": false
+    },
+    {
       "id": "cyberspace:virtual_machine",
       "required": false
     },
@@ -24034,6 +24030,26 @@
       "required": false
     },
     {
+      "id": "exile_core:pelt_rug_elephant",
+      "required": false
+    },
+    {
+      "id": "exile_core:pelt_rug_gorilla",
+      "required": false
+    },
+    {
+      "id": "exile_core:pelt_rug_rhinoceros",
+      "required": false
+    },
+    {
+      "id": "exile_core:pelt_rug_snow_leopard",
+      "required": false
+    },
+    {
+      "id": "exile_core:pelt_rug_tiger",
+      "required": false
+    },
+    {
       "id": "exile_core:puff_mushroom_branch",
       "required": false
     },
@@ -25338,6 +25354,14 @@
       "required": false
     },
     {
+      "id": "fishofthieves:crownless_pineapple",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:crownless_ripe_pineapple_block",
+      "required": false
+    },
+    {
       "id": "fishofthieves:dark_oak_fish_plaque",
       "required": false
     },
@@ -25475,6 +25499,10 @@
     },
     {
       "id": "fishofthieves:golden_frame_warped_fish_plaque",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:half_pineapple",
       "required": false
     },
     {
@@ -25674,7 +25702,19 @@
       "required": false
     },
     {
+      "id": "fishofthieves:pineapple",
+      "required": false
+    },
+    {
       "id": "fishofthieves:pineapple_crop",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:pineapple_crown",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:pineapple_seeds",
       "required": false
     },
     {
@@ -25711,6 +25751,10 @@
     },
     {
       "id": "fishofthieves:ripe_banana_cluster_plant",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:ripe_pineapple_block",
       "required": false
     },
     {
@@ -25927,6 +25971,10 @@
     },
     {
       "id": "fishofthieves:underripe_banana_cluster_plant",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:underripe_pineapple_block",
       "required": false
     },
     {

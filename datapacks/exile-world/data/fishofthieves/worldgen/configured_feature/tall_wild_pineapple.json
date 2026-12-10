@@ -1,0 +1,12 @@
+{
+  "_comment": "One pineapple (rule 1, #1398): Fish of Thieves' single ripe wild pineapple is Fruits Delight's wild pineapple, which yields Fruits Delight's pineapple.",
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "fruitsdelight:wild_pineapple"
+      }
+    }
+  }
+}

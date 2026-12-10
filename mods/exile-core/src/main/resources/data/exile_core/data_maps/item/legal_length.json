@@ -234,6 +234,136 @@
       ],
       "value": 30.0
     },
+    "fishofthieves:ancientscale": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 35.0
+    },
+    "fishofthieves:battlegill": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 30.0
+    },
+    "fishofthieves:devilfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 30.0
+    },
+    "fishofthieves:islehopper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 25.0
+    },
+    "fishofthieves:plentifin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 25.0
+    },
+    "fishofthieves:pondie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 30.0
+    },
+    "fishofthieves:splashtail": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 45.0
+    },
+    "fishofthieves:stormfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 45.0
+    },
+    "fishofthieves:wildsplash": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 30.0
+    },
+    "fishofthieves:wrecker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "fishofthieves"
+        }
+      ],
+      "value": 30.0
+    },
     "spawn:angler_fish": {
       "neoforge:conditions": [
         {

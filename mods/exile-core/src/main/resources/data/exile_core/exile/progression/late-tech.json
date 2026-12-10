@@ -3041,11 +3041,8 @@
     },
     {
       "id": "cyberspace:graphite_blend",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "cyberspace:graphite_fiber",
@@ -3106,10 +3103,7 @@
     {
       "id": "cyberspace:polymer",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "cyberspace:polymer_blend",

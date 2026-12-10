@@ -2263,6 +2263,31 @@
       "station": "twilightforest:oak_drying_rack"
     },
     {
+      "id": "exile_core:pelt_rug_elephant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pelt_rug_gorilla",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pelt_rug_rhinoceros",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pelt_rug_snow_leopard",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pelt_rug_tiger",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:pewen_crafting_stump",
       "act": 2,
       "change": "keep"

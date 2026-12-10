@@ -1,0 +1,31 @@
+{
+  "_comment": "One pineapple (rule 1, #1398, as the mango #1314): Fish of Thieves' wild pineapple patches grow Fruits Delight's wild pineapple, which yields Fruits Delight's pineapple. Same patch shape as Fish of Thieves 21.1.3.1 (16 tries, spread 4 by 2); only the plant changes.",
+  "type": "minecraft:flower",
+  "config": {
+    "tries": 16,
+    "xz_spread": 4,
+    "y_spread": 2,
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "fruitsdelight:wild_pineapple"
+            }
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

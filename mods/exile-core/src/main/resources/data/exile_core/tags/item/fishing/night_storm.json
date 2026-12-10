@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "fishofthieves:stormfish",
+      "required": false
+    },
+    {
       "id": "tide:catfish",
       "required": false
     },
