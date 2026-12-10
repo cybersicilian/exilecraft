@@ -22,5 +22,6 @@ public final class RealmInit {
         RealmTrade.init();
         RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
+        RealmPages.init();    // the Ledger's Realm page (#2318)
     }
 }

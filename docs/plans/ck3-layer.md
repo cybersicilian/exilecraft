@@ -31,7 +31,7 @@ in play calls it. **None** = not built.
 | Council, court days, map table | Built once and parked by Ian on 2026-12-02 ([#1927](https://github.com/cybersicilian/exilecraft/issues/1927), [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)) | None | Unparked by Ian on 2026-12-05 (C7) |
 | Secrets and hooks | A plot that struck unseen stays a secret while its plotter lives | Sim | Hooks as leverage are parked with the court |
 | Prestige, piety, renown, lifestyles | — | — | Cut (realm-politics-deepening § CK3 mapped to ours): standing comes from deeds, skills are the game's own |
-| Seeing it | `/legends realm` (who holds the land), rumours, the Chronicle | Run | No page shows a player their house, titles, claims and the plots they know of (C11) |
+| Seeing it | `/legends realm` (who holds the land), rumours, the Chronicle | Run | **Built** (C11, #2318, not yet seen in a client): the Ledger's Realm page (Self chapter) shows the house's people, titles, claims with their source, pacts, grudges both ways, signs of plots on you and your own schemes, as icon rows with plain words on hover |
 
 ## Built (2026-12-05): players in the records
 
