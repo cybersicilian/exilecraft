@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:ignathos_leggings",
+  "act": 3,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:ignathos_hide"
+    },
+    {
+      "item": "monsterexpansion:ignathos_feather"
+    },
+    {
+      "item": "monsterexpansion:ignathos_tail"
+    }
+  ]
+}

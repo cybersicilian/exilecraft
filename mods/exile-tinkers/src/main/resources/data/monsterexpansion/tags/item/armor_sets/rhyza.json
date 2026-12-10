@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_tinkers:rhyza_helmet",
+    "exile_tinkers:rhyza_chestplate",
+    "exile_tinkers:rhyza_leggings",
+    "exile_tinkers:rhyza_boots"
+  ]
+}

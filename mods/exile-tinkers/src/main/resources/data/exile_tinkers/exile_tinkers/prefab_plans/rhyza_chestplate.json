@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:rhyza_chestplate",
+  "act": 8,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rhyza_scale"
+    },
+    {
+      "item": "monsterexpansion:rhyza_fur"
+    },
+    {
+      "item": "monsterexpansion:rhyza_carapace"
+    }
+  ]
+}

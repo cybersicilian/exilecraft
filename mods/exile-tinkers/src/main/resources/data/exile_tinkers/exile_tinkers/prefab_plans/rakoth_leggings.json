@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:rakoth_leggings",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rakoth_underplate"
+    },
+    {
+      "item": "monsterexpansion:rakoth_carapace"
+    },
+    {
+      "item": "monsterexpansion:rakoth_tail"
+    }
+  ]
+}

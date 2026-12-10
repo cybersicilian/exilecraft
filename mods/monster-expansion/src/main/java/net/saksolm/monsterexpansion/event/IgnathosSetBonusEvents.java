@@ -1,23 +1,18 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.saksolm.monsterexpansion.item.armor.MonsterArmorSets;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import java.util.UUID;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
-import net.saksolm.monsterexpansion.item.ModItems;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -76,10 +71,8 @@ public class IgnathosSetBonusEvents {
       }
    }
 
+   /** Every armour slot wears a piece of the set (its tag, so Exile Tinkers' prefab pieces count too, exilecraft #1470). */
    private static boolean isFullSetWorn(Player player) {
-      return player.getItemBySlot(EquipmentSlot.HEAD).is((Item)ModItems.IGNATHOS_HELMET.get())
-         && player.getItemBySlot(EquipmentSlot.CHEST).is((Item)ModItems.IGNATHOS_CHESTPLATE.get())
-         && player.getItemBySlot(EquipmentSlot.LEGS).is((Item)ModItems.IGNATHOS_LEGGINGS.get())
-         && player.getItemBySlot(EquipmentSlot.FEET).is((Item)ModItems.IGNATHOS_BOOTS.get());
+      return MonsterArmorSets.worn(player, MonsterArmorSets.IGNATHOS);
    }
 }

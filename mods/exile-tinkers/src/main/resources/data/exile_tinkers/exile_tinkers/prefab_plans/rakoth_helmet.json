@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:rakoth_helmet",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rakoth_carapace"
+    },
+    {
+      "item": "monsterexpansion:sedimentary_scarp_shell"
+    },
+    {
+      "item": "monsterexpansion:rakoth_horn"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:rhyza_boots",
+  "act": 8,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:boots_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rhyza_scale"
+    },
+    {
+      "item": "monsterexpansion:rhyza_claw"
+    }
+  ]
+}

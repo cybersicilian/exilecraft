@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.saksolm.monsterexpansion.item.armor.MonsterArmorSets;
 import net.minecraft.world.level.Level;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -7,10 +8,8 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
@@ -26,7 +25,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
-import net.saksolm.monsterexpansion.item.ModItems;
 import net.saksolm.monsterexpansion.network.GenericParticlePacket;
 import net.saksolm.monsterexpansion.network.ModNetwork;
 import net.saksolm.monsterexpansion.particles.ModParticles;
@@ -113,14 +111,8 @@ public class LeivekilthSetBonusEvents {
       }
    }
 
+   /** Every armour slot wears a piece of the set (its tag, so Exile Tinkers' prefab pieces count too, exilecraft #1470). */
    public static boolean isFullSetWorn(Player player) {
-      ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-      ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-      ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
-      ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-      return helmet.getItem() == ModItems.LEIVEKILTH_HELMET.get()
-         && chestplate.getItem() == ModItems.LEIVEKILTH_CHESTPLATE.get()
-         && leggings.getItem() == ModItems.LEIVEKILTH_LEGGINGS.get()
-         && boots.getItem() == ModItems.LEIVEKILTH_BOOTS.get();
+      return MonsterArmorSets.worn(player, MonsterArmorSets.LEIVEKILTH);
    }
 }

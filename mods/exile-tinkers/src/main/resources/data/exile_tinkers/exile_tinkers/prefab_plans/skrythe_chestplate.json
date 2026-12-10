@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:skrythe_chestplate",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:skrythe_armorplate"
+    },
+    {
+      "item": "monsterexpansion:skrythe_wing_membrane"
+    },
+    {
+      "item": "monsterexpansion:skrythe_wing_membrane"
+    }
+  ]
+}

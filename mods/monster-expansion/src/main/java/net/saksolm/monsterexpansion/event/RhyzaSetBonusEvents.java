@@ -1,16 +1,13 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraft.world.effect.MobEffect;
+import net.saksolm.monsterexpansion.item.armor.MonsterArmorSets;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.effect.ModEffects;
-import net.saksolm.monsterexpansion.item.ModItems;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -35,14 +32,8 @@ public class RhyzaSetBonusEvents {
       }
    }
 
+   /** Every armour slot wears a piece of the set (its tag, so Exile Tinkers' prefab pieces count too, exilecraft #1470). */
    public static boolean isFullSetWorn(Player player) {
-      ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-      ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-      ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
-      ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-      return helmet.getItem() == ModItems.RHYZA_HELMET.get()
-         && chestplate.getItem() == ModItems.RHYZA_CHESTPLATE.get()
-         && leggings.getItem() == ModItems.RHYZA_LEGGINGS.get()
-         && boots.getItem() == ModItems.RHYZA_BOOTS.get();
+      return MonsterArmorSets.worn(player, MonsterArmorSets.RHYZA);
    }
 }

@@ -1,0 +1,142 @@
+[
+  {
+    "item": "exile_tinkers:skrythe_helmet",
+    "resistances": {
+      "ICE": -3,
+      "FIRE": -1
+    }
+  },
+  {
+    "item": "exile_tinkers:skrythe_chestplate",
+    "resistances": {
+      "ICE": -3,
+      "FIRE": -1
+    }
+  },
+  {
+    "item": "exile_tinkers:skrythe_leggings",
+    "resistances": {
+      "ICE": -3,
+      "FIRE": -1
+    }
+  },
+  {
+    "item": "exile_tinkers:skrythe_boots",
+    "resistances": {
+      "ICE": -3,
+      "FIRE": -1
+    }
+  },
+  {
+    "item": "exile_tinkers:ignathos_helmet",
+    "resistances": {
+      "ICE": -1,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:ignathos_chestplate",
+    "resistances": {
+      "ICE": -1,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:ignathos_leggings",
+    "resistances": {
+      "ICE": -1,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:ignathos_boots",
+    "resistances": {
+      "ICE": -1,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:rakoth_helmet",
+    "resistances": {
+      "ICE": -2,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:rakoth_chestplate",
+    "resistances": {
+      "ICE": -2,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:rakoth_leggings",
+    "resistances": {
+      "ICE": -2,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:rakoth_boots",
+    "resistances": {
+      "ICE": -2,
+      "FIRE": 2
+    }
+  },
+  {
+    "item": "exile_tinkers:leivekilth_helmet",
+    "resistances": {
+      "ICE": 3,
+      "FIRE": -3
+    }
+  },
+  {
+    "item": "exile_tinkers:leivekilth_chestplate",
+    "resistances": {
+      "ICE": 3,
+      "FIRE": -3
+    }
+  },
+  {
+    "item": "exile_tinkers:leivekilth_leggings",
+    "resistances": {
+      "ICE": 3,
+      "FIRE": -3
+    }
+  },
+  {
+    "item": "exile_tinkers:leivekilth_boots",
+    "resistances": {
+      "ICE": 3,
+      "FIRE": -3
+    }
+  },
+  {
+    "item": "exile_tinkers:rhyza_helmet",
+    "resistances": {
+      "ICE": 1,
+      "FIRE": -2
+    }
+  },
+  {
+    "item": "exile_tinkers:rhyza_chestplate",
+    "resistances": {
+      "ICE": 1,
+      "FIRE": -2
+    }
+  },
+  {
+    "item": "exile_tinkers:rhyza_leggings",
+    "resistances": {
+      "ICE": 1,
+      "FIRE": -2
+    }
+  },
+  {
+    "item": "exile_tinkers:rhyza_boots",
+    "resistances": {
+      "ICE": 1,
+      "FIRE": -2
+    }
+  }
+]

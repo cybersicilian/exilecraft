@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:rhyza_helmet",
+  "act": 8,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rhyza_fur"
+    },
+    {
+      "item": "monsterexpansion:rhyza_fur"
+    },
+    {
+      "item": "monsterexpansion:rhyza_scale"
+    }
+  ]
+}

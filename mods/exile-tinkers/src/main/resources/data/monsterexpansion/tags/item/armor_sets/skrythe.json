@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_tinkers:skrythe_helmet",
+    "exile_tinkers:skrythe_chestplate",
+    "exile_tinkers:skrythe_leggings",
+    "exile_tinkers:skrythe_boots"
+  ]
+}

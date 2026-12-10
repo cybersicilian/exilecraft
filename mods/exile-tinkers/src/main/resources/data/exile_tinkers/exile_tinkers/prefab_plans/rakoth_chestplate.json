@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:rakoth_chestplate",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rakoth_carapace"
+    },
+    {
+      "item": "monsterexpansion:rakoth_underplate"
+    },
+    {
+      "item": "monsterexpansion:sedimentary_scarp_shell"
+    }
+  ]
+}

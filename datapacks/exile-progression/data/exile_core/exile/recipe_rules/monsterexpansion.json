@@ -1,9 +1,25 @@
 {
-  "_comment": "Monster Expansion (hunt family, docs/progression/families/hunt.md): vanilla-tier maces and spears are cut for Tinkers' warhammer and spear (rule 6); Hunter's Notes is hidden for the Ledger (rule 4).",
+  "_comment": "#1470 (rule 6, prefabs #1007): Monster Expansion's five armour sets are Exile Tinkers prefabs built on the assembly bench; the Foundry's armour recipes go. The items stay registered: the prefabs wear their models, and the set bonuses read monsterexpansion:armor_sets/<set>. The weapons stay at the Foundry until they are prefabs.",
   "remove": [
-    "monsterexpansion:*_mace",
-    "monsterexpansion:*_spear",
-    "monsterexpansion:guidebook",
-    "monsterexpansion:guidebook_crafting"
+    "monsterexpansion:skrythe_helmet",
+    "monsterexpansion:skrythe_chestplate",
+    "monsterexpansion:skrythe_leggings",
+    "monsterexpansion:skrythe_boots",
+    "monsterexpansion:ignathos_helmet",
+    "monsterexpansion:ignathos_chestplate",
+    "monsterexpansion:ignathos_leggings",
+    "monsterexpansion:ignathos_boots",
+    "monsterexpansion:rakoth_helmet",
+    "monsterexpansion:rakoth_chestplate",
+    "monsterexpansion:rakoth_leggings",
+    "monsterexpansion:rakoth_boots",
+    "monsterexpansion:leivekilth_helmet",
+    "monsterexpansion:leivekilth_chestplate",
+    "monsterexpansion:leivekilth_leggings",
+    "monsterexpansion:leivekilth_boots",
+    "monsterexpansion:rhyza_helmet",
+    "monsterexpansion:rhyza_chestplate",
+    "monsterexpansion:rhyza_leggings",
+    "monsterexpansion:rhyza_boots"
   ]
 }

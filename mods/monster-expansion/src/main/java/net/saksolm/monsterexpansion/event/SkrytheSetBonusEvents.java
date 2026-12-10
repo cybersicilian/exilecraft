@@ -1,23 +1,21 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.saksolm.monsterexpansion.item.armor.MonsterArmorSets;
 import net.minecraft.resources.ResourceLocation;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -28,7 +26,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.custom.effect.ShockwaveEntity;
 import net.saksolm.monsterexpansion.entity.custom.effect.SmashedGroundEffectEntity;
-import net.saksolm.monsterexpansion.item.ModItems;
 import net.saksolm.monsterexpansion.network.GenericParticlePacket;
 import net.saksolm.monsterexpansion.network.ModNetwork;
 import net.saksolm.monsterexpansion.network.ScreenShakePacket;
@@ -100,15 +97,9 @@ public class SkrytheSetBonusEvents {
       }
    }
 
+   /** Every armour slot wears a piece of the set (its tag, so Exile Tinkers' prefab pieces count too, exilecraft #1470). */
    private static boolean isFullSetWorn(Player player) {
-      ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-      ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-      ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
-      ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-      return helmet.getItem() == ModItems.SKRYTHE_HELMET.get()
-         && chestplate.getItem() == ModItems.SKRYTHE_CHESTPLATE.get()
-         && leggings.getItem() == ModItems.SKRYTHE_LEGGINGS.get()
-         && boots.getItem() == ModItems.SKRYTHE_BOOTS.get();
+      return MonsterArmorSets.worn(player, MonsterArmorSets.SKRYTHE);
    }
 
    public static void spawnShockwave(Vec3 spawnPos, float yaw, float pitch, float maxRadius, float damage, int lifetime, Level level, LivingEntity owner) {

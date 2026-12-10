@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:skrythe_boots",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:boots_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:skrythe_armorplate"
+    },
+    {
+      "item": "monsterexpansion:skrythe_armorplate"
+    }
+  ]
+}

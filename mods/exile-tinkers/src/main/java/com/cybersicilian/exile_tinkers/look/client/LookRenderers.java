@@ -61,6 +61,7 @@ public final class LookRenderers {
                 register("immersive_armors", com.cybersicilian.exile_tinkers.compat.immersive.ImmersiveArmorsLooks::draw);
             }
             register("hexalia", ItemModelLooks::draw);   // Hexalia's armour prefabs (#1497)
+            register("monsterexpansion", ItemModelLooks::draw);   // Monster Expansion's armour prefabs (#1470)
             if (ModList.get().isLoaded("iceandfire")) {   // Ice and Fire's armour prefabs (#2496, #2566)
                 register("iceandfire", com.cybersicilian.exile_tinkers.compat.iceandfire.IceAndFireLooks::draw);
             }

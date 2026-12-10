@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:leivekilth_leggings",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:leivekilth_armorplate"
+    },
+    {
+      "item": "monsterexpansion:leivekilth_rimepelt"
+    },
+    {
+      "item": "monsterexpansion:leivekilth_tail"
+    }
+  ]
+}

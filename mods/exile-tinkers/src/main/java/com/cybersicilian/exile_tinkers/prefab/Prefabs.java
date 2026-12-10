@@ -81,8 +81,8 @@ public final class Prefabs {
 
     /**
      * Immersive Armors' sets carried on as prefabs, Meadow's cut fur set (#1363, {@code modifier/FurLining}), and
-     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models, and Ice and Fire's (#2496). Each gimmick is a trait the pieces are born
-     * with.
+     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models, Ice and Fire's (#2496) and Monster Expansion's
+     * (#1470). Each gimmick is a trait the pieces are born with.
      */
     public static final List<Set> SETS = List.of(
             Set.full("divine", immersive("divine")),
@@ -108,7 +108,10 @@ public final class Prefabs {
             iaf("sea_serpent", "sea_serpent_%s", "tide_blue_%s"), iaf("deathworm_red", "deathworm_red_%s"),
             iaf("deathworm_white", "deathworm_white_%s"), iaf("deathworm_yellow", "deathworm_yellow_%s"),
             iaf("troll_leather_forest", "forest_troll_leather_%s"), iaf("troll_leather_frost", "frost_troll_leather_%s"),
-            iaf("troll_leather_mountain", "mountain_troll_leather_%s"));
+            iaf("troll_leather_mountain", "mountain_troll_leather_%s"),
+            // Monster Expansion's five sets (#1470, tools/gen_monster_expansion_prefabs.py), wearing its own models; the
+            // set bonus is its own, on the tag monsterexpansion:armor_sets/<set> these pieces join
+            monster("skrythe"), monster("ignathos"), monster("rakoth"), monster("leivekilth"), monster("rhyza"));
 
     /**
      * Prefab tools and weapons; the definition of the same name holds parts, stats, slots and born traits. Hexalia's
@@ -238,6 +241,11 @@ public final class Prefabs {
     private static Set iaf(String set, String pattern, String look) {
         return new Set(set, Stream.of(ModifiableArmorMaterial.ARMOR_TYPES).map(t -> new Piece(
                 pattern.formatted(t.getName()), t, iafId(look.formatted(t.getName())))).toList());
+    }
+
+    /** A Monster Expansion armour set: pieces named as its items, each wearing that item's model (#1470). */
+    private static Set monster(String set) {
+        return Set.worn(set, "monsterexpansion", prefixed(set, slots("helmet", "chestplate", "leggings", "boots")));
     }
 
     /** An Immersive Armors set's look, {@code immersive_armors:<set>} (look/Looks, compat/immersive). */
