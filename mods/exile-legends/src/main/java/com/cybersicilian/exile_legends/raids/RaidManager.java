@@ -422,6 +422,7 @@ public final class RaidManager {
             RaidLeader l = data.leaders.get(tag.getUUID(LEADER_TAG));
             if (l == null || l.status == RaidLeader.Status.DEAD) return;
             boolean atLair = tag.getBoolean(LAIR_TAG);
+            boolean lairAsk = com.cybersicilian.exile_legends.reeve.LairAsks.stands(l);   // read before it dies (#2939)
             l.die();
             data.leaderEntities.remove(l.id);
             data.setDirty();
@@ -431,6 +432,7 @@ public final class RaidManager {
             if (killer instanceof net.minecraft.server.level.ServerPlayer sp) {
                 com.cybersicilian.exile_legends.delve.RadiantPlaces.chiefKilled(sp, l.id);   // radiant errands (#2726)
             }
+            List<net.minecraft.server.level.ServerPlayer> credited = List.of();
             if (killer instanceof Player) {
                 ItemStack trophy = new ItemStack(RaidsInit.RAIDER_TROPHY.get());
                 trophy.set(RaidsInit.TROPHY.get(), new RaiderTrophyItem.Trophy(l.name, l.townName, l.trick.id(),
@@ -444,7 +446,11 @@ public final class RaidManager {
                         : List.of();
                 if (hunters.isEmpty()) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
                 for (Player hunter : hunters) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted(hunter, l.raidsLed - 1 + (atLair ? 1 : 0));
+                if (!hunters.isEmpty()) credited = hunters;
+                else if (killer instanceof net.minecraft.server.level.ServerPlayer sp) credited = List.of(sp);
             }
+            // The town's clear-the-lair ask for it is met; the reeve's board thanks whoever ended it (#2939).
+            com.cybersicilian.exile_legends.reeve.LairAsks.ended(level.getServer(), l, lairAsk, credited);
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);
             return;
@@ -529,7 +535,8 @@ public final class RaidManager {
 
     // --- words ---
 
-    private static String compass(int fromX, int fromZ, int toX, int toZ) {
+    /** The way from one spot to another as one of eight English compass words ("northwest"); the reeve's lair asks too. */
+    public static String compass(int fromX, int fromZ, int toX, int toZ) {
         double a = Math.toDegrees(Math.atan2(toZ - fromZ, toX - fromX)); // 0 = east, 90 = south
         String[] dirs = {"east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"};
         int i = (int) Math.floorMod(Math.round(a / 45.0), 8L);

@@ -26,6 +26,8 @@ public final class ReeveData extends SavedData {
     /** The rare-creature bounties standing on the boards (#1177, {@link Bounties}). */
     final List<Bounty> bounties = new ArrayList<>();
     final Set<String> met = new HashSet<>();
+    /** Who took each clear-the-lair ask on (#2939, {@link LairAsks}), by its id; the asks themselves are the raid save's. */
+    final Map<String, Set<UUID>> lairTakers = new HashMap<>();
     /** The day each town was last struck by each kind of disaster, keyed "town/kind" (relief/ReliefHooks). */
     final Map<String, Long> struck = new HashMap<>();
     long nextId = 1;
@@ -122,6 +124,13 @@ public final class ReeveData extends SavedData {
             hunts.add(t);
         }
         tag.put("bounties", hunts);
+        CompoundTag lairs = new CompoundTag();
+        lairTakers.forEach((id, who) -> {
+            ListTag l = new ListTag();
+            who.forEach(u -> l.add(StringTag.valueOf(u.toString())));
+            if (!l.isEmpty()) lairs.put(id, l);
+        });
+        tag.put("lairTakers", lairs);
         ListTag done = new ListTag();
         met.forEach(m -> done.add(StringTag.valueOf(m)));
         tag.put("met", done);
@@ -152,6 +161,12 @@ public final class ReeveData extends SavedData {
                     t.getLong("posted"), t.getLong("due"), t.contains("seen") ? BlockPos.of(t.getLong("seen")) : null);
             for (Tag who : t.getList("takers", Tag.TAG_STRING)) b.takers.add(UUID.fromString(who.getAsString()));
             d.bounties.add(b);
+        }
+        CompoundTag lairs = tag.getCompound("lairTakers");
+        for (String id : lairs.getAllKeys()) {
+            Set<UUID> who = new java.util.LinkedHashSet<>();
+            for (Tag u : lairs.getList(id, Tag.TAG_STRING)) who.add(UUID.fromString(u.getAsString()));
+            d.lairTakers.put(id, who);
         }
         for (Tag m : tag.getList("met", Tag.TAG_STRING)) d.met.add(m.getAsString());
         d.nextId = Math.max(1, tag.getLong("nextId"));

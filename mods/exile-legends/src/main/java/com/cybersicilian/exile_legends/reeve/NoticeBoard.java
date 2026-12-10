@@ -31,8 +31,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The notice board as a world board (#2146, the third after the card rack and the tally): using it stands the town's
- * asks up on it as cards, relief first, then the reeve's, then the reeve's bounties ({@link Bounties}), then the watch's
- * wanted notices. Each card is the goods'
+ * asks up on it as cards, relief first, then the reeve's, then the reeve's bounties ({@link Bounties}) and the camps of
+ * raid leaders who got away ({@link LairAsks}), then the watch's wanted notices. Each card is the goods'
  * picture and how many are still wanted, lit while you carry some. Pick a card to take the ask on (the quest tracker
  * follows it); sneak-pick to hand in what you carry for it. Everyone within the board relay's reach sees it.
  */
@@ -64,6 +64,11 @@ public final class NoticeBoard {
         if (town.isEmpty()) return;
         if (m.id().startsWith(Bounties.PREFIX)) {
             Bounties.pick(level, pos, player, town.get(), m.id(), m.deliver());
+            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
+            return;
+        }
+        if (m.id().startsWith(LairAsks.PREFIX)) {
+            LairAsks.pick(level, pos, player, town.get(), m.id(), m.deliver());
             ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
             return;
         }
@@ -105,6 +110,7 @@ public final class NoticeBoard {
             rows.add(new Row(a.id, icon(a.commodity), a.remaining(), carried(player, a) > 0, line));
         }
         if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));
+        rows.addAll(LairAsks.rows(level, town, player));   // escaped raid leaders' camps (#2939); empty without a reeve
         List<Component> wanted = WantedNotices.lines(level, s.id);
         for (Component w : wanted.subList(Math.min(1, wanted.size()), wanted.size())) {   // the first is their heading
             rows.add(new Row("", new ItemStack(Items.PAPER), 0, true, w));
@@ -129,6 +135,7 @@ public final class NoticeBoard {
                     carried(player, a) >= a.remaining()));
         }
         out.addAll(Bounties.held(player));
+        out.addAll(LairAsks.held(player));
         return out;
     }
 
