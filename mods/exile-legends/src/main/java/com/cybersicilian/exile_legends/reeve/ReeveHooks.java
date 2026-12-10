@@ -38,6 +38,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class ReeveHooks implements TownEvents.Listener {
     public static final ReeveHooks INSTANCE = new ReeveHooks();
+    /** Hint trigger: the player whose goods closed an ask on the board (subject: the commodity); the progression's "A calling". */
+    public static final String ASK_DONE = "exile_legends:ask_done";
 
     private ReeveHooks() {}
 
@@ -142,6 +144,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         }
         data.asks.remove(ask);
         data.met.add(ask.objective());
+        if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.hints.ExileHints.fire(sp, ASK_DONE, ask.commodity);
         if (ask.isRelief()) {
             com.cybersicilian.exile_legends.relief.ReliefHooks.closed(server, town, ask, true);
             Cue.done(level, pos);

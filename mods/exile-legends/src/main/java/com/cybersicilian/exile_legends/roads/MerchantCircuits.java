@@ -215,7 +215,7 @@ final class MerchantCircuits {
     }
 
     private static TownTrade.Stall stall(SettlementData.Town t) {
-        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
+        return TownTrade.stall(t.settlement); // with its keep levels (#1926)
     }
 
     /** The toll on what a road leg sold where it arrived, from the purse to the town the goods entered. */
