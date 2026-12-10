@@ -379,8 +379,11 @@ public final class RaidManager {
             case LEADER_SLAIN -> finish(level, data, raid);
             case LEADER_ESCAPED, BAND_FADED -> {
                 BlockPos at = chief != null ? chief.blockPosition() : center;
-                if (chief != null) vanish(level, chief);
                 int[] lair = RaidDirector.lair(raid.centerX, raid.centerZ, RNG);
+                if (chief != null) {
+                    com.cybersicilian.exile_core.event.CrimeActs.escaped(chief, new BlockPos(lair[0], at.getY(), lair[1]));
+                    vanish(level, chief);
+                }
                 leader.escape(lair[0], lair[1]);
                 data.leaderEntities.remove(leader.id);
                 ChronicleData.record(level, "raid_escaped", at, Map.of("who", leader.name, "town", leader.townName,

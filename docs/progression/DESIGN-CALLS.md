@@ -11929,3 +11929,9 @@ Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision regist
    wait for his word (AGENTS.md, Monolith § 2).
 
 All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.
+
+## Crime perks that waited on Legends (2026-12-10, agent defaults, #1553)
+
+Wired, not built or booted: **Bounty Hunting 15 Description** (a hunter sees a puff mark on every named foe within 48 blocks, per player, every two seconds; `Bounty.onTick`) and **70 Trail** (a named foe that flees a hunter who hit it shows that hunter its new camp, marked and in the action bar; Legends calls `CrimeActs.escaped` from `RaidManager`'s escape branch). No GameTest yet.
+
+Left, each needing a system Legends lacks, and kept open on #1553: Plundering 99 First Pick (sieges), 70 Trophy and 90 Dread Name (factions per camp), Grave Robbing 45 Heirloom (artifacts, R9), 99 Barrow King (a crypt master tomb; the Wake Hall may be it, #1522), Bounty Hunting 50 Stakeout (camp captains that ride out at dusk). No stand-in is invented: each waits for its system rather than a hook on nothing.
