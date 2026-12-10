@@ -97,6 +97,7 @@
     "minetorio.NoMinimapMixin",
     "minetorio.HiddenTabsMixin",
     "minetorio.KitTabsMixin",
+    "minetorio.CircuitWireAnchorMixin",
     "curios.PredicateKeyCacheMixin"
   ],
   "injectors": {

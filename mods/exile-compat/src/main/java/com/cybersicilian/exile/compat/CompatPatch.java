@@ -291,9 +291,11 @@ public enum CompatPatch {
     /**
      * MineTorio's red and green circuit wires hop the grid's poles: a block in {@code #exile_core:circuit_relays} (the
      * Satiscraftory power pole and transmission tower) relays them, reaching as far as its power span
-     * ({@code minetorio.CircuitRelaysMixin}, {@code minetorio.CircuitRelays}, #1351). No Create block ever relays.
+     * ({@code minetorio.CircuitRelaysMixin}, {@code minetorio.CircuitRelays}, #1351). No Create block ever relays. Their
+     * wires hang from the pole's head beside its power cable, not its base ({@code minetorio.CircuitWireAnchorMixin},
+     * client, #2891).
      */
-    MINETORIO_CIRCUIT_RELAYS("CircuitRelaysMixin", null, Mods.MINETORIO, Mods.MANIFOLD),
+    MINETORIO_CIRCUIT_RELAYS(Set.of("CircuitRelaysMixin", "CircuitWireAnchorMixin"), Set.of(), Mods.MINETORIO, Mods.MANIFOLD),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
