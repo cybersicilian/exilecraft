@@ -445,7 +445,17 @@ The Aether's (`aether:entity.valkyrie_queen.*` interact, hurt, death; the thunde
 ## The Sun Spirit
 
 **Side boss beside rung 7 / Act 7 / level band 55-65 (the Spirit is level 60).** **Fight:** 4 to 5 minutes, 2 phases
-(a third in Dissonant). **Status:** the Aether's fight; this plan reworks it.
+(a third in Dissonant). **Status:** first slice built, uncompiled and not booted (#733): the rally rule (the
+throw at a player, touches, the assisted pass in the striker's 30-degree cone or a slow lob, ready and the drive,
+shatter on blocks, burst on a player not swinging, phase 2 melt), the freeze only from a driven crystal, Fire Minions
+capped at 3, and the Last Cold whole (noon's closing ring and sunlight burn, the great crystal at four touches by three,
+the retry halfway in with the flare, frozen 300 ticks at x1.5, sinking back to the floor). Code: `exile-compat`
+`aether.SunSpiritFight` / `SunRally` / `SunCues`, mixins on the jar's `SunSpirit` and `IceCrystal`; the touch log, cone
+pick and arc are Exile Core's `RallyPass` rule, with its test. Design calls: open question 1 as planned (three touches,
+at least two players); 2 as planned (one per freeze, capped); only melee strikes touch. Not yet built: the fire crystal,
+corona flare and sun dive tells, Zenith, the phase 2 floor (solar wheel, lava surge, ice every fourth), the crust and
+frost as real blocks (FightBlocks; particles now), the great crystal drawn larger, the model layer and animations, our
+own sounds (vanilla stand-ins now), Dissonant, Hollow, drops and the GameTests.
 **Signature verb:** rally the cold. Keep the ice crystal in the air from player to player until it is cold enough, then
 drive it into the sun.
 

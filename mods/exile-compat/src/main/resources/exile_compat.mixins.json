@@ -32,6 +32,8 @@
     "undergarden.DenizenThrowMixin",
     "aether.ValkyrieQueenMixin",
     "aether.AetherSliderMixin",
+    "aether.SunSpiritMixin",
+    "aether.IceCrystalMixin",
     "moremobvariants.ServerPayloadsMixin",
     "ntgl.ConfigListingMixin",
     "cctweaked.StartupTabsMixin",

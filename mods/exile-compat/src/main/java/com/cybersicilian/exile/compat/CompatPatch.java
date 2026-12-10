@@ -50,6 +50,11 @@ public enum CompatPatch {
      */
     AETHER_SLIDER("AetherSliderMixin", null, Mods.AETHER, Mods.EXILE_CORE),
     /**
+     * The Aether's Sun Spirit is frozen by a rally (#733; {@code aether.SunSpiritFight}, {@code aether.SunRally}): its
+     * ice crystal is passed player to player until ready, and only a driven one freezes it; at 15% the Last Cold.
+     */
+    AETHER_SUN_SPIRIT(Set.of("SunSpiritMixin", "IceCrystalMixin"), Set.of(), Mods.AETHER, Mods.EXILE_CORE),
+    /**
      * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
      * dedicated server; there they're registered with server-side handlers instead (#631).
      */
