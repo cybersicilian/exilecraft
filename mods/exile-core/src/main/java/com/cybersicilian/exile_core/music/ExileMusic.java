@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import io.netty.buffer.ByteBuf;
 import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -21,7 +23,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * onto one of their {@link MusicLayer}s under a key of its own, and pops it when that ends. The client keeps every
  * pushed track; the highest layer's latest push plays ({@code music/client/MusicDirector}). A track is a sound event,
  * {@code exile_core:music.<id>} ({@code docs/music.md} rule 11); one the client has no sound for plays nothing and
- * leaves vanilla's music alone.
+ * leaves vanilla's music alone. It also ducks the music ({@link #duck}): what must be heard over the score holds it a
+ * few dB down for a while (a boss's tell, a voice).
  */
 @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class ExileMusic {
@@ -41,11 +44,31 @@ public final class ExileMusic {
         }
     }
 
+    /** Holds the music {@code db} decibels down for {@code ticks} under {@code key}, replacing what that key held. */
+    public record Duck(String key, float db, int ticks) implements CustomPacketPayload {
+        public static final Type<Duck> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "music_duck"));
+        public static final StreamCodec<ByteBuf, Duck> CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, Duck::key,
+                ByteBufCodecs.FLOAT, Duck::db,
+                ByteBufCodecs.VAR_INT, Duck::ticks, Duck::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** A boss's tell dips the music this far, for as long as it winds up ({@code score-and-scenes.md} "the mix"). */
+    public static final float TELL_DB = 4f;
+    /** A voice near you (a {@code Cue.say} bubble, a log read aloud) dips it this far while it speaks. */
+    public static final float VOICE_DB = 6f;
+
     /** What the client wants to hear: the top layer's latest track. */
     public record Wanted(MusicLayer layer, ResourceLocation track) {}
 
     private static final Map<MusicLayer, LinkedHashMap<String, ResourceLocation>> CLIENT = new EnumMap<>(MusicLayer.class);
     private static int clientFade = -1;
+    private static final Map<String, Duck> DUCKS = new HashMap<>();
 
     private ExileMusic() {}
 
@@ -75,9 +98,19 @@ public final class ExileMusic {
         ToClient.send(player, new Push(layer, key, Optional.empty(), fadeTicks));
     }
 
+    /**
+     * Holds the player's music {@code db} down for {@code ticks} under {@code key} (a later duck under the same key
+     * replaces it; 0 ticks lets it go). Holds under different keys don't add up: the deepest one counts.
+     */
+    public static void duck(ServerPlayer player, String key, float db, int ticks) {
+        ToClient.send(player, new Duck(key, db, ticks));
+    }
+
     @SubscribeEvent
     static void register(RegisterPayloadHandlersEvent e) {
-        e.registrar("1").playToClient(Push.TYPE, Push.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> received(msg)));
+        var r = e.registrar("1");
+        r.playToClient(Push.TYPE, Push.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> received(msg)));
+        r.playToClient(Duck.TYPE, Duck.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> clientDuck(msg.key(), msg.db(), msg.ticks())));
     }
 
     // ---- the client's copy, read by the director each tick (plain data: no client classes here) ----------------
@@ -109,9 +142,36 @@ public final class ExileMusic {
         return f;
     }
 
-    /** Forgets every pushed track (leaving a world). */
+    /** The client's side of {@link #duck}, for client code that knows a voice is speaking (on the client thread). */
+    public static void clientDuck(String key, float db, int ticks) {
+        if (ticks <= 0 || db <= 0f) {
+            DUCKS.remove(key);
+        } else {
+            DUCKS.put(key, new Duck(key, db, ticks));
+        }
+    }
+
+    /** How far the music is held down this tick, in dB (the deepest hold); called once a tick, which counts them down. */
+    public static float tickClientDuck() {
+        float db = 0f;
+        Iterator<Map.Entry<String, Duck>> it = DUCKS.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<String, Duck> e = it.next();
+            Duck d = e.getValue();
+            db = Math.max(db, d.db());
+            if (d.ticks() <= 1) {
+                it.remove();
+            } else {
+                e.setValue(new Duck(d.key(), d.db(), d.ticks() - 1));
+            }
+        }
+        return db;
+    }
+
+    /** Forgets every pushed track and duck (leaving a world). */
     public static void clientClear() {
         CLIENT.clear();
+        DUCKS.clear();
         clientFade = -1;
     }
 }

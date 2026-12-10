@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue.client;
 
 import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.scene.client.Cinematics;
 import com.cybersicilian.exile_core.tongue.client.TongueText;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -74,7 +75,10 @@ public final class SpeechRenderer {
         List<FormattedCharSequence> rows = font.split(line, WRAP);
         if (rows.size() > MAX_ROWS) rows = new ArrayList<>(rows.subList(0, MAX_ROWS));
         int chars = line.getString().length();
-        LIVE.put(s.speaker(), new Bubble(rows, System.currentTimeMillis(), Mth.clamp(1600L + chars * 55L, 2200L, 7000L), top(who, 1f)));
+        long life = Mth.clamp(1600L + chars * 55L, 2200L, 7000L);
+        LIVE.put(s.speaker(), new Bubble(rows, System.currentTimeMillis(), life, top(who, 1f)));
+        // a line is only sent within earshot, so every bubble speaks near you: the music dips under it while it shows
+        ExileMusic.clientDuck("exile_core:say/" + s.speaker(), ExileMusic.VOICE_DB, (int) (life / 50L));
     }
 
     /** Lays the lines out onto book pages (no line split across pages) and opens them. */

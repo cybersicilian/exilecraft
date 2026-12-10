@@ -3,11 +3,14 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile_core.combat.PartyScaling;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.music.ExileMusic;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -24,7 +27,8 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  * It also scales the boss for its group, x(1 + 0.75(n - 1)) for the players within {@link PartyScaling#RADIUS}
  * blocks, counted every second and never lowered, through Core's {@link PartyScaling#scale}; the bosses that use it
- * are in {@code #exile_core:scales_itself}, so Core does not also scale them on hit.
+ * are in {@code #exile_core:scales_itself}, so Core does not also scale them on hit. And it keeps every tell audible:
+ * while one winds up, the music of the players near is held {@link ExileMusic#TELL_DB} down until it lands (#1256).
  */
 public final class AttackDirector {
     public static final int CAP = 2;
@@ -39,6 +43,8 @@ public final class AttackDirector {
 
     private final List<Tell> tells = new ArrayList<>();
     private final Map<UUID, Long> graceUntil = new HashMap<>();
+    /** The game tick the players near have their music ducked to. */
+    private long duckedTo = Long.MIN_VALUE;
 
     /**
      * Whether a tell shown now, landing in {@code tellTicks}, may go ahead; if so it is counted until it lands.
@@ -97,11 +103,25 @@ public final class AttackDirector {
     void tick(FrontierBoss boss) {
         long now = boss.level().getGameTime();
         prune(now);
+        duck(boss, now);
         if (now % 20 != 0) return;
         graceUntil.values().removeIf(until -> until <= now);
         int players = boss.level().getEntitiesOfClass(Player.class, boss.getBoundingBox().inflate(PartyScaling.RADIUS),
                 p -> p.isAlive() && !p.isSpectator()).size();
         if (players > 0) PartyScaling.scale(boss, Scaling.partyHealthFactor(players, PlayerData.CFG));
+    }
+
+    /** Ducks the music of the players near under the tells in flight, until the last of them lands. */
+    private void duck(FrontierBoss boss, long now) {
+        long last = Long.MIN_VALUE;
+        for (Tell t : tells) last = Math.max(last, t.landsAt());
+        if (last <= duckedTo || last <= now || !(boss.level() instanceof ServerLevel level)) return;
+        duckedTo = last;
+        String key = "exile_frontier:tell/" + boss.getStringUUID();
+        double r = FrontierBoss.PRESENT * FrontierBoss.PRESENT;
+        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(boss) < r)) {
+            ExileMusic.duck(p, key, ExileMusic.TELL_DB, (int) (last - now));
+        }
     }
 
     private void prune(long now) {

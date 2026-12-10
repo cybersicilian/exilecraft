@@ -171,7 +171,12 @@ Place, Event and Boss music loop while they last.
 **Breath.** After a boss falls, an event ends or a story scene closes, no ground music for 90 s (60 s after a death).
 The bed comes back first, so the breath is quiet but never dead air.
 
-**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, and while the Pod Log plays.
+**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, and while the Pod Log plays. Built (#1256): any
+code holds the music down with `ExileMusic.duck(player, key, dB, ticks)` (client code: `ExileMusic.clientDuck`); the
+deepest hold counts, the music dips 2 dB a tick and comes back 0.5 dB a tick. A `Cue.say` bubble holds 6 dB for as
+long as it shows, and the AttackDirector holds 4 dB from each tell until it lands. The Pod Log has no voice yet (Ian's
+open choice below); when it gets one, it holds `ExileMusic.VOICE_DB` while it plays. Vanilla's own music, which still
+stands in for ground tracks, is not ducked.
 
 **Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
 for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar

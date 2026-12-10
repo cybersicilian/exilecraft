@@ -22,7 +22,10 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
  * {@link SelectMusicEvent}. A scene with its own music cue plays it, so the director steps aside while one runs; a
  * scene without one (a boss's reveal, on the boss's track) leaves the director playing.
  *
- * <p>This is the first slice of #1256: layers and hand-overs. Gaps, beds, sections from cue sheets and ducking follow.
+ * <p>What must be heard over the score ducks it ({@link ExileMusic#duck}): the deepest hold counts, the music dips
+ * quickly and comes back slowly, and a fading track ducks with the rest.
+ *
+ * <p>#1256 so far: layers, hand-overs and ducking. Gaps, beds and sections from cue sheets follow.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class MusicDirector {
@@ -30,12 +33,15 @@ public final class MusicDirector {
     private static final int BREATH = 90 * 20;
     /** How often a track that stopped on its own (a sound engine reload) may be started again. */
     private static final int RETRY = 100;
+    /** How fast the duck goes down and comes back up, in dB a tick: a tell's dip lands within its first two ticks. */
+    private static final float DIP_DB = 2f, RISE_DB = 0.5f;
 
     private static FadingMusic playing;
     private static ExileMusic.Wanted now;
     private static final List<FadingMusic> leaving = new ArrayList<>();
     private static int breath;
     private static int retry;
+    private static float ducked;
 
     private MusicDirector() {}
 
@@ -48,6 +54,7 @@ public final class MusicDirector {
         }
         SoundManager sounds = mc.getSoundManager();
         leaving.removeIf(FadingMusic::isStopped);
+        duck();
         if (retry > 0) {
             retry--;
         }
@@ -89,6 +96,17 @@ public final class MusicDirector {
         now = want;
     }
 
+    /** Eases the music toward the deepest duck held this tick and scales every track of ours by it. */
+    private static void duck() {
+        float target = ExileMusic.tickClientDuck();
+        ducked = target > ducked ? Math.min(target, ducked + DIP_DB) : Math.max(target, ducked - RISE_DB);
+        float scale = (float) Math.pow(10, -ducked / 20);
+        if (playing != null) {
+            playing.duck(scale);
+        }
+        leaving.forEach(m -> m.duck(scale));
+    }
+
     /** Whether {@code want} is {@link ExileMusic#SILENCE}: held like a track, with nothing to play. */
     private static boolean silent(ExileMusic.Wanted want) {
         return want.track().equals(ExileMusic.SILENCE);
@@ -107,6 +125,7 @@ public final class MusicDirector {
 
     private static FadingMusic start(SoundManager sounds, ExileMusic.Wanted want, int fadeIn) {
         FadingMusic m = new FadingMusic(want.track(), fadeIn);
+        m.duck((float) Math.pow(10, -ducked / 20));
         sounds.play(m);
         return m;
     }
@@ -133,5 +152,6 @@ public final class MusicDirector {
         playing = null;
         now = null;
         breath = 0;
+        ducked = 0f;
     }
 }
