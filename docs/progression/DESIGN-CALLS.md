@@ -11517,6 +11517,25 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
 7. **Modifiers:** a crystal can instead be set into Tinkers armour: **Lifebound** (+2 health per limb a level),
    **Tireless** (+20 stamina a level), **Starlit** (+25 mana a level), one upgrade slot, up to 3 levels a piece. So
    each crystal is a choice: a small raise for good, or a bigger one while worn.
+8. **Placeables and making them** (Ian, same day: "we'll want placeables for such crystals as well; and maybe
+   distinct mechanics for how each are crafted and constructed"; by card: wild growth **and** a craft of each kind's
+   own; a placed crystal gives **a small aura**). `vitals/Crystals`: each kind grows like amethyst, shard, bud,
+   cluster, crystal, and each grows its own way. **Life** grows deep below ground (under sea level - 20, out of the
+   sky) and is fed by death: a creature dying within 6 blocks grows it a stage one time in four. **Stamina** grows
+   high in open wind (y 140 up), twice as fast in rain and four times in a storm; a Stamina Shard carried also
+   charges as you spend stamina (1,500, fifteen base bars) and becomes a crystal. **Mana** grows under a clear night
+   sky and drinks fallen stars dropped on it, a stage each. Wild clusters generate one stage short of whole: Life on
+   deep cave floors, Stamina high on mountains, Mana on open ground (`tools/vitals/gen_crystals.py`). A grown crystal
+   breaks into its crystal and a shard, so a patch regrows; one set from the item gives back only itself. A crystal
+   sneak-used on a face stands as a glowing block whose aura gives every player within 6 blocks a little back every
+   2 seconds (Life knits 0.25 limb health, Stamina 4, Mana 2), one crystal of a kind per player. The starfall altar
+   on the card's craft list became star-feeding, the same idea with no new block.
+9. **Distinct profiles** (Ian, same day: "They should have distinct visual profiles"): each kind is its own shape at
+   every stage, model elements, so the silhouette reads before the colour: **Life** a squat, wide geode crowned by
+   two round lobes (a heart side-on) with a slow red heartbeat mote; **Stamina** a tuft of tall thin needles all
+   leaning one way with ash wisps blown off them; **Mana** a gem hanging free over a low cradle with motes and End
+   sparks. The shard and crystal items show their block in 3D. Faces are pale vanilla stone tinted per kind until
+   #3108 draws their own.
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'
