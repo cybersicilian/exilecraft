@@ -51,6 +51,13 @@ public final class FoundryWorld {
     /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall, its grove and lodge. */
     private static final int FOUNDRY_CHUNKS = (Math.max(Math.max(FoundryLabyrinth.SPAN, WakeLibrary.SOUTH + WakeGrove.REACH),
             WakeLodge.EAST + 3 + WakeGround.REACH) >> 4) + 1;   // the lodge's graded ground reaches furthest east
+    /**
+     * Chunks out from the centre generated before the build: one ring past those it writes into. A chunk's features
+     * spill into its neighbours, placed by the land as that chunk's own generation saw it; a ring left undecorated
+     * beside the build later laid its crops and flowers at the old ground's height over the cuttings, hanging in the air
+     * (Ian, 2026-12-10). With every neighbour of a written chunk decorated first, nothing generates into them after.
+     */
+    private static final int LOADED_CHUNKS = FOUNDRY_CHUNKS + 1;
     private static final ChunkPos CENTRE = new ChunkPos(0, 0);
     /** Building it, as a stage of making the world: its chunks counted, then the build. */
     private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_frontier:foundry", 60, 10, "Building the Sunken Foundry");
@@ -85,13 +92,13 @@ public final class FoundryWorld {
                 // start-up work, passed the watchdog's 60 s on the full pack (#833). Load them in the background
                 // and build on the tick they're all in; a player who logs in first wakes in a pod once it's built.
                 pendingFoundry = true;
-                server.overworld().getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+                server.overworld().getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, LOADED_CHUNKS, CENTRE);
             } else {
                 // Single player and the GameTest server have no watchdog, and their first player or test wants it.
                 STAGE.begin(foundryChunks());
                 loadFoundryChunks(server.overworld());
                 buildFoundry(server, town);
-                server.overworld().getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+                server.overworld().getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, LOADED_CHUNKS, CENTRE);
                 STAGE.end();
             }
         }
@@ -101,7 +108,7 @@ public final class FoundryWorld {
 
     private static void buildPendingFoundry(MinecraftServer server) {
         ServerLevel overworld = server.overworld();
-        if (!allLoaded(overworld, -FOUNDRY_CHUNKS, FOUNDRY_CHUNKS, -FOUNDRY_CHUNKS, FOUNDRY_CHUNKS)) {
+        if (!allLoaded(overworld, -LOADED_CHUNKS, LOADED_CHUNKS, -LOADED_CHUNKS, LOADED_CHUNKS)) {
             return;
         }
         FoundryData town = FoundryData.get(server);
@@ -114,7 +121,7 @@ public final class FoundryWorld {
                 }
             }
         }
-        overworld.getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+        overworld.getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, LOADED_CHUNKS, CENTRE);
         pendingFoundry = false;
     }
 
@@ -131,7 +138,7 @@ public final class FoundryWorld {
     }
 
     private static int foundryChunks() {
-        int side = 2 * FOUNDRY_CHUNKS + 1;
+        int side = 2 * LOADED_CHUNKS + 1;
         return side * side;
     }
 
@@ -142,11 +149,11 @@ public final class FoundryWorld {
      */
     private static void loadFoundryChunks(ServerLevel overworld) {
         STAGE.detail(Component.literal("Raising the ground round the Wake Hall"));
-        overworld.getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+        overworld.getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, LOADED_CHUNKS, CENTRE);
         int n = 0;
         int total = foundryChunks();
-        for (int cx = -FOUNDRY_CHUNKS; cx <= FOUNDRY_CHUNKS; cx++) {
-            for (int cz = -FOUNDRY_CHUNKS; cz <= FOUNDRY_CHUNKS; cz++) {
+        for (int cx = -LOADED_CHUNKS; cx <= LOADED_CHUNKS; cx++) {
+            for (int cz = -LOADED_CHUNKS; cz <= LOADED_CHUNKS; cz++) {
                 overworld.getChunk(cx, cz);
                 STAGE.progress(++n, total);
             }
