@@ -48,6 +48,10 @@ BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
 BOSSES["selenarch"] = ["selenarch"]  # Act 9's own boss on the Moon (plan 26)
+BOSSES["anu"] = ["anu"]  # Act 5's side boss, the Exhumed Pharaoh (plan 27)
+BOSSES["dread_lich"] = ["dread_lich"]  # Act 6's side boss in the Sepulchre (plan 28)
+BOSSES["dread_queen"] = ["dread_queen", "dread_rider"]  # Act 6's side boss on her throne, and her riders (plan 29)
+BOSSES["hundredcar"] = ["hundredcar", "hundredcar_car"]  # Act 7's side boss: the boring head and its one shared car (plan 30)
 BOSSES["thrummother"] = ["thrummother", "thrummother_drone"]  # Act 2's side boss, the hive queen (plan 04)
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
@@ -107,6 +111,22 @@ CRACKS["selenarch"] = {"zones": ["plate_1", "plate_2", "plate_3", "plate_4", "pl
 # The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS); her body and abdomen, weak zones of no bone of
 # their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
 CRACKS["thrummother"] = {"zones": ["shard"], "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
+# Anu's gold mask and tusks crack by their own hits, his arms tear at the shoulder; his wrappings with his health.
+CRACKS["anu"] = {"zones": ["mask", "tusk_l", "tusk_r", "arm_l", "arm_r"], "origins": ["body", "shroud", "neck"]}
+# The Dread Lich's iron ribs crack off in phase 2, his staff and lantern break by their own hits, his arms tear (the
+# right breaks to a stump in phase 3); his linen tears with his health, tier by tier.
+CRACKS["dread_lich"] = {"zones": ["ribs", "staff", "lantern", "arm_l", "arm_r"], "origins": ["body", "robe", "robe_mid", "hood"]}
+# The Dread Queen's crown cracks in phase 2; in phase 3 her throne breaks up and her sword arm breaks to a stump;
+# her left arm wounds. Each rider's horse has legs that break (a broken foreleg throws the knight), and the knight
+# cracks.
+CRACKS["dread_queen"] = {"zones": ["crown", "arm_r", "arm_l", "throne"], "origins": ["body", "gown", "gown_mid"]}
+CRACKS["dread_rider"] = {"zones": ["rider_knight", "rider_cloth", "rider_leg_fl", "rider_leg_fr", "rider_leg_bl",
+                                   "rider_leg_br"],
+                         "origins": ["rider_horse", "rider_neck"]}
+# The Hundredcar's six crown petals and its eye crack by their own hits; each car's lenses and drawbar crack, its
+# plating with its health.
+CRACKS["hundredcar"] = {"zones": [f"petal_{i}" for i in range(6)] + ["lens_eye"], "origins": ["head", "crown"]}
+CRACKS["hundredcar_car"] = {"zones": ["car_lens_l", "car_lens_r", "car_drawbar"], "origins": ["car_body"]}
 # The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
 # on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
 CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]
@@ -161,6 +181,8 @@ MODELS: list[str] = []
 # painted from its boss's materials plus its own ``<model>.materials.json``, with one looping ``flight`` clip.
 SHOTS = {"slag_regent": ["molten_glob", "flue_jet"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"],
          "ooze_regent": ["gel_glob"]}
+SHOTS["dread_lich"] = ["cold_skull"]  # the Dread Lich's Cold Skull, homing and swatted out of the air (plan 28)
+SHOTS["dread_queen"] = ["crown_bolt"]  # her Crown Bolt (crown_bolt_rig.py)
 # The Gleam Consort (docs/bosses/12-gleam-consort.md, #3025) and its gleamlet: its eight veil plates, two doors and
 # crown spike crack by their own hits (a plate cracked through falls and bares the gel); its gel never cracks.
 BOSSES["gleam_consort"] = ["gleam_consort", "gleamlet"]

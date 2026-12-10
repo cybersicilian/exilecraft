@@ -67,7 +67,8 @@ def stump_cubes(bone: dict, k: int = 2) -> list[dict]:
         piece = {**copy.deepcopy(c), "origin": o[:], "size": s[:]}
         piece["origin"][axis], piece["size"][axis] = lo, hi - lo
         out.append(piece)
-        tear = min(2 * texel, (hi - lo) / 2)  # the torn face: the cut steps back on two sides, a texel apart
+        # the torn face: the cut steps back on two sides, a texel apart (whole texels: a piece 1.5 px long tears 0.5)
+        tear = min(2 * texel, (hi - lo) / 2 // texel * texel)
         if tear < texel:
             continue
         piece["size"][axis] -= tear

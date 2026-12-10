@@ -1,0 +1,44 @@
+{
+ "_doc": "The Dread Queen's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): pale ash sifting off her crown, dust and threads shaken off her standards and her throne, and the cold sparks her riders' shod hooves strike in a charge. Each is exile_frontier:dread_queen/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/dread_queen/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/dread_queen.particles.txt and written by tools/textures/boss_particles.py. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "dread_queen",
+  "dread_rider"
+ ],
+ "particles": {
+  "crown_ash": {
+   "_doc": "Pale ash off her crown, a glint of cold light in it now and then: it sifts down slowly.",
+   "frames": 3,
+   "pick": "age",
+   "life": [24, 40],
+   "size": [0.06, 0.1],
+   "alpha": [1, 1, 0.8, 0],
+   "gravity": 0.003,
+   "friction": 0.95,
+   "far": true
+  },
+  "banner_dust": {
+   "_doc": "Dust and crimson threads shaken off a standard or the cracking throne: it falls and settles.",
+   "frames": 3,
+   "pick": "random",
+   "life": [20, 34],
+   "size": [0.07, 0.12],
+   "alpha": [1, 1, 0.9, 0],
+   "gravity": 0.008,
+   "friction": 0.94,
+   "collide": true,
+   "far": true
+  },
+  "hoof_spark": {
+   "_doc": "A cold spark struck off a shod hoof on dread stone: a blue-white star that flares and is gone.",
+   "frames": 3,
+   "pick": "age",
+   "life": [6, 12],
+   "size": [0.05, 0.1],
+   "alpha": [1, 1, 0.6, 0],
+   "gravity": 0.02,
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  }
+ }
+}

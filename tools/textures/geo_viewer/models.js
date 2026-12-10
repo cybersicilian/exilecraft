@@ -92,4 +92,24 @@ export const EXTRA = {
   arc_tyrant: { zones: ['coil', 'left_forearm', 'right_forearm', ...range('crown_seg_', 8)],
     hitboxes: ['chest', 'head', 'tail_1', 'coil', 'left_forearm', 'right_forearm', ...range('crown_seg_', 8)],
     cracks: ['left_forearm', 'right_forearm', 'coil', ...range('crown_seg_', 8)] },
+  // AnuRig.PARTS: the gold mask and the two tusks break off, his arms break to stumps; the pans and heart crack.
+  anu: { zones: ['mask', 'tusk_l', 'tusk_r', 'arm_l', 'arm_r'],
+    hitboxes: ['head', 'tusk_l', 'tusk_r', 'body', 'shroud', 'arm_l', 'arm_r', 'beam', 'pan_l', 'pan_r', 'heart'],
+    cracks: ['mask', 'tusk_l', 'tusk_r', 'arm_l', 'arm_r'] },
+  // DreadLichRig.PARTS: the iron ribs crack off (baring the fire), the staff snaps, the right arm breaks to a stump.
+  dread_lich: { zones: ['ribs', 'staff', 'arm_r'],
+    hitboxes: ['ribs', 'body', 'robe', 'robe_mid', 'hood', 'arm_l', 'arm_r', 'staff', 'lantern'],
+    cracks: ['ribs', 'staff', 'lantern', 'arm_l', 'arm_r'] },
+  // DreadQueenRig.PARTS: the crown cracks off (phase 2), the throne breaks up and the sword arm goes to a stump (3).
+  dread_queen: { zones: ['crown', 'throne', 'arm_r'],
+    hitboxes: ['throne', 'body', 'gown', 'gown_mid', 'head', 'crown', 'arm_l', 'arm_r', 'sword_blade', 'staff'],
+    cracks: ['crown', 'arm_r', 'arm_l', 'throne'] },
+  // DreadRiderEntity.PARTS: the standard tears away and the forelegs break (each unseats the knight); the pole clangs.
+  dread_rider: { zones: ['rider_cloth', 'rider_leg_fl', 'rider_leg_fr'],
+    hitboxes: ['rider_horse', 'rider_head', 'rider_knight', 'rider_pole', 'rider_cloth',
+      ...SHINS.map((k) => `rider_leg_${k}`)],
+    cracks: ['rider_knight', 'rider_cloth', ...SHINS.map((k) => `rider_leg_${k}`)] },
+  // The Hundredcar's head (no Java yet, #3078): six petals and the eye crack; each car's lenses and drawbar.
+  hundredcar: { zones: range('petal_', 6), cracks: [...range('petal_', 6), 'lens_eye'] },
+  hundredcar_car: { cracks: ['car_lens_l', 'car_lens_r', 'car_drawbar'] },
 };

@@ -1,0 +1,514 @@
+{
+  "throne": {
+    "material": "dread_stone",
+    "finish": [
+      "cracks",
+      "chipped"
+    ]
+  },
+  "throne_arm_l": {
+    "material": "dread_stone",
+    "finish": [
+      "cracks",
+      "chipped"
+    ]
+  },
+  "throne_arm_r": {
+    "material": "dread_stone",
+    "finish": [
+      "cracks",
+      "chipped"
+    ]
+  },
+  "throne_spire_l": {
+    "material": "dread_stone",
+    "finish": [
+      "cracks",
+      "chipped"
+    ]
+  },
+  "throne_spire_r": {
+    "material": "dread_stone",
+    "finish": [
+      "cracks",
+      "chipped"
+    ]
+  },
+  "throne_banner_bar_l": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "throne_banner_bar_r": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "throne_banner_l": {
+    "material": "soot_rag",
+    "finish": [
+      "stitching",
+      "soot"
+    ]
+  },
+  "throne_banner_r": {
+    "material": "soot_rag",
+    "finish": [
+      "stitching",
+      "soot"
+    ]
+  },
+  "body": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "cinch": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "collar": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams"
+    ]
+  },
+  "gown": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching",
+      "soot"
+    ]
+  },
+  "gown_mid": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching",
+      "soot"
+    ]
+  },
+  "gown_hem": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching",
+      "soot"
+    ]
+  },
+  "train": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching",
+      "soot"
+    ]
+  },
+  "neck": {
+    "material": "pallor",
+    "finish": []
+  },
+  "head": {
+    "material": "pallor",
+    "finish": []
+  },
+  "eyes": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "mouth": {
+    "material": "ink",
+    "finish": []
+  },
+  "hair": {
+    "material": "pallor",
+    "finish": [
+      "seams"
+    ]
+  },
+  "crown": {
+    "material": "iron",
+    "finish": [
+      "chipped"
+    ]
+  },
+  "crown_points": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "arm_l": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "arm_r": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "arm_slit_l": {
+    "material": "pallor",
+    "finish": [],
+    "cracks": "wound"
+  },
+  "arm_slit_r": {
+    "material": "pallor",
+    "finish": [],
+    "cracks": "wound"
+  },
+  "forearm_l": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "forearm_r": {
+    "material": "soot_cloth",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "forearm_slit_l": {
+    "material": "pallor",
+    "finish": [],
+    "cracks": "wound"
+  },
+  "forearm_slit_r": {
+    "material": "pallor",
+    "finish": [],
+    "cracks": "wound"
+  },
+  "hand_l": {
+    "material": "pallor",
+    "finish": []
+  },
+  "hand_r": {
+    "material": "pallor",
+    "finish": []
+  },
+  "staff": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "skull": {
+    "material": "iron",
+    "finish": []
+  },
+  "skull_bone": {
+    "material": "bone",
+    "finish": [
+      "chipped"
+    ]
+  },
+  "skull_sockets": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "sword": {
+    "material": "leather",
+    "finish": [
+      "seams"
+    ]
+  },
+  "sword_blade": {
+    "material": "steel",
+    "finish": [
+      "chipped"
+    ]
+  },
+  "sword_fittings": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "rider_horse": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_ribs_l": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_ribs_r": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_barding_flank_l": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_barding_flank_r": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_chest_barding": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_saddle": {
+    "material": "leather",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "rider_stirrup_l": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "rider_stirrup_r": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "rider_neck": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_neck_plates": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_mane": {
+    "material": "soot_rag",
+    "finish": [
+      "soot"
+    ]
+  },
+  "rider_head": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ]
+  },
+  "rider_chanfron": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_eyes": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "rider_ear_l": {
+    "material": "hide",
+    "finish": []
+  },
+  "rider_ear_r": {
+    "material": "hide",
+    "finish": []
+  },
+  "rider_reins": {
+    "material": "leather",
+    "finish": [
+      "seams"
+    ]
+  },
+  "rider_leg_fl": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_shin_fl": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_leg_fr": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_shin_fr": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_leg_bl": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_shin_bl": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_leg_br": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_shin_br": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ],
+    "cracks": "wound"
+  },
+  "rider_tail": {
+    "material": "hide",
+    "finish": [
+      "soot"
+    ]
+  },
+  "rider_knight": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_helm": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_visor": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "rider_cape": {
+    "material": "soot_rag",
+    "finish": [
+      "stitching",
+      "soot"
+    ]
+  },
+  "rider_mail_leg_l": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_mail_leg_r": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_arm_l": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_arm_r": {
+    "material": "blackened_iron",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "rider_pole": {
+    "material": "wood",
+    "finish": [
+      "seams"
+    ]
+  },
+  "rider_pole_rings": {
+    "material": "iron",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "rider_finial": {
+    "material": "gold",
+    "finish": []
+  },
+  "rider_crossbar": {
+    "material": "gold",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "rider_cloth": {
+    "material": "court_crimson",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "rider_crown_sigil": {
+    "material": "gold",
+    "finish": []
+  },
+  "rider_crown_sigil_back": {
+    "material": "gold",
+    "finish": []
+  }
+}

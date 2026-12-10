@@ -11,6 +11,8 @@ import com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity;
 import com.cybersicilian.exile_frontier.boss.ooze.SoundingWeightItem;
 import com.cybersicilian.exile_frontier.boss.selenarch.AirLureItem;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity;
+import com.cybersicilian.exile_frontier.boss.anu.AnuEntity;
+import com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichEntity;
 import com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity;
 import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
@@ -100,6 +102,26 @@ public final class BossCallTable {
                 (level, p) -> found(ahead(level, p, FrontierRegistries.ARC_TYRANT, 12.0, (t, at) -> {
                     t.setCentre(at);
                     t.setPersistenceRequired();
+                })));
+        // Anu rises through the floor ahead of the caller until the Weighing Hall's summon lands (#3099).
+        add(FrontierRegistries.ANU, "anu", "Anu", Set.of(), null, AnuEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.ANU, 12.0, (a, at) -> {
+                    a.setCentre(at);
+                    a.setPersistenceRequired();
+                })));
+        // The Dread Lich digs his nine graves where he is called until the Sepulchre and its register land (#3106).
+        add(FrontierRegistries.DREAD_LICH, "dread_lich", "the Dread Lich", EnumSet.of(Need.NIGHT), null, DreadLichEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.DREAD_LICH, 12.0, (l, at) -> {
+                    l.setCentre(at);
+                    l.setPersistenceRequired();
+                })));
+        // The Dread Queen is seated where she is called and her riders come out round her until the Hall of Standards
+        // and the Seal of the Seneschal land (#3113).
+        add(FrontierRegistries.DREAD_QUEEN, "dread_queen", "the Dread Queen", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.DREAD_QUEEN, 16.0, (q, at) -> {
+                    q.setCentre(at);
+                    q.setPersistenceRequired();
                 })));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }

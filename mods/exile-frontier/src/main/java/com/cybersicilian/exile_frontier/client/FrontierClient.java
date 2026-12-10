@@ -16,6 +16,8 @@ import com.cybersicilian.exile_frontier.client.model.OozeRegentGeoModel;
 import com.cybersicilian.exile_frontier.client.model.GuardDroneGeoModel;
 import com.cybersicilian.exile_frontier.client.model.ThrummotherGeoModel;
 import com.cybersicilian.exile_frontier.client.model.SelenarchGeoModel;
+import com.cybersicilian.exile_frontier.client.model.AnuGeoModel;
+import com.cybersicilian.exile_frontier.client.model.DreadLichGeoModel;
 import com.cybersicilian.exile_frontier.client.model.VohrYmTeratGeoModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -61,6 +63,14 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
+        event.registerEntityRenderer(FrontierRegistries.ANU.get(), c -> new BossGeoRenderer<>(c, new AnuGeoModel(), 1.5F));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_LICH.get(), c -> new BossGeoRenderer<>(c, new DreadLichGeoModel(), 1.2F));
+        event.registerEntityRenderer(FrontierRegistries.COLD_SKULL.get(), c -> new BossShotRenderer<>(c, "cold_skull"));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_QUEEN.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.DreadQueenGeoModel(), 1.6F));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_RIDER.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.DreadRiderGeoModel(), 1.0F));
+        event.registerEntityRenderer(FrontierRegistries.CROWN_BOLT.get(), c -> new BossShotRenderer<>(c, "crown_bolt"));
         event.registerEntityRenderer(FrontierRegistries.PRISM_CHOIR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.PrismChoirGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.HOLLOW_STAR.get(), c -> new BossGeoRenderer<>(c,

@@ -32,6 +32,9 @@ import com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity;
 import com.cybersicilian.exile_frontier.boss.thrummother.GuardDroneEntity;
 import com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity;
 import com.cybersicilian.exile_frontier.boss.selenarch.AirLureItem;
+import com.cybersicilian.exile_frontier.boss.anu.AnuEntity;
+import com.cybersicilian.exile_frontier.boss.dreadlich.ColdSkull;
+import com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichEntity;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchSlab;
 import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
@@ -201,6 +204,30 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<OozeRegentEntity>> OOZE_REGENT = ENTITIES.register("ooze_regent",
             () -> EntityType.Builder.<OozeRegentEntity>of(OozeRegentEntity::new, MobCategory.MONSTER)
                     .sized(3.9F, 3.0F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":ooze_regent"));
+    // Anu, Exhumed Pharaoh (Act 5 side, docs/bosses/27-anu.md): a mummified piglin king seven blocks tall who floats
+    // under a gold scale beam, a pan on each end; his mask, tusks and arms carried as parts.
+    public static final DeferredHolder<EntityType<?>, EntityType<AnuEntity>> ANU = ENTITIES.register("anu",
+            () -> EntityType.Builder.<AnuEntity>of(AnuEntity::new, MobCategory.MONSTER)
+                    .sized(2.0F, 7.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":anu"));
+    // The Dread Lich (Act 6 side, docs/bosses/28-dread-lich.md): a hunched five-block skeleton in grave linen with a
+    // lantern staff, his ribs, staff, lantern and arms carried as parts, and the Cold Skull he looses from the lantern.
+    public static final DeferredHolder<EntityType<?>, EntityType<DreadLichEntity>> DREAD_LICH = ENTITIES.register("dread_lich",
+            () -> EntityType.Builder.<DreadLichEntity>of(DreadLichEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 5.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":dread_lich"));
+    public static final DeferredHolder<EntityType<?>, EntityType<ColdSkull>> COLD_SKULL = ENTITIES.register("cold_skull",
+            () -> EntityType.Builder.<ColdSkull>of(ColdSkull::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":cold_skull"));
+    // The Dread Queen (Act 6 side, docs/bosses/29-dread-queen.md): a pale seneschal-queen on a dread-stone throne, her
+    // crown, throne and sword arm carried as parts; four riders who carry her standards round the track, and her Crown Bolt.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity>> DREAD_QUEEN = ENTITIES.register("dread_queen",
+            () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity>of(com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity::new, MobCategory.MONSTER)
+                    .sized(2.4F, 5.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":dread_queen"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity>> DREAD_RIDER = ENTITIES.register("dread_rider",
+            () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity>of(com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity::new, MobCategory.MONSTER)
+                    .sized(1.6F, 3.2F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":dread_rider"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.dreadqueen.CrownBolt>> CROWN_BOLT = ENTITIES.register("crown_bolt",
+            () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.dreadqueen.CrownBolt>of(com.cybersicilian.exile_frontier.boss.dreadqueen.CrownBolt::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":crown_bolt"));
     // The Thrummother (Act 2 side, docs/bosses/04-thrummother.md): a hive queen 5.4 blocks long under a comb mantle;
     // her monster parts follow the abdomen chain. Her guard drones are piped out of the chamber's wall cells.
     public static final DeferredHolder<EntityType<?>, EntityType<ThrummotherEntity>> THRUMMOTHER = ENTITIES.register("thrummother",
@@ -694,6 +721,15 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SELENARCH_SPAWN_EGG = ITEMS.registerItem("selenarch_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SELENARCH, 0xd9d4c7, 0x1f4b4f, p),
             new Item.Properties());
+    public static final DeferredItem<Item> ANU_SPAWN_EGG = ITEMS.registerItem("anu_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ANU, 0x34241a, 0xdfb03a, p),
+            new Item.Properties());
+    public static final DeferredItem<Item> DREAD_LICH_SPAWN_EGG = ITEMS.registerItem("dread_lich_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(DREAD_LICH, 0x726c61, 0x5fa8f0, p),
+            new Item.Properties());
+    public static final DeferredItem<Item> DREAD_QUEEN_SPAWN_EGG = ITEMS.registerItem("dread_queen_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(DREAD_QUEEN, 0x9fb2c2, 0x6b1420, p),
+            new Item.Properties());
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
@@ -711,8 +747,11 @@ public final class FrontierRegistries {
                 List.of(GEARWORK_HEART, VERDIGRIS_SCRAPINGS, MOSSBACK_PLATING, MOSSBACK_ENGINE_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(AIR_LURE, LODESTAR, MOONHORN, RINGED_HORN, SELENARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                out.accept(ANU_SPAWN_EGG.get());
+                out.accept(DREAD_LICH_SPAWN_EGG.get());
+                out.accept(DREAD_QUEEN_SPAWN_EGG.get());
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
-                List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH)
+                List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH, ANU, DREAD_LICH, DREAD_QUEEN)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 out.accept(BossOmenBlock.stack(GLEAM_CONSORT.get())); // the Gleam Consort's (#3025)
                 out.accept(BossOmenBlock.stack(ESCAPEMENT.get())); // the Escapement's (#3103)

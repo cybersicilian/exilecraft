@@ -96,7 +96,9 @@ final class BossFinishers {
             // Digested: its swallow, faster; breaking a door or a heavy blow cuts them out.
             "gleam_consort", com.cybersicilian.exile_frontier.boss.consort.ConsortFinisher.SPEC,
             // Stopped: time locked on them alone, the pendulum swinging through; striking its wheel frees them.
-            "escapement", com.cybersicilian.exile_frontier.boss.escapement.EscapementFinisher.SPEC);
+            "escapement", com.cybersicilian.exile_frontier.boss.escapement.EscapementFinisher.SPEC,
+            // Knighted: held up on her sword over the court; unseating any rider drops them.
+            "dread_queen", com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenFinisher.SPEC);
 
     /** The late bosses' finishers (Map.of takes ten pairs, and BY_TYPE has them). */
     private static final Map<String, Spec> LATE = Map.of(
@@ -113,7 +115,11 @@ final class BossFinishers {
             // Fired: coiled in kiln-glass beads and fired white; breaking a coil bead from its back lets go (#3104).
             "crucible_wyrm", com.cybersicilian.exile_frontier.boss.wyrm.WyrmFinisher.SPEC,
             // Earthed: lifted as its lightning rod for the stroke; breaking either claw's forearm drops them (#3105).
-            "arc_tyrant", com.cybersicilian.exile_frontier.boss.tyrant.TyrantFinisher.SPEC);
+            "arc_tyrant", com.cybersicilian.exile_frontier.boss.tyrant.TyrantFinisher.SPEC,
+            // Weighed: the heavy pan comes down on them; a blow that swings the beam frees them.
+            "anu", com.cybersicilian.exile_frontier.boss.anu.AnuFinisher.SPEC,
+            // Entomb: the grave fire drags them under where his staff points; shutting any lid throws them out.
+            "dread_lich", com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

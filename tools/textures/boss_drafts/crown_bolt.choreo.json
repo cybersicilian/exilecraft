@@ -1,0 +1,73 @@
+{
+ "model": "crown_bolt",
+ "fps": 20,
+ "springs": {},
+ "clips": {
+  "flight": {
+   "loop": true,
+   "length": 0.6,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "bolt_circlet": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "bolt_shard": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.3,
+     "ease": "linear",
+     "pose": {
+      "bolt_circlet": {
+       "rotation": [
+        0,
+        0,
+        60
+       ]
+      },
+      "bolt_shard": {
+       "rotation": [
+        0,
+        0,
+        -45
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "linear",
+     "pose": {
+      "bolt_circlet": {
+       "rotation": [
+        0,
+        0,
+        120
+       ]
+      },
+      "bolt_shard": {
+       "rotation": [
+        0,
+        0,
+        -90
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

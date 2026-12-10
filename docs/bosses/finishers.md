@@ -93,6 +93,7 @@ with their fight, from this table.
 | Boss | Finisher | What happens | What frees them |
 | --- | --- | --- | --- |
 | 24 Vohr Ym Terat | **Curtain Call** | She lifts the player on her golden spike and reaps along her shadow, over them. | Her verb: move the light and throw her shadow off them; the reap takes nobody and she staggers. |
+| 27 Anu | **Weighed** | He sets a spent player in his heavy pan and the beam brings it down on them, grinding them into the hall floor. Death: "was weighed by" | His verb: tip the scale; a blow to the feather side swings the beam up and the pan off them. |
 | 28 The Dread Lich | **Entomb** | He points the staff and the nearest open lid drags a spent player under and shuts. Death: "was entombed by" | His verb: shut a *different* lid; the held player is thrown out of the grave. |
 | 29 The Dread Queen | **Knighted** | She holds a spent player in the air on her sword as the court bows, then lets them fall on the dais. Death: "was knighted by" | Her verb: unseat any rider and the held player is dropped. |
 | 30 The Hundredcar | **Overrun** | The head rears over a spent player with its crown spinning, comes down, and the train pours over them into the ground. Death: "was overrun by" | Its verb: break any open coupling on the train it is pouring from; the train lurches and the head drops short. |

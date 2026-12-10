@@ -66,22 +66,39 @@ with a banner pole taller than the knight.
 
 ## Animations
 
+Her clips (`DreadQueenRig.Act`, events 110 up, clear of the finisher's 100-103). Each blow has a `_standing` twin from
+the standing pose (events 116-118, 121), played once the throne has broken.
+
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
-| `rise` | summon scene | 90 | the throne's dust lifts, she opens her eyes, the stable doors swing |
-| `idle` | loop | 60 | seated, the skull swinging; riders at a walk |
-| `sweep` | event 100 | 22 | the sword sweeps in an arc |
-| `bolt_windup` | event 101 | 20 | the staff lifts, the skull lights |
-| `command` | event 102 | 24 | she points; thralls climb from the floor |
-| `charge` | event 103 | 26 | the riders wheel into a line and gallop a lane |
-| `unseat` | event 104 | 20 | the knight falls from the saddle, the pole drops and lies |
-| `reraise` | event 105 | 30 | a knight lifts the pole again |
-| `descend` | event 106 | 60 | she stands, the throne cracks, she walks down |
-| `review` | event 107 | 140 | every standard flies; the riders form a single file and ride the track |
-| `death` | event 108 | 110 | the crown falls, she settles on the dais, the standards go slack |
+| `rise` | summon scene, event 110 | 90 | the throne's dust lifts, she opens her eyes, the stable doors swing |
+| `idle` | loop | 60 | seated, breathing, the staff's skull swinging |
+| `sweep` | event 111 | 36 | the sword drawn back, then swept in an arc, a follow-through and settle |
+| `sweep_left` | event 119 | 36 | the same sweep with the staff, once the sword arm is a stump |
+| `bolt_windup` | event 112 | 30 | the staff lifts, the skull lights, the bolt looses |
+| `command` | event 113 | 36 | she points; the throne's reach runs out along the lane |
+| `stagger` | event 120 | 40 | a rider unseated or a part struck off her: she reels back in the seat |
+| `descend` | event 114 | 60 | she stands, the throne cracks, she steps down |
+| `stand`, `walk` | loop | 60, 40 | standing, and walking once she is off the throne |
+| `review` | event 115 | 140 | every standard flies; she watches the riders form a single file |
+| `knight` | finisher | 60 | she lifts the held player on her sword over the court and brings them down |
+| `death` | death | 110 | the crown falls, she settles on the dais, the standards go slack |
 
 Bespoke particles: `dread_queen:crown_ash`, `dread_queen:banner_dust`, `dread_queen:hoof_spark`. Own projectile:
 `dread_queen:crown_bolt`, never the mod's. No vanilla stand-ins.
+
+## Rider animations
+
+The riders' own clips (`DreadRiderEntity`, events 110-112), on their own model, `dread_rider`.
+
+| Clip | Trigger | Ticks | What moves |
+| --- | --- | --- | --- |
+| `idle` | loop | 40 | the horse at a walk, the knight upright with the standard |
+| `charge` | loop | 36 | a full gallop down the lane, the pole couched; its speed follows the stride |
+| `shy` | event 112 | 16 | the horse shies from a blow |
+| `unseat` | event 110 | 32 | the knight falls from the saddle, the pole drops and lies |
+| `reraise` | event 111 | 40 | the knight climbs back and lifts the pole again |
+| `death` | death | 60 | horse and knight go down together |
 
 ## Attacks
 
