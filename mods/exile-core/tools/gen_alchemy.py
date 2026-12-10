@@ -28,7 +28,11 @@ OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
 
 # ---------------------------------------------------------------- ingredients
-# id: (items, legs, element, display name); items are vanilla placeholders unless the pack has its own
+# id: (items, legs, element, display name); each names the pack's own item for its species or reagent (#3030). Stand-ins
+# left, with no item of their own in the pack yet: yarrow, meadowsweet, chime lily, copperleaf (flowers), cogvine,
+# steam toad oil, crater beetle shell, sculk bloom, salmon roe, and the six far-element reagents. A real item listed
+# first may keep a later fallback where the real one arrives after the brews it keys (lava eel oil: Tide's fire fish
+# are Act 8, its brews Act 4; deer sinew keeps leather, the deer's hide).
 D2 = round(2 / math.sqrt(2), 3)  # a diagonal heading's legs, two units long
 ING = {
     # the core ten (Ian, 1 Dec 2026): common things, each one even leg of two units, to get into the neighbourhood of
@@ -63,32 +67,32 @@ ING = {
     "glow_berries": (["minecraft:glow_berries"], [(1, 1)], None, "Glow berries"),
     "glow_ink": (["minecraft:glow_ink_sac"], [(1.5, -1)], None, "Glow ink"),
     "starmoss": (["exile_wilderness:starmoss"], [(0.5, 2), (0.5, 0)], None, "Starmoss"),
-    "blind_cave_fish_eye": (["tide:cave_crawler", "tide:dripstone_darter", "minecraft:tropical_fish"], [(2, -1)], None, "Blind cave fish eye"),
+    "blind_cave_fish_eye": (["tide:cave_crawler", "tide:dripstone_darter"], [(2, -1)], None, "Blind cave fish eye"),
     # water and air
     "kelp": (["minecraft:kelp", "minecraft:dried_kelp"], [(-1, 2)], None, "Kelp"),
     "salmon_roe": (["minecraft:salmon"], [(1.5, 1.5)], None, "Salmon roe"),
-    "eel_slime": (["tide:cave_eel", "spawn:mucus", "minecraft:slime_ball"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
+    "eel_slime": (["tide:cave_eel", "spawn:mucus"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
     # fire and cold
-    "ember_pepper": (["minecraft:nether_wart"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
+    "ember_pepper": (["expandeddelight:chili_pepper"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
     "lava_eel_fire_oil": (["tide:magma_mackerel", "tide:ember_koi", "minecraft:magma_cream"], [(-2, -0.5)], None, "Lava eel fire oil"),
     "blaze_powder": (["minecraft:blaze_powder"], [(-1.5, -1.5)], None, "Blaze powder"),
     # a star shell climbs and bursts toward the fire quarter (236 degrees): four, fully ground, land on starfire, the
     # resonant map's second road into Pyrrhium's region beside the fire charge (Ian, #1415)
     "firework_star": (["minecraft:firework_star"], [(-4.06, -2.74)], None, "Firework star"),
-    "polar_bear_fat": (["naturalist:fat", "minecraft:snowball"], [(-1.5, 1.5)], None, "Polar bear fat"),
-    "lichen": (["minecraft:hanging_roots"], [(-0.5, -1.5)], None, "Lichen"),
+    "polar_bear_fat": (["naturalist:fat"], [(-1.5, 1.5)], None, "Polar bear fat"),
+    "lichen": (["minecraft:glow_lichen"], [(-0.5, -1.5)], None, "Lichen"),
     # poisons
-    "scorpion_venom": (["naturalist:scorpion_poison_gland", "minecraft:spider_eye"], [(0, -2), (0.5, -0.5)], None, "Scorpion venom"),
+    "scorpion_venom": (["naturalist:scorpion_poison_gland"], [(0, -2), (0.5, -0.5)], None, "Scorpion venom"),
     "pitcher_plant_fluid": (["minecraft:pitcher_plant"], [(-1, -1.5)], None, "Pitcher plant fluid"),
     "copperleaf": (["minecraft:small_dripleaf"], [(0.5, -1.5)], None, "Copperleaf"),
     "mercury": (["chemlib:mercury"], [(-2, -1)], None, "Mercury"),  # quicksilver from the lab's retort (#1127)
     "arsenic": (["chemlib:arsenic_dust"], [], None, "Arsenic"),  # white arsenic, roasted from pyrite in the retort (Act 2)
     # mind and luck
-    "truffle": (["minecraft:brown_mushroom"], [(1, 2), (0, 0.5)], None, "Truffle"),
-    "pearl": (["minecraft:prismarine_crystals"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
+    "truffle": (["exile_wilderness:truffle", "wildernature:truffle"], [(1, 2), (0, 0.5)], None, "Truffle"),
+    "pearl": (["crittersandcompanions:pearl", "garnished:lustrous_pearl"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
     "chime_lily": (["minecraft:allium"], [(-1.5, 2)], None, "Chime lily"),
     "sculk_bloom": (["minecraft:sculk"], [(-2, -2)], None, "Sculk bloom"),
-    "coffee_beans": (["minecraft:cocoa_beans"], [(2.5, 0)], None, "Coffee beans"),
+    "coffee_beans": (["createcafe:coffee_beans", "createcafe:coffee_fruit"], [(2.5, 0)], None, "Coffee beans"),
     # earth and building
     "bone_ash": (["chemlib:hydroxylapatite"], [(-0.5, 1)], None, "Bone ash"),  # calcium's salt: restorative
     "quicklime": (["chemlib:calcium_oxide_dust"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
@@ -97,16 +101,16 @@ ING = {
     # others named by the roster
     "honey": (["minecraft:honey_bottle", "minecraft:honeycomb"], [(0, 1.5)], None, "Honey"),
     "goat_horn": (["minecraft:goat_horn"], [(-1, -1)], None, "Goat horn"),
-    "reed": (["minecraft:sugar_cane"], [(-1, 0.5)], None, "Reed"),
-    "bramble_berries": (["minecraft:sweet_berries"], [(1, 1.5)], None, "Bramble berries"),
+    "reed": (["bloomingnature:reed"], [(-1, 0.5)], None, "Reed"),
+    "bramble_berries": (["pamhc2crops:blackberryitem"], [(1, 1.5)], None, "Bramble berries"),
     "earthworm": (["fishofthieves:earthworms"], [(0.5, -0.5)], None, "Earthworm"),  # dug after rain (#2188)
     "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
-    "goat_milk": (["minecraft:milk_bucket"], [(0, 1)], None, "Goat milk"),
+    "goat_milk": (["expandeddelight:goat_milk_bottle", "meadow:wooden_goat_milk_bucket", "expandeddelight:goat_milk_bucket"], [(0, 1)], None, "Goat milk"),
     "magnetite_dust": (["chemlib:iron_oxide_dust"], [(1, 0.5)], None, "Magnetite dust"),  # black iron oxide (#1127)
     "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Torchflower"),
-    "gold_dust": (["minecraft:gold_nugget"], [(1, 0)], None, "Gold dust"),
+    "gold_dust": (["chemlib:gold_dust", "#c:dusts/gold"], [(1, 0)], None, "Gold dust"),
     "dyes": (["#c:dyes"], [(0.5, 0.5)], None, "Dye"),
-    "shardglass_dust": (["minecraft:echo_shard"], [(-1, -2)], None, "Shardglass dust"),
+    "shardglass_dust": (["exile_frontier:shardglass"], [(-1, -2)], None, "Shardglass dust"),
     # the Chemist's lab (#1127, docs/progression/chemistry-early.md section 4): each element isolable before Act 3
     # has its salt on the map, heading toward its property (restorative north, stimulant east, toxic south, volatile
     # west). Calcium is bone ash, iron also magnetite, silver, mercury and gold their dusts above; sodium and nitrogen
@@ -543,7 +547,7 @@ for i, (items, legs, el, name) in ING.items():
         o["element"] = el
     ings[i] = o
 write("alchemy_ingredients/roster.json", dict(
-    _comment="Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
+    _comment="Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are the pack's own species (#3030); the few still vanilla stand-ins are listed in gen_alchemy.py. Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
     ingredients=ings,
     salts={
         "sea_salt": dict(items=["exile_core:sea_salt", "chemlib:sodium_chloride_dust"], degrees=15),

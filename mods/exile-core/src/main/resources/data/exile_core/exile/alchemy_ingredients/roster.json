@@ -1,5 +1,5 @@
 {
-  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
+  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are the pack's own species (#3030); the few still vanilla stand-ins are listed in gen_alchemy.py. Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
   "ingredients": {
     "grain": {
       "items": [
@@ -362,8 +362,7 @@
     "blind_cave_fish_eye": {
       "items": [
         "tide:cave_crawler",
-        "tide:dripstone_darter",
-        "minecraft:tropical_fish"
+        "tide:dripstone_darter"
       ],
       "path": [
         [
@@ -398,8 +397,7 @@
     "eel_slime": {
       "items": [
         "tide:cave_eel",
-        "spawn:mucus",
-        "minecraft:slime_ball"
+        "spawn:mucus"
       ],
       "path": [
         [
@@ -414,7 +412,7 @@
     },
     "ember_pepper": {
       "items": [
-        "minecraft:nether_wart"
+        "expandeddelight:chili_pepper"
       ],
       "path": [
         [
@@ -469,8 +467,7 @@
     },
     "polar_bear_fat": {
       "items": [
-        "naturalist:fat",
-        "minecraft:snowball"
+        "naturalist:fat"
       ],
       "path": [
         [
@@ -481,7 +478,7 @@
     },
     "lichen": {
       "items": [
-        "minecraft:hanging_roots"
+        "minecraft:glow_lichen"
       ],
       "path": [
         [
@@ -492,8 +489,7 @@
     },
     "scorpion_venom": {
       "items": [
-        "naturalist:scorpion_poison_gland",
-        "minecraft:spider_eye"
+        "naturalist:scorpion_poison_gland"
       ],
       "path": [
         [
@@ -554,7 +550,8 @@
     },
     "truffle": {
       "items": [
-        "minecraft:brown_mushroom"
+        "exile_wilderness:truffle",
+        "wildernature:truffle"
       ],
       "path": [
         [
@@ -569,7 +566,8 @@
     },
     "pearl": {
       "items": [
-        "minecraft:prismarine_crystals"
+        "crittersandcompanions:pearl",
+        "garnished:lustrous_pearl"
       ],
       "path": [
         [
@@ -606,7 +604,8 @@
     },
     "coffee_beans": {
       "items": [
-        "minecraft:cocoa_beans"
+        "createcafe:coffee_beans",
+        "createcafe:coffee_fruit"
       ],
       "path": [
         [
@@ -690,7 +689,7 @@
     },
     "reed": {
       "items": [
-        "minecraft:sugar_cane"
+        "bloomingnature:reed"
       ],
       "path": [
         [
@@ -701,7 +700,7 @@
     },
     "bramble_berries": {
       "items": [
-        "minecraft:sweet_berries"
+        "pamhc2crops:blackberryitem"
       ],
       "path": [
         [
@@ -741,7 +740,9 @@
     },
     "goat_milk": {
       "items": [
-        "minecraft:milk_bucket"
+        "expandeddelight:goat_milk_bottle",
+        "meadow:wooden_goat_milk_bucket",
+        "expandeddelight:goat_milk_bucket"
       ],
       "path": [
         [
@@ -779,7 +780,8 @@
     },
     "gold_dust": {
       "items": [
-        "minecraft:gold_nugget"
+        "chemlib:gold_dust",
+        "#c:dusts/gold"
       ],
       "path": [
         [
@@ -802,7 +804,7 @@
     },
     "shardglass_dust": {
       "items": [
-        "minecraft:echo_shard"
+        "exile_frontier:shardglass"
       ],
       "path": [
         [
