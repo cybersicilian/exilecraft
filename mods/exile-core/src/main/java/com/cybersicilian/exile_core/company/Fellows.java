@@ -207,6 +207,8 @@ public final class Fellows {
             case DISBAND -> a.kind() == Kind.HOUSE && all.disband(me);
             case FOUND -> found(p, all, a.text());
             case RESTYLE -> c.isPresent() && restyle(p, all, c.get(), a.text());
+            case LAW -> c.isPresent() && c.get().setSuccession(me, law(a.text()));
+            case HEIR -> c.isPresent() && a.target() != null && c.get().nameHeir(me, a.target());
         };
         if (!ok) {
             Cue.no(p, Why.CHOOSE);
@@ -228,6 +230,12 @@ public final class Fellows {
         }
         CompanyRegister.get(p.server).setDirty();
         refresh(p.server, touched);
+    }
+
+    /** A succession law by name, or null for none (#3110). */
+    private static Company.Succession law(String text) {
+        for (Company.Succession s : Company.Succession.values()) if (s.name().equals(text)) return s;
+        return null;
     }
 
     /** Founds a house named {@code text} under the banner the founder holds up. */
@@ -345,7 +353,8 @@ public final class Fellows {
         List<CompanyView.Row> rows = c.roll().stream()
                 .map(m -> new CompanyView.Row(m.character(), m.name(), m.level(), m.rank(), Characters.awake(server, m.character()) != null))
                 .toList();
-        return new CompanyView.Roll(c.id(), c.kind(), c.name(), c.banner(), rows, c.member(me).map(Member::rank).orElse(Rank.MEMBER));
+        return new CompanyView.Roll(c.id(), c.kind(), c.name(), c.banner(), rows, c.member(me).map(Member::rank).orElse(Rank.MEMBER),
+                c.succession(), c.heir().orElse(null));
     }
 
     /** A member's house name after theirs in the tab list. */

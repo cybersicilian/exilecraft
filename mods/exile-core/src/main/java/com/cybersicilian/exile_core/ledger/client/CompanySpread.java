@@ -57,7 +57,9 @@ final class CompanySpread {
             if (y + ROW > c.bottom() - 40) break;
             boolean on = r.character().equals(picked);
             if (on) c.g().fill(x - 2, y - 2, x + w(), y + ROW - 3, 0x332A1A0A);
-            c.text(Component.literal(c.font().plainSubstrByWidth(r.name(), w() - 70)), x, y, r.awake() ? INK : FADED);
+            boolean heir = r.character().equals(roll.heir());
+            c.text(Component.literal(c.font().plainSubstrByWidth(r.name(), w() - (heir ? 110 : 70))), x, y, r.awake() ? INK : FADED);
+            if (heir) c.right(tr("heir").getString(), x + w() - 70, y, GOLD);
             c.right(rank(r.rank()).getString(), x + w() - 28, y, r.rank() == Rank.MEMBER ? FADED : GOLD);
             c.right(Integer.toString(r.level()), x + w(), y, INK);
             UUID id = r.character();
@@ -80,6 +82,10 @@ final class CompanySpread {
             boolean lead = kind == Kind.PARTY || target.rank() == Rank.OFFICER;
             at = inline(c, at, y, tr(lead ? "verb.hand_lead" : "verb.raise"), () -> act(kind, Verb.PROMOTE, picked));
             if (target.rank() == Rank.OFFICER) at = inline(c, at, y, tr("verb.lower"), () -> act(kind, Verb.DEMOTE, picked));
+            if (kind == Kind.HOUSE) {
+                boolean named = target.character().equals(roll.heir());
+                at = inline(c, at, y, tr(named ? "verb.unname_heir" : "verb.name_heir"), () -> act(kind, Verb.HEIR, picked));
+            }
         }
         if (target != null && roll.mine().above(target.rank()) && roll.mine() != Rank.MEMBER) {
             at = inline(c, at, y, tr("verb.expel"), () -> act(kind, Verb.EXPEL, picked));
@@ -89,7 +95,12 @@ final class CompanySpread {
         at = inline(c, at, y, tr("verb.leave"), () -> act(kind, Verb.LEAVE, null));
         if (kind == Kind.HOUSE && roll.leads()) {
             at = inline(c, at, y, tr("verb.restyle"), () -> Minecraft.getInstance().setScreen(new HouseNameScreen(Verb.RESTYLE, roll.name())));
-            inline(c, at, y, tr("verb.disband"), () -> act(kind, Verb.DISBAND, null));
+            at = inline(c, at, y, tr("verb.disband"), () -> act(kind, Verb.DISBAND, null));
+            // The house's succession law (#3110): each click moves to the next, LEADER, HEIR, ELDEST.
+            var laws = com.cybersicilian.exile.rules.company.Company.Succession.values();
+            var next = laws[(roll.law().ordinal() + 1) % laws.length];
+            Component law = tr("law", tr("law." + roll.law().name().toLowerCase(java.util.Locale.ROOT)));
+            inline(c, at, y, law, () -> CompanyClient.act(kind, Verb.LAW, null, next.name()));
         }
     }
 

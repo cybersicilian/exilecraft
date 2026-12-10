@@ -36,7 +36,7 @@ public final class CompanyNet {
     }
 
     /** What a member does from the Ledger's Company page. */
-    public enum Verb { LEAVE, EXPEL, PROMOTE, DEMOTE, DISBAND, FOUND, RESTYLE }
+    public enum Verb { LEAVE, EXPEL, PROMOTE, DEMOTE, DISBAND, FOUND, RESTYLE, LAW, HEIR }
 
     /** Client to server: {@code verb} on the viewer's company of {@code kind}, about {@code target} or with {@code text}. */
     public record Act(Kind kind, Verb verb, @Nullable UUID target, String text) implements CustomPacketPayload {

@@ -52,7 +52,9 @@ final class RealmCompanies {
                 members.add(new CompanyView.Member(m.character().toString(), sexes.getOrDefault(m.character(), Person.Sex.MALE), m.character().equals(leader)));
                 if (seat.isEmpty()) seat = Optional.ofNullable(seats.get(m.character()));
             }
-            out.put(c.id().toString(), new CompanyView(c.id().toString(), seat, members));
+            // The house's own law and heir (#3110): set by its leader on the Ledger's Company page.
+            CompanyView.Law law = CompanyView.Law.valueOf(c.succession().name());
+            out.put(c.id().toString(), new CompanyView(c.id().toString(), seat, members, law, c.heir().map(UUID::toString)));
         }
         for (Map.Entry<UUID, Person.Sex> e : sexes.entrySet()) {
             UUID who = e.getKey();

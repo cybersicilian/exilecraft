@@ -68,6 +68,8 @@ public final class CompanyRegister extends SavedData {
         ListTag earned = new ListTag();
         for (String e : c.earned()) earned.add(StringTag.valueOf(e));
         if (!earned.isEmpty()) t.put("earned", earned);
+        if (c.succession() != Company.Succession.LEADER) t.putString("law", c.succession().name());
+        c.heir().ifPresent(h -> t.putUUID("heir", h));
         return t;
     }
 
@@ -81,6 +83,8 @@ public final class CompanyRegister extends SavedData {
                     enumOr(Rank.class, m.getString("rank"), Rank.MEMBER), m.getLong("joined")));
         }
         for (Tag x : t.getList("earned", Tag.TAG_STRING)) c.restoreEarned(x.getAsString());
+        c.restoreSuccession(enumOr(Company.Succession.class, t.getString("law"), Company.Succession.LEADER),
+                t.hasUUID("heir") ? t.getUUID("heir") : null);
         return c;
     }
 

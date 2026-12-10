@@ -21,6 +21,13 @@ import java.util.UUID;
 public final class Company {
     public enum Kind { PARTY, HOUSE }
 
+    /**
+     * How a house passes its realm titles (#3110, the realm's {@code CompanyView.Law}): LEADER, they follow the lead;
+     * HEIR, they stay with their holder until that character is gone, then go to the named heir; ELDEST, as HEIR but
+     * to the member longest in the records.
+     */
+    public enum Succession { LEADER, HEIR, ELDEST }
+
     /** A member's standing in the company, lowest first. A party has a leader and members only. */
     public enum Rank {
         MEMBER, OFFICER, LEADER;
@@ -67,6 +74,8 @@ public final class Company {
     private final Map<UUID, Member> members = new LinkedHashMap<>();
     /** The progression criteria any member has earned ("advancement#criterion"), shared with every member. */
     private final Set<String> earned = new LinkedHashSet<>();
+    private Succession succession = Succession.LEADER;
+    private UUID heir;
 
     public Company(UUID id, Kind kind, String name, Banner banner) {
         this.id = id;
@@ -110,6 +119,33 @@ public final class Company {
     /** Notes a criterion earned by a member; true if it is new to the company. */
     public boolean earn(String criterion) { return earned.add(criterion); }
 
+    /** How this house passes its titles; a party keeps the default. */
+    public Succession succession() { return succession; }
+
+    /** The member the house named its heir, if any. */
+    public Optional<UUID> heir() { return Optional.ofNullable(heir); }
+
+    /** The house's leader sets its law. False for a party or anyone else. */
+    public boolean setSuccession(UUID by, Succession law) {
+        if (kind != Kind.HOUSE || law == null || member(by).map(m -> m.rank() != Rank.LEADER).orElse(true)) return false;
+        succession = law;
+        return true;
+    }
+
+    /** The house's leader names another member heir, or names the current heir again to clear it. */
+    public boolean nameHeir(UUID by, UUID target) {
+        if (kind != Kind.HOUSE || by.equals(target) || !has(target)
+                || member(by).map(m -> m.rank() != Rank.LEADER).orElse(true)) return false;
+        heir = target.equals(heir) ? null : target;
+        return true;
+    }
+
+    /** Restores a saved law and heir (an heir no longer a member is dropped). */
+    public void restoreSuccession(Succession law, UUID savedHeir) {
+        succession = law == null ? Succession.LEADER : law;
+        heir = savedHeir != null && has(savedHeir) ? savedHeir : null;
+    }
+
     public Optional<Member> leader() {
         return members.values().stream().filter(m -> m.rank() == Rank.LEADER).findFirst();
     }
@@ -131,6 +167,7 @@ public final class Company {
     public Optional<Member> remove(UUID character) {
         Member gone = members.remove(character);
         if (gone == null) return Optional.empty();
+        if (character.equals(heir)) heir = null;
         if (gone.rank() == Rank.LEADER && !members.isEmpty()) {
             Member next = members.values().stream()
                     .max(Comparator.comparing(Member::rank).thenComparing(Comparator.comparingLong(Member::joined).reversed()))

@@ -105,4 +105,25 @@ class CompanyRulesTest {
         assertEquals(new RubberBand.Split(100, 0, 0), RubberBand.split(100, 0, false, s));
         assertFalse(RubberBand.held(90, 10, 4, new RubberBand.Settings(false, 0.25, 5, 0.5)));
     }
+
+    @Test
+    void aHouseLeaderSetsTheLawAndNamesAnHeir() {
+        Member a = m("A", 1, 1), b = m("B", 1, 2), c = m("C", 1, 3);
+        Company h = Company.house(UUID.randomUUID(), "House", null, a);
+        h.add(b, 8);
+        h.add(c, 8);
+        assertEquals(Company.Succession.LEADER, h.succession());
+        assertFalse(h.setSuccession(b.character(), Company.Succession.HEIR));   // only the leader
+        assertTrue(h.setSuccession(a.character(), Company.Succession.HEIR));
+        assertFalse(h.nameHeir(a.character(), a.character()));                  // not oneself
+        assertTrue(h.nameHeir(a.character(), b.character()));
+        assertEquals(b.character(), h.heir().orElseThrow());
+        assertTrue(h.nameHeir(a.character(), b.character()));                   // naming again clears it
+        assertTrue(h.heir().isEmpty());
+        h.nameHeir(a.character(), c.character());
+        h.remove(c.character());                                                // an heir who leaves is no heir
+        assertTrue(h.heir().isEmpty());
+        Company p = Company.party(UUID.randomUUID(), a);
+        assertFalse(p.setSuccession(a.character(), Company.Succession.ELDEST));   // a party has no law
+    }
 }

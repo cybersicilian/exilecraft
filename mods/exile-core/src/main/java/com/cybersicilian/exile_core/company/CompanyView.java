@@ -23,7 +23,8 @@ public record CompanyView(@Nullable UUID self, @Nullable Roll party, @Nullable R
     public record Row(UUID character, String name, int level, Rank rank, boolean awake) {}
 
     /** A company as its members see it: its rows highest rank first, and the viewer's own rank. */
-    public record Roll(UUID id, Kind kind, String name, Optional<Company.Banner> banner, List<Row> rows, Rank mine) {
+    public record Roll(UUID id, Kind kind, String name, Optional<Company.Banner> banner, List<Row> rows, Rank mine,
+                       Company.Succession law, @Nullable UUID heir) {
         public boolean leads() { return mine == Rank.LEADER; }
 
         /** Officers and the leader may bring people into a house; anyone in a party may. */
@@ -54,6 +55,8 @@ public record CompanyView(@Nullable UUID self, @Nullable Roll party, @Nullable R
         t.putString("name", r.name());
         r.banner().ifPresent(b -> t.put("banner", CompanyRegister.banner(b)));
         t.putString("mine", r.mine().name());
+        t.putString("law", r.law().name());
+        if (r.heir() != null) t.putUUID("heir", r.heir());
         ListTag rows = new ListTag();
         for (Row row : r.rows()) {
             CompoundTag x = new CompoundTag();
@@ -78,7 +81,12 @@ public record CompanyView(@Nullable UUID self, @Nullable Roll party, @Nullable R
         Kind kind = "HOUSE".equals(t.getString("kind")) ? Kind.HOUSE : Kind.PARTY;
         return new Roll(t.getUUID("id"), kind, t.getString("name"),
                 t.contains("banner") ? Optional.of(CompanyRegister.banner(t.getCompound("banner"))) : Optional.empty(),
-                rows, rank(t.getString("mine")));
+                rows, rank(t.getString("mine")), law(t.getString("law")), t.hasUUID("heir") ? t.getUUID("heir") : null);
+    }
+
+    private static Company.Succession law(String name) {
+        for (Company.Succession s : Company.Succession.values()) if (s.name().equals(name)) return s;
+        return Company.Succession.LEADER;
     }
 
     private static Rank rank(String name) {
