@@ -67,7 +67,7 @@
      "floors_rooms": [["cottage_room"]]}
   ],
   "rooms": {
-    "throne_hall": {"purpose": "a throne hall, where the crown holds court and petitioners walk a red runner up to the throne", "share": 2.4, "items": [
+    "throne_hall": {"purpose": "a throne hall, where the crown holds court and petitioners walk a red runner up to the throne", "share": 2.4, "type": "town_hall", "items": [
       {"role": "throne", "at": "focal"},
       {"role": "lamp_table", "at": "beside_focal", "n": 2},
       {"role": "runner", "at": "floor", "n": 16},
@@ -75,7 +75,7 @@
       {"role": "bench", "at": "wall", "n": 6},
       {"role": "statue", "at": "corner", "n": 2},
       {"role": "lamp_hanging", "at": "ceiling", "per": 24}]},
-    "royal_kitchen": {"purpose": "the crown's kitchen, cooking for the court", "items": [
+    "royal_kitchen": {"purpose": "the crown's kitchen, cooking for the court", "type": "kitchen", "items": [
       {"role": "hearth", "at": "focal"},
       {"role": "stove", "at": "wall", "n": 2},
       {"role": "counter", "at": "wall", "n": 3},
@@ -89,7 +89,7 @@
       {"role": "chair", "at": "around", "near": "long_table", "n": 2, "by": "jev pass2 r1"},
       {"role": "bench", "at": "around", "near": "long_table", "n": 2, "by": "jev pass2 r2"},
       {"role": "tool_rack", "at": "wall", "n": 1, "by": "jev pass2 r2"}]},
-    "council_chamber": {"purpose": "a council chamber where the crown's lords sit round a table over maps of the realm", "share": 1.2, "items": [
+    "council_chamber": {"purpose": "a council chamber where the crown's lords sit round a table over maps of the realm", "share": 1.2, "type": "town_hall", "items": [
       {"role": "map_table", "at": "focal"},
       {"role": "long_table", "at": "center", "n": 3},
       {"role": "chair", "at": "around", "near": "long_table", "n": 8},
@@ -97,7 +97,7 @@
       {"role": "bookshelf", "at": "wall", "n": 2},
       {"role": "bell", "at": "corner", "n": 1},
       {"role": "throne", "at": "wall", "n": 1, "by": "jev pass2 r1"}]},
-    "royal_bedchamber": {"purpose": "the ruler's bedchamber", "items": [
+    "royal_bedchamber": {"purpose": "the ruler's bedchamber", "type": "bedroom", "items": [
       {"role": "bed", "at": "row", "n": 1},
       {"role": "nightstand", "at": "wall", "n": 2},
       {"role": "lamp_table", "at": "on_table", "near": "nightstand", "n": 2},
@@ -110,7 +110,7 @@
       {"role": "basin", "at": "corner", "n": 1, "by": "jev r1"},
       {"role": "throne", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "bookshelf", "at": "wall", "n": 1, "by": "jev pass3 r2"}]},
-    "royal_library": {"purpose": "the crown's library and records room", "share": 1.3, "items": [
+    "royal_library": {"purpose": "the crown's library and records room", "share": 1.3, "type": "library", "items": [
       {"role": "lectern", "at": "focal"},
       {"role": "bookshelf", "at": "wall", "per": 3, "max": 14},
       {"role": "desk", "at": "center", "n": 2, "face": "focal"},
@@ -124,7 +124,7 @@
       {"role": "notice_board", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/settler_library", "by": "jev pass2 r2"},
       {"role": "bench", "at": "around", "near": "long_table", "n": 2, "by": "jev pass3 r2"}]},
-    "treasury": {"purpose": "the treasury, where the crown keeps its coin and its valuables under guard", "items": [
+    "treasury": {"purpose": "the treasury, where the crown keeps its coin and its valuables under guard", "type": "storehouse", "items": [
       {"role": "safe", "at": "focal"},
       {"role": "chest", "at": "wall", "n": 4, "loot": "exile_wilderness:chests/capital/settler_treasury"},
       {"role": "crate", "at": "corner", "n": 2},
@@ -132,7 +132,7 @@
       {"role": "banner", "at": "wall_high", "n": 1},
       {"role": "desk", "at": "center", "n": 1, "by": "jev r1"},
       {"role": "chair", "at": "around", "near": "desk", "n": 2, "by": "jev pass2 r1"}]},
-    "market_floor": {"purpose": "a covered market hall where traders sell from counters and stalls", "items": [
+    "market_floor": {"purpose": "a covered market hall where traders sell from counters and stalls", "type": "market_hall", "items": [
       {"role": "notice_board", "at": "focal"},
       {"role": "counter", "at": "wall", "per": 6, "max": 10},
       {"role": "crate", "at": "center", "per": 14, "max": 6},
@@ -145,7 +145,7 @@
       {"role": "bench", "at": "around", "near": "table", "n": 2, "by": "jev pass3 r1"},
       {"role": "long_table", "at": "center", "n": 1, "by": "jev pass3 r2"},
       {"role": "tableware", "at": "on_table", "near": "table", "n": 1, "by": "jev pass3 r3"}]},
-    "chapel": {"purpose": "a chapel with pews facing an altar, where the town remembers the Wake", "items": [
+    "chapel": {"purpose": "a chapel with pews facing an altar, where the town remembers the Wake", "type": "shrine", "items": [
       {"role": "altar", "at": "focal"},
       {"role": "candle", "at": "beside_focal", "n": 2},
       {"role": "bench", "at": "center", "per": 6, "max": 12, "face": "focal"},
@@ -156,7 +156,7 @@
       {"role": "lectern", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "coffin", "at": "row", "n": 1, "by": "jev pass2 r1"},
       {"role": "bell", "at": "corner", "n": 1, "by": "jev pass2 r2"}]},
-    "taproom": {"purpose": "a tavern's taproom: a bar with kegs, tables and stools, a fire", "items": [
+    "taproom": {"purpose": "a tavern's taproom: a bar with kegs, tables and stools, a fire", "type": "tavern", "items": [
       {"role": "bar", "at": "focal"},
       {"role": "bar", "at": "beside_focal", "n": 2},
       {"role": "keg", "at": "wall", "n": 2},
@@ -165,7 +165,7 @@
       {"role": "tableware", "at": "on_table", "near": "table", "n": 3},
       {"role": "hearth", "at": "corner", "n": 1},
       {"role": "barrel", "at": "corner", "n": 2}]},
-    "inn_room": {"purpose": "a room let to travellers at an inn", "items": [
+    "inn_room": {"purpose": "a room let to travellers at an inn", "type": "bedroom", "items": [
       {"role": "bed", "at": "row", "n": 1},
       {"role": "nightstand", "at": "wall", "n": 1},
       {"role": "lamp_table", "at": "on_table", "near": "nightstand", "n": 1},
@@ -176,7 +176,7 @@
       {"role": "wardrobe", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "table", "at": "center", "n": 1, "by": "jev pass2 r1"},
       {"role": "tableware", "at": "on_table", "near": "table", "n": 1, "by": "jev pass2 r2"}]},
-    "forge": {"purpose": "a blacksmith's forge", "items": [
+    "forge": {"purpose": "a blacksmith's forge", "type": "smithy", "items": [
       {"role": "forge", "at": "focal"},
       {"role": "anvil", "at": "center", "n": 1},
       {"role": "grindstone", "at": "wall", "n": 1},
@@ -189,7 +189,7 @@
       {"role": "stool", "at": "wall", "n": 2, "by": "jev pass2 r1"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev pass2 r2"},
       {"role": "hearth", "at": "corner", "n": 1, "by": "jev pass3 r1"}]},
-    "bakery": {"purpose": "a bakehouse with ovens and a kneading table", "items": [
+    "bakery": {"purpose": "a bakehouse with ovens and a kneading table", "type": "kitchen", "items": [
       {"role": "stove", "at": "focal"},
       {"role": "stove", "at": "beside_focal", "n": 1},
       {"role": "counter", "at": "wall", "n": 3},
@@ -199,7 +199,7 @@
       {"role": "workbench", "at": "wall", "n": 1, "by": "jev r2"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "basin", "at": "corner", "n": 1, "by": "jev pass2 r2"}]},
-    "clinic": {"purpose": "an apothecary and sickroom, with remedies on shelves and beds for the ill", "items": [
+    "clinic": {"purpose": "an apothecary and sickroom, with remedies on shelves and beds for the ill", "type": "clinic", "items": [
       {"role": "desk", "at": "focal"},
       {"role": "flask_shelf", "at": "wall", "n": 2},
       {"role": "basin", "at": "wall", "n": 1},
@@ -207,7 +207,7 @@
       {"role": "chair", "at": "around", "near": "desk", "n": 1},
       {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/settler_clinic"},
       {"role": "counter", "at": "wall", "n": 1, "by": "jev r1"}]},
-    "weaving_room": {"purpose": "a weaver's workroom with looms and bolts of cloth", "items": [
+    "weaving_room": {"purpose": "a weaver's workroom with looms and bolts of cloth", "type": "weaving_room", "items": [
       {"role": "loom", "at": "focal"},
       {"role": "loom", "at": "wall", "n": 1},
       {"role": "table", "at": "center", "n": 1},
@@ -217,7 +217,7 @@
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "workbench", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "crate", "at": "corner", "n": 1, "by": "jev pass2 r2"}]},
-    "carpentry": {"purpose": "a carpenter's workshop", "items": [
+    "carpentry": {"purpose": "a carpenter's workshop", "type": "joinery", "items": [
       {"role": "workbench", "at": "focal"},
       {"role": "tool_rack", "at": "wall", "n": 2},
       {"role": "table", "at": "center", "n": 1},
@@ -229,7 +229,7 @@
       {"role": "stool", "at": "around", "near": "table", "n": 2, "by": "jev pass2 r3"},
       {"role": "bench", "at": "around", "near": "table", "n": 2, "by": "jev pass2 r3"},
       {"role": "counter", "at": "wall", "n": 1, "by": "jev pass2 r4"}]},
-    "mess_hall": {"purpose": "the soldiers' mess hall", "share": 1.3, "items": [
+    "mess_hall": {"purpose": "the soldiers' mess hall", "share": 1.3, "type": "dining_room", "items": [
       {"role": "hearth", "at": "focal"},
       {"role": "long_table", "at": "center", "n": 3},
       {"role": "bench", "at": "around", "near": "long_table", "n": 8},
@@ -237,7 +237,7 @@
       {"role": "barrel", "at": "corner", "n": 2, "loot": "exile_wilderness:chests/capital/settler_kitchen"},
       {"role": "banner", "at": "wall_high", "n": 2},
       {"role": "pot", "at": "corner", "n": 1, "by": "jev r3"}]},
-    "armory": {"purpose": "an armory where the guard's weapons and armour are kept", "items": [
+    "armory": {"purpose": "an armory where the guard's weapons and armour are kept", "type": "guardhouse", "items": [
       {"role": "grindstone", "at": "focal"},
       {"role": "weapon_rack", "at": "wall", "per": 3, "max": 8},
       {"role": "anvil", "at": "center", "n": 1},
@@ -245,13 +245,13 @@
       {"role": "banner", "at": "wall_high", "n": 2},
       {"role": "wardrobe", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev pass3 r1"}]},
-    "barracks_dorm": {"purpose": "a barracks dormitory, rows of soldiers' cots with footlockers", "items": [
+    "barracks_dorm": {"purpose": "a barracks dormitory, rows of soldiers' cots with footlockers", "type": "guardhouse", "items": [
       {"role": "cot", "at": "row", "per": 6, "max": 10},
       {"role": "chest", "at": "corner", "n": 2, "loot": "exile_wilderness:chests/capital/settler_footlocker"},
       {"role": "banner", "at": "wall_high", "n": 2},
       {"role": "weapon_rack", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "crate", "at": "corner", "n": 1, "by": "jev pass2 r1"}]},
-    "guard_post": {"purpose": "a gate guard's post", "items": [
+    "guard_post": {"purpose": "a gate guard's post", "type": "guardhouse", "items": [
       {"role": "bell", "at": "focal"},
       {"role": "weapon_rack", "at": "wall", "n": 2},
       {"role": "table", "at": "center", "n": 1},
@@ -261,19 +261,19 @@
       {"role": "counter", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "cot", "at": "row", "n": 1, "by": "jev pass2 r1"},
       {"role": "map_table", "at": "center", "n": 1, "by": "jev pass2 r2"}]},
-    "granary": {"purpose": "a granary, storing the city's grain", "items": [
+    "granary": {"purpose": "a granary, storing the city's grain", "type": "storehouse", "items": [
       {"role": "sack", "at": "wall", "per": 3, "max": 12},
       {"role": "crate", "at": "center", "per": 8, "max": 6},
       {"role": "barrel", "at": "corner", "n": 4},
       {"role": "hay", "at": "focal"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev pass2 r1"}]},
-    "stable": {"purpose": "stables for horses, with hay and water troughs", "items": [
+    "stable": {"purpose": "stables for horses, with hay and water troughs", "type": "stable", "items": [
       {"role": "hay", "at": "wall", "per": 6, "max": 6},
       {"role": "trough", "at": "wall", "n": 2},
       {"role": "barrel", "at": "corner", "n": 1},
       {"role": "tool_rack", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "bell", "at": "corner", "n": 1, "by": "jev r2"}]},
-    "kitchen": {"purpose": "a family's kitchen", "items": [
+    "kitchen": {"purpose": "a family's kitchen", "type": "kitchen", "items": [
       {"role": "stove", "at": "focal"},
       {"role": "counter", "at": "beside_focal", "n": 2},
       {"role": "table", "at": "center", "n": 1},
@@ -292,7 +292,7 @@
       {"role": "plant", "at": "corner", "n": 1},
       {"role": "table", "at": "center", "n": 1, "by": "jev r1"},
       {"role": "bench", "at": "around", "near": "table", "n": 2, "by": "jev pass2 r1"}]},
-    "bedroom": {"purpose": "a bedroom", "items": [
+    "bedroom": {"purpose": "a bedroom", "type": "bedroom", "items": [
       {"role": "bed", "at": "row", "n": 1, "per": 14, "max": 2},
       {"role": "nightstand", "at": "wall", "n": 1},
       {"role": "lamp_table", "at": "on_table", "near": "nightstand", "n": 1},
@@ -301,7 +301,7 @@
       {"role": "rug", "at": "floor", "n": 2},
       {"role": "chair", "at": "wall", "n": 2, "by": "jev r1"},
       {"role": "basin", "at": "corner", "n": 1, "by": "jev r2"}]},
-    "cottage_room": {"purpose": "a one-room cottage where a poor family cooks, eats and sleeps", "items": [
+    "cottage_room": {"purpose": "a one-room cottage where a poor family cooks, eats and sleeps", "type": "bedroom", "items": [
       {"role": "hearth", "at": "focal"},
       {"role": "bed", "at": "row", "n": 1},
       {"role": "table", "at": "center", "n": 1},

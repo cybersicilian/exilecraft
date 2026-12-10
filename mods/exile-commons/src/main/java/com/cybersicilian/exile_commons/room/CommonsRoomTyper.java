@@ -47,8 +47,14 @@ public final class CommonsRoomTyper implements RoomTyper {
     /** The shared judge, for town rooms. */
     public RoomJudge judge() { return judge; }
 
+    /**
+     * A room whose structure's plan names its type (Core's {@code RoomPlans}: a faction capital's, #1686) is that type,
+     * source "plan"; any other room by the rules, and on a close call the judge.
+     */
     @Override
     public Typed type(RoomSummary room, long lastChangeMs, String dimension, int[] bounds) {
+        Optional<RoomType> planned = com.cybersicilian.exile_core.house.RoomPlans.of(dimension, bounds).map(RoomType::byId);
+        if (planned.isPresent()) return new Typed(planned.get().id(), "plan");
         RoomJudge.Typed t = judge.type(room, lastChangeMs, place(dimension, bounds));
         return new Typed(t.type().id(), t.source().name().toLowerCase(Locale.ROOT));
     }

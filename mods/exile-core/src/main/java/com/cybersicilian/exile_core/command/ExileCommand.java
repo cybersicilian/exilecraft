@@ -64,6 +64,11 @@ public final class ExileCommand {
                             "Volume %d, floor %d, doors %d, windows %d, light %d, furniture %s, work %s",
                             summary.volume(), room.floorArea(), summary.doors(), summary.windows(),
                             summary.light(), summary.furniture(), summary.workBlocks())), false);
+                    // What the room is for, by the rules or a structure's plan (a capital's rooms, #1686); no judge call.
+                    com.cybersicilian.exile.rules.RoomTyper.Typed typed = ExileServices.roomTyper().type(summary,
+                            System.currentTimeMillis(), player.level().dimension().location().toString(),
+                            com.cybersicilian.exile.rules.HouseScan.bounds(room));
+                    ctx.getSource().sendSuccess(() -> Component.literal("Type " + typed.type() + " (" + typed.source() + ")"), false);
                     com.cybersicilian.exile.rules.RoomClimate.Effects fx = summary.climate();
                     com.cybersicilian.exile.rules.RoomClimate.Reading now = com.cybersicilian.exile.rules.RoomClimate.read(
                             fx, RoomClimates.outdoor(player.level(), at), RoomClimates.sunNow(player.level()));

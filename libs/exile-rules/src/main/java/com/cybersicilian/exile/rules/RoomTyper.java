@@ -8,7 +8,10 @@ import java.util.Map;
  * towns and Frontier all use one. Without Commons, {@link #HINTS} reads the furniture table's room hints.
  */
 public interface RoomTyper {
-    /** @param source "rules", "judge" or "pending" (a judge answer is on its way; the rules' guess stands meanwhile) */
+    /**
+     * @param source "rules", "judge", "pending" (a judge answer is on its way; the rules' guess stands meanwhile) or "plan"
+     *               (the structure's plan names the room, Core's {@code RoomPlans})
+     */
     record Typed(String type, String source) {
         public static final Typed UNKNOWN = new Typed("unknown", "rules");
     }

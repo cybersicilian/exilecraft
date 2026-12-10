@@ -90,10 +90,15 @@ public record CityStyle(String id, String culture, List<String> titles, String b
     public record Resident(String entity, int n) {
     }
 
-    /** A room as data: what it is for (in words, for the judge and the docs), its share of a floor, its fittings. */
-    public record RoomTemplate(String purpose, double share, List<Item> items) {
+    /**
+     * A room as data: what it is for (in words, for the judge and the docs), its share of a floor, its fittings, and
+     * the room type it is built as (a Commons room type id: "kitchen", "town_hall"; empty for none), which the room
+     * typer adopts for it (#1686).
+     */
+    public record RoomTemplate(String purpose, double share, List<Item> items, String type) {
         public RoomTemplate {
             purpose = purpose == null ? "" : purpose;
+            type = type == null ? "" : type;
             share = share <= 0 ? 1 : share;
             items = items == null ? List.of() : List.copyOf(items);
         }
