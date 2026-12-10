@@ -127,10 +127,22 @@ public final class FieldWater {
         RoomClimate.Outdoor outdoor = RoomClimates.outdoor(level, crop);
         FieldWaterData data = FieldWaterData.get(level);
         ChunkPos chunk = new ChunkPos(crop);
-        Irrigation.Drink drink = Irrigation.drink(data.owed(chunk), Irrigation.stageDraw(outdoor, t), t);
+        int draw = Irrigation.stageDraw(outdoor, t);
+        draw -= drawFromStores(level, crop.below(), draw);   // a cistern or well in reach pays first (#475 step 3)
+        Irrigation.Drink drink = Irrigation.drink(data.owed(chunk), draw, t);
         int unpaid = 0;
         for (int i = 0; i < drink.sourcesDrunk(); i++) if (!drinkNearest(level, crop.below())) unpaid++;
         data.setOwed(chunk, drink.owedMb() + unpaid * t.sourceMb());
+    }
+
+    /** Takes up to {@code mb} from the capture blocks (cistern, well) within {@link #WIDE} of the farmland; returns what was taken. */
+    static int drawFromStores(ServerLevel level, BlockPos farmland, int mb) {
+        int got = 0;
+        for (BlockPos p : BlockPos.betweenClosed(farmland.offset(-WIDE, -1, -WIDE), farmland.offset(WIDE, 1, WIDE))) {
+            if (got >= mb) break;
+            if (level.getBlockEntity(p) instanceof com.cybersicilian.exile_core.world.capture.CaptureBlockEntity be) got += be.take(mb - got);
+        }
+        return got;
     }
 
     /** Drinks the still water block nearest the farmland; false when none is in reach. */
