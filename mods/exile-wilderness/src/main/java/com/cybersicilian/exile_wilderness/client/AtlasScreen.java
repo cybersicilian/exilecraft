@@ -44,6 +44,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Other systems' layers lie over the sheets ({@link AtlasLayers}: air, charted nests, MineTorio's tags and panels), and
  * a right-click is theirs to take as an order (a spidertron sent there, #2105).
  *
+ * The paper is {@link AtlasPaper}: boards, leaves, grain and the fold's shadow, laid over the maps as well.
+ *
  * Click a charted region and the plate folds onto the left page while the right page shows the region's gazetteer
  * entry ({@link GazetteerPage}, #1452); click another region to turn to its entry, or click the entry to lay the plate back across both.
  */
@@ -56,10 +58,7 @@ public final class AtlasScreen extends Screen {
     /** Blocks per segment of the graduated neatline. */
     private static final int GRADUATION = 64;
 
-    private static final int LEATHER = 0xFF5A3420;
-    private static final int LEATHER_DARK = 0xFF2E1A0E;
     static final int PAGE = 0xFFE9DDBA;
-    private static final int PAGE_EDGE = 0xFFCDBD94;
     static final int INK = 0xFF2A1A0C;
     static final int RED_INK = 0xFFA8322A;
     static final int FADED_INK = 0xFF6A5638;
@@ -183,7 +182,7 @@ public final class AtlasScreen extends Screen {
             return;
         }
         int[] b = book();
-        drawBook(g, b);
+        AtlasPaper.book(g, b);
         AtlasContents contents = AtlasItem.contents(atlas);
         String dim = minecraft.level.dimension().location().toString();
         List<AtlasContents.Sheet> sheets = new ArrayList<>();
@@ -199,6 +198,9 @@ public final class AtlasScreen extends Screen {
         }
         g.enableScissor(p[0], p[1], p[2], p[3]);
         drawSheets(g, p, sheets);
+        g.disableScissor();
+        AtlasPaper.age(g, b); // the paper's grain and wear, and the fold's shadow, over the pages and the maps on them
+        g.enableScissor(p[0], p[1], p[2], p[3]);
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
         drawNames(g, p, sheets);
         drawYou(g, p, partialTick);
@@ -213,8 +215,6 @@ public final class AtlasScreen extends Screen {
                 askedAt = 0;
             }
             page.draw(g, entryBox(), r);
-        } else {
-            drawGutter(g, b, p);
         }
         drawNeatline(g, p);
         AtlasFurniture.rose(g, font, p[2] - 20, p[1] + 22);
@@ -247,19 +247,6 @@ public final class AtlasScreen extends Screen {
     /** The ground the plate shows, for the layers. */
     private MapLayers.View view(int[] p) {
         return AtlasLayers.view(minecraft.level.dimension(), cx, cz, p[2] - p[0], p[3] - p[1], ppb(), true);
-    }
-
-    /** Leather boards, two pages, the stacked leaves under each page and the stitched spine. */
-    private void drawBook(GuiGraphics g, int[] b) {
-        g.fill(b[0] - 1, b[1] - 1, b[2] + 1, b[3] + 1, LEATHER_DARK);
-        g.fill(b[0], b[1], b[2], b[3], LEATHER);
-        int mid = (b[0] + b[2]) / 2;
-        for (int leaf = 3; leaf >= 1; leaf--) { // leaves fanning out under the top page, outer edges and foot
-            int c = leaf == 1 ? PAGE : leaf == 2 ? PAGE_EDGE : 0xFFB8A47A;
-            g.fill(b[0] + 6 - leaf, b[1] + 6, mid, b[3] - 7 + leaf, c);
-            g.fill(mid, b[1] + 6, b[2] - 6 + leaf, b[3] - 7 + leaf, c);
-        }
-        g.fill(mid - 1, b[1] + 2, mid + 1, b[3] - 2, LEATHER_DARK); // spine, between the pages
     }
 
     /** Every sheet, coarse scales first so finer maps lie on top. Unexplored ground is see-through to the page. */
@@ -375,26 +362,12 @@ public final class AtlasScreen extends Screen {
         return hovered;
     }
 
-    /** The binding's shadow across the plate, as on a printed atlas spread: the map runs on across the fold. */
-    private static void drawGutter(GuiGraphics g, int[] b, int[] p) {
-        int mid = (b[0] + b[2]) / 2;
-        for (int i = 0; i < 7; i++) {
-            int a = (7 - i) * 9;
-            g.fill(mid - 1 - i, p[1], mid - i, p[3], a << 24);
-            g.fill(mid + i, p[1], mid + 1 + i, p[3], a << 24);
-        }
-    }
-
     /** A graduated neatline: inked rules with alternate ink and paper between them, one segment per 64 blocks. */
     private void drawNeatline(GuiGraphics g, int[] p) {
         int x0 = p[0] - 4;
         int y0 = p[1] - 4;
         int x1 = p[2] + 4;
         int y1 = p[3] + 4;
-        g.fill(x0, y0, x1, y0 + 4, PAGE); // the band's paper, then its ink segments and rules
-        g.fill(x0, y1 - 4, x1, y1, PAGE);
-        g.fill(x0, y0, x0 + 4, y1, PAGE);
-        g.fill(x1 - 4, y0, x1, y1, PAGE);
         float ppb = ppb();
         float midX = (p[0] + p[2]) / 2f;
         float midY = (p[1] + p[3]) / 2f;
