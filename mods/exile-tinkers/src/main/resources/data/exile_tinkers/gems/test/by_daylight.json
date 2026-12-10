@@ -1,0 +1,28 @@
+{
+    "type": "apotheosis:gem",
+    "weights": {
+        "quality": 0,
+        "weight": 0
+    },
+    "bonuses": [
+        {
+            "type": "exile_tinkers:by_daylight",
+            "day": "minecraft:generic.attack_damage",
+            "night": "minecraft:generic.armor",
+            "values": {
+                "cracked": 2.0,
+                "chipped": 2.0,
+                "flawed": 2.0,
+                "normal": 2.0,
+                "flawless": 2.0,
+                "perfect": 2.0
+            },
+            "gem_class": {
+                "key": "helmet",
+                "types": [
+                    "apotheosis:helmet"
+                ]
+            }
+        }
+    ]
+}

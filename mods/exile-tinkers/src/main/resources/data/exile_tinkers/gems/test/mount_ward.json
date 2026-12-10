@@ -1,0 +1,26 @@
+{
+    "type": "apotheosis:gem",
+    "weights": {
+        "quality": 0,
+        "weight": 0
+    },
+    "bonuses": [
+        {
+            "type": "exile_tinkers:mount_ward",
+            "values": {
+                "cracked": 0.5,
+                "chipped": 0.5,
+                "flawed": 0.5,
+                "normal": 0.5,
+                "flawless": 0.5,
+                "perfect": 0.5
+            },
+            "gem_class": {
+                "key": "helmet",
+                "types": [
+                    "apotheosis:helmet"
+                ]
+            }
+        }
+    ]
+}

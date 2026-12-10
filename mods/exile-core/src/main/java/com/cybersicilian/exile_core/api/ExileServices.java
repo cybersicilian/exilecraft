@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.JudgeService;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.world.SurfaceMetric;
 import java.util.function.Function;
+import net.minecraft.world.entity.LivingEntity;
 
 /**
  * The live shared services every Exile mod uses, one instance each: the judge and stockpile access. Other mods call
@@ -86,6 +87,21 @@ public final class ExileServices {
     /** Set once by the stealth system; null turns it back to {@link Sight#PLAIN}. */
     public static void installSight(Sight s) {
         sight = s == null ? Sight.PLAIN : s;
+    }
+
+    private static final java.util.List<java.util.function.ToDoubleBiFunction<LivingEntity, LivingEntity>> SIGHT_DAMPS =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Scales how well observers notice a target (gem bonuses, cloaks); each returns a factor, 1 when it doesn't apply. */
+    public static void dampSight(java.util.function.ToDoubleBiFunction<LivingEntity, LivingEntity> factor) {
+        SIGHT_DAMPS.add(factor);
+    }
+
+    /** The product of every registered damp for {@code observer} noticing {@code target}; 1 with none. */
+    public static double sightFactor(LivingEntity observer, LivingEntity target) {
+        double f = 1;
+        for (var d : SIGHT_DAMPS) f *= d.applyAsDouble(observer, target);
+        return f;
     }
 
     /** The law (docs/realms.md § R10); {@link CrimeAccess#NONE} until Exile Commons installs it. */

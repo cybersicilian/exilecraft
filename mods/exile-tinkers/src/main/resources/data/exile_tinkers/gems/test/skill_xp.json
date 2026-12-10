@@ -1,0 +1,26 @@
+{
+    "type": "apotheosis:gem",
+    "weights": {
+        "quality": 0,
+        "weight": 0
+    },
+    "bonuses": [
+        {
+            "type": "exile_tinkers:skill_xp",
+            "values": {
+                "cracked": 0.25,
+                "chipped": 0.25,
+                "flawed": 0.25,
+                "normal": 0.25,
+                "flawless": 0.25,
+                "perfect": 0.25
+            },
+            "gem_class": {
+                "key": "helmet",
+                "types": [
+                    "apotheosis:helmet"
+                ]
+            }
+        }
+    ]
+}

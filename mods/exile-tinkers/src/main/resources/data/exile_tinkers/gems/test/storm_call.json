@@ -1,0 +1,26 @@
+{
+    "type": "apotheosis:gem",
+    "weights": {
+        "quality": 0,
+        "weight": 0
+    },
+    "bonuses": [
+        {
+            "type": "exile_tinkers:storm_call",
+            "values": {
+                "cracked": 1.0,
+                "chipped": 1.0,
+                "flawed": 1.0,
+                "normal": 1.0,
+                "flawless": 1.0,
+                "perfect": 1.0
+            },
+            "gem_class": {
+                "key": "helmet",
+                "types": [
+                    "apotheosis:helmet"
+                ]
+            }
+        }
+    ]
+}

@@ -55,6 +55,7 @@ public final class ExileTinkers {
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_tinkers.bridge.gembonus.GemBonuses.class);   // custom gem bonus types (#1511)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.BreathingTank::onTick);
@@ -90,6 +91,7 @@ public final class ExileTinkers {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
+        event.enqueueWork(com.cybersicilian.exile_tinkers.bridge.gembonus.GemBonuses::register);   // before gems load (#1511)
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
         com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.compat.BandolierThrow.register();   // knives thrown from the ammo slot (#2985)

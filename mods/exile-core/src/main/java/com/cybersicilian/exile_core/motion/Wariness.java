@@ -65,7 +65,7 @@ public final class Wariness {
         Map<UUID, Watch> mine = WATCHES.computeIfAbsent(mob, m -> new HashMap<>());
         Watch w = mine.get(player.getUUID());
         if (w != null && now - w.looked() < NaturalMotion.LOOK_EVERY) return w;
-        double notice = ExileServices.sight().noticed(mob, player);
+        double notice = ExileServices.sight().noticed(mob, player) * ExileServices.sightFactor(mob, player);
         long gap = w == null ? NaturalMotion.LOOK_EVERY : now - w.looked();
         double alert = Alert.next(w == null ? 0 : w.alert(), notice, gap / 20.0);
         long lastNoticed = notice >= Alert.FAINT || w == null ? now : w.lastNoticed();

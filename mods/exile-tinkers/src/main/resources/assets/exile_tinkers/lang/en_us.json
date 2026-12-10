@@ -1947,5 +1947,15 @@
   "modifier.exile_tinkers.leivekilth_frost.description": "With all four pieces: water freezes under your feet, and a blow that lands on you has a 1 in 5 chance to burst into ice that deals 30 to everything within 2 blocks.",
   "modifier.exile_tinkers.rhyza_cloak": "Rhyza's cloak",
   "modifier.exile_tinkers.rhyza_cloak.flavor": "Gone in a flash",
-  "modifier.exile_tinkers.rhyza_cloak.description": "With all four pieces: a Rhyza's flash can't blind you, and a blow that leaves you under a quarter of your health cloaks you for 30 seconds, once every 90 seconds."
+  "modifier.exile_tinkers.rhyza_cloak.description": "With all four pieces: a Rhyza's flash can't blind you, and a blow that leaves you under a quarter of your health cloaks you for 30 seconds, once every 90 seconds.",
+  "bonus.exile_tinkers.effect_ward.desc": "%s can't take you",
+  "bonus.exile_tinkers.worn_effect.desc": "%s while worn",
+  "bonus.exile_tinkers.by_daylight.desc": "%s by day or night: +%s",
+  "bonus.exile_tinkers.sight.desc": "Mobs see you from less far: -%s",
+  "bonus.exile_tinkers.aura.desc": "%s on allies and tamed animals near you",
+  "bonus.exile_tinkers.aura_hurt.desc": "When you're hurt, %s for those near you",
+  "bonus.exile_tinkers.calm.desc": "Neutral mobs stay calm when you fight near them",
+  "bonus.exile_tinkers.mount_ward.desc": "Your mount takes %2$s less harm and never throws you",
+  "bonus.exile_tinkers.storm_call.desc": "In a thunderstorm, critical hits call lightning (%2$s)",
+  "bonus.exile_tinkers.skill_xp.desc": "Skills train %2$s faster"
 }

@@ -1,0 +1,30 @@
+{
+    "type": "apotheosis:gem",
+    "weights": {
+        "quality": 0,
+        "weight": 0
+    },
+    "bonuses": [
+        {
+            "type": "exile_tinkers:aura",
+            "effect": "minecraft:regeneration",
+            "targets": "allies",
+            "on_hurt": true,
+            "radius": 8,
+            "values": {
+                "cracked": 0,
+                "chipped": 0,
+                "flawed": 0,
+                "normal": 0,
+                "flawless": 0,
+                "perfect": 0
+            },
+            "gem_class": {
+                "key": "helmet",
+                "types": [
+                    "apotheosis:helmet"
+                ]
+            }
+        }
+    ]
+}
