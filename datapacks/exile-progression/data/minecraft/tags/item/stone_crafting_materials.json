@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "stoneworks:cobbled_blackstone",
+      "required": false
+    }
+  ]
+}

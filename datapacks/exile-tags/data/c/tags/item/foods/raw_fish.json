@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "alexsmobs:raw_catfish",
+      "required": false
+    },
+    {
       "id": "alexsmobs:blobfish",
       "required": false
     },

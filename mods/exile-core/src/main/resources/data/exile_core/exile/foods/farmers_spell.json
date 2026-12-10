@@ -107,7 +107,7 @@
   "intermediate": true
  },
  "farmers_spell:arcane_cocoa": {
-  "calories": 81500,
+  "calories": 650,
   "carbs": 20,
   "protein": 5,
   "fat": 7,
@@ -117,7 +117,7 @@
   "table_effect": "green_thumb"
  },
  "farmers_spell:butter_beer": {
-  "calories": 41090,
+  "calories": 620,
   "carbs": 26,
   "protein": 4,
   "fat": 4,
@@ -194,7 +194,7 @@
   "table_effect": "green_thumb"
  },
  "farmers_spell:evasion_milk": {
-  "calories": 40860,
+  "calories": 340,
   "carbs": 15,
   "protein": 2,
   "fat": 2,
@@ -222,7 +222,7 @@
   "table_effect": "green_thumb"
  },
  "farmers_spell:goodberry_juice": {
-  "calories": 40980,
+  "calories": 440,
   "carbs": 21,
   "protein": 2,
   "fat": 2,
@@ -288,7 +288,7 @@
   "group": "preserved"
  },
  "farmers_spell:mozhao": {
-  "calories": 40840,
+  "calories": 310,
   "carbs": 13,
   "protein": 2,
   "fat": 2,
@@ -326,7 +326,7 @@
   "group": "preserved"
  },
  "farmers_spell:pumpkin_juice": {
-  "calories": 20470,
+  "calories": 210,
   "carbs": 10,
   "protein": 1,
   "fat": 1,

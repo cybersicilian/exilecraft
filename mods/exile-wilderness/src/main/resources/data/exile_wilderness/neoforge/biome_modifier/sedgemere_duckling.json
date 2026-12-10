@@ -1,0 +1,19 @@
+{
+  "_comment": "Sedgemere's duck: the pack's one duck (Naturalist's never spawns; fauna.csv, #1640).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "duckling"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:sedgemere",
+  "spawners": [
+    {
+      "type": "duckling:duck",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 8
+    }
+  ]
+}

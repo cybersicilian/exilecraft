@@ -1,7 +1,7 @@
 {
   "farmersdelight:baked_cod_stew": {
     "fluid": "delightfulcreators:baked_cod_stew",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },
@@ -13,7 +13,7 @@
   },
   "farmersdelight:bone_broth": {
     "fluid": "delightfulcreators:bone_broth",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },
@@ -25,13 +25,13 @@
   },
   "farmersdelight:cooked_rice": {
     "fluid": "delightfulcreators:cooked_rice",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },
   "farmersdelight:dog_food": {
     "fluid": "delightfulcreators:dog_food",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },
@@ -55,13 +55,13 @@
   },
   "farmersdelight:ratatouille": {
     "fluid": "delightfulcreators:ratatouille",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },
   "farmersdelight:tomato_sauce": {
     "fluid": "delightfulcreators:tomato_sauce",
-    "mb": 250,
+    "mb": 333,
     "container": "minecraft:bowl",
     "keg": false
   },

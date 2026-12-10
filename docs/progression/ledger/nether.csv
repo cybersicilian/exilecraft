@@ -1,6 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 eternalnether,eternalnether:*,Eternal Nether blocks and items (anything not listed),block,4,The Nether (Act 4: the Foundry Keeper's portal),,,,keep,none,,catch-all
 eternalnether,eternalnether:*_spawn_egg,Spawn eggs,item,4,Creative only,,,,hide,none,,
+eternalnether,eternalnether:cobbled_blackstone,Cobbled Blackstone (Eternal Nether),block,-,"None: mined blackstone gives Stoneworks' cobbled form",,,,merge,datapack,stoneworks:cobbled_blackstone,"Rule 1 (#1640 item 2): one cobbled blackstone. minecraft:blocks/blackstone drops stoneworks:cobbled_blackstone (silk touch keeps blackstone), Eternal Nether's own block drops it too, eternalnether:blackstone smelts it back, and it counts as a stone crafting and tool material"
 eternalnether,eternalnether:*withered_blackstone*,Withered blackstone set,block,4,The Nether (Act 4: the Foundry Keeper's portal); pieces at the masonry table,exile:masonry_table,construction,22,keep,none,,Building stone only (material-roles)
 eternalnether,eternalnether:*warped_nether_brick*,Warped nether brick set,block,4,The Nether (Act 4: the Foundry Keeper's portal); pieces at the masonry table,exile:masonry_table,construction,22,keep,none,,Building stone only
 eternalnether,eternalnether:soul_stone,Soul Stone,block,4,Blobs in soul sand valleys,,,,keep,none,,Building stone only

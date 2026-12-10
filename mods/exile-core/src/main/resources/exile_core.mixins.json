@@ -59,6 +59,7 @@
     "LightroomFixMixin",
     "CheeseFormWorkMixin",
     "CheeseFormTakeMixin",
+    "CheeseCaskTakeMixin",
     "EatEffectMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",

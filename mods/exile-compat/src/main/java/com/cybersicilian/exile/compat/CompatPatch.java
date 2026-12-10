@@ -213,6 +213,11 @@ public enum CompatPatch {
      */
     ALEXSMOBS_NO_PUPFISH_SEARCH("NoPupfishSearchMixin", null, Mods.ALEXS_MOBS),
     /**
+     * Critters and Companions' grappling hook is repaired with the pack's merged silk (Butterflies'), not only its own
+     * cut silk ({@code critters.GrapplingHookSilkMixin}, #1640).
+     */
+    CRITTERS_HOOK_SILK("GrapplingHookSilkMixin", null, Mods.CRITTERS_AND_COMPANIONS, Mods.BUTTERFLIES),
+    /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
      * FPS pass of 1 Dec, #1333).
@@ -446,6 +451,7 @@ public enum CompatPatch {
         public static final String WITHER_REINCARNATED = "witherreincarnated";
         public static final String CURIOS = "curios";
         public static final String ALEXS_MOBS = "alexsmobs";
+        public static final String CRITTERS_AND_COMPANIONS = "crittersandcompanions";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";

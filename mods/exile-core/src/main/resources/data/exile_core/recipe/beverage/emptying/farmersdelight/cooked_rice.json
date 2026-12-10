@@ -16,7 +16,7 @@
   "type": "create:emptying",
   "ingredients": [
     {
-      "tag": "c:foods/cooked_rice"
+      "item": "farmersdelight:cooked_rice"
     }
   ],
   "results": [
@@ -24,7 +24,7 @@
       "id": "minecraft:bowl"
     },
     {
-      "amount": 250,
+      "amount": 333,
       "id": "delightfulcreators:cooked_rice"
     }
   ]

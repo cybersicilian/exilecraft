@@ -108,7 +108,8 @@
     "minetorio.KitTabsMixin",
     "minetorio.CircuitWireAnchorMixin",
     "curios.PredicateKeyCacheMixin",
-    "alexsmobs.NoPupfishSearchMixin"
+    "alexsmobs.NoPupfishSearchMixin",
+    "critters.GrapplingHookSilkMixin"
   ],
   "injectors": {
     "defaultRequire": 1
