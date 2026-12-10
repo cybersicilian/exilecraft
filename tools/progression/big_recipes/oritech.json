@@ -218,7 +218,7 @@
     "fsf",
     "mcm",
     "bbb",
-    "WDW",
+    "WoW",
     " D ",
     " G "
    ],
@@ -229,10 +229,11 @@
     "c": "oritech:heisenberg_compensator",
     "b": "#oritech:plating",
     "W": "oritech:magnetic_coil",
+    "o": "#c:ingots/osmium",
     "D": "#c:plates/steel",
     "G": "#c:gems/diamond"
    },
-   "why": "A tall drill string: steel stem (steel's role: drill heads), diamond bit (diamond's role: quarry bits) (3x6, Act 8)."
+   "why": "A tall drill string: steel stem (steel's role: drill heads) turning on an osmium pivot that never wears (osmium's role, #1507), diamond bit (diamond's role: quarry bits) (3x6, Act 8)."
   },
   {
    "item": "oritech:particle_collector_block",
@@ -326,19 +327,19 @@
    "id": "oritech:crafting/laser_receiver",
    "pattern": [
     "wwwwww",
-    "pSSSSp",
-    "pPEEPp",
+    "oSSSSo",
+    "oPEEPo",
     "ssssss"
    ],
    "key": {
     "w": "#c:silicon",
     "S": "oritech:superconductor",
-    "p": "#c:ingots/platinum",
+    "o": "#c:nuggets/osmium",
     "P": "oritech:processing_unit",
     "E": "oritech:enderic_lens",
     "s": "#c:ingots/steel"
    },
-   "why": "A silicon face takes the beam, superconductor carries it to platinum electrodes (platinum's role) (6x4, laser grid #1104)."
+   "why": "A silicon face takes the beam, superconductor carries it to osmium contacts that never wear (osmium's role, #1507) (6x4, laser grid #1104)."
   }
  ]
 }

@@ -11,8 +11,8 @@
     "S": {
       "item": "oritech:superconductor"
     },
-    "p": {
-      "tag": "c:ingots/platinum"
+    "o": {
+      "tag": "c:nuggets/osmium"
     },
     "s": {
       "tag": "c:ingots/steel"
@@ -23,8 +23,8 @@
   },
   "pattern": [
     "wwwwww",
-    "pSSSSp",
-    "pPEEPp",
+    "oSSSSo",
+    "oPEEPo",
     "ssssss"
   ],
   "result": {

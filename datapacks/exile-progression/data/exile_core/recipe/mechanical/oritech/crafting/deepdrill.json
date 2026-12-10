@@ -24,6 +24,9 @@
     "m": {
       "item": "oritech:motor"
     },
+    "o": {
+      "tag": "c:ingots/osmium"
+    },
     "s": {
       "item": "oritech:overcharged_crystal"
     }
@@ -32,7 +35,7 @@
     "fsf",
     "mcm",
     "bbb",
-    "WDW",
+    "WoW",
     " D ",
     " G "
   ],

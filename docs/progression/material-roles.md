@@ -149,7 +149,7 @@ have a row here.
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
 | Platinum | 8 | Catalysts: the surface a reaction runs on and is not used up (electrolyzer cells, condensers, the atomic forge), and so the one metal a body tolerates (implants). Contacts that wear are graphite's (C13) | machine, alchemy | ok (C13 applied; its coin role is gone) |
-| Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
+| Osmium | 8 | Contacts and pivots that never wear: the Bedrock Extractor's drill string turns on an osmium pivot, and the laser receiver's beam contacts are osmium. The opposite of graphite's contacts, which wear (C13). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | machine | ok (#1507; default from the Mekanism audit, docs/multiblocks.md) |
 | Uranium | 8 | Fission fuel | world | ok |
 | Radon | 8 | Light from decay: the gas that glows in radon lamps and the siren light. Its world form is Alex's Caves' bottle of radon, filled over the Toxic Caves' geothermal vents; that bottle is radon's pack item, ChemLib's radon its square on the chart (element-name rule) | world | ok (#1371) |
 | Fluorite | 1, 8 | Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2) | alchemy (reagent) | ok |
@@ -212,7 +212,8 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Rose gold | Luck charms | | 0 |
 | Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 37 (2026-12-01); left storage (C10e) and the End's eyes (C17). Whether the magnets are its or neodymium's is Ian's call (below) |
 | Cobalt | Cobalt blue glaze (ceramics, stained glass) and light heat-proof parts (burners, braziers) | Inks (lapis's, C12), rails, tier gates | 20 (2026-12-01): the ritual brazier, kindled crucible, storm lens, the Ara Vitae's base, cinderite and the defender capsule; left rails, the wrought iron bar and spell books (C10c, C10f) and epic ink (C12); the Eye of Soul still takes it as Act 5's gate (C17) |
-| Platinum | Catalysts, and the inert metal a body tolerates: electrolyzers, condensers, the atomic forge, implants, neural visor | Tier gates; contacts that wear (graphite's, C13) | 19 (2026-12-01): catalysts and implants, the atomic forge and shrinker's catalysts, and the laser receiver's electrodes, which are neither (C13, open). The plasma arc furnace's electrodes left for graphite (C13). The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
+| Platinum | Catalysts, and the inert metal a body tolerates: electrolyzers, condensers, the atomic forge, implants, neural visor | Tier gates; contacts that wear (graphite's, C13) | 19 (2026-12-01): catalysts and implants, the atomic forge and shrinker's catalysts. The laser receiver's electrodes, which were neither, went to osmium (C13, #1507). The plasma arc furnace's electrodes left for graphite (C13). The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
+| Osmium | Contacts and pivots that never wear: the Bedrock Extractor's drill pivot, the laser receiver's beam contacts | Contacts that wear (graphite's); catalysts (platinum's); bearings under load (steel's) | 2 (2026-12-09, #1507): the extractor's pivot (an ingot) and the receiver's contacts (four nuggets) |
 | Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i); now also Mystical Agriculture's growth accelerator (C17) |
 | Certus quartz | Stored Resonance: rituals, charging | | 15, right |
 | Prometheum | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | | 17 (C7, C10d, C10e) |
@@ -471,8 +472,9 @@ storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second sou
   - (b) Merge the electrode role into one of them.
 - Recommend (a): one is spent, the other never is.
 - **Applied (default, 2026-12-01, #1386):** (a), in both tables. One recipe followed: the plasma arc furnace's arc
-  electrodes are graphite (`big_recipes/celestech.json`). Left: the laser receiver's four platinum "electrodes" are
-  neither a catalyst nor a wearing contact; they are its Act 8 gate (late-tech's recipe).
+  electrodes are graphite (`big_recipes/celestech.json`). The laser receiver's four platinum "electrodes" were
+  neither a catalyst nor a wearing contact, only its Act 8 gate; they are osmium contacts now, the third electrode
+  role: the contact that never wears (#1507, 2026-12-09, `big_recipes/oritech.json`).
 
 **C14. Two bits: diamond and tungsten.**
 - Options:
