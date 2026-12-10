@@ -21,13 +21,16 @@ Eat effects (#923): food gives calories, nutrients and table effects, not mob ef
 effects through exile_core/exile/food_effect_strip/<mod>.json (Core's FoodEffectStrip). No ledger row may still wait
 on the strip (a hook naming it), every row that names a strip file has one, and with --index every kept food exists.
 
-Species (--species, needs --index): each species in exile/taxonomy/{flora,species}/<namespace>.json, through the items
-it names, feeds at least two systems: meals (a food row), the kitchen (a kitchen recipe), alchemy (an alchemy
-ingredient), soil (compostable), fuel (a furnace fuel) and crafting (an ingredient of an enabled recipe outside its
-own species' items). Species that feed fewer are listed; the ones in species_exempt.json (a ratchet of what was short on
-2026-12-06, #1879) do not fail the run, and a listed species that now feeds two is reported as stale. Mobs are named in taxonomy/species and feed through their
-drops, which the index does not carry, so only flora is checked there for now.
-Exits 1 on any food error (an unexempted complex recipe with no intermediate is one), and with --species on any species under two systems that species_exempt.json does not list.
+Species (--species, needs --index): each species feeds at least two systems: meals (a food row), the kitchen (a kitchen
+recipe), alchemy (an alchemy ingredient), soil (compostable), fuel (a furnace fuel, or pit-kiln kindling,
+#exile_core:pottery/kiln_kindling) and crafting (an ingredient of an enabled recipe outside its own species' items).
+Flora (exile/taxonomy/flora/<namespace>.json) feeds through the items it names; fauna (exile/taxonomy/species/
+<namespace>.json, entity ids) through its drops: the items of its loot table <ns>:entities/<path> (our mods' and the data
+pack's tables over the jars'; nested tables and item tags followed; global loot modifiers not read). A mob whose table
+drops nothing is not judged (a bat, an allay), nor is a plant none of whose ids is in the pack. Species that feed fewer are listed; the ones in species_exempt.json
+(flora, a ratchet of what was short on 2026-12-06, #1879) and fauna_exempt.json (fauna, short on 2026-12-10, #3029) do
+not fail the run, and a listed species that now feeds two is reported as stale.
+Exits 1 on any food error (an unexempted complex recipe with no intermediate is one), and with --species on any species under two systems that its exempt file does not list.
 """
 import glob, json, os, re, sys
 from collections import defaultdict
@@ -192,15 +195,79 @@ def data_maps(idx_dir):
     return maps
 
 
-def species_systems(world, foods, kitchen, maps):
-    """Species -> the systems its items feed (see the module docstring)."""
-    import world as W
-    species = defaultdict(set)  # name -> item ids
-    for p in glob.glob(os.path.join(EXILE, "taxonomy/flora/*.json")):
+def taxonomy(kind):
+    """{species name: {ids}} from exile/taxonomy/<kind>/<namespace>.json (flora: items; species: entities)."""
+    out = defaultdict(set)
+    for p in glob.glob(os.path.join(EXILE, "taxonomy", kind, "*.json")):
         ns = os.path.basename(p)[:-5]
         for path, name in json.load(open(p, encoding="utf-8")).items():
             if not path.startswith("_"):
-                species[name].add(path if ":" in path else f"{ns}:{path}")
+                out[name].add(path if ":" in path else f"{ns}:{path}")
+    return out
+
+
+def loot_tables(idx_dir):
+    """Every loot table by id: the indexed jars', then our mods', then the data packs' (which win in game)."""
+    tables = {}
+    for jf in glob.glob(os.path.join(idx_dir, "*.json")):
+        stack = [json.load(open(jf, encoding="utf-8"))]
+        while stack:
+            d = stack.pop()
+            tables.update(d.get("loot_tables") or {})
+            stack += list((d.get("jarjar") or {}).values())
+    for base in ("mods/*/src/main/resources/data", "datapacks/*/data"):
+        for p in sorted(glob.glob(os.path.join(build.ROOT, base, "*/loot_table/**/*.json"), recursive=True)):
+            rel = p.split("/data/")[-1].split("/")
+            try:
+                tables[f"{rel[0]}:{'/'.join(rel[2:])[:-5]}"] = json.load(open(p, encoding="utf-8"))
+            except ValueError:
+                pass
+    return tables
+
+
+def drops(table, tables, world, seen=None):
+    """The item ids a loot table can drop, through nested tables, alternatives and item tags."""
+    import world as W
+    seen, out = seen if seen is not None else set(), set()
+    def entry(e):
+        kind, name = e.get("type", "").removeprefix("minecraft:"), e.get("value", e.get("name"))
+        if kind == "item" and isinstance(name, str):
+            out.add(name)
+        elif kind == "tag" and isinstance(name, str):
+            out.update(world.resolve(W.tag_key(name)))
+        elif kind == "loot_table" and isinstance(name, dict):
+            out.update(drops(name, tables, world, seen))
+        elif kind == "loot_table" and isinstance(name, str) and name not in seen:
+            seen.add(name)
+            out.update(drops(tables.get(name) or {}, tables, world, seen))
+        for c in e.get("children", []):
+            entry(c)
+    for pool in table.get("pools", []) if isinstance(table, dict) else []:
+        for e in pool.get("entries", []):
+            entry(e)
+    return out
+
+
+def fauna(idx_dir, world):
+    """{species name: {items its mobs drop}}; a species whose mobs drop nothing is left out."""
+    tables, out = loot_tables(idx_dir), {}
+    for name, mobs in taxonomy("species").items():
+        items = set()
+        for mob in mobs:
+            ns, path = mob.split(":", 1)
+            key = f"{ns}:entities/{path}"
+            items |= drops(tables.get(key) or {}, tables, world, {key})
+        if items:
+            out[name] = items
+    return out
+
+
+KINDLING = "exile_core:pottery/kiln_kindling"
+
+
+def species_systems(world, foods, kitchen, maps, species):
+    """Species -> (the systems its items feed, its items) (see the module docstring)."""
+    import world as W
     alchemy = {i for ing in json.load(open(os.path.join(EXILE, "alchemy_ingredients/roster.json"), encoding="utf-8"))
                .get("ingredients", {}).values() for i in ing.get("items", [])}
     kitchen_in = {x.get("item") for r in kitchen.values() for x in r.get("ingredients", []) if isinstance(x, dict)}
@@ -219,6 +286,7 @@ def species_systems(world, foods, kitchen, maps):
     def expand(keys):  # a data map key may be a tag ("#dynamictrees:seeds")
         return set().union(*[world.resolve(W.tag_key(k[1:])) if k.startswith("#") else {k} for k in keys]) if keys else set()
     compost, fuel = expand(maps["neoforge:item/compostables"]), expand(maps["neoforge:item/furnace_fuels"])
+    fuel |= world.resolve(W.tag_key(KINDLING))  # the pit kiln burns its kindling (PitKilnBlockEntity)
     feeds = {}
     for name, items in species.items():
         sys_ = set()
@@ -261,18 +329,25 @@ def main(argv):
     if "--species" in argv:
         if not idx_dir:
             sys.exit("--species needs --index DIR")
-        feeds = species_systems(world, foods, kitchen, data_maps(idx_dir))
-        exempt = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "species_exempt.json"),
-                                     encoding="utf-8"))["species"])
-        for name, (s, items) in sorted(feeds.items()):
-            if len(s) < 2 and name not in exempt:
-                short.append(name)
-                print(f"species {name}: feeds {', '.join(sorted(s)) or 'nothing'} ({', '.join(sorted(items)[:3])})")
-        stale = sorted(n for n in exempt if n in feeds and len(feeds[n][0]) >= 2)
-        for n in stale:
-            print(f"warn    species {n} now feeds two systems: remove it from species_exempt.json")
-        print(f"{len(feeds)} flora species: {len(short)} feed fewer than two systems and are not exempt "
-              f"({len([n for n in exempt if n in feeds and len(feeds[n][0]) < 2])} exempt)")
+        maps, here = data_maps(idx_dir), os.path.dirname(os.path.abspath(__file__))
+        plants = {n: i for n, i in taxonomy("flora").items() if i & world.items}  # a plant with no id in the pack is moot
+        for kind, species, file in (("flora", plants, "species_exempt.json"),
+                                    ("fauna", fauna(idx_dir, world), "fauna_exempt.json")):
+            feeds, before = species_systems(world, foods, kitchen, maps, species), len(short)
+            exempt = set(json.load(open(os.path.join(here, file), encoding="utf-8"))["species"])
+            for name, (s, items) in sorted(feeds.items()):
+                if len(s) < 2 and name not in exempt:
+                    short.append(name)
+                    print(f"{kind} {name}: feeds {', '.join(sorted(s)) or 'nothing'} ({', '.join(sorted(items)[:3])})")
+            gone = sorted(n for n in exempt if n in feeds and len(feeds[n][0]) >= 2)
+            stale += gone
+            for n in gone:
+                print(f"warn    {kind} {n} now feeds two systems: remove it from {file}")
+            for n in sorted(exempt - feeds.keys()):
+                stale.append(n)
+                print(f"warn    {kind} {n} is not judged (not in the pack, or drops nothing): remove it from {file}")
+            print(f"{len(feeds)} {kind} species: {len(short) - before} feed fewer than two systems and are not exempt "
+                  f"({len([n for n in exempt if n in feeds and len(feeds[n][0]) < 2])} exempt in {file})")
     return 1 if errs or short else 0
 
 
