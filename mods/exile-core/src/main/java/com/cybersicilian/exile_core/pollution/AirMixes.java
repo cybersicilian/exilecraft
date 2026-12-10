@@ -2,7 +2,9 @@ package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile.rules.world.AirMix.Mix;
+import com.cybersicilian.exile.rules.chemistry.MakeupReadings;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -40,8 +42,9 @@ import net.neoforged.fml.ModList;
  * works, its first ingredient's {@code inputs} row (roasting pyrite gives sulphur dioxide, cinnabar mercury), else
  * the default. A {@link Burner}'s smoke follows its fuel: the {@code inputs} rows of what it burns, blended by the heat
  * each gives, a fuel with no row counting as the block's own mix (#2640). A block or item id wins over a tag; among
- * tags the first listed wins. Until the chemistry's
- * server-side makeup lands (#974) the inputs are listed here; then a row can be read off the item's makeup instead.
+ * tags the first listed wins. An item with no {@code inputs} row has its smoke read off its makeup (#3180,
+ * {@link MakeupReadings#air}): sulphur as sulphur dioxide, mercury, arsenic, a fuel's carbon as the default smoke; a
+ * hand row wins over that.
  * A file whose {@code "requires"} names a mod that isn't loaded is skipped whole.
  */
 public final class AirMixes extends SimpleJsonResourceReloadListener {
@@ -84,13 +87,13 @@ public final class AirMixes extends SimpleJsonResourceReloadListener {
         return heat > 0 ? Mix.of(w) : own;
     }
 
-    /** The mix of smoke from working this item, or null when it has no {@code inputs} row. */
+    /** The mix of smoke from working this item: its {@code inputs} row, else its makeup's smoke, else null. */
     @Nullable
     public Mix item(ItemStack stack) {
         if (stack.isEmpty()) return null;
         Mix m = byItem.get(stack.getItem());
         if (m == null) for (Map.Entry<TagKey<Item>, Mix> t : byItemTag) if (stack.is(t.getKey())) return t.getValue();
-        return m;
+        return m != null ? m : MakeupReadings.air(MakeupData.of(stack)).orElse(null);
     }
 
     /** The mix of smoke from working these items: the first with an {@code inputs} row, else the default. */

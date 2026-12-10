@@ -153,12 +153,18 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     /** Acid rain's leach on soil (#2639). */
     public AcidRain acidRain() { return acidRain; }
 
-    /** The amendment an item is, if it is one. */
+    /**
+     * The amendment an item is, if it is one: its hand row, else what its makeup gives (#3180,
+     * {@link com.cybersicilian.exile.rules.chemistry.MakeupReadings#soil}) for an item that isn't a block or seed, so
+     * planting is never taken for spreading.
+     */
     public Optional<Amendment> amendment(ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
         List<ItemEntry> list = amendments;
         for (int i = list.size() - 1; i >= 0; i--) if (list.get(i).test(stack)) return Optional.of(list.get(i).value());
-        return Optional.empty();
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem) return Optional.empty();
+        return com.cybersicilian.exile.rules.chemistry.MakeupReadings.soil(com.cybersicilian.exile_core.chemistry.MakeupData.of(stack))
+                .map(s -> new Amendment(s.add(), s.ph(), 0, true));
     }
 
     private static <T> Optional<T> last(List<Entry<T>> entries, BlockState state) {
