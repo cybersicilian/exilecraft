@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
+import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity;
+import com.cybersicilian.exile_frontier.boss.mossback.MossbackPiers;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.mojang.brigadier.CommandDispatcher;
@@ -16,6 +19,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -31,6 +35,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -49,6 +54,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *
  * <p>The design starts a run with the Archon's Key in the Wake Hall; until the Archon exists, an operator starts
  * one with {@code /recurrence start}, and the run's arena is where they stand (it wants open sky).
+ *
+ * <p>A rung whose verb needs its home ground brings it along (#2950): the Regent stamps its flues, the Mossback Engine
+ * stands the shrine's four piers ({@link MossbackPiers}), and the Splinter Matriarch strings her web on crystal posts
+ * of her own where no wall is near. Props the Recurrence stands are {@link FightBlocks}: what stood there is noted
+ * first and put back when the rung falls or the run ends.
  */
 public final class Recurrence extends SavedData {
     private static final String NAME = "exile_frontier_recurrence";
@@ -62,9 +72,14 @@ public final class Recurrence extends SavedData {
     private static final int ABANDON = 600;
     static final long RECALL_COOLDOWN = 20L * 60 * 10;
 
-    /** The ladder, in order. New rungs join here as their bosses land. */
+    /**
+     * The ladder, in order: the main rungs (docs/bosses/README.md), sides left out. New rungs join here as their bosses
+     * land, each with its summon branch in {@link #summon} if its verb needs props (#2950). Kaplan waits on his Span.
+     */
     private static final List<Supplier<? extends EntityType<? extends Mob>>> LADDER = List.<Supplier<? extends EntityType<? extends Mob>>>of(
             FrontierRegistries.TOLLING_RING,
+            FrontierRegistries.SPLINTER_MATRIARCH,
+            FrontierRegistries.MOSSBACK_ENGINE,
             FrontierRegistries.FOUNDRY_KEEPER,
             FrontierRegistries.SLAG_REGENT,
             FrontierRegistries.GALE_ORRERY);
@@ -80,6 +95,8 @@ public final class Recurrence extends SavedData {
     private int away;
     private final Set<UUID> recall = new HashSet<>();
     private final Map<UUID, Long> lastRecall = new HashMap<>();
+    /** The arena props the Recurrence stood for this rung, with what stood there before. */
+    private final List<FightBlocks> props = new ArrayList<>();
 
     public static Recurrence get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -137,6 +154,7 @@ public final class Recurrence extends SavedData {
             if (bossFell) {
                 boss = null;
                 bossFell = false;
+                takeDownProps(level);
                 stage++;
                 setDirty();
                 if (stage >= LADDER.size()) {
@@ -146,7 +164,8 @@ public final class Recurrence extends SavedData {
                 pause = PAUSE;
                 broadcast(server, Component.translatable("exile_frontier.recurrence.next", stage + 1, LADDER.size()));
             } else if (e == null || e.isRemoved()) {
-                // It left without falling (fled, or lost track of): the Recurrence calls it back.
+                // It left without falling (fled, or lost track of): the Recurrence calls it back, props and all.
+                takeDownProps(level);
                 boss = null;
                 pause = 40;
                 setDirty();
@@ -167,12 +186,18 @@ public final class Recurrence extends SavedData {
             return;
         }
         boolean flies = mob instanceof TollingRingEntity || mob instanceof GaleOrreryEntity;
-        mob.moveTo(arena.getX() + 0.5, arena.getY() + (flies ? 14.0 : 0.0), arena.getZ() + 0.5 + (flies ? 0 : 8), 180.0F, 0.0F);
+        // The Matriarch strings her web round where she stands, so she comes down on the arena's centre.
+        boolean centred = flies || mob instanceof SplinterMatriarchEntity;
+        mob.moveTo(arena.getX() + 0.5, arena.getY() + (flies ? 14.0 : 0.0), arena.getZ() + 0.5 + (centred ? 0 : 8), 180.0F, 0.0F);
         if (mob instanceof FoundryKeeperEntity keeper) {
             keeper.setArena(arena);
         } else if (mob instanceof SlagRegentEntity regent) {
             regent.setArena(arena);
             regent.flues().build(level, arena); // its lever comes with it (#1130); the stacks crumble when it falls
+        } else if (mob instanceof MossbackEngineEntity engine) {
+            // Its verb is a burrow into a pier's footing: the shrine's four piers stand round the arena for it.
+            engine.setCentre(arena);
+            standProps(level, MossbackPiers.boxes(arena), () -> MossbackPiers.build(level, arena));
         }
         mob.getPersistentData().putBoolean(TAG, true);
         mob.setPersistenceRequired();
@@ -185,6 +210,29 @@ public final class Recurrence extends SavedData {
         setDirty();
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 80, 1.5, 2.0, 1.5, 0.05);
         level.playSound(null, mob.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
+    }
+
+    /** Notes what stands in {@code boxes}, then lets {@code build} stand the rung's props there. */
+    private void standProps(ServerLevel level, List<BoundingBox> boxes, Runnable build) {
+        for (BoundingBox box : boxes) {
+            FightBlocks noted = new FightBlocks(box);
+            noted.take(level);
+            props.add(noted);
+        }
+        build.run();
+        setDirty();
+    }
+
+    /** Puts back what stood where this rung's props went. */
+    private void takeDownProps(ServerLevel level) {
+        if (props.isEmpty()) {
+            return;
+        }
+        for (FightBlocks noted : props) {
+            noted.restore(level);
+        }
+        props.clear();
+        setDirty();
     }
 
     private void complete(MinecraftServer server) {
@@ -209,6 +257,7 @@ public final class Recurrence extends SavedData {
                 e.discard();
             }
         }
+        takeDownProps(level);
         active = false;
         boss = null;
         group.clear();
@@ -378,6 +427,14 @@ public final class Recurrence extends SavedData {
         CompoundTag last = new CompoundTag();
         lastRecall.forEach((id, t) -> last.putLong(id.toString(), t));
         tag.put("LastRecall", last);
+        ListTag stood = new ListTag();
+        for (FightBlocks noted : props) {
+            CompoundTag one = noted.save();
+            BoundingBox b = noted.box();
+            one.putIntArray("Box", new int[] {b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()});
+            stood.add(one);
+        }
+        tag.put("Props", stood);
         return tag;
     }
 
@@ -398,6 +455,18 @@ public final class Recurrence extends SavedData {
                 r.lastRecall.put(UUID.fromString(key), last.getLong(key));
             } catch (IllegalArgumentException ignored) {
                 // a hand-edited key; drop it
+            }
+        }
+        for (Tag t : tag.getList("Props", Tag.TAG_COMPOUND)) {
+            CompoundTag one = (CompoundTag) t;
+            int[] b = one.getIntArray("Box");
+            if (b.length != 6) {
+                continue;
+            }
+            FightBlocks noted = new FightBlocks(new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]));
+            noted.load(one, registries.lookupOrThrow(Registries.BLOCK));
+            if (noted.taken()) {
+                r.props.add(noted);
             }
         }
         return r;
