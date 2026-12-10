@@ -156,7 +156,7 @@ harness, and adding a row to the contract; the module only maps rows and schedul
 | **Persistence** | `simcore::harness::rows_agree`: a system run in memory and the same system written to rows and read back at every cut end the same, bit for bit. The economy, factory lines and 24 realm seasons pass it |
 | **Test harness** | `splits_agree` (one call or many: the same end; the economy passes, factory lines are exact only within a step and are held to the next two), `rows_agree`, `repeatable`, all natively under `cargo test`, with a JSON-path diff on failure. The module's live checks stay in `check.py` (#2327) |
 | **Performance** | `a_slice_of_a_big_economy_is_cheap`: 40 towns of 25 people, a day of slices, must stay under 25 ms a slice natively, because a long reducer holds up every other world |
-| **The contract** | `simcore::contract`: version 2 (1 still served), and every system with its driver (game, clock or genesis), cadence, the reducers the game calls and the rows it reads. The module publishes it as the public `sim_contract` row and answers `speak(contract)`; the game's links calling it is #2319. Bump `CONTRACT` only when an older game could not follow a change |
+| **The contract** | `simcore::contract`: version 2 (1 still served), and every system with its driver (game, clock or genesis), cadence, the reducers the game calls and the rows it reads. The module publishes it as the public `sim_contract` row and answers `speak(contract)`; the game's three links (`SimClient`, Commons `EconomyLink`, Compat `ManifoldKeeper`) say it once a link through `libs/exile-rules` `SimContract` and stand their system down with the database's reason when refused; a database without `speak` (HTTP 404, an older module) counts as contract 1 and is served (#2319). Bump `CONTRACT` only when an older game could not follow a change |
 
 ### Migration 1: the realm's seasons on the economy's towns (#1845)
 
@@ -194,7 +194,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Via Romana travellers | Legends `RoadsManager` | daily plan, walkers near players | the walkers | no | not yet: the plan could ride with #2326 |
 | Weather hazards, pollution emitters, raids, invasions, wanderers, vermin, toll posts, hamlet raising | Core, Legends | ticks | **yes**: they place blocks and entities near players | no | stay in the sandbox; at most their slow ledgers (pollution decay, herd pressure) move |
 
-Foundations still open: the game speaking the contract (#2319), one identity per world across systems (#2320, which
+Foundations still open: one identity per world across systems (#2320, which
 #2322 needs), live module checks (#2327), the JSON WebSocket transport (#1755).
 
 ## Phases

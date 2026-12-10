@@ -113,6 +113,8 @@ public final class SimClient implements SimService, AutoCloseable {
 
     // The worker's own.
     private SimWire wire;
+    /** The database has heard which contract this game speaks, and serves it ({@link SimContract}). */
+    private boolean spoken;
     private long world = -1;
     private boolean opened;
     private int progress = -1;
@@ -312,6 +314,11 @@ public final class SimClient implements SimService, AutoCloseable {
             synchronized (this) {
                 token = wire.token();
             }
+        }
+        if (!spoken) {
+            Optional<String> refused = SimContract.speak(wire);
+            if (refused.isPresent()) throw new Refused("the database does not serve this game: " + refused.get());
+            spoken = true;
         }
         if (!opened) return open();
         Look look;

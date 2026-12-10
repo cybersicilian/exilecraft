@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.sim.SimContract;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile_commons.ExileCommons;
@@ -18,6 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -69,6 +71,8 @@ public final class EconomyLink {
     private static volatile boolean caughtUp;
     /** The last round found the link off (not live, or no target): rounds only re-read the setting, building nothing (#2261). */
     private static volatile boolean idle;
+    /** Why the database refused this game's contract ({@link SimContract}): the economy runs here until the server stops. */
+    private static volatile String refused;
 
     static {
         Settlement.SIMULATED = s -> RUN.contains(s.id);
@@ -87,7 +91,7 @@ public final class EconomyLink {
     static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % EVERY != 0 || server instanceof GameTestServer) return;
-        if (BUSY.get()) return;   // last round still out: don't build a snapshot it can't send (#2261)
+        if (BUSY.get() || refused != null) return;   // last round still out: don't build a snapshot it can't send (#2261)
         if (idle) {
             recheck(server);
             return;
@@ -118,6 +122,7 @@ public final class EconomyLink {
         settings = null;
         lastSent = 0;
         idle = false;
+        refused = null;
         caughtUp = false;
         RUN.clear();
         BASE.clear();
@@ -140,7 +145,7 @@ public final class EconomyLink {
             try {
                 Settings s = settings(file);
                 SimSetup.Target at = SimSetup.target().orElse(null);
-                if (!s.live || at == null) {
+                if (!s.live || at == null || refused != null) {
                     idle = true;
                     server.execute(EconomyLink::standDown);
                     return;
@@ -278,10 +283,16 @@ public final class EconomyLink {
             s.token = l.token();
             save(file, s);
         }
+        Optional<String> no = SimContract.speak(l);   // once a link: a refusal stands the economy down here (#2319)
+        if (no.isPresent()) {
+            refused = no.get();
+            l.close();
+            throw new IOException("the database does not serve this game, so the towns run here: " + refused);
+        }
         String key = SimSetup.key();
         if (!key.isEmpty()) {
-            String refused = l.call("admit", List.of(key)).refusal();
-            if (!refused.isEmpty()) throw new IOException("the database refused the server's key: " + refused);
+            String gate = l.call("admit", List.of(key)).refusal();
+            if (!gate.isEmpty()) throw new IOException("the database refused the server's key: " + gate);
         }
         link = l;
         return l;

@@ -6,9 +6,16 @@ import java.util.Map;
 
 /** Reducer calls and reads of one database, as one identity. Blocking, so never called on a game thread. */
 public interface SimWire extends AutoCloseable {
-    /** A call's answer: empty when the reducer ran, else why it refused. */
-    record Answer(String refusal) {
+    /**
+     * A call's answer: empty when the reducer ran, else why it refused. {@code missing}: the database has no such
+     * reducer (HTTP 404), as an older module lacks one added since.
+     */
+    record Answer(String refusal, boolean missing) {
         static final Answer DONE = new Answer("");
+
+        public Answer(String refusal) {
+            this(refusal, false);
+        }
 
         public boolean done() {
             return refusal.isEmpty();

@@ -1,10 +1,12 @@
 package com.cybersicilian.exile.compat.manifold;
 
+import com.cybersicilian.exile.rules.sim.SimContract;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
+import com.mojang.logging.LogUtils;
 import io.github.stainlessstasis.manifold.factory.LineHandOff;
 import io.github.stainlessstasis.manifold.factory.LineHandOff.Handed;
 import io.github.stainlessstasis.manifold.factory.LineHandOff.Taken;
@@ -25,9 +27,11 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
+import org.slf4j.Logger;
 
 /**
  * Manifold's lines nobody is near, run in the server's SpacetimeDB database (#2216, #1757, docs/spacetime.md
@@ -39,6 +43,7 @@ import java.util.function.Consumer;
  */
 public final class ManifoldKeeper implements LineHandOff.Keeper {
     private static final Gson GSON = new Gson();
+    private static final Logger LOG = LogUtils.getLogger();
     private final MinecraftServer server;
     private final SimSetup.Target at;
     private final ExecutorService out = Executors.newSingleThreadExecutor(r -> {
@@ -47,6 +52,8 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
         return t;
     });
     private SpacetimeLink link;
+    /** Why the database refused this game's contract ({@link SimContract}): every line stays in the game till the server stops. */
+    private String refused;
 
     private ManifoldKeeper(MinecraftServer server, SimSetup.Target at) {
         this.server = server;
@@ -150,11 +157,20 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
 
     private SpacetimeLink link() throws IOException {
         if (link != null) return link;
+        if (refused != null) throw new NoLink(refused);
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
         if (!Files.exists(file)) throw new NoLink("the economy has not linked this world yet");
         JsonObject settings = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
         if (settings == null || !settings.has("token") || settings.get("token").isJsonNull()) throw new NoLink("no identity yet");
-        link = new SpacetimeLink(at.url(), at.database(), settings.get("token").getAsString());
+        SpacetimeLink l = new SpacetimeLink(at.url(), at.database(), settings.get("token").getAsString());
+        Optional<String> no = SimContract.speak(l);   // once a link (#2319)
+        if (no.isPresent()) {
+            refused = "the database does not serve this game: " + no.get();
+            LOG.warn("Factory keeper: {}; lines stay in the game", refused);
+            l.close();
+            throw new NoLink(refused);
+        }
+        link = l;
         return link;
     }
 

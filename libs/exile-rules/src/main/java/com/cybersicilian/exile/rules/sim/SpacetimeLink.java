@@ -22,6 +22,8 @@ public final class SpacetimeLink implements SimWire {
     private static final Duration REQUEST = Duration.ofSeconds(60);
     private static final int OK = 200;
     private static final int REDUCER_REFUSED = 530;
+    /** No such reducer (or database): an older module than the call. */
+    private static final int NO_SUCH = 404;
 
     private final HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(CONNECT)
             .followRedirects(HttpClient.Redirect.NEVER).build();
@@ -56,7 +58,7 @@ public final class SpacetimeLink implements SimWire {
         boolean said = status == REDUCER_REFUSED ? !r.body().stripLeading().startsWith("<") : status / 100 == 4
                 && status != 408 && status != 429;
         if (!said) throw new IOException(reducer + ": HTTP " + status);
-        return new Answer(r.body().isBlank() ? "HTTP " + status : r.body());
+        return new Answer(r.body().isBlank() ? "HTTP " + status : r.body(), status == NO_SUCH);
     }
 
     @Override

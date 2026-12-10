@@ -107,6 +107,26 @@ class SimClientTest {
     }
 
     @Test
+    void aDatabaseThatDoesNotServeTheGamesContractStandsTheRealmDown() {
+        ledger.speak = new SimWire.Answer("the game speaks contract 2; this database serves up to 1: update the database");
+        SimClient c = client(Save.NEW);
+        RealmFixture.Setup f = RealmFixture.setup(1, 12);
+        c.make(new SimService.Spec(f.config(), f.lands(), List.of(), 3, 4, Optional.empty()));
+        until(c, () -> c.status().state() == SimService.State.REFUSED);
+        assertTrue(c.status().why().contains("update the database"), c.status().why());
+        assertEquals(0, ledger.worlds, "nothing is asked of a database that refused the contract");
+        assertEquals(List.of(SimContract.SPOKEN), ledger.spoken);
+    }
+
+    @Test
+    void aDatabaseWithoutSpeakIsContractOneAndServed() {
+        ledger.speak = new SimWire.Answer("No such reducer", true);
+        SimClient c = made();
+        until(c, () -> c.status().state() == SimService.State.LIVE);
+        assertEquals(List.of(SimContract.SPOKEN), ledger.spoken, "said once, when the wire opened");
+    }
+
+    @Test
     void aWorldIsMadeAndItsSeasonsTurn() {
         SimClient c = made();
         assertEquals("secret", c.save().token());

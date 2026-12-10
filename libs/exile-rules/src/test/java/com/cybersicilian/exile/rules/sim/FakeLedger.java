@@ -32,6 +32,10 @@ final class FakeLedger implements SimWire {
     int oldest;
     /** The season a history stops at, as a module that panics there would leave it; -1 for none. */
     int stuckAt = -1;
+    /** What {@code speak} answers: served, refused, or missing (an older module without it). */
+    Answer speak = Answer.DONE;
+    /** The contracts the game said it speaks, in order. */
+    final List<Integer> spoken = new ArrayList<>();
     private int shown = -1;
 
     @Override
@@ -45,6 +49,10 @@ final class FakeLedger implements SimWire {
 
     private Answer run(String reducer, List<Object> args) {
         switch (reducer) {
+            case "speak" -> {
+                spoken.add((Integer) args.get(0));
+                return speak;
+            }
             case "create_world" -> {
                 if (worlds > 0) return Answer.DONE;
                 worlds++;
