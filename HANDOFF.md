@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 15:16 MST, by codex-mcp-client: Verified #1498 species files and genera already exist and all six animals classify from taxonomy; added regression test. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 15:33 MST, by local-agent-mode-eng-journal: These boss slice 2s are written and landed but not compiled, because Ian paused Gradle builds and play checks: Tolling Ring, Prism Choir, Hollow Star, the Mossback rolling plates, Dread Lich, Archon patterns (part 1) an… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,24 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-10 boss slice 2s, written and not compiled** (Ian, by way of the coordinator: resolve the boss issues to zero; "No doing play checks or gradle builds right now"; keep landing code, and leave the issues that need a compile open). Landed:
+- Tolling Ring (506707b2, #3097).
+- Prism Choir: beams, mirrors, the Belfry, the song and the Heart (b7c8ab1b, #3101; the rest is #3199).
+- Hollow Star: stars as the bar, the Draw, casts, the Opened Star (9cfda102, #3102; the rest is #3200).
+- Mossback rolling plates (b250058b, #3100).
+- Dread Lich: Raise the Shallow, Borrowed Lids, crowd graves, `DreadLichGameTest` (b6f0e8ea, #3106; the rest is #3201, which includes a ruling Ian needs to make on the Hollow counter).
+- Archon: the Count's patterns and the Put back (e86516f9, #3112).
+- Dread Queen: Command's thralls (8b848ff6, #3113).
+- The drafted finisher clips (cdd20968).
+
+`boss/RaisedAdds` is a new shared helper for marked and capped adds. The Lich's `ShallowDead` could move onto it.
+
+**Waiting on a compile and a GameTest run**, all still open: #3097, #3100, #3101, #3102, #3103, #3104, #3105, #3106, #3112, #3113, and the slice 1s of #3144–#3147.
+
+**Bakes:** the Archon's finisher bake (`tools/textures`, under load 80) and two queues behind it are still running. The Java finisher rows in `*Finisher.java` (Anu, Archon, Lich, Queen, Echoes, Hollow Star, Prism) stay uncommitted on purpose: they land together with their baked clips (#3148, #3157).
+
+**Still open:** the remaining slice 2s and overhauls (#3093–#3096, #3099, #3111, #3144–#3147), #3000 (the Raising Yard) and #3149 (the Vohr `geo_hands` fix).
 
 **2026-12-10 Systema #1498:** The three species files and all their genera already existed at the branch base; the meat generator has no `EXTRA`. Its six requested animals classify from taxonomy, verified against the installed content index and by `python3 -m unittest discover -s tools/progression/generators/_waves -p test_fit_wave_1201_c_meat.py`. Regeneration also changed an unrelated Wildernature lion entry using the local index, so that drift was not retained.
 
@@ -204,11 +222,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-10 15:33 MST** · local-agent-mode-eng-journal · `main` `880e104`→`8531a70` (50 commits) · `h-8c863c` — These boss slice 2s are written and landed but not compiled, because Ian paused Gradle builds and play checks: Tolling Ring, Prism Choir, Hollow Star, the Mossback rolling plates, Dread Lich, Archon patterns (part 1) and Dread Queen Command (part 1). The finisher clips are drafted and landed. A shared boss/RaisedAdds helper was added. Every touched issue is left open with a comment, because each needs a compile. **Next:** 1. Compile :exile-frontier and run these GameTests: DreadLichGameTest, MossbackGameTest toppledPlateFlipsIt, PrismBeamGameTest. 2. Land each finisher's Java row together with its bake once the bake queues finish (#3148, #3157). 3. Continue the slice 2s: the rest of #3112 and #3113, then #3111, #3099 and #3144–#3147. 4. Do the overhauls #3093–#3096. **Decided:** - Issues stay open until their code is compiled, per Ian's no-build rule. - Plates and thralls use the existing primitives. - I left the Lich's Hollow counter for Ian to rule on in #3201, because as worded in the plan it helps the group. - The Archon's patterns are drawn as particles until the frost model exists. **Issues:** opened #3199, #3200, #3201.
 - **2026-12-10 15:16 MST** · codex-mcp-client · `ej/20261210-151303-83298c` `56ed46e`→`661e87c` (1 commit) · `h-bd10ba` — Verified #1498 species files and genera already exist and all six animals classify from taxonomy; added regression test. **Next:** None for taxonomy acceptance; close #1498 after landing. **Decided:** Discarded unrelated Wildernature lion output drift from local content index.
 - **2026-12-10 14:10 MST** · me · `ej/20261210-140807-5322e6` at `6fd83cf`, no commits · `h-527a66` — Partial #1523: corrected remaining legacy loot IDs and the garnet station tag; regenerated bead icons. **Next:** #1523: run Commons and rules tests and compile Core and Commons when the build queue is accessible; inspect beads, piles and purse in game.
-- **2026-12-10 14:07 MST** · local-agent-mode-eng-journal · `main` `c94e014`→`6fd83cf` (43 commits) · `h-ca8ac0` — Why no villages or roads: Ian played a 9 Dec Exile Command jar, and the site gate was too strict (hamlet needed 2 needs, hub all 3 plus a ruin, with ruins halved). Now a hamlet needs 1 and a hub 2 (9c5e4e66). Added SiteHistory, the Annal hook (a living seat needs one size less, a ruin of history shelters). Added Exile Lens @structure and tours/settlements.json. Compiled; the boot was stopped on Ian's pause. The test instance has today's dist jars (old ones in mods-aside-20261210). **Next:** When Ian allows boots, run the settlements Lens tour and check the 'Exile Lens: … at x z' lines and the screenshots (#3091). Annal seats and roads along the region graph: #3197 (with #3194). Exile Commons doesn't compile in the working copy because of room-types work in progress (RoomCatalog.java:40). **Decided:** Site needs relaxed to steading 1, hamlet 1, hub 2, with no hub ruin required, because worlds were almost townless after the ruin thinning. History enters through a pure (seed, x, z) hook in Exile Command rather than direct Annal calls, so worldgen stays free of the daemon and GameTests and older worlds read NONE. **Issues:** opened #3197.
-- **2026-12-10 13:45 MST** · me · `ej/20261210-134047-dc18eb` `880e104`→`4f50dc9` (1 commit) · `h-e5e0de` — Partial #1387: unified remaining film salt tag and generator, restored canonical zinc dust and lithium nugget with recipes and ledger entries. **Next:** #1387 remains open: verify CelesTech platinum serializer and element-name leftovers; regenerate progression outputs and play-test. **Decided:** Use c:dusts/salt; keep ChemLib zinc dust and lithium nugget as canonical.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-10 14:07 MST** · local-agent-mode-eng-journal · `h-ca8ac0` — Why no villages or roads: Ian played a 9 Dec Exile Command jar, and the site gate was too strict (hamlet needed 2 needs, hub all 3 plus a ruin, with ruins halved). **Next:** When Ian allows boots, run the settlements Lens tour and check the 'Exile Lens: … at x z' lines and the screenshots (#3091). **Issues:** opened #3197.
+- **2026-12-10 13:45 MST** · me · `h-e5e0de` — Partial #1387: unified remaining film salt tag and generator, restored canonical zinc dust and lithium nugget with recipes and ledger entries. **Next:** #1387 remains open: verify CelesTech platinum serializer and element-name leftovers; regenerate progression outputs and play-test.
 - **2026-12-10 13:30 MST** · local-agent-mode-eng-journal · `h-1ef660` — geo_unclip whole-clip solve (#2962): I tried a bounded smoothest-envelope solve on Vohr's death and it came out worse (42 pairs, 2.0 px, 104° jerk, against 17 pairs, 1.3 px, 35° from the frame passes), so it is not landed and geo_unclip.py is unchanged. **Next:** #2962 stays open.
 - **2026-12-10 13:30 MST** · local-agent-mode-eng-journal · `h-973e34` — Crane Foreman slice 1 landed in 5ab7ddb4 (uncompiled): boss/foreman/ (entity, rig, booms and chalk with the 1.5-block knot test, moves for both phases and Dissonant overtime, GirderShot, WorkOrderItem, registry, GameTests), client model, loot, damage types, l… **Next:** #3000 stays open for the Raising Yard and tally board, girder stacks and tower frames as FightBlocks, riggers, rim chalk, Rail Grab, Clamshelled finisher, synced slew/reach on the client, trophy ball…
 - **2026-12-10 05:02 MST** · me · `h-cb6658` — Audited #448: pure heat rule and tests exist, but coil tags are empty and neither foundry consumes the rule. **Next:** Keep #448 open: implement the Pyrrhium block and ring integration, then build and play-test both foundries.
@@ -219,7 +238,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-09 17:09 MST** · local-agent-mode-eng-journal · `h-e22969` — Planned the Hundredcar, Endless Burrower (1667e03f, 59672077): an Act 7 side boss, the artificers' hundred-car boring train (150 blocks) that swims through natural ground in open country, after Ian asked for a Destroyer-like worm. **Next:** Ian: confirm placement (Act 7 side vs Act 8) and the no-core drop on #3078. **Issues:** opened #3078.
 - **2026-12-09 17:07 MST** · codex-mcp-client · `h-964ed1` — Implemented three UI stall reductions. **Next:** Build Exile Core and test an 8 GiB disposable client when requested. **Issues:** opened #3073, #3074, #3075, #3076, #3077.
 - **2026-12-09 16:59 MST** · local-agent-mode-eng-journal · `h-73254d` — Late delta: Ian chose to drop Confluence: Otherworld. **Next:** One boot of the pack to confirm Terra Curio 1.1.1 loads alone with the accessories combos; then #3070 regen.sh drops the stale terra_curio 1.3 and confluence entries from the generated outputs. **Late for:** `h-508d6c`. **Issues:** closed #3063, #3064, #3065.
-- **2026-12-09 16:24 MST** · local-agent-mode-eng-journal · `h-508d6c` — Audited the mods added 2026-12-08/09 (Confluence, Seamless Ores, TRMT, Vampirism, Werewolves, Burnt, The Sift, Dive in, Punchy! **Next:** #3070: regenerate the progression outputs (regen.sh) with the full pack index; #3066: put Seamless Ores variants in the base ores' act tags; #3056: bridge to the native forms; boot-check exile-compat… **Issues:** opened #3056, #3057, #3058, #3059, #3060, #3061, #3062, #3063, #3064, #3065, #3066, #3067, #3068, #3069, #3070; closed #2878, #2879, #2880, #2881, #2882.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
