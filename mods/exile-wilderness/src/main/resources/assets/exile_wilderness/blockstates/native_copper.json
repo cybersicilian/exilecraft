@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "exile_wilderness:block/native_copper"
+    },
+    "facing=down": {
+      "model": "exile_wilderness:block/native_copper",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "exile_wilderness:block/native_copper",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/native_copper",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/native_copper",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/native_copper",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

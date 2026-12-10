@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "exile_wilderness:block/wire_gold"
+    },
+    "facing=down": {
+      "model": "exile_wilderness:block/wire_gold",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "exile_wilderness:block/wire_gold",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/wire_gold",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/wire_gold",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/wire_gold",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
