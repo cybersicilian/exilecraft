@@ -402,7 +402,9 @@ town hall is the record of what it has beaten. **Built 2026-12-10 (#1909), not c
 banner named for its invasion and marked with its id (custom data, kept on the block and back on the item by Legends'
 `black_banner` loot table). Placed inside a town it is noted against the town, and a force whose faction musters that
 invasion draws no bands there (`ForceHabits.choose`); a noted banner is forgotten once its loaded chunk no longer
-holds it. Not yet: the bestiary weaknesses within 16 blocks (#1909).
+holds it. Within 16 blocks of a hung banner the bestiary shows its invasion's members' weaknesses and resistances,
+as a mounted trophy does (`WarBanners.revealsNear`, added beside the trophy wards through
+`ExileServices.addWeaknessReveal`; #3191, not compiled).
 
 **Faction standing** (built, #1239; Ian's call: reputation by trade, not a truce; design in
 [mob-uses-and-factions.md](mob-uses-and-factions.md) § 4). Each force is also a faction, `legends/factions/<name>.json`:

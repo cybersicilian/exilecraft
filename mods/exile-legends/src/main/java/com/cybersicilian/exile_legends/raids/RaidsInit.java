@@ -96,6 +96,9 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.WarBanners::onPlace); // hung war banners (#1909)
+        // A hung war banner shows its foes' weaknesses in the bestiary nearby, as a trophy does (#3191).
+        com.cybersicilian.exile_core.api.ExileServices.addWeaknessReveal(
+                com.cybersicilian.exile_legends.raids.invasion.WarBanners::revealsNear);
         // Outriders scout a town's roads before its invasion is heralded (#2185).
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onServerTick);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onDeath);

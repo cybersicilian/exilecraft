@@ -33,8 +33,28 @@ public final class ExileServices {
 
     private ExileServices() {}
 
-    /** Mounted hunt trophies (#299); {@link TrophyWards#NONE} until Exile Commons installs its settlements' wards. */
-    public static TrophyWards trophyWards() { return trophyWards; }
+    /** Other things near a player that teach the bestiary a creature's weaknesses, as a trophy does (#3191). */
+    private static final java.util.List<TrophyWards> reveals = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * Mounted hunt trophies (#299), and every reveal added with {@link #addWeaknessReveal}: true when any of them
+     * shows the species' weaknesses near the player. {@link TrophyWards#NONE} answers until Exile Commons installs
+     * its settlements' wards.
+     */
+    public static TrophyWards trophyWards() {
+        TrophyWards wards = trophyWards;
+        if (reveals.isEmpty()) return wards;
+        return (player, species) -> {
+            if (wards.revealsNear(player, species)) return true;
+            for (TrophyWards r : reveals) if (r.revealsNear(player, species)) return true;
+            return false;
+        };
+    }
+
+    /** Adds a reveal beside the trophy wards, such as a hung war banner (#3191). */
+    public static void addWeaknessReveal(TrophyWards r) {
+        if (r != null) reveals.add(r);
+    }
 
     public static void installTrophyWards(TrophyWards w) {
         trophyWards = w == null ? TrophyWards.NONE : w;
