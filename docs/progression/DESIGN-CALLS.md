@@ -11972,3 +11972,10 @@ Ian, 2026-12-10, after seeing no villages or Via Romana roads: "improve the plac
    within 256 blocks of both seats, the road opens whatever the distance, toward the seat that held more people, and is
    built like a realm road (charted on Via Romana's map once paved). The settlement tree (#2699) still joins the rest.
    A world with no seats file places and links as before.
+
+## #169 Act 0 food follow-ups (2026-12-10; written, not built)
+
+- **Act 0 flour:** `exile_core:flour_by_hand` (3 wheat + flint, 2 `create:wheat_flour`) stands in for the quern until its block is built; the millstone stays the Act 3 rung. Quern block: still open.
+- **Jerky:** keep TF's one-way meat drying (no salt). Salted meat is a later cured-meat step, not jerky.
+- **One salt:** `exile_core:sea_salt` is already only the fallback when ChemLib is absent (its recipe is conditioned on that, the salt pan yields ChemLib salt). Kept as the fallback; not removed, to spare existing worlds.
+- Still open: rack-XP hook, cooking-pot verb, cellar climate and sealed jar, `CampWeather` on Core climate (#21, #101).
