@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.compat.vampirism;
 
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.forms.FormTable;
 import com.cybersicilian.exile_core.forms.Forms;
 import com.cybersicilian.exile_core.forms.Vampire;
@@ -135,13 +137,38 @@ public final class VampirismForms {
         }
     }
 
-    /** A level change within a faction that the bridge didn't make is cancelled: our skill is the only way up. */
+    /**
+     * A level change within a faction that the bridge didn't make is cancelled: our skill is the only way up. A rise of
+     * one is a rite (the Altar of Infusion's, the stone altar's; #3060), which it already cost its reagents, so it pays
+     * the form's skill XP instead ({@link #rite}).
+     */
     private static void onLevel(Event e) {
         if (bridging || api == null) return;
         run("level change", () -> {
             ResourceLocation was = api.preFaction(e), next = api.preNewFaction(e);
-            if (was != null && was.equals(next) && api.preNewLevel(e) > 0) ((ICancellableEvent) e).setCanceled(true);
+            int to = api.preNewLevel(e);
+            if (was == null || !was.equals(next) || to <= 0) return;
+            ((ICancellableEvent) e).setCanceled(true);
+            if (api.eventPlayer(e) instanceof ServerPlayer p && !(p instanceof FakePlayer) && to == api.level(p) + 1) rite(p, was, to - 1);
         });
+    }
+
+    /**
+     * A rite done at faction level {@code tier}: {@code exile_core:rite_<form>} (act_xp forms.json) pays the form's
+     * skill, each of its XP worth one level's cost at the player's own skill level over level 1's, so a rite is worth
+     * the same few levels at any tier, as the altar's level was.
+     */
+    private static void rite(ServerPlayer p, ResourceLocation faction, int tier) {
+        String form = VAMPIRE.equals(faction) ? Vampire.FORM : WEREWOLF.equals(faction) ? Werewolf.FORM : null;
+        if (form == null) return;
+        ActXpTable.award(p, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "rite_" + form), null, tier,
+                s -> levelCost(ExileSkills.level(p, s)) / (double) levelCost(1));
+    }
+
+    /** XP from {@code level} to the next. */
+    static long levelCost(int level) {
+        int l = Math.max(1, Math.min(level, XpCurve.MAX_LEVEL - 1));
+        return XpCurve.xpForLevel(l + 1) - XpCurve.xpForLevel(l);
     }
 
     private static void onJoin(Event e) {

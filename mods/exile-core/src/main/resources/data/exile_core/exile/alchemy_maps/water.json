@@ -691,6 +691,15 @@
       "z": -2.0,
       "radius": 1.5,
       "xp": 12
+    },
+    {
+      "id": "holy_water",
+      "kind": "draught",
+      "x": -4.55,
+      "y": 6.71,
+      "z": -3.5,
+      "radius": 1.5,
+      "xp": 21
     }
   ],
   "curdles": [

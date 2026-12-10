@@ -1761,7 +1761,7 @@
       "instant": "cure_lycanthropy",
       "act": 2,
       "ingredients": [
-        "gravebell",
+        "wolfsbane",
         "silver_dust",
         "wood_ash"
       ]
@@ -1771,7 +1771,7 @@
       "instant": "turn_vampire",
       "act": 5,
       "ingredients": [
-        "raw_meat",
+        "vampire_fang",
         "cinderbloom",
         "mercury"
       ]
@@ -2277,6 +2277,15 @@
         "sugar",
         "magnetite_dust",
         "red_cap"
+      ]
+    },
+    "holy_water": {
+      "kind": "draught",
+      "instant": "holy_water",
+      "act": 5,
+      "ingredients": [
+        "blessed_salt",
+        "silver_dust"
       ]
     },
     "sludge": {

@@ -15,8 +15,8 @@ vampirism,mechanic:vampirism:refinements,Refinement accessories,mechanic,-,Not o
 vampirism,mechanic:vampirism:village_capture,"Village totems, capture and raids",mechanic,-,Not offered: vanilla villages are off (#2698),,,,cut,config,exile_legends faction standing and invasions,"totemWeight 0, villageHunterTrainerWeight 0, villageReplaceTemples false, randomRaidChance 0"
 vampirism,mechanic:vampirism:sundamage,Sun damage,mechanic,5,The local sun over the vampire (docs/sky.md),,,,hook,core-hook,,hook: verify Helper.isDay (getTimeOfDay) answers by SkyContext in the player tick; GameTest at two longitudes. Welkin and Aether added to sundamage dimensions (#3057)
 werewolves,mechanic:werewolves:full_moon,Full-moon turn,mechanic,2,The local night and moon (docs/sky.md),,,,hook,core-hook,,"hook: mixin werewolves Helper.isNight/isFullMoon onto LocalSky (they read getDayTime, the world clock) (#3057)"
-vampirism,mechanic:vampirism:rites,Altar rites,mechanic,5,"Altar of Infusion at night (pillars, tips, pure blood, hearts, a vampire book)",vampirism:altar_infusion,vampire,,hook,core-hook,,hook: the rite awards Vampire skill XP (act_xp forms.json) instead of a level. verb: the rite (#3060)
-werewolves,mechanic:werewolves:rites,Stone altar rite,mechanic,2,"Stone altar at night (livers, cracked bones)",werewolves:stone_altar,werewolf,,hook,core-hook,,hook: the rite awards Werewolf skill XP instead of a level. verb: the rite (#3060)
+vampirism,mechanic:vampirism:rites,Altar rites,mechanic,5,"Altar of Infusion at night (pillars, tips, pure blood, hearts, a vampire book)",vampirism:altar_infusion,vampire,,keep,core-hook,,"landed: a rite's level rise is cancelled and pays Vampire skill XP instead (exile_core:rite_vampire in act_xp forms.json, about three levels at the player's own skill; VampirismForms.rite). verb: the rite (#3060)"
+werewolves,mechanic:werewolves:rites,Stone altar rite,mechanic,2,"Stone altar at night (livers, cracked bones)",werewolves:stone_altar,werewolf,,keep,core-hook,,landed: a rite's level rise is cancelled and pays Werewolf skill XP instead (exile_core:rite_werewolf; VampirismForms.rite). verb: the rite (#3060)
 vampirism,mechanic:vampirism:factions,"Hunters, Blood Courts, Moon Packs",mechanic,2,Standing per town and character; prejudice when an affliction is seen,,,,hook,datapack,,"hook: legends/factions hunters.json, blood_courts.json, moon_packs.json; afflicted characters are kin of their court or pack; townsfolk regard drops when the sun burns you or the beast shows (#3058)"
 vampirism,mechanic:vampirism:looks,"Fangs, eyes, the beast on every body",mechanic,2,The one character engine,,,,hook,core-hook,,hook: vampireEyes false; Wearer draws fangs and eyes as parts; the werewolf model takes the species' fur colour and parts; NPC vampires and hunters drawn by FolkRenderer (#3059)
 vampirism,mechanic:vampirism:keys,"Suck blood, actions, bite",mechanic,2,Contextual keys (exile_keys),,,,keep,core-hook,,landed: crouch + empty hand on a living creature routes to Vampirism's bite; the action key stays; Vampirism Menu and Skill Screen unbound (the Ledger) (#3056). verb: bite
@@ -93,14 +93,14 @@ vampirism,vampirism:*blood_bucket,Blood Bucket,item,5,A bucket on a blood contai
 vampirism,vampirism:pure_blood_*,Pure Blood,item,5,Vampire Baron's drop (by its level),,,,keep,none,,the rite's reagent; hunter recipes for it removed
 vampirism,vampirism:human_heart,Human Heart,item,5,Hunters' drop,,,,keep,none,,the rite's reagent
 vampirism,vampirism:weak_human_heart,Weak Human Heart,item,5,Drop,,,,keep,none,,the rite's reagent
-vampirism,vampirism:vampire_fang,Vampire Fang,item,5,Vampires' drop,,,,recipe,config,,disableFangInfection true; joins the Sanguine draught's ingredients
+vampirism,vampirism:vampire_fang,Vampire Fang,item,5,Vampires' drop,,,,recipe,config,,"disableFangInfection true; landed: keys the Sanguine draught (alchemy ingredient vampire_fang, #3060)"
 vampirism,vampirism:vampire_book,Vampire Book,item,5,Vampire chests and hunters,,,,keep,none,,the rite's reagent and the cleansing altar's; a lore book for the Ledger's library
 vampirism,vampirism:soul_orb_vampire,Vampire Soul,item,5,The Mother's drop,,,,keep,none,,
 vampirism,vampirism:blood_infused_*,Blood-Infused Iron,item,-,Not offered,,,,cut,datapack,exile_tinkers:heartseeker,a material with one user (rule 11)
 vampirism,vampirism:feeding_adapter,Feeding Adapter,item,-,Not offered (task reward),,,,cut,datapack,vampirism:blood_bottle,
-vampirism,vampirism:holy_water_*,Holy Water,item,5,"Brewed from pure salt as Vampirism has it, until the holy water brew lands",,,,hook,core-hook,exile_core:flask (holy water brew),"stays playable (its recipes kept) until the holy water brew lands; then merge: hook: a holy water brew on the roster (blessed salt), thrown; burns the afflicted and the undead (#3060)"
-vampirism,vampirism:pure_salt*,Pure Salt,item,0,Merged,,,,keep,datapack,,verb: holy water's purified salt (kept with holy water until the brew lands)
-vampirism,vampirism:holy_salt,Blessed Salt,item,5,Salt blessed at the Altar of Cleansing,,,,keep,none,,the holy water brew's key
+vampirism,vampirism:holy_water_*,Holy Water,item,5,"Merged: our holy water brew (blessed salt and silver, on water)",,,,merge,core-hook,exile_core holy water brew,"landed (#3060): holy_water in the alchemy roster (alchemy_more.afflictions), thrown or drunk it burns vampires (Vampirism's too), liches and the undead (#exile_core:forms/holy_bane). Vampirism's bottles have no recipe (the brewing stand is retired); open: swap them out of the hunters' loot"
+vampirism,vampirism:pure_salt*,Pure Salt,item,0,Hunters' chests,,,,keep,datapack,,"verb: blessed at the Altar of Cleansing into blessed salt, holy water's key. Open (#3060): a pack recipe (the Vampirism cauldron recipe is dead with its cauldron)"
+vampirism,vampirism:holy_salt,Blessed Salt,item,5,Salt blessed at the Altar of Cleansing,,,,keep,none,,"verb: the holy water brew's key (alchemy ingredient blessed_salt, #3060)"
 vampirism,vampirism:item_garlic,Garlic,item,0,Merged,,,,merge,datapack,ubesdelight:garlic,one garlic
 vampirism,vampirism:garlic,Garlic Crop,block,0,Merged,,,,merge,datapack,ubesdelight:garlic_crop,
 vampirism,vampirism:garlic_bread,Garlic Bread,item,1,Bread and garlic at the kitchen,exile:kitchen,cooking,5,recipe,datapack,,
@@ -175,7 +175,7 @@ vampirism,vampirism:*cursed*,"Cursed Spruce, earth and roots",block,5,Vampire fo
 vampirism,vampirism:vampire_orchid,Vampire Orchid,block,5,Vampire forest,,,,keep,none,,herbarium flower; Dracula vampira
 werewolves,werewolves:*jacaranda*,Jacaranda,block,2,Werewolf forest,,,,keep,none,,wood family without hanging signs (rule 3 gap); Jacaranda mimosifolia
 werewolves,werewolves:*magic*,Magic wood,block,2,Werewolf forest,,,,keep,none,,wood family without hanging signs (rule 3 gap); Arcanodendron lunare
-werewolves,werewolves:wolfsbane,Wolfsbane,block,2,Forests,,,,keep,none,,verb: the Wolfsbane draught's herb and the diffuser core; Aconitum lycoctonum
+werewolves,werewolves:wolfsbane,Wolfsbane,block,2,Forests,,,,keep,none,,"verb: the Wolfsbane draught's key (alchemy ingredient wolfsbane, #3060) and the diffuser core; Aconitum lycoctonum"
 werewolves,werewolves:wolf_berr*,Wolf Berries,item,2,Werewolf forest,,,,keep,none,,food; herbarium row
 werewolves,werewolves:daffodil,Daffodil,block,2,Werewolf forest,,,,keep,none,,flower; Narcissus pseudonarcissus; dye
 vampirism,vampirism:*_boat,Boats,item,5,Planks,exile:carpentry_bench,,,gate,datapack,,

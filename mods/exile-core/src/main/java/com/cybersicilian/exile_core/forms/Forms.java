@@ -60,6 +60,9 @@ public final class Forms {
     /** Creatures (not players) silver oil bites as it bites the undead: other mods' werewolves and vampires. */
     public static final TagKey<EntityType<?>> SILVER_BANE =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "forms/silver_bane"));
+    /** Creatures (not players) holy water burns (#3060): the undead and other mods' vampires. */
+    public static final TagKey<EntityType<?>> HOLY_BANE =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "forms/holy_bane"));
 
     /**
      * Another mod's side of a native form (compat/vampirism/VampirismForms): whether the player is in it, and how it is
@@ -137,6 +140,15 @@ public final class Forms {
         if (com.cybersicilian.exile_core.skills.WerewolfHunt.scarred(p)) return false;   // Silverscar (#2421)
         for (FormTable.Def d : held(p)) if (d.silverBane()) return true;
         return false;
+    }
+
+    /**
+     * Whether holy water burns this creature (#3060): a player who is a vampire (Vampirism's included) or a lich, or a
+     * creature in {@link #HOLY_BANE}. A werewolf is no undead: silver is its bane, not holy water.
+     */
+    public static boolean holyBane(LivingEntity e) {
+        if (!(e instanceof ServerPlayer p)) return e.getType().is(HOLY_BANE);
+        return has(p, Vampire.FORM) || has(p, Lich.FORM);
     }
 
     /** Gives a native form. False when the table has no such form or the player already has it. */

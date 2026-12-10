@@ -303,6 +303,7 @@ REAGENTS = set(E)  # the reagent wave keeps its spots too; the organ wave (#1473
 alchemy_organs.add(eff, ING, set(E))
 ORGANS = set(E)  # the organ wave keeps its spots too; First Aid's medicines (#1796) settle around it
 alchemy_more.medicines(eff)
+alchemy_more.afflictions(eff)  # holy water (#3060) settles after the medicines
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)

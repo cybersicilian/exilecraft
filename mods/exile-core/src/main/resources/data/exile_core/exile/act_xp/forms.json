@@ -16,6 +16,15 @@
     "skill": "vampire",
     "xp": 5
   },
+  "_rites": "A rite at another mod's altar (Vampirism's Altar of Infusion, Werewolves' stone altar; compat/vampirism/VampirismForms.rite, #3060) pays its form's skill instead of a faction level. Its xp is scaled by the player's own next level's cost over level 1's (83), so 250 is about three levels at any skill.",
+  "exile_core:rite_vampire": {
+    "skill": "vampire",
+    "xp": 250
+  },
+  "exile_core:rite_werewolf": {
+    "skill": "werewolf",
+    "xp": 250
+  },
   "exile_core:kill_as_lich": {
     "skill": "lich",
     "xp": 4

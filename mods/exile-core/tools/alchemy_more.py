@@ -54,6 +54,11 @@ INGREDIENTS = {
     "barnacle_tooth": (["friendsandfoes:barnacle_tooth"], [(-1.5, 2), (0.5, 0.5)], None, "Barnacle tooth"),  # the sea: Kelp, Diver's
     "penguin_feather": (["friendsandfoes:penguin_feather"], [(-1, 1), (-1, 1), (0.5, 0)], None, "Penguin feather"),  # cold: Hearthblood
     "exanimate_essence": (["twilightforest:exanimate_essence"], [(-1, 2), (-1, 2), (0, 1)], None, "Exanimate essence"),  # Arcana
+    # -- the afflictions' own things (#3060): Vampirism's and Werewolves' reagents brew our draughts instead of theirs.
+    # Wolfsbane ends where gravebell does and the fang where raw meat does, so the draughts keep their spots.
+    "wolfsbane": (["werewolves:wolfsbane"], [(-1.5, -1), (-0.5, -1.5)], None, "Wolfsbane"),
+    "vampire_fang": (["vampirism:vampire_fang"], [(0.5, -1.5), (0.5, 0.5)], None, "Vampire fang"),
+    "blessed_salt": (["vampirism:holy_salt"], [(-1, 1.5), (-0.5, 1.5)], None, "Blessed salt"),
 }
 
 D, F, C = "draught", "flask", "coating"
@@ -270,9 +275,10 @@ def add(eff, ing):
 
     # -- transformations (forms/Forms.java, exile/forms/*.json; Ian 30 Nov 2026). The instants are the forms' own:
     # a form's "brew" is only ever taken by drinking it (a thrown Sanguine draught turns nobody), its "cure" either way.
-    eff("wolfsbane_draught", D, 2, ["gravebell", "silver_dust"], "Wolfsbane draught",
+    # Werewolves' wolfsbane and Vampirism's fang key them (#3060): their own injections and potions are cut.
+    eff("wolfsbane_draught", D, 2, ["wolfsbane", "silver_dust"], "Wolfsbane draught",
         "Lifts the werewolf's curse", instant="cure_lycanthropy")
-    eff("sanguine_draught", D, 5, ["raw_meat", "cinderbloom"], "Sanguine draught",
+    eff("sanguine_draught", D, 5, ["vampire_fang", "cinderbloom"], "Sanguine draught",
         "You become a vampire: no needs, but the sun burns and you must feed",
         instant="turn_vampire", **G)
     eff("dawn_draught", D, 5, ["sunwort", "silver_dust"], "Dawn draught", "Lifts vampirism: your heart beats again",
@@ -299,6 +305,14 @@ def add(eff, ing):
     eff("sting_oil", C, 2, ["tarantula_hawk_wing", "scorpion_venom"], "Sting oil",
         "Hits paralyse bugs and spiders; one that dies of it hatches a tarantula hawk", hits=20,
         on_hit=dict(mob_effect="alexsmobs:debilitating_sting", seconds=6))
+
+
+def afflictions(eff):
+    """Holy water as one of our brews (#3060), a wave of its own placed after every shipped node. Vampirism's holy
+    water bottles and splash bottles merge into it: blessed salt (pure salt blessed at the Altar of Cleansing) and
+    silver, on water. Thrown or drunk, it burns vampires (Vampirism's and ours), liches and the undead in the splash."""
+    eff("holy_water", D, 5, ["blessed_salt", "silver_dust"], "Holy water",
+        "Thrown: burns vampires and the undead it splashes", instant="holy_water", base="water")
 
 
 def medicines(eff):

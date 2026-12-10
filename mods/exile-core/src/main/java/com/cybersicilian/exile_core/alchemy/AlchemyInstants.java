@@ -64,6 +64,8 @@ final class AlchemyInstants {
     private static final int RUDDLE_PICKS = 3, BANE_TICKS = 20 * 30;
     /** Blink: how far the step reaches, in blocks. */
     static final double BLINK_RANGE = 8;
+    /** Holy water (#3060): its burn, in health, plus so much a grade, and the seconds the burnt smoulder. */
+    private static final float HOLY_DAMAGE = 3, HOLY_PER_GRADE = 2, HOLY_BURN_SECONDS = 3;
 
     /** Animals under a tonic that lasts (broody, bellwether): the game tick it ends. */
     private static final Map<Animal, Long> BROODY = new WeakHashMap<>(), BELLWETHERS = new WeakHashMap<>();
@@ -133,6 +135,7 @@ final class AlchemyInstants {
                 return blink(player);
             }
             case "ruddle" -> ruddle(player);
+            case HOLY_WATER -> holyWater(player, grade);   // burns only a vampire or a lich; anyone else it just wets
             case FieldVerbs.TETHER -> {   // to the nearest awake party member (#86)
                 return FieldVerbs.tether(player);
             }
@@ -164,6 +167,7 @@ final class AlchemyInstants {
 
     /** A thrown instant on a creature other than a player; false when the action has nothing to do to it. */
     static boolean creature(LivingEntity target, String action, int grade) {
+        if (HOLY_WATER.equals(action)) return holyWater(target, grade);
         if (!(target.level() instanceof ServerLevel level) || !(target instanceof Animal a)) return false;
         long now = level.getGameTime();
         switch (action) {
@@ -187,6 +191,21 @@ final class AlchemyInstants {
                 return ReagentDraughts.creature(a, action);   // the crocus tonic (#2190)
             }
         }
+        return true;
+    }
+
+    /** The holy water brew's instant (alchemy_more.afflictions; Vampirism's holy water merged into it, #3060). */
+    static final String HOLY_WATER = "holy_water";
+
+    /**
+     * Holy water on one creature: a vampire (Vampirism's or ours), a lich or one of the undead
+     * ({@link com.cybersicilian.exile_core.forms.Forms#holyBane}) is burnt and smoulders; false for anyone else.
+     */
+    static boolean holyWater(LivingEntity target, int grade) {
+        if (!(target.level() instanceof ServerLevel level) || !com.cybersicilian.exile_core.forms.Forms.holyBane(target)) return false;
+        target.hurt(level.damageSources().magic(), HOLY_DAMAGE + HOLY_PER_GRADE * Math.max(1, grade));
+        target.igniteForSeconds(HOLY_BURN_SECONDS);
+        level.playSound(null, target.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.8f, 1.2f);
         return true;
     }
 
