@@ -102,6 +102,12 @@ public final class Ae2BeamGameTest {
         if (!skipped(helper)) Ae2CleanRoomChecks.inscriberMakesNoProcessorOutsideACleanRoom(helper);
     }
 
+    /** Not a beam case: the inscriber makes a processor inside a clean room (#3038), the refusal's pass case. */
+    @GameTest(template = "empty", batch = "rooms", timeoutTicks = 60)
+    public static void inscriberMakesAProcessorInACleanRoom(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2CleanRoomChecks.inscriberMakesAProcessorInACleanRoom(helper);
+    }
+
     @GameTest(template = "empty")
     public static void spatialPortTakesTheBeam(GameTestHelper helper) {
         if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);

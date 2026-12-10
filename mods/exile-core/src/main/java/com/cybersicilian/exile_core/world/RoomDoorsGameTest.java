@@ -3,14 +3,13 @@ package com.cybersicilian.exile_core.world;
 import com.cybersicilian.exile.rules.CleanRoom;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.TestRooms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -29,14 +28,7 @@ public final class RoomDoorsGameTest {
         ServerLevel level = h.getLevel();
         BlockPos o = h.absolutePos(new BlockPos(1, 1, 1));
         try {
-            for (BlockPos p : BlockPos.betweenClosed(o, o.offset(4, 4, 4))) {
-                boolean shell = p.getX() == o.getX() || p.getX() == o.getX() + 4 || p.getY() == o.getY() || p.getY() == o.getY() + 4
-                        || p.getZ() == o.getZ() || p.getZ() == o.getZ() + 4;
-                level.setBlock(p, shell ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
-            BlockPos door = o.offset(2, 1, 0);
-            level.setBlock(door, Blocks.IRON_DOOR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            level.setBlock(door.above(), Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
+            TestRooms.stoneBox(level, o);
             BlockPos inside = o.offset(2, 1, 2);
 
             RoomSummary room = RoomSummaries.around(level, inside);
@@ -49,7 +41,7 @@ public final class RoomDoorsGameTest {
             h.assertTrue(CleanRoom.sealed(hatched, CleanRooms.INSTANCE.spec()), "a door and a hatch keep within the clean room's two doors");
             h.succeed();
         } finally {
-            for (BlockPos p : BlockPos.betweenClosed(o, o.offset(4, 4, 4))) level.removeBlock(p, false);
+            TestRooms.clear(level, o);
         }
     }
 }
