@@ -94,6 +94,9 @@ def build() -> dict[str, str]:
     for wood in WOODS:
         if wood != TEMPLATE:
             m = json.loads(swap(json.dumps(members), wood))
+            src = m.get("dynamic_tree", {}).get("source")
+            if src and not os.path.exists(os.path.join(ROOT, src)):   # a wood with only its wild stock's species (hawthorn)
+                m["dynamic_tree"]["source"] = src.replace("/species/", "/species/wild_")
             variants[wood] = {"required": list(m), "members": m}
     out[os.path.relpath(MANIFEST, RES)] = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     return out
