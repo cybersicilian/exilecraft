@@ -51,6 +51,7 @@ public final class Gilding {
         NeoForge.EVENT_BUS.addListener(Gilding::onSpawn);
         GiltBrushing.init();
         CritterNet.init(modBus);   // the butterfly net catches every critter
+        FairySenses.init();   // a fed fairy lends its keeper a sense (#1176)
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("gild").requires(s -> s.hasPermission(2)).executes(ctx -> gildNearest(ctx.getSource())))));
     }

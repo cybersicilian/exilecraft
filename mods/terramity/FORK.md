@@ -22,7 +22,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Scorched Caves: igneostone blobs and lava deltas, placed through TerraBlender | Ported (data plus `world/ScorchedCavesRegion`) | S2 |
 | Fire lookout tower, mud hut, snow fort, mausoleum; the Chthonian breach | Ported; cut blocks and items swapped by `tools/structures.py` | S2 |
 | Moondrill Cannon and battery (moonstone's only source) | To port | S1b |
-| Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours) | S3 |
+| Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | To port | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian and its hand, the dungeon effigy and sentry | To port | S5 |
 | Super Sniffer and Ultra Sniffer, with their beams | To port | S6 |
