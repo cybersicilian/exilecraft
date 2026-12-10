@@ -17,7 +17,10 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** Toll posts on the roads (#1914): what a load owes, where the post stands, which way a traveller passes; and arms. */
+/**
+ * Toll posts on the roads (#1914): what a load owes, where the post stands, which way a traveller passes, going round
+ * it (#1939); and arms.
+ */
 class TollPostTest {
     @Test
     void aLoadPaysItsShareRoundedUpSoAnyTolledPackPays() {
@@ -70,6 +73,30 @@ class TollPostTest {
         assertFalse(TollPost.atBoom(-2.0, 0, 1, 0), "too far along the road");
         assertFalse(TollPost.atBoom(-1.0, 3.1, 1, 0), "beside the boom's end: going round");
         assertTrue(TollPost.atBoom(2.4, 1.0, 0, 1));
+    }
+
+    @Test
+    void goingRoundIsCrossingTheBoomsLineNearThePost() {
+        assertEquals(0, TollPost.crossed(-2.0, 1.5), "behind to ahead: went ahead");
+        assertEquals(1, TollPost.crossed(3.0, -0.5), "ahead to behind: went back");
+        assertEquals(-1, TollPost.crossed(-3.0, -1.0), "still behind");
+        assertEquals(-1, TollPost.crossed(-1.0, 0.0), "level with the boom is not across yet");
+        assertEquals(-1, TollPost.crossed(-10.0, 10.0), "twenty blocks at once is a teleport, not a walk");
+        assertTrue(TollPost.watched(4.0, 40.0, 1, 0), "forty blocks off the road, still in the post's sight");
+        assertFalse(TollPost.watched(4.0, 60.0, 1, 0), "too far off the road: crossing the border elsewhere");
+        assertFalse(TollPost.watched(20.0, 3.0, 1, 0), "too far along the road");
+        assertTrue(TollPost.watched(3.0, 15.0, 0, 1));
+    }
+
+    @Test
+    void aDodgedTollWeighsWhatItOwedAndAShutRoadMore() {
+        List<Line> load = List.of(new Line(10, 10));
+        assertEquals(12, TollPost.dodged(load, 120, false), "the toll it owed");
+        assertEquals(0, TollPost.dodged(List.of(), 120, false), "empty-handed, nothing owed");
+        assertEquals(0, TollPost.dodged(load, 0, false), "a free way owes nothing");
+        assertEquals(50, TollPost.dodged(load, 0, true), "a shut road: half the load's worth");
+        assertEquals(60, TollPost.dodged(load, 600, true), "a shut road never weighs less than its toll");
+        assertEquals(0, TollPost.dodged(List.of(), 0, true), "empty-handed on a shut road is no smuggling");
     }
 
     @Test

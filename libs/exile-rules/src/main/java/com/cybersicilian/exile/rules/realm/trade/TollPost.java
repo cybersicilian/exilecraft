@@ -18,6 +18,17 @@ public final class TollPost {
     public static final int PASS_TICKS = 600;
     /** Ticks the boom stays up after the last traveller it was lifted for has gone through. */
     public static final int OPEN_TICKS = 40;
+    /** Blocks either side of the road a post watches for travellers going round it (#1939). */
+    public static final int GO_ROUND_REACH = 48;
+    /** Blocks along the road either side of the boom a post keeps watch over a traveller's side. */
+    public static final int WATCH_ALONG = 16;
+    /** The most a traveller moves along the road between two looks and still counts as crossing, not teleporting. */
+    public static final double MAX_STEP = 12;
+    /**
+     * Share of a load's worth that going round on a shut road counts as (permille): a shut road is heavier than any
+     * toll the law asks, so a crossing there weighs more than a dodged toll.
+     */
+    public static final int SHUT_PERMILLE = 500;
 
     private TollPost() {
     }
@@ -94,5 +105,32 @@ public final class TollPost {
         double along = Math.abs(dx * ax + dz * az);
         double across = Math.abs(dx * az - dz * ax);
         return along <= REACH && across <= HALF_BOOM + 0.5;
+    }
+
+    /** Whether a traveller at {@code (dx, dz)} from the boom's middle is near enough the post to be watched going round. */
+    public static boolean watched(double dx, double dz, int ax, int az) {
+        double along = Math.abs(dx * ax + dz * az);
+        double across = Math.abs(dx * az - dz * ax);
+        return along <= WATCH_ALONG && across <= GO_ROUND_REACH;
+    }
+
+    /**
+     * Which way a traveller crossed the line through the boom between two looks, from how far along the road they
+     * stood each time ({@code dx * ax + dz * az}): 0 ahead, 1 back, or -1 when they didn't cross (still on one side,
+     * standing level with it, or moved too far at once to have walked it).
+     */
+    public static int crossed(double alongBefore, double alongAfter) {
+        if (Math.abs(alongAfter - alongBefore) > MAX_STEP) return -1;
+        if (alongBefore < 0 && alongAfter > 0) return 0;
+        if (alongBefore > 0 && alongAfter < 0) return 1;
+        return -1;
+    }
+
+    /**
+     * What going round a post with {@code load} weighs as an offence, in copper: the toll it owed at {@code permille},
+     * or on a shut road at least {@link #SHUT_PERMILLE} of its worth. Nothing carried, or a free way open, is nothing.
+     */
+    public static long dodged(Iterable<Line> load, int permille, boolean shut) {
+        return due(load, shut ? Math.max(permille, SHUT_PERMILLE) : permille);
     }
 }

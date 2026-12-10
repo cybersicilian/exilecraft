@@ -110,4 +110,3 @@ on a court's warrant rather than the town's own heat reads "Name, wanted by the 
 ## Open
 
 - Client looks: a proper bounty hunter outfit, the dungeon's look from outside, the stars' art.
-- Smuggling past a toll post as a crime in the entered realm (#1939).

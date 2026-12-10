@@ -43,4 +43,4 @@ searcher. A guard says what it found, or that you're clean. Banned goods the sea
 
 A town's fence buys the goods its town bans at 1.25 times their honest price; a sale trains Smuggling ([#2720](https://github.com/cybersicilian/exilecraft/issues/2720), `law/contraband/Smuggling`, `DeadDrops`).
 
-Going round a toll post laden is [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).
+Going round a toll post laden ([#1939](https://github.com/cybersicilian/exilecraft/issues/1939), Legends `realm/toll/TollDodge`): a post watches the players within 48 blocks either side of its road and 16 along it. Crossing the line through its boom off the boom, carrying goods a market buys, with no pass, is smuggling into the land entered, weighed by the toll owed (on a shut road at least half the load's worth, `TollPost.dodged`). Only a townsperson or guard of the entered realm who sees it (24 blocks) makes it a crime: it is reported against the town that keeps the toll and turns into heat as any witnessed crime, and through the realm's law into standing across its holdings. Unseen, paid or empty-handed, nothing happens.

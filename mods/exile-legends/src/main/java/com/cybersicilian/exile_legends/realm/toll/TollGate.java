@@ -49,6 +49,14 @@ final class TollGate {
 
     /** A player at the boom, or using the post: true when it may lift for them, after taking any toll they owe. */
     static boolean pass(TollPostEntity post, ServerLevel level, BlockState state, ServerPlayer p, boolean clicked) {
+        return pass(post, level, state, p, clicked, way(post, state, p));
+    }
+
+    /**
+     * As {@link #pass(TollPostEntity, ServerLevel, BlockState, ServerPlayer, boolean)}, going {@code way} (0 ahead, 1
+     * back): for one already through the boom's line by the time the post looks ({@link TollDodge}).
+     */
+    static boolean pass(TollPostEntity post, ServerLevel level, BlockState state, ServerPlayer p, boolean clicked, int way) {
         BlockPos pos = post.getBlockPos();
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
         UUID who = Characters.id(p);
@@ -64,7 +72,6 @@ final class TollGate {
             return false;
         }
         if (law == TollPostBlock.Law.FREE) return true;
-        int way = way(post, state, p);
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
         long owed = smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
         if (owed > 0 && !Purse.pay(p, owed)) {

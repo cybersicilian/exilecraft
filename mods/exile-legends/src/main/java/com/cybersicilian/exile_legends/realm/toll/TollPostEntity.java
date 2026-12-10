@@ -37,7 +37,8 @@ import net.minecraft.world.phys.Vec3;
  * each side is a surveyed land of the realms' history, and the law between them ({@link RealmBorders#passage}) sets
  * the post: free (boom up for all), tolled, or shut (boom chained down). Read again every few seconds, so a war or a
  * pact shows at the border as soon as the records turn. Players at the boom pay or pass ({@link TollGate}); road
- * walkers and townsfolk lift it (merchants pay in their own reckoning, {@code roads/MerchantCircuits}).
+ * walkers and townsfolk lift it (merchants pay in their own reckoning, {@code roads/MerchantCircuits}). Going round it
+ * laden is watched for ({@link TollDodge}, #1939).
  */
 @KeepsState.Exempt("Its law is read from the lands on either side of where it stands, and a hand-fixed law belongs to that crossing.")
 public class TollPostEntity extends BlockEntity {
@@ -58,6 +59,8 @@ public class TollPostEntity extends BlockEntity {
     boolean fixedShut;
     final Map<UUID, Long> passes = new HashMap<>();
     final Map<UUID, Long> refused = new HashMap<>();
+    /** Players near the post, by entity id: how far along the road from the boom each stood at the last look (#1939). */
+    final Map<UUID, Double> sides = new HashMap<>();
     private long openUntil;
     private long nextRefresh;
 
@@ -137,6 +140,7 @@ public class TollPostEntity extends BlockEntity {
             refresh(level);
             state = getBlockState();
         }
+        TollDodge.watch(this, level, state);   // going round it, seen, is smuggling (#1939)
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
         boolean open = state.getValue(TollPostBlock.OPEN);
         if (law == TollPostBlock.Law.SHUT) {

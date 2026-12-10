@@ -31,7 +31,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * purse leaves it down; a shut road never lifts; a paid pass isn't charged twice; goods in a pack or a ridden chest
  * boat pay as loose goods do (#1940). The law is fixed by hand, since a
  * GameTest world has no history. Walking up is the same {@link TollGate#pass} the post's scan calls; going round is
- * {@link TollPost#atBoom} (JUnit). Written, not run (Ian paused GameTests).
+ * {@link TollPost#atBoom} (JUnit). Going round (#1939): one already through the boom's line pays the way they went;
+ * a paid pass, an empty pack or a toll no town keeps is no smuggling (the seen case needs a realm's history and its
+ * townsfolk, so it is a play check). Written, not run.
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -168,6 +170,33 @@ public final class TollGameTest {
         post.pay(p, post.getBlockState(), true);
         post.pay(p, post.getBlockState(), true);
         h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "one toll for one crossing");
+        h.succeed();
+    }
+
+    /** A traveller already past the boom's line when the post looks pays the way they went (#1939). */
+    @GameTest(template = "empty")
+    public static void oneThroughTheLinePaysTheWayTheyWent(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 20);
+        long owed = due(p, 120);
+        Vec3 past = p.position().add(2 * (TollPost.REACH + 1), 0, 0);   // east of the boom: gone ahead
+        p.moveTo(past.x, past.y, past.z);
+        h.assertTrue(TollGate.pass(post, h.getLevel(), post.getBlockState(), p, false, 0), "paid, through");
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the toll for going ahead");
+        h.succeed();
+    }
+
+    /** Going round with a paid pass, with nothing, or where no town keeps the toll is no smuggling (#1939). */
+    @GameTest(template = "empty")
+    public static void goingRoundPaidEmptyOrUnkeptIsNoCrime(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer empty = traveller(h, 1000, 0);
+        h.assertFalse(TollDodge.dodged(post, h.getLevel(), post.getBlockState(), empty, 0), "empty-handed");
+        ServerPlayer laden = traveller(h, 1000, 20);
+        h.assertFalse(TollDodge.dodged(post, h.getLevel(), post.getBlockState(), laden, 0),
+                "a world with no history has no town keeping the toll, so nobody to tell");
+        post.pay(laden, post.getBlockState(), true);
+        h.assertFalse(TollDodge.dodged(post, h.getLevel(), post.getBlockState(), laden, 0), "a paid pass");
         h.succeed();
     }
 }
