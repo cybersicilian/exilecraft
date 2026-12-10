@@ -14,7 +14,10 @@
     "FurLinedFreezeMixin",
     "AnvilIronDefaultMixin",
     "AnchorBootsMixin",
-    "CastBlankMixin"
+    "CastBlankMixin",
+    "WieldToolStackMixin",
+    "WieldModifierUtilMixin",
+    "WieldAffixMixin"
   ],
   "client": [
     "client.ArmorLookLayerMixin",

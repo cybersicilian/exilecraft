@@ -17,8 +17,13 @@ in the class:
   skill meets. The tooltip and the Ledger say the level it needs.
 
 A weapon in the offhand is checked the same way; it does not swing, so only its enchantments go (#241).
-Tinkers modifiers and Apotheosis affixes are not enchantments and are not switched off yet; `Wielding.effectsOff(stack)`
-is the test their bridges ask. A bow's draw is not slowed: an unskilled archer's shots stray instead (`RangedAim`).
+Tinkers modifiers and Apotheosis affixes go the same way (#2945): Exile Tinkers' mixins make the held stack's
+`ToolStack.getModifiers`, `ModifierUtil.getModifierLevel(stack, id)` and `AffixHelper.getAffixes(stack)` read none while
+`Wielding.effectsOff(stack)`, and a shot from it carries no affixes. Stats a modifier baked into a Tinkers tool stay
+(numbers, not effects); socketed gems are untouched. The check runs at the start of the player's tick, before the hands'
+attribute modifiers are collected, so the weapon's modifier and affix attributes are off from the moment it is taken
+up; once the skill catches up they return the next time it changes hands.
+A bow's draw is not slowed: an unskilled archer's shots stray instead (`RangedAim`).
 Nothing is written to the item; leave the hand or level up and it is whole again.
 
 ## Config: `config/exile_core-combat.toml`

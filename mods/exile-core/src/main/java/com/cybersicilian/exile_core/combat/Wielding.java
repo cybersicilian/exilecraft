@@ -40,7 +40,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * held stack is put in a weak identity set while its effects are off and taken out when the hand or the skill
  * changes. Nothing is written to the item, so a stack that leaves the hand is whole again and nothing persists.
  * Tinkers modifiers and Apotheosis affixes are not enchantments and are not touched here; {@link #effectsOff} is the
- * test their bridges ask.
+ * test their bridges ask (Exile Tinkers' Wield*Mixin, #2945). The check runs at the start of the player's tick, before
+ * the game collects the hands' attribute modifiers, so a weapon taken up underskilled brings no modifier or affix
+ * attributes either; they come back when it next changes hands after the skill catches up.
  */
 public final class Wielding {
     static final TagKey<Item> ARCHERY = TagKey.create(Registries.ITEM,
@@ -117,7 +119,7 @@ public final class Wielding {
     }
 
     @SubscribeEvent
-    public void onTick(PlayerTickEvent.Post event) {
+    public void onTick(PlayerTickEvent.Pre event) {
         if (event.getEntity() instanceof ServerPlayer p) refresh(p);
     }
 
