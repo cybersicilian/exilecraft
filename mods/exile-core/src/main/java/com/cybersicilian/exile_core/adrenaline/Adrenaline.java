@@ -77,6 +77,11 @@ public final class Adrenaline {
         return LEVEL.getOrDefault(player.getUUID(), 0.0F);
     }
 
+    /** Fills the meter at once, for GameTests of the burst roll (Exile Compat's OneDodgeGameTest); play never calls it. */
+    public static void fill(ServerPlayer player) {
+        LEVEL.put(player.getUUID(), 1.0F);
+    }
+
     static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
         boolean on = player.serverLevel().getGameRules().getBoolean(RULE);

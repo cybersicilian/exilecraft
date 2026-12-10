@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 3,
   "discovered": "New skill: Dodging. Being missed. Professionally.",
-  "trained_by": "arrows, shots and swings narrowly missing you",
+  "trained_by": "rolling through a hit, and arrows, shots and swings narrowly missing you",
   "stations": "None",
   "root": {
     "name": "Dodging",
@@ -13,13 +13,13 @@
     {
       "stat": "dodging.dodge_window",
       "at99": 0.2,
-      "text": "dodge window",
+      "text": "longer untouchable roll",
       "kind": "custom"
     },
     {
       "stat": "dodging.stamina_dodge",
       "at99": 0.4,
-      "text": "less stamina per dodge",
+      "text": "less hunger per roll",
       "kind": "custom"
     }
   ],

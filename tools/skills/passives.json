@@ -504,13 +504,13 @@
    {
     "stat": "dodging.dodge_window",
     "at99": 0.2,
-    "text": "dodge window",
+    "text": "longer untouchable roll",
     "kind": "custom"
    },
    {
     "stat": "dodging.stamina_dodge",
     "at99": 0.4,
-    "text": "less stamina per dodge",
+    "text": "less hunger per roll",
     "kind": "custom",
     "family": "stamina"
    }

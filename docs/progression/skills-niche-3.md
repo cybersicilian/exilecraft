@@ -167,7 +167,7 @@ The unlocks act now (`sense/Legibility`, `reading/`); the branch is drawn and wa
 
 - **Line:** "New skill: Dodging. Being missed. Professionally."
 - **Trained by:** an arrow, bolt or bullet missing you by less than a block, or a melee swing that misses you in reach
-  (projectile impact near you; a swing that hits nothing).
+  (projectile impact near you; a swing that hits nothing), or a hit your dodge roll evades.
 - **Unlocks:** 20 Near Miss: arrows that miss you drop where they land, ready to pick up. 45 Duck: crouch as a shot
   comes and it flies over you. 70 Side Step: step aside after a foe's wind-up and its swing misses. 99 Untouchable:
   the first hit of every fight misses you.
@@ -175,7 +175,7 @@ The unlocks act now (`sense/Legibility`, `reading/`); the branch is drawn and wa
   charging mob and it slams into whatever is behind you) · 50 Friendly Fire (a shot that misses you can hit the foe
   behind you) · 70 Dance Partner (dodge a swing and you end up behind the foe) · 90 Bullet Time (once a fight,
   everything slows for two seconds).
-- **Bonus:** +20% dodge window; −30% stamina per dodge.
+- **Bonus:** +20% longer untouchable roll; −40% hunger per roll (the roll is the one dodge, #1474).
 
 ### Skating
 

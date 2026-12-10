@@ -145,6 +145,11 @@ dependencies {
     // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; a project in the root build):
     // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
     compileOnly project(':monster-expansion')
+    // In the dev run only with -PwithMonsterExpansion (runs OneDodgeGameTest); the port needs nothing else at run time.
+    if (project.hasProperty('withMonsterExpansion')) {
+        localRuntime project(':exile-core')
+        localRuntime project(':monster-expansion')
+    }
     if (project.hasProperty('withManifold')) {
         localRuntime project(':exile-core')
         localRuntime project(':manifold')
