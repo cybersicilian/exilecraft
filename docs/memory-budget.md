@@ -178,6 +178,16 @@ What else holds memory, and where it is tracked:
   Compat is the largest source; its cuts sit in `everycomp-hazardous.toml` (the only file it reliably honours) and are
   listed in DESIGN-CALLS § "The 8 GB client budget".
 - Every Compat generates its assets in `CACHED` mode (on disk, read like any pack), not `ALWAYS` (held in the heap).
+- **Amendments wall lanterns (#2873).** Amendments registers a wall lantern for every lantern in the pack: 44 blocks
+  at 1,536 states each (facing 4, attachment 6, lit 2, `light_level` 16, waterlogged 2), 67,584 states, about 27 to
+  34 MB by the figure above. `tools/perf/wall_lanterns.py WORLD...` reads saves' region files and prints which
+  `light_level` values placed wall lanterns hold. On 2026-12-09 it read every copied save in `pack-run` (the playtest
+  servers, bc2027, progression-test, the perf saves): **no Amendments wall lantern placed in any of them**. Worldgen
+  never places one (villages and structures use Macaw's own wall lanterns, which are separate blocks); only a player
+  putting a lantern on a wall does. Narrowing `light_level` to one value would leave 4,224 states (about 2 MB), but the
+  lit block reads the stored level and changing the property changes save decoding, so it needs a migration mixin.
+  Default: no schema change for at most about 30 MB (Every Compat alone is 836,621 states); revisit only if a heap run
+  shows the wall lanterns matter. Seven of the 44 (`amendments:mcwlights/wall_*`) shadow Macaw's own wall lanterns.
 - Render distance 12 is the default the budget is measured at. Distant Horizons is back (8 Dec 2026), client only and
   capped in `pack/config/DistantHorizons.toml`: far terrain only from chunks that exist (`PRE_EXISTING_ONLY`), 2
   worker threads at half duty, LOD radius 128 chunks (half DH's default), vertical and horizontal quality at DH's LOW
