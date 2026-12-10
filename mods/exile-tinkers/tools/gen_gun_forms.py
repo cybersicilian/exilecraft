@@ -2,13 +2,20 @@
 from it: the form files (data/exile_tinkers/exile_tinkers/gun_forms/), the anvil rows that forge barrel and lock forms
 (exile/forging/parts/), the carving rows that cut stock forms (exile/knapping/), the salvage loot modifiers and the
 lang lines (merged into assets/exile_tinkers/lang/en_us.json). Each form's pattern is the plain part's pattern changed
-by a few pixels, checked to stay one connected piece. Deterministic; run from the repo root:
+by a few pixels, checked to stay one connected piece.
+
+The pattern is the sprite (#728): each form also gets its own greyscale part sprite (textures/item/gun/form/), the
+plain part's sprite with the same pixels cleared and added, and a Tinkers material model for it
+(models/item/gun_form/<part>/<form>.json), which GunFormModels swaps in for a part stamped with that form. Run
+gen_part_sprites.py afterwards to recolour the new sprites for every material. Deterministic; run from the repo root:
 
   python3 mods/exile-tinkers/tools/gen_gun_forms.py mods/exile-tinkers/src/main/resources
 """
 import json
 import os
 import sys
+
+from PIL import Image
 
 OUT = sys.argv[1]
 NS = "exile_tinkers"
@@ -65,7 +72,7 @@ STOCKS = [
     ("pistol_grip", "Quick", "Fires faster, holds a little looser",
      ("cut", 3), [("always", "fire_rate", "multiply", 1.15), ("always", "spread", "multiply", 1.15)]),
     ("hooked", "Stalking", "Braced, it hits harder and holds true",
-     ("spur", 3, 13), [("braced", "damage", "multiply", 1.2), ("braced", "spread", "multiply", 0.7)]),
+     ("spur", 6, 13), [("braced", "damage", "multiply", 1.2), ("braced", "spread", "multiply", 0.7)]),
 ]
 
 # (id, part, boss entity, name ("%s" is the gun), what it does, flavour, effects)
@@ -208,6 +215,34 @@ def read(rel):
         return json.load(f)
 
 
+def sprite(part, form, plain_rows, form_rows):
+    """The form's own sprite: the plain part's greyscale sprite with the pixels its edit clears made clear and the ones
+    it adds drawn in the nearest kept pixel's shade, so the form keeps the part's shading. Also its material model."""
+    base = Image.open(os.path.join(OUT, "assets", NS, "textures/item/gun", part + ".png")).convert("RGBA")
+    if [''.join("#" if base.getpixel((x, y))[3] else "." for x in range(16)) for y in range(16)] != list(plain_rows):
+        raise SystemExit(f"the plain {part}'s row is not its sprite: re-run gen_carving.py / gen_forging.py")
+    img = base.copy()
+    on = {(x, y) for y, r in enumerate(form_rows) for x, c in enumerate(r) if c == "#"}
+    kept = [(x, y) for (x, y) in sorted(on) if plain_rows[y][x] == "#"]
+    for y in range(16):
+        for x in range(16):
+            if (x, y) not in on:
+                img.putpixel((x, y), (0, 0, 0, 0))
+            elif plain_rows[y][x] != "#":  # nearest kept pixel; ties go to the one below, then left, as light falls
+                near = min(kept, key=lambda p: (max(abs(p[0] - x), abs(p[1] - y)), -p[1], p[0]))
+                img.putpixel((x, y), base.getpixel(near))
+    name = f"{part}_{form}"
+    path = os.path.join(OUT, "assets", NS, "textures/item/gun/form", name + ".png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path)
+    model = os.path.join(OUT, "assets", NS, "models/item/gun_form", part, form + ".json")
+    os.makedirs(os.path.dirname(model), exist_ok=True)
+    with open(model, "w") as f:
+        json.dump({"parent": "neoforge:item/default", "loader": "tconstruct:material",
+                   "textures": {"texture": f"{NS}:item/gun/form/{name}"}}, f, indent=2)
+        f.write("\n")
+
+
 def effects(rows):
     return [{"when": w, "stat": s, op: a} for w, s, op, a in rows]
 
@@ -230,6 +265,7 @@ base_stock = read("exile/knapping/gun_stock.json")
 for i, (hid, word, desc, op, fx) in enumerate(HOUSES):
     row = dict(base_lock, pattern=edit(base_lock["pattern"], op, base_lock["root"]), order=base_lock["order"] + 1 + i)
     write(f"exile/forging/parts/gun_lock_{hid}.json", row)
+    sprite("lock", hid, base_lock["pattern"], row["pattern"])
     write(f"exile_tinkers/gun_forms/lock/{hid}.json", {
         "part": "lock", "house": True, "made": {"forging": f"{NS}:parts/gun_lock_{hid}"}, "effects": effects(fx)})
     lang(f"lock/{hid}", word, desc)
@@ -238,6 +274,7 @@ for i, (fid, word, desc, op, ingots, fx, *feed) in enumerate(BARRELS):
     row = dict(base_barrel, pattern=edit(base_barrel["pattern"], op, base_barrel["root"]), ingots=ingots,
                order=base_barrel["order"] + 1 + i)
     write(f"exile/forging/parts/gun_barrel_{fid}.json", row)
+    sprite("barrel", fid, base_barrel["pattern"], row["pattern"])
     write(f"exile_tinkers/gun_forms/barrel/{fid}.json", {
         "part": "barrel", "made": {"forging": f"{NS}:parts/gun_barrel_{fid}"}, **({"feed": feed[0]} if feed else {}),
         "effects": effects(fx)})
@@ -246,6 +283,7 @@ for i, (fid, word, desc, op, ingots, fx, *feed) in enumerate(BARRELS):
 for i, (fid, word, desc, op, fx) in enumerate(STOCKS):
     row = dict(base_stock, pattern=edit(base_stock["pattern"], op), order=base_stock["order"] + 1 + i)
     write(f"exile/knapping/gun_stock_{fid}.json", row)
+    sprite("stock", fid, base_stock["pattern"], row["pattern"])
     write(f"exile_tinkers/gun_forms/stock/{fid}.json", {
         "part": "stock", "made": {"carving": f"{NS}:gun_stock_{fid}"}, "effects": effects(fx)})
     lang(f"stock/{fid}", word, desc)

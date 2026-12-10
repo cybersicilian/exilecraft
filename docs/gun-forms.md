@@ -97,8 +97,12 @@ houses, forms and relics with data alone.
   Conditional spread, fire rate, reload and projectiles stay build-time there, and ricochet, piercing, seeking, auto,
   ammo save, knockback and blowback are Iron's components with no NTGL counterpart (design call in
   docs/progression/DESIGN-CALLS.md, [#727](https://github.com/cybersicilian/exilecraft/issues/727)).
-- **One sprite per part.** Each form is cut or forged to its own shape, but the finished part still shows the plain
-  part's sprite, which bends "the pattern is the sprite" (gen_carving.py). Per-form part sprites: [#728](https://github.com/cybersicilian/exilecraft/issues/728).
+- **Each form is its own sprite** ([#728](https://github.com/cybersicilian/exilecraft/issues/728)). A part made to a
+  form shows that form's shape: `gen_gun_forms.py` draws each form's sprite from the plain part's (the pixels its edit
+  clears and adds) under `textures/item/gun/form/` with a Tinkers material model in `models/item/gun_form/`, and
+  `gunsmith/client/GunFormModels` swaps it in for a part stamped with the form. Run `gen_part_sprites.py` after
+  `gen_gun_forms.py` to recolour them per material. Relics keep the plain sprite. The stock is carved to its own drawn
+  sprite (`gun/stock.png`), so the carving row is the sprite pixel for pixel.
 - Houses are open from Act 1; they are sidegrades, so no act gate. Kills are seen on the server only, so the client
   never predicts Redhand. Salvaged parts record their Tinkers material as their metal.
 - Boot test deferred to [#632](https://github.com/cybersicilian/exilecraft/issues/632).

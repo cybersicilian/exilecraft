@@ -27,12 +27,12 @@ NS = "exile_tinkers"
 
 WOOD_BONE = ["wood", "bone"]
 
-# file name: (result, sprite, wheel order, media). The gun stock is carved to Tinkers' tough handle sprite, its
-# placeholder art, until it has its own (then read that sprite from this mod's textures instead).
+# file name: (result, sprite, wheel order, media). A sprite named "ns:item" is read from that item's model in this mod
+# (the gun stock is carved to its own drawn sprite, gun/stock.png, #492, #728).
 CARVED = {
     "tool_handle": ("tconstruct:tool_handle", "tool_handle", 20, WOOD_BONE),
     "tool_binding": ("tconstruct:tool_binding", "tool_binding", 21, ["wood", "bone", "cut"]),
-    "gun_stock": ("exile_tinkers:gun_stock", "tough_handle", 22, WOOD_BONE),
+    "gun_stock": ("exile_tinkers:gun_stock", "exile_tinkers:gun_stock", 22, WOOD_BONE),
     # The Part Builder's craftable-material parts, cut by hand instead of in its menu (#2560). They come after the
     # gun stock's forms (23-26) on the wheel; a part a material can't be made of never shows (TinkersParts.canMake).
     "tough_handle": ("tconstruct:tough_handle", "tough_handle", 27, WOOD_BONE),

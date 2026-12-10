@@ -45,6 +45,14 @@ for part, stat in (("saw/blade", "head"), ("saw/handle", "handle"),  # craft too
     BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat
+# the gun forms' own sprites (#728), each named by its material model (models/item/gun_form/<part>/<form>.json, written
+# by gen_gun_forms.py): run that first
+_FORMS = os.path.join(RES, "exile_tinkers/models/item/gun_form")
+for _part, _stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
+    _dir = os.path.join(_FORMS, _part)
+    for _f in sorted(os.listdir(_dir)) if os.path.isdir(_dir) else []:
+        _tex = json.load(open(os.path.join(_dir, _f)))["textures"]["texture"]
+        BASES[_tex.split(":", 1)[1][len("item/"):]] = _stat
 for tool in ("wand", "staff"):  # vessels (#736): a crystal of a crystal material, a shaft and binding of the usual
     for part, stat in (("crystal", "crystal"), ("shaft", "handle"), ("binding", "binding")):
         BASES[f"tool/{tool}/{part}"] = stat
