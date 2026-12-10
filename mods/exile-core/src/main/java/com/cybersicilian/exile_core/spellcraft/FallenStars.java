@@ -41,9 +41,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * ({@link Casting#STAR_REFILL}); three make a mana flask in Core alchemy (the {@code fallen_star} ingredient leads to
  * the {@code mana_flask} nodes). A mana flask's Resonance waits in {@code AlchemyData} until this hands it to the bar,
  * and brings mana sickness: spells do {@link Casting#SICK_DAMAGE} of their damage for a while, so flasks don't chain.
- * One star in {@link #CRYSTAL_ONE_IN} lands as a Mana Crystal: used, it raises the bar for good, one Focus raise up to
- * {@link com.cybersicilian.exile.rules.Attribute#MOST} (Ian, 2026-12-09: the pools grow from items, never from levels;
- * {@code vitals/Vitals}). It fades at dawn like a star.
+ * One star in {@link #CRYSTAL_ONE_IN} lands as a Mana Crystal ({@code vitals/PoolCrystal}): used, it raises the bar for
+ * good (Ian, 2026-12-09: the pools grow from items and gear, never from levels). It fades at dawn like a star.
  */
 public final class FallenStars {
     private FallenStars() {}
@@ -53,8 +52,6 @@ public final class FallenStars {
 
     public static final DeferredItem<Item> STAR = ITEMS.registerItem("fallen_star", StarItem::new,
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<Item> CRYSTAL = ITEMS.registerItem("mana_crystal", CrystalItem::new,
-            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
 
     /** One fallen star in this many lands as a Mana Crystal. */
     public static final int CRYSTAL_ONE_IN = 20;
@@ -71,10 +68,7 @@ public final class FallenStars {
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-                e.accept(STAR.get());
-                e.accept(CRYSTAL.get());
-            }
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(STAR.get());
         });
         NeoForge.EVENT_BUS.addListener(FallenStars::playerTick);
         EntityTicks.server(ItemEntity.class, FallenStars::starTick);
@@ -122,7 +116,7 @@ public final class FallenStars {
     /** {@link #drop}, as a Mana Crystal when {@code crystal}. */
     public static ItemEntity drop(ServerLevel level, BlockPos at, boolean crystal) {
         ItemEntity star = new ItemEntity(level, at.getX() + .5, at.getY() + .2, at.getZ() + .5,
-                new ItemStack(crystal ? CRYSTAL.get() : STAR.get()));
+                new ItemStack(crystal ? com.cybersicilian.exile_core.vitals.Vitals.MANA_CRYSTAL.get() : STAR.get()));
         star.setUnlimitedLifetime();
         star.setGlowingTag(true);
         level.addFreshEntity(star);
@@ -133,7 +127,7 @@ public final class FallenStars {
 
     /** A star on the ground fades once it is day. */
     private static void starTick(ItemEntity item, ServerLevel level) {
-        if (item.tickCount % 20 != 0 || !(item.getItem().is(STAR.get()) || item.getItem().is(CRYSTAL.get()))) return;
+        if (item.tickCount % 20 != 0 || !(item.getItem().is(STAR.get()) || item.getItem().is(com.cybersicilian.exile_core.vitals.Vitals.MANA_CRYSTAL.get()))) return;
         if (fades(level)) {
             level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + .3, item.getZ(), 6, .1, .2, .1, .01);
             item.discard();
@@ -158,27 +152,6 @@ public final class FallenStars {
             body.addMana(sp, Casting.STAR_REFILL);
             stack.consume(1, player);
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1.4f);
-            return InteractionResultHolder.consume(stack);
-        }
-    }
-
-    /** A Mana Crystal: used, it raises the mana bar for good (one Focus raise); at the most it rings dull and stays. */
-    static final class CrystalItem extends Item {
-        CrystalItem(Properties p) { super(p); }
-
-        @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
-            if (!com.cybersicilian.exile_core.vitals.Vitals.takeIn(sp, com.cybersicilian.exile.rules.Attribute.FOCUS)) {
-                sp.playNotifySound(SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.6f, 0.5f);
-                return InteractionResultHolder.fail(stack);
-            }
-            stack.consume(1, player);
-            level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 0.8f);
-            if (level instanceof ServerLevel sl) {
-                sl.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1, player.getZ(), 16, .3, .6, .3, .03);
-            }
             return InteractionResultHolder.consume(stack);
         }
     }
