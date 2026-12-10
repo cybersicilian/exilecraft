@@ -14,6 +14,7 @@ import com.cybersicilian.exile_legends.folk.FolkHooks;
 import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.FolkTraits;
 import com.cybersicilian.exile_legends.folk.Memory;
+import com.cybersicilian.exile_legends.folk.Occasions;
 import com.cybersicilian.exile_legends.folk.Towns;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +32,8 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The world side of {@link FamilyRules} (#674): each town's day (couples expecting, births, coming of age), deaths
- * into the tree, and the Betrothal Ring used on a townsperson.
+ * The world side of {@link FamilyRules} (#674): each town's day (couples wedding, #1902; couples expecting, births,
+ * coming of age), deaths into the tree, and the Betrothal Ring used on a townsperson.
  */
 public final class FamilyHooks implements TownEvents.Listener {
     public static final FamilyHooks INSTANCE = new FamilyHooks();
@@ -52,6 +53,7 @@ public final class FamilyHooks implements TownEvents.Listener {
             Folk f = folk.folk.get(p.id);
             if (f != null) tree.member(p.id, f.name, false);
         }
+        for (FamilyRules.Wedding w : FamilyRules.weddings(s, folk.folk, tree, day)) wed(server, s, town, folk, tree, w, day);
         Random r = new Random(s.id.getMostSignificantBits() ^ day * 17);
         for (FamilyTree.Expecting e : FamilyRules.conceive(s, folk.folk, tree, DailyTick.goods, day, r)) {
             for (UUID parent : List.of(e.a(), e.b())) remember(folk, parent, new Memory("expecting", 6, day, EXPECTED, null, ""), day);
@@ -73,6 +75,22 @@ public final class FamilyHooks implements TownEvents.Listener {
         }
         folk.setDirty();
         FamilyData.get(server).setDirty();
+    }
+
+    /**
+     * A townsfolk couple weds (#1902): married in the tree, each remembers it, the Chronicle says so, and the town
+     * gathers at its square at the next market hour with the couple at its middle ({@link Occasions#wedding}).
+     */
+    private static void wed(MinecraftServer server, Settlement s, Optional<SettlementData.Town> town, FolkData folk,
+                            FamilyTree tree, FamilyRules.Wedding w, long day) {
+        tree.marry(w.a(), w.b());
+        remember(folk, w.a(), new Memory("wedding", 15, day, 30, w.b(), tree.name(w.b())), day);
+        remember(folk, w.b(), new Memory("wedding", 15, day, 30, w.a(), tree.name(w.a())), day);
+        town.ifPresent(t -> {
+            Towns.chronicle(server, t, "townsfolk_wedding", Map.of("a", tree.name(w.a()), "b", tree.name(w.b()),
+                    "town", s.name), List.of(w.a(), w.b()), false);
+            Occasions.wedding(server, t, w.a(), w.b());
+        });
     }
 
     /** Days the household looks forward to it; also how long a birth is remembered, doubled. */

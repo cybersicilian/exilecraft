@@ -14,11 +14,14 @@ import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.TraitBook;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -40,6 +43,11 @@ public final class FamilyRules {
     public static final double FOOD_BONUS_AT = 15;
     /** A child's regard for a player parent at birth. */
     public static final int CHILD_REGARD = 95;
+    /** Days a townsfolk couple walks out before they wed (#1902). */
+    public static final int WED_AFTER_DAYS = 30;
+
+    /** Two townsfolk who wed. */
+    public record Wedding(UUID a, UUID b) {}
 
     private FamilyRules() {}
 
@@ -92,6 +100,43 @@ public final class FamilyRules {
                 tree.expecting.add(e);
                 out.add(e);
             }
+        }
+        return out;
+    }
+
+    /**
+     * Townsfolk couples in this town who wed today (#1902): a couple tie of {@link #WED_AFTER_DAYS} days or more, both
+     * grown and living here, neither married yet. Each pair once.
+     */
+    public static List<Wedding> weddings(Settlement s, Map<UUID, Folk> folk, FamilyTree tree, long day) {
+        List<Wedding> out = new ArrayList<>();
+        for (Townsperson p : s.people) {
+            Folk f = folk.get(p.id);
+            if (f == null || p.isChild(s.day) || tree.married(p.id)) continue;
+            for (Tie t : f.ties.values()) {
+                if (t.kind() != Tie.Kind.COUPLE || p.id.compareTo(t.other()) > 0 || day - t.since() < WED_AFTER_DAYS) continue;
+                boolean partnerHere = s.person(t.other()).filter(o -> !o.isChild(s.day)).isPresent();
+                if (partnerHere && !tree.married(t.other())) out.add(new Wedding(p.id, t.other()));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Who mourns the dead at their burial (#1902): the town's folk who grieve them (their ties, read before the burial
+     * eases grief), and their kin in the tree (parents, spouse, children, brothers and sisters) who live in the town.
+     */
+    public static Set<UUID> mourners(UUID dead, Collection<Folk> town, FamilyTree tree, long day) {
+        Set<UUID> kin = new LinkedHashSet<>(tree.parents(dead));
+        tree.spouse(dead).ifPresent(kin::add);
+        kin.addAll(tree.children(dead));
+        kin.addAll(tree.siblings(dead));
+        Set<UUID> out = new LinkedHashSet<>();
+        for (Folk f : town) {
+            if (f.id.equals(dead)) continue;
+            boolean grieves = f.memories().stream()
+                    .anyMatch(m -> m.kind().equals("grief") && dead.equals(m.about()) && !m.faded(day));
+            if (grieves || kin.contains(f.id)) out.add(f.id);
         }
         return out;
     }

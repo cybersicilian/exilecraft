@@ -171,6 +171,17 @@ their own change.
   `handOver`, called from `MerchantCircuits.legEnded`; the words ride on the `Merchant` record. Not yet: pilgrims and
   refugees carry nothing, and the Gossip skill's Introductions (sending word ahead for a character) is #1904's.
 
+## Weddings and funerals
+
+Built 2026-12-09 (#1902, not compiled or booted). A townsfolk couple whose couple tie is 30 days old weds on the
+town's day: married in the family tree, remembered by both, in the Chronicle, and the whole town (but the watch and
+those keeping a post) gathers at its square at the next market hour, the couple side by side at its middle. A burial
+draws the dead's mourners (those who grieve them, and their kin who live in the town) to the grave for an hour. A
+character who stands with a gathering (within 8 blocks of its spot) is seen by those who came near them: each
+remembers it (`attended`, +3) and warms to them as for a courting walk, once a gathering. Code: Commons
+`world/Gatherings` (`FolkDay` leashes those who come; `GatheringsGameTest`); Legends `FamilyRules.weddings` and
+`mourners` (`FamilyRulesTest`), `folk/Occasions` (`OccasionsGameTest`). Gatherings live in memory only.
+
 ## Roads between towns
 
 Towns are joined by Commons' links (`town/Transport`, `world/TownLinks`, docs/realms.md § realm roads): every town of a

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.house.BedBuilders;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.Optional;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Someone who keeps a post away from town ({@link TownspersonEntity#keepsPost}, #2746) has the day at the post: work
  * sites and beds within {@link #POST_REACH} of it, the market hour at home, and no hall, haunt or yard errand in town.
  * The hours are the town's own ({@link TownClock}: a cavern town's lamp-day, #2758), and a duty may call someone out of
- * bed ({@link TownClock#CALLED_OUT}). Checked every two seconds.
+ * bed ({@link TownClock#CALLED_OUT}). A town gathering ({@link Gatherings}: a wedding, a funeral, #1902) takes the
+ * place of the day for those who come, for its hour. Checked every two seconds.
  */
 final class FolkDay {
     /** How far from home a person looks for a work site or a bed. */
@@ -67,6 +69,12 @@ final class FolkDay {
         if (busy()) return;
         phase = now;
         boolean watch = person.isGuard(), post = person.keepsPost();
+        UUID townId = own != null ? own.settlement.id : post ? person.town(level).map(t -> t.settlement.id).orElse(null) : null;
+        Optional<Gatherings.Gathering> gathering = Gatherings.at(townId, person.getUUID(), watch || post, now, level.getGameTime());
+        if (gathering.isPresent()) {
+            gather(gathering.get());
+            return;
+        }
         int search = post ? POST_REACH : SEARCH;
         marketRoam = 0;
         BlockPos anchor = switch (now) {
@@ -94,6 +102,17 @@ final class FolkDay {
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
         if (now == DayPlan.Phase.SLEEP && !watch && !called) trySleep(level);
+    }
+
+    /** At a gathering (#1902): stand by its spot, tools put away, and walk there outright from across town. */
+    private void gather(Gatherings.Gathering g) {
+        marketRoam = 0;
+        BlockPos at = g.at();
+        person.restrictTo(at, g.roam(person.getUUID()));
+        if (!person.isWithinRestriction() && person.getNavigation().isDone()) {
+            person.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.6);
+        }
+        holdTools(DayPlan.Phase.EVENING);
     }
 
     /** How far the market hour's crowd wanders round the commercial district's middle; 0 with no district. */

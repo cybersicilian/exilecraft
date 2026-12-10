@@ -9,14 +9,17 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.Risen;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.family.FamilyData;
+import com.cybersicilian.exile_legends.family.FamilyRules;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
 import com.cybersicilian.exile_legends.folk.FolkRules;
+import com.cybersicilian.exile_legends.folk.Occasions;
 import com.cybersicilian.exile_legends.folk.Towns;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -183,8 +186,11 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         d.buriedDay = day;
         data.setDirty();
         FolkData folk = FolkData.get(server);
+        // Mourners are read before the burial eases their grief; they stand at the grave for an hour (#1902).
+        Set<UUID> mourners = FamilyRules.mourners(d.id, folk.ofTown(d.town), FamilyData.get(server).tree, day);
         FolkRules.buried(d.id, d.name, folk.ofTown(d.town), day, onTime);
         folk.setDirty();
+        Towns.town(server, d.town).ifPresent(t -> Occasions.funeral(level, t, at, mourners));   // their own town comes
         layShade(server, d);
         Towns.town(server, d.town).ifPresent(t -> Towns.chronicle(server, t,
                 onTime ? "townsperson_buried" : "townsperson_buried_late",
