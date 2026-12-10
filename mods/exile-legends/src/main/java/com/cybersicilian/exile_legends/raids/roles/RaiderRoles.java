@@ -42,7 +42,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * by exile-rules' {@link Assault#aim}) and its target are kept in its persistent data, and its goals are put on it when
  * it is given the role and again whenever it comes back from disk. Every role marches ({@link MarchGoal}); climbers,
  * sappers and breachers work the wall where they stick; thieves rob the stores, fire-throwers throw fire and archers of
- * any kind shoot; shield bearers turn shots from in front. A flier that can fly flies over; one that can't marches.
+ * any kind shoot; shield bearers turn shots from in front; bombards stand off beyond the arrows, behind a shield bearer,
+ * and shell the wall (#1913). A flier that can fly flies over; one that can't marches.
  */
 public final class RaiderRoles {
     static final String ROLE = "exile_legends.raid_role";
@@ -137,6 +138,7 @@ public final class RaiderRoles {
         switch (role.get()) {
             case THIEF -> m.goalSelector.addGoal(1, new ThiefGoal(m));
             case ARSONIST -> m.goalSelector.addGoal(4, new ArsonGoal(m));
+            case BOMBARD -> m.goalSelector.addGoal(MarchGoal.PRIORITY - 1, new BombardGoal(m)); // stands off (#1913)
             case RANGED -> {
                 if (!(m instanceof RangedAttackMob) && !m.getType().is(OWN_RANGED)) m.goalSelector.addGoal(1, new VolleyGoal(m));
             }

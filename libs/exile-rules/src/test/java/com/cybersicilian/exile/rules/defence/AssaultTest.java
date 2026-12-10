@@ -98,4 +98,25 @@ class AssaultTest {
         assertEquals(0, Assault.keep(10));
         assertEquals(1, Assault.keep(20));
     }
+
+    @Test
+    void bombardHoldsBeyondTheArrowsAndItsShellLandsOnTheMark() {
+        assertEquals(-1, Assault.keep(30, Assault.BOMBARD_NEAR, Assault.BOMBARD_FAR));
+        assertEquals(0, Assault.keep(50, Assault.BOMBARD_NEAR, Assault.BOMBARD_FAR));
+        assertEquals(1, Assault.keep(70, Assault.BOMBARD_NEAR, Assault.BOMBARD_FAR));
+        double[] v = Assault.lob(48, -3, 12, Assault.SHELL_FLIGHT);
+        double x = 0, y = 0, z = 0, vx = v[0], vy = v[1], vz = v[2];
+        for (int t = 0; t < Assault.SHELL_FLIGHT; t++) {
+            vy -= Assault.SHELL_GRAVITY;
+            x += vx;
+            y += vy;
+            z += vz;
+            vx *= Assault.SHELL_DRAG;
+            vy *= Assault.SHELL_DRAG;
+            vz *= Assault.SHELL_DRAG;
+        }
+        assertEquals(48, x, 1e-6);
+        assertEquals(-3, y, 1e-6);
+        assertEquals(12, z, 1e-6);
+    }
 }

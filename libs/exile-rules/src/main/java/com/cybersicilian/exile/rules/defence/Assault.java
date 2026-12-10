@@ -22,6 +22,12 @@ public final class Assault {
     public static final double SHIELD_ARC = Math.toRadians(60);
     /** Archers of any kind keep between these distances from what they shoot at. */
     public static final double NEAR = 6, FAR = 14;
+    /** A bombard sets up between these distances from the wall it shells (#1913): beyond an arrow turret's reach. */
+    public static final double BOMBARD_NEAR = 40, BOMBARD_FAR = 64;
+    /** A bombard's shell is in the air this many ticks, and bursts as it lands. */
+    public static final int SHELL_FLIGHT = 40;
+    /** Gravity and drag on a lobbed shell each tick, as on Minecraft's primed TNT. */
+    static final double SHELL_GRAVITY = 0.04, SHELL_DRAG = 0.98;
     /** Pulls closer than this are equal. */
     static final double EVEN = 1e-9;
 
@@ -111,6 +117,26 @@ public final class Assault {
 
     /** An archer {@code distance} from its mark: -1 backs off, +1 closes in, 0 holds and shoots. */
     public static int keep(double distance) {
-        return distance < NEAR ? -1 : distance > FAR ? 1 : 0;
+        return keep(distance, NEAR, FAR);
+    }
+
+    /** A shooter {@code distance} from its mark that keeps {@code near} to {@code far} off: -1 backs off, +1 closes in, 0 holds. */
+    public static int keep(double distance, double near, double far) {
+        return distance < near ? -1 : distance > far ? 1 : 0;
+    }
+
+    /**
+     * The starting velocity (blocks a tick) that lobs a shell {@code dx}, {@code dy}, {@code dz} off in {@code ticks}
+     * ticks, under {@link #SHELL_GRAVITY} and {@link #SHELL_DRAG} (gravity, then the move, then the drag, each tick).
+     */
+    public static double[] lob(double dx, double dy, double dz, int ticks) {
+        double carry = 0, fall = 0, keep = 1, sunk = 0;
+        for (int k = 0; k < ticks; k++) {
+            sunk = sunk * SHELL_DRAG + SHELL_GRAVITY; // the speed gravity has taken off by this tick's move
+            carry += keep;
+            fall += sunk;
+            keep *= SHELL_DRAG;
+        }
+        return new double[]{dx / carry, (dy + fall) / carry, dz / carry};
     }
 }
