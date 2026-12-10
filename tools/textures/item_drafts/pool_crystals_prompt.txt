@@ -1,0 +1,15 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./pool_crystals_raw.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style. Draw six Minecraft-style pixel-art item icons, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels: one whole object by itself, bold silhouette filling about 85% of its cell, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise, details few and at least two sprite pixels wide so each still reads when reduced to 16x16.
+
+The three crystals must read apart by SHAPE alone, before colour: one is squat and round, one is tall and thin and leaning, one is a floating diamond.
+
+Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows. 3 columns by 2 rows, every icon centred in its own equal cell, none touching a neighbour.
+
+Icons, left to right, top to bottom:
+1 Life Crystal: a squat, heavy, wide crimson crystal shaped like a heart seen from the side: a broad faceted geode base crowned by two round lobes with a dip between them. Deep red facets, one pale pink highlight on the upper left lobe. Warm and solid.
+2 Stamina Crystal: a tuft of four tall, thin, sharp needle crystals rising from one small base, all leaning the same way to the right as if blown by a strong wind, of different heights. Bright fresh green with pale mint edges. Light and quick.
+3 Mana Crystal: a cut sapphire-blue gem shaped like a diamond (point up, point down) hanging in the air above a small low cradle of three dark blue crystal stubs, with a clear magenta gap between gem and cradle. A pale blue-white glowing core in the gem.
+4 Life Shard: one small rounded crimson chip of the same heart crystal, a lumpy faceted pebble, much smaller than icon 1.
+5 Stamina Shard: one thin bright green needle splinter, leaning to the right, much smaller than icon 2.
+6 Mana Shard: one small sapphire-blue diamond-shaped chip with a pale glowing core, no cradle, much smaller than icon 3.

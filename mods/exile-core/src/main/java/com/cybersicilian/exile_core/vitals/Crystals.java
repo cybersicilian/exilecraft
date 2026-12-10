@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -55,11 +54,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * grows (worldgen data: {@code tools/vitals/gen_crystals.py}).
  */
 public final class Crystals {
-    /** A crystal kind: its pool, its item and its colour (tints the stand-in amethyst art until #3108). */
+    /** A crystal kind: its pool, its item and its colour (its palette ramp's middle, for bars and motes). */
     public enum Kind {
-        LIFE(Attribute.VITALITY, 0xE8475F, () -> Vitals.LIFE_CRYSTAL.get()),
-        STAMINA(Attribute.STAMINA, 0x9BD94A, () -> Vitals.STAMINA_CRYSTAL.get()),
-        MANA(Attribute.FOCUS, 0x6F86FF, () -> Vitals.MANA_CRYSTAL.get());
+        LIFE(Attribute.VITALITY, 0xE84A58, () -> Vitals.LIFE_CRYSTAL.get()),
+        STAMINA(Attribute.STAMINA, 0x5CC86A, () -> Vitals.STAMINA_CRYSTAL.get()),
+        MANA(Attribute.FOCUS, 0x4F86E6, () -> Vitals.MANA_CRYSTAL.get());
 
         public final Attribute pool;
         public final int colour;
@@ -153,7 +152,6 @@ public final class Crystals {
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) for (Kind k : Kind.values()) e.accept(SHARD.get(k).get());
         });
         NeoForge.EVENT_BUS.addListener(Crystals::died);
-        if (FMLEnvironment.dist.isClient()) com.cybersicilian.exile_core.vitals.client.CrystalTints.init(modBus);
     }
 
     public static Block block(Kind kind, Stage stage) { return BLOCK.get(kind).get(stage).get(); }

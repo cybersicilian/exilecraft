@@ -190,6 +190,9 @@
     "starfish_red": ["d33634", "ee3c41", "f84149", "f8454d", "f94c52"],
     "starfish_blue": ["2930ae", "3032b1", "3042ea", "3842ea", "4a58f8"],
     "starfish_purple": ["7e21ae", "8423b5", "9d2ddb", "ac31e4", "c844f7"],
-    "starfish_bumps": ["fa7b1e", "fba334", "fdab39"]
+    "starfish_bumps": ["fa7b1e", "fba334", "fdab39"],
+    "life_crystal": ["2a0508", "5c0b12", "8f1424", "c42634", "e84a58", "ff8a94", "ffd6da"],
+    "stamina_crystal": ["0c3a1a", "14592a", "1f7d3a", "33a34e", "5cc86a", "9be89c", "dcffd8"],
+    "mana_crystal": ["0b1440", "15266e", "1f3ea0", "2f5ccc", "4f86e6", "8cb8f4", "e8f4ff"]
   }
 }

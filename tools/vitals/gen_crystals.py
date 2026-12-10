@@ -10,7 +10,7 @@ elements so the shape reads before the colour does:
   Stamina  a tuft of tall thin needles all leaning one way, as grass in a wind; light and quick.
   Mana     a small cradle on the ground and a diamond gem hanging free above it, with motes; still and strange.
 Each stage is the same shape smaller (shard, bud, cluster, crystal), so a patch reads as one kind at every size.
-The faces use pale vanilla quartz tinted per kind (Crystals.Kind.colour) until #3108 draws their own textures.
+Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp.
 """
 import json
 import pathlib
@@ -18,8 +18,7 @@ import pathlib
 ROOT = pathlib.Path("mods/exile-core/src/main/resources")
 KINDS = ("life", "stamina", "mana")
 STAGES = {"shard": 0.4, "bud": 0.6, "cluster": 0.8, "crystal": 1.0}
-TEXTURE = {"life": "minecraft:block/calcite", "stamina": "minecraft:block/quartz_block_side",
-           "mana": "minecraft:block/quartz_block_side"}
+TEXTURE = {k: f"exile_core:block/{k}_crystal" for k in ("life", "stamina", "mana")}
 FACING = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
           "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
 
@@ -42,8 +41,8 @@ def pool(entry):
 
 
 def box(x0, y0, z0, x1, y1, z1, axis=None, angle=0, origin=None):
-    """One tinted cuboid; an optional single-axis turn (vanilla allows -45, -22.5, 0, 22.5, 45)."""
-    face = {"texture": "#crystal", "tintindex": 0}
+    """One cuboid; an optional single-axis turn (vanilla allows -45, -22.5, 0, 22.5, 45)."""
+    face = {"texture": "#crystal"}
     e = {"from": [round(v, 2) for v in (x0, y0, z0)], "to": [round(v, 2) for v in (x1, y1, z1)],
          "faces": {f: dict(face) for f in ("north", "south", "east", "west", "up", "down")}}
     if axis:
@@ -143,9 +142,9 @@ def main():
             else:
                 pools = [pool(item(shard))]
             write(f"data/exile_core/loot_table/blocks/{bid}.json", {"type": "minecraft:block", "pools": pools})
-        # The shard shows its kind's cluster, the crystal item the whole crystal: the 3D shape is the icon.
-        write(f"assets/exile_core/models/item/{kind}_shard.json", {"parent": f"exile_core:block/{kind}_crystal_cluster"})
-        write(f"assets/exile_core/models/item/{kind}_crystal.json", {"parent": f"exile_core:block/{kind}_crystal_crystal"})
+        for it in (f"{kind}_shard", f"{kind}_crystal"):
+            write(f"assets/exile_core/models/item/{it}.json",
+                  {"parent": "minecraft:item/generated", "textures": {"layer0": f"exile_core:item/{it}"}})
         worldgen(kind)
 
 

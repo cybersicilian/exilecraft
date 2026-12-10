@@ -1,3 +1,6 @@
 {
-  "parent": "exile_core:block/mana_crystal_cluster"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/mana_shard"
+  }
 }

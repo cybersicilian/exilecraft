@@ -11548,8 +11548,10 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
    every stage, model elements, so the silhouette reads before the colour: **Life** a squat, wide geode crowned by
    two round lobes (a heart side-on) with a slow red heartbeat mote; **Stamina** a tuft of tall thin needles all
    leaning one way with ash wisps blown off them; **Mana** a gem hanging free over a low cradle with motes and End
-   sparks. The shard and crystal items show their block in 3D. Faces are pale vanilla stone tinted per kind until
-   #3108 draws their own.
+   sparks. Art from ChatGPT drafts fitted to 16 px (Ian: "let's continue to use chatgpt to help"): the icons match
+   the blocks (a heart, wind-blown needles, a gem over its cradle), and each block face has its own grain (facets
+   and veins, long needle striations, facets with star specks), on new palette ramps `life_crystal`,
+   `stamina_crystal`, `mana_crystal` (`tools/vitals/fit_crystal_art.py`).
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'

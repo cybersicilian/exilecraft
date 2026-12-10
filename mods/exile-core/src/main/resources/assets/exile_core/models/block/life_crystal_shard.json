@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "crystal": "minecraft:block/calcite",
-    "particle": "minecraft:block/calcite"
+    "crystal": "exile_core:block/life_crystal",
+    "particle": "exile_core:block/life_crystal"
   },
   "elements": [
     {
@@ -19,28 +19,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "south": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "east": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "west": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "up": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "down": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         }
       }
     },
@@ -57,28 +51,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "south": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "east": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "west": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "up": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "down": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         }
       }
     },
@@ -95,28 +83,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "south": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "east": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "west": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "up": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         },
         "down": {
-          "texture": "#crystal",
-          "tintindex": 0
+          "texture": "#crystal"
         }
       },
       "rotation": {
