@@ -1,0 +1,44 @@
+{
+  "_comment": "The Hunters' Lodge's quartermaster (#3058): the Hunter Trainer, who moves into a town friendly with the Lodge (legends/factions/hunters.json names it). Sells the hunt's wards; closed while the town is hostile. No tasks, no hunter levels.",
+  "name": "Lodge Quartermaster",
+  "order": 92,
+  "arrival": {
+    "kind": "faction",
+    "flag": "exile_legends:hunters"
+  },
+  "room": "bedroom",
+  "goods": [],
+  "wares": [
+    {
+      "item": "vampirism:pure_salt",
+      "count": 4,
+      "copper": 30
+    },
+    {
+      "item": "vampirism:garlic_bread",
+      "count": 2,
+      "copper": 20
+    },
+    {
+      "item": "werewolves:wolfsbane",
+      "count": 2,
+      "copper": 40
+    },
+    {
+      "item": "vampirism:garlic_diffuser_normal",
+      "count": 1,
+      "copper": 160,
+      "per_day": 1
+    },
+    {
+      "item": "werewolves:wolfsbane_diffuser_normal",
+      "count": 1,
+      "copper": 160,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "hunter",
+    "guard"
+  ]
+}

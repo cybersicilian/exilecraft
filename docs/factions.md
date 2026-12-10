@@ -13,7 +13,7 @@ carry questlines.
 | Layer | Who | What they do | Where |
 | --- | --- | --- | --- |
 | **Core factions** (this doc) | The Crown, the Starwatch, the Hollowed, and the living Vigil | Fixed in every world. Each has an answer to the Hollow Star, a seat, ranks, and an order line a character can join, climb and lead | Below |
-| **Peoples** | Deep Ones, Umvuthana, Kobolds (open); Cinder Host, Gleaning (locked); the Hush (not a people) | Standing with towns, envoys, recruits, bargains, kin races | [mob-uses-and-factions.md](mob-uses-and-factions.md) § 4, [characters.md](characters.md) § The factions' races |
+| **Peoples** | Deep Ones, Umvuthana, Kobolds, the Hunters' Lodge, the Blood Courts, the Moon Packs (open); Cinder Host, Gleaning (locked); the Hush (not a people) | Standing with towns, envoys, recruits, bargains, kin races | [mob-uses-and-factions.md](mob-uses-and-factions.md) § 4, [characters.md](characters.md) § The factions' races |
 | **The spine's dead** | The order of artificers, the Vigil's dead, Kaplan's colliers, the Archon and his Eleven | Never joined. They are what the order lines uncover | [lore/history.md](lore/history.md) |
 
 The procedural layer underneath, realms' houses, baronies and kingdoms ([realms.md](realms.md)), stays procedural.
@@ -65,6 +65,28 @@ Joining is free (below), so the factions don't exclude one another. Their quarre
   down. Its deed raises the Hollowed's standing and their recruiting.
 - **The Vigil and the player.** The player fires the Cannon at Act 10, which is the Vigil's whole hope. Its line feels
   like help until it isn't.
+
+### The afflictions' peoples
+
+Vampirism's and Werewolves' three sides are peoples, not core factions: standing with each town, gifts, a
+quartermaster, and prejudice ([#3058](https://github.com/cybersicilian/exilecraft/issues/3058); Exile Legends
+`legends/factions/{hunters,blood_courts,moon_packs}.json`).
+
+| People | Members | Start | Wants | Quartermaster (the envoy, at friendly) | Kin |
+| --- | --- | --- | --- | --- | --- |
+| The Hunters' Lodge | hunters, the Hunter Trainer, the hunter Representative | wary | a vampire's fang or soul, a werewolf's tooth | the Hunter Trainer, who also stands guard: salt, garlic bread, wolfsbane, diffusers | none: players can't join the hunters |
+| The Blood Courts | vampires, barons, the vampire Representative | hostile | blood bottles, hearts | the Representative: blood, orchids, hearts, the vampire book, a coffin | vampire characters |
+| The Moon Packs | werewolves, the alpha, the Werewolf Representative | hostile | livers, raw meat | the Representative: pelts, wolf berries, cracked bones, a liver | werewolf characters |
+
+- **Quartermasters keep a shop, no tasks.** The mods' task boards are off by config; a Representative or the Hunter
+  Trainer moves into a friendly town as the people's envoy and sells its goods, closed while the town is hostile.
+  One met in the wild keeps the mod's own behaviour.
+- **The afflicted are kin** of their court or pack (`kin_forms`): its members leave one of their own be until struck,
+  and their gifts count twice, as for a kin race.
+- **Prejudice.** A townsperson within 16 blocks who sees an affliction show (the beast's shape, a vampire burning in
+  the sun or drinking) thinks the worse of that character (`SAW_AFFLICTION`, −15, once an in-game day each), says so,
+  and the word goes round. A Blood Court or Moon Pack envoy is not shocked by its own kind
+  (`factions/AfflictionSightings`).
 
 ## Joining and ranks
 

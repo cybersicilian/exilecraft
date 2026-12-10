@@ -49,6 +49,16 @@ public final class Vampire {
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }
 
+    /** Whether the sun is burning this vampire now, where anyone near can see it (Legends' prejudice, #3058). */
+    public static boolean burning(ServerPlayer p) {
+        return Forms.has(p, FORM) && !p.isCreative() && !p.isSpectator() && inSun(p);
+    }
+
+    /** Whether this vampire drank within the last {@code ticks} (Legends' prejudice: feeding seen, #3058). */
+    public static boolean fedWithin(ServerPlayer p, long ticks) {
+        return Forms.has(p, FORM) && p.level().getGameTime() - Forms.state(p).lastFed < ticks;
+    }
+
     /** Whether the vampire has gone a day without feeding. */
     public static boolean thirsty(ServerPlayer p) {
         return Forms.has(p, FORM) && p.level().getGameTime() - Forms.state(p).lastFed > THIRST_TICKS;

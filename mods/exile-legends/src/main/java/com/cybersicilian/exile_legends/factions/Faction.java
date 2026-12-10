@@ -16,7 +16,8 @@ import java.util.Optional;
  *   "start": 0, "wants": ["alexscaves:pearl", "#c:foods/raw_fish"], "locked": false,
  *   "forces": [], "invasions": [], "lifted_by": "",
  *   "envoy": { "entity": "alexscaves:deep_one", "resident": "exile_legends:deep_one_envoy", "role": "" },
- *   "recruits": { "entities": ["alexscaves:deep_one_knight"], "max": 4 } }</pre>
+ *   "recruits": { "entities": ["alexscaves:deep_one_knight"], "max": 4 },
+ *   "kin_forms": [] }</pre>
  *
  * @param members   entity ids; killing one near a town lowers standing, gifting one raises it
  * @param start     the standing every town begins with (most are wary, at 0)
@@ -27,10 +28,12 @@ import java.util.Optional;
  * @param liftedBy  an entity whose death lifts every town to at least wary (Umvuthi for the Umvuthana), or empty
  * @param envoy     the member who moves into a friendly town as a resident with a shop (#1281), if any
  * @param recruits  the members an allied town may enlist as units, paid in wants (#1282), if any
+ * @param kinForms  Exile Core forms (afflictions) whose bearers count as the faction's own kin, as a kin race does: a
+ *                  vampire is kin of the Blood Courts, a werewolf of the Moon Packs (#3058)
  */
 public record Faction(String id, String name, List<String> requires, List<String> members, int start, List<String> wants,
                       boolean locked, List<String> forces, List<String> invasions, String liftedBy, Optional<Envoy> envoy,
-                      Optional<Recruits> recruits) {
+                      Optional<Recruits> recruits, List<String> kinForms) {
     /**
      * A friendly town's resident from this faction (docs/mob-uses-and-factions.md § 4): one of its members, living as
      * the Commons specialist {@code resident} names ({@code data/<ns>/exile/townsfolk/<path>.json}: its name, its
@@ -71,7 +74,7 @@ public record Faction(String id, String name, List<String> requires, List<String
         return new Faction(id, o.has("name") ? o.get("name").getAsString() : id, strings(o, "requires"), members,
                 o.has("start") ? o.get("start").getAsInt() : 0, wants, locked, strings(o, "forces"),
                 strings(o, "invasions"), o.has("lifted_by") ? o.get("lifted_by").getAsString() : "",
-                envoy(id, o, members, locked), recruits(id, o, members, locked));
+                envoy(id, o, members, locked), recruits(id, o, members, locked), strings(o, "kin_forms"));
     }
 
     private static Optional<Recruits> recruits(String id, JsonObject o, List<String> members, boolean locked) {

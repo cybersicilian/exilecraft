@@ -130,6 +130,23 @@ class FactionTest {
         }
     }
 
+    /** #3058: the afflictions' three peoples, their quartermasters, and the afflicted as kin of their court or pack. */
+    @Test
+    void theAfflictionsPeoplesHaveStandingShopsAndKin() throws IOException {
+        Map<String, Faction> f = shipped();
+        for (String open : new String[] {"hunters", "blood_courts", "moon_packs"}) {
+            assertFalse(f.get(open).locked(), open);
+            assertTrue(f.get(open).envoy().isPresent(), open + " keeps a quartermaster");
+        }
+        assertEquals("vampirism:hunter_trainer", f.get("hunters").envoy().orElseThrow().entity());
+        assertEquals("vampirism:task_master_vampire", f.get("blood_courts").envoy().orElseThrow().entity());
+        assertEquals("werewolves:task_master_werewolf", f.get("moon_packs").envoy().orElseThrow().entity());
+        assertEquals(java.util.List.of("vampire"), f.get("blood_courts").kinForms());
+        assertEquals(java.util.List.of("werewolf"), f.get("moon_packs").kinForms());
+        assertTrue(f.get("hunters").kinForms().isEmpty(), "no affliction makes you a hunter");
+        assertTrue(f.get("deep_ones").kinForms().isEmpty(), "kin_forms is optional");
+    }
+
     @Test
     void anOpenFactionNeedsWants() {
         JsonObject o = JsonParser.parseString("{\"members\": [\"a:b\"]}").getAsJsonObject();

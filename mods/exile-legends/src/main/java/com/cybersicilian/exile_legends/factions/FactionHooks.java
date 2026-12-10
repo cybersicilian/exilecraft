@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.forms.Forms;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -65,6 +66,7 @@ public final class FactionHooks {
         Envoys.register();
         Enlistment.register(game);
         Delvers.register(game);   // #1283: digs the town's real ore
+        AfflictionSightings.register(game);   // #3058: townsfolk who see an affliction think the worse of you
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */
@@ -208,9 +210,13 @@ public final class FactionHooks {
         return member(e).filter(f -> !f.locked());
     }
 
-    /** Whether the player's character is of the faction's race (its species' {@code kin}). */
+    /**
+     * Whether the player's character is of the faction's race (its species' {@code kin}), or bears one of the
+     * faction's {@code kin_forms}: a vampire is kin of the Blood Courts, a werewolf of the Moon Packs (#3058).
+     */
     static boolean kin(Player player, Faction f) {
-        return f.id().equals(Characters.kin(player));
+        if (f.id().equals(Characters.kin(player))) return true;
+        return player instanceof ServerPlayer sp && f.kinForms().stream().anyMatch(form -> Forms.has(sp, form));
     }
 
     /**
