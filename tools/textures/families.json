@@ -45,6 +45,8 @@
   "spent_resonance": ["1f232a", "2f353f", "434b57", "59626f", "717a86", "8c949e", "a9b0b8"],
   "end_stone": ["a9a26f", "c5be8b", "cdc68b", "d5da94", "dee6a4", "eef6b4", "f6fabd"],
   "enderite": ["17142b", "231d40", "302858", "3f3672", "52478c", "6d62a8", "9a90cc"],
+  "mantle_rock": ["131512", "1c1f1b", "272b25", "333830", "41473c", "52594b", "6a725f"],
+  "core_rock": ["0f0a0a", "1a1110", "261815", "33201b", "422a22", "53352b"],
   "tuff": ["2e2f2a", "45463f", "5d5e55", "737468", "8a8b7d", "a3a494"],
   "sulphur": ["5a4a12", "7f6a16", "a68c1c", "c9ab2a", "e0c845", "f2e27a"],
   "rubber_bark": ["3a3a33", "50504a", "666660", "7c7b73", "918f86", "a9a69b"],
@@ -267,6 +269,10 @@
   ]},
   {"name": "end_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/enderite_ore", "draw": "enderite_ore", "compare": "block/ancient_debris_side"}
+  ]},
+  {"name": "layer_seams", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "The seams between the globe's layers (#1574, #1592): SeamBlocks. The core seam glows, so its model is written here; the mantle seam's model is plain cube_all.", "members": [
+   {"out": "block/mantle_seam", "draw": "mantle_seam", "compare": "block/bedrock"},
+   {"out": "block/core_seam", "draw": "core_seam", "compare": "block/crying_obsidian"}
   ]},
   {"name": "wild_landforms", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/fumarole", "draw": "fumarole", "compare": "block/tuff"}

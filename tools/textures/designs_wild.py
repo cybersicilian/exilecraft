@@ -431,6 +431,52 @@ def enderite_ore(seed=149):
     return c, None
 
 
+# ---------------------------------------------------------------- layer seams (#1574, #1592)
+
+MANTLE_BANDS = ((0, 1), (4, -1), (7, 0), (12, -1))  # (top row, shade step) of each pressure band, before folding
+MANTLE_GRAINS = ((2, 2), (9, 5), (13, 9), (5, 14))  # (x, y) of the pale olivine grains drawn out along the bands
+
+
+def mantle_seam(seed=1574):
+    """The mantle seam (between the Undergarden and the Nether): dense dark olive rock squeezed into four gently folded
+    bands, each band a step lighter or darker, split by dark pressure seams lit on their lower lip and shaded above,
+    the rock streaked along the bands, with a few pale olivine grains drawn out two pixels long. Unlike bedrock's
+    grey mottle it reads as rock with a grain, a floor that can be dug."""
+    c = Canvas("mantle_rock", 3)
+    c.set(ALL, streaks(seed, 1, [2, 3, 4], [3, 5, 2], run=(2, 6)))
+    xs = np.arange(N)
+    fold = np.round(1.2 * np.sin(2 * np.pi * xs / N + 0.7)).astype(int)  # period 16, so the fold tiles
+    row = (np.arange(N)[:, None] - fold[None, :]) % N  # each pixel's row in the unfolded bands
+    tops = [t for t, _ in MANTLE_BANDS]
+    for i, (top, step) in enumerate(MANTLE_BANDS):
+        end = tops[i + 1] if i + 1 < len(tops) else N
+        c.shift((row >= top) & (row < end), step, 1, 5)
+    seam = np.isin(row, tops)
+    c.shift(np.roll(seam, 1, 0) & ~seam, +2, 1, 6)
+    c.shift(np.roll(seam, -1, 0) & ~seam, -1, 1)
+    c.set(seam, clumps(seed + 2, [0, 1], [2, 3], grain=1))
+    for x, y in MANTLE_GRAINS:
+        c.idx[(y + fold[x]) % N, x] = 6
+        c.idx[(y + fold[(x + 1) % N]) % N, (x + 1) % N] = 5
+    return c, None
+
+
+def core_seam(seed=1575):
+    """The core seam (between the Nether and the Core, and under the Core's floor): hotter and denser, small tight
+    plates of near-black rock with a red cast, each lit on its top-left and shaded beneath, the seams between them
+    black, with under half of the seam length smouldering dull red ember (a faint glow overlay, not magma's bright
+    pools) and the rock just above each glowing pixel warmed a shade."""
+    label, border = cells(seed, 9)
+    c = Canvas("core_rock", 2)
+    c.set(ALL, clumps(seed + 1, [1, 2, 3], [2, 6, 2], grain=1))
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=0, lo=1, hi=5)
+    c.set(border, 0)
+    glow = border & (clumps(seed + 2, [0, 1], [0.55, 0.45], grain=2) == 1)
+    c.set(glow, clumps(seed + 3, [0, 1], [3, 1]), "ember")
+    c.shift(np.roll(glow, -1, 0) & ~glow & (c.mat == "core_rock"), 1, 1, 5)
+    return c, glow
+
+
 FUMAROLE = [  # a vent's top: 'v' the dark throat, 'w' its wet lip, 'y' sulphur crust, 'b' bright crystals, 'r' crust shadow
     "................",
     "........b.......",
@@ -607,6 +653,7 @@ def salt_crust(seed=1710):
 
 DESIGNS = {f.__name__: f for f in (
     salt_crust, chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, enderite_ore, fumarole,
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, enderite_ore, mantle_seam, core_seam,
+    fumarole,
     geothermal_vent, geothermal_vent_side,
     rubber_log, rubber_log_weeping, rubber_log_top, latex)}
