@@ -1,0 +1,113 @@
+{
+ "_doc": "The Echoes' own particles, one set for the three (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): starfire off the Remembered Fall's tail, shards of their Nullium shells, motes of star light, the First Voice's ring of light and the Broken Chord's note sparks. Each is exile_frontier:echoes/<name>, registered by boss/fx/BossParticles and drawn by client/BossParticle; sprites hand-pixeled in tools/textures/boss_drafts/echoes.particles.txt. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "remembered_fall",
+  "broken_chord",
+  "chord_note",
+  "first_voice"
+ ],
+ "particles": {
+  "starfire": {
+   "_doc": "Starglass fire off the Fall's tail: flickers and rises.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.08,
+    0.16
+   ],
+   "gravity": -0.004,
+   "friction": 0.92,
+   "glow": true,
+   "far": true
+  },
+  "shell_shard": {
+   "_doc": "A shard of Nullium shell: tumbles and falls.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.08,
+    0.16
+   ],
+   "gravity": 0.016,
+   "friction": 0.98,
+   "spin": 0.25,
+   "collide": true
+  },
+  "echo_mote": {
+   "_doc": "A mote of star light: drifts up and fades.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "alpha": [
+    0.9,
+    0.8,
+    0
+   ],
+   "gravity": -0.002,
+   "friction": 0.94,
+   "glow": true,
+   "far": true
+  },
+  "voice_ring": {
+   "_doc": "The Voice's ring of light, run out along the floor.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    12,
+    18
+   ],
+   "size": [
+    0.4,
+    0.6
+   ],
+   "scale": [
+    0.6,
+    1.6,
+    2.4
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "flat": true,
+   "far": true
+  },
+  "note_spark": {
+   "_doc": "A teal spark off a Chord note.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    6,
+    12
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "friction": 0.9,
+   "pop": [
+    0.03,
+    0.05
+   ],
+   "glow": true
+  }
+ }
+}

@@ -1,0 +1,1774 @@
+{
+ "_doc": "The chord note's clips as key poses (anim.py), written by echoes_clips.py.",
+ "model": "chord_note",
+ "fps": 20,
+ "clips": {
+  "idle": {
+   "length": 2.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.05,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        9.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.235,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        18.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.464,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.15,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        27.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.681,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        36.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.882,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.25,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        45.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.061,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.3,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        54.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.214,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.35,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        63.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.337,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        72.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.427,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.45,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        81.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.482,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        90.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.5,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.55,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        99.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.482,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        108.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.427,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.65,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        117.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.337,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.7,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        126.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.214,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.75,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        135.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        1.061,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        144.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.882,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.85,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        153.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.681,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        162.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.464,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.95,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        171.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.235,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        180.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.05,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        189.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.235,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.1,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        198.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.464,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.15,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        207.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.681,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        216.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.882,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.25,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        225.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.061,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.3,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        234.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.214,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.35,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        243.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.337,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.4,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        252.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.427,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.45,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        261.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.482,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        270.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.5,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.55,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        279.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.482,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        288.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.427,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.65,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        297.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.337,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.095,
+        1.095,
+        1.095
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.7,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        306.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.214,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.059,
+        1.059,
+        1.059
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.75,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        315.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -1.061,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.8,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        324.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.882,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.85,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        333.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.681,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.9,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        342.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.464,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.905,
+        0.905,
+        0.905
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.95,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        351.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.235,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        0.941,
+        0.941,
+        0.941
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        360.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -0.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "strike": {
+   "length": 1.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.05,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -2.222,
+        30.938,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -7.778,
+        112.5,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.15,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -15.0,
+        227.813,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -22.222,
+        360.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.001,
+        1.001,
+        1.001
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.25,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -27.778,
+        492.188,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.011,
+        1.011,
+        1.011
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.3,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -30.0,
+        607.5,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.063,
+        1.063,
+        1.063
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.35,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -30.0,
+        689.062,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.221,
+        1.221,
+        1.221
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        -15.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.467,
+        1.467,
+        1.467
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.45,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.6,
+        1.6,
+        1.6
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.467,
+        1.467,
+        1.467
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.55,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.221,
+        1.221,
+        1.221
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.063,
+        1.063,
+        1.063
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.65,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.011,
+        1.011,
+        1.011
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.7,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.001,
+        1.001,
+        1.001
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.75,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.85,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.95,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "linear",
+     "pose": {
+      "note_shaft": {
+       "rotation": [
+        0.0,
+        720.0,
+        0.0
+       ]
+      },
+      "note_pip": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "scale": [
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

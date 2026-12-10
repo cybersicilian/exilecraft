@@ -1,0 +1,40 @@
+You are the 3D modeller for three related Minecraft bosses in a NeoForge 1.21.1 modpack. You work in Minecraft's own style: every part is an axis-aligned box (cube) with sizes on the half-pixel grid, box UV. You produce the SHAPE of GeckoLib 4 models as Bedrock geometry (Blockbench's "Bedrock entity" format), one materials file and a first idle animation for each. Our own tools repack the UVs, paint the texture from your materials file and choreograph every other clip, so you design SHAPE first.
+
+Hard rules (the files are read by a tool and by the game; break one and they are rejected):
+- Write exactly these files in the current folder (tools/textures/boss_drafts/): remembered_fall.geo.json, broken_chord.geo.json, chord_note.geo.json, first_voice.geo.json, echoes.materials.json, echoes.animation.json, and the generator echoes_build.py that writes them. Do not edit any other file, do not run Gradle, do not use git. Validate your JSON (python3 -m json.tool FILE > /dev/null) and run the checks at the end of this brief before you stop.
+- Geometry, for each model NAME: {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry.exile_frontier.NAME", "texture_width": 64, "texture_height": 64, "visible_bounds_width": W, "visible_bounds_height": H, "visible_bounds_offset": [0, H/2, 0]}, "bones": [...]}]}. Scale 1 (16 model px to a block). Y is up, the model's lowest point at y = 0 (they float: the game lifts them), faces NORTH (-Z), its left is +X. Every cube: "origin" (its min corner, absolute model pixels), "size" (multiples of 0.5, never 0), "uv": [0, 0]. No "inflate", no "mirror", no per-face UV. Per-cube "rotation" (with "pivot") only for a few angled pieces (rays on diagonals); bones carry the rest.
+- Bones: every bone has "name", "pivot" (absolute model pixels, at the joint it turns about), "parent" (except root), optional rest "rotation" in degrees. BONE NAMES MUST BE UNIQUE ACROSS ALL FOUR MODELS (they share one materials file): prefix every bone except each model's "root" with the model's short prefix: fall_, chord_, note_, voice_. The REQUIRED bones below are hooks for game code: exact names and parents; pivots as stated. Add as many extra bones under them as you like.
+- Model every bone as if every rest rotation were zero; the rest rotations then pose it.
+- Materials file echoes.materials.json: {BONE: {"material": RAMP, "finish": [FINISHES]}} for every bone with cubes unless its parent's entry is right for it. RAMPs: nullium (matte void-black shell plates), nullium_inner (violet-black inner faces), resonance (star light, glows: every core, ray, pip, the Voice's head), starglass (the Fall's burning gold tail), chord_teal (the Chord's crystal notes and seams), bone_white (the Voice's robe and mantle), chrome (silver: the Voice's trims and the cymbal plates' rims), shardglass. FINISHES: seams, frost (sparkle on crystal), glow (the whole bone glows), chipped, stripe. Shell plates add "cracks": "resonant"; the notes and the Voice's robe add "cracks": "glass". A right-side bone (x < 0) whose cubes exactly mirror its left twin's writes {"material": ..., "same": "<left twin>"} and costs nothing; repeated identical bones likewise ("same": the first).
+- Sheet budget: each cube costs 2*w*d + 2*h*(w+d) on the texture sheet. Keep each model under 40000, counting "same" bones as free.
+
+What we want (the pack owner): "animated, high fidelity, dynamic, and imposing", still Minecraftesque (crisp boxes). Big flat boxes are rejected as plain: break every large surface into 2-4 layered boxes; cracked plates with chipped stepped edges and raised crack slivers; facets on crystal; folds on cloth. 70 to 160 cubes per model (the note 25 to 50).
+
+Follow the concept sheet echoes_raw.png and the plan /Users/iancaltabiano/Documents/Projects/exilecraft/docs/bosses/21-echoes.md, section "Model" (its pivots are written y-down from the root; convert to y up as below).
+
+1. remembered_fall (prefix fall_; W 3, H 3): the core centred at (0, 20, 0).
+   - root: none, [0, 0, 0]; fall_core: root, [0, 20, 0] (24 x 24 x 24, resonance, glow, with a slightly inset inner cube and bright corner studs).
+   - fall_shell_top, fall_shell_bottom: fall_core, pivots [0, 36, 0] and [0, 4, 0] (36 x 8 x 36 cracked plates, stepped broken edges, a raised crack sliver or two).
+   - fall_shell_left, fall_shell_right: fall_core, pivots [14, 20, -18] and [-14, 20, -18] (8 x 20 x 36 side plates hinged at their FRONT inner edge so they swing open like doors; mirror).
+   - fall_ray_0 .. fall_ray_3: fall_core, at the four front diagonal corners pointing out and forward (6 x 6 x 18, resonance, glow).
+   - fall_tail_0 .. fall_tail_5: a chain from the core's back face along +Z, each the child of the one before (tail_0 of fall_core), each pivot on its own front face's centre: 20 x 20 x 24, 16 x 16 x 24, 12 x 12 x 20, 10 x 10 x 16, 6 x 6 x 16, 4 x 4 x 12 (112 px in all). Each segment carries a glowing inner child fall_tail_N_glow (starglass, glow) a little smaller, showing at its ends and through gaps, and 1-2 flame tongues.
+2. broken_chord (prefix chord_; W 3, H 3): the cube floats; its centre at (0, 14, 0).
+   - root: none, [0, 0, 0]; chord_heart: root, [0, 14, 0] (20 x 20 x 20, resonance, glow).
+   - chord_plate_n, chord_plate_s, chord_plate_e, chord_plate_w, chord_plate_up, chord_plate_down: chord_heart, pivot [0, 14, 0], each 28 x 28 x 2 pushed out 13 from the centre with 2 px gaps at the edges so light shows; each with a chipped edge and a raised crack.
+   - chord_crack_0 .. chord_crack_3: on the front plates, 2 x 24 x 2 seams (chord_teal, glow).
+3. chord_note (prefix note_; W 1, H 3.5): one of four notes, 3.1 blocks tall, centred on x = z = 0.
+   - root: none, [0, 0, 0]; note_shaft: root, [0, 25, 0] (shaft 10 x 30 x 10 made faceted: an inner 10-wide core and 8-wide side ribs); note_cap_top, note_cap_bottom: note_shaft (6 x 8 x 6 stepped to a point); note_fin_0 .. note_fin_3: note_shaft (2 x 12 x 6, at the four sides); note_pip: note_shaft (4 x 4 x 1 window, resonance, glow).
+4. first_voice (prefix voice_; W 3, H 7): 5.6 blocks to the crown, 6.25 with rays.
+   - root: none, [0, 0, 0]; voice_belt: root, [0, 34, 0] (24 x 4 x 14).
+   - voice_rod_0 .. voice_rod_5: voice_belt, hanging in a 3 x 2 grid from the belt's underside, pivots at their tops (2 x 28 x 2 each, chrome, with a small chime cap; identical: "same").
+   - voice_body: voice_belt, [0, 38, 0] (torso 20 x 36 x 12, robe layers and a mantle 28 x 8 x 16 at the shoulders; the black shell's cracked plates at the hem).
+   - voice_head: voice_body, [0, 74, 0] (a 16 x 16 x 16 star cube, resonance, glow face) with voice_ray_up, voice_ray_left, voice_ray_right, voice_ray_back (2 x 10 x 2 each, glow).
+   - voice_left_arm, voice_right_arm: voice_body, [13, 72, 0] and [-13, 72, 0] (6 x 30 x 6, sleeves layered); voice_left_plate, voice_right_plate: under each arm at the wrist [±13, 42, 0] (14 x 22 x 2 sound plate with a chrome rim and a lit centre boss). Mirror the right from the left exactly.
+
+ANIMATION (echoes.animation.json, {"format_version": "1.8.0", "animations": {...}}): idle only for each: "animation.remembered_fall.idle" (3.0 s loop: plates breathe 2 px, the tail ripples 8 degrees per segment a beat apart, rays turn), "animation.broken_chord.idle" (2.0 s loop: plates hum 1 px out and in), "animation.chord_note.idle" (2.0 s loop: the note turns slowly on Y and bobs 1 px), "animation.first_voice.idle" (3.0 s loop: rods sway a beat apart, head rays turn slowly, plates hang and drift).
+
+Checks before you stop (write them into echoes_build.py and run them; print the results):
+1. Every required bone exists with the stated parent and pivot; bone names are unique across the four files.
+2. Every "same" bone's cube list matches its source (mirrored in x for left/right twins).
+3. Each model's sheet total, not counting "same" bones, is under 40000; print them.
+4. Print each model's extent at rest and its cube count.

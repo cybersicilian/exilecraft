@@ -1,0 +1,203 @@
+{
+ "_doc": "What each first voice clip throws off, written by echoes_clips.py. Its own particles, exile_frontier:echoes/<name>; vanilla sounds stand in.",
+ "points": {
+  "core": {
+   "voice_head": [
+    0,
+    0,
+    0
+   ]
+  },
+  "shell": {
+   "voice_left_plate": [
+    0,
+    0,
+    0
+   ],
+   "voice_right_plate": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_front_0": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_front_1": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_front_2": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_back_0": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_back_1": [
+    0,
+    0,
+    0
+   ],
+   "voice_hem_back_2": [
+    0,
+    0,
+    0
+   ]
+  },
+  "feet": {
+   "root": [
+    0,
+    0,
+    0
+   ]
+  },
+  "hands": {
+   "voice_left_plate": [
+    0,
+    0,
+    0
+   ],
+   "voice_right_plate": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "rise": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "it climbs out of its shard"
+   },
+   {
+    "t": [
+     0.2,
+     3.2
+    ],
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "shell",
+    "every": 0.3,
+    "count": 2,
+    "speed": 0.08,
+    "up": 0.1
+   },
+   {
+    "t": 3.4,
+    "particle": "exile_frontier:echoes/voice_ring",
+    "from": "core",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 16,
+    "speed": 0.25
+   }
+  ],
+  "set_in_sky": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "it lets go"
+   },
+   {
+    "t": [
+     0.3,
+     3.0
+    ],
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "shell",
+    "every": 0.3,
+    "count": 2,
+    "speed": 0.05
+   },
+   {
+    "t": [
+     1.0,
+     5.0
+    ],
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "every": 0.2,
+    "count": 2,
+    "speed": 0.03,
+    "up": 0.05
+   },
+   {
+    "t": 4.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 3.0,
+    "pitch": 2.0,
+    "note": "a fixed star"
+   }
+  ],
+  "voice": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "it speaks"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:echoes/voice_ring",
+    "from": "feet",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 20,
+    "speed": 0.3
+   }
+  ],
+  "clap": [
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.bell.use",
+    "volume": 3.0,
+    "pitch": 1.4,
+    "note": "the clap"
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "hands",
+    "count": 12,
+    "speed": 0.2
+   }
+  ],
+  "rod_fling": [
+   {
+    "t": 0.55,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.5,
+    "pitch": 1.2
+   }
+  ],
+  "sing_line": [
+   {
+    "t": 1.25,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 2.5,
+    "pitch": 1.0,
+    "note": "the line"
+   }
+  ],
+  "fold": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 2.0,
+    "pitch": 1.5
+   }
+  ]
+ }
+}

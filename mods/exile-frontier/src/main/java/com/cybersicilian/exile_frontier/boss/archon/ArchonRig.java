@@ -1,0 +1,125 @@
+package com.cybersicilian.exile_frontier.boss.archon;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossFx;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityEvent;
+import net.minecraft.world.level.block.Blocks;
+import org.joml.Vector3f;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+
+/**
+ * The Archon's rig in one place (docs/bosses/22-archon.md § Model, § Animations): bone, clip, sound and particle names
+ * as {@code tools/textures/boss_drafts/archon_build.py} and {@code archon_clips.py} write them; his parts
+ * ({@link #PARTS}); and his GeckoLib controllers. The Count's fifteen lamps are dimmed by the model from the synced
+ * count, never by a clip, so "only the right post lit" always reads the same.
+ */
+public final class ArchonRig {
+    private ArchonRig() {
+    }
+
+    static final String MODEL = "archon";
+    public static final int LAMPS = 15;
+    public static final String SHELL = "shell", LEFT_WING = "left_wing", RIGHT_WING = "right_wing", HEAD = "head",
+            FORK_TINES = "fork_tines", VISOR = "visor", PANEL_DIGIT = "panel_digit";
+
+    public static String lamp(int n) {
+        return "lamp_" + n;
+    }
+
+    // ---- clips (animation.archon.<clip>) ----
+    static final String IDLE = "idle", WALK = "walk", DEATH = "death", COUNTED_OUT = "counted_out";
+    /** Ticks of the clips the fight times its beats by. */
+    static final int WAKE_TICKS = 80, ITERATION_TICKS = 140, DEATH_TICKS = 120, COUNTED_SEIZE = 20, COUNTED_KILL = 58;
+    /** The Count: a lamp goes out every {@link #COUNT_STEP} ticks; the Take at {@link #TAKE_AT} lamps, the Put back at 0. */
+    static final int COUNT_STEP = 20, TAKE_AT = 5;
+
+    /** His clips by entity event (70 on, in the plan's order; 82 and 83 are the wake and the finisher). */
+    enum Act {
+        TUNING_STROKE("tuning_stroke"), STROKE_RETURN("stroke_return"), RING_DOWN("ring_down"), VENT_CALL("vent_call"),
+        TAKE("take"), PUT_BACK("put_back"), SEAL_DRAW("seal_draw"), LONG_STEP("long_step"), POINT_CRADLE("point_cradle"),
+        ITERATION_ONE("iteration_one"), STARFALL("starfall"), OVER_AGAIN("over_again"), WAKE("wake"),
+        COUNTED_OUT(ArchonRig.COUNTED_OUT);
+
+        final String clip;
+        final byte event;
+
+        Act(String clip) {
+            this.clip = clip;
+            this.event = (byte) (70 + ordinal());
+        }
+    }
+
+    // ---- zones ----
+    /** The shell takes blows for his back and comes off in Iteration One; the wings crack; the breather is weak. */
+    static final BossParts.Spec PARTS = new BossParts.Spec(ExileFrontier.id(MODEL), 1.0F,
+            List.of(BossParts.Hitbox.of(SHELL), BossParts.Hitbox.of(LEFT_WING), BossParts.Hitbox.of(RIGHT_WING),
+                    BossParts.Hitbox.of(HEAD)),
+            List.of(BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F), BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F)
+                            .chips(Blocks.GLASS.defaultBlockState()),
+                    BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
+                    BossParts.Zone.weak(HEAD, 1.3F)),
+            Blocks.POLISHED_DEEPSLATE.defaultBlockState(), SoundEvents.CHAIN_HIT, SoundEvents.GLASS_BREAK);
+
+    // ---- sounds (exile_frontier:boss.archon.<name>; vanilla stand-ins until his own are recorded) ----
+
+    static final String S_RELAY = "boss.archon.relay", S_TAKE = "boss.archon.take", S_PUT_BACK = "boss.archon.put_back",
+            S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death";
+
+    // ---- particles (boss_particles/archon.json) ----
+
+    static final String P_TONE = "fork_tone", P_RIME = "rime_flake", P_LAMP = "lamp_spark", P_SEAL = "seal_line",
+            P_DUST = "pod_dust";
+    static final DustParticleOptions FROST = new DustParticleOptions(new Vector3f(0.85F, 0.93F, 1.0F), 1.2F);
+    private static final Map<String, ParticleOptions> FX = new ConcurrentHashMap<>();
+
+    static ParticleOptions fx(String name) {
+        return FX.computeIfAbsent(name, n -> {
+            try {
+                return BossParticles.of(MODEL).get(n);
+            } catch (IllegalStateException missing) {
+                return FROST;
+            }
+        });
+    }
+
+    // ---- controllers ----
+
+    private static String anim(String clip) {
+        return "animation." + MODEL + "." + clip;
+    }
+
+    private static final RawAnimation LOOP_IDLE = RawAnimation.begin().thenLoop(anim(IDLE));
+    private static final RawAnimation LOOP_WALK = RawAnimation.begin().thenLoop(anim(WALK));
+
+    /** His idle or walk on "move", and one action clip at a time by entity event, with no blend. */
+    static void register(ArchonEntity archon, AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(archon, "move", 5,
+                state -> state.setAndContinue(state.isMoving() ? LOOP_WALK : LOOP_IDLE)));
+        AnimationController<ArchonEntity> action = new AnimationController<>(archon, "action", 0, state -> PlayState.STOP);
+        for (Act act : Act.values()) action.triggerableAnim(act.clip, RawAnimation.begin().thenPlay(anim(act.clip)));
+        action.triggerableAnim(DEATH, RawAnimation.begin().thenPlayAndHold(anim(DEATH)));
+        controllers.add(BossFx.on(action)); // tones, rime, lamp sparks, the seal: boss_drafts/archon.effects.json
+    }
+
+    static boolean play(ArchonEntity archon, byte id) {
+        for (Act act : Act.values()) {
+            if (id == act.event) {
+                archon.triggerAnim("action", act.clip);
+                return true;
+            }
+        }
+        if (id == EntityEvent.DEATH) archon.triggerAnim("action", DEATH);
+        return false;
+    }
+}

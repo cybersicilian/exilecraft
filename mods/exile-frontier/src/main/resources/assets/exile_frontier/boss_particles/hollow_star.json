@@ -1,0 +1,115 @@
+{
+ "_doc": "The Hollow Star's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): the dust of the Draw streaming in, shards of Nullium plate, the glint of loose stars, sparks along the seams, Heat's molten glass and Current's arcs. Each is exile_frontier:hollow_star/<name>, registered by boss/fx/BossParticles and drawn by client/BossParticle; sprites hand-pixeled in tools/textures/boss_drafts/hollow_star.particles.txt. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "hollow_star",
+  "hoard_star"
+ ],
+ "particles": {
+  "draw_mote": {
+   "_doc": "A mote of dust pulled toward the Star: its speed shows the Draw.",
+   "frames": 2,
+   "pick": "random",
+   "life": [
+    30,
+    60
+   ],
+   "size": [
+    0.04,
+    0.08
+   ],
+   "alpha": [
+    0.8,
+    0.8,
+    0
+   ],
+   "friction": 1.0,
+   "far": true
+  },
+  "nullium_shard": {
+   "_doc": "A shard of Nullium plate: tumbles and falls.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "gravity": 0.016,
+   "friction": 0.98,
+   "spin": 0.25,
+   "collide": true,
+   "far": true
+  },
+  "star_glint": {
+   "_doc": "Starlight off the hoard: a four-point glint.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    10,
+    18
+   ],
+   "size": [
+    0.1,
+    0.2
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "seam_spark": {
+   "_doc": "A spark of hoard light out of a seam.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "gravity": 0.01,
+   "friction": 0.95,
+   "pop": [
+    0.04,
+    0.06
+   ],
+   "glow": true
+  },
+  "molten_drip": {
+   "_doc": "Molten glass off the Heat face: drips and pools.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.08,
+    0.14
+   ],
+   "gravity": 0.02,
+   "friction": 0.98,
+   "glow": true,
+   "collide": true
+  },
+  "arc_spark": {
+   "_doc": "A blue arc off the Current face's coils.",
+   "frames": 3,
+   "pick": "flicker",
+   "life": [
+    4,
+    8
+   ],
+   "size": [
+    0.1,
+    0.18
+   ],
+   "friction": 0.8,
+   "glow": true
+  }
+ }
+}

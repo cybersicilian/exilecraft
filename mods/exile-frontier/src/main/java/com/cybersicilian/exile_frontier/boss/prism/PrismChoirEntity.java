@@ -1,0 +1,289 @@
+package com.cybersicilian.exile_frontier.boss.prism;
+
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Act;
+import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Bellwise;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * The Prism Choir, Blinding Hymn (docs/bosses/19-prism-choir.md): the Reach boss of the Prism, a ring of eight
+ * mouth-up crystal bells round a hanging prism heart with the Key of Light inside. Its verb is the group's: <b>return
+ * the song</b>, turning each mirror a beam lands on home so the beam goes back into the bell that sang it.
+ *
+ * <p>Slice 1 (this class): the body, its parts ({@link PrismChoirRig#PARTS}: eight bells and the heart), its synced
+ * state (which bells sing, unvoiced, the heart freed), its three phases and their beats (the Ring Remembers at
+ * {@link #CHOIR}, the hoop's shatter at {@link #OCTAVE}), its descend as summon and omen, its death and flag, and its
+ * finisher (Held Note, {@link PrismChoirFinisher}). It hangs anchored where it was called and never moves. The
+ * Belfry's mirrors, the beam tracer and the attack scheduler (Hymn, Duet, Solo, Facet Fall, the Octave, Lighthouse,
+ * Keynote, Flare) are slice 2: they call {@link #sing}, {@link #crack}, {@link #unvoice} and {@link #act}.
+ */
+public class PrismChoirEntity extends PartedBoss implements GeoEntity {
+    public static final String FLAG = "boss/prism_choir";
+    /** Health shares where its phases begin: the Choir (phase 2) and the Octave into the Heart (phase 3). */
+    static final float CHOIR = 0.65F, OCTAVE = 0.30F;
+    /** Hollow's seal round the Belfry floor (radius 24). */
+    static final double SEAL = 26.0;
+
+    private static final EntityDataAccessor<Byte> SINGING =
+            SynchedEntityData.defineId(PrismChoirEntity.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Boolean> UNVOICED =
+            SynchedEntityData.defineId(PrismChoirEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> HEART_FREE =
+            SynchedEntityData.defineId(PrismChoirEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    /** Where it was called (the tuning stone's column): it hangs here. */
+    private @Nullable Vec3 anchor;
+
+    public PrismChoirEntity(EntityType<? extends PrismChoirEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
+        setNoGravity(true);
+    }
+
+    /** Level 90 in the 85-95 band; the plan's 3600 before Exile Core's level scaling and the group formula. */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 3600.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.FOLLOW_RANGE, 48.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.0)
+                .add(Attributes.ATTACK_DAMAGE, 18.0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return PrismChoirRig.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SINGING, (byte) 0);
+        builder.define(UNVOICED, false);
+        builder.define(HEART_FREE, false);
+    }
+
+    // ---- its state, read by its model ----
+
+    /** Client and server: whether bell {@code n} is singing (its band glows). */
+    public boolean singing(int n) {
+        return (entityData.get(SINGING) >> n & 1) != 0;
+    }
+
+    /** Client and server: unvoiced after a returned beam (sunk low, clappers dim, taking 150%). */
+    public boolean unvoiced() {
+        return entityData.get(UNVOICED);
+    }
+
+    /** Client and server: the hoop is broken and only the heart remains (phase 3). */
+    public boolean heartFree() {
+        return entityData.get(HEART_FREE);
+    }
+
+    /** Client: whether bell {@code n} is gone (shattered by its own light, or in the Octave). */
+    public boolean bellGone(int n) {
+        return parts().broken(PrismChoirRig.bell(n));
+    }
+
+    // ---- what the fight (slice 2) calls ----
+
+    /** Bell {@code n} starts or stops singing; starting plays its aim on every client and its hitbox. */
+    void sing(int n, boolean on) {
+        byte mask = entityData.get(SINGING);
+        entityData.set(SINGING, (byte) (on ? mask | 1 << n : mask & ~(1 << n)));
+        if (on) act(Bellwise.HYMN_AIM, n);
+    }
+
+    /** A returned beam cracks bell {@code n}; {@code silence} shatters it for the rest of the fight. */
+    void crack(int n, boolean silence) {
+        act(Bellwise.CRACK, n);
+        if (silence) parts().shatter(PrismChoirRig.bell(n), false);
+    }
+
+    /** Unvoiced, or voiced again by the Rising Chord. */
+    void unvoice(boolean on) {
+        entityData.set(UNVOICED, on);
+        act(on ? Act.UNVOICED : Act.RISING_CHORD);
+    }
+
+    /** Plays one of its clips everywhere: on every client by its event, and on its hitboxes here. */
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event);
+        parts().play(act.clip);
+    }
+
+    void act(Bellwise kind, int bell) {
+        level().broadcastEntityEvent(this, kind.event(bell));
+        parts().play(kind.clip(bell));
+    }
+
+    // ---- its fight ----
+
+    /** Hung over the tuning stone: nothing pushes it, it never falls. */
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    public void knockback(double strength, double x, double z) {
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel)) return;
+        if (anchor == null) anchor = position();
+        if (position().distanceToSqr(anchor) > 1.0E-4) setPos(anchor); // anchored: it never drifts off its stone
+        setDeltaMovement(Vec3.ZERO);
+        if (revealing()) return;
+        phases();
+    }
+
+    private void phases() {
+        float share = getHealth() / getMaxHealth();
+        if (phase() < 2 && share <= CHOIR) setPhase(2);
+        else if (phase() < 3 && share <= OCTAVE) setPhase(3);
+    }
+
+    /**
+     * Phase 2, the Ring Remembers: the bells turn over and toll once in the Tolling Ring's voice. Phase 3 (slice 1's
+     * stand-in for the Octave's cascade): the bells burst round the ring, the hoop breaks and the heart hangs free.
+     */
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        entityData.set(SINGING, (byte) 0);
+        if (to == 2) {
+            act(Act.INVERT);
+            windup(PrismChoirRig.INVERT_TICKS, () -> {});
+            BossSound.play(level, position(), PrismChoirRig.S_TOLL, 4.0F, 0.5F);
+            return;
+        }
+        act(Act.SHATTER);
+        BossSound.play(level, position(), PrismChoirRig.S_SHATTER, 4.0F, 1.0F);
+        windup(PrismChoirRig.SHATTER_TICKS, () -> {
+            for (String bell : PrismChoirRig.BELLS) parts().shatter(bell, true);
+            entityData.set(HEART_FREE, true);
+            entityData.set(UNVOICED, false);
+            Vec3 at = position();
+            level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y + 1.5, at.z, 80, 3.5, 0.6, 3.5, 0.15);
+            BossImpact.shake(level, at, 32.0, 0.5F, 20);
+        });
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y, at.z, 24, 0.5, 0.6, 0.5, 0.12);
+        level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_GLINT), at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.05);
+    }
+
+    /** The reveal: it comes down through the oculus, the bells turning upright one by one. */
+    @Override
+    protected void onReveal(int ticks) {
+        act(Act.DESCEND);
+        if (level() instanceof ServerLevel level) BossSound.play(level, position(), PrismChoirRig.S_DESCEND, 4.0F, 1.0F);
+        if (ticks < PrismChoirRig.DESCEND_TICKS) windup(PrismChoirRig.DESCEND_TICKS, () -> {});
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.DESCEND.event);
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel server) {
+            BossSound.play(server, position(), PrismChoirRig.S_DEATH, 4.0F, 1.0F);
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer());
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.prism_choir.defeated"), false);
+        }
+    }
+
+    @Override
+    protected int deathTicks() {
+        return PrismChoirRig.DEATH_TICKS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!PrismChoirRig.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    /** The hoop is 7.25 blocks across. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(4.0, 2.0, 4.0);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (anchor != null) {
+            tag.putDouble("AnchorX", anchor.x);
+            tag.putDouble("AnchorY", anchor.y);
+            tag.putDouble("AnchorZ", anchor.z);
+        }
+        tag.putBoolean("HeartFree", heartFree());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("AnchorX")) anchor = new Vec3(tag.getDouble("AnchorX"), tag.getDouble("AnchorY"), tag.getDouble("AnchorZ"));
+        entityData.set(HEART_FREE, tag.getBoolean("HeartFree"));
+        setNoGravity(true);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        PrismChoirRig.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

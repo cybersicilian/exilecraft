@@ -1,0 +1,566 @@
+{
+  "fall_core": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "fall_shell_top": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_shell_top_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "fall_shell_bottom": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_shell_bottom_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "fall_shell_left": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_shell_left_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "fall_shell_right": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant",
+    "same": "fall_shell_left"
+  },
+  "fall_shell_right_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ],
+    "same": "fall_shell_left_inner"
+  },
+  "fall_ray_0": {
+    "material": "resonance",
+    "finish": [
+      "glow",
+      "frost"
+    ]
+  },
+  "fall_ray_1": {
+    "material": "resonance",
+    "finish": [
+      "glow",
+      "frost"
+    ]
+  },
+  "fall_ray_2": {
+    "material": "resonance",
+    "finish": [
+      "glow",
+      "frost"
+    ]
+  },
+  "fall_ray_3": {
+    "material": "resonance",
+    "finish": [
+      "glow",
+      "frost"
+    ]
+  },
+  "fall_tail_0": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_0_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "fall_tail_1": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_1_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "fall_tail_2": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_2_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "fall_tail_3": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_3_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "fall_tail_4": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_4_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "fall_tail_5": {
+    "material": "nullium",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "fall_tail_5_glow": {
+    "material": "starglass",
+    "finish": [
+      "glow",
+      "stripe"
+    ]
+  },
+  "chord_heart": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "chord_plate_n": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_n_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_plate_s": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_s_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_plate_e": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_e_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_plate_w": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_w_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_plate_up": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_up_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_plate_down": {
+    "material": "nullium",
+    "finish": [
+      "seams",
+      "chipped"
+    ],
+    "cracks": "resonant"
+  },
+  "chord_plate_down_inner": {
+    "material": "nullium_inner",
+    "finish": [
+      "seams"
+    ]
+  },
+  "chord_crack_0": {
+    "material": "chord_teal",
+    "finish": [
+      "glow"
+    ]
+  },
+  "chord_crack_1": {
+    "material": "chord_teal",
+    "finish": [
+      "glow"
+    ]
+  },
+  "chord_crack_2": {
+    "material": "chord_teal",
+    "finish": [
+      "glow"
+    ]
+  },
+  "chord_crack_3": {
+    "material": "chord_teal",
+    "finish": [
+      "glow"
+    ]
+  },
+  "note_shaft": {
+    "material": "chord_teal",
+    "finish": [
+      "frost",
+      "seams"
+    ],
+    "cracks": "glass"
+  },
+  "note_cap_top": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "note_cap_bottom": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "note_fin_0": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "note_fin_1": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass",
+    "same": "note_fin_0"
+  },
+  "note_fin_2": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass",
+    "same": "note_fin_0"
+  },
+  "note_fin_3": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass",
+    "same": "note_fin_0"
+  },
+  "note_pip": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "note_pip_frame": {
+    "material": "chord_teal",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "voice_belt": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ]
+  },
+  "voice_rod_0": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ]
+  },
+  "voice_rod_1": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_rod_0"
+  },
+  "voice_rod_2": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_rod_0"
+  },
+  "voice_rod_3": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_rod_0"
+  },
+  "voice_rod_4": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_rod_0"
+  },
+  "voice_rod_5": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_rod_0"
+  },
+  "voice_body": {
+    "material": "bone_white",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "glass"
+  },
+  "voice_mantle_trim": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ]
+  },
+  "voice_hem_front_0": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_hem_back_0": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_hem_front_1": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_hem_back_1": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_hem_front_2": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_hem_back_2": {
+    "material": "nullium",
+    "finish": [
+      "chipped",
+      "seams"
+    ],
+    "cracks": "resonant"
+  },
+  "voice_head": {
+    "material": "resonance",
+    "finish": [
+      "glow",
+      "frost"
+    ]
+  },
+  "voice_ray_up": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "voice_ray_left": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "voice_ray_right": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "voice_ray_back": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "voice_left_arm": {
+    "material": "bone_white",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "glass"
+  },
+  "voice_left_cuff": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ]
+  },
+  "voice_left_plate": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ]
+  },
+  "voice_left_plate_face": {
+    "material": "bone_white",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "glass"
+  },
+  "voice_left_plate_boss": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "voice_right_arm": {
+    "material": "bone_white",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "glass",
+    "same": "voice_left_arm"
+  },
+  "voice_right_cuff": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_left_cuff"
+  },
+  "voice_right_plate": {
+    "material": "chrome",
+    "finish": [
+      "seams"
+    ],
+    "same": "voice_left_plate"
+  },
+  "voice_right_plate_face": {
+    "material": "bone_white",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "glass",
+    "same": "voice_left_plate_face"
+  },
+  "voice_right_plate_boss": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "same": "voice_left_plate_boss"
+  }
+}

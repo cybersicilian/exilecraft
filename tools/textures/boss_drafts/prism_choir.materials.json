@@ -1,0 +1,556 @@
+{
+ "hoop_seg_0": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass"
+ },
+ "hoop_seg_0_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ]
+ },
+ "hoop_seg_0_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ]
+ },
+ "spoke_0_rod": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "spoke_0_collar": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ]
+ },
+ "bell_0": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass"
+ },
+ "bell_0_mouth": {
+  "material": "prism_deep",
+  "finish": []
+ },
+ "bell_0_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ]
+ },
+ "bell_0_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ]
+ },
+ "heart": {
+  "material": "resonance",
+  "finish": [
+   "clear",
+   "glow"
+  ],
+  "cracks": "glass"
+ },
+ "heart_band": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass"
+ },
+ "heart_facet_0": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "heart_tip_top": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass"
+ },
+ "heart_tip_bottom": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass"
+ },
+ "key": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_seg_1": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_1_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_1_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_2": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_2_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_2_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_3": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_3_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_3_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_4": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_4_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_4_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_5": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_5_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_5_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_6": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_6_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_6_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "hoop_seg_7": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "hoop_seg_0"
+ },
+ "hoop_seg_7_keel": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "hoop_seg_0_keel"
+ },
+ "hoop_seg_7_collar": {
+  "material": "chrome",
+  "finish": [
+   "matte"
+  ],
+  "same": "hoop_seg_0_collar"
+ },
+ "spoke_1_rod": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ],
+  "same": "spoke_0_rod"
+ },
+ "spoke_1_collar": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "spoke_0_collar"
+ },
+ "heart_facet_1": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "spoke_2_rod": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ],
+  "same": "spoke_0_rod"
+ },
+ "spoke_2_collar": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "spoke_0_collar"
+ },
+ "heart_facet_2": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "spoke_3_rod": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ],
+  "same": "spoke_0_rod"
+ },
+ "spoke_3_collar": {
+  "material": "prism_deep",
+  "finish": [
+   "seams"
+  ],
+  "same": "spoke_0_collar"
+ },
+ "heart_facet_3": {
+  "material": "prism_glass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "bell_0_band": {
+  "material": "tint_rose",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_1": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_1_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_1_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_1_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_1_band": {
+  "material": "tint_amber",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_2": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_2_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_2_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_2_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_2_band": {
+  "material": "tint_lemon",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_3": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_3_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_3_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_3_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_3_band": {
+  "material": "tint_mint",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_4": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_4_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_4_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_4_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_4_band": {
+  "material": "tint_sky",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_5": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_5_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_5_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_5_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_5_band": {
+  "material": "tint_lilac",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_6": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_6_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_6_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_6_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_6_band": {
+  "material": "tint_peach",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_7": {
+  "material": "prism_glass",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "glass",
+  "same": "bell_0"
+ },
+ "bell_7_mouth": {
+  "material": "prism_deep",
+  "finish": [],
+  "same": "bell_0_mouth"
+ },
+ "bell_7_cradle": {
+  "material": "chrome",
+  "finish": [
+   "seams"
+  ],
+  "same": "bell_0_cradle"
+ },
+ "bell_7_clapper": {
+  "material": "resonance",
+  "finish": [
+   "glow",
+   "frost"
+  ],
+  "same": "bell_0_clapper"
+ },
+ "bell_7_band": {
+  "material": "tint_pearl",
+  "finish": [
+   "glow"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "_doc": "What a loose star throws off, written by hollow_star_clips.py.",
+ "points": {
+  "star": {
+   "star": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "star_free": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 1.6,
+    "note": "a star comes loose"
+   },
+   {
+    "t": 0.2,
+    "particle": "exile_frontier:hollow_star/star_glint",
+    "from": "star",
+    "count": 8,
+    "speed": 0.1
+   }
+  ],
+  "star_spin": [
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:hollow_star/star_glint",
+    "from": "star",
+    "count": 1,
+    "speed": 0.02
+   }
+  ]
+ }
+}

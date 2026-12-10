@@ -1,0 +1,847 @@
+{
+ "beam_h_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ]
+ },
+ "beam_h_0_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "beam_h_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_1_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_2_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_3_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_4": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_4_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_5": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_5_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_6": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_6_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_h_7": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_h_0"
+ },
+ "beam_h_7_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_h_0_seams"
+ },
+ "beam_v_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ]
+ },
+ "beam_v_0_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "beam_v_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_v_0"
+ },
+ "beam_v_1_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_v_0_seams"
+ },
+ "beam_v_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_v_0"
+ },
+ "beam_v_2_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_v_0_seams"
+ },
+ "beam_v_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "beam_v_0"
+ },
+ "beam_v_3_seams": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "beam_v_0_seams"
+ },
+ "cap_top_0": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ]
+ },
+ "cap_top_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ]
+ },
+ "cap_top_1": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_top_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_top_2": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_top_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_top_3": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_top_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_bottom_0": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_bottom_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_bottom_1": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_bottom_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_bottom_2": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_bottom_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "cap_bottom_3": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0"
+ },
+ "cap_bottom_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "cap_top_0_inner"
+ },
+ "face_motion_plate_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_motion_plate_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_motion_plate_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_motion_plate_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_motion_plate_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_motion_plate_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_motion_plate_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_motion_plate_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_motion_cross": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_motion_trim": {
+  "material": "force_brass",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_motion_emblem": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_motion_emblem_lit": {
+  "material": "force_brass",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_motion_slit": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_heat_plate_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_heat_plate_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_heat_plate_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_heat_plate_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_heat_plate_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_heat_plate_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_heat_plate_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_heat_plate_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_heat_cross": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_cross"
+ },
+ "face_heat_trim": {
+  "material": "force_kiln",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_heat_emblem": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_heat_emblem_lit": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_heat_slit": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_current_plate_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_current_plate_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_current_plate_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_current_plate_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_current_plate_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_current_plate_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_current_plate_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_current_plate_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_current_cross": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_cross"
+ },
+ "face_current_trim": {
+  "material": "force_storm",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_current_emblem": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_current_emblem_lit": {
+  "material": "force_storm",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_current_slit": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_light_plate_0": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_light_plate_0_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_light_plate_1": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_light_plate_1_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_light_plate_2": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_light_plate_2_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_light_plate_3": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "same": "face_motion_plate_0",
+  "cracks": "resonant"
+ },
+ "face_light_plate_3_inner": {
+  "material": "nullium_inner",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_plate_0_inner"
+ },
+ "face_light_cross": {
+  "material": "nullium",
+  "finish": [
+   "seams"
+  ],
+  "same": "face_motion_cross"
+ },
+ "face_light_trim": {
+  "material": "force_prism",
+  "finish": [
+   "seams"
+  ]
+ },
+ "face_light_emblem": {
+  "material": "nullium",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_light_emblem_lit": {
+  "material": "force_prism",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_light_slit": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "ray_0_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "ray_1_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_2_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_3_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_4_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_5_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_6_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "ray_7_shape": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "ray_0_shape"
+ },
+ "heart": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "heart_mid": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "heart_core": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "star_core": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "star_shell": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "star_rays": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "star_spark_0": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ]
+ },
+ "star_spark_1": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "star_spark_0"
+ },
+ "star_spark_2": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "star_spark_0"
+ },
+ "star_spark_3": {
+  "material": "hoard_light",
+  "finish": [
+   "glow"
+  ],
+  "same": "star_spark_0"
+ },
+ "face_motion_sign": {
+  "material": "force_brass",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_heat_sign": {
+  "material": "force_kiln",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_current_sign": {
+  "material": "force_storm",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_light_sign": {
+  "material": "force_prism",
+  "finish": [
+   "seams",
+   "chipped"
+  ],
+  "cracks": "resonant"
+ },
+ "face_light_prism_0": {
+  "material": "tint_rose",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_light_prism_1": {
+  "material": "tint_amber",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_light_prism_2": {
+  "material": "tint_mint",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face_light_prism_3": {
+  "material": "tint_sky",
+  "finish": [
+   "glow"
+  ]
+ }
+}

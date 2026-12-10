@@ -1,0 +1,110 @@
+{
+ "_doc": "The Prism Choir's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): a four-point glint of starlight off crystal, shards of bell glass that fall and ring on the floor, motes of Resonance light that drift up from the clappers, the Rising Chord's ring of light run out along the floor, and sparks off the Key of Light. Each is exile_frontier:prism_choir/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/prism_choir/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/prism_choir.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "prism_choir"
+ ],
+ "particles": {
+  "prism_glint": {
+   "_doc": "Starlight caught on a facet: a four-point glint that opens, flares and closes.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.08,
+    0.16
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "glass_shard": {
+   "_doc": "A shard of bell glass: tumbles, falls and lies a moment on the floor.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.06,
+    0.12
+   ],
+   "gravity": 0.014,
+   "friction": 0.98,
+   "spin": 0.3,
+   "collide": true,
+   "glow": true
+  },
+  "light_mote": {
+   "_doc": "A mote of Resonance light off a clapper: drifts up and fades.",
+   "frames": 3,
+   "pick": "flicker",
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "alpha": [
+    0.9,
+    0.8,
+    0
+   ],
+   "gravity": -0.002,
+   "friction": 0.94,
+   "glow": true,
+   "far": true
+  },
+  "chord_ring": {
+   "_doc": "The Rising Chord: a ring of light run out along the floor.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    12,
+    18
+   ],
+   "size": [
+    0.4,
+    0.6
+   ],
+   "scale": [
+    0.6,
+    1.6,
+    2.4
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "flat": true,
+   "far": true
+  },
+  "key_spark": {
+   "_doc": "A spark off the Key of Light: a blue-white cross that flares and goes.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    6,
+    12
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "friction": 0.9,
+   "pop": [
+    0.03,
+    0.05
+   ],
+   "glow": true
+  }
+ }
+}

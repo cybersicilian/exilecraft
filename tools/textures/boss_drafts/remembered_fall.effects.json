@@ -1,0 +1,274 @@
+{
+ "_doc": "What each remembered fall clip throws off, written by echoes_clips.py. Its own particles, exile_frontier:echoes/<name>; vanilla sounds stand in.",
+ "points": {
+  "core": {
+   "fall_core": [
+    0,
+    0,
+    0
+   ]
+  },
+  "shell": {
+   "fall_shell_top": [
+    0,
+    0,
+    0
+   ],
+   "fall_shell_bottom": [
+    0,
+    0,
+    0
+   ],
+   "fall_shell_left": [
+    0,
+    0,
+    0
+   ],
+   "fall_shell_right": [
+    0,
+    0,
+    0
+   ]
+  },
+  "tail": {
+   "fall_tail_0": [
+    0,
+    0,
+    12
+   ],
+   "fall_tail_1": [
+    0,
+    0,
+    12
+   ],
+   "fall_tail_2": [
+    0,
+    0,
+    12
+   ],
+   "fall_tail_3": [
+    0,
+    0,
+    12
+   ],
+   "fall_tail_4": [
+    0,
+    0,
+    12
+   ],
+   "fall_tail_5": [
+    0,
+    0,
+    12
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": [
+     0.0,
+     3.0
+    ],
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "tail",
+    "every": 0.25,
+    "count": 1,
+    "speed": 0.02,
+    "up": 0.02
+   }
+  ],
+  "rise": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "it climbs out of its shard"
+   },
+   {
+    "t": [
+     0.2,
+     3.2
+    ],
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "shell",
+    "every": 0.3,
+    "count": 2,
+    "speed": 0.08,
+    "up": 0.1
+   },
+   {
+    "t": 3.4,
+    "particle": "exile_frontier:echoes/voice_ring",
+    "from": "core",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 16,
+    "speed": 0.25
+   }
+  ],
+  "set_in_sky": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "it lets go"
+   },
+   {
+    "t": [
+     0.3,
+     3.0
+    ],
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "shell",
+    "every": 0.3,
+    "count": 2,
+    "speed": 0.05
+   },
+   {
+    "t": [
+     1.0,
+     5.0
+    ],
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "every": 0.2,
+    "count": 2,
+    "speed": 0.03,
+    "up": 0.05
+   },
+   {
+    "t": 4.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 3.0,
+    "pitch": 2.0,
+    "note": "a fixed star"
+   }
+  ],
+  "dive_rise": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.phantom.flap",
+    "volume": 2.5,
+    "pitch": 0.5,
+    "note": "it rears up"
+   }
+  ],
+  "dive": [
+   {
+    "t": 0.5,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 2.5,
+    "pitch": 0.8,
+    "note": "it lands"
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "core",
+    "ground": 1,
+    "ring": 2.0,
+    "count": 24,
+    "speed": 0.25,
+    "up": 0.15
+   }
+  ],
+  "tail_spin": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.1,
+     0.5
+    ],
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "tail",
+    "every": 0.05,
+    "count": 1,
+    "speed": 0.1
+   }
+  ],
+  "shell_open": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.6,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "count": 12,
+    "speed": 0.15
+   }
+  ],
+  "wedge_slam": [
+   {
+    "t": 1.08,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.08,
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "core",
+    "ground": 1,
+    "ring": 1.5,
+    "count": 20,
+    "speed": 0.2,
+    "up": 0.1
+   }
+  ],
+  "fall": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.phantom.swoop",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "it tumbles"
+   },
+   {
+    "t": 4.7,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 3.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 4.7,
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "core",
+    "ground": 1,
+    "ring": 3.0,
+    "count": 40,
+    "speed": 0.3,
+    "up": 0.2
+   }
+  ],
+  "crater_dive": [
+   {
+    "t": 2.35,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.35,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "ground": 1,
+    "ring": 4.0,
+    "count": 48,
+    "speed": 0.3,
+    "up": 0.15
+   }
+  ]
+ }
+}

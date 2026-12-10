@@ -1,0 +1,15 @@
+Use your built-in image generation tool (image_gen) once to make ONE landscape 1536x1024 PNG, then copy the generated file to ./echoes_raw.png in the current directory. Do not write code to draw it.
+
+Concept sheet for three related Minecraft boss models, built only from axis-aligned boxes (curves stepped from short boxes), painted at high resolution like a painterly HD resource pack: every box carries a hand-painted texture at two texels per model pixel, soft painted shading in clean clusters, lit bevelled edges, deep shadow in the grooves, so the boxes read rich (not noisy, not photoreal, no blur). Three columns, one per boss, each shown twice at the same scale (side view above, three-quarter front view below), hovering. Flat pure magenta #FF00FF background everywhere, also between rods, rays and notes; no text, labels, grid, ground or shadow.
+
+THE ECHOES OF THE FALLEN STARS: three stars that were rung down from the sky long ago and still remember it. Each is a star (a core of glowing Resonance blue-white light) caged in cracked shards of the Hollow Star's black shell (matte void-black Nullium with violet-black inner faces), with its own second colour.
+
+Left column, THE REMEMBERED FALL: a caged star with a long burning tail, a comet that never finishes landing. A 1.5-block cube core of blue-white light clamped between four cracked black shell plates (top, bottom, and two hinged side plates), four short glowing rays out of its diagonal corners, and behind it a tail of six tapering box segments (7 blocks long) that burns Starglass gold on its inner faces, flaring toward the core.
+
+Middle column, THE BROKEN CHORD: a cracked black cube 1.75 blocks across floating 1.5 blocks up, made of six separate face plates with 2 px gaps at their edges through which teal-white light leaks, four bright crack seams across its front; circling it, four tall crystal NOTES (3 blocks tall each): a long six-sided shaft stepped from boxes, pointed caps top and bottom, four thin fins, and a small glowing pip window, in pale teal crystal.
+
+Right column, THE FIRST VOICE: a tall robed figure of pale light 5.6 blocks tall, floating over a skirt of six hanging chime rods. A bone-white and silver robe with a wide mantle at the shoulders and the black shell's cracked plates at the hem, long thin arms, and for hands two big round-cornered square cymbal plates; for a head, a glowing four-point star cube with rays pointing up, left, right and back. Serene, faceless, choral.
+
+Colours: Nullium #0B0B10 #15151D #22222C, inner #1A1426; star light Resonance blue-white #9fcdef #CFE3FF #E8F1FF #ffffff; Fall's tail Starglass gold #8a5a12 #c98d22 #F2C14E #FFE08A; Chord's notes and seams pale teal #2f6f6a #5FD3C6 #A8F0E6 #E2FBF7; Voice bone white #B8B1A2 #D6D0C2 #E9E4D8 #F7F4EC and silver #7d8899 #B9C0CA #E1E6EC. Light from the top left. Original designs, few big shapes, crisp.
+
+When the PNG is saved, carry on with ./echoes_model_prompt.txt in this folder, using the sheet you just made as the concept sheet.

@@ -1,0 +1,99 @@
+{
+ "_doc": "The Archon's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): the Long Fork's tone, rime off his collar, sparks off the Count's lamps, the order's seal drawn in the air and the pod's dust. Each is exile_frontier:archon/<name>, registered by boss/fx/BossParticles and drawn by client/BossParticle; sprites hand-pixeled in tools/textures/boss_drafts/archon.particles.txt. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "archon"
+ ],
+ "particles": {
+  "fork_tone": {
+   "_doc": "The Long Fork's tone: two bars of light that spread and fade.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.12,
+    0.2
+   ],
+   "scale": [
+    0.8,
+    1.4,
+    1.8
+   ],
+   "alpha": [
+    1,
+    0.7,
+    0
+   ],
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "rime_flake": {
+   "_doc": "Rime off his collar: drifts down.",
+   "frames": 2,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.04,
+    0.08
+   ],
+   "gravity": 0.002,
+   "friction": 0.96
+  },
+  "lamp_spark": {
+   "_doc": "A spark off a lamp of the Count.",
+   "frames": 2,
+   "pick": "age",
+   "life": [
+    6,
+    10
+   ],
+   "size": [
+    0.05,
+    0.09
+   ],
+   "friction": 0.9,
+   "pop": [
+    0.02,
+    0.04
+   ],
+   "glow": true
+  },
+  "seal_line": {
+   "_doc": "A point of the order's seal, hanging where his hand drew it.",
+   "frames": 2,
+   "pick": "age",
+   "life": [
+    40,
+    60
+   ],
+   "size": [
+    0.06,
+    0.08
+   ],
+   "friction": 0.5,
+   "glow": true,
+   "far": true
+  },
+  "pod_dust": {
+   "_doc": "Dust shaken off the pod's casing.",
+   "frames": 2,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.05,
+    0.1
+   ],
+   "gravity": 0.004,
+   "friction": 0.95
+  }
+ }
+}

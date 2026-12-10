@@ -1,0 +1,677 @@
+{
+  "left_leg": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_leg": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_leg"
+  },
+  "left_shin": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_shin": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_shin"
+  },
+  "left_boot": {
+    "material": "collier_leather",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "right_boot": {
+    "material": "collier_leather",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "same": "left_boot"
+  },
+  "left_boot_buckles": {
+    "material": "brass",
+    "finish": []
+  },
+  "right_boot_buckles": {
+    "material": "brass",
+    "finish": [],
+    "same": "left_boot_buckles"
+  },
+  "left_knee_fold": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_knee_fold": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_knee_fold"
+  },
+  "body": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "waistcoat": {
+    "material": "coat_lining",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "left_lapel": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "right_lapel": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound",
+    "same": "left_lapel"
+  },
+  "coat_tail": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "tail_lining": {
+    "material": "coat_lining",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "left_tail_folds": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_tail_folds": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_tail_folds"
+  },
+  "left_pocket": {
+    "material": "coat_black",
+    "finish": [
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "right_pocket": {
+    "material": "coat_black",
+    "finish": [
+      "stitching"
+    ],
+    "cracks": "wound",
+    "same": "left_pocket"
+  },
+  "coat_buttons": {
+    "material": "brass",
+    "finish": []
+  },
+  "belt": {
+    "material": "collier_leather",
+    "finish": [
+      "stitching"
+    ]
+  },
+  "belt_buckle": {
+    "material": "brass",
+    "finish": []
+  },
+  "left_harness": {
+    "material": "collier_leather",
+    "finish": [
+      "stitching"
+    ]
+  },
+  "right_harness": {
+    "material": "collier_leather",
+    "finish": [
+      "stitching"
+    ],
+    "same": "left_harness"
+  },
+  "left_harness_fittings": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "right_harness_fittings": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "same": "left_harness_fittings"
+  },
+  "panel": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "panel_inset": {
+    "material": "coat_black",
+    "finish": []
+  },
+  "panel_digit": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "collar": {
+    "material": "rime",
+    "finish": [
+      "frost"
+    ]
+  },
+  "head": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "breather": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "breather_grille": {
+    "material": "coat_black",
+    "finish": []
+  },
+  "visor": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  },
+  "left_arm": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "right_arm": {
+    "material": "coat_black",
+    "finish": [
+      "seams",
+      "stitching"
+    ],
+    "cracks": "wound",
+    "same": "left_arm"
+  },
+  "left_forearm": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_forearm": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_forearm"
+  },
+  "left_cuff_lining": {
+    "material": "coat_lining",
+    "finish": [
+      "stitching"
+    ],
+    "cracks": "wound"
+  },
+  "right_cuff_lining": {
+    "material": "coat_lining",
+    "finish": [
+      "stitching"
+    ],
+    "cracks": "wound",
+    "same": "left_cuff_lining"
+  },
+  "left_cuff_clasp": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "right_cuff_clasp": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "same": "left_cuff_clasp"
+  },
+  "left_hand": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound"
+  },
+  "right_hand": {
+    "material": "coat_black",
+    "finish": [
+      "seams"
+    ],
+    "cracks": "wound",
+    "same": "left_hand"
+  },
+  "shell": {
+    "material": "enamel",
+    "finish": [
+      "chipped"
+    ],
+    "cracks": "glass"
+  },
+  "left_shell_rail": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "right_shell_rail": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "left_shell_rail"
+  },
+  "left_rail_rivets": {
+    "material": "brass",
+    "finish": [],
+    "cracks": "glass"
+  },
+  "right_rail_rivets": {
+    "material": "brass",
+    "finish": [],
+    "cracks": "glass",
+    "same": "left_rail_rivets"
+  },
+  "wing_glass_left": {
+    "material": "glass",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "wing_frame_left": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "wing_hinges_left": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "wing_glass_right": {
+    "material": "glass",
+    "finish": [
+      "frost"
+    ],
+    "cracks": "glass"
+  },
+  "wing_frame_right": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "wing_hinges_right": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "count_frame": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "frame_fittings": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "lamp_0": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass"
+  },
+  "lamp_mount_0": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass"
+  },
+  "lamp_1": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_1": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_2": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_2": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_3": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_3": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_4": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_4": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_5": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_5": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_6": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_6": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_7": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_7": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_8": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_8": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_9": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_9": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_10": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_10": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_11": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_11": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_12": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_12": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_13": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_13": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "lamp_14": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ],
+    "cracks": "glass",
+    "same": "lamp_0"
+  },
+  "lamp_mount_14": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ],
+    "cracks": "glass",
+    "same": "lamp_mount_0"
+  },
+  "fork": {
+    "material": "chrome",
+    "finish": [
+      "chipped"
+    ]
+  },
+  "fork_pommel": {
+    "material": "brass",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "fork_grip": {
+    "material": "collier_leather",
+    "finish": [
+      "seams",
+      "stitching"
+    ]
+  },
+  "fork_grip_caps": {
+    "material": "brass",
+    "finish": []
+  },
+  "fork_yoke": {
+    "material": "chrome",
+    "finish": [
+      "rivets"
+    ]
+  },
+  "fork_tines": {
+    "material": "chrome",
+    "finish": [
+      "chipped"
+    ]
+  },
+  "fork_edges": {
+    "material": "resonance",
+    "finish": [
+      "glow"
+    ]
+  }
+}
