@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:dusts/nullium"
+    },
+    "L": {
+      "item": "exile_core:lined_landfill"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    "ONO",
+    "NLN",
+    "ONO"
+  ],
+  "result": {
+    "id": "exile_core:nullium_bin",
+    "count": 1
+  }
+}

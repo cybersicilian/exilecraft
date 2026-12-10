@@ -1,5 +1,5 @@
 {
-  "_comment": "Garbage (design bible: Garbage). sources: finishing the item (eating, drinking) leaves this many garbage items; stews leave scraps, bottled and packaged food its wrapper. sinks: blocks that take garbage up to capacity items; lined ones take tailings too. Broken parts are later rows of the same shape; tailings come from crushing ore (an output of the pack's Create ore crushing recipes), not from this table.",
+  "_comment": "Garbage (design bible: Garbage). sources: finishing the item (eating, drinking) leaves this many garbage items; stews leave scraps, bottled and packaged food its wrapper. sinks: blocks that take garbage up to capacity items; lined ones take tailings too; one that unmakes (the Act 10 Nullium bin, #1077) destroys what it takes and never fills. Broken parts are later rows of the same shape; tailings come from crushing ore (an output of the pack's Create ore crushing recipes), not from this table.",
   "sources": {
     "minecraft:mushroom_stew": {
       "garbage": 1
@@ -30,6 +30,10 @@
     "exile_core:lined_landfill": {
       "capacity": 512,
       "lined": true
+    },
+    "exile_core:nullium_bin": {
+      "lined": true,
+      "unmakes": true
     }
   }
 }

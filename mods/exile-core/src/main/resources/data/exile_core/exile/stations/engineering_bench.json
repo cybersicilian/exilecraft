@@ -18,7 +18,7 @@
       "count": 2
     }
   },
-  "recipes": ["exile_core:survey/resonance_theodolite", "exile_frontier:sounding_weight"],
+  "recipes": ["exile_core:survey/resonance_theodolite", "exile_frontier:sounding_weight", "exile_core:nullium_bin"],
   "also": [
     "exile_core:workbench",
     "exile_core:crafting_stump"

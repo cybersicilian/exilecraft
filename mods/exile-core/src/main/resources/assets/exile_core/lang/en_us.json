@@ -3681,6 +3681,7 @@
   "block.exile_core.tailings": "Tailings",
   "block.exile_core.landfill": "Landfill",
   "block.exile_core.lined_landfill": "Lined Landfill",
+  "block.exile_core.nullium_bin": "Nullium Bin",
   "block.exile_core.scrubber": "Air Scrubber",
   "exile_core.landfill.buried": "Buried %s (%s of %s)",
   "exile_core.landfill.full": "The landfill is full",

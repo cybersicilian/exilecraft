@@ -26,7 +26,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Garbage and tailings as placeable heaps (a placeable block never goes in a chest, and the room scanner can see it),
- * and the landfills that take them (design bible: Garbage). {@code PollutionRegistry.init} calls {@link #init}.
+ * and the landfills that take them (design bible: Garbage), up to the Act 10 Nullium bin that unmakes them (#1077).
+ * {@code PollutionRegistry.init} calls {@link #init}.
  */
 public final class GarbageRegistry {
     private GarbageRegistry() {}
@@ -63,9 +64,14 @@ public final class GarbageRegistry {
     public static final DeferredBlock<LandfillBlock> LINED_LANDFILL = BLOCKS.registerBlock("lined_landfill", LandfillBlock::new,
             pit().mapColor(MapColor.TERRACOTTA_BLACK).sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> LINED_LANDFILL_ITEM = ITEMS.registerSimpleBlockItem(LINED_LANDFILL);
+    /** Act 10's sink (#1077): a lined landfill bound in Nullium; its sink row unmakes what it takes, so it never fills. */
+    public static final DeferredBlock<LandfillBlock> NULLIUM_BIN = BLOCKS.registerBlock("nullium_bin", LandfillBlock::new,
+            pit().mapColor(MapColor.COLOR_BLACK).strength(3.0f).sound(SoundType.NETHERITE_BLOCK));
+    public static final DeferredItem<BlockItem> NULLIUM_BIN_ITEM = ITEMS.registerSimpleBlockItem(NULLIUM_BIN);
 
     public static final Supplier<BlockEntityType<LandfillBlockEntity>> LANDFILL_BE = BLOCK_ENTITIES.register("landfill",
-            () -> BlockEntityType.Builder.of(LandfillBlockEntity::new, LANDFILL.get(), LINED_LANDFILL.get()).build(null));
+            () -> BlockEntityType.Builder.of(LandfillBlockEntity::new, LANDFILL.get(), LINED_LANDFILL.get(),
+                    NULLIUM_BIN.get()).build(null));
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
@@ -77,6 +83,7 @@ public final class GarbageRegistry {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(LANDFILL_ITEM);
                 e.accept(LINED_LANDFILL_ITEM);
+                e.accept(NULLIUM_BIN_ITEM);
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(GARBAGE_ITEM);

@@ -255,6 +255,7 @@ exile_core,exile_core:splint,Splint,item,0,Two sticks and string on the stump,,,
 exile_core,exile_core:sketching_kit,Sketching Kit,item,0,"A feather, a stick and paper on the stump",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:landfill,Landfill,item,0,Coarse dirt: the first waste pit,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:lined_landfill,Lined Landfill,item,0,A landfill lined with four clay balls,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:nullium_bin,Nullium Bin,item,10,"A lined landfill bound with four Nullium dust and four obsidian, Engineering 70",exile:engineering_bench,engineering,70,keep,none,,"verb: unmakes garbage and tailings fed by hand or hopper; never fills, leaves no heap and no pollution (#1077, Store Act 10)"
 exile_core,exile_core:night_soil,Night Soil,item,0,"Emptied from a toilet, or left by penned livestock; composts fully",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:rot,Rot,item,0,Food that spoils past its shelf life; composts,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:stick_post,Stick Post,block,0,Sneak-use a stick on the ground,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"

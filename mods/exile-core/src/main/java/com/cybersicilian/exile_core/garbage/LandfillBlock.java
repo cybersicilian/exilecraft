@@ -21,7 +21,8 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * A landfill (design bible: Garbage needs a place to go): a pit that takes garbage by hand or through a hopper until
  * it is full. Its capacity, and whether it is lined (takes tailings too), come from the sink row in
- * {@code data/<ns>/exile/garbage}; empty-handed use shows how full it is.
+ * {@code data/<ns>/exile/garbage}; empty-handed use shows how full it is. The Nullium bin (#1077) is the same block on
+ * a sink row that unmakes: it takes garbage and tailings, destroys them, and its dial never rises.
  */
 public final class LandfillBlock extends BaseEntityBlock implements Tell.Source {
     public static final MapCodec<LandfillBlock> CODEC = simpleCodec(LandfillBlock::new);
@@ -66,7 +67,7 @@ public final class LandfillBlock extends BaseEntityBlock implements Tell.Source 
     /** How full the landfill is: the fill dial over it (the figures are in the Ledger). */
     private static void glance(Player player, BlockPos pos, LandfillBlockEntity l, ItemStack holds) {
         if (player instanceof ServerPlayer sp) {
-            Cue.glance(sp, pos, Cue.Gauge.FILL, l.capacity() <= 0 ? 1 : l.fill() / (double) l.capacity(), holds);
+            Cue.glance(sp, pos, Cue.Gauge.FILL, l.fraction(), holds);
         }
     }
 
@@ -74,6 +75,6 @@ public final class LandfillBlock extends BaseEntityBlock implements Tell.Source 
     @Override
     public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof LandfillBlockEntity l)) return null;
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, l.capacity() <= 0 ? 1 : l.fill() / (double) l.capacity()));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, l.fraction()));
     }
 }

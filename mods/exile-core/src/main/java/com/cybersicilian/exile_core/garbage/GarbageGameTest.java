@@ -7,6 +7,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import com.cybersicilian.exile_core.api.ExileServices;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -15,7 +18,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
-/** Garbage in and out: a landfill takes garbage up to its capacity, and a finished stew leaves garbage. */
+/**
+ * Garbage in and out: a landfill takes garbage up to its capacity, a finished stew leaves garbage, and the Nullium bin
+ * unmakes garbage and tailings fed by a hopper without filling or fouling the chunk (#1077).
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class GarbageGameTest {
@@ -67,6 +73,49 @@ public final class GarbageGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void nulliumBinUnmakesWithoutFilling(GameTestHelper helper) {
+        BlockPos bin = new BlockPos(1, 1, 1), above = new BlockPos(1, 2, 1);
+        helper.setBlock(bin, GarbageRegistry.NULLIUM_BIN.get().defaultBlockState());
+        LandfillBlockEntity sink = (LandfillBlockEntity) helper.getBlockEntity(bin);
+        if (!sink.unmakes()) {
+            helper.fail("The Nullium bin has no unmaking sink row in data");
+            return;
+        }
+        BlockPos at = helper.absolutePos(bin);
+        var pollution = ExileServices.pollution();
+        double air = pollution.airAt(helper.getLevel(), at);
+        IItemHandler cap = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, at, null);
+        if (cap == null) {
+            helper.fail("The Nullium bin has no hopper capability");
+            return;
+        }
+        // more than the biggest landfill holds, garbage and tailings both
+        for (int i = 0; i < 40; i++) {
+            ItemStack stack = new ItemStack(i % 2 == 0 ? GarbageRegistry.GARBAGE_ITEM.get() : GarbageRegistry.TAILINGS_ITEM.get(), 64);
+            if (!cap.insertItem(0, stack, false).isEmpty()) {
+                helper.fail("The Nullium bin refused waste after " + sink.unmade() + " items");
+                return;
+            }
+        }
+        if (sink.fill() != 0 || sink.fraction() != 0 || sink.unmade() != 40 * 64) {
+            helper.fail("The Nullium bin filled: fill " + sink.fill() + ", unmade " + sink.unmade());
+            return;
+        }
+        // and a real hopper over it empties into it
+        helper.setBlock(above, Blocks.HOPPER.defaultBlockState());
+        HopperBlockEntity hopper = (HopperBlockEntity) helper.getBlockEntity(above);
+        hopper.setItem(0, new ItemStack(GarbageRegistry.GARBAGE_ITEM.get(), 2));
+        hopper.setItem(1, new ItemStack(GarbageRegistry.TAILINGS_ITEM.get(), 2));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(hopper.isEmpty(), "the hopper still holds waste");
+            helper.assertTrue(sink.unmade() == 40 * 64 + 4 && sink.fill() == 0, "the bin did not unmake the hopper's waste");
+            helper.assertTrue(pollution.airAt(helper.getLevel(), at) <= air, "the chunk's air rose");
+            helper.assertTrue(pollution.garbageIn(helper.getLevel(), at.offset(-8, -1, -8), at.offset(8, 3, 8)) == 0,
+                    "the bin left garbage heaps");
+        });
     }
 
     @GameTest(template = "empty")
