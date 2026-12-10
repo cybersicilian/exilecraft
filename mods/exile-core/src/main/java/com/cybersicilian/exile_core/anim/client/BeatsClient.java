@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
  * <ul>
  *   <li>Your own beat becomes the moment {@code exile:work/<verb>} and plays its first-person clip ({@link Moves}), and the family's held condition
  *       {@code exile:work/at_<family>} turns on, off again after {@link #IDLE} ticks with no beat.</li>
- *   <li>Everyone's last beat is kept by entity id with the tick it landed, for {@link WorkPose} to play on townsfolk.</li>
+ *   <li>Everyone's last beat is kept by entity id with the tick it landed, for {@link WorkPose} to play on townsfolk and other players.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)

@@ -20,7 +20,8 @@ import punchy.api.PunchyApi;
  *
  * <p>Third person: Punchy!'s {@code playThirdPersonClip} plays only Punchy!'s own {@code player_3_p} clips, and
  * Punchy! Moves' only API ({@code punchymoves.api.client.AnimationIntent}) asks it to yield and plays no clips, so
- * third-person clips come from Moves' compat files (held item, use, Better Combat attacks), never from here. Moves is computed on each client; see docs/animation.md, "Who sees what".
+ * third-person clips come from Moves' compat files (held item, use, Better Combat attacks) or, for work beats, from
+ * our own {@code WorkPose} while {@link MovesYield} has Moves step aside; never from here. Moves is computed on each client; see docs/animation.md, "Who sees what".
  *
  * <p>Moments and clip requests may come from any thread (Punchy! queues them to the next tick); conditions are handed
  * to the client thread. A refused call logs once and never throws into the caller.

@@ -196,6 +196,7 @@
     "character.SkinManagerMixin",
     "character.BookEditAuthorMixin",
     "character.SpeciesBodyMixin",
+    "anim.WorkPoseMixin",
     "character.SpeciesHandMixin",
     "character.SpeciesBackMixin",
     "character.SpeciesElytraMixin",

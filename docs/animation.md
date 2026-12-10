@@ -61,9 +61,14 @@ Blockbench rig export takes the look kit's species bodies.
   never sent.
 - **`Moves.moment`, `condition` and `play` are local.** They animate your own first-person hands; other players
   never see them, and Moves (third person) cannot hear them. A beat others must see (a forge strike, a ladle stir)
-  has to show as shared state (a swing, item use, a pose) or come from a server packet to watchers, posed by our own
-  renderer with `AnimationIntent` set to `SPECIAL_ACTION` so Moves yields; the gap is
-  [#2893](https://github.com/cybersicilian/exilecraft/issues/2893).
+  has to show as shared state (a swing, item use, a pose) or come from a server packet to watchers.
+- **Work beats are seen by everyone near (#2893).** The server sends each station stroke to watchers within 48 blocks
+  (`anim/Beats`), every client keeps it (`BeatsClient`), and every body drawn on `PlayerModel` (players and
+  townsfolk alike) plays the clip through `WorkPose` (`mixin/anim/WorkPoseMixin`, after the model's own pose). While
+  the clip runs, `compat/punchy/MovesYield` answers Moves' `AnimationIntent` with `SPECIAL_ACTION`, so Moves steps
+  aside for that player and our pose is the one drawn. Moves is reached by reflection: if its API changes shape, the
+  log says so and the clip still adds to Moves' pose. Held states (carrying, a barrow, a rope) stay local; they show
+  to others only through Moves' own walk.
 
 ## Lane 1: hands (done unbuilt, 2026-12-09)
 
@@ -132,8 +137,8 @@ tailed bodies bend them alike. `--check` fails when the files drift from the tab
 | Loom (textile tier 1) | not yet: Chipped's loom table keeps its menu until #2135 | `weave` | `textile` | shuttle thrown, beater pulled |
 | Lapidary wheel | not built (#683) | `grind` | `gemcutting` | the pestle circle serves until it is |
 
-Not covered yet: the player's third-person body for other watchers. `Beats` already reaches them, and `WorkPose` could
-play on other players as it does on folk, but how that sits with Moves' own pose needs a look in game (#2893). The
+Other watchers see a player's beat on their body too: `WorkPose` plays on every `PlayerModel`, and Moves yields while
+it runs (§ Who sees what, #2893; unbuilt and not yet seen with two clients). The
 alchemy cauldron's paddle and ladle (`AlchemistCauldronBlock`, another session's file today), carving (a held stroke,
 not a beat) and the trip-hammer forge (it strikes for you) have no beat yet.
 

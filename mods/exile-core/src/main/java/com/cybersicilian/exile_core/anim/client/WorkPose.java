@@ -4,12 +4,14 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Plays a body's last work beat ({@link BeatsClient#recent}) on a humanoid model, from the same Bedrock clip Punchy!
- * Moves plays on the player ({@link Clips}): a townsperson working a station strikes, stirs and cranks as you do
- * (docs/animation.md § Work and crafting; docs/npc-artisans-observed).
+ * Moves reads ({@link Clips}): a townsperson or another player working a station strikes, stirs and cranks as you do
+ * (docs/animation.md § Work and crafting, § Who sees what; docs/npc-artisans-observed). Every {@code PlayerModel} calls
+ * it ({@code mixin/anim/WorkPoseMixin}); while it plays, Moves is told to yield ({@link #playing}).
  *
  * <p>Call it after the model's own {@code setupAnim}. The clip adds to the pose (walking, looking) rather than replacing
  * it. Bedrock's x axis is mirrored against the Java model's, so a clip's y and z rotations and x position change sign,
@@ -21,14 +23,24 @@ public final class WorkPose {
 
     private WorkPose() {}
 
+    /**
+     * Whether the entity's work clip is playing this tick: what {@code compat/punchy/MovesYield} tells Punchy! Moves, so
+     * it steps aside from a working player. Client thread only.
+     */
+    public static boolean playing(Entity entity) {
+        BeatsClient.Seen seen = BeatsClient.recent(entity.getId());
+        Clips.Clip clip = seen == null ? null : Clips.get(seen.verb().clip());
+        return clip != null && time(clip, seen, entity.tickCount) >= 0;
+    }
+
     /** Adds the entity's work clip, if one is playing, to the model's pose. Client render thread only. */
     public static void apply(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
         BeatsClient.Seen seen = BeatsClient.recent(entity.getId());
         if (seen == null) return;
         Clips.Clip clip = Clips.get(seen.verb().clip());
         if (clip == null) return;
-        float t = (ageInTicks - seen.at()) / 20f;
-        if (t < 0 || t > clip.length()) return;
+        float t = time(clip, seen, ageInTicks);
+        if (t < 0) return;
         bone(clip, "head", model.head, t);
         bone(clip, "body", model.body, t);
         bone(clip, "right_arm", model.rightArm, t);
@@ -43,6 +55,12 @@ public final class WorkPose {
             p.rightPants.copyFrom(p.rightLeg);
             p.leftPants.copyFrom(p.leftLeg);
         }
+    }
+
+    /** Seconds into the clip at {@code ageInTicks}, or -1 when the beat has not landed or has played out. */
+    private static float time(Clips.Clip clip, BeatsClient.Seen seen, float ageInTicks) {
+        float t = (ageInTicks - seen.at()) / 20f;
+        return t < 0 || t > clip.length() ? -1 : t;
     }
 
     private static void bone(Clips.Clip clip, String name, ModelPart part, float t) {
