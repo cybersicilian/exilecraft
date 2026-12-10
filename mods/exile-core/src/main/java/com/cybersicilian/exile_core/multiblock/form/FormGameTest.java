@@ -190,6 +190,23 @@ public final class FormGameTest {
                 : FormService.strike(h.getLevel(), h.absolutePos(at), player, hammer);
     }
 
+    /** {@code stack} used on the block at world {@code at}, as a player's click would: a formed cell hands it to its part. */
+    public static void useOn(net.minecraft.server.level.ServerLevel level, BlockPos at, Player p, ItemStack stack) {
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+        level.getBlockState(at).useItemOn(stack, level, p, net.minecraft.world.InteractionHand.MAIN_HAND, hit(at));
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    /** An empty hand used on the block at world {@code at}. */
+    public static void handOn(net.minecraft.server.level.ServerLevel level, BlockPos at, Player p) {
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(at).useWithoutItem(level, p, hit(at));
+    }
+
+    private static net.minecraft.world.phys.BlockHitResult hit(BlockPos at) {
+        return new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false);
+    }
+
     /** The first item of {@code #exile_core:forming_hammers}, or empty where none is loaded. */
     public static ItemStack hammer() {
         return BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)

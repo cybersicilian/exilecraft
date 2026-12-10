@@ -17,14 +17,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -73,13 +70,13 @@ public final class KilnFormGameTest {
             h.assertTrue(FormedGlow.glows(master.definition()), "a formed kiln's bricks don't glow");
 
             // the load through the hatch, which forming kept exactly as it was
-            use(level, h.absolutePos(hatchAt), p, new ItemStack(Items.SAND, 64));
+            FormGameTest.useOn(level, h.absolutePos(hatchAt), p, new ItemStack(Items.SAND, 64));
             h.assertTrue(!kiln.pieces().isEmpty(), "the hatch of a formed kiln took no sand");
             // fuel, kindling and the igniter through the firebox
             BlockPos firebox = master.worldPos(first(master, KilnForm.FIREBOX));
-            use(level, firebox, p, new ItemStack(Items.CHARCOAL, 64));
-            use(level, firebox, p, new ItemStack(Items.WHEAT, 8));
-            use(level, firebox, p, new ItemStack(Items.FLINT_AND_STEEL));
+            FormGameTest.useOn(level, firebox, p, new ItemStack(Items.CHARCOAL, 64));
+            FormGameTest.useOn(level, firebox, p, new ItemStack(Items.WHEAT, 8));
+            FormGameTest.useOn(level, firebox, p, new ItemStack(Items.FLINT_AND_STEEL));
             h.assertTrue(kiln.lit(), "the firebox did not light the kiln: energy " + kiln.energy() + " of " + kiln.need()
                     + ", kindling " + kiln.kindling());
             h.assertTrue(KilnPanel.state(master).kind() == MachinePanel.Kind.WORKING, "a lit formed kiln reads "
@@ -88,7 +85,7 @@ public final class KilnFormGameTest {
             kiln.fire();
             h.assertTrue(kiln.fired(), "the formed kiln's firing did not finish");
             p.setShiftKeyDown(true);
-            hand(level, h.absolutePos(hatchAt), p);
+            FormGameTest.handOn(level, h.absolutePos(hatchAt), p);
             p.setShiftKeyDown(false);
             int glass = p.getInventory().countItem(Items.GLASS);
             h.assertTrue(glass >= 64 && kiln.pieces().isEmpty(), "a sneaking empty hand at the hatch took " + glass + " glass out");
@@ -132,19 +129,5 @@ public final class KilnFormGameTest {
     private static FormLayout.PartCell first(FormedMasterBlockEntity master, String part) {
         return master.layout().cellsOf(part).stream().findFirst()
                 .orElseThrow(() -> new IllegalStateException("the formed kiln has no " + part));
-    }
-
-    /** {@code stack} used on the block at world {@code at}, as a player's click would. */
-    static void use(ServerLevel level, BlockPos at, ServerPlayer p, ItemStack stack) {
-        p.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false);
-        level.getBlockState(at).useItemOn(stack, level, p, InteractionHand.MAIN_HAND, hit);
-        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-    }
-
-    /** An empty hand used on the block at world {@code at}. */
-    static void hand(ServerLevel level, BlockPos at, ServerPlayer p) {
-        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        level.getBlockState(at).useWithoutItem(level, p, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
     }
 }

@@ -102,6 +102,9 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
 
     List<ItemStack> charge() { return charge; }
 
+    /** The ore charged, read-only: what a formed bloomery draws going down its shaft (#2306, both sides; it is synced). */
+    public List<ItemStack> chargeView() { return java.util.Collections.unmodifiableList(charge); }
+
     List<ItemStack> metal() { return metal; }
 
     int fuel() { return fuel; }

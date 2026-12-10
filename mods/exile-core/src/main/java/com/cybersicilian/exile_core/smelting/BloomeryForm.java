@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedGlow;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -28,7 +29,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * The formed bloomery, Exile Core's blast furnace (#2306, docs/multiblocks.md): {@code exile_core:bloomery_<h>} from
  * tools/multiblocks/gen_kiln_bloomery.py. The hearth is kept as the taphole, so it smelts, heats and taps as it always
  * did; the other parts hand their verb to it. The bellows ring (the shaft's lowest walls) takes the bellows; the throat
- * (its top ring) takes the charge, ore or fuel, as if dropped down the shaft. The rest of the shaft is frame.
+ * (its top ring) takes the charge, ore or fuel, as if dropped down the shaft. The rest of the shaft is frame, drawn as
+ * its own bricks, which glow while it works ({@link FormedGlow}); the charge is drawn sinking down the shaft
+ * ({@code smelting/client/BloomeryShaftDressing}). Tested by {@code BloomeryFormGameTest}.
  *
  * <p>Panel (#2582): the bellows ring's front wall is the {@code plate} part. It carries the plate (heat, fuel and
  * charge, {@link BloomeryPanel}) and still takes the bellows. Hold, or the redstone rule, shuts the tuyere: no blast,
@@ -44,8 +47,11 @@ public final class BloomeryForm implements FormedBehaviour, MachinePanelSource {
     @SubscribeEvent
     public static void setup(FMLCommonSetupEvent e) {
         BloomeryForm behaviour = new BloomeryForm();
-        for (int h = BlastRules.MIN_HEIGHT; h <= BlastRules.MAX_HEIGHT; h++)
-            FormBehaviours.register(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bloomery_" + h), behaviour);
+        for (int h = BlastRules.MIN_HEIGHT; h <= BlastRules.MAX_HEIGHT; h++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bloomery_" + h);
+            FormBehaviours.register(id, behaviour);
+            FormedGlow.register(id);   // the shaft's bricks glow while the hearth heats
+        }
     }
 
     @Override
