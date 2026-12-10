@@ -16,6 +16,9 @@
 //    script's doFirst runs ahead of an init script's (Gradle runs the doFirst added last first), and Frontier's
 //    GameTest run wipes its world in one, so a queued run wiped the running one's world and then started on what that
 //    run left behind (#1750).
+//  - The GameTest log (#1587): once it has the slot, a runGameTest* task copies its console to a log of its own,
+//    <checkout>/build/gametest-logs/gametest-<checkout>-<project>-<time>.log, named in the build output, so runs from
+//    parallel checkouts or one after another never write into one shared file.
 // Builds of other projects are untouched. If a script is missing, the build goes on with a warning.
 // Loaded once per build: an installed copy plus `-I` (or two -I) would add every wait twice; the first copy wins.
 import org.gradle.api.logging.Logging
@@ -118,6 +121,67 @@ class TakeBuildSlot implements Spec<Task> {
     }
 }
 
+/** Both streams of a GameTest run: the console as before, and the run's own log. */
+class TeeStream extends OutputStream {
+    private final OutputStream console
+    private final OutputStream copy
+
+    TeeStream(OutputStream console, OutputStream copy) {
+        this.console = console
+        this.copy = copy
+    }
+
+    @Override
+    void write(int b) {
+        console.write(b)
+        copy.write(b)
+    }
+
+    @Override
+    void write(byte[] b, int off, int len) {
+        console.write(b, off, len)
+        copy.write(b, off, len)
+    }
+
+    @Override
+    void flush() {
+        console.flush()
+        copy.flush()
+    }
+}
+
+/** Gives a GameTest run a log named for its checkout, project and start time (#1587). */
+class GameTestLog {
+    static void tee(Task run) {
+        if (!(run instanceof JavaExec) || !run.name.startsWith('runGameTest')
+                || !run.metaClass.respondsTo(run, 'getGameDirectory')) {
+            return
+        }
+        try {
+            File game = run.gameDirectory.asFile.get()
+            File root = game.canonicalFile
+            while (root != null && !new File(root, 'pack/pack.toml').isFile()) {
+                root = root.parentFile
+            }
+            File dir = root != null ? new File(root, 'build/gametest-logs') : new File(game, 'gametest-logs')
+            String checkout = (root ?: game.parentFile).name
+            String project = run.path.substring(0, run.path.lastIndexOf(':')).replace(':', '-').replaceAll('^-', '') ?: 'root'
+            String time = new Date().format('yyyyMMdd-HHmmss')
+            dir.mkdirs()
+            File file = new File(dir, "gametest-${checkout}-${project}-${time}.log")
+            // Unbuffered, so the log is whole even if the run is killed; it closes when the finished task is let go
+            // (not here at the next run: with EXILE_GAMETEST_SLOTS above one, two runs write at once).
+            OutputStream log = new FileOutputStream(file)
+            JavaExec exec = (JavaExec) run
+            exec.standardOutput = new TeeStream(exec.standardOutput, log)
+            exec.errorOutput = new TeeStream(exec.errorOutput, log)
+            Logging.getLogger('exile-slot').lifecycle("gametest: this run's log is ${file}")
+        } catch (Exception e) {
+            Logging.getLogger('exile-slot').warn("gametest: no log of its own for ${run.path} (${e.message}); console only.")
+        }
+    }
+}
+
 /** The onlyIf that frees the build slot and waits for the game slot, always true; before any action of the run. */
 class TakeGameSlot implements Spec<Task> {
     private final String gameScript
@@ -133,12 +197,13 @@ class TakeGameSlot implements Spec<Task> {
         if (new File(buildScript).isFile()) {
             SlotScript.release(buildScript)
         }
-        if (!new File(gameScript).isFile()) {
+        if (new File(gameScript).isFile()) {
+            SlotScript.run(['bash', gameScript, run.path], null,
+                    "No free game slot for ${run.path}; see the game-slot lines above.")
+        } else {
             Logging.getLogger('exile-slot').warn("game-slot: ${gameScript} is missing; starting ${run.path} without waiting.")
-            return true
         }
-        SlotScript.run(['bash', gameScript, run.path], null,
-                "No free game slot for ${run.path}; see the game-slot lines above.")
+        GameTestLog.tee(run)
         return true
     }
 }

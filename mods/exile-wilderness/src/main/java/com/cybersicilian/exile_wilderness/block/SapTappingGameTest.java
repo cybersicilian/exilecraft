@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * A wild maple's sap tap (#1311): a glass bottle at a full {@code exile_core:maple_sap_tap} pod takes Autumnity's sap
  * bottle and empties the pod; a bowl there does nothing. The pod is set without neighbour updates, so it needs no trunk.
+ * The pod is Exile Core's and the bottle Autumnity's, so a Wilderness GameTest server without either passes it (#1587).
  */
 @GameTestHolder(ExileWilderness.MODID)
 @PrefixGameTestTemplate(false)
@@ -32,6 +34,10 @@ public final class SapTappingGameTest {
 
     @GameTest(template = "empty")
     public static void glassBottleTapsFullMapleSapTap(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_core") || !ModList.get().isLoaded("autumnity")) {
+            helper.succeed();
+            return;
+        }
         Block pod = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("exile_core", "maple_sap_tap"));
         helper.assertTrue(pod.defaultBlockState().is(RubberTapping.SAP_TAPS), "maple_sap_tap is in #exile_wilderness:sap_taps");
         IntegerProperty age = (IntegerProperty) pod.getStateDefinition().getProperty("age");
