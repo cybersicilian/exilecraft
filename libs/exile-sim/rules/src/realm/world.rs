@@ -226,13 +226,31 @@ pub enum OrderKind {
 }
 
 /// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat
-/// town stands on, and its members. Someone in no house is a company of one (`c:` and the character id). A company
-/// left out of a report that names any has disbanded.
+/// town stands on, its members, the law its titles pass by and the heir it named (a member's character id). Someone in
+/// no house is a company of one (`c:` and the character id). A company left out of a report that names any has
+/// disbanded, and a seated character left out of every company has left the game: their seat retires (#2317).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CompanyView {
     pub company: String,
     pub seat: Option<LandId>,
     pub members: Vec<Member>,
+    #[serde(default)]
+    pub law: CompanyLaw,
+    #[serde(default)]
+    pub heir: Option<String>,
+}
+
+/// How a players' house passes its titles (#2317). Leader: they follow the house's leader, passing whenever the lead
+/// changes. Heir: they stay with whoever holds them until that character is gone (retired, dead or left the house),
+/// then go to the named heir if a member, else the leader. Eldest: as Heir, but to the member longest in the records,
+/// else the leader.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum CompanyLaw {
+    #[default]
+    Leader,
+    Heir,
+    Eldest,
 }
 
 /// One character. The leader holds the company's titles; with none reported, its first member does.

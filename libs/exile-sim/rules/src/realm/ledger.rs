@@ -217,6 +217,12 @@ impl RealmState {
                 }
             }
             Event::Chartered { barony } => self.put(barony),
+            Event::SeatRetired { seat } => {
+                self.seats.remove(&seat.character);
+                if let Some(p) = self.people.get_mut(&seat.person).filter(|p| p.alive()) {
+                    p.died_turn = turn;
+                }
+            }
             Event::HouseRaised { house, founder } => {
                 self.houses.insert(house.id, house.clone());
                 self.people.insert(founder.id, founder.clone());

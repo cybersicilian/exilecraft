@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseEnded;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseJoined;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlayerSeated;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotHatched;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.SeatRetired;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SworeFealty;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Why;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
@@ -33,6 +34,8 @@ import com.cybersicilian.exile.rules.realm.model.Seat;
 import com.cybersicilian.exile.rules.realm.world.CompanyView;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -43,8 +46,9 @@ import java.util.Set;
 /**
  * The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season
  * ({@code WorldView.companies}); this step gives each a house and each character a person in it, moves characters who
- * changed company, hands a house's titles to its leader, ends houses whose company disbanded, and charters a free
- * barony on wild land where a company's seat town stands. Then it reads the orders only players give: FABRICATE a
+ * changed company, hands a house's titles on by the house's law (to its leader, or to a named heir or its eldest
+ * when the holder is gone), retires the seats of characters who left the game, ends houses whose company disbanded,
+ * and charters a free barony on wild land where a company's seat town stands. Then it reads the orders only players give: FABRICATE a
  * claim, SCHEME a murder, STEAL an heirloom, each with the same motives an NPC's plot needs, and SWEAR an oath. It
  * runs last so no other step's salt or ids move in a world without players; what it records takes effect from the
  * next season.
@@ -69,6 +73,10 @@ final class Court {
         Map<HouseId, CultureId> cultures = new HashMap<>();
         Map<HouseId, PersonId> leader = new HashMap<>();
         Map<HouseId, LandId> seats = new HashMap<>();
+        Map<HouseId, CompanyView.Law> laws = new HashMap<>();
+        Map<HouseId, PersonId> heirs = new HashMap<>();
+        Map<HouseId, List<PersonId>> roster = new HashMap<>();
+        Map<PersonId, HouseId> now = new HashMap<>();
         for (CompanyView cv : ix.w.companies()) {
             if (cv.members().isEmpty() || house.containsKey(cv.company())) continue;
             int id = x.newId();
@@ -83,6 +91,7 @@ final class Court {
         for (CompanyView cv : ix.w.companies()) {
             HouseId to = house.get(cv.company());
             if (to == null) continue;
+            laws.put(to, cv.law());
             cv.seat().ifPresent(l -> seats.put(to, l));
             LandId where = cv.seat().orElse(LandId.NONE);
             for (CompanyView.Member m : cv.members()) {
@@ -101,10 +110,20 @@ final class Court {
                         x.emit(new HouseJoined(x.head(10, where, p.v(), was.house().v(), to.v()), p, was.house(), to));
                     }
                 }
+                roster.computeIfAbsent(to, k -> new ArrayList<>()).add(p);
+                now.put(p, to);
+                if (cv.heir().equals(Optional.of(m.character()))) heirs.put(to, p);
                 if (m.leader() || !leader.containsKey(to)) leader.put(to, p);
             }
         }
-        titles(x, leader);
+        List<Seat> retiring = new ArrayList<>();
+        if (!ix.w.companies().isEmpty()) {
+            for (Seat s : ix.s.seats()) if (!done.contains(s.character())) retiring.add(s);
+        }
+        Set<PersonId> gone = new HashSet<>();
+        retiring.forEach(s -> gone.add(s.person()));
+        titles(x, new Passing(leader, laws, heirs, roster, now, gone));
+        for (Seat s : retiring) x.emit(new SeatRetired(x.head(10, LandId.NONE, s.person().v()), s));
         if (!ix.w.companies().isEmpty()) {
             Set<String> reported = new HashSet<>();
             ix.w.companies().forEach(cv -> reported.add(cv.company()));
@@ -125,13 +144,39 @@ final class Court {
                 .orElse(ix.c.cultures().values().iterator().next()).id();
     }
 
-    /** A title held by a player's character who no longer leads its house goes to the house's leader. */
-    private static void titles(Ctx x, Map<HouseId, PersonId> leader) {
+    /**
+     * This season's players' houses as reported: each house's leader, law, named heir (a member), seated members in
+     * report order, and where each seated person now stands; {@code gone} are the seats retiring (#2317).
+     */
+    private record Passing(Map<HouseId, PersonId> leader, Map<HouseId, CompanyView.Law> laws,
+                           Map<HouseId, PersonId> heirs, Map<HouseId, List<PersonId>> roster,
+                           Map<PersonId, HouseId> now, Set<PersonId> gone) {
+        /**
+         * Who takes a title {@code from} holds, by the law of the house the holder was in: under LEADER the leader
+         * (whenever the lead changes); under HEIR and ELDEST, only once the holder is gone (retired, dead or in
+         * another house), the named heir or the member longest in the records, else the leader.
+         */
+        Optional<PersonId> next(Index ix, Person from) {
+            HouseId h = from.house();
+            CompanyView.Law law = laws.getOrDefault(h, CompanyView.Law.LEADER);
+            Optional<PersonId> lead = Optional.ofNullable(leader.get(h));
+            if (law == CompanyView.Law.LEADER) return lead;
+            boolean left = gone.contains(from.id()) || !from.alive() || !h.equals(now.get(from.id()));
+            if (!left) return Optional.empty();
+            Optional<PersonId> pick = law == CompanyView.Law.HEIR ? Optional.ofNullable(heirs.get(h))
+                    : roster.getOrDefault(h, List.of()).stream().map(ix::person).filter(p -> p != null && p.alive())
+                    .min(Comparator.comparingInt(Person::bornTurn).thenComparing(Person::id)).map(Person::id);
+            return pick.filter(p -> !p.equals(from.id())).or(() -> lead);
+        }
+    }
+
+    /** A title held by a player's character passes by the house's law ({@link Passing#next}). */
+    private static void titles(Ctx x, Passing law) {
         Index ix = x.ix;
         for (Holding h : ix.s.holdings()) {
             if (h.holder().isEmpty() || !ix.seated(h.holder().get())) continue;
             Person from = ix.person(h.holder().get());
-            PersonId to = leader.get(from.house());
+            PersonId to = law.next(ix, from).orElse(null);
             if (to == null || to.equals(from.id())) continue;
             x.emit(new HeirSucceeded(x.head(Ctx.sal(20, h.rank()), ix.seat(h), to.v(), h.id().v()), h.id(),
                     Optional.of(from.id()), from.house(), to, from.house(), h.legitimacy(), false, false));

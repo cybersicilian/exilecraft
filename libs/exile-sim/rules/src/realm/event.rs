@@ -267,6 +267,9 @@ pub enum Event {
     HouseJoined { person: PersonId, from: HouseId, to: HouseId },
     /// A players' house makes a free barony of the wild land its seat town stands on.
     Chartered { barony: Holding },
+    /// A character left the game: the seat retires and the person leaves the records as the dead do, with no death
+    /// to tell (#2317). Their titles pass by their house's law in the same season, else by their people's law the next.
+    SeatRetired { seat: Seat },
 }
 
 /// An event and its head.

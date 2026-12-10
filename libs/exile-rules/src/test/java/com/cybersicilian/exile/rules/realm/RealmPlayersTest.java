@@ -34,7 +34,8 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  * Players in the realm records (docs/plans/ck3-layer.md): companies get houses and characters people; joining moves a
  * person, a new leader takes the house's titles, a disbanded company's house ends, a company's seat on wild land is
  * chartered as a free barony, seated people never die of age, a forged claim needs reach (and NPC rulers forge too),
- * and a player's war needs a reason. Every season folds exactly, and records without players read and write as before.
+ * a player's war needs a reason, a named heir takes the titles when their holder leaves the game, and a deleted
+ * character's seat retires. Every season folds exactly, and records without players read and write as before.
  */
 class RealmPlayersTest {
     private static final String A = "00000000-0000-4000-8000-00000000000a";
@@ -115,6 +116,49 @@ class RealmPlayersTest {
         assertEquals(3, count(e3, RealmEvent.HouseJoined.class));
         assertFalse(r.ix().house(h1).living());
         assertEquals(Optional.of(r.person(B)), r.ix().barony(land).orElseThrow().holder(), "titles go with the person");
+    }
+
+    @Test
+    void aNamedHeirTakesTheTitlesWhenTheHolderRetires() {
+        Run r = start();
+        LandId land = wild(r);
+        CompanyView.Law law = CompanyView.Law.HEIR;
+        Optional<String> heir = Optional.of(C);
+        r = r.turn(List.of(new CompanyView("house-1", Optional.of(land), List.of(m(A, true), m(B, false), m(C, false)),
+                law, heir)), List.of(), new ArrayList<>());
+        PersonId a = r.person(A);
+        assertEquals(Optional.of(a), r.ix().barony(land).orElseThrow().holder(), "the leader holds the charter");
+        r = r.turn(List.of(new CompanyView("house-1", Optional.of(land), List.of(m(A, false), m(B, true), m(C, false)),
+                law, heir)), List.of(), new ArrayList<>());
+        assertEquals(Optional.of(a), r.ix().barony(land).orElseThrow().holder(),
+                "under an heir law the titles stay with their holder when the lead changes");
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(List.of(new CompanyView("house-1", Optional.of(land), List.of(m(B, true), m(C, false)), law, heir)),
+                List.of(), e);
+        assertEquals(1, count(e, RealmEvent.SeatRetired.class), "the deleted character's seat retires");
+        assertEquals(Optional.of(r.person(C)), r.ix().barony(land).orElseThrow().holder(), "the named heir takes them");
+        assertFalse(r.ix().person(a).alive(), "the retired person leaves the records");
+        assertTrue(r.s().seats().stream().noneMatch(x -> x.character().equals(A)), "and holds no seat");
+    }
+
+    @Test
+    void aLoneRetiredCharactersTitlesPassByTheirPeoplesLaw() {
+        Run r = start();
+        LandId land = wild(r);
+        r = r.turn(List.of(new CompanyView("c:" + A, Optional.of(land), List.of(m(A, true))),
+                new CompanyView("c:" + B, Optional.empty(), List.of(m(B, true)))), List.of(), new ArrayList<>());
+        PersonId a = r.person(A);
+        HouseId h = r.house("c:" + A);
+        assertEquals(Optional.of(a), r.ix().barony(land).orElseThrow().holder());
+        List<RealmEvent> e = new ArrayList<>();
+        List<CompanyView> rest = List.of(new CompanyView("c:" + B, Optional.empty(), List.of(m(B, true))));
+        r = r.turn(rest, List.of(), e);
+        assertEquals(1, count(e, RealmEvent.SeatRetired.class));
+        assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.HouseEnded he && he.house().equals(h)),
+                "a company that is gone ends its house");
+        r = r.turn(rest, List.of(), new ArrayList<>());
+        assertFalse(r.ix().barony(land).map(Holding::holder).orElse(Optional.empty()).equals(Optional.of(a)),
+                "with no one left in the house, the title passes as anyone's does");
     }
 
     @Test

@@ -190,8 +190,9 @@ final class Golden {
 
     /**
      * A <i>court</i> golden (docs/plans/ck3-layer.md): players' companies come into a running history. One house charters
-     * wild land, takes in a lone character, and hands its barony to a new leader; another disbands into lone
-     * characters. Every player house gives an order a season by the dice, the court's own kinds among them: oaths,
+     * wild land, takes in a lone character, hands its barony to a new leader, then takes an heir law (#2317), so its
+     * titles stay with their holder until that character is deleted and the named heir takes them; another disbands into
+     * lone characters, and one of them is deleted too. Every player house gives an order a season by the dice, the court's own kinds among them: oaths,
      * and a seated character open to the matches NPC houses offer.
      */
     private static String court(RealmFixture.Setup f, int before, int turns) {
@@ -229,15 +230,18 @@ final class Golden {
     private static WorldView courtInput(WorldView w, RealmState s, TurnConfig c, Geo geo, int i, LandId wild,
                                         LandId held) {
         List<CompanyView> companies = new ArrayList<>();
-        List<CompanyView.Member> first = new ArrayList<>(List.of(member(1, i < 40), member(2, i >= 40)));
+        List<CompanyView.Member> first = new ArrayList<>(List.of(member(2, i >= 40)));
+        if (i < 120) first.add(0, member(1, i < 40));
         if (i >= 20) first.add(member(3, false));
-        companies.add(new CompanyView("house-1", Optional.of(wild), first));
+        boolean heir = i >= 30;
+        companies.add(new CompanyView("house-1", Optional.of(wild), first,
+                heir ? CompanyView.Law.HEIR : CompanyView.Law.LEADER, heir ? Optional.of(who(3)) : Optional.empty()));
         if (i < 20) companies.add(new CompanyView("c:" + who(3), Optional.empty(), List.of(member(3, true))));
         if (i < 100) {
             companies.add(new CompanyView("house-2", Optional.of(held), List.of(member(4, i < 60), member(5, i >= 60))));
         } else {
             companies.add(new CompanyView("c:" + who(4), Optional.empty(), List.of(member(4, true))));
-            companies.add(new CompanyView("c:" + who(5), Optional.empty(), List.of(member(5, true))));
+            if (i < 140) companies.add(new CompanyView("c:" + who(5), Optional.empty(), List.of(member(5, true))));
         }
         companies.sort(java.util.Comparator.comparing(CompanyView::company));
         long seed = c.seed();

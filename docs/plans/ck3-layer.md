@@ -21,7 +21,7 @@ in play calls it. **None** = not built.
 | Joining a house | Companies in Exile Core (party and house, docs/companies.md) | Run (game only) | The realm never heard of them. **Built in the rules**: the report of companies; nothing in play sends it yet (C1) |
 | Titles | Barony, duchy, kingdom; de jure map, elevation, usurpation, charters (`chartered` flag) | Run, Sim | A player house got land only in fixtures. **Built in the rules**: a company's seat town on wild land is chartered as a free barony. **Built** (C3): a landless company that SWEARs to the realm its seat town stands in is granted the barony under the town when the ruler holds it directly and it is not the realm's seat (`Why.GRANTED`). A grant to a seated person of standing (Champion, R8) is not built: the turn does not hear standing ([#1426](https://github.com/cybersicilian/exilecraft/issues/1426)) |
 | Claims | Blood, marriage, lost, de jure; NPC wars press them | Sim | A player's DECLARE was a claim war on anything, with no claim. **Fixed**: it needs a claim (or, in reach, a conquering people's or hated neighbour's land), as an NPC's does. **Built**: FABRICATE, a forged claim in reach; NPC rulers who are crafty or ambitious forge by the same rule (C4, `step/Claims`) |
-| Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). A player house's own law and a named heir are not built (C10) |
+| Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). **Built** (C10): a player house's own law (LEADER, HEIR, ELDEST) and a named heir, reported with its company; a deleted character's seat retires |
 | Wars | Casus, allies, sieges, peace terms, truces | Sim; sieges near players Run | Nothing in play sends a DECLARE (C2) |
 | Marriage | Matchmaking by score; MARRY order picks a spouse for the player house's heir | Sim | **Built** (C5): a player house's seated characters seek matches too; ACCEPT (target the house's own person) takes the best match NPC houses offer, MARRY names one; the NPC spouse holds no title, is no heir, and joins the player house; claims both ways (the player house's on the spouse's parent's title). The letter that shows the offer is C2's ([#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
 | Schemes | NPC murder and theft plots from a grudge, a claim or an heirloom; found, strike, secret; a plot on a player house signs a season ahead | Sim | Players could not plot. **Built**: SCHEME (murder) and STEAL (theft) with the motives an NPC needs. Other kinds (sway, befriend, abduct, expose) are not built (C8); staging a strike in play is not built (C9) |
@@ -48,8 +48,8 @@ Rules first, as the realm plan does: it runs in the turn with golden parity, and
 | Events | `CompanyRaised`, `PlayerSeated`, `HouseJoined`, `Chartered` | `event.rs`, `ledger.rs` | Folded by the ledger like every other |
 | Tests | `RealmPlayersTest` (3); golden `court_40` | `tests/golden.rs` holds `court_40` | Join, charter, leader change, disbanding, ageless seats, codec round trip, forged claims and reasons for war; the court golden holds the Rust to the Java event by event |
 
-Limits: nothing in play reports companies or sends orders (C1, C2). A character deleted in the game stays seated (C10). A
-player's plot strikes off-screen by the dice, as an NPC's does (C9).
+Limits: nothing in play sends orders (C2). A player's plot strikes off-screen by the dice, as an NPC's does (C9). The game
+does not yet let a house pick its law or heir: Legends reports every company with the default law (C10 follow-up).
 
 ## Next slices (riskiest first)
 
@@ -93,6 +93,14 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   comes into the player house (HouseJoined after Married), so only an NPC house's untitled non-heirs are offered:
   marriage alone never hands a player house a realm. The NPC house gains a marriage claim on the player's title; the
   player house gains one on the spouse's parent's title (father's first). Court golden orders now include ACCEPT.
+- **A house's law and heir; leaving the game** (C10, #2317, 2026-12-09): the game reports a law and a named heir with
+  each company (`CompanyView.law`, `.heir`; absent reads as LEADER and none). LEADER keeps the old rule (titles follow
+  the leader). HEIR and ELDEST keep titles with their holder until that character is gone (retired, dead, or in
+  another house), then pass them to the named heir, or the member longest in the records, else the leader. A seated
+  character in no reported company (when the report names any) has left the game: `SeatRetired` drops the seat and
+  marks the person gone as the dead are, without a death to tell, so no cause of death is made up. Retirement is read
+  from the report, as disbanding is, so the game needs no deletion hook; titles left with no one in the house pass by
+  the people's law the next season, as any dead holder's do.
 - **Every house forges** (C4, 2026-12-09): a crafty or ambitious NPC ruler forges a claim on a barony of another realm
   in reach of its seat on 4% of seasons, with the gap, the quarter chance of being found and the grudge a player's
   FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with

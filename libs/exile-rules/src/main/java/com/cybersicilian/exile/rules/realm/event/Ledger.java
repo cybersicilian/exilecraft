@@ -235,6 +235,10 @@ public final class Ledger {
             }
             case HouseJoined j -> person(j.person(), p -> p.inHouse(j.to()));
             case Chartered c -> put(c.barony());
+            case SeatRetired r -> {
+                seats.remove(r.seat().character());
+                person(r.seat().person(), p -> p.alive() ? p.died(turn) : p);
+            }
         }
     }
 

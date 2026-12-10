@@ -1,7 +1,8 @@
 //! The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season;
 //! this step gives each a house and each character a person in it, moves characters who changed company, hands a
 //! house's titles to its leader, ends houses whose company disbanded, and charters a free barony on wild land where a
-//! company's seat town stands. Then it reads the orders only players give: fabricate a claim, scheme a murder, steal an
+//! company's seat town stands. Titles pass by the house's law (to its leader, or to a named heir or its eldest when the
+//! holder is gone), and the seats of characters who left the game retire (#2317). Then it reads the orders only players give: fabricate a claim, scheme a murder, steal an
 //! heirloom, each with the motives an NPC's plot needs, and swear an oath. It runs last, so in a world without players
 //! no other step's salt or ids move.
 
@@ -12,7 +13,7 @@ use crate::realm::event::{Cause, Event, Why};
 use crate::realm::ids::{ArtifactId, CultureId, HoldingId, HouseId, LandId, PersonId, PlotId};
 use crate::realm::index::Index;
 use crate::realm::model::{CompanyHouse, Holding, House, Method, Motive, Person, Plot, PlotKind, Rank, Seat};
-use crate::realm::world::{CompanyView, OrderKind};
+use crate::realm::world::{CompanyLaw, CompanyView, OrderKind};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A character comes into the records this many seasons past coming of age.
@@ -32,6 +33,7 @@ pub fn run(x: &mut Ctx) {
     let mut cultures: BTreeMap<HouseId, CultureId> = BTreeMap::new();
     let mut leader: BTreeMap<HouseId, PersonId> = BTreeMap::new();
     let mut seats: BTreeMap<HouseId, LandId> = BTreeMap::new();
+    let mut pass = Passing::default();
     let mut raised: Vec<CompanyHouse> = vec![];
     for cv in &ix.w.companies {
         if cv.members.is_empty() || house.contains_key(&cv.company) {
@@ -58,6 +60,7 @@ pub fn run(x: &mut Ctx) {
     let mut done: BTreeSet<&str> = BTreeSet::new();
     for cv in &ix.w.companies {
         let Some(&to) = house.get(&cv.company) else { continue };
+        pass.laws.insert(to, cv.law);
         if let Some(l) = cv.seat {
             seats.insert(to, l);
         }
@@ -99,12 +102,27 @@ pub fn run(x: &mut Ctx) {
                     p
                 }
             };
+            pass.roster.entry(to).or_default().push(p);
+            pass.now.insert(p, to);
+            if cv.heir.as_deref() == Some(m.character.as_str()) {
+                pass.heirs.insert(to, p);
+            }
             if m.leader || !leader.contains_key(&to) {
                 leader.insert(to, p);
             }
         }
     }
-    titles(x, &leader);
+    let retiring: Vec<Seat> = match ix.w.companies.is_empty() {
+        true => vec![],
+        false => ix.s.seats.values().filter(|s| !done.contains(s.character.as_str())).cloned().collect(),
+    };
+    pass.gone = retiring.iter().map(|s| s.person).collect();
+    pass.leader = leader.clone();
+    titles(x, &pass);
+    for seat in retiring {
+        let head = x.head(10, LandId::NONE, &[], &[seat.person.l()]);
+        x.emit(head, Event::SeatRetired { seat });
+    }
     if !ix.w.companies.is_empty() {
         let reported: BTreeSet<&str> = ix.w.companies.iter().map(|c| c.company.as_str()).collect();
         for c in ix.s.companies.values() {
@@ -129,13 +147,49 @@ fn culture(ix: &Index, cv: &CompanyView) -> CultureId {
     pick.id.clone()
 }
 
-/// A title held by a player's character who no longer leads its house goes to the house's leader.
-fn titles(x: &mut Ctx, leader: &BTreeMap<HouseId, PersonId>) {
+/// This season's players' houses as reported: each house's leader, law, named heir (a member), seated members in report
+/// order, and where each seated person now stands; `gone` are the seats retiring (#2317).
+#[derive(Default)]
+struct Passing {
+    leader: BTreeMap<HouseId, PersonId>,
+    laws: BTreeMap<HouseId, CompanyLaw>,
+    heirs: BTreeMap<HouseId, PersonId>,
+    roster: BTreeMap<HouseId, Vec<PersonId>>,
+    now: BTreeMap<PersonId, HouseId>,
+    gone: BTreeSet<PersonId>,
+}
+
+impl Passing {
+    /// Who takes a title `from` holds, by the law of the house the holder was in: under Leader the leader (whenever
+    /// the lead changes); under Heir and Eldest, only once the holder is gone (retired, dead or in another house), the
+    /// named heir or the member longest in the records, else the leader.
+    fn next(&self, ix: &Index, from: &Person) -> Option<PersonId> {
+        let h = from.house;
+        let law = self.laws.get(&h).copied().unwrap_or_default();
+        let lead = self.leader.get(&h).copied();
+        if law == CompanyLaw::Leader {
+            return lead;
+        }
+        let left = self.gone.contains(&from.id) || !from.alive() || self.now.get(&from.id) != Some(&h);
+        if !left {
+            return None;
+        }
+        let pick = match law {
+            CompanyLaw::Heir => self.heirs.get(&h).copied(),
+            _ => self.roster.get(&h).into_iter().flatten().filter_map(|p| ix.person(*p)).filter(|p| p.alive())
+                .min_by_key(|p| (p.born_turn, p.id)).map(|p| p.id),
+        };
+        pick.filter(|p| *p != from.id).or(lead)
+    }
+}
+
+/// A title held by a player's character passes by the house's law (`Passing::next`).
+fn titles(x: &mut Ctx, law: &Passing) {
     let ix = x.ix;
     for h in ix.s.holdings.values() {
         let Some(holder) = h.holder.filter(|p| ix.seated(*p)) else { continue };
         let Some(from) = ix.person(holder) else { continue };
-        let Some(&to) = leader.get(&from.house) else { continue };
+        let Some(to) = law.next(ix, from) else { continue };
         if to == from.id {
             continue;
         }

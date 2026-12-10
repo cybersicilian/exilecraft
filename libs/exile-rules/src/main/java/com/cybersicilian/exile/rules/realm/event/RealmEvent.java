@@ -209,4 +209,11 @@ public sealed interface RealmEvent {
 
     /** A players' house makes a free barony of the wild land its seat town stands on. */
     record Chartered(Head head, Holding barony) implements RealmEvent {}
+
+    /**
+     * A character left the game (deleted, or gone from every company the game reports): the seat retires and the
+     * person leaves the records as the dead do, without a death to tell (#2317). Their titles pass by their house's law
+     * in the same season (a {@code HeirSucceeded} before this), else by their people's law the next.
+     */
+    record SeatRetired(Head head, Seat seat) implements RealmEvent {}
 }
