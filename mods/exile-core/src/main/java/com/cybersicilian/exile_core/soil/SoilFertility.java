@@ -88,6 +88,18 @@ public final class SoilFertility {
                 .orElse(1.0);
     }
 
+    /**
+     * The odds a growth stage of {@code crop} goes ahead on the soil at {@code pos}: its limiting nutrient against the
+     * soil's comfort level (#2604) times its pH (#979); 1 where the table names no soil. Crops roll it each stage; the
+     * seed drill reads it before it sows (#912).
+     */
+    public static double cropOdds(ServerLevel level, BlockPos pos, BlockState crop) {
+        Optional<SoilTable.Soil> soil = SoilTable.INSTANCE.soil(level.getBlockState(pos));
+        if (soil.isEmpty()) return 1.0;
+        return nutrients(level, pos, soil.get()).growthOdds(SoilTable.INSTANCE.demand(crop), soil.get().comfortLevel())
+                * SoilTable.phOdds(ph(level, pos, soil.get()), SoilTable.INSTANCE.phMin(crop));
+    }
+
     /** Sets the soil at {@code pos}; a soil back at its base is forgotten (it reads as base untouched). */
     public static void set(ServerLevel level, BlockPos pos, SoilTable.Soil soil, SoilNutrients n) {
         SoilData data = SoilData.get(level);
@@ -132,12 +144,7 @@ public final class SoilFertility {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
-        BlockPos at = e.getPos().below();
-        Optional<SoilTable.Soil> soil = SoilTable.INSTANCE.soil(level.getBlockState(at));
-        if (soil.isEmpty()) return;
-        SoilNutrients have = nutrients(level, at, soil.get());
-        double odds = have.growthOdds(SoilTable.INSTANCE.demand(e.getState()), soil.get().comfortLevel())
-                * SoilTable.phOdds(ph(level, at, soil.get()), SoilTable.INSTANCE.phMin(e.getState()));
+        double odds = cropOdds(level, e.getPos().below(), e.getState());
         if (odds < 1 && level.random.nextDouble() >= odds) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
     }
 

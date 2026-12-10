@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.astikor;
 
+import com.cybersicilian.exile_core.body.Needs;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.vehicle.HoldMenu;
 import com.cybersicilian.exile_core.vehicle.Loads;
 import com.cybersicilian.exile_core.vehicle.VehicleKind;
@@ -19,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The goods carts' holds (wheelbarrow, hand cart, supply cart), limited Eco's way by {@link VehicleKind}'s slots and
  * weight: the hold menu, what automation may put in, the synced load the renderer piles up, and the drag a load puts
- * on whoever draws it. Astikor's containers are bigger (27 and 54); slots past the kind's count stay shut, and what
+ * on whoever draws it: slower, and for a person, calories for every block hauled (#912). Astikor's containers are bigger (27 and 54); slots past the kind's count stay shut, and what
  * an older cart still holds there is set down beside it when the hold is opened.
  */
 public final class CargoHolds {
@@ -28,6 +30,10 @@ public final class CargoHolds {
     private static final double DRAG_FITTED = 0.3;
     /** ...and a person between the shafts of a cart built for a draft animal. */
     private static final double DRAG_MISFIT = 0.6;
+    /** Calories a person spends hauling a full hold one block with a barrow or hand cart; a part load costs its share. */
+    private static final double HAUL_FITTED = 0.5;
+    /** ...and between the shafts of a cart built for a draft animal. */
+    private static final double HAUL_MISFIT = 1.0;
 
     private CargoHolds() {}
 
@@ -74,6 +80,23 @@ public final class CargoHolds {
         if (kind == null || !(cart instanceof CartLoad load) || load.exile$load() <= 0.0F) return;
         double per = drawer instanceof Player && !kind.byHand ? DRAG_MISFIT : DRAG_FITTED;
         speed.addTransientModifier(new AttributeModifier(DRAG, -per * load.exile$load(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    }
+
+    /** The calories {@code blocks} of hauling cost a person: by the share of the hold loaded, double in a draft cart's shafts. */
+    public static double haulCost(VehicleKind kind, float load, double blocks) {
+        return Math.max(0, blocks) * Math.max(0, load) * (kind.byHand ? HAUL_FITTED : HAUL_MISFIT);
+    }
+
+    /**
+     * Charges {@code player}, drawing {@code cart}, for {@code blocks} hauled (the cart's own tick sums the ground it
+     * covers, mixin/compat/astikor/DrawnPullMixin). An empty hold costs nothing past walking. Returns what was spent.
+     */
+    public static double haul(ServerPlayer player, AbstractDrawnEntity cart, double blocks) {
+        if (blocks <= 0 || player.isCreative() || player.isSpectator() || Needs.off(player)) return 0;
+        VehicleKind kind = kind(cart).orElse(null);
+        if (kind == null || !(cart instanceof CartLoad load)) return 0;
+        double cost = haulCost(kind, load.exile$load(), blocks);
+        return cost <= 0 ? 0 : ExileXp.of(player).calories().drain(cost);
     }
 
     /** Takes the drag off a drawer that let go. */

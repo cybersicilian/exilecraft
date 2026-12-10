@@ -11,6 +11,7 @@
     "astikor.DrawnPullMixin",
     "astikor.DrawnInventoryAccess",
     "astikor.HoldOpenMixin",
+    "astikor.SeedDrillSoilMixin",
     "computercraft.TurtleToolDamageMixin",
     "computercraft.FsApiMixin",
     "pack.BackpackOpenPayloadMixin",
