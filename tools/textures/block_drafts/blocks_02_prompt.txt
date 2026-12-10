@@ -1,0 +1,21 @@
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself. One square 1024x1024 image. 5 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 coal pebbles: grey river stone densely flecked all over with black coal chips.
+2 copper pebbles: grey river stone densely flecked all over with orange copper grains.
+3 iron pebbles: grey river stone densely flecked all over with tan-beige iron grains.
+4 zinc pebbles: grey river stone densely flecked all over with pale blue-white zinc grains.
+5 tin pebbles: grey river stone densely flecked all over with bright silver tin grains.
+6 emerald pebbles: grey river stone densely flecked all over with bright green emerald grains.
+7 reprocessing machine side: grey steel panels with vertical pipes, rivets and a small round green-lit window.
+8 reprocessing machine top: grey steel top plate with a square vent grille and pipe stubs.
+9 waste drum side: a yellow steel drum side with two dark ribs and a black radiation trefoil in the middle.
+10 waste drum top: a round yellow drum lid seen from above with a bung cap, dark steel round it.
+11 thermoelectric generator side: dark steel body with vertical cooling fins and a small orange glowing slit.
+12 thermoelectric generator top: dark steel top with a round orange glowing core cap and bolts.
+13 graphite pile side: stacked dark grey graphite blocks with thin joints.
+14 graphite channel empty: dark grey graphite with an empty round black hole in the middle.
+15 graphite channel fuel: dark grey graphite with a round hole holding a dull green-grey fuel slug.
+16 graphite channel bred: dark grey graphite with a round hole holding a glowing orange slug.
+17 graphite channel source: dark grey graphite with a round hole holding a bright pale-blue glowing slug.
+18 graphite channel control: dark grey graphite with a round hole holding a black rod end with a silver cap.

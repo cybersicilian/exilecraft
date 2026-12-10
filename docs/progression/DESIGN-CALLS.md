@@ -11984,3 +11984,10 @@ The `minecraft:villages` set is already at frequency zero (#2698); Commons settl
 - **Jerky:** keep TF's one-way meat drying (no salt). Salted meat is a later cured-meat step, not jerky.
 - **One salt:** `exile_core:sea_salt` is already only the fallback when ChemLib is absent (its recipe is conditioned on that, the salt pan yields ChemLib salt). Kept as the fallback; not removed, to spare existing worlds.
 - Still open: rack-XP hook, cooking-pot verb, cellar climate and sealed jar, `CampWeather` on Core climate (#21, #101).
+
+## The RBMK fuel crane runs free (2026-12-10, agent default, #3190)
+
+The plan (docs/plans/hbm-port.md § 2.1) has the crane draw electricity, but the HBM port has no energy grid and Exile
+Core fills no power seam for it, so `hbm:rbmk_crane` moves rods with no power. Why: a seam for one block would be a grid
+of its own; the RBMK's own power is the open question, and the crane follows whatever it settles. Its art is its own
+(top rails and hazard girder, `tools/textures/block_faces.py`).
