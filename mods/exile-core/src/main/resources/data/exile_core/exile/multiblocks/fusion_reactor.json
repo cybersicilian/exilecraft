@@ -1,0 +1,48 @@
+{
+  "_comment": "The fusion reactor (#2342; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the second power road beside CelesTech's star power (rule 13); Oritech keeps fission at Act 8. A torus: a 5x5 ring of iron frame (F) round an open core, with the laser port (L, the controller) at the front, where an Enderic Laser aims its beam (the formed master is in #oritech:laser_powered, compat/FormedBeams), a copper fuel port (T) on the west side, against which a formed daylight breeder stands, and a redstone power port (O) on the east side, which gives FE to whatever touches it (cables, batteries). Ignition spends properties.fusion_reactor.ignite_fe of beam charge; lit, the plasma burns one tritium unit drawn from the breeder at the fuel port every burn_ticks and makes fe_per_tick; with no tritium the plasma goes out and must be lit again (power/fusion/FusionReactor). Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "L",
+  "layers": [
+    [
+      "FFFFF",
+      "F   F",
+      "T   O",
+      "F   F",
+      "FFLFF"
+    ]
+  ],
+  "keys": {
+    "F": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron"
+    ],
+    "L": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron"
+    ],
+    "T": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ],
+    "O": "minecraft:redstone_block"
+  },
+  "form": {
+    "parts": {
+      "F": "frame",
+      "L": "laser_port",
+      "T": "fuel_port",
+      "O": "power_port"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  },
+  "properties": {
+    "fusion_reactor": {
+      "ignite_fe": 614400,
+      "burn_ticks": 600,
+      "fe_per_tick": 8192,
+      "buffer_ticks": 100
+    }
+  }
+}

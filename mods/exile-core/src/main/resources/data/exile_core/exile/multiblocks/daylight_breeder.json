@@ -1,0 +1,43 @@
+{
+  "_comment": "The daylight breeder (#2342; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the fusion reactor's fuel. A lithium blanket (B, the controller, copper) between two iron frame blocks (F), under three glass collectors (G) that must see the sky. Lithium (#c:dusts/lithium, #c:ingots/lithium) loads on the blanket; while the local sun is up over the collectors (docs/sky.md, #1688: the place's own sun, so the latitude and season set the fuel rate) and the sky over them is open, it breeds one unit of tritium from one lithium every properties.daylight_breeder.breed_ticks. The tritium stays in the breeder until a fusion reactor whose fuel port it touches draws it (power/fusion/DaylightBreeder). Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "B",
+  "layers": [
+    [
+      "FBF"
+    ],
+    [
+      "GGG"
+    ]
+  ],
+  "keys": {
+    "B": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ],
+    "F": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron"
+    ],
+    "G": [
+      "minecraft:glass",
+      "#c:glass_blocks"
+    ]
+  },
+  "form": {
+    "parts": {
+      "B": "blanket",
+      "F": "frame",
+      "G": "collector"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  },
+  "properties": {
+    "daylight_breeder": {
+      "breed_ticks": 1200,
+      "tritium_cap": 64
+    }
+  }
+}

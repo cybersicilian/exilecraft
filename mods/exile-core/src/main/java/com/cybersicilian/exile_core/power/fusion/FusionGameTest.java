@@ -1,0 +1,114 @@
+package com.cybersicilian.exile_core.power.fusion;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The fusion road's done criteria (#2342), one machine at a time (the GameTest frame builds one pattern):
+ * <ul>
+ *   <li>The daylight breeder forms from its own file; a stone block doesn't load on the blanket, lithium does; one
+ *       breeding turns one lithium into one tritium, which {@link DaylightBreeder#draw} hands out once; breaking a
+ *       collector unforms it and drops the lithium left. Skipped with a log line where no item is in
+ *       {@code #c:dusts/lithium} or {@code #c:ingots/lithium}.</li>
+ *   <li>The fusion reactor forms; with no beam charge it won't light ({@link Why#MISSING}); with the ignition's charge
+ *       but no breeder at the fuel port it still won't, and the charge is kept; unlit it makes nothing. With the charge
+ *       and tritium (a stand-in {@link FusionReactor.Fuel}, since the frame builds one pattern) it lights, spends the
+ *       charge, burns a unit and makes power, and goes out when the tritium is gone; breaking the frame unforms it.</li>
+ * </ul>
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class FusionGameTest {
+    private FusionGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "fusion", timeoutTicks = 100)
+    public static void aDaylightBreederTurnsLithiumIntoTritium(GameTestHelper h) {
+        Optional<Item> lithium = first();
+        if (!FormGameTest.placeable(DaylightBreeder.ID) || lithium.isEmpty()) {
+            ExileCore.LOGGER.warn("Daylight breeder GameTest skipped: not placeable here, or no lithium item");
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        FormGameTest.Frame f = FormGameTest.build(h, DaylightBreeder.ID, FormGameTest.hammer());
+        try {
+            h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "the breeder didn't form");
+            BlockPos controller = h.absolutePos(f.controller());
+            if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity m)) throw new AssertionError("no master at the blanket");
+            h.assertTrue(DaylightBreeder.load(m, DaylightBreeder.stock(m), new ItemStack(Items.STONE, 2)) == 0, "the blanket takes no stone");
+            h.assertTrue(DaylightBreeder.load(m, DaylightBreeder.stock(m), new ItemStack(lithium.get(), 3)) == 3, "lithium loads on the blanket");
+            h.assertTrue(DaylightBreeder.breed(m), "one breeding with lithium on the blanket");
+            h.assertTrue(DaylightBreeder.tritium(m) == 1, "one lithium bred one tritium: " + DaylightBreeder.tritium(m));
+            h.assertTrue(DaylightBreeder.draw(m, 5) == 1 && DaylightBreeder.draw(m, 1) == 0, "the tritium is drawn once");
+            level.destroyBlock(controller.above(), false);
+            h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a collector unforms the breeder");
+            h.succeed();
+        } finally {
+            FormGameTest.clear(h, f);
+        }
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "fusion", timeoutTicks = 100)
+    public static void aFusionReactorNeedsTheBeamAndTritiumToLight(GameTestHelper h) {
+        if (!FormGameTest.placeable(FusionReactor.ID)) {
+            ExileCore.LOGGER.warn("Fusion reactor GameTest skipped: {} not placeable here", FusionReactor.ID);
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        FormGameTest.Frame f = FormGameTest.build(h, FusionReactor.ID, FormGameTest.hammer());
+        try {
+            h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "the reactor didn't form");
+            BlockPos controller = h.absolutePos(f.controller());
+            if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity m)) throw new AssertionError("no master at the laser port");
+            int[] tritium = {2};
+            FusionReactor.Fuel fuel = new FusionReactor.Fuel() {
+                @Override public int held() { return tritium[0]; }
+
+                @Override public int draw(int n) { int got = Math.min(n, tritium[0]); tritium[0] -= got; return got; }
+            };
+            h.assertTrue(FusionReactor.cannotIgnite(m, fuel).equals(Optional.of(Why.MISSING)), "no beam charge, no ignition");
+            BeamCharge.fill(m, FusionReactor.igniteFe(), 2L * FusionReactor.igniteFe());
+            h.assertFalse(FusionReactor.ignite(m, FusionReactor.fuel(m)), "no breeder at the fuel port, no ignition");
+            h.assertTrue(BeamCharge.get(m) >= FusionReactor.igniteFe(), "a failed ignition keeps the charge");
+            h.assertTrue(FusionReactor.burn(m, 20, fuel) == 0, "unlit, the reactor makes nothing");
+            h.assertTrue(FusionReactor.ignite(m, fuel) && FusionReactor.lit(m), "the beam's charge and tritium light the plasma");
+            h.assertTrue(BeamCharge.get(m) < FusionReactor.igniteFe(), "the ignition spent the charge");
+            h.assertTrue(FusionReactor.burn(m, 20, fuel) == 20L * FusionReactor.fePerTick() && tritium[0] == 1, "lit, it burns a unit and makes power");
+            FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);   // spends the rest of the first unit and draws the second
+            FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
+            FusionReactor.burn(m, 1, fuel);
+            h.assertTrue(tritium[0] == 0 && !FusionReactor.lit(m), "with the tritium gone the plasma goes out");
+            level.destroyBlock(controller.west(), false);
+            h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the frame unforms the reactor");
+            h.succeed();
+        } finally {
+            FormGameTest.clear(h, f);
+        }
+    }
+
+    private static Optional<Item> first() {
+        for (var tag : new net.minecraft.tags.TagKey[] {DaylightBreeder.LITHIUM_DUST, DaylightBreeder.LITHIUM_INGOT}) {
+            @SuppressWarnings("unchecked") var key = (net.minecraft.tags.TagKey<Item>) tag;
+            Optional<Item> i = BuiltInRegistries.ITEM.getTag(key).flatMap(s -> s.stream().findFirst()).map(x -> x.value());
+            if (i.isPresent()) return i;
+        }
+        return Optional.empty();
+    }
+}

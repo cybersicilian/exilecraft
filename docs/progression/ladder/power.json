@@ -188,7 +188,23 @@
         "celestech:stellar"
       ],
       "status": "built",
-      "notes": "Starlight crystals are stardust's richest source for the condenser and a pulsing crystal seeds the Cepheid variable's nebula core; both are space finds, never made. Helium and iridium (CelesTech) still have no role row of their own (C9)."
+      "notes": "Starlight crystals are stardust's richest source for the condenser and a pulsing crystal seeds the Cepheid variable's nebula core; both are space finds, never made. Helium and iridium (CelesTech) still have no role row of their own (C9).",
+      "also": [
+        {
+          "verb": "Ignite and hold a plasma: the fusion reactor's laser port takes an Enderic Laser's charge to light it, and lit it burns tritium that a daylight breeder breeds from lithium while the local sun is up, so the place's latitude and season set the fuel rate.",
+          "materials": [
+            "lithium"
+          ],
+          "gate": "Second Starfall (Act 9); the Enderic Laser (Act 7)",
+          "by": [
+            "exile_core:fusion_reactor",
+            "exile_core:daylight_breeder"
+          ],
+          "status": "designed",
+          "issue": "#2342",
+          "notes": "Written, not compiled (power/fusion). The second Act 9 power road beside CelesTech's star power (rule 13); Oritech keeps fission at Act 8."
+        }
+      ]
     },
     "10": {
       "verb": "Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input.",
