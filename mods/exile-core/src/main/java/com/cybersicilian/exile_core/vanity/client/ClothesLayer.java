@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -94,6 +95,15 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
         Shapes.garment(shape, d.fit(), look, slim, LookKit.around(LookKit.garment(shape), on))
                 .ifPresent(mesh -> mesh.draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(look, null))),
                         model, age, Math.min(walk, 1), false, light, OverlayTexture.NO_OVERLAY));
+    }
+
+    /**
+     * The layers a garment's texture is baked from, or empty when the stack is not one drawn on a body wearing {@code on}:
+     * what a figure prepares before it draws (SleeperSkins#prepared, #3075).
+     */
+    public static Optional<Layers> layers(ItemStack stack, boolean slim, List<LookKit.Worn> on) {
+        if (!(stack.getItem() instanceof ClothesItem item) || bare(item) && Legless.of(on)) return Optional.empty();
+        return Optional.of(DRESSED.computeIfAbsent(new Key(item, item.colour(stack), item.second(stack), slim), ClothesLayer::dress).look());
     }
 
     /** Whether what a head place shows hides the crown of the head, and the hair standing on it. */

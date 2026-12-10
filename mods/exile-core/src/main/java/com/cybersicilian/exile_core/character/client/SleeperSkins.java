@@ -6,8 +6,10 @@ import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.CharacterData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.look.client.LookBaker;
+import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +17,7 @@ import java.util.Optional;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -54,9 +57,20 @@ public final class SleeperSkins {
         return layers(look).map(l -> LookBaker.texture(l, fallback));
     }
 
-    /** Whether a look can be drawn this frame without overrunning the frame's bakes ({@link LookBaker#ready}). */
-    static boolean ready(Appearance look) {
-        return layers(look).map(LookBaker::ready).orElse(true);
+    /**
+     * Whether everything a figure of {@code look} in {@code clothes} draws is baked: the body over the account skin
+     * {@code own}, each feature box's texture and each garment's. Whatever isn't is started off the render thread
+     * ({@link LookBaker#prepare}), every one at once, so a figure waits one painting, not a chain; until then the caller
+     * keeps what it drew or a placeholder (#3075). {@code urgent} for the figure in front, not the cells.
+     */
+    static boolean prepared(Appearance look, PlayerSkin own, Collection<ItemStack> clothes, boolean urgent) {
+        Optional<Layers> body = layers(look);
+        boolean ready = body.map(l -> LookBaker.prepare(l, own.texture(), urgent)).orElse(true);
+        boolean slim = body.isPresent() ? look.slender() : own.model() == PlayerSkin.Model.SLIM;
+        List<LookKit.Worn> shapes = body.isPresent() ? shapes(look) : List.of();   // as Figure's body wears them
+        for (LookKit.Worn w : shapes) ready &= LookBaker.prepare(w.layers(), null, urgent);
+        for (ItemStack s : clothes) ready &= ClothesLayer.layers(s, slim, shapes).map(l -> LookBaker.prepare(l, null, urgent)).orElse(true);
+        return ready;
     }
 
     /** What a built look's texture is baked to, or empty likewise. */

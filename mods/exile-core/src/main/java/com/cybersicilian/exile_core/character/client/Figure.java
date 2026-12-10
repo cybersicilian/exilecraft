@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character.client;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.LookKit;
+import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.WornMesh;
 import com.cybersicilian.exile_core.mixin.character.PlayerInfoAccessor;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
@@ -38,6 +39,10 @@ import org.jetbrains.annotations.Nullable;
  * the built look (or the account's own skin) and the clothes picked, at its species' height, breathing, its head
  * following the pointer. Dragging turns it. Drawn as the inventory draws the player, but from the model alone, so
  * nothing the awake body wears or holds shows on a new sleeper. The Look page's cells are small ones ({@link #cell}).
+ *
+ * <p>Nothing here bakes a look on the render thread: the figure and each cell first ask that all they wear be baked
+ * ({@link SleeperSkins#prepared}), which paints what isn't on a preparer thread. Until it is, the figure keeps the last
+ * one it drew whole (or the dotted slot on its first frame) and a cell its dotted slot (#3075).
  */
 final class Figure {
     /** Blocks from the feet to the top of the head of a Human (the player model at the player renderer's scale). */
@@ -47,9 +52,15 @@ final class Figure {
     float yaw = -20;
     /** Each species' picture. */
     private static final Map<String, Appearance> PORTRAITS = new HashMap<>();
-    /** The look last drawn and its overlays as a mesh. */
-    private Appearance meshed;
+    /** The look the overlays were cut for, under which resource generation, and its overlays as a mesh. */
+    private @Nullable Appearance meshed;
+    private int meshedGeneration = -1;
     private @Nullable WornMesh overlays;
+    /** What the figure last drew whole: drawn again while a new look or new clothes are still being prepared. */
+    private @Nullable Shown shown;
+
+    /** A figure ready to draw: its look, build, clothes and species scale, and the generation its textures belong to. */
+    private record Shown(Appearance look, Build build, Map<Place, ItemStack> clothes, float scale, int generation) {}
 
     /** A body to draw: its texture and arms, its overlays as a mesh (null for the model's flat ones), and its boxes. */
     private record Body(ResourceLocation texture, boolean slim, @Nullable WornMesh overlays, List<LookKit.Worn> shapes) {}
@@ -77,12 +88,21 @@ final class Figure {
     void render(GuiGraphics g, Appearance look, Build build, Map<Place, ItemStack> clothes, int cx, int feetY, int tall,
                 float scale, int mx, int my, float age) {
         plinth(g, cx, feetY, tall);
-        if (!look.equals(meshed)) {
-            meshed = look;
-            overlays = SleeperSkins.image(look, ownSkin().texture()).map(i -> WornMesh.overlays(i, look.slender())).orElse(null);
+        PlayerSkin own = ownSkin();
+        int generation = LookBaker.generation();
+        if (SleeperSkins.prepared(look, own, clothes.values(), true)) shown = new Shown(look, build, clothes, scale, generation);
+        Shown s = shown;
+        if (s == null || s.generation() != generation) {   // nothing whole yet, or its textures went with a reload
+            Icon.SLOT.draw(g, cx - Icon.SIZE / 2, (int) (feetY - tall * scale / 2) - Icon.SIZE / 2);
+            return;
         }
-        int headY = (int) (feetY - tall * scale * 0.9f);
-        draw(g, body(look, overlays), build, clothes, cx, feetY, tall / HEIGHT * scale, yaw, neck(yaw, mx - cx),
+        if (!s.look().equals(meshed) || meshedGeneration != generation) {
+            meshed = s.look();
+            meshedGeneration = generation;
+            overlays = SleeperSkins.image(s.look(), own.texture()).map(i -> WornMesh.overlays(i, s.look().slender())).orElse(null);
+        }
+        int headY = (int) (feetY - tall * s.scale() * 0.9f);
+        draw(g, body(s.look(), overlays), s.build(), s.clothes(), cx, feetY, tall / HEIGHT * s.scale(), yaw, neck(yaw, mx - cx),
                 Mth.clamp((my - headY) / 90f, -0.5f, 0.5f), age);
     }
 
@@ -145,7 +165,7 @@ final class Figure {
 
     private static void cell(GuiGraphics g, Appearance look, Build build, View v, Map<Place, ItemStack> clothes, int x, int y,
                              int w, int h) {
-        if (!SleeperSkins.ready(look)) {   // baked in a later frame: the dotted slot until then
+        if (!SleeperSkins.prepared(look, ownSkin(), clothes.values(), false)) {   // painted off the render thread: the dotted slot until then
             Icon.SLOT.draw(g, x + (w - Icon.SIZE) / 2, y + (h - Icon.SIZE) / 2);
             return;
         }
