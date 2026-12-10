@@ -29,5 +29,8 @@
     "exile_commons:commons/banker"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {
+    "exile_commons:commons/founding": "town"
+  }
 }

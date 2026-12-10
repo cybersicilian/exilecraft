@@ -27,5 +27,6 @@
     "exile_core:fishing/lava"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

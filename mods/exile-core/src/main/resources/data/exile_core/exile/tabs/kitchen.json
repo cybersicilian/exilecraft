@@ -37,5 +37,6 @@
     "exile_core:kitchen/nutwork"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

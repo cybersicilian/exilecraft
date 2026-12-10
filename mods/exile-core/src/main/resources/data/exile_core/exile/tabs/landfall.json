@@ -125,5 +125,6 @@
     "stockpile": "exile_core:landfall/keep",
     "pottery": "exile_core:landfall/clay",
     "casting": "exile_core:landfall/copper"
-  }
+  },
+  "shared": {}
 }

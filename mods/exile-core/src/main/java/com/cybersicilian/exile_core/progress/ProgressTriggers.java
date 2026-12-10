@@ -114,6 +114,7 @@ public final class ProgressTriggers {
             boolean d = inst.dimension().isEmpty() || Match.any(inst.dimension(), Match.dimension(dim));
             return b && d ? 1 : 0;
         });
+        ProgressGroups.sync(player);
         EARNED.get().check(player);
     }
 
@@ -142,6 +143,7 @@ public final class ProgressTriggers {
         var id = event.getAdvancement().id();
         ProgressTabs.Tab tab = ProgressTabs.INSTANCE.byRoot(id);
         if (tab != null && tab.isAct()) ActCard.reached(player, tab.act());
+        ProgressGroups.earned(player, id);
         if (writeNotes(player, ProgressTabs.INSTANCE.notes(id))) Ledger.noted(player);
         // whatever waited on this one (an `after`, the next act's opening) is checked once the award has settled
         var server = player.server;

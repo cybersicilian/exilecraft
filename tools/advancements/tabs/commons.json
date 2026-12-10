@@ -13,6 +13,7 @@
   ],
   "nodes": {
     "founding": {
+      "shared": "town",
       "after": [
         "exile_core:landfall/roof"
       ],

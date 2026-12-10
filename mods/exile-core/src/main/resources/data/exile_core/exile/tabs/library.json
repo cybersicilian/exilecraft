@@ -19,5 +19,6 @@
     "exile_core:library/augment"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

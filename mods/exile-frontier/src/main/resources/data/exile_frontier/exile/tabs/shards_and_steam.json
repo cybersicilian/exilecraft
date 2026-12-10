@@ -50,5 +50,6 @@
   "notes": {},
   "flags": {
     "steam": "exile_frontier:shards_and_steam/steam"
-  }
+  },
+  "shared": {}
 }
