@@ -400,7 +400,8 @@
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "exile:survey_desk"},
             {"from": "exile_core:skills", "via": "gate", "what": "Exploration 5"},
-            {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"}
+            {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"},
+            {"from": "exile_commons:road_tamper", "via": "hook", "what": "tamped tiles are path blocks, so a tamped road charts at full quality when walked with the charting map (#1465)"}
           ]}
       }
     }

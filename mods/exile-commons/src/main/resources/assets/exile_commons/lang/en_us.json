@@ -26,6 +26,8 @@
   "item.exile_commons.coin_cannon.tip": "Fires beads from your off hand, else your purse's smallest. The gem sets the damage; fired beads are gone",
   "entity.exile_commons.coin_shot": "Bead",
   "item.exile_commons.outpost_deed": "Outpost Deed",
+  "item.exile_commons.road_tamper": "Road Tamper",
+  "item.exile_commons.road_tamper.tip": "Turns the ground you use it on into road, one tile a use, from the stone or gravel you carry (other hand first). Nothing carried: a dirt path",
   "message.exile_commons.no_town_here": "You're not in a town.",
   "message.exile_commons.deposited": "Deposited %s with %s. Your balance there: %s",
   "message.exile_commons.deed.no_town": "No town is close enough to keep this place.",

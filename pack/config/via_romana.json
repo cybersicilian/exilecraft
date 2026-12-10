@@ -11,7 +11,7 @@
   ],
   "path_block_strings": [
     "sandstone", "polished", "cobble", "brick", "smooth", "basalt", "path", "road", "concrete", "pavement", "paving",
-    "flagstone", "glazed", "tile", "_wall", "_fence", "_slab", "_stairs", "_wool", "_carpet", "_plank", "_log", "_wood",
+    "flagstone", "pavers", "glazed", "tile", "_wall", "_fence", "_slab", "_stairs", "_wool", "_carpet", "_plank", "_log", "_wood",
     "_button", "_pressure_plate"
   ]
 }

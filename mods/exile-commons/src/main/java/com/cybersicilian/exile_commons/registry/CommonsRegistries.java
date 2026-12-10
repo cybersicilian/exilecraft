@@ -126,6 +126,10 @@ public final class CommonsRegistries {
     public static final DeferredItem<OutpostDeedItem> OUTPOST_DEED = ITEMS.register("outpost_deed",
             () -> new OutpostDeedItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** The road tamper: turns the ground it is used on into road of the material you carry, one tile a use (#1465). */
+    public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ROAD_TAMPER = ITEMS.register("road_tamper",
+            () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().stacksTo(1).durability(250)));
+
     private CommonsRegistries() {
     }
 
@@ -177,6 +181,7 @@ public final class CommonsRegistries {
             event.accept(MARKET_BOARD_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(ROAD_TAMPER.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(GARNET_BEAD.get());
             event.accept(TOPAZ_BEAD.get());

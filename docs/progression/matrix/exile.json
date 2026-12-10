@@ -268,6 +268,13 @@
           "role": "Chunks stay loaded only when the economy pays for it: the pack's one chunk loader.",
           "takes": [
             {"from": "exile_commons:market", "via": "trade", "what": "upkeep in coins"}
+          ]},
+        "road_tamper": {"name": "The road tamper and the shared road surfaces", "pillar": "move", "act": 0,
+          "role": "Lays road one tile a use from the material you carry (gravel, paving, flagstone, pavers; a dirt path with none), from the same surface table town roads pave from (#1465).",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction XP per tile tamped"},
+            {"from": "mcwpaths", "via": "hook", "what": "Macaw's path, paving and flagstone blocks are the surfaces laid"},
+            {"from": "stoneworks", "via": "hook", "what": "Stoneworks pavers for stone Macaw's has no paving for"}
           ]}
       }
     },

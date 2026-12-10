@@ -11815,3 +11815,28 @@ rising (docs/emergent-dungeons.md § The rising), as defaults Ian can overrule:
 6. **Left behind:** ominous trials (no ominous rising) and the chambers themselves. The breeze stays where Dungeons and
    Taverns places it (Lone Citadel, combat shrines); its bestiary habitat now says so. Our trial-chamber loot overrides
    stay, unused, since other structures' trial spawners may roll the spawner and equipment tables.
+
+## The road tamper lays one tile from what you carry (2026-12-10, Ian's calls and agent defaults, #1465)
+
+Ian, 1 Dec 2026: "Paths should be made with a road stamper tool like from Eco". The Road Tamper (Exile Commons,
+Act 0: two sticks over three cobblestone) turns the ground block it is used on into road.
+
+1. **One tile a use** (Ian): no line tool, preview or grading. Ground is what town roads pave (soil, sand, gravel,
+   paths) or a road already laid, whose old surface drops whole.
+2. **Walk it to chart** (Ian, "Still walk it"): tamping charts nothing; Via Romana's charting map surveys it, as any
+   road. A charted road between two towns already becomes their link (RoadWorks).
+3. **The surface is the material you carry** (agent default, from the issue): the other hand first, then the
+   inventory in slot order, one item a tile; nothing that makes road gives a free dirt path. Gravel, sand, red sand
+   and podzol make Macaw's paths; cobblestones make square paving; cut stones make flagstone; calcite, tuff, basalt,
+   quartz, purpur, prismarine, end stone and nether bricks make Stoneworks pavers. A carried road block lays itself.
+4. **One table** (agent default): `data/exile_commons/exile/road_surfaces/` is read by the tamper and by RoadWorks
+   (town roads pave with the `town` material's road, cobblestone square paving as before). Every road in it is a Via
+   Romana path block; `pavers` joined `path_block_strings` for Stoneworks, and
+   `tools/progression/check_road_surfaces.py` checks the table against the config.
+5. **The shovel's dirt-path click stays** (agent default): it makes the same free surface the tamper makes with
+   nothing carried, every shovel (Tinkers' too) has it, and removing it would only add a step (fewer clicks). The
+   tamper's own job is laying material roads.
+6. **No planks** (agent default): planks are carried in stacks for building, so a plank boardwalk would eat them by
+   surprise; plank paths stay crafted and placed by hand.
+7. **No per-surface skill gate** (agent default): the material is the gate (end stone needs the End), as rule 2
+   (verbs, not numbers) asks. One durability (250) and 1 Construction XP a tile.

@@ -10,9 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -49,8 +47,6 @@ public final class RoadWorks {
     static final int REACH = 48;
     /** Route points paved per pass across the server, so a long road never stalls a tick. */
     static final int PAVE_BUDGET = 64;
-    /** The road surface: Macaw's cobblestone paving (stone, which the builders pay for), or a dirt path without it. */
-    static final ResourceLocation SURFACE = ResourceLocation.parse("mcwpaths:cobblestone_square_paving");
     /** A bridge deck where the road crosses water: Via Romana counts planks as road. */
     static final BlockState DECK = Blocks.SPRUCE_PLANKS.defaultBlockState();
     /** Routes being planned and read for open sea, by link; picked up on a later pass. */
@@ -228,10 +224,13 @@ public final class RoadWorks {
         return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.DIRT_PATH);
     }
 
-    /** The road surface town roads are paved with (a district road's too, #2446). */
+    /**
+     * The road surface town roads are paved with (a district road's too, #2446): the town material's road in the
+     * shared surface table the player's road tamper reads too ({@link RoadSurfaces#town}, #1465), Macaw's cobblestone
+     * paving as shipped (stone, which the builders pay for).
+     */
     public static BlockState surface() {
-        return BuiltInRegistries.BLOCK.getOptional(SURFACE).map(Block::defaultBlockState)
-                .orElse(Blocks.DIRT_PATH.defaultBlockState());
+        return RoadSurfaces.town();
     }
 
     /** The link's height per route point, made (all unread) when first asked for. */

@@ -74,6 +74,8 @@ public final class ExileCommons {
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+                event.addListener(com.cybersicilian.exile_commons.world.RoadSurfaces.INSTANCE)); // the shared road surface table (#1465)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(com.cybersicilian.exile_commons.world.TaggedTalk.Table.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
