@@ -126,8 +126,30 @@ Calls made by default (Ian may overrule):
 - **No drying or cooling stage.** Neither exists by hand (a formed piece fires at once; fired pieces come out at once),
   and the hub never adds time to a stage, so "formed" is a piece waiting in a container at its carry in, and the
   carry out stands in for cooling. A drying mechanic would be its own issue.
-- **Coke stays the coke oven's** (one mod per job): [#2729](https://github.com/cybersicilian/exilecraft/issues/2729).
+- **Coke stays the coke oven's** (one mod per job): its own yard carries it ([#2729](https://github.com/cybersicilian/exilecraft/issues/2729), below).
 - The pit kiln stays Act 0's hand road; forming stays by hand.
+
+### The coke yard, as built (#2729)
+
+Written 2026-12-09, **not compiled or played**. `compat/ie/IeCokeYard`, ticked from the coke oven panel's hold check
+(`IeFurnacePanel.held`, at the head of every IE master's tick) while the oven runs. Immersive Engineering's formed coke
+oven is the hub; the yard is every container within 6 blocks of its master (3 up and down), never an IE machine's own
+cells. One courier carries one load at a time, and only puts things in the oven's slots as a hand would: the coke out
+first (so the oven never stops full), then a filled creosote can, then an empty can to the container slot once the
+tank holds a bucket's worth (IE fills it itself), then coal to top up the input. IE runs each batch on its own clock,
+upgrades and all. The Jobs band has a row per load: carried in, coking (the batch under way plus the rest of the stack),
+carried out, done (in a chest); stopped rows say why (`chests_full`, `by_hand`, `oven_held`). The panel's Yard setting
+is Courier carries (default) or By hand. GameTest `IeCokeYardGameTest.aYardCarriesCoalInAndCokeAndCreosoteOut`
+(skipped without IE).
+
+Calls made by default (Ian may overrule):
+
+- **A small hub of its own on the oven's panel**, not the kiln yard reaching the oven: the oven keeps its own timing
+  untouched, and the panel it already has (#2588) carries the Jobs band.
+- **Anything IE cokes is carried in, except logs**: a chest of building logs near the oven isn't charred; charcoal
+  from logs stays the hand's at the oven.
+- **Creosote leaves in cans the yard holds** (buckets, jerrycans), one bucket's worth at a time; with no empty can in
+  the yard the tank fills and IE stops the oven, as it would by hand.
 
 ### The smithy, as built (#2674)
 

@@ -15,10 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-/** {@link IeUpgradesGameTest}'s body: loaded only with IE. */
+/** {@link IeUpgradesGameTest}'s body: loaded only with IE. Its oven builder is shared with {@link IeCokeYardChecks}. */
 final class IeUpgradeChecks {
     /** The oven's 3×3×3 of coke brick from here. */
-    private static final BlockPos MIN = new BlockPos(1, 1, 1);
+    static final BlockPos MIN = new BlockPos(1, 1, 1);
     /** Ticks the batch is watched for: bare, it counts down exactly this many. */
     private static final int WATCH = 100;
 
@@ -53,7 +53,7 @@ final class IeUpgradeChecks {
     }
 
     /** Uses a hammer on the middle of each side until IE forms the oven (any hammer forms, {@link AnyHammerForms}). */
-    private static boolean form(GameTestHelper helper, ServerPlayer p) {
+    static boolean form(GameTestHelper helper, ServerPlayer p) {
         ItemStack hammer = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "hammer")));
         BlockPos mid = MIN.offset(1, 1, 1);
         for (Direction d : Direction.values()) {
@@ -63,7 +63,7 @@ final class IeUpgradeChecks {
         return false;
     }
 
-    private static CokeOvenLogic.State state(GameTestHelper helper) {
+    static CokeOvenLogic.State state(GameTestHelper helper) {
         return IeFurnacePanel.master(helper.getLevel(), helper.absolutePos(MIN))
                 .filter(be -> be instanceof MultiblockBlockEntityMaster<?>)
                 .map(be -> ((MultiblockBlockEntityMaster<?>) be).getHelper().getState())

@@ -45,7 +45,9 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
  * the bake's progress, the creosote tank or the fuel's burn, and the output; Flow takes and puts the furnace's stacks;
  * Settings are Run/Hold and the redstone rule, which stop the furnace where it is
  * ({@code mixin/compat/ie/MultiblockMasterPanelMixin}); Upgrades read the same blocks the furnace does
- * ({@code FurnaceHandlerUpgradesMixin}). Nobody works it by hand, so the Crew band stays empty. Loaded only with IE.
+ * ({@code FurnaceHandlerUpgradesMixin}). Nobody works it by hand, so the Crew band stays empty. The coke oven is also
+ * a process hub: its yard's courier carries coal in and coke and creosote out, a row per load on the Jobs band
+ * ({@link IeCokeYard}, #2729). Loaded only with IE.
  */
 final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?>> {
     static final String KEY = "exile_core.ie.panel.";
@@ -54,6 +56,8 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
     /** The hammered block, where the plate stands, in IE's template cells. */
     static final BlockPos FRONT = new BlockPos(1, 1, 2);
     static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, MachineSettings.REDSTONE);
+    /** The coke oven's, with its yard's courier on or off ({@link IeCokeYard}, #2729). */
+    static final List<MachineSettings.Def> COKE_SETTINGS = List.of(MachineSettings.RUN, MachineSettings.REDSTONE, IeCokeYard.SETTING);
     static final MultiblockDefinition.UpgradeSpec UPGRADES = new MultiblockDefinition.UpgradeSpec(MachineUpgrades.DEFAULT_SLOTS, ACT);
     static final int TANK_BUCKETS = CokeOvenLogic.TANK_CAPACITY / 1000;
 
@@ -128,7 +132,14 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
         Optional<IeFurnacePanel> host = of(be);
         if (host.isEmpty()) return false;
         if (Math.floorMod(level.getGameTime() + be.getBlockPos().asLong(), MachinePlates.REFRESH_TICKS) == 0) host.get().refreshPlate();
-        return be.hasData(BlockEntityHost.DATA) && !MachineSettings.running(host.get());
+        boolean held = be.hasData(BlockEntityHost.DATA) && !MachineSettings.running(host.get());
+        if (!held && host.get().state instanceof CokeOvenLogic.State coke) IeCokeYard.tick(level, be, coke, host.get().byHand());   // #2729
+        return held;
+    }
+
+    /** Whether the coke oven's Yard setting is By hand (no data yet: the courier carries). */
+    private boolean byHand() {
+        return be.hasData(BlockEntityHost.DATA) && MachineSettings.get(this, IeCokeYard.SETTING) == 1;
     }
 
     // ---- What the furnace holds ----------------------------------------------------------------------------
@@ -237,7 +248,14 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
     }
 
     @Override
-    public List<MachineSettings.Def> settings() { return SETTINGS; }
+    public List<MachineSettings.Def> settings() { return kind == Kind.COKE_OVEN ? COKE_SETTINGS : SETTINGS; }
+
+    /** The coke oven's Jobs band: a row per load its yard's courier carries (#2729); none for the blast furnaces. */
+    @Override
+    public List<MachinePanel.Job> jobs() {
+        if (!(state instanceof CokeOvenLogic.State coke) || !(be.getLevel() instanceof ServerLevel level)) return List.of();
+        return IeCokeYard.jobs(level, be, coke, byHand(), MachineSettings.running(this));
+    }
 
     @Override
     public MultiblockDefinition.UpgradeSpec upgradeSpec() { return UPGRADES; }
