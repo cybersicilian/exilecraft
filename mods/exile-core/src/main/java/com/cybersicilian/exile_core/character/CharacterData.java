@@ -48,7 +48,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     int dryTicks;
     /** Deaths a Grimalkin's nine lives have taken back ({@link BodyVerbs}); saved. */
     int livesSpent;
-    /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved. */
+    /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved, and synced so its horns grow (#1744). */
     int turnings;
     /** One pattern only, from the sheet: the first death is final ({@link OnePattern}); saved. */
     boolean onePattern;
@@ -68,6 +68,9 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     public List<String> flaws() { return List.copyOf(flaws); }
 
     public boolean created() { return created; }
+
+    /** How often the blood has turned (a Fellborn's horns grow with it, #1744); synced. */
+    public int turnings() { return turnings; }
 
     public Appearance look() { return look; }
 
@@ -176,7 +179,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         return a.wellFormed() ? a : Appearance.OWN;
     }
 
-    /** Sends name, species, look and verbs to the player and those who see them; a client refreshes the nameplate once it lands. */
+    /** Sends name, species, look, verbs and turnings to the player and those who see them; a client refreshes the nameplate once it lands. */
     static final class Sync implements AttachmentSyncHandler<CharacterData> {
         @Override
         public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
@@ -190,6 +193,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             buf.writeBoolean(d.created);
             writeLook(buf, d.look);
             buf.writeCollection(d.verbs, FriendlyByteBuf::writeUtf);
+            buf.writeVarInt(d.turnings);
         }
 
         @Override
@@ -200,6 +204,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             d.created = buf.readBoolean();
             d.look = readLook(buf);
             d.verbs = Set.copyOf(buf.readList(FriendlyByteBuf::readUtf));
+            d.turnings = buf.readVarInt();
             if (holder instanceof Player p) {
                 // The display name is cached on the player; recompute it after this value is in place.
                 LogicalSidedProvider.WORKQUEUE.get(LogicalSide.CLIENT).execute(p::refreshDisplayName);

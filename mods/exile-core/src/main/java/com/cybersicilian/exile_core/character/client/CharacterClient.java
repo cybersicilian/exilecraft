@@ -43,6 +43,7 @@ public final class CharacterClient {
         });
         LookBaker.init();
         CharacterSenses.init();
+        SpeciesTrails.init();
     }
 
     /** In a world where sleepers hand over anywhere, the pause menu carries their register in its top-left corner. */

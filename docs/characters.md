@@ -279,6 +279,11 @@ model's bones, with a texture of their own, in the part's colours:
 
 - **A look's** (`character/client/FeatureLayer`): hair that hangs or stands, beards, ears, horns, muzzles, tails,
   fins. Long ones sway. A hat or helmet hides the hair over the crown; a cloak or elytra hides what is on the back.
+  **What changes in play** (#1744) is in the species' form (`Form`; `glow`, `trail`, `grows` in `tools/skins/forms.py`):
+  Starborn and Gravewoken glow faintly in the dark (the body and boxes drawn again, dim and at full light, over
+  themselves, `RenderType.eyes`); Smokeborn give off wisps of smoke from the shoulders (`SpeciesTrails`, seen by
+  everyone near); a Fellborn's horns grow a fifth again at each turning of its blood (`CharacterData.turnings`, synced;
+  `WornMesh.draw` scales each box about where it meets its bone, so the horn stays rooted).
 - **Clothes'** (`vanity/client/ClothesLayer`): a garment's texture is a shell on the body, its overlay a layer half a
   pixel thick with walls round every edge, and its boxes brims, collars, skirts, pouches.
 

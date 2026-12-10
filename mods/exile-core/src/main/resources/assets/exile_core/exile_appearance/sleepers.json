@@ -6502,7 +6502,8 @@
     "ears": "long",
     "hide": "constellation"
    },
-   "bare": []
+   "bare": [],
+   "glow": "#30385a"
   },
   {
    "species": "duskfolk",
@@ -7162,7 +7163,8 @@
     "ears": "bat",
     "face": "fangs"
    },
-   "bare": []
+   "bare": [],
+   "glow": "#363c36"
   },
   {
    "species": "smokeborn",
@@ -7192,7 +7194,8 @@
     "horns": "embers",
     "hide": "wisps"
    },
-   "bare": []
+   "bare": [],
+   "trail": "minecraft:smoke"
   },
   {
    "species": "fellborn",
@@ -7223,7 +7226,8 @@
     "hide": "runes",
     "tail": "imp"
    },
-   "bare": []
+   "bare": [],
+   "grows": "horns"
   },
   {
    "species": "fenhulk",

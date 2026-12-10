@@ -74,7 +74,8 @@ public final class LookKitLoader extends SimplePreparableReloadListener<LookKit>
     private static Form form(JsonObject o) {
         Map<String, String> features = new LinkedHashMap<>();
         if (o.has("features")) o.getAsJsonObject("features").entrySet().forEach(e -> features.put(e.getKey(), e.getValue().getAsString()));
-        return new Form(str(o, "species"), build(o.getAsJsonObject("build")), features, strings(o, "bare"));
+        return new Form(str(o, "species"), build(o.getAsJsonObject("build")), features, strings(o, "bare"),
+                o.has("glow") ? colour(o, "glow") : 0, str(o, "trail"), str(o, "grows"));
     }
 
     private static Build build(JsonObject b) {

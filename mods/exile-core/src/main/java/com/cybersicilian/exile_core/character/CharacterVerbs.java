@@ -269,6 +269,7 @@ public final class CharacterVerbs {
         Cue.burst(p.serverLevel(), p.position().add(0, 1.2, 0), SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 0.6f, 0.7f,
                 ParticleTypes.CRIMSON_SPORE, 40);
         ExileHints.fire(p, "exile_core:character", "turning");
+        p.syncData(Characters.DATA);   // every client grows the horns a step (#1744)
         Characters.reapply(p);
     }
 

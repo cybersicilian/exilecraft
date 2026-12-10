@@ -188,6 +188,15 @@ class LookKitTest {
     }
 
     @Test
+    void aFormGrowsOnlyItsOwnSlotAtEachTurning() {
+        Form fell = new Form("fellborn", Build.HUMAN, Map.of("horns", "curved"), List.of(), 0, "", "horns");
+        assertEquals(1f, fell.growth("horns", 0), 1e-6f, "unturned: as drawn");
+        assertEquals(1f + 2 * Form.GROWTH, fell.growth("horns", 2), 1e-6f);
+        assertEquals(1f, fell.growth("tail", 3), 1e-6f, "only the growing slot");
+        assertEquals(1f, Form.plain("human").growth("horns", 3), 1e-6f, "a form that grows nothing");
+    }
+
+    @Test
     void appearanceShape() {
         assertTrue(Appearance.OWN.wellFormed());
         assertFalse(new Appearance(false, false, "", "", Map.of()).wellFormed(), "a built look needs a body");

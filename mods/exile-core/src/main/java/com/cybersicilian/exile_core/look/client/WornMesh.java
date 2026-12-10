@@ -124,8 +124,9 @@ public final class WornMesh {
     /** Scratch for {@link #draw}, on the render thread only: a corner and the face's normal as posed. */
     private static final Vector3f CORNER = new Vector3f(), NORMAL = new Vector3f();
 
-    private record Part(Bone bone, Vector3f pivot, float sway, float stride, boolean crown, List<Quad> quads) {
-        Part(Bone bone, List<Quad> quads) { this(bone, new Vector3f(), 0, STILL, false, quads); }
+    /** {@code root}: where the box meets its bone, in pixels, which it grows out from ({@link #draw}'s {@code grow}). */
+    private record Part(Bone bone, Vector3f pivot, float sway, float stride, boolean crown, Vector3f root, List<Quad> quads) {
+        Part(Bone bone, List<Quad> quads) { this(bone, new Vector3f(), 0, STILL, false, new Vector3f(), quads); }
 
         boolean moves() { return sway != 0 || !Float.isNaN(stride); }
     }
@@ -183,6 +184,15 @@ public final class WornMesh {
      */
     public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
                      int light, int overlay) {
+        draw(pose, out, model, age, walk, hatted, light, overlay, 0xFFFFFFFF, 1);
+    }
+
+    /**
+     * The same in {@code colour} (ARGB, multiplied into the texture: a glow pass draws it dim at full light), each box
+     * {@code grow} times its size about where it meets its bone, so a horn that grows stays rooted in the head (#1744).
+     */
+    public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
+                     int light, int overlay, int colour, float grow) {
         for (Part p : parts) {
             ModelPart bone = p.bone.of(model);
             if (!bone.visible || hatted && p.crown) continue;
@@ -194,6 +204,11 @@ public final class WornMesh {
                 if (walk > 0 && !Float.isNaN(p.stride)) stride(pose, age, walk, p.stride);
                 pose.translate(-p.pivot.x / 16, -p.pivot.y / 16, -p.pivot.z / 16);
             }
+            if (grow != 1) {
+                pose.translate(p.root.x / 16, p.root.y / 16, p.root.z / 16);
+                pose.scale(grow, grow, grow);
+                pose.translate(-p.root.x / 16, -p.root.y / 16, -p.root.z / 16);
+            }
             // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
             // whole vertex in one call, which the buffer writes on its fast path
             PoseStack.Pose at = pose.last();
@@ -203,7 +218,7 @@ public final class WornMesh {
                 float nx = n.x, ny = n.y, nz = n.z;
                 for (int i = 0; i < 4; i++) {
                     Vector3f c = m.transformPosition(q.at[i * 3], q.at[i * 3 + 1], q.at[i * 3 + 2], CORNER);
-                    out.addVertex(c.x, c.y, c.z, 0xFFFFFFFF, q.uv[i * 2], q.uv[i * 2 + 1], overlay, light, nx, ny, nz);
+                    out.addVertex(c.x, c.y, c.z, colour, q.uv[i * 2], q.uv[i * 2 + 1], overlay, light, nx, ny, nz);
                 }
             }
             pose.popPose();
@@ -237,7 +252,7 @@ public final class WornMesh {
             quads.add(new Quad(at, uv, n.x, n.y, n.z));
         }
         boolean crown = c.bone == Bone.HEAD && c.at.y < CROWN_Y;
-        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, crown, quads));
+        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, crown, root(c), quads));
     }
 
     private void add(Cube c, List<Cube> around) {
@@ -259,7 +274,17 @@ public final class WornMesh {
         Box box = new Box(c.u, c.v, c.w, c.h, c.d, c.at);
         List<Quad> quads = new ArrayList<>();
         for (float[] p : pieces) for (Face f : box.faces()) quads.add(piece(c, f, p));
-        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, c.bone == Bone.HEAD && c.at.y < CROWN_Y, quads));
+        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, c.bone == Bone.HEAD && c.at.y < CROWN_Y, root(c), quads));
+    }
+
+    /** The point of its bone's own box nearest the middle of {@code c}: where it is rooted. */
+    private static Vector3f root(Cube c) {
+        float[] b = bounds(c);
+        float[] at = new float[3];
+        for (int k = 0; k < 3; k++) {
+            at[k] = Mth.clamp((b[k] + b[k + 3]) / 2, c.bone.mid[k] - c.bone.half[k], c.bone.mid[k] + c.bone.half[k]);
+        }
+        return new Vector3f(at[0], at[1], at[2]);
     }
 
     /** A box in its own frame, grown, before its turn: least corner, then greatest. */
