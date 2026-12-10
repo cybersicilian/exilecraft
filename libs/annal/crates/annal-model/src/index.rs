@@ -9,7 +9,12 @@
 //! x <tag> <key> 00 00 <seq>  the events a pack's schema says are found by this key (`Kind::indexed`): a name, a
 //!                            parent, a site, a cell; a zero byte inside the key is written 00 FF, so keys of any
 //!                            bytes sort as they are and none is another's prefix
+//! i <level> <bucket> <seq>   the events that cover a span of time (`Kind::spanned`), the span as the value
 //! ```
+//!
+//! A span goes in at the lowest level where it touches at most two buckets of 2^level ticks, under each of them.
+//! Whatever overlaps a stretch of time then has an entry in one of the stretch's own buckets at its level, so the
+//! question "what was going on between these two times?" is one range of keys a level.
 //!
 //! Every key ends in the event's sequence number, so "as of" any point is the same range with later numbers left
 //! out: nothing is rewritten when the log grows, and an index built a batch at a time is the very same snapshot as
@@ -35,6 +40,18 @@ fn key(letter: u8, first: &[u8], seq: u64, last: &[u8]) -> Vec<u8> {
     k.extend_from_slice(first);
     k.extend_from_slice(&seq.to_be_bytes());
     k.extend_from_slice(last);
+    k
+}
+
+/// The lowest level at which the span touches at most two buckets.
+fn span_level(start: u32, end: u32) -> u8 {
+    (0..=32u8).find(|level| (u64::from(end) >> level) - (u64::from(start) >> level) <= 1).expect("at level 32 there is one bucket")
+}
+
+fn span_key(level: u8, bucket: u64, seq: u64) -> Vec<u8> {
+    let mut k = vec![b'i', level];
+    k.extend_from_slice(&bucket.to_be_bytes());
+    k.extend_from_slice(&seq.to_be_bytes());
     k
 }
 
@@ -96,11 +113,17 @@ impl Index {
                 Ok(Read::Culled) | Err(SchemaError::UnknownKind(_)) => continue,
                 Err(e) => return Err(e.into()),
             };
-            let Some(keys) = schema.kind(row.kind)?.keys else { continue };
-            for (tag, found_by) in keys(row, &body) {
+            let kind = schema.kind(row.kind)?;
+            for (tag, found_by) in kind.keys.map(|keys| keys(row, &body)).unwrap_or_default() {
                 let mut k = keyed_prefix(tag, &found_by, true);
                 k.extend_from_slice(&row.seq.to_be_bytes());
                 edits.insert(k, Some(Vec::new()));
+            }
+            if let Some((start, end)) = kind.span.and_then(|span| span(row, &body)).filter(|(start, end)| start <= end) {
+                let level = span_level(start, end);
+                for bucket in [u64::from(start) >> level, u64::from(end) >> level] {
+                    edits.insert(span_key(level, bucket, row.seq), Some([start.to_be_bytes(), end.to_be_bytes()].concat()));
+                }
             }
         }
         Ok(self.grow(dir, rows, edits)?)
@@ -150,6 +173,26 @@ impl Index {
     /// the prefix with its last byte one higher.
     pub fn keyed_range<D: Dir>(&self, dir: &D, tag: u32, from: &[u8], to: &[u8], as_of: u64) -> Res<Vec<(Vec<u8>, u64)>> {
         self.keyed_scan(dir, &keyed_prefix(tag, from, false), &keyed_prefix(tag, to, false), as_of)
+    }
+
+    /// The events before `as_of` whose span overlaps the time from `from` to `to` inclusive, oldest first, each
+    /// with its span.
+    pub fn spanning<D: Dir>(&self, dir: &D, from: u32, to: u32, as_of: u64) -> Res<Vec<(u64, u32, u32)>> {
+        let mut found: BTreeMap<u64, (u32, u32)> = BTreeMap::new();
+        if from > to {
+            return Ok(Vec::new());
+        }
+        for level in 0..=32u8 {
+            let (lo, hi) = (span_key(level, u64::from(from) >> level, 0), span_key(level, (u64::from(to) >> level) + 1, 0));
+            for (k, v) in prolly::range(dir, self.root, &lo, &hi)? {
+                let (seq, Some(span)) = (seq_at(&k, 10)?, v.first_chunk::<8>()) else { return Err(StoreError::Corrupt("a span index entry")) };
+                let (start, end) = (u32::from_be_bytes(span[..4].try_into().expect("four")), u32::from_be_bytes(span[4..].try_into().expect("four")));
+                if seq < as_of && start <= to && end >= from {
+                    found.insert(seq, (start, end));
+                }
+            }
+        }
+        Ok(found.into_iter().map(|(seq, (start, end))| (seq, start, end)).collect())
     }
 
     fn keyed_scan<D: Dir>(&self, dir: &D, lo: &[u8], hi: &[u8], as_of: u64) -> Res<Vec<(Vec<u8>, u64)>> {
@@ -406,6 +449,60 @@ mod tests {
             let seq = log.append(NAMED, 0, 0, vec![], vec![], Value::List(vec![Value::Int(9), Value::Nil]).encode()).unwrap();
             let newer = log.rows().unwrap()[seq as usize..].to_vec();
             assert!(matches!(index.extend_with(log.dir_mut(), &schema, &newer), Err(ModelError::Schema(SchemaError::Newer { .. }))));
+        }
+    }
+
+    mod spans {
+        use super::super::*;
+        use crate::schema::Kind;
+        use annal_det::{Stream, Value};
+        use annal_store::dir::MemDir;
+
+        /// A reign runs from the row's time for the body's count of ticks; a body that is not a count has no span.
+        fn reign(row: &Row, body: &Value) -> Option<(u32, u32)> {
+            match body {
+                Value::Int(length) => Some((row.time, row.time.saturating_add(u32::try_from(*length).ok()?))),
+                _ => None,
+            }
+        }
+
+        #[test]
+        fn what_was_going_on_between_two_times() {
+            let schema = Schema::new(vec![Kind::new(1, "reign", &[]).spanned(reign), Kind::new(2, "note", &[])]).unwrap();
+            let s = Stream::new(0x5BA2, 7);
+            let mut log = Log::open(MemDir::default()).unwrap();
+            let mut spans: Vec<(u64, u32, u32)> = Vec::new();
+            let mut time = 0u32;
+            for i in 0..4_000u64 {
+                time += s.below(i, 50) as u32;
+                // Lengths from nothing to most of the clock, so every level is used.
+                let length = [0u64, 1, 7, 300, 40_000, 3_000_000, u64::from(u32::MAX)][s.below(10_000 + i, 7) as usize];
+                let length = s.below(20_000 + i, length + 1);
+                match s.below(30_000 + i, 4) {
+                    0 => drop(log.append(2, time, 0, vec![], vec![], schema.write(2, Value::Nil).unwrap()).unwrap()),
+                    1 => drop(log.append(1, time, 0, vec![], vec![], schema.write(1, Value::Text("unknown".into())).unwrap()).unwrap()),
+                    _ => {
+                        let seq = log.append(1, time, 0, vec![], vec![], schema.write(1, Value::Int(length as i64)).unwrap()).unwrap();
+                        spans.push((seq, time, time.saturating_add(length as u32)));
+                    }
+                }
+            }
+            let rows = log.rows().unwrap();
+            let mut index = Index::EMPTY;
+            for batch in rows.chunks(613) {
+                index = index.extend_with(log.dir_mut(), &schema, batch).unwrap();
+            }
+            assert_eq!(index, Index::EMPTY.extend_with(log.dir_mut(), &schema, &rows).unwrap());
+            let dir = log.dir();
+            for q in 0..300u64 {
+                let from = s.below(40_000 + q, u64::from(time) + 1_000) as u32;
+                let to = from.saturating_add([0u64, 3, 500, 90_000, u64::from(u32::MAX)][s.below(50_000 + q, 5) as usize] as u32);
+                let as_of = [u64::MAX, 2_000, 1][s.below(60_000 + q, 3) as usize];
+                let want: Vec<(u64, u32, u32)> = spans.iter().copied().filter(|(seq, start, end)| *seq < as_of && *start <= to && *end >= from).collect();
+                assert_eq!(index.spanning(dir, from, to, as_of).unwrap(), want, "{from}..={to} as of {as_of}");
+            }
+            assert_eq!(index.spanning(dir, 0, u32::MAX, u64::MAX).unwrap().len(), spans.len(), "all of time finds every span once");
+            assert_eq!(index.spanning(dir, 9, 3, u64::MAX).unwrap(), vec![]);
         }
     }
 }

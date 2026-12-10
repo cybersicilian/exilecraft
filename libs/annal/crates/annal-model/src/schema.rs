@@ -22,6 +22,9 @@ pub type Upcast = fn(Value) -> Value;
 /// the row and its body in the kind's current shape.
 pub type Keys = fn(&Row, &Value) -> Vec<(u32, Vec<u8>)>;
 
+/// The span of time an event covers, first tick to last, when it covers one (a reign, a war, a residence).
+pub type Span = fn(&Row, &Value) -> Option<(u32, u32)>;
+
 #[derive(Clone, Debug)]
 pub struct Kind {
     pub id: u32,
@@ -32,11 +35,19 @@ pub struct Kind {
     pub upcasts: Vec<Upcast>,
     /// The keys the kind's events are indexed by, if it declares any.
     pub keys: Option<Keys>,
+    /// The span the kind's events cover, if it declares one.
+    pub span: Option<Span>,
 }
 
 impl Kind {
     pub fn new(id: u32, name: &str, roles: &[(u32, &str)]) -> Kind {
-        Kind { id, name: name.into(), roles: roles.iter().map(|(id, name)| (*id, (*name).to_owned())).collect(), upcasts: Vec::new(), keys: None }
+        Kind { id, name: name.into(), roles: roles.iter().map(|(id, name)| (*id, (*name).to_owned())).collect(), upcasts: Vec::new(), keys: None, span: None }
+    }
+
+    /// The same kind, its events found by the span of time `span` gives.
+    pub fn spanned(mut self, span: Span) -> Kind {
+        self.span = Some(span);
+        self
     }
 
     /// The same kind, its events found by the keys `keys` gives.
