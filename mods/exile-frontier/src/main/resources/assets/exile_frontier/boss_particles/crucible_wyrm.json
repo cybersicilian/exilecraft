@@ -1,0 +1,96 @@
+{
+ "_doc": "The Crucible Wyrm's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): embers of white-hot kiln glass off its beads, splashes of the molten glass it swims in, sparks out of its throat, and shards of a broken bead's shell. Each is exile_frontier:crucible_wyrm/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/crucible_wyrm/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/crucible_wyrm.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "crucible_wyrm",
+  "kiln_glob"
+ ],
+ "particles": {
+  "glass_ember": {
+   "_doc": "An ember of white-hot glass that rises off a bead and dims.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    16,
+    28
+   ],
+   "size": [
+    0.05,
+    0.09
+   ],
+   "alpha": [
+    1,
+    0.9,
+    0
+   ],
+   "gravity": -0.004,
+   "friction": 0.92,
+   "glow": true,
+   "far": true
+  },
+  "molten_splash": {
+   "_doc": "A splash of the molten glass it swims in: a breach, a dive, a tail lash.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    14,
+    22
+   ],
+   "size": [
+    0.1,
+    0.18
+   ],
+   "alpha": [
+    1,
+    1,
+    0
+   ],
+   "gravity": 0.06,
+   "friction": 0.95,
+   "glow": true,
+   "collide": true
+  },
+  "kiln_spark": {
+   "_doc": "A spark out of its throat: the spit, the blow, the kiln breath.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.06,
+    0.1
+   ],
+   "alpha": [
+    1,
+    1,
+    0
+   ],
+   "gravity": 0.01,
+   "friction": 0.94,
+   "glow": true
+  },
+  "glass_shard": {
+   "_doc": "A shard of a bead's shell as it breaks.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.06,
+    0.1
+   ],
+   "alpha": [
+    1,
+    0.9,
+    0
+   ],
+   "gravity": 0.05,
+   "friction": 0.96,
+   "collide": true,
+   "spin": 0.3
+  }
+ }
+}

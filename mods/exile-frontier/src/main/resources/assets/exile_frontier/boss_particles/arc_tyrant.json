@@ -1,0 +1,78 @@
+{
+ "_doc": "The Arc Tyrant's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): sparks of its arcs between its prongs and down its tail, motes of the static it charges the air with, and the flare of its crown relighting. Each is exile_frontier:arc_tyrant/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/arc_tyrant/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/arc_tyrant.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "arc_tyrant"
+ ],
+ "particles": {
+  "arc_spark": {
+   "_doc": "A forked spark of its arcs: between its prongs, off its tail into the floor, a swat or a lash landing.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    4,
+    8
+   ],
+   "size": [
+    0.08,
+    0.14
+   ],
+   "alpha": [
+    1,
+    1,
+    0
+   ],
+   "gravity": 0.0,
+   "friction": 0.8,
+   "glow": true,
+   "far": true
+  },
+  "static_mote": {
+   "_doc": "A mote of the static it charges the air with: Charged Air, its crowning, its perch.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    16,
+    30
+   ],
+   "size": [
+    0.04,
+    0.07
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "gravity": -0.002,
+   "friction": 0.9,
+   "jitter": 0.01,
+   "glow": true
+  },
+  "crown_flare": {
+   "_doc": "The flare of a crown lamp relighting (the recoil, the summon), and each going out as it dies.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    10,
+    10
+   ],
+   "size": [
+    0.5,
+    0.5
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "gravity": 0.0,
+   "friction": 1.0,
+   "glow": true,
+   "far": true,
+   "scale": [
+    0.6,
+    2.0
+   ]
+  }
+ }
+}
