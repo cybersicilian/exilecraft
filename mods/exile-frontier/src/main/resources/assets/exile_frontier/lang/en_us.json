@@ -1664,5 +1664,6 @@
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/silicon": "After: Silicon",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/processor": "After: Printed in a clean room",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/catenary": "After: Under the wire",
-  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end"
+  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end",
+  "block.exile_frontier.lit_resonance_crystal": "Lit Resonance Crystal"
 }

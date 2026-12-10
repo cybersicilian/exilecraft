@@ -386,6 +386,14 @@ public final class FrontierRegistries {
             "depleted_resonance_cluster", p -> new AmethystClusterBlock(7.0F, 3.0F, p),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).forceSolidOn().noOcclusion().strength(1.5F)
                     .sound(SoundType.AMETHYST_CLUSTER).pushReaction(PushReaction.DESTROY));
+    /**
+     * Lit Resonance crystal: the same crystal with its Resonance still in it, the blue-white light of the Foundry's deep
+     * vents and its Descent chamber (#2833; Resonance never shows as a vanilla light). Broken, its Resonance goes: it
+     * drops as depleted crystal, Silk Touch or not, so it lights only where the order let the Resonance in. No item.
+     */
+    public static final DeferredBlock<Block> LIT_RESONANCE_CRYSTAL = BLOCKS.registerSimpleBlock(
+            "lit_resonance_crystal", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F)
+                    .sound(SoundType.AMETHYST).lightLevel(s -> 15).requiresCorrectToolForDrops());
 
     /**
      * The Foundry's working pieces, modelled (FoundryWorks): a bell mould on the pouring floor, a casting ladle hung on a

@@ -144,7 +144,7 @@ public final class FoundryBuilder {
                     FoundryAccents.Layer.CISTERN),
             new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                     FrontierRegistries.FORGE_BRICKS.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
-                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.95,
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), FrontierRegistries.LIT_RESONANCE_CRYSTAL.get(), Blocks.SOUL_LANTERN, 0.95,
                     FoundryAccents.Layer.DEEP),
         };
 

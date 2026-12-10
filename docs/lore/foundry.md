@@ -33,8 +33,8 @@ Foundry canon). Anything else that disagrees with this section is wrong and shou
    only its heat (its skin goes from grey to white heat) and the hall's fires. It is not rust-red; rust and slag are
    the Slag Regent's.
 6. **Resonance never shows as a vanilla light** ([../worldgen.md](../worldgen.md), blocks for built things). The blue-
-   white of the deep's vents and the Descent chamber is meant as Resonance; as built it is sea lanterns, which breaks
-   that rule, so those lights need a Resonance block of their own (follow-up, not yet built).
+   white of the deep's vents and the Descent chamber is Resonance: lit Resonance crystal
+   (`exile_frontier:lit_resonance_crystal`, #2833), the living form of the geode's depleted crystal, never a sea lantern.
 7. **Act.** The Keeper is fought in Act 4. The upper halls (the Archive and the Keeper's Hall) are open from day one,
    so their stores are the Archive's early loot (`FoundryLoot.ARCHIVE_STORE`); the bell-foundry look is the Foundry's
    own, which is why it reads as the Acts 4-5 palette. Loot follows when a room is reached; the look follows what

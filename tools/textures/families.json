@@ -43,6 +43,7 @@
   "deepslate": ["1d1d21", "2c2c31", "3d3d43", "505057", "68686f", "84848a"],
   "echo": ["0a2a2e", "0e4246", "135d61", "1f7e80", "3aa3a0", "d9d6c3"],
   "spent_resonance": ["1f232a", "2f353f", "434b57", "59626f", "717a86", "8c949e", "a9b0b8"],
+  "resonance": ["1d3550", "3d6f9c", "6aa3d1", "9fcdef", "c6e2f6", "e6f4fc", "f6fbff"],
   "end_stone": ["a9a26f", "c5be8b", "cdc68b", "d5da94", "dee6a4", "eef6b4", "f6fabd"],
   "enderite": ["17142b", "231d40", "302858", "3f3672", "52478c", "6d62a8", "9a90cc"],
   "mantle_rock": ["131512", "1c1f1b", "272b25", "333830", "41473c", "52594b", "6a725f"],
@@ -547,9 +548,10 @@
    {"out": "entity/signs/hanging/hawthorn", "from": "entity/signs/hanging/birch", "pbr": "none", "regions": [{"like": "block/stripped_birch_log", "ramp": "hawthorn_wood_tone"}]},
    {"out": "gui/hanging_signs/hawthorn", "from": "gui/hanging_signs/birch", "pbr": "none", "regions": [{"like": "block/stripped_birch_log", "ramp": "hawthorn_wood_tone"}]}
   ]},
-  {"name": "resonance_geode", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "_doc": "The geode by the Wake Road (designs_geode.py): Resonance crystal with its glow spent; scenery, mined for building.", "blocks": {"loot": "plain", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["minecraft:mineable/pickaxe"]}, "members": [
+  {"name": "resonance_geode", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "_doc": "The geode by the Wake Road (designs_geode.py): Resonance crystal with its glow spent; scenery, mined for building. The lit crystal lights the Foundry's deep vents and the Descent chamber (#2833); broken, its Resonance goes and it drops as depleted crystal, Silk Touch or not.", "blocks": {"loot": "plain", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["minecraft:mineable/pickaxe"], "drops": {"lit_resonance_crystal": "depleted_resonance_crystal"}, "silk": {"lit_resonance_crystal": "depleted_resonance_crystal"}}, "members": [
    {"out": "block/depleted_resonance_crystal", "block": "depleted_resonance_crystal", "draw": "depleted_resonance_crystal", "compare": "block/amethyst_block"},
-   {"out": "block/depleted_resonance_cluster", "block": "depleted_resonance_cluster", "kind": "cluster", "draw": "depleted_resonance_cluster", "compare": "block/amethyst_cluster", "pbr": "none"}
+   {"out": "block/depleted_resonance_cluster", "block": "depleted_resonance_cluster", "kind": "cluster", "draw": "depleted_resonance_cluster", "compare": "block/amethyst_cluster", "pbr": "none"},
+   {"out": "block/lit_resonance_crystal", "block": "lit_resonance_crystal", "draw": "lit_resonance_crystal", "compare": "block/sea_lantern"}
   ]},
   {"name": "ore_overlays", "namespace": "seamlessores", "root": "mods/exile-core/src/main/resources/resourcepacks/ore_look", "pbr": "none", "_doc": "Every placed ore as its mineral on a clear ground (designs_ores.py): Seamless Ores lays them over each host rock, and tools/textures/ore_models.py gives the base ore blocks the same two layers. Both live in Exile Core's ore_look top pack, above every mod.", "members": [
    {"out": "block/coal_overlay", "draw": "coal_overlay", "compare": "block/coal_ore"},

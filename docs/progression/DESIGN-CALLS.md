@@ -6261,7 +6261,7 @@ Calls made with defaults; the look (2) and the light (1) went to Ian on one card
      in its smithies.
    - **The second forge layer, the cistern.** Water pours from bronze spouts in the walls into floor drains (the feed
      for the Keeper's sluices), moss creeps over the wet floor, vents are sparser; soul lanterns stay.
-   - **The deep, let in.** One Resonance vent (sea light behind an oxidized grate) a room, where the Resonance was let
+   - **The deep, let in.** One Resonance vent (lit Resonance crystal behind an oxidized grate, #2833) a room, where the Resonance was let
      in, and the deep's growth (Undergarden fungus and mogmoss) creeping up the floors.
    - **The Descent and the landing** are unchanged: already the one full blue-white room and the warm copper beacon.
 4. **Glow means something holds.** Blue-white only where Resonance is (the pods, the deep's vents, the Descent); heat is
@@ -9943,7 +9943,10 @@ each with what settled it:
 6. **Sea lanterns as Resonance** break the worldgen rule "never on vanilla light sources". The rule stands; the deep's
    vents (`FoundryBuilder` deep style) and the Descent chamber (`LabyrinthRooms.descentChamber`) need a lit Resonance
    block of their own. *Agent default* (nothing built settles which block): a lit counterpart of the depleted
-   Resonance crystal; left as a follow-up, not code-changed here (no builds).
+   Resonance crystal. Built (#2833, 2026-12-09): `exile_frontier:lit_resonance_crystal`, the depleted crystal's
+   facets on the Resonance ramp, light 15, glowing. Broken, its Resonance goes and it drops depleted crystal, Silk
+   Touch or not, and it has no item, so blue-white light stays where the order let the Resonance in. It replaces the
+   sea lanterns in the deep's vents, the Descent chamber and the deep decor palette's crystal-lamp fallback.
 7. **Act: no contradiction.** The Archive and the Keeper's Hall are reached before the Keeper (Act 1 loot,
    `FoundryLoot`), the Keeper is fought in Act 4, and the bell-foundry look is the place's own. Recorded in the canon.
 

@@ -15,7 +15,7 @@
     "chair": [{"block": "handcrafted:{wood}_chair", "weight": 3}, "kaleidoscope_cookery:chair_{wood}", "interiors:brown_chair", {"block": "minecraft:{wood}_stairs", "fallback": true}],
     "coffin": ["goety:ominous_sarcophagus", "goety:shade_sarcophagus", "goety:crypt_sarcophagus", "goety:deepslate_sarcophagus", {"block": "minecraft:polished_deepslate", "fallback": true}],
     "crystal": [{"block": "minecraft:amethyst_cluster", "weight": 3, "state": {"facing": "up"}}, {"block": "minecraft:large_amethyst_bud", "weight": 2, "state": {"facing": "up"}}, {"block": "tconstruct:sky_slime_crystal_cluster", "state": {"facing": "up"}}, {"block": "minecraft:amethyst_cluster", "state": {"facing": "up"}, "fallback": true}],
-    "crystal_lamp": ["quark:violet_crystal_lamp", "quark:indigo_crystal_lamp", "quark:blue_crystal_lamp", {"block": "minecraft:sea_lantern", "fallback": true}],
+    "crystal_lamp": ["quark:violet_crystal_lamp", "quark:indigo_crystal_lamp", "quark:blue_crystal_lamp", {"block": "exile_frontier:lit_resonance_crystal", "fallback": true}],
     "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "growth": ["undergarden:ink_mushroom", "undergarden:mogmoss_rug", "species:alphacene_moss_carpet", {"block": "minecraft:moss_carpet", "fallback": true}],
     "lab": ["supplementaries:jar_tinted", "dustydecorations:jars", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:flower_pot", "fallback": true}],

@@ -1,5 +1,5 @@
 """The geode by the Wake Road (Exile Frontier, Ian 2026-12-02): depleted Resonance crystal, merged into the design
-table by build_families.py.
+table by build_families.py; and the lit crystal that lights the Foundry's deep (#2833).
 
 Resonance is the pack's one blue-white glow; this crystal has given all of it up. It is drawn on the
 `spent_resonance` ramp, the Resonance hue drained to slate, and nothing in it glows:
@@ -16,6 +16,7 @@ import numpy as np
 from pixel_style import Canvas, bevel, cells, clumps, crack, rng, stamp
 
 RAMP = "spent_resonance"
+LIT = "resonance"  # the pack's one blue-white glow, the depleted crystal's hue before it was spent
 
 CLUSTER = [  # 'k' rim (shadow side), 'd' shadowed face, 'c' mid face, 'h' lit face, 'g' a last dull glint
     "................",
@@ -53,6 +54,21 @@ def depleted_resonance_crystal(seed=211):
     return c, None
 
 
+def lit_resonance_crystal(seed=211):
+    """The same crystal with its Resonance still in it (the Foundry's deep vents and the Descent chamber, #2833): the
+    depleted block's facets on the `resonance` ramp, whole (no dead cracks), every facet glowing and the seams dark."""
+    c = Canvas(LIT, 3)
+    label, seams = cells(seed, 9)
+    r = rng(seed)
+    for u in np.unique(label[label > 0]):
+        c.set(label == u, int(r.choice([3, 4, 4, 5, 5])))
+    noise = clumps(seed + 1, [-1, 0, 1], [1, 4, 1])
+    c.idx = np.where(label > 0, np.clip(c.idx + noise, 3, 5), c.idx)
+    c.set(seams, 1)
+    bevel(c, label, top=+1, left=+1, bottom=-1, lo=2, hi=6)
+    return c, label > 0
+
+
 def depleted_resonance_cluster():
     c = Canvas(RAMP, 0)
     m = stamp(CLUSTER)
@@ -71,4 +87,5 @@ def depleted_resonance_cluster():
 DESIGNS = {
     "depleted_resonance_crystal": depleted_resonance_crystal,
     "depleted_resonance_cluster": depleted_resonance_cluster,
+    "lit_resonance_crystal": lit_resonance_crystal,
 }

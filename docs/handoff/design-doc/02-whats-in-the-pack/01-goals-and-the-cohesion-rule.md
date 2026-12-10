@@ -55,7 +55,7 @@ The world gets a full overhaul, and ore placement follows the spine: where a met
 
 The Frontier biomes add three entries to the same data pack: Verdigris ore in veins in the Verdigris Wilds, Shardglass crystal clusters in the Dissonance, and Starglass, which the crater event places rather than ordinary veins (a Tuned Core opens the Starfall craters).
 
-**The Nether and the world's center.** Nether portals are turned off. The only way in is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds, and you arrive at a fixed spot under the Foundry. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
+**The Nether and the world's center.** Nether portals are turned off. The first way down is the Descent at the bottom of the Sunken Foundry, a great dungeon at (0, 0) that the boss thread builds: it lands in the Undergarden under the Foundry, and the Nether is reached through the Undergarden's floor. Here we rework the Nether's terrain and ores (the cobalt and Nether alloy rung opens after the Foundry Keeper), and Tectonic and Terralith leave the center buildable for the Foundry's fixed placement.
 
 Ore gets found with tech, not luck. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals. A test asserts that every ore item in the pack spawns in exactly one place in the table.
 

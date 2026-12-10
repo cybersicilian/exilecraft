@@ -324,7 +324,7 @@ final class LabyrinthRooms {
                 int x = cx + p[0], z = cz + p[1];
                 if (!level.getBlockState(new BlockPos(x, f + 3, z)).isAir() && Math.floorMod(t, 4) == 2) {
                     b.set(x, f + 3, z, grate);
-                    b.set(x + p[2], f + 3, z + p[3], Blocks.SEA_LANTERN);
+                    b.set(x + p[2], f + 3, z + p[3], FrontierRegistries.LIT_RESONANCE_CRYSTAL.get());
                 }
             }
         }
