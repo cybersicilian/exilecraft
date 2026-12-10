@@ -9,12 +9,14 @@ import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.foundry.KeepersHallCools;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -67,7 +69,10 @@ final class KeeperDeath {
         }
     }
 
-    /** Server, at {@link #TICKS}: the shell splits and falls in sparks, soot and steam, over a pool of its iron. */
+    /**
+     * Server, at {@link #TICKS}: the shell splits and falls in sparks, soot and steam, over a pool of its iron, and its
+     * vault stands where it fell ({@link BossVault}).
+     */
     static void end(FoundryKeeperEntity keeper, ServerLevel level) {
         AABB box = keeper.getBoundingBox();
         Vec3 c = box.getCenter();
@@ -87,6 +92,10 @@ final class KeeperDeath {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_DESTROY, SoundSource.HOSTILE, 3.0F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 3.0F, 0.7F);
+        // Out of the split shell, its vault (#1482): a Cast Key from its drops, one per fighter, opens one roll of its
+        // scorchsteel and gold for each player (loot_table/vaults/foundry_keeper).
+        BossVault.place(level, keeper.blockPosition(), Direction.fromYRot(keeper.yBodyRot),
+                BossVault.table("foundry_keeper"), new ItemStack(FrontierRegistries.CAST_KEY.get()));
     }
 
     /**

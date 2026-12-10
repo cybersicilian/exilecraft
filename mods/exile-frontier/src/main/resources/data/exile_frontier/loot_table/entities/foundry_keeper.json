@@ -11,42 +11,14 @@
       ]
     },
     {
-      "rolls": 1,
+      "name": "vault_keys",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_frontier:scorchsteel_ingot",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8,
-                "max": 14
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "name": "exile_frontier:cast_key"
         }
       ]
     },

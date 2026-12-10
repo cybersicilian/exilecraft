@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.ThermalShock;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,9 @@ final class KeeperPour {
     private static final int WHITE_HOT_POUR_PERIOD = 70;
     /** Ticks between cast copies in phase two. */
     private static final int THROW_PERIOD = 60;
+    /** How far from it a player is under its boil-over's spit, and the most it hangs a drop over. */
+    private static final double SPIT_REACH = 24.0;
+    private static final int SPIT_MOST = 4;
 
     private final FoundryKeeperEntity keeper;
     private int pourTimer;
@@ -165,6 +169,22 @@ final class KeeperPour {
                 keeper.playSound(SoundEvents.LAVA_AMBIENT, 2.0F, 0.6F);
             }
             lastSeenAt = target.position();
+        }
+    }
+
+    /**
+     * Its phase turn's boil-over (#1482): the iron it spits up out of the pot hangs over each player in its hall, cast
+     * in the shape of what they hold (a scorchsteel ingot for an empty hand, or for what vanilla's spawner would throw
+     * as itself), an ominous drop that chimes and then falls where they stood as a hot cast ({@link OminousDrop}). Its
+     * reel through the stamp is the time to read the drops and step out from under them.
+     */
+    void spit(ServerLevel level) {
+        int hung = 0;
+        for (Player player : level.getEntitiesOfClass(Player.class, keeper.getBoundingBox().inflate(SPIT_REACH),
+                p -> !p.isCreative() && !p.isSpectator())) {
+            ItemStack held = player.getMainHandItem();
+            ItemStack shown = OminousDrop.shows(held) ? held : new ItemStack(FrontierRegistries.SCORCHSTEEL_INGOT.get());
+            if (OminousDrop.hang(level, keeper, player, shown, OminousDrop.Shot.CAST_COPY) && ++hung >= SPIT_MOST) return;
         }
     }
 

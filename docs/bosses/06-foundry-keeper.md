@@ -330,7 +330,10 @@ damage, and it pours every 70 ticks instead of 110.
 
 ### Transition: the Great Casting (50%)
 
-It stops where it stands and takes no damage for 160 ticks. It stamps, and the crucible boils up over its rim. The
+It stops where it stands and takes no damage for 160 ticks. It stamps, and the crucible boils up over its rim. The iron it
+spits up hangs over each player in the hall (up to four) as an ominous item spawner showing a cast of what they hold
+(a scorchsteel ingot for an empty hand), chimes, and 3-6 s later falls straight down as a hot cast where they stood:
+read the drop, then step out from under it (`boss/OminousDrop`, `KeeperPour.spit`; #1482). The
 hall's floor stays as it is. The right tongs plunge into the crucible and draw out a glowing cast-iron copy of the **tool held by the player who has dealt the
 most damage**. The copy is a blade if that tool is in `#minecraft:swords` or `#minecraft:axes`, and a head
 otherwise. Chat: "The Keeper casts Ana's Scorchsteel Cleaver." Heat is set to 60, and the group can prime sluices
@@ -426,6 +429,10 @@ The Archivist is freed on the first kill, so in-world refights wait on #114. The
 - **Coins:** 40-60 silver per participant. This replaces the loot table's 3-6 gold ingots. Paid by worth (4,000-6,000 copper), so the coins follow the amount.
 - **Repeat** (Recurrence or a #114 refight): Scorchsteel and coins only, with the Crucible once per player who lacks
   one.
+- **Vault** (#1482): the per-player share stands in a vanilla vault set where its shell split (`boss/BossVault`).
+  The Keeper drops one Cast Key per fighter; each player turns one in for one roll of
+  `loot_table/vaults/foundry_keeper` (today 8-14 scorchsteel and 3-6 gold, which coins replace when they land). Each
+  fall sets a fresh vault, so a refight's vault opens again for everyone.
 
 ## Sound
 

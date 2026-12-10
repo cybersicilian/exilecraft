@@ -420,7 +420,8 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /**
      * Its phase turns (docs/bosses/06 § Phases): it stamps and its crucible boils over, iron spitting up out of the pot
      * and steam off the floor, heat it takes on toward white (the quench's window opens). In the Dissonant third the
-     * crucible cracks, a ring of sparks round its rim. It reels through the stamp, a moment to strike it.
+     * crucible cracks, a ring of sparks round its rim. It reels through the stamp, a moment to strike it, or to step out
+     * from under the iron it spat, which hangs over each player as an ominous drop ({@link KeeperPour#spit}).
      */
     @Override
     protected void phaseBeat(int from, int to) {
@@ -441,6 +442,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         }
         BossImpact.shake(level, position(), 32.0, to >= 3 ? 0.7F : 0.55F, 24);
         heatTurns.add(level, ThermalShock.POUR_HEAT);
+        pours.spit(level); // what it spits up hangs over each of you, then falls (#1482)
     }
 
     @Override
