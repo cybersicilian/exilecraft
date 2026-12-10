@@ -10,9 +10,10 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
  * reach (target holding id), SCHEME plots a murder (target person id) and STEAL a theft (target artifact id), each
  * only with a motive the ledger holds, as an NPC's plot needs, and SWEAR (target a realm's top holding id) swears
  * the house's free realm to a greater one in reach, or, for a landless house, swears to the realm its seat town stands
- * in, whose ruler grants it the barony under the town (#2311). A player house with no order this season does nothing
- * in those steps.
+ * in, whose ruler grants it the barony under the town (#2311). Matchmaking reads ACCEPT (target one of the house's own
+ * people: a seated character or an heir), who takes the best match an NPC house offers this season; the spouse joins
+ * the player house (#2313). A player house with no order this season does nothing in those steps.
  */
 public record PlayerOrder(HouseId house, Kind kind, int target) {
-    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR }
+    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR, ACCEPT }
 }

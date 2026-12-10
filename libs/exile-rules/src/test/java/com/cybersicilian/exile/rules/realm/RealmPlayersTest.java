@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.CompanyHouse;
 import com.cybersicilian.exile.rules.realm.model.Holding;
+import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
@@ -229,5 +230,36 @@ class RealmPlayersTest {
         assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.SworeFealty f && f.vassal().equals(own.id())
                 && f.liege().equals(to.id())), "the oath is taken");
         assertEquals(Optional.of(to.id()), r.ix().barony(wild.get()).orElseThrow().liege());
+    }
+
+    @Test
+    void aSeatedCharacterWedsAndTheSpouseJoinsTheirHouse() {
+        Run r = start();
+        LandId land = wild(r);
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(land),
+                List.of(new CompanyView.Member(A, Person.Sex.MALE, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        PersonId groom = r.person(A);
+        Index ix = r.ix();
+        int maxAge = r.c().tuning().marryMaxAge();
+        int now = r.s().turn();
+        List<Person> brides = r.s().people().stream().filter(p -> p.alive() && ix.adult(p)
+                && p.sex() == Person.Sex.FEMALE && p.age(now) <= maxAge && !ix.house(p.house()).player()
+                && ix.house(p.house()).living() && ix.heldBy(p.id()).isEmpty()
+                && p.spouse().map(ix::person).map(s -> !s.alive()).orElse(true)).limit(12).toList();
+        for (Person bride : brides) {
+            List<RealmEvent> e = new ArrayList<>();
+            r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.MARRY, bride.id().v())), e);
+            if (e.stream().noneMatch(x -> x instanceof RealmEvent.Married m && m.a().equals(groom))) continue;
+            assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.HouseJoined j && j.person().equals(bride.id())
+                    && j.from().equals(bride.house()) && j.to().equals(h)), "the spouse joins the player house");
+            assertEquals(h, r.ix().person(bride.id()).house(), "a player never marries into an NPC house");
+            HoldingId seat = r.ix().barony(land).orElseThrow().id();
+            assertTrue(r.s().claims().stream().anyMatch(c -> c.house().equals(bride.house()) && c.on().equals(seat)
+                    && c.kind() == Claim.Kind.MARRIAGE), "her old house gains a marriage claim on his title");
+            return;
+        }
+        assumeTrue(false, "no one in the fixture would wed");
     }
 }

@@ -221,6 +221,8 @@ pub enum OrderKind {
     /// An oath to a realm; the target is its top holding. A landless house's liege grants it the barony under its seat
     /// town (#2311).
     Swear,
+    /// Takes the best match NPC houses offer this season; the target is one of the house's own people (#2313).
+    Accept,
 }
 
 /// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat

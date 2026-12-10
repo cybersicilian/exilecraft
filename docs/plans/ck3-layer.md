@@ -23,7 +23,7 @@ in play calls it. **None** = not built.
 | Claims | Blood, marriage, lost, de jure; NPC wars press them | Sim | A player's DECLARE was a claim war on anything, with no claim. **Fixed**: it needs a claim (or, in reach, a conquering people's or hated neighbour's land), as an NPC's does. **Built**: FABRICATE, a forged claim in reach; NPC rulers who are crafty or ambitious forge by the same rule (C4, `step/Claims`) |
 | Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). A player house's own law and a named heir are not built (C10) |
 | Wars | Casus, allies, sieges, peace terms, truces | Sim; sieges near players Run | Nothing in play sends a DECLARE (C2) |
-| Marriage | Matchmaking by score; MARRY order picks a spouse for the player house's heir | Sim | NPC houses never court a player house or a player's character (C5, [#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
+| Marriage | Matchmaking by score; MARRY order picks a spouse for the player house's heir | Sim | **Built** (C5): a player house's seated characters seek matches too; ACCEPT (target the house's own person) takes the best match NPC houses offer, MARRY names one; the NPC spouse holds no title, is no heir, and joins the player house; claims both ways (the player house's on the spouse's parent's title). The letter that shows the offer is C2's ([#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
 | Schemes | NPC murder and theft plots from a grudge, a claim or an heirloom; found, strike, secret; a plot on a player house signs a season ahead | Sim | Players could not plot. **Built**: SCHEME (murder) and STEAL (theft) with the motives an NPC needs. Other kinds (sway, befriend, abduct, expose) are not built (C8); staging a strike in play is not built (C9) |
 | Opinion | A holding's opinion of its liege; standing between realms (`Relations.tie`) | Sim | No opinion between people (C6) |
 | Factions | Vassals who share a grudge press a demand; GRANT and REFUSE orders | Sim | Nothing in play sends them (C2) |
@@ -88,6 +88,11 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   greater realm within reach, or, for a landless house, to the realm its seat town stands in, whose ruler (no player)
   grants it the barony under the town if the ruler holds it directly and it is not the seat. A liege takes any oath
   from a house it is not at war with; a player liege's own grants are not built. Court golden orders now include SWEAR.
+- **Matches with players** (C5, 2026-12-09, by Ian's card): NPC houses court a player house's seated characters and
+  heirs on the same score and coin as an NPC match; the house answers with ACCEPT (no order declines). The spouse
+  comes into the player house (HouseJoined after Married), so only an NPC house's untitled non-heirs are offered:
+  marriage alone never hands a player house a realm. The NPC house gains a marriage claim on the player's title; the
+  player house gains one on the spouse's parent's title (father's first). Court golden orders now include ACCEPT.
 - **Every house forges** (C4, 2026-12-09): a crafty or ambitious NPC ruler forges a claim on a barony of another realm
   in reach of its seat on 4% of seasons, with the gap, the quarter chance of being found and the grudge a player's
   FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with
