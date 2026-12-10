@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.Origin;
 import io.redspace.ironsspellbooks.api.events.InscribeSpellEvent;
 import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
@@ -79,6 +80,20 @@ public final class IronsCards implements CardSource {
 
     @Override
     public boolean found(ItemStack card) { return true; }
+
+    /** The scroll's spell, when its reader hasn't learned it (a found wand's unravelling, #3042). */
+    @Override
+    public java.util.List<String> unknown(ServerPlayer learner, ItemStack card) {
+        return scrollSpell(card).map(SpellData::getSpell)
+                .filter(s -> !MagicData.getPlayerMagicData(learner).getSyncedData().isSpellLearned(s))
+                .map(s -> java.util.List.of(s.getSpellId())).orElse(java.util.List.of());
+    }
+
+    /** Puts the scroll's spell on its reader's Iron's learned list, as {@link ScrollUnravel} does for a lone scroll. */
+    @Override
+    public void teach(ServerPlayer learner, ItemStack card) {
+        scrollSpell(card).ifPresent(d -> MagicData.getPlayerMagicData(learner).getSyncedData().learnSpell(d.getSpell()));
+    }
 
     /** A scroll of a random enabled spell, at the lowest level of a rarity it has, no rarer than {@code highestRarity}. */
     @Override

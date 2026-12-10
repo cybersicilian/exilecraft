@@ -43,4 +43,13 @@ public interface CardSource {
     default java.util.Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
         return java.util.Optional.empty();
     }
+
+    /**
+     * The words on {@code card} that {@code learner} doesn't know yet, by id (Iron's learned spells, Ars' known
+     * glyphs), for unravelling a wand (#3042); empty when they know them all, or when this source teaches nothing.
+     */
+    default java.util.List<String> unknown(ServerPlayer learner, ItemStack card) { return java.util.List.of(); }
+
+    /** Puts every word on {@code card} on {@code learner}'s known list (unravelling, #3042). */
+    default void teach(ServerPlayer learner, ItemStack card) {}
 }

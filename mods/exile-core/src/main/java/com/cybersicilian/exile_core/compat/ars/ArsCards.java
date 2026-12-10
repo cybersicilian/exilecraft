@@ -19,9 +19,13 @@ import com.hollingsworth.arsnouveau.api.spell.Spell;
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellResolver;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
+import com.hollingsworth.arsnouveau.common.capability.ANPlayerDataCap;
 import com.hollingsworth.arsnouveau.common.items.SpellParchment;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.method.MethodProjectile;
+import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;
@@ -72,6 +76,30 @@ public final class ArsCards implements CardSource {
     @Override
     public Optional<Card.Payload> read(ItemStack card) {
         return sentence(card).map(ArsCards::card);
+    }
+
+    /** The sentence's glyphs its reader doesn't know yet, by registry name (a found wand's unravelling, #3042). */
+    @Override
+    public List<String> unknown(ServerPlayer learner, ItemStack card) {
+        ANPlayerDataCap known = CapabilityRegistry.getPlayerDataCap(learner);
+        Optional<Spell> spell = sentence(card);
+        if (known == null || spell.isEmpty()) return List.of();
+        List<String> out = new ArrayList<>();
+        for (AbstractSpellPart part : spell.get().recipe()) {
+            String id = part.getRegistryName().toString();
+            if (!known.knowsGlyph(part) && !out.contains(id)) out.add(id);
+        }
+        return out;
+    }
+
+    /** Puts every glyph of the sentence on its reader's Ars known-glyph list, and syncs it to their client. */
+    @Override
+    public void teach(ServerPlayer learner, ItemStack card) {
+        ANPlayerDataCap known = CapabilityRegistry.getPlayerDataCap(learner);
+        Optional<Spell> spell = sentence(card);
+        if (known == null || spell.isEmpty()) return;
+        for (AbstractSpellPart part : spell.get().recipe()) known.unlockGlyph(part);
+        known.syncToClient(learner);
     }
 
     /** Ars sends a projectile from the caster (the runtime moves it) and resolves anything else on the origin's target. */

@@ -62,6 +62,7 @@ public final class DeckRuntime {
         Logic.init();
         LogicCardWriting.init();
         CardRefill.init();
+        WandUnravel.init();
     }
 
     /** A mod's payload cards (compat/irons, compat/ars). */
@@ -85,6 +86,16 @@ public final class DeckRuntime {
     /** Whether a stack is a found card (it has charges); a deck card or a card written from known words isn't. */
     public static boolean found(ItemStack s) {
         return sourceOf(s).map(src -> src.found(s)).orElse(false);
+    }
+
+    /** The words on {@code card} that {@code p} doesn't know yet, by id (#3042); empty for a deck or logic card. */
+    public static List<String> unknown(ServerPlayer p, ItemStack card) {
+        return sourceOf(card).map(src -> src.unknown(p, card)).orElse(List.of());
+    }
+
+    /** Puts the words on {@code card} on {@code p}'s known lists, through its mod's source (#3042). */
+    public static void teach(ServerPlayer p, ItemStack card) {
+        sourceOf(card).ifPresent(src -> src.teach(p, card));
     }
 
     private static Optional<CardSource> sourceOf(ItemStack s) {
