@@ -42,8 +42,10 @@ weakens instead of burning). Branches: **Thrall** (Mesmerize, Enthrall, Blood Bo
 **Hemomancy** (Blood Sense, Crimson Lash, Blood Ward, Hemorrhage, Sanguine Tide), **Shade** (Shadow Walk, Wall Crawl,
 Shroud, Fade, Lord of Night).
 
-**Lich.** Unlocks: Grave Sight (20), Phylactery (45: rise beside a soul-gem in your home), Command Undead (70),
-Archlich (99). Branches: **Necromancy** (Grave Calling, Bone Armour, Corpse Burst, Legion, Lord of Bones),
+**Lich.** Unlocks: Grave Sight (20: undead and spirits within 24 blocks show through walls), Phylactery (45: crouch
+and use a gem on a block in your own home; you rise on it while it stands), Command Undead (70: wild undead within 16
+blocks join your battle for a minute), Archlich (99: an empty hand on the phylactery raises four wither skeletons that
+guard it for good, refilled once a day) (`forms/LichUnlocks`, #1109). Branches: **Necromancy** (Grave Calling, Bone Armour, Corpse Burst, Legion, Lord of Bones),
 **Soulcraft** (Reap, Soul Lantern, Drain, Soul Shield, Soul Storm), **Dread** (Frightful Presence, Chill Touch,
 Withering Gaze, Death's Door, Undead Dominion).
 

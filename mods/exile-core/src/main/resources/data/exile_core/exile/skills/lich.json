@@ -20,19 +20,19 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Grave Sight: undead and spirits nearby show through walls"
+      "text": "Grave Sight: undead and spirits within 24 blocks show through walls"
     },
     {
       "level": 45,
-      "text": "Phylactery: bind your soul to a gem in your home; die, and you rise beside it"
+      "text": "Phylactery: crouch and use a gem on a block in your home to bind your soul there; die, and you rise on it"
     },
     {
       "level": 70,
-      "text": "Command Undead: wild undead nearby fight for you for one battle"
+      "text": "Command Undead: when you fight, wild undead within 16 blocks fight for you for that battle, once a minute"
     },
     {
       "level": 99,
-      "text": "Archlich: call up a standing guard of the dead that waits in your home"
+      "text": "Archlich: crouch and use an empty hand on your phylactery to raise four wither skeletons that guard it, once a day"
     }
   ],
   "branches": [

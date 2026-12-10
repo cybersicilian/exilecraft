@@ -2,11 +2,14 @@ package com.cybersicilian.exile_core.skills;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +17,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -35,15 +40,18 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *   <li>With nothing to fight it follows its master: it walks back past 6 blocks and is drawn to them past 24.</li>
  *   <li>Neither master nor servant harms the other; a servant drops nothing and no experience.</li>
  *   <li>At its time it crumbles; {@link #FOREVER} servants stay until they fall.</li>
+ *   <li>A guard ({@link #guard}: the Archlich's standing dead) never follows: it keeps to its post, goes for any hostile
+ *       within 12 blocks of it, and walks back when the fight is done.</li>
  * </ul>
  * The binding is kept on the creature (its persistent data), so it outlasts a reload.
  */
 public final class Servants {
     public static final long FOREVER = Long.MAX_VALUE;
-    public static final String LICH = "lich", THRALL = "thrall";
-    static final double ORDERS = 32, HEEL = 6, DRAW = 24;
+    public static final String LICH = "lich", THRALL = "thrall", GUARD = "guard";
+    static final double ORDERS = 32, HEEL = 6, DRAW = 24, WATCH = 12;
     static final int MOST = 8;
-    private static final String OWNER = "exile_servant_of", UNTIL = "exile_servant_until", KIND = "exile_servant_kind";
+    private static final String OWNER = "exile_servant_of", UNTIL = "exile_servant_until", KIND = "exile_servant_kind",
+            POST = "exile_servant_post";
 
     private static final Set<Mob> ALL = Collections.newSetFromMap(new WeakHashMap<>());
     private static final List<BiConsumer<ServerPlayer, Mob>> ON_FALL = new ArrayList<>();
@@ -77,6 +85,19 @@ public final class Servants {
         m.setTarget(null);
         ALL.add(m);
         return true;
+    }
+
+    /** Binds {@code m} to {@code owner} for good as a {@link #GUARD} keeping to {@code post}; false as {@link #bind}. */
+    public static boolean guard(Mob m, ServerPlayer owner, BlockPos post) {
+        if (!bind(m, owner, GUARD, FOREVER)) return false;
+        m.getPersistentData().putLong(POST, post.asLong());
+        return true;
+    }
+
+    /** A guard's post; empty for any other servant or creature. */
+    public static Optional<BlockPos> post(Entity e) {
+        return isServant(e) && GUARD.equals(kind(e)) && e.getPersistentData().contains(POST)
+                ? Optional.of(BlockPos.of(e.getPersistentData().getLong(POST))) : Optional.empty();
     }
 
     /** Moves a servant's time to {@code until}, never earlier. */
@@ -146,12 +167,27 @@ public final class Servants {
                 crumble(m);
                 continue;
             }
+            if (m.getTarget() != null && m.getTarget().isAlive()) continue;
+            Optional<BlockPos> post = post(m);
+            if (post.isPresent()) {
+                keep(m, post.get());
+                continue;
+            }
             ServerPlayer owner = master(m);
-            if (owner == null || (m.getTarget() != null && m.getTarget().isAlive())) continue;
+            if (owner == null) continue;
             double d = m.distanceToSqr(owner);
             if (d > DRAW * DRAW) m.teleportTo(owner.getX(), owner.getY(), owner.getZ());
             else if (d > HEEL * HEEL) m.getNavigation().moveTo(owner, 1.2);
         }
+    }
+
+    /** A guard with nothing to fight: it takes the nearest hostile near its post, or walks back to it. */
+    private static void keep(Mob m, BlockPos post) {
+        Mob foe = m.level().getEntitiesOfClass(Mob.class, new AABB(post).inflate(WATCH),
+                o -> o.isAlive() && o instanceof Enemy && !isServant(o)).stream()
+                .min(Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);
+        if (foe != null) m.setTarget(foe);
+        else if (m.distanceToSqr(post.getCenter()) > HEEL * HEEL) m.getNavigation().moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 1.0);
     }
 
     private static void onTarget(LivingChangeTargetEvent e) {

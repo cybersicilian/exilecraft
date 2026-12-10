@@ -13,7 +13,8 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  * A player's forms, kept through death: the ones Exile Core itself gives ({@code afflicted}: werewolf, vampire), the
  * ones the player had at the last check ({@code held}, so a new form is noticed once), and the two clocks the native
  * forms keep: the last feed (vampire) and the last night the beast came out (werewolf), and the night a werewolf last
- * called the change (Call the Change, #1107).
+ * called the change (Call the Change, #1107); and where a lich's soul is bound (Phylactery, #1109: a dimension and a
+ * block, "" when unbound).
  */
 public final class FormState implements INBTSerializable<CompoundTag> {
     final Set<String> afflicted = new LinkedHashSet<>();
@@ -21,6 +22,8 @@ public final class FormState implements INBTSerializable<CompoundTag> {
     long lastFed;
     long lastTurnNight = -1;
     long calledNight = -1;
+    String phylacteryDim = "";
+    long phylactery;
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
@@ -30,6 +33,8 @@ public final class FormState implements INBTSerializable<CompoundTag> {
         tag.putLong("last_fed", lastFed);
         tag.putLong("last_turn_night", lastTurnNight);
         tag.putLong("called_night", calledNight);
+        tag.putString("phylactery_dim", phylacteryDim);
+        tag.putLong("phylactery", phylactery);
         return tag;
     }
 
@@ -40,6 +45,8 @@ public final class FormState implements INBTSerializable<CompoundTag> {
         lastFed = tag.getLong("last_fed");
         lastTurnNight = tag.contains("last_turn_night") ? tag.getLong("last_turn_night") : -1;
         calledNight = tag.contains("called_night") ? tag.getLong("called_night") : -1;
+        phylacteryDim = tag.getString("phylactery_dim");
+        phylactery = tag.getLong("phylactery");
     }
 
     private static ListTag list(Set<String> ids) {

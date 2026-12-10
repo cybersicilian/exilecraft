@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.forms;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.skills.Servants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -11,13 +12,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The forms' level unlocks: the werewolf's (#1107: the moon's hold by level, Keen Nose's quarry, Pack Howl). Each test
- * sets the skill's level itself and calls the unlock's own step, so none waits on the moon or the clock.
+ * The forms' level unlocks: the werewolf's (#1107: the moon's hold by level, Keen Nose's quarry, Pack Howl) and the
+ * lich's (#1109: Grave Sight's dead, the phylactery's landing, Command Undead, the Archlich's guard keeping its post).
+ * Each test sets things up itself and calls the unlock's own step, so none waits on the moon, the clock, a death or
+ * Goety's lichdom.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -78,6 +83,73 @@ public final class FormUnlocksGameTest {
             w.setOrderedToSit(true);
             check(WerewolfUnlocks.packHowl(p) == 1, "the howl didn't reach the tamed wolf");
             check(!w.isOrderedToSit(), "the wolf stayed sitting");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void graveSightSeesTheDead(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        zombie.setNoAi(true);
+        cow.setNoAi(true);
+        check(LichUnlocks.spirit(zombie) && !LichUnlocks.spirit(cow), "Grave Sight sees the living, or misses the dead");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void phylacteryLandsYouOnIt(GameTestHelper helper) {
+        BlockPos rel = new BlockPos(1, 1, 1);
+        helper.setBlock(rel, Blocks.AMETHYST_BLOCK);
+        ServerPlayer p = MockPlayers.join(helper, "unlock_phylactery");
+        try {
+            check(LichUnlocks.landing(p).isEmpty(), "an unbound lich rises somewhere");
+            FormState s = Forms.state(p);
+            s.phylacteryDim = helper.getLevel().dimension().location().toString();
+            s.phylactery = helper.absolutePos(rel).asLong();
+            var at = LichUnlocks.landing(p).orElse(null);
+            check(at != null && at.newLevel() == helper.getLevel()
+                    && BlockPos.containing(at.pos()).equals(helper.absolutePos(rel).above()), "the lich doesn't rise on its phylactery");
+            helper.setBlock(rel, Blocks.AIR);
+            check(LichUnlocks.landing(p).isEmpty(), "the lich rises on a phylactery that's gone");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void commandUndeadTurnsTheWildDead(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        ServerPlayer p = MockPlayers.join(helper, "unlock_command");
+        p.moveTo(helper.absolutePos(new BlockPos(1, 2, 1)).getCenter());
+        try {
+            Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+            Cow foe = helper.spawn(EntityType.COW, new BlockPos(2, 2, 1));
+            zombie.setNoAi(true);
+            foe.setNoAi(true);
+            check(LichUnlocks.command(p, foe) == 1 && Servants.servantOf(zombie, p), "the wild zombie didn't join the battle");
+            check(!Servants.isServant(foe), "the foe was turned too");
+            check(LichUnlocks.command(p, foe) == 0, "Command Undead worked twice in one battle");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void archlichGuardKeepsItsPost(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        ServerPlayer p = MockPlayers.join(helper, "unlock_guard");
+        try {
+            Skeleton guard = helper.spawn(EntityType.SKELETON, new BlockPos(1, 2, 1));
+            BlockPos post = helper.absolutePos(new BlockPos(1, 2, 1));
+            check(Servants.guard(guard, p, post), "the guard wasn't bound");
+            check(Servants.servantOf(guard, p) && Servants.GUARD.equals(Servants.kind(guard)), "the guard serves nobody");
+            check(Servants.post(guard).filter(post::equals).isPresent(), "the guard has no post");
         } finally {
             MockPlayers.leave(p);
         }
