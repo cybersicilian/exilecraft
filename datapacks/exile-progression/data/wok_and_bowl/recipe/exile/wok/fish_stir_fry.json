@@ -8,13 +8,13 @@
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     },
     {
       "tag": "wok_and_bowl:cut_fish"
     },
     {
-      "item": "farm_and_charm:lettuce"
+      "tag": "c:crops/lettuce"
     }
   ],
   "result": {

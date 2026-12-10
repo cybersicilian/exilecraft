@@ -25,7 +25,7 @@
       "item": "minecraft:bone_block"
     },
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
       "item": "farmersdelight:cooking_pot"

@@ -7,7 +7,7 @@
   ],
   "type": "kaleidoscope_cookery:steamer",
   "ingredient": {
-    "item": "farmersdelight:rice"
+    "tag": "c:crops/rice"
   },
   "result": {
     "count": 1,

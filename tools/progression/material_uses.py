@@ -19,8 +19,8 @@ import os
 import re
 
 FORMS = "ingots|nuggets|plates|storage_blocks|rods|wires|gears|dusts|gems"
-ITEM_MODS = "minecraft|create|tfmg|alloyed|createaddition|chemlib|tconstruct"
-ITEM_FORMS = "ingot|nugget|sheet|plate|block|rod|wire|gear|dust"
+ITEM_MODS = "minecraft|create|tfmg|alloyed|createaddition|chemlib|tconstruct|oritech|celestech|ae2|ars_nouveau"
+ITEM_FORMS = "ingot|nugget|sheet|plate|block|rod|wire|gear|dust|gem"
 MATERIAL = re.compile(rf'c:(?:{FORMS})/([a-z_]+)|"(?:{ITEM_MODS}):([a-z_]+?)_(?:{ITEM_FORMS})"')
 
 

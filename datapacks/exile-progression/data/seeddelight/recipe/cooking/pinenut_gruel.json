@@ -6,7 +6,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     },
     {
       "item": "alexscaves:pine_nuts"

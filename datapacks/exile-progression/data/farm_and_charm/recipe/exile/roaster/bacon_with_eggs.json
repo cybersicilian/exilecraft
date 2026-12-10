@@ -9,10 +9,10 @@
   "experience": 0.0,
   "ingredients": [
     {
-      "item": "farmersdelight:bacon"
+      "tag": "c:foods/raw_bacon"
     },
     {
-      "item": "farmersdelight:bacon"
+      "tag": "c:foods/raw_bacon"
     },
     {
       "item": "minecraft:egg"

@@ -7,7 +7,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "farmersdelight:cooked_rice"
+      "tag": "c:foods/cooked_rice"
     },
     {
       "tag": "c:foods/onion"

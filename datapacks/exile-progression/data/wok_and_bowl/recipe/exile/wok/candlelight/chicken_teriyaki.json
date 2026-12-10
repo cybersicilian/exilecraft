@@ -11,7 +11,7 @@
       "item": "farmersdelight:chicken_cuts"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     },
     {
       "item": "minecraft:sugar"

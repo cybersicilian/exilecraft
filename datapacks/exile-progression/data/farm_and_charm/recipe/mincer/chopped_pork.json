@@ -1,7 +1,7 @@
 {
   "experience": 0.2,
   "ingredient": {
-    "item": "farmersdelight:bacon"
+    "tag": "c:foods/raw_bacon"
   },
   "recipe_type": "MEAT",
   "result": {

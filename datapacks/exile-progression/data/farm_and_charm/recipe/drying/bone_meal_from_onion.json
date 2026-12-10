@@ -1,6 +1,6 @@
 {
   "ingredient": {
-    "item": "farmersdelight:onion"
+    "tag": "c:crops/onion"
   },
   "recipe_type": "MEAT",
   "result": {

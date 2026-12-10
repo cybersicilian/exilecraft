@@ -15,7 +15,7 @@
       "item": "alexscaves:pine_nuts"
     },
     {
-      "item": "farmersdelight:milk_bottle"
+      "tag": "c:drinks/milk"
     },
     {
       "item": "minecraft:egg"

@@ -8,7 +8,7 @@
       "item": "exile_core:spice_mix"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     },
     {
       "item": "minecraft:red_mushroom"

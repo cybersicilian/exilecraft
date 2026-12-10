@@ -12,7 +12,7 @@
       "item": "wok_and_bowl:fish_bones"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     },
     {
       "tag": "farm_and_charm:water_bottles"

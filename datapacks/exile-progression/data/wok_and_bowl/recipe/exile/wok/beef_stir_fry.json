@@ -8,13 +8,13 @@
   "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "tag": "c:crops/rice"
     },
     {
       "item": "farmersdelight:minced_beef"
     },
     {
-      "item": "farmersdelight:onion"
+      "tag": "c:crops/onion"
     }
   ],
   "result": {

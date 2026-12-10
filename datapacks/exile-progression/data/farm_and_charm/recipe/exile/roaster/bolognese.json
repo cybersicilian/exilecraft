@@ -15,7 +15,7 @@
       "item": "farmersdelight:minced_beef"
     },
     {
-      "item": "farmersdelight:bacon"
+      "tag": "c:foods/raw_bacon"
     },
     {
       "tag": "farm_and_charm:onion"

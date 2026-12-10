@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "create:dough"
+      "tag": "c:foods/dough/wheat"
     },
     {
       "item": "wok_and_bowl:chopped_pork"
