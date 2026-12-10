@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Writes the Life, Stamina and Mana crystal blocks' data for Exile Core (vitals/Crystals.java).
 
-Blockstates, block and item models, block loot tables and the wild clusters' worldgen. Run from the repository root;
-it overwrites only its own files.
+Blockstates, block and item models, block loot tables and the crystals' worldgen. Crystals come only from the world
+(Ian, 2026-12-09): whole crystals generate where each kind belongs, and one broken drops its crystal item. Run from the
+repository root; it overwrites only its own files.
 
 Each kind has its own profile (Ian, 2026-12-09: "They should have distinct visual profiles"), drawn with model
 elements so the shape reads before the colour does:
   Life     a squat, wide geode clump crowned by two round lobes, a heart seen side-on; warm and heavy.
   Stamina  a tuft of tall thin needles all leaning one way, as grass in a wind; light and quick.
   Mana     a small cradle on the ground and a diamond gem hanging free above it, with motes; still and strange.
-Each stage is the same shape smaller (shard, bud, cluster, crystal), so a patch reads as one kind at every size.
 Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp.
 """
 import json
@@ -17,7 +17,6 @@ import pathlib
 
 ROOT = pathlib.Path("mods/exile-core/src/main/resources")
 KINDS = ("life", "stamina", "mana")
-STAGES = {"shard": 0.4, "bud": 0.6, "cluster": 0.8, "crystal": 1.0}
 TEXTURE = {k: f"exile_core:block/{k}_crystal" for k in ("life", "stamina", "mana")}
 FACING = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
           "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
@@ -93,10 +92,10 @@ SHAPE = {"life": life, "stamina": stamina, "mana": mana}
 
 
 def worldgen(kind):
-    cluster = {"Name": f"exile_core:{kind}_crystal_cluster", "Properties": {"facing": "up", "waterlogged": "false"}}
+    crystal = {"Name": f"exile_core:{kind}_crystal", "Properties": {"facing": "up", "waterlogged": "false"}}
     write(f"data/exile_core/worldgen/configured_feature/{kind}_crystal.json", {
         "type": "minecraft:simple_block",
-        "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": cluster}}})
+        "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": crystal}}})
     scan = {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 64,
             "target_condition": {"type": "minecraft:solid"},
             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}
@@ -105,14 +104,14 @@ def worldgen(kind):
         return {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
                 "min_inclusive": {"absolute": lo}, "max_inclusive": {"absolute": hi}}}
     placement = {
-        # Life: deep below ground, on cave floors.
-        "life": [{"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:count", "count": 3},
-                 {"type": "minecraft:in_square"}, band(-60, 0), scan, above],
-        # Stamina: high on mountains, in the open wind (it grows from y 140).
-        "stamina": [{"type": "minecraft:rarity_filter", "chance": 3}, {"type": "minecraft:in_square"},
+        # Life: one chunk in four, deep below ground, on a cave floor.
+        "life": [{"type": "minecraft:rarity_filter", "chance": 4}, {"type": "minecraft:in_square"},
+                 band(-60, 0), scan, above],
+        # Stamina: one mountain chunk in four, high in the open wind.
+        "stamina": [{"type": "minecraft:rarity_filter", "chance": 4}, {"type": "minecraft:in_square"},
                     band(150, 260), scan, above],
-        # Mana: on open ground under the sky.
-        "mana": [{"type": "minecraft:rarity_filter", "chance": 10}, {"type": "minecraft:in_square"},
+        # Mana: one chunk in twelve, on open ground under the sky.
+        "mana": [{"type": "minecraft:rarity_filter", "chance": 12}, {"type": "minecraft:in_square"},
                  {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}],
     }[kind] + [{"type": "minecraft:biome"}]
     write(f"data/exile_core/worldgen/placed_feature/{kind}_crystal.json",
@@ -126,25 +125,17 @@ def worldgen(kind):
 
 def main():
     for kind in KINDS:
-        shard = f"exile_core:{kind}_shard"
-        for stage, scale in STAGES.items():
-            bid = f"{kind}_crystal_{stage}"
-            write(f"assets/exile_core/blockstates/{bid}.json", {"variants": {
-                f"facing={f}": {"model": f"exile_core:block/{bid}", **rot} for f, rot in FACING.items()}})
-            write(f"assets/exile_core/models/block/{bid}.json", {
-                "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
-                "textures": {"crystal": TEXTURE[kind], "particle": TEXTURE[kind]},
-                "elements": SHAPE[kind](scale)})
-            if stage == "crystal":
-                grown = [{"condition": "minecraft:block_state_property", "block": f"exile_core:{bid}",
-                          "properties": {"grown": "true"}}]
-                pools = [pool(item(f"exile_core:{kind}_crystal")), pool(item(shard, grown))]
-            else:
-                pools = [pool(item(shard))]
-            write(f"data/exile_core/loot_table/blocks/{bid}.json", {"type": "minecraft:block", "pools": pools})
-        for it in (f"{kind}_shard", f"{kind}_crystal"):
-            write(f"assets/exile_core/models/item/{it}.json",
-                  {"parent": "minecraft:item/generated", "textures": {"layer0": f"exile_core:item/{it}"}})
+        bid = f"{kind}_crystal"
+        write(f"assets/exile_core/blockstates/{bid}.json", {"variants": {
+            f"facing={f}": {"model": f"exile_core:block/{bid}", **rot} for f, rot in FACING.items()}})
+        write(f"assets/exile_core/models/block/{bid}.json", {
+            "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+            "textures": {"crystal": TEXTURE[kind], "particle": TEXTURE[kind]},
+            "elements": SHAPE[kind](1.0)})
+        write(f"data/exile_core/loot_table/blocks/{bid}.json",
+              {"type": "minecraft:block", "pools": [pool(item(f"exile_core:{bid}"))]})
+        write(f"assets/exile_core/models/item/{bid}.json",
+              {"parent": "minecraft:item/generated", "textures": {"layer0": f"exile_core:item/{bid}"}})
         worldgen(kind)
 
 

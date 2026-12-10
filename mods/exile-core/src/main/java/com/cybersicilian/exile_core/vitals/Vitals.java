@@ -28,9 +28,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li><b>Vessels</b>, counted as raises of an {@link Attribute} and worth a little less as they stack
  *       ({@link Attribute#worth}): Heart Containers and Stamina Vessels bought from Goddess Statues with Spirit Orbs
  *       (Paraglider's own counts, read through {@link #provideVessels} by {@code compat/movement}), and the three
- *       {@link PoolCrystal}s, kept per character in {@code Progress}: Life Crystals in underground dungeon chests,
- *       Stamina Crystals in overland ruins and forts (loot modifiers {@code life_crystals}, {@code stamina_crystals}),
- *       Mana Crystals from fallen stars ({@code spellcraft/FallenStars}).</li>
+ *       {@link PoolCrystal}s, kept per character in {@code Progress}, found only whole in the world
+ *       ({@link Crystals}): Life on deep cave floors, Stamina high on mountains, Mana on open ground.</li>
  *   <li><b>Gear and implants</b>: flat points from {@link #LIMB_HEALTH} and {@link #MAX_STAMINA}, on every player, so
  *       anything that grants attributes grants them with no code of its own (Apotheosis affixes, implants, Curios,
  *       Tinkers modifiers). Mana's gear attribute is Iron's own max mana, which Iron's applies itself. A crystal can

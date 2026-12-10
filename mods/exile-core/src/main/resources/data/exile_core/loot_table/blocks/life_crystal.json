@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:generic",
+  "type": "minecraft:block",
   "pools": [
     {
       "rolls": 1,
@@ -11,8 +11,7 @@
       ],
       "conditions": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.2
+          "condition": "minecraft:survives_explosion"
         }
       ]
     }

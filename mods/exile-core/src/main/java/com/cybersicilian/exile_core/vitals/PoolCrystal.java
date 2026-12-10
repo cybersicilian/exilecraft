@@ -8,10 +8,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -23,33 +21,25 @@ import net.minecraft.world.level.Level;
  * character, up to {@link Attribute#MOST}. At the most it rings dull and stays in hand, so it can still be set into
  * armour as a Tinkers modifier (Lifebound, Tireless, Starlit), or set down as a glowing block with an aura.
  */
-public final class PoolCrystal extends Item {
+public final class PoolCrystal extends BlockItem {
     private final Attribute pool;
 
     public PoolCrystal(Attribute pool, Properties properties) {
-        super(properties);
+        super(Crystals.block(Crystals.Kind.of(pool)), properties);
         this.pool = pool;
     }
 
     public Attribute pool() { return pool; }
 
-    /** Sneak and use it on a face to set it there as a block that glows and gives its aura ({@link PlacedCrystal}). */
+    /**
+     * Sneak and use it on a face to set it there as a block that glows and gives its aura ({@link PlacedCrystal});
+     * a plain use on a block falls through to {@link #use}, taking it in.
+     */
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         Player player = ctx.getPlayer();
         if (player == null || !player.isSecondaryUseActive()) return InteractionResult.PASS;
-        Crystals.Kind kind = Crystals.Kind.of(pool);
-        BlockPlaceContext place = new BlockPlaceContext(ctx);
-        if (!place.canPlace()) return InteractionResult.FAIL;
-        BlockState state = Crystals.block(kind, Crystals.Stage.CRYSTAL).getStateForPlacement(place);
-        Level level = ctx.getLevel();
-        if (state == null || !state.canSurvive(level, place.getClickedPos())) return InteractionResult.FAIL;
-        if (!level.isClientSide) {
-            level.setBlock(place.getClickedPos(), state, Block.UPDATE_ALL);
-            level.playSound(null, place.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.BLOCKS, 1f, pitch());
-            ctx.getItemInHand().consume(1, player);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return super.useOn(ctx);
     }
 
     @Override

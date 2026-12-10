@@ -11559,6 +11559,13 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
    the blocks (a heart, wind-blown needles, a gem over its cradle), and each block face has its own grain (facets
    and veins, long needle striations, facets with star specks), on new palette ramps `life_crystal`,
    `stamina_crystal`, `mana_crystal` (`tools/vitals/fit_crystal_art.py`).
+10. **Only from the world** (Ian, same day: "Oh, I'm imagining world-based generated"; by card, "Only from the
+   world"): the crystals are a finite thing to explore for, as Terraria's are. Whole crystals generate where their
+   kind belongs, Life on deep cave floors (one chunk in four, y -60 to 0), Stamina high on mountains (one mountain
+   chunk in four), Mana on open ground (one chunk in twelve), and one broken drops its crystal. This supersedes the
+   chest loot of point 6, the star drop, and the shards and growing of point 8: those are cut. The placed block and
+   its aura (point 8), the shapes and art (point 9) and the Tinkers modifiers (point 7) stay. Paraglider's Heart
+   Containers and Stamina Vessels are their own road and stay.
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'

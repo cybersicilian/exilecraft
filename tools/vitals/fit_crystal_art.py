@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fits the ChatGPT crystal drafts to the 16 px grid (docs/sprite-style.md).
 
-Items: tools/textures/item_drafts/pool_crystals_raw.png (3 x 2: Life, Stamina, Mana Crystal; their shards), fitted by
+Items: tools/textures/item_drafts/pool_crystals_raw.png (3 x 2: Life, Stamina, Mana Crystal, then shards no longer
+used since the crystals come only from the world; only the top row is bound), fitted by
 sprite_fit, bound in item_drafts/sheets.json as sheet "pool_crystals". Block faces: tools/vitals/crystal_drafts/faces.png
 (three squares in a row), fitted by block_fit to exile_core:block/<kind>_crystal. Each kind has its own ramp in
 tools/textures/palette.json (life_crystal, stamina_crystal, mana_crystal). Run from the repository root.

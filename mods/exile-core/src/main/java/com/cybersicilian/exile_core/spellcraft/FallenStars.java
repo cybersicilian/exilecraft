@@ -41,8 +41,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * ({@link Casting#STAR_REFILL}); three make a mana flask in Core alchemy (the {@code fallen_star} ingredient leads to
  * the {@code mana_flask} nodes). A mana flask's Resonance waits in {@code AlchemyData} until this hands it to the bar,
  * and brings mana sickness: spells do {@link Casting#SICK_DAMAGE} of their damage for a while, so flasks don't chain.
- * One star in {@link #CRYSTAL_ONE_IN} lands as a Mana Crystal ({@code vitals/PoolCrystal}): used, it raises the bar for
- * good (Ian, 2026-12-09: the pools grow from items and gear, never from levels). It fades at dawn like a star.
+ * Stars never make a Mana Crystal: the crystals are found whole in the world ({@code vitals/Crystals}).
  */
 public final class FallenStars {
     private FallenStars() {}
@@ -52,9 +51,6 @@ public final class FallenStars {
 
     public static final DeferredItem<Item> STAR = ITEMS.registerItem("fallen_star", StarItem::new,
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
-
-    /** One fallen star in this many lands as a Mana Crystal. */
-    public static final int CRYSTAL_ONE_IN = 20;
 
     public static final DeferredHolder<MobEffect, MobEffect> MANA_SICKNESS =
             EFFECTS.register("mana_sickness", () -> new StainEffects.StainEffect(MobEffectCategory.HARMFUL, 0x6E5BA8));
@@ -107,16 +103,12 @@ public final class FallenStars {
         BlockPos column = BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY(), p.getZ() + Math.sin(a) * d);
         if (!level.isLoaded(column)) return;
         BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
-        drop(level, at, r.nextInt(CRYSTAL_ONE_IN) == 0);
+        drop(level, at);
     }
 
     /** A star lands at {@code at}: glowing, and it stays until dawn or a player picks it up. */
-    public static ItemEntity drop(ServerLevel level, BlockPos at) { return drop(level, at, false); }
-
-    /** {@link #drop}, as a Mana Crystal when {@code crystal}. */
-    public static ItemEntity drop(ServerLevel level, BlockPos at, boolean crystal) {
-        ItemEntity star = new ItemEntity(level, at.getX() + .5, at.getY() + .2, at.getZ() + .5,
-                new ItemStack(crystal ? com.cybersicilian.exile_core.vitals.Vitals.MANA_CRYSTAL.get() : STAR.get()));
+    public static ItemEntity drop(ServerLevel level, BlockPos at) {
+        ItemEntity star = new ItemEntity(level, at.getX() + .5, at.getY() + .2, at.getZ() + .5, new ItemStack(STAR.get()));
         star.setUnlimitedLifetime();
         star.setGlowingTag(true);
         level.addFreshEntity(star);
@@ -127,8 +119,7 @@ public final class FallenStars {
 
     /** A star on the ground fades once it is day. */
     private static void starTick(ItemEntity item, ServerLevel level) {
-        if (item.tickCount % 20 != 0 || !(item.getItem().is(STAR.get()) || item.getItem().is(com.cybersicilian.exile_core.vitals.Vitals.MANA_CRYSTAL.get()))) return;
-        if (item.getItem().is(STAR.get()) && com.cybersicilian.exile_core.vitals.Crystals.drinkStar(level, item)) return;   // a Mana crystal drinks it
+        if (item.tickCount % 20 != 0 || !item.getItem().is(STAR.get())) return;
         if (fades(level)) {
             level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + .3, item.getZ(), 6, .1, .2, .1, .01);
             item.discard();

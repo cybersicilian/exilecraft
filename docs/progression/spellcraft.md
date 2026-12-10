@@ -342,9 +342,9 @@ first); traditions are one rule; master spells are nine small trials at places t
 - **Fallen stars** (Terraria): on a clear night, Resonium motes fall in the open and fade at dawn. One refills the bar
   by a fixed amount. Three brew a **mana flask** (Core alchemy: a flask with the Resonance property, as the Magic tab
   names it) that refills faster and brings **mana sickness**: spells do less for a short while, so flasks can't be
-  chained. From Act 3, Resonium salts brew it too. One star in 20 lands as a **Mana Crystal**: used, it raises the
-  bar for good (+10 mana, +5 Resonance capacity, at most 20 taken in; Ian, 2026-12-09: pools grow from items, never
-  from levels). Otherwise the pool grows from gear (Iron's max mana, the Attuned affix), implants and Resonant Soul.
+  chained. From Act 3, Resonium salts brew it too. A **Mana Crystal**, found whole on open ground in the world (glowing at
+  night; stars never make one), raises the bar for good when used (+10 mana, +5 Resonance capacity, at most 20 taken
+  in; Ian, 2026-12-09: pools grow from items, never from levels, and the crystals come only from the world). Otherwise the pool grows from gear (Iron's max mana, the Attuned affix), implants and Resonant Soul.
 
 *Cost:* each rule is small, in Core with rules tests. Overreach is optional.
 

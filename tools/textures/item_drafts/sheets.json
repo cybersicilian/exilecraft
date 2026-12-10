@@ -1230,9 +1230,6 @@
   "pool_crystals": {"grid": [3, 2], "cells": [
     {"exile_core:item/life_crystal": ["life_crystal"]},
     {"exile_core:item/stamina_crystal": ["stamina_crystal"]},
-    {"exile_core:item/mana_crystal": ["mana_crystal"]},
-    {"exile_core:item/life_shard": ["life_crystal"]},
-    {"exile_core:item/stamina_shard": ["stamina_crystal"]},
-    {"exile_core:item/mana_shard": ["mana_crystal"]}
+    {"exile_core:item/mana_crystal": ["mana_crystal"]}
   ]}
 }

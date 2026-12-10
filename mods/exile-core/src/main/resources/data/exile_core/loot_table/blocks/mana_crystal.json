@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:mana_shard"
+          "name": "exile_core:mana_crystal"
         }
       ],
       "conditions": [
