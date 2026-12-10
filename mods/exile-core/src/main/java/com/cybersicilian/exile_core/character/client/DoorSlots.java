@@ -17,6 +17,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
@@ -40,6 +43,11 @@ import org.jetbrains.annotations.Nullable;
  * server can't be read before joining, so the roster it sends at every login and change ({@link CharacterNet.Slots})
  * is kept in {@code exile_core/sleeper_slots.dat} under the server's address and shown until the next visit. Deletions
  * wait in {@code exile_core/sleeper_retiring.dat}, by account and place, and the lists leave them out.
+ *
+ * <p>A save's register is read and decompressed on {@link #READER}, never on the render thread: a row shows a pending
+ * strip until its read lands, and the read is published on the client thread only if that row's entry is still the one
+ * that asked. Entries are keyed by folder and stamped with the account and the save's last-played time, so a save that
+ * was played, or a switched account, is read again and the rest stay cached (#3081).
  */
 public final class DoorSlots {
     /** A sleeper as a list shows it: the register's line, the names of its species and background, and its clothes. */
@@ -50,15 +58,23 @@ public final class DoorSlots {
      * who was awake last, and each kept one in the order they were made. {@code known} is false for a server never
      * visited (nothing to show yet).
      */
-    public record View(String place, int slots, @Nullable UUID awake, List<Card> cards, boolean known) {
+    public record View(String place, int slots, @Nullable UUID awake, List<Card> cards, boolean known, boolean pending) {
         static final int DEFAULT_SLOTS = 3;
+
+        View(String place, int slots, @Nullable UUID awake, List<Card> cards, boolean known) {
+            this(place, slots, awake, cards, known, false);
+        }
 
         static View unknown(String place) { return new View(place, 1, null, List.of(), false); }
 
         static View empty(String place) { return new View(place, DEFAULT_SLOTS, null, List.of(), true); }
 
+        /** A save whose register is still being read: blank slots that choose nothing. */
+        static View pending(String place) { return new View(place, DEFAULT_SLOTS, null, List.of(), false, true); }
+
         /** What clicking slot {@code i} asks for: whoever is there, or a new character in an empty slot. */
         SleeperArrival.Choice choice(int i) {
+            if (pending) return SleeperArrival.Choice.KEEP;
             if (i >= cards.size()) return known ? new SleeperArrival.Choice(SleeperArrival.Kind.NEW, null) : SleeperArrival.Choice.KEEP;
             Roster.Sleeper s = cards.get(i).line();
             if (s.id().equals(awake) || !s.created()) return SleeperArrival.Choice.KEEP;
@@ -66,11 +82,34 @@ public final class DoorSlots {
         }
     }
 
+    /** A save's register as read from disk: its slot count and this account's roster, or null when it has none. */
+    private record Read(String place, int slots, @Nullable CompoundTag roster) {}
+
+    /** A save's cached rows: the stamp they were read under, the raw read once it lands, and the view drawn now. */
+    private static final class Entry {
+        final String stamp;
+        @Nullable Read read;
+        View view;
+
+        Entry(String stamp, View view) {
+            this.stamp = stamp;
+            this.view = view;
+        }
+    }
+
     private static final String CACHE = "sleeper_slots.dat", RETIRING = "sleeper_retiring.dat";
-    /** Saves read since the world list opened, by folder. */
-    private static final Map<String, View> WORLDS = new HashMap<>();
+    /** Saves read or being read, by folder; touched only on the client thread. */
+    private static final Map<String, Entry> WORLDS = new HashMap<>();
+    /** One daemon thread reads save registers in the order rows asked; only visible rows ask. */
+    private static final ExecutorService READER = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Exile save roster reader");
+        t.setDaemon(true);
+        return t;
+    });
     private static @Nullable CompoundTag servers, retiring;
     private static volatile SleeperArrival.Choice chosen = SleeperArrival.Choice.KEEP;
+    /** The place the last join went to, so the list drops only that save's rows when it opens again. */
+    private static volatile @Nullable String left;
 
     private DoorSlots() {}
 
@@ -85,6 +124,7 @@ public final class DoorSlots {
         SleeperArrival.Choice c = chosen;
         chosen = SleeperArrival.Choice.KEEP;
         String place = joining();
+        if (place != null) left = place;
         List<UUID> gone = place == null ? List.of() : List.copyOf(retiring(place));
         if (!gone.isEmpty()) {
             mine().remove(place);   // handed to the place: its register is the truth from here
@@ -93,10 +133,15 @@ public final class DoorSlots {
         return new CharacterNet.Arrival(c, gone);
     }
 
-    /** A list opened (or came back from a failed join): no choice stands, and saves are read afresh. */
+    /**
+     * A list opened (or came back from a failed join): no choice stands, and the save last joined is read afresh. Other
+     * saves keep their rows; one played elsewhere since carries a new last-played stamp and is read again anyway.
+     */
     public static void reset() {
         chosen = SleeperArrival.Choice.KEEP;
-        WORLDS.clear();
+        String place = left;
+        left = null;
+        if (place != null && place.startsWith("save:")) WORLDS.remove(place.substring("save:".length()));
     }
 
     /** Deletes a character from a list: it is gone from the lists now and from the place at the next join. */
@@ -106,7 +151,9 @@ public final class DoorSlots {
         list.add(NbtUtils.createUUID(sleeper));
         mine.put(v.place(), list);
         saveRetiring();
-        WORLDS.clear();
+        if (!v.place().startsWith("save:")) return;
+        Entry e = WORLDS.get(v.place().substring("save:".length()));
+        if (e != null && e.read != null) e.view = show(e.read);   // only this save, from the read already in hand
     }
 
     private static UUID me() { return Minecraft.getInstance().getUser().getProfileId(); }
@@ -120,26 +167,50 @@ public final class DoorSlots {
         return server == null ? null : "server:" + server.ip;
     }
 
-    /** The account's characters in a save, from its register file. */
-    static View world(LevelSummary save) { return WORLDS.computeIfAbsent(save.getLevelId(), DoorSlots::readWorld); }
-
-    private static View readWorld(String folder) {
+    /**
+     * The account's characters in a save, from its register file: pending until the read on {@link #READER} lands. Called
+     * on the client thread for each visible row, every frame; only a new folder, account or last-played time reads.
+     */
+    static View world(LevelSummary save) {
+        String folder = save.getLevelId();
+        UUID account = me();
+        String stamp = account + "@" + save.getLastPlayed();
+        Entry e = WORLDS.get(folder);
+        if (e != null && e.stamp.equals(stamp)) return e.view;
         String place = "save:" + folder;
+        Entry asked = new Entry(stamp, View.pending(place));
+        WORLDS.put(folder, asked);
         Path file = Minecraft.getInstance().getLevelSource().getBaseDir().resolve(folder).resolve("data")
                 .resolve(SleeperRegister.NAME + ".dat");
-        if (!Files.isRegularFile(file)) return View.empty(place);
+        CompletableFuture.supplyAsync(() -> readWorld(place, file, account), READER).thenAcceptAsync(read -> {
+            if (WORLDS.get(folder) != asked) return;   // reset, replaced or re-stamped meanwhile: a stale read
+            asked.read = read;
+            asked.view = show(read);
+        }, Minecraft.getInstance());
+        return asked.view;
+    }
+
+    /** Off the render thread: the register's slot count and the account's roster. A missing or unreadable file is empty. */
+    private static Read readWorld(String place, Path file, UUID account) {
+        if (!Files.isRegularFile(file)) return new Read(place, View.DEFAULT_SLOTS, null);
         try {
             CompoundTag data = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()).getCompound("data");
             int slots = data.contains("slots", Tag.TAG_INT) ? data.getInt("slots") : View.DEFAULT_SLOTS;
             for (Tag t : data.getList("rosters", Tag.TAG_COMPOUND)) {
                 CompoundTag r = (CompoundTag) t;
-                if (r.hasUUID("account") && r.getUUID("account").equals(me())) return view(place, r, slots);
+                if (r.hasUUID("account") && r.getUUID("account").equals(account)) return new Read(place, slots, r);
             }
-            return new View(place, slots, null, List.of(), true);
+            return new Read(place, slots, null);
         } catch (IOException | RuntimeException e) {
-            ExileCore.LOGGER.warn("Could not read the sleepers of save {}: {}", folder, e.toString());
-            return View.empty(place);
+            ExileCore.LOGGER.warn("Could not read the sleepers of {}: {}", place, e.toString());
+            return new Read(place, View.DEFAULT_SLOTS, null);
         }
+    }
+
+    /** On the client thread: a read as the list shows it, less the characters deleted here. */
+    private static View show(Read read) {
+        return read.roster() == null ? new View(read.place(), read.slots(), null, List.of(), true)
+                : view(read.place(), read.roster(), read.slots());
     }
 
     /** The account's characters on a server, as it last told us. */

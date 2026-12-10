@@ -84,6 +84,12 @@ public final class SlotStrip {
         for (int i = 0; i < v.slots(); i++) {
             int x = x(v, i), w = cardWidth(v);
             boolean lit = i == hovered;
+            if (v.pending()) {   // the save's register is still being read off the render thread
+                frame(g, x, w, FILL, EDGE);
+                String dots = "…";
+                g.drawString(font, dots, x + (w - font.width(dots)) / 2, top + (H - 8) / 2, GREY, false);
+                continue;
+            }
             if (i >= v.cards().size()) {
                 frame(g, x, w, FILL, lit ? HOVER : EDGE);
                 empty(g, font, x, w, lit);
@@ -191,6 +197,7 @@ public final class SlotStrip {
         }
         disarm();
         if (i < 0) return Click.NONE;
+        if (v.pending()) return Click.HANDLED;   // nothing confirmed to choose yet: never a join on a guess
         sound();
         if (c != null && onCross(x(v, i), cardWidth(v), mx, my)) {
             armedPlace = v.place();
