@@ -202,7 +202,8 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "bread",
-    "poison": 0.2
+    "poison": 0.2,
+    "intermediate": true
   },
   "farmersdelight:milk_bottle": {
     "calories": 120,
@@ -292,7 +293,8 @@
     "fat": 1,
     "vitamins": 8,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "farmersdelight:bone_broth": {
     "calories": 200,
@@ -301,7 +303,8 @@
     "fat": 2,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "farmersdelight:cooked_rice": {
     "calories": 300,

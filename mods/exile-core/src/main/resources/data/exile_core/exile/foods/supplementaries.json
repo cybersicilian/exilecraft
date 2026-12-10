@@ -24,6 +24,7 @@
     "fat": 0,
     "vitamins": 0,
     "tier": "raw",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   }
 }

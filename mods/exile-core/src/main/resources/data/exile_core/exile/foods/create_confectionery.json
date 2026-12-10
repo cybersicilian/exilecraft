@@ -231,7 +231,8 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "bread",
-    "poison": 0.2
+    "poison": 0.2,
+    "intermediate": true
   },
   "create_confectionery:soothing_hot_chocolate": {
     "calories": 350,

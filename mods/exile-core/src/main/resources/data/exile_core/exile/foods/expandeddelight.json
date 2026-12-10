@@ -101,7 +101,8 @@
   "fat": 10,
   "vitamins": 2,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "intermediate": true
  },
  "expandeddelight:cheese_wheel": {
   "calories": 1600,
@@ -110,7 +111,8 @@
   "fat": 40,
   "vitamins": 8,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "expandeddelight:chili_pepper": {
   "calories": 30,
@@ -287,7 +289,8 @@
   "fat": 10,
   "vitamins": 2,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "intermediate": true
  },
  "expandeddelight:goat_cheese_wheel": {
   "calories": 1500,
@@ -296,7 +299,8 @@
   "fat": 40,
   "vitamins": 10,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "expandeddelight:goat_milk_bottle": {
   "calories": 130,
@@ -362,7 +366,8 @@
   "vitamins": 7,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "green_thumb",
+  "intermediate": true
  },
  "expandeddelight:peanut_butter_honey_sandwich": {
   "calories": 1160,

@@ -16,7 +16,8 @@
     "fat": 0,
     "vitamins": 7,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "wok_and_bowl:burnt_rice": {
     "calories": 120,
@@ -45,7 +46,8 @@
     "vitamins": 0,
     "tier": "campfire",
     "group": "preserved",
-    "poison": 0.15
+    "poison": 0.15,
+    "intermediate": true
   },
   "wok_and_bowl:cut_cod": {
     "calories": 100,
@@ -75,7 +77,8 @@
     "vitamins": 8,
     "tier": "complex",
     "group": "cooked",
-    "table_effect": "strong_gut"
+    "table_effect": "strong_gut",
+    "intermediate": true
   },
   "wok_and_bowl:fish_stir_fry": {
     "calories": 400,

@@ -150,7 +150,8 @@
     "fat": 0,
     "vitamins": 6,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "brewinandchewin:kippers": {
     "calories": 300,
@@ -177,7 +178,8 @@
     "fat": 0,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "brewinandchewin:glow_berry_marmalade": {
     "calories": 300,
@@ -204,7 +206,8 @@
     "fat": 30,
     "vitamins": 4,
     "tier": "raw",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "brewinandchewin:scarlet_cheese_wheel": {
     "calories": 1200,
@@ -213,7 +216,8 @@
     "fat": 32,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "brewinandchewin:scarlet_cheese_wedge": {
     "calories": 300,
@@ -222,7 +226,8 @@
     "fat": 8,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "brewinandchewin:pizza": {
     "calories": 2400,

@@ -735,7 +735,8 @@
     "fat": 10,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "garnished:slime_drop": {
     "calories": 40,

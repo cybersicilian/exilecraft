@@ -55,7 +55,8 @@
     "fat": 12,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "farm_and_charm:chicken_wrapped_in_bacon": {
     "calories": 600,

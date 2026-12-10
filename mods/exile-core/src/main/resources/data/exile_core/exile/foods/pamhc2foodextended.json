@@ -15,7 +15,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:anchovypepperonipizzaitem": {
     "calories": 1000,
@@ -411,7 +412,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:beanburritoitem": {
     "calories": 1000,
@@ -1095,7 +1097,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:cashewchickenitem": {
     "calories": 1000,
@@ -1302,7 +1305,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:chickenalfredoitem": {
     "calories": 1000,
@@ -1878,7 +1882,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:cranberrysmoothieitem": {
     "calories": 120,
@@ -2004,7 +2009,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:damperitem": {
     "calories": 1000,
@@ -2562,7 +2568,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:fishcakesitem": {
     "calories": 150,
@@ -2607,7 +2614,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:footlongitem": {
     "calories": 1000,
@@ -3247,7 +3255,8 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.1,
+    "intermediate": true
   },
   "pamhc2foodextended:groundnutmegitem": {
     "calories": 300,
@@ -3257,7 +3266,8 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.1,
+    "intermediate": true
   },
   "pamhc2foodextended:guacamoleitem": {
     "calories": 1000,
@@ -3401,7 +3411,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:hazelnutchocolateitem": {
     "calories": 150,
@@ -3455,7 +3466,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:holidaycakeitem": {
     "calories": 150,
@@ -3563,7 +3575,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:hotwingsitem": {
     "calories": 1000,
@@ -3842,7 +3855,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:keylimepieitem": {
     "calories": 150,
@@ -4544,7 +4558,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:misosoupitem": {
     "calories": 1000,
@@ -4706,7 +4721,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:mushroomketchupomeletitem": {
     "calories": 1000,
@@ -4976,7 +4992,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:padthaiitem": {
     "calories": 1000,
@@ -5426,7 +5443,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:pecanpieitem": {
     "calories": 150,
@@ -5552,7 +5570,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:picklesitem": {
     "calories": 1000,
@@ -5561,7 +5580,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:pinacoladaitem": {
     "calories": 1000,
@@ -5651,7 +5671,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:pitepaltitem": {
     "calories": 1000,
@@ -6281,7 +6302,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:saladdressingitem": {
     "calories": 1000,
@@ -6425,7 +6447,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:slawdogitem": {
     "calories": 1000,
@@ -6929,7 +6952,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:sunflowerwheatrollsitem": {
     "calories": 1000,
@@ -7001,7 +7025,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:sweetpickleitem": {
     "calories": 1000,
@@ -7010,7 +7035,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodextended:sweetpotatopieitem": {
     "calories": 150,
@@ -7352,7 +7378,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodextended:walnutraisinbreaditem": {
     "calories": 300,

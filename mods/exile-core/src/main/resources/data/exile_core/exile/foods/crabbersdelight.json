@@ -155,7 +155,8 @@
     "fat": 0,
     "vitamins": 8,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "crabbersdelight:fried_fish": {
     "calories": 300,

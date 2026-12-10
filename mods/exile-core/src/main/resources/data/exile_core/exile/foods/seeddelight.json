@@ -34,7 +34,8 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "green_thumb",
+  "intermediate": true
  },
  "seeddelight:rosehip_jam_jar": {
   "calories": 300,
@@ -44,7 +45,8 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "green_thumb",
+  "intermediate": true
  },
  "seeddelight:rose_cookie": {
   "calories": 200,

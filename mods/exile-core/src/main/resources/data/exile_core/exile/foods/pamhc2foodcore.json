@@ -564,7 +564,8 @@
     "fat": 1,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "pamhc2foodcore:epicbaconitem": {
     "calories": 1000,
@@ -902,7 +903,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodcore:meatloafitem": {
     "calories": 1000,
@@ -1010,7 +1012,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "pamhc2foodcore:plaindonutitem": {
     "calories": 150,

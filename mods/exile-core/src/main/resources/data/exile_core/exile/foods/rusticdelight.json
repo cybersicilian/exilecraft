@@ -93,7 +93,8 @@
     "fat": 2,
     "vitamins": 0,
     "tier": "raw",
-    "group": "bread"
+    "group": "bread",
+    "intermediate": true
   },
   "rusticdelight:syrup": {
     "calories": 200,
@@ -102,7 +103,8 @@
     "fat": 0,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "rusticdelight:pancakes": {
     "calories": 1120,

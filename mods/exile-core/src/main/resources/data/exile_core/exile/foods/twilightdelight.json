@@ -672,7 +672,8 @@
   "fat": 0,
   "vitamins": 9,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "intermediate": true
  },
  "twilightdelight:naga_meatball_congee": {
   "calories": 1210,
@@ -1007,7 +1008,8 @@
   "fat": 7,
   "vitamins": 8,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "cooked",
+  "intermediate": true
  },
  "twilightdelight:tomb_of_the_phantom": {
   "calories": 320,

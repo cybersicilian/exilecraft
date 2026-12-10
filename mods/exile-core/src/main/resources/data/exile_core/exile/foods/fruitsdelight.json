@@ -168,7 +168,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:apple_jello": {
   "calories": 150,
@@ -186,7 +187,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:bayberry_jello": {
   "calories": 150,
@@ -204,7 +206,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:blueberry_jello": {
   "calories": 150,
@@ -222,7 +225,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:chorus_jello": {
   "calories": 150,
@@ -240,7 +244,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:cranberry_jello": {
   "calories": 150,
@@ -258,7 +263,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:durian_jello": {
   "calories": 150,
@@ -276,7 +282,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:fig_jello": {
   "calories": 150,
@@ -294,7 +301,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:glowberry_jello": {
   "calories": 150,
@@ -312,7 +320,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:hamimelon_jello": {
   "calories": 150,
@@ -330,7 +339,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:hawberry_jello": {
   "calories": 150,
@@ -348,7 +358,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:kiwi_jello": {
   "calories": 150,
@@ -366,7 +377,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:lemon_jello": {
   "calories": 150,
@@ -384,7 +396,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:lychee_jello": {
   "calories": 150,
@@ -402,7 +415,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:mango_jello": {
   "calories": 150,
@@ -420,7 +434,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:mangosteen_jello": {
   "calories": 150,
@@ -438,7 +453,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:melon_jello": {
   "calories": 150,
@@ -456,7 +472,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:orange_jello": {
   "calories": 150,
@@ -474,7 +491,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:peach_jello": {
   "calories": 150,
@@ -492,7 +510,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:pear_jello": {
   "calories": 150,
@@ -510,7 +529,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:persimmon_jello": {
   "calories": 150,
@@ -528,7 +548,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:pineapple_jello": {
   "calories": 150,
@@ -546,7 +567,8 @@
   "fat": 1,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "preserved",
+  "intermediate": true
  },
  "fruitsdelight:sweetberry_jello": {
   "calories": 150,

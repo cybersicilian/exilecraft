@@ -1,7 +1,7 @@
 {
   "autumnity:foul_berries": {"calories": 60, "carbs": 3, "protein": 0, "fat": 0, "vitamins": 5, "tier": "raw", "group": "fruit"},
   "autumnity:foul_soup": {"calories": 450, "carbs": 8, "protein": 4, "fat": 1, "vitamins": 10, "tier": "cooked", "group": "cooked"},
-  "autumnity:syrup_bottle": {"calories": 300, "carbs": 18, "protein": 0, "fat": 0, "vitamins": 1, "tier": "campfire", "group": "preserved"},
+  "autumnity:syrup_bottle": {"calories": 300, "carbs": 18, "protein": 0, "fat": 0, "vitamins": 1, "tier": "campfire", "group": "preserved", "intermediate": true},
   "autumnity:pumpkin_bread": {"calories": 650, "carbs": 20, "protein": 4, "fat": 1, "vitamins": 5, "tier": "cooked", "group": "bread"},
   "autumnity:cooked_turkey": {"calories": 3600, "carbs": 18, "protein": 30, "fat": 20, "vitamins": 4, "tier": "complex", "group": "cooked", "table_effect": "warm_belly"}
 }

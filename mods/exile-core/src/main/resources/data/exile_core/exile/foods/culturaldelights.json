@@ -89,7 +89,8 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "bread",
-    "poison": 0.1
+    "poison": 0.1,
+    "intermediate": true
   },
   "culturaldelights:raw_sausage": {
     "calories": 150,
@@ -180,7 +181,8 @@
     "fat": 5,
     "vitamins": 2,
     "tier": "cooked",
-    "group": "cooked"
+    "group": "cooked",
+    "intermediate": true
   },
   "culturaldelights:refried_beans": {
     "calories": 300,
@@ -503,7 +505,8 @@
     "fat": 0,
     "vitamins": 4,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "culturaldelights:cut_pickle": {
     "calories": 20,
@@ -512,7 +515,8 @@
     "fat": 0,
     "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "preserved",
+    "intermediate": true
   },
   "culturaldelights:pickled_egg": {
     "calories": 200,

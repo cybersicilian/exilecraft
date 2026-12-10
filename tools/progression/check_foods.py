@@ -9,6 +9,14 @@ Foods (exile_core/exile/foods/*.json, read by Exile Core's FoodTable): every row
 the pack. Warnings (not failures): a nutrient above the 0-30 dish scale (whole wheels and pies hold several servings),
 and a row for an item the ledger cuts, hides or merges (dead data).
 
+Intermediates (#3031): a complex dish is built from at least one intermediate (dough, pastry, stock, sauce, cheese...;
+design doc 05, "The culinary system"). Intermediates are flagged, never inferred: "intermediate": true on their food rows,
+and kitchen_intermediates.json lists the ones with no food row (flour, dough, pie crust, sugar) and the tags that stand
+for them. Every complex dish's kitchen recipe (the Cook's Table's, and with --index every enabled recipe in the pack
+that makes a complex food row) needs an input that is an intermediate or itself a complex food (a slice of a pie, a
+cake from its slices). Recipes short of one on 2026-12-09 are listed in kitchen_intermediates.json's "exempt" (a
+ratchet like species_exempt.json): an unlisted one fails the run, a listed one that now passes is reported as stale.
+
 Eat effects (#923): food gives calories, nutrients and table effects, not mob effects. A mod's foods lose their eat
 effects through exile_core/exile/food_effect_strip/<mod>.json (Core's FoodEffectStrip). No ledger row may still wait
 on the strip (a hook naming it), every row that names a strip file has one, and with --index every kept food exists.
@@ -19,7 +27,7 @@ ingredient), soil (compostable), fuel (a furnace fuel) and crafting (an ingredie
 own species' items). Species that feed fewer are listed; the ones in species_exempt.json (a ratchet of what was short on
 2026-12-06, #1879) do not fail the run, and a listed species that now feeds two is reported as stale. Mobs are named in taxonomy/species and feed through their
 drops, which the index does not carry, so only flora is checked there for now.
-Exits 1 on any food error, and with --species on any species under two systems that species_exempt.json does not list.
+Exits 1 on any food error (an unexempted complex recipe with no intermediate is one), and with --species on any species under two systems that species_exempt.json does not list.
 """
 import glob, json, os, re, sys
 from collections import defaultdict
@@ -72,6 +80,74 @@ def check_foods(foods, kitchen, last, ids):
     for dish in sorted(kitchen):
         if dish not in foods and not (last.get(dish) and last[dish]["change"] in build.HIDDEN):
             errs.append(f"kitchen_recipes {dish}: a dish with no food row")
+    return errs, warns
+
+
+INTERMEDIATES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitchen_intermediates.json")
+
+
+DISH_FORMS = {"slice", "slices", "block", "feast", "piece", "layer"}
+
+
+def load_intermediates():
+    return json.load(open(INTERMEDIATES, encoding="utf-8"))
+
+
+def check_intermediates(foods, kitchen, ids, world, spec, last):
+    """(errors, warnings) for complex dishes made with no intermediate (see the module docstring)."""
+    errs, warns = [], []
+    flagged = {i for i, v in foods.items() if v.get("intermediate")}
+    listed, tags, exempt = set(spec["items"]), set(spec["tags"]), set(spec["exempt"])
+    for i in sorted(listed & set(foods)):
+        errs.append(f"kitchen_intermediates.json {i}: has a food row; flag the row \"intermediate\": true instead")
+    for i in sorted(listed - ids if ids is not None else ()):
+        errs.append(f"kitchen_intermediates.json {i}: no such item in the pack")
+    for i in sorted(listed):
+        if last.get(i) and last[i]["change"] in build.HIDDEN:
+            warns.append(f"kitchen_intermediates.json {i}: the ledger {last[i]['change']}s it, so the entry is dead")
+    parts = flagged | listed | {i for i, v in foods.items() if v.get("tier") == "complex"}
+    # an item the ledger merges into an intermediate is one: recipes that took it take the pack's item (#598)
+    parts |= {i for i, r in last.items() if r["change"] == "merge" and r.get("replaced_by") in parts}
+
+    def same_dish(a, b):
+        """a and b are one dish in two forms: a pie and its slices, a feast and its servings."""
+        pa, pb = sorted((a.split(":", 1)[-1], b.split(":", 1)[-1]), key=len)
+        return pb.startswith(pa + "_") and pb[len(pa) + 1:] in DISH_FORMS
+
+    def judge(key, slots, outs=()):
+        """slots: [(label, ids)]; a complex dish's recipe passes with one intermediate or complex input, or with
+        another form of the dish itself (a whole pie from its slices, servings cut from a feast)."""
+        ok = any(lab[1:] in tags if lab.startswith("#") else False for lab, _ in slots) \
+            or any(ids_ & parts for _, ids_ in slots) \
+            or any(same_dish(o, i) for o in outs for _, ids_ in slots for i in ids_)
+        if ok and key in exempt:
+            warns.append(f"{key}: has an intermediate now; remove it from kitchen_intermediates.json's exempt")
+        elif not ok and key not in exempt:
+            errs.append(f"{key}: a complex dish made with no intermediate (flag one on its food row or in "
+                        f"kitchen_intermediates.json, or give the recipe one)")
+        return ok
+
+    seen = set()
+    for dish, r in sorted(kitchen.items()):
+        if foods.get(dish, {}).get("tier") != "complex":
+            continue
+        key = f"kitchen_recipes {dish}"
+        seen.add(key)
+        judge(key, [("#" + x["tag"], set()) if x.get("tag") else (x.get("item"), {x.get("item")})
+                    for x in r.get("ingredients", []) if isinstance(x, dict)])
+    if world is not None:
+        import world as W
+        complex_ = {i for i, v in foods.items() if v.get("tier") == "complex"}
+        for rid, j in sorted(world.recipes.items()):
+            if rid in world.disabled or not world.possible(j):
+                continue
+            outs, ins = W.recipe_io(j, world)
+            if not complex_ & set(outs):
+                continue
+            seen.add(rid)
+            judge(rid, ins, [o for o in outs if o in complex_])
+        for key in sorted(exempt - seen):
+            warns.append(f"{key}: exempt in kitchen_intermediates.json but no longer a complex dish's recipe")
     return errs, warns
 
 
@@ -170,6 +246,10 @@ def main(argv):
     ids = set().union(*idx["ids"].values()) if idx else None
     errs, warns = check_foods(foods_f, kitchen, last, ids)
     errs += check_effect_strips(rows, ids)
+    import world as W
+    world = W.load(idx_dir) if idx_dir else None
+    e2, w2 = check_intermediates(foods, kitchen, ids, world, load_intermediates(), last)
+    errs, warns = errs + e2, warns + w2
     for e in errs:
         print("ERROR  ", e)
     if "--warnings" in argv:
@@ -181,8 +261,6 @@ def main(argv):
     if "--species" in argv:
         if not idx_dir:
             sys.exit("--species needs --index DIR")
-        import world as W
-        world = W.load(idx_dir)
         feeds = species_systems(world, foods, kitchen, data_maps(idx_dir))
         exempt = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "species_exempt.json"),
                                      encoding="utf-8"))["species"])

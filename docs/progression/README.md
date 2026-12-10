@@ -269,7 +269,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   own ingredients); `recipe_edits` swap a move's recipe ingredients as data-pack overrides (tier I implants).
 - **Food, flora and fauna** (#58): `python3 tools/progression/check_foods.py` checks every food-table row
   (`exile_core/exile/foods/`) has calories, the four nutrients, a tier and a group with a shelf life, and every kitchen
-  dish has a row. `--index DIR --species` checks that each flora species (`exile/taxonomy/flora/`, the flora table:
+  dish has a row, and that every complex dish's recipe takes an intermediate (#3031): intermediates are flagged
+  `"intermediate": true` on their food rows, or listed in `tools/progression/kitchen_intermediates.json` when they are
+  no food (flour, dough, pie crust, sugar); its `exempt` is the ratchet of recipes that had none on 2026-12-09.
+  `--index DIR --species` checks that each flora species (`exile/taxonomy/flora/`, the flora table:
   item to species) feeds at least two systems (meals, kitchen, alchemy, soil, fuel, crafting).
 - **The industry weave** (`weave.json`): the hand-offs between the tech mods (Create, Crafts & Additions, TFMG, Diesel,
   Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a

@@ -7,7 +7,7 @@
 Generators that wrote rows by kind (gen_alex_foods.KIND, letsdo/tables.food_row and those that borrow them) gave
 different dishes one row: a curry, a terrine and a banana bread were the same food to the body. For each row of the
 named mods' food files (default TEMPLATED), the dish is read from its recipe by dish_stats.Kitchen; a row keeps its
-hand extras (variety, minutes, poison) and its own numbers when no recipe explains it (a mob drop, a crop). Rows in
+hand extras (variety, minutes, poison, the intermediate flag) and its own numbers when no recipe explains it (a mob drop, a crop). Rows in
 FIXED are set by hand: the tier and group errors the templates made where no recipe says better.
 
 --check writes nothing and exits 1 when a complex dish lacks a table effect or its kitchen's (CUISINE_EFFECTS, #2191),
@@ -33,7 +33,7 @@ CLUSTER = 6
 # Families of one food in many colours or flavours (#747 "not in scope"): their rows may match.
 VARIANTS = re.compile(r"milk_tea|_tea$|_nut|grape|juice|wine|candy|bite|slime_drop|jerky|gelatin|sweetish_fish|ice_cream|"
                       r"_jam$|fish_fillet|_pie_slice|cake_slice|_cuts?$|_slice$")
-EXTRAS = ("variety", "minutes", "poison")
+EXTRAS = ("variety", "minutes", "poison", "intermediate")  # hand marks a recipe never sets (#3031)
 
 R, CK, CX = "raw", "cooked", "complex"
 FIXED = {  # the listed tier and group errors (#747), where a recipe can't be read
@@ -155,7 +155,7 @@ def refine_mods(mods, idx=CONTENT_INDEX, check=False):
         for m in FIX_ONLY:
             p = os.path.join(FOODS, m + ".json")
             rows, ind = json.load(open(p, encoding="utf-8")), indent_of(p)
-            rows.update({i: r for i, r in FIXED.items() if i in rows})
+            rows.update({i: {**r, **{k: rows[i][k] for k in EXTRAS if k in rows[i]}} for i, r in FIXED.items() if i in rows})
             with open(p, "w", encoding="utf-8") as f:
                 json.dump(rows, f, indent=ind)
                 f.write("\n")
