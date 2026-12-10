@@ -156,6 +156,11 @@ public final class GemSetting implements ItemFitter {
         return GEMCUTTING;
     }
 
+    /** Whether prying {@code held} now would crack a gem to dust: it has one, and the smith is below {@link #WHOLE_PRY_LEVEL}. */
+    public static boolean wouldCrack(ItemStack held, ServerPlayer smith) {
+        return INSTANCE.handles(held) && lastGem(held) >= 0 && !whole(smith);
+    }
+
     /** Whether this smith pries gems out whole. */
     public static boolean whole(ServerPlayer smith) {
         return ExileXp.of(smith).level(GEMCUTTING) >= WHOLE_PRY_LEVEL;

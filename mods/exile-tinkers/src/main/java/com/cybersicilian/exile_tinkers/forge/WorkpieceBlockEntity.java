@@ -239,10 +239,19 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
             Cue.want(player, worldPosition, piece.copyWithCount(1));
             return Strike.NONE;
         }
+        double temp = Heat.of(piece, now);
+        if (temp >= metal.workTemp() || metal.coldWork()) {
+            coldWarned = false;
+        } else if (!coldWarned) {
+            // the first blow below working heat is knocked back with the heat mark; the next lands, and may crack (#2677)
+            coldWarned = true;
+            lastStrike = now;
+            Cue.no(player, worldPosition, Why.HEAT);
+            return Strike.NONE;
+        }
         if (work == null) {
             work = begin(part.get(), metal, now);
         }
-        double temp = Heat.of(piece, now);
         DrawGrid.Temp heat = temp >= metal.workTemp() ? DrawGrid.Temp.WORKING
                 : metal.coldWork() ? DrawGrid.Temp.WORK_HARDENING : DrawGrid.Temp.TOO_COLD;
         if (heat == DrawGrid.Temp.TOO_COLD) Cue.no(player, worldPosition, Why.HEAT);
@@ -260,6 +269,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         sweetSpot(player);
         return Strike.STRUCK;
     }
+
+    /** Whether the last blow was refused as too cold (not saved): the next cold one lands. */
+    private boolean coldWarned;
 
     /** Sprite pixel (x, y) on the anvil face, in the world, {@code lift} above the block's floor. */
     private Vec3 onFace(int x, int y, double lift) {
