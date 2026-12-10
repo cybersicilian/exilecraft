@@ -36,6 +36,11 @@ public final class ForemanRegistry {
                     .sized(1.0F, 1.0F).fireImmune().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":girder"));
 
+    /** A rigger: a knee-high brass automaton that splices the Foreman's knots ({@link RiggerEntity}). */
+    public static final DeferredHolder<EntityType<?>, EntityType<RiggerEntity>> RIGGER =
+            ENTITIES.register("rigger", () -> EntityType.Builder.<RiggerEntity>of(RiggerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.25F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":rigger"));
+
     /** A titanium-alloy sheet stamped in a Create press: hung up, it calls the Foreman out. Used up. */
     public static final DeferredItem<WorkOrderItem> WORK_ORDER = ITEMS.registerItem("work_order",
             WorkOrderItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -53,6 +58,7 @@ public final class ForemanRegistry {
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) ->
                 e.put(CRANE_FOREMAN.get(), CraneForemanEntity.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(RIGGER.get(), RiggerEntity.attributes().build()));
         modBus.addListener(ForemanRegistry::tab);
     }
 

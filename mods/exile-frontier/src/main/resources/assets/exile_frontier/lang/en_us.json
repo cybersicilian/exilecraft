@@ -2015,5 +2015,7 @@
   "death.attack.exile_frontier.crane_foreman_stride": "%1$s was stepped on by %2$s",
   "death.attack.exile_frontier.crane_foreman_girder": "%1$s was flattened by a girder dropped by %2$s",
   "death.attack.exile_frontier.crane_foreman_slew": "%1$s was caught by a boom of %2$s swinging round",
-  "death.attack.exile_frontier.crane_foreman_oil": "%1$s was burned in the oil spat from a knot of %2$s"
+  "death.attack.exile_frontier.crane_foreman_oil": "%1$s was burned in the oil spat from a knot of %2$s",
+  "death.exile_frontier.finisher.crane_foreman": "%1$s was clamshelled by %2$s",
+  "entity.exile_frontier.rigger": "Rigger"
 }

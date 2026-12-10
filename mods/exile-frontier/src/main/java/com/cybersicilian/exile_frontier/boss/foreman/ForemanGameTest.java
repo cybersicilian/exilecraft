@@ -19,8 +19,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * head at a time; the last two heads never go limp; Hollow bars a pair that knots twice running; its parts fit the 32
  * zones; a knot bares the hoses for exactly its ticks; Standing Order holds it unhurt.
  *
- * <p>Left for the yard's slice: the torch stopped by a girder stack, a girder drop lowering its stack, the scoop's hole,
- * Clamshelled, the empty-yard reset and the Ram and Stride keeping off lanes in a live fight.
+ * <p>Also: a rigger's splice wrenches a knot early, once. Left for a live fight: the torch stopped by a girder stack, a
+ * girder drop lowering its stack, Clamshelled freed by a bucket knot, the empty-yard reset, the Ram and Stride off lanes.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -116,6 +116,25 @@ public final class ForemanGameTest {
             helper.assertTrue(crane.inScene(), "Standing Order held nothing");
             crane.discard();
             helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "foreman_splice")
+    public static void aSplicedKnotWrenchesEarly(GameTestHelper helper) {
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(4, 0, 4), () -> {
+            CraneForemanEntity crane = helper.spawn(ForemanRegistry.CRANE_FOREMAN.get(), new BlockPos(1, 2, 1));
+            crane.knot(Head.HOOK, Head.BALL, crane.position());
+            RiggerEntity rigger = RiggerEntity.send(helper.getLevel(), crane, crane.position());
+            crane.splice(rigger);
+            crane.splice(rigger); // once a knot
+            int early = ForemanRig.KNOT_TICKS - RiggerEntity.EARLY;
+            helper.runAfterDelay(early - 5, () -> helper.assertTrue(crane.knotted() != 0, "a spliced knot tore too soon"));
+            helper.runAfterDelay(early + 5, () -> {
+                helper.assertTrue(crane.knotted() == 0, "a spliced knot held its full ticks");
+                rigger.discard();
+                crane.discard();
+                helper.succeed();
+            });
         });
     }
 }

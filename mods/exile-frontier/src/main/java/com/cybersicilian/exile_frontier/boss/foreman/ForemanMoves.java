@@ -119,8 +119,10 @@ final class ForemanMoves {
         Vec3 from = shoulder(head);
         Vec3[] lane = {from, aim};
         lanes.add(lane);
+        crane.aimAt(head, aim);
         crane.windUp(ticks, tellOf(head, from, aim), () -> {
             lanes.remove(lane);
+            crane.aimAt(head, null);
             land(level, head, from, aim);
         });
     }
@@ -260,10 +262,12 @@ final class ForemanMoves {
             Vec3[] lane = {shoulder(e.getKey()), e.getValue()};
             paths.put(e.getKey(), lane);
             lanes.add(lane);
+            crane.aimAt(e.getKey(), e.getValue());
             crane.windUp(ForemanRig.HAND_TELL, new GroundLane(lane[0], lane[1], LANE_HALF, e.getKey().colour), () -> {});
         }
         crane.windUp(ForemanRig.HAND_TELL, null, () -> {
             for (Vec3[] lane : paths.values()) lanes.remove(lane);
+            for (Head h : paths.keySet()) crane.aimAt(h, null);
             List<Head> left = new ArrayList<>(paths.keySet());
             for (int i = 0; i < left.size(); i++) {
                 for (int j = i + 1; j < left.size(); j++) {
@@ -289,7 +293,8 @@ final class ForemanMoves {
     // ---- standing: Ram, Stride, Girder Drop; overtime: Slew ----
 
     private boolean tall(ServerLevel level) {
-        int roll = crane.getRandom().nextInt(crane.phase() >= 3 ? 4 : 3);
+        int roll = crane.getRandom().nextInt(crane.phase() >= 3 ? 5 : 3);
+        if (roll == 4) return crane.yard().grab(level, crane.centre());
         if (roll == 3) return slew(level);
         if (roll == 2 && !crane.booms().limp(Head.HOOK)) return girder(level);
         return roll == 1 ? stride(level) : ram(level);
@@ -343,8 +348,13 @@ final class ForemanMoves {
 
     private boolean girder(ServerLevel level) {
         Player p = someone();
-        if (p == null || !crane.director().admit(p.getUUID(), level.getGameTime(), ForemanRig.GIRDER_TELL)) return false;
+        if (p == null) return false;
         Vec3 at = p.position();
+        // the hook lifts a girder off the nearest stack with one left; with no stacks raised (no yard) it brings its own
+        int stack = crane.yard().nearestStack(at);
+        if (crane.yard().stackCount() > 0 && stack < 0) return false;
+        if (!crane.director().admit(p.getUUID(), level.getGameTime(), ForemanRig.GIRDER_TELL)) return false;
+        if (stack >= 0) crane.yard().lift(level, stack);
         float yaw = yawTo(crane.position(), at);
         Vec3 along = Vec3.directionFromRotation(0.0F, yaw).scale(2.0);
         crane.act(Act.GIRDER_DROP);
