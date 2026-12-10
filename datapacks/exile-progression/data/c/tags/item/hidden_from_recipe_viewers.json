@@ -37854,6 +37854,10 @@
       "required": false
     },
     {
+      "id": "mcwroofs:roofing_hammer",
+      "required": false
+    },
+    {
       "id": "mcwtrpdoors:acacia_barred_trapdoor",
       "required": false
     },
@@ -37959,6 +37963,10 @@
     },
     {
       "id": "mcwwindows:dark_oak_pane_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:hammer",
       "required": false
     },
     {

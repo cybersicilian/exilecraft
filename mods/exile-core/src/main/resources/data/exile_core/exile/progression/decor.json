@@ -129048,11 +129048,8 @@
     },
     {
       "id": "mcwroofs:roofing_hammer",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mcwroofs:sandstone_attic_roof",
@@ -134223,11 +134220,8 @@
     },
     {
       "id": "mcwwindows:hammer",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mcwwindows:iron_shutter",

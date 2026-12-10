@@ -327,6 +327,13 @@ public enum CompatPatch {
      * ({@code everycomp.DedicatedTabOnlyMixin}; slow Creative opens, #3076, #3082).
      */
     EVERY_COMPAT_DEDICATED_TAB("DedicatedTabOnlyMixin", null, Mods.EVERY_COMPAT, Mods.MOONLIGHT),
+    /**
+     * One shape hammer (rule 1, #1365): Macaw's roofs, awnings, gutters and windows change shape under any item in
+     * {@code #exile_core:shape_hammers}, so Handcrafted's hammer does every block's reshaping and the roofing and window
+     * hammers are cut ({@code shapehammer.ShapeHammers}).
+     */
+    MACAW_ROOF_SHAPE_HAMMER("RoofHammerMixin", null, Mods.MACAW_ROOFS),
+    MACAW_WINDOW_SHAPE_HAMMER("WindowHammerMixin", null, Mods.MACAW_WINDOWS),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
     COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
             "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
@@ -415,6 +422,8 @@ public enum CompatPatch {
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
         public static final String WEREWOLVES = "werewolves";
+        public static final String MACAW_ROOFS = "mcwroofs";
+        public static final String MACAW_WINDOWS = "mcwwindows";
 
         public static final String EVERY_COMPAT = "everycomp";
         public static final String MOONLIGHT = "moonlight";

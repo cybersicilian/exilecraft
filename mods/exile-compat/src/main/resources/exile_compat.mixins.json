@@ -70,6 +70,8 @@
     "viaromana.ServerWarpOffMixin",
     "trmt.ChartedRoadHoldsMixin",
     "werewolves.LocalNightMixin",
+    "macaw.RoofHammerMixin",
+    "macaw.WindowHammerMixin",
     "zeta.SharedWrapperMixin"
   ],
   "client": [
