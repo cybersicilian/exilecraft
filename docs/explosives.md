@@ -33,6 +33,20 @@ left over); fat gives the glycerol, clay is the kieselguhr that makes nitroglyce
 **Bomb rabbit:** a powder bomb used on a grown rabbit straps it on, lit. The rabbit hops at the nearest hostile
 and goes off beside it, or where it is after 15 s or when it dies. The blast is credited to whoever strapped it.
 
+## Black powder by ratio
+
+Black powder is mixed in the mortar and pestle ([#986](https://github.com/cybersicilian/exilecraft/issues/986);
+`explosive/BlackPowder.java`). Sneak-use the mortar with saltpeter, sulphur or charcoal in the other hand and one goes
+into its bowl (twenty parts at most; the tooltip lists what is in it). Use it with the other hand empty and the bowl is
+ground to gunpowder, one for every two parts. The closer the mix is to 75/10/15 (saltpeter, sulphur, charcoal), the
+higher the powder's grade (`exile_core:powder_grade`, 0 to 100): 15/2/3 is 100, 7/1/2 is 88, equal thirds are 0. With
+no saltpeter or no charcoal the bowl will not burn and is lost. Grinding trains Chemistry (half an XP a part).
+
+A charge made at the bench with graded powder keeps its grade, and its blast is 0.6 times as big at grade 0 and 1.2
+times at 100 (on top of Siegecraft's strength; the beenade and the popper stay the same). Gunpowder with no grade (a
+creeper's, a chest's) counts as 1.0, about grade 67. Left for later: gun cartridges reading the grade (Iron's Arms
+bullets), and the Pyrochemist node.
+
 ## Casings
 
 Every charge comes in three casings, carried on the stack as `exile_core:casing` (the name says "Sticky Dynamite";
@@ -83,6 +97,7 @@ trigger, and Defuse, Breaching Charge and Undermine (they need raiders' charges 
 - `explosive/ChargeKind.java` (the thirteen, their defaults), `Casing.java`, `ChargeTable.java` (the data's
   numbers), `ChargeItem.java`, `ThrownCharge.java` (flight, bounce, stick, fuse), `Blasts.java` (what each does),
   `Lingering.java` (smoke clouds, cooling lava, beenade bees), `BombRabbit.java`, `Defusing.java` (the skills),
+  `BlackPowder.java` (the mortar's mix and the powder grade),
   `Explosives.java` (registration); `ExplosivesGameTest.java` (#1957).
 - `tools/explosives/gen.py` writes the recipes, item models, lang (`assets/exile_explosives/lang/en_us.json`),
   `charges.json`, the rubber tag and the bomb fish's Tide catch; `--check` says if any is stale.

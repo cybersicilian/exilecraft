@@ -170,7 +170,8 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         entityData.set(FUSE, left);
         if (left <= 0) {
             try {
-                Blasts.burst((ServerLevel) level(), this, getOwner(), kind(), position().add(0, getBbHeight() / 2, 0), boreDirection());
+                Blasts.burst((ServerLevel) level(), this, getOwner(), kind(), position().add(0, getBbHeight() / 2, 0), boreDirection(),
+                        BlackPowder.power(getItem()));   // the powder's grade (#986)
             } finally {
                 discard();
             }

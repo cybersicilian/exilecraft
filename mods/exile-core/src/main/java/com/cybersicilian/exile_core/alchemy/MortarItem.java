@@ -34,6 +34,12 @@ public class MortarItem extends Item {
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_core:mortar", mortar);
         }
+        // black powder (#986): sneak to load saltpeter, sulphur or charcoal into the bowl; an empty hand grinds the bowl
+        if (com.cybersicilian.exile_core.explosive.BlackPowder.takes(player, mortar, ing)) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) com.cybersicilian.exile_core.explosive.BlackPowder.use(sp, mortar, ing);
+            player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+            return InteractionResultHolder.sidedSuccess(mortar, level.isClientSide());
+        }
         if (ing.isEmpty()) return InteractionResultHolder.pass(mortar);
         if (!level.isClientSide()) {
             if (AlchemyTables.ingredientFor(ing) == null) {

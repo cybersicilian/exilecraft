@@ -76,6 +76,7 @@ public final class Explosives {
         NeoForge.EVENT_BUS.addListener(Explosives::strap);
         Lingering.init();
         Defusing.init();
+        BlackPowder.init(modBus);   // powder mixed by ratio, its grade on the charge (#986)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.explosive.client.ExplosivesClient.init(modBus);
     }
 

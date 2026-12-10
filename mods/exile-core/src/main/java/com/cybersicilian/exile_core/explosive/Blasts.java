@@ -71,8 +71,14 @@ public final class Blasts {
      * rabbit), {@code owner} who lit it, and {@code heading} which way a bore cuts.
      */
     public static void burst(ServerLevel level, Entity source, @Nullable Entity owner, ChargeKind kind, Vec3 at, Direction heading) {
+        burst(level, source, owner, kind, at, heading, 1.0F);
+    }
+
+    /** {@link #burst}, scaled by {@code powder}, the grade of the black powder in it ({@link BlackPowder#power}, #986). */
+    public static void burst(ServerLevel level, Entity source, @Nullable Entity owner, ChargeKind kind, Vec3 at, Direction heading,
+                             float powder) {
         float size = ChargeTable.size(kind) * (kind.burst == ChargeKind.Burst.BEES || kind.burst == ChargeKind.Burst.CONFETTI
-                ? 1.0F : Defusing.strength(owner));   // Siegecraft's charge strength
+                ? 1.0F : Defusing.strength(owner) * powder);   // Siegecraft's charge strength, the powder's grade
         switch (kind.burst) {
             case FRAG -> level.explode(source, damage(level, source, owner), null, at.x, at.y, at.z, size, false, Level.ExplosionInteraction.NONE);
             case HEAVE -> level.explode(source, damage(level, source, owner), new Cap(HEAVE_HARDNESS, false), at.x, at.y, at.z, size,
