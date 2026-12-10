@@ -4,8 +4,13 @@
 levels 75 to 85 (monster level 80). **Fight:** 4 minutes (3.5 for a skilled group, 5 for a scraping win), 2 phases
 (3 in Dissonant). **Status:** new (2026-12-03). It takes the Drill Abbot's place: Ian found the old trio flat and
 asked for a new one from scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips,
-effects and its own particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code
-yet.
+effects and its own particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)). Fight
+slice 1 written, not compiled ([#3001](https://github.com/cybersicilian/exilecraft/issues/3001), `boss/harrier/`): the
+flight and its lever (climb, stall, tumble, floored, righting, the amber air-back), both phases and Dissonant's burn,
+Stoop, Talon Rake, Bomb Run and Carpet, Downbeat, Twin Stoop, Grapnel Drag, Burning Wake, the iris scene, Hollow's
+spent perch, the falconer's lure (swung anywhere under open sky until the Eyrie lands), Stooped On, the loot table and
+core; the Eyrie, lamps as blocks, the iris as `FightBlocks`, nets, the rim's mast and Mast Rake, merlins and the trophy
+talon are next.
 **Signature verb:** make it stall. It always climbs after the highest thing it hunts, so get something above its stall
 line: it chases the climb until its wings lose the air, and it tumbles out of the sky onto its back.
 
@@ -267,7 +272,8 @@ third metal, was cut (DESIGN-CALLS C8); see Open questions.
   damage routing, leash and reset; death sets `boss/iron_harrier` and calls `Resonance.bossFell`.
 - `HarrierFlight`: the flight model (cruise, climb, stoop, glide), the stall line and its rows, the air-back cooldown,
   and the stall test (the lever): one place answers "is it stalling?".
-- `HarrierQuarry`: what it hunts and which is highest (players, servants, tamed flyers, firework rockets in flight).
+- `boss/HeightQuarry` (shared): what it hunts and which is highest (players, servants, tamed flyers, firework
+  rockets in flight).
 - `HarrierMoves`: the attacks as `windup` tells with `GroundMark` and `GroundLane`, admitted by the `AttackDirector`.
 - `HarrierBombShot` (`BossShot`, its own model), `MerlinEntity`.
 - `FalconersLureItem`, `FalconersPostBlock` (summon).

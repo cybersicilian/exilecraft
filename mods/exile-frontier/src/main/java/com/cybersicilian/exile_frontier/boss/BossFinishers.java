@@ -124,7 +124,9 @@ final class BossFinishers {
     /** Past the late ten (Map.of's limit). */
     private static final Map<String, Spec> MORE = Map.of(
             // Taken Under: it pours into the floor dragging them down, stretched; strike any open seam (#2999).
-            "sapper_leviathan", com.cybersicilian.exile_frontier.boss.leviathan.LeviathanFinisher.SPEC);
+            "sapper_leviathan", com.cybersicilian.exile_frontier.boss.leviathan.LeviathanFinisher.SPEC,
+            // Stooped On: it drops onto them and drives its beak down; anyone above its stall line draws it off (#3001).
+            "iron_harrier", com.cybersicilian.exile_frontier.boss.harrier.HarrierFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

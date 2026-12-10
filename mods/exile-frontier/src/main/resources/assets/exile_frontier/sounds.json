@@ -892,5 +892,65 @@
   "boss.sapper_leviathan.death": {
     "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
     "sounds": [{"name": "minecraft:entity.ravager.death", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.iron_harrier.beat": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.phantom.flap", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.iron_harrier.climb": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.phantom.swoop", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.stall_horn": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.8, "volume": 1.0}]
+  },
+  "boss.iron_harrier.tumble": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:item.elytra.flying", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.crash": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.iron_harrier.floored": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.iron_golem.hurt", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.iron_harrier.stoop": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.phantom.swoop", "type": "event", "pitch": 1.2, "volume": 1.0}]
+  },
+  "boss.iron_harrier.rake": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.iron_golem.attack", "type": "event", "pitch": 0.8, "volume": 1.0}]
+  },
+  "boss.iron_harrier.bay": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:block.iron_door.open", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.bomb": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 1.2, "volume": 1.0}]
+  },
+  "boss.iron_harrier.downbeat": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.ender_dragon.flap", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.iris": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.iron_harrier.grapnel": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.afterburner": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:item.firecharge.use", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.iron_harrier.death": {
+    "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
+    "sounds": [{"name": "minecraft:entity.iron_golem.death", "type": "event", "pitch": 0.4, "volume": 1.0}]
   }
 }

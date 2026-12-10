@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "exile_frontier:depleted_resonance_crystal"
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "c:feathers"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_frontier:falconers_lure",
+      "count": 1
+    }
+  ]
+}

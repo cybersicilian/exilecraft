@@ -128,6 +128,11 @@ public final class BossCallTable {
                 "the Sapper Leviathan", Set.of(), null,
                 com.cybersicilian.exile_frontier.boss.leviathan.SapperLeviathanEntity.class,
                 (level, p) -> found(com.cybersicilian.exile_frontier.boss.leviathan.GorgingCaskItem.call(level, p)));
+        // The Iron Harrier drops from its roost over the caller, the floor under them its deck, as a swung lure calls it (#3001).
+        add(com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.IRON_HARRIER, "iron_harrier",
+                "the Iron Harrier", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.harrier.IronHarrierEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.harrier.FalconersLureItem.call(level, p)));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 
