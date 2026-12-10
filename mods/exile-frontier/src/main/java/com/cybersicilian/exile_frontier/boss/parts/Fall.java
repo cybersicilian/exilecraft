@@ -44,6 +44,16 @@ public final class Fall {
             return ticks <= 0 ? 0.0F : travel[(int) Math.floorMod(gameTime, (long) ticks)];
         }
 
+        /** The longest run of ticks it carries the body nothing (round the loop): the wait between hauls or pushes. */
+        public int pause() {
+            int longest = 0, run = 0;
+            for (int i = 0; i < 2 * ticks; i++) { // twice round, so a wait across the loop's seam counts whole
+                run = travel[i % ticks] <= 1.0E-4F ? run + 1 : 0;
+                longest = Math.max(longest, run);
+            }
+            return Math.min(longest, ticks);
+        }
+
         /** Whether a haul (or a push) starts this tick: it carried nothing the tick before and carries the body now. */
         public boolean starts(long gameTime) {
             return at(gameTime) > 1.0E-4F && at(gameTime - 1) <= 1.0E-4F;

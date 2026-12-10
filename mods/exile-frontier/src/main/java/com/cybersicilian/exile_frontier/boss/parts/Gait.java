@@ -46,8 +46,13 @@ public final class Gait {
     public static final int STRIKE_TELL = 20;
     /** Degrees a tick it can turn: hobbling on a knee, and hauling itself round on its arms. */
     public static final float KNEEL_TURN = 7.0F, PRONE_TURN = 2.5F;
-    /** Ticks since it last came forward that it still counts as crawling, so a pause between hauls holds the stride. */
-    private static final int STILL = 10;
+    /**
+     * Ticks since it last came forward that it still counts as coming forward, so a pause between hauls holds the
+     * stride; longer where its stride waits longer ({@link #still}).
+     */
+    public static final int STILL = 10;
+    /** The most ticks still it counts: long past any stride's wait. */
+    private static final int RESTING = 1000;
     /** The share of its attack damage the falling body deals whoever it lands on. */
     private static final float LANDING = 0.6F;
 
@@ -55,7 +60,7 @@ public final class Gait {
     private final Parted parted;
     private final GameClock fell;
     private Limbs.Stance stance = Limbs.Stance.STAND, before = Limbs.Stance.STAND;
-    private int sinceMoved = STILL;
+    private int sinceMoved = RESTING;
     private boolean lay;
 
     /** When it fell (game time), synced; {@link #NEVER} while it hasn't (or loaded fallen: it lies propped). */
@@ -100,9 +105,19 @@ public final class Gait {
         return prone() && sinceFell(0) >= Fall.IMPACT;
     }
 
-    /** Whether it is coming forward (or has, within {@link #STILL} ticks): its crawl or hobble holds its stride. */
+    /** Whether it is coming forward (or has, within {@link #still} ticks): its crawl or hobble holds its stride. */
     public boolean moving() {
-        return sinceMoved < STILL;
+        return sinceMoved < still();
+    }
+
+    /**
+     * Ticks still it still counts as coming forward: {@link #STILL}, or past the longest wait in the stride it is on (a
+     * hobble waits on its knee while the foot steps through, up to 35 ticks; #2738), so a wait never reads as a stop and
+     * its clips don't stutter from hobble to kneel and back.
+     */
+    public int still() {
+        Fall.Stride stride = stride();
+        return stride == null ? STILL : Math.max(STILL, stride.pause() + 2);
     }
 
     /** The pitch of its fallen body this frame, degrees forward (0 unless it has fallen). */
@@ -147,7 +162,7 @@ public final class Gait {
             lay = lies;
             mob.refreshDimensions();
         }
-        sinceMoved = Mth.lengthSquared(mob.getX() - mob.xo, mob.getZ() - mob.zo) > 1.0E-5 ? 0 : Math.min(STILL, sinceMoved + 1);
+        sinceMoved = Mth.lengthSquared(mob.getX() - mob.xo, mob.getZ() - mob.zo) > 1.0E-5 ? 0 : Math.min(RESTING, sinceMoved + 1);
         if (mob.level() instanceof ServerLevel level && now != Limbs.Stance.STAND && moving()) scrape(level);
     }
 
@@ -160,7 +175,7 @@ public final class Gait {
     }
 
     /** Whether it walks as it always has: standing, or with no stride worked out for how it is (Vohr on both knees). */
-    private @Nullable Fall.Stride stride() {
+    public @Nullable Fall.Stride stride() {
         Fall shape = shape();
         if (shape == null) return null;
         return switch (stance()) {
@@ -295,11 +310,13 @@ public final class Gait {
 
     /**
      * Client: the controller that plays the fall itself, after the base controller and before the moves: the topple,
-     * then lying downed, then the push up onto its arms; dead, it lies downed.
+     * then lying downed, then the push up onto its arms; dead, it lies downed. A client that starts watching mid-fall
+     * seeks the topple or push up to where the server has it ({@link SeekController}, #2738), so its hitboxes and its
+     * drawn body agree.
      */
     public static <T extends LivingEntity & GeoAnimatable & Parted> AnimationController<T> fall(T mob, String model) {
         RawAnimation topple = clip(model, TOPPLE, false), downed = clip(model, DOWNED, true), push = clip(model, PUSH_UP, false);
-        return new AnimationController<>(mob, "fall", 4, state -> {
+        return new SeekController<>(mob, "fall", 4, name -> fallTick(mob.gait(), name), state -> {
             Gait gait = mob.gait();
             if (gait == null || !gait.prone()) return PlayState.STOP;
             float t = gait.sinceFell(0.0F);
@@ -308,6 +325,15 @@ public final class Gait {
             if (t < Fall.RISEN) return state.setAndContinue(push);
             return PlayState.STOP;
         });
+    }
+
+    /** Where the fall's one-shot {@code name} stands now ({@link StancePose}'s pins): the topple, or the push up. */
+    private static double fallTick(@Nullable Gait gait, String name) {
+        if (gait == null || !gait.prone()) return Double.NaN;
+        float t = gait.sinceFell(0.0F);
+        if (name.endsWith("." + TOPPLE)) return t;
+        if (name.endsWith("." + PUSH_UP)) return t - Fall.RISE;
+        return Double.NaN;
     }
 
     /** Client: the legs' controller for a fallen body, last: its thighs straight out behind, dragging as it crawls. */

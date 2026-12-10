@@ -176,15 +176,17 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
 
     /**
      * A parted mob drawn hurt, about its feet: it leans toward the side it has lost legs on ({@link Limbs#LEAN} a leg),
-     * and rocks back as a part breaks ({@code Cracks.flinch}).
+     * and rocks back as a part breaks ({@code Cracks.flinch}). A biped down on a knee leans on nothing: its crutch arm
+     * is planted where {@code kneel.py} solved it with the body upright, and its hitboxes stand upright too (#2738).
      */
     private void applyWounds(Parted parted, PoseStack pose, float partial) {
         Gait gait = parted.gait();
         float lean = 0.0F;
         boolean fallen = gait != null && gait.prone();
         if (fallen) fallen(gait, pose, partial); // lying, it leans on nothing
+        boolean crutched = parted.limbs().kneeling(parted.parts()); // on its crutch arm, or on both knees
         for (Limbs.Loss loss : parted.limbs().losses()) {
-            if (fallen || loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
+            if (fallen || crutched || loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
             float side = getGeoModel().getBone(loss.zone()).map(GeoBone::getPivotX).orElse(0.0F);
             lean -= Math.signum(side) * Limbs.LEAN; // a turn about +z lifts GeckoLib's +x, so the lost side drops
         }

@@ -23,7 +23,10 @@ import org.jetbrains.annotations.Nullable;
  *   <li>it reels for {@link Loss#reel} ticks, starting nothing (a boss holds as through a wind-up), and the drawn body
  *   rocks back ({@code Cracks.flinch});</li>
  *   <li>a leg slows it by its {@link Loss#slow} (all lost limbs summed, at most {@link #MOST_SLOW}), and the drawn body
- *   leans toward the side it lost legs on, {@link #LEAN} degrees a leg up to {@link #MOST_LEAN};</li>
+ *   leans toward the side it lost legs on, {@link #LEAN} degrees a leg up to {@link #MOST_LEAN} (a biped on a knee
+ *   doesn't lean: it is propped on its crutch arm). The slow is the pace of a mob that walks as it always has; where a
+ *   stride is worked out for how it is now (a hobble, a crawl: {@link Gait#travel}), the stride sets the pace and the
+ *   slow does nothing (#2738);</li>
  *   <li>a move is gone once every limb that makes it is lost ({@link #can}): one arm's swing ends with that arm, a slam
  *   either arm can make ends only with both. The boss asks before it starts one.</li>
  *   <li>a biped ({@link Builder#kneels}) that loses a leg goes down on that knee ({@link Stance#KNEEL}, Ian,
@@ -214,8 +217,9 @@ public record Limbs(List<Loss> losses, boolean kneels, Set<String> standing, boo
         }
 
         /**
-         * A biped's two legs ({@code left}, {@code right}, each a shin that breaks at the knee): losing either slows it by
-         * {@code slow} and brings it to its knees ({@link Kneel}), where the {@code standing} moves are gone.
+         * A biped's two legs ({@code left}, {@code right}, each a shin that breaks at the knee): losing either brings it
+         * to its knees ({@link Kneel}), where the {@code standing} moves are gone. {@code slow} is its pace only while no
+         * hobble is worked out for that knee (no gait file, or on both knees): a hobble's stride paces it otherwise.
          */
         public Builder kneels(float slow, String left, String right, String... standing) {
             legs(slow, left, right);
