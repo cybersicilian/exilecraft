@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -35,25 +36,39 @@ public final class FurnitureTooltip {
     }
 
     private static void tooltip(ItemTooltipEvent e) {
-        FurnitureSpec spec = spec(e.getItemStack());
-        if (spec != null) e.getToolTip().add(words(spec));
+        for (FurnitureSpec spec : specs(e.getItemStack())) e.getToolTip().add(words(spec));
     }
 
     private static void icons(RenderTooltipEvent.GatherComponents e) {
-        FurnitureSpec spec = spec(e.getItemStack());
-        if (spec == null) return;
-        IconLine.swap(e.getTooltipElements(), words(spec), List.of(
-                Piece.sprite(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ledger/stat/" + stat(spec)), 8, 8),
-                Piece.gap(1), Piece.text(value(spec), GRAY)));
+        for (FurnitureSpec spec : specs(e.getItemStack())) {
+            IconLine.swap(e.getTooltipElements(), words(spec), List.of(
+                    Piece.sprite(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ledger/stat/" + stat(spec)), 8, 8),
+                    Piece.gap(1), Piece.text(value(spec), GRAY)));
+        }
     }
 
-    /** The row a room would score this item by once placed or hung; none for litter, which only takes away. */
-    private static FurnitureSpec spec(ItemStack stack) {
-        if (stack.isEmpty()) return null;
-        FurnitureSpec spec = stack.getItem() instanceof BlockItem b
-                ? FurnitureTable.INSTANCE.forBlock(b.getBlock().defaultBlockState()) : null;
+    /**
+     * The rows a room would score this item by once placed or hung: the row of the state it is placed in, then the
+     * best row a state of the block can reach when that scores higher (a carved memorial, a case holding a storied
+     * item; #2935). None for litter, which only takes away.
+     */
+    private static List<FurnitureSpec> specs(ItemStack stack) {
+        if (stack.isEmpty()) return List.of();
+        List<FurnitureSpec> out = new ArrayList<>(2);
+        FurnitureSpec best = null;
+        FurnitureSpec spec = null;
+        if (stack.getItem() instanceof BlockItem b) {
+            spec = FurnitureTable.INSTANCE.forBlock(b.getBlock().defaultBlockState());
+            best = FurnitureTable.INSTANCE.bestState(b.getBlock());
+        }
         if (spec == null) spec = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        return spec == null || spec.category().equals(HomeScore.GARBAGE_CATEGORY) ? null : spec;
+        if (scores(spec)) out.add(spec);
+        if (scores(best) && (spec == null || best.value() > spec.value())) out.add(best);
+        return out;
+    }
+
+    private static boolean scores(FurnitureSpec spec) {
+        return spec != null && !spec.category().equals(HomeScore.GARBAGE_CATEGORY);
     }
 
     private static String stat(FurnitureSpec spec) { return RoomScore.AESTHETIC.contains(spec.category()) ? "aesthetics" : "quality"; }

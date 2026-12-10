@@ -98,6 +98,29 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         return byNamespace.isEmpty() ? null : byNamespace.get(id.getNamespace());
     }
 
+    /**
+     * The highest-valued state row some state of the block can reach (a carved memorial, a case holding a storied
+     * item), or null when no state row names it: what an item's tooltip shows beside the plain row (#2935).
+     */
+    public FurnitureSpec bestState(Block block) {
+        List<Map.Entry<Map<String, String>, FurnitureSpec>> states = byState.get(BuiltInRegistries.BLOCK.getKey(block));
+        if (states == null) return null;
+        FurnitureSpec best = null;
+        for (Map.Entry<Map<String, String>, FurnitureSpec> e : states) {
+            if (reachable(block, e.getKey()) && (best == null || e.getValue().value() > best.value())) best = e.getValue();
+        }
+        return best;
+    }
+
+    /** True when the block has every named property and each named value is one it can take. */
+    private static boolean reachable(Block block, Map<String, String> props) {
+        for (Map.Entry<String, String> p : props.entrySet()) {
+            Property<?> prop = block.getStateDefinition().getProperty(p.getKey());
+            if (prop == null || prop.getValue(p.getValue()).isEmpty()) return false;
+        }
+        return true;
+    }
+
     /** True when every named property of the state reads the given value; an unknown property never matches. */
     private static boolean matches(BlockState state, Map<String, String> props) {
         for (Map.Entry<String, String> p : props.entrySet()) {
