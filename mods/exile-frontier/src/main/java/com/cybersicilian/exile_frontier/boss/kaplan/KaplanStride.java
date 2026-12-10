@@ -25,6 +25,8 @@ final class KaplanStride {
     private int moving = -1;
     private int left;
     private int total;
+    /** His feet as a client draws them ({@link KaplanLegs#track}), so the server's leg hitboxes stand on the same legs. */
+    final float[] drawn = new float[KaplanLegs.TRACK];
 
     /** Bays under his left and right feet. */
     int left() {

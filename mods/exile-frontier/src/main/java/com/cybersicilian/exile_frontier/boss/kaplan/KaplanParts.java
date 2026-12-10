@@ -18,7 +18,9 @@ import net.minecraft.world.phys.Vec3;
  * the rig's scale of 2. Each zone is one verb:
  * <ul>
  *   <li><b>Body, legs, left hand</b> take blows as he does and never break; they crack and wound with his health
- *   (no bone carries their names, so his body's cracks show there, and his flesh wounds and weeps embers).</li>
+ *   (no bone carries their names, so his body's cracks show there, and his flesh wounds and weeps embers). On his
+ *   feet his clips key no legs: the thigh and shin hitboxes stand on the legs as the model solves them to the stride's
+ *   feet, and the rest of him is lowered with them ({@link KaplanLegs#solver}).</li>
  *   <li><b>The clamp's earth</b>, a slab a layer: half damage while its own <b>hoop</b> holds. A hoop breaks at
  *   {@link #HOOP} of his health; its slab of burning earth falls from that side onto the deck ({@link #slab}), and the
  *   earth it banded takes full damage. Phase 3 sheds the cap and middle layers and phase 4 the base, hoops and all
@@ -80,7 +82,7 @@ final class KaplanParts {
         }
         return new BossParts.Spec(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "kaplan"), 2.0F,
                 List.copyOf(boxes), List.copyOf(zones), Blocks.BLACKSTONE.defaultBlockState(),
-                BossSound.event("entity.kaplan.hit"), BossSound.event("entity.kaplan.part_break"));
+                BossSound.event("entity.kaplan.hit"), BossSound.event("entity.kaplan.part_break"), KaplanLegs::solver);
     }
 
     static final BossParts.Spec SPEC = spec();

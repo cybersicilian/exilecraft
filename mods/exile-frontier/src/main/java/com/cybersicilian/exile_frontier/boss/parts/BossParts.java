@@ -94,11 +94,28 @@ public final class BossParts {
     }
 
     /**
+     * A boss's own solve for bones its clips don't place (a foot planted by IK, the body lowered so the legs reach), as
+     * its model draws them: where {@code bone}'s hitbox middle stands, in blocks from the boss's feet in its own frame
+     * (x to its left, y up, z ahead), given where its clips pose it ({@code posed}, the same frame). Return
+     * {@code posed} to keep the clips' place.
+     */
+    @FunctionalInterface
+    public interface Solver {
+        Vec3 at(Mob boss, String bone, Vec3 posed);
+    }
+
+    /**
      * A boss's parts: its model ({@code exile_frontier:slag_regent} for {@code geo/entity/slag_regent.geo.json}), the
-     * scale its renderer draws it at, its hitboxes and zones, and how it sounds and crumbles as zones crack and break.
+     * scale its renderer draws it at, its hitboxes and zones, how it sounds and crumbles as zones crack and break, and
+     * its own {@link Solver} for bones its clips don't place (null for none).
      */
     public record Spec(ResourceLocation model, float scale, List<Hitbox> hitboxes, List<Zone> zones,
-            BlockState debris, SoundEvent crack, SoundEvent shatter) {
+            BlockState debris, SoundEvent crack, SoundEvent shatter, @Nullable Solver solver) {
+        public Spec(ResourceLocation model, float scale, List<Hitbox> hitboxes, List<Zone> zones,
+                BlockState debris, SoundEvent crack, SoundEvent shatter) {
+            this(model, scale, hitboxes, zones, debris, crack, shatter, null);
+        }
+
         public Spec {
             if (zones.size() > MAX_ZONES) throw new IllegalArgumentException("over " + MAX_ZONES + " zones");
             Set<String> names = new HashSet<>();
@@ -488,7 +505,9 @@ public final class BossParts {
             return;
         }
         Vec3 local = fallen(player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE)).scale(spec.scale());
-        Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-yaw), 1.0F); // on a wall: turned
+        Vec3 own = new Vec3(-local.x, local.y, -local.z); // its own frame: x to its left, y up, z ahead
+        if (spec.solver() != null) own = spec.solver().at(boss, part.bone(), own);
+        Vec3 off = BodyTurn.apply(boss, own.yRot(-yaw), 1.0F); // on a wall: turned
         part.setPos(boss.getX() + off.x, boss.getY() + off.y - part.getBbHeight() / 2, boss.getZ() + off.z);
         part.setYRot(boss.getYRot());
     }

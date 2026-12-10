@@ -546,7 +546,9 @@ not yet; `KaplanEntity` is a `PartedBoss` at the rig's scale 2): the table above
 layer half damage while its own hoop holds, a hoop's slab falling marked onto the deck (players under it set burning
 100 ticks, keys within 3 cut 50%), the layers and hoops shed quietly with phases 3 and 4, the fire banked (×0.5) until
 phase 4 and ×2 after, the mask over a ×2 face, the beard breaking, the axe head a clang; the server poses the hitboxes
-on each action cue. His feet's IK is client-only, so the leg hitboxes stand in the clip's pose, not the stride's.
+on each action cue. His legs on his feet are one solve for the model and the server (`KaplanLegs`, #2836): the
+thigh and shin hitboxes stand on the legs as drawn to the stride's feet, and the rest of him is lowered with the
+root when a wide straddle lowers it (the clip's own small move of his hips is left out on the server).
 Still to come: the hand and clamp clips (events 75 to 96, #2202) and Flared's brown-black smoke; the Hand's hold, the
 Bearded Hook and the Last Fall's hands with their slices (#1942). His parts' drops (#2835, `KaplanDrops`): a hoop
 broken by blows drops a Bellwood billet and the beard Kaplan's Beard, laid on the deck of the standing bay nearest
