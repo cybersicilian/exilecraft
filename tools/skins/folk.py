@@ -158,7 +158,7 @@ class Person:
     female: bool
     tone: str
     eyes: str
-    hair: tuple[str, str]  # style, colour
+    hair: tuple[str, str] | None  # style, colour; None for people with no hair (the piglin)
     picks: dict = field(default_factory=dict)  # slot -> part or (part, colour)
     wears: tuple[W, ...] = ()
     dress: str = ""  # an outfit of another specialist's, for people without one of their own
@@ -187,6 +187,17 @@ PEOPLE: dict[str, Person] = {
     "realtor": Person(True, "olive", "green", ("bun", "dark_brown"), {"face": "smiling", "makeup": ("eye_shadow", "gold")},
                       (W("beret", "plum"), W("waistcoat", "navy")), dress="shopkeeper"),
     "delver": Person(False, "porcelain", "grey", ("cropped", "grey"), {"beard": "full", "scar": "brow"}, dress="miner"),
+    # #13's four, in the outfit of the trade nearest theirs (female is the townsfolk file's "slim")
+    "tinker_smith": Person(False, "tan", "grey", ("side_shave", "chestnut"), {"scar": "cheek"}, dress="gunsmith"),
+    "verdant": Person(True, "sienna", "green", ("twin_braids", "dark_brown"), {"face": "smiling"}, dress="herbalist"),
+    "gemcutter": Person(False, "umber_brown", "amber", ("bun", "black"), {"face": "lined"}, dress="miner"),
+    "netmender": Person(True, "rosy", "blue", ("shag", "silver"), {"hide": "weathered"}, dress="angler"),
+    # the invasions' two (#557) and the Cinder Host's freed captive (#2996), who has no hair
+    "wallwright": Person(False, "brown", "grey", ("cropped", "grey"),
+                         {"beard": "mutton_chops", "scar": "cheek", "face": "broad_nose"}, dress="master_builder"),
+    "hollowed_defector": Person(False, "fair", "black", ("slicked", "grey"), {"face": "hollow", "scar": "brow"}, dress="hexer"),
+    "piglin_prisoner": Person(False, "bristle", "red", None,
+                              {"ears": "pig", "face": "snout", "hide": "bristles", "scar": "burn"}, dress="refugee"),
 }
 
 # specialists of other mods, by their full id, each written to that mod's exile_looks/residents.json; they wear a
@@ -211,7 +222,7 @@ def person_entry(p: Person, dress: str) -> dict:
 def look(p: Person, dress: str) -> dict:
     def pick(v) -> dict:
         return {"part": v} if isinstance(v, str) else {"part": v[0], "colour": v[1]}
-    picks = {"hair": pick(p.hair), **{k: pick(v) for k, v in p.picks.items()}, "outfit": pick(dress)}
+    picks = {**({"hair": pick(p.hair)} if p.hair else {}), **{k: pick(v) for k, v in p.picks.items()}, "outfit": pick(dress)}
     return {"tone": p.tone, "eyes": p.eyes, "picks": picks}
 
 
