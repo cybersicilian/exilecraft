@@ -52,6 +52,7 @@ public final class RecipeKeys {
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> Known.forget());
         SketchCarry.init();
+        SlotDimmer.init(modBus);
     }
 
     private static void onKey(ScreenEvent.KeyPressed.Pre e) {

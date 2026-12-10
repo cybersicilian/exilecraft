@@ -150,6 +150,9 @@
      "why": "Over an item in a screen, I opens its wiki page (#456); in the world I is the Tinkers leggings' ability."},
     {"bindings": ["key.exile_core.recipes", "key.exile_core.uses", "key.exile_core.mark"],
      "priority": 1, "when": {"screen": true},
-     "why": "Over an item in a screen, R opens what makes it, U what it makes and A marks it (#1758); in the world they are the spell wheel, a gun's unload and walking."}
+     "why": "Over an item in a screen, R opens what makes it, U what it makes and A marks it (#1758); in the world they are the spell wheel, a gun's unload and walking."},
+    {"bindings": ["key.exile_core.clear_search"],
+     "priority": 1, "when": {"screen": true},
+     "why": "In a container screen, Backspace clears the Catalogue's search and with it the dimmed slots (#1771); in the world it is a pneumatic tube's delete."}
   ]
 }

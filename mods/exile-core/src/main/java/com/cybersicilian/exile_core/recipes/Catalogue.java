@@ -52,6 +52,9 @@ public final class Catalogue {
         }
     }
 
+    /** The words any thing is found by, met or not: a stack in an open container ({@code ledger/client/SlotDimmer}). */
+    public static Entry words(Thing thing) { return new Entry(thing); }
+
     private static List<Entry> everything, all;
 
     private Catalogue() {}

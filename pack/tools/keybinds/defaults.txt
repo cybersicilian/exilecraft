@@ -51,6 +51,7 @@ key.exile_core.how_to:key.keyboard.h
 key.exile_core.recipes:key.keyboard.r
 key.exile_core.uses:key.keyboard.u
 key.exile_core.mark:key.keyboard.a
+key.exile_core.clear_search:key.keyboard.backspace
 key.createbigcannons.pitch_mode:key.keyboard.c
 key.createbigcannons.fire_controlled_cannon:key.mouse.left
 mod.chiselsandbits.keys.key.modded-tool.open:key.keyboard.r

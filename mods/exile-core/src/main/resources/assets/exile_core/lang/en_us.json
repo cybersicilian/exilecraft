@@ -2721,6 +2721,7 @@
   "key.exile_core.recipes": "What makes the item under the cursor",
   "key.exile_core.uses": "What the item under the cursor makes",
   "key.exile_core.mark": "Mark the item under the cursor in the Catalogue",
+  "key.exile_core.clear_search": "Clear the Catalogue's search (undims a container's slots)",
   "exile_core.ledger.tab.catalogue": "Catalogue",
   "exile_core.ledger.tab.recipes": "Recipes",
   "exile_core.ledger.tab.plan": "Plan",

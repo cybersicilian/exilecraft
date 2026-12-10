@@ -84,6 +84,7 @@ REMAP = {
     "key.jei.showRecipe": (U, "the Ledger is the recipe viewer (#1758); R over an item opens its recipes"),
     "key.jei.showUses": (U, "the Ledger is the recipe viewer (#1758); U over an item opens its uses"),
     "key.jei.bookmark": (U, "the Ledger is the recipe viewer (#1758); A over an item marks it"),
+    "key.jei.recipeBack": (U, "the Ledger is the recipe viewer (#1758); Backspace in a screen clears the Catalogue's search (#1771)"),
     "key.ars_nouveau.head_curio_hotkey": (U, "G is Curios; the head curio's menu opens from it"),
     "key.goety.activate_curio": ("key.keyboard.a:SHIFT", "G is Curios; Shift+A activates a Goety curio"),
     "key.goety.ceaseFire": ("key.keyboard.f:SHIFT", "B is the backpack; Shift+F holds or releases your servants' fire"),

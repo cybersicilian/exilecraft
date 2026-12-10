@@ -130,6 +130,7 @@ key_key.effortlessbuilding.undo.desc:key.keyboard.z:SHIFT
 key_key.emi_patternizer.patternize:key.keyboard.n:NONE
 key_key.entityculling.toggle:key.keyboard.unknown:NONE
 key_key.exile_core.adrenaline_dodge:key.keyboard.x:NONE
+key_key.exile_core.clear_search:key.keyboard.backspace:NONE
 key_key.exile_core.how_to:key.keyboard.h:NONE
 key_key.exile_core.ledger:key.keyboard.j:NONE
 key_key.exile_core.mark:key.keyboard.a:NONE
@@ -228,7 +229,7 @@ key_key.jei.previousPage:key.keyboard.unknown:NONE
 key_key.jei.previousRecipePage:key.keyboard.page.up:NONE
 key_key.jei.previousSearch:key.keyboard.up:ALT
 key_key.jei.quickMove:key.mouse.left:SHIFT
-key_key.jei.recipeBack:key.keyboard.backspace:NONE
+key_key.jei.recipeBack:key.keyboard.unknown:NONE
 key_key.jei.recipeForward:key.keyboard.unknown:NONE
 key_key.jei.shareToChat:key.keyboard.unknown:NONE
 key_key.jei.showRecipe:key.keyboard.unknown:NONE
