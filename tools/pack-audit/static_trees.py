@@ -20,7 +20,8 @@ namespaces and stages; a canceller without stages works in vegetal decoration on
 one of those stages and shows a tree of those namespaces. A tree nested in a selector shows; one nested in a patch
 does not (RandomPatch and the like hide it), so that needs a remove_features modifier. Kept: the placed features in
 #dynamictrees:feature_canceller_exclusions, and EXCEPTIONS below, each with its reason. Structure templates with trees
-built into them are not read, nor are the optional packs some mods carry (dtterralith's resourcepacks/). Exit 1 when one is left, unless --report. StaticTreesGameTest (mods/exile-core) is the
+built into them are not read, but a pool that still offers one of TEMPLATE_TREES (pieces that are mostly a static tree,
+#1735) is listed; nor are the optional packs some mods carry (dtterralith's resourcepacks/). Exit 1 when one is left, unless --report. StaticTreesGameTest (mods/exile-core) is the
 in-game twin, which also sees biomes built in code.
 """
 import argparse, glob, io, json, os, re, sys, tomllib, zipfile
@@ -53,6 +54,13 @@ EXCEPTIONS = {
     r"incendium:castle/.*": "potted fungi in the Nether castle's farms and statues, part of the building",
     r"trek:(village/.*|feature/tree/(oak|pine|spruce|swamp_oak))": "only Trek's villages use these, and they are off",
 }
+# Structure pieces that are mostly a static tree built into the template (#1735): no pool may offer one. They are out
+# of their pools in datapacks/exile-world; MVS's lil house and tree monument and Trek's elven tree are whole structures,
+# off by their structure sets in datapacks/exile-progression (not read here). create_ltab:dark_forest/dark_tree is kept:
+# it is the descent hall's entrance.
+TEMPLATE_TREES = {"nova_structures:remnant/remnant_tree", "nova_structures:ruin_town/ruin_town_event_20",
+                  "irons_spellbooks:evoker_fort/halves/tree", "create_ltab:ruins/ruin19", "create_ltab:deco/plains_deco15",
+                  "explorify:dark_forest_settlement/centre/02"}
 # Configured features a mod's Java feature places by key, out of every canceller's sight: each must be overridden to a
 # living tree (exile_core:species), so it is checked wherever the mod is in the pack.
 CODE_PLACED = {
@@ -334,6 +342,10 @@ class Pack:
                     t = self.tree_type(e.get("feature"))
                     if t:
                         yield f"pool {pool}: {json.dumps(e.get('feature'))} ({t})"
+                for e in j.get("elements", []):
+                    loc = (e.get("element") or {}).get("location") if isinstance(e, dict) else None
+                    if loc in TEMPLATE_TREES:
+                        yield f"pool {pool}: {loc} (a static tree built into the template, #1735)"
 
 
     def code_trees(self):

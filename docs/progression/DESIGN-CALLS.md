@@ -4459,6 +4459,16 @@ ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progressio
    ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)). The list is `EXCEPTIONS` in
    `tools/pack-audit/static_trees.py`, which now reads vanilla's data, decoration steps, hidden trees, template pools and
    our Java, and covers every dimension.
+9. **Trees built into structure templates (#1735, 2026-12-09).** A piece that is mostly a static tree is out of its
+   pool, or its structure is off, as the farmstead's tree was (no processor grows a Dynamic Tree in a template): Dungeons
+   and Taverns' remnant tree (its pool is now empty, so big remnant 3's jigsaw places nothing) and ruin town event 20;
+   Iron's Spells' evoker fort tree half; Let The Adventure Begin's ruin 19 and plains deco 15; Explorify's dark forest
+   settlement centre 02 (the other centre stays); MVS's lil house and tree monument (sets at frequency 0, like its lone
+   trees); Trek's elven tree (out of its rare set). The overrides are in `datapacks/exile-world` (pools) and
+   `datapacks/exile-progression` (sets). Kept: Let The Adventure Begin's dark tree (`create_ltab:dark_forest/dark_tree`,
+   the descent hall's entrance), Incendium's castle fungi (item 8), and the roughly 150 templates with a tree beside or
+   on a building (Let The Adventure Begin's houses, Goety's wind shrine, Integrated Aether, the mansion gardens, The
+   Lost Castle, Terralith's mage towers): building art, not worldgen.
 
 ## Ingredient moves, the rest (#1083, 2026-12-01)
 

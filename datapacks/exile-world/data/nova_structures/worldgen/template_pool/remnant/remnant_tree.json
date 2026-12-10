@@ -1,0 +1,19 @@
+{
+  "_comment": "Dynamic Trees owns trees (README rule 1; #1735): this pool's one piece (nova_structures:remnant/remnant_tree) is a static tree built into the template, joined by the big remnant 3's jigsaw: the pool is empty now, so that jigsaw places nothing.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "name": "nova_structures:well",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

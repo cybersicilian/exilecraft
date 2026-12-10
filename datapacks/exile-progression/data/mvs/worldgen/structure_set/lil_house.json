@@ -1,0 +1,17 @@
+{
+  "_comment": "Bosses family, #1735: every structure in this set is cut (mvs:lil_house, a little house in a static tree built into the template; Dynamic Trees owns trees, README rule 1); frequency 0 keeps the set valid.",
+  "placement": {
+    "type": "moogs_structures:advanced_random_spread",
+    "salt": 418273905,
+    "spacing": 34,
+    "separation": 20,
+    "min_distance_from_world_origin": 150,
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "mvs:lil_house",
+      "weight": 1
+    }
+  ]
+}

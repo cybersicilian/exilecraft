@@ -1,0 +1,22 @@
+{
+  "_comment": "Dynamic Trees owns trees (README rule 1; #1735): centre 02 (explorify:dark_forest_settlement/centre/02) is mostly a static dark oak built into the template, so it is out; the settlement keeps its other centre. The rest is Explorify's own pool.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "explorify"
+    }
+  ],
+  "name": "explorify:dark_forest_settlement/centre",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "explorify:dark_forest_settlement/centre/01",
+        "projection": "rigid",
+        "processors": "explorify:dark_forest_path"
+      }
+    }
+  ]
+}

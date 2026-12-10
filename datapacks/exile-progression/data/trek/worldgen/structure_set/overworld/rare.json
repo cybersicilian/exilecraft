@@ -1,5 +1,5 @@
 {
-  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): removed trek:overworld/rare/maya, trek:overworld/rare/pillager_mansion, trek:overworld/rare/pyramide_of_anubis (duplicates; see the ledger's replaced_by).",
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): removed trek:overworld/rare/maya, trek:overworld/rare/pillager_mansion, trek:overworld/rare/pyramide_of_anubis (duplicates; see the ledger's replaced_by); and trek:overworld/rare/elven_tree, a static tree built into the template (#1735: Dynamic Trees owns trees).",
   "placement": {
     "exclusion_zone": {
       "chunk_count": 6,
@@ -24,10 +24,6 @@
     },
     {
       "structure": "trek:overworld/rare/cottage_island",
-      "weight": 1
-    },
-    {
-      "structure": "trek:overworld/rare/elven_tree",
       "weight": 1
     },
     {
