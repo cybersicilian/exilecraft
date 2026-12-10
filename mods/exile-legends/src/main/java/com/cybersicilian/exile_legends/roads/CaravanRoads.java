@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.roads;
 
 import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.world.Caravans;
 import com.cybersicilian.exile_commons.world.DailyTick;
@@ -65,32 +66,51 @@ final class CaravanRoads {
             if (have.size() >= MAX_ON_ROAD) break;
             if (have.contains(c.id()) || DONE.contains(c.id()) || c.cargo() < 1 || !c.onTheRoad(tick)) continue;
             if (Caravans.link(towns, c).isEmpty()) continue;
-            Optional<Traveler> t = traveler(towns, c);
-            if (t.isEmpty() || !nearPlayer(server, t.get(), now)) continue;
-            data.travelers.add(t.get());
+            Optional<Leg> leg = leg(towns, c);
+            if (leg.isEmpty() || !nearPlayer(server, leg.get(), now)) continue;
+            data.travelers.add(leg.get().traveler(c));
             have.add(c.id());
         }
     }
 
-    /** A carter for the caravan, on its town road, or empty when either town is gone or they are worlds apart. */
-    private static Optional<Traveler> traveler(SettlementData towns, Caravans.Caravan c) {
-        Optional<SettlementData.Town> from = towns.town(c.from()), to = towns.town(c.to());
-        if (from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) return Optional.empty();
-        SettlementData.Town a = from.get(), b = to.get();
-        Traveler t = new Traveler(new UUID(0x636172617661L, c.id()), Traveler.Role.PEDDLER, c.from(), c.to(),
-                a.settlement.name, b.settlement.name, a.dimension, a.square().getX(), a.square().getZ(), b.square().getX(),
-                b.square().getZ(), c.leftAt() / 24000.0, (c.arrives() - c.leftAt()) / 24000.0);  // market to market (#2464)
-        t.caravan = c.id();
-        t.people = 1;
-        t.cargo.put(c.good(), (int) Math.floor(c.cargo()));
-        t.route = RoadLinks.route(towns, c.from(), c.to());
-        return Optional.of(t);
+    /**
+     * A caravan's road between its two towns, market to market (#2464), before it is anyone on it: the proximity check
+     * reads its point by the clock ({@link Traveler#at}) and only a caravan near a player is built as a
+     * {@link Traveler} (#2872). Most caravans are far from everyone, so most checks build nothing.
+     */
+    private record Leg(SettlementData.Town a, SettlementData.Town b, @javax.annotation.Nullable Route route,
+                       double departDay, double travelDays) {
+        double[] at(double now) {
+            return Traveler.at(route, a.square().getX(), a.square().getZ(), b.square().getX(), b.square().getZ(),
+                    Traveler.progress(departDay, travelDays, now));
+        }
+
+        /** The carter for the caravan, at the same place the check found. */
+        Traveler traveler(Caravans.Caravan c) {
+            Traveler t = new Traveler(new UUID(0x636172617661L, c.id()), Traveler.Role.PEDDLER, c.from(), c.to(),
+                    a.settlement.name, b.settlement.name, a.dimension, a.square().getX(), a.square().getZ(),
+                    b.square().getX(), b.square().getZ(), departDay, travelDays);
+            t.caravan = c.id();
+            t.people = 1;
+            t.cargo.put(c.good(), (int) Math.floor(c.cargo()));
+            t.route = route;
+            return t;
+        }
     }
 
-    private static boolean nearPlayer(MinecraftServer server, Traveler t, double now) {
-        ServerLevel level = RoadsManager.level(server, t.dimension);
+    /** The caravan's road, or empty when either town is gone or they are worlds apart. */
+    private static Optional<Leg> leg(SettlementData towns, Caravans.Caravan c) {
+        Optional<SettlementData.Town> from = towns.town(c.from()), to = towns.town(c.to());
+        if (from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) return Optional.empty();
+        return Optional.of(new Leg(from.get(), to.get(), RoadLinks.route(towns, c.from(), c.to()),
+                c.leftAt() / 24000.0, (c.arrives() - c.leftAt()) / 24000.0));
+    }
+
+    private static boolean nearPlayer(MinecraftServer server, Leg leg, double now) {
+        ServerLevel level = RoadsManager.level(server, leg.a().dimension);
         if (level == null) return false;
-        double x = t.x(now), z = t.z(now), r = RoadsManager.SPAWN_RANGE;
+        double[] at = leg.at(now);
+        double x = at[0], z = at[1], r = RoadsManager.SPAWN_RANGE;
         for (ServerPlayer p : level.players()) {
             double dx = p.getX() - x, dz = p.getZ() - z;
             if (!p.isSpectator() && dx * dx + dz * dz <= r * r) return true;

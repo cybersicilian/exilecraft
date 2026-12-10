@@ -98,15 +98,30 @@ public final class Traveler {
 
     /** Share of the way walked at {@code now} (fractional day), 0 to 1. */
     public double progress(double now) {
-        return clamp((now - departDay) / travelDays);
+        return progress(departDay, travelDays, now);
     }
 
     public double x(double now) {
-        return route != null ? route.at(progress(now))[0] : fromX + (toX - fromX) * progress(now);
+        return at(route, fromX, fromZ, toX, toZ, progress(now))[0];
     }
 
     public double z(double now) {
-        return route != null ? route.at(progress(now))[1] : fromZ + (toZ - fromZ) * progress(now);
+        return at(route, fromX, fromZ, toX, toZ, progress(now))[1];
+    }
+
+    /** Share of the way walked at {@code now} for a leg not yet built as a traveler: the same as {@link #progress}. */
+    public static double progress(double departDay, double travelDays, double now) {
+        return clamp((now - departDay) / Math.max(0.05, travelDays));
+    }
+
+    /**
+     * The point {@code progress} of the way along a road, as {x, z}: the route's, or the straight line's when there
+     * is none. {@link #x} and {@link #z} read it, and so can a check made before the traveler is built.
+     */
+    public static double[] at(@javax.annotation.Nullable com.cybersicilian.exile_commons.town.Route route,
+                              double fromX, double fromZ, double toX, double toZ, double progress) {
+        if (route != null) return route.at(progress);
+        return new double[] {fromX + (toX - fromX) * progress, fromZ + (toZ - fromZ) * progress};
     }
 
     public boolean due(double now) {
