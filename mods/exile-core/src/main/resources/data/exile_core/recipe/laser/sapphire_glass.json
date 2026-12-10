@@ -12,38 +12,18 @@
   "type": "create:compacting",
   "heat_requirement": "superheated",
   "ingredients": [
-    [
-      {
-        "item": "quark:blue_corundum_cluster"
-      },
-      {
-        "item": "quark:white_corundum_cluster"
-      }
-    ],
-    [
-      {
-        "item": "quark:blue_corundum_cluster"
-      },
-      {
-        "item": "quark:white_corundum_cluster"
-      }
-    ],
-    [
-      {
-        "item": "quark:blue_corundum_cluster"
-      },
-      {
-        "item": "quark:white_corundum_cluster"
-      }
-    ],
-    [
-      {
-        "item": "quark:blue_corundum_cluster"
-      },
-      {
-        "item": "quark:white_corundum_cluster"
-      }
-    ]
+    {
+      "item": "quark:blue_corundum_cluster"
+    },
+    {
+      "item": "quark:blue_corundum_cluster"
+    },
+    {
+      "item": "quark:blue_corundum_cluster"
+    },
+    {
+      "item": "quark:blue_corundum_cluster"
+    }
   ],
   "results": [
     {
