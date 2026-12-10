@@ -60,6 +60,8 @@ public final class ChemistsChart {
 
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ElementChartData.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(MakeupData.INSTANCE));   // what things are made of (#974)
+        MakeupCommand.init();
         NeoForge.EVENT_BUS.addListener(ChemistsChart::onUse);
         HydroactiveMetals.init();   // alkali metals burn or burst when wet (#2768)
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {

@@ -2989,6 +2989,8 @@ def main() -> int:
     mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
     if a.makeup_out:
         Path(a.makeup_out).write_text(mk_json, encoding="utf-8")
+        import compounds as CP  # noqa: E402  the compound layer Exile Core's Makeup API reads, checked against this chart (#974)
+        CP.write(chart=set(mk_file["elements"]))
     if not a.check:
         import sitegen  # noqa: E402  the static pages, icons and search index
         import matrix_pages  # noqa: E402  the compatibility matrix on mod pages
