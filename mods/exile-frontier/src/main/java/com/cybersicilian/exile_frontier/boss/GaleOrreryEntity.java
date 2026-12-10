@@ -497,6 +497,10 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         return course;
     }
 
+    OrrerySyzygy syzygy() {
+        return syzygy;
+    }
+
     OrreryBlows blows() {
         return blows;
     }

@@ -30,8 +30,8 @@ final class OrrerySyzygy {
     private static final int LULL = LENGTH - LANDS + 60;
     /** How high it rises out of reach over its glide, and the lane's length, half width and bolts' spacing. */
     private static final double RISE = 4.5;
-    private static final double LONG = 22.0;
-    private static final double HALF = 2.0;
+    static final double LONG = 22.0;
+    static final double HALF = 2.0;
     private static final double SPACING = 4.5;
     private static final float SHARE = 1.4F;
     /** Ticks between great strikes, by phase (two on), and the first after the release. */
@@ -118,7 +118,9 @@ final class OrrerySyzygy {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, orrery::canStrike)) {
             Vec3 off = new Vec3(e.getX() - from.x, 0.0, e.getZ() - from.z);
             double along = off.dot(dir);
-            if (along < -HALF || along > LONG + HALF || Math.abs(off.dot(side)) > HALF) continue;
+            // Only inside the lane it drew, from its ground to the far end, between its edges (#2165: the hit once
+            // reached HALF past both ends of the marked lane).
+            if (along < 0.0 || along > LONG || Math.abs(off.dot(side)) > HALF) continue;
             if (!e.hurt(orrery.damageSources().mobAttack(orrery), damage)) continue;
             double s = Math.signum(off.dot(side));
             Vec3 push = side.scale(s == 0.0 ? 1.0 : s).scale(1.2);

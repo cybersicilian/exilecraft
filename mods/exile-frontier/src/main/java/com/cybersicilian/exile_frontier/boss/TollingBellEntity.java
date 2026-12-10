@@ -81,8 +81,8 @@ public class TollingBellEntity extends Monster implements GeoEntity {
     /** Ticks its Ring may be missing (unloaded, or not yet loaded beside it) before the bell drops. */
     static final int MISSING_TICKS = 30;
     /** A bell whose Ring is gone shivers up to this long before it drops, and breaks after this long falling. */
-    private static final int FALL_STAGGER = 24;
-    private static final int FALL_MOST = 60;
+    static final int FALL_STAGGER = 24;
+    static final int FALL_MOST = 60;
     /** What the model draws: plain, humming (lit, shivering), grounded (still), falling (tumbling). */
     private static final byte PLAIN = 0, HUMMING = 1, SILENT = 2, FALLING = 3;
     private static final EntityDataAccessor<Byte> LOOK = SynchedEntityData.defineId(TollingBellEntity.class,

@@ -193,6 +193,11 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         return sorties;
     }
 
+    /** Its big moves, the crown drop and the swoop: a GameTest opens one on a player of its choosing. */
+    TollingRingCombos combos() {
+        return combos;
+    }
+
     /** Bell {@code i} is out on a sortie, so its hook hangs empty. */
     public boolean bellAway(int i) {
         return TollingRingSorties.away(entityData.get(SORTIE), i);

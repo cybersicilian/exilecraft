@@ -9,12 +9,15 @@ import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
@@ -174,6 +177,171 @@ public final class TollingRingGameTest {
                 .thenSucceed();
     }
 
+    /**
+     * #2165: the crown drop strikes everyone inside its circle, airborne or not (jumping is no counter), and nobody
+     * standing outside it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "tolling_ring_drop")
+    public static void dropStrikesOnlyItsCircle(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "drop");
+        TestPlayer outside = TestPlayers.spawn(helper,
+                arena.grounded.position().add(0, 0, TollingRingDrop.RADIUS + 2.5), "drop_outside");
+        outside.setOnGround(true);
+        int[] before = new int[3];
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> arena.summon(arena.grounded))
+                // Its own toll or move may hold the floor first: open the drop on the grounded player once it is free.
+                .thenWaitUntil(() -> {
+                    before[0] = crown(arena.grounded);
+                    before[1] = crown(arena.jumping);
+                    before[2] = crown(outside);
+                    helper.assertTrue(arena.ring().combos().open(arena.grounded, TollingRingCombos.Move.DROP),
+                            "the Ring would not open a drop");
+                })
+                .thenWaitUntil(() -> {
+                    arena.heal();
+                    helper.assertTrue(crown(arena.grounded) > before[0], "the drop never struck the player it marked");
+                })
+                .thenExecute(() -> {
+                    helper.assertTrue(crown(arena.jumping) > before[1], "the drop missed the airborne player in its circle");
+                    helper.assertTrue(crown(outside) == before[2], "the drop struck a player outside its circle");
+                })
+                .thenSucceed();
+    }
+
+    /** #2165: the swoop strikes the player it marked, on its lane, and nobody standing off the lane's edge. */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "tolling_ring_swoop")
+    public static void swoopStrikesOnlyItsLane(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "swoop");
+        arena.jumping.discard(); // only the marked player and one off the lane
+        TestPlayer marked = TestPlayers.spawn(helper,
+                arena.grounded.position().add(TollingRingSwoop.MIN_RANGE + 2.0, 0, 0), "swoop_marked");
+        marked.setOnGround(true);
+        int[] before = new int[2];
+        TestPlayer[] aside = new TestPlayer[1];
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> {
+                    arena.summon(arena.grounded);
+                    aside[0] = TestPlayers.spawn(helper, marked.position(), "swoop_aside");
+                    aside[0].setOnGround(true);
+                })
+                .thenWaitUntil(() -> {
+                    // The lane runs from the Ring's side through the marked player: stand the other one off its edge.
+                    TollingRingEntity ring = arena.ring();
+                    Vec3 run = new Vec3(marked.getX() - ring.getX(), 0, marked.getZ() - ring.getZ());
+                    Vec3 side = run.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : new Vec3(-run.z, 0, run.x).normalize();
+                    Vec3 off = marked.position().add(side.scale(TollingRingSwoop.HALF + 2.5));
+                    aside[0].moveTo(off.x, off.y, off.z);
+                    before[0] = crown(marked);
+                    before[1] = crown(aside[0]);
+                    helper.assertTrue(ring.combos().open(marked, TollingRingCombos.Move.SWOOP),
+                            "the Ring would not open a swoop");
+                })
+                .thenWaitUntil(() -> {
+                    arena.heal();
+                    marked.setHealth(marked.getMaxHealth());
+                    aside[0].setHealth(aside[0].getMaxHealth());
+                    helper.assertTrue(crown(marked) > before[0], "the swoop never struck the player it marked");
+                })
+                .thenExecute(() -> helper.assertTrue(crown(aside[0]) == before[1],
+                        "the swoop struck a player standing off its lane"))
+                .thenSucceed();
+    }
+
+    /**
+     * #2165: when the Ring dies, every loose bell starts its fall at once and is broken within its stagger and fall
+     * ({@link TollingBellEntity#FALL_STAGGER} + {@link TollingBellEntity#FALL_MOST} ticks at most). Its health is set
+     * to nothing rather than dealt a blow, so the test leaves no kill flag and no starfall crater behind.
+     */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "tolling_ring_bells_fall")
+    public static void looseBellsBreakWhenItDies(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "fall");
+        long[] diedAt = {0L};
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> {
+                    TollingRingEntity ring = arena.summon(arena.grounded);
+                    ring.setHealth(ring.getMaxHealth() / 2.0F - 1.0F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(arena.loose().size() == 4,
+                        "expected four loose bells at half health, found " + arena.loose().size()))
+                .thenExecute(() -> {
+                    arena.heal();
+                    arena.ring().setHealth(0.0F);
+                    diedAt[0] = arena.level.getGameTime();
+                })
+                .thenExecuteAfter(2, () -> helper.assertTrue(arena.loose().isEmpty(),
+                        "a loose bell still hunts after its Ring died"))
+                // A bell shivers up to FALL_STAGGER ticks, then falls up to FALL_MOST more (it has no physics, so it
+                // breaks on that clock, not on landing); a few ticks spare for the tick it notices.
+                .thenExecuteAfter(TollingBellEntity.FALL_STAGGER + TollingBellEntity.FALL_MOST + 4, () -> {
+                    long since = arena.level.getGameTime() - diedAt[0];
+                    int left = arena.level.getEntitiesOfClass(TollingBellEntity.class, arena.around).size();
+                    helper.assertTrue(left == 0, left + " bells still whole " + since + " ticks after the Ring died");
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * #2165: a loose bell keeps its Ring across a save and reload, even when its chunk loads before the Ring's. The bell
+     * is read back first and waits; the Ring follows within the bell's grace ({@link TollingBellEntity#MISSING_TICKS});
+     * past that grace the bell still hunts, the Ring's, and the Ring's shield still counts it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "tolling_ring_bell_reload")
+    public static void bellKeepsItsRingAcrossAReload(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "reload");
+        CompoundTag[] saved = new CompoundTag[2];
+        TollingBellEntity[] bell = new TollingBellEntity[1];
+        TollingRingEntity[] ring = new TollingRingEntity[1];
+        int early = TollingBellEntity.MISSING_TICKS - 10;
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> {
+                    TollingRingEntity first = arena.summon(arena.grounded);
+                    first.setHealth(first.getMaxHealth() / 2.0F - 1.0F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(arena.loose().size() == 4, "the bells never broke loose"))
+                .thenExecute(() -> {
+                    arena.heal();
+                    TollingRingEntity first = arena.ring();
+                    TollingBellEntity one = arena.loose().get(0);
+                    saved[0] = new CompoundTag();
+                    saved[1] = new CompoundTag();
+                    helper.assertTrue(first.save(saved[0]), "the Ring would not save");
+                    helper.assertTrue(one.save(saved[1]), "a loose bell would not save");
+                    first.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+                    one.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+                    // The bell's chunk loads first.
+                    bell[0] = (TollingBellEntity) EntityType.create(saved[1], arena.level)
+                            .orElseThrow(() -> new AssertionError("the bell would not load"));
+                    helper.assertTrue(arena.level.addFreshEntity(bell[0]), "the reloaded bell would not join the level");
+                })
+                .thenExecuteAfter(early, () -> {
+                    arena.heal();
+                    helper.assertTrue(bell[0].isAlive() && bell[0].ringing(),
+                            "the bell gave up its Ring " + early + " ticks into its grace");
+                    ring[0] = (TollingRingEntity) EntityType.create(saved[0], arena.level)
+                            .orElseThrow(() -> new AssertionError("the Ring would not load"));
+                    helper.assertTrue(arena.level.addFreshEntity(ring[0]), "the reloaded Ring would not join the level");
+                })
+                .thenExecuteAfter(TollingBellEntity.MISSING_TICKS + 10, () -> {
+                    arena.heal();
+                    helper.assertTrue(ring[0].phase() == 2, "the reloaded Ring is in phase " + ring[0].phase());
+                    helper.assertTrue(bell[0].isAlive() && bell[0].ringing(), "the reloaded bell dropped after its Ring came back");
+                    helper.assertTrue(bell[0].ownedBy(ring[0]), "the reloaded bell is not its Ring's");
+                    helper.assertTrue(ring[0].sorties().looseRinging(), "the reloaded Ring does not count its loose bells");
+                })
+                .thenSucceed();
+    }
+
+    /** Blows of the crown itself (a drop or a swoop): a mob attack dealt by the Ring, not a toll or a bell's strike. */
+    private static int crown(TestPlayer player) {
+        return (int) player.hits.stream()
+                .filter(s -> s.is(DamageTypes.MOB_ATTACK) && s.getDirectEntity() instanceof TollingRingEntity).count();
+    }
+
     private static int tolls(TestPlayer player) {
         return (int) player.hits.stream().filter(s -> s.getDirectEntity() instanceof TollingRingEntity).count();
     }
@@ -241,6 +409,11 @@ public final class TollingRingGameTest {
         String where() {
             List<TollingRingEntity> rings = level.getEntitiesOfClass(TollingRingEntity.class, around);
             return rings.isEmpty() ? "gone" : rings.get(0).position() + " target " + rings.get(0).getTarget();
+        }
+
+        /** Its loose bells, hunting. */
+        List<TollingBellEntity> loose() {
+            return level.getEntitiesOfClass(TollingBellEntity.class, around, TollingBellEntity::ringing);
         }
 
         /** A bell of the Ring's out on a sortie. */
