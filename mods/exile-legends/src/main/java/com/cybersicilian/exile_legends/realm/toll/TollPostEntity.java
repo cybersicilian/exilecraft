@@ -140,7 +140,7 @@ public class TollPostEntity extends BlockEntity {
             refresh(level);
             state = getBlockState();
         }
-        TollDodge.watch(this, level, state);   // going round it, seen, is smuggling (#1939)
+        TollDodge.watch(this, level, state);   // going round it trains Tax Evasion; seen, it is fraud (#1501)
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
         boolean open = state.getValue(TollPostBlock.OPEN);
         if (law == TollPostBlock.Law.SHUT) {

@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.realm.trade.TollPost;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,16 +27,17 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Going round a toll post (#1939; Ian's card, 2026-12-02: players may go round a post, "losing standing if caught").
  * A post keeps an eye on the players near it ({@link TollPost#watched}) and which side of its boom's line each stands.
- * One who crosses that line off the boom, laden, with no pass, is smuggling ({@link CrimeKind#SMUGGLING}) into the land
+ * One who crosses that line off the boom, laden, with no pass, commits fraud ({@link CrimeKind#FRAUD}) against the land
  * entered, weighed by the toll owed ({@link TollPost#dodged}; a shut road heavier). It is the law's business only when
  * someone of the entered realm sees it: a townsperson or guard of a town on that realm's land, within sight. Seen, it
  * is reported against the town that keeps the toll, whose witnesses carry it to the law as any crime (heat, and through
- * the realm's law, standing across its holdings); unseen, nothing happens. Crossing through the boom's span too fast for
+ * the realm's law, standing across its holdings); seen or unseen, the dodge trains Tax Evasion. Crossing through the boom's span too fast for
  * its scan pays the toll as walking up to it would.
  */
 final class TollDodge {
     /** How far a witness of the entered realm sees someone going round (the lockpick's reach). */
     static final double WITNESS_RADIUS = 24;
+    static final ResourceLocation EVADE_TOLL = ResourceLocation.fromNamespaceAndPath("exile_legends", "evade_toll");
 
     private TollDodge() {}
 
@@ -68,7 +71,7 @@ final class TollDodge {
 
     /**
      * {@code p} crossed the post's line going {@code way} (0 ahead, 1 back) without passing its boom. True when it was
-     * smuggling someone of the entered realm saw, and so was reported.
+     * fraud someone of the entered realm saw, and so was reported.
      */
     static boolean dodged(TollPostEntity post, ServerLevel level, BlockState state, ServerPlayer p, int way) {
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
@@ -79,11 +82,12 @@ final class TollDodge {
         if (keeper.isEmpty()) return false;   // no town of the entered land to tell
         long weight = TollPost.dodged(TollGate.load(p, keeper), post.share(way), law == TollPostBlock.Law.SHUT);
         if (weight <= 0) return false;   // empty-handed, or a free way
+        NicheActs.credit(p, EVADE_TOLL, null, (int) Math.min(8, Math.max(1, weight / 100)));
         LandId entered = new LandId(way == 0 ? post.aheadLand : post.behindLand);
         List<UUID> seenBy = ofRealm(level.getServer(), entered, ExileServices.sight().witnesses(level, p, WITNESS_RADIUS));
         if (seenBy.isEmpty()) return false;   // unseen: nothing
         ExileServices.crimes().report(level, p.blockPosition(),
-                Crime.of(CrimeKind.SMUGGLING, who, keeper.get().settlement.id, weight), seenBy);
+                Crime.of(CrimeKind.FRAUD, who, keeper.get().settlement.id, weight), seenBy);
         return true;
     }
 
