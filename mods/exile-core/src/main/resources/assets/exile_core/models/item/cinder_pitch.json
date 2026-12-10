@@ -1,7 +1,6 @@
 {
-  "_comment": "Stand-in until its own sprite is drawn by docs/sprite-style.md (#2980, needs-art): then layer0 becomes exile_core:item/cinder_pitch.",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/fire_charge"
+    "layer0": "exile_core:item/cinder_pitch"
   }
 }

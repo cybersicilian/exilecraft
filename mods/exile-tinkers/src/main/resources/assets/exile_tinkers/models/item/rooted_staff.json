@@ -1,23 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "crystal": "exile_tinkers:item/tool/staff/crystal",
-    "shaft": "exile_tinkers:item/tool/staff/shaft",
-    "binding": "exile_tinkers:item/tool/staff/binding"
-  },
-  "parts": [
-    {
-      "name": "crystal",
-      "index": 0
-    },
-    {
-      "name": "shaft",
-      "index": 1
-    },
-    {
-      "name": "binding",
-      "index": 2
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/rooted_staff"
+  }
 }

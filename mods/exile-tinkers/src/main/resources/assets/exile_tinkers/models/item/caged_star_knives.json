@@ -1,18 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "blade": "exile_tinkers:item/tool/throwing_knife/blade",
-    "grip": "exile_tinkers:item/tool/throwing_knife/grip"
-  },
-  "parts": [
-    {
-      "name": "blade",
-      "index": 0
-    },
-    {
-      "name": "grip",
-      "index": 1
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/caged_star_knives"
+  }
 }

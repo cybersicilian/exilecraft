@@ -1,62 +1,6 @@
 {
-  "loader": "tconstruct:tool",
-  "parent": "tconstruct:item/base/tall",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "handle": "exile_tinkers:item/tool/spear/handle",
-    "grip": "exile_tinkers:item/tool/spear/grip",
-    "head": "exile_tinkers:item/tool/spear/head",
-    "guard": "exile_tinkers:item/tool/spear/guard",
-    "large_handle": "exile_tinkers:item/tool/spear/large/handle",
-    "large_grip": "exile_tinkers:item/tool/spear/large/grip",
-    "large_head": "exile_tinkers:item/tool/spear/large/head",
-    "large_guard": "exile_tinkers:item/tool/spear/large/guard"
-  },
-  "modifier_maps": [
-    "tconstruct:javelin"
-  ],
-  "modifier_roots": {
-    "small": [
-      "exile_tinkers:item/tool/spear/modifiers/"
-    ],
-    "large": [
-      "exile_tinkers:item/tool/spear/large/modifiers/"
-    ]
-  },
-  "large": true,
-  "large_offset": [
-    -2,
-    2
-  ],
-  "parts": [
-    {
-      "name": "handle",
-      "index": 1
-    },
-    {
-      "name": "grip",
-      "index": 1
-    },
-    {
-      "name": "head",
-      "index": 0
-    },
-    {
-      "name": "guard",
-      "index": 2
-    }
-  ],
-  "overrides": [
-    {
-      "predicate": {
-        "tconstruct:charging": 2
-      },
-      "model": "exile_tinkers:item/tool/spear/blocking"
-    },
-    {
-      "predicate": {
-        "tconstruct:broken": 1
-      },
-      "model": "exile_tinkers:item/tool/spear/broken"
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/tidebreaker_spear"
+  }
 }

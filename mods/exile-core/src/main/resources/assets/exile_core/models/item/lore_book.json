@@ -2,5 +2,9 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "exile_core:item/lore_book"
-  }
+  },
+  "overrides": [
+    {"predicate": {"exile_core:cover": 0.5}, "model": "exile_core:item/lore_book_field_notes"},
+    {"predicate": {"exile_core:cover": 1.0}, "model": "exile_core:item/lore_book_treatise"}
+  ]
 }

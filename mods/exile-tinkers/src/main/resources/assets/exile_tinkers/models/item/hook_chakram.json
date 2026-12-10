@@ -1,23 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "front": "exile_tinkers:item/tool/chakram/front",
-    "back": "exile_tinkers:item/tool/chakram/back",
-    "grip": "exile_tinkers:item/tool/chakram/grip"
-  },
-  "parts": [
-    {
-      "name": "front",
-      "index": 0
-    },
-    {
-      "name": "back",
-      "index": 1
-    },
-    {
-      "name": "grip",
-      "index": 2
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/hook_chakram"
+  }
 }

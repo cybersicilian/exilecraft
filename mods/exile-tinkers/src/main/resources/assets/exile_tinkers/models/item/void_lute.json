@@ -1,18 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "body": "exile_tinkers:item/tool/lute/body",
-    "strings": "exile_tinkers:item/tool/lute/strings"
-  },
-  "parts": [
-    {
-      "name": "body",
-      "index": 0
-    },
-    {
-      "name": "strings",
-      "index": 1
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/void_lute"
+  }
 }

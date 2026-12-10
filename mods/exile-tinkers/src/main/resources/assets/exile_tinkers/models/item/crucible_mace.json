@@ -1,18 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "head": "exile_tinkers:item/tool/mace/head",
-    "handle": "exile_tinkers:item/tool/mace/handle"
-  },
-  "parts": [
-    {
-      "name": "head",
-      "index": 0
-    },
-    {
-      "name": "handle",
-      "index": 1
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/crucible_mace"
+  }
 }

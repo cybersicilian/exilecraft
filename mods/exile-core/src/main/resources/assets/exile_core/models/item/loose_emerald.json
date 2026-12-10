@@ -1,3 +1,6 @@
 {
-  "parent": "exile_core:block/loose_emerald"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/loose_emerald"
+  }
 }

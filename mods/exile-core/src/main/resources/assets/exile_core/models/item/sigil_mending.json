@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "neovitae:item/sigil_fast_miner"
+    "layer0": "exile_core:item/sigil_mending"
   }
 }

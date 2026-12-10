@@ -1,18 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "cord": "exile_tinkers:item/tool/sling/cord",
-    "pouch": "exile_tinkers:item/tool/sling/pouch"
-  },
-  "parts": [
-    {
-      "name": "cord",
-      "index": 0
-    },
-    {
-      "name": "pouch",
-      "index": 1
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/combshot_sling"
+  }
 }

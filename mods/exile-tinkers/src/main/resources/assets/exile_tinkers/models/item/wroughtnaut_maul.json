@@ -1,62 +1,6 @@
 {
-  "loader": "tconstruct:tool",
-  "parent": "tconstruct:item/base/tall",
+  "parent": "minecraft:item/handheld",
   "textures": {
-    "handle": "exile_tinkers:item/tool/warhammer/handle",
-    "head": "exile_tinkers:item/tool/warhammer/head",
-    "back": "exile_tinkers:item/tool/warhammer/back",
-    "front": "exile_tinkers:item/tool/warhammer/front",
-    "large_handle": "exile_tinkers:item/tool/warhammer/large/handle",
-    "large_head": "exile_tinkers:item/tool/warhammer/large/head",
-    "large_back": "exile_tinkers:item/tool/warhammer/large/back",
-    "large_front": "exile_tinkers:item/tool/warhammer/large/front"
-  },
-  "modifier_maps": [
-    "tconstruct:sledge_hammer"
-  ],
-  "modifier_roots": {
-    "small": [
-      "exile_tinkers:item/tool/warhammer/modifiers/"
-    ],
-    "large": [
-      "exile_tinkers:item/tool/warhammer/large/modifiers/"
-    ]
-  },
-  "large": true,
-  "large_offset": [
-    -2,
-    2
-  ],
-  "parts": [
-    {
-      "name": "handle",
-      "index": 1
-    },
-    {
-      "name": "head",
-      "index": 0
-    },
-    {
-      "name": "back",
-      "index": 2
-    },
-    {
-      "name": "front",
-      "index": 2
-    }
-  ],
-  "overrides": [
-    {
-      "predicate": {
-        "tconstruct:charging": 2
-      },
-      "model": "exile_tinkers:item/tool/warhammer/blocking"
-    },
-    {
-      "predicate": {
-        "tconstruct:broken": 1
-      },
-      "model": "exile_tinkers:item/tool/warhammer/broken"
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/wroughtnaut_maul"
+  }
 }

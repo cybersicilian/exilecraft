@@ -1,23 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "lash": "exile_tinkers:item/tool/whip/lash",
-    "handle": "exile_tinkers:item/tool/whip/handle",
-    "binding": "exile_tinkers:item/tool/whip/binding"
-  },
-  "parts": [
-    {
-      "name": "lash",
-      "index": 0
-    },
-    {
-      "name": "handle",
-      "index": 1
-    },
-    {
-      "name": "binding",
-      "index": 2
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/mite_lash"
+  }
 }

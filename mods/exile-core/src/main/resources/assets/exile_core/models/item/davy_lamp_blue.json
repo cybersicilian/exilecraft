@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/soul_lantern"
+    "layer0": "exile_core:item/davy_lamp_blue"
   }
 }

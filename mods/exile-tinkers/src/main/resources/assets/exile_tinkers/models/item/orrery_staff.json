@@ -1,23 +1,6 @@
 {
-  "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "top": "exile_tinkers:item/tool/quarterstaff/top",
-    "bottom": "exile_tinkers:item/tool/quarterstaff/bottom",
-    "haft": "exile_tinkers:item/tool/quarterstaff/haft"
-  },
-  "parts": [
-    {
-      "name": "top",
-      "index": 0
-    },
-    {
-      "name": "bottom",
-      "index": 1
-    },
-    {
-      "name": "haft",
-      "index": 2
-    }
-  ]
+    "layer0": "exile_tinkers:item/artefact/orrery_staff"
+  }
 }
