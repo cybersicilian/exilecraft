@@ -11507,7 +11507,17 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
 4. **Old saves:** level raises go, and each level that gave only stats comes back as a perk offer
    (`Progress.dropLevelRaises`).
 5. **Stamina's "+5 carry" dropped:** it was shown but never applied.
+6. **Three crystals** (Ian, same day: "Stat bonuses can come from life crystals, mana crystals, stamina crystals, but
+   also bonuses from modifiers and equipment etc."): **Life Crystal** (+1 health on every limb) in 20% of underground
+   dungeon and crypt chests (YUNG's Better Dungeons and Strongholds, Nova dungeons), **Stamina Crystal** (+10 stamina)
+   in 20% of far ruin, temple and fort chests (Better Jungle Temples and Ocean Monuments, Nova ruins, citadel,
+   hideout, fort), **Mana Crystal** from fallen stars. One item class (`vitals/PoolCrystal`), 20 of each per
+   character. Paraglider's Heart Containers and Stamina Vessels still count into the same pools as a second road
+   (Spirit Orbs at shrines), as Terraria has both Life Crystals and Life Fruit.
+7. **Modifiers:** a crystal can instead be set into Tinkers armour: **Lifebound** (+2 health per limb a level),
+   **Tireless** (+20 stamina a level), **Starlit** (+25 mana a level), one upgrade slot, up to 3 levels a piece. So
+   each crystal is a choice: a small raise for good, or a bigger one while worn.
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
-items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystal's
-sprite (#3108); vanilla max-health sources that reach no limb (#3109).
+items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'
+sprites (#3108); vanilla max-health sources that reach no limb (#3109).
