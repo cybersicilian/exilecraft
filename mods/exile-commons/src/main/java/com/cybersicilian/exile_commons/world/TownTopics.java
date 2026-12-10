@@ -37,6 +37,14 @@ public final class TownTopics {
         default Optional<Component> holds(ServerPlayer player, TownspersonEntity e) {
             return Optional.empty();
         }
+
+        /**
+         * The buttons under {@link #answer}'s line when the answer asks something of its own (a pick from a list, a yes),
+         * worked out after the answer. Empty, the default, shows the everyday buttons.
+         */
+        default Optional<List<Talk.Option>> follow(ServerPlayer player, TownspersonEntity e, String option) {
+            return Optional.empty();
+        }
     }
 
     /** The provider holding a box ({@link Provider#holds}) and the line it opens on. */
@@ -85,7 +93,8 @@ public final class TownTopics {
     static void choose(ServerPlayer player, TownspersonEntity e, String option) {
         for (Provider p : PROVIDERS) {
             if (!p.handles(option)) continue;
-            p.answer(player, e, option).ifPresentOrElse(line -> TownTalk.say(player, e, line), () -> e.listenTo(null));
+            p.answer(player, e, option).ifPresentOrElse(line -> p.follow(player, e, option).ifPresentOrElse(
+                    buttons -> TownTalk.say(player, e, line, buttons), () -> TownTalk.say(player, e, line)), () -> e.listenTo(null));
             return;
         }
         ServerLevel level = player.serverLevel();
