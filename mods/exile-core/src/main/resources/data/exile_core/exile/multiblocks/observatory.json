@@ -1,0 +1,41 @@
+{
+  "_comment": "The observatory (#2303; docs/crafting-stations.md § Arcana tier 4, docs/multiblocks.md): Act 7, Arcana 70, the Arcana bench's top tier. A stone plinth (C, the controller, between two stone-brick ends P) with a copper telescope (T, a lightning rod) standing on it and a brass orrery (O, a daylight detector, the dial that reads the sky) beside it. The telescope wants open sky over it; the Arcana bench against the formed plinth counts it as its tier 4 part (arcana.json's \"formed\"), with the ritual brazier and the open sky over the bench besides. An empty hand on the orrery reads the moon's phase; on the telescope it says whether the night workings (exile/sky_workings, #2904) can come off now, a TIME mark by day and a MISSING mark under a shut sky (crafting/Observatory). Formed with any hammer; no model yet, so it is drawn as its own blocks. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "PCP"
+    ],
+    [
+      "OT "
+    ]
+  ],
+  "keys": {
+    "C": [
+      "minecraft:chiseled_stone_bricks",
+      "minecraft:polished_andesite",
+      "minecraft:polished_deepslate"
+    ],
+    "P": [
+      "minecraft:stone_bricks",
+      "minecraft:polished_andesite",
+      "minecraft:polished_deepslate"
+    ],
+    "T": [
+      "minecraft:lightning_rod",
+      "minecraft:end_rod"
+    ],
+    "O": "minecraft:daylight_detector"
+  },
+  "form": {
+    "parts": {
+      "C": "plinth",
+      "P": "plinth",
+      "T": "telescope",
+      "O": "orrery"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  }
+}

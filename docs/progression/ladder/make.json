@@ -234,11 +234,12 @@
       "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
       "by": [
         "celestech:refining",
-        "rocketnautics:space"
+        "rocketnautics:space",
+        "exile_core:dissolving_plant"
       ],
       "status": "designed",
       "issue": "#1080",
-      "notes": "Neither metal has a source in the pack yet."
+      "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. The Moon's ore rows (#943) and the sintering and rolling (#1080) are still to come."
     },
     "10": {
       "verb": "Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens.",
