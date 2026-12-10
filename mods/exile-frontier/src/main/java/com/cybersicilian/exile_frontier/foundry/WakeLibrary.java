@@ -149,6 +149,12 @@ final class WakeLibrary {
         }
         b.set(-1, y + 3, SOUTH, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.EAST, true));
         b.set(1, y + 3, SOUTH, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.WEST, true));
+        // Narrowed to one door under the arch, so the library closes and reads as a Library (#3198).
+        for (int x : new int[]{-1, 1}) {
+            for (int dy = 1; dy <= 2; dy++) b.set(x, y + dy, SOUTH, Blocks.DEEPSLATE_BRICKS);
+        }
+        b.set(0, y + 3, SOUTH, Blocks.CHISELED_DEEPSLATE);
+        b.door(0, y + 1, SOUTH, Blocks.DARK_OAK_DOOR, Direction.NORTH, false);
         for (int x : new int[]{-2, 2}) {
             b.set(x, y + 1, SOUTH + 1, Blocks.POLISHED_DEEPSLATE_WALL);
             b.set(x, y + 2, SOUTH + 1, Blocks.LANTERN);

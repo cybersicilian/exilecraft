@@ -56,6 +56,11 @@ final class HollowedHallBuilder {
                 }
             }
         }
+        // The double door hung in its doorway, the lintel course filled: left open, the hall never read as a room (#3198).
+        for (int x = -1; x <= 1; x += 2) {   // x = 0 is the mid-wall log between the leaves
+            Ruin.door(pl, DecorStyles.RUSTIC, x, 1, RZ, Direction.SOUTH, rnd);
+            pl.set(x, 3, RZ, planks);
+        }
         // The upper floor, with a well for the stair at the back (+x, -z).
         for (int x = -RX + 1; x <= RX - 1; x++) {
             for (int z = -RZ + 1; z <= RZ - 1; z++) {

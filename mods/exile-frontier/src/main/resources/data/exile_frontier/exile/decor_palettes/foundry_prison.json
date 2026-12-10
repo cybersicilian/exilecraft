@@ -15,7 +15,7 @@
     "cell_wall": ["amendments:tool_hook", {"block": "minecraft:iron_trapdoor", "state": {"open": "true"}}, {"block": "minecraft:tripwire_hook", "fallback": true}],
     "chain": [{"block": "minecraft:chain", "weight": 2, "state": {"axis": "y"}}, {"block": "goety:iron_dungeon_chain", "state": {"axis": "y"}}, {"block": "mcwlights:copper_chain", "state": {"axis": "y"}}, {"block": "minecraft:chain", "state": {"axis": "y"}, "fallback": true}],
     "chair": [{"block": "handcrafted:{wood}_chair", "weight": 3}, "kaleidoscope_cookery:chair_{wood}", "interiors:brown_chair", {"block": "minecraft:{wood}_stairs", "fallback": true}],
-    "coffin": ["goety:stone_sarcophagus", "goety:crypt_sarcophagus", "goety:deepslate_sarcophagus", "exile_legends:coffin", {"block": "minecraft:bone_block", "fallback": true}],
+    "coffin": [{"block": "exile_legends:coffin", "weight": 3}, "goety:stone_sarcophagus", "goety:crypt_sarcophagus", "goety:deepslate_sarcophagus", {"block": "minecraft:bone_block", "fallback": true}],
     "crate": ["dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
     "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "grave": ["exile_legends:headstone", "goety:shade_gravestone", {"block": "minecraft:mossy_stone_brick_wall", "fallback": true}],
@@ -32,6 +32,6 @@
     "throne": ["goety:stone_throne", "goety:deepslate_throne", {"block": "minecraft:stone_brick_stairs", "fallback": true}],
     "tool_wall": [{"block": "amendments:tool_hook", "weight": 2}, {"block": "minecraft:tripwire_hook", "fallback": true}],
     "trophy": ["handcrafted:silverfish_trophy", "handcrafted:spider_trophy", "handcrafted:goat_trophy", "handcrafted:wolf_trophy", "handcrafted:bear_trophy", {"block": "minecraft:air", "fallback": true}],
-    "weapon": ["handcrafted:skeleton_horse_trophy", {"block": "minecraft:target", "fallback": true}]
+    "weapon": [{"block": "exile_core:weapon_rack", "weight": 2}, {"block": "exile_core:armour_rack", "weight": 2}, "handcrafted:skeleton_horse_trophy", {"block": "minecraft:target", "fallback": true}]
   }
 }

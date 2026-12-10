@@ -1416,6 +1416,7 @@
   "exile_core.furnishing.basin": "Basins",
   "exile_core.furnishing.flask_shelf": "Brew shelves",
   "exile_core.furnishing.weapon_rack": "Weapon racks",
+  "exile_core.furnishing.arrow_rack": "Arrow racks",
   "exile_core.furnishing.armor_stand": "Armour stands",
   "tooltip.exile_core.furnishing.quality": "Quality %s: %s",
   "tooltip.exile_core.furnishing.aesthetics": "Decoration %s: %s",

@@ -105,6 +105,9 @@ public final class WakeLodge {
         b.set(DOOR, y + 3, SOUTH, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.EAST, true));
         b.set(DOOR + 1, y + 3, SOUTH, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.WEST, true));
         b.set(DOOR - 1, y + HEIGHT, SOUTH + 1, FoundryBuilder.hanging(Blocks.LANTERN)); // from the eave
+        // Hung, the pair closes the lodge so it reads as the Bunkroom it is (#3198).
+        b.door(DOOR, y + 1, SOUTH, Blocks.SPRUCE_DOOR, Direction.NORTH, false);
+        b.door(DOOR + 1, y + 1, SOUTH, Blocks.SPRUCE_DOOR, Direction.NORTH, true);
     }
 
     /** A hipped roof of deepslate tiles, overhanging by one, lower than the hall's. */

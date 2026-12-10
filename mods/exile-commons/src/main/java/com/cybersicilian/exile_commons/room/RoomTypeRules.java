@@ -188,9 +188,14 @@ public final class RoomTypeRules {
             // now needs its own fixture: a bedroom a bed; a study a desk, a lectern or an Arcana block, and every bed
             // in it counts against the study; a tavern a bar or a barrel, so seats and tables alone read as dining.
             case BEDROOM -> room.count("bed") > 0 ? s : 0;
-            case STUDY -> room.count("desk") + room.trait(RoomTraits.workroom("arcana"))
-                    + room.workBlocks().stream().filter(b -> b.contains("lectern")).count() > 0
-                    ? Math.max(0, s - 3.0 * Math.min(room.count("bed"), 2)) : 0;
+            // A study needs its desk, lectern or Arcana block. Walls of shelves round a desk or two are a library: every
+            // bookshelf hints at a study, so without this a library never outscored one (2026-12-10, #3198).
+            case STUDY -> {
+                long desks = room.count("desk") + room.trait(RoomTraits.workroom("arcana"))
+                        + room.workBlocks().stream().filter(b -> b.contains("lectern")).count();
+                yield desks == 0 || room.count("shelf") >= Math.max(LIBRARY_MIN_SHELVES, 3 * desks) ? 0
+                        : Math.max(0, s - 3.0 * Math.min(room.count("bed"), 2));
+            }
             case TAVERN -> room.count("bar") + room.count("barrel") > 0 ? s : 0;
             default -> s;
         };

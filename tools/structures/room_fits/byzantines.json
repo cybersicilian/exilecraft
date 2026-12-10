@@ -36,9 +36,9 @@
   },
   "workshop": {
     "want": {"workroom [4,1,2,6,4,6]": "workshop"},
-    "why": "The central workshop (tag centralworkshop) was only a chest store; a crafting station and a part builder clear of its four doors make it a Workshop.",
+    "why": "The central workshop (tag centralworkshop) was only a chest store; a tinker station and a part builder clear of its four doors make it a Workshop (a crafting station is swapped for a crafting stump at placement).",
     "edits": [
-      {"file": "a_3", "pos": [4, 1, 2], "block": "tconstruct:crafting_station", "props": {"facing": "east"}},
+      {"file": "a_3", "pos": [4, 1, 2], "block": "tconstruct:tinker_station", "props": {"facing": "east"}},
       {"file": "a_3", "pos": [4, 1, 6], "block": "tconstruct:part_builder", "props": {"facing": "east"}}
     ]
   },

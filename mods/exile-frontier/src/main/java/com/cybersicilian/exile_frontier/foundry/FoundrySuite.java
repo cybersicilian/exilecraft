@@ -25,7 +25,8 @@ enum FoundrySuite {
     SCRIPTORIUM(Palette.ARCHIVE, "desk/papers/chair desk/lamp_table/chair cabinet/books table/instrument/chair shelf",
             "lamp_wall banner_wall", "lamp_hanging", "table/papers"),
 
-    SMITHY(Palette.FORGE, "anvil casting casting table/shot cask", "tool_wall lamp_wall gauge", "hook lamp_hanging ladle", "anvil"),
+    // No casting tables or bell moulds on the smithy's floor: a mould makes the room a Smeltery (#3198).
+    SMITHY(Palette.FORGE, "anvil anvil table/shot cask", "tool_wall lamp_wall gauge", "hook lamp_hanging ladle", "anvil"),
     BOILERS(Palette.FORGE, "boiler/pipe boiler/pipe cask gear lamp_floor", "gauge gauge lamp_wall", "hook lamp_hanging", "boiler"),
     PATTERNS(Palette.FORGE, "desk/papers/chair shelf cabinet/instrument table/papers/chair gear", "tool_wall lamp_wall",
             "lamp_hanging", "table/papers"),

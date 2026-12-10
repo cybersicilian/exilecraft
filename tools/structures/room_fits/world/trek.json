@@ -1,0 +1,50 @@
+{
+  "_note": "Trek (village houses) fitted to the room each plainly is (docs/rooms.md, #3198). Homes where the job block shares a room with the beds stay bedrooms.",
+  "trek:village/plains/houses/plains_fletcher_1": {
+    "want": {"fletcher's hall [2,1,2,10,13,12]": "fletchery"},
+    "why": "Three arrow racks each counted as a weapon rack (guardhouse 9) while a fletchery counts its rack once; two spare racks become archery targets.",
+    "edits": [
+      {"pos": [6, 10, 7], "block": "minecraft:target"},
+      {"pos": [10, 1, 11], "block": "minecraft:target"}
+    ]
+  },
+  "trek:village/taiga/houses/taiga_fletcher_1": {
+    "want": {"fletcher's tower [2,1,2,6,13,6]": "fletchery"},
+    "why": "Four arrow racks read as a guardhouse (12); the ground-floor rack stays and the three upper ones become archery targets.",
+    "edits": [
+      {"pos": [3, 5, 5], "block": "minecraft:target"},
+      {"pos": [2, 9, 6], "block": "minecraft:target"},
+      {"pos": [6, 9, 2], "block": "minecraft:target"}
+    ]
+  },
+  "trek:village/plains/houses/plains_weaponsmith_1": {
+    "want": {"shop [3,2,7,7,4,10]": "smithy"},
+    "why": "The weaponsmith's shop held only the tinker station (a generic workshop); two steel anvils flank it, the forge itself stands outside.",
+    "edits": [
+      {"pos": [3, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
+      {"pos": [7, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+    ]
+  },
+  "trek:village/taiga/houses/taiga_weaponsmith_1": {
+    "want": {"shop [4,2,7,8,5,10]": "smithy"},
+    "why": "As the plains weaponsmith: two steel anvils beside the tinker station make the shop a smithy.",
+    "edits": [
+      {"pos": [5, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
+      {"pos": [8, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+    ]
+  },
+  "trek:village/swamp_vanilla/houses/swamp_cartographer_1": {
+    "want": {"chart room [1,4,1,7,13,4]": "map_room"},
+    "why": "The cartographer's bedless room with only a desk read as a weak study; a globe on the desk makes it a map room.",
+    "edits": [
+      {"pos": [2, 8, 3], "block": "supplementaries:globe", "props": {"facing": "south"}}
+    ]
+  },
+  "trek:village/swamp/houses/swamp_cartographer_1": {
+    "want": {"chart room [2,4,4,6,7,10]": "map_room"},
+    "why": "The cartographer's ground floor (desk, chests, no bed) read as a weak study; a globe on the desk makes it a map room.",
+    "edits": [
+      {"pos": [4, 5, 7], "block": "supplementaries:globe", "props": {"facing": "south"}}
+    ]
+  }
+}

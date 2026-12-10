@@ -1,0 +1,51 @@
+{
+  "_note": "Village-family world structures (minecraft, mvs, immersiveengineering, ribbits, bloomingnature, friendsandfoes, moogs_structures, betterfishtanks) fitted to the room each plainly is (#3198, docs/rooms.md). Only templates whose theme is plain from their path and contents; jigsaw blocks and joining faces untouched.",
+  "mvs:1_21_0/cartographer_tower/base": {
+    "want": {"chart room [7,23,7,13,35,13]": "library"},
+    "why": "The cartographer's tower: its top floor (cartography desk, seventeen bookshelves) ran open down the ladder to the bunk floor and the whole tower read as one study; a spruce hatch over the ladder closes it and a globe stands by the desk. It reads as a library: a Map Room (globe) cannot outscore a Library once a room holds more than about nine shelves.",
+    "edits": [
+      {"pos": [12, 22, 8], "block": "minecraft:spruce_trapdoor", "props": {"facing": "west", "half": "top", "open": "false", "powered": "false", "waterlogged": "false"}},
+      {"pos": [12, 23, 11], "block": "supplementaries:globe", "props": {"facing": "west", "waterlogged": "false"}}
+    ]
+  },
+  "minecraft:stronghold/stronghold_big": {
+    "want": {"cell [45,1,47,47,3,49]": "cell", "cell [57,1,35,59,3,37]": "cell"},
+    "why": "The stronghold's prison row: barred cells with a bed and a slop cauldron read as bedrooms, so each cauldron becomes a clay toilet and the cells read as cells.",
+    "edits": [
+      {"pos": [59, 1, 31], "block": "exile_core:toilet", "props": {"facing": "west"}},
+      {"pos": [59, 1, 35], "block": "exile_core:toilet", "props": {"facing": "west"}},
+      {"pos": [59, 1, 39], "block": "exile_core:toilet", "props": {"facing": "west"}},
+      {"pos": [59, 1, 43], "block": "exile_core:toilet", "props": {"facing": "west"}},
+      {"pos": [47, 1, 49], "block": "exile_core:toilet", "props": {"facing": "north"}},
+      {"pos": [51, 1, 49], "block": "exile_core:toilet", "props": {"facing": "north"}},
+      {"pos": [55, 1, 49], "block": "exile_core:toilet", "props": {"facing": "north"}},
+      {"pos": [59, 1, 49], "block": "exile_core:toilet", "props": {"facing": "north"}}
+    ]
+  },
+  "ribbits:houses/red_fishing_house": {
+    "want": {"tackle [5,8,3,10,11,10]": "tackle_room"},
+    "why": "The ribbit fisherman's house: its two cauldrons read as an apothecary, so one becomes a mounted tropical fish, a pufferfish trophy hangs on the west wall and a rod holder stands below it. The benches and moss rugs then read as a parlour, so the potted dead bush on the shelf becomes a crockery set (the fisher eats here).",
+    "edits": [
+      {"pos": [5, 8, 7], "block": "exile_core:rod_holder", "props": {"facing": "east", "has_rod": "false"}},
+      {"pos": [9, 8, 9], "block": "handcrafted:tropical_fish_trophy", "props": {"facing": "north", "waterlogged": "false"}},
+      {"pos": [5, 9, 8], "block": "handcrafted:pufferfish_trophy", "props": {"facing": "east", "waterlogged": "false"}},
+      {"pos": [10, 10, 8], "block": "handcrafted:wood_crockery_combo", "props": {"facing": "west", "waterlogged": "false"}}
+    ]
+  },
+  "ribbits:houses/brown_fishing_house": {
+    "want": {"tackle [5,8,3,10,11,9]": "tackle_room"},
+    "why": "The ribbit fisherman's house: barrels and a bait tub read as a storehouse, so a rod holder stands on the west wall and a pufferfish trophy hangs on the east wall. The benches then read as a parlour, so the potted dead bush on the shelf becomes a crockery set (the fisher eats here).",
+    "edits": [
+      {"pos": [5, 8, 7], "block": "exile_core:rod_holder", "props": {"facing": "east", "has_rod": "false"}},
+      {"pos": [10, 9, 8], "block": "handcrafted:pufferfish_trophy", "props": {"facing": "west", "waterlogged": "false"}},
+      {"pos": [10, 10, 7], "block": "handcrafted:wood_crockery_combo", "props": {"facing": "west", "waterlogged": "false"}}
+    ]
+  },
+  "minecraft:village_jungle/jungle_village_fletching": {
+    "want": {"shop [2,1,1,4,3,3]": "fletchery"},
+    "why": "The jungle fletcher's hut: its fletching table stands on the open roof, so the closed room below held only a chest; an arrow rack in its corner makes it the fletcher's shop.",
+    "edits": [
+      {"pos": [4, 1, 3], "block": "exile_core:arrow_rack", "props": {"facing": "west"}}
+    ]
+  }
+}

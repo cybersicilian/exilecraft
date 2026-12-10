@@ -99,8 +99,10 @@ public final class RoomScan {
                     case WINDOW -> windows.add(n);
                     case LIGHT -> { lights.add(n); seen.add(n); queue.add(n); }
                     case WALL -> {
-                        if (scoredWalls.add(n)) {
-                            FurnitureSpec wallFurniture = grid.furniture(n.x(), n.y(), n.z());
+                        // A shell piece counts as furniture only beside the room, not over or under it: a stair roof
+                        // is no row of seats (2026-12-10, #3198). It may still count from a cell beside it.
+                        FurnitureSpec wallFurniture = grid.furniture(n.x(), n.y(), n.z());
+                        if ((d[1] == 0 || wallFurniture == null) && scoredWalls.add(n)) {
                             if (wallFurniture != null) furniture.add(new Placed(n, wallFurniture));
                             else if (grid.unworked(n.x(), n.y(), n.z())) unworked++;
                         }
@@ -108,6 +110,10 @@ public final class RoomScan {
                 }
             }
         }
+        // A seat in the shell (a stair, mostly) is one only if the room is over it to sit in: a stair roof or a stair
+        // course in the wall is no bench (2026-12-10, #3198).
+        furniture.removeIf(f -> "seat".equals(f.spec().category()) && !seen.contains(f.pos())
+                && !seen.contains(f.pos().offset(0, 1, 0)));
         return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
                 floorArea(seen), scoredWalls.size(), unworked);
     }

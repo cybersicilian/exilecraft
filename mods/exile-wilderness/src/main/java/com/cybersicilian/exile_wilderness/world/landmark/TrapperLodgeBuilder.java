@@ -59,6 +59,8 @@ final class TrapperLodgeBuilder {
                 }
             }
         }
+        // The door itself: with the doorway left open the lodge never closed into a room (2026-12-10, #3198).
+        Ruin.door(pl, DecorStyles.RUSTIC, 0, -1, RZ, Direction.SOUTH, rnd);
         // A step down inside the door.
         pl.set(0, -2, RZ + 1, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.SOUTH, false));
         pl.footing(0, -2, RZ + 1, Blocks.COBBLESTONE.defaultBlockState(), 6);

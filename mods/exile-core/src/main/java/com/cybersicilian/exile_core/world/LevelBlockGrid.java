@@ -65,6 +65,9 @@ public final class LevelBlockGrid implements BlockGrid {
                 || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits"))) return Kind.WALL;
         // A lamp or torch is a light the fill walks through; a glowing full block is part of the wall.
         if (s.getLightEmission(level, cursor) > 0 && !solid) return Kind.LIGHT;
+        // Stairs and slabs are walls and roofs first: the furniture table lists wooden stairs as seats, which let every
+        // stair-roofed house leak to the sky (2026-12-10, #3198). The seat still counts, from the room's shell.
+        if (s.getBlock() instanceof StairBlock || s.getBlock() instanceof SlabBlock) return Kind.WALL;
         if (spec != null || s.is(BlockTags.CLIMBABLE)) return Kind.OPEN;
         if (s.isAir() || s.getCollisionShape(level, cursor).isEmpty()) return Kind.OPEN;
         return Kind.WALL;

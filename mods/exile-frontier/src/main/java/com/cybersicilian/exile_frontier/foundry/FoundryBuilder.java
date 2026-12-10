@@ -20,10 +20,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.CopperBulbBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -225,6 +228,14 @@ public final class FoundryBuilder {
 
     void set(int x, int y, int z, Block block) {
         set(x, y, z, block.defaultBlockState());
+    }
+
+    /** A door in a doorway, both halves, facing {@code facing}; a doorway left as air never closes into a room (#3198). */
+    void door(int x, int y, int z, Block door, Direction facing, boolean rightHinge) {
+        BlockState s = door.defaultBlockState().setValue(DoorBlock.FACING, facing)
+                .setValue(DoorBlock.HINGE, rightHinge ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT);
+        set(x, y, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        set(x, y + 1, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
     }
 
     void mix(int x, int y, int z, FoundryPalette.Mix mix) {

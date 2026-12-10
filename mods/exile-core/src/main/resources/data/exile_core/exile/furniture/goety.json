@@ -1,3 +1,14 @@
 {
-  "goety:dark_altar": {"category": "altar", "value": 6, "room": "any", "act": 5}
+  "goety:dark_altar": {"category": "altar", "value": 6, "room": "any", "act": 5},
+  "goety:pedestal": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_stone": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_deepslate": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_blackstone": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_crypt_stone": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_end_stone": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_highrock": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_marble": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_nether_brick": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_ominous_stone": {"category": "altar", "value": 4, "room": "any", "act": 5},
+  "goety:pedestal_prismarine": {"category": "altar", "value": 4, "room": "any", "act": 5}
 }

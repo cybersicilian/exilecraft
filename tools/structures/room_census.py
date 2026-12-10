@@ -87,9 +87,83 @@ TAG_GUESS = (("#minecraft:beds", lambda n: n.endswith("_bed")), ("#c:bookshelves
              ("#c:barrels/wooden", lambda n: n == "minecraft:barrel"), ("#minecraft:wool_carpets", lambda n: n.endswith("_carpet")))
 
 
+MODS = ROOT / "pack-run/client/mods"
+_TAGS: dict | None = None
+
+
+def block_tags() -> dict:
+    """Every block tag the pack's jars (and the pack's own sources) define, flattened: tag -> block ids. Cached."""
+    global _TAGS
+    if _TAGS is not None:
+        return _TAGS
+    import pickle
+    import tempfile
+    cache = Path(tempfile.gettempdir()) / "exile_room_census_tags.pkl"
+    jars = sorted(glob.glob(str(MODS / "*.jar")))
+    vanilla = Path("~/.gradle/caches/fabric-loom/1.21.1/minecraft-extracted_server.jar").expanduser()
+    if vanilla.exists():
+        jars.append(str(vanilla))  # vanilla's own tags (#minecraft:wooden_stairs and the rest)
+    stamp = (len(jars), max((os.path.getmtime(j) for j in jars), default=0))
+    if cache.exists():
+        got = pickle.load(open(cache, "rb"))
+        if got.get("stamp") == stamp:
+            _TAGS = got["tags"]
+            return _TAGS
+    raw_tags: dict[str, list] = {}
+    rx = re.compile(r"^data/([^/]+)/tags/blocks?/(.+)\.json$")
+
+    def add(ns, path, data):
+        try:
+            vals = json.loads(data).get("values", [])
+        except ValueError:
+            return
+        raw_tags.setdefault(f"#{ns}:{path}", []).extend(v if isinstance(v, str) else v.get("id", "") for v in vals)
+
+    for jar in jars:
+        try:
+            with zipfile.ZipFile(jar) as z:
+                for e in z.namelist():
+                    m = rx.match(e)
+                    if m:
+                        add(m.group(1), m.group(2), z.read(e))
+        except (zipfile.BadZipFile, OSError):
+            continue
+    for f in glob.glob(str(ROOT / "mods/*/src/main/resources/data/*/tags/block/**/*.json"), recursive=True):
+        m = re.search(r"data/([^/]+)/tags/block/(.+)\.json$", f)
+        add(m.group(1), m.group(2), open(f).read())
+    flat: dict[str, set] = {}
+
+    def resolve(tag, seen=()):
+        if tag in flat:
+            return flat[tag]
+        out = set()
+        for v in raw_tags.get(tag, []):
+            if v.startswith("#"):
+                if v not in seen:
+                    out |= resolve(v, seen + (tag,))
+            else:
+                out.add(v)
+        flat[tag] = out
+        return out
+
+    for t in raw_tags:
+        resolve(t)
+    pickle.dump({"stamp": stamp, "tags": flat}, open(cache, "wb"))
+    _TAGS = flat
+    return flat
+
+
+TAG_ROWS = [(k, row) for k, row in EXACT.items() if k.startswith("#")]
+
+
 def furniture(name: str):
     if name in EXACT:
         return EXACT[name]
+    if TAG_ROWS:
+        tags = block_tags()
+        for tag, row in TAG_ROWS:
+            if name in tags.get(tag, ()):
+                return row
     for tag, test in TAG_GUESS:
         if tag in EXACT and test(name):
             return EXACT[tag]
@@ -134,7 +208,12 @@ def kind(name: str) -> str:
         return "DOOR"
     if "glass" in path and furniture(name) is None and not any(f in name for f in FIXTURE_WORDS):
         return "WINDOW"  # the game asks the glass tags; a glassblower's bench is not a window
+    if path.endswith(("_stairs", "_slab")):
+        return "WALL"  # LevelBlockGrid: stairs and slabs are walls and roofs, seats or not (counted from the shell)
     row = furniture(name)
+    # LevelBlockGrid: a light that isn't a full block is a light the fill walks through, furniture or not
+    if path.endswith(LIGHT_ENDS) and path not in LIGHT_SOLID and not (row and row["category"] in ("decor", "decoration")):
+        return "LIGHT"
     if row is not None:
         # LevelBlockGrid: a full block of decor (a Chipped variant, a timber frame) is wall; guessed by its shape name
         if row["category"] in ("decor", "decoration") and not path.endswith(PARTIAL):
@@ -147,9 +226,15 @@ def kind(name: str) -> str:
     return "WALL"
 
 
+LEDGER = json.load(open(ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/structure_rewrites/ledger.json"))["swaps"]
+
+
 def rewrite(at: dict) -> dict:
     out = dict(at)
     for p, (n, props, nbt) in at.items():
+        if n in LEDGER and n not in REWRITE:
+            out[p] = (LEDGER[n], props, nbt)  # the ledger's swaps (a later-act block for its act-0 twin)
+            continue
         if n not in REWRITE:
             continue
         to = REWRITE[n]
@@ -243,8 +328,8 @@ def rooms(size, at):
                     doors.add(n)
                 elif k == "WINDOW":
                     windows.add(n)
-                else:
-                    shell.add(n)
+                elif d[1] == 0 or furniture(at.get(n, ("",))[0]) is None:
+                    shell.add(n)  # RoomScan: shell furniture counts only beside the room (a stair roof is no seats)
             if len(seen) > MAX_VOLUME:
                 escaped = True
                 break
@@ -263,6 +348,8 @@ def summary(cells, doors, windows, shell, at):
             continue
         name, props, nbt = b
         row = furniture(name)
+        if row and row["category"] == "seat" and p not in cells and (p[0], p[1] + 1, p[2]) not in cells:
+            row = None  # RoomScan: a seat in the shell needs the room over it (a stair roof is no bench)
         if row and props.get("part") != "foot" and props.get("half") != "upper":  # LevelBlockGrid counts a bed once
             furn[row["category"]] += 1
             hints[row.get("room", "any")] += 1
