@@ -112,8 +112,11 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: what the HUD shows without the book (the multiplier, your level, how many level-up offers wait). */
-    public record Hud(float multiplier, float meals, float home, int level, int drafts, boolean noCalories)
+    /**
+     * Server to client: what the HUD shows without the book (the multiplier, your level and how far it is to the next,
+     * how many level-up offers wait).
+     */
+    public record Hud(float multiplier, float meals, float home, int level, float progress, int drafts, boolean noCalories)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -122,19 +125,21 @@ public final class Ledger {
                     buf.writeFloat(h.meals);
                     buf.writeFloat(h.home);
                     buf.writeVarInt(h.level);
+                    buf.writeFloat(h.progress);
                     buf.writeVarInt(h.drafts);
                     buf.writeBoolean(h.noCalories);
                 },
-                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
+                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readFloat(), buf.readVarInt(),
+                        buf.readBoolean()));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0, false);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0f, 0, false);
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && level == o.level && drafts == o.drafts && noCalories == o.noCalories;
+                    && Math.abs(home - o.home) < 0.005f && Math.abs(progress - o.progress) < 0.002f && level == o.level && drafts == o.drafts && noCalories == o.noCalories;
         }
 
         @Override
@@ -203,8 +208,18 @@ public final class Ledger {
     static Hud hud(ServerPlayer player) {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
+        int level = p.characterLevel();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.characterLevel(), p.draftsPending(), d.starvedOfXp());
+                level, progress(p, level), p.draftsPending(), d.starvedOfXp());
+    }
+
+    /** How far the character is from {@code level} to the next, 0..1; full at the cap (the HUD's level spine). */
+    static float progress(Progress p, int level) {
+        if (com.cybersicilian.exile.rules.CharacterLevel.isMax(level)) return 1f;
+        double total = p.characterTotal();
+        double from = com.cybersicilian.exile.rules.CharacterLevel.xpForLevel(level, total);
+        double to = com.cybersicilian.exile.rules.CharacterLevel.xpForLevel(level + 1, total);
+        return to <= from ? 0f : (float) Math.max(0, Math.min(1, (p.characterXp() - from) / (to - from)));
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {
@@ -232,7 +247,7 @@ public final class Ledger {
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
         ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held));
-        if (leveled) syncHud(player, false);
+        syncHud(player, false);   // the level spine creeps with every gain; sameAs drops the ones too small to show
     }
 
     // ---- Choices ----------------------------------------------------------------------------------------------

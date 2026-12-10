@@ -11,7 +11,8 @@
     "exile_frontier:hollow_star/arc_tyrant",
     "exile_frontier:hollow_star/prism_choir",
     "exile_frontier:hollow_star/lens",
-    "exile_frontier:hollow_star/hollow_star"
+    "exile_frontier:hollow_star/hollow_star",
+    "exile_frontier:hollow_star/nullium_bin"
   ],
   "required": [
     "exile_frontier:hollow_star/leviathan_core",

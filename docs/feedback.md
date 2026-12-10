@@ -70,7 +70,11 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   only looks grey, `force` one it misses, `dark` one already dark). Look at the whole pack offline with
   `tools/gui/DuskSheet.java`. A screen drawn in code uses `DuskArt` (panel, slot, bar, rule, diamond, spaced heading).
 - **What is paper stays paper**: the Ledger, letters, registers, toasts. So do world boards and the lockpick.
-- **The crown** (`hud/client/HudPlate`): health and mana over the hotbar, stamina and calories as thin lines under them.
+- **The crown** (`hud/client/HudPlate`, shapes in `HudWing`): angular wings off the hotbar (Ian, 2026-12-10). Each bar
+  is a feather whose rows lean outward as they rise, ending in a socket that holds its glyph in its own colour, its
+  empty track its own colour in shadow, so every bar says which it is. Health and mana are the tall feathers, stamina
+  and calories thin ones under them. Across the hotbar's top runs the level's spine, filling toward the next character
+  level, with the level in a pointed plaque on its middle (red while a level-up draft waits).
   Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as

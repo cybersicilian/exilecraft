@@ -48,7 +48,7 @@ its `after` lists every other required node of the tab.
 | Move | **hover_pack**, balloon | **rails** | moa | **catenary** |
 | Magic | **apparatus** | **apprentice**, servant | **eldritch, echo_shelf** | **certus**, legendary_ink |
 | Fight | **gearwork_heart, froststeel, keeper**, wroughtnaut *(hidden)* | **scorchsteel, cobalt, kindled, regent, lens, orrery**, manyullyn, dead_king, naga, forgotten_guardian *(hidden)* | **cinderite, gimbal, zanite, warden_falls**, gravitite, aether_dungeons, valkyrie_queen | **heart_of_the_deep, three_skulls, wither_falls**, sun_spirit |
-| Explore | **sealed_door** *(hidden)*, **undergarden** | **nether**, fortress, twilight | **deep_dark, echo_shards, aether** | **otherside**, lost_castle *(hidden)* |
+| Explore | **sealed_door**, **undergarden** | **nether**, fortress, twilight | **deep_dark, echo_shards, aether** | **otherside**, lost_castle *(hidden)* |
 
 ### Pillars without a node, and why
 
@@ -81,11 +81,16 @@ out of the foundry (manyullyn), and the kills. Tempering (the ladder's Act 4 ver
 | Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
 | Steel | **steel** | obsidian, blast_proof | |
-| Below | **undergarden** (from steel: the Catalyst) | under_table, froststeel | stoneborn |
+| Below | **undergarden** (after the Keeper: the Descent, #1573) | under_table, froststeel | stoneborn |
 | The works | **packager** | frogport, pylons, turtle | stock_ticker |
 | The air | **hover_pack** | | balloon |
 | The core | **apparatus** | | manasteel |
 | The boss | **sealed_door**, **keeper** | | wroughtnaut |
+
+The Undergarden opens only through the Descent, which the Keeper's fall unlocks (the Catalyst portal was cut, #1573),
+so its three required steps hang from `keeper` and follow it instead of sitting in its `after`; Act 5 opens once
+they are done. `sealed_door` is shown, not hidden: the Wayfinder never names a hidden node, and the walk stalled on it
+(#1895).
 
 ## Act 5: Heat and Storm, by strand
 

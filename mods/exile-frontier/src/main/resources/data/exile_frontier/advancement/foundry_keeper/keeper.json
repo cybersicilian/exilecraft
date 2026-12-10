@@ -95,33 +95,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:foundry_keeper/undergarden": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/undergarden"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:foundry_keeper/under_table": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/under_table"
-        ],
-        "any": false
-      }
-    },
-    "after:exile_frontier:foundry_keeper/froststeel": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/froststeel"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:foundry_keeper/turtle": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -177,15 +150,6 @@
     ],
     [
       "after:exile_frontier:foundry_keeper/blast_proof"
-    ],
-    [
-      "after:exile_frontier:foundry_keeper/undergarden"
-    ],
-    [
-      "after:exile_frontier:foundry_keeper/under_table"
-    ],
-    [
-      "after:exile_frontier:foundry_keeper/froststeel"
     ],
     [
       "after:exile_frontier:foundry_keeper/turtle"

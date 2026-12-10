@@ -7,7 +7,7 @@ rule over the generated advancements (gen.py's output, every pack mod present) f
 own steps, let the `after` and act-opening criteria settle, ask again. It fails when the Wayfinder names a node twice
 running without it finishing (it waits on something the Wayfinder never names), names a hidden node, or the walk ends
 with a required node of a reached act unearned. Those fail the check in the written acts (up to
-labels.LABELLED_THROUGH_ACT); later acts' findings are printed as notes until they are written (#1895).
+labels.LABELLED_THROUGH_ACT, every act since #1895); any later act's findings are printed as notes.
 WayfinderGameTest runs the same walk in game over Exile Core's tabs.
 
     python3 tools/advancements/walk.py            # every act tab; prints each act's steps in order
@@ -155,7 +155,7 @@ def main():
     written = [text for act, text in problems if act <= labels.LABELLED_THROUGH_ACT]
     for act, text in problems:
         if act > labels.LABELLED_THROUGH_ACT and not args.quiet:
-            print(f"note (act {act} is not written yet, #1895): {text}")
+            print(f"note (act {act} is not written yet): {text}")
     for text in written:
         print("PROBLEM:", text)
     if not written and not args.quiet:

@@ -2,13 +2,14 @@
   "tab": "glyphcraft",
   "mod": "exile_core",
   "title": "Glyphcraft",
-  "description": "Source pooled in jars, glyphs scribed in a book. Spells built piece by piece.",
+  "description": "Store Source in jars, scribe glyphs into a spell book, and work up to the archmage's book.",
   "icon": "ars_nouveau:source_gem",
   "background": "exile_core:textures/gui/advancements/backgrounds/glyphcraft.png",
   "opens": [
     {
       "kind": "have",
-      "match": "ars_nouveau:source_gem"
+      "match": "ars_nouveau:source_gem",
+      "say": "A source gem"
     }
   ],
   "nodes": {
@@ -19,12 +20,13 @@
       "frame": "goal",
       "icon": "ars_nouveau:source_jar",
       "title": "Source",
-      "description": "The gem hums when I hold it near the pool. Stored in a jar, its light could be poured where it's needed.",
+      "description": "Place a Source Jar to store Source and pour it where it's needed.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_nouveau:source_jar"
+          "match": "ars_nouveau:source_jar",
+          "say": "Place a source jar"
         }
       ]
     },
@@ -32,16 +34,18 @@
       "parent": "source",
       "icon": "ars_nouveau:novice_spell_book",
       "title": "Glyphs",
-      "description": "Each glyph is one word of a sentence. A scribe's table to cut them, and a book to set them in.",
+      "description": "Place a Scribe's Table to cut glyphs, and make a novice spell book to set them in.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_nouveau:scribes_table"
+          "match": "ars_nouveau:scribes_table",
+          "say": "Place a scribe's table"
         },
         {
           "kind": "have",
-          "match": "ars_nouveau:novice_spell_book"
+          "match": "ars_nouveau:novice_spell_book",
+          "say": "A novice spell book"
         }
       ]
     },
@@ -53,11 +57,12 @@
       "frame": "challenge",
       "icon": "ars_nouveau:wilden_tribute",
       "title": "The Wilden Chimera",
-      "description": "Horn, wing and spike, all on one body. The dens were the Chimera's children.",
+      "description": "The Wilden Chimera has horn, wing and spike on one body. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "ars_nouveau:wilden_boss"
+          "match": "ars_nouveau:wilden_boss",
+          "say": "Kill the Wilden Chimera"
         }
       ]
     },
@@ -69,12 +74,13 @@
       "frame": "goal",
       "icon": "ars_nouveau:enchanting_apparatus",
       "title": "The apparatus",
-      "description": "Pedestals in a ring around a core. What sits on them would be drawn in and made into one thing.",
+      "description": "Place an Enchanting Apparatus with pedestals round it. What sits on them is drawn in and made into one thing.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_nouveau:enchanting_apparatus"
+          "match": "ars_nouveau:enchanting_apparatus",
+          "say": "Place an enchanting apparatus"
         }
       ]
     },
@@ -85,12 +91,13 @@
       ],
       "icon": "ars_nouveau:ritual_brazier",
       "title": "The ritual",
-      "description": "A brazier lit with Source, a tablet laid in the flame. Some spells are too big for a book.",
+      "description": "Place a Ritual Brazier, light it with Source and lay a ritual tablet in the flame.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_nouveau:ritual_brazier"
+          "match": "ars_nouveau:ritual_brazier",
+          "say": "Place a ritual brazier"
         }
       ]
     },
@@ -101,11 +108,12 @@
       ],
       "icon": "ars_nouveau:spell_parchment",
       "title": "Spell parchment",
-      "description": "A spell on a page that anyone can cast. A way to hand someone else the work.",
+      "description": "Write a spell onto parchment. Anyone can cast it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:spell_parchment|ars_nouveau:blank_parchment"
+          "match": "ars_nouveau:spell_parchment|ars_nouveau:blank_parchment",
+          "say": "Spell parchment"
         }
       ]
     },
@@ -117,11 +125,12 @@
       "frame": "goal",
       "icon": "ars_nouveau:apprentice_spell_book",
       "title": "The apprentice book",
-      "description": "More room, more glyphs, and a lot more to go wrong.",
+      "description": "Upgrade to the apprentice spell book: more room, more glyphs.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:apprentice_spell_book"
+          "match": "ars_nouveau:apprentice_spell_book",
+          "say": "An apprentice spell book"
         }
       ]
     },
@@ -132,11 +141,12 @@
       ],
       "icon": "ars_nouveau:glyph_orbit",
       "title": "Orbit and wall",
-      "description": "The strong shapes only open to someone who's learned the small ones thoroughly. Orbiting, lingering, walled.",
+      "description": "Learn a strong glyph: orbit, linger, wall or burst. They open only after the small ones.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:glyph_orbit|ars_nouveau:glyph_linger|ars_nouveau:glyph_wall|ars_nouveau:glyph_burst"
+          "match": "ars_nouveau:glyph_orbit|ars_nouveau:glyph_linger|ars_nouveau:glyph_wall|ars_nouveau:glyph_burst",
+          "say": "Orbit, linger, wall or burst"
         }
       ]
     },
@@ -148,11 +158,12 @@
       "frame": "goal",
       "icon": "ars_nouveau:archmage_spell_book",
       "title": "The archmage book",
-      "description": "Every glyph, every form. All that's left is to decide what to cast.",
+      "description": "Upgrade to the archmage spell book. It holds every glyph and form.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:archmage_spell_book"
+          "match": "ars_nouveau:archmage_spell_book",
+          "say": "An archmage spell book"
         }
       ]
     }

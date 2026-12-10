@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 9,
   "title": "Above the Sky",
-  "description": "I have stood above the sky and on the Moon, and I know where the stars come from.",
+  "description": "Cross to the outer End islands, build a crewed rocket, reach orbit and the Moon, and kill the three war engines.",
   "icon": "minecraft:firework_rocket",
   "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
   "signature": {
@@ -21,11 +21,12 @@
       "frame": "goal",
       "icon": "minecraft:dragon_breath",
       "title": "The dragon's breath",
-      "description": "The Dragon is dead, and its last breath hung over the island, purple and stinging. Bottled, it keeps. The gateway it guarded is open, and the world is harder for it.",
+      "description": "Bottle the purple breath the Ender Dragon leaves over its island. Its death also opens the End gateway.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:dragon_breath"
+          "match": "minecraft:dragon_breath",
+          "say": "Dragon's breath"
         }
       ]
     },
@@ -34,11 +35,12 @@
       "parent": "dragons_breath",
       "icon": "minecraft:shulker_shell",
       "title": "The Outer Islands",
-      "description": "Past the gateway, cities of purple stone float over the void, kept by shells that pin you to the air.",
+      "description": "Go through the End gateway to the outer islands' purple cities and take a shell from a shulker.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:shulker_shell"
+          "match": "minecraft:shulker_shell",
+          "say": "A shulker shell"
         }
       ]
     },
@@ -48,12 +50,13 @@
       "frame": "goal",
       "icon": "minecraft:ender_chest",
       "title": "One chest, everywhere",
-      "description": "A shell, an eye and black glass make a chest that opens onto the same dark wherever it stands. What I put in one, I take out of another.",
+      "description": "Make an ender chest from a shulker shell, an eye of ender and obsidian, and place it. Every ender chest opens on the same store.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:ender_chest"
+          "match": "minecraft:ender_chest",
+          "say": "Place an ender chest"
         }
       ]
     },
@@ -62,11 +65,12 @@
       "parent": "outer_end",
       "icon": "minecraft:shulker_box",
       "title": "A chest that travels full",
-      "description": "Two of their shells round a chest, and it keeps what's in it when I pick it up.",
+      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:shulker_box"
+          "match": "minecraft:shulker_box",
+          "say": "A shulker box"
         }
       ]
     },
@@ -76,12 +80,13 @@
       "frame": "goal",
       "icon": "ars_additions:ender_source_jar",
       "title": "One pool, everywhere",
-      "description": "Pearls and popped chorus on the apparatus turn a Source jar into a window on one shared pool. The base's Resonance is wherever I set a jar down.",
+      "description": "Put ender pearls and popped chorus with a Source Jar on the Enchanting Apparatus. Every Ender Source Jar shares one pool of Source.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_additions:ender_source_jar"
+          "match": "ars_additions:ender_source_jar",
+          "say": "Place an ender source jar"
         }
       ]
     },
@@ -91,11 +96,12 @@
       "required": false,
       "icon": "exile_wilderness:enderite_ingot",
       "title": "Enderite",
-      "description": "A pale ore in the outer islands' stone that won't sit still in the furnace. A lunge with a blade of it ends behind the thing I struck.",
+      "description": "Mine enderite ore in the outer islands and smelt it. A lunge with an enderite blade ends behind what you struck.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_wilderness:enderite_ingot"
+          "match": "exile_wilderness:enderite_ingot",
+          "say": "An enderite ingot"
         }
       ]
     },
@@ -106,11 +112,12 @@
       "required": false,
       "icon": "alexsmobs:void_worm_eye",
       "title": "The Void Worm",
-      "description": "Out past the islands something long moves through the empty dark, and it comes back through holes it tears in the air.",
+      "description": "The Void Worm swims the void past the outer islands and comes back through holes it tears in the air. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "alexsmobs:void_worm"
+          "match": "alexsmobs:void_worm",
+          "say": "Kill the Void Worm"
         }
       ]
     },
@@ -122,11 +129,12 @@
       "frame": "goal",
       "icon": "rocketnautics:titanium_alloy",
       "title": "A hull for the sky",
-      "description": "Titanium takes the heat a rocket makes, but not alone. Mixed hot with scrap from the Nether's debris, it rolls into sheet that holds.",
+      "description": "Mix titanium hot with netherite scrap into titanium alloy. It takes the heat of a rocket.",
       "criteria": [
         {
           "kind": "have",
-          "match": "rocketnautics:titanium_alloy"
+          "match": "rocketnautics:titanium_alloy",
+          "say": "Titanium alloy"
         }
       ]
     },
@@ -135,12 +143,13 @@
       "frame": "challenge",
       "icon": "rocketnautics:rocket_thruster",
       "title": "A crewed rocket",
-      "description": "The little rockets fly blind. One big enough to sit in, with thrust enough to leave the sky, would take me with it.",
+      "description": "Build a rocket big enough to sit in, with Rocket Thrusters strong enough to leave the sky.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "rocketnautics:rocket_thruster"
+          "match": "rocketnautics:rocket_thruster",
+          "say": "Place a rocket thruster"
         }
       ],
       "parent": "titanium_alloy"
@@ -152,7 +161,7 @@
       ],
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
-      "description": "The stars that fell came from somewhere. A rocket strong enough and air I carry with me (a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught), and I could go and look.",
+      "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught.",
       "criteria": [
         {
           "kind": "raw",
@@ -169,7 +178,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Reach orbit"
         }
       ]
     },
@@ -178,11 +188,12 @@
       "parent": "orbit",
       "icon": "rocketnautics:lunar_regolith",
       "title": "The Moon",
-      "description": "From up here the Moon is close enough to land on.",
+      "description": "Fly on from orbit and land on the Moon.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "rocketnautics:moon"
+          "match": "rocketnautics:moon",
+          "say": "Land on the Moon"
         }
       ]
     },
@@ -192,12 +203,13 @@
       "frame": "goal",
       "icon": "celestech:star_radar",
       "title": "Listening to Stars",
-      "description": "Out past the air the stars are loud. A radar tuned to them, not to storms, would tell me which can be worked.",
+      "description": "Place a Star Radar. It finds the stars that can be broken and worked.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "celestech:star_radar"
+          "match": "celestech:star_radar",
+          "say": "Place a star radar"
         }
       ]
     },
@@ -207,12 +219,13 @@
       "required": false,
       "icon": "celestech:nebula_condenser",
       "title": "Power from a star",
-      "description": "The cannon breaks a star and leaves a cloud. A condenser drinks the cloud down into something a generator can burn.",
+      "description": "Place a Nebula Condenser. It turns the cloud a broken star leaves into fuel a generator can burn.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "celestech:nebula_condenser"
+          "match": "celestech:nebula_condenser",
+          "say": "Place a nebula condenser"
         }
       ]
     },
@@ -225,16 +238,18 @@
       "frame": "goal",
       "icon": "ae2:spatial_storage_cell_2",
       "title": "A Room in a Cell",
-      "description": "The network already holds items as thought. With enough of it, it could hold a whole room.",
+      "description": "Make a spatial storage cell and place a Spatial IO Port. The network can store a whole room in the cell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:spatial_storage_cell_2"
+          "match": "ae2:spatial_storage_cell_2",
+          "say": "A spatial storage cell"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:spatial_io_port"
+          "match": "ae2:spatial_io_port",
+          "say": "Place a spatial IO port"
         }
       ]
     },
@@ -244,12 +259,13 @@
       "required": false,
       "icon": "ae2:quantum_ring",
       "title": "Across worlds",
-      "description": "Two rings, one on each side of the sky, and the network there is the network here.",
+      "description": "Build a quantum ring at each end of a link. The network there and the network here become one, across worlds.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:quantum_ring"
+          "match": "ae2:quantum_ring",
+          "say": "Place a quantum ring"
         }
       ]
     },
@@ -259,16 +275,18 @@
       "required": false,
       "icon": "celestech:implant_table",
       "title": "Under the skin",
-      "description": "Some of the old machines were built into people. In a clean enough room, one could be fitted into me.",
+      "description": "Place an Implant Table in a clean room and make an implant to fit under your skin.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "celestech:implant_table"
+          "match": "celestech:implant_table",
+          "say": "Place an implant table"
         },
         {
           "kind": "have",
-          "match": "celestech:implante_*"
+          "match": "celestech:implante_*",
+          "say": "An implant"
         }
       ]
     },
@@ -278,11 +296,12 @@
       "required": false,
       "icon": "celestech:implante_sellado_hermetico_1",
       "title": "Sealed from inside",
-      "description": "A helmet can crack. A seal fitted under the skin can't be dropped, and it keeps my breath in where there's no air to lose.",
+      "description": "Make a hermetic seal implant. It can't be dropped, and keeps your breath in where there's no air.",
       "criteria": [
         {
           "kind": "have",
-          "match": "celestech:implante_sellado_hermetico_1|celestech:implante_sellado_hermetico_2|celestech:implante_sellado_hermetico_3"
+          "match": "celestech:implante_sellado_hermetico_1|celestech:implante_sellado_hermetico_2|celestech:implante_sellado_hermetico_3",
+          "say": "A hermetic seal implant"
         }
       ]
     },
@@ -294,12 +313,13 @@
       "frame": "goal",
       "icon": "exile_core:factory_controller",
       "title": "Bigger on the inside",
-      "description": "A shell seven blocks square, with a door that opens onto a hall. Ports in the wall pass what the hall makes back out to the world.",
+      "description": "Build a factory: a shell seven blocks square round a Factory Controller. Its door opens on a bigger hall, and wall ports pass what it makes outside.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:factory_controller"
+          "match": "exile_core:factory_controller",
+          "say": "Place a factory controller"
         }
       ]
     },
@@ -311,12 +331,13 @@
       "required": false,
       "icon": "magnumtorch:diamond_magnum_torch",
       "title": "A ward over the whole yard",
-      "description": "Silver, gold and a crown of the metal that acts at a distance, round a log. Lit, nothing wakes in the dark for as far as its light reaches, and further.",
+      "description": "Make a Diamond Magnum Torch and place it. Nothing spawns in the dark for a wide reach round it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "magnumtorch:diamond_magnum_torch"
+          "match": "magnumtorch:diamond_magnum_torch",
+          "say": "Place a diamond magnum torch"
         }
       ]
     },
@@ -342,11 +363,12 @@
       ],
       "icon": "minecraft:chain",
       "title": "The Sapper Leviathan",
-      "description": "Chained in its stall under the Stonewood Barrens, a worm in bronze rings sleeps hungry. Roll a gorging cask down the feed chute, and it rises. Draw its strike to full stretch.",
+      "description": "Under the Stonewood Barrens the Sapper Leviathan sleeps chained in its stall. Roll a gorging cask down the feed chute to wake it, and draw its strike to full stretch. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:sapper_leviathan"
+          "match": "exile_frontier:sapper_leviathan",
+          "say": "Kill the Sapper Leviathan"
         }
       ]
     },
@@ -372,11 +394,12 @@
       ],
       "icon": "minecraft:iron_block",
       "title": "The Crane Foreman",
-      "description": "At the Erg's edge a crane with five tool-arms keeps its yard. Hang a work order on the tally board, and it crawls out to take the job.",
+      "description": "At the Erg's edge the Crane Foreman keeps its yard. Hang a work order on the tally board and it crawls out for the job. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:crane_foreman"
+          "match": "exile_frontier:crane_foreman",
+          "say": "Kill the Crane Foreman"
         }
       ]
     },
@@ -402,11 +425,12 @@
       ],
       "icon": "minecraft:feather",
       "title": "The Iron Harrier",
-      "description": "Under the Tusk Steppe an iron ornithopter roosts at the top of a launch shaft. Swing a lure from the falconer's post, and it stoops.",
+      "description": "Under the Tusk Steppe the Iron Harrier roosts atop a launch shaft. Swing a lure from the falconer's post and it stoops. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:iron_harrier"
+          "match": "exile_frontier:iron_harrier",
+          "say": "Kill the Iron Harrier"
         }
       ]
     },
@@ -419,7 +443,7 @@
       "required": false,
       "icon": "mobs_of_mythology:gear",
       "title": "The Engine Crews",
-      "description": "The first war engine is down, and its hands have nothing left to drive. Goad-hands break doors, riggers climb walls and the merlins fly over them. Hold the town until the last crew is scrap.",
+      "description": "After the first war engine falls, Engine Crews raid the towns: goad-hands break doors, riggers climb walls, merlins fly over. Hold the town until the last crew is scrap.",
       "criteria": [
         {
           "kind": "hint",

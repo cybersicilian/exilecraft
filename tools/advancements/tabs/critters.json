@@ -2,17 +2,19 @@
   "tab": "critters",
   "mod": "exile_core",
   "title": "Critters",
-  "description": "Small lives in the grass, the reeds and the dark under logs. Caught, kept and named.",
+  "description": "Net butterflies and small creatures, keep them in jars and terrariums, tame and breed animals, and hatch old eggs.",
   "icon": "butterflies:butterfly_net",
   "background": "exile_core:textures/gui/advancements/backgrounds/critters.png",
   "opens": [
     {
       "kind": "have",
-      "match": "butterflies:butterfly_net_*|exile_core:netted_critter|butterflies:bottled_*"
+      "match": "butterflies:butterfly_net_*|exile_core:netted_critter|butterflies:bottled_*",
+      "say": "Net or bottle a critter"
     },
     {
       "kind": "raw",
-      "trigger": "minecraft:tame_animal"
+      "trigger": "minecraft:tame_animal",
+      "say": "Tame an animal"
     }
   ],
   "any": true,
@@ -20,11 +22,12 @@
     "net": {
       "icon": "butterflies:butterfly_net",
       "title": "The net",
-      "description": "Wings like painted paper over the meadow, a frog in the reeds. A loop of mesh on a stick, and a slow swing.",
+      "description": "Make a butterfly net and swing it slowly at a butterfly, moth or frog to catch it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:butterfly_net_*|exile_core:netted_critter"
+          "match": "butterflies:butterfly_net_*|exile_core:netted_critter",
+          "say": "A net or a netted critter"
         }
       ]
     },
@@ -32,11 +35,12 @@
       "parent": "net",
       "icon": "butterflies:bottled_butterfly_monarch",
       "title": "Kept",
-      "description": "A catch in a net only stays caught so long. A jar, a little air, a sprig of leaves.",
+      "description": "Bottle a netted butterfly to keep it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:bottled_*"
+          "match": "butterflies:bottled_*",
+          "say": "A bottled critter"
         }
       ]
     },
@@ -45,12 +49,13 @@
       "frame": "goal",
       "icon": "furniture:terrarium",
       "title": "The terrarium",
-      "description": "A jar is a cell. Glass walls, soil, a plant and room to walk would make a world for something small.",
+      "description": "Place a terrarium: glass walls, soil and a plant make a home for something small.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "furniture:terrarium"
+          "match": "furniture:terrarium",
+          "say": "Place a terrarium"
         }
       ]
     },
@@ -58,11 +63,12 @@
       "hidden": true,
       "icon": "minecraft:lead",
       "title": "A companion",
-      "description": "Something followed me home and didn't leave.",
+      "description": "Tame an animal: feed it what it likes until it follows you.",
       "criteria": [
         {
           "kind": "raw",
-          "trigger": "minecraft:tame_animal"
+          "trigger": "minecraft:tame_animal",
+          "say": "Tame an animal"
         }
       ]
     },
@@ -71,11 +77,12 @@
       "hidden": true,
       "icon": "minecraft:wheat",
       "title": "Young of their own",
-      "description": "Fed and sheltered, two of a kind raised young. The herd grows without my hunting for it.",
+      "description": "Feed two tame animals of a kind until they breed.",
       "criteria": [
         {
           "kind": "raw",
-          "trigger": "minecraft:bred_animals"
+          "trigger": "minecraft:bred_animals",
+          "say": "Breed two animals"
         }
       ]
     },
@@ -86,16 +93,18 @@
       "hidden": true,
       "icon": "species:petrified_egg",
       "title": "Older than the pod",
-      "description": "Bones in the cut bank, and among them an egg turned to stone. It's warm in my hand.",
+      "description": "Dig a petrified egg out of the bones in a cut bank, and place it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "species:petrified_egg"
+          "match": "species:petrified_egg",
+          "say": "A petrified egg"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "species:petrified_egg"
+          "match": "species:petrified_egg",
+          "say": "Place it"
         }
       ]
     },
@@ -107,16 +116,18 @@
       "frame": "goal",
       "icon": "aether:incubator",
       "title": "A moa of my own",
-      "description": "The great birds above the clouds lay eggs as big as my head. Kept warm, one might hatch to me.",
+      "description": "Place an Incubator and put a moa egg from the Aether in it to hatch one.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "aether:incubator"
+          "match": "aether:incubator",
+          "say": "Place an incubator"
         },
         {
           "kind": "have",
-          "match": "aether:*_moa_egg"
+          "match": "aether:*_moa_egg",
+          "say": "A moa egg"
         }
       ]
     },
@@ -124,11 +135,12 @@
       "parent": "net",
       "icon": "butterflies:butterfly_book",
       "title": "A field guide",
-      "description": "Every wing I catch is a new name. A book to write them down in turns a hobby into a record.",
+      "description": "Make a butterfly book. Each kind you catch is written in it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:butterfly_book"
+          "match": "butterflies:butterfly_book",
+          "say": "A butterfly book"
         }
       ]
     },
@@ -139,12 +151,13 @@
       ],
       "icon": "butterflies:butterfly_feeder",
       "title": "The feeder",
-      "description": "Butterflies come to a flower for a moment. A feeder gives them a reason to stay.",
+      "description": "Place a butterfly feeder. Butterflies come to it and stay.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "butterflies:butterfly_feeder"
+          "match": "butterflies:butterfly_feeder",
+          "say": "Place a butterfly feeder"
         }
       ]
     },
@@ -155,11 +168,12 @@
       ],
       "icon": "butterflies:butterfly_microscope",
       "title": "Under glass",
-      "description": "Two wings that look alike aren't, if I look closer. A lens settles it, and starts a breeding line.",
+      "description": "Make a butterfly microscope. It tells two lookalikes apart and starts a breeding line.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:butterfly_microscope"
+          "match": "butterflies:butterfly_microscope",
+          "say": "A butterfly microscope"
         }
       ]
     },
@@ -170,11 +184,12 @@
       ],
       "icon": "butterflies:fireproof_butterfly_net",
       "title": "The ember net",
-      "description": "The Nether has its own wings, and an ordinary net burns. One that doesn't would catch them.",
+      "description": "Make a fireproof net to catch the Nether's butterflies. An ordinary net burns.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:fireproof_butterfly_net|butterflies:fireproof_butterfly_net_burnt"
+          "match": "butterflies:fireproof_butterfly_net|butterflies:fireproof_butterfly_net_burnt",
+          "say": "A fireproof net"
         }
       ]
     },
@@ -186,11 +201,12 @@
       "frame": "goal",
       "icon": "species:wraptor_egg",
       "title": "The wraptor",
-      "description": "The dig turned up an egg that wasn't stone. Warm, and moving. I kept it.",
+      "description": "Dig sites sometimes hold a wraptor egg that isn't stone. Find one.",
       "criteria": [
         {
           "kind": "have",
-          "match": "species:wraptor_egg"
+          "match": "species:wraptor_egg",
+          "say": "A wraptor egg"
         }
       ]
     }

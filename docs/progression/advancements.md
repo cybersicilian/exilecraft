@@ -102,12 +102,12 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
-| `description` | What to do and how, in plain words with numbers: where it is found, what makes it, which key. No diary voice, aphorism or design note. Act tabs up to Act 3 keep it within 220 characters (`labels.py`). |
+| `description` | What to do and how, in plain words with numbers: where it is found, what makes it, which key. No diary voice, aphorism or design note. Every tab keeps it within 220 characters (`labels.py`). |
 
 Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a `#tag`, alternatives joined by `|`.
 Every criterion may carry **`say`**, its checklist line (at most 40 characters: "3 logs", "Place a pit kiln", "Kill the
-Tolling Ring"). Act tabs up to `LABELLED_THROUGH_ACT` in `tools/advancements/labels.py` (Act 3 now) must say every
-criterion; elsewhere a missing `say` gets a stopgap line made from the kind and match. `gen.py` writes the lines as
+Tolling Ring"). Every trade tab, and act tabs up to `LABELLED_THROUGH_ACT` in `tools/advancements/labels.py` (Act 10,
+so all of them, since #1895), must say every criterion; a missing `say` elsewhere gets a stopgap line from the kind and match. `gen.py` writes the lines as
 Better Advancements' keys, `betteradvancements.criterion.<advancement id>.<criterion name>`, into the tab mod's lang.
 A node's `after` stays one criterion named `after` unless it names more than three steps; then it is one criterion per
 step (`after:<id>`), so the checklist shows which are missing. Criteria are named by position (`c0`, `c1`...):

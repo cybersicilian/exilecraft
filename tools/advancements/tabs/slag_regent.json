@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 5,
   "title": "Heat and Storm",
-  "description": "Its gimbal still turns. With it, I could stay in the air.",
+  "description": "Go down to the Nether, build a foundry for cobalt and netherite, run trains on a timetable, and kill the Slag Regent and the Gale Orrery.",
   "icon": "exile_frontier:kindled_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
   "gaps": {
@@ -26,15 +26,17 @@
       "frame": "goal",
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel",
-      "description": "Steel the Keeper's furnaces made, harder than anything I've cast myself. And the crucible it tended is still warm.",
+      "description": "The Keeper drops its crucible and scorchsteel. Pick both up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:keepers_crucible"
+          "match": "exile_frontier:keepers_crucible",
+          "say": "The Keeper's Crucible"
         },
         {
           "kind": "have",
-          "match": "exile_frontier:scorchsteel_ingot"
+          "match": "exile_frontier:scorchsteel_ingot",
+          "say": "A scorchsteel ingot"
         }
       ]
     },
@@ -43,11 +45,12 @@
       "frame": "goal",
       "icon": "minecraft:obsidian",
       "title": "Into the Nether",
-      "description": "The Keeper's fall cracked something open. Past a frame of black glass, lit, there's somewhere hotter than the foundry.",
+      "description": "Dig down through the Undergarden's floor below the Descent's landing. It comes out in the Nether, over seas of lava.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "minecraft:the_nether"
+          "match": "minecraft:the_nether",
+          "say": "Enter the Nether"
         }
       ],
       "after": [
@@ -60,12 +63,13 @@
       "frame": "goal",
       "icon": "tconstruct:foundry_controller",
       "title": "A hotter foundry",
-      "description": "The smeltery can't get hot enough for what's down here. Scorched brick round a fiercer controller might melt it, and mix metals the smeltery can't.",
+      "description": "Build a Tinkers' foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "tconstruct:foundry_controller"
+          "match": "tconstruct:foundry_controller",
+          "say": "Place a foundry controller"
         }
       ]
     },
@@ -75,7 +79,7 @@
       "required": false,
       "icon": "minecraft:nether_bricks",
       "title": "Black brick halls",
-      "description": "Out over the lava there are bridges of dark brick that nobody here built. Whoever did left their dead on guard.",
+      "description": "Find a Nether fortress: bridges and halls of dark brick over the lava, guarded by blazes and wither skeletons.",
       "criteria": [
         {
           "kind": "raw",
@@ -95,7 +99,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find a Nether fortress"
         }
       ]
     },
@@ -105,11 +110,12 @@
       "required": false,
       "icon": "twilightforest:twilight_oak_sapling",
       "title": "Endless dusk",
-      "description": "A pool ringed with flowers opened onto a forest where it never gets past evening.",
+      "description": "Ring a pool of water with flowers and throw in a diamond to open the way to the Twilight Forest, where it is always dusk.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "twilightforest:twilight_forest"
+          "match": "twilightforest:twilight_forest",
+          "say": "Enter the Twilight Forest"
         }
       ],
       "after": [
@@ -124,11 +130,12 @@
       "required": false,
       "icon": "twilightforest:naga_scale",
       "title": "The Naga",
-      "description": "Something long and scaled guards a courtyard in the dusk forest, and it doesn't let me pass.",
+      "description": "The Naga guards a courtyard in the Twilight Forest. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "twilightforest:naga"
+          "match": "twilightforest:naga",
+          "say": "Kill the Naga"
         }
       ]
     },
@@ -136,18 +143,20 @@
       "pillar": "move",
       "icon": "create:track_station",
       "title": "Running a line",
-      "description": "Carts get stuck and roads are slow. Track between two stations, and a train that knows its stops, would bring the ore home without me.",
+      "description": "Lay track between two Train Stations, build a train round a set of Train Controls, and ride it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:track_station",
-          "count": 2
+          "count": 2,
+          "say": "Place 2 train stations"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:controls"
+          "match": "create:controls",
+          "say": "Place train controls"
         }
       ]
     },
@@ -158,11 +167,12 @@
       "required": false,
       "icon": "irons_spellbooks:blood_vial",
       "title": "The Dead King",
-      "description": "There's a crypt under the old graves, and something on a throne in it that still wears a crown.",
+      "description": "There is a crypt under an old graveyard, and the Dead King on a throne in it. Kill him.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "irons_spellbooks:dead_king"
+          "match": "irons_spellbooks:dead_king",
+          "say": "Kill the Dead King"
         }
       ]
     },
@@ -171,12 +181,13 @@
       "parent": "nether",
       "icon": "farmersdelight:nether_salad",
       "title": "Eating the Nether",
-      "description": "Nothing I know grows down here. Fungus the colour of old blood, roots out of the soul soil, a tusk off whatever was rooting for both. Cooked right, it's a meal.",
+      "description": "Cook and eat a Nether dish: nether salad, crimson tusk, soul khana, vermilion or molten stew, or a wrapped crimson or warped tangle.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "eat",
-          "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:soul_khana|garnished:vermilion_stew|garnished:molten_stew|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle"
+          "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:soul_khana|garnished:vermilion_stew|garnished:molten_stew|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle",
+          "say": "Eat a Nether dish"
         }
       ]
     },
@@ -186,11 +197,12 @@
       "frame": "goal",
       "icon": "create:blaze_cake",
       "title": "Blazing",
-      "description": "The fire-things in the black brick halls burn without fuel. One caught in a burner and fed a cake of cinder and lava burns blue, hot enough for the metals down here.",
+      "description": "Catch a blaze from a Nether fortress in a Blaze Burner and make a Blaze Cake. Fed one, the burner burns blue: hot enough for the Nether's metals.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:blaze_cake"
+          "match": "create:blaze_cake",
+          "say": "A blaze cake"
         }
       ]
     },
@@ -199,12 +211,13 @@
       "parent": "nether",
       "icon": "minecraft:crimson_planks",
       "title": "Wood that won't burn",
-      "description": "The great fungus down here cuts like timber and won't take a flame. Planks of it could stand beside a furnace.",
+      "description": "Cut crimson or warped stems from the Nether's fungus forests into planks. They don't burn. Gather 8.",
       "criteria": [
         {
           "kind": "have",
           "match": "minecraft:crimson_planks|minecraft:warped_planks",
-          "count": 8
+          "count": 8,
+          "say": "8 crimson or warped planks"
         }
       ]
     },
@@ -214,11 +227,12 @@
       "frame": "goal",
       "icon": "ars_nouveau:apprentice_spell_book",
       "title": "A longer sentence",
-      "description": "The novice's book has run out of pages. Bound again in black glass, with better ink and a blaze's rods, it holds glyphs the first could not.",
+      "description": "Upgrade the novice spell book at the Enchanting Apparatus with obsidian and blaze rods. The Apprentice Spell Book holds glyphs the novice one can't.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ars_nouveau:apprentice_spell_book"
+          "match": "ars_nouveau:apprentice_spell_book",
+          "say": "An apprentice spell book"
         }
       ]
     },
@@ -228,11 +242,12 @@
       "frame": "goal",
       "icon": "tconstruct:cobalt_ingot",
       "title": "Cobalt",
-      "description": "Blue ore in the Nether's walls, too stubborn for the smeltery. Out of the foundry it's light in the hand, and a head of it swings fast.",
+      "description": "Mine cobalt ore from the Nether's walls and melt it in the foundry: the smeltery can't. Cobalt tool heads are light and swing fast.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:cobalt_ingot"
+          "match": "tconstruct:cobalt_ingot",
+          "say": "A cobalt ingot"
         }
       ]
     },
@@ -242,11 +257,12 @@
       "required": false,
       "icon": "tconstruct:manyullyn_ingot",
       "title": "Manyullyn",
-      "description": "Cobalt and the old debris from the deep Nether, run together in the foundry. A purple metal that hits harder with every blow of a fight.",
+      "description": "Alloy cobalt with ancient debris in the foundry. Manyullyn hits harder with every blow of a fight.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:manyullyn_ingot"
+          "match": "tconstruct:manyullyn_ingot",
+          "say": "A manyullyn ingot"
         }
       ]
     },
@@ -256,11 +272,12 @@
       "frame": "goal",
       "icon": "minecraft:netherite_ingot",
       "title": "Netherite",
-      "description": "Scrap out of the deep Nether's debris, alloyed with gold at a blaze's heat. Too scarce to build with. It goes onto a thing I already own and makes it better.",
+      "description": "Dig ancient debris deep in the Nether, smelt it to scrap and alloy the scrap with gold at a blaze's heat. Netherite upgrades gear you already have.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:netherite_ingot"
+          "match": "minecraft:netherite_ingot",
+          "say": "A netherite ingot"
         }
       ]
     },
@@ -269,11 +286,12 @@
       "parent": "rails",
       "icon": "create:schedule",
       "title": "On a timetable",
-      "description": "A train I have to drive is a cart with a whistle. Handed a schedule, it loads at one station, unloads at the next, and comes back for more. Two of them on one line need signals, or they meet.",
+      "description": "Give a train a Schedule: it loads at one station, unloads at the next and comes back. Two trains on one line need train signals.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:schedule"
+          "match": "create:schedule",
+          "say": "A train schedule"
         },
         {
           "kind": "hint",
@@ -295,11 +313,12 @@
       "required": false,
       "icon": "goety:dark_wand",
       "title": "The dead, kept",
-      "description": "The crypt-folk raised their dead, and the dead stayed. A dark wand with the right focus calls one up out of the ground, and it waits for my word.",
+      "description": "Make a Dark Wand and fit a focus. It raises one of the dead from the ground, and it follows your orders.",
       "criteria": [
         {
           "kind": "have",
-          "match": "goety:dark_wand"
+          "match": "goety:dark_wand",
+          "say": "A dark wand"
         }
       ]
     },
@@ -310,11 +329,12 @@
       "hidden": true,
       "icon": "undergarden:forgotten_ingot",
       "title": "The Forgotten Guardian",
-      "description": "In the catacombs under the Undergarden, something in old armour still walks its rounds.",
+      "description": "In the catacombs under the Undergarden a Forgotten Guardian walks its rounds in old armour. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "undergarden:forgotten_guardian"
+          "match": "undergarden:forgotten_guardian",
+          "say": "Kill the Forgotten Guardian"
         }
       ]
     },
@@ -325,11 +345,12 @@
       ],
       "icon": "exile_frontier:kindled_crucible",
       "title": "A kindled crucible",
-      "description": "The Keeper's crucible, packed with magma cream and a bead of cobalt from the Nether's veins, glows again. Somewhere past the Foundry a great furnace has gone cold.",
+      "description": "Pack the Keeper's Crucible with magma cream and cobalt for the Kindled Crucible. It wakes the Slag Regent.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:kindled_crucible"
+          "match": "exile_frontier:kindled_crucible",
+          "say": "The Kindled Crucible"
         }
       ]
     },
@@ -338,11 +359,12 @@
       "frame": "challenge",
       "icon": "exile_frontier:kindled_crucible",
       "title": "The Slag Regent",
-      "description": "Past the Foundry the Nether forges still burn, kept hot by an overseer made of their own slag. Used at the cold furnace's mouth, the kindled crucible wakes it.",
+      "description": "The Regent's Forge is a round court in the Nether under the Descent's landing. Use the Kindled Crucible on the great furnace's cold mouth, on the court's north rim. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:slag_regent"
+          "match": "exile_frontier:slag_regent",
+          "say": "Kill the Slag Regent"
         }
       ],
       "parent": "kindled",
@@ -368,11 +390,12 @@
       ],
       "icon": "exile_frontier:storm_lens",
       "title": "A storm lens",
-      "description": "Glass in a cobalt frame round a lightning rod. Held up in a storm, high enough, it would draw the lightning down to one point.",
+      "description": "Make a Storm Lens: glass in a cobalt frame round a lightning rod. It draws a storm's lightning down to one point.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:storm_lens"
+          "match": "exile_frontier:storm_lens",
+          "say": "A storm lens"
         }
       ]
     },
@@ -381,11 +404,12 @@
       "frame": "challenge",
       "icon": "exile_frontier:storm_lens",
       "title": "The Gale Orrery",
-      "description": "In thunderstorms on the high peaks a brass orrery spins wild, reading stars that already fell. The lens held to the lightning brings it in close.",
+      "description": "In a thunderstorm, use the Storm Lens on a lightning rod on a mountain summit at y 140 or higher. The Gale Orrery comes down to it. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:gale_orrery"
+          "match": "exile_frontier:gale_orrery",
+          "say": "Kill the Gale Orrery"
         }
       ],
       "parent": "lens",
@@ -410,12 +434,13 @@
       "required": false,
       "icon": "minecraft:lightning_rod",
       "title": "A storm night",
-      "description": "Thunder from dusk on, the sky white every few breaths and the rain sideways. Sit it out until the light comes back, and nothing after will seem as loud.",
+      "description": "Live through a storm night: thunder and lightning from dusk until morning.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:event_survived",
-          "match": "exile_core:storm_night"
+          "match": "exile_core:storm_night",
+          "say": "Survive a storm night"
         }
       ]
     }
