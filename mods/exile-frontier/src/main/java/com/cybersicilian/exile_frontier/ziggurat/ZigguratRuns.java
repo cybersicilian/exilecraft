@@ -236,6 +236,11 @@ public final class ZigguratRuns {
         if (s.is(ZigguratRegistry.EGRESS_STONE.get())) {
             level.setBlockAndUpdate(p, s.setValue(EgressStoneBlock.LIT, lit));
         }
+        if (lit) {
+            ZigguratEgressWindow.open(level, zg, floor);
+        } else {
+            ZigguratEgressWindow.close(level, zg);
+        }
     }
 
     /** A party member used an Egress Stone: if it is lit, everyone leaves and the ziggurat is spent. */
@@ -251,6 +256,15 @@ public final class ZigguratRuns {
         data.changed();
     }
 
+    /**
+     * A party member crossed ziggurat {@code id}'s Egress window and stands at its foot: the same as using the lit
+     * stone, so the rest of the party is taken out too and the ziggurat is spent ({@link ZigguratEgressWindow}).
+     */
+    static void egressThrough(ServerLevel level, ServerPlayer player, int id) {
+        ZigguratData.get(level.getServer()).all().stream().filter(z -> z.id() == id).findFirst()
+                .ifPresent(zg -> egress(level, player, zg.egress(zg.run.reached())));
+    }
+
     /** The party escaped without the Egress: spent all the same. */
     static void forsake(ServerLevel level, Ziggurat zg) {
         if (zg.run.forsake()) {
@@ -260,6 +274,7 @@ public final class ZigguratRuns {
 
     /** Everyone inside is put out, and nothing is left to fight or find: an abandoned ziggurat is a plain ruin. */
     private static void spend(ServerLevel level, Ziggurat zg, String why) {
+        ZigguratEgressWindow.close(level, zg);
         ZigguratMonsters.purge(level, zg);
         List<BlockPos> seals = new ArrayList<>(zg.gate());
         for (int f = 1; f < ZigguratPlan.FLOORS; f++) {
@@ -315,6 +330,7 @@ public final class ZigguratRuns {
     /** Someone died inside: the others are put out alive, and the ziggurat sinks into the sand. */
     static void collapse(ServerLevel level, Ziggurat zg, ServerPlayer dead) {
         zg.run.die();
+        ZigguratEgressWindow.close(level, zg);
         ZigguratMonsters.purge(level, zg);
         for (ServerPlayer p : level.players()) {
             if (p != dead && zg.within(p.blockPosition())) {

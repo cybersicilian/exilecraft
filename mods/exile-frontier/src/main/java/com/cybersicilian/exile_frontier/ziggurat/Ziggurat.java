@@ -45,6 +45,8 @@ public final class Ziggurat {
     final List<WardSpot> wards = new ArrayList<>();
     /** Every reward chest placed so far, emptied if the ziggurat is abandoned. */
     final List<BlockPos> chests = new ArrayList<>();
+    /** The lit Egress Stone's see-through window onto the foot, while one is open ({@link ZigguratEgressWindow}). */
+    final List<UUID> egressWindow = new ArrayList<>();
 
     public record WardSpot(BlockPos pos, ZigguratPlan.Ward kind) {
     }
@@ -182,6 +184,9 @@ public final class Ziggurat {
         }
         t.put("wards", w);
         t.put("chests", new LongArrayTag(chests.stream().mapToLong(BlockPos::asLong).toArray()));
+        ListTag window = new ListTag();
+        egressWindow.forEach(u -> window.add(NbtUtils.createUUID(u)));
+        t.put("egress_window", window);
         return t;
     }
 
@@ -214,6 +219,9 @@ public final class Ziggurat {
         }
         for (long l : t.getLongArray("chests")) {
             zg.chests.add(BlockPos.of(l));
+        }
+        for (Tag u : t.getList("egress_window", Tag.TAG_INT_ARRAY)) {
+            zg.egressWindow.add(NbtUtils.loadUUID(u));
         }
         return zg;
     }

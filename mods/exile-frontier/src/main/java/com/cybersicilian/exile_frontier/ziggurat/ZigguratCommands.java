@@ -12,6 +12,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,6 +22,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * Operator commands: {@code /exile_frontier ziggurat raise} where you stand; on the nearest one, {@code info},
  * {@code visit <floor>} (stand in that floor's room, beside its Egress Stone) and {@code clear} (the floor in play is
  * cleared as if its monsters, wards and trials were beaten: for checking a climb without fighting it, #1556).
+ * {@code egress <id>} is what a lit Egress Stone's window runs as a party member who crosses it (#1577).
  */
 public final class ZigguratCommands {
     private ZigguratCommands() {
@@ -34,7 +36,10 @@ public final class ZigguratCommands {
                         .then(Commands.literal("info").executes(ZigguratCommands::info))
                         .then(Commands.literal("visit").then(Commands.argument("floor", IntegerArgumentType.integer(1, ZigguratPlan.FLOORS))
                                 .executes(ZigguratCommands::visit)))
-                        .then(Commands.literal("clear").executes(ZigguratCommands::clear))));
+                        .then(Commands.literal("clear").executes(ZigguratCommands::clear))
+                        // run as a player who crossed a lit Egress Stone's window (ZigguratEgressWindow)
+                        .then(Commands.literal("egress").then(Commands.argument("id", IntegerArgumentType.integer(0))
+                                .executes(ZigguratCommands::egress)))));
     }
 
     private static int raise(CommandContext<CommandSourceStack> ctx) {
@@ -109,5 +114,15 @@ public final class ZigguratCommands {
             src.sendSuccess(() -> Component.translatable("command.exile_frontier.ziggurat.cleared", floor), true);
             return 1;
         }).orElse(0);
+    }
+
+    /** A party member crossed ziggurat {@code id}'s Egress window: they leave, and take the party with them. */
+    private static int egress(CommandContext<CommandSourceStack> ctx) {
+        ServerPlayer player = ctx.getSource().getPlayer();
+        if (player == null) {
+            return 0;
+        }
+        ZigguratRuns.egressThrough(ctx.getSource().getServer().overworld(), player, IntegerArgumentType.getInteger(ctx, "id"));
+        return 1;
     }
 }

@@ -332,7 +332,9 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 6. #1576 the Rising, the south-pole shaft with mouths in every layer. The overworld's mouth is **built** as the
    Stellar Cannon's muzzle and the Vigil (2026-12-03, [stellar-cannon.md](stellar-cannon.md)); the lower mouths and
    the crossings are not.
-7. #1577 realm portals and the ziggurat's Egress on Exile Portals.
+7. #1577 realm portals and the ziggurat's Egress on Exile Portals. The Twilight Forest pool (`compat/twilight`) and
+   the ziggurat's lit Egress Stone (Exile Frontier `ziggurat/ZigguratEgressWindow`) are **written**, uncompiled; the
+   other realm gates are not.
 
 #1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 

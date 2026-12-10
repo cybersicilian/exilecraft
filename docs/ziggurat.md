@@ -115,8 +115,11 @@ monster is counted.
    (wither).
 4. *Cleared*: every trial of the floor done (for combat: no monster of the floor left and no ward standing). The stair's seal crumbles, the Egress Stone lights,
    and a reward chest appears by it, from loot band 1 to 9 (one per terrace; the apex has its own).
-5. *Leave or climb*: using the lit Egress Stone takes every party member inside out to the foot, and the ziggurat is
-   **abandoned**: seals gone, monsters and wards gone, every chest emptied, protection off, never run again. Climbing
+5. *Leave or climb*: using the lit Egress Stone takes every party member inside out to the foot. With Exile Portals
+   installed the lit stone also holds a window (one wide, two high, facing the reward chest) that shows the Sands
+   from the foot, looking away from the ziggurat; stepping onto the stone and through it is the same as using it
+   (`ZigguratEgressWindow`, #1577). Either way the ziggurat is **abandoned**: seals gone, monsters and wards gone,
+   every chest emptied, protection off, never run again. Climbing
    the stair wakes the next floor, and the stones below go dark: you are committed until it is cleared. A party that
    gets out another way (every member still online is outside the walls) has **forsaken** it: it is abandoned just
    the same.
