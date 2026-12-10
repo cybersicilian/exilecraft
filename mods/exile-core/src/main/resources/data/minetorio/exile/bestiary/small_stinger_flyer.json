@@ -2,7 +2,7 @@
   "entity": "minetorio:small_stinger_flyer",
   "kind": "monster",
   "act": 7,
-  "level": 55,
+  "level": 550,
   "habitat": [
     "minetorio:biter_dimension"
   ],

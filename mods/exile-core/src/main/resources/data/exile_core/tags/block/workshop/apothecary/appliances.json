@@ -4,6 +4,8 @@
     "#exile_core:workshop/apothecary/cauldron",
     "#exile_core:workshop/apothecary/rack",
     "#exile_core:workshop/apothecary/bench",
-    "#exile_core:workshop/apothecary/storage"
+    "#exile_core:workshop/apothecary/storage",
+    "#exile_core:workshop/apothecary/metal_cauldron",
+    "#exile_core:workshop/apothecary/fire"
   ]
 }

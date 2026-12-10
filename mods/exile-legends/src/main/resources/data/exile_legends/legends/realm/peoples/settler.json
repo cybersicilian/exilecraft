@@ -1,0 +1,50 @@
+{
+  "naming": "settler",
+  "houses": 5,
+  "rings": ["settling", "frontier"],
+  "culture": {
+    "id": {"v": "settler"},
+    "law": "ELDEST_CHILD",
+    "fairTithe": 100,
+    "levyShare": 150,
+    "baseline": 15,
+    "aggression": 1300,
+    "conquest": false,
+    "sacks": false,
+    "claimMemory": 60,
+    "grudgeDecay": 2,
+    "maxWarTurns": 24,
+    "fertility": 180,
+    "maxChildren": 4,
+    "landed": true,
+    "marriesWith": [{"v": "artificer"}, {"v": "settler"}],
+    "alwaysHostile": [{"v": "hollowed"}],
+    "prefers": ["plain", "forest"],
+    "rulerTraitWeights": [
+      ["GREEDY", 3],
+      ["GENEROUS", 2],
+      ["AMBITIOUS", 3],
+      ["CONTENT", 2],
+      ["PROUD", 2],
+      ["HUMBLE", 2],
+      ["JUST", 3],
+      ["CRUEL", 1],
+      ["PIOUS", 2],
+      ["CRAFTY", 2]
+    ],
+    "names": {
+      "barony": "Steading",
+      "duchy": "March",
+      "kingdom": "Crownland",
+      "baron": "Steward",
+      "duke": "Marcher",
+      "king": "Crown",
+      "given": [],
+      "houses": [],
+      "houseHeads": ["Ash", "Cold", "Stone", "Wren", "Grey", "Dusk", "Lark", "Thorn", "Salt", "Ember", "Hart", "Brack", "Fen", "Holl", "Oak", "Rook", "Tarn", "Wether", "Elder", "Marl"],
+      "houseTails": ["fall", "grove", "water", "reach", "hollow", "mantle", "mere", "spire", "wick", "moor", "ford", "field", "holt", "combe", "ley", "stead", "wood", "gate", "crest", "well"]
+    },
+    "materials": ["#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst"],
+    "settlesBy": ["FORD", "CONFLUENCE", "HARBOUR", "RIVER"]
+  }
+}

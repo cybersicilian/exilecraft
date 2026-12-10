@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -43,14 +44,16 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
         Hidden hidden = new Hidden(ClothesLayer.coversCrown(Vanity.shown(p, EquipmentSlot.HEAD, p.getItemBySlot(EquipmentSlot.HEAD))),
                 !Vanity.cape(p).isEmpty() || chest.is(Items.ELYTRA));
         draw(pose, buffer, getParentModel(), shapes, look.slender(), hidden, ageInTicks, Math.min(limbSwingAmount, 1), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0));
+                LivingEntityRenderer.getOverlayCoords(p, 0), ClothesLayer.shapes(p, shapes));
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
-                     Hidden hidden, float age, float walk, int light, int overlay) {
-        for (LookKit.Worn w : shapes) {
-            if (hidden.back && w.slot().equals(BACK)) continue;
-            Shapes.mesh(w.shape(), slim).ifPresent(mesh -> mesh.draw(pose,
+                     Hidden hidden, float age, float walk, int light, int overlay, List<String> garments) {
+        List<LookKit.Worn> drawn = hidden.back ? shapes.stream().filter(w -> !w.slot().equals(BACK)).toList() : shapes;
+        List<LookKit.Worn> all = Stream.concat(drawn.stream(), garments.stream().map(LookKit::garment)).toList();
+        for (LookKit.Worn w : drawn) {
+            // each is cut round the firmer parts worn with it: hair round horns and brims, a beard round a snout
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, all)).ifPresent(mesh -> mesh.draw(pose,
                     buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(w.layers(), null))), model, age, walk,
                     hidden.crown && w.slot().equals(HAIR), light, overlay));
         }

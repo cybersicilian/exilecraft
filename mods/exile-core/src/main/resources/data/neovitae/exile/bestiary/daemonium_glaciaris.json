@@ -2,7 +2,7 @@
   "entity": "neovitae:daemonium_glaciaris",
   "kind": "monster",
   "act": 7,
-  "level": 58,
+  "level": 580,
   "habitat": [
     "neovitae:dungeon"
   ],

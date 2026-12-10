@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:nether_wart",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:cave_vines",
+    "minecraft:cave_vines_plant",
+    {"id": "farmersdelight:brown_mushroom_colony", "required": false},
+    {"id": "farmersdelight:red_mushroom_colony", "required": false},
+    {"id": "undergarden:underbean_bush", "required": false},
+    {"id": "undergarden:blisterberry_bush", "required": false}
+  ]
+}

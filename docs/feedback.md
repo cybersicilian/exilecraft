@@ -3,6 +3,7 @@
 One-mod rule (Ian, 2026-11-29): **no expository on-screen text; feedback is diegetic.** The world tells the player
 what happened: sounds, particles, ghosts of what's needed, a small brass dial, block states, item wear. Detail goes in
 the Ledger (key J) and in tooltips. Remove text, don't restyle it.
+The one way to teach a process in words is a card standing in the world the first time (§ "How a process is taught").
 
 ## Never
 
@@ -10,6 +11,13 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
   fails on it (and on title packets) outside its allow-list, in CI too (#518, #535).
 - `sendSystemMessage` (chat) for game information. Commands answer through their `CommandSourceStack` (`sendSuccess`/`sendFailure`), and Exile Lens, a dev capture tool, is the exception; `action_bar.py` fails on `.sendSystemMessage(` in our mods too (#665). An invasion's herald is a horn and a smoke signal from the quarter it will come from, its end a cheer or a knell; a struck town's plea is a letter from its reeve.
 - Words or numbers on the HUD. One exception, at Ian's request (2026-11-29: "a location tag at the top next to a compass bar"): Exile Wilderness's compass bar and the location tag under it (`client/CompassBar`, `docs/worldgen.md` "On screen"), The bar always shows, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"); the tag shows for a few seconds when you arrive somewhere new ("it should show briefly"), then fades.
+- Levels and skill XP are the second exception (Ian, 2026-12-02: "We need banners for level ups, etc., clearer skill xp
+  indicators"). A skill level, a mastered skill and a character level each show a short banner under the compass
+  (`ledger/client/LevelBanner`; `BannerQueue` shows one at a time). The location tag is the same banner (Ian,
+  2026-12-02: "Location banners should look like the level up banners, please. (and maybe we can animate that)"): both
+  are drawn by `ui/client/dusk/DuskBanner`, which plays them in (the band unrolls, the emblem drops in, the letters settle
+  from the middle out, a glint runs along the gilt), and a level banner keeps below a showing location banner. The skills you are training stand at the right
+  edge with their name, level, bar and XP gained (`SkillRows`), gone when they go quiet.
 - Vanilla's tutorial toasts: Exile Core sets the tutorial step to none on every start (`client/ExileClient.noTutorial`).
 - Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
@@ -63,10 +71,17 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   `tools/gui/DuskSheet.java`. A screen drawn in code uses `DuskArt` (panel, slot, bar, rule, diamond, spaced heading).
 - **What is paper stays paper**: the Ledger, letters, registers, toasts. So do world boards and the lockpick.
 - **The crown** (`hud/client/HudPlate`): health and mana over the hotbar, stamina and calories as thin lines under them.
-  Anything else (body figure, armour, air, adrenaline, continence, the skill you train) shows only while it matters, and
+  Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
   gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
+  Words keep vanilla's sixteen colours' meaning in muted shades, the name its rank's (`CardInk`); a mod's own colour stays.
+- **A card at rest has no sentences** (`CardFold`; Ian, 2026-12-02: "Tooltips are too verbose"): name, figures and icons
+  show, and any line of prose, whichever mod wrote it, waits for Alt (`Prose` in exile-rules tells them apart; Shift and
+  Control keep it too). Write the line for Alt short: one thing it does, its number, no list of cases. Keys and controls
+  are a hover, not a printed line. A description, tooltip line or bestiary behaviour is at most 150 characters
+  (`tools/lang/tip_length.py`; lines long before it came in are listed in `tip_length_known.json` until shortened;
+  an Artefact's born line is held to it in `artefacts.py --check`).
 - **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
   underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
   language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
@@ -75,6 +90,15 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   is worn where for a new kind of slot. Attribute icons and their arrows on vanilla gear stay Quark's.
 - **Dialogue** (`ui/client/dusk/TalkBox`): low over the hotbar, the speaker's portrait and name, the line, the answers
   numbered by the keys that give them. Use it for anyone who talks.
+
+## A readout comes with its control
+
+Ian, 2026-12-06: "I really would like more functional UIs in general." If a screen shows something the player would act
+on, the act is one click from where it shows: a stalled machine's row opens its panel, a recipe becomes a plan. A
+machine (formed, a station or a room) has a control part that stands as a plate in the world for a glance and opens a
+Dusk panel (docs/multiblock-look-and-panels.md, #2552). A thing drawn on a Ledger page opens what makes it
+(`LedgerRecipes.making`), and a place it names can carry the Works beam. Check a new screen against the audit table in
+docs/multiblock-look-and-panels.md § The audit (#2554) and add its row.
 
 ## Plain words
 
@@ -93,13 +117,16 @@ the creation sheet and in the Ledger (skills, Diary, bestiary, page labels). How
 
 | Call | When | What the player sees |
 |---|---|---|
-| `Cue.no(player, pos)` | it won't | a dull "doesn't fit" knock (decorated pot) and a puff of dust |
-| `Cue.no(player)` | an item used in the air won't | the same, at the player's hands |
-| `Cue.want(player, pos, stacks...)` | it won't, and needs something | the knock, and a ghost of each needed item in turn over the block |
+| `Cue.no(player, pos, Why)` | it won't, and why | a dull "doesn't fit" knock (decorated pot), a puff of dust and the reason's brass mark (`cue/Why`: 14 reasons, docs/diegetic-tells.md); the first time a player meets a mark its two-word name shows under it. A bare `Cue.no` is deprecated and `tools/cue/check_bare_refusals.py` fails on one |
+| `Cue.no(player, Why)` | an item used in the air won't | the same, at the player's hands |
+| `Cue.no(player, pos, Why, stacks...)` | it won't, and these would answer it | the mark with a ghost of each beside it (the right tool for `WRONG_TOOL`) |
+| `Cue.want(player, pos, stacks...)` | it won't, and needs something | the knock, the `MISSING` mark and a ghost of each needed item in turn |
 | `Cue.show(player, pos, stacks...)` | what this is set to make | the ghost without the knock (a clay form, a dish) |
 | `Cue.glance(player, pos, Gauge, share, holds...)` | how far along | a brass dial over the block, filled to `share`, tinted by `Gauge` (HEAT, FILL, FUEL, WATER, PROGRESS...), the held item in its face |
 | `Cue.mark(player, pos)` | point at a spot | a silent dust puff (a kiln's unlined side, the cold hearth under a crucible) |
 | `Cue.done(level, pos)` / `Cue.took` / `Cue.burst` | it worked | shared sounds and motes for everyone near |
+| `Cue.made(level, pos, pieces, made)` / `Cue.made(level, pos, made)` | a station made something | the pieces lift from where they lay and gather over the block, then what they made pops up there, turns once and is gone (several burst outward), for everyone near. With no pieces (inputs from crates or storage) only the popup shows. Fletching table, grindstone, workshop table, appliances, Cook's Table; the stump has its own (`StumpRenderer`) |
+| `Worktop.preview(level, pos, stack)` | what a worktop would make | it floats over the block, turned to whoever looks, until the set changes (the fletching table's arrow) |
 | `Cue.stirred(level, pos)` | a vessel was stirred | a paddle-through-water slosh and splashes over it, for everyone near |
 | `Cue.spent(player)` | out of calories | the calorie bar shudders |
 | `Cue.of(tag)` | a ghost of "anything in this tag" | up to eight tag members, cycling |
@@ -110,7 +137,7 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 
 | Call | When | What the player sees |
 |---|---|---|
-| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a parchment bubble over the speaker's head for everyone within 16 blocks, a murmur (or the sound passed as its voice, for a machine); it follows them and fades |
+| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a dusk bubble (cream words on a dark panel) over the speaker's head for everyone within 16 blocks, a murmur (or the sound passed as its voice, for a machine); it follows them and fades |
 | `Cue.read(player, lines)` | the player reads a document (Town Ledger, reeve's board, census, a calling's list) | a parchment page opens (vanilla book view), laid out into pages |
 | `Words.letter(player, title, from, body)` | news from elsewhere (an outpost's upkeep) | a sealed letter in the pack, with a rustle |
 | `Cue.no(player, entity)` | a creature won't (turns away, refuses service) | the knock and dust at its head |
@@ -130,22 +157,82 @@ designs". A list to pick from stands on its block instead of opening a screen.
   turning away folds it. You can keep working the block meanwhile.
 - No instructions on it. What can be had is lit, the rest is in shade; the name of what you point at is written on the
   board, and nothing is drawn on the HUD.
+- **Search on the plate** (Ian, 2026-12-02: "we need a search bar"): use the board's head plate (the rack shows a lens
+  there) and type; the board keeps only what the words find as each letter goes down, by name or by id (a mod's name
+  finds its things). Enter keeps the search, Escape rubs it out, and so does a hit on the plate. The words are on the
+  board, as on a sign: the pen (`BoardWriting`) opens no visible screen.
+- **A slip beside it** ("preview recipes in a side panel"): while a card is pointed at, its recipe slip stands to the
+  board's right (left when a wall is there): what goes in, in the recipe's own shape, each cell turning through the
+  kinds it takes that are in reach, the missing ingredient in shade, and under the arrow what comes out, byproducts too.
+  The server builds each card's slip with the card (`ui/board/BoardSide`), so stump, workshop and kitchen recipes all
+  get one. A board gives one by overriding `WorldBoard.side`.
+- **Everyone near sees it** ("this should show up to other players"): your client passes your board's face and where
+  you are on it (the card you point at, the search, the slip) to the server, which passes them to every player within
+  24 blocks (`ui/board/BoardRelay`, `ui/client/board/BoardMirrors`). They see it as you do, and it folds for them when
+  you fold it or walk off. Only you can use it. Where you have your own board on the same block, you see yours.
 - The two so far: `CardRack` (stump, benches, workshop tables, Cook's Table) and `TallyBoard` (a stockpile's corner
-  post). Art: `tools/gui/world_boards.py`.
+  post; others see its pictures and counts, not its fill box). Art: `tools/gui/world_boards.py`.
+
+## How a process is taught: a card in the world, once
+
+Ian, 2026-12-02: "For diegetic processes, you should show in game tooltips for the first time the player encounters
+them", then "I'd like them to appear in space, actually" and "such spatial popups should be visible to everyone". A
+diegetic process (a thing worked in the world with no screen to explain it: the stump and its cards, knapping, a bow
+drill, a pit kiln, a cauldron's paddle, a stockpile's posts, a world board) teaches itself once, on a card standing by
+the thing. It is the one place how-to words appear outside the Ledger.
+Every card's steps, as the code runs them, and where each is still unclear: [processes.md](processes.md). On a
+card, *use* is right-click and *hit* is left-click; a hammer blow on hammered work is either.
+
+- **Data, not code**: a first-steps hint (`exile/hints/*.json`) with `"tooltip": true`. Its line is written into the
+  Diary as always, and that once it also stands in the world (`hints/HintTip`, drawn by `hints/client/HintCards`).
+- **Where it stands**: over the block it tells of, over a creature's head, or (a thing picked up or made, with no block
+  of its own) where it first appears, before the learner a little right of the crosshair. Every card stays put in the
+  world and never follows the view (Ian, 2026-12-04: "Tooltips aren't remaining anchored in space"); the learner's own
+  card is stood before them again only once they walk more than 6 blocks off without reading it. It faces the viewer,
+  keeps one size on screen like a tooltip, and shows through walls. Name at its head, the line under it, dusk ground,
+  gilt frame, and at its foot the How-to key in a key cap with "again" beside it, so the way back is on the card.
+- **Everyone near sees it** (within 24 blocks of the learner); someone else's floating card stands over their head.
+- **How long**: about three words a second (5 to 22 s, `Hint.readingMillis`), counted only while the thing is in view
+  and no screen is open; then it fades. No click to dismiss. One card per thing at a time.
+- **When it fires**: `look` (the crosshair first rests on the block within reach) for things met in the world, which
+  covers ones the player made too; `place` and `pickup` and mods' own triggers otherwise. A trigger fired at a thing
+  says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
+- **Scoped to a place** (#2780): a `look` or `place` hint matching `place:<name>` fires only where a mod's
+  `HintPlaces` source names the block's spot, and its card stands by the place's anchor rather than the block looked
+  at. A hub's lift is the first (`place:exile_command:hub_lift`, card by its pulley): one elevator of Create's taught
+  where the town built it, not every elevator pulley.
+- **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
+  line follows "Plain words": what to do, in order, with which hand and key.
+- **Called back with H**: looking at a block, the How-to key (H) stands every card that block has again, by it, for you
+  and everyone near, as the first time did (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're
+  looking at again"; `hints/HowTo`, `hints/client/HowToKey`). A block's cards are its `look` and `place` hints with a
+  match; one not seen yet is seen then and goes into the Diary. Looking at no block, or at one with no card, H stands
+  the last card you were shown again, before you, so an item's or a craft's card comes back too (Ian, 2026-12-04: "I
+  don't know how to reopen them"). H was free in every situation and reads as "how to".
 
 ## Other homes for information
 
 - **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab
   per act and per trade, opened with L or the Ledger's Tree entry, and the pack's own parchment toast, never tracker
   text.
-- **The Ledger** (J, `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
+- **The Ledger** (J, or the book on the inventory; `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
   Home, Skills, World, Nature, Craft, Settings): a cloth tab each, the chapter's pages on slips along the top, and every
   page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
-  art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species, `tools/gui/body_plates.py` (its
-  `--check` fails for a species with no plate).
+  art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species and dressed from its look-kit form,
+  `tools/gui/body_plates.py` (its `--check` fails on a stale plate). A page that keeps a record is written the way a
+  journal keeps it, in the pen's kit (`LedgerInk`: `ruled` paper with a red margin, `dated` red headings, `glyph` pen
+  marks, `outline` and `hatched` pen drawing), not as a list or a chart: the Diary by day, History as annals under red
+  year headings with each event's sort in the margin and its timeline ruled in pen, Places as a sketch map (you a red
+  cross, each kind its own mark, compass and scale) beside a gazetteer (`PlacesPage`). A place or a site is one click
+  from a beam on it (`WorksBeam`).
+- **Recipes are the Ledger's** (EMI is out, #1758): Catalogue, Recipes and Plan in the Craft chapter, drawn on its paper
+  (`recipes/`, `ledger/client/{CataloguePage,RecipesPage,PlanPage}`). Over a thing on any screen R, U and A open what
+  makes it, what it makes, and mark it; J opens the Catalogue and Escape goes back. A recipe is laid out, put on the Plan
+  or chosen as the way to make a thing from the marks in its margin. Other mods' recipes are read through JEI, which
+  shows nothing of its own.
 - **First-steps hints** are written into the Ledger's **Diary** by the day they were met (`hints/ExileHints`, data in
   `exile/hints/*.json`), beside the places found that day.
-  The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
+  The HUD shows only a quill mark; a hint about a diegetic process also stands in the world once (above). Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
   and so is the *why* behind a refusal the player meets again and again: fire a hint trigger beside the `Cue.no`
   (a craft below its skill, a Trading Post outside a Market Hall) and the Diary says it once.
 - **The HUD** (`ledger/client/LedgerClient`): skill ticker is icon plus bar; a red bookmark flutters when picks wait;

@@ -2,7 +2,7 @@
   "entity": "alexsmobs:skreecher",
   "kind": "monster",
   "act": 6,
-  "level": 60,
+  "level": 600,
   "habitat": [
     "minecraft:deep_dark"
   ],

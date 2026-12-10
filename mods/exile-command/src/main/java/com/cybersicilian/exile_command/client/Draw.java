@@ -24,8 +24,13 @@ final class Draw {
 
     /** A ring of dots on the ground round {@code center}. */
     static void ring(GuiGraphics g, int w, int h, Vec3 center, double radius, int color) {
-        for (int i = 0; i < 16; i++) {
-            double a = Math.PI * 2 * i / 16;
+        ring(g, w, h, center, radius, color, 16);
+    }
+
+    /** A ring of {@code dots} dots on the ground round {@code center} (more for a wide ring). */
+    static void ring(GuiGraphics g, int w, int h, Vec3 center, double radius, int color, int dots) {
+        for (int i = 0; i < dots; i++) {
+            double a = Math.PI * 2 * i / dots;
             double[] p = TacticalView.project(center.add(Math.cos(a) * radius, 0, Math.sin(a) * radius), w, h);
             if (p != null) g.fill((int) p[0] - 1, (int) p[1] - 1, (int) p[0] + 1, (int) p[1] + 1, color);
         }

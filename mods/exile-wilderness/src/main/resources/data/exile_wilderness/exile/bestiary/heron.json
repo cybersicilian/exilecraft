@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:heron",
+  "kind": "creature",
+  "act": 0,
+  "level": 40,
+  "habitat": [
+    "#minecraft:is_river",
+    "#c:is_swamp"
+  ],
+  "drops": "exile_wilderness:entities/heron",
+  "lore": "exile_bestiary.account.exile_wilderness.heron",
+  "behaviour": "exile_core.bestiary.exile_wilderness.heron.behaviour"
+}

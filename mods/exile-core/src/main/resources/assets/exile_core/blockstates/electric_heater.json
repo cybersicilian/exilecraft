@@ -1,19 +1,5 @@
 {
   "variants": {
-    "blaze=none": {
-      "model": "exile_core:block/electric_heater"
-    },
-    "blaze=smouldering": {
-      "model": "exile_core:block/electric_heater"
-    },
-    "blaze=fading": {
-      "model": "exile_core:block/electric_heater_heated"
-    },
-    "blaze=kindled": {
-      "model": "exile_core:block/electric_heater_heated"
-    },
-    "blaze=seething": {
-      "model": "exile_core:block/electric_heater_superheated"
-    }
+    "": {"model": "exile_core:block/electric_heater"}
   }
 }

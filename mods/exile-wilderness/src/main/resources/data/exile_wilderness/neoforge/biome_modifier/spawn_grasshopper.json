@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:spawns/grasshopper",
+  "spawners": [
+    {
+      "type": "exile_wilderness:grasshopper",
+      "weight": 10,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

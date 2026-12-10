@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "trailandtales_delight:block/crystal_sapling"
+    "layer0": "exile_core:item/crystal_crabapple_seed"
   }
 }

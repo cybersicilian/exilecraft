@@ -17,7 +17,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  * Structures held to one ring (#618, the bosses family's hook 2). Oceans and caves pass the ring filter, so a structure
  * that lives in them would start in every ring, by spawn too. One listed in data/exile_wilderness/rings/structures.json
  * (structure id to its minimum ring's name) may start only in a chunk whose cell lies in that ring or farther out.
- * Unlisted structures are untouched. /locate and explorer maps skip a refused spot (RingStructureCheckMixin, #763).
+ * Unlisted structures are untouched. The rule is registered with Exile Core's
+ * StructureVetoes, so generation, /locate, explorer maps and the world map all skip a refused spot (#763, #1683).
  */
 public final class RingStructures {
     static final ResourceLocation CONFIG = ExileWilderness.id("rings/structures.json");

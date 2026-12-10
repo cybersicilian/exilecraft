@@ -1,0 +1,14 @@
+# exile_core:iron_cauldron: fill with water, add wheat then apple, stir onto a draught, pump the bellows three times, bottle it
+# Written by tools/diegetics/gen_processes.py from processes.json; edit that, not this.
+gamemode creative @s
+execute if entity @s[y_rotation=-45..45] rotated 0 0 run function diegetics:process/setup/iron_cauldron
+execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:process/setup/iron_cauldron
+execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/iron_cauldron
+execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/iron_cauldron
+give @s minecraft:water_bucket
+give @s minecraft:wheat 2
+give @s minecraft:apple 2
+give @s exile_core:paddle
+give @s exile_core:bellows
+give @s minecraft:glass_bottle 4
+tellraw @s [{"text": "iron_cauldron: ", "color": "aqua"}, {"text": "fill with water, add wheat then apple, stir onto a draught, pump the bellows three times, bottle it", "color": "gray"}]

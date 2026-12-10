@@ -1,0 +1,7 @@
+{
+  "_comment": "Ian 2026-12-08: no spawners generate (#exile_core:never_generates), and cave spiders came only from mineshaft spawners. Inside a mineshaft's pieces they join the monsters that already spawn there (world/StructureSpawns adds; it never replaces the list). YUNG's Better Mineshafts replace vanilla's; an absent tag matches nothing.",
+  "spawns": [
+    { "structures": "#minecraft:mineshaft", "category": "monster", "entity": "minecraft:cave_spider", "weight": 100, "min_count": 1, "max_count": 3 },
+    { "structures": "#bettermineshafts:better_mineshafts", "category": "monster", "entity": "minecraft:cave_spider", "weight": 100, "min_count": 1, "max_count": 3 }
+  ]
+}

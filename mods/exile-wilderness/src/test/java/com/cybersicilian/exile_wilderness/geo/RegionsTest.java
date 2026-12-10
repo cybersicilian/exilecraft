@@ -107,6 +107,26 @@ class RegionsTest {
         assertEquals(RegionKind.VALE, classify(Ground.RIVER, 1, Ground.OPEN, 9, 70));
         assertEquals(RegionKind.WOOD, classify(Ground.WOOD, 6, Ground.OPEN, 4, 70));
         assertEquals(RegionKind.DOWNS, classify(Ground.OPEN, 10, Ground.OPEN, 0, 70));
+        // High ground is fells only where it is open: wooded, a forest; cut by a river, a vale.
+        assertEquals(RegionKind.WOOD, classify(Ground.WOOD, 6, Ground.OPEN, 4, 115));
+        assertEquals(RegionKind.VALE, classify(Ground.RIVER, 1, Ground.OPEN, 9, 115));
+    }
+
+    @Test
+    void reliefAloneIsHillsNotFells() {
+        // Rolling ground (60 blocks of rise and fall) that is not high: hills, where it used to be fells.
+        List<Sample> s = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            s.add(new Sample(i, 0, i % 2 == 0 ? 90 : 150, Ground.OPEN));
+        }
+        assertEquals(RegionKind.FELLS, RegionKind.classify(s, 63), "mean 120: high, open ground");
+        s.clear();
+        for (int i = 0; i < 10; i++) {
+            s.add(new Sample(i, 0, i == 0 ? 130 : 66, Ground.OPEN));
+        }
+        assertEquals(RegionKind.HILLS, RegionKind.classify(s, 63));
+        s.replaceAll(x -> new Sample(x.x(), x.z(), x.height(), x.x() < 5 ? Ground.WOOD : Ground.OPEN));
+        assertEquals(RegionKind.WOOD, RegionKind.classify(s, 63), "cover is what you see");
     }
 
     private static RegionKind classify(Ground a, int na, Ground b, int nb, int height) {

@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:crimsite",
+      "required": false
+    },
+    {
+      "id": "create:cut_crimsite",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_crimsite",
+      "required": false
+    },
+    {
+      "id": "create:cut_crimsite_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_crimsite_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_crimsite",
+      "required": false
+    },
+    {
+      "id": "create:crimsite_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:crimsite_tiles",
+      "required": false
+    }
+  ]
+}

@@ -144,8 +144,8 @@ public final class HandGrid {
 
     /** The menu closed: the grid's things go back to you, or fall if you're gone (vanilla's clearContainer). */
     public void removed(Player p) {
+        if (p.level().isClientSide) return;   // the screen may come back (the Ledger closing): the result is the server's to clear
         result.clearContent();
-        if (p.level().isClientSide) return;
         boolean gone = !p.isAlive() || p instanceof ServerPlayer sp && sp.hasDisconnected();
         for (int i = 0; i < craft.getContainerSize(); i++) {
             ItemStack stack = craft.removeItemNoUpdate(i);

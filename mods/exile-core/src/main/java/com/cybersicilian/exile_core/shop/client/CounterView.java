@@ -20,20 +20,22 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The counter strip of the shop window: a header ("Counter", the credit its goods are worth, Sell and Return) over
+ * The counter strip of the shop window: a header ("Counter", the credit its goods are worth, Give, Sell and Return) over
  * nine slots, plus what the window learns from the server's quotes: slot tints (market goods gold, goods the
- * merchant buys green, counter goods nobody buys red) and the slot tooltips that say what a stack sells for here.
+ * merchant buys green, counter goods nobody buys red, and stolen goods red with a red hand wherever they are) and the
+ * slot tooltips that say what a stack sells for here, or why it won't sell.
  * The counter's slots themselves are ordinary menu slots, so clicks, drags and number keys work on them as on any
  * container.
  */
 final class CounterView {
     /** Height of the strip: header row and slot row. */
     static final int H = 34, HEADER = 12;
-    static final int SELL_W = 26, RETURN_W = 38, BUTTON_H = 11;
+    static final int GIVE_W = 26, SELL_W = 26, RETURN_W = 38, BUTTON_H = 11;
     static final int MARKET = 0xFFC9A848, BUYS = ShopDraw.WANTED, WONT = 0xFFA06060;
     static final int GOLD = 0xFFFFD75E, GREEN = 0xFF7EFC20;
 
-    enum Button { NONE, SELL, RETURN }
+    /** Give donates the counter's goods (#2508, #2514): regard, never coin; only where the merchant would buy them. */
+    enum Button { NONE, GIVE, SELL, RETURN }
 
     private final MerchantMenu menu;
     private int lastHash;
@@ -75,13 +77,22 @@ final class CounterView {
         return c;
     }
 
-    /** A quoted slot's background: gold for a market good, green for goods sold here, red for counter junk. */
+    /** A quoted slot's background: gold for a market good, green for goods sold here, red for stolen goods and junk. */
     int tint(Slot s) {
         if (!s.hasItem()) return ShopDraw.SLOT;
         byte k = quotes().kindAt(s.index);
         if (k == CounterTrade.MARKET) return MARKET;
         if (k == CounterTrade.BUYS) return BUYS;
-        return ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+        return k == CounterTrade.MARKED || ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+    }
+
+    /** The red hand on each slot whose goods this merchant turns away for their owner's mark; drawn over the items. */
+    void marks(GuiGraphics g, int first, int end) {
+        CounterTrade.Quotes q = quotes();
+        for (int i = first; i < end && i < menu.slots.size(); i++) {
+            Slot s = menu.slots.get(i);
+            if (s.hasItem() && q.kindAt(i) == CounterTrade.MARKED) ShopDraw.redHand(g, s.x + 11, s.y - 1);
+        }
     }
 
     /** The header row at (x, y): label and credit on the left, the two buttons on the right. */
@@ -92,6 +103,7 @@ final class CounterView {
         if (credit > 0) IconLine.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
         boolean live = !empty();
         Button over = buttonAt(mouseX, mouseY, x, y, w);
+        button(g, font, Component.translatable("exile_core.shop.give"), giveX(x, w), y, GIVE_W, live && credit > 0, over == Button.GIVE);
         button(g, font, Component.translatable("exile_core.shop.sell"), sellX(x, w), y, SELL_W, live && credit > 0, over == Button.SELL);
         button(g, font, Component.translatable("exile_core.shop.return"), returnX(x, w), y, RETURN_W, live, over == Button.RETURN);
     }
@@ -105,8 +117,11 @@ final class CounterView {
 
     static int sellX(int x, int w) { return returnX(x, w) - 2 - SELL_W; }
 
+    static int giveX(int x, int w) { return sellX(x, w) - 2 - GIVE_W; }
+
     Button buttonAt(double mx, double my, int x, int y, int w) {
         if (my < y || my >= y + BUTTON_H) return Button.NONE;
+        if (mx >= giveX(x, w) && mx < giveX(x, w) + GIVE_W) return Button.GIVE;
         if (mx >= sellX(x, w) && mx < sellX(x, w) + SELL_W) return Button.SELL;
         if (mx >= returnX(x, w) && mx < returnX(x, w) + RETURN_W) return Button.RETURN;
         return Button.NONE;
@@ -116,7 +131,7 @@ final class CounterView {
     static List<Component> help() {
         List<Component> out = new ArrayList<>();
         out.add(Component.translatable("exile_core.shop.counter"));
-        for (String k : new String[] {"counter_help", "move_hint", "sell_now_hint", "barter_hint"}) {
+        for (String k : new String[] {"counter_help", "move_hint", "sell_now_hint", "barter_hint", "give_hint"}) {
             out.add(Component.translatable("exile_core.shop." + k).withStyle(ChatFormatting.GRAY));
         }
         return out;
@@ -131,6 +146,11 @@ final class CounterView {
         CounterTrade.Quotes q = quotes();
         byte kind = q.kindAt(s.index);
         boolean onCounter = ShopCounter.isCounter(s.index);
+        if (kind == CounterTrade.MARKED) {
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen").withStyle(ChatFormatting.RED)));
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen_fence").withStyle(ChatFormatting.GRAY)));
+            return out;
+        }
         if (kind == CounterTrade.NONE && !onCounter) return out; // an ordinary inventory item: its own tooltip only
         if (kind == CounterTrade.NONE) {
             out.add(Either.left(Component.translatable("exile_core.shop.wont_buy").withStyle(ChatFormatting.RED)));

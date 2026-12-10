@@ -2,7 +2,7 @@
   "entity": "aether:whirlwind",
   "kind": "monster",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "aether:skyroot_forest",
     "aether:skyroot_woodland",

@@ -159,7 +159,7 @@ public final class RampGameTest {
     }
 
     /**
-     * The viewer displays (EMI's pages, #398): one per stairs item, unique ids, each two of its stairs making exactly
+     * The viewer displays (the recipe pages, #398): one per stairs item, unique ids, each two of its stairs making exactly
      * the ramp shown; and the recipe lists two stairs ingredients for crafters that fill grids from storage.
      */
     @GameTest(template = "empty")

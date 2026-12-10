@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -63,7 +64,9 @@ public final class FolkRules {
 
     /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's body, #454). */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r, boolean female) {
-        Folk f = new Folk(id, town, book.names.name(Sex.of(female), r));
+        com.cybersicilian.exile.rules.names.Peoples.Named n = book.names.named(Sex.of(female), r, java.util.Map.of());
+        Folk f = new Folk(id, town, n.name());
+        f.family = n.family();
         List<Trait> pool = new ArrayList<>(book.all());
         int want = 2 + r.nextInt(2);
         while (f.traits.size() < want && !pool.isEmpty()) {
@@ -350,11 +353,33 @@ public final class FolkRules {
     /** What is on their mind: {@code key} picks the line ("looming.walk_out", "memory.gift", "need.food", "content"). */
     public record Thought(String key, String detail) {}
 
+    /** What is on their mind for anyone to read (the Census Board): their strongest memory, whoever it is about. */
     public static Thought onMind(Folk f, Needs n, long day) {
+        return onMind(f, n, day, f.strongest(day));
+    }
+
+    /**
+     * What they say to one character's face (#1900): a memory about another player's character (their gift, courting,
+     * wedding) is not said to this one, and a memory about the asker comes before any other.
+     *
+     * @param asker the character talking to them
+     * @param isPlayer whether an id is a player's character rather than a townsperson
+     */
+    public static Thought onMind(Folk f, Needs n, long day, UUID asker, java.util.function.Predicate<UUID> isPlayer) {
+        Comparator<Memory> strength = Comparator.comparingDouble(m -> Math.abs(m.strength(day)));
+        List<Memory> mine = f.memories().stream().filter(m -> !m.faded(day) && Math.abs(m.strength(day)) >= SAID)
+                .filter(m -> m.about() == null || m.about().equals(asker) || !isPlayer.test(m.about())).toList();
+        Optional<Memory> theirs = mine.stream().filter(m -> asker.equals(m.about())).max(strength);
+        return onMind(f, n, day, theirs.isPresent() ? theirs : mine.stream().max(strength));
+    }
+
+    /** How strong a memory must be, either way, before they mention it. */
+    private static final double SAID = 3;
+
+    private static Thought onMind(Folk f, Needs n, long day, Optional<Memory> m) {
         Optional<Thought> brink = Breaks.said(f);
         if (brink.isPresent()) return brink.get();
-        Optional<Memory> m = f.strongest(day);
-        if (m.isPresent() && Math.abs(m.get().strength(day)) >= 3) {
+        if (m.isPresent() && Math.abs(m.get().strength(day)) >= SAID) {
             return new Thought("memory." + m.get().kind(), m.get().detail());
         }
         if (f.sulking(day)) return new Thought("sulking", "");
@@ -375,6 +400,24 @@ public final class FolkRules {
         if (before.isPresent() && before.get().day() == day) return false;
         f.remember(new Memory("gift", 5, day, 7, player, what), day);
         return true;
+    }
+
+    // --- the market and raids ---
+
+    /** Below this share of their wants met at the day's market, a person who wanted things was turned away there. */
+    public static final double REFUSED_BELOW = 1.0 / 3;
+
+    /**
+     * A day at the market (Commons {@code TownWants}): someone who wanted things and got under a third of them, priced
+     * out or the stalls empty, remembers being turned away (#1905). Needs never count: the town covers those.
+     */
+    public static void marketDay(Folk f, Provisioning.Content c, long day) {
+        if (c != null && c.hasWants() && c.wants() < REFUSED_BELOW) f.remember(new Memory("refused_market", -4, day, 4), day);
+    }
+
+    /** A raid on their town has ended: everyone in it remembers the night (#1905). */
+    public static void raided(Collection<Folk> town, long day) {
+        for (Folk f : town) f.remember(new Memory("raid", -6, day, 10), day);
     }
 
     // --- the dead ---

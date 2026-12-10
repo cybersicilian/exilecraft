@@ -1,5 +1,14 @@
 package com.cybersicilian.exile_core.multiblock.storehouse;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
+import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlock;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
 import com.mojang.serialization.MapCodec;
@@ -9,11 +18,31 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The storehouse's controller: set into the wall of a storehouse built to {@code data/exile_core/exile/multiblocks/storehouse.json}. */
+/**
+ * The storehouse's controller: set into the wall of a storehouse built to {@code data/exile_core/exile/multiblocks/storehouse.json}.
+ * A tally desk: its abacus beads slide over as the stores fill, its tags hang out once the storehouse stands, and using it
+ * rings its bell while it counts the walls again.
+ */
 public final class StorehouseControllerBlock extends MultiblockControllerBlock {
     public static final MapCodec<StorehouseControllerBlock> CODEC = simpleCodec(StorehouseControllerBlock::new);
 
+    private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(box(0, 0, 0, 16, 8, 16), box(0, 8, 7, 16, 16, 16)));
+
     public StorehouseControllerBlock(Properties props) { super(props); }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return SHAPES[state.getValue(FACING).get2DDataValue()];
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) { return Shapes.block(); }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof StorehouseControllerBlockEntity be) be.ring();
+        return super.useWithoutItem(state, level, pos, player, hit);
+    }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }

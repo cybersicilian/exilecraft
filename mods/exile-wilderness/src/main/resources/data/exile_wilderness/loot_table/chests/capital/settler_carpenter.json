@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/joinery_act1",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/tack_act1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/light_act1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/parts_act1",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 2,
+            "max": 6
+          }
+        }
+      ],
+      "name": "exile_coins"
+    }
+  ]
+}

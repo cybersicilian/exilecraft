@@ -10,93 +10,73 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         },
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_beachparty"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_caribbean_beach"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_pridelands"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:music_disc_vocalista"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:music_disc_wild_veins"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -215,16 +195,17 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:beach_ball"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -239,9 +220,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1
         }
       ],
@@ -286,94 +266,52 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_beachparty"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_caribbean_beach"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:music_disc_pridelands"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:music_disc_vocalista"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "beachparty:music_disc_wild_veins"
+          ]
         },
         {
           "type": "minecraft:tag",
@@ -390,6 +328,30 @@
         {
           "type": "minecraft:tag",
           "name": "c:ingots/tin",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -405,18 +367,6 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/brass",
-          "expand": true,
-          "weight": 1
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/iron",
-          "expand": true,
-          "weight": 1
-        },
-        {
-          "type": "minecraft:tag",
           "name": "c:ingots/zinc",
           "expand": true,
           "weight": 1
@@ -460,6 +410,18 @@
         {
           "type": "minecraft:tag",
           "name": "c:ingots/iron",
+          "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
           "expand": true,
           "weight": 1
         },
@@ -479,9 +441,10 @@
           "name": "beachparty:palm_sprout"
         },
         {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:radio"
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true,
+          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -496,12 +459,13 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
-          "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:beach_ball"
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
+          "expand": true,
+          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -776,7 +740,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",
@@ -1080,7 +1044,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",
@@ -1409,7 +1373,7 @@
               }
             }
           ],
-          "name": "beachparty:coconut"
+          "name": "crabbersdelight:coconut"
         },
         {
           "type": "minecraft:item",

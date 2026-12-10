@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -11,13 +11,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Hollow's arena seal (#183), the seal BossArena will carry (#560): a Resonance wall, a vertical cylinder around
  * where the fight began, that nobody inside can leave until the fight ends. It forms when the boss first takes a
  * player as its target, and every player inside it is sealed in, including anyone who walks in later. Fair from
  * the player's side: the wall shows as a ring of motes on the stretch near each sealed player, so nobody meets it
- * unseen; walking into it pushes you back in with a chime; leaving by pearl or Recall puts you back on its inside
+ * unseen (Hollow's own {@code wall} particle, the same in every boss's arena and seen at any particle setting);
+ * walking into it pushes you back in with a chime; leaving by pearl or Recall puts you back on its inside
  * edge. Death lets you go (you wake in your pod and may walk back in). When no sealed player is left inside, the
  * wall drops. The seal keeps no save data: after a reload it forms again on the boss's next target.
  */
@@ -29,12 +31,39 @@ public final class ArenaSeal {
     /** The wall is drawn this far along its edge either side of each sealed player. */
     private static final double DRAW_REACH = 10.0;
 
-    private final double radius;
+    private double radius;
     private Vec3 centre;
+    /** Where the wall will stand when it seals, if the boss has an arena of its own (#2655); else where the boss is. */
+    private @Nullable Vec3 anchor;
     private final Set<UUID> sealedIn = new HashSet<>();
 
     public ArenaSeal(double radius) {
         this.radius = radius;
+    }
+
+    /**
+     * Sets the wall's radius for a boss whose ground is sized when it rises (the Ooze Regent's curtain stands at its
+     * rim + 1, #2650). The constructor's figure holds until then.
+     */
+    public void setRadius(double radius) {
+        this.radius = radius;
+    }
+
+    public double radius() {
+        return radius;
+    }
+
+    /**
+     * Stands the wall round {@code at} when it seals, not round where the boss happens to be when it first takes a
+     * target (the Ooze Regent's curtain rings its pool, #2655). Null goes back to the boss's position.
+     */
+    public void anchorAt(@Nullable Vec3 at) {
+        this.anchor = at;
+    }
+
+    /** Where the wall stands (its centre), or null while it is open. */
+    public @Nullable Vec3 centre() {
+        return centre;
     }
 
     public boolean sealed() {
@@ -61,7 +90,7 @@ public final class ArenaSeal {
             if (!(boss.getTarget() instanceof Player)) {
                 return;
             }
-            centre = boss.position();
+            centre = anchor != null ? anchor : boss.position();
         }
         if (boss.tickCount % CHECK_EVERY != 0 || !(boss.level() instanceof ServerLevel level)) {
             return;
@@ -119,11 +148,12 @@ public final class ArenaSeal {
     private void draw(ServerLevel level, ServerPlayer p) {
         double toward = Math.atan2(p.getZ() - centre.z, p.getX() - centre.x);
         double span = DRAW_REACH / radius;
+        var wall = BossParticles.of("hollow").get("wall");
         for (double a = toward - span; a <= toward + span; a += 1.5 / radius) {
             double x = centre.x + Math.cos(a) * radius;
             double z = centre.z + Math.sin(a) * radius;
             for (int h = 0; h < 3; h++) {
-                level.sendParticles(ParticleTypes.END_ROD, x, p.getY() + h * 1.2, z, 1, 0, 0.2, 0, 0);
+                level.sendParticles(wall, x, p.getY() + h * 1.2, z, 1, 0, 0.2, 0, 0);
             }
         }
     }

@@ -12,7 +12,12 @@ package com.cybersicilian.exile.rules.sky;
  * sun's hour angle there follows vanilla's time-of-day curve at that local time, which lingers round noon so days run
  * long. So at an equinox every place on the equator has vanilla's day exactly, at its own local time, and on the
  * prime meridian (due south of the Foundry) the world clock is the local time: the sun, the light and every darkness
- * rule there are vanilla's, tick for tick. The curve fades to a steady turn toward the poles ({@link #hourAngle}).
+ * rule there are vanilla's, tick for tick. The curve fades to a steady turn toward the sky's poles ({@link #hourAngle}).
+ *
+ * <p><b>More day than night.</b> The sky's pole is turned off the Foundry, more the nearer a place is to it
+ * ({@link #place}), so the Foundry has a day of its own on the prime meridian's clock; the sun shows part of its
+ * seasonal climb and leans toward each place ({@link #declination}), so no place's nights outlast its days. On the
+ * equator none of it applies.
  *
  * <p><b>The sky frame</b> ({@link View#sky}) is the one every renderer turns by. It is vanilla's (and CelesTech's)
  * celestial frame: the sun sits on its +y axis, a body at right ascension {@code ra} and declination {@code dec} sits
@@ -49,7 +54,7 @@ public final class Sky {
      * Angles are radians.
      */
     public record Moment(double dayTime, double sunLongitude, double sunRightAscension, double sunDeclination,
-                         double obliquity, double moonElongation, double moonLatitude) {
+                         double obliquity, double moonElongation, double moonLatitude, SkyCalibration calibration) {
     }
 
     public static Moment at(SkyCalibration c, double dayTime, double dayOfYear) {
@@ -61,7 +66,7 @@ public final class Sky {
         double elongation = Math.PI + TAU * (dayTime / DAY - 0.75) / c.synodicMonth();
         double beta = Math.asin(Math.sin(Math.toRadians(c.moonInclination()))
                 * Math.sin(ls + elongation - Math.toRadians(c.moonNode())));
-        return new Moment(dayTime, ls, ra, dec, eps, elongation, beta);
+        return new Moment(dayTime, ls, ra, dec, eps, elongation, beta, c);
     }
 
     /**
@@ -70,8 +75,8 @@ public final class Sky {
      * @param sky       sky frame to world (see the class note); renderers turn the sun, moon and stars by it
      * @param sun       unit direction to the sun
      * @param moon      unit direction to the moon
-     * @param pole      unit direction to the celestial north pole, the spin axis toward the Foundry: the point the
-     *                  stars wheel round, as high as the place's latitude
+     * @param pole      unit direction to the celestial north pole, the spin axis as this place sees it: the point the
+     *                  stars wheel round, as high as the place's sky latitude ({@link #place})
      * @param timeOfDay the vanilla time of day whose sun stands as high as this one, on the same side of noon: what
      *                  vanilla's colours, light and darkness read
      */
@@ -82,9 +87,48 @@ public final class Sky {
     }
 
     /**
+     * Where a place stands under the sky, in radians: its latitude and longitude from a spin axis turned {@code turn}
+     * off the Foundry toward the far side's meridian (so the Foundry stands on the prime meridian's side of it). The
+     * turn is {@code poleTurn} times the sine of the latitude: none on the equator, all of it at the Foundry, the other
+     * way round in the south. Every sky that has time zones has a still point in each half where they meet; the turn
+     * moves them from the Foundry and the Rising to the far side's meridian, about 51° north and south.
+     */
+    record Place(double latitude, double longitude, double turn) {
+    }
+
+    static Place place(SkyCalibration c, double phi, double lambda) {
+        double sp = Math.sin(phi), cp = Math.cos(phi), turn = Math.toRadians(c.poleTurn()) * sp;
+        double x = cp * Math.cos(lambda), st = Math.sin(turn), ct = Math.cos(turn);
+        double z = sp * ct - x * st;
+        return new Place(Math.asin(Math.max(-1, Math.min(1, z))), Math.atan2(cp * Math.sin(lambda), x * ct + sp * st), turn);
+    }
+
+    /** Planet to world for an observer at a place, under the spin axis the place sees. */
+    private static Rotation underSky(Place p, double phi, double lambda) {
+        return observer(phi, lambda).times(Rotation.about(new Dir(0, 1, 0), -p.turn()));
+    }
+
+    /** Unit direction to the celestial north pole at a place (degrees): {@link View#pole}, the same at every moment. */
+    public static Dir pole(SkyCalibration c, double latitude, double longitude) {
+        double phi = Math.toRadians(latitude), lambda = Math.toRadians(longitude);
+        return underSky(place(c, phi, lambda), phi, lambda).apply(0, 0, 1);
+    }
+
+    /** The sun's declination as a place sees it: part of its seasonal climb, leaning toward the place. */
+    static double declination(Moment m, Place p) {
+        SkyCalibration c = m.calibration();
+        return c.sunSwing() * m.sunDeclination() + Math.toRadians(c.sunLean()) * Math.sin(p.latitude());
+    }
+
+    /** The sun's hour angle (radians) at a place. */
+    private static double hour(Moment m, Place p) {
+        return TAU * hourAngle(m.dayTime() + DAY * p.longitude() / TAU, Math.cos(p.latitude()));
+    }
+
+    /**
      * The sun's hour angle (turns, 0 at noon) at a local time. Vanilla's curve at full {@code weight}; a steady turn at
-     * none. The weight is the cosine of the latitude: the curve is in local time, which loses its meaning toward the
-     * poles, where every meridian meets and an uneven turn would set the sky at a different angle down each one.
+     * none. The weight is the cosine of the sky latitude: the curve is in local time, which loses its meaning toward the
+     * sky's poles, where every meridian meets and an uneven turn would set the sky at a different angle down each one.
      */
     static double hourAngle(double localTime, double weight) {
         double steady = frac(localTime / DAY - 0.25);
@@ -94,10 +138,14 @@ public final class Sky {
     /** The sky at a latitude and longitude (degrees, as {@code world.Geo} gives them). */
     public static View view(Moment m, double latitude, double longitude) {
         double phi = Math.toRadians(latitude), lambda = Math.toRadians(longitude);
-        double hour = TAU * hourAngle(m.dayTime() + DAY * longitude / 360.0, Math.cos(phi));
-        Rotation planet = observer(phi, lambda);
+        Place p = place(m.calibration(), phi, lambda);
+        double hour = hour(m, p), ra = m.sunRightAscension();
+        Rotation planet = underSky(p, phi, lambda);
+        // The whole frame turns up or down the sun's hour circle to the declination this place sees.
+        Rotation climb = Rotation.about(new Dir(Math.sin(ra), -Math.cos(ra), 0), declination(m, p) - m.sunDeclination());
         Rotation sky = planet
-                .times(Rotation.aboutZ(-(hour - lambda + m.sunRightAscension())))
+                .times(Rotation.aboutZ(-(hour - p.longitude() + ra)))
+                .times(climb)
                 .times(frame(m.sunLongitude(), m.obliquity()));
         Dir sun = sky.apply(0, 1, 0);
         return new View(sky, sun, sky.apply(moonInFrame(m)), planet.apply(0, 0, 1),
@@ -113,9 +161,8 @@ public final class Sky {
      * reads for light, darkness and sleep. The sun's height is {@code sin φ sin δ + cos φ cos δ cos H}.
      */
     public static double timeOfDay(Moment m, double latitude, double longitude) {
-        double phi = Math.toRadians(latitude);
-        double hour = TAU * hourAngle(m.dayTime() + DAY * longitude / 360.0, Math.cos(phi));
-        double dec = m.sunDeclination();
+        Place p = place(m.calibration(), Math.toRadians(latitude), Math.toRadians(longitude));
+        double phi = p.latitude(), hour = hour(m, p), dec = declination(m, p);
         double sin = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(hour);
         return timeOfDay(sin, Math.sin(hour) < 0);
     }
@@ -196,6 +243,25 @@ public final class Sky {
             lo = at;
         }
         return -1;
+    }
+
+    /**
+     * Ticks from now until the place's deepest night within {@code within} ticks: the moment its sun stands lowest, to
+     * the nearest {@code 50} ticks. -1 if the sun never sets far enough to make it night there (a polar day, or the
+     * long-day latitudes in their summer). For an operator's "bring the night" (a boss called by command, #2695).
+     */
+    public static long ticksToMidnight(SkyCalibration c, double dayTime, double dayOfYear, double latitude,
+                                       double longitude, long within) {
+        long step = 50, best = -1;
+        double lowest = Double.MAX_VALUE;
+        for (long t = 0; t <= within; t += step) {
+            double sin = Math.cos(TAU * timeOfDay(at(c, dayTime + t, dayOfYear + t / DAY), latitude, longitude));
+            if (sin < lowest) {
+                lowest = sin;
+                best = t;
+            }
+        }
+        return best >= 0 && !isDay(skyDarken(lowest, 0, 0)) ? best : -1;
     }
 
     private static boolean awake(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {

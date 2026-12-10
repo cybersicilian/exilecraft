@@ -31,13 +31,13 @@
     "grindstone": [{"block": "minecraft:grindstone", "fallback": true}],
     "lens_bench": [{"block": "minecraft:stonecutter", "fallback": true}],
     "lectern": [{"block": "minecraft:lectern", "fallback": true}],
-    "telescope": ["furniture:telescope", {"block": "minecraft:lightning_rod", "fallback": true}],
-    "instrument": ["dustydecorations:vintage_globe", "supplementaries:hourglass", "dustydecorations:globe", {"block": "minecraft:cartography_table", "fallback": true}],
+    "telescope": ["furniture:telescope", {"block": "minecraft:lightning_rod", "state": {"facing": "up"}, "fallback": true}],
+    "instrument": ["dustydecorations:vintage_globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, "dustydecorations:globe", {"block": "minecraft:cartography_table", "fallback": true}],
     "orrery": ["dustydecorations:vintage_globe", {"block": "minecraft:copper_bulb", "fallback": true}],
     "gears": ["create:large_cogwheel", "create:cogwheel", {"block": "minecraft:grindstone", "fallback": true}],
     "chain": [{"block": "minecraft:chain", "fallback": true}],
     "clock": ["supplementaries:clock_block", {"block": "minecraft:air", "fallback": true}],
-    "crystal": [{"block": "minecraft:amethyst_cluster", "fallback": true}],
+    "crystal": [{"block": "minecraft:amethyst_cluster", "state": {"facing": "up"}, "fallback": true}],
     "lens": [{"block": "minecraft:tinted_glass", "fallback": true}],
     "altar": [{"block": "minecraft:chiseled_quartz_block", "fallback": true}],
     "statue": ["supplementaries:statue", {"block": "minecraft:chiseled_quartz_block", "fallback": true}],
@@ -56,6 +56,6 @@
     "bell": [{"block": "minecraft:bell", "state": {"attachment": "floor"}, "fallback": true}],
     "coffin": ["exile_legends:coffin", {"block": "minecraft:smooth_quartz_slab", "fallback": true}],
     "headstone": ["exile_legends:headstone", {"block": "minecraft:quartz_pillar", "fallback": true}],
-    "notice_board": ["supplementaries:blackboard", "supplementaries:notice_board", {"block": "minecraft:lectern", "fallback": true}]
+    "notice_board": ["supplementaries:blackboard", "exile_legends:notice_board", {"block": "minecraft:lectern", "fallback": true}]
   }
 }

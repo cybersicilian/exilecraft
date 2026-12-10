@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/starsteel"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/single_use/ingot"
+  },
+  "cast_consumed": true,
+  "cooling_time": 75,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_starsteel"
+  },
+  "result": {
+    "tag": "c:ingots/starsteel"
+  }
+}

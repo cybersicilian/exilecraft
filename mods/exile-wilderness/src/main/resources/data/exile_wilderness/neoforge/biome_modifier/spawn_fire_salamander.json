@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:spawns/fire_salamander",
+  "spawners": [
+    {
+      "type": "exile_wilderness:fire_salamander",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

@@ -63,7 +63,7 @@ configurations {
 }
 
 repositories {
-    // Modrinth's maven, for EMI (the pack's recipe viewer).
+    // Modrinth's maven, for JEI.
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
@@ -72,9 +72,9 @@ repositories {
 
 dependencies {
     // Ramps stand alone: no other Exile mod is needed.
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To, as pack/mods/emi.pw.toml pins): optional, only
-    // compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl, as pack/mods/jei.pw.toml pins): optional, only
+    // compat/RampJeiPlugin names its classes, and JEI finds the plugin by its @JeiPlugin. The pack's Ledger reads it.
+    compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
     // Dev only: ./gradlew runClient -PlensTour=ramps makes a fresh world, runs tours/ramps.json with Exile Lens and
     // quits (run `./gradlew jar` in mods/exile-lens first); screenshots land in run/screenshots/.
     if (project.findProperty('lensTour')) {

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.inventory.client.InventoryControls;
+import com.cybersicilian.exile_core.ledger.client.LedgerButton;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -19,6 +20,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen;
@@ -29,7 +31,7 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  * order of Exile's inventory, the body first, then what you carry.
  *
  * <ul>
- *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the offhand, centred
+ *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the Ledger's button over it, the offhand, centred
  *       over your rows (so a wide, 12-column backpack keeps it in line), and left of it the accessories, in one frame
  *       of Sophisticated's upgrade-column kind, four places to a column, each with its eye in a gutter on its left.
  *       Right of the panel, the vanity strip beside the armour rows, each look with its dye ({@link #looks}); the
@@ -37,15 +39,17 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  *       band's free row, under the arrow and the result.
  *   <li>Under a brass rule, the backpack as Sophisticated has it: its title line (sort, search), its storage, its
  *       settings tabs, and on the left its upgrade column.
- *   <li>Your rows and the hotbar. The sort control stands where Sophisticated writes "Inventory", at the head of the
+ *   <li>Your open rows and the hotbar; the panel closes up over the rows not open ({@link #cut}), and the head line says
+ *       how they open. The sort control stands where Sophisticated writes "Inventory", at the head of the
  *       rows it sorts; Sophisticated's transfer buttons stay at the line's right end.
  * </ul>
  *
  * <p>Sophisticated lays everything out from {@code topPos}, so the band is added above it: {@code topPos} is the
  * backpack's top, {@code topPos - BAND} the screen's, the panel is drawn over both, and {@link #init} centres the two
- * together. What pins to the inventory's top asks {@code InventoryViews.top}. Sophisticated works out how many storage
- * rows fit from the window's height; {@code StorageScreenBandMixin} takes the band off that height first. What you
- * don't have yet is blocked out ({@link BlockedSlot}) and says how it opens when you point at it.
+ * together. Sophisticated counts its storage rows from {@code imageHeight}, so that stays whole and {@link #getYSize} is
+ * what shows. What pins to the inventory's top asks {@code InventoryViews.top}. Sophisticated works out how many storage
+ * rows fit from the window's height; {@code StorageScreenBandMixin} takes the band off that height first. Grid cells and
+ * accessory places you don't have yet are blocked out ({@link BlockedSlot}) and say how they open when you point at them.
  */
 public final class PackInventoryScreen extends BackpackScreen {
     /** The body's band above the backpack's top: the panel's edge, four armour rows, the rule. */
@@ -59,6 +63,11 @@ public final class PackInventoryScreen extends BackpackScreen {
     private static final int PITCH = SLOT + GUTTER;
     private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/gui/container/inventory.png");
 
+    /** Sophisticated's line over your rows: from its label's y to the first row's wells. */
+    private static final int LABEL_TO_WELLS = 11;
+    /** The cut the screen was last laid out with. */
+    private int laidCut;
+
     public PackInventoryScreen(PackInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
     }
@@ -66,17 +75,55 @@ public final class PackInventoryScreen extends BackpackScreen {
     /** Sophisticated's own controls stay; the inventory's join them ({@link InventoryControls}). */
     @Override
     protected void init() {
-        height += BAND;   // centres the band and the backpack together: Sophisticated lays out from topPos
+        laidCut = cut();
+        int taller = BAND + laidCut;   // centres the band and what shows of the backpack together: Sophisticated lays out from topPos
+        height += taller;
         try {
             super.init();
         } finally {
-            height -= BAND;
+            height -= taller;
         }
         addRenderableWidget(InventoryControls.sort(leftPos + inventoryLabelX, topPos + inventoryLabelY - 2));
+        addRenderableWidget(new LedgerButton(leftPos + bandX() + LEDGER_X, topPos + bandY() - CRAFT_Y + LEDGER_Y));
         PackInventoryMenu m = pack();
         addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT + 1 + InventoryControls.UNDER_ARROW,
                 topPos + bandY() + (HandGrid.SIZE - 1) * SLOT + 3, m, m));
     }
+
+    /** Your own main rows not open yet. */
+    private int closedRows() {
+        int own = getMenu().getNumberOfStorageInventorySlots(), closed = 0;
+        for (int r = 0; r < OWN_ROWS; r++) if (!getMenu().getSlot(own + r * 9).isActive()) closed++;
+        return closed;
+    }
+
+    /** Pixels your closed rows take off the panel. Called from the super constructor too, so never through a field. */
+    public int cut() { return closedRows() * SLOT; }
+
+    /** What shows of Sophisticated's panel. */
+    @Override
+    public int getYSize() { return imageHeight - cut(); }
+
+    /** A pocket perk opened a row: the panel grows. */
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (laidCut != cut()) resize(minecraft, width, height);
+    }
+
+    /** Sophisticated's rows, moved up over the closed ones (the top ones; those go off the screen). */
+    @Override
+    protected void updatePlayerSlotsPositions() {
+        super.updatePlayerSlotsPositions();
+        int own = getMenu().getNumberOfStorageInventorySlots(), cut = cut();
+        for (int i = own; i < own + 36; i++) {
+            Slot slot = getMenu().getSlot(i);
+            if (slot.isActive()) place(slot, slot.x, slot.y - cut);
+            else place(slot, OFF_SCREEN, slot.y);
+        }
+    }
+
+    private static final int OFF_SCREEN = -2000;
 
     /** Called from the super constructor too, so never through a field. */
     private PackInventoryMenu pack() { return (PackInventoryMenu) getMenu(); }
@@ -124,11 +171,12 @@ public final class PackInventoryScreen extends BackpackScreen {
         for (Slot s : m.vanity()) place(s, looks.x(s), looks.y(s));
     }
 
-    /** The vanity: the body places and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
+    /** The vanity: the body places, those beside them and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
     private VanityLayout looks() {
         VanityLayout strip = VanityLayout.strip(imageWidth, bandY());
         int cape = bandX() + RESULT_X - SLOT;
-        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT);
+        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT, strip.sideX(),
+                strip.sideDyeX());
     }
 
     /** The vanity strip right of the panel, in screen pixels: the four body rows, the band's height. */
@@ -181,15 +229,30 @@ public final class PackInventoryScreen extends BackpackScreen {
         g.blit(GuiHelper.GUI_CONTROLS, x + w - right, y, FRAME_STRETCH + 1, v, right, h, 256, 256);
     }
 
-    /** Sophisticated's panel, drawn from the band's top so the body and the backpack are one piece. */
+    /**
+     * Sophisticated's panel, drawn from the band's top so the body and the backpack are one piece, and closed up over
+     * your closed rows: all above them, then all below them moved up.
+     */
     @Override
     public void drawInventoryBg(GuiGraphics g, int x, int y, ResourceLocation texture) {
+        int top = topPos - BAND, cut = cut(), seam = topPos + inventoryLabelY + LABEL_TO_WELLS, bottom = topPos + getYSize();
         imageHeight += BAND;
         try {
-            super.drawInventoryBg(g, leftPos, topPos - BAND, texture);
+            g.enableScissor(leftPos, top, leftPos + imageWidth, seam);
+            super.drawInventoryBg(g, leftPos, top, texture);
+            g.disableScissor();
+            g.enableScissor(leftPos, seam, leftPos + imageWidth, bottom);
+            super.drawInventoryBg(g, leftPos, top - cut, texture);
+            g.disableScissor();
         } finally {
             imageHeight -= BAND;
         }
+    }
+
+    /** The storage's wells, from where the backpack is: Sophisticated works its top out again from the window's height. */
+    @Override
+    protected void drawSlotBg(GuiGraphics g, int x, int y, int visibleSlotsCount) {
+        super.drawSlotBg(g, leftPos, topPos, visibleSlotsCount);
     }
 
     /** Sophisticated's labels, less "Inventory": the sort control stands there. */
@@ -218,24 +281,23 @@ public final class PackInventoryScreen extends BackpackScreen {
         else super.renderTooltip(g, mouseX, mouseY);
     }
 
-    /** What's blocked now, and why: grid cells past your ring, your locked rows, the closed accessory places. */
+    /** What's blocked now, and why: grid cells past your ring, the closed accessory places. */
     private void blocked(Place each) {
         PackInventoryMenu m = pack();
+        List<Slot> body = m.getExtraSlots();
         Slot made = m.handResult();
         if (!made.isActive()) each.at(made.x, made.y, "exile_core.inventory.hand_grid");
-        List<Slot> body = m.getExtraSlots();
         for (int i = 0; i < HandGrid.SIZE * HandGrid.SIZE; i++) {
             Slot cell = body.get(PackInventoryMenu.CELLS + i);
             if (!cell.isActive()) each.at(cell.x, cell.y, "exile_core.inventory.hand_grid");
         }
-        int own = m.getNumberOfStorageInventorySlots();
-        for (int i = own; i < own + 27; i++) {
-            Slot slot = m.getSlot(i);
-            if (!slot.isActive()) each.at(slot.x, slot.y, "exile_core.inventory.own_rows");
-        }
         List<AccessorySlots.Place> column = m.column();
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(railX(n), railY(n), "exile_core.inventory.accessory_closed");
+        }
+        for (Slot s : menu.slots) {
+            EquipmentSlot bare = BodySlots.bare(s);
+            if (bare != null) each.at(s.x, s.y, BlockedSlot.BARE + bare.getName());
         }
     }
 
@@ -247,6 +309,9 @@ public final class PackInventoryScreen extends BackpackScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
+        blocked((x, y, why) -> {
+            if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
+        });
         Component why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : null;
         if (why != null) g.renderTooltip(font, why, mouseX, mouseY);
     }
@@ -257,6 +322,10 @@ public final class PackInventoryScreen extends BackpackScreen {
         blocked((bx, by, why) -> {
             if (found[0] == null && BlockedSlot.over(bx, by, px, py)) found[0] = why;
         });
+        // the head line, between the sort control and Sophisticated's transfer buttons
+        boolean head = px >= inventoryLabelX + SLOT && px < inventoryLabelX + 7 * SLOT
+                && py >= inventoryLabelY - 2 && py < inventoryLabelY + LABEL_TO_WELLS - 1;
+        if (found[0] == null && head && closedRows() > 0) found[0] = "exile_core.inventory.own_rows";
         return found[0] == null ? null : Component.translatable(found[0]);
     }
 
@@ -279,6 +348,7 @@ public final class PackInventoryScreen extends BackpackScreen {
         int mx = (int) Math.floor(mouseX), my = (int) Math.floor(mouseY);
         Rect2i rail = rail();
         boolean inside = band().contains(mx, my) || strip().contains(mx, my) || rail != null && rail.contains(mx, my);
-        return !inside && super.hasClickedOutside(mouseX, mouseY, left, top, button);
+        // vanilla measures down from top by the whole height: less the cut, the panel ends where it shows
+        return !inside && super.hasClickedOutside(mouseX, mouseY, left, top - cut(), button);
     }
 }

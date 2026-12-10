@@ -1,0 +1,9 @@
+{
+  "_note": "Stores and fences (docs/crime/stores.md): written once in the Ledger's Notes the first time an honest merchant turns marked goods away (shop/ShopValues, Exile Commons' MarketStallBlock).",
+  "stolen_refused": {
+    "trigger": "exile_core:stolen_refused",
+    "match": "*",
+    "text": "exile_core.hint.stolen_refused",
+    "tooltip": true
+  }
+}

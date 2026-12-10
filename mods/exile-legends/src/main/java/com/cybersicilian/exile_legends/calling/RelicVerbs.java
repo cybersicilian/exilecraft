@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.calling;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.HashMap;
@@ -125,7 +126,7 @@ public final class RelicVerbs {
             }
         }
         if (target == null) {
-            Cue.no(p);
+            Cue.no(p, Why.PLACE);
             return;
         }
         double dx = target.x() + 0.5 - p.getX(), dz = target.z() + 0.5 - p.getZ();

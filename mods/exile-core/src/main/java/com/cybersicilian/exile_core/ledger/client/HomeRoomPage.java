@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 import com.cybersicilian.exile.rules.Aesthetics;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.RoomScore;
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.house.RoomReading;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -14,7 +15,6 @@ import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -30,8 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * One room on the Home page's right: its kind and hearth marks, what it lacks, then its quality and its aesthetics,
- * each on its half of the page. Quality has every kind of furnishing as an item, its count, what it adds and in gold
+ * One room on the Home page's right: its kind and hearth marks, what it lacks, a cutaway sketch of it
+ * ({@link RoomSketch}), then its quality and its aesthetics. Quality has every kind of furnishing as an item, its count, what it adds and in gold
  * what one more would. Aesthetics has the Realtor's grade with what they praised and, struck through, what they
  * faulted, then the decoration they saw. A kind any room has use for and this one is without is an empty place. At the
  * foot, the room's size, light, worked walls and litter.
@@ -76,13 +76,16 @@ final class HomeRoomPage {
             c.text(tr("lack." + p), x + 12, y, RED_INK);
             y += 11;
         }
+        int foot = c.bottom() - 18, sketch = foot - 10 - y - 23 - rows(parts(read, false), USES) * CELL_H - 41 - rows(parts(read, true), LOOKS) * (SLOT + 4);
+        boolean sketched = RoomSketch.draw(c, c.view().home(), index, x, y, w(), sketch);
+        if (sketched) y += sketch;
         y = section(c, "quality", HomePage.figure(read.quality()), read.quality() / FULL_QUALITY, QUALITY_INK, x, y + 3);
         y = pieces(c, parts(read, false), USES, CELL_H, x, y);
-        y = Math.max(y + 7, (c.top() + c.bottom()) / 2 + 4);
+        y = sketched ? y + 4 : Math.max(y + 7, (c.top() + c.bottom()) / 2 + 4);
         y = section(c, "aesthetics", read.assessed() ? HomePage.figure(read.aesthetics()) : "–", read.aesthetics() / FULL_LOOKS, LOOKS_INK, x, y);
         verdict(c, read, x + 20, y - 2);
         y = pieces(c, parts(read, true), LOOKS, SLOT + 4, x, y + 17);
-        factors(c, read, x, Math.max(y + 4, c.bottom() - 18));
+        factors(c, read, x, Math.max(y + 4, foot));
     }
 
     private static MutableComponent title(HouseData.Room r) {
@@ -164,6 +167,13 @@ final class HomeRoomPage {
         return true;
     }
 
+    /** How many rows {@link #pieces} takes. */
+    private static int rows(List<RoomReading.Part> parts, Map<String, Item> kinds) {
+        int n = parts.size(), columns = Math.max(1, w() / CELL);
+        for (String kind : kinds.keySet()) if (parts.stream().noneMatch(p -> p.category().equals(kind))) n++;
+        return Math.max(1, (n + columns - 1) / columns);
+    }
+
     /** The pieces that make a reading up, and an empty place for each kind wanting. */
     private static int pieces(LedgerCtx c, List<RoomReading.Part> parts, Map<String, Item> kinds, int cellH, int x, int y) {
         int col = 0, columns = Math.max(1, w() / CELL);
@@ -189,7 +199,7 @@ final class HomeRoomPage {
         if (p.count() > 1) g.renderItemDecorations(c.font(), stack, x + 1, y + 1, Integer.toString(p.count()));
         Component kind = tr("piece", kind(p.category()), p.count()).copy().withStyle(ChatFormatting.GOLD);
         if (p.aesthetic()) {
-            c.hot().add(x, y, SLOT, SLOT, null, List.of(kind));
+            c.hot().add(x, y, SLOT, SLOT, LedgerRecipes.making(stack), List.of(kind, LedgerRecipes.makingTip()));
             return;
         }
         String adds = HomePage.figure(p.adds());
@@ -198,8 +208,8 @@ final class HomeRoomPage {
             String next = "+" + HomePage.figure(p.next());
             g.drawString(c.font(), next, x + (SLOT - c.font().width(next)) / 2 + 1, y + SLOT + 11, GOLD, false);
         }
-        c.hot().add(x, y, SLOT, CELL_H - 2, null, List.of(kind, tr("piece_adds", figure(p.adds())),
-                tr(p.next() < 0.05 ? "piece_full" : "piece_next", figure(p.next())).copy().withStyle(ChatFormatting.GRAY)));
+        c.hot().add(x, y, SLOT, CELL_H - 2, LedgerRecipes.making(stack), List.of(kind, tr("piece_adds", figure(p.adds())),
+                tr(p.next() < 0.05 ? "piece_full" : "piece_next", figure(p.next())).copy().withStyle(ChatFormatting.GRAY), LedgerRecipes.makingTip()));
     }
 
     /** A kind the room is without: its place dashed, the thing faint in it. */
@@ -212,8 +222,9 @@ final class HomeRoomPage {
         HomePage.dashed(g, x, y, SLOT, SLOT);
         g.pose().popPose();
         Component none = tr("piece_none", kind(category)).copy().withStyle(ChatFormatting.GOLD);
-        c.hot().add(x, y, SLOT, SLOT, null, RoomScore.AESTHETIC.contains(category) ? List.of(none)
-                : List.of(none, tr("piece_first").copy().withStyle(ChatFormatting.GRAY)));
+        ItemStack want = new ItemStack(item);   // the missing piece is one click from what makes it (#2554)
+        c.hot().add(x, y, SLOT, SLOT, LedgerRecipes.making(want), RoomScore.AESTHETIC.contains(category) ? List.of(none, LedgerRecipes.makingTip())
+                : List.of(none, tr("piece_first").copy().withStyle(ChatFormatting.GRAY), LedgerRecipes.makingTip()));
     }
 
     /** What the furnishings are multiplied by (the room's size and light), how much of its walls is worked, and what litter takes off. */
@@ -242,10 +253,9 @@ final class HomeRoomPage {
         c.hot().add(x, y, width - 2, 16, null, List.of(name.copy().withStyle(ChatFormatting.GOLD), why));
     }
 
-    /** Two decimals, trailing zeros off. */
+    /** Two decimals, trailing zeros off, at your Precision (#2142): exact from Dead On, "ish" below. */
     static String figure(double v) {
-        String s = String.format(Locale.ROOT, "%.2f", v);
-        return s.contains(".") ? s.replaceAll("0+$", "").replaceAll("\\.$", "") : s;
+        return Figures.read(v, 2, false, com.cybersicilian.exile_core.skills.Senses.precision());
     }
 
     static Component kind(String category) {

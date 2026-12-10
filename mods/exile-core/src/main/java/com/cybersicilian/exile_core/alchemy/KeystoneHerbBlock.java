@@ -38,7 +38,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A keystone herb (design doc 06-alchemy, "Keystone herbs"; #1310): one class, seven plants, each opening only at its
+ * A keystone herb (design doc 06-alchemy, "Keystone herbs"; #1310): one class, eight plants, each opening only at its
  * moment ({@link KeystoneBloom}). The moment is read on random ticks and whenever someone reaches for the plant. Picking
  * an open flower (use) gives its bloom, the cauldron's ingredient, and leaves the plant spent until its moment has
  * passed and come again; breaking it gives the plant back to replant on its soil (#exile_core:keystone_soil/&lt;herb&gt;),
@@ -55,7 +55,9 @@ public final class KeystoneHerbBlock extends BushBlock implements BonemealableBl
     /** The seven keystone herbs and their moments. */
     public enum Herb implements StringRepresentable {
         SUNWORT(Moment.NOON_SUN), NIGHTLACE(Moment.NIGHT), FLICKERROOT(Moment.BLINK), RAINLEAF(Moment.RAIN),
-        FROSTSPINE(Moment.FROST_MORNING), GRAVEBELL(Moment.FULL_MOON), CINDERBLOOM(Moment.DAY_BY_LAVA);
+        FROSTSPINE(Moment.FROST_MORNING), GRAVEBELL(Moment.FULL_MOON), CINDERBLOOM(Moment.DAY_BY_LAVA),
+        /** The eighth (docs/sky-life.md): a sky plant, opening under a thunderstorm high up. */
+        STORMBLOOM(Moment.STORM_ALOFT);
 
         public static final Codec<Herb> CODEC = StringRepresentable.fromEnum(Herb::values);
         public final Moment moment;
@@ -133,9 +135,12 @@ public final class KeystoneHerbBlock extends BushBlock implements BonemealableBl
     boolean momentNow(Level level, BlockPos pos) {
         Moment m = herb.moment;
         double celsius = m == Moment.FROST_MORNING ? RoomClimates.outdoor(level, pos).tempC() : 0;
+        boolean storm = m == Moment.STORM_ALOFT;
+        boolean thundering = storm && com.cybersicilian.exile_core.world.weather.Sky.thunderingAt(level, pos);
+        boolean aloft = thundering && com.cybersicilian.exile_core.world.SkyGround.skywardHere(level, pos, level.getBlockState(pos));
         return KeystoneBloom.blooms(m, new KeystoneBloom.Sky(level.getDayTime(), level.getGameTime(),
                 Math.floorMod(Mth.getSeed(pos), 2 * KeystoneBloom.BLINK_TICKS), level.getMoonPhase(), level.isRaining(),
-                level.canSeeSky(pos), celsius, m.needsLava() && lavaNear(level, pos)));
+                level.canSeeSky(pos), celsius, m.needsLava() && lavaNear(level, pos), thundering, aloft));
     }
 
     private static boolean lavaNear(Level level, BlockPos pos) {

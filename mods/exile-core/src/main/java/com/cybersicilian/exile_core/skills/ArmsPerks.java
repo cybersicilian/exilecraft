@@ -1,0 +1,169 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.event.SkillActs;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+
+/**
+ * Perks on what fights for you and what you fire (#2421). Minions are {@code #exile_core:minions} (the warband and
+ * the constructs) owned by you; rounds are gun shots ({@link CombatEvents#shotSkill} Gunnery).
+ * <ul>
+ *   <li><b>Summoning's Baton Mark</b>: a whip's hit turns every minion of yours within 32 blocks on that foe.</li>
+ *   <li><b>Summoning's Swap</b>: sneak-use an empty hand on a minion of yours and you trade places.</li>
+ *   <li><b>Summoning's Salvage</b>: what a creature your minion killed drops comes to your feet.</li>
+ *   <li><b>Gunnery's Suppress</b>: a foe your rounds hit three times within three seconds is pinned: it won't advance
+ *       for a second (not a boss).</li>
+ *   <li><b>Gunnery's Through and Through</b>: your rounds pass through wood, glass and leaves.</li>
+ *   <li><b>Gunnery's Shell Shock</b>: a blast from your round leaves every foe it reaches deafened: it loses track of
+ *       you and staggers two seconds.</li>
+ *   <li><b>Siegecraft's Counter Battery</b>: a creature's shell or blast that goes off within 8 blocks of you marks
+ *       whoever fired it: it glows for ten seconds.</li>
+ * </ul>
+ */
+public final class ArmsPerks {
+    public static final String BATON = "summoning.baton_mark", SWAP = "summoning.swap", SALVAGE = "summoning.salvage",
+            SUPPRESS = "gunnery.suppress", THROUGH = "gunnery.through_and_through", SHELL_SHOCK = "gunnery.shell_shock",
+            COUNTER = "siegecraft.counter_battery";
+    static final double BATON_REACH = 32, COUNTER_REACH = 8;
+    static final int SUPPRESS_HITS = 3, SUPPRESS_WINDOW = 60, PINNED = 20, SHOCKED = 40, MARKED = 200;
+
+    /** Suppress: for each foe, the time of its first recent hit and how many since. */
+    private static final Map<LivingEntity, long[]> UNDER_FIRE = new WeakHashMap<>();
+
+    private ArmsPerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::onHit);
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::onUseEntity);
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::onDrops);
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(ArmsPerks::onBlast);
+    }
+
+    private static boolean has(ServerPlayer p, String perk) { return NicheActs.real(p) && ExileSkills.has(p, perk); }
+
+    private static boolean mine(Entity e, ServerPlayer p) {
+        return e.getType().is(SkillActs.MINIONS) && e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID());
+    }
+
+    /** The gunner behind a round, or null. */
+    private static ServerPlayer gunner(Entity direct) {
+        if (!(direct instanceof Projectile shot) || !(shot.getOwner() instanceof ServerPlayer p)) return null;
+        return CombatEvents.shotSkill(shot, p) == Skill.GUNNERY ? p : null;
+    }
+
+    /** Baton Mark and Suppress. */
+    private static void onHit(LivingDamageEvent.Post e) {
+        LivingEntity foe = e.getEntity();
+        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && foe != p
+                && CombatEvents.classOf(p.getMainHandItem()) == Skill.SUMMONING && has(p, BATON)) {
+            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(BATON_REACH), m -> m.isAlive() && mine(m, p) && m != foe)) {
+                m.setTarget(foe);
+            }
+        }
+        ServerPlayer gunner = gunner(e.getSource().getDirectEntity());
+        if (gunner == null && e.getSource().getEntity() instanceof ServerPlayer shooter && e.getSource().getDirectEntity() != null
+                && e.getSource().getDirectEntity() != shooter && CombatEvents.skillFor(e.getSource(), shooter) == Skill.GUNNERY) {
+            gunner = shooter;   // NTGL rounds are plain entities, not projectiles
+        }
+        if (gunner == null || foe.getType().is(Tags.EntityTypes.BOSSES) || !has(gunner, SUPPRESS)) return;
+        long now = foe.level().getGameTime();
+        long[] fire = UNDER_FIRE.get(foe);
+        if (fire == null || now - fire[0] > SUPPRESS_WINDOW) fire = new long[] {now, 0};
+        fire[1]++;
+        UNDER_FIRE.put(foe, fire);
+        if (fire[1] >= SUPPRESS_HITS) {
+            if (foe instanceof Mob m) m.getNavigation().stop();
+            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, PINNED, 9), gunner);
+        }
+    }
+
+    /** Swap. */
+    private static void onUseEntity(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND || !p.isShiftKeyDown()
+                || !e.getItemStack().isEmpty() || !mine(e.getTarget(), p) || !has(p, SWAP)) return;
+        Entity minion = e.getTarget();
+        Vec3 mine = p.position(), theirs = minion.position();
+        p.teleportTo(theirs.x, theirs.y, theirs.z);
+        minion.teleportTo(mine.x, mine.y, mine.z);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6F, 1.4F);
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /** Salvage. */
+    private static void onDrops(LivingDropsEvent e) {
+        Entity killer = e.getSource().getEntity();
+        if (killer == null || !killer.getType().is(SkillActs.MINIONS) || !(killer instanceof OwnableEntity o) || o.getOwnerUUID() == null
+                || !(e.getEntity().level() instanceof ServerLevel level)) return;
+        UUID owner = o.getOwnerUUID();
+        if (!(level.getPlayerByUUID(owner) instanceof ServerPlayer p) || p.distanceToSqr(killer) > BATON_REACH * BATON_REACH || !has(p, SALVAGE)) return;
+        for (ItemEntity drop : e.getDrops()) {
+            drop.setPos(p.getX(), p.getY(), p.getZ());
+            drop.setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    /** Through and Through: a round's hit on wood, glass or leaves doesn't stop it. */
+    private static void onImpact(ProjectileImpactEvent e) {
+        if (!(e.getRayTraceResult() instanceof BlockHitResult hit)) return;
+        ServerPlayer p = gunner(e.getProjectile());
+        if (p == null) return;
+        BlockState s = e.getProjectile().level().getBlockState(hit.getBlockPos());
+        boolean soft = s.is(BlockTags.PLANKS) || s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(Tags.Blocks.GLASS_BLOCKS)
+                || s.is(Tags.Blocks.GLASS_PANES) || s.is(BlockTags.WOODEN_DOORS) || s.is(BlockTags.WOODEN_TRAPDOORS) || s.is(BlockTags.WOODEN_FENCES);
+        if (soft && has(p, THROUGH)) e.setCanceled(true);
+    }
+
+    /** Shell Shock and Counter Battery. */
+    private static void onBlast(ExplosionEvent.Detonate e) {
+        Entity source = e.getExplosion().getDirectSourceEntity();
+        if (!(source instanceof Projectile shot)) return;
+        ServerPlayer gunner = gunner(shot);
+        if (gunner != null && has(gunner, SHELL_SHOCK)) {
+            for (Entity hit : e.getAffectedEntities()) {
+                if (!(hit instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES)) continue;
+                if (m.getTarget() == gunner) m.setTarget(null);
+                m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHOCKED, 2), gunner);
+                m.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SHOCKED, 0), gunner);
+            }
+        }
+        if (!(shot.getOwner() instanceof Mob firer)) return;
+        Vec3 at = e.getExplosion().center();
+        for (ServerPlayer p : e.getLevel().getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(at, at).inflate(COUNTER_REACH))) {
+            if (has(p, COUNTER)) {
+                firer.addEffect(new MobEffectInstance(MobEffects.GLOWING, MARKED, 0, false, false));
+                return;
+            }
+        }
+    }
+}

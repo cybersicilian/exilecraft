@@ -1,0 +1,9 @@
+{
+  "_doc": "The Tolling Ring rings through the ground and the air: a shield does not stop a toll, a Hush or the Peal (#2592).",
+  "replace": false,
+  "values": [
+    "exile_frontier:toll",
+    "exile_frontier:hush",
+    "exile_frontier:peal"
+  ]
+}

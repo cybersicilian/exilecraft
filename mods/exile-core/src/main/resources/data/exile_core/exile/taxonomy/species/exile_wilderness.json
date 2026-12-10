@@ -1,3 +1,20 @@
 {
-  "glowworm": "Arachnocampa luminosa"
+  "cicada": "Lyristes plebejus",
+  "crane": "Grus grus",
+  "cricket": "Gryllus campestris",
+  "finch": "Fringilla coelebs",
+  "fire_salamander": "Salamandra salamandra",
+  "glowworm": "Arachnocampa luminosa",
+  "grasshopper": "Chorthippus brunneus",
+  "heron": "Ardea cinerea",
+  "kingfisher": "Alcedo atthis",
+  "mantis": "Mantis religiosa",
+  "newt": "Triturus cristatus",
+  "quail": "Coturnix coturnix",
+  "sky_moth": "Aerobiston lucipeta",
+  "skyjelly": "Nephelomedusa diurna",
+  "thrush": "Turdus philomelos",
+  "tree_frog": "Hyla arborea",
+  "woodpecker": "Dendrocopos major",
+  "wren": "Troglodytes troglodytes"
 }

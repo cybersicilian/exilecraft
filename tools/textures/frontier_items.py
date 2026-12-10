@@ -32,6 +32,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from item_drafts import drawn  # noqa: E402
 from core_items_art import DIGITS, Legend, pal  # noqa: E402
 from pixel_style import N, Canvas  # noqa: E402
 from sprite_kit import ascii_canvas, hotbar, review_sheet, rims, stack  # noqa: E402
@@ -312,7 +313,10 @@ def main() -> None:
     ap.add_argument("--sheet", type=Path)
     args = ap.parse_args()
     imgs = sprites()
+    ours = drawn()  # redrawn from a draft (item_drafts.py)
     for name, im in imgs.items():
+        if f"exile_frontier:item/{name}" in ours:
+            continue
         im.save(OUT / f"{name}.png")
     relics.block_maps(OUT.parent / "block", RAMPS)
     if args.sheet:

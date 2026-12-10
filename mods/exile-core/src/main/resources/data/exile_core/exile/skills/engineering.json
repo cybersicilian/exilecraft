@@ -1,6 +1,7 @@
 {
   "skill": "engineering",
   "area": "make",
+  "importance": 1,
   "trained_by": "building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "engineering.machine_speed",
       "at99": 0.2,
-      "text": "speed of factory machines you build or open"
+      "text": "speed of factory machines you build or open",
+      "kind": "custom"
     },
     {
       "stat": "engineering.spare_parts",
       "at99": 0.3,
-      "text": "chance a craft at an engineering station returns one part"
+      "text": "chance a craft at an engineering station returns one part",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -55,34 +58,60 @@
       "name": "Mechanic",
       "nodes": [
         {
+          "id": "shear_pin",
+          "name": "Shear Pin",
+          "text": "a machine you fit with a shear pin stops when overloaded instead of breaking",
+          "level": 5,
+          "needs": "a shear pin fitted to the machine",
+          "how": "Fit a shear pin to a machine; it stops when overloaded."
+        },
+        {
+          "id": "freewheel",
+          "name": "Freewheel",
+          "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand",
+          "level": 10,
+          "needs": "a freewheel fitted to the machine",
+          "how": "Fit a freewheel to a machine; it coasts on after power stops."
+        },
+        {
           "id": "hand_crank",
           "name": "Hand Crank",
           "text": "run a small Create machine by hand when power fails",
-          "level": 15
+          "level": 15,
+          "needs": "a small machine and a free hand",
+          "how": "Use a small machine by hand when its power fails."
         },
         {
           "id": "field_repair",
           "name": "Field Repair",
-          "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed",
-          "level": 30
+          "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, using its own dropped parts",
+          "level": 25,
+          "needs": "a wrench in your main hand",
+          "how": "Wrench the empty spot where a machine popped off, with its dropped parts on the ground or in your pack."
         },
         {
           "id": "overclock",
           "name": "Overclock",
-          "text": "one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress",
-          "level": 50
+          "text": "one machine at a time, marked with an off-hand wrench, runs past Create's speed limit without breaking, for twice its stress",
+          "level": 40,
+          "needs": "a wrench in your off hand, main hand empty",
+          "how": "Right-click a spinning machine with the wrench in your off hand to mark it; click again to clear."
         },
         {
           "id": "tolerances",
           "name": "Tolerances",
           "text": "mechanical crafters can make Smithing-grade parts",
-          "level": 70
+          "level": 65,
+          "needs": "a mechanical crafter",
+          "how": "Run a mechanical crafter on Smithing-grade parts."
         },
         {
           "id": "clockmaker",
           "name": "Clockmaker",
           "text": "build clockwork automatons that each do one task",
-          "level": 90
+          "level": 90,
+          "needs": "a workbench and clockwork parts",
+          "how": "Build a clockwork automaton that does one task."
         }
       ]
     },
@@ -91,34 +120,60 @@
       "name": "Electrician",
       "nodes": [
         {
+          "id": "test_lamp",
+          "name": "Test Lamp",
+          "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
+          "level": 5,
+          "needs": "a redstone lamp in hand",
+          "how": "Touch a redstone lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
+        },
+        {
+          "id": "fuse_box",
+          "name": "Fuse Box",
+          "text": "a breaker you set down throws itself back 2 seconds after the fault behind it clears",
+          "level": 10,
+          "needs": "a breaker you set down",
+          "how": "Set a breaker on a line. When it trips, take away what overloads it (or feed the line more); 2 seconds after the load wants less than the line gives, it closes by itself, even while you are away."
+        },
+        {
           "id": "hot_work",
           "name": "Hot Work",
           "text": "rewire live lines without shutting them down",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Rewire a live line without switching it off."
         },
         {
           "id": "logic",
           "name": "Logic",
           "text": "more gates per wiring block",
-          "level": 30
+          "level": 25,
+          "needs": "a wiring block",
+          "how": "Place more gates in each wiring block."
         },
         {
           "id": "substations",
           "name": "Substations",
           "text": "link distant grids through one transformer",
-          "level": 50
+          "level": 40,
+          "needs": "a transformer",
+          "how": "Link two distant grids through one transformer."
         },
         {
           "id": "insulation",
           "name": "Insulation",
           "text": "no shocks from live lines",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: live lines never shock you."
         },
         {
           "id": "lightning_tamer",
           "name": "Lightning Tamer",
           "text": "lightning rods that charge your batteries in storms",
-          "level": 90
+          "level": 90,
+          "needs": "a lightning rod wired to a battery",
+          "how": "Set a battery, or a wire taking energy in, beside a lightning rod; a strike on it while you are near charges them."
         }
       ]
     },
@@ -130,31 +185,57 @@
           "id": "plumb_line",
           "name": "Plumb Line",
           "text": "ghost preview for multiblocks",
-          "level": 15
+          "level": 5,
+          "needs": "a multiblock frame piece",
+          "how": "Place a block of a machine's frame; ghosts show the blocks the frame still lacks."
+        },
+        {
+          "id": "stencils",
+          "name": "Stencils",
+          "text": "stencil a pipe or belt with what it carries, and everyone sees the label",
+          "level": 10,
+          "needs": "a stencil",
+          "how": "Use a stencil on a pipe or belt to label what it carries."
+        },
+        {
+          "id": "colour_code",
+          "name": "Colour Code",
+          "text": "dye a belt or pipe and it joins only others of its colour",
+          "level": 15,
+          "needs": "a dye",
+          "how": "Dye a belt or pipe; it connects only to others of its colour."
         },
         {
           "id": "belt_sense",
           "name": "Belt Sense",
           "text": "see throughput on belts and pipes",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: look at a belt or pipe to see its throughput."
         },
         {
           "id": "dual_patterns",
           "name": "Dual Patterns",
           "text": "assemblers hold two recipes",
-          "level": 50
+          "level": 40,
+          "needs": "an assembler",
+          "how": "Load an assembler with two recipes."
         },
         {
           "id": "blueprints",
           "name": "Blueprints",
           "text": "copy a built machine room into a blueprint others can build from",
-          "level": 70
+          "level": 65,
+          "needs": "a blueprint item",
+          "how": "Copy a built machine room into a blueprint others can build from."
         },
         {
           "id": "factory_mind",
           "name": "Factory Mind",
           "text": "the Ledger plans and shows your production chains",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the Ledger plans and shows your production chains."
         }
       ]
     }

@@ -1,0 +1,194 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:leviathan_core"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.sapper_leviathan"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.sapper_leviathan.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:sapper_leviathan",
+        "count": 1
+      }
+    },
+    "after:exile_frontier:above_the_sky/dragons_breath": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/dragons_breath"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/outer_end": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/outer_end"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/ender_chest": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/ender_chest"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/shulker": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/shulker"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/ender_jar": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/ender_jar"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/titanium_alloy": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/titanium_alloy"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/rocket": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/rocket"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/orbit": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/orbit"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/moon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/moon"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/star_radar": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/star_radar"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/spatial": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/spatial"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/space_suit": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/space_suit"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:above_the_sky/factory_building": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/factory_building"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/dragons_breath"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/outer_end"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/ender_chest"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/shulker"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/ender_jar"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/titanium_alloy"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/rocket"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/orbit"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/moon"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/star_radar"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/spatial"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/space_suit"
+    ],
+    [
+      "after:exile_frontier:above_the_sky/factory_building"
+    ]
+  ]
+}

@@ -115,6 +115,15 @@
       "z": 2.0,
       "radius": 1.5,
       "xp": 12
+    },
+    {
+      "id": "salt_wash",
+      "kind": "draught",
+      "x": -1.64,
+      "y": 6.17,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 12
     }
   ],
   "curdles": [

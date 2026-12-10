@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/clothes/shawl"
+    "layer0": "exile_core:item/clothes/shawl",
+    "layer1": "exile_core:item/clothes/shawl_trim"
   }
 }

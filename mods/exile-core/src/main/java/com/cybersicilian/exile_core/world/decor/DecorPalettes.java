@@ -72,7 +72,7 @@ public final class DecorPalettes extends SimpleJsonResourceReloadListener {
         if (worldFacing != null && !c.state().containsKey("facing")) { // a facing the palette writes out stays
             s = with(s, "facing", worldFacing.getSerializedName());
         }
-        return s;
+        return com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s);   // a vanilla fallback becomes the pack's station (#2417)
     }
 
     /** Sets a property by name when the block has it and the value is legal; otherwise leaves the state. */

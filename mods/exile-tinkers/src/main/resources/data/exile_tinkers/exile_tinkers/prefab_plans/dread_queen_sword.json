@@ -1,0 +1,18 @@
+{
+  "output": "exile_tinkers:dread_queen_sword",
+  "act": 6,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "iceandfire:dread_shard"
+    }
+  ]
+}

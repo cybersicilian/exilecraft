@@ -2,7 +2,7 @@
   "entity": "irons_artifice:illificer",
   "kind": "monster",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "minecraft:overworld",
     "#minecraft:village"

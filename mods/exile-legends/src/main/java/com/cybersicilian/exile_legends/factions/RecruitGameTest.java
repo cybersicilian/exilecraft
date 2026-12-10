@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.command.Squads;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.squad.SquadData;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.work.WorkCrateBlock;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
 import com.cybersicilian.exile_core.work.WorkMark;
@@ -66,6 +67,7 @@ public final class RecruitGameTest {
         s.recruit().hurt(level.damageSources().playerAttack(s.player()), Float.MAX_VALUE);
         int after = standings.standing(id, s.f());
         if (after != before - FactionStandings.TUNING.recruitKilled()) { h.fail("a recruit's death should cost " + FactionStandings.TUNING.recruitKilled() + ": " + before + " -> " + after); return; }
+        MockPlayers.leave(s.player());
         h.succeedWhen(() -> { if (standings.recruits(id, s.f()) != 0) h.fail("a dead recruit should leave the roll"); });
     }
 
@@ -90,6 +92,7 @@ public final class RecruitGameTest {
         while (standings.tier(id, s.f()) == FactionStanding.Tier.ALLIED) standings.apply(id, s.f(), FactionStanding.Event.MEMBER_KILLED, day++);
         Enlistment.serve(level, s.recruit(), day);
         if (Roles.unit(s.recruit()) || standings.recruits(id, s.f()) != 0) { h.fail("falling below allied should release it"); return; }
+        MockPlayers.leave(s.player());
         h.succeed();
     }
 
@@ -115,6 +118,7 @@ public final class RecruitGameTest {
         data.tidy();
         if (!ateFromCrate) { h.fail("a squad recruit should eat from its squad's crate and leave the stores alone"); return; }
         if (s.recruit().getPersistentData().getInt(Enlistment.DRY) != 0) { h.fail("fed from the crate, it has no dry days"); return; }
+        MockPlayers.leave(s.player());
         h.succeed();
     }
 
@@ -139,7 +143,7 @@ public final class RecruitGameTest {
             h.fail(f.id() + "'s recruit doesn't spawn");
             return null;
         }
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        ServerPlayer player = MockPlayers.join(h, "recruiter");
         player.setItemInHand(InteractionHand.MAIN_HAND, want.get().copyWithCount(2));
         player.setShiftKeyDown(true);
         player.interactOn(recruit, InteractionHand.MAIN_HAND);

@@ -3,7 +3,10 @@ package com.cybersicilian.exile_core.cue.client;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.scene.client.Cinematics;
 import com.cybersicilian.exile_core.tongue.client.TongueText;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -15,6 +18,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -27,12 +31,14 @@ import org.joml.Matrix4f;
 
 /**
  * The client half of {@link Words}: speech bubbles that ride over a speaker's head, and the parchment a document
- * opens on. A bubble is parchment-coloured with dark ink, wraps narrow, stays long enough to read and fades; one per
+ * opens on. A bubble is a dusk panel with cream words, wraps narrow, stays long enough to read and fades; one per
  * speaker (a new line replaces the last).
  */
 public final class SpeechRenderer {
     static final int WRAP = 140, MAX_ROWS = 4, PAGE_WIDTH = 114, PAGE_ROWS = 14;
-    static final int INK = 0x3A2A18, PAPER = 0xE6D5AE;
+    static final int PANEL_ALPHA = 0xEC, PAD = 4, ROW = 10;
+    /** How far in front of their panel the words are drawn, in the bubble's pixels. */
+    static final float WORDS_NEARER = 0.2f;
     static final long FADE_MS = 400;
 
     /** {@code at} is where the speaker was last seen, so a line outlives a speaker who walks off or is gone. */
@@ -74,11 +80,19 @@ public final class SpeechRenderer {
     /** Lays the lines out onto book pages (no line split across pages) and opens them. */
     static void read(Words.Read r) {
         Minecraft mc = Minecraft.getInstance();
+        if (r.sheet()) {
+            List<Component> lines = new ArrayList<>();
+            for (int n = 0; n < r.lines().size(); n++) {
+                lines.add(n < r.from() ? r.lines().get(n) : TongueText.written(r.lines().get(n), r.heard()));
+            }
+            mc.setScreen(new LetterScreen(lines));
+            return;
+        }
         List<Component> pages = new ArrayList<>();
         MutableComponent page = null;
         int used = 0;
         for (int n = 0; n < r.lines().size(); n++) {
-            Component line = n < r.from() ? r.lines().get(n) : TongueText.of(r.lines().get(n), r.heard());
+            Component line = n < r.from() ? r.lines().get(n) : TongueText.written(r.lines().get(n), r.heard());
             int rows = Math.max(1, mc.font.split(line, PAGE_WIDTH).size());
             if (page != null && used + rows > PAGE_ROWS) {
                 pages.add(page);
@@ -134,20 +148,34 @@ public final class SpeechRenderer {
         return who.getPosition(pt).add(0, who.getBbHeight() + (who.isCustomNameVisible() ? 0.85 : 0.55), 0);
     }
 
+    /**
+     * A dusk panel with a gilt hairline, and the words over it. The words stand a little nearer the eye than the panel:
+     * a font's own background is drawn in front of its glyphs, and a polygon offset alone can't bring them back through
+     * it within about four blocks, which left dark ink under the paper there.
+     */
     static void bubble(Matrix4f m, MultiBufferSource buffers, Font font, List<FormattedCharSequence> rows, float fade) {
-        int ink = Math.max(8, (int) (fade * 255)) << 24 | INK;
-        int paper = (int) (fade * 0xD8) << 24 | PAPER;
-        float top = -rows.size() * 10f;
-        // Two passes, as vanilla name tags do: the paper (with the ink under it), then the ink again with a polygon
-        // offset so the paper can't cover it (one pass left the words faint behind the paper in game, #246).
-        for (int pass = 0; pass < 2; pass++) {
-            for (int i = 0; i < rows.size(); i++) {
-                FormattedCharSequence row = rows.get(i);
-                float x = -font.width(row) / 2f;
-                font.drawInBatch(row, x, top + i * 10f, ink, false, m, buffers,
-                        pass == 0 ? Font.DisplayMode.NORMAL : Font.DisplayMode.POLYGON_OFFSET, pass == 0 ? paper : 0,
-                        LightTexture.FULL_BRIGHT);
-            }
+        float half = rows.stream().mapToInt(font::width).max().orElse(0) / 2f + PAD;
+        float words = -rows.size() * ROW, top = words - PAD, bottom = PAD - 1;
+        int line = DuskArt.argb(Dusk.LINE, (int) (fade * 255));
+        VertexConsumer panel = buffers.getBuffer(RenderType.textBackground());
+        quad(panel, m, -half, top, half, bottom, DuskArt.argb(Dusk.PANEL, (int) (fade * PANEL_ALPHA)));
+        quad(panel, m, -half, top - 1, half, top, line);
+        quad(panel, m, -half, bottom, half, bottom + 1, line);
+        quad(panel, m, -half - 1, top, -half, bottom, line);
+        quad(panel, m, half, top, half + 1, bottom, line);
+        Matrix4f near = new Matrix4f(m).translate(0, 0, WORDS_NEARER);
+        int ink = DuskArt.argb(Dusk.TEXT, Math.max(8, (int) (fade * 255)));
+        for (int i = 0; i < rows.size(); i++) {
+            FormattedCharSequence row = rows.get(i);
+            font.drawInBatch(row, -font.width(row) / 2f, words + i * ROW, ink, false, near, buffers,
+                    Font.DisplayMode.POLYGON_OFFSET, 0, LightTexture.FULL_BRIGHT);
         }
+    }
+
+    private static void quad(VertexConsumer out, Matrix4f m, float x0, float y0, float x1, float y1, int argb) {
+        out.addVertex(m, x0, y0, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x0, y1, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x1, y1, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x1, y0, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
     }
 }

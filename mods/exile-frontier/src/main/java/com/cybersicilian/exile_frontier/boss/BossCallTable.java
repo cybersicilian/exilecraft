@@ -1,0 +1,163 @@
+package com.cybersicilian.exile_frontier.boss;
+
+import com.cybersicilian.exile_core.trial.BossCalls;
+import com.cybersicilian.exile_core.trial.BossCalls.Call;
+import com.cybersicilian.exile_core.trial.BossCalls.Called;
+import com.cybersicilian.exile_core.trial.BossCalls.Need;
+import com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
+import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity;
+import com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity;
+import com.cybersicilian.exile_frontier.boss.ooze.SoundingWeightItem;
+import com.cybersicilian.exile_frontier.boss.selenarch.AirLureItem;
+import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity;
+import com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity;
+import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
+import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Frontier's bosses for {@code /exile boss <id>} (Exile Core's {@link BossCalls}, #2695), in ladder order. Each call
+ * is its summon item's own half ({@link StormLensItem#call} and the rest) where it has one, so a called boss arrives as
+ * a summoned one does: its reveal, its target, its arena. The sky its summon checks (night, a thunderstorm) the command
+ * brings and holds; the place it checks is checked here and named when wrong. A boss with no summon yet (woken by a
+ * shrine, a comb, a captive, an egg) is set down ahead of the caller, its arena centred on where they stand.
+ */
+public final class BossCallTable {
+    private BossCallTable() {}
+
+    /** One of a kind this close to the caller already, and the call is refused, as the summon items refuse. */
+    private static final double ONE_NEAR = 128.0;
+    /** How far the nearest gel pool may be for the Ooze Regent. */
+    private static final int GEL_REACH = 24;
+    /** How far Kaplan may kneel from the caller and still be woken. */
+    private static final double KAPLAN_REACH = 256.0;
+
+    public static void register() {
+        add(FrontierRegistries.TOLLING_RING, "tolling_ring", "the Tolling Ring", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), null, TollingRingEntity.class,
+                (level, p) -> found(CrackedTuningForkItem.call(level, p)));
+        add(FrontierRegistries.OOZE_REGENT, "ooze_regent", "the Ooze Regent", Set.of(), null, null, BossCallTable::ooze);
+        add(FrontierRegistries.SPLINTER_MATRIARCH, "splinter_matriarch", "the Splinter Matriarch", Set.of(), null, SplinterMatriarchEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.SPLINTER_MATRIARCH, 10.0, (m, at) -> {})));
+        add(FrontierRegistries.THRUMMOTHER, "thrummother", "the Thrummother", Set.of(), null, ThrummotherEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.THRUMMOTHER, 8.0, (q, at) -> {
+                    q.setCentre(at);
+                    q.setPersistenceRequired();
+                })));
+        add(FrontierRegistries.MOSSBACK_ENGINE, "mossback_engine", "the Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> e.setCentre(at))));
+        add(FrontierRegistries.FOUNDRY_KEEPER, "foundry_keeper", "the Foundry Keeper", EnumSet.of(Need.NIGHT), null, FoundryKeeperEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at))));
+        add(FrontierRegistries.SLAG_REGENT, "slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
+                (level, p) -> found(KindledCrucibleItem.call(level, p)));
+        add(FrontierRegistries.GALE_ORRERY, "gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), null, GaleOrreryEntity.class,
+                BossCallTable::orrery);
+        add(FrontierRegistries.VOHR_YM_TERAT, "vohr_ym_terat", "Vohr Ym Terat", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), Level.OVERWORLD,
+                VohrYmTeratEntity.class, (level, p) -> found(CharonsObolItem.call(level, p)));
+        add(FrontierRegistries.SELENARCH, "selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
+                (level, p) -> found(AirLureItem.call(level, p)));
+        add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
+    }
+
+    /** A boss's summon half: the boss, or why it would not come (#2695: the Ooze Regent and Kaplan name a place). */
+    @FunctionalInterface
+    private interface Summon {
+        Called summon(ServerLevel level, ServerPlayer player);
+    }
+
+    /** A summon item's half that answers only with the boss or null: null is "could not be called here". */
+    private static Called found(@Nullable LivingEntity boss) {
+        return boss != null ? Called.of(boss) : Called.no("");
+    }
+
+    /**
+     * Registers one call, its icon {@code type}'s spawn egg. {@code alone}, when given, refuses the call while one of that class lives within
+     * {@link #ONE_NEAR} blocks.
+     */
+    private static void add(Supplier<? extends EntityType<?>> type, String id, String name, Set<Need> needs,
+                            @Nullable ResourceKey<Level> dimension, @Nullable Class<? extends LivingEntity> alone, Summon summon) {
+        BossCalls.register(new Call(id, name, needs, dimension, (level, p) -> {
+            if (alone != null && !level.getEntitiesOfClass(alone, p.getBoundingBox().inflate(ONE_NEAR), LivingEntity::isAlive).isEmpty()) {
+                return Called.no(Character.toUpperCase(name.charAt(0)) + name.substring(1) + " is already here.");
+            }
+            return summon.summon(level, p);
+        }, () -> egg(type)));
+    }
+
+    /** The boss's spawn egg, the Bosses tab's icon (#2706); empty when it has none. */
+    private static ItemStack egg(Supplier<? extends EntityType<?>> type) {
+        SpawnEggItem egg = SpawnEggItem.byId(type.get());
+        return egg == null ? ItemStack.EMPTY : new ItemStack(egg);
+    }
+
+    /**
+     * The Orrery over the lightning rod beside the caller, as the lens calls it; over the caller with no rod. Its skies
+     * are two, the overworld's and the Welkin's (#2044), so the place is checked here rather than as one dimension.
+     */
+    private static Called orrery(ServerLevel level, ServerPlayer p) {
+        if (!StormLensItem.skyOf(level)) return Called.no("The Gale Orrery is called in the overworld or the Welkin.");
+        BlockPos rod = StormLensItem.findRod(level, p);
+        return found(StormLensItem.call(level, p, rod != null ? rod : p.blockPosition()));
+    }
+
+    /** The Regent out of the nearest gel pool, as the weight raises it. */
+    private static Called ooze(ServerLevel level, ServerPlayer p) {
+        BlockPos gel = SoundingWeightItem.nearestGel(level, p.blockPosition(), GEL_REACH);
+        if (gel == null) return Called.no("The Ooze Regent rises from a slime island's gel pool: stand within "
+                + GEL_REACH + " blocks of one.");
+        OozeRegentEntity regent = SoundingWeightItem.raise(level, gel);
+        return regent != null ? Called.of(regent)
+                : Called.no("That pool won't hold the Ooze Regent: its island needs 12 blocks of standing room all round, and one Regent to an island.");
+    }
+
+    /** Kaplan wakes in his keep: the floor he fights on is the keep's, so he is never set down elsewhere. */
+    private static Called kaplan(ServerLevel level, ServerPlayer p) {
+        KaplanEntity nearest = null;
+        for (KaplanEntity k : level.getEntitiesOfClass(KaplanEntity.class, p.getBoundingBox().inflate(KAPLAN_REACH), LivingEntity::isAlive)) {
+            if (nearest == null || k.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = k;
+        }
+        if (nearest == null) return Called.no("Kaplan fights only in his keep at the Core's centre: go within "
+                + (int) KAPLAN_REACH + " blocks of him.");
+        nearest.setTarget(p);
+        nearest.wake();
+        return Called.of(nearest);
+    }
+
+    /**
+     * A boss with no summon of its own yet, set down {@code ahead} blocks before the caller (raised out of anything
+     * solid), facing them, then {@code setup} with the caller's block as its arena's centre.
+     */
+    private static <T extends Mob> @Nullable LivingEntity ahead(ServerLevel level, ServerPlayer p,
+                                                                Supplier<? extends EntityType<T>> type, double ahead,
+                                                                BiConsumer<T, BlockPos> setup) {
+        T boss = type.get().create(level);
+        if (boss == null) return null;
+        Vec3 spot = p.position().add(Vec3.directionFromRotation(0.0F, p.getYRot()).scale(ahead));
+        BlockPos at = BlockPos.containing(spot);
+        for (int up = 0; up < 8 && !level.getBlockState(at).getCollisionShape(level, at).isEmpty(); up++) at = at.above();
+        float yaw = (float) (Mth.atan2(p.getZ() - spot.z, p.getX() - spot.x) * Mth.RAD_TO_DEG) - 90.0F;
+        boss.moveTo(spot.x, at.getY(), spot.z, yaw, 0.0F);
+        boss.setYHeadRot(yaw);
+        setup.accept(boss, p.blockPosition());
+        boss.setTarget(p);
+        level.addFreshEntity(boss);
+        return boss;
+    }
+}

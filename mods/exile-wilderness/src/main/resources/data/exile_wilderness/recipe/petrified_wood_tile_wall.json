@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:petrified_wood_tiles"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:petrified_wood_tile_wall",
+    "count": 6
+  }
+}

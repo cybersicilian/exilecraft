@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:lava_eater",
   "kind": "boss",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "minecraft:nether_wastes",
     "incendium:volcanic_deltas",

@@ -13,7 +13,7 @@ when anything is found, unless --report.
 """
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../progression'))
-from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
+from repo_paths import CONTENT_INDEX as _IDX, PACK_RUN as _RUN  # noqa: E402  (#1042)
 import glob, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,12 +61,27 @@ def loot_items(o, acc):
     return acc
 
 
-def loot_tables(run):
-    """{table id: parsed json}: the jars' tables, then the data pack's over them."""
-    tables = {}
+OUR_TABLES = {}   # table id -> source path, for the tables loot_tables() last read from our own mods' sources
+
+
+def indexed(idx):
+    """The jar names the content index lists (index.tsv's first column); empty (read every jar) without one."""
+    tsv = os.path.join(idx, "index.tsv")
+    return {ln.split("\t", 1)[0] for ln in open(tsv).read().splitlines()[1:] if ln} if os.path.isfile(tsv) else set()
+
+
+def loot_tables(run, idx=_IDX):
+    """{table id: parsed json}: the jars' tables, our own mods' sources over them, then the data pack's. A pack-run
+    keeps jars of mods that left the pack; only the jars the content index lists are read (as structure_loot.py)."""
+    tables, listed = {}, indexed(idx)
     jars = glob.glob(os.path.join(run, "client/mods/*.jar")) + glob.glob(os.path.join(run, "server/mods/*.jar"))
     mc = os.path.expanduser("~/Library/Application Support/minecraft/versions/1.21.1/1.21.1.jar")
     for jar in ([mc] if os.path.exists(mc) else []) + sorted(jars):
+        b = os.path.basename(jar)
+        if b.startswith("exile_"):
+            continue   # our own mods: read from their sources below, so a table the tree dropped is gone here too
+        if listed and jar != mc and b not in listed:
+            continue   # a mod that left the pack
         try:
             z = zipfile.ZipFile(jar)
         except (zipfile.BadZipFile, OSError):
@@ -78,10 +93,18 @@ def loot_tables(run):
                     tables[f"{m[1]}:{m[2]}"] = json.loads(z.read(n))
                 except ValueError:
                     pass
-    dp = os.path.join(ROOT, "datapacks/exile-progression/data")
-    for p in glob.glob(os.path.join(dp, "*/loot_table/**/*.json"), recursive=True):
-        rel = os.path.relpath(p, dp).split(os.sep)
-        tables[rel[0] + ":" + "/".join(rel[2:])[:-5]] = json.load(open(p))
+    # our own mods' tables as the sources have them (a jar in pack-run may be older than the tree), then the data pack
+    OUR_TABLES.clear()
+    for root in world.our_resources() + [os.path.join(ROOT, "datapacks/exile-progression")]:
+        dp = os.path.join(root, "data")
+        for p in glob.glob(os.path.join(dp, "*/loot_table/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, dp).split(os.sep)
+            tid = rel[0] + ":" + "/".join(rel[2:])[:-5]
+            tables[tid] = json.load(open(p))
+            if root.startswith(os.path.join(ROOT, "mods")):
+                OUR_TABLES[tid] = os.path.relpath(p, ROOT)
+            else:
+                OUR_TABLES.pop(tid, None)
     return tables
 
 
@@ -91,14 +114,14 @@ def disabled(table):
 
 def main(argv):
     idx = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
-    run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
+    run = argv[argv.index("--run") + 1] if "--run" in argv else _RUN
     w = world.load(idx)
     cut = lambda i: GEAR.match(i) and i in w.cut  # noqa: E731
     found = []
     for rid, r in sorted(w.recipes.items()):
         if w.possible(r):
             found += [f"recipe {rid} -> {o}" for o in outputs(r, []) if cut(o)]
-    for tid, t in sorted(loot_tables(run).items()):
+    for tid, t in sorted(loot_tables(run, idx).items()):
         if disabled(t):
             continue
         worn = AI_RANGED if t.get("type") == "minecraft:equipment" else set()

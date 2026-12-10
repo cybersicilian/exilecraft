@@ -1,8 +1,9 @@
 {
-  "_note": "Iron's Spells acts (#99, ActXpTable): a cast trains Channeling, a summon spell Summoning (until constructs exist, #382), inscribing a spell into a book Arcana, healing another player Warding (more per heart, up to ten; #915). XP is xp + per_level x the spell's level. A spell's own row wins over the cast row.",
+  "_note": "Iron's Spells acts (#99, ActXpTable): a cast trains Channeling, a summon spell Summoning (until constructs exist, #382), inscribing a spell into a book Arcana, writing a scroll at the scroll forge Arcana (mixin/compat/irons/ScrollForgeActMixin), healing another player Warding (more per heart, up to ten; #915). XP is xp + per_level x the spell's level. A spell's own row wins over the cast row.",
   "irons_spellbooks:cast": { "skill": "channeling", "xp": 2, "per_level": 1 },
   "irons_spellbooks:heal_ally": { "skill": "warding", "xp": 3, "per_level": 1 },
   "irons_spellbooks:inscribe": { "skill": "arcana", "xp": 4, "per_level": 2 },
+  "irons_spellbooks:scroll_forge": { "skill": "arcana", "xp": 3 },
   "irons_spellbooks:summon_vex": { "skill": "summoning", "xp": 3, "per_level": 1 },
   "irons_spellbooks:summon_horse": { "skill": "summoning", "xp": 3, "per_level": 1 },
   "irons_spellbooks:raise_dead": { "skill": "summoning", "xp": 3, "per_level": 1 },

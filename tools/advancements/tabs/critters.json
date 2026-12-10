@@ -8,7 +8,7 @@
   "opens": [
     {
       "kind": "have",
-      "match": "butterflies:butterfly_net_*|butterflies:bottled_*"
+      "match": "butterflies:butterfly_net_*|exile_core:netted_critter|butterflies:bottled_*"
     },
     {
       "kind": "raw",
@@ -20,11 +20,11 @@
     "net": {
       "icon": "butterflies:butterfly_net",
       "title": "The net",
-      "description": "Wings like painted paper over the meadow. A loop of mesh on a stick, and a slow swing.",
+      "description": "Wings like painted paper over the meadow, a frog in the reeds. A loop of mesh on a stick, and a slow swing.",
       "criteria": [
         {
           "kind": "have",
-          "match": "butterflies:butterfly_net_*"
+          "match": "butterflies:butterfly_net_*|exile_core:netted_critter"
         }
       ]
     },

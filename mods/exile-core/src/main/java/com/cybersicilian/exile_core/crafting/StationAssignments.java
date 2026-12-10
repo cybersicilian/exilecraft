@@ -93,6 +93,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         byFoodTier.clear();
         byMod.clear();
         also.clear();
+        specificity.clear(); // tags and recipes reload with the stations
         fallback = STUMP;
         files.forEach((file, json) -> {
             try {
@@ -185,8 +186,21 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         return side;
     }
 
-    /** Whether a recipe crafts at this station ({@link #HAND} for your own grid). */
+    /**
+     * Results that craft although the progression hides them ({@code #c:hidden_from_recipe_viewers}); empty unless a
+     * pack file fills it.
+     */
+    public static final TagKey<Item> CRAFTS_WHILE_HIDDEN =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafts_while_hidden"));
+
+    /**
+     * Whether a recipe crafts at this station ({@link #HAND} for your own grid). A hidden result (a cut, hidden or merged
+     * row, {@link com.cybersicilian.exile_core.progress.CutItems}) crafts nowhere, so a recipe kept live only as another
+     * mod's template (Macaw's oak looks, copied by Every Compat, #615) gives nothing when its shape is laid blind.
+     */
     public boolean allows(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        ItemStack out = holder.value().getResultItem(registries);
+        if (com.cybersicilian.exile_core.progress.CutItems.cut(out) && !out.is(CRAFTS_WHILE_HIDDEN)) return false;
         Assignment a = assign(holder, registries);
         if (a.station().equals(station) || a.station().equals(HAND)) return true;
         if (also.getOrDefault(station, Set.of()).contains(a.station())) return true;
@@ -206,14 +220,49 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
             Optional<RecipeHolder<CraftingRecipe>> found,
             Level level, CraftingInput input) {
         if (found.isEmpty()) return found;
-        RecipeHolder<CraftingRecipe> allowed = null;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager()
-                .getRecipesFor(RecipeType.CRAFTING, input, level)) {
-            if (owns(HAND, h, level.registryAccess())) return Optional.of(h); // named for your own grid
-            if (allowed == null && allows(HAND, h, level.registryAccess())) allowed = h;
-        }
-        return Optional.ofNullable(allowed);
+        return Optional.ofNullable(pick(HAND, level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level),
+                level.registryAccess()));
     }
+
+    /**
+     * The one recipe a station makes from the items laid on it, of every recipe that matches them (SPECIFIC): one
+     * the station may make, its own before one it can also do, then the most specific (whose ingredients accept the
+     * fewest items), then the lowest id. Vanilla takes the first match in the recipe manager's order, so two recipes
+     * that accept the same items left one of them unmakeable at random; ranked this way a narrow recipe (acacia logs
+     * to an acacia beam) always wins on its own items and the broad one (any log) still makes from the rest. Recipes
+     * that accept exactly the same items still clash: tools/progression/check_duplicate_recipes.py finds those.
+     */
+    @Nullable
+    public RecipeHolder<CraftingRecipe> pick(ResourceLocation station, List<RecipeHolder<CraftingRecipe>> matches,
+                                             HolderLookup.Provider registries) {
+        RecipeHolder<CraftingRecipe> best = null;
+        boolean bestOwned = false;
+        int bestSpec = 0;
+        for (RecipeHolder<CraftingRecipe> h : matches) {
+            if (!allows(station, h, registries)) continue;
+            boolean owned = owns(station, h, registries);
+            int spec = specificity(h);
+            boolean better = best == null || (owned != bestOwned ? owned
+                    : spec != bestSpec ? spec < bestSpec : h.id().compareTo(best.id()) < 0);
+            if (better) {
+                best = h;
+                bestOwned = owned;
+                bestSpec = spec;
+            }
+        }
+        return best;
+    }
+
+    /** How many items a recipe's ingredients accept, summed: the lower, the more specific. Cached per recipe id. */
+    public int specificity(RecipeHolder<?> holder) {
+        return specificity.computeIfAbsent(holder.id(), id -> {
+            int n = 0;
+            for (Ingredient i : holder.value().getIngredients()) if (!i.isEmpty()) n += i.getItems().length;
+            return n;
+        });
+    }
+
+    private final Map<ResourceLocation, Integer> specificity = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static int ingredients(RecipeHolder<?> holder) {
         int n = 0;

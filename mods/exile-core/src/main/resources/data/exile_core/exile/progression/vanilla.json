@@ -322,10 +322,7 @@
     {
       "id": "minecraft:anvil",
       "act": 1,
-      "change": "hook",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:apple",
@@ -604,7 +601,7 @@
     {
       "id": "minecraft:barrel",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -1622,10 +1619,7 @@
     {
       "id": "minecraft:cartography_table",
       "act": 0,
-      "change": "hook",
-      "skill": "exploration",
-      "level": 1,
-      "station": "exile:survey_desk"
+      "change": "cut"
     },
     {
       "id": "minecraft:carved_pumpkin",
@@ -1844,7 +1838,7 @@
     {
       "id": "minecraft:chest",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -1873,10 +1867,7 @@
     {
       "id": "minecraft:chipped_anvil",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:chiseled_bookshelf",
@@ -2153,10 +2144,10 @@
     },
     {
       "id": "minecraft:comparator",
-      "act": 1,
+      "act": 4,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2714,10 +2705,7 @@
     {
       "id": "minecraft:damaged_anvil",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:dandelion",
@@ -3405,7 +3393,7 @@
     {
       "id": "minecraft:enchanted_book",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minecraft:enchanted_golden_apple",
@@ -3414,11 +3402,8 @@
     },
     {
       "id": "minecraft:enchanting_table",
-      "act": 6,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 38,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:end_crystal",
@@ -3718,10 +3703,7 @@
     {
       "id": "minecraft:fletching_table",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "cut"
     },
     {
       "id": "minecraft:flint",
@@ -4272,10 +4254,7 @@
     {
       "id": "minecraft:grindstone",
       "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "cut"
     },
     {
       "id": "minecraft:guardian_spawn_egg",
@@ -5309,10 +5288,7 @@
     {
       "id": "minecraft:loom",
       "act": 0,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "cut"
     },
     {
       "id": "minecraft:magenta_banner",
@@ -5966,7 +5942,8 @@
     {
       "id": "minecraft:name_tag",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "minecraft:oak_sign"
     },
     {
       "id": "minecraft:nausea",
@@ -7420,10 +7397,10 @@
     },
     {
       "id": "minecraft:pumpkin_pie",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8335,10 +8312,7 @@
     {
       "id": "minecraft:smithing_table",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:smithing_template",
@@ -8348,17 +8322,14 @@
     {
       "id": "minecraft:smoker",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "cut"
     },
     {
       "id": "minecraft:smooth_basalt",
-      "act": 2,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -8545,8 +8516,8 @@
     },
     {
       "id": "minecraft:spawner",
-      "act": 1,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:spider_eye",
@@ -8825,10 +8796,7 @@
     {
       "id": "minecraft:stonecutter",
       "act": 0,
-      "change": "hook",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "cut"
     },
     {
       "id": "minecraft:stray_spawn_egg",
@@ -9207,7 +9175,7 @@
     {
       "id": "minecraft:trapped_chest",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"

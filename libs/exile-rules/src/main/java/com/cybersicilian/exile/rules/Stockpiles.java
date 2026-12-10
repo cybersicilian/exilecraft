@@ -19,7 +19,10 @@ public final class Stockpiles {
         }
     }
 
-    /** Act 0 is 5 x 5, 2 high; Act 1 (Construction 5) 3 high. Later rows are provisional until storehouses land. */
+    /**
+     * Fallback rows (staked sizes, from before roping), used only when no {@code stockpiles/sizes.json} loads. The roped
+     * sizes the game uses are that file's: max side 8 at Construction 0, 12 at 5, 16 at 15 and on (#2258).
+     */
     public static final List<Size> DEFAULT_SIZES = List.of(
             new Size(0, 5, 2),
             new Size(5, 7, 3),

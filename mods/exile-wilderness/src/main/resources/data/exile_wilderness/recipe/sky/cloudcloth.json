@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_wilderness:cloudcotton_boll"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_wilderness:cloudcloth"
+  }
+}

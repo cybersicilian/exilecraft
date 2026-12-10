@@ -6,7 +6,7 @@
       "required": false
     },
     {
-      "id": "minecraft:tinted_glass",
+      "id": "exile_frontier:shardglass",
       "required": false
     }
   ]

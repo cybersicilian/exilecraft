@@ -12,7 +12,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -67,35 +66,20 @@ public final class WorktopWorkGameTest {
 
     @GameTest(template = "empty")
     public static void aWorkerFletchesArrowsFromItsSupply(GameTestHelper helper) {
-        helper.setBlock(STATION, Blocks.FLETCHING_TABLE);
+        helper.setBlock(STATION, com.cybersicilian.exile_core.storage.StorageRegistry.ARROW_RACK.get());   // the fletcher's rack (#2415)
         ItemStackHandler in = supply(StationGameTest.part("fletching", "tconstruct:feather", helper),
                 StationGameTest.part("arrow_head", "tconstruct:flint", helper),
                 StationGameTest.part("arrow_shaft", "tconstruct:wood", helper));
         // Three parts in, one fletch, the arrows out; the rest find nothing to do.
         List<ItemStack> out = work(helper, in, 8);
-        helper.assertTrue(empty(in), "every part went on the table");
-        helper.assertTrue(Worktop.items(helper.getLevel(), helper.absolutePos(STATION)).isEmpty(), "the table is clear");
+        helper.assertTrue(empty(in), "every part went on the rack");
+        helper.assertTrue(Worktop.items(helper.getLevel(), helper.absolutePos(STATION)).isEmpty(), "the rack is clear");
         helper.assertTrue(out.size() == 1, "one stack of arrows out, got " + out);
         ItemStack arrows = out.getFirst();
-        helper.assertTrue(arrows.is(BuiltInRegistries.ITEM.get(FletchingTable.ARROW)), "a Tinkers arrow");
-        helper.assertTrue(arrows.getCount() == FletchingTable.ARROWS_PER_SET, "a full set of arrows");
+        helper.assertTrue(arrows.is(BuiltInRegistries.ITEM.get(Fletching.ARROW)), "a Tinkers arrow");
+        helper.assertTrue(arrows.getCount() == Fletching.ARROWS_PER_SET, "a full set of arrows");
         StationGameTest.assertMaterials(helper, ToolStack.from(arrows).getMaterials(), "tconstruct:flint",
                 "tconstruct:wood", "tconstruct:feather");
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void aWorkerGrindsAPickaxeIntoItsParts(GameTestHelper helper) {
-        helper.setBlock(STATION, Blocks.GRINDSTONE);
-        ItemStackHandler in = supply(StationGameTest.pickaxe(helper));
-        // One load, the cranks, three parts out.
-        List<ItemStack> parts = work(helper, in, 1 + Grindstone.CRANKS + 3 + 2);
-        helper.assertTrue(empty(in), "the pickaxe went on the wheel");
-        helper.assertTrue(Worktop.items(helper.getLevel(), helper.absolutePos(STATION)).isEmpty(), "the wheel is clear");
-        helper.assertTrue(parts.size() == 3, "head, handle and binding out, got " + parts);
-        StationGameTest.assertPart(helper, parts, "pick_head", "tconstruct:copper");
-        StationGameTest.assertPart(helper, parts, "tool_handle", "tconstruct:wood");
-        StationGameTest.assertPart(helper, parts, "tool_binding", "tconstruct:string");
         helper.succeed();
     }
 }

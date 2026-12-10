@@ -27,5 +27,6 @@ public final class Atlases {
         COMPONENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onLogout);
+        modBus.addListener(AtlasBind::register);
     }
 }

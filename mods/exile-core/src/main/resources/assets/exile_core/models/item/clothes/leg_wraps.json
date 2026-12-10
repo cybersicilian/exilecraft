@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/clothes/leg_wraps"
+    "layer0": "exile_core:item/clothes/leg_wraps",
+    "layer1": "exile_core:item/clothes/leg_wraps_trim"
   }
 }

@@ -1,0 +1,164 @@
+{
+  "values": [
+    {
+      "id": "artifacts:antidote_vessel",
+      "required": false
+    },
+    {
+      "id": "artifacts:aqua_dashers",
+      "required": false
+    },
+    {
+      "id": "artifacts:bunny_hoppers",
+      "required": false
+    },
+    {
+      "id": "artifacts:charm_of_shrinking",
+      "required": false
+    },
+    {
+      "id": "artifacts:cloud_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "artifacts:crystal_heart",
+      "required": false
+    },
+    {
+      "id": "artifacts:fire_gauntlet",
+      "required": false
+    },
+    {
+      "id": "artifacts:flame_pendant",
+      "required": false
+    },
+    {
+      "id": "artifacts:helium_flamingo",
+      "required": false
+    },
+    {
+      "id": "artifacts:lucky_scarf",
+      "required": false
+    },
+    {
+      "id": "artifacts:night_vision_goggles",
+      "required": false
+    },
+    {
+      "id": "artifacts:obsidian_skull",
+      "required": false
+    },
+    {
+      "id": "artifacts:pocket_piston",
+      "required": false
+    },
+    {
+      "id": "artifacts:power_glove",
+      "required": false
+    },
+    {
+      "id": "artifacts:rooted_boots",
+      "required": false
+    },
+    {
+      "id": "artifacts:scarf_of_invisibility",
+      "required": false
+    },
+    {
+      "id": "artifacts:shock_pendant",
+      "required": false
+    },
+    {
+      "id": "artifacts:steadfast_spikes",
+      "required": false
+    },
+    {
+      "id": "artifacts:strider_shoes",
+      "required": false
+    },
+    {
+      "id": "artifacts:thorn_pendant",
+      "required": false
+    },
+    {
+      "id": "artifacts:universal_attractor",
+      "required": false
+    },
+    {
+      "id": "artifacts:vampiric_glove",
+      "required": false
+    },
+    {
+      "id": "artifacts:withered_bracelet",
+      "required": false
+    },
+    {
+      "id": "goety:ominous_orb",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:enchanted_ward_amulet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:expulsion_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fireward_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frostward_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:invisibility_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:lurker_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:poisonward_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:visibility_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:wicked_bone_ring",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_apple",
+      "required": false
+    },
+    {
+      "id": "minecraft:heart_of_the_sea",
+      "required": false
+    },
+    {
+      "id": "minecraft:totem_of_undying",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flesh_knuckles",
+      "required": false
+    },
+    {
+      "id": "terra_curio:lucky_horseshoe",
+      "required": false
+    },
+    {
+      "id": "terra_curio:neptunes_shell",
+      "required": false
+    },
+    {
+      "id": "terra_curio:star_cloak",
+      "required": false
+    }
+  ]
+}

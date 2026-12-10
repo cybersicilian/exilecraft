@@ -38,7 +38,7 @@ The pack today, one job per row, with the single choice that stays:
 | Ore processing | Create crushing and washing, Oritech chains, Mekanism's ore multiplication | One chain: Create's steps first, Oritech's later steps extend it | Mekanism's processing is cut |
 | Item transport | Create belts, chutes and funnels; Oritech and Mekanism pipes; AE2 | Create belts, chutes and trains, then AE2 at Act 7 | Item pipes are cut |
 | Fluid transport | Create pipes, Oritech and Mekanism pipes | Create pipes and tanks | Other fluid pipes are cut |
-| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Storage Drawers stays as a kind of stockpile, made with Resonium, with compacting drawers and the conversion and void upgrades; other drawer mods and separate backpacks are cut; the pack frames are the backpacks |
+| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Storage Drawers stays as a kind of stockpile, made with Resonium, with compacting drawers and the conversion and void upgrades; other drawer mods and backpack mods are cut; Sophisticated Backpacks is the one backpack, worn on the back, and is how your inventory grows (Inventory, below) |
 | Crafting | The vanilla grid, crafting-table mods, stations | Skill stations | The grid and crafting-table mods are gone |
 | Automation | Mechanical crafters, Oritech assemblers, AE2 molecular assemblers | One pattern system that all three use | None are cut, but they share patterns and research |
 | Enchanting | Vanilla, Apothic Enchanting, Ars, Create: Enchantment Industry | Apothic Enchanting through the Tinkers bridge, automated by Enchantment Industry | Vanilla enchanting screens are replaced |
@@ -144,7 +144,7 @@ Ian asked for an audit to make sure no mechanic or component is done in two simi
 | Flasks | Apotheosis potion charms; Exile Tinkers flasks | Cut charms | Config (#39) |
 | Mob spawners | Apotheosis' spawner module | Cut; fauna rules own spawning | Config |
 | Food effects | Farmer's Delight's Comfort and Nourishment; Core's home multiplier and calories | Cut both effects. Farmer's Delight keeps its stations and dishes | Config |
-| Storage, small | Supplementaries' sacks and safes; chests and pack frames | Cut sacks and safes | Config |
+| Storage, small | Supplementaries' sacks and safes; chests and backpacks | Cut sacks and safes | Config |
 | Weapons and maps, small | Supplementaries' cannon, slingshot and globe | Cut. Create Big Cannons, Tinkers and the Core map cover them | Config |
 | Redstone | Supplementaries' redstone blocks; wiring | Cut; wiring replaces redstone | Config |
 | Soap | Supplementaries' soap; chemistry's lye and soap | One soap, made from lye | Config and recipe |

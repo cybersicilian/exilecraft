@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:crane",
+  "kind": "creature",
+  "act": 1,
+  "level": 50,
+  "habitat": [
+    "#c:is_swamp",
+    "minecraft:meadow"
+  ],
+  "drops": "exile_wilderness:entities/crane",
+  "lore": "exile_bestiary.account.exile_wilderness.crane",
+  "behaviour": "exile_core.bestiary.exile_wilderness.crane.behaviour"
+}

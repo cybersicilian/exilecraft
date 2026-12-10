@@ -46,10 +46,11 @@ still preserving expansiveness and immersiveness".
    eleven placed by surface climate), 6 sub-biomes and 18 more microbiomes (30 in all), with the ten drafted first.
 9. **Trees:** a Dynamic Trees species counts as a biome's one block family (the Cork Dehesa's cork oak). Otherwise
    the catalogue reuses the pack's trees.
-10. **The ten's ground (#1659):** each shares the ground its design reads as: Blackmoss Fen swamp, Heathmoor windswept
-    hills, Fogwood taiga, Banded Scarps badlands, Saltcrust Flats and the Stormglass Erg desert, Sinkwater Karst
-    jungle, Smokewater Hollows snowy taiga, Tusk Steppe snowy plains (cold and dry, so it gets frozen ground without
-    snow at its own temperature), Stonewood Barrens wooded badlands (the high plateau). All are land, not mountain.
+10. **The ten's ground (#1659):** each shares the ground its design reads as, among the grounds its ring's land
+    actually has (call 17): Blackmoss Fen swamp, Heathmoor windswept hills, Fogwood taiga, Banded Scarps and the
+    Stormglass Erg savanna plateau, Saltcrust Flats and Tusk Steppe Terralith's steppe (cold and dry, so the Steppe
+    gets frozen ground without snow at its own temperature), Sinkwater Karst jungle, Smokewater Hollows taiga,
+    Stonewood Barrens wooded badlands (the high plateau). All are land, not mountain.
 11. **Heather is Prismheath.** The built dye plant is a heather tuft homed in Heathmoor, so a second heather block
     would repeat it (rule 1). Heathmoor's purple comes from allium and lilac; heather honey, if wanted, is a bee
     variety keyed to Prismheath (genomics), not a new plant.
@@ -62,5 +63,31 @@ still preserving expansiveness and immersiveness".
     part is more lightning, not a block.
 15. **No coal seam.** The Scarps' dark band is deepslate and tuff: ore placement stays exile-ores' (its coal row).
     Limestone is Create's (Quark's limestone is off); jasper and shale are Quark's.
-16. **Not guaranteed yet.** Blackmoss Fen and Saltcrust Flats join their rings' `guaranteed` lists when peat and the
-    salt crust land, since only then do they gate a material found nowhere else.
+16. **Material guarantees.** Saltcrust Flats joins the Frontier ring's `guaranteed` list with its salt crust (#1710),
+    and Blackmoss Fen the Settling ring's with its peat (#1708): only then does each gate a material found nowhere else.
+
+17. **Reach before the label (#1659, 2026-12-02).** The 2 Dec globe export of the Frontier and Hardlands rings has
+    almost no desert, badlands or snowy taiga land, so the first `like` rows (desert, badlands, snowy taiga) left
+    Saltcrust, the Erg and Smokewater at 0.1 to 0.15% of their rings, under the 0.25% ghost line.
+    `tools/worldgen/slot_sharing.py --sweep` ranked every ground the ring has; the rows above are the best that still
+    read right. Three biome climates moved toward their ground: Saltcrust Flats 1.8 to 0.8 (a cool high salt pan, now
+    `c:is_temperate`, still rainless), the Erg 2.0 to 1.2 (still hot and rainless), Smokewater Hollows 0.0 to 0.2 (the
+    hollows are where the snow melts back; the land around stays snowy). Estimated shares: Saltcrust 2.7%, Smokewater
+    1.4%, the Erg 0.45%, the Scarps 0.32%. The export after a boot decides; if the Scarps or the Erg still read as
+    ghosts, the next lever is more arid land in the Frontier ring, not another `like` row.
+
+## The natural world, eleven additions (Ian, 2026-12-02)
+
+Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven
+gaps counted from the Systema, Herbarium and Lapidary, and said "Write up all 11". Each is an issue, not started:
+country rock by region (#1775), woodland mushrooms (#1776), songbirds and waders (#1777), singing insects (#1778),
+salamanders and tree frogs (#1779), seasonal migrants (#1780), seasonal bloom (#1781), Barrier Reef (#1782), rock
+landforms (#1783), dawn mist and rainbows (#1784), moss on the shaded side (#1785).
+
+Defaults applied (rule 10): country rock starts with a spike (generation cost, the seam with old land) and adds no
+stone; migrants are spawn weights and drawn flocks, never pathfinding; seasonal bloom, mist and rainbows are client
+only; flowers, butterflies, gems and big mammals are full and get no more.
+
+**Seasons differ by hemisphere** (Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere"). Only the sun
+does so today; #1786 brings the temperature, snow, crops and wildfire along, and whatever reads a season (#1776, #1780,
+#1781) reads the local one. He also said to fan the eleven out.

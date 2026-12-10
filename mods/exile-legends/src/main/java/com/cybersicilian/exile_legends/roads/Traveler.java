@@ -54,6 +54,11 @@ public final class Traveler {
     public Status status = Status.ON_ROAD;
     /** The {@link Merchant} walking this leg, or null for a one-off traveler. */
     @javax.annotation.Nullable public UUID merchant;
+    /**
+     * The economy database's caravan this carter walks for (its {@code econ_caravan} id, {@link CaravanRoads}), or
+     * null. A peddler on the road, but the database delivers its cargo; never saved, it is read back from the rows.
+     */
+    @javax.annotation.Nullable public Long caravan;
     /** Seconds each player has walked alongside, for escorts and guides. */
     public final Map<UUID, Integer> company = new HashMap<>();
     /**

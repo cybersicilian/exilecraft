@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.food.campfire.CampWeather;
+import com.cybersicilian.exile_core.workshop.DryingRacks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -36,7 +37,7 @@ abstract class DryingRackWeatherMixin extends BlockEntity {
     private void exile$weather(boolean drying, CallbackInfo ci) {
         if (!drying || level == null || level.isClientSide()) return;
         if (Math.floorMod(level.getGameTime() + worldPosition.asLong(), 20L) == 0) {
-            exile$rate = CampRules.dryingRate(CampWeather.at(level, worldPosition, 3));
+            exile$rate = DryingRacks.rate(level, worldPosition);   // the textile hub's board reads the same rule (#2676)
         }
         dryTime += CampWeather.extraTicks(exile$rate, level.random);
     }

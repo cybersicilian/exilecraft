@@ -1,0 +1,26 @@
+{
+  "_doc": "R reveal of Vohr Ym Terat (docs/score-and-scenes.md, R; docs/bosses/24-vohr-ym-terat.md), on B23's clock: 90 bpm, 12 beats (8 s), her summon clip's own. Anchored at her, z toward the players she turned to face. She stands with her back to you, bowed, for three and a half beats; her head comes round in jerks (beats 4 to 6) before her body turns under it (6 to 8); her arms unfold to their full length and the scythe goes up (10); a hard cut on beat 12, where the fight starts. The camera starts wide behind the player, closes on the mask as it turns, and drops low so she towers for her name.",
+  "clock": "beats", "bpm": 90,
+  "length": 12,
+  "letterbox": {"in": 1.5, "out": 0.5, "style": "intro"},
+  "seen": 8,
+  "track": [
+    {"t": 0,    "pos": [4, 0.5, 16],    "look": [0, 3.5, 0]},
+    {"t": 3.5,  "pos": [2, 1.4, 11],    "look": [0, 5.6, 0]},
+    {"t": 6,    "pos": [-1.5, 3.8, 7],  "look": [0, 6.0, 0], "fov": 0.9},
+    {"t": 9,    "pos": [-3, 0.8, 9],    "look": [0, 5.0, 0], "fov": 0.95},
+    {"t": 11.5, "pos": [-2.6, 0.8, 8.4], "look": [0, 5.0, 0], "fov": 0.92},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "exile_frontier:entity.vohr_ym_terat.fare", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 1.8},
+    {"t": 0.5, "sound": "exile_frontier:entity.vohr_ym_terat.toll", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 3.8, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 4.8, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 0.9, "pitch": 0.45},
+    {"t": 5.7, "sound": "exile_frontier:entity.vohr_ym_terat.creak", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.4},
+    {"t": 6,   "sound": "exile_frontier:entity.vohr_ym_terat.swirl", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 8,   "card": "entity.exile_frontier.vohr_ym_terat", "under": "entity.exile_frontier.vohr_ym_terat.epithet", "length": 4},
+    {"t": 10,  "sound": "exile_frontier:entity.vohr_ym_terat.sweep", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 10,  "sound": "exile_frontier:entity.vohr_ym_terat.reap", "at": "anchor", "source": "hostile", "volume": 0.8, "pitch": 0.6}
+  ]
+}

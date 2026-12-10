@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.Death;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HamletFounded;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonDied;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiegeSettled;
+import com.cybersicilian.exile.rules.realm.history.Annals;
 import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.history.Shocks;
 import com.cybersicilian.exile.rules.realm.model.Holding;

@@ -1,0 +1,14 @@
+{
+ "_doc": "What the loose bell's lunge throws off, on the clip's clock (anim_fx.py bakes it into tolling_bell.animation.json; BossFx plays it). The bell draws back, then rings forward into its target: the ring and the spark off its lip are the clip's, since the server's blow is a plain mob hit with no sound of its own. Seconds.",
+ "points": {
+ },
+ "clips": {
+  "lunge": [
+   {"t": 0.0, "sound": "minecraft:block.chain.step", "volume": 1.0, "pitch": 1.2, "note": "draws back"},
+   {"t": [0.05, 0.25], "every": 0.1, "particle": "exile_frontier:tolling_ring/spark", "bone": "bell_glow", "count": 2, "spread": 0.15, "speed": 0.02},
+   {"t": 0.4, "sound": "minecraft:block.bell.use", "volume": 1.5, "pitch": 1.5, "note": "rings forward"},
+   {"t": 0.4, "particle": "exile_frontier:tolling_ring/peal", "bone": "bell_glow", "count": 6, "spread": 0.1, "speed": 0.12},
+   {"t": 0.4, "particle": "exile_frontier:tolling_ring/spark", "bone": "bell_clapper", "count": 8, "spread": 0.15, "speed": 0.2}
+  ]
+ }
+}

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.room.CommonsRoomTyper;
 import com.cybersicilian.exile_commons.room.RoomViews;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.EnumSet;
@@ -107,7 +108,7 @@ public final class Showing extends Goal {
 
     private void start(ServerPlayer p, Houses.Viewing v) {
         if (!Purse.pay(p, fee)) {
-            Cue.no(p, realtor);
+            Cue.no(p, realtor, Why.EMPTY);
             Cue.say(realtor, line("short"));
             end();
             return;

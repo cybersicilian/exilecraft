@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "aether:block/natural/skyroot_sapling"
+    "layer0": "exile_core:item/skyroot_seed"
   }
 }

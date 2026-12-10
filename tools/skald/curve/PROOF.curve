@@ -1,0 +1,175 @@
+import Base
+import ./ir.curve as I
+import ./LAWS.curve as Laws
+
+def not_not(x: I.Tri) -> {I.not3(I.not3(x)) == x : I.Tri}:
+  match x:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+def Laws.neg_neg(c, f):
+  not_not(I.eval(c, f))
+
+def dm(x: I.Tri, y: I.Tri) -> {I.not3(I.and3(x, y)) == I.or3(I.not3(x), I.not3(y)) : I.Tri}:
+  match x y:
+    case I.Yes{} I.Yes{}: {==}
+    case I.Yes{} I.No{}: {==}
+    case I.Yes{} I.Dunno{}: {==}
+    case I.No{} I.Yes{}: {==}
+    case I.No{} I.No{}: {==}
+    case I.No{} I.Dunno{}: {==}
+    case I.Dunno{} I.Yes{}: {==}
+    case I.Dunno{} I.No{}: {==}
+    case I.Dunno{} I.Dunno{}: {==}
+
+def Laws.de_morgan(a, b, f):
+  dm(I.eval(a, f), I.eval(b, f))
+
+def disc2(b: Bool) -> Type:
+  match b:
+    case True{}: Unit
+    case False{}: Empty
+
+def absurd(-A: Type, e: Empty) -> A:
+  match e:
+
+def no(h: {True{} == False{} : Bool}) -> Empty:
+  %h : disc2(_)
+  Unit{}
+
+def swap(p: Bool, q: Bool, -x: U32, -y: U32, -r: U32, h: {Bool.and(p, q) == False{} : Bool}) -> {I.pick(p, x, I.pick(q, y, r)) == I.pick(q, y, I.pick(p, x, r)) : U32}:
+  match p q:
+    case True{} True{}:
+      absurd({I.pick(True{}, x, I.pick(True{}, y, r)) == I.pick(True{}, y, I.pick(True{}, x, r)) : U32}, no(h))
+    case True{} False{}: {==}
+    case False{} True{}: {==}
+    case False{} False{}: {==}
+
+def Laws.commute(a, b, x, y, o, base, k, apart):
+  swap(Nat.is_eq(a, k), Nat.is_eq(b, k), x, y, I.patch_ask(o, base, k), apart)
+
+# L2: learning facts only resolves unknowns.
+
+def disc3(b: Bool) -> Type:
+  match b:
+    case True{}: Empty
+    case False{}: Unit
+
+# A hypothesis le(..) == True that computes to False == True is impossible.
+def nope(h: {False{} == True{} : Bool}) -> Empty:
+  %h : disc3(_)
+  Unit{}
+
+# From an impossible hypothesis, any le(x, y) == True goal.
+def ex(-x: I.Tri, -y: I.Tri, h: {False{} == True{} : Bool}) -> {I.le(x, y) == True{} : Bool}:
+  absurd({I.le(x, y) == True{} : Bool}, nope(h))
+
+def le_rfl(x: I.Tri) -> {I.le(x, x) == True{} : Bool}:
+  match x:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+def le_refine(x: I.Tri, s: I.Step) -> {I.le(x, I.refine(x, s)) == True{} : Bool}:
+  match x:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+# Both lookups test the same key, so they take the same branch.
+def le_same(b: Bool, -v: I.Tri, -w: I.Tri, -r: I.Tri, -q: I.Tri, hv: {I.le(v, w) == True{} : Bool}, hr: {I.le(r, q) == True{} : Bool}) -> {I.le(I.same(b, v, r), I.same(b, w, q)) == True{} : Bool}:
+  match b:
+    case True{}: hv
+    case False{}: hr
+
+def ask_le(+f: I.Facts, +ss: I.Steps, +k: Nat) -> {I.le(I.ask(f, k), I.ask(I.learn(f, ss), k)) == True{} : Bool}:
+  match f ss:
+    case I.End{} _: {==}
+    case I.Known{+i, +v, +rest} I.Stop{}:
+      le_rfl(I.same(Nat.is_eq(i, k), v, I.ask(rest, k)))
+    case I.Known{+i, +v, +rest} I.Next{+s, +more}:
+      le_same(Nat.is_eq(i, k), v, I.refine(v, s), I.ask(rest, k), I.ask(I.learn(rest, more), k), le_refine(v, s), ask_le(rest, more, k))
+
+def not_le(x: I.Tri, y: I.Tri, h: {I.le(x, y) == True{} : Bool}) -> {I.le(I.not3(x), I.not3(y)) == True{} : Bool}:
+  match x:
+    case I.Dunno{}: {==}
+    case I.Yes{}:
+      match y:
+        case I.Yes{}: {==}
+        case I.No{}: ex(I.No{}, I.Yes{}, h)
+        case I.Dunno{}: ex(I.No{}, I.Dunno{}, h)
+    case I.No{}:
+      match y:
+        case I.No{}: {==}
+        case I.Yes{}: ex(I.Yes{}, I.No{}, h)
+        case I.Dunno{}: ex(I.Yes{}, I.Dunno{}, h)
+
+# A No operand decides and3; a Yes operand decides or3.
+def and_no(z: I.Tri) -> {I.le(I.No{}, I.and3(z, I.No{})) == True{} : Bool}:
+  match z:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+def or_yes(z: I.Tri) -> {I.le(I.Yes{}, I.or3(z, I.Yes{})) == True{} : Bool}:
+  match z:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+# x and y are the operands before learning, x2 and y2 after.
+def and_le(x: I.Tri, x2: I.Tri, y: I.Tri, y2: I.Tri, hx: {I.le(x, x2) == True{} : Bool}, hy: {I.le(y, y2) == True{} : Bool}) -> {I.le(I.and3(x, y), I.and3(x2, y2)) == True{} : Bool}:
+  match x:
+    case I.Yes{}:
+      match x2:
+        case I.Yes{}: hy
+        case I.No{}: ex(y, I.No{}, hx)
+        case I.Dunno{}: ex(y, I.and3(I.Dunno{}, y2), hx)
+    case I.No{}:
+      match x2:
+        case I.No{}: {==}
+        case I.Yes{}: ex(I.No{}, y2, hx)
+        case I.Dunno{}: ex(I.No{}, I.and3(I.Dunno{}, y2), hx)
+    case I.Dunno{}:
+      match y:
+        case I.Yes{}: {==}
+        case I.Dunno{}: {==}
+        case I.No{}:
+          match y2:
+            case I.No{}: and_no(x2)
+            case I.Yes{}: ex(I.No{}, I.and3(x2, I.Yes{}), hy)
+            case I.Dunno{}: ex(I.No{}, I.and3(x2, I.Dunno{}), hy)
+
+def or_le(x: I.Tri, x2: I.Tri, y: I.Tri, y2: I.Tri, hx: {I.le(x, x2) == True{} : Bool}, hy: {I.le(y, y2) == True{} : Bool}) -> {I.le(I.or3(x, y), I.or3(x2, y2)) == True{} : Bool}:
+  match x:
+    case I.No{}:
+      match x2:
+        case I.No{}: hy
+        case I.Yes{}: ex(y, I.Yes{}, hx)
+        case I.Dunno{}: ex(y, I.or3(I.Dunno{}, y2), hx)
+    case I.Yes{}:
+      match x2:
+        case I.Yes{}: {==}
+        case I.No{}: ex(I.Yes{}, y2, hx)
+        case I.Dunno{}: ex(I.Yes{}, I.or3(I.Dunno{}, y2), hx)
+    case I.Dunno{}:
+      match y:
+        case I.No{}: {==}
+        case I.Dunno{}: {==}
+        case I.Yes{}:
+          match y2:
+            case I.Yes{}: or_yes(x2)
+            case I.No{}: ex(I.Yes{}, I.or3(x2, I.No{}), hy)
+            case I.Dunno{}: ex(I.Yes{}, I.or3(x2, I.Dunno{}), hy)
+
+# Induction on the condition: each connective is monotone in the order.
+def Laws.learn_keeps(c, f, ss):
+  match c:
+    case I.Fact{id}: ask_le(f, ss, id)
+    case I.Not{+c}:
+      not_le(I.eval(c, f), I.eval(c, I.learn(f, ss)), Laws.learn_keeps(c, f, ss))
+    case I.All{+a, +b}:
+      and_le(I.eval(a, f), I.eval(a, I.learn(f, ss)), I.eval(b, f), I.eval(b, I.learn(f, ss)), Laws.learn_keeps(a, f, ss), Laws.learn_keeps(b, f, ss))
+    case I.Any{+a, +b}:
+      or_le(I.eval(a, f), I.eval(a, I.learn(f, ss)), I.eval(b, f), I.eval(b, I.learn(f, ss)), Laws.learn_keeps(a, f, ss), Laws.learn_keeps(b, f, ss))

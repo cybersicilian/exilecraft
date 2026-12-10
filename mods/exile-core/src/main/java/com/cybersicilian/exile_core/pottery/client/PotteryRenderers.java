@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery.client;
 
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile_core.pottery.CrucibleBlock;
 import com.cybersicilian.exile_core.pottery.CrucibleBlockEntity;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlockEntity;
 import com.cybersicilian.exile_core.pottery.Molten;
@@ -13,11 +14,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 
 /** The small renderers: pieces laid in a pit kiln, metal in a crucible, metal or a casting in a mould. */
@@ -38,7 +41,7 @@ final class PotteryRenderers {
 
     /** A flat molten surface over the given square (block units), glowing. */
     static void molten(PoseStack pose, MultiBufferSource buffers, int argb, float x0, float z0, float x1, float z1, float y) {
-        Boxes.box(buffers.getBuffer(RenderType.translucent()), pose.last(), Boxes.sprite(Boxes.LAVA),
+        Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(Boxes.LAVA),
                 x0, y - 0.01f, z0, x1, y, z1, argb, Boxes.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1 << net.minecraft.core.Direction.UP.ordinal());
     }
 
@@ -64,25 +67,102 @@ final class PotteryRenderers {
         }
     }
 
+    /**
+     * The crucible, drawn whole here so it can sit down onto the fire under it ({@code CrucibleBlock.seat}): a fired
+     * clay pot, 8 px across and 8 tall with 1 px walls, open at the top, so you look into it. Inside, the melt rises
+     * with its fill, glowing while there is fire under it and dull when cold; the pieces still melting lie in it, the
+     * one melting now shrinking away into the melt.
+     */
     static final class Crucible implements BlockEntityRenderer<CrucibleBlockEntity> {
+        private static final ResourceLocation CLAY = ResourceLocation.fromNamespaceAndPath("exile_core", "block/fired_clay");
+        private static final float P = 1 / 16f;
+        /** Where the pieces lie, block units, and how many are drawn at most. */
+        private static final float[][] PIECES = {{0.46f, 0.47f}, {0.55f, 0.55f}, {0.52f, 0.42f}};
+
         @Override
         public void render(CrucibleBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            if (be.amount() <= 0 || be.fluid() == null) return;
-            float fill = Math.min(1f, be.amount() / (float) CrucibleBlockEntity.CAPACITY);
-            molten(pose, buffers, Molten.colour(be.fluid()), 5 / 16f, 5 / 16f, 11 / 16f, 11 / 16f, (2 + 5.5f * fill) / 16f);
+            net.minecraft.world.level.Level level = be.getLevel();
+            pose.pushPose();
+            if (level != null) pose.translate(0, -CrucibleBlock.seat(level, be.getBlockPos()) * P, 0);
+            pot(pose, buffers, light);
+            boolean hot = level != null && CrucibleBlock.heated(level, be.getBlockPos());
+            float surface = P;   // the inside floor's top
+            if (be.amount() > 0 && be.fluid() != null) {
+                float fill = Math.min(1f, be.amount() / (float) CrucibleBlockEntity.CAPACITY);
+                surface = (1 + 6.5f * fill) * P;
+                int c = Molten.colour(be.fluid());
+                if (hot) molten(pose, buffers, c, 5 * P, 5 * P, 11 * P, 11 * P, surface);
+                else Boxes.box(buffers.getBuffer(RenderType.cutout()), pose.last(), Boxes.sprite(Boxes.LAVA), 5 * P,
+                        surface - 0.01f, 5 * P, 11 * P, surface, 11 * P, 0xFF000000 | dim(c), light, OverlayTexture.NO_OVERLAY,
+                        1 << net.minecraft.core.Direction.UP.ordinal());
+            }
+            ItemStack charge = be.charge();
+            if (!charge.isEmpty()) {
+                int shown = Math.min(PIECES.length, charge.getCount());
+                for (int i = 0; i < shown; i++) {
+                    float scale = i == 0 ? 0.24f * (1f - 0.7f * be.meltShare()) : 0.24f;
+                    flatItem(charge, pose, buffers, hot ? Boxes.FULL_BRIGHT : light, PIECES[i][0], surface + 0.012f + i * 0.02f,
+                            PIECES[i][1], scale, i, level);
+                }
+            }
+            pose.popPose();
+        }
+
+        /** The pot: four 1 px walls drawn whole (so their inner faces show) and the floor's top. */
+        private static void pot(PoseStack pose, MultiBufferSource buffers, int light) {
+            com.mojang.blaze3d.vertex.VertexConsumer vc = buffers.getBuffer(RenderType.cutout());
+            net.minecraft.client.renderer.texture.TextureAtlasSprite s = Boxes.sprite(CLAY);
+            PoseStack.Pose p = pose.last();
+            int o = OverlayTexture.NO_OVERLAY, white = 0xFFFFFFFF;
+            Boxes.box(vc, p, s, 4 * P, 0, 4 * P, 12 * P, 8 * P, 5 * P, white, light, o, Boxes.ALL);      // north wall
+            Boxes.box(vc, p, s, 4 * P, 0, 11 * P, 12 * P, 8 * P, 12 * P, white, light, o, Boxes.ALL);    // south wall
+            Boxes.box(vc, p, s, 4 * P, 0, 5 * P, 5 * P, 8 * P, 11 * P, white, light, o, Boxes.ALL);      // west wall
+            Boxes.box(vc, p, s, 11 * P, 0, 5 * P, 12 * P, 8 * P, 11 * P, white, light, o, Boxes.ALL);    // east wall
+            Boxes.box(vc, p, s, 5 * P, 0, 5 * P, 11 * P, P, 11 * P, white, light, o,
+                    1 << net.minecraft.core.Direction.UP.ordinal() | 1 << net.minecraft.core.Direction.DOWN.ordinal());
+        }
+
+        /** A cold melt: the metal's colour, darkened, opaque. */
+        private static int dim(int argb) {
+            int r = (argb >> 16) & 0xFF, g = (argb >> 8) & 0xFF, b = argb & 0xFF;
+            return (r * 6 / 10) << 16 | (g * 6 / 10) << 8 | (b * 6 / 10);
+        }
+
+        /** Seated, the pot reaches down into the block under it. */
+        @Override
+        public AABB getRenderBoundingBox(CrucibleBlockEntity be) {
+            return new AABB(be.getBlockPos()).expandTowards(0, -1, 0);
         }
     }
 
+    /**
+     * The metal in an open mould: a surface over the slab's inside, under the rim's top (4), so the rim hides it and it
+     * shows only in the cavity, in the cavity's own shape (models from tools/textures/works_pottery.py). While the metal
+     * runs in it rises from the cavity's floor to its level, the deep parts pooling first, under a thin falling stream
+     * (like a Tinkers cast filling). A cold casting is the metal's colour on a plain cast face; while hot its glow lies
+     * over that, fading as it cools.
+     */
     static final class Mould implements BlockEntityRenderer<MouldBlockEntity> {
+        private static final ResourceLocation CAST = ResourceLocation.withDefaultNamespace("block/iron_block");
+        private static final float LO = 2 / 16f, HI = 14 / 16f, LEVEL = 3.6f / 16f, FLOOR = 1.05f / 16f;
+        /** The stream: 1 px wide, from the top of the block down into the cavity (kept inside the block so its UVs stay on the sprite). */
+        private static final float STREAM_LO = 7.5f / 16f, STREAM_HI = 8.5f / 16f, STREAM_TOP = 0.98f;
+
         @Override
         public void render(MouldBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            if (be.empty()) return;
-            if (be.hot()) {
-                int c = Molten.colour(be.fluid());
-                int alpha = (int) (0x60 + 0x90 * be.heat());
-                molten(pose, buffers, (alpha << 24) | (c & 0xFFFFFF), 3 / 16f, 3 / 16f, 13 / 16f, 13 / 16f, 3.6f / 16f);
-            } else {
-                flatItem(be.cast(), pose, buffers, light, 0.5f, 4.2f / 16f, 0.5f, 0.6f, 0, be.getLevel());
+            if (be.empty() || be.fluid() == null) return;
+            int c = Molten.colour(be.fluid()) & 0xFFFFFF;
+            float fill = be.fill(partialTick);
+            float level = FLOOR + (LEVEL - FLOOR) * fill;
+            Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(CAST),
+                    LO, level - 0.02f, LO, HI, level - 0.01f, HI, 0xFF000000 | c, light, OverlayTexture.NO_OVERLAY,
+                    1 << net.minecraft.core.Direction.UP.ordinal());
+            if (be.hot()) molten(pose, buffers, ((int) (0xF0 * be.heat()) << 24) | c, LO, LO, HI, HI, level);
+            if (fill < 1f) {
+                int sides = Boxes.ALL & ~(1 << net.minecraft.core.Direction.UP.ordinal() | 1 << net.minecraft.core.Direction.DOWN.ordinal());
+                Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(Boxes.LAVA),
+                        STREAM_LO, level, STREAM_LO, STREAM_HI, STREAM_TOP, STREAM_HI, 0xF0000000 | c, Boxes.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, sides);
             }
         }
     }

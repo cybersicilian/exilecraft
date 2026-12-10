@@ -19,7 +19,7 @@ public class ShadeRenderer extends FolkRenderer<ShadeEntity> {
     private static final int PALLOR = 0x66C2D4E0;
 
     public ShadeRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, e -> e);
         shadowRadius = 0;
     }
 

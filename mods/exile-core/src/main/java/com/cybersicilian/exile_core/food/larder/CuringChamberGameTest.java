@@ -1,0 +1,129 @@
+package com.cybersicilian.exile_core.food.larder;
+
+import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.hunt.pelt.Pelts;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Unit;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The curing chamber's done criteria (#2374): the room built from its own file forms when a wall is struck with a
+ * forming hammer; a salted cut hangs on a chain (an unsalted one doesn't); three cellar days cure it and it comes down
+ * Cured; breaking a wall unforms it, gives the chain back and drops the cut still hanging. The days are given to the
+ * chamber directly ({@link CuringChamber#advance}), as the room read is the larder's and has its own tests. Without
+ * the definition or any hammer the test passes as skipped. The panel (#2582): the plate by the door shows the hooks
+ * filled, and set to take cured cuts only, an empty hand leaves an uncured cut hanging.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class CuringChamberGameTest {
+    private CuringChamberGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "curing_chamber", timeoutTicks = 100)
+    public static void aChamberFormsCuresAndUnforms(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Optional<MultiblockPattern> pattern = MultiblockTable.INSTANCE.get(CuringChamber.ID).map(d -> d.pattern());
+        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        if (pattern.isEmpty() || hammer.isEmpty()) {
+            ExileCore.LOGGER.warn("Curing chamber GameTest skipped: definition {} or a forming hammer missing", CuringChamber.ID);
+            h.succeed();
+            return;
+        }
+        FormedBehaviour behaviour = FormBehaviours.of(CuringChamber.ID).orElseThrow(() -> new AssertionError("no chamber behaviour"));
+        MultiblockPattern p = pattern.get();
+        MultiblockPattern.Bounds b = p.bounds(0);
+        BlockPos controller = h.absolutePos(new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ()));
+        try {
+            build(level, p, controller);
+            BlockPos wall = controller.offset(b.minX(), b.minY(), b.minZ());
+            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            h.assertTrue(FormService.strike(level, wall, player, hammer.get()) == FormService.Outcome.FORMED, "the room didn't form");
+            if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the ridge beam");
+
+            FormLayout.PartCell first = master.layout().cellsOf(CuringChamber.HOOKS).get(0);
+            BlockPos chain = master.worldPos(first);
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(chain), Direction.DOWN, chain, false);
+            ItemStack raw = new ItemStack(Items.BEEF, 2);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, raw, hit);
+            h.assertTrue(raw.getCount() == 2, "an unsalted cut doesn't hang");
+
+            ItemStack salted = new ItemStack(Items.BEEF, 2);
+            salted.set(Pelts.SALTED.get(), Unit.INSTANCE);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
+            h.assertTrue(salted.isEmpty(), "two salted cuts hang on one chain");
+
+            MachinePlates.refresh(master);
+            Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+            h.assertTrue(plate.isPresent(), "the wall by the door carries the chamber's plate");
+            h.assertTrue(plate.get().gauges().size() == 2 && plate.get().gauges().get(0).share() > 0f, "the plate shows the hooks filled");
+            MachineSettings.set(master, CuringPanel.TAKE, 1);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+            h.assertFalse(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF)), "set to cured only, an uncured cut stays up");
+            MachineSettings.set(master, CuringPanel.TAKE, 0);
+
+            CuringChamber.advance(master, FoodStacks.today(level) + 3, () -> Spoilage.Storage.CELLAR);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+            h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF) && s.has(ExileFood.CURED.get())),
+                    "three cellar days cure a cut and it comes down Cured");
+
+            level.destroyBlock(wall, true);
+            h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a wall unforms the chamber");
+            h.assertTrue(level.getBlockState(chain).is(Blocks.CHAIN), "the chain comes back");
+            List<ItemEntity> dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(chain).inflate(3));
+            h.assertTrue(dropped.stream().anyMatch(e -> e.getItem().is(Items.BEEF)), "the cut still hanging drops");
+            h.succeed();
+        } finally {
+            for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
+                    controller.offset(b.maxX() + 1, b.maxY(), b.maxZ() + 1))) level.removeBlock(q, false);
+            h.killAllEntitiesOfClass(ItemEntity.class);
+        }
+    }
+
+    /** The room from the file: each key's first exact block, air where the key takes air or anything (the doorway too). */
+    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
+        level.setBlockAndUpdate(controller, first(pattern.keys().get(pattern.controller())));
+        for (MultiblockPattern.Cell c : pattern.cells(0))
+            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), first(pattern.keys().get(c.key())));
+    }
+
+    private static BlockState first(List<BlockMatcher> keys) {
+        for (BlockMatcher m : keys) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return Blocks.AIR.defaultBlockState();
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(keys.get(0).value())).defaultBlockState();
+    }
+}

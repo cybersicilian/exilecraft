@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:glowworm"
+    "exile_wilderness:glowworm",
+    "exile_wilderness:cricket",
+    "exile_wilderness:grasshopper",
+    "exile_wilderness:cicada",
+    "exile_wilderness:mantis",
+    "exile_wilderness:fire_salamander",
+    "exile_wilderness:newt",
+    "exile_wilderness:tree_frog",
+    "exile_wilderness:skyjelly",
+    "exile_wilderness:sky_moth"
   ]
 }

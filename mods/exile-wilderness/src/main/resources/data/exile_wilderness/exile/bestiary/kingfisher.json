@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:kingfisher",
+  "kind": "critter",
+  "act": 0,
+  "level": 20,
+  "habitat": [
+    "#minecraft:is_river",
+    "#c:is_swamp"
+  ],
+  "drops": "exile_wilderness:entities/kingfisher",
+  "lore": "exile_bestiary.account.exile_wilderness.kingfisher",
+  "behaviour": "exile_core.bestiary.exile_wilderness.kingfisher.behaviour"
+}

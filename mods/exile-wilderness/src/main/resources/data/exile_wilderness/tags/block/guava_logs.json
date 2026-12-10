@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:guava_log",
+    "exile_wilderness:stripped_guava_log",
+    "exile_wilderness:guava_wood",
+    "exile_wilderness:stripped_guava_wood"
+  ]
+}

@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -19,7 +20,8 @@ import java.util.WeakHashMap;
 /**
  * The clay being formed: every laid voxel as a little block of clay (inner faces skipped), the working layer's
  * still-missing cells as a pale ghost, the layers above it fainter still (the whole form, #286), and clay the form
- * doesn't want tinted red.
+ * doesn't want tinted red, throbbing slowly so the spots to pinch catch the eye from any side. The one voxel a pinch
+ * would take is outlined by {@link ClayAim}.
  *
  * <p>Pressing and pinching are animated (Ian, 2026-11-29). The renderer remembers each spot's last-seen voxels and,
  * when a sync adds or removes one, plays a short tween: a pressed voxel lands squashed flat and wide and springs up
@@ -28,7 +30,8 @@ import java.util.WeakHashMap;
 public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlockEntity> {
     private static final float V = 1f / ClayPattern.SIZE;
     private static final int CLAY = 0xFFFFFFFF;
-    private static final int WRONG = 0xFFE07060;
+    /** Clay to pinch away: throbs between these two reds, once a second. */
+    private static final int WRONG = 0xFFE07060, WRONG_HOT = 0xFFFF3A28;
     private static final int GHOST = 0x60FFFFFF;
     /** The layers above the working one, fainter still: the whole form in view, so pieces that start alike differ. */
     private static final int FAINT = 0x22FFFFFF;
@@ -57,6 +60,7 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
         float now = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + partialTick;
         Memory mem = remember(be, form, (long) now);
 
+        int wrongColour = mix(WRONG, WRONG_HOT, 0.5f + 0.5f * (float) Math.sin(now * Math.PI / 10f));
         VertexConsumer solid = buffers.getBuffer(RenderType.cutout());
         for (int y = 0; y < ClayPattern.MAX_LAYERS; y++) {
             long layer = form.layer(y);
@@ -69,7 +73,7 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
                     for (Direction d : Direction.values()) {
                         if (!form.get(x + d.getStepX(), y + d.getStepY(), z + d.getStepZ())) faces |= 1 << d.ordinal();
                     }
-                    int colour = (wrong & ClayPattern.bit(x, z)) != 0 ? WRONG : CLAY;
+                    int colour = (wrong & ClayPattern.bit(x, z)) != 0 ? wrongColour : CLAY;
                     Tween tw = tweenAt(mem, x, y, z, true);
                     if (tw != null) {
                         pressed(solid, p, clay, x, y, z, (now - tw.start()) / PRESS_TICKS, colour, light);
@@ -86,10 +90,18 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
         }
 
         if (working < 0) return;
-        VertexConsumer glass = buffers.getBuffer(RenderType.translucent());
+        VertexConsumer glass = buffers.getBuffer(Sheets.translucentCullBlockSheet());
         for (int y = working; y < pattern.height(); y++) {
             ghost(glass, p, clay, form.missing(pattern, y), y, y == working ? GHOST : FAINT, light);
         }
+    }
+
+    /** Blends two opaque colours, {@code t} from 0 (a) to 1 (b). */
+    private static int mix(int a, int b, float t) {
+        int r = Math.round(((a >> 16) & 0xFF) + (((b >> 16) & 0xFF) - ((a >> 16) & 0xFF)) * t);
+        int g = Math.round(((a >> 8) & 0xFF) + (((b >> 8) & 0xFF) - ((a >> 8) & 0xFF)) * t);
+        int bl = Math.round((a & 0xFF) + ((b & 0xFF) - (a & 0xFF)) * t);
+        return 0xFF000000 | r << 16 | g << 8 | bl;
     }
 
     /** One layer's still-missing cells as pale, slightly inset boxes. */

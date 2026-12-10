@@ -12,5 +12,21 @@
   "exile_compat.numismatics.coin.crown.plural": "Sapphires",
   "exile_compat.numismatics.coin.sun": "Ten Sapphires",
   "exile_compat.numismatics.coin.sun.plural": "Ten Sapphires",
-  "block.exile_compat.snuffed": "Snuffed %s"
+  "block.exile_compat.snuffed": "Snuffed %s",
+  "item.exile_compat.multiblock_plan": "Multiblock Plan",
+  "item.exile_compat.multiblock_plan.named": "Plan: %s",
+  "item.exile_compat.multiblock_plan.use": "Use on the ground to lay the shape out as ghosts, then build it by hand",
+  "item.exile_compat.multiblock_plan.pick": "Use in the air to pick a page from every multiblock",
+  "screen.exile_compat.plan_picker": "Multiblock plans",
+  "screen.exile_compat.plan_picker.search": "Search plans",
+  "screen.exile_compat.plan_picker.name": "Name",
+  "screen.exile_compat.plan_picker.act": "Act",
+  "screen.exile_compat.plan_picker.size": "Size",
+  "screen.exile_compat.plan_picker.blocks": "Blocks",
+  "screen.exile_compat.plan_picker.copy": "Copy as blueprint code",
+  "screen.exile_compat.plan_picker.copied": "Copied: paste it into a blueprint",
+  "screen.exile_compat.plan_picker.none": "No plan matches",
+  "item.exile_compat.multiblock_plan.turn": "Sneak and use to turn to the next multiblock",
+  "exile_compat.hint.process.snuffed": "Use flint and steel, a fire charge or a bow drill on it to light it again. It won't light where flames die out.",
+  "exile_compat.tracker.hunt": "Hunt"
 }

@@ -54,9 +54,13 @@ neoForge {
                 withCelestech: ['celestech'],
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
                 withChemLib: ['chemlib'],
+                withSereneSeasons: ['sereneseasons', 'glitchcore'],
                 withAe2: ['ae2', 'guideme'],
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
                 withIncubation: ['incubation', 'blueprint'],
+                withBrewin: ['brewinandchewin', 'farmersdelight', 'greenhouseconfig', 'greenhouseconfig_toml'],
+                withKaleidoscope: ['kaleidoscope_cookery'],
+                withWarband: ['clay', 'geckolib', 'modulargolems', 'l2library'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -133,6 +137,15 @@ tasks.register('createFlywheel', Copy) {
     eachFile { it.path = 'flywheel-neoforge.jar' }
     includeEmptyDirs = false
 }
+// The belt drive (compat/belt, #2383, #2680) names Create's registered entries (AllBlockEntityTypes.BELT, AllItems),
+// whose types are Registrate's (BlockEntityEntry, ItemEntry); Create carries Registrate in its jar-in-jar too.
+def createRegistrateJar = layout.buildDirectory.file('create-registrate/registrate.jar')
+tasks.register('createRegistrate', Copy) {
+    from({ zipTree(configurations.createOuter.singleFile).matching { include 'META-INF/jarjar/Registrate-*.jar' } })
+    into layout.buildDirectory.dir('create-registrate')
+    eachFile { it.path = 'registrate.jar' }
+    includeEmptyDirs = false
+}
 def sodiumFrapiJar = layout.buildDirectory.file('sodium-frapi/fabric-renderer-api.jar')
 tasks.register('sodiumFrapi', Copy) {
     from({ zipTree(configurations.sodiumOuter.singleFile).matching { include 'META-INF/jarjar/fabric-renderer-api-v1-*.jar' } })
@@ -152,6 +165,8 @@ dependencies {
     }
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
+    // AstikorCarts' drawn-vehicle API for the wheelbarrow and the vehicle backend (compat/astikor), loaded only with the mod.
+    compileOnly 'maven.modrinth:mnLFouB0:JtPCk233'
     // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
     if (project.hasProperty('withTinkers')) {
         localRuntime 'curse.maven:neotinkers-1809650:9674115'
@@ -185,7 +200,20 @@ dependencies {
         localRuntime 'maven.modrinth:fUmGbGfK:eJNr3phb'
         localRuntime 'maven.modrinth:lhGA9TYQ:xGfBrBzj'
     }
+    // Pack-pinned Brewin' and Chewin' 4.5.0 (Modrinth hIu9KJTT, version MbcR48Ou; Greenhouse Config in its jar-in-jar)
+    // with Farmer's Delight 1.3.4 (R2OftAxM/XTVZDOol), which it requires, optional: KegWorkGameTest and the keg cases of
+    // FermentGameTest (food/larder/KegWork, #2806, #2810).
+    if (project.hasProperty('withBrewin')) {
+        localRuntime 'maven.modrinth:hIu9KJTT:MbcR48Ou'
+        localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
+    }
+    // Pack-pinned Kaleidoscope Cookery 1.7.0 (Modrinth v17FatAc, version COtTVhOl), as pack/mods/kaleidoscope-cookery.pw.toml:
+    // in the dev run only with -PwithKaleidoscope (runs StationLoadsGameTest's stockpot case, #2820). Reached by name.
+    if (project.hasProperty('withKaleidoscope')) localRuntime 'maven.modrinth:v17FatAc:COtTVhOl'
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
+    // The nuclear port (mods/hbm-ntm, LGPL-3.0-only): Core answers its ContaminationSink (#2524). Soft: only compat/hbm
+    // names its classes, behind ModList.isLoaded("hbm"); the dependency runs Core -> port only (plan § 3, point 4).
+    compileOnly project(':hbm-ntm')
     // Jade 15.10.6 (project nvQzSEkH, version eYz2YBGT; CC BY-NC-SA 4.0): the Systema's Latin line on the look-at panel.
     // Soft: only compat/jade names its classes, and Jade alone loads its @WailaPlugin. Same version as pack/mods/jade.pw.toml.
     compileOnly 'maven.modrinth:nvQzSEkH:eYz2YBGT'
@@ -207,8 +235,18 @@ dependencies {
     // ModernFix 5.28.0 (project nmDcB62a, version bxqTIGhS; LGPL-3.0): its client integration API, so swinging doors wrap
     // their models as ModernFix bakes them on demand (client/motion/SwingModelsOnDemand, #1047). Same as pack/mods/modernfix.pw.toml.
     compileOnly 'maven.modrinth:nmDcB62a:bxqTIGhS'
+    // Apothic Enchanting (project pL8MtgqY, version JAQJkLJ1, as exile-tinkers): the Arcana bench opens its enchanting
+    // menu (compat/apothic, #2416), behind ModList and CompatMixinPlugin.
+    compileOnly 'maven.modrinth:pL8MtgqY:JAQJkLJ1'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
+    // GlitchCore 2.1.0.2 (project s3dmwKy5, version S2TfWrZR; as pack/mods/glitchcore.pw.toml) is what its config classes extend.
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    compileOnly 'maven.modrinth:s3dmwKy5:S2TfWrZR'
+    // In the dev run only with -PwithSereneSeasons (runs LocalSeasonsGameTest, #1786).
+    if (project.hasProperty('withSereneSeasons')) {
+        localRuntime 'maven.modrinth:e0bNACJD:pHEgQQUE'
+        localRuntime 'maven.modrinth:s3dmwKy5:S2TfWrZR'
+    }
     // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT) and Cucumber 8.0.16 (Rw1NrDzF, 8421rqFF; MIT):
     // the pack's own resource crops (compat/mysticalagriculture). MA finds the plugin by its annotation, so nothing
     // loads it when MA is absent. Same versions as pack/mods/mystical-agriculture.pw.toml and cucumber.pw.toml.
@@ -221,6 +259,12 @@ dependencies {
         localRuntime 'maven.modrinth:C95ReXie:4Wc9oVPI'
         localRuntime 'maven.modrinth:Rw1NrDzF:8421rqFF'
     }
+    // Punchy! 3.2c (project 8aoMKplv, version UdhuOSin), as pack/mods/punchy-fpa.pw.toml: compat/punchy forwards anim/Moves
+    // to punchy.api.PunchyApi behind ModList (#2883). Punchy! Moves has no Java API, so no dependency for it.
+    compileOnly 'maven.modrinth:8aoMKplv:UdhuOSin'
+    // Voltaic 1.21.1-1.2.2 (project kzF5itx6, version WLEjmMuR), as pack/mods/voltaic.pw.toml: compat/voltaic gives
+    // Nuclear Science's kept machines an FE face behind ModList (#2889).
+    compileOnly 'maven.modrinth:kzF5itx6:WLEjmMuR'
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
     // Complicated Bees 3.6.2 (project uhqEKIQS, version mgIcHfld; MIT), as pack/mods/complicated-bees.pw.toml: in the dev
     // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
@@ -259,6 +303,16 @@ dependencies {
         localRuntime 'maven.modrinth:49C5QgTK:kCXNhuIV'
         localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
     }
+    // The Clay Soldiers port (mods/clay-soldiers, its dist/clay.jar; -PwithWarband=<jar> takes one from elsewhere) with
+    // GeckoLib 4.9.5 (8BmcQJ2H/fTQxFFMT), and Modular Golems 3.2.1 (gtGDlsAD/Bykkkixb) with L2Library 3.0.10
+    // (4Vh3BQ3F/tmLrL542), as pinned in pack/mods/: in the dev run only with -PwithWarband (runs WarbandGameTest, #1050).
+    // Core names none of their classes: it reaches the soldier by id and the golem through OwnableEntity.
+    if (project.hasProperty('withWarband')) {
+        localRuntime files(project.withWarband ?: '../clay-soldiers/dist/clay.jar')
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+        localRuntime 'maven.modrinth:gtGDlsAD:Bykkkixb'
+        localRuntime 'maven.modrinth:4Vh3BQ3F:tmLrL542'
+    }
     // Create 6.0.10 (LNytGWDc/UjX6dr61; MIT) and Create: Integrated Farming 1.4.4 (9k1pAsfR/3WTN4xaW; LGPL-3.0-or-later), as
     // pinned in pack/mods/: the fishing net's Netter gates (#1062). Soft: only compat/cif and mixin/compat/cif name
     // their classes, behind ModList.isLoaded and CompatMixinPlugin. In the dev run only with -PwithIntegratedFarming
@@ -269,6 +323,7 @@ dependencies {
     createOuter 'maven.modrinth:LNytGWDc:UjX6dr61'
     compileOnly files(createPonderJar).builtBy('createPonder')
     compileOnly files(createFlywheelJar).builtBy('createFlywheel')
+    compileOnly files(createRegistrateJar).builtBy('createRegistrate')
     if (project.hasProperty('withIntegratedFarming')) {
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
@@ -285,10 +340,12 @@ dependencies {
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
 
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
-    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
-    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), read for the other mods'
+    // recipes the Ledger shows (#1758); its own screens stay off. Optional: only compat/jei names its classes.
+    compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // MezzConfig 0.7.1 (7tEfOcA7, V6oWFnxW: pack/mods/mezzconfig.pw.toml), which JEI needs at runtime.
+    localRuntime 'maven.modrinth:7tEfOcA7:V6oWFnxW'
     // In the dev run only with -PwithRamps (runs RecipeRackGameTest's ramp case, #398): Exile Ramps' jar, built first
     // with `./gradlew :exile-ramps:jar`. Core never compiles against Ramps; the rack reads its recipe like any other.
     if (project.hasProperty('withRamps')) {
@@ -344,9 +401,10 @@ dependencies {
     // In the dev run only with -PwithCelestech (with -PwithMagic for Create and GeckoLib; runs CelestechWrenchGameTest, #944):
     // CelesTech 0.1.10-alpha (CurseForge 1797008, file 9858526), as pinned in pack/mods/. Core names its classes only by string.
     if (project.hasProperty('withCelestech')) localRuntime 'curse.maven:celestech-1797008:9858526'
-    // Graphics profiles (client/perf). Iris 1.8.14-beta.1 (project YL57xq9U, version KduFYu4t; LGPL-3.0): only its
-    // public api.v0 (shaders on or off). Sodium 0.8.13 (project AANobbMI, version uMOpc5uV; Polyform Shield, compiled
-    // against, never bundled): its options and its config API (the "Exilecraft" page in Video Settings). Its classes
+    // Graphics profiles (client/perf). Iris 1.8.14-beta.1 (project YL57xq9U, version KduFYu4t; LGPL-3.0): its public
+    // api.v0 (shaders on or off) and its config (the pack chosen on the Ledger's Video pages). Sodium 0.8.13 (project
+    // AANobbMI, version uMOpc5uV; Polyform Shield, compiled against, never bundled): its options, its config API (the
+    // "Exilecraft" page in Video Settings) and its config structure (every page written in the Ledger). Its classes
     // sit in a jar-in-jar, so sodiumApi unpacks it. Soft: only client/perf/SodiumBridge and SodiumPerfPage name Sodium,
     // client/perf/IrisBridge names Iris, each behind ModList.isLoaded.
     compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'
@@ -367,6 +425,10 @@ dependencies {
     // the dev run only with -PwithMovement.
     compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
     compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    // Any hammer forms Immersive Engineering's kept multiblocks (compat/ie; Ian, 2026-12-05: "any hammer, and then get
+    // rid of the engineer's hammer"). Immersive Engineering 12.4.2-194 (project tIm2nV03, version uNRARSH2). Soft: only
+    // compat/ie/IeForming names its classes, and it loads only when IE does.
+    compileOnly 'maven.modrinth:tIm2nV03:uNRARSH2'
     // The weathering wave (#648, #650): Immersive Weathering: Renewed 1.0.4 beta (project AtjxBimt, version n3NgrJOg;
     // GPL-3.0) and its library Moonlight 3.8.5 (twkfQtEc, FhoIf5nd; LGPL-3.0). Soft: only the mixin.compat.weathering
     // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.
@@ -408,6 +470,31 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+
+// The simulation's database module (libs/exile-sim/module), built to Wasm and carried in the jar as
+// exile_core/sim/exile_sim_module.wasm, so /exile sim setup can publish it from inside the game. Needs rustup's cargo
+// (Homebrew's own Rust has no Wasm target); without it the jar goes without, and setup says so.
+var simModule = rootProject.file('libs/exile-sim/module')
+var simWasm = new File(simModule, 'target/wasm32-unknown-unknown/release/exile_sim_module.wasm')
+var cargo = ['/opt/homebrew/opt/rustup/bin', "${System.getProperty('user.home')}/.cargo/bin"]
+        .collect { new File(it, 'cargo') }.find { it.canExecute() }
+var simModuleWasm = tasks.register('simModuleWasm', Exec) {
+    onlyIf { cargo != null }
+    inputs.dir(new File(simModule, 'src'))
+    inputs.dir(rootProject.file('libs/exile-sim/rules/src'))
+    inputs.files(new File(simModule, 'Cargo.toml'), new File(simModule, 'Cargo.lock'))
+    outputs.file(simWasm)
+    workingDir simModule
+    environment 'PATH', "${cargo?.parent}:${System.getenv('PATH')}"
+    commandLine(cargo?.path ?: 'cargo', 'build', '--release', '--target', 'wasm32-unknown-unknown')
+}
+var simModuleResource = tasks.register('simModuleResource', Sync) {
+    dependsOn simModuleWasm
+    from(simWasm.parentFile) { include simWasm.name }
+    into layout.buildDirectory.dir('generated/simModule/exile_core/sim')
+}
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/simModule'))
+tasks.named('processResources') { dependsOn simModuleResource }
 
 // Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.
 // Captured at configuration time: the configuration cache can't reach project properties when the task runs.

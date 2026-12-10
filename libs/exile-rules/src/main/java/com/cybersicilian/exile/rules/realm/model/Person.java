@@ -52,6 +52,12 @@ public record Person(PersonId id, HouseId house, String given, int ordinal, int 
                 deeds, epithetKey);
     }
 
+    /** The same person, now of another house (a player's character changing company). */
+    public Person inHouse(HouseId h) {
+        return new Person(id, h, given, ordinal, bornTurn, diedTurn, sex, mother, father, spouse, traits, deeds,
+                epithetKey);
+    }
+
     public Person withDeed(String deed) {
         List<String> d = new ArrayList<>(deeds);
         d.add(deed);

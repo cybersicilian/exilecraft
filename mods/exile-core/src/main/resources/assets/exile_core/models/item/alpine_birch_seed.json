@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "meadow:block/alpine_birch_sapling"
+    "layer0": "exile_core:item/alpine_birch_seed"
   }
 }

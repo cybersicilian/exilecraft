@@ -10,9 +10,12 @@ public sealed interface Reward {
     record Standing(Ref.HouseRef with, boolean gained) implements Reward {
     }
 
-    /** An R8 title (docs/realms.md § Titles): of a house, or Reeve of a town. */
+    /**
+     * An R8 title (docs/realms.md § Titles): of a house, or Reeve of a town. {@code LEAD} is a core faction's fourth
+     * rank, the one who leads it (Hand of the Crown, the Provost's voice), given only at the end of its order line.
+     */
     record Title(Rank rank, Ref of) implements Reward {
-        public enum Rank { FRIEND, WARDEN, CHAMPION, ENVOY, REEVE }
+        public enum Rank { FRIEND, WARDEN, CHAMPION, ENVOY, REEVE, LEAD }
     }
 
     /** The heirloom itself, to keep. */

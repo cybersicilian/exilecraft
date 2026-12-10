@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.Random;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -87,9 +88,9 @@ final class LookPage {
         Pick now = a.pick(slot.id());
         List<LookKit.Part> parts = kit.parts(slot.id(), draft.speciesId());
         Optional<LookKit.Part> worn = parts.stream().filter(p -> p.id().equals(now.part())).findFirst();
-        rows.label(Component.literal(slot.name()), worn.<Component>map(p -> Component.literal(p.name())).orElse(tr("none")));
+        rows.label(Component.literal(slot.name()), worn.<Component>map(p -> Component.literal(p.name())).orElse(none(slot)));
         List<Picture> cells = new ArrayList<>();
-        if (!slot.required()) cells.add(cell(slot, tr("none"), worn.isEmpty(), a.with(slot.id(), now.withPart(""))));
+        if (!slot.required()) cells.add(cell(slot, none(slot), worn.isEmpty(), a.with(slot.id(), now.withPart(""))));
         for (LookKit.Part p : parts) {
             cells.add(cell(slot, Component.literal(p.name()), worn.filter(p::equals).isPresent(), a.with(slot.id(), picked(kit, slot, p, now, tone))));
         }
@@ -106,7 +107,7 @@ final class LookPage {
 
     private Picture cell(LookKit.Slot slot, Component name, boolean on, Appearance look) {
         return new Picture(new Choice(name, on, () -> draft.look(look)),
-                (g, x, y, w, h) -> Figure.cell(g, look, slot.view(), x, y, w, h));
+                (g, x, y, w, h) -> Figure.cell(g, look, Draft.kit().build(draft.speciesId(), look), slot.view(), x, y, w, h));
     }
 
     /** A part picked in the colour the slot has, or the first when it has none to follow. */
@@ -132,4 +133,9 @@ final class LookPage {
     private static Component name(Optional<String> name) { return Component.literal(name.orElse("")); }
 
     private static Component tr(String key) { return Component.translatable("exile_core.creation.look." + key); }
+
+    /** What a slot left empty is called: "None", or the slot's own word for it (a physique's is "Average"). */
+    private static Component none(LookKit.Slot slot) {
+        return I18n.exists("exile_core.creation.look.none." + slot.id()) ? tr("none." + slot.id()) : tr("none");
+    }
 }

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.character.Roster;
+import com.cybersicilian.exile.rules.character.Species;
+import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -14,16 +17,26 @@ import net.minecraft.world.level.saveddata.SavedData;
 /**
  * The Wake Hall's register (docs/characters.md): each account's {@link Roster} of sleepers, kept by the world so it
  * survives every swap of the body. The sleepers' bodies themselves are files ({@link SleeperStore}).
+ *
+ * <p>The saved file doubles as the world list's view of a save ({@code character/client/DoorSlots}): each line carries
+ * the sleeper's look and the names of its species and background, and the file the world's sleeper count, so the
+ * title screen can draw an account's characters without starting the world.
  */
 public final class SleeperRegister extends SavedData {
-    private static final String NAME = "exile_core_sleepers";
+    /** The file's name under {@code <world>/data/}. */
+    public static final String NAME = "exile_core_sleepers";
 
     private final Map<UUID, Roster> rosters = new HashMap<>();
+    /** How many sleepers an account may keep here, as the server config stood when last seen. */
+    private int slots = 3;
 
     public static SleeperRegister get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(SleeperRegister::new, SleeperRegister::load, null), NAME);
     }
+
+    /** Every account's roster (the realm turn reports every character, #2309). */
+    public java.util.Collection<Roster> rosters() { return java.util.Collections.unmodifiableCollection(rosters.values()); }
 
     /** The account's roster, or null when it has never been given one. */
     public Roster find(UUID account) { return rosters.get(account); }
@@ -50,24 +63,49 @@ public final class SleeperRegister extends SavedData {
         return rosters.computeIfAbsent(account, a -> new Roster());
     }
 
+    /** Notes the sleeper count (the server config) for the world list. */
+    void slots(int count) {
+        if (count == slots) return;
+        slots = count;
+        setDirty();
+    }
+
+    /**
+     * One account's roster as the world and server lists read it: the sleeper count, who is awake and every line.
+     * The same shape is saved per account (with its {@code account}) and sent to the client ({@code CharacterNet.Slots}).
+     */
+    public CompoundTag view(UUID account) {
+        Roster roster = rosters.get(account);
+        CompoundTag r = roster == null ? new CompoundTag() : rosterTag(roster);
+        r.putInt("slots", slots);
+        return r;
+    }
+
+    private static CompoundTag rosterTag(Roster roster) {
+        CompoundTag r = new CompoundTag();
+        if (roster.awake() != null) r.putUUID("awake", roster.awake());
+        ListTag sleepers = new ListTag();
+        for (Roster.Sleeper s : roster.sleepers()) sleepers.add(write(s));
+        r.put("sleepers", sleepers);
+        return r;
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         rosters.forEach((account, roster) -> {
-            CompoundTag r = new CompoundTag();
+            CompoundTag r = rosterTag(roster);
             r.putUUID("account", account);
-            if (roster.awake() != null) r.putUUID("awake", roster.awake());
-            ListTag sleepers = new ListTag();
-            for (Roster.Sleeper s : roster.sleepers()) sleepers.add(write(s));
-            r.put("sleepers", sleepers);
             list.add(r);
         });
         tag.put("rosters", list);
+        tag.putInt("slots", slots);
         return tag;
     }
 
     private static SleeperRegister load(CompoundTag tag, HolderLookup.Provider registries) {
         SleeperRegister reg = new SleeperRegister();
+        if (tag.contains("slots", Tag.TAG_INT)) reg.slots = tag.getInt("slots");
         for (Tag t : tag.getList("rosters", Tag.TAG_COMPOUND)) {
             CompoundTag r = (CompoundTag) t;
             Roster roster = new Roster();
@@ -78,7 +116,7 @@ public final class SleeperRegister extends SavedData {
         return reg;
     }
 
-    static CompoundTag write(Roster.Sleeper s) {
+    public static CompoundTag write(Roster.Sleeper s) {
         CompoundTag t = new CompoundTag();
         t.putUUID("id", s.id());
         t.putString("name", s.name());
@@ -89,13 +127,19 @@ public final class SleeperRegister extends SavedData {
         t.putIntArray("pos", new int[]{s.x(), s.y(), s.z()});
         t.putLong("last", s.lastAwake());
         t.putBoolean("created", s.created());
+        if (!s.look().own()) t.put("look", CharacterData.lookTag(s.look()));
+        // Names for the world list, which can't read the server's tables: as they stood when this was written.
+        Species sp = CharacterTable.species().get(s.species());
+        Background bg = SkillTable.backgrounds().get(s.background());
+        if (sp != null) t.putString("species_name", sp.name());
+        if (bg != null) t.putString("background_name", bg.name());
         return t;
     }
 
-    static Roster.Sleeper read(CompoundTag t) {
+    public static Roster.Sleeper read(CompoundTag t) {
         int[] pos = t.getIntArray("pos");
         return new Roster.Sleeper(t.getUUID("id"), t.getString("name"), t.getString("species"), t.getString("background"),
                 t.getInt("level"), t.getString("dim"), pos.length > 0 ? pos[0] : 0, pos.length > 1 ? pos[1] : 0,
-                pos.length > 2 ? pos[2] : 0, t.getLong("last"), t.getBoolean("created"));
+                pos.length > 2 ? pos[2] : 0, t.getLong("last"), t.getBoolean("created"), CharacterData.lookIn(t));
     }
 }

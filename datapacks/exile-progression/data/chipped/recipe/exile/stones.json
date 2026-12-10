@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chipped"
+    }
+  ],
+  "type": "chipped:workbench",
+  "ingredients": [
+    {
+      "tag": "chipped:exile/stone/asurine"
+    },
+    {
+      "tag": "chipped:exile/stone/breccia"
+    },
+    {
+      "tag": "chipped:exile/stone/crimsite"
+    },
+    {
+      "tag": "chipped:exile/stone/dolomite"
+    },
+    {
+      "tag": "chipped:exile/stone/gabbro"
+    },
+    {
+      "tag": "chipped:exile/stone/limestone"
+    },
+    {
+      "tag": "chipped:exile/stone/ochrum"
+    },
+    {
+      "tag": "chipped:exile/stone/scorchia"
+    },
+    {
+      "tag": "chipped:exile/stone/scoria"
+    },
+    {
+      "tag": "chipped:exile/stone/veridium"
+    }
+  ]
+}

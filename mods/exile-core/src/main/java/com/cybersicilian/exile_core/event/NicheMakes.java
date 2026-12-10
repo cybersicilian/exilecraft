@@ -75,6 +75,7 @@ public final class NicheMakes {
 
     /** From {@code mixin.PiglinBarterMixin}: gold thrown to a piglin that will barter for it. */
     public static void bartered(Entity thrower) {
+        com.cybersicilian.exile_core.skills.FieldPerks.bartered(thrower);   // Hoglin Calm, Brute Respect
         if (thrower instanceof Player p && NicheActs.rationed(p, "barter", BARTER_GAP)) NicheActs.credit(p, BARTER, null, 0);
     }
 

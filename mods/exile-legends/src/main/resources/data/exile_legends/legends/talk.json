@@ -1,6 +1,13 @@
 {
   "options": [
     {
+      "id": "shop",
+      "order": -10,
+      "when": [
+        "shop"
+      ]
+    },
+    {
       "id": "chat",
       "order": 0,
       "when": []

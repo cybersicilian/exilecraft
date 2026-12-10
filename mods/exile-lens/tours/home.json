@@ -347,6 +347,131 @@
       ]
     },
     {
+      "name": "levels",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@close",
+            "tp @s 8.5 201 84.5 180 30"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "fill -1 196 79 12 208 88 minecraft:stone_bricks",
+            "fill 0 201 80 11 207 87 minecraft:air",
+            "fill 0 200 80 11 200 87 minecraft:oak_planks",
+            "fill 0 204 80 6 204 87 minecraft:spruce_planks",
+            "setblock 10 201 87 minecraft:oak_stairs[facing=west]",
+            "setblock 9 202 87 minecraft:oak_stairs[facing=west]",
+            "setblock 8 203 87 minecraft:oak_stairs[facing=west]",
+            "setblock 7 204 87 minecraft:oak_stairs[facing=west]",
+            "fill 0 201 80 3 201 83 minecraft:polished_andesite",
+            "fill 4 201 80 4 201 83 minecraft:smooth_stone_slab[type=bottom]",
+            "setblock 0 202 80 minecraft:bookshelf",
+            "setblock 1 202 80 minecraft:bookshelf",
+            "setblock 0 202 82 minecraft:lectern",
+            "setblock 11 201 80 minecraft:lantern",
+            "setblock 10 201 80 minecraft:barrel",
+            "setblock 8 201 83 minecraft:red_carpet",
+            "setblock 9 201 83 minecraft:red_carpet",
+            "setblock 6 201 80 minecraft:furnace[facing=south]",
+            "setblock 7 201 80 minecraft:crafting_table",
+            "setblock 1 205 81 minecraft:red_bed[part=foot,facing=north]",
+            "setblock 1 205 80 minecraft:red_bed[part=head,facing=north]",
+            "setblock 3 205 80 minecraft:lantern",
+            "setblock 5 205 80 minecraft:chest[facing=south]",
+            "setblock 0 205 86 minecraft:bookshelf",
+            "setblock 0 205 85 minecraft:potted_fern",
+            "setblock 3 206 79 minecraft:glass",
+            "setblock 8 202 79 minecraft:glass",
+            "setblock 8 206 79 minecraft:glass",
+            "setblock -1 206 83 minecraft:glass",
+            "setblock 12 201 84 minecraft:oak_door[half=lower,facing=west]",
+            "setblock 12 202 84 minecraft:oak_door[half=upper,facing=west]",
+            "fill 7 197 80 11 199 85 minecraft:air",
+            "fill 11 197 85 11 199 85 minecraft:ladder[facing=west]",
+            "setblock 11 200 85 minecraft:oak_trapdoor[half=top,facing=west]",
+            "setblock 7 197 80 minecraft:barrel",
+            "setblock 8 197 80 minecraft:barrel",
+            "setblock 11 197 80 minecraft:lantern",
+            "tp @s 2.5 205 82.5 180 30"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@use -1 0 -1"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "tp @s 2.5 205 82.5 180 30"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "commons appraise"
+          ],
+          "wait_ticks": 260
+        },
+        {
+          "commands": [
+            "@key key.exile_core.ledger"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@cursor -42 -97"
+          ],
+          "wait_ticks": 10
+        }
+      ]
+    },
+    {
+      "name": "ground",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -213 -16 -213 -16",
+            "@cursor -42 -97"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "cellar",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -213 -11 -213 -11",
+            "@cursor -42 -97"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "turned",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -213 -17 -213 -17",
+            "@drag 102 -57 102 -57"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
       "name": "stairs_tip",
       "settle": false,
       "phases": [

@@ -1,0 +1,6 @@
+{
+  "_comment": "Weather-keyed spawns (#2184; docs/progression/terraria/enemies.md thin spot 8): the storm brings its own monsters. weather is one of clear, rain, thunder, sandstorm, snowstorm, read from Sky over the spawn spot. Gusters come out in the desert only in a sandstorm. Gale-riders (thunder) and the sand-swimmer (sandstorm) join here when they are built.",
+  "rules": [
+    {"entity": "alexsmobs:guster", "biomes": "#c:is_desert", "weather": "sandstorm"}
+  ]
+}

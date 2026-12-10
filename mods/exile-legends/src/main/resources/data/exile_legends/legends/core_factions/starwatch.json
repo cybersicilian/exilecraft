@@ -1,0 +1,26 @@
+{
+  "_comment": "The Starwatch: measure the Star and wait for it to fall. Seat Aelaris of the Great Glass. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "ranks": [
+    {
+      "title": "exile_legends.core_faction.starwatch.rank1",
+      "power": "great_glass",
+      "standing": 0
+    },
+    {
+      "title": "exile_legends.core_faction.starwatch.rank2",
+      "power": "envoy",
+      "standing": 20
+    },
+    {
+      "title": "exile_legends.core_faction.starwatch.rank3",
+      "power": "rumour_letters",
+      "standing": 45
+    },
+    {
+      "title": "exile_legends.core_faction.starwatch.rank4",
+      "power": "provost_voice",
+      "standing": 70
+    }
+  ],
+  "stock": []
+}

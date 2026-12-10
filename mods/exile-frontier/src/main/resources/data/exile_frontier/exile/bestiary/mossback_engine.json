@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:mossback_engine",
+  "kind": "boss",
+  "act": 3,
+  "level": 240,
+  "habitat": ["exile_frontier:verdigris_wilds"],
+  "drops": "exile_frontier:entities/mossback_engine",
+  "weaknesses": ["blunt"],
+  "resistances": ["blades", "piercing"],
+  "lore": "exile_frontier.bestiary.mossback_engine.lore",
+  "behaviour": "exile_frontier.bestiary.mossback_engine.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

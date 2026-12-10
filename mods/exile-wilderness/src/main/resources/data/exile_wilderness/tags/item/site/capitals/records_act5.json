@@ -1,0 +1,376 @@
+{
+  "values": [
+    {
+      "id": "aether:music_disc_aether_tune",
+      "required": false
+    },
+    {
+      "id": "aether:music_disc_ascending_dawn",
+      "required": false
+    },
+    {
+      "id": "aether:music_disc_chinchilla",
+      "required": false
+    },
+    {
+      "id": "aether:music_disc_high",
+      "required": false
+    },
+    {
+      "id": "aether:music_disc_klepto",
+      "required": false
+    },
+    {
+      "id": "aether:music_disc_sliders_wrath",
+      "required": false
+    },
+    {
+      "id": "alexscaves:music_disc_tasty",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:music_disc_daze",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:music_disc_thime",
+      "required": false
+    },
+    {
+      "id": "apotheosis:music_disc_flash",
+      "required": false
+    },
+    {
+      "id": "apotheosis:music_disc_glimmer",
+      "required": false
+    },
+    {
+      "id": "apotheosis:music_disc_shimmer",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:music_disc_arcana",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:music_disc_eterna",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:music_disc_quanta",
+      "required": false
+    },
+    {
+      "id": "aquamirae:music_disc_forsaken_drownage",
+      "required": false
+    },
+    {
+      "id": "aquamirae:music_disc_horizon",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:music_disc_aria_biblio",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:music_disc_firel_the_wild_hunt",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:music_disc_thistle_the_sound_of_glass",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_beachparty",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_caribbean_beach",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_pridelands",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_vocalista",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_wild_veins",
+      "required": false
+    },
+    {
+      "id": "create_connected:music_disc_elevator",
+      "required": false
+    },
+    {
+      "id": "create_connected:music_disc_interlude",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:music_disc_around_the_corner",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_apostle",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_crone",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_enderman",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_heresiarch",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_keeper",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_rm",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_skull_lord",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_vizier",
+      "required": false
+    },
+    {
+      "id": "goety:music_disc_wither_necromancer",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:disc_fragment_flame_still_burns",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:music_disc_dead_king_lullaby",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:music_disc_flame_still_burns",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:music_disc_whispers_of_ice",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:music_disc_advance",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_blocks",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_cat",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_chirp",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_creator",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_creator_music_box",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_far",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_mall",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_mellohi",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_otherside",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_pigstep",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_precipice",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_relic",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_stal",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_strad",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_wait",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_ward",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:music_disc_petiole",
+      "required": false
+    },
+    {
+      "id": "naturalist:music_disc_death_by_hogs",
+      "required": false
+    },
+    {
+      "id": "naturalist:music_disc_wild_ones",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_chatter",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_clock",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_crickets",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_drips",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_endermosh",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_fire",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_ocean",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_rain",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_wind",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_barbaric",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_dally",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_jammed",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_rain",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_rot",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_water_horse",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_dial",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_fractured",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_lapidarian",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_findings",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_home",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_maker",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_motion",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_radiance",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_steps",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_superstitious",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_thread",
+      "required": false
+    },
+    {
+      "id": "twilightforest:music_disc_wayfarer",
+      "required": false
+    },
+    {
+      "id": "undergarden:music_disc_gloomper_anthem",
+      "required": false
+    },
+    {
+      "id": "undergarden:music_disc_gloomper_secret",
+      "required": false
+    },
+    {
+      "id": "undergarden:music_disc_limax_maximus",
+      "required": false
+    },
+    {
+      "id": "undergarden:music_disc_mammoth",
+      "required": false
+    },
+    {
+      "id": "undergarden:music_disc_relict",
+      "required": false
+    }
+  ]
+}

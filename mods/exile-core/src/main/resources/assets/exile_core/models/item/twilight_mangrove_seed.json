@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "twilightforest:block/mangrove_sapling"
+    "layer0": "exile_core:item/twilight_mangrove_seed"
   }
 }

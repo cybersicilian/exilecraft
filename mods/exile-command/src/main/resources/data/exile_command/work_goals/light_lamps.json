@@ -1,0 +1,12 @@
+{
+  "handler": "lamps",
+  "trades": [
+    "lamplighter"
+  ],
+  "priority": 100,
+  "priority_random": 0,
+  "day": true,
+  "night": true,
+  "stuck_ticks": 160,
+  "icon": "minecraft:lantern"
+}

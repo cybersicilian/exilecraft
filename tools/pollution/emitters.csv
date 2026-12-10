@@ -1,0 +1,21 @@
+id,per_minute,when,working,why
+minecraft:campfire,0.5,lit=true,,an open wood fire; the scale's floor
+minecraft:soul_campfire,0.25,lit=true,,soul fire burns low
+exile_core:pit_kiln,3,lit=true,,an open pit firing under turf
+exile_core:charcoal_pit,3,,,a smouldering clamp: always smokes while it stands
+exile_core:kiln_hatch,2,lit=true,,the built kiln (its hatch carries the fire); the old furnace's 2
+exile_core:blast_furnace,4,heat=1|2|3,,the bloomery's hearth while it holds heat; the old blast furnace's 4
+exile_core:scrubber,-6,,,scrubs three kilns' worth
+create:blaze_burner,2,blaze=kindled|seething,,a fed blaze
+createdieselgenerators:diesel_engine,4,,true,combustion while it turns out speed (CreateCompat's probe)
+createdieselgenerators:large_diesel_engine,4,,true,a modular engine: each block counts while it turns out speed
+immersiveengineering:coke_oven,4,active=true,true,once per multiblock: IeSmoke counts only the master
+immersiveengineering:blast_furnace,5,active=true,true,once per multiblock: IeSmoke counts only the master
+immersiveengineering:advanced_blast_furnace,4,,true,preheated: burns less coke than the plain one; no active state so IeSmoke counts the master only while fuel burns
+tfmg:coke_oven,4,controller_type=bottom_on|middle_on|top_on,,only the controller has a controller_type other than casual
+oritech:foundry_block,4,,true,smelting (OritechCompat's probe: isActivelyWorking)
+oritech:refinery_block,6,,true,refining oil
+oritech:powered_furnace_block,1,,true,electric: fumes only
+botania:endoflame,2,,true,"a finite-world fuel sink: smokes like the kiln's hatch while it burns (EndoflameSmoke's probe, #2506)"
+botania:floating_endoflame,2,,true,the same flower on its island (one block entity type)
+light_bulb_addon_create_crafts_and__addions:flare_stack,3,,true,"burns off waste gas in the open: smoke while it flares (FlareStackSmoke's probe: getBurnRate, #2502)"

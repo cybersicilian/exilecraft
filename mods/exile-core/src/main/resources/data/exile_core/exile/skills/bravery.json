@@ -1,6 +1,7 @@
 {
   "skill": "bravery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bravery. You saw how big it was and hit it anyway. Interesting.",
   "trained_by": "hitting bosses and hostiles with at least twice your health, or any hostile while three or more hunt you",
   "stations": "None",
@@ -12,7 +13,17 @@
     {
       "stat": "bravery.shake_pale_edge",
       "at99": 0.7,
-      "text": "less shake and pale edge in a fight"
+      "text": "less shake, blur and muffle in a fight",
+      "kind": "custom"
+    },
+    {
+      "stat": "bravery.underdog",
+      "at99": 0.45,
+      "text": "damage to foes with twice your health or more",
+      "kind": "damage",
+      "when": [
+        "bigger"
+      ]
     }
   ],
   "unlocks": [
@@ -26,11 +37,11 @@
     },
     {
       "level": 70,
-      "text": "Clear Eyes: a fight no longer pales the whole screen, only its edge"
+      "text": "Clear Eyes: a fight no longer blurs or greys your view"
     },
     {
       "level": 99,
-      "text": "Fearless: a fight never shakes your view or pales its edge"
+      "text": "Fearless: a fight never shakes, blurs or muffles you"
     }
   ],
   "branches": [
@@ -41,32 +52,42 @@
         {
           "id": "first_in",
           "name": "First In",
-          "text": "your first blow on an unhurt foe with twice your health draws it to you and staggers it",
-          "level": 15
+          "text": "your first blow on an unhurt boss, or a foe with twice your health, draws it to you and staggers it",
+          "level": 5,
+          "needs": "a weapon",
+          "how": "Land your first blow on an unhurt foe with twice your health to draw it and stagger it."
         },
         {
           "id": "step_in",
           "name": "Step In",
           "text": "a hostile that turns on an ally under half health within 6 blocks turns on you instead",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a hostile that turns on an ally under half health within 6 blocks turns on you instead."
         },
         {
           "id": "outnumbered",
           "name": "Outnumbered",
           "text": "with three or more hostiles on you, Weakness and Slowness can't take hold",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: with three or more hostiles on you within 12 blocks, Weakness and Slowness cannot take hold."
         },
         {
           "id": "lead_by_example",
           "name": "Lead by Example",
-          "text": "hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds",
-          "level": 70
+          "text": "hit a foe with twice your health and allies within 8 blocks shrug off screen shake and fear for 10 seconds",
+          "level": 65,
+          "needs": "a weapon",
+          "how": "Hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds."
         },
         {
           "id": "don_t_look_away",
           "name": "Don't Look Away",
-          "text": "a foe with twice your health can't heal for 5 seconds after you hit it",
-          "level": 90
+          "text": "a foe with twice your health can't heal while your last hit on it still counts (5 seconds)",
+          "level": 90,
+          "needs": "a weapon",
+          "how": "Hit a foe with twice your health and it cannot heal for 5 seconds."
         }
       ]
     }

@@ -70,6 +70,15 @@
       "z": 2.0,
       "radius": 1.5,
       "xp": 12
+    },
+    {
+      "id": "crocus_tonic",
+      "kind": "draught",
+      "x": 1.5,
+      "y": -2.25,
+      "z": -2.5,
+      "radius": 1.5,
+      "xp": 12
     }
   ],
   "curdles": [

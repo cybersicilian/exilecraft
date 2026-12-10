@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:tuning_fork_wand",
+  "act": 1,
+  "skill": "arcana",
+  "parts": [
+    "exile_tinkers:focus_crystal",
+    "exile_tinkers:wand_shaft",
+    "exile_tinkers:wand_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "tconstruct:sky_slime_ball"
+    }
+  ]
+}

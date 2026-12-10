@@ -186,9 +186,8 @@
   },
   "skrythe_theme": {
     "subtitle": "subtitle.monsterexpansion.skrythe_theme",
-    "sounds": [ "monsterexpansion:skrythe_theme" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:skrythe_theme", "stream": true } ],
+    "attenuation_distance": 64
   },
 
   "horn_of_the_shattercry_roar": {
@@ -279,9 +278,8 @@
   },
   "rhyza_theme": {
     "subtitle": "subtitle.monsterexpansion.rhyza_theme",
-    "sounds": [ "monsterexpansion:rhyza_theme" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:rhyza_theme", "stream": true } ],
+    "attenuation_distance": 64
   },
   "leivekilth_belly_flop_fast": {
     "subtitle": "subtitle.monsterexpansion.leivekilth_belly_flop_fast",
@@ -346,9 +344,8 @@
   },
   "leivekilth_theme": {
     "subtitle": "subtitle.monsterexpansion.leivekilth_theme",
-    "sounds": [ "monsterexpansion:leive_theme" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:leive_theme", "stream": true } ],
+    "attenuation_distance": 64
   },
   "rakoth_enrage": {
     "subtitle": "subtitle.monsterexpansion.rakoth_enrage",
@@ -393,158 +390,132 @@
   },
   "rakoth_theme": {
     "subtitle": "subtitle.monsterexpansion.rakoth_theme",
-    "sounds": [ "monsterexpansion:rakoth_theme" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:rakoth_theme", "stream": true } ],
+    "attenuation_distance": 64
   },
   "greatsword_charge_1": {
     "subtitle": "subtitle.monsterexpansion.greatsword_charge_1",
-    "sounds": [ "monsterexpansion:greatsword_charge_1" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:greatsword_charge_1", "stream": true } ],
+    "attenuation_distance": 64
   },
   "greatsword_charge_2": {
     "subtitle": "subtitle.monsterexpansion.greatsword_charge_2",
-    "sounds": [ "monsterexpansion:greatsword_charge_2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:greatsword_charge_2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "greatsword_charge_3": {
     "subtitle": "subtitle.monsterexpansion.greatsword_charge_3",
-    "sounds": [ "monsterexpansion:greatsword_charge_3" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:greatsword_charge_3", "stream": true } ],
+    "attenuation_distance": 64
   },
   "greatsword_hit": {
     "subtitle": "subtitle.monsterexpansion.greatsword_hit",
-    "sounds": [ "monsterexpansion:greatsword_hit" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:greatsword_hit", "stream": true } ],
+    "attenuation_distance": 64
   },
   "greatsword_swing": {
     "subtitle": "subtitle.monsterexpansion.greatsword_swing",
-    "sounds": [ "monsterexpansion:greatsword_swing" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:greatsword_swing", "stream": true } ],
+    "attenuation_distance": 64
   },
   "true_charged_slash": {
     "subtitle": "subtitle.monsterexpansion.true_charged_slash",
-    "sounds": [ "monsterexpansion:true_charged_slash" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:true_charged_slash", "stream": true } ],
+    "attenuation_distance": 64
   },
   "arborix_call": {
     "subtitle": "subtitle.monsterexpansion.arborix_call",
-    "sounds": [ "monsterexpansion:arborix_call" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:arborix_call", "stream": true } ],
+    "attenuation_distance": 64
   },
   "arborix_call_answer": {
     "subtitle": "subtitle.monsterexpansion.arborix_call_answer",
-    "sounds": [ "monsterexpansion:arborix_call_answer" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:arborix_call_answer", "stream": true } ],
+    "attenuation_distance": 64
   },
   "arborix_vocal": {
     "subtitle": "subtitle.monsterexpansion.arborix_vocal",
-    "sounds": [ "monsterexpansion:arborix_vocal1", "monsterexpansion:arborix_vocal2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:arborix_vocal1", "stream": true }, { "name": "monsterexpansion:arborix_vocal2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_roar": {
     "subtitle": "subtitle.monsterexpansion.ignathos_roar",
-    "sounds": [ "monsterexpansion:ignathos_roar" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_roar", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_ignite": {
     "subtitle": "subtitle.monsterexpansion.ignathos_ignite",
-    "sounds": [ "monsterexpansion:ignathos_ignite" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_ignite", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_growl1": {
     "subtitle": "subtitle.monsterexpansion.ignathos_growl1",
-    "sounds": [ "monsterexpansion:ignathos_growl1" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_growl1", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_growl2": {
     "subtitle": "subtitle.monsterexpansion.ignathos_growl2",
-    "sounds": [ "monsterexpansion:ignathos_growl2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_growl2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_stagger": {
     "subtitle": "subtitle.monsterexpansion.ignathos_stagger",
-    "sounds": [ "monsterexpansion:ignathos_stagger" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_stagger", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_fireball_spit": {
     "subtitle": "subtitle.monsterexpansion.ignathos_fireball_spit",
-    "sounds": [ "monsterexpansion:ignathos_fireball_spit1", "monsterexpansion:ignathos_fireball_spit2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_fireball_spit1", "stream": true }, { "name": "monsterexpansion:ignathos_fireball_spit2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_fireball_impact": {
     "subtitle": "subtitle.monsterexpansion.ignathos_fireball_impact",
-    "sounds": [ "monsterexpansion:ignathos_fireball_impact1", "monsterexpansion:ignathos_fireball_impact2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_fireball_impact1", "stream": true }, { "name": "monsterexpansion:ignathos_fireball_impact2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_sound1": {
     "subtitle": "subtitle.monsterexpansion.ignathos_sound1",
-    "sounds": [ "monsterexpansion:ignathos_sound1" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_sound1", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_sound2": {
     "subtitle": "subtitle.monsterexpansion.ignathos_sound2",
-    "sounds": [ "monsterexpansion:ignathos_sound2" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_sound2", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_sound3": {
     "subtitle": "subtitle.monsterexpansion.ignathos_sound3",
-    "sounds": [ "monsterexpansion:ignathos_sound3" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_sound3", "stream": true } ],
+    "attenuation_distance": 64
   },
   "ignathos_theme": {
     "subtitle": "subtitle.monsterexpansion.ignathos_theme",
-    "sounds": [ "monsterexpansion:ignathos_theme" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:ignathos_theme", "stream": true } ],
+    "attenuation_distance": 64
   },
   "sound_ripple": {
     "subtitle": "subtitle.monsterexpansion.sound_ripple",
-    "sounds": [ "monsterexpansion:sound_ripple" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:sound_ripple", "stream": true } ],
+    "attenuation_distance": 64
   },
   "quest_start": {
     "subtitle": "subtitle.monsterexpansion.quest_start",
-    "sounds": [ "monsterexpansion:quest_start" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:quest_start", "stream": true } ],
+    "attenuation_distance": 64
   },
   "quest_fail": {
     "subtitle": "subtitle.monsterexpansion.quest_fail",
-    "sounds": [ "monsterexpansion:quest_fail" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:quest_fail", "stream": true } ],
+    "attenuation_distance": 64
   },
   "quest_abandon": {
     "subtitle": "subtitle.monsterexpansion.quest_abandon",
-    "sounds": [ "monsterexpansion:quest_abandon" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:quest_abandon", "stream": true } ],
+    "attenuation_distance": 64
   },
   "quest_complete": {
     "subtitle": "subtitle.monsterexpansion.quest_complete",
-    "sounds": [ "monsterexpansion:quest_complete" ],
-    "attenuation_distance": 64,
-    "stream": true
+    "sounds": [ { "name": "monsterexpansion:quest_complete", "stream": true } ],
+    "attenuation_distance": 64
   }
 }

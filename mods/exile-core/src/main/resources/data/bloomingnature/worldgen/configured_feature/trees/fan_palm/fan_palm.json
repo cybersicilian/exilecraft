@@ -1,0 +1,10 @@
+{
+  "_comment": "Blooming Nature's desert oasis ponds (bloomingnature:oasis_pond, OasisPondFeature) plant two to four fan palms round the rim from Java, by this key, so no Dynamic Trees canceller sees them and they grew static (crooked trunk, Ian's screenshot of 4 Dec 2026). The feature now grows Exile Core's Dynamic Trees fan palm in their place; the pond keeps its palms. Its other user, bloomingnature:trees/oasis_trees, is cancelled with its oak bushes and the biome is populated from trees/exile_core/world_gen/default.json (#812). static_trees.py checks this key (CODE_PLACED).",
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "bloomingnature" } ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:fan_palm",
+    "radius": 3,
+    "spacing": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_note": "Learned patterns (#2570, Exile Core recipes/Patterns): a machine runs a crafting recipe only once its owner has made it by hand this many times; one fewer per per_levels levels of the skill the hand craft trains, never under least. Other files in this folder may name recipes (ids or globs) with their own counts; crafts 0 needs no pattern.",
+  "default": true,
+  "crafts": 6,
+  "least": 2,
+  "per_levels": 20
+}

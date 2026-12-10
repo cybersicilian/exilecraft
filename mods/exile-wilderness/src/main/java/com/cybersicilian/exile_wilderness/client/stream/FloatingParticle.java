@@ -76,11 +76,12 @@ public final class FloatingParticle extends TextureSheetParticle {
         phase = random.nextInt(READ_EVERY);
         surface = y;
         if (!readWater()) {
-            lifetime = 0;
+            // Not lifetime = 0: the sprite for an age divides by the lifetime, and a zero there crashes the client.
+            remove();
         }
         this.y = yo = surface + LIFT;
         alpha = 0;
-        if (kind.frames()) {
+        if (kind.frames() && lifetime > 0) { // with no lifetime (nothing to float on) the age frame divides by it
             setSpriteFromAge(sprites);
         } else {
             pickSprite(sprites);
@@ -89,7 +90,7 @@ public final class FloatingParticle extends TextureSheetParticle {
 
     /** Whether it found water to lie on where it was spawned; a provider drops it if not. */
     boolean afloat() {
-        return lifetime > 0;
+        return isAlive();
     }
 
     /** Tints it (a leaf takes the foliage's colour), as 0xRRGGBB. */

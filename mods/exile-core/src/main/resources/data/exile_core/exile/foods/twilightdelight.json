@@ -7,7 +7,7 @@
   "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:aurora_cake": {
   "calories": 790,
@@ -17,7 +17,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:aurora_cake_slice": {
   "calories": 110,
@@ -36,7 +36,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:aurora_pie_slice": {
   "calories": 280,
@@ -73,7 +73,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:aurora_snowflake_yogurt": {
   "calories": 220,
@@ -101,7 +101,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:blightberry_jelly": {
   "calories": 200,
@@ -111,7 +111,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:blueberry_jelly": {
   "calories": 360,
@@ -121,7 +121,7 @@
   "vitamins": 17,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:borer_tear_soup": {
   "calories": 340,
@@ -167,7 +167,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:chocolate_113": {
   "calories": 580,
@@ -285,7 +285,7 @@
   "vitamins": 16,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:deadbug_stick": {
   "calories": 60,
@@ -304,7 +304,7 @@
   "vitamins": 11,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:experiment_110": {
   "calories": 250,
@@ -342,7 +342,7 @@
   "vitamins": 16,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:fried_hydra_chop": {
   "calories": 1100,
@@ -352,7 +352,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:fried_insect": {
   "calories": 210,
@@ -362,7 +362,7 @@
   "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:ghast_brain_salad": {
   "calories": 850,
@@ -399,7 +399,7 @@
   "vitamins": 8,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:glacier_apple": {
   "calories": 300,
@@ -418,7 +418,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:glacier_cake_slice": {
   "calories": 110,
@@ -455,7 +455,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:glowing_curry_rice": {
   "calories": 540,
@@ -465,7 +465,7 @@
   "vitamins": 16,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:glowstew": {
   "calories": 100,
@@ -484,7 +484,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:grilled_tomahawk_smeak": {
   "calories": 990,
@@ -494,7 +494,7 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:helmet_crab_claw": {
   "calories": 90,
@@ -567,7 +567,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:lily_chicken_block": {
   "calories": 2000,
@@ -577,7 +577,7 @@
   "vitamins": 20,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "sure_foot"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:liveroot_pork_fried_rice": {
   "calories": 800,
@@ -587,7 +587,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:liveroot_venison_noodle_soup": {
   "calories": 1140,
@@ -597,7 +597,7 @@
   "vitamins": 14,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:magic_cake_scroll": {
   "calories": 260,
@@ -607,7 +607,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:maloberry_jelly": {
   "calories": 360,
@@ -617,7 +617,7 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:maze_slime_wafer": {
   "calories": 600,
@@ -663,7 +663,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:mushgloom_sauce": {
   "calories": 130,
@@ -682,7 +682,7 @@
   "vitamins": 14,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:naga_skewers": {
   "calories": 760,
@@ -701,7 +701,7 @@
   "vitamins": 14,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:omazeo": {
   "calories": 160,
@@ -720,7 +720,7 @@
   "vitamins": 7,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:phantom_energy_bar": {
   "calories": 260,
@@ -739,7 +739,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:phytochemical_cake_slice": {
   "calories": 110,
@@ -794,7 +794,7 @@
   "vitamins": 15,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:raw_insect": {
   "calories": 40,
@@ -892,7 +892,7 @@
   "vitamins": 27,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:redcanp": {
   "calories": 40,
@@ -912,7 +912,7 @@
   "vitamins": 4,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:saucy_grilled_naga_block": {
   "calories": 2110,
@@ -931,7 +931,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:slime_wafer": {
   "calories": 630,
@@ -950,7 +950,7 @@
   "vitamins": 1,
   "tier": "complex",
   "group": "preserved",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:stuffed_crab_claw": {
   "calories": 370,
@@ -960,7 +960,7 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "taut_line"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:tear_drink": {
   "calories": 100,
@@ -979,7 +979,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:thorn_rose_tea": {
   "calories": 140,
@@ -998,7 +998,7 @@
   "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:tomato_sauce_113": {
   "calories": 450,
@@ -1017,7 +1017,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:torchberry_cake": {
   "calories": 870,
@@ -1027,7 +1027,7 @@
   "vitamins": 13,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:torchberry_cake_slice": {
   "calories": 120,
@@ -1064,7 +1064,7 @@
   "vitamins": 17,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:torchberry_pie_slice": {
   "calories": 300,
@@ -1092,7 +1092,7 @@
   "vitamins": 2,
   "tier": "complex",
   "group": "bread",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:twilight_cake_slice": {
   "calories": 200,
@@ -1129,7 +1129,7 @@
   "vitamins": 7,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:witchcraft_bone_broth": {
   "calories": 180,
@@ -1139,7 +1139,7 @@
   "vitamins": 7,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:yeti_borscht": {
   "calories": 700,
@@ -1149,7 +1149,7 @@
   "vitamins": 25,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:yeti_meat_stew": {
   "calories": 430,
@@ -1159,7 +1159,7 @@
   "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:yeti_pemmican": {
   "calories": 290,
@@ -1169,7 +1169,7 @@
   "vitamins": 5,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "green_thumb"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:yeti_shredded_meat_hand_pulled_rice": {
   "calories": 640,
@@ -1179,7 +1179,7 @@
   "vitamins": 6,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "steady_hands"
+  "table_effect": "thorn_walk"
  },
  "twilightdelight:yeti_wrap": {
   "calories": 830,

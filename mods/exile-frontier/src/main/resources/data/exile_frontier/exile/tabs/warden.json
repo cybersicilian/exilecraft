@@ -20,7 +20,10 @@
     "exile_frontier:warden/gravitite",
     "exile_frontier:warden/moa",
     "exile_frontier:warden/core_sample",
+    "exile_frontier:warden/rich_ground",
     "exile_frontier:warden/excavator",
+    "exile_frontier:warden/delver_home",
+    "exile_frontier:warden/listening_shelf",
     "exile_frontier:warden/warden_falls"
   ],
   "required": [

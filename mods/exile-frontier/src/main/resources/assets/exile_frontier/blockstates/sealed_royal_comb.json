@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "exile_frontier:block/sealed_royal_comb"
+    },
+    "stage=1": {
+      "model": "exile_frontier:block/sealed_royal_comb_humming"
+    },
+    "stage=2": {
+      "model": "exile_frontier:block/sealed_royal_comb_open"
+    }
+  }
+}

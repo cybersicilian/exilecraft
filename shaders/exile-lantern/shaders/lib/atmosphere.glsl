@@ -285,6 +285,8 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     // Ground mist: thick at dawn, hugging sea level, thin by noon.
     float mist = p.lowMist * (0.25 + 0.75 * s.morning + 0.4 * s.night) * exp(-max(worldY - 62.0, 0.0) / 14.0);
     density += 0.006 * mist;
+    // Dawn mist lying in low ground (Exile Wilderness): thick under its top, clear above.
+    density += 0.03 * exileMist.x * (1.0 - smoothstep(exileMist.y, exileMist.y + 5.0, worldY));
     density *= mix(1.0, 0.65, s.day * (1.0 - s.twilight)); // noon air is clearest
     float edge = smoothstep(fogFar() * 0.72, fogFar() * 1.0, dist);
 #endif

@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.world.prep;
 
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.geo.GeoText;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -12,12 +12,14 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
- * Vanilla's own steps of making a world as {@link WorldPrep} stages: opening it (data packs, the overworld), the other
- * dimensions, the spawn area ({@code mixin.world.PrepareLevelsMixin}) and the start-up work every mod does once the
+ * Vanilla's own steps of making a world as {@link WorldPrep} stages: opening it (data packs, the overworld), choosing a
+ * new world's start (vanilla's {@code setInitialSpawn}, which generates whole chunks to find standing room unless a mod
+ * names the spawn), the other dimensions, the spawn area (both in {@code mixin.world.PrepareLevelsMixin}) and the start-up work every mod does once the
  * server is up, where the slow ones (the Sunken Foundry, MineTorio's patches) live. Other mods' stages fall between.
  */
 public final class PrepLifecycle {
     public static final WorldPrep.Stage OPEN = WorldPrep.declare("exile_core:open", 0, 20, "Opening the world").openEnded();
+    public static final WorldPrep.Stage START = WorldPrep.declare("exile_core:start", 15, 5, "Choosing where you start");
     public static final WorldPrep.Stage LAYERS = WorldPrep.declare("exile_core:layers", 20, 12, "Opening the other dimensions").openEnded();
     public static final WorldPrep.Stage SPAWN = WorldPrep.declare("exile_core:spawn", 30, 10, "Preparing the spawn area");
     public static final WorldPrep.Stage WAKING = WorldPrep.declare("exile_core:waking", 50, 20, "Waking the world's systems");
@@ -36,6 +38,15 @@ public final class PrepLifecycle {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> WorldPrep.stop());
     }
 
+    /** For the mixin: a new world's overworld is made and looks for its spawn (an old world skips this). */
+    public static void startChoosing() {
+        START.begin();
+    }
+
+    public static void startChosen() {
+        START.end();
+    }
+
     /** For the mixin: every level is made; the spawn area is next. */
     public static void spawnStarting(MinecraftServer server) {
         SPAWN.begin();
@@ -51,6 +62,6 @@ public final class PrepLifecycle {
             return;
         }
         LAYERS.begin();
-        LAYERS.detail(Component.literal(level.dimension().location().toString()));
+        LAYERS.detail(GeoText.dimension(level.dimension().location()));
     }
 }

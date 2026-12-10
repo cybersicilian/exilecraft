@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "exile_core:block/work_crate_side",
-    "top": "exile_core:block/work_crate_top_out",
-    "bottom": "exile_core:block/work_crate_bottom"
-  }
-}

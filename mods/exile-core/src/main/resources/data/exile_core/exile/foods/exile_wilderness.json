@@ -1,0 +1,92 @@
+{
+  "exile_wilderness:chanterelle": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:oyster": {
+    "calories": 70,
+    "carbs": 1,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:puffball": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:ink_cap": {
+    "calories": 50,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:death_cap": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:truffle": {
+    "calories": 110,
+    "carbs": 1,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:urchin_roe": {
+    "calories": 90,
+    "carbs": 1,
+    "protein": 9,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "raw_fish"
+  },
+  "exile_wilderness:sulphur_shelf": {
+    "calories": 80,
+    "carbs": 2,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:sunmelon_slice": {
+    "calories": 90,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "exile_wilderness:dried_sunmelon": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  }
+}

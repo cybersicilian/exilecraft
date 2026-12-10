@@ -398,7 +398,7 @@ R(G, "creategoggles:goggle", "Goggle (model)", "item", 1, "Model", "hide")
 R(G, "mechanic:creategoggles:tinkers_goggles", "Goggles as a Tinkers helmet modifier", "mechanic", 1, "A slotless Tinkers modifier that registers Create's goggle predicate", "hook", mechanism="fork", replaced_by="Exile Tinkers goggles modifier (#6)")
 
 # ============================================================== Better Combat
-R("bettercombat", "mechanic:bettercombat:weapon_attributes", "Weapon attributes for Tinkers", "mechanic", 0, "Sword, dagger, cleaver (claymore), broad axe and minotaur axe (double axe), hand axe and mattock (axe), sledge hammer (hammer), kama (sickle), scythe, javelin (spear), war pick and battlesign (mace), swasher (sword)", "retag", mechanism="datapack", notes="data/tconstruct/weapon_attributes; vein hammer cut")
+R("bettercombat", "mechanic:bettercombat:weapon_attributes", "Weapon attributes for Tinkers", "mechanic", 0, "Sword, dagger, cleaver (claymore), broad axe and minotaur axe (double axe), hand axe and mattock (axe), sledge hammer (hammer), kama (sickle), scythe, javelin (spear), war pick and battlesign (mace), swasher (sword), throwing axe (axe), melting pan (mace), slime staffs (wand)", "retag", mechanism="datapack", notes="data/tconstruct/weapon_attributes; vein hammer cut")
 R("bettercombat", "mechanic:bettercombat:combat", "Directional swings and combos", "mechanic", 0, "Kept as the melee feel; Blades, Blunt and Polearms train on hits", "keep")
 
 # ============================================================== First Aid

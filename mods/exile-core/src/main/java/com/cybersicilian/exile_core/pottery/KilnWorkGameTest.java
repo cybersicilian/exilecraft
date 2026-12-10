@@ -107,6 +107,23 @@ public final class KilnWorkGameTest {
         helper.succeed();
     }
 
+    /**
+     * An empty pit kiln with nothing in its supply is short of every free place at once (#2813, #2818): one want of
+     * four pieces, so a hauler brings the kiln-load in one trip rather than a piece a trip.
+     */
+    @GameTest(template = "room7")
+    public static void anEmptyPitKilnWantsEveryFreePlaceAtOnce(GameTestHelper helper) {
+        BlockPos pit = new BlockPos(2, 2, 2);
+        for (Direction d : Direction.values()) if (d != Direction.UP) helper.setBlock(pit.relative(d), Blocks.STONE);
+        helper.setBlock(pit, PotteryRegistry.PIT_KILN.get());
+        java.util.List<Step.Need> wants = StationWork.shortOf(helper.getLevel(), helper.absolutePos(pit));
+        helper.assertTrue(wants.size() == 1, "an empty pit should want only pieces, wants " + wants.size() + " things");
+        helper.assertTrue(wants.get(0).count() == PitKilnBlockEntity.SLOTS,
+                "an empty pit should want " + PitKilnBlockEntity.SLOTS + " pieces in one haul, wants " + wants.get(0).count());
+        helper.assertTrue(wants.get(0).takes().test(new ItemStack(PotteryRegistry.UNFIRED_BOWL.get())), "an unfired bowl should do");
+        helper.succeed();
+    }
+
     @GameTest(template = "room7")
     public static void aWorkerFiresAPitKiln(GameTestHelper helper) {
         BlockPos pit = new BlockPos(2, 2, 2);

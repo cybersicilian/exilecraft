@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from frontier_items import INGOT  # noqa: E402
 from mystical_agriculture_items import HEAP, SMALL_HEAP, heap  # noqa: E402
 from oritech_components import COMPONENTS  # noqa: E402
+from item_drafts import drawn  # noqa: E402
 from pixel_style import Canvas  # noqa: E402
 from sprite_kit import dome_shade, hotbar, mask_of, review_sheet, speckle, stack  # noqa: E402
 
@@ -163,7 +164,8 @@ def main() -> None:
     ap.add_argument("--sheet")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    imgs, stale = images(), []
+    ours = drawn()  # redrawn from a draft (item_drafts.py)
+    imgs, stale = {n: i for n, i in images().items() if f"oritech:item/{n}" not in ours}, []
     for name, img in imgs.items():
         path = ROOT / REL / f"{name}.png"
         meta = path.with_name(path.name + ".mcmeta")  # upstream animation strips; ours are one frame

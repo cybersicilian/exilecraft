@@ -1,0 +1,12 @@
+{
+  "_comment": "What a shovel turns up finds in: Digging's finds (docs/progression/passives.md).",
+  "replace": false,
+  "values": [
+    "minecraft:gravel",
+    "minecraft:clay",
+    {
+      "id": "#c:gravels",
+      "required": false
+    }
+  ]
+}

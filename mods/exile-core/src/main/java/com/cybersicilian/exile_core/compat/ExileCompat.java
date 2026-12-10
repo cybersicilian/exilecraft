@@ -48,6 +48,7 @@ public final class ExileCompat {
     public static void init(IEventBus modBus) {
         CompatAttachments.TYPES.register(modBus);
         SpeciesFeature.register(modBus);   // exile_core:species, a named Dynamic Trees species as a feature (#1305)
+        com.cybersicilian.exile_core.vehicle.WaysideVehicleFeature.register(modBus);   // exile_core:wayside_vehicle, a real cart in the wild
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new MachineBuilding());
         game.addListener((AddReloadListenerEvent e) -> e.addListener(MachineXpTable.INSTANCE));
@@ -60,8 +61,10 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesAddon.setup(modBus);   // species for every other wood (#812)
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
+        if (mods.isLoaded("apothic_enchanting")) com.cybersicilian.exile_core.compat.apothic.ArcanaEnchanting.init(game);   // #2416
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
+        if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosKindSlots.init();   // perk slots, #265
         if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
             com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
         }
@@ -69,7 +72,10 @@ public final class ExileCompat {
             CuriosAccessories.init();
             CuriosPool.init();
             com.cybersicilian.exile_core.compat.curios.CuriosShield.init(modBus);
+            com.cybersicilian.exile_core.compat.curios.CuriosKit.init();   // kit swap at an armour stand, #2192
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.gear.KitSwapGameTest.class));
         }
         if (mods.isLoaded("mysticalagriculture")) {   // the crops register through MA's plugin scan (compat/mysticalagriculture)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
@@ -80,6 +86,9 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.MODID)) {
+            com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.init(modBus);   // the wheelbarrow and the vehicle backend (vehicle/Vehicles)
+        }
         if (mods.isLoaded(SUPPLEMENTARIES)) com.cybersicilian.exile_core.compat.books.SneakPlacedBooks.init(game);   // every book a pile, guides on a sneak
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
@@ -88,7 +97,11 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.bees.WildBees.init(game);      // vanilla bees are the common species (#811)
         }
         if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(TreeTonicsGameTest.class); e.register(StaticTreesGameTest.class); });   // #809; no static trees
-        if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        if (mods.isLoaded(SERENE_SEASONS)) {
+            com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.compat.sereneseasons.LocalSeasonsGameTest.class));   // #1786
+        }
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.MODID)) com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.init();   // lived-through lunar events (#907)
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.cif.FishTraps.MODID)) com.cybersicilian.exile_core.compat.cif.FishTraps.init(modBus);   // Fish Traps (#1062)
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)
@@ -98,6 +111,7 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.movement.ParCoolTraining.init(game);   // moves train Agility (#1377)
         }
         if (mods.isLoaded("paraglider")) com.cybersicilian.exile_core.compat.movement.GliderGusts.init(game);   // #654
+        if (mods.isLoaded("effortlessbuilding")) com.cybersicilian.exile_core.compat.effortless.EffortlessCaps.init(modBus, game);   // #2186
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);
@@ -114,9 +128,12 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
             com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+            com.cybersicilian.exile_core.compat.irons.ManaSkin.init();   // Channeling's Mana Skin (#2421)
+            com.cybersicilian.exile_core.compat.irons.SpellshockPerks.init();   // Dead Air, Drink It In, Prickle (#2421)
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarActs.init();   // blood altar trains Arcana (#1030)
+        if (mods.isLoaded(VITAE) && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.vitae.DemonRealmRites.init();   // Demon Realm from the brazier (#2505)
     }
 }

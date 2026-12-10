@@ -1,0 +1,9 @@
+{
+  "_comment": "HC2's fruit trees are grafted like Fruits Delight's (#2521): Farming 10, and grafting trains it.",
+  "skill": "farming",
+  "level": 10,
+  "xp": 4,
+  "recipes": [
+    "pamhc2trees:graft/*"
+  ]
+}

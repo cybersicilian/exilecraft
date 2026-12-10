@@ -1,0 +1,16 @@
+# Pack defaults (Ian, 2026-12-08: "budgeted client only but make it an option that can be configured").
+# Distant Horizons is back, client only, under the 8 GB heap. Far terrain is drawn only from chunks that already
+# exist (loaded here or sent by a server running DH); it never generates terrain on the integrated server, which
+# is what made singleplayer fall behind and crashed world creation through Chunky (#151). Few threads at half
+# duty keep its workers off the game's cores. Every key here is an ordinary DH setting: a player changes or turns
+# it off in Video Settings (the DH button) or in this file. Keys not listed keep DH's defaults.
+# Measuring its heap share with the smooth tour is the open check (see docs/memory-budget.md).
+
+[common]
+
+	[common.multiThreading]
+		numberOfThreads = 2
+		threadRunTimeRatio = "0.5"
+
+	[common.worldGenerator]
+		chunkGeneratorMode = "PRE_EXISTING_ONLY"

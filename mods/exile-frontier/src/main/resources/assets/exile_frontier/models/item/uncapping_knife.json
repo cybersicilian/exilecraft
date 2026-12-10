@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "exile_frontier:item/uncapping_knife"
+  }
+}

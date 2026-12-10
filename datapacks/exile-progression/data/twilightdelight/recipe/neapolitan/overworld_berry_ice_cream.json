@@ -1,0 +1,40 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:drinks/milk"
+    },
+    {
+      "item": "neapolitan:ice_cubes"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "pamhc2crops:raspberryitem"
+    },
+    {
+      "item": "fruitsdelight:blueberry"
+    },
+    {
+      "item": "pamhc2crops:blackberryitem"
+    },
+    {
+      "item": "twilightforest:maloberry"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "neapolitan",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "twilightdelight:overworld_berry_ice_cream"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.ExplorationPerks;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -64,6 +65,7 @@ public final class Bestiary {
     private static Set<Field> shown(ServerPlayer p, ResourceLocation id, BestiaryEntry entry, int count, double fill, boolean one) {
         Set<Field> shown = EnumSet.noneOf(Field.class);
         if (count > 0) shown.addAll(entry.revealed(count, fill, one));
+        if (count > 0 && ExplorationPerks.notesWeakness(p, entry.stageReached(count, fill, one))) shown.add(Field.WEAKNESSES);   // Field Notes
         if (ExileServices.trophyWards().revealsNear(p, id)) {
             shown.add(Field.WEAKNESSES);
             shown.add(Field.RESISTANCES);
@@ -79,9 +81,27 @@ public final class Bestiary {
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
         BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
         if (entry == null || n <= 0) return false;
-        entity = ResourceLocation.parse(entry.entity());
         n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
-        if (n <= 0) return true;
+        if (n > 0) record(player, entry, n);
+        return true;
+    }
+
+    /**
+     * Fills an entity's whole page at once, every stage and its first, whatever the player's head or skill: what a boss
+     * felled gives everyone who fought it (Ian, 2026-12-03: "beastiaries fully discovered on one defeat"). Returns false
+     * when it has no page.
+     */
+    public static boolean fill(ServerPlayer player, ResourceLocation entity) {
+        BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
+        if (entry == null) return false;
+        int full = entry.stages().isEmpty() ? 1 : entry.stages().get(entry.stages().size() - 1).at();
+        int need = full - studies(player).count(ResourceLocation.parse(entry.entity()));
+        if (need > 0) record(player, entry, need);
+        return true;
+    }
+
+    private static void record(ServerPlayer player, BestiaryEntry entry, int n) {
+        ResourceLocation entity = ResourceLocation.parse(entry.entity());
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
@@ -92,7 +112,6 @@ public final class Bestiary {
         }
         // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
         if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
-        return true;
     }
 
     /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */
@@ -120,27 +139,39 @@ public final class Bestiary {
         SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
         int unstudied = 0;
+        int yours = com.cybersicilian.exile_core.data.ExileXp.of(p).level(com.cybersicilian.exile_core.event.CombatEvents.heldSkill(p));
         Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
         Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
             int count = studies(p).count(e.getKey());
             BestiaryEntry entry = e.getValue();
             Set<Field> shown = shown(p, e.getKey(), entry, count, fill, one);
+            String seenIn = studies(p).seenIn(e.getKey());   // Observation's Field Notes: where it was first seen
+            boolean noted = seenIn != null && !shown.contains(Field.HABITAT);
+            if (noted) {
+                Set<Field> more = java.util.EnumSet.noneOf(Field.class);
+                more.addAll(shown);
+                more.add(Field.HABITAT);
+                shown = more;
+            }
             if (shown.isEmpty()) {   // unstudied and no trophy of it near
                 if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
                 continue;
             }
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
             boolean body = shown.contains(Field.HEALTH);
+            List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
             pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
                     BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
+                    com.cybersicilian.exile.rules.LevelGap.readForSkill(entry.level(), yours).ordinal(),
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
-                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
+                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? (noted ? List.of(seenIn) : entry.habitat()) : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
                     shown.contains(Field.ECOLOGY) ? BestiaryNature.ecology(entry.entity()).seen(known, here) : Ecology.NONE,
-                    shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
+                    shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : "",
+                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size()));
         }
         return new BestiaryView(pages, unstudied);
     }

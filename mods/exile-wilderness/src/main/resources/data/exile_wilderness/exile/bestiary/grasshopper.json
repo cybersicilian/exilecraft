@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:grasshopper",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_plains",
+    "#minecraft:is_savanna"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.grasshopper",
+  "behaviour": "exile_core.bestiary.exile_wilderness.grasshopper.behaviour"
+}

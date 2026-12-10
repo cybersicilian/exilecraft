@@ -1,0 +1,83 @@
+{
+  "entity.thrush.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.thrush.call",
+    "sounds": [
+      "exile_wilderness:entity/thrush/call_1",
+      "exile_wilderness:entity/thrush/call_2"
+    ]
+  },
+  "entity.wren.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.wren.call",
+    "sounds": [
+      "exile_wilderness:entity/wren/call_1",
+      "exile_wilderness:entity/wren/call_2"
+    ]
+  },
+  "entity.finch.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.finch.call",
+    "sounds": [
+      "exile_wilderness:entity/finch/call_1",
+      "exile_wilderness:entity/finch/call_2"
+    ]
+  },
+  "entity.woodpecker.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.woodpecker.call",
+    "sounds": [
+      "exile_wilderness:entity/woodpecker/call_1",
+      "exile_wilderness:entity/woodpecker/call_2"
+    ]
+  },
+  "entity.kingfisher.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.kingfisher.call",
+    "sounds": [
+      "exile_wilderness:entity/kingfisher/call_1"
+    ]
+  },
+  "entity.heron.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.heron.call",
+    "sounds": [
+      "exile_wilderness:entity/heron/call_1"
+    ]
+  },
+  "entity.crane.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.crane.call",
+    "sounds": [
+      "exile_wilderness:entity/crane/call_1",
+      "exile_wilderness:entity/crane/call_2"
+    ]
+  },
+  "entity.quail.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.quail.call",
+    "sounds": [
+      "exile_wilderness:entity/quail/call_1"
+    ]
+  },
+  "entity.cricket.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.cricket.call",
+    "sounds": [
+      "exile_wilderness:entity/cricket/call_1",
+      "exile_wilderness:entity/cricket/call_2"
+    ]
+  },
+  "entity.cicada.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.cicada.call",
+    "sounds": [
+      "exile_wilderness:entity/cicada/call_1",
+      "exile_wilderness:entity/cicada/call_2"
+    ]
+  },
+  "entity.grasshopper.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.grasshopper.call",
+    "sounds": [
+      "exile_wilderness:entity/grasshopper/call_1",
+      "exile_wilderness:entity/grasshopper/call_2"
+    ]
+  },
+  "entity.tree_frog.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.tree_frog.call",
+    "sounds": [
+      "exile_wilderness:entity/tree_frog/call_1",
+      "exile_wilderness:entity/tree_frog/call_2"
+    ]
+  }
+}

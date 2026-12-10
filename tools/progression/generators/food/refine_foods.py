@@ -2,6 +2,7 @@
 """Re-read template food rows from their recipes (#747). Safe to re-run.
 
     python3 tools/progression/generators/food/refine_foods.py --index DIR [--check] [MOD ...]
+    python3 tools/progression/generators/food/refine_foods.py --effects   # only the table-effect pass, no index
 
 Generators that wrote rows by kind (gen_alex_foods.KIND, letsdo/tables.food_row and those that borrow them) gave
 different dishes one row: a curry, a terrine and a banana bread were the same food to the body. For each row of the
@@ -9,7 +10,8 @@ named mods' food files (default TEMPLATED), the dish is read from its recipe by 
 hand extras (variety, minutes, poison) and its own numbers when no recipe explains it (a mob drop, a crop). Rows in
 FIXED are set by hand: the tier and group errors the templates made where no recipe says better.
 
---check writes nothing and exits 1 when a mod has a cluster of CLUSTER or more different dishes sharing identical
+--check writes nothing and exits 1 when a complex dish lacks a table effect or its kitchen's (CUISINE_EFFECTS, #2191),
+or when a mod has a cluster of CLUSTER or more different dishes sharing identical
 calories and nutrients (true variants, the same food in another colour or flavour, are VARIANTS and allowed).
 """
 import collections, glob, json, os, re, sys
@@ -20,7 +22,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "progression"))
 sys.path.insert(0, HERE)
 import world  # noqa: E402
 from repo_paths import CONTENT_INDEX  # noqa: E402
-from dish_stats import NUTRIENTS, Kitchen, effect_for, load_rows, row  # noqa: E402
+from dish_stats import CUISINE_EFFECTS, NUTRIENTS, Kitchen, effect_for, load_rows, row  # noqa: E402
 
 FOODS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/foods")
 TEMPLATED = ["goetydelight", "alexscaves", "amcdelight", "accdelight", "minersdelight", "ubesdelight", "incubation",
@@ -103,19 +105,28 @@ def refine(mod, kitchen, rows):
             new.update(tier="raw", group="bread")
             new.pop("table_effect", None)
         if new["tier"] == "complex" and "table_effect" not in new:
-            new["table_effect"] = effect_for(i.split(":", 1)[1])
+            new["table_effect"] = effect_for(i)
         out[i] = new
     return out, read
 
 
+def wrong_effect(i, r):
+    """Whether complex dish {i} lacks a table effect, or carries another than its kitchen's (#2191)."""
+    if r.get("tier") != "complex":
+        return False
+    kitchen = CUISINE_EFFECTS.get(i.split(":", 1)[0])
+    return "table_effect" not in r or kitchen is not None and r["table_effect"] != kitchen
+
+
 def effects_pass():
-    """Every complex dish in the whole food table carries a table effect (#747); a missing one is named for the dish."""
+    """Every complex dish in the whole food table carries a table effect (#747), its kitchen's where it has one (#2191);
+    a missing one is named for the dish."""
     n = 0
     for p in sorted(glob.glob(os.path.join(FOODS, "*.json"))):
         rows, ind, changed = json.load(open(p, encoding="utf-8")), indent_of(p), False
         for i, r in rows.items():
-            if r.get("tier") == "complex" and "table_effect" not in r:
-                r["table_effect"], changed, n = effect_for(i.split(":", 1)[1]), True, n + 1
+            if wrong_effect(i, r):
+                r["table_effect"], changed, n = effect_for(i), True, n + 1
         if changed:
             with open(p, "w", encoding="utf-8") as f:
                 json.dump(rows, f, indent=ind)
@@ -158,10 +169,10 @@ def refine_mods(mods, idx=CONTENT_INDEX, check=False):
                 json.dump(current[m], f, indent=indent[m])
                 f.write("\n")
             print(f"{m}: {read} of {len(current[m])} rows read from recipes")
-        print(f"table effects named for {effects_pass()} complex dishes that had none")
+        print(f"table effects named for {effects_pass()} complex dishes that had none or not their kitchen's")
     for m in mods:
         if check:
-            bad += sum(1 for r in current[m].values() if r["tier"] == "complex" and "table_effect" not in r)
+            bad += sum(1 for i, r in current[m].items() if wrong_effect(i, r))
         for ids in clusters(current[m]):
             bad += 1
             print(f"{m}: {len(ids)} dishes share one row: {', '.join(sorted(ids)[:8])}")
@@ -169,6 +180,9 @@ def refine_mods(mods, idx=CONTENT_INDEX, check=False):
 
 
 def main(argv):
+    if "--effects" in argv:
+        print(f"table effects named for {effects_pass()} complex dishes that had none or not their kitchen's")
+        return 0
     idx = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
     mods = [a for a in argv[1:] if not a.startswith("--") and a != idx] or TEMPLATED
     return refine_mods(mods, idx, "--check" in argv)

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/basalt_causeway",
+  "features": "exile_wilderness:basalt_causeway",
+  "step": "local_modifications"
+}

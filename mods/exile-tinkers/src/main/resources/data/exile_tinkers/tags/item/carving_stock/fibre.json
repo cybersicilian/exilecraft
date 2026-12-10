@@ -1,0 +1,34 @@
+{
+  "values": [
+    "#c:strings",
+    {
+      "id": "exile_tinkers:cordage",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:plant_fibre",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:bark_strip",
+      "required": false
+    },
+    "minecraft:vine",
+    "minecraft:twisting_vines",
+    "minecraft:weeping_vines",
+    {
+      "id": "tconstruct:sky_slime_vine",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_vine",
+      "required": false
+    },
+    "#c:feathers",
+    "minecraft:paper",
+    "#minecraft:wool",
+    "#minecraft:leaves",
+    "#c:slimeballs",
+    "minecraft:magma_cream"
+  ]
+}

@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 /**
  * What the Ledger draws of one room besides its floor: its {@link RoomScore} with each kind of piece in it, and where
  * its pieces, doors and windows stand on the plan. Positions are packed as in {@link HouseData.Room#plan}; the walls
- * stand outside the house's bounds, so a packed position may be -1.
+ * stand outside the house's bounds, so a packed position may be -1. How high each stands is in the array beside it.
  *
  * @param looks     what its decoration counts for, whatever anyone thinks of it
  * @param grade     the grade a Realtor gave it ({@link com.cybersicilian.exile.rules.Aesthetics.Grade} id), "" when none has
@@ -29,9 +29,9 @@ import net.minecraft.world.level.Level;
  */
 public record RoomReading(double quality, double aesthetics, double size, double light, double finish, double litter,
                           double looks, String grade, String praise, String fault, boolean changed, int floor, int lamps,
-                          List<Part> parts, int[] pieces, List<String> kinds, int[] doors, int[] windows) {
-    public static final RoomReading NONE = new RoomReading(0, 0, 1, 1, 1, 0, 0, "", "", "", false, 0, 0, List.of(), new int[0], List.of(),
-            new int[0], new int[0]);
+                          List<Part> parts, int[] pieces, int[] pieceY, List<String> kinds, int[] doors, int[] doorY, int[] windows, int[] windowY) {
+    public static final RoomReading NONE = new RoomReading(0, 0, 1, 1, 1, 0, 0, "", "", "", false, 0, 0, List.of(), new int[0], new int[0], List.of(),
+            new int[0], new int[0], new int[0], new int[0]);
 
     /** The most pieces drawn on one room's plan. */
     static final int MAX_PIECES = 256;
@@ -47,7 +47,7 @@ public record RoomReading(double quality, double aesthetics, double size, double
     RoomReading judged(RoomScore s, Assessment a, boolean changed) {
         return new RoomReading(s.quality(), s.aesthetics(), size, light, finish, litter, looks, a == null ? "" : a.verdict().grade().id(),
                 a == null ? "" : a.verdict().praise().id(), a == null ? "" : a.verdict().fault().id(), changed, floor, lamps,
-                parts, pieces, kinds, doors, windows);
+                parts, pieces, pieceY, kinds, doors, doorY, windows, windowY);
     }
 
     static RoomReading of(Level level, RoomScan.Room room, RoomScore s, int originX, int originZ) {
@@ -60,8 +60,9 @@ public record RoomReading(double quality, double aesthetics, double size, double
         int[] pieces = standing.stream().mapToInt(p -> pack(p.pos(), originX, originZ)).toArray();
         List<String> kinds = standing.stream().map(p -> p.spec().category()).toList();
         return new RoomReading(s.quality(), s.aesthetics(), s.size(), s.light(), s.finish(), s.litter(), s.looks(), "", "", "", false, room.floorArea(),
-                room.lights() + room.windows(), List.copyOf(parts), pieces, kinds,
-                packed(room.doors(), originX, originZ), packed(room.windowCells(), originX, originZ));
+                room.lights() + room.windows(), List.copyOf(parts), pieces,
+                standing.stream().mapToInt(p -> p.pos().y()).toArray(), kinds, packed(room.doors(), originX, originZ), heights(room.doors()),
+                packed(room.windowCells(), originX, originZ), heights(room.windowCells()));
     }
 
     /** The item that stands for a piece: its block's, or for a hung thing the item its row is named for. */
@@ -71,11 +72,13 @@ public record RoomReading(double quality, double aesthetics, double size, double
         return item == Items.AIR ? piece.spec().id() : BuiltInRegistries.ITEM.getKey(item).toString();
     }
 
-    private static int pack(Pos p, int originX, int originZ) { return (p.x() - originX) << 16 | (p.z() - originZ) & 0xffff; }
+    static int pack(Pos p, int originX, int originZ) { return (p.x() - originX) << 16 | (p.z() - originZ) & 0xffff; }
 
     private static int[] packed(Collection<Pos> cells, int originX, int originZ) {
-        return cells.stream().mapToInt(p -> pack(p, originX, originZ)).distinct().toArray();
+        return cells.stream().mapToInt(p -> pack(p, originX, originZ)).toArray();
     }
+
+    private static int[] heights(Collection<Pos> cells) { return cells.stream().mapToInt(Pos::y).toArray(); }
 
     CompoundTag save() {
         CompoundTag t = new CompoundTag();
@@ -104,6 +107,9 @@ public record RoomReading(double quality, double aesthetics, double size, double
         }
         t.put("parts", list);
         t.putIntArray("pieces", pieces);
+        t.putIntArray("piece_y", pieceY);
+        t.putIntArray("door_y", doorY);
+        t.putIntArray("window_y", windowY);
         t.putString("kinds", String.join(",", kinds));
         t.putIntArray("doors", doors);
         t.putIntArray("windows", windows);
@@ -122,7 +128,7 @@ public record RoomReading(double quality, double aesthetics, double size, double
         return new RoomReading(t.getDouble("quality"), t.getDouble("aesthetics"), t.getDouble("size"), t.getDouble("light"),
                 t.getDouble("finish"), t.getDouble("litter"), t.getDouble("looks"), t.getString("grade"), t.getString("praise"), t.getString("fault"),
                 t.getBoolean("changed"), t.getInt("floor"), t.getInt("lamps"), List.copyOf(parts),
-                t.getIntArray("pieces"), kinds.isEmpty() ? List.of() : List.of(kinds.split(",")), t.getIntArray("doors"),
-                t.getIntArray("windows"));
+                t.getIntArray("pieces"), t.getIntArray("piece_y"), kinds.isEmpty() ? List.of() : List.of(kinds.split(",")),
+                t.getIntArray("doors"), t.getIntArray("door_y"), t.getIntArray("windows"), t.getIntArray("window_y"));
     }
 }

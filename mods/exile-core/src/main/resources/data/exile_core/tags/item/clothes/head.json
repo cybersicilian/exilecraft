@@ -12,8 +12,25 @@
     "exile_core:clothes/wool_hat",
     "exile_core:clothes/headband",
     "exile_core:clothes/circlet",
-    "exile_core:clothes/spectacles",
-    "exile_core:clothes/eyepatch",
-    "exile_core:clothes/face_scarf"
+    "exile_core:clothes/straw_hat",
+    "exile_core:clothes/bowler",
+    "exile_core:clothes/fez",
+    "exile_core:clothes/turban",
+    "exile_core:clothes/bonnet",
+    "exile_core:clothes/chaperon",
+    "exile_core:clothes/coif",
+    "exile_core:clothes/pointed_hat",
+    "exile_core:clothes/flat_cap",
+    "exile_core:clothes/bandana",
+    "exile_core:clothes/deerstalker",
+    "exile_core:clothes/fur_hat",
+    "exile_core:clothes/bicorne",
+    "exile_core:clothes/feathered_cap",
+    "exile_core:clothes/nightcap",
+    "exile_core:clothes/toque",
+    "exile_core:clothes/flower_crown",
+    "exile_core:clothes/laurel",
+    "exile_core:clothes/hair_bow",
+    "exile_core:clothes/coronet"
   ]
 }

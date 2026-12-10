@@ -4,6 +4,7 @@
     {"id": "ae2:quantum_link", "required": false},
     {"id": "ae2:spatial_io_port", "required": false},
     {"id": "celestech:stellar_cannon", "required": false},
-    {"id": "exile_core:electric_heater", "required": false}
+    {"id": "exile_core:electric_heater", "required": false},
+    {"id": "exile_core:formed_master", "required": false}
   ]
 }

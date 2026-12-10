@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): the boss lures are critter bait too (#1165). A lanternfish on the hook in the Abyssal Chasm calls the Hullbreaker (tide/fishing/creatures/alexscaves/hullbreaker.json); it drowns, never burns, so it does nothing in lava.",
+  "item": "alexscaves:lanternfish",
+  "speed_bonus": 0,
+  "luck_bonus": 0
+}

@@ -1,6 +1,7 @@
 {
   "skill": "burglary",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Burglary. Wipe your feet.",
   "trained_by": "taking owned items from owned rooms unseen",
   "stations": "None",
@@ -11,13 +12,9 @@
   "bonuses": [
     {
       "stat": "burglary.detection_range_inside",
-      "at99": 0.3,
-      "text": "less detection range inside owned rooms"
-    },
-    {
-      "stat": "burglary.noise_doors_containers",
-      "at99": 0.3,
-      "text": "less noise from doors and containers you open"
+      "at99": 0.5,
+      "text": "less detection range inside owned rooms",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,49 @@
           "id": "soft_landing",
           "name": "Soft Landing",
           "text": "a drop of four blocks makes no noise and does no harm",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
+          "effects": [
+            {
+              "kind": "attribute",
+              "attribute": "minecraft:generic.safe_fall_distance",
+              "op": "add",
+              "value": 1.0
+            }
+          ]
         },
         {
           "id": "make_yourself_at_home",
           "name": "Make Yourself at Home",
           "text": "eat from a stranger's larder and nap in their bed, unnoticed",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Eat from a stranger's larder and nap in their bed, unnoticed."
         },
         {
           "id": "swap",
           "name": "Swap",
           "text": "leave a worthless copy where the item was; the owner notices a day late",
-          "level": 50
+          "level": 40,
+          "needs": "a worthless copy",
+          "how": "Take an item and leave a worthless copy; the owner notices a day late."
         },
         {
           "id": "window_work",
           "name": "Window Work",
           "text": "lift a pane out and set it back without a trace",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Lift a window pane out and set it back without a trace."
         },
         {
           "id": "ghost",
           "name": "Ghost",
           "text": "a room you leave unseen shows nothing missing until the next dawn",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a room you leave unseen shows nothing missing until the next dawn."
         }
       ]
     }

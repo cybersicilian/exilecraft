@@ -1,0 +1,208 @@
+{
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "food",
+  "processes": {
+    "prep_table": {
+      "act": 0,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:prep_table"
+      ],
+      "hint": "exile_core.hint.process.prep_table",
+      "kit": "kitchen",
+      "in": [
+        "minecraft:wheat"
+      ],
+      "out": [
+        "create:wheat_flour"
+      ],
+      "feeds": [
+        "cooks_table",
+        "cauldron"
+      ],
+      "steps": 3,
+      "icons": [
+        "minecraft:wheat",
+        "exile_core:mortar_and_pestle",
+        "exile_core:recipe_card"
+      ],
+      "tests": [
+        "PrepTableGameTest"
+      ],
+      "hub": "kitchen"
+    },
+    "cooking_pot": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "farmersdelight:cooking_pot"
+      ],
+      "hint": "exile_core.process.cooking_pot.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "minecraft:campfire",
+        "minecraft:carrot",
+        "exile_core:ladle",
+        "minecraft:bowl"
+      ],
+      "tests": [
+        "CookingPotHandGameTest",
+        "CookingPotXpGameTest"
+      ],
+      "hub": "kitchen"
+    },
+    "keg": {
+      "act": 1,
+      "skill": "fermentation",
+      "blocks": [
+        "brewinandchewin:keg"
+      ],
+      "hint": "exile_core.process.keg.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "minecraft:water_bucket",
+        "minecraft:wheat",
+        "brewinandchewin:keg",
+        "brewinandchewin:tankard"
+      ],
+      "tests": [
+        "HandFedGameTest"
+      ],
+      "hub": "cellar"
+    },
+    "fermentation_barrel": {
+      "act": 1,
+      "skill": "fermentation",
+      "blocks": [
+        "vinery:fermentation_barrel"
+      ],
+      "hint": "exile_core.process.fermentation_barrel.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "vinery:red_grapejuice",
+        "minecraft:sugar",
+        "vinery:wine_bottle",
+        "vinery:red_wine"
+      ],
+      "tests": [
+        "HandFedGameTest"
+      ],
+      "hub": "cellar"
+    },
+    "tea_kettle": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "herbalbrews:tea_kettle",
+        "herbalbrews:copper_tea_kettle"
+      ],
+      "hint": "exile_core.process.tea_kettle.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "minecraft:campfire",
+        "minecraft:water_bucket",
+        "herbalbrews:green_tea_leaf",
+        "herbalbrews:green_tea"
+      ],
+      "tests": [
+        "HandFedGameTest"
+      ],
+      "hub": "kitchen"
+    },
+    "stove": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "farm_and_charm:stove"
+      ],
+      "hint": "exile_core.process.stove.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "#exile_core:pottery/igniters",
+        "minecraft:wheat",
+        "farm_and_charm:stove",
+        "minecraft:bread"
+      ],
+      "tests": [
+        "HandFedGameTest"
+      ],
+      "hub": "kitchen"
+    },
+    "cooks_table": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:cooks_table"
+      ],
+      "hint": "exile_core.hint.process.cooks_table",
+      "kit": "cooks_kitchen",
+      "steps": 4,
+      "lit": {
+        "blocked": 2,
+        "load:ingredients": 3,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
+      "icons": [
+        "farm_and_charm:stove",
+        "exile_core:cooks_table",
+        "exile_core:recipe_card",
+        "farmersdelight:cutting_board"
+      ],
+      "tests": [
+        "CooksTableWorkGameTest"
+      ],
+      "hub": "kitchen"
+    },
+    "pickling": {
+      "act": 1,
+      "skill": "preserving",
+      "blocks": [
+        "exile_core:crock",
+        "exile_core:pickling_crock"
+      ],
+      "hint": "exile_core.hint.process.pickling",
+      "kit": "kitchen",
+      "in": [
+        "minecraft:potion"
+      ],
+      "steps": 4,
+      "icons": [
+        "#exile_core:vinegar",
+        "minecraft:carrot",
+        "exile_core:crock",
+        "brewinandchewin:pickled_pickles"
+      ],
+      "tests": [
+        "PicklingGameTest"
+      ],
+      "hub": "cellar"
+    },
+    "larder": {
+      "act": 1,
+      "skill": "preserving",
+      "blocks": [
+        "exile_core:larder"
+      ],
+      "hint": "exile_core.hint.process.larder",
+      "kit": "kitchen",
+      "steps": 4,
+      "icons": [
+        "exile_core:sea_salt",
+        "exile_core:larder",
+        "minecraft:snowball",
+        "wok_and_bowl:cured_meat"
+      ],
+      "tests": [
+        "CuringChamberGameTest"
+      ],
+      "hub": "cellar"
+    }
+  }
+}

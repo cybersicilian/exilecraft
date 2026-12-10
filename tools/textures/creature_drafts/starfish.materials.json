@@ -1,0 +1,50 @@
+{
+  "centre": {
+    "material": "starfish_skin"
+  },
+  "arm_1": {
+    "material": "starfish_skin"
+  },
+  "arm_1_tip": {
+    "material": "starfish_skin"
+  },
+  "arm_1_bump": {
+    "material": "starfish_bumps"
+  },
+  "arm_2": {
+    "material": "starfish_skin"
+  },
+  "arm_2_tip": {
+    "material": "starfish_skin"
+  },
+  "arm_2_bump": {
+    "material": "starfish_bumps"
+  },
+  "arm_3": {
+    "material": "starfish_skin"
+  },
+  "arm_3_tip": {
+    "material": "starfish_skin"
+  },
+  "arm_3_bump": {
+    "material": "starfish_bumps"
+  },
+  "arm_4": {
+    "material": "starfish_skin"
+  },
+  "arm_4_tip": {
+    "material": "starfish_skin"
+  },
+  "arm_4_bump": {
+    "material": "starfish_bumps"
+  },
+  "arm_5": {
+    "material": "starfish_skin"
+  },
+  "arm_5_tip": {
+    "material": "starfish_skin"
+  },
+  "arm_5_bump": {
+    "material": "starfish_bumps"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "entity": "exile_wilderness:cicada",
+  "kind": "critter",
+  "act": 1,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "#c:is_plains",
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.cicada",
+  "behaviour": "exile_core.bestiary.exile_wilderness.cicada.behaviour"
+}

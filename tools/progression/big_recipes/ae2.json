@@ -199,6 +199,144 @@
     "e": "ae2:engineering_processor"
    },
    "why": "Prometheum and a superconductor round the IO port (6x3, Act 9)."
+  },
+  {
+   "item": "ae2:fluix_glass_cable",
+   "id": "ae2:network/cables/glass_fluix",
+   "pattern": [
+    "PPPPP",
+    "FqFqF",
+    "PPPPP"
+   ],
+   "key": {
+    "P": "#c:plates/plastic",
+    "F": "#ae2:all_fluix",
+    "q": "ae2:quartz_fiber"
+   },
+   "count": 4,
+   "why": "Cable costs per block (#2394): fluix and quartz fibre laid in plastic sheath, four lengths a run (5x3)."
+  },
+  {
+   "item": "ae2:import_bus",
+   "id": "ae2:network/parts/import_bus",
+   "pattern": [
+    "S A S",
+    " pMp "
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "A": "ae2:annihilation_core",
+    "p": "create:mechanical_piston",
+    "M": "create:precision_mechanism"
+   },
+   "why": "An item mover stays Act 7 but dearer (#2394): pistons on a brass mechanism behind the annihilation core (5x2)."
+  },
+  {
+   "item": "ae2:export_bus",
+   "id": "ae2:network/parts/export_bus",
+   "pattern": [
+    "S F S",
+    " pMp "
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "F": "ae2:formation_core",
+    "p": "create:mechanical_piston",
+    "M": "create:precision_mechanism"
+   },
+   "why": "The import bus's mirror (#2394): the formation core pushes where the annihilation core pulls (5x2)."
+  },
+  {
+   "item": "ae2:storage_bus",
+   "id": "ae2:network/parts/storage_bus",
+   "pattern": [
+    "SpIpS"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "p": "create:mechanical_piston",
+    "I": "ae2:interface"
+   },
+   "why": "An interface between two pistons in a steel frame (#2394, 5x1)."
+  },
+  {
+   "item": "ae2:terminal",
+   "id": "ae2:network/parts/terminals",
+   "pattern": [
+    "SFLAS",
+    "PPiPP"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "F": "ae2:formation_core",
+    "L": "ae2:logic_processor",
+    "A": "ae2:annihilation_core",
+    "i": "#ae2:illuminated_panel",
+    "P": "#c:plates/plastic"
+   },
+   "why": "The screen over its two cores and logic, cased in plastic (#2394, 5x2)."
+  },
+  {
+   "item": "ae2:crafting_terminal",
+   "id": "ae2:network/parts/terminals_crafting",
+   "pattern": [
+    "S T S",
+    "PCCCP"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "T": "ae2:terminal",
+    "C": "ae2:calculation_processor",
+    "P": "#c:plates/plastic"
+   },
+   "why": "A terminal over a row of calculation processors (#2394, 5x2)."
+  },
+  {
+   "item": "ae2:pattern_encoding_terminal",
+   "id": "ae2:network/parts/terminals_pattern_encoding",
+   "pattern": [
+    "S T S",
+    "PEEEP"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "T": "ae2:crafting_terminal",
+    "E": "ae2:engineering_processor",
+    "P": "#c:plates/plastic"
+   },
+   "why": "A crafting terminal over engineering processors (#2394, 5x2)."
+  },
+  {
+   "item": "ae2:item_cell_housing",
+   "id": "ae2:network/cells/item_cell_housing",
+   "pattern": [
+    "GRGRG",
+    "R   R",
+    "SScSS"
+   ],
+   "key": {
+    "G": "ae2:quartz_glass",
+    "R": "#c:dusts/redstone",
+    "S": "#c:ingots/steel",
+    "c": "#c:ingots/copper"
+   },
+   "why": "A cell's case (#2394): quartz glass and redstone over a steel base with a copper contact (5x3, hollow)."
+  },
+  {
+   "item": "ae2:fluid_cell_housing",
+   "id": "ae2:network/cells/fluid_cell_housing",
+   "pattern": [
+    "GRGRG",
+    "R   R",
+    "ccScc"
+   ],
+   "key": {
+    "G": "ae2:quartz_glass",
+    "R": "#c:dusts/redstone",
+    "S": "#c:ingots/steel",
+    "c": "#c:ingots/copper"
+   },
+   "why": "The item case's sibling with a copper base for fluids (#2394, 5x3, hollow)."
   }
  ]
 }

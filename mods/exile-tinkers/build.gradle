@@ -30,8 +30,8 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=emi runs an Exile Lens tour (mods/exile-lens/tours)
-            // in this client, which has Core, Tinkers and EMI: it makes a world, shoots each stop and quits.
+            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=recipes runs an Exile Lens tour (mods/exile-lens/tours)
+            // in this client, which has Core, Tinkers and JEI: it makes a world, shoots each stop and quits.
             systemProperty 'exile.lens.tours', file('../exile-lens/tours').absolutePath
             systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
         }
@@ -110,10 +110,11 @@ dependencies {
     // AccessoryCategoryGameTest checks. No class here names Curios'.
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
 
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
-    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
-    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), dev runtime only: the
+    // other mods' recipes in the Ledger (Core's compat/jei).
+    localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // MezzConfig 0.7.1 (7tEfOcA7, V6oWFnxW), which JEI needs at runtime.
+    localRuntime 'maven.modrinth:7tEfOcA7:V6oWFnxW'
 
     // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
     // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their
@@ -153,11 +154,17 @@ dependencies {
     // root build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly project(':exile-frontier')
     localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
+    // And Exile Ramps (its Wake Road's cart ramps), or the GameTest server stops at mod loading.
+    localRuntime project(':exile-ramps')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
     // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
     compileOnly project(':exile-commons')
     localRuntime project(':exile-commons')
     localRuntime project(':exile-core')
+    // And Monster Expansion (boss/parts, #890).
+    localRuntime project(':monster-expansion')
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
     // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the root build.
     if (project.hasProperty('withTide')) {

@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 
 class SkyTest {
     static final SkyCalibration FALL = SkyCalibration.FALL;
+    /** A planet's plain sky, for the rules of the turn itself: the pole over the Foundry, no lean. */
+    static final SkyCalibration PLAIN = FALL.plain();
     static final double SPRING = FALL.springEquinox();
     static final double EPS = 1e-9;
 
@@ -85,39 +87,91 @@ class SkyTest {
     }
 
     @Test
-    void theFoundryHasNoDailyCycleOnlySeasons() {
+    void aPlainSkysPoleHasNoDailyCycleOnlySeasons() {
         double summer = FALL.summerSolstice(), winter = FALL.winterSolstice();
         for (long t = 0; t < 24000; t += 500) {
-            assertEquals(23.44, Sky.view(FALL, t, summer, 90, 0).sunAltitude(), 1e-6);
-            assertEquals(-23.44, Sky.view(FALL, t, winter, 90, 0).sunAltitude(), 1e-6);
-            assertEquals(0, Sky.view(FALL, t, SPRING, 90, 0).sunAltitude(), 1e-6);
+            assertEquals(23.44, Sky.view(PLAIN, t, summer, 90, 0).sunAltitude(), 1e-6);
+            assertEquals(-23.44, Sky.view(PLAIN, t, winter, 90, 0).sunAltitude(), 1e-6);
+            assertEquals(0, Sky.view(PLAIN, t, SPRING, 90, 0).sunAltitude(), 1e-6);
+        }
+    }
+
+    /** Ticks of vanilla's clear-weather day in one day at a place. */
+    static int dayTicks(double lat, double lon, double doy) {
+        int n = 0;
+        for (long t = 0; t < 24000; t += 40) {
+            var m = Sky.at(FALL, t, doy);
+            if (Sky.isDay(Sky.skyDarken(Math.cos(Sky.TAU * Sky.timeOfDay(m, lat, lon)), 0, 0))) n += 40;
+        }
+        return n;
+    }
+
+    @Test
+    void everyPlaceHasMoreDayThanNightAllYear() {
+        for (double lat = -90; lat <= 90; lat += 7.5) {
+            for (double lon = -180; lon < 180; lon += 30) {
+                for (double doy = 0; doy < FALL.yearDays(); doy += 14) {
+                    int day = dayTicks(lat, lon, doy);
+                    assertTrue(day > 12400, lat + ", " + lon + " on day " + doy + ": " + day);
+                }
+            }
         }
     }
 
     @Test
-    void theSkyIsContinuousOverThePole() {
+    void theFoundryHasADayOfItsOwn() {
+        assertEquals(40, Sky.pole(FALL, 90, 0).altitude(), 1e-9, "the sky of 40 north");
+        double longest = 0, shortest = 24000;
+        for (double doy = 0; doy < FALL.yearDays(); doy += 7) {
+            int day = dayTicks(90, 0, doy);
+            longest = Math.max(longest, day);
+            shortest = Math.min(shortest, day);
+            View noon = Sky.view(FALL, 6000, doy, 90, 0), midnight = Sky.view(FALL, 18000, doy, 90, 0);
+            assertTrue(noon.sunAltitude() > 45, "a high noon: " + noon.sunAltitude());
+            assertEquals(11, Sky.skyDarken(midnight.sun().y(), 0, 0), "a dark midnight on day " + doy);
+        }
+        assertTrue(shortest > 12400 && longest > 14500 && longest < 16500, shortest + " to " + longest);
+        // The map's compass holds there: the sun rises in the map's east and stands in its south at noon.
+        assertTrue(Sky.view(FALL, 500, SPRING, 90, 0).sun().x() > 0.8);
+        assertTrue(Sky.view(FALL, 6000, SPRING, 90, 0).sun().z() > 0.3);
+    }
+
+    @Test
+    void theSkyIsContinuousOverTheFoundryAndTheStillPoint() {
         View pole = Sky.view(FALL, 3000, 50, 90, 0);
         for (double lon : new double[]{-120, 0, 45, 179}) {
             View near = Sky.view(FALL, 3000, 50, 90 - 1e-7, lon);
             assertDir(pole.sun(), near.sun(), 1e-5);
             assertDir(pole.sky().apply(1, 0, 0), near.sky().apply(1, 0, 0), 1e-5);
         }
+        double lat = 45, hi = 60; // where the far side's meridian stands under the sky's pole
+        while (hi - lat > 1e-12) {
+            double mid = (lat + hi) / 2;
+            if (mid + FALL.poleTurn() * Math.sin(Math.toRadians(mid)) < 90) lat = mid;
+            else hi = mid;
+        }
+        assertEquals(51.2, lat, 0.5, "the still point");
+        View still = Sky.view(FALL, 3000, 50, lat, 180);
+        for (double[] d : new double[][]{{1e-7, 0}, {-1e-7, 0}, {0, 1e-7}, {0, -1e-7}}) {
+            View near = Sky.view(FALL, 3000, 50, lat + d[0], 180 + d[1]);
+            assertDir(still.sun(), near.sun(), 1e-5);
+            assertDir(still.sky().apply(1, 0, 0), near.sky().apply(1, 0, 0), 1e-5);
+        }
     }
 
     @Test
-    void theFoundryOpensInTwilightOnTheFirstOfSowing() {
+    void theFoundryOpensInTheMorningOnTheFirstOfSowing() {
         double firstOfSowing = Reckonings.FALL.monthIndex("sowing") * Reckonings.FALL.daysPerMonth();
         double alt = Sky.view(FALL, 0, firstOfSowing, 90, 0).sunAltitude();
-        assertEquals(-5.5, alt, 0.1);
-        int dark = Sky.skyDarken(Math.sin(Math.toRadians(alt)), 0, 0);
-        assertTrue(dark >= 4 && dark <= 7, "dusk light, too bright for monsters in the open: " + dark);
+        assertTrue(alt > 10 && alt < 20, "a morning sun: " + alt);
+        assertTrue(Sky.isDay(Sky.skyDarken(Math.sin(Math.toRadians(alt)), 0, 0)));
     }
 
     @Test
-    void midnightSunAndPolarNightAt80North() {
+    void aPlainSkyHasMidnightSunAndPolarNightAt80North() {
         for (long t = 0; t < 24000; t += 200) {
-            assertTrue(Sky.view(FALL, t, FALL.summerSolstice(), 80, 30).sunAltitude() > 3);
-            assertTrue(Sky.view(FALL, t, FALL.winterSolstice(), 80, 30).sunAltitude() < -3);
+            assertTrue(Sky.view(PLAIN, t, FALL.summerSolstice(), 80, 30).sunAltitude() > 3);
+            assertTrue(Sky.view(PLAIN, t, FALL.winterSolstice(), 80, 30).sunAltitude() < -3);
         }
     }
 
@@ -198,11 +252,22 @@ class SkyTest {
         assertEquals(18000, 13000 + t, 1);
         // A low winter sun that never reaches 12.4°: wake at its highest, local noon.
         double winter = FALL.winterSolstice();
-        long low = Sky.ticksToMorning(FALL, 14000, winter, 58, 0, 24000); // the sun peaks 8.6° up
+        long low = Sky.ticksToMorning(PLAIN, 14000, winter, 58, 0, 24000); // the sun peaks 8.6° up
         assertTrue(low > 0, "the low sun comes up");
-        assertTrue(Sky.view(FALL, 14000 + low, winter + low / 24000.0, 58, 0).sunAltitude() < 12.4);
+        assertTrue(Sky.view(PLAIN, 14000 + low, winter + low / 24000.0, 58, 0).sunAltitude() < 12.4);
         assertEquals(6000, (14000 + low) % 24000, 60, "local noon");
-        assertEquals(-1, Sky.ticksToMorning(FALL, 0, winter, 85, 0, 24000), "polar night");
+        assertEquals(-1, Sky.ticksToMorning(PLAIN, 0, winter, 85, 0, 24000), "polar night");
+    }
+
+    @Test
+    void midnightIsTheLowestSun() {
+        // The prime meridian's equator at an equinox is vanilla's: midnight at 18,000.
+        assertEquals(18000, (6000 + Sky.ticksToMidnight(FALL, 6000, SPRING, 0, 0, 24000)) % 24000, 50);
+        assertEquals(18000, (17000 + Sky.ticksToMidnight(FALL, 17000, SPRING, 0, 0, 24000)) % 24000, 50);
+        // 90° E is a quarter-day ahead: its midnight comes 6,000 ticks sooner by the world clock.
+        assertEquals(12000, (1000 + Sky.ticksToMidnight(FALL, 1000, SPRING, 0, 90, 24000)) % 24000, 50);
+        // A polar summer: the sun never sets, so there is no night to bring.
+        assertEquals(-1, Sky.ticksToMidnight(PLAIN, 0, PLAIN.summerSolstice(), 85, 0, 24000), "polar day");
     }
 
     @Test
@@ -231,8 +296,9 @@ class SkyTest {
     void theStarsWheelRoundThePole() {
         for (double lat : new double[]{-40, 0, 25, 70}) {
             double lon = 130;
-            View a = Sky.view(FALL, 3000, 40, lat, lon), b = Sky.view(FALL, 11000, 40, lat, lon);
+            View a = Sky.view(PLAIN, 3000, 40, lat, lon), b = Sky.view(PLAIN, 11000, 40, lat, lon);
             assertEquals(lat, a.pole().altitude(), 1e-9, "the pole stands as high as the latitude");
+            assertDir(Sky.view(FALL, 3000, 40, lat, lon).pole(), Sky.pole(FALL, lat, lon), 1e-12);
             if (Math.abs(lat) < 89) {
                 Dir north = new Dir(-Math.sin(Math.toRadians(lon)), 0, -Math.cos(Math.toRadians(lon)));
                 assertDir(north, a.pole().horizontal(), 1e-9);

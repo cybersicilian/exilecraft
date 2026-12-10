@@ -20,6 +20,15 @@ public interface ItemFitter {
     /** Seats one of the fitting in the held item (the caller removes it from wherever it was); false if it can't. */
     boolean seat(ItemStack held, ItemStack fitting, ServerPlayer smith);
 
+    /**
+     * Seats the fitting and gives what the jaws hold afterwards: by default the held item, changed in place by
+     * {@link #seat}; a fitter whose work turns the item into another (an enchanted book read into crystals) returns
+     * that, or {@link ItemStack#EMPTY} when nothing is left in the jaws. Empty when it can't be done.
+     */
+    default java.util.Optional<ItemStack> seatInto(ItemStack held, ItemStack fitting, ServerPlayer smith) {
+        return seat(held, fitting, smith) ? java.util.Optional.of(held) : java.util.Optional.empty();
+    }
+
     /** Takes the last fitting seated out of the held item (or what is left of it); empty when there is none. */
     ItemStack unseat(ItemStack held, ServerPlayer smith);
 

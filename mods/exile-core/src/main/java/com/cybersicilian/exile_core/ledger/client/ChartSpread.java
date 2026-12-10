@@ -21,11 +21,13 @@ import net.minecraft.util.FormattedCharSequence;
  * as a square, the real ones in rows of {@value #COLS} by atomic number and the Starfall six on their own row below
  * (row 8 for the pack's 40 real elements, Resonium first). A square fills in the element's chart colour once it is
  * isolated; a Starfall element glimpsed by flame shows a question mark. A square's tooltip names the colour its
- * element's flame burns (a Starfall one's once isolated), which is how a flame test at the hearth is read (#1300). The right page says how the Chart is filled.
+ * element's flame burns (a Starfall one's once isolated), which is how a flame test at the hearth is read (#1300). The right page lists how the Chart is filled, a line each, the how-to on hover.
  * Reads {@link ChartPage#latest}.
  */
 final class ChartSpread {
     static final int COLS = 6, CELL_W = 22, CELL_H = 19, GAP = 1;
+    /** The ways a square fills, one line each on the right page with the full how-to in its tooltip (#1412). */
+    private static final List<String> WAYS = List.of("flame", "firsts", "starfall");
 
     void draw(GuiGraphics g, Font font, int lx, int rx, int top, int bottom, Hot hot) {
         ChartPage page = ChartPage.latest;
@@ -48,11 +50,14 @@ final class ChartSpread {
         for (int i = 0; i < fantasy.size(); i++) square(g, font, hot, fantasy.get(i), all.get(fantasy.get(i)), page.square(fantasy.get(i)), true,
                 lx + (i % COLS) * (CELL_W + GAP), fy, h);
 
-        int y = top;
-        g.drawString(font, tr("how"), rx, y, INK, false);
-        y = wrap(g, font, tr("flame"), rx, y + 14, INK) + 4;
-        y = wrap(g, font, tr("firsts"), rx, y, INK) + 4;
-        wrap(g, font, tr("starfall"), rx, y, FADED);
+        g.drawString(font, tr("how"), rx, top, INK, false);
+        int y = top + 14;
+        for (String way : WAYS) {
+            String line = font.plainSubstrByWidth("· " + tr(way + "_short").getString(), pageW() - 6);
+            g.drawString(font, line, rx, y, way.equals("starfall") ? FADED : INK, false);
+            hot.add(rx, y - 1, pageW() - 6, 10, null, List.of(tr(way)));
+            y += 11;
+        }
     }
 
     private static void square(GuiGraphics g, Font font, Hot hot, String symbol, MakeupTooltips.Element el, Square state,

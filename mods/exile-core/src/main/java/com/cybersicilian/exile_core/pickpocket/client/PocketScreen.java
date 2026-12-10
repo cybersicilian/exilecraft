@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.pickpocket.client;
 
 import com.cybersicilian.exile_core.pickpocket.PocketNet;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -8,12 +10,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * The pocket view (#1430): the mark's coat flap, drawn as stitched cloth. Each pocket is a slit; with Light Touch you
  * see what's in it, without it a full pocket is only a bulge. A hostile's two hands hang below its pockets. Click a
  * pocket to lift from it; with Plant, click an item on the strip of your own hotbar to slip it into a free pocket. A
  * red thread draws across the hem while the lift is under way; the game stays live (no pause), so you can be seen.
+ *
+ * <p>Opening any screen lets go of every key ({@code Minecraft.setScreen}), which would stand the thief up and end the
+ * lift at once; while the sneak key is still held down, this view keeps it held ({@link #keepSneaking}).
  */
 public final class PocketScreen extends Screen {
     private static final int SLOT = 22, GAP = 6, PAD = 10;
@@ -43,6 +49,29 @@ public final class PocketScreen extends Screen {
             s.liftStart = -2; // the server closed it: don't tell it we left
             mc.setScreen(null);
         }
+    }
+
+    @Override
+    protected void init() {
+        keepSneaking();
+    }
+
+    @Override
+    public void tick() {
+        keepSneaking();
+    }
+
+    /** Holds the sneak key down while the player physically holds it (a toggled sneak stays on by itself). */
+    private static void keepSneaking() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.toggleCrouch().get()) return;
+        KeyMapping sneak = mc.options.keyShift;
+        InputConstants.Key key = sneak.getKey();
+        long window = mc.getWindow().getWindow();
+        boolean held = key.getType() == InputConstants.Type.MOUSE
+                ? GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS
+                : key.getType() == InputConstants.Type.KEYSYM && InputConstants.isKeyDown(window, key.getValue());
+        if (held) sneak.setDown(true);
     }
 
     private int pockets() { return view.items().size() - view.hands(); }

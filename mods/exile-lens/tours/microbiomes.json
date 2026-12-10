@@ -309,6 +309,77 @@
           ]
         }
       ]
+    },
+    {
+      "name": "travertine-terraces",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 3880 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 3880 100 1800 run place feature exile_wilderness:travertine_terraces"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 3904 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "basalt-causeway",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4040 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 4040 100 1800 run place feature exile_wilderness:basalt_causeway"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4064 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flowstone",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4200 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "fill 4188 180 1788 4212 194 1812 create:limestone",
+            "fill 4191 183 1791 4209 190 1809 air",
+            "execute positioned 4200 184 1800 run place feature exile_wilderness:flowstone",
+            "setblock 4200 190 1800 minecraft:light[level=15]"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4208 186 1808 135 5"
+          ]
+        }
+      ]
     }
   ]
 }

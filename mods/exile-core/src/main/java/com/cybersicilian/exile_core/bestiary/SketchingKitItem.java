@@ -42,7 +42,8 @@ public final class SketchingKitItem extends Item {
 
     /** The living creature the player is looking at within the kit's reach, with no block in the way. */
     static LivingEntity target(ServerPlayer player) {
-        return sighted(player, BestiaryConfig.sketchReach(), e -> !(e instanceof Player));
+        double reach = com.cybersicilian.exile_core.skills.ExplorationPerks.sketchReach(player, BestiaryConfig.sketchReach());   // Field Sketch
+        return sighted(player, reach, e -> !(e instanceof Player));
     }
 
     /** The living creature of {@code kind} the player is looking at within {@code reach}, with no block in the way, or null. */

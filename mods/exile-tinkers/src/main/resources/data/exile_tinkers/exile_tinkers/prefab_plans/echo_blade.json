@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:echo_blade",
+  "act": 6,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "deeperdarker:warden_carapace"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ]
+}

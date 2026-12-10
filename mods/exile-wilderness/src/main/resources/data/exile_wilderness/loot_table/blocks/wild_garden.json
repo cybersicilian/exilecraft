@@ -1,0 +1,126 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/windy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "windy",
+            "ripe": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/shaded"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "shaded",
+            "ripe": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/soggy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "soggy",
+            "ripe": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/frost"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "frost",
+            "ripe": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/arid"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "arid",
+            "ripe": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:gameplay/wild_garden/tropical"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:wild_garden",
+          "properties": {
+            "kind": "tropical",
+            "ripe": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_wilderness:blocks/wild_garden"
+}

@@ -1,6 +1,7 @@
 {
   "skill": "combat",
   "area": "super",
+  "importance": 1,
   "discovered": "New skill: Combat. Somebody had to keep score.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -36,7 +37,8 @@
         "bomb_squad",
         "bounty_hunting",
         "pest_control",
-        "coaching"
+        "coaching",
+        "commanding"
       ]
     }
   ],
@@ -48,7 +50,8 @@
     {
       "stat": "combat.learning",
       "at99": 0.25,
-      "text": "Combat skills train faster"
+      "text": "Combat skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -75,22 +78,60 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "hot_swap",
+          "name": "Hot Swap",
+          "text": "switching weapons in a fight doesn't cost you your swing",
+          "level": 5,
+          "needs": "two melee weapons",
+          "how": "Swap weapons mid-fight without losing your swing."
+        },
+        {
+          "id": "shake_it_off",
+          "name": "Shake It Off",
+          "text": "switch weapons and a stagger or daze on you ends at once",
+          "level": 10,
+          "needs": "",
+          "how": "Switch to another hotbar slot while staggered or dazed to throw it off at once."
+        },
+        {
           "id": "change_of_hands",
           "name": "Change of Hands",
-          "text": "the first blow you land on a foe with a second kind of weapon staggers it",
-          "level": 15
+          "text": "the first blow you land on a foe with a second kind of weapon (blade, blunt, spear, spell, bow, throw or gun) staggers it",
+          "level": 15,
+          "needs": "two kinds of weapon",
+          "how": "Hit a foe with one kind of weapon, then another: the first blow with the second staggers it."
+        },
+        {
+          "id": "scrapper",
+          "name": "Scrapper",
+          "text": "a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a bare fist, a tool or a thrown thing counts as its own weapon kind on a foe."
         },
         {
           "id": "rout",
           "name": "Rout",
           "text": "kill a foe you hit with two kinds of weapon and every hostile within 8 blocks loses you for 5 seconds, or until you strike",
-          "level": 50
+          "level": 40,
+          "needs": "two kinds of weapon",
+          "how": "Kill a foe you hit with two kinds of weapon and hostiles within 8 blocks lose track of you."
+        },
+        {
+          "id": "reprisal",
+          "name": "Reprisal",
+          "text": "block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged",
+          "level": 65,
+          "needs": "a shield",
+          "how": "Block a blow with your shield, then within five seconds strike with another weapon kind: no shield stops it."
         },
         {
           "id": "master_at_arms",
           "name": "Master at Arms",
           "text": "a third kind of weapon on the same foe goes through its armour",
-          "level": 90
+          "level": 90,
+          "needs": "three kinds of weapon",
+          "how": "Hit one foe with a third kind of weapon to go through its armour."
         }
       ]
     }

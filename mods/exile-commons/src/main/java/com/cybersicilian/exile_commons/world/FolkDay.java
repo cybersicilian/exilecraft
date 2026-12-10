@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -19,12 +21,18 @@ import net.minecraft.world.level.block.state.BlockState;
  * Runs a townsperson's {@link DayPlan} in the world. It never paths on its own: it moves the person's restriction
  * (anchor and radius) and the existing goals walk them there, so anything holding MOVE at a higher priority (an
  * order from a command post, fleeing) wins. Work sites and beds come from vanilla's point-of-interest index; a
- * person claims one bed and keeps it. At the market hour a shopkeeper stands in the town's Market Hall, if it has one; someone with a {@link TownspersonEntity#haunt} (a drinker's tavern, #1720) spends their waking hours there. Guards keep the watch instead: armed all day, walking the town all night.
- * Checked every two seconds.
+ * person claims one bed and keeps it. A trade with a vehicle fetches one from the town yard first and wheels it back
+ * after ({@link TownVehicles}). At the market hour a shopkeeper stands in the town's Market Hall, if it has one; someone with a {@link TownspersonEntity#haunt} (a drinker's tavern, #1720) spends their waking hours there. Guards keep the watch instead: armed all day, walking the town all night.
+ * Someone who keeps a post away from town ({@link TownspersonEntity#keepsPost}, #2746) has the day at the post: work
+ * sites and beds within {@link #POST_REACH} of it, the market hour at home, and no hall, haunt or yard errand in town.
+ * The hours are the town's own ({@link TownClock}: a cavern town's lamp-day, #2758), and a duty may call someone out of
+ * bed ({@link TownClock#CALLED_OUT}). Checked every two seconds.
  */
 final class FolkDay {
     /** How far from home a person looks for a work site or a bed. */
     static final int SEARCH = 48;
+    /** How far from their post a post keeper looks for a work site or a bed, and so goes at most (#2746). */
+    static final int POST_REACH = 24;
     private static final int CHECK_TICKS = 40;
     /** How widely the watch walks at night. */
     static final int WATCH_ROAM = 24;
@@ -34,6 +42,8 @@ final class FolkDay {
     @Nullable private BlockPos work;
     private DayPlan.Phase phase;
     private long workFoundDay = -1;
+    /** Whether the vehicle mod's goals that freeze a mob while it draws a cart are gone (they come with joining the level). */
+    private boolean accustomed;
 
     FolkDay(TownspersonEntity person) {
         this.person = person;
@@ -41,30 +51,62 @@ final class FolkDay {
     }
 
     void tick(ServerLevel level) {
+        if (!accustomed) {
+            com.cybersicilian.exile_core.vehicle.Vehicles.accustom(person);
+            accustomed = true;
+        }
         if ((person.tickCount + offset) % CHECK_TICKS != 0 || person.home() == null) return;
-        DayPlan.Phase now = DayPlan.at(level.getDayTime(), offset);
-        if (now != DayPlan.Phase.SLEEP && person.isSleeping()) wake();
+        DayPlan.Phase now = DayPlan.at(TownClock.dayTime(level, person.home()), offset); // the town's clock (#2758)
+        boolean called = TownClock.CALLED_OUT.test(level, person);
+        if ((now != DayPlan.Phase.SLEEP || called) && person.isSleeping()) wake();
         if (busy()) return;
         phase = now;
-        boolean watch = person.isGuard();
+        boolean watch = person.isGuard(), post = person.keepsPost();
+        int search = post ? POST_REACH : SEARCH;
+        marketRoam = 0;
         BlockPos anchor = switch (now) {
-            case WORK -> Payroll.station(level, person).or(() -> work(level)).orElse(person.home()); // a hired hand's station
-            case SLEEP -> watch ? person.home() : bed(level).orElse(person.home());
-            case MARKET, WAKE, EVENING -> person.home();
+            case WORK -> Payroll.station(level, person).or(() -> work(level, search)).orElse(person.home()); // a hired hand's station
+            case SLEEP -> watch ? person.home() : bed(level, search).orElse(person.home());
+            case MARKET -> post ? person.home() : market(level).orElse(person.home());
+            case WAKE, EVENING -> person.home();
         };
-        Optional<BlockPos> hall = watch ? Optional.empty() : hall(level, now);
-        if (!watch && now != DayPlan.Phase.SLEEP && person.haunt() != null) hall = Optional.of(person.haunt());
+        Optional<BlockPos> hall = watch || post ? Optional.empty() : hall(level, now);
+        if (!watch && !post && now != DayPlan.Phase.SLEEP && person.haunt() != null) hall = Optional.of(person.haunt());
         if (hall.isPresent()) anchor = hall.get();
         int roam = hall.isPresent() ? MarketHalls.ROAM
+                : now == DayPlan.Phase.MARKET && marketRoam > 0 ? marketRoam
                 : now == DayPlan.Phase.WORK && work == null ? DayPlan.roam(DayPlan.Phase.WAKE) : DayPlan.roam(now);
         if (watch) roam = now == DayPlan.Phase.SLEEP ? WATCH_ROAM : Math.max(roam, 8); // the night watch walks the town
+        Optional<BlockPos> errand = watch || post ? Optional.empty() : TownVehicles.errand(level, person, now == DayPlan.Phase.WORK);
+        if (errand.isPresent()) {
+            anchor = errand.get();
+            roam = 1;
+        }
         person.restrictTo(anchor, roam);
-        // A hall's few cells are a small target for the random walk toward the anchor: walk there outright.
-        if (hall.isPresent() && !person.isWithinRestriction() && person.getNavigation().isDone()) {
+        // A hall's few cells, or a barrow, are a small target for the random walk toward the anchor: walk there outright.
+        if ((hall.isPresent() || errand.isPresent()) && !person.isWithinRestriction() && person.getNavigation().isDone()) {
             person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
-        if (now == DayPlan.Phase.SLEEP && !watch) trySleep(level);
+        if (now == DayPlan.Phase.SLEEP && !watch && !called) trySleep(level);
+    }
+
+    /** How far the market hour's crowd wanders round the commercial district's middle; 0 with no district. */
+    private int marketRoam;
+
+    /**
+     * The middle of the town's commercial district, on the ground (docs/plans/districts.md § 6, D6, #2448): the market
+     * hour gathers there instead of round the person's home. Empty when the town has painted none.
+     */
+    private Optional<BlockPos> market(ServerLevel level) {
+        marketRoam = 0;
+        return person.town(level).flatMap(t -> t.districts.largest(com.cybersicilian.exile.rules.district.DistrictKind.COMMERCIAL))
+                .map(d -> {
+                    marketRoam = com.cybersicilian.exile.rules.district.Districts.roam(d);
+                    int[] m = d.cells.middle();
+                    return level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                            new BlockPos(m[0], 0, m[1]));
+                });
     }
 
     /** The town's Market Hall at the market hour, for a person who keeps shop (#1006). */
@@ -79,7 +121,7 @@ final class FolkDay {
                 .anyMatch(g -> g.isRunning() && g.getPriority() <= 1 && g.getFlags().contains(Goal.Flag.MOVE));
     }
 
-    private Optional<BlockPos> work(ServerLevel level) {
+    private Optional<BlockPos> work(ServerLevel level, int search) {
         String profession = person.outfit();
         long day = level.getDayTime() / 24000L;
         if (work != null && !level.getPoiManager().getType(work).map(h -> Workplaces.INSTANCE.worksAt(profession, h))
@@ -87,19 +129,19 @@ final class FolkDay {
         if (work == null && workFoundDay != day && !profession.isEmpty()) {
             workFoundDay = day;
             work = level.getPoiManager().findClosest(h -> Workplaces.INSTANCE.worksAt(profession, h), person.home(),
-                    SEARCH, PoiManager.Occupancy.ANY).orElse(null);
+                    search, PoiManager.Occupancy.ANY).orElse(null);
         }
         return Optional.ofNullable(work);
     }
 
-    private Optional<BlockPos> bed(ServerLevel level) {
+    private Optional<BlockPos> bed(ServerLevel level, int search) {
         BlockPos bed = person.bed();
-        if (bed != null && !level.getBlockState(bed).is(BlockTags.BEDS)) {
+        if (bed != null && (!level.getBlockState(bed).is(BlockTags.BEDS) || Houses.isHomeBed(level, bed))) {
             person.setBed(null);
             bed = null;
         }
         if (bed == null) {
-            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> true, person.home(), SEARCH).orElse(null);
+            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), search).orElse(null);
             if (bed != null) person.setBed(bed);
         }
         return Optional.ofNullable(bed);
@@ -112,6 +154,7 @@ final class FolkDay {
         if (!(state.getBlock() instanceof BedBlock) || state.getValue(BedBlock.OCCUPIED)) return;
         person.getNavigation().stop();
         person.startSleeping(bed);
+        OthersBeds.sleptIn(level, bed);
         person.goalSelector.disableControlFlag(Goal.Flag.MOVE);
         person.goalSelector.disableControlFlag(Goal.Flag.LOOK);
     }

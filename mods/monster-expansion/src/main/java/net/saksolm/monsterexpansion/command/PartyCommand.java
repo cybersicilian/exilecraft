@@ -52,7 +52,7 @@ public class PartyCommand {
 
          for (UUID memberId : party.getMemberIds()) {
             ServerPlayer member = player.getServer().getPlayerList().getPlayer(memberId);
-            String name = member != null ? member.getName().getString() : "(offline)";
+            String name = member != null ? member.getDisplayName().getString() : "(offline)";
             sb.append("\n  ").append(name);
             if (party.isLeader(memberId)) {
                sb.append(" (leader)");

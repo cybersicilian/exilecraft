@@ -1,0 +1,118 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_fire",
+    {
+      "id": "apothic_attributes:fire_damage",
+      "required": false
+    },
+    {
+      "id": "aether:fire_crystal",
+      "required": false
+    },
+    {
+      "id": "aether:incineration",
+      "required": false
+    },
+    {
+      "id": "amendments:boiling",
+      "required": false
+    },
+    {
+      "id": "create:fan_fire",
+      "required": false
+    },
+    {
+      "id": "create:fan_lava",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:molten_metal",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stove_burn",
+      "required": false
+    },
+    {
+      "id": "goety:fire_breath",
+      "required": false
+    },
+    {
+      "id": "goety:hellfire",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_hellfire",
+      "required": false
+    },
+    {
+      "id": "goety:magic_fire",
+      "required": false
+    },
+    {
+      "id": "goety:magic_fireball",
+      "required": false
+    },
+    {
+      "id": "goety:no_owner_magic_fireball",
+      "required": false
+    },
+    {
+      "id": "goety:boiling",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_field",
+      "required": false
+    },
+    {
+      "id": "ntgl:fire",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:burn",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:phosphorus_fire",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_fire_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_fire_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:smeltery_heat",
+      "required": false
+    },
+    {
+      "id": "tfmg:blast_furnace",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fiery",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fire_jet",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hydra_fire",
+      "required": false
+    },
+    {
+      "id": "twilightforest:scorched",
+      "required": false
+    }
+  ]
+}

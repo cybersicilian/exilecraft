@@ -42,10 +42,15 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
         com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);
         com.cybersicilian.exile_legends.record.RecordInit.init(modBus);
+        com.cybersicilian.exile_legends.realm.RealmInit.init();
+        com.cybersicilian.exile_legends.realm.law.HunterInit.init(modBus);   // the courts' bounty hunters (docs/crime/realm.md)
+        com.cybersicilian.exile_legends.realm.toll.TollInit.init(modBus);   // toll posts on the roads (#1914)
         com.cybersicilian.exile_legends.vermin.VerminInit.init(modBus);
         com.cybersicilian.exile_legends.seep.SeepInit.init(modBus);
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);
         com.cybersicilian.exile_legends.wanderers.WanderersInit.init(modBus);
+        com.cybersicilian.exile_legends.emporium.EmporiumInit.init(modBus);   // Rhev Boul's Emporium (docs/emporium.md)
+        com.cybersicilian.exile_legends.delve.DelveInit.init();   // the history's delves and their interiors (#2344)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));

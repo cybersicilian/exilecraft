@@ -22,22 +22,31 @@ Block tables included, so a cut block the world placed (a jungle temple's sticky
 copper bulb, a village crafting table) breaks into nothing and never reaches a hand. A brewed vanilla potion (any
 `minecraft:potion` but water and the bases) goes as well: brewing is Exile Core alchemy. Left to drop: vanilla gear
 (scrub_gear_loot.py rebuilds it as Tinkers gear first), arrows (skeletons' ammo, which Tinkers bows fire) and spawn eggs.
+
+Every other mod's cuts and merges leave loot the same way (rule 9, #1640): a merged item becomes its replacement and a
+cut one goes, unless loot_heirs.json names the kept item that takes its place in loot (a snail's goo is a slime ball).
+A merge into an item of a later act (the gold backpack into the diamond one) is a grade up: outside block tables that
+entry goes too, as in gen_loot.py's LOOT_MERGE_MODS.
+A hidden mod item may still drop. The block table of a mod's cut block is left alone (the block reaches no hand). A
+table of one of our own mods is never overridden: the tool names its source file, which is where it is fixed.
 """
-import json, os, sys
+import functools, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools/pack-audit"))
 import no_vanilla_gear as audit  # noqa: E402
 import build  # noqa: E402
-from repo_paths import CONTENT_INDEX  # noqa: E402
+from repo_paths import CONTENT_INDEX, PACK_RUN  # noqa: E402
 
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 FLAGS = os.path.join(HERE, "purpose_flags.json")
 FILLER = os.path.join(HERE, "loot_filler.json")
 FOUND = ("chest", "archaeology", "archaelogy", "pot", "barrel", "crate", "supply", "treasure", "vault")
 SKIP_TYPES = {"minecraft:block", "minecraft:equipment"}
-# Namespaces whose cut and hidden ids leave every loot table (other families scrub their own mods' cuts).
+HEIRS = os.path.join(HERE, "loot_heirs.json")
+# Namespaces whose hidden ids leave every loot table too, and whose cut blocks break into nothing. Cut and merged ids
+# of every namespace leave loot.
 LEDGER_OUT_NAMESPACES = {"minecraft"}
 # Hidden ids that may still drop: ammo (the gear ledger: skeletons' arrows fire from Tinkers bows).
 LOOT_KEEPS = {"minecraft:arrow", "minecraft:tipped_arrow", "minecraft:spectral_arrow"}
@@ -60,27 +69,84 @@ def filler(path: str = FILLER) -> set:
         return set(json.load(f)["items"])
 
 
+def heirs(path: str = HEIRS) -> dict:
+    """Cut or merged id -> the kept item that takes its place in loot, or "" for one that only goes (loot_heirs.json)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["heirs"]
+
+
+@functools.lru_cache(maxsize=None)
+def heir_components(path: str = HEIRS) -> dict:
+    """Cut id -> the data components its heir is given in loot, for an heir that is one item of many by its components
+    (a draught is exile_core:draught with its brew; loot_heirs.json "components", #2613)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("components", {})
+
+
 def ledger_out(index: str = CONTENT_INDEX):
-    """(drop, rename): the LEDGER_OUT_NAMESPACES ids the ledger cuts or hides, and merged ones -> their replacement.
-    The last row for an id wins, as in build.py; globs need the content index (without it, nothing is returned)."""
+    """(drop, rename, cut, unsettled, grade_up): ids the ledger takes out of loot, merged (or inherited) ones -> their
+    replacement, every cut id, merged ids whose replacement is neither an item nor a tag and that loot_heirs.json
+    doesn't settle, and merged ids whose replacement is of a later act (a grade up: as loot they go, see main). The last row for an id wins, as in build.py; globs need the content index (without it, nothing is
+    returned)."""
     idx = build.load_index(index)
     if idx is None:
-        print(f"no content index at {index}: vanilla cuts not scrubbed", file=sys.stderr)
-        return set(), {}
+        print(f"no content index at {index}: ledger cuts not scrubbed", file=sys.stderr)
+        return set(), {}, set(), set(), set()
     per = {}
     for r in build.read_rows()[0]:
         for i in build.expand(r["item"], idx):
             per[i] = r
-    drop, rename = set(), {}
+    heir = heirs()
+    drop, rename, cut, unsettled, grade_up = set(), {}, set(), set(), set()
     for i, r in per.items():
-        if i.split(":", 1)[0] not in LEDGER_OUT_NAMESPACES or i in LOOT_KEEPS or i.endswith("_spawn_egg") \
-                or audit.GEAR.match(i) or r["change"] not in ("cut", "hide", "merge"):
+        change, vanilla = r["change"], i.split(":", 1)[0] in LEDGER_OUT_NAMESPACES
+        if change == "cut":
+            cut.add(i)
+        if i in LOOT_KEEPS or i.endswith("_spawn_egg") or audit.GEAR.match(i) \
+                or change not in (("cut", "hide", "merge") if vanilla else ("cut", "merge")):
             continue
-        if r["change"] == "merge" and build.VALID_ID.fullmatch(r.get("replaced_by") or ""):
-            rename[i] = r["replaced_by"]
+        to = heir.get(i)
+        if to is None and change == "merge":
+            to = r.get("replaced_by") or ""
+            if to.startswith("#") and not vanilla:
+                continue   # merged into a tag: Almost Unified's material, which it swaps in loot itself
+            if not build.VALID_ID.fullmatch(to):
+                to = ""
+                if not vanilla:
+                    unsettled.add(i)
+        for _ in range(4):   # a replacement that was merged on in turn
+            nxt = per.get(to, {})
+            if nxt.get("change") != "merge" or not build.VALID_ID.fullmatch(heir.get(to) or nxt.get("replaced_by") or ""):
+                break
+            to = heir.get(to) or nxt["replaced_by"]
+        if to and per.get(to, {}).get("change") not in ("cut", "merge"):
+            rename[i] = to
+            if not vanilla and i not in heir and _act(per.get(to)) > _act(r):
+                grade_up.add(i)
         else:
             drop.add(i)
-    return drop, rename
+    return drop, rename, cut, unsettled, grade_up
+
+
+def _act(row) -> int:
+    act = (row or {}).get("act") or ""
+    return int(act) if act.isdigit() else 0
+
+
+def _names(o):
+    """Every item id an item entry of a table names."""
+    if isinstance(o, list):
+        for x in o:
+            yield from _names(x)
+    elif isinstance(o, dict):
+        if o.get("type") in ("minecraft:item", "item") and isinstance(o.get("name"), str):
+            yield o["name"]
+        for v in o.values():
+            yield from _names(v)
 
 
 def brewed(entry: dict) -> bool:
@@ -113,6 +179,7 @@ def scrub(o, drop: set, rename: dict = None, potions: bool = False):
     """A copy of `o` without item entries naming a dropped id (or, with `potions`, rolling a brewed potion), and with
     renamed ids replaced; returns (copy, number changed)."""
     rename = rename or {}
+    given = heir_components() if rename else {}
     if isinstance(o, list):
         out, n = [], 0
         for x in o:
@@ -121,7 +188,11 @@ def scrub(o, drop: set, rename: dict = None, potions: bool = False):
                     n += 1
                     continue
                 if x.get("name") in rename:
-                    out.append({**x, "name": rename[x["name"]]})
+                    y = {**x, "name": rename[x["name"]]}
+                    if x["name"] in given:
+                        y["functions"] = [*x.get("functions", []),
+                                          {"function": "minecraft:set_components", "components": given[x["name"]]}]
+                    out.append(y)
                     n += 1
                     continue
             y, k = scrub(x, drop, rename, potions)
@@ -142,24 +213,45 @@ def scrub(o, drop: set, rename: dict = None, potions: bool = False):
     return changed, total
 
 
-def main(argv):
-    run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
-    index = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
+def rules(index: str = CONTENT_INDEX):
+    """(settle, ledger): settle(tid, table) -> (the table as this pass leaves it, entries changed), and the ledger_out
+    tuple it reads. structure_loot.py runs settle on what it builds, so a rebuilt table is already what this pass leaves."""
     drop, junk = purposeless(), filler()
     if not drop:
         print(f"no purpose flags ({os.path.relpath(FLAGS, ROOT)}): run check_purpose.py first", file=sys.stderr)
-    out, rename = ledger_out(index)
-    written = []
-    for tid, table in sorted(audit.loot_tables(run).items()):
+    ledger = out, rename, cut, _, grade_up = ledger_out(index)
+    vanilla_out = {i for i in out if i.split(":", 1)[0] in LEDGER_OUT_NAMESPACES}
+    vanilla_rename = {i: to for i, to in rename.items() if i.split(":", 1)[0] in LEDGER_OUT_NAMESPACES}
+    same_grade = {i: to for i, to in rename.items() if i not in grade_up}
+
+    def settle(tid, table):
+        ns, path = tid.split(":", 1)
+        if table.get("type") == "minecraft:block" or "/blocks/" in f"/{path}":
+            # a block breaking is not loot, but a cut block never drops itself; a mod's cut block is left as it is
+            own_cut = ns not in LEDGER_OUT_NAMESPACES and f"{ns}:{path.split('/')[-1]}" in cut
+            return scrub(table, vanilla_out if own_cut else out, vanilla_rename if own_cut else rename)
+        # a merge into a later act's item would raise what a chest or a mob is worth: that entry goes instead
+        return scrub(table, drop | out | grade_up | (junk if is_found(tid, table) else set()), same_grade, potions=True)
+
+    return settle, ledger
+
+
+def main(argv):
+    run = argv[argv.index("--run") + 1] if "--run" in argv else PACK_RUN
+    index = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
+    settle, (_, _, _, unsettled, _) = rules(index)
+    written, ours, bad = [], [], set()
+    for tid, table in sorted(audit.loot_tables(run, index).items()):
         if audit.disabled(table) or table.get("type") == "minecraft:equipment":
             continue
-        if table.get("type") == "minecraft:block" or "/blocks/" in f"/{tid.split(':', 1)[1]}":
-            new, n = scrub(table, out, rename)  # a block breaking is not loot, but a cut block never drops itself
-        else:
-            new, n = scrub(table, drop | out | (junk if is_found(tid, table) else set()), rename, potions=True)
+        ns, path = tid.split(":", 1)
+        new, n = settle(tid, table)
         if not n:
             continue
-        ns, path = tid.split(":", 1)
+        bad |= unsettled & set(_names(table))
+        if tid in audit.OUR_TABLES:
+            ours.append(f"{tid}: {n} (ours: fix {audit.OUR_TABLES[tid]})")
+            continue
         written.append(f"{tid}: {n}")
         if "--check" not in argv:
             p = os.path.join(DP, ns, "loot_table", path + ".json")
@@ -167,9 +259,13 @@ def main(argv):
             with open(p, "w", encoding="utf-8") as f:
                 json.dump(new, f, indent=2)
                 f.write("\n")
-    print("\n".join(written) if written else "OK: no loot table rolls an item with no purpose or a vanilla cut")
+    for line in ours:
+        print(line)
+    for i in sorted(bad):
+        print(f"{i}: merged into no single item; name its heir (or \"\") in {os.path.relpath(HEIRS, ROOT)}")
+    print("\n".join(written) if written else "OK: no loot table rolls an item with no purpose or one the ledger takes out")
     print(f"{len(written)} tables {'would change' if '--check' in argv else 'written'}", file=sys.stderr)
-    return 1 if written and "--check" in argv else 0
+    return 1 if ours or bad or (written and "--check" in argv) else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,347 @@
+package com.cybersicilian.exile_core.ledger.client;
+
+import static com.cybersicilian.exile_core.ledger.client.CataloguePage.tr;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
+
+import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Leaf;
+import com.cybersicilian.exile_core.recipes.PageKind;
+import com.cybersicilian.exile_core.recipes.RecipeBook;
+import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
+import com.cybersicilian.exile_core.recipes.Thing;
+import com.cybersicilian.exile_core.recipes.Things;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * The recipes that make a thing or use it, each pasted to the page on its own slip: the kinds as icons across the top of
+ * the left page, what they are made at across the right. A slip's margin lays its things out on the screen the Ledger was
+ * opened over, keeps it as the way its thing is made, adds that thing to the Plan, and pins what the Plan then lacks to the
+ * screen as a shopping list ({@link PinnedList}, #2555). Right click or Backspace goes back.
+ */
+final class RecipesPage extends ThingPage {
+    private static final int HEAD = 22, KINDS = 20, PAD = 4, MARGIN = 12, LEAST = 44, GAP = 4, KEPT = 24;
+    private static final long FILLS_MS = 500;
+
+    /** What is open, and what was before it; kept while the game runs, so the Ledger opens where it was left. */
+    private static RecipeView view;
+    private static final Deque<RecipeView> BACK = new ArrayDeque<>();
+
+    /** A recipe's slip: where it is pasted, on which page, and how much smaller it is drawn to fit. */
+    private record Slip(Leaf leaf, int page, int x, int y, int w, int h, float scale) {
+        boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
+
+        double lx(double mx) { return (mx - x - PAD) / scale; }
+
+        double ly(double my) { return (my - y - PAD) / scale; }
+    }
+
+    private List<Slip> slips = new ArrayList<>();
+    private List<Leaf> laid;
+    private int laidN, pages, kindsFrom;
+    private LedgerCtx at;
+    private final Map<Leaf, Leaf.Fill> fills = new HashMap<>();
+    private long fillsRead;
+
+    RecipesPage(LedgerScreen book) { super(book); }
+
+    static boolean any() { return view != null; }
+
+    void show(RecipeView v) {
+        if (view != null && view.empty()) view = null;
+        if (view != null) {
+            BACK.push(view);
+            if (BACK.size() > KEPT) BACK.removeLast();
+        }
+        view = v;
+        laid = null;
+    }
+
+    /** Back to what was looked up before; false when there is nothing before. */
+    boolean back() {
+        if (BACK.isEmpty()) return false;
+        view = BACK.pop();
+        laid = null;
+        return true;
+    }
+
+    // ---- writing it --------------------------------------------------------------------------------------------
+
+    @Override
+    protected void write(LedgerCtx c) {
+        at = c;
+        if (view == null) return;
+        view.read();
+        head(c);
+        kinds(c);
+        makers(c);
+        if (view.empty()) {
+            c.wrap(tr(view.look == Look.USING ? "none.using" : "none.making"), c.lx(), c.top() + HEAD + KINDS + 4, FADED);
+            return;
+        }
+        lay(c);
+        if (Util.getMillis() - fillsRead > FILLS_MS) {
+            fills.clear();
+            fillsRead = Util.getMillis();
+        }
+        view.page = Math.min(view.page, Math.max(0, pages - 1));
+        for (Slip s : slips) if (s.page == view.page) slip(c, s);
+        if (pages > 1) foot(c);
+    }
+
+    private void head(LedgerCtx c) {
+        int x = c.lx();
+        if (!BACK.isEmpty()) {
+            c.text(Component.literal("◀"), x, c.top() + 4, FADED);
+            c.hot().add(x - 2, c.top(), 12, 16, this::back, List.of(tr("back")));
+            x += 14;
+        }
+        Component title = view.open == null ? tr("recipes") : view.open.title();
+        if (view.thing == null) {
+            c.text(title, x, c.top() + 4, INK);
+            return;
+        }
+        thing(c, view.thing, x + 1, c.top() + 1, List.of());
+        c.text(c.font().width(view.thing.name()) < LedgerCtx.w() - 80 ? view.thing.name() : Component.literal(c.font().plainSubstrByWidth(view.thing.name().getString(), LedgerCtx.w() - 80)),
+                x + 22, c.top() + 4, INK);
+        int rx = c.lx() + LedgerCtx.w();
+        way(c, Look.MAKING, rx - 36);
+        way(c, Look.USING, rx - 18);
+    }
+
+    /** One of the two ways to look the thing up, the open one lit. */
+    private void way(LedgerCtx c, Look look, int x) {
+        boolean on = view.look == look;
+        LedgerInk.slip(c.g(), x, c.top(), 17, 17, on);
+        c.g().blitSprite(sprite(look == Look.MAKING ? "making" : "using"), x + 1, c.top() + 1, 15, 15);
+        Thing t = view.thing;
+        c.hot().add(x, c.top(), 17, 17, on ? null : () -> book.recipes(t, look),
+                List.of(tr(look == Look.MAKING ? "making" : "using")));
+    }
+
+    static ResourceLocation sprite(String name) { return LedgerScreen.sprite("recipe/" + name); }
+
+    private void kinds(LedgerCtx c) {
+        List<PageKind> kinds = view.shown();
+        int y = c.top() + HEAD, fit = (LedgerCtx.w() - 20) / CELL, x = c.lx();
+        int open = kinds.indexOf(view.open);
+        if (kinds.size() <= fit) kindsFrom = 0;
+        else if (open >= 0 && lastOpen != view.open) kindsFrom = open / fit * fit;
+        lastOpen = view.open;
+        for (int i = kindsFrom; i < Math.min(kinds.size(), kindsFrom + fit); i++, x += CELL) {
+            PageKind k = kinds.get(i);
+            LedgerInk.slip(c.g(), x, y, 17, 17, k.equals(view.open));
+            k.icon().draw(c.g(), x, y);
+            c.hot().add(x, y, 17, 17, () -> view.open(k), List.of(k.title()));
+        }
+        if (kinds.size() > fit) {
+            c.text(Component.literal("▶"), c.lx() + LedgerCtx.w() - 10, y + 5, FADED);
+            c.hot().add(c.lx() + LedgerCtx.w() - 14, y, 14, 17, () -> kindsFrom = kindsFrom + fit >= kinds.size() ? 0 : kindsFrom + fit, List.of(tr("more_kinds")));
+        }
+    }
+
+    private PageKind lastOpen;
+
+    /** What the open kind is made at; every recipe of the kind is a click on its title. */
+    private void makers(LedgerCtx c) {
+        if (view.open == null) return;
+        PageKind k = view.open;
+        c.text(k.title(), c.rx(), c.top() + 4, INK);
+        if (view.thing != null) {
+            c.hot().add(c.rx(), c.top() + 2, c.font().width(k.title()), 11, () -> book.recipes(List.of(k)), List.of(tr("all_of_kind")));
+        }
+        int x = c.rx() + 1;
+        for (Things m : RecipeBook.makers(k)) {
+            if (x + 16 > c.rx() + LedgerCtx.w()) break;
+            thing(c, m.shown(), x, c.top() + HEAD, List.of());
+            x += CELL;
+        }
+    }
+
+    /** Pastes the slips in rows down each column in turn; only what has been read since is added. */
+    private void lay(LedgerCtx c) {
+        List<Leaf> leaves = view.leaves();
+        if (laid != leaves) {
+            laid = leaves;
+            laidN = 0;
+            slips = new ArrayList<>();
+            pages = 0;
+        }
+        if (laidN == leaves.size()) return;
+        slips = new ArrayList<>();
+        int top = c.top() + HEAD + KINDS, high = c.bottom() - 12 - top, wide = LedgerCtx.w();
+        int page = 0, col = 0, x = 0, y = 0, row = 0;
+        for (Leaf leaf : leaves) {
+            float scale = Math.min(1f, Math.min((wide - 2 * PAD - MARGIN) / (float) leaf.width(), (high - 2 * PAD) / (float) leaf.height()));
+            int w = (int) Math.ceil(leaf.width() * scale) + 2 * PAD + MARGIN, h = Math.max(LEAST, (int) Math.ceil(leaf.height() * scale) + 2 * PAD);
+            if (x > 0 && x + w > wide) {
+                y += row + GAP;
+                x = row = 0;
+            }
+            if (y > 0 && y + h > high) {
+                x = y = row = 0;
+                if (++col > 1) {
+                    col = 0;
+                    page++;
+                }
+            }
+            slips.add(new Slip(leaf, page, (col == 0 ? c.lx() : c.rx()) + x, top + y, w, h, scale));
+            x += w + GAP;
+            row = Math.max(row, h);
+        }
+        pages = page + 1;
+        laidN = leaves.size();
+    }
+
+    private void slip(LedgerCtx c, Slip s) {
+        LedgerInk.slip(c.g(), s.x, s.y, s.w, s.h, Jotter.chosen(s.leaf));
+        c.g().pose().pushPose();
+        c.g().pose().translate(s.x + PAD, s.y + PAD, 0);
+        c.g().pose().scale(s.scale, s.scale, 1f);
+        try {
+            s.leaf.draw(c.g(), c.font(), (int) s.lx(c.mouseX()), (int) s.ly(c.mouseY()));
+            Leaf.Fill fill = fill(s.leaf);
+            if (fill != null && hovered(c, s, 0)) fill.mark(c.g(), (int) s.lx(c.mouseX()), (int) s.ly(c.mouseY()));
+        } finally {
+            c.g().pose().popPose();
+        }
+        margin(c, s);
+    }
+
+    private static boolean hovered(LedgerCtx c, Slip s, int i) {
+        int x = s.x + s.w - MARGIN, y = s.y + 3 + i * 10;
+        return c.mouseX() >= x && c.mouseX() < x + 10 && c.mouseY() >= y && c.mouseY() < y + 10;
+    }
+
+    @Nullable
+    private Leaf.Fill fill(Leaf leaf) {
+        if (!(book.parent() instanceof AbstractContainerScreen<?> screen)) return null;
+        return fills.computeIfAbsent(leaf, l -> RecipeBook.fill(screen, l));
+    }
+
+    /** The slip's margin: lay it out, keep it as the way, put it on the Plan, pin what it lacks. */
+    private void margin(LedgerCtx c, Slip s) {
+        Leaf.Fill fill = fill(s.leaf);
+        int x = s.x + s.w - MARGIN + 1, y = s.y + 3;
+        if (fill != null) {
+            List<Component> tip = new ArrayList<>();
+            tip.add(tr("fill"));
+            if (fill.ready()) tip.add(tr("fill.most").withStyle(ChatFormatting.GRAY));
+            fill.why().forEach(w -> tip.add(w.copy().withStyle(ChatFormatting.RED)));
+            button(c, fill.ready() ? "fill" : "fill_off", x, y, fill.ready() ? () -> fill(fill) : null, tip);
+        }
+        if (!s.leaf.plans()) return;
+        button(c, Jotter.chosen(s.leaf) ? "way_on" : "way", x, y + 10, () -> Jotter.choose(s.leaf), List.of(tr(Jotter.chosen(s.leaf) ? "way.chosen" : "way")));
+        Things out = s.leaf.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
+        if (out == null) return;
+        button(c, "plan", x, y + 20, () -> plan(s.leaf, out), List.of(tr("plan.add")));
+        boolean pinned = Jotter.pinned() && Jotter.goalFor(out.first()) > 0;
+        button(c, pinned ? "pin_on" : "pin", x, y + 30, pinned ? () -> Jotter.pin(false) : () -> {
+            if (Jotter.goalFor(out.first()) <= 0) plan(s.leaf, out);
+            Jotter.pin(true);
+        }, List.of(tr(pinned ? "plan.unpin" : "plan.pin_recipe")));
+    }
+
+    /** Keeps the slip as the way its thing is made and puts one batch more of it on the Plan. */
+    private static void plan(Leaf leaf, Things out) {
+        if (!Jotter.chosen(leaf)) Jotter.choose(leaf);
+        Jotter.goal(out.first(), Jotter.goalFor(out.first()) + Math.max(1, out.amount()));
+    }
+
+    private static void button(LedgerCtx c, String sprite, int x, int y, @Nullable Runnable click, List<Component> tip) {
+        c.g().blitSprite(sprite(sprite), x, y, 9, 9);
+        c.hot().add(x - 1, y - 1, 10, 10, click, tip);
+    }
+
+    /** Back on the screen the Ledger came from, with the things laid out. */
+    private void fill(Leaf.Fill fill) {
+        boolean most = Screen.hasShiftDown();
+        book.onClose();
+        fill.go(most);
+    }
+
+    private void foot(LedgerCtx c) {
+        int y = c.bottom() - 9;
+        String n = (view.page + 1) + " / " + pages;
+        int mid = c.rx() + LedgerCtx.w() / 2;
+        c.text(Component.literal(n), mid - c.font().width(n) / 2, y, FADED);
+        c.text(Component.literal("◀"), mid - 40, y, view.page > 0 ? GOLD : FADED);
+        c.text(Component.literal("▶"), mid + 32, y, view.page < pages - 1 ? GOLD : FADED);
+        c.hot().add(mid - 44, y - 2, 16, 12, () -> turn(-1), null);
+        c.hot().add(mid + 28, y - 2, 16, 12, () -> turn(1), null);
+    }
+
+    private void turn(int by) { view.page = Math.floorMod(view.page + by, Math.max(1, pages)); }
+
+    // ---- the mouse and the keys --------------------------------------------------------------------------------
+
+    @Nullable
+    private Slip slipAt(double mx, double my) {
+        return view == null ? null : slips.stream().filter(s -> s.page == view.page && s.in(mx, my) && mx < s.x + s.w - MARGIN).findFirst().orElse(null);
+    }
+
+    @Override
+    Thing under(double mx, double my) {
+        Thing t = super.under(mx, my);
+        if (t != null) return t;
+        Slip s = slipAt(mx, my);
+        Leaf.Spot spot = s == null ? null : s.leaf.at(s.lx(mx), s.ly(my));
+        return spot == null ? null : spot.thing();
+    }
+
+    @Override
+    boolean clicked(double mx, double my, int button) {
+        Slip s = slipAt(mx, my);
+        Leaf.Spot spot = s == null ? null : s.leaf.at(s.lx(mx), s.ly(my));
+        if (s != null && spot == null && s.leaf.clicked(s.lx(mx), s.ly(my), button)) return true;
+        if (super.clicked(mx, my, button)) return true;
+        return button == 1 && back();
+    }
+
+    @Override
+    boolean scrolled(double mx, double my, double dy) {
+        Slip s = slipAt(mx, my);
+        if (s != null && s.leaf.scrolled(s.lx(mx), s.ly(my), dy)) return true;
+        if (at != null && my < at.top() + HEAD + KINDS && my >= at.top() + HEAD && view != null) {
+            List<PageKind> kinds = view.shown();
+            int i = kinds.indexOf(view.open);
+            if (!kinds.isEmpty()) view.open(kinds.get(Math.floorMod(i - (int) Math.signum(dy), kinds.size())));
+            return true;
+        }
+        if (pages > 1) {
+            turn(dy < 0 ? 1 : -1);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    boolean key(int keyCode, int scanCode, double mx, double my) {
+        return keyCode == GLFW.GLFW_KEY_BACKSPACE ? back() : super.key(keyCode, scanCode, mx, my);
+    }
+
+    @Override
+    boolean tip(GuiGraphics g, Font font, double mx, double my, int x, int y) {
+        if (super.tip(g, font, mx, my, x, y)) return true;
+        Slip s = slipAt(mx, my);
+        if (s == null) return false;
+        s.leaf.tip(g, font, (int) s.lx(mx), (int) s.ly(my), x, y);
+        return s.leaf.at(s.lx(mx), s.ly(my)) != null;
+    }
+}

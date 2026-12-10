@@ -209,7 +209,7 @@
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
-  "table_effect": "warm_belly",
+  "table_effect": "thorn_walk",
   "minutes": 10
  },
  "twilightforest:hydra_chop": {

@@ -2,7 +2,7 @@
   "entity": "celestisynth:traverser",
   "kind": "monster",
   "act": 7,
-  "level": 58,
+  "level": 580,
   "habitat": [
     "minecraft:fortress"
   ],

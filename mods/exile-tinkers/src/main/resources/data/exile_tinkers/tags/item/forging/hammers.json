@@ -9,6 +9,14 @@
       "id": "tconstruct:vein_hammer",
       "required": false
     },
-    "exile_tinkers:warhammer"
+    "exile_tinkers:warhammer",
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/warhammer",
+      "required": false
+    }
   ]
 }

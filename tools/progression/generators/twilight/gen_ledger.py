@@ -10,6 +10,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 from ledger_rows import emit, render  # noqa: E402
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+import hook_issues  # noqa: E402
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
@@ -66,8 +68,17 @@ R(T + "*_drying_rack", 0, "recipe", gate="A stick and cordage over two planks of
   station="exile_core:crafting_stump", skill="construction",
   notes="THE drying rack (design: Act 0 camp station): jerky, dried kelp, mud to clay, herbs, and hides (barked hide to leather, raw hide to rawhide strips). "
         "TF's three-slab recipe is rewritten at the same id (mods/exile-core/tools/gen_drying_racks.py) because three in a row needs the stump's paid ring. Petrolpark's rack is cut (one rack)")
-R(T + "*_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Decor railing for every wood")
-R(T + "hollow_*", 0, "keep", gate="Stonecutter on a log (vanilla woods from Act 0)", kind="block", station="minecraft:stonecutter", notes="Climbable hollow logs for every vanilla and TF wood")
+# #2512: ids this glob places whose materials open later (act_audit.py --globs)
+R('twilightforest:acacia_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Acacia Drying Rack')
+R('twilightforest:bamboo_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Bamboo Drying Rack')
+R('twilightforest:cherry_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Cherry Drying Rack')
+R('twilightforest:crimson_drying_rack', 4, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='22', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 4 (#2512)', nm='Crimson Drying Rack')
+R('twilightforest:jungle_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Jungle Drying Rack')
+R('twilightforest:spruce_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Spruce Drying Rack')
+R('twilightforest:vangrove_drying_rack', 1, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='5', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 1 (#2512)', nm='Mangrove Drying Rack')
+R('twilightforest:warped_drying_rack', 4, 'recipe', gate='A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)', kind='block', station='exile_core:crafting_stump', skill='construction', level='22', mech='datapack', notes='Split from twilightforest:*_drying_rack: its materials open at Act 4 (#2512)', nm='Warped Drying Rack')
+R(T + "*_banister", 1, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Decor railing for every wood; raised: its materials open at Act 1 (#2512)")
+R(T + "hollow_*", 0, "keep", gate="Mason table on a log (vanilla woods from Act 0)", kind="block", station="exile:masonry_table", notes="Climbable hollow logs for every vanilla and TF wood")
 WOODS = [("twilight_oak", 4, "Twilight oak"), ("canopy", 4, "Canopy"), ("dark", 5, "Darkwood"),
          ("time", 4, "Timewood"), ("transformation", 4, "Transwood"), ("mining", 4, "Minewood"), ("sorting", 4, "Sortwood")]
 for w, act, nm in WOODS:
@@ -76,7 +87,7 @@ for w, act, nm in WOODS:
       kind="block", station="exile:carpentry_bench", skill="construction", nm=nm + " wood set",
       notes=f"{nm}: log, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor, plate, button, sign, hanging sign, boat, chest boat, banister, drying rack, leaves, sapling. Every Compat fills the rest (family notes list gaps)")
     R(T + "stripped_" + w + "_*", act, "keep", gate="Strip the log", kind="block", nm=nm + " stripped log and wood")
-    R(T + "hollow_" + w + "_log*", act, "keep", gate="Stonecutter on the log", kind="block", station="minecraft:stonecutter", nm=nm + " hollow log")
+    R(T + "hollow_" + w + "_log*", act, "keep", gate="Mason table on the log", kind="block", station="exile:masonry_table", nm=nm + " hollow log")
 for vw, q in (("acacia_log", "acacia_log"), ("birch_log", "birch_log"), ("cherry_log", "cherry_log"), ("crimson_stem", "crimson_stem"), ("dark_oak_log", "dark_oak_log"),
               ("jungle_log", "jungle_log"), ("vangrove_log", "mangrove_log"), ("oak_log", "oak_log"), ("spruce_log", "spruce_log"), ("warped_stem", "warped_stem")):
     R(T + "hollow_" + vw + "*", 0, "hide", gate="Not offered (Quark's hollow log is the one for vanilla woods)", kind="block", rep="quark:hollow_" + q,
@@ -107,7 +118,7 @@ for _wood in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "crimson
     R(T + _wood + "_banister", 0, "recipe", gate="A look of the railing: made from it at a Chipped bench", kind="block",
       station="chipped:carpenters_table", skill="construction",
       notes="verb: a look of Macaw's railing for its wood (Ian, 2026-12-01, by card); its slab-and-stick recipe is off")
-R(T + "dark_oak_drying_rack", 0, "keep", gate="Logs and string at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
+R(T + "dark_oak_drying_rack", 1, "keep", gate="Logs and string at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak; paced: material-acts-2")
 R(T + "canopy_bookshelf", 4, "keep", kind="block", station="exile:carpentry_bench", skill="construction", notes="Only canopy has bookshelves and windows in TF")
 R(T + "rainbow_oak_*", 4, "keep", kind="block", notes="Rainbow oak leaves and sapling (no own wood)")
 R(T + "hollow_oak_sapling", 4, "keep", kind="block", notes="Grows a hollow giant tree")
@@ -126,11 +137,11 @@ R(T + "sorting_log_core", 4, "config", kind="block", gate="Grown in a magic tree
 
 # ------------------------------------------------------------ stone and structure sets
 for g in ("nagastone*", "cracked_nagastone*", "mossy_nagastone*", "etched_nagastone", "cracked_etched_nagastone", "mossy_etched_nagastone", "spiral_bricks"):
-    R(T + g, 4, "keep", kind="block", station="minecraft:stonecutter", nm="Nagastone set", notes="Naga Courtyard")
+    R(T + g, 4, "keep", kind="block", station="exile:masonry_table", nm="Nagastone set", notes="Naga Courtyard")
 for g in ("bold_stone_pillar", "terrorcotta_*", "twisted_stone*"):
-    R(T + g, 0, "keep", gate="Stonecutter on stone", kind="block", station="minecraft:stonecutter", nm="TF stone decor", notes="Cut from vanilla stone")
+    R(T + g, 0, "keep", gate="Mason table on stone", kind="block", station="exile:masonry_table", nm="TF stone decor", notes="Cut from vanilla stone")
 for g in ("*mazestone*", "maze_slime*", "gelatinous_maze_slime_drop", "maze_wafer"):
-    R(T + g, 5, "keep", kind="block", station="minecraft:stonecutter", nm="Labyrinth blocks and drops")
+    R(T + g, 5, "keep", kind="block", station="exile:masonry_table", nm="Labyrinth blocks and drops")
 for i, r in (("maze_slime_ball", "minecraft:slime_ball"), ("maze_slime_block", "minecraft:slime_block"), ("gelatinous_maze_slime_drop", "twilightforest:gelatinous_slime_drop")):
     R(T + i, 5, "merge", gate="Merged", kind="item", rep=r,
       notes="Wave 3: a second slime ball (already #c:slime_balls). Maze slimes drop slime balls; block, drying and its three alternate vanilla recipes (lead, sticky piston, magma cream) off; water walk modifier takes #c:slime_balls")
@@ -185,6 +196,8 @@ R(T + "boarkchop", 4, "hide", kind="item", station="exile:kitchen", skill="cooki
   notes="No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)")
 R(T + "*_jerky", 0, "keep", gate="Raw meat or fish on a drying rack", kind="item", station="twilightforest:oak_drying_rack", skill="cooking",
   notes="Jerky (design 'jerky or salted'); drying recipes kept. Food family: add salt if jerky must use NaCl")
+# #2512: ids this glob places whose materials open later (act_audit.py --globs)
+R('twilightforest:venison_jerky', 4, 'keep', gate='Raw meat or fish on a drying rack', kind='item', station='twilightforest:oak_drying_rack', skill='cooking', level='22', mech='none', notes='Split from twilightforest:*_jerky: its materials open at Act 4 (#2512)', nm='Venison Jerky')
 for g, n in (("raw_meef", "Minotaur drop (Labyrinth)"), ("cooked_meef", "Minotaur meat"), ("meef_jerky", "Minotaur jerky"),
              ("meef_stroganoff", "Minoshroom drop; eating it is progress_labyrinth (opens the fire swamp)"), ("hydra_chop", "Hydra drop")):
     R(T + g, 5, "keep", kind="item", station="exile:kitchen", skill="cooking", notes=n)
@@ -338,7 +351,7 @@ R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep
 R("mechanic:twilightforest:tree_felling", 4, "keep", kind="mechanic", gate="Any axe",
   notes="Recorded exception (nature, wave 2): no Dynamic Trees addon exists for TF on 1.21.1, so TF trees fell block by block. TF wood is still finite: saplings come from loot and leaves, the dimension does not regrow", nm="TF trees are not dynamic")
 for vw in ("acacia_log", "birch_log", "cherry_log", "crimson_stem", "dark_oak_log", "jungle_log", "mangrove_log", "oak_log", "spruce_log", "warped_stem"):
-    R(f"recipe:twilightforest:stonecutting/{vw}/hollow_*", 0, "recipe", gate="Stonecutter on the vanilla log", kind="recipe", station="minecraft:stonecutter",
+    R(f"recipe:twilightforest:stonecutting/{vw}/hollow_*", 0, "recipe", gate="Mason table on the vanilla log", kind="recipe", station="exile:masonry_table",
       rep="", notes="Boot test (wave 3): Every Compat templates on these, so they are retargeted, not disabled: the vanilla log now cuts to Quark's hollow log (quark:hollow_*); TF mangrove's hollow log cuts to quark:hollow_mangrove_log")
 R("recipe:twilightforest:relinquish_keepsakes", "-", "cut", kind="recipe", rep="gravestone:gravestone", notes="Uncrafting recipe for the cut keepsake casket")
 R("recipe:twilightforest:add_modifier_to_travellers_gear/travellers_vest/arrow_magnetism_modifier", "-", "cut", kind="recipe", rep="Tinkers ammo modifiers", notes="Needed the cut ore magnet")
@@ -387,7 +400,7 @@ MOBS = {
 SPECIAL = {"helmet_crab": "Armor shard drop removed (knightmetal stays a stronghold material).", "giant_miner": "Giant pickaxe drop now a giant cobblestone.",
            "armored_giant": "Giant sword drop now giant obsidian.", "quest_ram": "Reward emerald and diamond blocks now silver coins.",
            "maze_slime": "Charm drop removed."}
-BAND = {4: "22-30", 5: "30-38", 6: "38-46", 7: "46-55"}
+BAND = {4: "220-300", 5: "300-380", 6: "380-460", 7: "460-550"}
 def has_page(m):
     return os.path.exists(os.path.join(PAGES, m + ".json"))
 
@@ -440,4 +453,4 @@ R(T + "cube_talisman", 4, "hide", gate="Nothing gives it (twilightforest:wip)", 
   notes="Work in progress in Twilight Forest 4.8 (tagged twilightforest:wip): nothing makes, drops or uses it (purpose audit, #1135)")
 
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
-sys.exit(emit(OUT, render(COLS, rows), f"twilight/gen_ledger.py ({len(rows)} rows)"))
+sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, rows), OUT), f"twilight/gen_ledger.py ({len(rows)} rows)"))

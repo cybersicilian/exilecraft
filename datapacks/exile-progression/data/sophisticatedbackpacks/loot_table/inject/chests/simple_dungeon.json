@@ -50,11 +50,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "sophisticatedbackpacks:copper_backpack",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "sophisticatedbackpacks:pickup_upgrade",
           "weight": 2
         },

@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:siren",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "iceandfire:siren_island"
+  ],
+  "drops": "iceandfire:entities/siren",
+  "lore": "exile_core.bestiary.iceandfire.siren.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.siren.behaviour"
+}

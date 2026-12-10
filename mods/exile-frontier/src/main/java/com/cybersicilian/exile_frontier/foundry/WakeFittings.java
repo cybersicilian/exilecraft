@@ -9,6 +9,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
  * The Wake Hall's furniture, from its decor palette ({@code exile/decor_palettes/wake_hall.json}): pack mods' blocks by
@@ -34,6 +36,20 @@ final class WakeFittings {
 
     void put(String role, int x, int y, int z) {
         put(role, x, y, z, null);
+    }
+
+    /**
+     * A bed from the palette, head at (x, y, z) and foot one step against {@code facing}, its sheets {@code color}
+     * where the block takes one. Both halves are set, so a two-part bed never stands half laid.
+     */
+    void bed(String role, int x, int y, int z, Direction facing, String color) {
+        BlockState s = pick(role, x, y, z, facing);
+        if (s == null || !s.hasProperty(BlockStateProperties.BED_PART)) {
+            return;
+        }
+        s = DecorPalettes.with(s, "color", color);
+        b.set(x, y, z, s.setValue(BlockStateProperties.BED_PART, BedPart.HEAD));
+        b.set(x - facing.getStepX(), y, z - facing.getStepZ(), s.setValue(BlockStateProperties.BED_PART, BedPart.FOOT));
     }
 
     private BlockState pick(String role, int x, int y, int z, Direction facing) {

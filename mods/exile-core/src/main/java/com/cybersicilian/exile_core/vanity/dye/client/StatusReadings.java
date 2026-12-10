@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity.dye.client;
 
 import com.cybersicilian.exile_core.vanity.dye.DyeBlend;
 import com.cybersicilian.exile_core.vanity.dye.DyeKind;
+import com.cybersicilian.exile_core.vanity.dye.WarmthSync;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,9 +46,13 @@ final class StatusReadings {
         return 1f - (f - 0.95f) / 0.05f;
     }
 
-    /** The outdoor temperature at the wearer (Exile's biome and altitude reading): -5 °C cold, 15 mild, 35 hot. */
+    /**
+     * The warmth at the wearer: the server's climate reading when it has sent one (rooms, heat sources, the local sun;
+     * {@link WarmthSync}, #1566), else the outdoor biome and altitude reading. -5 °C cold, 15 mild, 35 hot.
+     */
     private static float warmth(LivingEntity e) {
-        double c = RoomClimates.VANILLA.celsius(e.level(), e.blockPosition());
+        double c = WarmthSync.heard(e.getId()).map(Integer::doubleValue)
+                .orElseGet(() -> RoomClimates.VANILLA.celsius(e.level(), e.blockPosition()));
         return Mth.clamp((float) (c + 5.0) / 40f, 0f, 1f);
     }
 }

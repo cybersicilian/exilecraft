@@ -1,0 +1,14 @@
+{
+  "entity": "exile_wilderness:finch",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "#c:is_plains"
+  ],
+  "drops": "exile_wilderness:entities/finch",
+  "lore": "exile_bestiary.account.exile_wilderness.finch",
+  "behaviour": "exile_core.bestiary.exile_wilderness.finch.behaviour"
+}

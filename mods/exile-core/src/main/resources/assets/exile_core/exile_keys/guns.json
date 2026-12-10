@@ -1,11 +1,11 @@
 {
-  "_doc": "Gun keys (docs/guns-and-brewing.md), read with pack.json (KeyRuleLoader concatenates every exile_keys/*.json). Reload and the NTGL gun keys apply only with a gun in hand, at priority 5 (holding one particular item: the guns are listed by id, so the checker can prove them apart from chisels, Power Grid parts and bows), so R stays the spell wheel, B the backpack, V casting and N voice chat otherwise. Iron's modifier menu (G), NTGL's attachment screen (Z) and NTGL's debug arrows have no rule: guns are modified at the gunsmith's vise, so keybinds.py REMAPs them to unbound (key.irons_artifice.open_modifier_menu, key.ntgl.attachments, key.ntgl.debug_*, and key.ntgl.leave, since NTGL's power armor is cut), and the server refuses Iron's menu packet either way.",
+  "_doc": "Gun keys (docs/guns-and-brewing.md), read with pack.json (KeyRuleLoader concatenates every exile_keys/*.json). Reload and the NTGL gun keys apply only with a gun in hand, at priority 5 (holding one particular item: the guns are listed by id, so the checker can prove them apart from chisels, Power Grid parts and bows), so R stays the spell wheel, B the backpack and V casting otherwise. Iron's modifier menu (G), NTGL's attachment screen (Z) and NTGL's debug arrows have no rule: guns are modified at the gunsmith's vise, so keybinds.py REMAPs them to unbound (key.irons_artifice.open_modifier_menu, key.ntgl.attachments, key.ntgl.debug_*, and key.ntgl.leave, since NTGL's power armor is cut), and the server refuses Iron's menu packet either way.",
   "rules": [
     {"bindings": ["key.irons_artifice.reload"],
      "priority": 5, "when": {"holding": ["irons_artifice:flintlock", "irons_artifice:musket", "irons_artifice:blunderbuss", "irons_artifice:blackpowder_revolver", "irons_artifice:six_shooter", "irons_artifice:arquebus", "irons_artifice:clockwork_rifle"], "hand": "main"},
      "why": "R reloads only with an Iron's gun in hand; otherwise it is the spell wheel."},
     {"bindings": ["key.ntgl.reload", "key.ntgl.unload", "key.ntgl.inspect", "key.ntgl.fire_select", "key.ntgl.ammo_select", "key.ntgl.melee", "key.ntgl.alt", "key.ntgl.key_tips"],
      "priority": 5, "when": {"holding": ["cgs:nailgun", "cgs:gatling", "cgs:blazegun", "cgs:launcher", "cgs:frag_grenade"], "hand": "main"},
-     "why": "R reload, U unload, I inspect, B fire mode, N ammo, V bash, Alt and F4 tips only with a Create: Gunsmithing gun in hand; otherwise R is the spell wheel, B the backpack, V casting and N voice chat."}
+     "why": "R reload, U unload, I inspect, B fire mode, N ammo, V bash, Alt and F4 tips only with a Create: Gunsmithing gun in hand; otherwise R is the spell wheel, B the backpack and V casting."}
   ]
 }

@@ -22,7 +22,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `aether:blocks` | `ascended_quark:blocks` | its vertical slabs turn back into the Aether's slabs | 8 recipes, e.g. `ascended_quark:aerogel_vertical_slab`, `ascended_quark:angelic_vertical_slab`, `ascended_quark:hellfire_vertical_slab` |
 | OK | `aether:materials` | `mysticalagriculture:resource_crops` | ambrosium, zanite, golden amber, icestone and gravitite grow as resource crops (Act 8) | 5 recipes, e.g. `mysticalagriculture:ambrosium_essence`, `mysticalagriculture:golden_amber_essence`, `mysticalagriculture:gravitite_essence` |
 | OK | `alexscaves:tech` | `mysticalagriculture:resource_crops` | scarlet and azure neodymium grow as resource crops (Act 7) | 2 recipes, e.g. `mysticalagriculture:azure_neodymium_essence`, `mysticalagriculture:scarlet_neodymium_essence` |
-| OK | `alexsmobs:creatures` | `tconstruct:tools` | its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build | 4 recipes, e.g. `#c:tools/fishing_rod`, `tconstruct:fishing_rod`, `tconstruct:travelers_helmet` |
+| OK | `alexsmobs:creatures` | `tconstruct:tools` | its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build | 2 recipes, e.g. `#c:tools/fishing_rod`, `tconstruct:travelers_helmet` |
 | OK | `alloyed:alloys` | `chemlib:elements` | tin for bronze | `alloyed:mixing/bronze_ingot` (Act 1 into Act 3) |
 | OK | `alloyed:alloys` | `tconstruct:foundry` | molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table | 4 recipes, e.g. `#tconstruct:casts/multi_use/ingot`, `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/ingot` |
 | OK | `amcdelight:dishes` | `naturalist:animals` | fat in the confit and jerky | 2 recipes, e.g. `naturalist:fat` |
@@ -45,7 +45,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `celestech:refining` | `tfmg:industry` | fireproof bricks line the plasma arc furnace (weave) | `celestech:mesa/horno_arco` (Act 1 into Act 9) |
 | OK | `celestech:space` | `ae2:network` | and is driven by an AE2 engineering processor (weave) | `celestech:mesa/ensamblador_fabricador` (Act 7 into Act 8) |
 | OK | `celestech:space` | `oritech:machines` | the structure assembler runs on an Oritech motor (weave) | `celestech:mesa/ensamblador_fabricador` (Act 7 into Act 8) |
-| OK | `cgs:heavy_guns` | `create:processing` | precision mechanisms and pressed sheets | 22 recipes, e.g. `#c:nuggets/copper`, `#c:plates/brass`, `#c:plates/copper` |
+| OK | `cgs:heavy_guns` | `create:processing` | precision mechanisms and pressed sheets | 21 recipes, e.g. `#c:nuggets/copper`, `#c:plates/brass`, `#c:plates/copper` |
 | OK | `chemlib:elements` | `expandeddelight:salt` | rock salt cut into sodium chloride on the cutting board | 2 recipes, e.g. `expandeddelight:salt_rock` |
 | OK | `clay:warband` | `irons_spellbooks:scribing` | common ink writes the word on the clay | 13 recipes, e.g. `irons_spellbooks:common_ink` |
 | OK | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | 3 recipes, e.g. `#c:ingots/silver` |
@@ -68,9 +68,9 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_dragons_plus:fan_types` | `create:fluids` | an item drain in the fluid hatch; copper sheet in the fragile tank | 2 recipes, e.g. `create:copper_sheet`, `create:item_drain` |
 | OK | `create_enchantment_industry:enchanting` | `apotheosis:affixes` | Apotheosis materials and gem dust in the gem cutter, essences and affix templates | 8 recipes, e.g. `apotheosis:common_material`, `apotheosis:epic_material`, `apotheosis:gem_dust` |
 | OK | `create_enchantment_industry:enchanting` | `apothic_enchanting:enchanting` | pearl endshelf, infused breath and ender lead | 6 recipes, e.g. `apothic_enchanting:ender_lead`, `apothic_enchanting:infused_breath`, `apothic_enchanting:pearl_endshelf` |
-| OK | `create_enchantment_industry:enchanting` | `create:processing` | brass sheets, brass casing and andesite alloy in every machine | 13 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
+| OK | `create_enchantment_industry:enchanting` | `create:processing` | brass sheets, brass casing and andesite alloy in every machine | 14 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
 | OK | `create_enchantment_industry:enchanting` | `create_dragons_plus:fan_types` | the blaze enchanter and forger take Dragons Plus' blaze upgrade template | `create_enchantment_industry:smithing/blaze_enchanter` (Act 4 into Act 4) |
-| OK | `create_enchantment_industry:printer` | `create:processing` | brass sheet and a spout | 13 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
+| OK | `create_enchantment_industry:printer` | `create:processing` | brass sheet and a spout | 14 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy` |
 | OK | `create_hypertube:tubes` | `create:processing` | brass sheets and precision mechanisms | 10 recipes, e.g. `create:andesite_alloy`, `create:brass_hand`, `create:brass_sheet` |
 | OK | `create_jetpack:jetpack` | `create:fluids` | a Create fluid tank | 1 recipes, e.g. `create:chute`, `create:fluid_tank`, `create:precision_mechanism` |
 | OK | `create_jetpack:jetpack` | `create:kinetics` | a propeller and a shaft | 1 recipes, e.g. `create:chute`, `create:fluid_tank`, `create:precision_mechanism` |
@@ -85,8 +85,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_things_and_misc:sprinkler` | `create:fluids` | a fluid tank in the sprinkler | `create_things_and_misc:sprinkler_craft` (Act 1 into Act 1) |
 | OK | `create_train_parts:train_parts` | `create:kinetics` | andesite, brass, copper and railway casings | 20 recipes, e.g. `create:andesite_casing`, `create:belt_connector`, `create:brass_casing` |
 | OK | `createaddition:cakes` | `create:food` | Create dough in the cake base | `createaddition:compacting/cake_base` (Act 0 into Act 1) |
-| OK | `createaddition:power` | `alexscaves:tech` | scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404) | `createaddition:mechanical_crafting/alternator` (Act 3 into Act 5) |
-| OK | `createaddition:power` | `create:kinetics` | andesite alloy in the alternator | `createaddition:mechanical_crafting/alternator` (Act 0 into Act 5) |
+| OK | `createaddition:power` | `alexscaves:tech` | scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404) | `createaddition:mechanical_crafting/alternator` (Act 3 into Act 3) |
+| OK | `createaddition:power` | `create:kinetics` | andesite alloy in the alternator | `createaddition:mechanical_crafting/alternator` (Act 0 into Act 3) |
 | OK | `createaddition:rolling` | `create:kinetics` | andesite alloy and a shaft in the rolling mill | `createaddition:crafting/rolling_mill` (Act 0 into Act 1) |
 | OK | `createarscompact:sorcerer_burner` | `ars_nouveau:apparatus` | the source tube is made at the enchanting apparatus | 8 recipes, e.g. `#c:gems/source`, `ars_nouveau:fire_essence`, `ars_nouveau:sourcestone` |
 | OK | `createarscompact:sorcerer_burner` | `create:processing` | a precision mechanism and electron tube in the engine and tubes | 8 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `create:electron_tube` |
@@ -112,9 +112,9 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `culturaldelights:kitchen` | `expandeddelight:pantry` | the cask's cheese in crackers, chips and wraps (one cheese maker, #1384) | 3 recipes, e.g. `#c:dusts/cinnamon` |
 | OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 7 recipes, e.g. `#c:foods/dough/wheat`, `#c:plates/iron`, `create:andesite_casing` |
 | OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 110 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cabbage` |
-| OK | `dndecor:containers` | `create:logistics` | a Create item vault (Act 3) | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
-| OK | `dndecor:palette` | `create:kinetics` | andesite alloy, brass and sheets | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
-| OK | `dndecor:palette` | `create:kinetics` | cogwheels, flywheels, crushing wheels and millstones to dye | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
+| OK | `dndecor:containers` | `create:logistics` | a Create item vault (Act 3) | 171 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
+| OK | `dndecor:palette` | `create:kinetics` | andesite alloy, brass and sheets | 171 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
+| OK | `dndecor:palette` | `create:kinetics` | cogwheels, flywheels, crushing wheels and millstones to dye | 171 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
 | OK | `dndesires:fan_processing` | `create:kinetics` | encased fans and casings | 11 recipes, e.g. `#c:ingots/zinc`, `#c:plates/brass`, `#c:plates/iron` |
 | OK | `dndesires:fan_processing` | `create:processing` | andesite alloy and brass sheets | 11 recipes, e.g. `#c:ingots/zinc`, `#c:plates/brass`, `#c:plates/iron` |
 | OK | `dndesires:industrial_blocks` | `create:kinetics` | andesite alloy, Create's asphalt mix | 11 recipes, e.g. `#c:ingots/zinc`, `#c:plates/brass`, `#c:plates/iron` |
@@ -184,7 +184,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `megacells:bulk` | `ae2:network` | the Resonium 4k component in the bulk component | `megacells:crafting/bulk_cell_component` (Act 7 into Act 8) |
 | OK | `merequester:requester` | `ae2:network` | an ME interface, a crafting accelerator and an engineering processor; a logic processor and an illuminated panel in the terminal | 3 recipes, e.g. `#ae2:illuminated_panel`, `#ae2:interface`, `ae2:crafting_accelerator` |
 | OK | `merequester:requester` | `ae2:spatial` | the wireless receiver in the wireless terminal (Act 9) | 3 recipes, e.g. `#ae2:illuminated_panel`, `#ae2:interface`, `ae2:crafting_accelerator` |
-| OK | `minetorio:turrets` | `create:processing` | a precision mechanism and cogwheels; a fluid tank and pipe in the flamethrower | 38 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `#c:plates/obsidian` |
+| OK | `minetorio:turrets` | `create:processing` | a precision mechanism and cogwheels; a fluid tank and pipe in the flamethrower | 33 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `#c:plates/obsidian` |
 | OK | `minetorio:turrets` | `createaddition:power` | capacitors in the laser turret (Act 6) | 10 recipes, e.g. `#c:wires/copper`, `createaddition:capacitor` |
 | OK | `modulargolems:golems` | `create:processing` | parts assembled on a Create line with cogwheels, a wrench and precision mechanisms; andesite alloy, brass and zinc as golem metals | 275 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:plates/brass` |
 | OK | `naturalist:animals` | `accdelight:dishes` | gloom cut and vesper strips render to fat | 2 recipes, e.g. `accdelight:gloom_cut`, `accdelight:vesper_strips` |

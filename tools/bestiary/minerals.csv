@@ -38,7 +38,7 @@ agate,gem,,,silicate,,7,,exile_core:geode_nodule,
 jasper,gem,,,silicate,,7,,quark:jasper,"Badlands stone, y 32-128; the Banded Scarps"
 aventurine,gem,,,silicate,,7,,,
 onyx,gem,,,silicate,,7,,,
-opal,gem,,,mineraloid,,6,,,
+opal,gem,,,mineraloid,,6,,exile_core:rough_opal,
 fire_opal,gem,,,mineraloid,,6,,,
 black_opal,gem,,,mineraloid,,6,,,
 diamond,gem,,,native,,10,,minecraft:deepslate_diamond_ore minecraft:diamond_ore minecraft:diamond,
@@ -109,7 +109,7 @@ rogdorium,ore,Rogdorium,Rogdorium,otherworldly,undergarden,7,4,undergarden:dread
 certus_quartz,mineral,Certus quartz,"SiO2, charged",silicate,quartz,7,5,ae2:quartz_block ae2:certus_quartz_crystal ae2:charged_certus_quartz_crystal ae2:quartz_cluster,Grown on certus buds in meteorites
 halite,mineral,Halite,NaCl,halide,halite,2.5,1,exile_core:rock_salt culturaldelights:salt_block expandeddelight:salt_ore meadow:alpine_salt_ore,Salt licks and dry basins
 sulfur,mineral,Sulfur,S8,native,sulfur,2,3,alexscaves:sulfur exile_wilderness:fumarole,"Fumaroles, toxic caves"
-saltpeter,mineral,Saltpeter,KNO3,nitrate,niter,2,3,exile_core:saltpeter,Made of gunpowder and bone meal
+saltpeter,mineral,Saltpeter,KNO3,nitrate,niter,2,3,chemlib:potassium_nitrate_dust,"Leached from night soil and potash; crushed from dirt"
 calcite,mineral,Calcite,CaCO3,carbonate,calcite,3,0,minecraft:calcite minecraft:dripstone_block minecraft:pointed_dripstone,Around geodes; stony peaks
 flint,mineral,Flint,SiO2,silicate,quartz,7,0,minecraft:flint exile_wilderness:flinty_chalk,Chalk and gravel
 talc,mineral,Talc,Mg3Si4O10(OH)2,silicate,talc,1,3,botania:talc botania:rosy_talc,Deep stone (Botania)

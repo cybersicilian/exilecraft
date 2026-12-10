@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -86,7 +87,7 @@ class InvasionLeaderTest {
         assertEquals(d.waves().size() - 1, l.wave());
         assertTrue(d.waves().stream().flatMap(w -> w.groups().stream())
                 .allMatch(g -> g.entity().equals("minecraft:blaze") || g.entity().equals("minecraft:piglin_brute")));
-        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).filter(g -> g.role() == InvasionDefinition.Role.BREACHER)
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).filter(g -> g.role() == RaidRole.BREACHER)
                 .allMatch(g -> g.entity().equals("minecraft:piglin_brute")), "brutes breach");
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.pottery.ClayForm;
@@ -28,6 +29,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Clay being formed on the ground: the voxels laid so far ({@link ClayForm}, from the rules), the clay banked, and
@@ -43,6 +47,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
     private int count = 1;
     /** Set when the piece is finished, so removing the block hands back no clay. */
     boolean finished;
+    /** {@link #aimShape} and {@link #formShape}, built when first asked for after a change. */
+    private VoxelShape aim, laid;
 
     public ClayFormingBlockEntity(BlockPos pos, BlockState state) {
         super(PotteryRegistry.CLAY_FORMING_BE.get(), pos, state);
@@ -54,8 +60,45 @@ public class ClayFormingBlockEntity extends BlockEntity {
 
     public ResourceLocation result() { return result; }
 
-    /** Layers of the work's outline (the shape you aim at): the working layer is its top. */
-    public int outlineLayers() { return form.outlineLayers(pattern); }
+    /**
+     * The shape you aim at: every laid voxel, and the working layer's cells still to fill. Aim lands on the clay you
+     * see, not on a slab over the whole spot, so the column a pinch or an add picks is the one under the crosshair.
+     */
+    public VoxelShape aimShape() {
+        if (aim != null) return aim;
+        VoxelShape shape = voxels(true);
+        aim = shape.isEmpty() ? Block.box(0, 0, 0, 16, 1, 16) : shape;
+        return aim;
+    }
+
+    /**
+     * The clay actually laid, as one merged shape: the outline drawn round the work as it is pinched (ClayAim), so the
+     * line hugs what is left of the clay rather than a block or the ghost of the form. Empty when nothing is laid.
+     */
+    public VoxelShape formShape() {
+        if (laid == null) laid = voxels(false);
+        return laid;
+    }
+
+    /** Every laid voxel, and with {@code ghost} the working layer's cells still to fill, one box per run along x. */
+    private VoxelShape voxels(boolean ghost) {
+        VoxelShape shape = Shapes.empty();
+        int working = !ghost || pattern == null ? -1 : form.workingLayer(pattern);
+        for (int y = 0; y < ClayPattern.MAX_LAYERS; y++) {
+            long cells = form.layer(y) | (y == working ? form.missing(pattern, y) : 0L);
+            for (int z = 0; z < ClayPattern.SIZE; z++) {
+                // one box per run along x keeps the union small
+                for (int x = 0; x < ClayPattern.SIZE; x++) {
+                    if ((cells & ClayPattern.bit(x, z)) == 0) continue;
+                    int end = x;
+                    while (end + 1 < ClayPattern.SIZE && (cells & ClayPattern.bit(end + 1, z)) != 0) end++;
+                    shape = Shapes.joinUnoptimized(shape, Block.box(x * 2, y * 2, z * 2, (end + 1) * 2, (y + 1) * 2, (z + 1) * 2), BooleanOp.OR);
+                    x = end;
+                }
+            }
+        }
+        return shape.isEmpty() ? shape : shape.optimize();
+    }
 
     /** Picks the first form when the clay is first laid. */
     public void start() {
@@ -76,7 +119,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     public void cycle(ServerPlayer player, boolean back) {
         List<PotteryTables.Form> forms = PotteryTables.forms();
         if (forms.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.EMPTY);
             return;
         }
         int i = -1;
@@ -95,7 +138,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     /** Lays a voxel at column (x, z), banking a clay ball from {@code held} when the bank is empty. */
     public void add(ServerPlayer player, ItemStack held, int x, int z) {
         if (pattern == null) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.CHOOSE);
             return;
         }
         int y = form.workingLayer(pattern);
@@ -151,6 +194,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
     }
 
     private void changed() {
+        aim = null;
+        laid = null;
         setChanged();
         if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
@@ -181,6 +226,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
         pattern = p.length > 0 ? new ClayPattern(p) : null;
         result = tag.contains("result") ? ResourceLocation.tryParse(tag.getString("result")) : null;
         count = tag.contains("count") ? tag.getInt("count") : 1;
+        aim = null;
+        laid = null;
     }
 
     @Override

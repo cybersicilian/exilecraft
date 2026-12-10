@@ -5,12 +5,13 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-21 problems, 93 roads: 40 built, 19 wired, 34 designed, 0 hole. 0 errors, 0 notes against the principle.
+23 problems, 100 roads: 43 built, 24 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 0 | hydroactive-metals | build (1/1) | 0 of 1 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
@@ -18,13 +19,14 @@ not the answers: anything that meets a problem's test solves it.
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
-| 6 | muffling | build, gear (2/2) | 0 of 2 |  |
+| 6 | otherside-floor | build, knowledge (2/2) | 1 of 2 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | smog | alchemy, husbandry, knowledge, tech (4/3) | 0 of 4 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
 | 8 | dragon | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
+| 8 | land-contamination | alchemy, build, gear, knowledge, tech (5/3) | 2 of 6 |  |
 | 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
 | 9 | moon | magic, move, tech (3/3) | 3 of 3 |  |
 | 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
@@ -49,6 +51,18 @@ not the answers: anything that meets a problem's test solves it.
 | husbandry | animals, crops, bees |
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
+
+## Act 0: hydroactive-metals
+
+Handle the alkali metals, which burn or burst when wet.
+
+**Test:** a hydroactive item (#exile_core:hydroactive/*, exile/hydroactive) wet: a dropped stack in water or rained on goes off, a loose one in the pocket burns its carrier in water
+
+_No act gate: the rule holds from Act 0 whenever a metal exists. Per element (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (dust and ingot kept from Act 5, the first a player can make). Lithium only burns; sodium and potassium burst, harder with the stack (rules chemistry/Hydroactive)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | keep it dry | Keep it in a chest or under a roof, and pack it in a backpack to carry it over water: rain never reaches a pocket, only loose stacks in the pocket burn in water, and dry metal is safe in any amount. | `exile_core:chemistry` | ◐ wired #2768 |
 
 ## Act 2: thin-air
 
@@ -150,16 +164,16 @@ Get through the Deep Dark and past the Warden.
 | tech | watch and lure it with machines | The radar's pulse lights the Warden through the walls; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
 
-## Act 6: muffling
+## Act 6: otherside-floor
 
-Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.
+Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and tendrils grab (Ian, 2026-12-06: this replaces sculk muffling and its ear-cups, #1079).
 
-**Test:** time spent near sculk (the exposure table's muffling dose)
+**Test:** stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| gear | wear tuned ear-cups | Amethyst-tuned ear-cups restore hearing while worn. | `exile_core:body` | ○ designed #1079 |
-| build | clear a quiet camp | Clear or wall off the sculk around a camp, so the dose falls while you rest. | `minecraft:building` | ○ designed #1079 |
+| knowledge | read the floor | Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells. | `deeperdarker:otherside` | ● built #1079 |
+| build | pave a path | Lay a path of placed blocks across the bad ground, and leave it for the party. | `minecraft:building` | ○ designed #1079 |
 
 ## Act 7: renewables
 
@@ -241,6 +255,21 @@ Cross the End's void between its broken islands.
 | gear | lunge across | An Enderite lunge ends behind its target, across a gap. | `tconstruct:tools` | ○ designed #1073 |
 | build | bridge it | Bridge it. | `minecraft:end` | ● built |
 
+## Act 8: land-contamination
+
+Live and work on land a meltdown, a spilled drum or fallout has contaminated.
+
+**Test:** the chunk's land contamination (exposure trigger area, min_contamination)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | map the hot ground | A Geiger counter clicks on hot ground, so you work where it is quiet. | `exile_core:body` | ◐ wired #2524 |
+| build | scrape and bury the topsoil | Dig each column's topsoil and bury it below Y 0 or keep it in a container: the chunk loses most of its level. | `exile_core:body` | ◐ wired #2524 |
+| build | seal a room | A sealed room keeps the land's dose off. | `exile_core:home` | ◐ wired #2524 |
+| tech | wash it | A sprinkler in the chunk washes it as rain does: two in-game days halve it. | `create_things_and_misc:sprinkler` | ◐ wired #2524 |
+| gear | wear lead | Lead-lined armour lands the dose at a tenth. | `exile_tinkers:modifiers` | ● built |
+| alchemy | purge the dose | Iodine draught purges the dose you carry. | `exile_core:alchemy` | ● built |
+
 ## Act 8: radiation
 
 Work beside a fission reactor.
@@ -298,9 +327,9 @@ Breathe on the Moon and in orbit.
 
 ## Act 9: war-engines
 
-Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and the Drill Abbot.
+Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier.
 
-**Test:** each engine's lever, as a condition: the card's holes filled; inside the guns' minimum range; the bore baited into stone
+**Test:** each engine's lever, as a condition: the Leviathan at full stretch; the Foreman's booms crossed; the Harrier above its stall line
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |

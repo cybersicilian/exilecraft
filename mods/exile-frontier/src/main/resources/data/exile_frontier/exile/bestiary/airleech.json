@@ -1,0 +1,62 @@
+{
+  "entity": "exile_frontier:airleech",
+  "kind": "monster",
+  "act": 8,
+  "acts": [
+    8,
+    10
+  ],
+  "role": "skirmisher",
+  "level": 820,
+  "habitat": [
+    "minecraft:the_end",
+    "rocketnautics:moon"
+  ],
+  "drops": "exile_frontier:entities/airleech",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "fall",
+    "drowning"
+  ],
+  "lore": "exile_frontier.bestiary.airleech.lore",
+  "behaviour": "exile_frontier.bestiary.airleech.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

@@ -91,6 +91,56 @@ public final class RecipeRackGameTest {
         h.succeed();
     }
 
+    /**
+     * The card rack's pick as the server takes it (WorldBoard picking, #2147): a plain pick lays one set of the card's
+     * recipe from the picker's pack, a sneak (max) pick as many sets as the pack holds, and a pick from farther than
+     * eight blocks lays nothing.
+     */
+    @GameTest(template = "stockpile_ground", batch = "hand_work")
+    public static void aPickLaysOneSetAndASneakPickLaysThemAll(GameTestHelper h) {
+        FakePlayer p = player(h);
+        CraftingStumpBlockEntity stump = stump(h);
+        ResourceLocation stick = ResourceLocation.withDefaultNamespace("stick");
+        p.getInventory().add(new ItemStack(Items.OAK_PLANKS, 10));
+        BlockPos at = h.absolutePos(STUMP);
+
+        RecipeRack.pick(p, new RackPayloads.Pick(at, stick, false, Items.AIR));
+        if (laid(stump) != 2 || p.getInventory().countItem(Items.OAK_PLANKS) != 8) {
+            throw new GameTestAssertException("a plain pick should lay one set (2 planks), laid " + laid(stump)
+                    + ", pack holds " + p.getInventory().countItem(Items.OAK_PLANKS));
+        }
+        if (!stump.result().is(Items.STICK)) throw new GameTestAssertException("the picked card should offer sticks, offers " + stump.result());
+
+        // a sneak pick hands back what lies there first, then lays every set the pack affords: 10 planks, 5 sets
+        RecipeRack.pick(p, new RackPayloads.Pick(at, stick, true, Items.AIR));
+        if (laid(stump) != 10 || p.getInventory().countItem(Items.OAK_PLANKS) != 0) {
+            throw new GameTestAssertException("a sneak pick should lay all 5 sets (10 planks), laid " + laid(stump)
+                    + ", pack holds " + p.getInventory().countItem(Items.OAK_PLANKS));
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground", batch = "hand_work")
+    public static void aPickFromOutOfReachIsRefused(GameTestHelper h) {
+        FakePlayer p = player(h);
+        CraftingStumpBlockEntity stump = stump(h);
+        p.getInventory().add(new ItemStack(Items.OAK_PLANKS, 10));
+        BlockPos at = h.absolutePos(STUMP);
+        p.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 12.5);   // 12 blocks off: past the 8 a pick is taken from
+        RecipeRack.pick(p, new RackPayloads.Pick(at, ResourceLocation.withDefaultNamespace("stick"), true, Items.AIR));
+        if (laid(stump) != 0 || p.getInventory().countItem(Items.OAK_PLANKS) != 10) {
+            throw new GameTestAssertException("a pick from 12 blocks off laid " + laid(stump) + " planks");
+        }
+        h.succeed();
+    }
+
+    /** How many items lie on the stump's grid. */
+    private static int laid(CraftingStumpBlockEntity stump) {
+        int n = 0;
+        for (ItemStack s : stump.items()) n += s.getCount();
+        return n;
+    }
+
     private static FakePlayer player(GameTestHelper h) {
         UUID id = UUID.randomUUID();
         FakePlayer p = FakePlayerFactory.get(h.getLevel(), new GameProfile(id, "rack_" + id.toString().substring(0, 8)));

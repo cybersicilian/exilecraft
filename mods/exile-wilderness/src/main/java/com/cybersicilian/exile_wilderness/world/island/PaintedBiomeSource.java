@@ -71,9 +71,15 @@ public final class PaintedBiomeSource extends BiomeSource {
                 colours.add(paint.get());
             }
         }
-        if (boxes.isEmpty()) {
-            return chunk;
+        if (!boxes.isEmpty()) {
+            fill(chunk, boxes, colours, sampler);
         }
+        return chunk;
+    }
+
+    /** Each box gets its biome; the rest of the chunk keeps what it has. */
+    public static void fill(ChunkAccess chunk, List<BoundingBox> boxes, List<Holder<Biome>> colours,
+            Climate.Sampler sampler) {
         chunk.fillBiomesFromNoise((qx, qy, qz, s) -> {
             int x = QuartPos.toBlock(qx) + 2;
             int y = QuartPos.toBlock(qy) + 2;
@@ -83,8 +89,8 @@ public final class PaintedBiomeSource extends BiomeSource {
                     return colours.get(i);
                 }
             }
-            return chunk.getNoiseBiome(qx, qy, qz);
+            // Read from the section: the chunk itself refuses until its biome step is over, and this is still in it.
+            return chunk.getSection(chunk.getSectionIndex(y)).getNoiseBiome(qx & 3, qy & 3, qz & 3);
         }, sampler);
-        return chunk;
     }
 }

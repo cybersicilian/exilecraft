@@ -25,7 +25,11 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * at 99, fixed unlocks and perk constellation (a free root plus three branches of five nodes at 15, 30, 50, 70, 90;
  * a branch's first node needs the root, each later one the node before it). Node ids are {@code <skill>.<node>}.
  * A file with {@code "groups"} is a superskill's (area {@code super}): the skills that nest under it, group by group
- * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three.
+ * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three. A file with
+ * {@code "character_level": false} is a bonus skill's (Social, Overachiever): it stands under no superskill and is left
+ * out of the character level ({@link Skill#levelled}). Every other file has an {@code "importance"} of 1 (most) to 5
+ * (least): how much its levels weigh on the character level ({@link Skill#importance()}). An optional
+ * {@code "foundation"} names the skill it is built on, which speeds or brakes its learning ({@link Skill#foundation()}).
  * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json};
  * what each looks like is drawn by tools/skills/skill_icons.py. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
@@ -56,6 +60,8 @@ public final class SkillTable {
     /** Each background's kit, as item stacks still in JSON (kit.StarterKits). */
     private static final Map<String, List<JsonElement>> KITS = new LinkedHashMap<>();
     private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
+    /** Knacks: small feats that fill early offers ({@link Feats}), kept apart so they are never boons. */
+    private static final Map<String, Feats.Feat> KNACK_MAP = new LinkedHashMap<>();
 
     private SkillTable() {}
 
@@ -108,8 +114,29 @@ public final class SkillTable {
     /** What a background hands over, as item stacks still in JSON. */
     public static List<JsonElement> kit(String background) { return KITS.getOrDefault(background, List.of()); }
 
+    /** Every perk node of every skill, roots aside. */
+    public static int perkCount() {
+        return DEFS.values().stream().mapToInt(d -> (int) d.constellation().nodes().stream().filter(n -> !n.isRoot()).count()).sum();
+    }
+
     /** The feats list by id, in table order. */
     public static Map<String, Feats.Feat> feats() { return FEAT_MAP; }
+
+    /** The knacks ({@code "knack": true} in any file of {@code exile/feats}). */
+    public static Map<String, Feats.Feat> knacks() { return KNACK_MAP; }
+
+    /** A feat or a knack by id. */
+    public static Optional<Feats.Feat> feat(String id) {
+        Feats.Feat f = FEAT_MAP.get(id);
+        return Optional.ofNullable(f != null ? f : KNACK_MAP.get(id));
+    }
+
+    /** Every feat, then every knack. */
+    public static List<Feats.Feat> allFeats() {
+        List<Feats.Feat> out = new ArrayList<>(FEAT_MAP.values());
+        out.addAll(KNACK_MAP.values());
+        return out;
+    }
 
     public static final class Skills extends SimpleJsonResourceReloadListener {
         private Skills() { super(new Gson(), "exile/skills"); }
@@ -127,7 +154,14 @@ public final class SkillTable {
             });
             DEFS = java.util.Collections.unmodifiableMap(defs);
             TREE = tree(defs);
+            com.cybersicilian.exile_core.skills.passive.Passives.load(files);   // the data-read passives (docs/progression/passives.md)
+            PerkGuide.load(files, rm);   // each perk's needs, how and whether it acts yet, for its tooltip
+            // Level 999 is every levelled skill at 99: bonus skills ("character_level": false) are left out of the count.
+            // Each counts by its "importance" (1 to 5): rank 1 skills weigh most (docs/progression/skill-importance.md).
+            com.cybersicilian.exile.rules.CharacterLevel.skills(defs.keySet());
             for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
+            for (Skill s : defs.keySet()) s.foundation().filter(f -> !defs.containsKey(f) || !f.levelled() || f.isSuper())
+                    .ifPresent(f -> ExileCore.LOGGER.error("Skill {} is founded on {}, which is no levelled skill", s.id(), f.id()));
             ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
                     defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
         }
@@ -143,7 +177,8 @@ public final class SkillTable {
                 ExileCore.LOGGER.error("Bad superskills: {}", ex.getMessage());
                 return SkillTree.EMPTY;
             }
-            for (Skill s : tree.loose(defs.keySet())) ExileCore.LOGGER.error("Skill {} is under no superskill", s.id());
+            // Bonus skills stand apart on purpose: under a superskill they would count toward it, and so toward 999.
+            for (Skill s : tree.loose(defs.keySet())) if (s.levelled()) ExileCore.LOGGER.error("Skill {} is under no superskill", s.id());
             for (SkillTree.Superskill s : tree.superskills()) {
                 for (Skill n : s.skills()) if (!defs.containsKey(n)) ExileCore.LOGGER.error("Superskill {} holds {}, which has no skills table entry", s.skill(), n);
             }
@@ -152,7 +187,10 @@ public final class SkillTable {
 
         static Def parse(JsonObject o) {
             // A file names its skill, so a new one (a niche skill) is just data: it registers here, in its area.
-            Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")));
+            Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")),
+                    !o.has("character_level") || o.get("character_level").getAsBoolean());
+            skill.importance(o.has("importance") ? o.get("importance").getAsInt() : Skill.DEFAULT_IMPORTANCE);
+            skill.foundation(o.has("foundation") ? Skill.named(o.get("foundation").getAsString()) : null);
             Map<String, Double> bonuses = new LinkedHashMap<>();
             Map<String, String> bonusText = new LinkedHashMap<>();
             for (JsonElement e : o.getAsJsonArray("bonuses")) {
@@ -239,18 +277,20 @@ public final class SkillTable {
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             FEAT_MAP.clear();
+            KNACK_MAP.clear();
             files.forEach((file, json) -> {
                 try {
                     for (JsonElement e : json.getAsJsonObject().getAsJsonArray("feats")) {
                         JsonObject f = e.getAsJsonObject();
                         String id = f.get("id").getAsString();
-                        FEAT_MAP.put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString()));
+                        boolean knack = f.has("knack") && f.get("knack").getAsBoolean();
+                        (knack ? KNACK_MAP : FEAT_MAP).put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString(), knack));
                     }
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad feats file {}: {}", file, ex.getMessage());
                 }
             });
-            ExileCore.LOGGER.info("Exile Core: {} feats", FEAT_MAP.size());
+            ExileCore.LOGGER.info("Exile Core: {} feats, {} knacks", FEAT_MAP.size(), KNACK_MAP.size());
         }
     }
 }

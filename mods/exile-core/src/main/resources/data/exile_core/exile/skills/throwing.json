@@ -1,6 +1,7 @@
 {
   "skill": "throwing",
   "area": "fight",
+  "importance": 3,
   "trained_by": "fighting with thrown weapons",
   "stations": "None",
   "root": {
@@ -11,12 +12,15 @@
     {
       "stat": "throwing.damage",
       "at99": 0.5,
-      "text": "thrown damage"
+      "text": "thrown damage",
+      "kind": "custom"
     },
     {
       "stat": "throwing.range",
       "at99": 0.3,
-      "text": "throw range"
+      "text": "throw speed and range",
+      "kind": "launch",
+      "shots": "#exile_core:projectiles/thrown"
     }
   ],
   "unlocks": [
@@ -42,31 +46,41 @@
           "id": "throwing_edge",
           "name": "Throwing Edge",
           "text": "knives and chakrams come back to your hand",
-          "level": 15
+          "level": 5,
+          "needs": "a throwing knife or chakram",
+          "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
         },
         {
           "id": "stealth",
           "name": "Stealth",
           "text": "staying unseen or unhit fills Stealth, and you sneak quieter",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: staying unseen or unhit fills Stealth, and you sneak quieter."
         },
         {
           "id": "stealth_strike",
           "name": "Stealth Strike",
-          "text": "a throw at full Stealth spends it, and its head material adds its own effect",
-          "level": 50
+          "text": "a thrown hit at full Stealth spends it for double damage",
+          "level": 40,
+          "needs": "a thrown weapon",
+          "how": "Hit with a throw at full Stealth: it spends the meter for double damage."
         },
         {
           "id": "poisoner",
           "name": "Poisoner",
           "text": "thrown blades take two coatings",
-          "level": 70
+          "level": 65,
+          "needs": "thrown blades and a coating",
+          "how": "Coat a thrown blade with two coatings."
         },
         {
           "id": "vanish",
           "name": "Vanish",
           "text": "a stealth-strike kill hides you and refills Stealth",
-          "level": 90
+          "level": 90,
+          "needs": "a thrown weapon",
+          "how": "Kill with a stealth strike (within half a second of it): you vanish for 3 s and Stealth refills."
         }
       ]
     },
@@ -78,31 +92,41 @@
           "id": "ricochet",
           "name": "Ricochet",
           "text": "a thrown spear bounces to a second target",
-          "level": 15
+          "level": 5,
+          "needs": "a throwing spear",
+          "how": "Throw a spear and it bounces to a second target."
         },
         {
           "id": "impale",
           "name": "Impale",
           "text": "a thrown spear pins",
-          "level": 30
+          "level": 25,
+          "needs": "a throwing spear",
+          "how": "Throw a spear to pin the foe it hits."
         },
         {
           "id": "tether",
           "name": "Tether",
           "text": "your thrown spear pulls you to it",
-          "level": 50
+          "level": 40,
+          "needs": "a throwing spear",
+          "how": "Throw a spear and it pulls you to it."
         },
         {
           "id": "volley_throw",
           "name": "Volley Throw",
           "text": "throw two",
-          "level": 70
+          "level": 65,
+          "needs": "a throwing spear",
+          "how": "Throw two spears at once."
         },
         {
           "id": "thunderspear",
           "name": "Thunderspear",
           "text": "the throw strikes lightning, in storms or at Stormwire",
-          "level": 90
+          "level": 90,
+          "needs": "a throwing spear",
+          "how": "Throw a spear in a storm or near a stormwire to strike lightning."
         }
       ]
     },
@@ -114,31 +138,41 @@
           "id": "hobble",
           "name": "Hobble",
           "text": "a thrown hit to the legs slows a foe",
-          "level": 15
+          "level": 5,
+          "needs": "a thrown weapon",
+          "how": "Hit a foe's legs with a thrown weapon to slow it."
         },
         {
           "id": "quick_catch",
           "name": "Quick Catch",
           "text": "catching a returning blade resets your attack",
-          "level": 30
+          "level": 25,
+          "needs": "a returning blade",
+          "how": "A blade that comes back to your hand can be thrown again at once."
         },
         {
           "id": "dirty_fighting",
           "name": "Dirty Fighting",
           "text": "a thrown handful of sand or ash blinds",
-          "level": 50
+          "level": 40,
+          "needs": "sand or ash",
+          "how": "Throw a handful of sand or ash to blind a foe."
         },
         {
           "id": "twin_throw",
           "name": "Twin Throw",
           "text": "a knife from each hand at once",
-          "level": 70
+          "level": 65,
+          "needs": "two throwing knives",
+          "how": "Hold the same blade in your off hand and throw: both fly."
         },
         {
           "id": "storm_of_blades",
           "name": "Storm of Blades",
           "text": "once a fight, every knife in your bandolier flies at the foes in front of you",
-          "level": 90
+          "level": 90,
+          "needs": "a bandolier of knives",
+          "how": "Once a fight, throw every knife from your bandolier at the foes in front of you."
         }
       ]
     }

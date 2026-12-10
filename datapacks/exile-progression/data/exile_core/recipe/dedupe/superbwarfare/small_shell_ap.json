@@ -1,0 +1,31 @@
+{
+  "_comment": "#2231: replaces superbwarfare:small_shell_ap, which took the same items as another recipe.",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "tag": "c:ingots/steel"
+    },
+    "b": {
+      "tag": "c:ingots/copper"
+    },
+    "c": {
+      "item": "minecraft:gunpowder"
+    },
+    "d": {
+      "item": "superbwarfare:primer"
+    },
+    "l": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "pattern": [
+    "lal",
+    "bcb",
+    " d "
+  ],
+  "result": {
+    "count": 8,
+    "id": "superbwarfare:small_shell_ap"
+  }
+}

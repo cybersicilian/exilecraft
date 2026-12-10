@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2trees"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:starfruit_leaves"
+    },
+    {
+      "item": "exile_core:wild_starfruit_seed"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "result": {
+    "id": "exile_core:starfruit_seed",
+    "count": 1
+  }
+}

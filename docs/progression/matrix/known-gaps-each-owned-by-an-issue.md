@@ -4,6 +4,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 ## Known gaps (each owned by an issue)
 
+- `exile_core:belt_pulleys`: dead end: nothing takes from it and it is no leaf (#2383)
 - `manifold:research`: dead end: nothing takes from it and it is no leaf (#1145)
 - `monsterexpansion:hunts`: dead end: nothing takes from it and it is no leaf (#1470)
 - `offroad:earthworks`: dead end: nothing takes from it and it is no leaf (#381)
@@ -41,7 +42,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `create_wooden_sails` | decor | All content cut: its 11 sail recipes are removed for Create: Things and Misc's wooden sails (ruling R5). |
 | `createbb` | materials | No longer in the pack: Broken Bad was removed (materials design call 3); reagents are ChemLib compounds, effects Exile Core flasks. |
 | `createchromaticreturn` | materials | All items merged into Create's own chromatic compound, refined radiance and shadow steel; its three rewritten mixer recipes make Create's items (create-core places them). |
-| `createcontraptionterminals` | storage | No items of its own; its terminal mechanic is inert until retooled onto Exile stockpiles and AE2 (#73). |
 | `createmadlab` | materials | No longer in the pack: Mad Lab was removed with Broken Bad (materials design call 3). |
 | `createmetallurgy` | materials | All content cut or merged: the foundry and casting go to the Tinkers smeltery and Create mixer, its steel, coke, dusts and tungsten into Alloyed, TFMG and ChemLib. |
 | `createoreexcavation` | materials | Cut (#1043; IE call 3): endless veins break finite early and repeat IE's excavator, the one vein system (finite veins, Act 6); zinc and lead come from exile-ores. All its recipes are removed and its items hidden. |
@@ -97,7 +97,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `streamsreflowing` | bosses | Left the pack (Ian, 2026-12-01): every body of water joins Exile Wilderness's drainage plan to the Boundary Seas (#1578). |
 | `struts` | create-core | Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own. |
 | `teallib` | fauna | Library for Spawn (Teal Lib); its one item, a test mannequin, is hidden. |
-| `toms_storage` | storage | Library pulled in by Contraption Terminals; its one block is hidden (a second storage network, #49). |
 | `trashslot` | storage | An inventory-screen slot that deletes items; no items or blocks (the job of the cut Trash Cans). |
 | `yet_another_config_lib_v3` | fauna | Config library. |
 | `yungsbridges` | bosses | No longer in the pack: replaced by Abridged (Ian, 2026-11-29). |

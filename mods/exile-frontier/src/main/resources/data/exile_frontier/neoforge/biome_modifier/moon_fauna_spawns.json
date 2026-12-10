@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:moon_fauna",
+  "spawners": [
+    {
+      "type": "exile_frontier:dustskipper",
+      "weight": 40,
+      "minCount": 3,
+      "maxCount": 5
+    },
+    {
+      "type": "exile_frontier:shardskipper",
+      "weight": 20,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "exile_frontier:moonram",
+      "weight": 30,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "exile_frontier:ringhorn",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:airleech",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "exile_frontier:tidewraith",
+      "weight": 15,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictreesplus:block/fruit/saguaro_offset_age3_a",
+  "textures": {
+    "fruit": "exile_wilderness:block/dragonfruit_fruit",
+    "particle": "exile_wilderness:block/dragonfruit_fruit"
+  }
+}

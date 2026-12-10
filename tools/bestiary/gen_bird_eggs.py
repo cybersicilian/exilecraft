@@ -9,7 +9,8 @@ Every egg Incubation does not nest already gets a hay and a twig nest, exile_cor
 
 Writes into mods/exile-core/src/main/resources:
   data/exile_core/exile/nests/birds.json   the plan Exile Core registers from (compat/incubation/BirdNests)
-  assets/exile_core/...                    egg item textures and models, nest blockstates, egg models and textures
+  assets/exile_core/...                    egg item models (textures too, unless layered_drafts.py draws them), nest
+                                           blockstates, egg models and textures
   data/exile_core/loot_table/blocks/...    a filled nest drops its empty nest (the eggs drop as Incubation's do)
   data/incubation/tags/block/{hay,twig}_nests.json, data/c/tags/item/eggs.json
   assets/exile_core/lang/en_us.json        names, merged into the existing file
@@ -27,6 +28,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "mods/exile-core/src/main/resources"
 TAX = RES / "data/exile_core/exile/taxonomy"
+sys.path.insert(0, str(ROOT / "tools/textures"))
+from item_drafts import drawn  # noqa: E402
 
 # Egg items the birds' own mods ship (checked in their 1.21.1 jars, 2026-12-01).
 EXISTING = {
@@ -47,7 +50,9 @@ EXISTING = {
     "species:birt": "species:birt_egg",
 }
 # Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
-HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)"}
+HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)",
+                    "monsterexpansion:arborix": "no egg drawn yet: a tameable bird, so #1788 owes it one",
+                    "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal"}
 # Eggs Incubation nests itself (its chicken, Environmental's duck and Autumnity's turkey nests).
 INCUBATION_NESTS = {"minecraft:egg", "environmental:duck_egg", "autumnity:turkey_egg"}
 # A common name where the entity's path is not one.
@@ -83,6 +88,14 @@ SHELLS = {
     "puffin": ("#f3f1ea", "#b9a6a9", "speckled", "normal"),
     "shima_enaga": ("#f6f2ec", "#c0715a", "speckled", "tiny"),
     "cockatrice": ("#d9d2e6", "#7a4f9a", "spotted", "large"),
+    "thrush": ("#6fb6b4", "#2c2a28", "spotted", "small"),
+    "wren": ("#f5f0e6", "#a5604a", "speckled", "tiny"),
+    "finch": ("#c9d3cf", "#6b4038", "blotched", "tiny"),
+    "woodpecker": ("#f6f4ee", None, "plain", "small"),
+    "kingfisher": ("#f8f6f2", None, "plain", "small"),
+    "heron": ("#9cc9c4", None, "plain", "large"),
+    "crane": ("#b3a27a", "#6a4f3a", "blotched", "large"),
+    "quail": ("#e2d3a8", "#4c3626", "blotched", "small"),
     # Nest-only textures for eggs other mods draw, matched to their item art.
     "alexsmobs_emu": ("#139ead", "#077082", "plain", "large"),
     "duckling_duck": ("#b99a72", "#665046", "speckled", "normal"),
@@ -236,10 +249,12 @@ def files():
         "nests": nests,
     })
     lang = {}
+    drafts = drawn()
     for egg in own:
         path = egg.split(":")[1]
         key = path[:-4]
-        out[f"assets/exile_core/textures/item/egg/{path}.png"] = item_png(key)
+        if f"exile_core:item/egg/{path}" not in drafts:
+            out[f"assets/exile_core/textures/item/egg/{path}.png"] = item_png(key)
         out[f"assets/exile_core/models/item/{path}.json"] = j({"parent": "minecraft:item/generated",
                                                                  "textures": {"layer0": f"exile_core:item/egg/{path}"}})
         lang[f"item.exile_core.{path}"] = title(key) + " Egg"

@@ -1,7 +1,7 @@
 {
   "_doc": "What each feat from exile/feats does (docs/characters.md): a sickness, damage or attribute lever, or a verb with code of its own (character/BoonVerbs). Feats asked for by id instead (weatherwise, sure_footed, overreach) are not listed.",
   "feats": {
-    "iron_stomach": {"sickness": {"food_poisoning": 0}},
+    "iron_stomach": {"verbs": ["iron_stomach"], "sickness": {"food_poisoning": 0}},
     "night_eyes": {"verbs": ["night_eyes"]},
     "diver": {"verbs": ["diver"], "attributes": [{"attribute": "minecraft:generic.oxygen_bonus", "amount": 2, "operation": "add_value"}]},
     "light_sleeper": {"verbs": ["light_sleeper"]},
@@ -26,6 +26,18 @@
     "magpie": {"verbs": ["magpie"]},
     "fire_blooded": {"verbs": ["fire_blooded"], "damage": {"#minecraft:is_fire": 0.5}},
     "arrow_catcher": {"verbs": ["arrow_catcher"]},
-    "light_step": {"verbs": ["light_step"]}
+    "light_step": {"verbs": ["light_step"]},
+    "cats_feet": {"attributes": [{"attribute": "minecraft:generic.safe_fall_distance", "amount": 7, "operation": "add_value"}]},
+    "wader": {"attributes": [{"attribute": "minecraft:generic.water_movement_efficiency", "amount": 1, "operation": "add_value"}]},
+    "silver_tongue": {"verbs": ["silver_tongue"]},
+    "quick_draw": {"verbs": ["quick_draw"]},
+    "hard_headed": {"damage": {"minecraft:falling_block": 0, "minecraft:falling_anvil": 0, "minecraft:falling_stalactite": 0, "minecraft:stalagmite": 0}},
+    "always_room": {"verbs": ["always_room"]},
+    "idle_mending": {"verbs": ["idle_mending"]},
+    "terrier": {"verbs": ["terrier"]},
+    "marked": {"verbs": ["marked"]},
+    "ward_of_faith": {"damage": {"minecraft:magic": 0.5, "minecraft:indirect_magic": 0.5}},
+    "road_hardened": {"attributes": [{"attribute": "minecraft:generic.movement_efficiency", "amount": 1, "operation": "add_value"}]},
+    "stingproof": {"damage": {"minecraft:sting": 0}, "sickness": {"lung_sickness": 0}}
   }
 }

@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:shulker_mimic",
   "kind": "boss",
   "act": 8,
-  "level": 65,
+  "level": 650,
   "habitat": [
     "legendary_monsters:shulker_tower"
   ],

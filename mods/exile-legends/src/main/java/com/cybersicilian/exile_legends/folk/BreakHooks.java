@@ -198,7 +198,7 @@ public final class BreakHooks {
         Folk other = data.folk.get(f.breaking.other);
         if (other == null || !(level.getEntity(f.id) instanceof TownspersonEntity a)
                 || !(level.getEntity(other.id) instanceof TownspersonEntity b)) return;
-        DayPlan.Phase phase = DayPlan.at(level.getDayTime(), 0);
+        DayPlan.Phase phase = DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, town), 0); // #2758
         if (phase == DayPlan.Phase.SLEEP || phase == DayPlan.Phase.WAKE || a.isSleeping() || b.isSleeping()) return;
         if (a.distanceTo(b) > FIST_REACH) {
             a.getNavigation().moveTo(b, 0.8);
@@ -238,7 +238,7 @@ public final class BreakHooks {
         ServerLevel level = Towns.level(server, town);
         Settlement s = town.settlement;
         TownspersonEntity e = level.getEntity(f.id) instanceof TownspersonEntity p ? p : null;
-        boolean asleep = DayPlan.at(level.getDayTime(), 0) == DayPlan.Phase.SLEEP;
+        boolean asleep = DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, town), 0) == DayPlan.Phase.SLEEP;
         if (e != null && town.tavern != null) {
             e.setHaunt(town.tavern);
             AT_TAVERN.put(f.id, s.id);

@@ -82,6 +82,8 @@ dependencies {
     localRuntime project(':exile-commons')
     compileOnly project(':exile-frontier')
     localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
     // Exile Command is optional: an allied faction's fighters enlist as its units (factions/CommandUnits, #1282),
     // behind ModList.isLoaded.
     compileOnly project(':exile-command')

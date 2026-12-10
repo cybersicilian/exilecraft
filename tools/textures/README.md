@@ -12,22 +12,30 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
   - **Faces:** clumpy noise in three shades, with the middle one the most common. No dithering and no gradients.
   - **Shades and tiling:** 6–7 shades per material, and every texture tiles.
   - **Primitives:** running-bond `courses`, `grid` tiles, `bevel`, `clumps` and `streaks` (wood grain), `crack`, ASCII `stamp`s for hand-drawn motifs, `rings` for log ends, and Voronoi `cells` for crusts.
-- `designs.py` holds the pack's own designs:
-  - Foundry: hand-laid firebrick in uneven courses, cast floor plates with an inset groove, a polished slab, and a hand-drawn cog for the chiseled face (the artificers' mark).
-  - Forge: the same masonry, charred, with embers in the joints, cracks and crust seams.
+- `designs_foundry.py` holds the Sunken Foundry's two stones in the order's bell-foundry theme (concept art and drafts in `docs/art/foundry-theme/` and `foundry_drafts/`):
+  - Foundry stone: soot-black bellstone, cobalt-glazed tiles, bell-bronze bands on the pillar and a carved bell on the chiseled face. Fitted from a ChatGPT draft sheet with `block_fit.fit_fine`; the bell-mouthed shingles and the carved bell are drawn by hand, since the fit lost them.
+  - Forge stone: rust firebrick with molten bell-metal (ember) in its joints and cracks, cast-iron bands, and a bell being cast on the chiseled face.
+- `works_foundry.py` holds the Foundry's modelled pieces (bell mould, casting ladle, bell spout, bell jack): boxes and faces for the working-block kit, written by `working_blocks.py` with the rest of #1838's blocks. The ladle's bowl, metal and stream and the jack's arm and bell are moving parts (Exile Frontier's `FoundryWorksClient`); `Works.unshown` keeps a part (the ladle's stream) out of the item model.
+- `designs.py` holds the pack's other own designs, and the masonry, polished slab and embers the stones share:
   - Redwood: deep wandering bark fissures with cross-checks, square growth rings with a bark rim, long-grain boards with staggered end joints, framed door and trapdoor panes with iron hinges, flat leaf sprays, and a sapling.
 - `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
   - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.
   - Wetland and coppice: a rush tuft with lateral seed heads, smooth hazel bark with lenticels, a stool top ringed with cut stubs, hazel shoots at three heights, woven wattle (withies in front of one stake and behind the next), and the withy item.
+- `designs_petrified.py` holds the Stonewood Barrens' petrified wood (#1711), a stone family with a wood grain: grey stone bark with the rust stone in its fissures and a clean cross fracture, rust and cream banded rounds with a radial check, the heart's opal glints, and dressed forms that keep the grain (parquet tiles, shakes for shingles, a fluted pillar, agate-banded polish, a carved fern). Its block data uses `blockdata.py`'s `silk`, `crafting_2x2`, `stonecutting` and `shape_cuts`.
 - `designs_town.py` holds the town buildings' designs (Exile Command), merged the same way:
   - Command Post: a campaign table, an oak top in mitred boards around a pinned parchment map (inked shore, river, compass cross, copper and brass pins), plank aprons, square legs shod in brass, and a brass pointer rod (#752).
 - `designs_redwood_items.py` draws the redwood door, sign, hanging sign, boat and chest boat item icons (#297). Only the boat and sign entity textures and the hanging-sign screen stay recolours, because they are UV atlases.
 - `designs_fruitwoods.py` draws the nine fruit woods (pear, peach, lychee, mango, mangosteen, durian, bayberry, fig, hawthorn) from a trait table: each wood's bark (alligator plates, lenticel bands with gum, mottled, scaly fissures, sleek, flaking plates, speckled, elephant-skin folds, scaly strips with a thorn), grain, log end, board layout and door metal feed shared drawing functions. `designs_fruitwood_doors.py` holds each wood's own door and trapdoor joinery (f-holes, blossom, ledge-and-brace, herringbone, studded grille, lozenge, fretwork, arch, saltire); the door icon is the block door shrunk to an item, the other icons are the redwood shapes in each wood's ramps.
 - `designs_dyeplants.py` draws the eighteen rare dye plants (#1536) on vanilla's cross model and the cochineal item (#1533), each told apart by its habit first (a beaded rush, a gold rosette, a trumpet bush, arching bells, black sedge with a marsh-light, a heather tuft, a briar dome, a lily, a buried bell, a weeping fern, a floret cushion, a frosted flower, a thistle, a pale upright bramble, a face-on trumpet vine, an ember star, a candle wick, a starburst) and its colour second; `mods/exile-wilderness/tools/gen_dye_plants.py` writes their models, loot and worldgen.
+- `sky_crops.py` draws the sky crops (docs/sky-life.md, #2701): cloudcotton's and sunmelon's eight growth stages on vanilla's crop model and starmoss's hanging tuft, in the keystone herbs' way; `keystone_herbs.py` draws stormbloom, the eighth herb, and leaves a picked bloom that `item_drafts.py` fits to that script. `--check`, `--sheet`.
+- `bee_nests.py` redraws Complicated Bees' wild nest, which Exile Core ships over the mod's own (Core loads after it): a shell of papery scales, a comb top and a rooty mud bottom, untinted, under a grey wax layer (comb caps, the entrance lip, drips) that the game tints with the species' nest colour (tintindex 1, cutout). It also writes the eight wild species' muted nest colours into `exile-progression`'s species overrides (`--cb <jar>` re-copies them from the mod). Designed from a ChatGPT draft (`nest_drafts/`); `--check`, and `--sheet out.png` for every species beside the old nest.
 - `chemists_lab.py` draws the Chemist's lab (#1189): the bench, leaching tub, roasting hearth, retort and cupel hearth, and writes their block models, blockstates and item models (`chemists_lab_models.py`) with `--check`; `--sheet` renders each model with `block_preview.py` (a general three-quarter view of any block model: element rotations, UVs, translucency) into `docs/art/chemists-lab.png`.
 - `modifier_icons.py` draws one icon for each of exile_tinkers' Tinkers modifiers (#1733) from the pixel maps in `modifier_icons_art.py`, and for each Tinkers material trait that came without one (`modifier_icons_traits*.py`, whose shared shapes are in `modifier_icons_shapes.py`), and writes `tinkering/modifier_icons.json`; `--check` fails on a modifier with no icon, a drawing with no modifier, or two modifiers sharing a picture, and `--sheet out.png` shows them all.
 - `tools/skills/skill_icons.py` (outside this folder, painted with `modifier_icons.paint`) draws the icon of every skill, perk, unlock, bonus and boon (#740).
+- `item_drafts.py` fits ChatGPT-drawn sheets to 16x16 item sprites ([docs/sprite-style.md](../../docs/sprite-style.md), #1794): `item_drafts/<sheet>_raw.png` and its prompt, cut and fitted by the general `sprite_fit.py` (ramp snap, cell vote, rim, 16 colours at most), bound to textures and ramps in `item_drafts/sheets.json`; `--check`, and `--sheet out.png` for before and after. `item_drafts_bind.py` binds a new sheet (current ramps kept, strays refused); a generator that still draws one of these skips what `item_drafts.drawn()` names. A clay drawing serves the fired and the unfired item on two ramps.
+- The other ChatGPT drafts are fitted the same way, each script with its drafts beside it and `--check`: `icon_drafts.py` (the shapes of `tools/skills/skill_icons.py` and `modifier_icons.py`), `layered_drafts.py` (tinted layers, animated strips, 18 px effects), `large_drafts.py` (sprites of 24 to 64 px) and `tinkers_tool_drafts.py` (our Tinkers tools: one drawing a tool, its parts told apart by hue, with every material variant).
 - `coverage.py` names who draws every block texture in our mods: a family member, an `elsewhere` entry in `families.json` (a glob and its generator or a note, for hand art and names built in code), or a generator script that names the file. It exits 1 on any unowned texture.
+- `missing_art.py` lists the item art still missing, where a ChatGPT backfill starts: a model naming a texture of ours that no file holds, an item model drawn only with vanilla textures (or whose `_comment` calls it a placeholder or stand-in), and an item in the lang file with no model. It exits 1 on any gap.
 - `families.json` holds the ramps and the members. A member with `"draw"` is a design. A member with `"from"` recolours a vanilla texture; only entity and item textures do that (boats, signs, the door item), because their UV layout must match vanilla's. `compare` names the vanilla texture that sits beside a design on review sheets.
 - `build_families.py` writes everything:
   - each texture;
@@ -52,8 +60,8 @@ The scripts need Pillow and numpy. Output is deterministic: every design has a f
 Every texture in our mods follows these, so the pack reads as one set. `style_audit.py` measures them.
 
 - **One palette.** Draw from `palette.json`'s shared ramps (fired clay, copper, brass, iron, steel, stone, wood, rope, leather, parchment, linen, glass, salt, resonance, ember, foliage, gold, ink). Two textures of one material use the same ramp. A new material gets one ramp there.
-- **Shades:** blocks 5–7 per material; items at most about 16 colours in all (vanilla's busiest items about 20). No downscaled painting, no gradients, no dithering.
-- **Items:** a silhouette lit from the top-left (`sprite_kit.dome_shade`), rimmed in the darkest shade of the material it bounds, never pure black. Vanilla's ingots, flint and bottle are the comparison. Size 16x16 (Tinkers' large tools 32x32).
+- **Shades:** blocks 5–7 per material; items at most about 16 colours in all (vanilla's busiest items about 20). No gradients, no dithering, no smooth-resized painting; a pixel-art draft is fitted by rule ([docs/sprite-style.md](../../docs/sprite-style.md)).
+- **Items and icons** follow [docs/sprite-style.md](../../docs/sprite-style.md), Ian's reference sheet (2026-12-02): a silhouette lit from the top-left (`sprite_kit.dome_shade`), rimmed in the darkest shade of the material it bounds, never pure black. Vanilla's ingots, flint and bottle are the comparison. Size 16x16 (Tinkers' large tools 32x32).
 - **Blocks:** no outlines, every face textured (no flat fills: even smooth metal or glass has a clump or streak layer and a bevel), tiles seamlessly.
 - **Saturation:** at most about 0.75 mean; vivid colour is kept for glow (ember, Resonance) and for gems.
 - **Glow means something.** Resonance is the one blue-white (`resonance` ramp); heat is `ember`. Nothing else glows in those colours.
@@ -65,7 +73,7 @@ python3 tools/textures/style_audit.py mods/exile-*/src/main/resources/assets --o
 
 ## How Chipped variants work
 
-Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Redwood's Chipped variants come from Every Compat (#91).
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone`, `exile_frontier:chipped/forge_stone` and `exile_wilderness:chipped/petrified_wood` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Every Compat's Chipped modules are disabled for modded woods, including redwood, following Ian's 2026-12-01 vanilla-only decision (see `docs/progression/design-calls-tightening-1201.md`, call 49).
 
 ## Logical completion
 
@@ -76,3 +84,20 @@ Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `sto
 1. Write a function in `designs.py` that returns `(Canvas, glow mask or None)`. Lay it out with `courses`, `grid` or a `stamp`, fill faces with `clumps` or `streaks`, light it with `bevel`, and set joints to shades 0–1. Draw motifs by hand as 16x16 ASCII.
 2. Add a ramp to `families.json`: exactly the shades used, darkest first. For stone and wood: 0–1 joints, 2 shadow, 3–5 faces, 6 highlight.
 3. Add the member, then build with `--sheet`. Judge it at 1x and 8x, tiled 3x3 beside its `compare` texture, before calling it done.
+
+## Boss models (GeckoLib)
+
+Boss entity models are painted here too, by `geo_paint.py` and `skin.py` from the same `palette.json` ramps, with
+their own tools: `geo_build.py` (rings and rods out of rotated cubes), `anim.py` (choreography baked into clips),
+`anim_fx.py` (a clip's particles and sounds, `<model>.effects.json`, baked in as GeckoLib keyframes),
+`geo_preview.py` (a still or a strip of a clip, without a game), `geo_cracks.py` (a parted boss's damage crack map),
+`geo_zfight.py` (stands flush faces apart so joints don't flicker),
+`bosses.py` (writes them into Exile Frontier) and
+`geo_viewer/` (a browser page that plays the mod's clips as the game layers them, with the server's timings on the
+timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.json`).
+Drafts and rig scripts live in `boss_drafts/`. The whole pipeline is in `docs/bosses/README.md` § Building a boss's
+look.
+
+Other mods' mobs drawn on models of ours (the rat first) use the same painter at one texel a pixel: drafts in
+`creature_drafts/`, written into Exile Core by `creatures.py` (`docs/creatures.md`).
+

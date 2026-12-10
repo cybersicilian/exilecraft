@@ -22,28 +22,31 @@ public final class TalkBox {
         public Answer(Component words) { this(words, List.of()); }
     }
 
-    private static final int WIDTH = 328, PAD = 11, ROW = 11, ANSWER = 12, BOTTOM = 48;
+    private static final int WIDTH = 328, WIDE = 410, ONE_COLUMN = 7, GUTTER = 8, PAD = 11, ROW = 11, ANSWER = 12, BOTTOM = 48;
     private static final int PORTRAIT_W = 60, PORTRAIT_H = 66, PORTRAIT_GAP = 10, HEAD_SCALE = 62, MARK_W = 10, ICON = 10;
 
     private final Font font;
     private final List<Answer> answers;
     private final List<FormattedCharSequence> lines, nameRows;
     @Nullable private final LivingEntity speaker;
-    private final int x, y, w, h, textX, textW, answersY;
+    private final int x, y, w, h, textX, textW, answersY, columns, columnW, perColumn;
 
     /** @param line what is said, or empty for a speaker who waits for you to begin */
     public TalkBox(Font font, int screenW, int screenH, @Nullable Entity speaker, Component name, Component line, List<Answer> answers) {
         this.font = font;
         this.answers = List.copyOf(answers);
         this.speaker = speaker instanceof LivingEntity l ? l : null;
-        w = Math.min(WIDTH, screenW - 12);
+        columns = answers.size() > ONE_COLUMN && screenW >= WIDE + 12 ? 2 : 1;
+        perColumn = (answers.size() + columns - 1) / columns;
+        w = Math.min(columns == 2 ? WIDE : WIDTH, screenW - 12);
         x = (screenW - w) / 2;
         textX = x + PAD + (this.speaker == null ? 0 : PORTRAIT_W + PORTRAIT_GAP);
         textW = x + w - PAD - textX;
+        columnW = columns == 2 ? (textW - GUTTER) / 2 : textW;
         nameRows = font.split(name, this.speaker == null ? textW : PORTRAIT_W + 4);
         lines = line.getString().isEmpty() ? List.of() : font.split(line, textW);
         int said = (this.speaker == null ? nameRows.size() * ROW + 2 : 0) + (lines.isEmpty() ? 0 : lines.size() * ROW + 7);
-        int text = said + answers.size() * ANSWER;
+        int text = said + perColumn * ANSWER;
         int portrait = this.speaker == null ? 0 : PORTRAIT_H + 4 + nameRows.size() * 10;
         h = Math.max(text, portrait) + 2 * PAD;
         y = Math.max(4, screenH - BOTTOM - h);
@@ -54,6 +57,8 @@ public final class TalkBox {
     public int at(double mx, double my) {
         if (mx < textX - 3 || mx > textX + textW + 3 || my < answersY - 2) return -1;
         int i = Mth.floor((my - answersY + 2) / ANSWER);
+        if (i >= perColumn) return -1;
+        if (columns == 2) i += mx >= textX + columnW + GUTTER / 2.0 ? perColumn : 0;
         return i < answers.size() ? i : -1;
     }
 
@@ -85,14 +90,15 @@ public final class TalkBox {
 
     private void answer(GuiGraphics g, int i, boolean over) {
         Answer a = answers.get(i);
-        int ay = answersY + i * ANSWER, ax = textX + MARK_W;
+        int left = textX + i / perColumn * (columnW + GUTTER);
+        int ay = answersY + i % perColumn * ANSWER, ax = left + MARK_W;
         if (over) {
-            g.fill(textX - 2, ay - 2, textX + textW + 2, ay + ANSWER - 2, DuskArt.argb(Dusk.BUTTON_LIT, 170));
-            DuskArt.diamond(g, textX + 3, ay + 3, 2, DuskArt.opaque(Dusk.GILT_HI));
+            g.fill(left - 2, ay - 2, left + columnW + 2, ay + ANSWER - 2, DuskArt.argb(Dusk.BUTTON_LIT, 170));
+            DuskArt.diamond(g, left + 3, ay + 3, 2, DuskArt.opaque(Dusk.GILT_HI));
         }
         String key = i < 9 ? String.valueOf(i + 1) : "";
         int icons = a.icons().isEmpty() ? 0 : 3 + a.icons().size() * ICON;
-        int room = textW - MARK_W - 12 - icons;
+        int room = columnW - MARK_W - 12 - icons;
         FormattedCharSequence words = font.width(a.words()) <= room ? a.words().getVisualOrderText()
                 : net.minecraft.locale.Language.getInstance().getVisualOrder(font.substrByWidth(a.words(), room));
         g.drawString(font, words, ax, ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.TEXT), true);
@@ -106,7 +112,7 @@ public final class TalkBox {
             g.pose().popPose();
             ix += ICON;
         }
-        g.drawString(font, key, textX + textW - font.width(key), ay, DuskArt.opaque(Dusk.MUTED), true);
+        g.drawString(font, key, left + columnW - font.width(key), ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.MUTED), true);
     }
 
     /** Head and shoulders, turned to the pointer. */

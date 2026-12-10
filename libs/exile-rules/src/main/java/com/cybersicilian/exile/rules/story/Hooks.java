@@ -228,6 +228,7 @@ final class Hooks {
                 case BLOOD -> List.of(ArcShape.SUCCESSION, ArcShape.INHERITANCE);
                 case MARRIAGE -> List.of(ArcShape.SUCCESSION, ArcShape.BETRAYAL);
                 case DE_JURE -> List.of(ArcShape.RESTORATION, ArcShape.SUCCESSION);
+                case FORGED -> List.of(ArcShape.BETRAYAL, ArcShape.SUCCESSION);
             };
             succession(w, hook(Hook.Kind.CLAIM, c.cause()), patron.get(), w.ix.holding(c.on()), shapes,
                     20 + 10 * c.strength() + w.recency(c.sinceTurn()), out);

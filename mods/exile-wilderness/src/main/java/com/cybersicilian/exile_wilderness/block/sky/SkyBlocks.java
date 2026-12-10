@@ -1,0 +1,69 @@
+package com.cybersicilian.exile_wilderness.block.sky;
+
+import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * What grows and stands on the floating islands (docs/sky-life.md). Shares {@link WildBlocks}' registers.
+ * <ul>
+ *   <li><b>Cloudcotton</b>: a fibre crop of the high air: the Welkin, or the overworld from y 150 (Act 0). Its bolls are spun into cloudcloth, the cloth
+ *   for anything that rides the air. Verb: loft.</li>
+ *   <li><b>Sunmelon</b>: a crop only above the cloud sea, in the Welkin (Act 4). Slices to eat; dried, the climbers'
+ *   ration, which keeps. Verb: bask.</li>
+ *   <li><b>Starmoss</b>: hangs under floating rock; the alchemy scheme's starmoss. Verb: scrape.</li>
+ *   <li><b>Updraft</b>: rising air off an island's windward rim, which lifts a paraglider. Verb: ride.</li>
+ * </ul>
+ * Stormbloom, the sky's keystone herb, is Exile Core's ({@code alchemy.KeystoneHerbBlock}), with the other seven.
+ */
+public final class SkyBlocks {
+    public static final DeferredItem<Item> CLOUDCOTTON_SEEDS = WildBlocks.ITEMS.register("cloudcotton_seeds",
+            () -> new ItemNameBlockItem(SkyBlocks.CLOUDCOTTON.get(), new Item.Properties()));
+    public static final DeferredBlock<SkyCropBlock> CLOUDCOTTON = WildBlocks.BLOCKS.register("cloudcotton",
+            () -> new SkyCropBlock(CLOUDCOTTON_SEEDS, crop(MapColor.SNOW)));
+    /** A picked boll: light enough to drift off in a breeze. */
+    public static final DeferredItem<Item> CLOUDCOTTON_BOLL = WildBlocks.ITEMS.registerSimpleItem("cloudcotton_boll");
+    /** Spun and woven from bolls: the glider canopy's and the envelope's cloth. */
+    public static final DeferredItem<Item> CLOUDCLOTH = WildBlocks.ITEMS.registerSimpleItem("cloudcloth");
+
+    public static final DeferredItem<Item> SUNMELON_SEEDS = WildBlocks.ITEMS.register("sunmelon_seeds",
+            () -> new ItemNameBlockItem(SkyBlocks.SUNMELON.get(), new Item.Properties()));
+    public static final DeferredBlock<SkyCropBlock> SUNMELON = WildBlocks.BLOCKS.register("sunmelon",
+            () -> new SkyCropBlock(SUNMELON_SEEDS, crop(MapColor.GOLD)));
+    public static final DeferredItem<Item> SUNMELON_SLICE = WildBlocks.ITEMS.registerSimpleItem("sunmelon_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build()));
+    /** Dried on a rack: the climbers' ration, light and slow to spoil. */
+    public static final DeferredItem<Item> DRIED_SUNMELON = WildBlocks.ITEMS.registerSimpleItem("dried_sunmelon",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
+
+    public static final DeferredBlock<StarmossBlock> STARMOSS = WildBlocks.BLOCKS.register("starmoss",
+            () -> new StarmossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollission()
+                    .instabreak().sound(SoundType.MOSS_CARPET).lightLevel(s -> 2).pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<UpdraftBlock> UPDRAFT = WildBlocks.BLOCKS.register("updraft",
+            () -> new UpdraftBlock(BlockBehaviour.Properties.of().noCollission().noLootTable().replaceable()
+                    .pushReaction(PushReaction.DESTROY).noOcclusion()));
+
+    static {
+        WildBlocks.ITEMS.registerSimpleBlockItem(STARMOSS);
+    }
+
+    private static BlockBehaviour.Properties crop(MapColor colour) {
+        return BlockBehaviour.Properties.of().mapColor(colour).noCollission().randomTicks().instabreak()
+                .sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
+    }
+
+    /** Loads this class, so its blocks and items join WildBlocks' registers before they are registered. */
+    public static void bootstrap() {
+    }
+
+    private SkyBlocks() {
+    }
+}

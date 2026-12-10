@@ -1,0 +1,17 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./act1_4_bosses_raw.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style. Draw twelve Minecraft item icons in that style, each drawn ON A 16x16 PIXEL GRID and enlarged: every sprite pixel is one hard square block, so each icon is about 16 blocks across, and no detail is smaller than one block. One whole object by itself per cell, bold silhouette filling about 85% of its cell, a one-block near-black outline, light from the top left, 3 or 4 flat shades per material, no gradients, no dithering, no noise. Few, big details: anything that must read is at least 2 blocks wide. A long thin thing lies on the diagonal.
+Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows. 4 columns by 3 rows, every icon centred in its own equal cell, none touching a neighbour.
+Icons, left to right, top to bottom:
+1. Gearwork Heart: a chunky brass gear (8 square teeth) with a glowing pale blue-white crystal core in its hub, a few dark green moss tufts on one edge.
+2. Verdigris Scrapings: a small heap of flaky blue-green copper verdigris flakes, three or four big flakes, two shades of teal and one pale highlight.
+3. Mossback Plating: a curved brass shell plate seen face on, a band of rivets across it, a green moss mat on its upper edge, a dark andesite-grey rim along the bottom.
+4. Sounding Weight: a copper plumb bob, a fat teardrop pointing down, with a short coil of tan rope rising from its top loop to the top-right corner.
+5. Regent's Nucleus: a round wobbling blob of sky-blue translucent slime with a darker violet-blue clot in its middle and a white-blue glint top left.
+6. Crystal Crown: a small crown of five pale blue slime crystals rising from a band of sky-blue gel.
+7. Uncapping Knife: a short flat brass blade with a stick handle, a small pale gold crystal set in the pommel, lying on the diagonal blade up-right.
+8. Royal Comb: a hexagonal slab of golden beeswax honeycomb, cells drawn as a clear grid of dark hex-ish holes (3 rows), one glowing blue-white cell in the middle, honey dripping from the bottom edge.
+9. Amberwax: an ingot-shaped bar of translucent amber-honey wax, darker amber edges, a pale cream highlight top left.
+10. Propolis: a sticky dark brown-red resin lump with two amber gleams.
+11. Royal Stinger: a long black-brown curved stinger like a dagger blade, honey-amber band at its base, lying on the diagonal point up-right.
+12. Cogvine: a coil of dark green vine with three small copper cogs tangled in it and two pale green shoots.

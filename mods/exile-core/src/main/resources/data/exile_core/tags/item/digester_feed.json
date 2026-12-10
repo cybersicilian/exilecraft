@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:night_soil",
+    "exile_core:rot",
+    "minecraft:rotten_flesh"
+  ]
+}

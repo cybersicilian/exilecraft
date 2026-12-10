@@ -1,6 +1,7 @@
 {
   "skill": "rummaging",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Rummaging. Loot isn't a hobby. It's a lifestyle.",
   "trained_by": "opening loot containers for the first time",
   "stations": "None",
@@ -10,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "rummaging.loot_rolls_structure",
-      "at99": 0.2,
-      "text": "loot rolls in structure containers"
-    },
-    {
-      "stat": "rummaging.coin_found_them",
-      "at99": 0.3,
-      "text": "coin found in them"
+      "stat": "rummaging.finds",
+      "at99": 0.75,
+      "text": "chance a chest you open first holds one more of a find",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "nose_for_it",
           "name": "Nose for It",
           "text": "a nudge toward the nearest unopened loot within 16 blocks",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
         },
         {
           "id": "grab_bag",
           "name": "Grab Bag",
           "text": "shift-click takes everything worth having and leaves the junk",
-          "level": 30
+          "level": 25,
+          "needs": "a container",
+          "how": "Shift-click in a container to take everything worth having and leave the junk."
         },
         {
           "id": "junk_sense",
           "name": "Junk Sense",
           "text": "junk in a container shows grey",
-          "level": 50
+          "level": 40,
+          "needs": "a container",
+          "how": "Works by itself: junk in a container shows grey."
         },
         {
           "id": "pawn",
           "name": "Pawn",
           "text": "any tavern keeper buys loot, no questions asked",
-          "level": 70
+          "level": 65,
+          "needs": "a tavern keeper",
+          "how": "Sell loot to any tavern keeper, no questions asked."
         },
         {
           "id": "jackpot",
           "name": "Jackpot",
           "text": "once a day, a container gives its best roll",
-          "level": 90
+          "level": 90,
+          "needs": "a container",
+          "how": "Once a day, open a container to get its best roll."
         }
       ]
     }

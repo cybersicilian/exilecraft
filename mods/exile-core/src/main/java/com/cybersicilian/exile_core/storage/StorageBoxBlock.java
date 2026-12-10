@@ -6,7 +6,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import java.util.List;
-import com.cybersicilian.exile.rules.Ammo;
 import com.mojang.serialization.Codec;
 import java.util.Optional;
 import net.minecraft.core.registries.Registries;
@@ -14,10 +13,11 @@ import net.minecraft.tags.TagKey;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.BlockGetter;
@@ -33,8 +33,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Act 0 item storage (design bible: Storage): the woven basket (one row, 9 slots) and the wooden crate (two rows,
- * 18 slots; one per wood). Both hold only items you can't place. They open the plain chest screen for now; the
- * in-world tray the bible asks for comes with the surfaces framework. The hide sack (one row) is picked up with its
+ * 18 slots; one per wood). Both hold only items you can't place. No screen: an empty hand stands its tray up over it,
+ * and use with something in hand puts that in ({@link BoxTray}, #167). The hide sack (one row) is picked up with its
  * contents inside: the first container you can move full.
  */
 public class StorageBoxBlock extends BaseEntityBlock {
@@ -43,43 +43,33 @@ public class StorageBoxBlock extends BaseEntityBlock {
             Codec.intRange(1, 54).fieldOf("slots").forGetter(StorageBoxBlock::slots),
             Codec.BOOL.optionalFieldOf("carried", false).forGetter(StorageBoxBlock::carried),
             TagKey.codec(Registries.ITEM).optionalFieldOf("holds").forGetter(b -> Optional.ofNullable(b.holds)),
-            Codec.STRING.xmap(Ammo.Kind::valueOf, Ammo.Kind::name).optionalFieldOf("refills").forGetter(b -> Optional.ofNullable(b.refills)),
-            propertiesCodec()).apply(i, (rows, slots, carried, holds, refills, p) ->
-                    new StorageBoxBlock(rows, slots, carried, holds.orElse(null), refills.orElse(null), p)));
+            propertiesCodec()).apply(i, (rows, slots, carried, holds, p) -> new StorageBoxBlock(rows, slots, carried, holds.orElse(null), p)));
     private static final VoxelShape BASKET = box(2, 0, 2, 14, 9, 14);
 
     private final int rows;
     private final int slots;
     private final boolean carried;
     private final TagKey<Item> holds;
-    private final Ammo.Kind refills;
 
     /**
      * {@code slots}: how many of the screen's slots take items (storage is a premium: the rest show as closed).
      * {@code carried}: picked up with its contents inside (the hide sack) instead of spilling them.
      */
     public StorageBoxBlock(int rows, int slots, boolean carried, Properties props) {
-        this(rows, slots, carried, null, null, props);
+        this(rows, slots, carried, null, props);
     }
 
-    /**
-     * An ammo store ({@code docs/ammo-and-turrets.md}): {@code holds} is the only tag it takes, placeable or not (CBC's
-     * shells and charges are blocks); {@code refills}, when set, is the worn ammo slot kind that opening it tops up.
-     */
-    public StorageBoxBlock(int rows, int slots, boolean carried, TagKey<Item> holds, Ammo.Kind refills, Properties props) {
+    /** A store of one tag only, placeable or not (an ammo store: CBC's shells and charges are blocks; a gear rack). */
+    public StorageBoxBlock(int rows, int slots, boolean carried, TagKey<Item> holds, Properties props) {
         super(props);
         this.rows = rows;
         this.slots = Math.min(slots, rows * 9);
         this.carried = carried;
         this.holds = holds;
-        this.refills = refills;
     }
 
     /** The one tag this box takes, or {@code null} for any item the items-only rule allows. */
     public TagKey<Item> holds() { return holds; }
-
-    /** The ammo slot kind opening this box refills, or {@code null}. */
-    public Ammo.Kind refills() { return refills; }
 
     /** A wooden crate (a full block) rather than a basket or sack. */
     protected boolean crate() { return slots >= 6 || holds != null; }
@@ -116,13 +106,21 @@ public class StorageBoxBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) {
-            // Opening an ammo store tops up the worn slots of its kind first: the refill costs no click of its own.
-            if (refills != null) com.cybersicilian.exile_core.gear.AmmoRefills.fromStore(player, refills, box);
-            player.openMenu(box);
-            level.playSound(null, pos, crate() ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
-        }
+        if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box && player instanceof ServerPlayer sp) BoxTray.open(sp, box);
         return InteractionResult.CONSUME;
+    }
+
+    /** Use with something in hand puts it in; what the box refuses (a placeable block) is used as usual, set down beside it. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (held.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) || !BoxTray.takes(box, held)) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp) BoxTray.put(sp, box, held);
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
@@ -151,7 +149,6 @@ public class StorageBoxBlock extends BaseEntityBlock {
         lines.add(Component.translatable("exile_core.storage.slots", slots).withStyle(ChatFormatting.GRAY));
         if (holds != null) lines.add(Component.translatable("exile_core.storage.holds." + holds.location().getPath().replace('/', '.'))
                 .withStyle(ChatFormatting.GRAY));
-        if (refills != null) lines.add(Component.translatable("exile_core.storage.refills").withStyle(ChatFormatting.GRAY));
         if (carried) lines.add(Component.translatable("exile_core.storage.carried").withStyle(ChatFormatting.GRAY));
     }
 }

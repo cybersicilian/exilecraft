@@ -20,3 +20,5 @@
 	# Exile Core's Bravery skill takes it down further, player by player (skills/Bravery).
 	lowSuppressionEnabled = true
 	lowSuppressionMultiplier = 0.24
+	# No list of admin commands in chat when an operator joins; /firstaid still runs every one (Ian, 2 Dec 2026).
+	commandTipsEnabled = false

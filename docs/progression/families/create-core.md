@@ -127,7 +127,7 @@ Building pays for all 20 namespaces now.
   Tinkers armor (diving gear), Reach (extendo grip); a dagger for the cut knives.
 - **decor:** keep Every Compat's Create module (windows for every wood); Create Wooden Sails and Things and Misc both
   add wood sails: hide one set (we keep Things and Misc's, which we fixed); Copycats+ now owns every copycat.
-- **storage:** vaults Act 3 (bronze), logistics Act 4 (steel packager); Contraption Terminals sits on these.
+- **storage:** vaults Act 3 (bronze), logistics Act 4 (steel packager); a contraption's mounted vaults and chests count as nearby storage (#73).
 - **vehicles:** trains now open at Act 5 (cobalt train casing, cobalt-nugget track, R2); match Steam 'n' Rails' track
   variants (one cobalt nugget each). The portable whistle is Act 4; the blaze balloon is cut (see Wave 2).
 - **create-power:** steam engines are Act 2 (gold sheet), before Crafts and Additions at Act 3.

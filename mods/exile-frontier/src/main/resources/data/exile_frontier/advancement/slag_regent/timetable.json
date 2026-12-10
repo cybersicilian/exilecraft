@@ -16,9 +16,9 @@
     "description": {
       "translate": "exile_frontier.adv.slag_regent.timetable.desc"
     },
-    "frame": "task",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
@@ -28,11 +28,34 @@
         "match": "create:schedule",
         "count": 1
       }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:track_signal",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/rails"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

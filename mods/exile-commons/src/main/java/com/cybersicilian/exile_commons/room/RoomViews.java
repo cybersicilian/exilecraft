@@ -23,9 +23,9 @@ public final class RoomViews {
     public static final int MAX_PARTS = (MAX_VIEW_BYTES + PART_BYTES - 1) / PART_BYTES;
     /** Longest the judge call waits for pictures before going ahead without them. */
     public static final long WAIT_MS = 10_000;
-    /** Render size the client downscales to. */
-    public static final int WIDTH = 384;
-    public static final int HEIGHT = 216;
+    /** Render size the client downscales to. Jev refuses pictures near 448x252 and under ("Invalid image dimensions"). */
+    public static final int WIDTH = 512;
+    public static final int HEIGHT = 288;
 
     private static final byte[] PNG_MAGIC = {(byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'};
 

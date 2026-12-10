@@ -1,16 +1,22 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile.rules.units.Electrolysis;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -28,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -35,16 +42,25 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * What a Core appliance holds (docs/workshops-in-the-world.md): the batch it works (#1156), the first ingredient's
  * look while it works, and the products once it is done, until they are taken by hand, by a townsperson through the
  * table (#1160), or by a hopper or funnel through {@link #output()}. Products go straight into an <i>out</i> Work
- * Crate touching the appliance or its table when there is one.
+ * Crate touching the appliance or its table when there is one. An electric appliance (the electrolysis cell, #2294)
+ * also holds a small FE buffer filled from a wire, and its batch stops while the buffer can't cover a tick's draw.
+ *
+ * <p>As the lab's hub stations (#2669): a batch the table plans is carried here by the hub's {@link Courier} first, seen
+ * crossing the room, and its work starts when it lands; a batch stopped for want of power shows as stopped on the Jobs
+ * band, with why.
  */
 @KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
         + "products spill when it is broken.")
-public final class ApplianceBlockEntity extends BlockEntity {
+public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
+
+    /** Why a batch stops at an electric appliance with no current: {@code exile_core.hub.why.power}. */
+    static final String POWER = "power";
 
     @Nullable private Batch batch;
     private ItemStack working = ItemStack.EMPTY;
     private final List<ItemStack> done = new ArrayList<>();
+    private int stored;
 
     public ApplianceBlockEntity(BlockPos pos, BlockState state) { super(Workshops.APPLIANCE_BE.get(), pos, state); }
 
@@ -66,6 +82,17 @@ public final class ApplianceBlockEntity extends BlockEntity {
     /** The products waiting to be taken (client and server). */
     public List<ItemStack> shownDone() { return done; }
 
+    /** Whether it runs on the FE wire. */
+    boolean electric() { return getBlockState().getBlock() instanceof ApplianceBlock a && a.electric(); }
+
+    /** An electric appliance whose buffer covers a tick of work: the lab counts it as powered. */
+    public boolean powered() { return electric() && Electrolysis.powered(stored); }
+
+    /** The FE face a wire fills, on every side but the null one (lasers and wires only); none for a plain appliance. */
+    @Nullable IEnergyStorage energyFace(@Nullable Direction side) {
+        return side == null || !electric() ? null : new Face();
+    }
+
     ApplianceBlock.Look look() {
         return getBlockState().getBlock() instanceof ApplianceBlock a ? a.look() : ApplianceBlock.Look.PLAIN;
     }
@@ -73,6 +100,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
     /** Takes a batch to work; false when busy. */
     boolean begin(Batch b, ItemStack look) {
         if (busy()) return false;
+        b.carry(Courier.ticks(b.table(), worldPosition));   // the hub's courier walks it over (#2669)
         batch = b;
         working = look.copyWithCount(1);
         changed();
@@ -88,11 +116,28 @@ public final class ApplianceBlockEntity extends BlockEntity {
         stroke(who, held);
     }
 
+    /** The sneak-look slip (layer 4): time left on the batch, and finished goods waiting. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        if (batch != null) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(batch.ticksLeft())));
+        if (!done.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, done.get(0).copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(String.valueOf(done.stream().mapToInt(ItemStack::getCount).sum()))));
+        return out;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return batch == null ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, batch.progress(), working);
+    }
+
     /** One stroke of hand work: a share of the batch's time off, twice that with the workshop's tool. */
     boolean stroke(Worker who, ItemStack tool) {
-        if (batch == null || !(level instanceof ServerLevel sl)) return false;
+        if (batch == null || batch.carrying() || !(level instanceof ServerLevel sl)) return false;   // nothing to work yet
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(batch.domain());
-        batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1));
+        if (!batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1))) return false;
+        Beats.beat(who, WorkBeat.forWorkshop(batch.domain()), batch.domain());   // the body's beat (#2884)
         sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
         sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
                 3, 0.2, 0.05, 0.2, 0.01);
@@ -119,6 +164,21 @@ public final class ApplianceBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ApplianceBlockEntity be) {
         if (be.batch == null || !(level instanceof ServerLevel sl)) return;
+        if (be.batch.carrying()) {   // the hub's courier is on its way with it (#2669)
+            Courier.step(sl, be.batch.table(), pos, be.working, be.batch.job().progress(), level.getGameTime());
+            be.batch.tick();
+            if (!be.batch.carrying()) {
+                Courier.arrive(sl, pos);
+                be.changed();
+            }
+            return;
+        }
+        if (be.electric()) {
+            boolean powered = Electrolysis.powered(be.stored);
+            if (be.batch.hold(powered ? null : POWER)) be.changed();   // the Jobs band shows it stopped, and why
+            if (!powered) return;   // no current: the batch waits, nothing is lost
+            be.stored -= Electrolysis.FE_PER_TICK;
+        }
         if (be.batch.ticksLeft() % 20 == 0) {
             sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
         }
@@ -129,7 +189,9 @@ public final class ApplianceBlockEntity extends BlockEntity {
         Batch b = be.batch;
         be.batch = null;
         be.working = ItemStack.EMPTY;
-        for (ItemStack s : b.finish(sl)) {
+        List<ItemStack> made = b.finish(sl);
+        Cue.made(sl, pos, made);   // what the batch made pops up over the appliance
+        for (ItemStack s : made) {
             ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
             if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
             if (!left.isEmpty()) be.done.add(left);
@@ -165,6 +227,25 @@ public final class ApplianceBlockEntity extends BlockEntity {
         };
     }
 
+    /** Takes FE from a wire into the buffer; gives none back. */
+    private final class Face implements IEnergyStorage {
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            int took = Electrolysis.accept(stored, amount);
+            if (!simulate && took > 0) {
+                stored += took;
+                setChanged();
+            }
+            return took;
+        }
+
+        @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
+        @Override public int getEnergyStored() { return stored; }
+        @Override public int getMaxEnergyStored() { return Electrolysis.BUFFER_FE; }
+        @Override public boolean canExtract() { return false; }
+        @Override public boolean canReceive() { return true; }
+    }
+
     private void changed() {
         setChanged();
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -180,6 +261,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
         ListTag list = new ListTag();
         for (ItemStack s : done) list.add(s.save(provider));
         tag.put("done", list);
+        if (stored > 0) tag.putInt("fe", stored);
     }
 
     @Override
@@ -187,6 +269,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
         super.loadAdditional(tag, provider);
         batch = tag.contains("batch") ? Batch.load(tag.getCompound("batch")) : null;
         working = tag.contains("working") ? ItemStack.parseOptional(provider, tag.getCompound("working")) : ItemStack.EMPTY;
+        stored = tag.getInt("fe");
         done.clear();
         for (Tag t : tag.getList("done", Tag.TAG_COMPOUND)) {
             ItemStack s = ItemStack.parseOptional(provider, (CompoundTag) t);

@@ -1,0 +1,84 @@
+{
+  "values": [
+    {
+      "id": "alloyed:bronze_nugget",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_nugget",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:lead_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_nugget",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:nethersteel_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cinderslime_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:debris_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium_nugget",
+      "required": false
+    }
+  ]
+}

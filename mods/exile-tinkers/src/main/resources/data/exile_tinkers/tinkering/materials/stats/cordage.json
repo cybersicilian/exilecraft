@@ -1,5 +1,9 @@
 {
   "stats": {
-    "tconstruct:binding": {}
+    "tconstruct:binding": {},
+    "exile_tinkers:vessel_binding": {
+      "recharge": 35,
+      "burn": 1.0
+    }
   }
 }

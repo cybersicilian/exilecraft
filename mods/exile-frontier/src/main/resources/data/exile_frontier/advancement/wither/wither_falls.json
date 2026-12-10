@@ -23,23 +23,127 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:wither/heart_of_the_deep": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/heart_of_the_deep",
-          "exile_frontier:wither/otherside",
-          "exile_frontier:wither/three_skulls",
-          "exile_frontier:wither/certus",
-          "exile_frontier:wither/fluix",
-          "exile_frontier:wither/current",
-          "exile_frontier:wither/refinery",
-          "exile_frontier:wither/asphalt",
-          "exile_frontier:wither/diesel_engine",
-          "exile_frontier:wither/laser",
-          "exile_frontier:wither/silicon",
-          "exile_frontier:wither/processor",
-          "exile_frontier:wither/catenary",
+          "exile_frontier:wither/heart_of_the_deep"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/otherside": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/otherside"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/three_skulls": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/three_skulls"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/certus": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/certus"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/fluix": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/fluix"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/current": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/current"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/refinery": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/refinery"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/asphalt": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/asphalt"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/diesel_engine": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/diesel_engine"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/laser": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/laser"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/silicon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/silicon"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/processor": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/processor"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/catenary": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/catenary"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:wither/extruder": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:wither/extruder"
         ],
         "any": false
@@ -51,7 +155,46 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:wither/heart_of_the_deep"
+    ],
+    [
+      "after:exile_frontier:wither/otherside"
+    ],
+    [
+      "after:exile_frontier:wither/three_skulls"
+    ],
+    [
+      "after:exile_frontier:wither/certus"
+    ],
+    [
+      "after:exile_frontier:wither/fluix"
+    ],
+    [
+      "after:exile_frontier:wither/current"
+    ],
+    [
+      "after:exile_frontier:wither/refinery"
+    ],
+    [
+      "after:exile_frontier:wither/asphalt"
+    ],
+    [
+      "after:exile_frontier:wither/diesel_engine"
+    ],
+    [
+      "after:exile_frontier:wither/laser"
+    ],
+    [
+      "after:exile_frontier:wither/silicon"
+    ],
+    [
+      "after:exile_frontier:wither/processor"
+    ],
+    [
+      "after:exile_frontier:wither/catenary"
+    ],
+    [
+      "after:exile_frontier:wither/extruder"
     ]
   ]
 }

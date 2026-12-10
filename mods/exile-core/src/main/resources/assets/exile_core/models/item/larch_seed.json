@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "bloomingnature:item/larch_sapling"
+    "layer0": "exile_core:item/larch_seed"
   }
 }

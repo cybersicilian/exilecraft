@@ -1,10 +1,11 @@
-"""Draws EMI Ores biome icons for every biome in biomes.json that specs.py describes.
+"""Draws an icon for every biome in biomes.json that specs.py describes: what the Ledger pictures a biome with.
 
 Usage: python3 tools/biome-icons/gen.py [--scan] [--sheet out.png] [--check]
-  --scan  rebuild biomes.json from pack-run/client/mods and the repo's own mods first
+  --scan  rebuild biomes.json from the game, pack-run/client/mods and the repo's own mods first
 Writes <mod>/src/main/resources/assets/<ns>/textures/biome/<path>.png: a biome from one of this
 repo's own mods goes into that mod, every other namespace into exile-core (which already ships
-assets for other mods' namespaces). EMI Ores reads them from the blocks atlas as <ns>:biome/<path>.
+assets for other mods' namespaces). They are sprites of the blocks atlas, <ns>:biome/<path> (exile-core's
+assets/minecraft/atlases/blocks.json).
 """
 import json
 import os
@@ -27,7 +28,7 @@ def target(bid):
 
 
 def scan():
-    """Every biome in the client's jars or this repo's mods that has no icon anywhere."""
+    """Every biome in the game, the client's jars or this repo's mods that has no icon anywhere."""
     import glob
     import re
     import zipfile
@@ -42,7 +43,8 @@ def scan():
 
     bio = re.compile(r'data/([^/]+)/worldgen/biome/(.+)\.json$')
     tex = re.compile(r'assets/([^/]+)/textures/biome/(.+)\.png$')
-    for jar in glob.glob(os.path.join(ROOT, 'pack-run/client/mods/*.jar')):
+    game = glob.glob(os.path.join(ROOT, 'mods/exile-core/build/moddev/artifacts/*-aka-minecraft-resources.jar'))
+    for jar in game + [j for j in glob.glob(os.path.join(ROOT, 'pack-run/client/mods/*.jar')) if 'emi_ores' not in j]:
         try:
             z = zipfile.ZipFile(jar)
         except zipfile.BadZipFile:

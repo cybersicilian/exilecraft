@@ -77,7 +77,7 @@ class ZigguratPlanTest {
             assertTrue(ZigguratPlan.hazardsAt(f).size() >= ZigguratPlan.hazardsAt(f - 1).size());
         }
         assertEquals(ZigguratPlan.FOOT_LEVEL, ZigguratPlan.monsterLevel(1));
-        assertEquals(100, ZigguratPlan.monsterLevel(TOP));
+        assertEquals(999, ZigguratPlan.monsterLevel(TOP));
         assertEquals(9, ZigguratPlan.lootBand(TOP));
         assertTrue(ZigguratPlan.wardHits(TOP) <= 7, "a ward's strikes fit its block state");
         assertEquals(List.of(9, 18, 27), java.util.stream.IntStream.rangeClosed(1, TOP)

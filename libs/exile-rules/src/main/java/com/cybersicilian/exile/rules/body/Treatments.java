@@ -10,8 +10,8 @@ import java.util.Optional;
  * <ul>
  *   <li>Head: bandages, flasks, rest.</li>
  *   <li>Torso: bandages, flasks, a bed in a good home.</li>
- *   <li>Arms: splints, bandages.</li>
- *   <li>Legs: splints, then rest (a broken leg must be splinted before rest heals it).</li>
+ *   <li>Arms: splints, bandages, flasks.</li>
+ *   <li>Legs: splints, flasks, then rest (a broken leg must be splinted before rest heals it).</li>
  * </ul>
  */
 public final class Treatments {
@@ -24,8 +24,8 @@ public final class Treatments {
         return switch (p.kind) {
             case HEAD -> t == Treatment.BANDAGE || t == Treatment.FLASK || t == Treatment.REST;
             case TORSO -> t == Treatment.BANDAGE || t == Treatment.FLASK || t == Treatment.BED;
-            case ARM -> t == Treatment.SPLINT || t == Treatment.BANDAGE;
-            case LEG -> t == Treatment.SPLINT || t == Treatment.REST;
+            case ARM -> t == Treatment.SPLINT || t == Treatment.BANDAGE || t == Treatment.FLASK;
+            case LEG -> t == Treatment.SPLINT || t == Treatment.REST || t == Treatment.FLASK;
         };
     }
 

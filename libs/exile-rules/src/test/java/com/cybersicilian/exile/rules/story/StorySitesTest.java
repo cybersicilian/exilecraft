@@ -36,6 +36,9 @@ class StorySitesTest {
     /** Whether a beast still lives at year 300 is the seed's luck (about half of them, with plots or without,
      * #1697), so bounties are looked for over more seeds. */
     private static final long[] BOUNTY_SEEDS = {1, 2, 3, 4, 5, 6};
+    /** A ruin within memory is the seed's luck too (6 of featured seeds 1 to 16, #1730), so a board job is looked
+     * for past seed 3, up to this one, until one is found. */
+    private static final long LAST_RUIN_SEED = 16;
     private static final Map<Long, StoryWorld> WORLDS = new HashMap<>();
 
     static synchronized StoryWorld world(long seed) {
@@ -87,7 +90,7 @@ class StorySitesTest {
     void aRuinWithinMemoryIsABoardJobForTheNearestTown() {
         Director.Config cfg = Director.Config.defaults();
         int jobs = 0;
-        for (long seed : SEEDS) {
+        for (long seed = 1; seed <= LAST_RUIN_SEED && (jobs == 0 || seed <= SEEDS.length); seed++) {
             StoryWorld w = world(seed);
             for (Lead l : Hooks.find(w, cfg)) {
                 if (!l.subject().startsWith("ruin:")) continue;
@@ -111,7 +114,7 @@ class StorySitesTest {
                         .anyMatch(o -> o.verb() == Verb.REACH && o.target().equals(Ref.of(ruin.id()))), "go to the ruin");
             }
         }
-        assertTrue(jobs >= 1, "a town razed within memory in some history (#1700)");
+        assertTrue(jobs >= 1, "a town razed within memory in one of seeds 1 to " + LAST_RUIN_SEED + " (#1700)");
     }
 
     @Test

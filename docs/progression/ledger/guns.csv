@@ -6,7 +6,7 @@ irons_artifice,irons_artifice:bloodletting_tip_modifier,Bloodletting Tip,item,4,
 irons_artifice,irons_artifice:breaching_shell_modifier,Breaching Shell,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:buffer_spring_modifier,Buffer Spring,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:chain_shot_modifier,Chain Shot,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
-irons_artifice,irons_artifice:enchanted_bullet_modifier,Enchanted Bullet,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
+irons_artifice,irons_artifice:enchanted_bullet_modifier,Enchanted Bullet,item,3,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods; paced: material-acts-2
 irons_artifice,irons_artifice:frozen_jacket_modifier,Frozen Jacket,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:gas_vent_modifier,Gas Vent,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:gun_oil_modifier,Gun Oil,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
@@ -28,7 +28,7 @@ irons_artifice,irons_artifice:suppressor_attachment_modifier,Suppressor Attachme
 irons_artifice,irons_artifice:trick_bullet_modifier,Trick Bullet,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:venom_capsule_modifier,Venom Capsule,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
 irons_artifice,irons_artifice:voltaic_core_modifier,Voltaic Core,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
-irons_artifice,irons_artifice:wind_chamber_modifier,Wind Chamber,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods
+irons_artifice,irons_artifice:wind_chamber_modifier,Wind Chamber,item,3,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder; paced: gunsmithing-mods; paced: material-acts-2
 irons_artifice,irons_artifice:antigravity_modifer,Antigravity Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Misspelt duplicate of antigravity_powder_modifier
 irons_artifice,irons_artifice:fairy_dust_modifier,Fairy Dust Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
 irons_artifice,irons_artifice:heavy_bolt_modifier,Heavy Bolt Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
@@ -47,7 +47,7 @@ irons_artifice,irons_artifice:arquebus,Arquebus,item,4,"a barrel, lock and stock
 irons_artifice,irons_artifice:clockwork_rifle,Clockwork Rifle,item,5,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with clockwork components and a cobalt ingot",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats from the parts (exile_tinkers:gun_build); recipe off
 irons_artifice,irons_artifice:blackpowder,Blackpowder,item,0,none,,,,merge,datapack,minecraft:gunpowder,every recipe and loot table takes gunpowder; a stray one converts
 irons_artifice,irons_artifice:bullet,Bullet,item,1,"copper ball (Act 1), lead (Act 2, 12 a craft)",exile:workbench,,,recipe,datapack,,
-irons_artifice,irons_artifice:bullet_box,Bullet Box,item,1,gold and bullets,,,,keep,none,,
+irons_artifice,irons_artifice:bullet_box,Bullet Box,item,2,gold and bullets,,,,keep,none,,paced: material-acts-2
 irons_artifice,irons_artifice:simple_mechanical_components,Simple Mechanical Components,item,1,brass (Act 1),exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,"brass and a scarlet neodymium latch (Act 3, #1083)",exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:clockwork_components,Clockwork Components,item,4,steel (Act 4),exile:workbench,,,recipe,datapack,,
@@ -61,7 +61,7 @@ cgs,cgs:nailgun,Nailgun,item,3,"a barrel, lock and stock (Exile Tinkers) on the 
 cgs,cgs:gatling,Gatling,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a CGS steam engine and a belt",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:blazegun,Blazegun,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a blaze burner and a precision mechanism",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:launcher,Launcher,item,5,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a precision mechanism and a cobalt ingot",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
-cgs,cgs:frag_grenade,Frag Grenade,item,3,"brass and iron plates, gunpowder",exile:workbench,,,keep,none,,
+cgs,cgs:frag_grenade,Frag Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade: Exile Core's clay grenade, Act 1 (docs/explosives.md)"
 cgs,cgs:flintlock,Flintlock,item,-,none,,,,cut,datapack,irons_artifice:flintlock,one job each (docs/guns-and-brewing.md)
 cgs,cgs:revolver,Revolver,item,-,none,,,,cut,datapack,irons_artifice:blackpowder_revolver,one job each (docs/guns-and-brewing.md)
 cgs,cgs:shotgun,Shotgun,item,-,none,,,,cut,datapack,irons_artifice:blunderbuss,one job each (docs/guns-and-brewing.md)

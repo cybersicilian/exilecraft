@@ -6,11 +6,11 @@ patterns=cloth+star upholstery=chair+swap tapestry=cloth+house dye_vats=dye_vat+
 tanning_pits=pelt+drop tooling=pelt+hammer quivers=quiver+swap saddler=saddle+plus hidebound=pelt+paw
 bedroll=bed_thing+moon tents=tent+plus pouches=pouch+plus glider=hang_glider+wind expedition_kit=bundle+flame
 [tax_evasion] torn_bill
-b:tolls_tithes_pay=torn_bill+down b:chance_toll_dodge=torn_bill+mask
+b:tolls_tithes_pay=torn_bill+down
 20=road+left 45=calendar+coin 70=strongbox+mask 99=deed+no
 small_change=coins+half cash_only=coins+hand charitable_foundation=temple+coin cooked_books=ledger_book+swap bankruptcy=torn_bill+star
 [teaching] mortarboard
-b:teaching_range=mortarboard+out b:friends_near_waste=mortarboard+shield
+b:teaching_range=mortarboard+out
 20=mortarboard+eye 45=point+hand 70=mortarboard+up 99=lectern+people
 patience=mortarboard+clock pop_quiz=cards+question hands_on=handshake+gear field_trip=map+people legacy=mortarboard+crown
 [throwing] chakram
@@ -20,7 +20,7 @@ throwing_edge=dagger+left stealth=cloak+up stealth_strike=cloak+sword poisoner=d
 ricochet=spear+loop impale=spear+pin tether=spear+chain volley_throw=spear+two thunderspear=spear+bolt
 hobble=chakram+slow quick_catch=chakram+hand dirty_fighting=dust+hand twin_throw=dagger+two storm_of_blades=dagger+out
 [tidying] broom
-b:quick_stack_range=broom+out b:sorting_instant=broom+haste
+b:quick_stack_range=broom+out
 20=crate+scroll 45=crate+down 70=crate+magnify 99=brain+spark
 dust_off=broom+house stocktake=crate+eye matching_set=crate+link found_it=crate+hammer assigned_seating=crate+lock
 [trade] scales
@@ -30,11 +30,11 @@ sharp_eye=coins+eye barter=scales+swap hard_bargain=scales+two fence=cracked_gea
 warm_greeting=handshake+sun persuade=speech+check patron=villager+scroll mediator=two_bubbles+check beloved=villager+star
 ledger_keeping=ledger_book+coin caravans=wagon+loop investor=stall+up guild_ties=town+plus guild_founder=banner+star
 [trapfinding] bear_trap
-b:trap_damage=bear_trap+shield b:loot_trapped_chests=bear_trap+bag
+b:trap_damage=bear_trap+shield
 20=tripwire+spark 45=tripwire+hand 70=dynamite+eye 99=bear_trap+loop
 ten_foot_pole=spear+question stepping_stones=footprints+check light_fingers=loot_chest+lock cut_loose=net_web+sword dungeon_sense=bear_trap+eye
 [undertaking] gravestone
-b:speed_opening_graves=gravestone+haste b:items_recovered_graves=gravestone+shield
+b:speed_opening_graves=gravestone+haste
 20=gravestone+target 45=coffin+hand 70=gravestone+heart 99=gravestone+lock
 headstone=gravestone+quill grave_robber=grave_mound+bag ghost_whisper=gravestone+speech wake=goblet+skull rest_in_peace=gravestone+food
 [vampire] vampire_bat
@@ -44,7 +44,7 @@ mesmerize=spiral+eye enthrall=doll+blood blood_bond=doll+sun command=doll+sword 
 blood_sense=eye+blood crimson_lash=lasso+blood blood_ward=round_shield+blood hemorrhage=claw+blood sanguine_tide=wave~d:garnet+blood
 shadow_walk=cloak+moon wall_crawl=vampire_bat+up shroud=top_hat+sun fade=cloak+mask lord_of_night=vampire_bat+crown
 [vandalism] smashed_pot
-b:loot_smashed_pots=smashed_pot+plus b:tools_wear_slower=hammer+shield
+b:loot_smashed_pots=smashed_pot+plus
 20=smashed_pot+coin 45=door+burst 70=wall+burst 99=smashed_pot+star
 brick_through_the_window=window+burst tip_over=bookshelf+down tag=paint_pot+pin demolition_derby=wagon+burst bull_in_a_china_shop=smashed_pot+heart
 [warding] warding_heart
@@ -59,12 +59,13 @@ b:damage=crossed_swords+up b:attack_speed=crossed_swords+haste
 riposte=crossed_swords+loop bleed=blade+blood cleave=blade+two execution=blade+skull swordsaint=blade+arrow
 heavy_hand=mace+slow drop_strike=maul+down sunder=cuirass+half shatter=round_shield+half earthsplitter=maul+out
 brace=spear+shield mounted=halberd+paw pin=halberd+pin charge=spear+haste dragoon=spear+up
+whet=blade+up flourish=blade+swirl knock_loose=mace+hand ring_the_helm=helm+bell keep_back=spear+left pole_vault=spear+wing
 [waste_management] trash_can
-b:coin_garbage_requests=trash_can+coin b:garbage_weighs=trash_can+up
+b:coin_garbage_requests=trash_can+coin
 20=trash_can+bag 45=trash_can+magnify 70=trash_can+flame 99=trash_can+gem
 litter_pick=trash_can+boot garbage_day=trash_can+calendar stink_bomb=trash_can+bomb hold_your_nose=nose+shield landlord=trash_can+house
 [watchkeeping] watch_tower
-b:night_sight_high=watch_tower+eye b:guards_rota_tire=guard+bolt
+b:night_watch=watch_tower+sword
 20=watch_tower+moon 45=watch_tower+bell 70=watch_tower+magnify 99=watch_tower+person
 night_shift=watch_tower+zzz alarm_line=tripwire+bell wake_the_town=town+alert tracks_at_dawn=footprints+sun never_surprised=watch_tower+shield
 [werewolf] wolf_head

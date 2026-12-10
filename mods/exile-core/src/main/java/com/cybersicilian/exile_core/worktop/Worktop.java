@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -29,6 +30,8 @@ import org.joml.Vector3f;
  * <p>Each slot also keeps a work counter, for stations worked over several uses (a grindstone's cranks); it goes with
  * the item. Breaking the block, or an explosion taking it, drops what was on it ({@link WorktopEvents}).
  *
+ * <p>A worktop may also float what it would make over its top ({@link #preview}), turned to whoever looks.
+ *
  * <p>Nothing here knows which blocks are worktops: the station checks its block, then calls in.
  */
 public final class Worktop {
@@ -38,10 +41,15 @@ public final class Worktop {
     private static final String SLOT = "slot";
     private static final String ORDER = "order";
     private static final String WORK = "work";
+    /** Marks a display that floats what the block would make: shown, never one of its items. */
+    private static final String PREVIEW = "preview";
     /** Half size: about how big a part or tool looks set down on a block. */
     public static final float SCALE = 0.5F;
     /** Just above the top face, so a flat item doesn't flicker into it. */
     private static final double LIFT = 1.0 / 32.0;
+    /** A preview floats this far over the top, this big, as a stump floats what its grid makes. */
+    private static final double PREVIEW_LIFT = 0.45;
+    private static final float PREVIEW_SCALE = 0.4F;
 
     /** One item on a worktop. */
     public record Placed(String slot, ItemStack stack) {
@@ -71,28 +79,67 @@ public final class Worktop {
         if (stack.isEmpty()) {
             return previous;
         }
+        CompoundTag mark = new CompoundTag();
+        mark.putString(SLOT, slot);
+        mark.putInt(ORDER, nextOrder(level, pos));
+        spawn(level, pos, spot(pos, offset), stack, rotation, scale, "fixed", mark);
+        return previous;
+    }
+
+    /** Where an item set at {@code offset} from the top centre of the block lies, in world coordinates. */
+    public static Vec3 spot(BlockPos pos, Vector3f offset) {
+        return new Vec3(pos.getX() + 0.5 + offset.x(), pos.getY() + 1 + LIFT + offset.y(), pos.getZ() + 0.5 + offset.z());
+    }
+
+    /**
+     * Floats what the block would make over its top, turned toward whoever looks, as a stump floats what its grid
+     * makes; {@link ItemStack#EMPTY} takes it down. A preview is not one of the block's items: nothing takes it, it
+     * never drops, and it goes with the block.
+     *
+     * @return true when the preview appeared or changed (the station may want a sound)
+     */
+    public static boolean preview(ServerLevel level, BlockPos pos, ItemStack stack) {
+        List<Display.ItemDisplay> shown = previews(level, pos);
+        if (stack.isEmpty()) {
+            shown.forEach(Display.ItemDisplay::discard);
+            return false;
+        }
+        if (!shown.isEmpty()) {
+            Display.ItemDisplay d = shown.getFirst();
+            if (ItemStack.isSameItemSameComponents(stackOf(d), stack)) {
+                return false;
+            }
+            d.getSlot(0).set(stack.copyWithCount(1));
+            return true;
+        }
+        CompoundTag mark = new CompoundTag();
+        mark.putBoolean(PREVIEW, true);
+        Vec3 at = Vec3.atBottomCenterOf(pos).add(0, 1 + PREVIEW_LIFT, 0);
+        spawn(level, pos, at, stack.copyWithCount(1), new Quaternionf(), PREVIEW_SCALE, "vertical", mark);
+        return true;
+    }
+
+    /** A display of {@code stack} at {@code at}, marked as this block's with {@code mark}. */
+    private static void spawn(ServerLevel level, BlockPos pos, Vec3 at, ItemStack stack, Quaternionf rotation, float scale,
+            String billboard, CompoundTag mark) {
         Display.ItemDisplay display = EntityType.ITEM_DISPLAY.create(level);
         if (display == null) {
-            return previous;
+            return;
         }
-        display.moveTo(pos.getX() + 0.5 + offset.x(), pos.getY() + 1 + LIFT + offset.y(), pos.getZ() + 0.5 + offset.z(),
-                0F, 0F);
+        display.moveTo(at.x, at.y, at.z, 0F, 0F);
         // The display's setters are private: its own save format is the public way in.
         CompoundTag nbt = display.saveWithoutId(new CompoundTag());
         nbt.putString("item_display", "fixed");
+        nbt.putString("billboard", billboard);
         Transformation.EXTENDED_CODEC.encodeStart(NbtOps.INSTANCE,
                         new Transformation(null, rotation, new Vector3f(scale), null))
                 .ifSuccess(t -> nbt.put("transformation", t));
         display.load(nbt);
         display.getSlot(0).set(stack.copy());
-        CompoundTag mark = new CompoundTag();
         mark.putLong(POS, pos.asLong());
-        mark.putString(SLOT, slot);
-        mark.putInt(ORDER, nextOrder(level, pos));
         display.getPersistentData().put(TAG, mark);
         display.addTag(TAG);
         level.addFreshEntity(display);
-        return previous;
     }
 
     /** A copy of what is in {@code slot}, or {@link ItemStack#EMPTY}. */
@@ -122,6 +169,7 @@ public final class Worktop {
     /** Takes everything off the block and drops it there, as a broken block drops its loot. */
     public static void drop(ServerLevel level, BlockPos pos) {
         clear(level, pos).forEach(stack -> Block.popResource(level, pos, stack));
+        preview(level, pos, ItemStack.EMPTY);
     }
 
     /**
@@ -138,6 +186,11 @@ public final class Worktop {
         }).orElse(0);
     }
 
+    /** The work done so far on {@code slot}'s item, without adding any (a tell reads it, #2627); 0 when empty. */
+    public static int worked(ServerLevel level, BlockPos pos, String slot) {
+        return find(level, pos, slot).map(d -> mark(d).getInt(WORK)).orElse(0);
+    }
+
     /** The blocks inside {@code area} with something on them. */
     static Set<BlockPos> worktopsIn(ServerLevel level, AABB area) {
         Set<BlockPos> out = new HashSet<>();
@@ -152,11 +205,19 @@ public final class Worktop {
     }
 
     private static List<Display.ItemDisplay> displays(ServerLevel level, BlockPos pos) {
+        return marked(level, pos).stream().filter(d -> !mark(d).getBoolean(PREVIEW))
+                .sorted(Comparator.comparingInt(d -> mark(d).getInt(ORDER))).toList();
+    }
+
+    private static List<Display.ItemDisplay> previews(ServerLevel level, BlockPos pos) {
+        return marked(level, pos).stream().filter(d -> mark(d).getBoolean(PREVIEW)).toList();
+    }
+
+    /** Every display marked as this block's: its items and its preview. */
+    private static List<Display.ItemDisplay> marked(ServerLevel level, BlockPos pos) {
         long key = pos.asLong();
         return level.getEntitiesOfClass(Display.ItemDisplay.class, new AABB(pos).inflate(1.0),
-                        d -> d.isAlive() && d.getPersistentData().contains(TAG, Tag.TAG_COMPOUND)
-                                && mark(d).getLong(POS) == key)
-                .stream().sorted(Comparator.comparingInt(d -> mark(d).getInt(ORDER))).toList();
+                d -> d.isAlive() && d.getPersistentData().contains(TAG, Tag.TAG_COMPOUND) && mark(d).getLong(POS) == key);
     }
 
     private static int nextOrder(ServerLevel level, BlockPos pos) {

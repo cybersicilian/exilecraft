@@ -32,12 +32,22 @@ import org.lwjgl.glfw.GLFW;
  * hover with how many rows it keeps. Both act at once. Filters of one group add up (monsters or bosses) and groups narrow
  * each other (bosses still in progress); a filter that would keep every row, or none, is not shown. A list hands over its
  * rows each time it draws and lists what {@link #kept} gives back. Also holds how far each of the list's columns is
- * scrolled, since a new search starts at the top.
+ * scrolled, since a new search starts at the top. It draws in the Ledger's ink unless a screen gives it its own
+ * colours ({@link #inked}: the shop's dusk panel, #1752).
  */
-public final class ListSearch<T> {
+public class ListSearch<T> {
     /** One filter: its group and id, the icon it shows, its name and the rows it keeps. */
     public record Filter<T>(String group, String id, ItemLike icon, Component name, Predicate<T> keeps) {
         String key() { return group + "/" + id; }
+    }
+
+    /**
+     * The line's colours: typed text; the hint and the clear mark; the focused underline and a lit filter; the edges; a
+     * filter's face.
+     */
+    public record Ink(int text, int faded, int lit, int edge, int shade) {
+        /** Ink on the Ledger's paper. */
+        public static final Ink LEDGER = new Ink(INK, FADED, GOLD, PAPER_EDGE, PAPER_SHADE);
     }
 
     private static final int CHIP = 13, LEAST_FIELD = 80;
@@ -46,6 +56,7 @@ public final class ListSearch<T> {
     private final Function<T, String> words;
     private final List<ListScroll> scrolls;
     private final Set<String> on = new HashSet<>();
+    private Ink ink = Ink.LEDGER;
     private EditBox box;
     private String typed = "";
     private List<T> kept = List.of();
@@ -63,17 +74,26 @@ public final class ListSearch<T> {
 
     public ListScroll scroll() { return scrolls.get(0); }
 
+    /** Draws in {@code ink} from now on, for a screen that isn't the Ledger's paper; set it before the first draw. */
+    public ListSearch<T> inked(Ink ink) {
+        this.ink = java.util.Objects.requireNonNull(ink);
+        return this;
+    }
+
     ListScroll scroll(int column) { return scrolls.get(column); }
 
     /** The rows the search and the filters keep, in their own order. */
     public List<T> kept() { return kept; }
+
+    /** Whether any filter is on. */
+    protected boolean narrowing() { return !on.isEmpty(); }
 
     /** Whether anything is typed or any filter is on. */
     public boolean active() { return !typed.isBlank() || !on.isEmpty(); }
 
     /** Draws the line and the filters across {@code w} and sifts {@code all}; returns the y under them. */
     public int draw(GuiGraphics g, Font font, int x, int y, int w, List<T> all, List<Filter<T>> filters, Hot hot) {
-        List<Filter<T>> useful = filters.stream().filter(f -> on.contains(f.key()) || splits(all, f)).toList();
+        List<Filter<T>> useful = filters.stream().filter(f -> on.contains(f.key()) || splits(count(f, all), all)).toList();
         on.retainAll(useful.stream().map(Filter::key).collect(Collectors.toSet()));
         int chips = useful.size() * CHIP;
         boolean beside = w - chips - 6 >= LEAST_FIELD;
@@ -84,19 +104,28 @@ public final class ListSearch<T> {
             chip(g, f, all, cx, cy, hot);
             cx += CHIP;
         }
-        Search search = Search.of(typed);
-        kept = all.stream().filter(row -> passes(row, useful) && (search.empty() || search.finds(found.computeIfAbsent(row, words)))).toList();
+        kept = sift(all, typed, row -> passes(row, useful));
         return y + (chips == 0 || beside ? 14 : 28);
     }
+
+    /** The rows the words and the filters keep. */
+    protected List<T> sift(List<T> all, String typed, Predicate<T> filters) {
+        Search search = Search.of(typed);
+        return all.stream().filter(row -> filters.test(row) && (search.empty() || search.finds(found.computeIfAbsent(row, words)))).toList();
+    }
+
+    /** How many rows a filter keeps; asked as each is drawn. */
+    protected long count(Filter<T> f, List<T> all) { return all.stream().filter(f.keeps()).count(); }
 
     private void line(GuiGraphics g, Font font, int x, int y, int w, Hot hot) {
         if (box == null) {
             box = new EditBox(font, x, y, w - 10, 9, hint);
             box.setBordered(false);
             box.setTextShadow(false);
-            box.setTextColor(INK);
+            box.setTextColor(ink.text());
             box.setMaxLength(40);
-            box.setHint(hint.copy().withStyle(s -> s.withColor(FADED & 0xFFFFFF)));
+            box.setHint(hint.copy().withStyle(s -> s.withColor(ink.faded() & 0xFFFFFF)));
+            box.setValue(typed);
             box.setResponder(q -> {
                 if (!q.equals(typed)) changed();
                 typed = q;
@@ -106,29 +135,27 @@ public final class ListSearch<T> {
         box.setY(y);
         box.setWidth(w - 10);
         box.render(g, 0, 0, 0f);
-        g.fill(x, y + 9, x + w, y + 10, box.isFocused() ? GOLD : PAPER_EDGE);
+        g.fill(x, y + 9, x + w, y + 10, box.isFocused() ? ink.lit() : ink.edge());
         hot.add(x, y - 1, w - 10, 11, () -> focus(true), null);
         if (!active()) return;
-        LedgerInk.text(g, font, Component.literal("×"), x + w - 7, y, FADED);
+        LedgerInk.text(g, font, Component.literal("×"), x + w - 7, y, ink.faded());
         hot.add(x + w - 9, y - 1, 9, 11, this::clear, List.of(Component.translatable("exile_core.ledger.search.clear")));
     }
 
     private void chip(GuiGraphics g, Filter<T> f, List<T> all, int x, int y, Hot hot) {
         boolean lit = on.contains(f.key());
-        g.fill(x, y, x + CHIP - 1, y + CHIP - 1, lit ? GOLD : PAPER_EDGE);
-        g.fill(x + 1, y + 1, x + CHIP - 2, y + CHIP - 2, PAPER_SHADE);
+        g.fill(x, y, x + CHIP - 1, y + CHIP - 1, lit ? ink.lit() : ink.edge());
+        g.fill(x + 1, y + 1, x + CHIP - 2, y + CHIP - 2, ink.shade());
         g.pose().pushPose();
         g.pose().translate(x + 1, y + 1, 0);
         g.pose().scale(0.625f, 0.625f, 1f);
         g.renderItem(new ItemStack(f.icon()), 0, 0);
         g.pose().popPose();
-        long n = all.stream().filter(f.keeps()).count();
+        long n = count(f, all);
         hot.add(x, y, CHIP - 1, CHIP - 1, () -> toggle(f), List.of(f.name(), Component.literal(Long.toString(n)).withStyle(ChatFormatting.GRAY)));
     }
 
-    private static <T> boolean splits(List<T> all, Filter<T> f) {
-        return all.stream().anyMatch(f.keeps()) && !all.stream().allMatch(f.keeps());
-    }
+    private static boolean splits(long kept, List<?> all) { return kept > 0 && kept < all.size(); }
 
     /** Kept by at least one filter of every group that has one on. */
     private boolean passes(T row, List<Filter<T>> filters) {
@@ -146,9 +173,14 @@ public final class ListSearch<T> {
         changed();
     }
 
+    public String typed() { return typed; }
+
     /** Searches for {@code words}, as if they had been typed. */
     public void find(String words) {
-        if (box == null) return;
+        if (box == null) {
+            typed = words;
+            return;
+        }
         on.clear();
         box.setValue(words);
         changed();
@@ -160,7 +192,8 @@ public final class ListSearch<T> {
         changed();
     }
 
-    private void changed() {
+    /** The words or the filters changed. */
+    protected void changed() {
         scrolls.forEach(ListScroll::home);
         reread();
     }
@@ -168,20 +201,20 @@ public final class ListSearch<T> {
     /** The rows' own words changed, so the search reads them again. */
     void reread() { found.clear(); }
 
-    // ---- Input, from the Ledger --------------------------------------------------------------------------------
+    // ---- Input, from the screen it is on --------------------------------------------------------------------------------
 
     /** Whether what is typed goes to the line. */
-    void focus(boolean here) {
+    public void focus(boolean here) {
         if (box != null && box.isFocused() != here) box.setFocused(here);
     }
 
-    boolean charTyped(char ch, int modifiers) { return box != null && box.charTyped(ch, modifiers); }
+    public boolean charTyped(char ch, int modifiers) { return box != null && box.charTyped(ch, modifiers); }
 
     /**
      * Keys go to the line while it is focused, so typing a letter never turns a page or closes the Ledger; Escape empties
      * the line first, and the up and down arrows stay the Ledger's. Control and F focuses it. True when the key was taken.
      */
-    boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (box == null) return false;
         if (!box.isFocused()) {
             if (keyCode != GLFW.GLFW_KEY_F || !Screen.hasControlDown()) return false;
@@ -199,7 +232,7 @@ public final class ListSearch<T> {
         return true;
     }
 
-    boolean scrolled(double mx, double my, double dy) {
+    public boolean scrolled(double mx, double my, double dy) {
         for (ListScroll s : scrolls) if (s.scrolled(mx, my, dy)) return true;
         return false;
     }

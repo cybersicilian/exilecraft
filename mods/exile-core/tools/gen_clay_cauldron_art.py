@@ -76,28 +76,6 @@ def bottom():
     return c.render(RAMPS)
 
 
-def unfired_item():
-    """A grey, unfired pot with a flared rim, drawn like the other unfired_* sprites."""
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    rows = {  # y: (x0, x1) of the silhouette
-        3: (2, 14), 4: (2, 14), 5: (4, 12), 6: (3, 13), 7: (2, 14), 8: (2, 14), 9: (2, 14),
-        10: (2, 14), 11: (3, 13), 12: (3, 13), 13: (4, 12), 14: (5, 11),
-    }
-    for y, (x0, x1) in rows.items():
-        for x in range(x0, x1):
-            light = 3 if x < x0 + 2 else 2 if x < (x0 + x1) // 2 else 1
-            if y in (3, 4):
-                light = 3 if y == 3 else 2
-            if x == x0 or x == x1 - 1 or y == 14:
-                light = 0
-            px(img, x, y, RAW[light])
-    for x in range(4, 12):                # the dark mouth
-        px(img, x, 4, RAW[0])
-    for x in range(3, 13, 2):             # the incised band
-        px(img, x, 9, RAW[1])
-    return img
-
-
 def save(img, rel):
     path = os.path.join(A, "textures", rel + ".png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -185,7 +163,6 @@ save(side(), "block/clay_cauldron_side")
 save(rim_top(), "block/clay_cauldron_rim")
 save(inner(), "block/clay_cauldron_inner")
 save(bottom(), "block/clay_cauldron_bottom")
-save(unfired_item(), "item/unfired_clay_cauldron")
 write("models/block/clay_cauldron.json", model())
 write("models/item/clay_cauldron.json", {"parent": "exile_core:block/clay_cauldron"})
 write("models/item/unfired_clay_cauldron.json",

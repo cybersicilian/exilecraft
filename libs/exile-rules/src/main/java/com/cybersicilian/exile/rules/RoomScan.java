@@ -2,9 +2,12 @@ package com.cybersicilian.exile.rules;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Finds the room on one side of a door by flood fill (design bible: room scanner). A room is enclosed when the
@@ -23,16 +26,44 @@ public final class RoomScan {
         public int volume() { return interior.size(); }
 
         public int windows() { return windowCells.size(); }
+
+        /**
+         * Doors into the room, each once whatever its height: a door cell counts only when the cell below it is not a
+         * door too, so a two-high door is one door (a stacked column of door cells is one opening).
+         */
+        public int doorCount() {
+            Set<Pos> cells = new HashSet<>(doors);
+            int n = 0;
+            for (Pos d : cells) if (!cells.contains(d.offset(0, -1, 0))) n++;
+            return n;
+        }
     }
 
     public record Placed(Pos pos, FurnitureSpec spec) {}
+
+    /** Every floor in the room, one over another: a column counts once for each place in it to stand, and at least once. */
+    private static int floorArea(Set<Pos> interior) {
+        Map<Long, Integer> standing = new HashMap<>();
+        for (Pos p : interior) {
+            boolean floor = !interior.contains(p.offset(0, -1, 0)) && interior.contains(p.offset(0, 1, 0));
+            standing.merge(((long) p.x() << 32) ^ (p.z() & 0xffffffffL), floor ? 1 : 0, Integer::sum);
+        }
+        return standing.values().stream().mapToInt(n -> Math.max(1, n)).sum();
+    }
 
     private static final int[][] DIRS = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
 
     private RoomScan() {}
 
     /** Fills from {@code start} (an open position, usually just inside a door). */
-    public static Room scan(BlockGrid grid, Pos start, int maxVolume) {
+    public static Room scan(BlockGrid grid, Pos start, int maxVolume) { return scan(grid, start, maxVolume, p -> true); }
+
+    /**
+     * As {@link #scan(BlockGrid, Pos, int)}, but the fill stays {@code within} a bound: an open cell outside it is an
+     * opening into the room, listed with its doors, and the fill goes no further. The bound is the sky for "which room
+     * am I in" (an arch, a doorway with no door, an empty window), where a room needn't be sealed to be one.
+     */
+    public static Room scan(BlockGrid grid, Pos start, int maxVolume, Predicate<Pos> within) {
         Set<Pos> seen = new HashSet<>();
         Set<Pos> doors = new HashSet<>();
         Set<Pos> windows = new HashSet<>();
@@ -41,7 +72,7 @@ public final class RoomScan {
         int unworked = 0;
         List<Placed> furniture = new ArrayList<>();
         ArrayDeque<Pos> queue = new ArrayDeque<>();
-        if (grid.kind(start.x(), start.y(), start.z()) != BlockGrid.Kind.OPEN) {
+        if (grid.kind(start.x(), start.y(), start.z()) != BlockGrid.Kind.OPEN || !within.test(start)) {
             return new Room(false, Set.of(), List.of(), List.of(), 0, List.of(), 0, 0, 0);
         }
         queue.add(start);
@@ -57,7 +88,12 @@ public final class RoomScan {
             for (int[] d : DIRS) {
                 Pos n = p.offset(d[0], d[1], d[2]);
                 if (seen.contains(n)) continue;
-                switch (grid.kind(n.x(), n.y(), n.z())) {
+                BlockGrid.Kind kind = grid.kind(n.x(), n.y(), n.z());
+                if ((kind == BlockGrid.Kind.OPEN || kind == BlockGrid.Kind.LIGHT) && !within.test(n)) {
+                    doors.add(n);   // an opening: the fill's bound, not more room
+                    continue;
+                }
+                switch (kind) {
                     case OPEN -> { seen.add(n); queue.add(n); }
                     case DOOR -> doors.add(n);
                     case WINDOW -> windows.add(n);
@@ -72,9 +108,7 @@ public final class RoomScan {
                 }
             }
         }
-        Set<Long> floor = new HashSet<>();
-        for (Pos p : seen) floor.add(((long) p.x() << 32) ^ (p.z() & 0xffffffffL));
         return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
-                floor.size(), scoredWalls.size(), unworked);
+                floorArea(seen), scoredWalls.size(), unworked);
     }
 }

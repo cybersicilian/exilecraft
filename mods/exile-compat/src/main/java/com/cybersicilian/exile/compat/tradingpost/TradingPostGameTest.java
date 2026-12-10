@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.world.MarketHalls;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.Shop;
@@ -108,7 +109,7 @@ public final class TradingPostGameTest {
 
     /** A mock player (a FakePlayer can't open menus) uses the post at {@code at}. */
     private static ServerPlayer use(GameTestHelper helper, BlockPos at, BlockPos stand) {
-        ServerPlayer p = helper.makeMockServerPlayerInLevel();
+        ServerPlayer p = MockPlayers.join(helper, "post_trader");
         p.setData(Purse.COPPER, 10_000L);
         p.moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
         helper.getLevel().getBlockState(at).useWithoutItem(helper.getLevel(), p,
@@ -118,7 +119,7 @@ public final class TradingPostGameTest {
 
     private static void done(GameTestHelper helper, ServerPlayer p) {
         p.closeContainer();
-        helper.getLevel().getServer().getPlayerList().remove(p);
+        MockPlayers.leave(p);
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)

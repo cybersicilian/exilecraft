@@ -21,8 +21,11 @@ public final class RoomTypeRules {
     public static final double HINT_WEIGHT = 3.0;
     /** Open blocks a Market Hall needs: a proper building, about a 7 by 6 floor three blocks high. */
     public static final int MARKET_HALL_MIN_VOLUME = 120;
-    /** Types that score nothing without their fixture: a Town Hall's ledger, a Market Hall's Trading Post. */
-    public static final java.util.Set<RoomType> NEEDS_FIXTURE = java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL);
+    /** Types that score nothing without their fixture: a Town Hall's ledger, a Market Hall's Trading Post, a cell's bars. */
+    public static final java.util.Set<RoomType> NEEDS_FIXTURE =
+            java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL, RoomType.CELL);
+    /** A cell is at most this many open blocks, with a bed and this many iron bars in its walls (one beside an iron door). */
+    public static final int CELL_MAX_VOLUME = 40, CELL_MIN_BARS = 3;
 
     private static final Map<RoomType, Map<String, Double>> FURNITURE = new EnumMap<>(RoomType.class);
     private static final Map<RoomType, Map<String, Double>> WORK = new EnumMap<>(RoomType.class);
@@ -51,6 +54,8 @@ public final class RoomTypeRules {
         // and photographs are the rows the angling, rockhounding and camera furniture fill (#365).
         FURNITURE.put(RoomType.MUSEUM, Map.of("trophy", 2.0, "fish_mount", 2.0, "fossil", 2.0, "photo", 1.0));
         FURNITURE.put(RoomType.TOMB, Map.of("coffin", 2.5, "headstone", 1.0, "candle", 0.5, "lamp", 0.5));
+        // A cell's bars and iron door are walls, not furniture: cell() reads them from the room's materials.
+        FURNITURE.put(RoomType.CELL, Map.of("bed", 4.0, "toilet", 1.0));
         // Fuzs' Trading Post (data/exile_commons/exile/furniture/commons.json). A shop's fittings count as much here as
         // in a shop, so a room with the post always reads as the hall once it is big enough.
         FURNITURE.put(RoomType.MARKET_HALL, Map.of("trading_post", 6.0, "counter", 2.0, "display", 2.5, "register", 3.0,
@@ -103,6 +108,20 @@ public final class RoomTypeRules {
         return coffins >= 2 && walls > 0 && stone * 2 >= walls ? s + 2.0 : 0;
     }
 
+    /**
+     * A cell (docs/crime/watch.md): a small room with a bed and {@link #CELL_MIN_BARS} iron bars in its walls, or an
+     * iron door and one bar. Each bar (up to four) and the iron door add to the bed's score, so it outranks a bedroom.
+     */
+    private static double cell(RoomSummary room, double s) {
+        int bars = room.materials().getOrDefault("iron_bars", 0);
+        boolean ironDoor = room.materials().containsKey("iron_door");
+        boolean barred = bars >= CELL_MIN_BARS || ironDoor && bars >= 1;
+        if (!barred || room.count("bed") == 0 || room.volume() > CELL_MAX_VOLUME) {
+            return 0;
+        }
+        return s + Math.min(bars, 4) * 0.75 + (ironDoor ? 2.0 : 0);
+    }
+
     public static Verdict classify(RoomSummary room) {
         List<Score> scores = new ArrayList<>();
         for (RoomType type : RoomType.values()) {
@@ -139,6 +158,9 @@ public final class RoomTypeRules {
             }
             if (type == RoomType.GRAVE || type == RoomType.TOMB) {
                 s = burial(type, room, s);
+            }
+            if (type == RoomType.CELL) {
+                s = cell(room, s);
             }
             if (type == RoomType.TAVERN && room.count("seat") < 4) {
                 s *= 0.5; // a table and two chairs is a dining nook, not a tavern

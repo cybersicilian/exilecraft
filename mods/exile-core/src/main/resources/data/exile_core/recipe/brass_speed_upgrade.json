@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_speed_upgrade",
+    "count": 1
+  }
+}

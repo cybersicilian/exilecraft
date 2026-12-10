@@ -10,7 +10,7 @@ material's darkest shade, clumpy grain, no gradients). Scalable pieces are small
 - ledger/tab: a cloth index tab, grey, tinted with its chapter's cloth; ledger/slip, slip_on: the paper tabs along the top.
 - ledger/note, note_on: a paper slip pasted to the page; ledger/photo: a paper mount with its four corners.
 - ledger/flourish: the pen stroke under a heading; ledger/hatch: the pen's hatching in a bar; ledger/ribbon: the marker.
-- ledger/chapter/<id>: each chapter's icon; ledger/mark/<kind>: the margin marks of the Diary.
+- ledger/book: the Ledger shut, on the inventory's button; ledger/chapter/<id>: each chapter's icon; ledger/mark/<kind>: the margin marks of the Diary.
 - ledger/pick: the empty mount a Growth card is pasted in. (The Body page's figures are body_plates.py's.)
 - ledger/stain/<id>: what a book picks up (a cup's ring, a blot, a smudge, a pressed fern), faint, at page corners.
 - ledger/star_taken, star_open, star_locked: the pack's diamond star in gold, Resonance and faded parchment.
@@ -471,6 +471,22 @@ iiIi#..#iiii
 }
 
 
+# The book itself, shut: what opens it from the inventory.
+BOOK = """
+.llllllxxl..
+lLLLLLLxXln.
+lLlllllxxln.
+lLllgllxxln.
+lLlgGglxxln.
+lLllgllxxln.
+lLlllllxxln.
+lLLLLLLxxln.
+llllllllll..
+.nnnnnnxxn..
+.......xx...
+"""
+
+
 class Drawn:
     """An icon already drawn elsewhere, as a Sheet's image."""
 
@@ -539,6 +555,7 @@ SPRITES = {
     "ledger/flourish": (lambda: drawn(FLOURISH, PEN), nine({"left": 8, "right": 14, "top": 0, "bottom": 0}, 58, 5)),
     "ledger/hatch": (hatch, {"gui": {"scaling": {"type": "tile", "width": 4, "height": 4}}}),
     "ledger/ribbon": (ribbon, None), "ledger/pick": (pick, None),
+    "ledger/book": (lambda: Drawn(icon(BOOK)), None),
     **{f"ledger/chapter/{k}": ((lambda a=a: Drawn(icon(a))), None) for k, a in CHAPTERS.items()},
     **{f"ledger/mark/{k}": ((lambda a=a: drawn(a, PEN)), None) for k, a in MARKS.items()},
     **{f"ledger/stain/{k}": (fn, None) for k, fn in STAINS.items()},

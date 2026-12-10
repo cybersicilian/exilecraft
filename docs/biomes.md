@@ -46,11 +46,12 @@ guaranteed home for them was the Outlands' amethyst canyon.
 | **Sedgemere** | Wake (0) | Mild, wet river floodplain | Rush beds: rushlights, woven rush | Act 0 cordage and thatch, fishing (#351) | Rush |
 | **Chalk Downs** | Wake (0) | Mild, dry rolling hills | Flint nodules in chalk: the Act 0 knapper's quarry | Knapping, Tinkers' flint parts, whitewash decor | Chalk family |
 | **Hazel Coppice** | Wake (0) | Mild woodland | Coppice stools: withies for wattle, hurdles and baskets | Act 0 building, livestock pens, Construction | Coppice stool |
+| **Grove of Einhar** | Round the Foundry only (0) | Mild woodland | The first gathering where every character wakes: stools thick under oak standards, apple oaks, sheep and pigs | Act 0's first hour; laid by its privileged place, not the climate map ([grove-of-einhar.md](grove-of-einhar.md)) | None |
 | **Blackmoss Fen** | Settling (1 to 2) | Cool, very wet bog | Peat: the slow fuel that cold-smokes food; sphagnum dressings | Smoking and salting (#169), First Aid | Peat, sphagnum |
 | **Heathmoor** | Settling (1 to 2) | Cool, windy upland | Heather honey and granite tors | Bees and genetics, granite masonry | Heather |
 | **Fogwood** | Settling (1 to 2) | Cool, misty coast forest | Wild fungi on fallen trunks | Foraging, alchemy reagents, slugs for terrariums (#314) | Shelf fungus |
 | **Banded Scarps** | Frontier (3 to 4) | Warm, dry stepped cliffs | Rock strata in cross-section, fossil beds | Rockhounding (#315), jasper, shale, limestone | None |
-| **Saltcrust Flats** | Frontier (3 to 4) | Hot, dry salt pans | Bulk rock salt and brine | One salt (#169), chemistry | Salt crust, rock salt |
+| **Saltcrust Flats** | Frontier (3 to 4) | Dry, cool high salt pans | Bulk rock salt and brine | One salt (#169), chemistry | Salt crust, rock salt |
 | **Sinkwater Karst** | Frontier (3 to 4) | Warm, wet limestone jungle | Sinkholes into flooded caves: cave fish, drowned Artificer finds | Fishing (#351), archaeology, Drowned Quarter siting | None |
 | **Stormglass Erg** | Frontier (3 to 4) | Hot, stormy dune sea | Lightning strikes far more often | Crafts & Additions lightning rods (Acts 3 to 4), fulgurite decor | Fulgurite |
 | **Smokewater Hollows** | Hardlands (5 to 6) | Cold, with hot springs | Open water and natural heat in deep winter | Winter fishing, greenhouses with no fuel | None |
@@ -88,9 +89,9 @@ days when cut: wattle walls and hurdle fences for Act 0 pens, and baskets. Deer 
 
 **Built** in Exile Wilderness, like the Wake's, as palette-only biomes (#1654): each has no climate slot of its own and
 appears only where the rings' slot sharing puts it, on the ground of its `like` biome (Blackmoss Fen on swamp ground,
-Heathmoor on windswept hills, Fogwood on taiga, Banded Scarps on badlands, Saltcrust Flats and the Stormglass Erg on
-desert, Sinkwater Karst on jungle, Smokewater Hollows on snowy taiga, Tusk Steppe on snowy plains, Stonewood Barrens on
-wooded badlands). `tools/gen_ring_biomes.py` writes them from one table, each starting from one vanilla biome's feature
+Heathmoor on windswept hills, Fogwood on taiga, Banded Scarps and the Stormglass Erg on savanna plateau, Saltcrust
+Flats and Tusk Steppe on Terralith's steppe, Sinkwater Karst on jungle, Smokewater Hollows on taiga, Stonewood Barrens
+on wooded badlands; why those and not desert or snowy taiga: design call 17). `tools/gen_ring_biomes.py` writes them from one table, each starting from one vanilla biome's feature
 lists. Their ground is an `exile_wilderness:ground_cover` feature, not a surface rule: layers, horizontal strata (the
 Scarps' shale, Create limestone and Quark jasper; the Barrens' terracotta) and dunes (the Erg's, ten blocks high).
 Their landforms reuse the microbiomes' feature: fen pools, granite tors with specimens, fogwood deadfall with banana slugs
@@ -103,8 +104,22 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Sphagnum** is cut: the First Aid bandage it dressed is gone, and moss blocks make the fen's mats.
 - **Rock salt** is Expanded Delight's salt ore under the flats, and the crust's calcite grinds to Exile Core's rock
   salt; **fulgurite** is Immersive Weathering's, made where lightning strikes sand.
-- **Peat, shelf fungus, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's
-  fog distance, come next (#1659 follow-ups); until then mud, moss, calcite and terracotta stand in.
+- **Shelf fungus** is the sulphur shelf (Laetiporus, #1709): an orange bracket on the deadfall's logs, food and an
+  Alchemy reagent, that creeps along dead wood, so a shelf set on a log colonises the logs beside it
+  (`SulphurShelfBlock`; art `tools/textures/designs_fogwood.py`).
+- **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
+  slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
+  mechanisms (#1806). **Salt crust** is built too (#1710).
+- **Petrified wood** is built (#1711): Exile Wilderness's full stone family with a wood grain (the log is the raw
+  member, a pillar; cobbled, polished, bricks, cracked and mossy bricks, tiles, shakes for shingles, pillar, a chiseled
+  fern, Create-style cut, and stairs, slab and wall of four), from the log by 2x2, the stonecutter and the Chipped group
+  (art `tools/textures/designs_petrified.py`, data `blockdata.py`). The Barrens' last feature step stands trunks one to
+  six blocks tall with a **heart** a block or two up, and lays fallen ones (a landform `log`). A heart broken with a pick
+  gives agate's geode nodule half the time (Exile Core rockhounding); Silk Touch gives the plain log, so each rolls
+  once. Opal waits on a rough opal item (#2063). The Erg's extra lightning comes next (#1712).
+- **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
+  starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
+  `client/sky/DenseFog`, #1713). Client only.
 
 ### Settling (Acts 1 to 2)
 
@@ -221,9 +236,13 @@ counts as a place the Lens can tour.
 | **Salt lick** | Grassland and steppe | A pale patch of salty mud, trampled bare | Wild grazers gather there at dawn and dusk; a little salt | Hunting, husbandry (#330), salt (#169) |
 | **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
 | **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
+| **Travertine terraces** (#1783) | Hills, mountain slopes, Sinkwater Karst, Terralith's Yellowstone, Settling outward | Four to six stepped rings of pools in calcite rims, the spring's own pool on top | Warm pools to camp by (the same warmth as a warm spring, over a whole hillside) | Climate (#21), masonry |
+| **Basalt causeway** (#1783) | Beaches and stony shores, every ring | A stand of stepped basalt columns walking out into the sea (the column shape, #1671's) | Basalt on the coast, and a way out over the water | Masonry, fishing |
+| **Flowstone** (#1783) | Caves under limestone, travertine or chalk, y 8 to 90, every ring | Calcite curtains and columns, and pools with cave pearls (dripstone nubs) | Calcite and dripstone; a named cave | Masonry, named geography (#485) |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
-(`world/landform/`), six shapes (cone, bowl, shaft, boulders, log, vents) configured in data. The table in
+(`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in
+`RockShapes`) configured in data. The table in
 `mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
 `exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
 the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
@@ -277,3 +296,27 @@ Kinds of place in both catalogues that we already have, or that break the look: 
 Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule; the Foxfire Hollows below ground are Ian's exception, 2026-11-30). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.
+
+## Woodland mushrooms (#1776)
+
+Chanterelle, oyster, puffball, ink cap, death cap and truffle: threads in woodland soil (the oyster on logs, the truffle
+in a block of earth) that put up caps in their season **where they stand** (`LocalSeasons`) once rain has wetted them,
+and die back when it dries (`Flush` and `Species` in `libs/exile-rules` `mushroom/`, `FlushTest`). Right-click picks the
+caps and leaves the threads; Foraging XP. The puffball and the death cap are both a "White Button". A cap in the main
+hand with paper in the off hand, used on a flat top, lays a spore print; after one local night it shows the colour, and
+the cap lifted from it carries its real name (the death cap prints white, the puffball olive brown). A truffle is dug
+from cracked earth, or rooted up by a pig on a lead (`#exile_wilderness:truffle_hunters`); a wild boar eats its own.
+Code: Exile Wilderness `block/mushroom`; data, models and textures: `mods/exile-wilderness/tools/gen_mushrooms.py`.
+Morels (#1670), mushroom rings (#1671) and shelf fungus (#1709) reuse `WoodlandMushroomBlock`.
+
+## The Barrier Reef (#1782)
+
+The first palette-only sea. Oceans are passed through by the rings, so `RingBiomeSource.seaShares` pools an ocean with
+the palette-only seas whose `slot_sharing.like` row names it (here warm ocean) and gives each ecoregion one of them; the
+sea biomes of #1667 need only their data and a `like` row. `world/reef/BarrierReefFeature` shapes it: a coral crest two
+blocks under the surface, a sandy lagoon behind, the sea's own floor before it as the drop-off (`ReefProfile`,
+`ReefProfileTest`). Sea fans, sea urchins (they prick; broken open they give roe) and sea anemones stand on the crest. An
+anemone keeps a clownfish (vanilla's tropical fish in that pattern) and takes another in time. Shears or Silk Touch take
+the block itself, to dress a tank. Tide pools (`TidePoolFeature`) lie on level beaches and stony shores: an urchin or an
+anemone, and a small fish to bucket home. Tidal Flats (#1667) owns clams. Data: `mods/exile-wilderness/tools/gen_reef.py`;
+tour `mods/exile-lens/tours/barrier-reef.json`.

@@ -29,7 +29,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "wildernature:thick_leather",
+          "name": "minecraft:leather",
           "type": "minecraft:item",
           "weight": 10
         },

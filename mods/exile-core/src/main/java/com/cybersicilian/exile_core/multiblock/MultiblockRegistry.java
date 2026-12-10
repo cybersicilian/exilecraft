@@ -20,10 +20,15 @@ public final class MultiblockRegistry {
 
     public static void init(IEventBus modBus) {
         ExileServices.installMultiblocks(MultiblockService.INSTANCE);
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(MultiblockTable.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(MultiblockTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable.INSTANCE);
+        });
         NeoForge.EVENT_BUS.register(new MultiblockWatcher());
         StorehouseRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.factory.FactoryRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.form.FormRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.upgrade.UpgradeBlocks.init(modBus);   // #2404
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(StorehouseGameTest.class));
     }
 }

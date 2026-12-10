@@ -1,6 +1,7 @@
 {
   "skill": "smithing",
   "area": "make",
+  "importance": 1,
   "trained_by": "forging, and casting at the smeltery",
   "stations": "Forge",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "smithing.quality",
       "at99": 2,
-      "text": "quality grades on forged parts"
+      "text": "quality grades on forged parts",
+      "kind": "custom"
     },
     {
       "stat": "smithing.heat_retention",
-      "at99": 0.25,
-      "text": "forge heat retention"
+      "at99": 0.3,
+      "text": "forge heat retention",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -55,34 +58,60 @@
       "name": "Bladesmith",
       "nodes": [
         {
+          "id": "spark_test",
+          "name": "Spark Test",
+          "text": "grind a scrap of metal and its sparks tell you what it is",
+          "level": 5,
+          "needs": "a grinder and a scrap of metal",
+          "how": "Grind a scrap of metal to learn what it is."
+        },
+        {
+          "id": "draw_out",
+          "name": "Draw Out",
+          "text": "hammer a bar out long and a blade or part takes less metal",
+          "level": 10,
+          "needs": "a hammer and an anvil",
+          "how": "Works by itself: a part of two ingots or more takes one ingot fewer on the anvil."
+        },
+        {
           "id": "forge_welding",
           "name": "Forge Welding",
           "text": "weld two metals into one part, such as a steel edge on an iron body",
-          "level": 15
+          "level": 15,
+          "needs": "a forge and an anvil",
+          "how": "Weld two metals into one part at the anvil."
         },
         {
           "id": "edge_sense",
           "name": "Edge Sense",
           "text": "the shaping game shows its sweet spot",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: while you draw metal out on the anvil, a spark marks the pixel your best next blow lands on."
         },
         {
           "id": "damascus",
           "name": "Damascus",
           "text": "folding can add a trait",
-          "level": 50
+          "level": 40,
+          "needs": "a forge and an anvil",
+          "how": "Works by itself: a part you fold on the anvil (a second metal laid on before the first blow) carries its fold's trait onto the tool."
         },
         {
           "id": "differential_hardening",
           "name": "Differential Hardening",
           "text": "harden only the edge, and the part gains a second trait",
-          "level": 70
+          "level": 65,
+          "needs": "a forge, an anvil and water",
+          "how": "Quench only the edge: a straw-hard quench never cracks the part."
         },
         {
           "id": "maker_s_mark",
           "name": "Maker's Mark",
           "text": "sign your work; marked gear can be traced and called back to you",
-          "level": 90
+          "level": 90,
+          "needs": "a stamp or hammer",
+          "how": "Sign a piece you made; marked gear can be traced back to you."
         }
       ]
     },
@@ -91,34 +120,60 @@
       "name": "Armourer",
       "nodes": [
         {
+          "id": "ringmaker",
+          "name": "Ringmaker",
+          "text": "coil scrap wire into rings and knit mail from them",
+          "level": 5,
+          "needs": "scrap wire",
+          "how": "Coil scrap wire into rings and knit mail from them."
+        },
+        {
+          "id": "padding",
+          "name": "Padding",
+          "text": "line armour with wool and it keeps the cold out",
+          "level": 10,
+          "needs": "wool and a piece of armour",
+          "how": "Right-click wool onto a piece of armour in your pack to line it; a lined piece resists the cold."
+        },
+        {
           "id": "field_rivets",
           "name": "Field Rivets",
           "text": "repair armour in the field with rivets",
-          "level": 15
+          "level": 15,
+          "needs": "armour and rivets",
+          "how": "Right-click damaged armour with rivets to repair it away from a bench."
         },
         {
           "id": "articulation",
           "name": "Articulation",
           "text": "armour joints that never block parkour moves",
-          "level": 30
+          "level": 25,
+          "needs": "armour",
+          "how": "Works by itself: your armour joints don't block parkour moves."
         },
         {
           "id": "layering",
           "name": "Layering",
           "text": "mail under plate stacks protection",
-          "level": 50
+          "level": 40,
+          "needs": "mail under plate",
+          "how": "Wear mail under plate for stacked protection."
         },
         {
           "id": "tempered_shell",
           "name": "Tempered Shell",
           "text": "tempered armour resists armour break",
-          "level": 70
+          "level": 65,
+          "needs": "tempered armour",
+          "how": "Works by itself: tempered armour you wear resists armour break."
         },
         {
           "id": "bulwark",
           "name": "Bulwark",
           "text": "armour you make gets one more modifier slot",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: armour you put together on the bench gets one more upgrade slot."
         }
       ]
     },
@@ -127,34 +182,60 @@
       "name": "Founder",
       "nodes": [
         {
+          "id": "hand_crucible",
+          "name": "Hand Crucible",
+          "text": "melt a nugget's worth of metal over a campfire for small castings: rings, pins, buttons",
+          "level": 5,
+          "needs": "a fired crucible over a fire and metal to melt",
+          "how": "Works by itself: metal you put in a crucible over a fire melts twice as fast."
+        },
+        {
+          "id": "remelt",
+          "name": "Remelt",
+          "text": "a flawed casting melts back down with nothing lost",
+          "level": 10,
+          "needs": "a flawed casting and a forge",
+          "how": "Melt a flawed casting back down for all its metal."
+        },
+        {
           "id": "lost_wax_casting",
           "name": "Lost-Wax Casting",
           "text": "cast intricate parts like gears and filigree in one pour",
-          "level": 15
+          "level": 15,
+          "needs": "wax, a mould and a forge",
+          "how": "Cast intricate parts like gears in a single pour."
         },
         {
           "id": "alloy_lore",
           "name": "Alloy Lore",
           "text": "wider tolerance on alloy ratios",
-          "level": 30
+          "level": 25,
+          "needs": "a forge",
+          "how": "Works by itself: alloy mixes forgive a wider ratio."
         },
         {
           "id": "twin_cast",
           "name": "Twin Cast",
           "text": "cast two parts at once",
-          "level": 50
+          "level": 40,
+          "needs": "a mould and a crucible",
+          "how": "Pour a crucible holding twice a mould's metal: it casts two parts at once."
         },
         {
           "id": "slag_glass",
           "name": "Slag Glass",
           "text": "turn slag into glass and building blocks",
-          "level": 70
+          "level": 65,
+          "needs": "slag and a forge",
+          "how": "Smelt slag into glass and building blocks."
         },
         {
           "id": "bell_founding",
           "name": "Bell Founding",
           "text": "cast bells, cannon and parts too large for any mould",
-          "level": 90
+          "level": 90,
+          "needs": "a large mould pit",
+          "how": "Cast bells and cannon too large for any mould."
         }
       ]
     }

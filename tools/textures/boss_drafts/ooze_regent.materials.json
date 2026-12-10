@@ -1,0 +1,201 @@
+{
+ "gel": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered"
+  ],
+  "cracks": "none",
+  "shell": "body"
+ },
+ "bubbles": {
+  "material": "glass",
+  "finish": [
+   "gel"
+  ],
+  "cracks": "none"
+ },
+ "septum": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ },
+ "nucleus": {
+  "material": "sky_slime",
+  "finish": [
+   "dense",
+   "lightning"
+  ]
+ },
+ "crown": {
+  "material": "sky_slime",
+  "finish": [
+   "frost",
+   "worn"
+  ]
+ },
+ "pod_1": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered"
+  ],
+  "cracks": "none",
+  "shell": "pod"
+ },
+ "pod_bulb": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none",
+  "shell": "pod"
+ },
+ "pick": {
+  "material": "wood",
+  "cracks": "none"
+ },
+ "pick_head": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ],
+  "cracks": "none"
+ },
+ "anvil": {
+  "material": "cast_iron",
+  "finish": [
+   "rust"
+  ],
+  "cracks": "none"
+ },
+ "femur": {
+  "material": "bone",
+  "cracks": "none"
+ },
+ "skull": {
+  "material": "bone",
+  "cracks": "none"
+ },
+ "skull_eyes": {
+  "material": "ink",
+  "cracks": "none"
+ },
+ "body": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered"
+  ],
+  "cracks": "none",
+  "shell": "body"
+ },
+ "knot": {
+  "material": "sky_slime",
+  "finish": [
+   "dense",
+   "lightning"
+  ]
+ },
+ "crystal": {
+  "material": "sky_slime",
+  "finish": [
+   "frost",
+   "worn"
+  ]
+ },
+ "eyes": {
+  "material": "ink"
+ },
+ "rind_front": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none",
+  "on": "body"
+ },
+ "drip_front1_bead": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ },
+ "drip_front2_bead": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ },
+ "rind_back": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none",
+  "on": "body"
+ },
+ "drip_back1_bead": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ },
+ "rind_left": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none",
+  "on": "body"
+ },
+ "drip_left1_bead": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ },
+ "rind_right": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none",
+  "on": "body"
+ },
+ "drip_right1_bead": {
+  "material": "sky_slime",
+  "finish": [
+   "gel",
+   "layered",
+   "dense"
+  ],
+  "cracks": "none"
+ }
+}

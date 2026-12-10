@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:olive_planks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_wilderness:olive_boat"
+  }
+}

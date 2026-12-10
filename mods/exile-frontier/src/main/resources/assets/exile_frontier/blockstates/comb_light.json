@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "covered=false": {
+      "model": "exile_frontier:block/comb_light"
+    },
+    "covered=true": {
+      "model": "exile_frontier:block/comb_light_covered"
+    }
+  }
+}

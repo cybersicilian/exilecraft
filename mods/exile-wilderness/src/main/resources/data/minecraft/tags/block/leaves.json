@@ -1,6 +1,74 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_leaves"
+    "exile_wilderness:redwood_leaves",
+    {
+      "id": "exile_wilderness:apricot_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:breadfruit_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:candlenut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gooseberry_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:grapefruit_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:guava_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:jackfruit_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:lime_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:nutmeg_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:olive_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:papaya_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:pawpaw_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:plum_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:rambutan_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:soursop_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:starfruit_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:tamarind_leaves",
+      "required": false
+    }
   ]
 }

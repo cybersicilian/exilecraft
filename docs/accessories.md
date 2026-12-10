@@ -15,6 +15,21 @@ to add to it.
 | Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
 | Bullets (`bullets`) | rounds, drawn by guns | 1, growing to 3 |
 | Shield (`shield`) | any item that blocks as a shield; raised as if held (below) | 1 |
+| Ore bag (`ore_bag`) | ore and raw ore only (`#curios:ore_bag`) | 0; perks open it (Exploration's Core Samples: 1) |
+| Hod (`hod`) | building blocks only (`#curios:hod`: planks, logs, stone, bricks, glass, slabs, stairs, walls...) | 0; perks open it (Construction's Rubble Fill and Dry Stone: 1 each) |
+
+**Single-kind slots (#265).** The ore bag and the hod are carried slots outside the bag that take one kind of thing.
+A perk opens them by a grant in its skill table, `"grants": {"kind_slot.<slot>": n}`; a player has as many as their
+perks grant, up to a row (exile-rules `SingleKind`). Each slot type is size 0 in `data/exile_core/curios/slots/`, given
+to players by `entities/kind_slots.json`, and takes only its `#curios:<slot>` tag. Picked-up items top up a kind slot
+already holding the same item, as the ammo slots do; an empty one never fills itself. A new kind is its slot file, tag,
+lang line and grants, plus its name in `SingleKind.SLOTS` (the only-these list below). Code: Exile Core
+`inventory/KindSlots`, `compat/curios/CuriosKindSlots`.
+The hod's tag (#2803) also takes Chipped's looks of every building block it takes (`#chipped:<group>`), the pack's
+own Chipped groups (`#chipped:exile/stone/*`, paths, pavings, concrete), and the pack mods' stones, which each mod adds
+in its own `data/curios/tags/item/hod.json` (exile_frontier's Foundry and forge stone, exile_wilderness's chalk and
+petrified wood). A new stone group adds its line there. Shift-click from the bag puts a stack in an open kind slot
+that takes it, before the bag's other rows, and back out again (`ExileInventoryMenu.equip`).
 
 Coins are not a slot: they live in the purse beside the slots.
 
@@ -93,6 +108,14 @@ Hook (vanilla XP), Pickaxe Heater (skips ore processing). Terra Curio (LGPL) add
 its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut and its workshop combinations made on the
 stump (`accessories.csv`, `docs/progression/design-calls-sweep-1130.md`, #1296, #1298). The pack's other mods add about 120 more (Botania, Ars, Iron's,
 Neo Vitae, Twilight, ParCool, Create).
+
+**Names (#2181).** No accessory carries a Terraria name (Ian, 2026-12-04: verbs and shapes, never names). Our
+combinations and the kept Terra Curio items are renamed for what they do in our world (the GPS is the Dead-Reckoning
+Fob, the PDA the Artificer's Codex, the Paladin's Shield the Crownguard Shield, the Star Cloak the Starfall Mantle),
+and so are the seven names Artifacts borrowed from Terraria (the Cloud in a Bottle is the Bottled Gust). Generic names
+(lucky horseshoe, stopwatch, metal detector) stay. `tools/lang/terraria_names.py` holds the table and writes Core's
+`assets/terra_curio/` and `assets/artifacts/` lang (Core loads after both); `--check` fails on any Terraria name in
+the repository's lang files.
 
 ## Known limits
 

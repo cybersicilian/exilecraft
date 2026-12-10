@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:carillon_crossbow",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    {
+      "item": "exile_frontier:bell_shard"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ]
+}

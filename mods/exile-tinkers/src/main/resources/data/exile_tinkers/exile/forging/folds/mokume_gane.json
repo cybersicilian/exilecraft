@@ -1,0 +1,7 @@
+{
+  "metal": "exile_tinkers:copper",
+  "with": [
+    "c:ingots/silver",
+    "c:ingots/gold"
+  ]
+}

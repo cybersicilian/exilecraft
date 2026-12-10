@@ -1,5 +1,5 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
-undergarden,undergarden:*,Undergarden blocks (anything not listed),block,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,keep,none,,catch-all
+undergarden,undergarden:*,Undergarden blocks (anything not listed),block,4,"the Undergarden: down the Descent (exile_frontier, Act 4)",,,,keep,none,,catch-all
 undergarden,undergarden:*grongle*,Grongle wood set,block,4,felled in the Undergarden; pieces at the carpentry bench,exile:carpentry_bench,construction,28,keep,none,,decor (rule 6)
 undergarden,undergarden:*smogstem*,Smogstem wood set,block,4,felled in the Undergarden; pieces at the carpentry bench,exile:carpentry_bench,construction,28,keep,none,,decor (rule 6)
 undergarden,undergarden:*wigglewood*,Wigglewood wood set,block,4,felled in the Undergarden; pieces at the carpentry bench,exile:carpentry_bench,construction,28,keep,none,,decor (rule 6)
@@ -11,7 +11,7 @@ undergarden,undergarden:*dreadrock*,Dreadrock palette,block,4,dreadrock spires; 
 undergarden,undergarden:*_ore,Undergarden ores,block,4,mined in the Undergarden,,mining,28,keep,none,,"Undergarden-only, so exile-ores stays the one Overworld ore table; coal, iron and gold ores drop vanilla's"
 undergarden,undergarden:*diamond_ore,Undergarden diamond ores,block,4,not generated: diamond is an Act 6 material,,,,worldgen,datapack,,placed_feature undergarden:diamond_ore places none
 undergarden,undergarden:forgotten_block,Block of Forgotten Metal,block,5,nine forgotten ingots,,,,keep,none,,storage
-undergarden,undergarden:undergarden_portal,Undergarden Portal,block,4,made by the Catalyst,,,,hide,datapack,,technical block
+undergarden,undergarden:undergarden_portal,Undergarden Portal,block,4,the Descent (no portal is lit),,,,hide,datapack,,technical block
 undergarden,undergarden:carved_gloomgourd,Carved Gloomgourd,block,4,carve a gloomgourd,,,,keep,none,,"on a body of blocks it builds a Minion, a turret ally"
 undergarden,undergarden:ancient_chestplate,Ancient Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 undergarden,undergarden:ancient_helmet,Ancient Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
@@ -80,10 +80,10 @@ undergarden,undergarden:utherium_leggings,Utherium Leggings,item,-,removed: all 
 undergarden,undergarden:utherium_pickaxe,Utherium Pickaxe,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Exile Tinkers material exile_tinkers:utherium, trait Rotbane (extra damage to #undergarden:rotspawn); recipe off, out of every loot table"
 undergarden,undergarden:utherium_shovel,Utherium Shovel,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Exile Tinkers material exile_tinkers:utherium, trait Rotbane (extra damage to #undergarden:rotspawn); recipe off, out of every loot table"
 undergarden,undergarden:utherium_sword,Utherium Sword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Exile Tinkers material exile_tinkers:utherium, trait Rotbane (extra damage to #undergarden:rotspawn); recipe off, out of every loot table"
-undergarden,undergarden:catalyst,Catalyst,item,4,"steel, an ender pearl and stone, at the workbench",,,,recipe,datapack,,the key: lights a deepslate- or depthrock-brick frame (the gate); copper in its recipe became steel
-undergarden,undergarden:crumbling_catalyst,Crumbling Catalyst,item,5,"cloggrum, depthrock and a forgotten nugget",,,,keep,none,,a breakable Catalyst made below: a second way home
+undergarden,undergarden:catalyst,Catalyst,item,-,Cut: see replaced_by,,,,cut,datapack,the Descent (exile_frontier),was the key that lit the portal frame; the Descent now lands in the Undergarden (#1573) and NetherPortalLockout makes the Catalyst do nothing on a block (#1593)
+undergarden,undergarden:crumbling_catalyst,Crumbling Catalyst,item,-,Cut: see replaced_by,,,,cut,datapack,the Descent (exile_frontier),"was the way home from below; the Descent's gates and the Undergarden's floor are the roads now (#1573, #1574)"
 undergarden,undergarden:raw_cloggrum,Raw Cloggrum,item,4,cloggrum ore,,,,keep,none,,"smelts to cloggrum: Undergarden building metal (bars, tiles, lanterns, bucket)"
-undergarden,undergarden:cloggrum_ingot,Cloggrum Ingot,item,4,smelt raw cloggrum,,,,keep,none,,building metal and the Crumbling Catalyst; not a Tinkers tier (design call 2)
+undergarden,undergarden:cloggrum_ingot,Cloggrum Ingot,item,4,smelt raw cloggrum,,,,keep,none,,building metal; not a Tinkers tier (design call 2)
 undergarden,undergarden:cloggrum_nugget,Cloggrum Nugget,item,4,cloggrum,,,,keep,none,,
 undergarden,undergarden:raw_froststeel,Raw Froststeel,item,4,froststeel ore in shiverstone (Frostfields),,,,keep,none,,
 undergarden,undergarden:froststeel_ingot,Froststeel Ingot,item,4,smelt raw froststeel,,,,keep,none,,Exile Tinkers material exile_tinkers:froststeel: Shatter (#616)
@@ -97,7 +97,7 @@ undergarden,undergarden:rogdorium_block,Block of Rogdorium,block,4,nine rogdoriu
 undergarden,undergarden:utherium_block,Block of Utherium,block,4,nine utherium crystals,,,,keep,none,,the corrupting catalyst under a mana pool (was the infuser's utherium slot)
 undergarden,undergarden:rogdorium_nugget,Rogdorium Nugget,item,4,rogdorium,,,,keep,none,,
 undergarden,undergarden:forgotten_nugget,Forgotten Nugget,item,5,the Forgotten and the Forgotten Guardian,,,,keep,none,,nine make a forgotten ingot
-undergarden,undergarden:forgotten_ingot,Forgotten Ingot,item,5,the Forgotten Guardian; nine forgotten nuggets,,,,keep,none,,"the Undergarden's core: Exile Tinkers material exile_tinkers:forgotten, Homeground (#616); the Crumbling Catalyst"
+undergarden,undergarden:forgotten_ingot,Forgotten Ingot,item,5,the Forgotten Guardian; nine forgotten nuggets,,,,keep,none,,"the Undergarden's core: Exile Tinkers material exile_tinkers:forgotten, Homeground (#616)"
 undergarden,undergarden:brute_tusk,Brute Tusk,item,4,Brutes,,,,keep,none,,bone meal; Tinkers material candidate
 undergarden,undergarden:goo_ball,Scintling Goo Ball,item,4,Scintling trails,,,,keep,none,,"throwable; goo blocks, leads, sticky pistons"
 undergarden,undergarden:twistytwig,Twistytwig,item,4,wigglewood,,,,keep,none,,"leads, scaffolding, blisterbombs"
@@ -139,38 +139,40 @@ undergarden,undergarden:veiled_stew,Veiled Stew,item,4,Undergarden plants and ga
 undergarden,undergarden:slop_bowl,Slop Bowl,item,4,Undergarden plants and game,,,,keep,none,,food row
 undergarden,undergarden:*_spawn_egg,Undergarden spawn eggs,item,0,creative only,,,,hide,datapack,,
 undergarden,undergarden:*_boat,Undergarden boats,item,4,Undergarden planks,,,,keep,none,,transport on its seas
+undergarden,undergarden:ancient_root_boat,Ancient Root Boat,item,5,Undergarden planks,,,,keep,none,,Split from undergarden:*_boat: its materials open at Act 5 (#2512)
 undergarden,undergarden:*_chest_boat,Undergarden boats,item,4,Undergarden planks,,,,keep,none,,transport on its seas
+undergarden,undergarden:ancient_root_chest_boat,Ancient Root Boat with Chest,item,5,Undergarden planks,,,,keep,none,,Split from undergarden:*_chest_boat: its materials open at Act 5 (#2512)
 undergarden,enchantment:undergarden:longevity,Longevity,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),
 undergarden,enchantment:undergarden:ricochet,Ricochet,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),
 undergarden,enchantment:undergarden:self_sling,Self Sling,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),
-undergarden,mob:undergarden:rotling,Rotling,mob,4,everywhere but the Frostfields' heart; level band 28-36,,,,loot,datapack,,rotspawn; bestiary page in Exile Core
-undergarden,mob:undergarden:rotwalker,Rotwalker,mob,4,everywhere; level band 28-36,,,,loot,datapack,,rotspawn; bestiary page in Exile Core
-undergarden,mob:undergarden:rotbelcher,Rotbelcher,mob,4,everywhere; level band 28-36,,,,loot,datapack,,rotspawn; spits; bestiary page in Exile Core
-undergarden,mob:undergarden:rotbeast,Rotbeast,mob,4,"the depths, infected depths and smog spires; level band 28-36",,,,loot,datapack,,rotspawn; the heaviest of them; bestiary page in Exile Core
-undergarden,mob:undergarden:brute,Brute,mob,4,forests and fields; level band 28-36,,,,loot,datapack,,neutral until hit; drops tusks; bestiary page in Exile Core
-undergarden,mob:undergarden:dweller,Dweller,mob,4,forests and smog spires; level band 28-36,,,,loot,datapack,,rideable; steered with an underbean on a stick; bestiary page in Exile Core
-undergarden,mob:undergarden:greater_dweller,Greater Dweller,mob,4,the depths; level band 28-36,,,,loot,datapack,,rideable; bestiary page in Exile Core
-undergarden,mob:undergarden:gloomper,Gloomper,mob,4,forests and bogs; level band 28-36,,,,loot,datapack,,food; bestiary page in Exile Core
-undergarden,mob:undergarden:gwib,Gwib,mob,4,the ancient and icy seas; level band 28-36,,,,loot,datapack,,"hostile in water; drops raw gwibling, 1 to 3, cooked if it dies burning (it dropped nothing: undergarden:entities/gwib, #1403); bestiary page in Exile Core"
-undergarden,mob:undergarden:gwibling,Gwibling,mob,4,the ancient and icy seas; level band 28-36,,,,loot,datapack,,food; bucketable; bestiary page in Exile Core
-undergarden,mob:undergarden:mog,Mog,mob,4,forests and fields; level band 28-36,,,,loot,datapack,,mogmoss; bestiary page in Exile Core
-undergarden,mob:undergarden:smog_mog,S'Mog,mob,4,smog spires and the barren abyss; level band 28-36,,,,loot,datapack,,blue mogmoss; bestiary page in Exile Core
-undergarden,mob:undergarden:muncher,Muncher,mob,4,everywhere; level band 28-36,,,,loot,datapack,,bestiary page in Exile Core
-undergarden,mob:undergarden:nargoyle,Nargoyle,mob,4,everywhere; level band 28-36,,,,loot,datapack,,"drops leather, 0 to 2, as the dweller and gloomper do (it dropped nothing: undergarden:entities/nargoyle, #1403); bestiary page in Exile Core"
-undergarden,mob:undergarden:scintling,Scintling,mob,4,"forests, bogs and seas; level band 28-36",,,,loot,datapack,,leaves goo; bestiary page in Exile Core
-undergarden,mob:undergarden:sploogie,Sploogie,mob,4,everywhere; level band 28-36,,,,loot,datapack,,bestiary page in Exile Core
-undergarden,mob:undergarden:stoneborn,Stoneborn,mob,4,forests and fields; level band 28-36,,,,loot,datapack,,"trades in regalium (#617, the mechanic row below); bestiary page in Exile Core"
-undergarden,mob:undergarden:denizen,Denizen,mob,4,the depths; Denizen camps; level band 28-36,,,,loot,datapack,,"camp chests, masks, totems; bestiary page in Exile Core"
-undergarden,mob:undergarden:minion,Forgotten Minion,mob,4,built by players from a carved gloomgourd; level band 28-36,,,,keep,none,,a turret ally; bestiary page in Exile Core
-undergarden,mob:undergarden:mysterious_pot,Mysterious Pot,mob,5,the catacombs; level band 36-45,,,,loot,datapack,,a pot that is not one; bestiary page in Exile Core
-undergarden,mob:undergarden:forgotten,Forgotten,mob,5,the catacombs; level band 36-45,,,,loot,datapack,,drops forgotten nuggets; bestiary page in Exile Core
-undergarden,mob:undergarden:forgotten_guardian,Forgotten Guardian,miniboss,5,the catacombs; level band 36-45,,,,loot,datapack,,drops the forgotten ingot: the Undergarden's core; bestiary page in Exile Core
-undergarden,dimension:undergarden:undergarden,The Undergarden,dimension,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,gate,datapack,,"the deep layer below the deep mine (#331, #321); small beside the Reaches. Its catacombs are Act 5"
+undergarden,mob:undergarden:rotling,Rotling,mob,4,everywhere but the Frostfields' heart; level band 280-360,,,,loot,datapack,,rotspawn; bestiary page in Exile Core
+undergarden,mob:undergarden:rotwalker,Rotwalker,mob,4,everywhere; level band 280-360,,,,loot,datapack,,rotspawn; bestiary page in Exile Core
+undergarden,mob:undergarden:rotbelcher,Rotbelcher,mob,4,everywhere; level band 280-360,,,,loot,datapack,,rotspawn; spits; bestiary page in Exile Core
+undergarden,mob:undergarden:rotbeast,Rotbeast,mob,4,"the depths, infected depths and smog spires; level band 280-360",,,,loot,datapack,,rotspawn; the heaviest of them; bestiary page in Exile Core
+undergarden,mob:undergarden:brute,Brute,mob,4,forests and fields; level band 280-360,,,,loot,datapack,,neutral until hit; drops tusks; bestiary page in Exile Core
+undergarden,mob:undergarden:dweller,Dweller,mob,4,forests and smog spires; level band 280-360,,,,loot,datapack,,rideable; steered with an underbean on a stick; bestiary page in Exile Core
+undergarden,mob:undergarden:greater_dweller,Greater Dweller,mob,4,the depths; level band 280-360,,,,loot,datapack,,rideable; bestiary page in Exile Core
+undergarden,mob:undergarden:gloomper,Gloomper,mob,4,forests and bogs; level band 280-360,,,,loot,datapack,,food; bestiary page in Exile Core
+undergarden,mob:undergarden:gwib,Gwib,mob,4,the ancient and icy seas; level band 280-360,,,,loot,datapack,,"hostile in water; drops raw gwibling, 1 to 3, cooked if it dies burning (it dropped nothing: undergarden:entities/gwib, #1403); bestiary page in Exile Core"
+undergarden,mob:undergarden:gwibling,Gwibling,mob,4,the ancient and icy seas; level band 280-360,,,,loot,datapack,,food; bucketable; bestiary page in Exile Core
+undergarden,mob:undergarden:mog,Mog,mob,4,forests and fields; level band 280-360,,,,loot,datapack,,mogmoss; bestiary page in Exile Core
+undergarden,mob:undergarden:smog_mog,S'Mog,mob,4,smog spires and the barren abyss; level band 280-360,,,,loot,datapack,,blue mogmoss; bestiary page in Exile Core
+undergarden,mob:undergarden:muncher,Muncher,mob,4,everywhere; level band 280-360,,,,loot,datapack,,bestiary page in Exile Core
+undergarden,mob:undergarden:nargoyle,Nargoyle,mob,4,everywhere; level band 280-360,,,,loot,datapack,,"drops leather, 0 to 2, as the dweller and gloomper do (it dropped nothing: undergarden:entities/nargoyle, #1403); bestiary page in Exile Core"
+undergarden,mob:undergarden:scintling,Scintling,mob,4,"forests, bogs and seas; level band 280-360",,,,loot,datapack,,leaves goo; bestiary page in Exile Core
+undergarden,mob:undergarden:sploogie,Sploogie,mob,4,everywhere; level band 280-360,,,,loot,datapack,,bestiary page in Exile Core
+undergarden,mob:undergarden:stoneborn,Stoneborn,mob,4,forests and fields; level band 280-360,,,,loot,datapack,,"trades in regalium (#617, the mechanic row below); bestiary page in Exile Core"
+undergarden,mob:undergarden:denizen,Denizen,mob,4,the depths; Denizen camps; level band 280-360,,,,loot,datapack,,"camp chests, masks, totems; bestiary page in Exile Core"
+undergarden,mob:undergarden:minion,Forgotten Minion,mob,4,built by players from a carved gloomgourd; level band 280-360,,,,keep,none,,a turret ally; bestiary page in Exile Core
+undergarden,mob:undergarden:mysterious_pot,Mysterious Pot,mob,5,the catacombs; level band 360-450,,,,loot,datapack,,a pot that is not one; bestiary page in Exile Core
+undergarden,mob:undergarden:forgotten,Forgotten,mob,5,the catacombs; level band 360-450,,,,loot,datapack,,drops forgotten nuggets; bestiary page in Exile Core
+undergarden,mob:undergarden:forgotten_guardian,Forgotten Guardian,miniboss,5,the catacombs; level band 360-450,,,,loot,datapack,,drops the forgotten ingot: the Undergarden's core; bestiary page in Exile Core
+undergarden,dimension:undergarden:undergarden,The Undergarden,dimension,4,"the Undergarden: down the Descent (exile_frontier, Act 4)",,,,gate,datapack,,"the deep layer below the deep mine (#331, #321); small beside the Reaches. Its catacombs are Act 5"
 undergarden,structure:undergarden:catacombs,Catacombs,structure,5,the Undergarden's catacombs (Act 5),,,,loot,datapack,,
 undergarden,structure:undergarden:forgotten_vestige,Forgotten Vestige,structure,5,the Undergarden's catacombs (Act 5),,,,keep,none,,
-undergarden,structure:undergarden:denizen_camp,Denizen Camp,structure,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,loot,datapack,,
-undergarden,structure:undergarden:depleted_mine,Depleted Mine,structure,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,loot,datapack,,
-undergarden,mechanic:undergarden:portal_frame,The Undergarden portal frame,mechanic,4,"deepslate or depthrock masonry (undergarden:portal_frame_blocks, replaced)",,,,gate,datapack,,stone bricks no longer work: the portal is built at the bottom of the deep mine
+undergarden,structure:undergarden:denizen_camp,Denizen Camp,structure,4,"the Undergarden: down the Descent (exile_frontier, Act 4)",,,,loot,datapack,,
+undergarden,structure:undergarden:depleted_mine,Depleted Mine,structure,4,"the Undergarden: down the Descent (exile_frontier, Act 4)",,,,loot,datapack,,
+undergarden,mechanic:undergarden:portal_frame,The Undergarden portal frame,mechanic,-,Cut: superseded by the Descent,,,,cut,datapack,the Descent (exile_frontier),superseded by #1573: no portal is built; the pack's portal_frame_blocks override is moot
 undergarden,mechanic:undergarden:infusing,Infusing (purifying and corrupting),mechanic,4,a mana pool over a rogdorium or utherium block,,,,merge,datapack,botania:mana_pool,"the infuser's four recipes, as botania:mana_infusion with a catalyst"
 undergarden,mechanic:undergarden:spawn_gear,Forgotten and Denizen spawn gear,mechanic,5,"Forgotten: steel-on-bone Tinkers pickaxe, broad axe, sword or hand axe and steel plate armour; Denizens: wooden Tinkers sword, hand axe or stone-tipped javelin",,,,merge,datapack,Tinkers mob equipment (undergarden/tinkering/mob_equipment),"was ancient armour, cloggrum and forgotten weapons, vanilla wooden tools and the spear; Denizens throw the javelin through Exile Compat's DenizenSpears mixins; forgotten metal heads once #616 lands"
 undergarden,mechanic:undergarden:held_gear_drops,Cut gear in Undergarden mobs' drops,mechanic,-,"any cut gear a mob still holds (spawned before the swap, or by a spawner that skips it)",,,,cut,datapack,Exile Frontier CutDrops (#exile_frontier:cut_from_drops/undergarden),

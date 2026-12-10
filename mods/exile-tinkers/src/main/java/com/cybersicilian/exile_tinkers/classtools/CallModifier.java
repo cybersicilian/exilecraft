@@ -39,7 +39,7 @@ public final class CallModifier extends NoLevelsModifier implements GeneralInter
             return InteractionResult.PASS;
         }
         if (!player.level().isClientSide) {
-            Earshot.play(player, RANGE, MobEffects.DAMAGE_BOOST, RALLY_TICKS, 3.0);
+            Earshot.play(player, RANGE, MobEffects.DAMAGE_BOOST, RALLY_TICKS, false, 3.0);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0), SoundSource.PLAYERS, 4.0F, 1.0F);
             ToolDamageUtil.damageAnimated(tool, 1, player, hand);

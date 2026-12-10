@@ -58,8 +58,9 @@ public final class Ledger {
 
     /** The choices the book can make. */
     /** DRAFT's arg is the kept cards' keys joined by commas. */
+    /** HISTORY_YEARS's arg is "from,to" (the chosen years of the History page) or "" for every year (#1726). */
     /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -82,10 +83,13 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker. */
-    /** A skill gain, by skill id and area, so a client learns a data skill (a niche one) from its first gain. */
-    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled)
-            implements CustomPacketPayload {
+    /**
+     * Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker; by skill id
+     * and area, so a client learns a data skill (a niche one) from its first gain. {@code held}: the XP went to the
+     * party rubber band's cache instead (docs/companies.md), and the ticker shows it muted.
+     */
+    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled,
+            boolean held) implements CustomPacketPayload {
         public static final Type<Gain> TYPE = new Type<>(id("ledger_gain"));
         public static final StreamCodec<FriendlyByteBuf, Gain> CODEC = StreamCodec.of(
                 (buf, g) -> {
@@ -96,9 +100,10 @@ public final class Ledger {
                     buf.writeFloat(g.fraction);
                     buf.writeFloat(g.multiplier);
                     buf.writeBoolean(g.leveled);
+                    buf.writeBoolean(g.held);
                 },
                 buf -> new Gain(buf.readUtf(), buf.readUtf(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(),
-                        buf.readFloat(), buf.readBoolean()));
+                        buf.readFloat(), buf.readBoolean(), buf.readBoolean()));
 
         /** The skill gained, registered on this side if it is new here. */
         public Skill skillOf() { return Skill.of(skill, Skill.Area.byId(area)); }
@@ -211,13 +216,22 @@ public final class Ledger {
 
     /** Called by {@link ExileXp} after every award that gave something. */
     public static void gained(ServerPlayer player, Skill skill, long amount, boolean leveled) {
+        gain(player, skill, amount, leveled, false);
+    }
+
+    /** Called by {@link ExileXp} when the party's rubber band held an award: the ticker shows it muted. */
+    public static void held(ServerPlayer player, Skill skill, long amount) {
+        if (amount > 0) gain(player, skill, amount, false, true);
+    }
+
+    private static void gain(ServerPlayer player, Skill skill, long amount, boolean leveled, boolean held) {
         PlayerData d = ExileXp.of(player);
         long xp = d.xp(skill);
         int level = com.cybersicilian.exile.rules.XpCurve.levelForXp(xp);
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held));
         if (leveled) syncHud(player, false);
     }
 
@@ -226,6 +240,11 @@ public final class Ledger {
     static void act(ServerPlayer player, Act act) {
         if (act.action() == Action.READ_BOOK) {
             com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
+            return;
+        }
+        if (act.action() == Action.HISTORY_YEARS) {
+            HistoryPage.choose(player, act.arg());
+            sendPages(player);
             return;
         }
         Progress p = ExileXp.of(player).progress();
@@ -246,7 +265,7 @@ public final class Ledger {
             }
             case LEGENDARY -> {
                 Skill s = Skill.byId(arg).orElse(null);
-                ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
+                ok = s != null && com.cybersicilian.exile_core.skills.Overachiever.makeLegendary(player, s);   // Teacher's Pet, Encore
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         SkillTable.name(arg));
             }

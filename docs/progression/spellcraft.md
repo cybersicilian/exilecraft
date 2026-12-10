@@ -2,7 +2,9 @@
 
 Ian, 2026-11-29: "I want magic to have a spellcrafting vibe to it. Skyrim, Terraria, and DnD are all source material
 for magic." On the first pass: "OK, I want to go *deep* on spells though." Then: "ooh, and bring Noita into the
-system."
+system." And on 2026-12-05: "PSI and chromaticraft are further inspirations for the magic system." Psi's spells
+programmed on a grid and ChromatiCraft's colour energies on pylon networks are sources like the rest: what the pack
+takes from them is settled in #2393.
 
 This is a layer on [The Resonant Art](magic-roots.md) and the Magic tab
 ([archive](../handoff/design-doc/07-magic.txt)): Resonance, the one mana bar, the stations, the act ladder, foci as
@@ -204,13 +206,19 @@ parts carry Noita's wand stats as Tinkers material stats:
 
 A wand holds a short deck in one hand and casts quickly. A staff holds a long one in two hands, and can be held to
 charge: each second is a free Empowered on the next card, up to the staff's charge cap (Skyrim's charged spells, the
-Magic tab's charged casts at Channeling 45). There is no wand mana: every card draws on the one bar.
+Magic tab's charged casts at Channeling 45). The cap comes from Channeling (`Vessel.chargeCap`, #2399): none before 45, one second
+there, two at 65, three at 85 and up. A staff is drawn on use like a bow and casts when let go; a tap casts plain, and
+sneak-use still cuts the deck. The Empowered levels are free: an Iron's card goes off that many levels higher (to the
+spell's highest) at its own level's cost, and an Ars card gets that many Amplifies after its first effect, their mana
+taken back off (#2460). A staff needs both hands: with anything in the other hand it neither draws nor casts. There is no wand mana: every card draws on the one bar.
 
 Each material also keeps one **trait**, a verb ([material-roles.md](material-roles.md)). Examples: a copper shaft is
 *Conductive* (lightning chains once more), a silver binding *Hallowed* (holy words burn the undead), an obsidian shaft
 *Heatsink* (your fire never burns you), a starglass crystal *Bright* (bolts light the blocks they pass for a moment),
 and unstable materials like raw Resonium are *Unstable*: the deck plays in a random order (Noita's shuffle), in return for
 strong stats. The trait list goes to the gear family with the other Tinkers modifiers.
+
+Built (#2401, `vessel/VesselTraits`): each trait is a data modifier on one part, from its material's traits file. Copper shaft Conductive (a lightning spell's hit leaps once to the nearest other creature within 6 blocks), silver binding Hallowed (holy spells set the undead alight for 5 s), scorched stone shaft Heatsink (fire you made never hurts you; there is no obsidian material, so the Foundry's scorched stone stands in), starglass crystal Bright (a deck card's bolts leave light 12 in the air they pass, for 1.5 s) and shardglass crystal Unstable (the deck shuffles each time round).
 
 **Editing a deck** happens at the Arcana bench: lay the wand on it and set cards along it in order, on a worktop with
 no menu (the Exile Tinkers fletching table's way). In the field the deck is fixed. An Expert-rank verb or a Sanctum
@@ -219,6 +227,8 @@ lets you edit anywhere (Noita's shrine perk).
 **Found wands** (Noita, Terraria): wands drop as Apotheosis loot, like every Tinkers tool now (random materials,
 rarity, affixes), with a deck already in them rolled from the act's cards. A found wand is a gamble and a lesson:
 play it, or unravel it to learn what's on it.
+
+Built (#2403): `exile_tinkers_wand` and `_staff` affix loot entries (all five world tiers, Haven included) carry `exile_tinkers:found_deck`; its first tick in a player's inventory deals it one card up to its crystal's capacity (`Vessels.rollDeck`), each an Iron's scroll no rarer than the act allows (`Vessel.foundRarity`: common in acts 0-1, uncommon 2-3, rare 4-5, epic 6-8, then legendary) and only what the crystal would take laid. Ars glyphs aren't rolled yet. For affixes the bridge counts a vessel a melee weapon, as the quarterstaff, until a vessel category exists.
 
 **The other vessels:**
 
@@ -388,7 +398,9 @@ Each slice is checked by itself and can be cut without breaking the others. The 
    event, so any mod's projectile can carry a Trigger (checked 2026-11-29, #552).
 2. Circles (rules, then Core checks). Built (#552).
 3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
-4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736).
+4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
+   (2026-12-05): see Status. Staff charge landed (#2399; Ars cards take no Empowered yet). Left: material traits (#2401), found wands (#2403), cast metal
+   parts (#2395), the bench worktop (#1518).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
@@ -444,9 +456,20 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   goes off three times at a third of the damage (the damage adapters read `DeckRuntime.strength`); Echo copies.
   Projectiles a card spawns are caught as they join the level, moved to the card's origin and followed by `Follows`:
   Trigger goes off where the carrier hits (NeoForge's impact event, Ars' own hit event), Timer a beat (10 ticks) on,
-  Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks. A
-  non-projectile Iron's spell set off at another point still goes off at the caster (#736). The vessel is
-  `exile_core:test_wand` (six slots, draw one, 8-tick delay, 20-tick recharge), hidden from EMI and without a recipe
-  until Tinkers wands (#736); cards are laid on it in the inventory like a bundle. Deck cards have no survival source
+  Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks.  A
+  card whose mod casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there for the
+  cast and put back after (`deck/StandIn`, #2398), so a cone or a burst set off by a Trigger goes off where it hit. The vessels are Exile
+  Tinkers' **wand** and **staff** (`vessel/Vessels`, #736): a focus crystal, a wand shaft and a wand binding from the
+  Part Builder, whose materials carry three stat types (`vessel/VesselStats`) written by
+  `mods/exile-tinkers/tools/vessel_stats.py`. A shaft takes any handle material (cast delay from its melee speed,
+  spread from its mining speed), a binding any binding material (recharge and burn by tier: tier 1 recharges in
+  1.75 s at full Resonance, tier 4 in 1 s at 70%), and a crystal is Starglass (Act 1: three cards, lightning and
+  evocation) or Shardglass (Act 2: four cards, ice, nature and holy), made from `c:gems/starglass` and
+  `c:gems/shardglass`, which hold glass and tinted glass until the real gems land (#1528). A staff holds twice the
+  cards and casts half again as slowly. Shots fly off true by the shaft's spread; burn scales each card's cost (Ars
+  through its cost event, Iron's by refunding the difference after the cast). Cards are laid on a Tinkers vessel in
+  the inventory only within four blocks of an Arcana bench. `exile_core:test_wand` (six slots, draw one, 8-tick
+  delay, 20-tick recharge) stays for the GameTests: no recipe, no creative tab, hidden. Deck cards have no survival source
   yet (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
-  `aTimerCardGoesOffABeatLater`, and with `-PwithMagic` `arsCirclesAndATwinWand`.
+  `aTimerCardGoesOffABeatLater`, `aHalfBurnHalvesACardsResonance` (Iron's), Exile Tinkers'
+  `aWandCastsWithItsPartsStats`, and with `-PwithMagic` `arsCirclesAndATwinWand`.

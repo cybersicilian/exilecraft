@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:snowy_enderman",
   "kind": "monster",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#endermanoverhaul:snowy_spawns"
   ],

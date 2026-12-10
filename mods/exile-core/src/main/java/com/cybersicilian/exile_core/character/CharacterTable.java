@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Garment;
+import com.cybersicilian.exile.rules.character.Origin;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.skills.SkillTable;
@@ -31,8 +35,10 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}, a flaw's {@code spares} the species that
  * can't take it) and {@code feats.json}
  * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table) and {@code clothes.json}
- * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design"}}}}}, what the sheet starts each
- * background's character in). Exile Core's files load
+ * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design", "second", "cut"}}}}}, what the
+ * sheet starts each background's character in) and {@code dialogue_tags.json} ({@code {"tags": [{"id", "name", "species": [...], "group",
+ * "background", "boon", "flaw"}]}}, {@link DialogueTags}) and {@code trait_groups.json} ({@code {"trait_groups": [{"id",
+ * "boons": [...], "flaws": [...]}]}}, how the creation sheet sorts boons and flaws). Exile Core's files load
  * first; a data pack's entries join ours or replace them by id. Effects are written as:
  * <pre>{"attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_multiplied_total"}],
  *  "sickness": {"lung_sickness": 2}, "damage": {"#minecraft:is_fire": 1.5, "minecraft:cactus": 0},
@@ -45,6 +51,11 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile Map<String, Flaw> flaws = Map.of();
     private volatile Map<String, Effects> feats = Map.of();
     private volatile Map<String, Map<String, Garment>> clothes = Map.of();
+    private volatile DialogueTags dialogueTags = DialogueTags.NONE;
+    /** The origins (the sheet's Background page) as loaded, in the table's order; their skills are resolved when asked. */
+    private volatile Map<String, JsonObject> origins = Map.of();
+    /** The trait group of each boon and flaw by id, in the order the groups and their traits are shown. */
+    private volatile Map<String, String> traitGroups = Map.of();
 
     private CharacterTable() { super(new Gson(), "exile/characters"); }
 
@@ -58,6 +69,43 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     /** What a background's people wear in their vanity places, by place. */
     public static Map<String, Garment> clothes(String background) { return INSTANCE.clothes.getOrDefault(background, Map.of()); }
 
+    /**
+     * The origins (docs/characters.md § Backgrounds: the sheet's Background page, the life before the pod), in the
+     * table's order; one naming a skill no table has is left out.
+     */
+    public static Map<String, Origin> origins() {
+        Map<String, Origin> out = new LinkedHashMap<>();
+        INSTANCE.origins.forEach((id, o) -> {
+            List<Skill> head = new ArrayList<>();
+            for (String s : strings(o, "head_start")) Skill.byId(s).ifPresent(head::add);
+            if (head.size() == Background.HEAD_STARTS) out.put(id, new Origin(id, str(o, "name"), str(o, "text"), head, str(o, "keepsake_text")));
+            else ExileCore.LOGGER.warn("Origin {} names a skill no table has", id);
+        });
+        return java.util.Collections.unmodifiableMap(out);
+    }
+
+    /** What an origin hands over, as item stacks still in JSON (kit.StarterKits). */
+    public static List<JsonElement> keepsake(String origin) {
+        JsonObject o = INSTANCE.origins.get(origin);
+        return o == null || !o.has("keepsake") ? List.of() : List.copyOf(o.getAsJsonArray("keepsake").asList());
+    }
+
+    /** The dialogue tags a character can carry (docs/characters.md § Dialogue tags). */
+    public static DialogueTags dialogueTags() { return INSTANCE.dialogueTags; }
+
+    /** The group the creation sheet shows a boon or flaw under; "" when it is in none. */
+    public static String traitGroup(String id) { return INSTANCE.traitGroups.getOrDefault(id, ""); }
+
+    /** Where a boon or flaw stands in the sheet's order of groups and traits; past every grouped one when it is in none. */
+    public static int traitOrder(String id) {
+        int i = 0;
+        for (String key : INSTANCE.traitGroups.keySet()) {
+            if (key.equals(id)) return i;
+            i++;
+        }
+        return i;
+    }
+
     /** The first species in the table: what a sheet starts on, and what characters from before species are. */
     public static String defaultSpecies() {
         return species().keySet().stream().findFirst().orElse("human");
@@ -65,7 +113,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
 
     /** Everything creation chooses from, as loaded now. */
     public static Creation.Catalog catalog() {
-        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws());
+        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws(), origins());
     }
 
     @Override
@@ -74,6 +122,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Flaw> fl = new LinkedHashMap<>();
         Map<String, Effects> ft = new HashMap<>();
         Map<String, Map<String, Garment>> cl = new HashMap<>();
+        Map<String, DialogueTags.Tag> tg = new LinkedHashMap<>();
+        Map<String, String> gr = new LinkedHashMap<>();
+        Map<String, JsonObject> or = new LinkedHashMap<>();
         files.entrySet().stream()
                 .sorted(Comparator.comparing((Map.Entry<ResourceLocation, JsonElement> e) -> !e.getKey().getNamespace().equals(ExileCore.MODID))
                         .thenComparing(e -> e.getKey().toString()))
@@ -94,6 +145,18 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                                 .forEach(f -> ft.put(f.getKey(), effects(f.getValue().getAsJsonObject())));
                         if (root.has("clothes")) root.getAsJsonObject("clothes").entrySet()
                                 .forEach(b -> cl.put(b.getKey(), garments(b.getValue().getAsJsonObject())));
+                        if (root.has("trait_groups")) for (JsonElement j : root.getAsJsonArray("trait_groups")) {
+                            JsonObject o = j.getAsJsonObject();
+                            for (String kind : List.of("boons", "flaws")) for (String id : strings(o, kind)) gr.put(id, str(o, "id"));
+                        }
+                        if (root.has("origins")) for (JsonElement j : root.getAsJsonArray("origins")) {
+                            JsonObject o = j.getAsJsonObject();
+                            or.put(str(o, "id"), o);
+                        }
+                        if (root.has("tags")) for (JsonElement j : root.getAsJsonArray("tags")) {
+                            DialogueTags.Tag t = tag(j.getAsJsonObject());
+                            tg.put(t.id(), t);
+                        }
                     } catch (RuntimeException ex) {
                         ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
                     }
@@ -102,7 +165,11 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         flaws = java.util.Collections.unmodifiableMap(fl);
         feats = Map.copyOf(ft);
         clothes = Map.copyOf(cl);
-        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers", sp.size(), fl.size(), ft.size());
+        dialogueTags = new DialogueTags(List.copyOf(tg.values()));
+        traitGroups = java.util.Collections.unmodifiableMap(gr);
+        origins = java.util.Collections.unmodifiableMap(or);
+        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers, {} dialogue tags, {} origins", sp.size(),
+                fl.size(), ft.size(), tg.size(), or.size());
     }
 
     private static Species species(JsonObject o) {
@@ -113,12 +180,19 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                 str(o, "kin"), regard, strings(o, "recommended"));
     }
 
+    /** A dialogue tag: its id and name, and under each source's id the picks that give it. */
+    private static DialogueTags.Tag tag(JsonObject o) {
+        Map<DialogueTags.Source, Set<String>> from = new EnumMap<>(DialogueTags.Source.class);
+        for (DialogueTags.Source s : DialogueTags.Source.values()) from.put(s, new LinkedHashSet<>(strings(o, s.id())));
+        return new DialogueTags.Tag(str(o, "id"), str(o, "name"), from);
+    }
+
     private static Map<String, Garment> garments(JsonObject o) {
         Map<String, Garment> out = new LinkedHashMap<>();
         o.entrySet().forEach(e -> {
             if (!Garment.PLACES.contains(e.getKey())) throw new IllegalArgumentException("no vanity place " + e.getKey());
             JsonObject g = e.getValue().getAsJsonObject();
-            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design")));
+            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design"), str(g, "second"), str(g, "cut")));
         });
         return Map.copyOf(out);
     }

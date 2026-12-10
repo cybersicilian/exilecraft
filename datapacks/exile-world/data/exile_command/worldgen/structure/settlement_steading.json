@@ -1,0 +1,22 @@
+{
+  "_comment": "A steading on a town layout (#131 on the Millénaire layouts, #2508): role/growth/SettlementStructure; docs/worldgen.md § Settlements on the town layouts. surface (SurfaceSite, #2752): stands on the best dry spot near its placement scored for water (stream, river, lake, coast within 20 blocks), a crossing (a ford, river narrows or a pass) and shelter (a ruin set below within shelter_chunks); needs one.",
+  "type": "exile_command:settlement",
+  "size": "steading",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "surface": {
+    "shelter_from": [
+      "create_ltab:ruins",
+      "explorify:ruins",
+      "minecraft:trail_ruins",
+      "nova_structures:ruin_town",
+      "nova_structures:wild_ruin",
+      "nova_structures:desert_ruins",
+      "nova_structures:jungle_ruins",
+      "goety:ruined_monastery"
+    ],
+    "shelter_chunks": 4
+  }
+}

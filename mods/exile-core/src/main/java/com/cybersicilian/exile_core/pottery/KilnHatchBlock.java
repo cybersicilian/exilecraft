@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.heat.Heat;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
@@ -89,7 +90,7 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
 
             @Override public boolean wall(int x, int y, int z) {
                 BlockPos p = new BlockPos(x, y, z);
-                return p.equals(pos) || (level.isLoaded(p) && level.getBlockState(p).is(PotteryRegistry.KILN_WALLS));
+                return p.equals(pos) || (level.isLoaded(p) && FormedParts.originalState(level, p).is(PotteryRegistry.KILN_WALLS));
             }
         };
         return Chamber.box(grid, start.getX(), start.getY(), start.getZ(), KilnRules.MAX_INNER);
@@ -103,6 +104,8 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
         boolean fuel = !ignite && FuelTable.burnable(stack) && !kiln.pieces().isEmpty() && !kiln.fired();
         // Anything else that isn't a piece passes, so you can still build against the hatch.
         if (!ignite && !fuel && !KilnRecipes.firable(level, stack, true)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // a bow drill lights it by its draw and roll, as on a campfire (KilnHearths, #2551)
+        if (ignite && KilnHearths.drill(stack)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         // The same calls a townsperson working the kiln makes (Workable.Station; docs/station-work.md).
         Worker who = Worker.of((ServerPlayer) player);

@@ -12,21 +12,23 @@ import java.util.function.Predicate;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 
 /**
  * One column of the creation sheet: a ruled list under a heading, written in the Ledger's ink. Rows are picked by
- * click; picked rows are shaded and marked, rows that can't be picked now are faded, headings name a group of rows and
- * a star marks a row recommended now. A list of things with icons has taller rows. Scrolls when it runs long.
+ * click; picked rows are shaded and marked, rows that can't be picked now are faded, headings name a group of rows,
+ * small icons at a row's end show what it brings and a star marks a row recommended now. Scrolls when it runs long.
  */
 final class PaperList {
-    static final int ROW = 11, ICON_ROW = 18, HEAD = 14;
+    static final int ROW = Icon.SIZE + 2, HEAD = 14;
 
-    /** A row to pick by its id, or a heading over the rows below it (no id). icon: a 16x16 sprite, or null. */
-    record Row(String id, Component label, ResourceLocation icon) {
-        Row(String id, Component label) { this(id, label, null); }
+    /**
+     * A row to pick by its id, or a heading over the rows below it (no id, no icon). {@code tail} are small pictures at
+     * the row's right end, what the choice brings (a species' racial verb and price).
+     */
+    record Row(String id, Component label, Icon icon, List<Icon> tail) {
+        Row(String id, Component label, Icon icon) { this(id, label, icon, List.of()); }
 
-        static Row heading(Component label) { return new Row(null, label); }
+        static Row heading(Component label) { return new Row(null, label, null); }
     }
 
     private static final String MARK = "★";
@@ -37,7 +39,6 @@ final class PaperList {
     private final Predicate<String> open;
     private final Consumer<String> click;
     private Predicate<String> marked = id -> false;
-    private final int row;
     private int x, y, w, h, scroll;
     /** The row under the mouse at the last render, or null. */
     String hovered;
@@ -48,7 +49,6 @@ final class PaperList {
         this.picked = picked;
         this.open = open;
         this.click = click;
-        row = rows.stream().anyMatch(r -> r.icon() != null) ? ICON_ROW : ROW;
     }
 
     /** Stars the rows {@code marked} answers for now. */
@@ -65,7 +65,7 @@ final class PaperList {
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
     }
 
-    private int visible() { return Math.max(1, (h - HEAD) / row); }
+    private int visible() { return Math.max(1, (h - HEAD) / ROW); }
 
     private int maxScroll() { return Math.max(0, rows.size() - visible()); }
 
@@ -76,25 +76,28 @@ final class PaperList {
         int top = y + HEAD;
         for (int i = 0; i < visible() && i + scroll < rows.size(); i++) {
             Row r = rows.get(i + scroll);
-            int ry = top + i * row, ty = ry + (row - 7) / 2;
+            int ry = top + i * ROW, ty = ry + (ROW - 7) / 2;
             if (r.id() == null) {
                 g.drawString(font, r.label(), x, ty, FADED, false);
                 g.fill(x + font.width(r.label()) + 4, ty + 4, x + w - 4, ty + 5, PAPER_SHADE);
                 continue;
             }
             boolean on = picked.test(r.id()), can = on || open.test(r.id());
-            boolean over = mx >= x && mx < x + w && my >= ry && my < ry + row;
+            boolean over = mx >= x && mx < x + w && my >= ry && my < ry + ROW;
             if (over) hovered = r.id();
-            if (on || over) g.fill(x, ry, x + w, ry + row, PAPER_SHADE);
-            if (on) g.fill(x, ry, x + 2, ry + row, GOLD);
+            if (on || over) g.fill(x, ry, x + w, ry + ROW, PAPER_SHADE);
+            if (on) g.fill(x, ry, x + 2, ry + ROW, GOLD);
             int tx = x + 5;
-            if (r.icon() != null) {
-                g.blitSprite(r.icon(), tx - 1, ry + 1, 16, 16);
-                if (!can) g.fill(tx - 1, ry + 1, tx + 15, ry + 17, 0x88EADCB8);
-                tx += 18;
-            }
+            r.icon().draw(g, tx - 1, ry + 1);
+            if (!can) g.fill(tx - 1, ry + 1, tx + 15, ry + 17, 0x88EADCB8);
+            tx += 18;
             boolean star = marked.test(r.id());
-            String label = font.plainSubstrByWidth(r.label().getString(), x + w - tx - (star ? 13 : 3));
+            int end = x + w - (star ? 13 : 3);
+            for (int t = r.tail().size() - 1; t >= 0; t--) {
+                end -= Icon.SIZE + 1;
+                r.tail().get(t).draw(g, end, ry + 1);
+            }
+            String label = font.plainSubstrByWidth(r.label().getString(), end - tx - 2);
             g.drawString(font, label, tx, ty, can ? INK : FADED, false);
             if (star) g.drawString(font, MARK, x + w - 12, ty, GOLD, false);
         }
@@ -107,7 +110,7 @@ final class PaperList {
 
     boolean mouseClicked(double mx, double my) {
         if (mx < x || mx >= x + w || my < y + HEAD || my >= y + h) return false;
-        int i = (int) ((my - y - HEAD) / row) + scroll;
+        int i = (int) ((my - y - HEAD) / ROW) + scroll;
         if (i < 0 || i >= rows.size()) return false;
         String id = rows.get(i).id();
         if (id == null) return true;

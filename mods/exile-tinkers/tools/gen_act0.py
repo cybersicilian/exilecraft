@@ -1,5 +1,5 @@
 """Act 0 data for Exile Tinkers (knapping patterns and stones, loose rocks, fallen sticks, grid recipes for
-handles and bindings, the part builder moved to Act 1, vanilla wooden and stone tools removed).
+handles and bindings, vanilla wooden and stone tools removed).
 
 Run from the repo root after editing: python3 mods/exile-tinkers/tools/gen_act0.py mods/exile-tinkers/src/main/resources
 """
@@ -11,6 +11,13 @@ def w(path, obj):
     with open(p, 'w') as f:
         json.dump(obj, f, indent=2)
         f.write('\n')
+def read(path, default):
+    """The file as it stands, for keys other generators layer on it; default when it is not there yet."""
+    p = os.path.join(R, path)
+    if not os.path.exists(p):
+        return default
+    with open(p) as f:
+        return json.load(f)
 
 NS = 'exile_tinkers'
 ROCKS = ["stone","andesite","granite","diorite","tuff","deepslate","basalt","sandstone","limestone","calcite"]
@@ -61,24 +68,7 @@ patterns = {
     ".##.....",
     "........",
     "........"], None),
-  "hoe_blade": (4, "tconstruct:small_blade", [
-    "........",
-    ".######.",
-    "########",
-    "......##",
-    "........",
-    "........",
-    "........",
-    "........"], None),
-  "spearhead": (5, "tconstruct:small_blade", [
-    "...##...",
-    "..####..",
-    "..####..",
-    ".######.",
-    "..####..",
-    "...##...",
-    "........",
-    "........"], None),
+  # No hoe blade or spearhead: their previews could not be told apart from the knife blade's (d8a8afeb).
   "arrowhead": (6, "tconstruct:arrow_head", [
     "........",
     "...##...",
@@ -87,7 +77,7 @@ patterns = {
     ".##..##.",
     "........",
     "........",
-    "........"], ["tconstruct:flint"]),
+    "........"], None),   # flint's, and slime crystals' and prismarine's (#2574): TinkersParts.canMake decides
 }
 for name, (order, result, rows, mats) in patterns.items():
     obj = {"order": order, "result": result, "pattern": rows}
@@ -118,13 +108,16 @@ w(f"data/{NS}/exile/knapping/stones/stick.json", {"tag": "c:rods/wooden", "mediu
   "material": "tconstruct:wood", "display": "minecraft:stripped_oak_log", "knappable": True})
 w(f"data/{NS}/exile/knapping/stones/bone.json", {"items": ["minecraft:bone"], "medium": "bone",
   "material": "tconstruct:bone", "display": "minecraft:bone_block", "knappable": True})
-w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone"]})
+# The other stock rows (wood, bone, hide, fibre, crystal, hard blocks; their tags) are tools/gen_carving.py's (#2574).
+w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone",
+    *[f"#{NS}:carving_stock/{n}" for n in ["wood_stock", "bone_stock", "hide", "fibre"]]]})
 w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"]})
 
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
 w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint",
-    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
+    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]],
+    *[f"#{NS}:knapping_stock/{n}" for n in ["crystal", "hard_blocks"]]]})
 w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
     f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [
@@ -182,28 +175,27 @@ w(f"data/{NS}/recipe/act0/tool_binding_string.json", {"type": "minecraft:craftin
 w(f"data/{NS}/recipe/act0/tool_binding_vine.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"item": "minecraft:vine"}, {"item": "minecraft:vine"}], "result": part("tconstruct:tool_binding", "tconstruct:vine")})
 w(f"data/{NS}/recipe/act0/tool_binding_rope.json", {
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "farmersdelight"}],
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "supplementaries"}],
   "type": "minecraft:crafting_shapeless", "category": "equipment",
-  "ingredients": [{"item": "farmersdelight:rope"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
+  "ingredients": [{"item": "supplementaries:rope"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
 w(f"data/{NS}/recipe/act0/arrow_shaft.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:rods/wooden"}], "result": part("tconstruct:arrow_shaft", "tconstruct:wood", 2)})
 w(f"data/{NS}/recipe/act0/fletching.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:feathers"}], "result": part("tconstruct:fletching", "tconstruct:feather")})
 
-# Redwood (Exile Wilderness) as Tinkers wood: logs leave redwood planks, as vanilla logs leave their own.
-w(f"data/{NS}/recipe/act0/materials/wood_redwood_logs.json", {
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
-  "type": "tconstruct:material", "ingredient": {"tag": "exile_wilderness:redwood_logs"},
-  "leftover": "exile_wilderness:redwood_planks", "material": "tconstruct:wood", "needed": 1, "value": 4})
+# Exile Wilderness's woods as Tinkers wood: logs leave their own planks, as vanilla logs do. Every wood of the mod
+# that has planks, so the family's tinkers_handle member is whole (#88): redwood and the fruitwoods (#2521).
+WILD_WOODS = ["redwood", "mango", "pear", "peach", "hawthorn", "lychee", "mangosteen", "durian", "bayberry", "fig",
+              "olive", "pawpaw", "guava", "starfruit"]
+for wood in WILD_WOODS:
+    w(f"data/{NS}/recipe/act0/materials/wood_{wood}_logs.json", {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
+      "type": "tconstruct:material", "ingredient": {"tag": f"exile_wilderness:{wood}_logs"},
+      "leftover": f"exile_wilderness:{wood}_planks", "material": "tconstruct:wood", "needed": 1, "value": 4})
 w("data/tconstruct/tags/item/wood_variants/logs.json", {"replace": False, "values": [
-  {"id": "#exile_wilderness:redwood_logs", "required": False}]})
+  {"id": f"#exile_wilderness:{wood}_logs", "required": False} for wood in WILD_WOODS]})
 
-# The part builder moves to Act 1: its recipe now takes an iron ingot.
-w("data/tconstruct/recipe/tables/part_builder.json", {
-  "type": "mantle:crafting_shaped_retextured", "category": "misc",
-  "key": {"p": {"item": "tconstruct:pattern"}, "i": {"tag": "c:ingots/iron"}, "w": {"tag": "tconstruct:planklike"}},
-  "match_all": True, "pattern": ["pip", "www"], "result": {"count": 1, "id": "tconstruct:part_builder"},
-  "texture": {"tag": "tconstruct:planklike"}})
+# No part builder override: the Part Builder is retired (#2574) and ledger_cuts removes its recipe (#2584).
 
 # Vanilla wooden and stone tools are gone (the gear rule; the rest of vanilla gear is #145).
 for mat in ["wooden", "stone"]:
@@ -274,7 +266,9 @@ BINDINGS = {
 for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
     w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
       {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
-    w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
+    # Other generators layer their keys on this file (vessel_stats.py's exile_tinkers:vessel_binding): keep them.
+    w(f"data/{NS}/tinkering/materials/stats/{mat}.json",
+      {"stats": {**read(f"data/{NS}/tinkering/materials/stats/{mat}.json", {}).get("stats", {}), "tconstruct:binding": {}}})
     traits = trait if isinstance(trait, list) else [trait]
     w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": t} for t in traits]})
     w(f"{A}/tinkering/materials/{mat}.json", {
@@ -282,7 +276,7 @@ for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
       "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
         "type": "tconstruct:recolor_sprite", "color_mapping": {"type": "tconstruct:grey_to_color", "palette": dict(
           zip(["000", "063", "102", "140", "178", "216", "255"], ["FF000000"] + pal))}}}})
-    # The material's own item, so the part builder (Act 1) and Tinker Station repairs know it.
+    # The material's own item, so knapping stock and repairs at the gunsmith's vise know it.
     w(f"data/{NS}/recipe/tools/materials/{mat}.json", {"type": "tconstruct:material",
       "ingredient": {"item": f"{NS}:{item}"}, "material": f"{NS}:{mat}", "needed": count, "value": 1})
     w(f"data/{NS}/recipe/act0/tool_binding_{mat}.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
@@ -314,7 +308,8 @@ w("data/exile_core/tags/item/cordage.json", {"replace": False, "values": ["#c:st
 # Plant fibre from grass and ferns (Mantle's add_entry loot modifier, as Tinkers' own lustrous drops use).
 w(f"data/{NS}/tags/block/yields_plant_fibre.json", {"values": [
   "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
-w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [
+# A bare knapped blade cuts fibre and so whittles: the first handle needs no handle (#1356).
+w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [f"#{NS}:bare_blades",
   "tconstruct:dagger", "tconstruct:sword", "tconstruct:cleaver", "tconstruct:scythe", "tconstruct:kama",
   "#minecraft:swords", {"id": "#c:tools/knife", "required": False}]})
 cutter = {"condition": "minecraft:match_tool", "predicate": {"items": f"#{NS}:fibre_cutters"}}
@@ -356,9 +351,11 @@ w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
 w(f"data/{NS}/loot_modifiers/raw_hide.json", {"type": "mantle:replace_item",
   "conditions": [{"condition": "tconstruct:has_context_set", "set": "minecraft:entity"}],
   "original": {"item": "minecraft:leather"}, "replacement": "exile_core:raw_hide", "functions": []})
-w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide",
-  f"{NS}:raw_hide"]})  # raw_hide.json (leather becomes Core's raw hide) is hand-written, not generated here
+# raw_hide.json (leather becomes Core's raw hide) is written here too. Other generators append their own entries
+# (gen_gun_forms.py: gun_salvage, gun_relics); ours come first and theirs are kept after them.
+GLM = "data/neoforge/loot_modifiers/global_loot_modifiers.json"
+OWN_GLM = [f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide", f"{NS}:raw_hide"]
+w(GLM, {"replace": False, "entries": OWN_GLM + [e for e in read(GLM, {}).get("entries", []) if e not in OWN_GLM]})
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})

@@ -1,6 +1,7 @@
 {
   "skill": "arson",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Arson. In fairness, it was very flammable.",
   "trained_by": "setting fire to other people's property or hostile camps",
   "stations": "None",
@@ -11,13 +12,16 @@
   "bonuses": [
     {
       "stat": "arson.fire_damage",
-      "at99": 0.5,
-      "text": "less fire damage to you"
+      "at99": 0.75,
+      "text": "less fire damage to you",
+      "kind": "custom"
     },
     {
       "stat": "arson.firebomb_radius",
       "at99": 0.3,
-      "text": "firebomb radius"
+      "text": "firebomb radius",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +51,41 @@
           "id": "strike_anywhere",
           "name": "Strike Anywhere",
           "text": "flint in one hand and any tool in the other strikes a spark",
-          "level": 15
+          "level": 5,
+          "needs": "flint in one hand and any tool in the other",
+          "how": "Right-click a flammable block with a tool in hand and flint in your off hand."
         },
         {
           "id": "fuse_trail",
           "name": "Fuse Trail",
           "text": "pour ethanol in a line; light one end and the flame runs along it",
-          "level": 30
+          "level": 25,
+          "needs": "ethanol",
+          "how": "Pour ethanol in a line, then light one end."
         },
         {
           "id": "backdraft",
           "name": "Backdraft",
           "text": "open a door on a burning room and a gout of flame hits whatever stands before it, never a player",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Open a closed door that has fire behind it."
         },
         {
           "id": "not_me",
           "name": "Not Me",
           "text": "only the room you lit counts against you, not what it spreads to",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: only the room you lit counts against you, not what its fire spreads to."
         },
         {
           "id": "burn_it_down",
           "name": "Burn It Down",
           "text": "a hostile camp you set alight breaks: its fighters flee and its banner drops",
-          "level": 90
+          "level": 90,
+          "needs": "a way to light a fire",
+          "how": "Set a hostile camp alight; its fighters flee and its banner drops."
         }
       ]
     }

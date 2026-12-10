@@ -1,0 +1,30 @@
+{
+  "caterpillar_green": [
+    "397405",
+    "4f9911",
+    "67a310",
+    "81c019",
+    "9fdc2e"
+  ],
+  "caterpillar_yellow": [
+    "c1a903",
+    "dad102",
+    "f8d900",
+    "fddf03",
+    "cdee4b"
+  ],
+  "caterpillar_cream": [
+    "d2b862",
+    "e1c975",
+    "ebd181",
+    "eed784",
+    "f7dd8a"
+  ],
+  "caterpillar_dark": [
+    "25360a",
+    "293a0b",
+    "2e3c11",
+    "2d6305",
+    "4d5f21"
+  ]
+}

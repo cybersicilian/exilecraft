@@ -1,0 +1,14 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+exile_core,exile_core:clay_grenade,Clay Grenade,item,1,"Gunpowder, flint and a brick at the workbench (two)",exile:workbench,,,keep,none,,"verb: hurts and knocks back what is near, breaks no blocks; the pack's one grenade (docs/explosives.md)"
+exile_core,exile_core:powder_bomb,Powder Bomb,item,1,"Two gunpowder, a brick and string at the workbench",exile:workbench,,,keep,none,,"verb: heaves soft rock (as hard as stone) and drops all it breaks; strapped on a rabbit, a bomb rabbit"
+exile_core,exile_core:fill_bomb,Fill Bomb,item,1,"Gunpowder, a brick and four dirt at the workbench",exile:workbench,,,keep,none,,verb: fills the open cells round it with dirt (a ball of earth)
+exile_core,exile_core:wet_bomb,Wet Bomb,item,1,"Gunpowder, a brick and a water bottle at the workbench",exile:workbench,,,keep,none,,"verb: splashes water: puts out fire, quenches lava to obsidian or cobble, wets farmland"
+exile_core,exile_core:smoke_bomb,Smoke Bomb,item,1,"Saltpeter, sugar and paper at the workbench (two)",exile:workbench,,,keep,none,,verb: a cloud nothing sees through for 10 s (Stealth's sight and mobs' targets)
+exile_core,exile_core:confetti_popper,Confetti Popper,item,1,"Gunpowder, paper and two dyes at the workbench (four)",exile:workbench,,,keep,none,,verb: a harmless bang and burst of colour (parties)
+exile_core,exile_core:bomb_fish,Bomb Fish,item,1,A rare catch on a Tide rod in overworld water,,,,keep,none,,"verb: thrown, a powder bomb's blast; not made"
+exile_core,exile_core:bore_charge,Bore Charge,item,2,"Two gunpowder, two iron plates and clay at the workbench (two)",exile:workbench,siegecraft,10,keep,none,,verb: cuts a 1×2 tunnel twelve blocks into the face it sticks to (a shaft when it points up or down)
+exile_core,exile_core:honey_bomb,Honey Bomb,item,2,"Gunpowder, a brick and a honey bottle at the workbench",exile:workbench,siegecraft,10,keep,none,,"verb: splashes honey: hostiles slowed, everyone else heals"
+exile_core,exile_core:dry_bomb,Dry Bomb,item,2,"Gunpowder, a brick and two quicklime at the workbench",exile:workbench,siegecraft,10,keep,none,,verb: its quicklime drinks every liquid round it (unwaterlogs too)
+exile_core,exile_core:beenade,Beenade,item,2,"Gunpowder, a glass bottle and two honeycomb at the workbench",exile:workbench,siegecraft,10,keep,none,,verb: lets out angry bees that go for the nearest hostiles and leave after 20 s
+exile_core,exile_core:dynamite,Dynamite,item,3,"Nitric acid (the retort's aqua fortis), fat, clay and paper at the workbench (two)",exile:workbench,siegecraft,15,keep,none,,"verb: shatters hard rock and ore, as hard as deepslate; nitroglycerin from fat's glycerol"
+exile_core,exile_core:magma_bomb,Magma Bomb,item,4,"Gunpowder, a brick and two magma cream at the workbench",exile:workbench,siegecraft,22,keep,none,,verb: sets all near alight and splashes lava that cools to stone in 10 s

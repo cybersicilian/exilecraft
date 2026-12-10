@@ -1,15 +1,21 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.role.work.Guard;
+import com.cybersicilian.exile_command.role.work.Hand;
 import com.cybersicilian.exile_command.role.work.Hauler;
 import com.cybersicilian.exile_command.role.work.Medic;
 import com.cybersicilian.exile_command.role.work.Mender;
+import com.cybersicilian.exile_command.role.work.NearHome;
 import com.cybersicilian.exile_command.role.work.Shelter;
-import com.cybersicilian.exile_command.role.work.StationHand;
 import com.cybersicilian.exile_command.role.work.Work;
 import java.util.EnumSet;
+import java.util.Optional;
 import javax.annotation.Nullable;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
@@ -17,7 +23,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 /**
  * A unit's autopilot: while it has no standing order, it does its role's work, and (unless a guard) shelters while
- * hostiles are near. Same priority as {@code OrderGoal} (0) and never at the same time: an order stops it at once.
+ * hostiles are near. The town's alarm (#1922) sets its duty: what each role does under an alert and in battle. Same priority as {@code OrderGoal} (0) and never at the same time: an order stops it at once.
  * With nothing to do it lets the unit's own routine run (a townsperson's wandering, a golem's patrol).
  */
 public final class RoleGoal extends Goal {
@@ -27,6 +33,8 @@ public final class RoleGoal extends Goal {
 
     private final PathfinderMob mob;
     private final Shelter shelter;
+    private final NearHome nearHome;
+    private Alarm.Duty duty = Alarm.Duty.USUAL;
     private RoleKind role;
     @Nullable
     private Work work;
@@ -35,10 +43,12 @@ public final class RoleGoal extends Goal {
     private boolean busy;
     private int look;
     private int ticks;
+    private int recheck;
 
     public RoleGoal(PathfinderMob mob) {
         this.mob = mob;
         this.shelter = new Shelter(mob);
+        this.nearHome = new NearHome(mob);
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
@@ -54,13 +64,25 @@ public final class RoleGoal extends Goal {
         m.goalSelector.addGoal(0, new RoleGoal(m));
     }
 
+    /**
+     * The work goal a mob's worker loop is busy with right now (#2517), for its look-at card; empty when it works no
+     * goal (hired work, shelter, orders) or has no worker loop.
+     */
+    public static Optional<WorkGoal> goalOf(PathfinderMob m) {
+        for (WrappedGoal g : m.goalSelector.getAvailableGoals()) {
+            if (g.getGoal() instanceof RoleGoal r && r.busy && r.active instanceof Hand h) return h.goal();
+        }
+        return Optional.empty();
+    }
+
     private static Work workFor(RoleKind role, PathfinderMob mob) {
         return switch (role) {
             case MENDER -> new Mender(mob);
             case HAULER -> new Hauler(mob);
             case GUARD -> new Guard(mob);
             case MEDIC -> new Medic(mob);
-            case WORKER -> new StationHand(mob);
+            // One worker loop (#2490 M6): hired or not, district or station, the Hand picks the work in one order.
+            case WORKER, DISTRICT -> new Hand(mob);
             case CIVILIAN -> null;
         };
     }
@@ -79,10 +101,17 @@ public final class RoleGoal extends Goal {
             role = now;
             work = workFor(now, mob);
         }
-        if (role.shelters() && shelter.find()) {
+        duty = Alarms.duty((ServerLevel) mob.level(), mob, role);
+        shelter.duty(duty);
+        if ((duty == Alarm.Duty.SHELTER || role.shelters()) && shelter.find()) {
             active = shelter;
             return true;
         }
+        if (duty == Alarm.Duty.NEAR_HOME && nearHome.find()) {
+            active = nearHome;
+            return true;
+        }
+        if (work != null) work.duty(duty);
         if (work != null && work.find()) {
             active = work;
             return true;
@@ -94,14 +123,19 @@ public final class RoleGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         if (!free() || !busy || Roles.role(mob) != role) return false;
+        if (++recheck >= LOOK_EVERY) { // the alarm moved: look again under the new duty
+            recheck = 0;
+            if (Alarms.duty((ServerLevel) mob.level(), mob, role) != duty) return false;
+        }
         // Work gives way to shelter when hostiles come near; shelter ends by itself when they're gone.
-        return active == shelter || !role.shelters() || Work.hostiles(mob, Shelter.NEAR).isEmpty();
+        return active == shelter || active == nearHome || !role.shelters() || Work.hostiles(mob, Shelter.NEAR).isEmpty();
     }
 
     @Override
     public void start() {
         busy = true;
         ticks = 0;
+        recheck = 0;
         Roles.task(mob, active.task());
     }
 

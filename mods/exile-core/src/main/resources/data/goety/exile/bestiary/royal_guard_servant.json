@@ -1,0 +1,14 @@
+{
+  "entity": "goety:royal_guard_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 250,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_bestiary.account.goety.royal_guard_servant",
+  "behaviour": "exile_core.bestiary.goety.royal_guard_servant.behaviour"
+}

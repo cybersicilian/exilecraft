@@ -28,6 +28,15 @@
       {"form": "land", "label": "Land"}
     ]
   },
+  "ring_levels": {
+    "_comment": "The character levels (of 999) each ring's regions are recommended for, lowest and highest (geo/AreaLevels); 'default' covers the world past the last ring. Each ring spans the act bands (Scaling.ACT_BANDS) of the acts it holds (Wake 0, Settling 1-2, Frontier 3-4, Hardlands 5-6, Outlands 7-9, past it 10), so a ring and a dimension of the same act read the same levels (#1825).",
+    "wake": [1, 50],
+    "settling": [50, 200],
+    "frontier": [200, 360],
+    "hardlands": [360, 550],
+    "outlands": [550, 850],
+    "default": [850, 999]
+  },
   "ring_voices": {
     "wake": {
       "settler": 1
@@ -62,6 +71,21 @@
     "storm_watch": [
       "Storm-Watch on {summit}",
       "{summit} Storm-Watch"
+    ],
+    "signal_beacon": [
+      "{summit} Beacon",
+      "Beacon on {summit}"
+    ],
+    "eyrie": [
+      "{summit} Eyrie",
+      "Eyrie on {summit}"
+    ],
+    "trig_station": [
+      "{summit} Trig",
+      "Trig on {summit}"
+    ],
+    "lost_expedition": [
+      "Last Camp on {summit}"
     ],
     "observatory": [
       "Observatory {on} {region}",
@@ -102,11 +126,12 @@
     ]
   },
   "discovery_xp": {
-    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each; land, the islets and up of discover_km2 or more, counted on the 2026-12-01 export: 69 in the disc's 314 km2); refine with a census. The drainage plan's streams, rivers and lakes (geo/drainage/Watercourses) are counted on seed 2027's plan as it reads the real ground (#1579): 1,273 courses (65 of them rivers) and 739 lakes over the 299 km2 inside the border, added to the river and lake densities the tour measured; some planned lakes in jagged peaks carve dry and are never announced (#1620), so lakes run high. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
+    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each; land, the islets and up of discover_km2 or more, counted on the 2026-12-01 export: 69 in the disc's 314 km2); refine with a census. The drainage plan's streams, rivers and lakes (geo/drainage/Watercourses) are counted on seed 2027's plan as it reads the real ground (#1579): 1,273 courses (65 of them rivers) and 739 lakes over the 299 km2 inside the border, added to the river and lake densities the tour measured; some planned lakes in jagged peaks carve dry and are never announced (#1620), so lakes run high. ring_growth: each ring out is worth that many times the one inside it (Ian, 2026-12-02, #1734); the rings' shares of the land are measured on the ball. off_map_ring: the ring a place off the overworld's map (the Nether, the End, the Welkin) pays as. first_bonus: first on the server adds this share.",
     "level_99_xp": 13034431,
     "budget_multiple": 2.0,
     "first_bonus": 0.5,
-    "ring_step": 0.5,
+    "ring_growth": 3,
+    "off_map_ring": 2,
     "kinds": {
       "region": {
         "weight": 4,

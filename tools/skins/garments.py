@@ -141,6 +141,22 @@ SPECIES_TONES: dict[str, tuple[str, list[str]]] = {
     "brindle": ("scentfolk", ["2e2016", "42301f", "58422c", "70563c", "886c4e", "a08464"]),
     "anvil": ("runehand", ["34302e", "484240", "5e5654", "766c68", "8e847e", "a69c96"]),
     "ruddy": ("runehand", ["6a342a", "864838", "a25e4a", "bc765e", "d09076", "e0aa90"]),
+    "shellgreen": ("shellback", ["2e3a22", "40502e", "546a3c", "6a824c", "829a5e", "9cb474"]),
+    "tortoise": ("shellback", ["3a2c1a", "503e26", "685234", "806844", "9a7f56", "b4986c"]),
+    "cap": ("sporeling", ["5a2a1e", "7a3a28", "9a4e34", "b66642", "cc8058", "de9c74"]),
+    "mycel": ("sporeling", ["5e5448", "7a6e60", "968a7a", "b0a694", "c8c0ae", "dcd6c8"]),
+    "floe": ("floekin", ["1e2228", "2c323a", "3e4650", "545e6a", "6e7a86", "8a96a2"]),
+    "frost": ("floekin", ["3e4a56", "56646e", "707e88", "8c9aa2", "aab6bc", "c8d2d6"]),
+    "goat": ("capran", ["4a3e30", "625442", "7c6c58", "96866e", "b0a088", "c8baa4"]),
+    "chamois": ("capran", ["3c2a1a", "543c26", "6e5034", "886644", "a27e58", "ba986e"]),
+    "bear": ("ursan", ["2a1e14", "3c2c1e", "503c2a", "664e38", "7e6248", "967a5c"]),
+    "grizzly": ("ursan", ["3e2e1e", "56422c", "70583c", "8a704e", "a48a62", "bca47a"]),
+    "rat": ("gnawling", ["3a3632", "524c46", "6a645c", "847c72", "9e968a", "b8b0a4"]),
+    "sewer": ("gnawling", ["2e261e", "40362a", "564838", "6c5c48", "847258", "9c8a6e"]),
+    "possum": ("possumkin", ["4a4a4c", "626264", "7c7c7e", "969698", "b0b0b2", "cacacc"]),
+    "hedgerow": ("possumkin", ["3a3430", "524a44", "6c625a", "867c72", "a0968c", "bab0a6"]),
+    "raccoon": ("ringtail", ["2e2c2a", "44403c", "5c5650", "766e66", "90887e", "aaa298"]),
+    "ringed": ("ringtail", ["3a3026", "524434", "6c5a46", "86725a", "a08c70", "b8a688"]),
 }
 
 SPECIES_IRISES: dict[str, list[str]] = {
@@ -162,6 +178,14 @@ SPECIES_EYES: dict[str, list[str]] = {
     "gravewoken": ["glass", "pale"], "smokeborn": ["ember", "lamp"], "fellborn": ["red", "void"],
     "fenhulk": ["amber", "red"], "torfolk": ["grey", "gold"], "scentfolk": ["amber", "brown"],
     "runehand": ["blue", "grey"],
+    "shellback": ["amber", "green"],
+    "sporeling": ["pale", "amber"],
+    "floekin": ["grey", "sea"],
+    "capran": ["gold", "amber"],
+    "ursan": ["brown", "amber"],
+    "gnawling": ["red", "brown"],
+    "possumkin": ["brown", "grey"],
+    "ringtail": ["brown", "gold"],
 }
 
 # Mid tone each hair colour should land on; the tint is mid over the grey ramp's mid (0x94).

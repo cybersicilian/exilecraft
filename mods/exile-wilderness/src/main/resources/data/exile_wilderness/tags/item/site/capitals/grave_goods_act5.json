@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "artifacts:cross_necklace",
+      "required": false
+    },
+    {
+      "id": "artifacts:flame_pendant",
+      "required": false
+    },
+    {
+      "id": "artifacts:panic_necklace",
+      "required": false
+    },
+    {
+      "id": "artifacts:shock_pendant",
+      "required": false
+    },
+    {
+      "id": "artifacts:thorn_pendant",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "exile_core:fallen_star",
+      "required": false
+    },
+    {
+      "id": "exile_core:gilt",
+      "required": false
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
+      "required": false
+    },
+    {
+      "id": "goety:grave_dust",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:name_tag",
+      "required": false
+    }
+  ]
+}

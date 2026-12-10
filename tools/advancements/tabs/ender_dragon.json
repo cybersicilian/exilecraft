@@ -10,6 +10,15 @@
     "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar.",
     "required": "14: the shipyard takes titanium, an Act 9 metal in today's ledger, and lead lining (#938) has no item to key a node on."
   },
+  "signature": {
+    "node": "autocraft",
+    "type": "recursion",
+    "challenge": "Teach, don't make: give the network a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked.",
+    "keystones": [
+      "ae2:molecular_assembler",
+      "ae2:pattern_provider"
+    ]
+  },
   "nodes": {
     "nether_star": {
       "pillar": "fight",
@@ -108,7 +117,7 @@
     "autocraft": {
       "pillar": "store",
       "parent": "network",
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "ae2:molecular_assembler",
       "title": "Made to order",
       "description": "The network knows what I have. With patterns and an assembler it knows how to make what I don't, and makes it when I ask.",

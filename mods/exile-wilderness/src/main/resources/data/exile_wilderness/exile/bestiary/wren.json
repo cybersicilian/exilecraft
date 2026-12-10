@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:wren",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga"
+  ],
+  "drops": "exile_wilderness:entities/wren",
+  "lore": "exile_bestiary.account.exile_wilderness.wren",
+  "behaviour": "exile_core.bestiary.exile_wilderness.wren.behaviour"
+}

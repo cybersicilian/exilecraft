@@ -6,7 +6,6 @@
     "Sophisticated Backpacks 3.26 / Core 1.5": "Upgrade slots and the battery, tank and alchemy upgrades' slots set their own backgrounds.",
     "Farmer's Delight 1.3.4": "The cooking pot's container slot draws its own bowl.",
     "Storage Drawers 13.11.4": "Upgrade slots draw their own arrows.",
-    "Tom's Simple Storage 2.4.2": "Terminals draw their own slot icons; filters are ghost filters.",
     "Twilight Forest 4.8": "The uncrafting table takes any crafted item.",
     "Quark 4.1": "Matrix enchanting is off in the pack (quark-common.toml); its crate and backpack take anything.",
     "Exile Tinkers": "compat/client/TinkersGhostIcons (solid fuel); Tinkers draws its own elsewhere (#226)."

@@ -7,7 +7,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import java.util.List;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -16,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * "Cold reached it", tested as a condition so any system can make it true (#1130): a cold fluid or a cold block in
@@ -28,6 +35,8 @@ public final class ColdContact {
     public static final TagKey<Fluid> FLUIDS = TagKey.create(Registries.FLUID, ExileFrontier.id("quenching"));
     public static final TagKey<Block> BLOCKS = TagKey.create(Registries.BLOCK, ExileFrontier.id("quenching"));
     public static final TagKey<DamageType> DAMAGE = TagKey.create(Registries.DAMAGE_TYPE, ExileFrontier.id("quenching"));
+    /** Cold things in flight (a frost bolt, an ice shard) beside snowballs and thrown water, for {@link #near}. */
+    public static final TagKey<EntityType<?>> PROJECTILES = TagKey.create(Registries.ENTITY_TYPE, ExileFrontier.id("quenching"));
 
     private ColdContact() {
     }
@@ -44,6 +53,29 @@ public final class ColdContact {
             }
         }
         return false;
+    }
+
+    /**
+     * Whether cold reaches a point in the air, a hot thing with no body of its own (a firework rotor): a cold fluid or
+     * block within {@code reach}, or something cold in flight there (a snowball, a thrown bottle of water, anything in
+     * {@link #PROJECTILES}). A cold thing in flight is spent on it and gone. Rain doesn't count here.
+     */
+    public static boolean near(ServerLevel level, Vec3 at, double reach) {
+        AABB box = new AABB(at, at).inflate(reach);
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ),
+                BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+            if (cold(level.getBlockState(pos))) return true;
+        }
+        List<Entity> flying = level.getEntities((Entity) null, box, ColdContact::coldInFlight);
+        if (flying.isEmpty()) return false;
+        flying.get(0).discard();
+        return true;
+    }
+
+    private static boolean coldInFlight(Entity e) {
+        if (e instanceof Snowball || e.getType().is(PROJECTILES)) return true;
+        return e instanceof ThrownPotion potion && potion.getItem().getOrDefault(DataComponents.POTION_CONTENTS,
+                PotionContents.EMPTY).is(Potions.WATER);
     }
 
     /** Whether a hit is cold: a cold damage type, or a snowball. */

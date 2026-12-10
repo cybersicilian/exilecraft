@@ -1,5 +1,5 @@
 {
-  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): ten creatures studied from once to fully, and two variants of the zombie, then each one's page (the zombie's unfolds its variants), the creature filter, and an unlock's tip. Clicks assume the 854x480 Retina window the tour opens, at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
+  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): thirteen creatures studied from once to fully, and two variants of the zombie, then each one's page (the zombie's unfolds its variants), the creature and critter filters, and an unlock's tip. Clicks assume the 854x480 Retina window the tour opens, at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
   "hud": true,
   "render_distance": 4,
   "wait_ticks": 20,
@@ -19,8 +19,52 @@
       "phases": [
         {
           "commands": [
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:axolotl ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:axolotl] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
             "summon minecraft:bee ~ ~ ~4 {NoAI:1b}",
             "execute as @e[type=minecraft:bee] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cod ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:cod] run damage @s 2000 minecraft:player_attack by @p"
           ],
           "wait_ticks": 30
         },
@@ -107,6 +151,18 @@
             "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
             "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
             "execute as @e[type=minecraft:enderman] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:frog ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:frog] run damage @s 2000 minecraft:player_attack by @p"
           ],
           "wait_ticks": 30
         },
@@ -232,7 +288,7 @@
       ]
     },
     {
-      "name": "bee",
+      "name": "axolotl",
       "settle": false,
       "phases": [
         {
@@ -244,7 +300,7 @@
       ]
     },
     {
-      "name": "cow",
+      "name": "bee",
       "settle": false,
       "phases": [
         {
@@ -256,7 +312,7 @@
       ]
     },
     {
-      "name": "creeper",
+      "name": "cod",
       "settle": false,
       "phases": [
         {
@@ -268,7 +324,7 @@
       ]
     },
     {
-      "name": "enderman",
+      "name": "cow",
       "settle": false,
       "phases": [
         {
@@ -280,7 +336,7 @@
       ]
     },
     {
-      "name": "ghast",
+      "name": "creeper",
       "settle": false,
       "phases": [
         {
@@ -292,7 +348,7 @@
       ]
     },
     {
-      "name": "sheep",
+      "name": "enderman",
       "settle": false,
       "phases": [
         {
@@ -304,7 +360,7 @@
       ]
     },
     {
-      "name": "spider",
+      "name": "frog",
       "settle": false,
       "phases": [
         {
@@ -316,7 +372,7 @@
       ]
     },
     {
-      "name": "villager",
+      "name": "ghast",
       "settle": false,
       "phases": [
         {
@@ -328,7 +384,7 @@
       ]
     },
     {
-      "name": "wolf",
+      "name": "sheep",
       "settle": false,
       "phases": [
         {
@@ -340,12 +396,48 @@
       ]
     },
     {
-      "name": "zombie",
+      "name": "spider",
       "settle": false,
       "phases": [
         {
           "commands": [
             "@drag -205 -23 -205 -23"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "villager",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -205 -14 -205 -14"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "wolf",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -205 -6 -205 -6"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "zombie",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -205 3 -205 3"
           ],
           "wait_ticks": 20
         }
@@ -358,6 +450,18 @@
         {
           "commands": [
             "@drag -205 -111 -205 -111"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "critters",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -196 -111 -196 -111"
           ],
           "wait_ticks": 20
         }

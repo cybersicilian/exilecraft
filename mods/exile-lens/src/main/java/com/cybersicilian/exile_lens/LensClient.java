@@ -23,15 +23,9 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -55,13 +49,17 @@ import java.util.UUID;
  * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
- * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
+ * "@biome <id>" flies to the nearest biome of that id; "@recipes kind|recipe <id>", "@recipes catalogue [words]" and
+ * "@recipes plan" open the Ledger's recipe pages (LensRecipes) and "@close" closes them. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
  * entity under the crosshair (else the nearest entity), "@use <dx> <dy> <dz>" right-clicks a block near the player,
  * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
  * or else that key in the open screen (tab, period), and "@drag <x1> <y1> <x2> <y2>" drags the left button across
  * it, for shooting screens. "@perf <label> <seconds>" measures frame times (LensPerf). "@data <attachment> <SNBT>"
- * merges into one of the player's data attachments (LensData).
+ * merges into one of the player's data attachments (LensData). "@record <name> [fps]" films the game to
+ * recordings/<name>.mp4 until "@record stop" or the tour's end (LensRecorder); "@hud on|off" shows or hides the HUD;
+ * "@mark <label>" notes the video time; "@track <entity type> [height]" keeps the view on an entity, "@cam x y z
+ * [x2 y2 z2 seconds]" films from a standing camera ("@cam orbit" and "@cam shoulder" from one that moves with the
+ * fight) and "@useitem" uses the held item (LensCamera).
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -69,7 +67,7 @@ import java.util.UUID;
  * for checking the FancyMenu title layout (pack/config/fancymenu).
  */
 final class LensClient {
-    private final String autoTour = System.getProperty("exile.lens.autotour", "");
+    private final String autoTour = LensWorld.setting("exile.lens.autotour", "EXILE_LENS_TOUR", "");
     private final Path toursDir = Path.of(System.getProperty("exile.lens.tours", "tours"));
     private boolean autoWorldRequested;
     private boolean autoTourStarted;
@@ -145,13 +143,19 @@ final class LensClient {
                 // An unattended run's window is rarely in front; pausing on lost focus would freeze the world mid-tour.
                 mc.options.pauseOnLostFocus = false;
                 mc.options.save();
-                createWorld(mc);
+                LensWorld.create(mc, autoTour);
                 return;
             }
-            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null && mc.screen == null) {
-                autoTourStarted = true;
-                start(autoTour);
-                waitTicks = 400; // the first chunks around spawn take longest
+            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null) {
+                if (mc.screen != null && !(mc.screen instanceof PauseScreen)) {
+                    ExileLens.LOGGER.info("Exile Lens: closing {} before the tour", mc.screen.getClass().getName());
+                    mc.setScreen(null);
+                }
+                if (mc.screen == null) {
+                    autoTourStarted = true;
+                    start(autoTour);
+                    waitTicks = 400; // the first chunks around spawn take longest
+                }
             }
         }
         if (tourName == null || mc.player == null) {
@@ -161,7 +165,7 @@ final class LensClient {
         if (mc.screen instanceof PauseScreen) {
             mc.setScreen(null);
         }
-        if (LensPerf.busy()) return;
+        if (LensPerf.busy() || seeking) return; // a @biome search holds the tour until it lands (#71)
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -233,16 +237,6 @@ final class LensClient {
             send(mc, c);
         }
         waitTicks = p.waitTicks() > 0 ? p.waitTicks() : defaultWait;
-    }
-
-    private void createWorld(Minecraft mc) {
-        long seed = Long.parseLong(System.getProperty("exile.lens.seed", "2027"));
-        String name = "lens-" + autoTour + "-" + seed + "-" + System.currentTimeMillis() / 1000;
-        ExileLens.LOGGER.info("Exile Lens: creating world {} (seed {})", name, seed);
-        LevelSettings settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                new GameRules(), WorldDataConfiguration.DEFAULT);
-        WorldOptions options = new WorldOptions(seed, true, false);
-        mc.createWorldOpenFlows().createFreshLevel(name, settings, options, WorldPresets::createNormalWorldDimensions, mc.screen);
     }
 
     private void start(String name) {
@@ -357,6 +351,9 @@ final class LensClient {
             ExileLens.LOGGER.error("Exile Lens: can't write {}", out, e);
         }
         ExileLens.LOGGER.info("Exile Lens: tour {} done, {} shots, report {}", tourName, report.size(), out);
+        LensRecorder.stop();
+        LensCamera.track(mc, "off");
+        LensCamera.release(mc);
         tourName = null;
         mc.options.hideGui = false;
         mc.options.pauseOnLostFocus = pausedOnLostFocus;
@@ -365,6 +362,7 @@ final class LensClient {
             Util.backgroundExecutor().execute(() -> {
                 try {
                     Thread.sleep(3000);
+                    LensRecorder.awaitFinished(); // ffmpeg finishes the last video first
                 } catch (InterruptedException ignored) {
                     Thread.currentThread().interrupt();
                 }
@@ -392,6 +390,30 @@ final class LensClient {
                 }
             }
             if (!binding) key(mc, name);
+            return;
+        }
+        if (c.startsWith("@record")) {
+            LensRecorder.command(mc, c.substring("@record".length()));
+            return;
+        }
+        if (c.startsWith("@mark ")) {
+            LensRecorder.mark(c.substring("@mark ".length()));
+            return;
+        }
+        if (c.startsWith("@track")) {
+            LensCamera.track(mc, c.substring("@track".length()));
+            return;
+        }
+        if (c.startsWith("@cam")) {
+            LensCamera.cam(mc, c.substring("@cam".length()));
+            return;
+        }
+        if (c.equals("@useitem")) {
+            LensCamera.useItem(mc);
+            return;
+        }
+        if (c.startsWith("@hud ")) {
+            mc.options.hideGui = !c.substring("@hud ".length()).trim().equals("on");
             return;
         }
         if (c.startsWith("@data ")) {
@@ -424,11 +446,11 @@ final class LensClient {
             cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
             return;
         }
-        if (c.startsWith("@emi ")) {
-            // "@emi category <id>" / "@emi recipe <id>": a recipe page instead of a view (LensEmi)
-            String[] a = c.substring("@emi ".length()).trim().split("\\s+");
-            if (a.length == 2 && ModList.get().isLoaded("emi")) LensEmi.open(a[0], a[1]);
-            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
+        if (c.startsWith("@recipes ")) {
+            // a page of the Ledger's recipes instead of a view (LensRecipes)
+            String[] a = c.substring("@recipes ".length()).trim().split("\\s+", 2);
+            if (ModList.get().isLoaded("exile_core")) LensRecipes.open(a[0], a.length > 1 ? a[1] : "");
+            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' without Exile Core", c);
             return;
         }
         if (c.startsWith("@use ")) {
@@ -518,7 +540,7 @@ final class LensClient {
         }
         int code = com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard." + name).getValue();
         var screen = mc.screen; // the press may close it (escape)
-        screen.keyPressed(code, 0, 0);
+        if (!ClientHooks.onScreenKeyPressedPre(screen, code, 0, 0)) screen.keyPressed(code, 0, 0);   // keys mods answer over any screen
         screen.keyReleased(code, 0, 0);
     }
 
@@ -564,6 +586,9 @@ final class LensClient {
         }
     }
 
+    /** A @biome search is running on the server; the tour's countdown waits for it (a far biome takes a minute). */
+    private static volatile boolean seeking;
+
     /**
      * "@biome <id>": fly to the nearest such biome, high up so its chunks generate. Vanilla /locate can't feed a
      * teleport, so this asks the integrated server directly (single player only).
@@ -576,21 +601,30 @@ final class LensClient {
         }
         UUID uuid = mc.player.getUUID();
         ResourceLocation biome = ResourceLocation.parse(id);
+        seeking = true;
         server.execute(() -> {
-            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
-            if (p == null) {
-                return;
+            try {
+                seek(server, uuid, biome, id);
+            } finally {
+                seeking = false;
             }
-            ServerLevel level = p.serverLevel();
-            Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
-            if (found == null) {
-                ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
-                return;
-            }
-            BlockPos pos = found.getFirst();
-            ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
-            p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
         });
+    }
+
+    private static void seek(IntegratedServer server, UUID uuid, ResourceLocation biome, String id) {
+        ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+        if (p == null) {
+            return;
+        }
+        ServerLevel level = p.serverLevel();
+        Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
+        if (found == null) {
+            ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
+            return;
+        }
+        BlockPos pos = found.getFirst();
+        ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
+        p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
     }
 
     private static List<String> strings(JsonArray a) {

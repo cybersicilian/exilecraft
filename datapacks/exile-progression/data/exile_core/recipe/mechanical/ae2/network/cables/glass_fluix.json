@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "ae2:all_fluix"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "q": {
+      "item": "ae2:quartz_fiber"
+    }
+  },
+  "pattern": [
+    "PPPPP",
+    "FqFqF",
+    "PPPPP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ae2:fluix_glass_cable"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

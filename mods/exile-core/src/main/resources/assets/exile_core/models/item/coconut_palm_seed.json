@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "fishofthieves:block/coconut_sapling"
+    "layer0": "exile_core:item/coconut_palm_seed"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/starsteel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:storage_blocks/starsteel"
+  },
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_starsteel"
+  },
+  "temperature": 1300,
+  "time": 225
+}

@@ -25,6 +25,11 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
   2026-11-30). `tools/advancements/grounds.py` draws them (`--check` too); a new tab adds its hue there.
+- **What to do, on hover.** A node's description says plainly what to do and how: where the thing is found, which tool
+  or station makes it, with its numbers (Ian, 2026-12-02: "make sure they feel useful and guiding"; the plain-words
+  rule of [feedback.md](../feedback.md#plain-words)). Under it, an unearned node with two or more requirements lists
+  its criteria as a checklist, `+` done in green and `x` to do in red: each criterion's `say`, and `After: <title>` for
+  the earlier steps it waits on (`criteriaDetail = "All"`, `pack/config/betteradvancements-client.toml`).
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
@@ -48,7 +53,7 @@ before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.j
   that code or other advancements read (Twilight Forest's progress locks, our dimension locks).
 - An advancement with **no `display`** that isn't a recipe unlock is kept as is: it is already invisible, and mods use
   such advancements as switches.
-- Everything else is dropped, recipe unlocks (`*:recipes/*`) included (EMI is the pack's recipe viewer). The log
+- Everything else is dropped, recipe unlocks (`*:recipes/*`) included (the Ledger is the pack's recipe viewer). The log
   states how many were kept, silenced and dropped.
 
 ## Authoring a tab
@@ -95,8 +100,17 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
+| `description` | What to do and how, in plain words with numbers: where it is found, what makes it, which key. No diary voice, aphorism or design note. Act tabs up to Act 3 keep it within 220 characters (`labels.py`). |
 
 Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a `#tag`, alternatives joined by `|`.
+Every criterion may carry **`say`**, its checklist line (at most 40 characters: "3 logs", "Place a pit kiln", "Kill the
+Tolling Ring"). Act tabs up to `LABELLED_THROUGH_ACT` in `tools/advancements/labels.py` (Act 3 now) must say every
+criterion; elsewhere a missing `say` gets a stopgap line made from the kind and match. `gen.py` writes the lines as
+Better Advancements' keys, `betteradvancements.criterion.<advancement id>.<criterion name>`, into the tab mod's lang.
+A node's `after` stays one criterion named `after` unless it names more than three steps; then it is one criterion per
+step (`after:<id>`), so the checklist shows which are missing. Criteria are named by position (`c0`, `c1`...):
+adding, removing or reordering a node's criteria un-earns it on every save that had it, and earning it again replays
+its toast, so change an earned node's criteria only to fix it. Text (`title`, `description`, `say`) changes freely.
 
 | Kind | Fields | Trigger written | Counts |
 |---|---|---|---|
@@ -114,6 +128,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | Trigger | Fires when | Subject |
 |---|---|---|
 | `exile_core:room` | a home is scanned, once per typed room, every scan (a state: never count it) | the room's type |
+| `exile_core:stump_inlaid` | a cell of a crafting stump is inlaid (Garnet Beads) | none |
 | `exile_core:limb_treated` | a bandage or splint goes on a hurt limb (credits the healer) | the item |
 | `exile_core:grave_recovered` | a player breaks open their own grave (GraveStone) | `own` |
 | `exile_core:brew` | a cauldron brew holds an effect this player never brewed before | the effect id |
@@ -121,6 +136,10 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
 | `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |
+
+Blocks that code sets for the player fire `place` themselves, as if placed: a lit charcoal pit
+(`exile_core:charcoal_pit`, `CharcoalPitBlockEntity.tryLight`) and a new pit kiln (`exile_core:pit_kiln`,
+`PotteryEvents`).
 
 Counted kinds keep a per-player tally keyed by trigger and match (the `exile_core:tallies` attachment), so two nodes
 counting the same thing share it. Every file whose criteria name another mod's id gets a `neoforge:mod_loaded`
@@ -133,8 +152,11 @@ condition, so a missing mod drops the node instead of failing the load.
   roots; `Acts.of`, `Acts.listen`), `Progress` (`has`, `knows`, `next` for the Wayfinder), `ActCard` and the client's
   `ExileToast`, `ActCardClient`, `ActFogClient`.
 - The Ledger keeps its other spreads; its Tree entry opens the tree.
-- The Wayfinder's Help (`exile_commons` `Guide`) names the next unearned node of the player's current act and sketches
-  its icon. Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
+- The Wayfinder's Help (`exile_commons` `Guide`) names the next node of the player's current act (`Progress.next`: a
+  required node before an optional one, one whose earlier steps are earned before one still waiting, then the furthest
+  along in its own steps (an `after` is readiness, not progress); ties go to tab order; hidden nodes never), reads out
+  its description and sketches its icon. A required node must never wait on a hidden one: the Wayfinder would name it
+  forever (`walk.py` below). Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
 - Op commands: vanilla's `/advancement grant|revoke`.
 
 ## Checks
@@ -143,7 +165,21 @@ Coverage (`gen.py`, on write and `--check`, #1410): every act tab has a node in 
 (`docs/progression/ladder/*.json`) marks built or wired, and 15 required nodes, or says why in its `gaps`. Marking a
 ladder cell built or wired therefore asks its act's tab for a node.
 
-`python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang), and
+`python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang, a written
+tab's missing `say` or long description), and
 `python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is
-one of our mods', not cut or merged; a criterion whose every alternative belongs to a later act than its tab warns).
-GameTests: `ProgressGameTest` (triggers, act from roots, filter), `ToastClientCheck` in the dev client.
+one of our mods', not cut or merged; an icon is an item, never one of our blocks with no item: NeoForge reads
+advancements leniently and drops a display it can't read without a word, so the node loads unseen in the tree and
+unnamed by the Wayfinder, as Landfall's Awake and Stockpile did until 2 Dec (a block with an item model but no
+registered item, as the Foundry's descent gate, gets past it: the GameTest below catches those); an icon that is one
+of our Dynamic Trees seeds needs `exists` on it, since it is registered only with Dynamic Trees; a criterion whose every alternative
+belongs to a later act than its tab warns), and
+`python3 tools/advancements/walk.py` (a new player who only does what the Wayfinder names, over the generated tabs:
+it must finish every required node of the written acts, never be named a hidden node, and never be named one node over
+and over; later acts' findings print as notes, #1895).
+GameTests: `ProgressGameTest` (triggers, act from roots, filter), `WayfinderGameTest` (the same walk in game over
+Exile Core's tabs; every loaded node has a display; a lit charcoal pit counts as placing it),
+`FrontierWayfinderGameTest` (the walk and the display check again on Frontier's server, which adds Acts 1-3; nodes
+needing mods that server lacks are dropped, as in a pack without them: a node whose icon comes from another mod's
+content, such as the Fruit Graft's Dynamic Trees seed, carries `exists` on that icon), `ToastClientCheck` in the dev
+client.

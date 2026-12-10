@@ -1,0 +1,22 @@
+{
+  "attribute.exile_core.resist.fire": "Fire",
+  "attribute.exile_core.resist.fire.desc": "Fire, burning and lava. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.cold": "Cold",
+  "attribute.exile_core.resist.cold.desc": "Freezing, ice and frost; blizzards chill you less. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.lightning": "Lightning",
+  "attribute.exile_core.resist.lightning.desc": "Lightning, shocks and live wires. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.poison": "Poison",
+  "attribute.exile_core.resist.poison.desc": "Poison, venom and nature spells. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.acid": "Acid",
+  "attribute.exile_core.resist.acid.desc": "Acid. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.decay": "Decay",
+  "attribute.exile_core.resist.decay.desc": "Withering, blood and soul harm. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.arcane": "Arcane",
+  "attribute.exile_core.resist.arcane.desc": "Other spells and potions of harming; Resonance sickness builds slower. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.air": "Foul air",
+  "attribute.exile_core.resist.air.desc": "Sandstorms; smoke, dust and ash build lung sickness slower. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.radiation": "Radiation",
+  "attribute.exile_core.resist.radiation.desc": "Radiation; its sickness builds slower. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three.",
+  "attribute.exile_core.resist.pressure": "Pressure",
+  "attribute.exile_core.resist.pressure.desc": "The Deep; pressure sickness builds slower. Harm taken: + a half, ++ a third, +++ a fifth. Weak: − half again, −− three quarters again, −−− double. Pips on all you wear add up, to three."
+}

@@ -23,13 +23,16 @@ import java.util.stream.Collectors;
  * <p>When a {@link RoomViews.Source} is given and the room's place is known, the judge call also carries up to three
  * pictures of the room taken by a player's client standing in it. Pictures are untrusted, so with pictures the judge
  * may only pick a type the block data already scores above zero.
+ *
+ * <p>One budget (#79): calls are counted only by the judge (Core's Jev, its daily cap). A room the judge gave no
+ * usable answer is not asked again for {@link #RETRY_MS}, so one close call can't spend that budget scan after scan.
  */
 public final class RoomJudge {
     public static final String QUESTION = "room_type";
     /** A room must sit unchanged this long (ms) before it may be sent to the judge. */
     public static final long DEBOUNCE_MS = 60_000;
-    public static final int DEFAULT_DAILY_CAP = 50;
-    private static final long DAY_MS = 24L * 60 * 60 * 1000;
+    /** After no usable answer (judge off, over budget, junk), the rules stand this long before asking again (ms). */
+    public static final long RETRY_MS = 6L * 60 * 60 * 1000;
 
     /** A room's type and where it came from. */
     public record Typed(RoomType type, RoomType second, String reason, String name, Source source) {
@@ -40,22 +43,20 @@ public final class RoomJudge {
     private final JudgeService judge;
     private final RoomViews.Source views;
     private final LongSupplier clock;
-    private final int dailyCap;
     private final Map<String, Typed> cache = new ConcurrentHashMap<>();
+    /** Rooms the judge gave nothing usable, and when they may be asked again. */
+    private final Map<String, Long> quietUntil = new ConcurrentHashMap<>();
     private final Set<String> inFlight = ConcurrentHashMap.newKeySet();
-    private final Set<String> contested = new HashSet<>();
-    private long budgetDay = -1;
-    private int usedToday;
+    private final Set<String> contested = ConcurrentHashMap.newKeySet();
 
-    public RoomJudge(JudgeService judge, LongSupplier clockMs, int dailyCap) {
-        this(judge, RoomViews.Source.NONE, clockMs, dailyCap);
+    public RoomJudge(JudgeService judge, LongSupplier clockMs) {
+        this(judge, RoomViews.Source.NONE, clockMs);
     }
 
-    public RoomJudge(JudgeService judge, RoomViews.Source views, LongSupplier clockMs, int dailyCap) {
+    public RoomJudge(JudgeService judge, RoomViews.Source views, LongSupplier clockMs) {
         this.judge = judge;
         this.views = views == null ? RoomViews.Source.NONE : views;
         this.clock = clockMs;
-        this.dailyCap = dailyCap;
     }
 
     /**
@@ -92,7 +93,8 @@ public final class RoomJudge {
         if (inFlight.contains(key)) {
             return pending(fromRules);
         }
-        if (clock.getAsLong() - lastChangeMs < DEBOUNCE_MS || !takeBudget()) {
+        long now = clock.getAsLong();
+        if (now - lastChangeMs < DEBOUNCE_MS || now < quietUntil.getOrDefault(key, Long.MIN_VALUE)) {
             return fromRules;
         }
         send(room, key, rules, where, false);
@@ -106,42 +108,17 @@ public final class RoomJudge {
 
     public boolean contest(RoomSummary room, RoomViews.Place where) {
         String key = room.fingerprint();
-        if (!contested.add(key) || inFlight.contains(key) || !takeBudget()) {
+        if (inFlight.contains(key) || !contested.add(key)) {
             return false;
         }
         cache.remove(key);
+        quietUntil.remove(key);
         send(room, key, RoomTypeRules.classify(room), where, true);
         return true;
     }
 
-    public int usedToday() {
-        rollDay();
-        return usedToday;
-    }
-
-    public int dailyCap() {
-        return dailyCap;
-    }
-
     private static Typed pending(Typed rules) {
         return new Typed(rules.type(), rules.second(), rules.reason(), null, Source.PENDING);
-    }
-
-    private synchronized boolean takeBudget() {
-        rollDay();
-        if (usedToday >= dailyCap) {
-            return false;
-        }
-        usedToday++;
-        return true;
-    }
-
-    private synchronized void rollDay() {
-        long day = clock.getAsLong() / DAY_MS;
-        if (day != budgetDay) {
-            budgetDay = day;
-            usedToday = 0;
-        }
     }
 
     /**
@@ -172,7 +149,11 @@ public final class RoomJudge {
                 })
                 .exceptionally(t -> Optional.empty())
                 .thenAccept(answer -> {
-                    answer.ifPresent(t -> cache.put(key, t));
+                    if (answer.isPresent()) {
+                        cache.put(key, answer.get());
+                    } else {
+                        quietUntil.put(key, clock.getAsLong() + RETRY_MS);
+                    }
                     inFlight.remove(key);
                 });
     }

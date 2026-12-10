@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
@@ -18,9 +20,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /**
  * The minimap: the atlas's own maps, laid edge to edge round you in a small square at the bottom right, north up,
- * with your arrow in the middle. It shows only what your atlas has drawn (blank parchment where it has no map), and
+ * with your arrow in the middle once you carry a compass. It shows only what your atlas has drawn (blank parchment where it has no map), and
  * nothing at all without an atlas. Place names stay off it (too small to read); icons for peaks, villages and
- * landmarks show.
+ * landmarks show, and other systems' layers as washes and dots ({@link AtlasLayers}).
  */
 public final class Minimap {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "minimap");
@@ -41,7 +43,7 @@ public final class Minimap {
             MinimapTints.shown(false);
             return;
         }
-        ItemStack atlas = AtlasFinder.find(player);
+        ItemStack atlas = AtlasFinder.findThisTick(player);
         MinimapTints.shown(!atlas.isEmpty());
         if (atlas.isEmpty()) {
             return;
@@ -76,13 +78,22 @@ public final class Minimap {
                 pose.popPose();
             }
             g.flush();
-            MinimapTints.draw(g, x0, y0, SIZE, px, pz, perBlock); // other mods' layers, e.g. the scanner's richness
+            AtlasLayers.minimap(g, AtlasLayers.view(mc.level.dimension(), px, pz, SIZE, SIZE, perBlock, false),
+                    x0, y0, SIZE, px, pz, perBlock); // other systems' layers: air, charted nests, the scanner's richness (#2105)
+            for (com.cybersicilian.exile_core.company.CompanyNet.Mark m : com.cybersicilian.exile_core.company.client.CompanyClient.marks()) {
+                int mx = Math.round(x0 + SIZE / 2f + (float) ((m.x() - px) * perBlock));
+                int mz = Math.round(y0 + SIZE / 2f + (float) ((m.z() - pz) * perBlock));
+                g.fill(mx - 1, mz - 1, mx + 2, mz + 2, 0xFF1A1008); // a party member, docs/companies.md
+                g.fill(mx, mz, mx + 1, mz + 1, CompassBar.ALLY | 0xFF000000);
+            }
         } finally {
             MapLabels.quiet = false;
             g.disableScissor();
         }
-        arrow(g, x0 + SIZE / 2f, y0 + SIZE / 2f, player.getViewYRot(tick));
-        g.fill(x0 + SIZE / 2, y0 - 2, x0 + SIZE / 2 + 1, y0 + 2, 0xFFC03A2A); // north, on the rim
+        if (Survey.carries(player, Instrument.COMPASS)) { // without one you can't tell which way you face on it
+            arrow(g, x0 + SIZE / 2f, y0 + SIZE / 2f, player.getViewYRot(tick));
+            g.fill(x0 + SIZE / 2, y0 - 2, x0 + SIZE / 2 + 1, y0 + 2, 0xFFC03A2A); // north, on the rim
+        }
     }
 
     /** You: a small arrow pointing the way you face (the atlas screen draws it too). */

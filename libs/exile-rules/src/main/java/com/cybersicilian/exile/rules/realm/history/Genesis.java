@@ -110,7 +110,7 @@ public final class Genesis {
             }
             int age = 100 + Dice.pick(seed, 0, STEP, hid.v(), 2, 80);
             Person ruler = person(next, hid, -age, Dice.roll(seed, 0, STEP, hid.v(), 3) < 0.5, cu, seed, names);
-            Person spouse = person(next, hid, -age + 8, ruler.sex() == Person.Sex.FEMALE, cu, seed, names);
+            Person spouse = person(next, hid, -age + 8, ruler.sex() == Person.Sex.MALE, cu, seed, names);
             ruler = ruler.married(spouse.id());
             spouse = spouse.married(ruler.id());
             people.add(ruler);

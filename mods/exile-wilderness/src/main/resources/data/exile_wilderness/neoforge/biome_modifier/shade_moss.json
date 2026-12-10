@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "exile_wilderness:shade_moss",
+  "step": "top_layer_modification"
+}

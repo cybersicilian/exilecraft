@@ -30,6 +30,9 @@ import java.util.List;
  * gates ({@link CatchGates#asAngler}), and the rod's bait is used as a catch uses it. No bait, no water a medium knows,
  * or no fish that may bite: nothing, and the bait is kept.
  *
+ * <p>With no {@code TOOL} at all the roll is a trap's (change 14): a weir or basket that fishes with no rod and no
+ * bait. It picks from the same tables through the same angler's gates, with no bait luck and no bait to use.
+ *
  * <p>Another mod asks for it over InterModComms: {@code "catch_roller"} with a
  * {@code Consumer<Function<LootParams, List<ItemStack>>>}, which Tide hands {@link #roll}.
  */
@@ -42,7 +45,8 @@ public final class UnattendedCatch {
         ItemStack rod = params.getOptionalParameter(LootContextParams.TOOL);
         Entity entity = params.getOptionalParameter(LootContextParams.THIS_ENTITY);
         Player angler = entity instanceof Player p ? p : null;
-        if (rod == null || !BaitUtils.hasBait(rod)) return List.of();
+        boolean trap = rod == null;   // change 14: a trap fishes with no rod and no bait
+        if (!trap && !BaitUtils.hasBait(rod)) return List.of();
         BlockPos pos = BlockPos.containing(at);
         FishingMedium medium = FishingMedium.MEDIUMS.stream().filter(m -> m.isAt(pos, level)).findFirst().orElse(null);
         if (medium == null) return List.of();
@@ -50,9 +54,10 @@ public final class UnattendedCatch {
         int luck = (int) params.getLuck() + BaitUtils.getCombinedLuck(rod) + (angler == null ? 0 : CatchGates.luckBonus(angler));
         FishingContext context = new FishingContext(level, null, rod, level.getRandom(), at, pos, luck,
                 medium.id().getPath(), biome, TideUtils.findClosestNonWaterBiome(level, pos, 12, 2).orElse(biome),
-                level.dimension(), TideUtils.getTemperatureAt(pos, level), level.getMoonPhase(), SeasonsCompat.getSeason(level));
+                level.dimension(), TideUtils.getTemperatureAt(pos, level), level.getMoonPhase(), SeasonsCompat.getSeason(level, pos));
         CatchResult result = CatchGates.asAngler(angler, () -> Tide.FISHING_MANAGER.getFishSelector().getResult(context));
         if (result.isEmpty()) return List.of();
+        if (trap) return result.items();
         BaitContents.Mutable bait = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
         bait.shrinkAll();
         TideItemData.BAIT_CONTENTS.set(rod, bait.toImmutable());

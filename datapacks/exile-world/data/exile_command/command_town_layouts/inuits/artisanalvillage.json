@@ -1,0 +1,70 @@
+{
+ "style": "inuits",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_snowy_plains",
+  "#c:is_snowy"
+ ],
+ "never": [
+  "hunter",
+  "farmw",
+  "shamanistic",
+  "council",
+  "offering1",
+  "offering2"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:inuits/tannery",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:inuits/lumberman",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:inuits/sodder",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:inuits/lake",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:inuits/foodprephouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:inuits/foodpreparer",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/carver",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/armoury",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/shaman",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/market",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/armourerhouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:inuits/guesthouse",
+   "tier": "secondary"
+  }
+ ]
+}

@@ -61,7 +61,20 @@
         "minecraft:nether"
       ],
       "status": "built",
-      "notes": "ComputerCraft turtles that place blocks from a program open at the same act."
+      "notes": "ComputerCraft turtles that place blocks from a program open at the same act.",
+      "also": [
+        {
+          "verb": "Dress stone in bulk: a stoneworks yard, a crusher bed, saw and mason tables driven by rotation, cuts rubble into bricks, polished stone or tiles by the stack for towns and roads.",
+          "materials": [],
+          "gate": "A bed, a mechanical saw and two mason tables on an andesite-casing frame, a shaft behind the saw, struck with any hammer",
+          "by": [
+            "minecraft:building",
+            "create:kinetics"
+          ],
+          "status": "wired",
+          "issue": "#2358"
+        }
+      ]
     },
     "5": {
       "verb": "Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there.",

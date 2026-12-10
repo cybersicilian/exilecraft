@@ -1,0 +1,19 @@
+{
+  "brown": {
+    "swap": {}
+  },
+  "dark": {
+    "swap": {
+      "hedgehog_spines": "hedgehog_dark_spines",
+      "hedgehog_tips": "hedgehog_dark_tips",
+      "hedgehog_fur": "hedgehog_dark_fur"
+    }
+  },
+  "white": {
+    "swap": {
+      "hedgehog_spines": "hedgehog_white_spines",
+      "hedgehog_tips": "hedgehog_white_tips",
+      "hedgehog_fur": "hedgehog_white_fur"
+    }
+  }
+}

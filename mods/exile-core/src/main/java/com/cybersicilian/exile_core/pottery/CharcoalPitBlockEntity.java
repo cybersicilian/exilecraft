@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -29,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * countdown ends the logs become charcoal piles and the firepit goes out. Only counts down while loaded.
  */
 @KeepsState.Exempt("A worksite: a smouldering log pile with no item of its own.")
-public class CharcoalPitBlockEntity extends BlockEntity {
+public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
     /** Half a day to char a pile. */
     public static final int TICKS = 12000;
     /** Logs in the biggest pile one firepit chars. */
@@ -84,14 +87,17 @@ public class CharcoalPitBlockEntity extends BlockEntity {
         if (!level.getBlockState(fire).canBeReplaced()) return false;
         Set<BlockPos> pile = pile(level, topLog);
         if (pile == null) {
-            Cue.no(player, topLog);
+            Cue.no(player, topLog, Why.PLACE);
             return false;
         }
         if (!sealed(level, pile, fire)) {
-            if (pile.size() >= 2) Cue.no(player, topLog);   // air gets in: the open faces smoke on the pile itself
+            if (pile.size() >= 2) Cue.no(player, topLog, Why.MISSING);   // air gets in: the open faces smoke on the pile itself
             return false;
         }
-        level.setBlock(fire, PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState(), Block.UPDATE_ALL);
+        BlockState lit = PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState();
+        level.setBlock(fire, lit, Block.UPDATE_ALL);
+        // the pit is set by code, so no place event: say it here (Landfall's Charcoal node waits on it)
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "place", lit, fire);
         if (level.getBlockEntity(fire) instanceof CharcoalPitBlockEntity pit) {
             pit.logs.addAll(pile);
             pit.left = TICKS;
@@ -99,6 +105,20 @@ public class CharcoalPitBlockEntity extends BlockEntity {
         }
         level.playSound(null, fire, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         return true;
+    }
+
+    /** The sneak-look slip (layer 4): logs in the pile, and time left while it smoulders. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        if (logs.isEmpty()) return java.util.List.of();
+        return java.util.List.of(Tell.Figure.of(Tell.Figure.COUNT, Items.OAK_LOG, String.valueOf(logs.size())),
+                Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(left)));
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return logs.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }
 
     public void status(ServerPlayer player) {

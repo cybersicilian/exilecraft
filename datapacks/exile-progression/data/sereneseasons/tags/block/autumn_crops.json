@@ -200,6 +200,150 @@
     {
       "id": "#culturaldelights:seasons/autumn_crops",
       "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:ube_crop",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:white_eggplants",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:budding_crystal_crabapple",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambroccolicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambrusselsproutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcandleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcauliflowercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcelerycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamhuckleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjicamacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjuniperberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkalecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkohlrabicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamleekcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammilletcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammulberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamokracrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeascrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamquinoacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamradishcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamrhubarbcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamrutabagacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamryecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamscallioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamspiceleafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamspinachcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtomatillocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamturnipcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwaterchestnutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwhitemushroomcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamzucchinicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "required": false
     }
   ]
 }

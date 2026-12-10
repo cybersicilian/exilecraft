@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:clock",
+    { "id": "tide:pocket_watch", "required": false }
+  ]
+}

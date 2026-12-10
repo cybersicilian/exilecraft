@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.geo;
 
+import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
 import com.google.gson.JsonObject;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,10 +12,13 @@ import java.util.Map;
  * So the XP is sized from a budget rather than set by hand: the world's places (counted from each kind's density per
  * square kilometre over the area inside the border) at their kind's weight and their ring's factor must add up to
  * budget_multiple times the XP of level 99. A place found for the first time by you is worth its full share; being the
- * first on the server adds first_bonus on top. Places further out are worth more (ring_step per ring). Coming back is
- * worth nothing. Pure: no Minecraft types; the densities are estimates to refine with a census.
+ * first on the server adds first_bonus on top. Each ring out is worth ring_growth times the one inside it (Ian,
+ * 2026-12-02, #1734: the first finds were worth about 18 levels each), so the rings' shares of the land are measured
+ * on the ball: the map's outer rings are drawn several times their size. A place off the overworld's map (a Nether
+ * fortress, a Welkin summit) is worth what one in off_map_ring is. Coming back is worth nothing. Pure: no Minecraft
+ * types; the densities are estimates to refine with a census.
  */
-public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus, double ringStep,
+public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus, double ringGrowth, int offMapRing,
                           Map<String, Kind> kinds) {
     /** A kind of place: how much one is worth against the others, and how many there are per square kilometre. */
     public record Kind(double weight, double perKm2) {
@@ -27,11 +31,17 @@ public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus
             kinds.put(e.getKey(), new Kind(k.get("weight").getAsDouble(), k.get("per_km2").getAsDouble()));
         });
         return new DiscoveryXp(o.get("level_99_xp").getAsLong(), o.get("budget_multiple").getAsDouble(),
-                o.get("first_bonus").getAsDouble(), o.get("ring_step").getAsDouble(), kinds);
+                o.get("first_bonus").getAsDouble(), o.get("ring_growth").getAsDouble(),
+                o.get("off_map_ring").getAsInt(), kinds);
     }
 
     public double ringFactor(int ring) {
-        return 1 + ringStep * Math.max(0, ring);
+        return Math.pow(ringGrowth, Math.max(0, ring));
+    }
+
+    /** The ring a place at (x, z) is paid for: its cell's, those past the last ring with the last. */
+    public static int ring(Cells cells, int x, int z) {
+        return Math.min(cells.ringOf(cells.cellAt(x, z)), cells.ringCount() - 1);
     }
 
     /**
@@ -56,15 +66,24 @@ public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus
         return unit * places(cells, borderRadius);
     }
 
-    /** The world's places, each counted at its weight and ring factor (the rings' share of the area sampled on a grid). */
+    /**
+     * The world's places, each counted at its weight and ring factor: the rings' shares of the area sampled on a grid,
+     * on a globe each sample weighed by the ball area it stands for.
+     */
     private double places(Cells cells, int borderRadius) {
+        double ball = cells.sphereRadius();
         double ringFactor = 0;
-        int n = 0;
+        double area = 0;
         int step = Math.max(64, borderRadius / 50);
         for (int x = -borderRadius; x <= borderRadius; x += step) {
             for (int z = -borderRadius; z <= borderRadius; z += step) {
-                ringFactor += ringFactor(cells.ringOf(cells.cellAt(x, z)));
-                n++;
+                double d = Math.hypot(x, z);
+                if (ball > 0 && d > borderRadius) {
+                    continue; // past the disc: over the pole, the same ground again
+                }
+                double a = ball > 0 ? GlobeMap.areaScale(d, ball) : 1;
+                ringFactor += a * ringFactor(ring(cells, x, z));
+                area += a;
             }
         }
         double km2 = Math.pow(2.0 * borderRadius / 1000.0, 2);
@@ -72,6 +91,6 @@ public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus
         for (Kind k : kinds.values()) {
             weighted += k.weight() * k.perKm2() * km2;
         }
-        return weighted * ringFactor / Math.max(1, n);
+        return weighted * ringFactor / Math.max(1e-9, area);
     }
 }

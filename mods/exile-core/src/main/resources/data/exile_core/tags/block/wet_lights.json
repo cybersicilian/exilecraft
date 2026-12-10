@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sea_lantern",
+    "minecraft:glowstone",
+    "minecraft:shroomlight",
+    {"id": "aether:ambrosium_torch", "required": false},
+    {"id": "aether:ambrosium_wall_torch", "required": false}
+  ]
+}

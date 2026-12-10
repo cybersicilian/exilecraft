@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * Hands the pack's data tables to joining clients, so a recipe viewer (EMI) can show every hands-on process to
+ * Hands the pack's data tables to joining clients, so the Ledger's recipes can show every hands-on process to
  * everyone, not only the host. The tables ({@code exile/clay_forming}, {@code exile/kiln_firing}, {@code exile/fuel},
  * {@code exile/stations}, {@code exile/knapping} and the rest) are server data, read by reload listeners; on a
  * datapack sync (joining, {@code /reload}) the server sends the same JSON files, gzipped, and a remote client feeds
@@ -178,7 +178,7 @@ public final class ViewerTables {
             }
         });
         ExileCore.LOGGER.info("Viewer tables: loaded {} shared tables from the server", folders.size());
-        if (ModList.get().isLoaded("emi")) ClientSide.reloadEmi();
+        ClientSide.reload();
     }
 
     /** Client-only calls, kept apart so a dedicated server never loads client classes. */
@@ -187,8 +187,6 @@ public final class ViewerTables {
             return net.minecraft.client.Minecraft.getInstance().getSingleplayerServer() != null;
         }
 
-        static void reloadEmi() {
-            com.cybersicilian.exile_core.compat.emi.EmiHooks.reload();
-        }
+        static void reload() { com.cybersicilian.exile_core.recipes.RecipeBook.reload(); }
     }
 }

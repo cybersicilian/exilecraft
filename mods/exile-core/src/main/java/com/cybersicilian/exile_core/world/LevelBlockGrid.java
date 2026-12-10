@@ -7,11 +7,13 @@ import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
@@ -19,10 +21,15 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.Tags;
 
@@ -33,13 +40,20 @@ public final class LevelBlockGrid implements BlockGrid {
 
     public LevelBlockGrid(Level level) { this.level = level; }
 
+    /** Blocks with a block entity that close a wall though their shape is open (a sealed belt, #2392); none by default. */
+    private static volatile BiPredicate<Level, BlockPos> seal = (level, pos) -> false;
+
+    /** Called by a compat that seals (Create's belt bodies), so this class names no mod. */
+    public static void installSeal(BiPredicate<Level, BlockPos> sealing) { seal = seal.or(sealing); }
+
     private BlockState at(int x, int y, int z) { return level.getBlockState(cursor.set(x, y, z)); }
 
     @Override
     public Kind kind(int x, int y, int z) {
         BlockState s = at(x, y, z);
-        if (s.getBlock() instanceof DoorBlock) return Kind.DOOR;
+        if (s.getBlock() instanceof DoorBlock || hatch(s, x, y, z)) return Kind.DOOR;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
+        if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
         // decoration (a Chipped variant) is wall too, scored as the shell's detail work (#921).
@@ -48,9 +62,26 @@ public final class LevelBlockGrid implements BlockGrid {
                 || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits"))) return Kind.WALL;
         // A lamp or torch is a light the fill walks through; a glowing full block is part of the wall.
         if (s.getLightEmission(level, cursor) > 0 && !solid) return Kind.LIGHT;
-        if (spec != null) return Kind.OPEN;
+        if (spec != null || s.is(BlockTags.CLIMBABLE)) return Kind.OPEN;
         if (s.isAir() || s.getCollisionShape(level, cursor).isEmpty()) return Kind.OPEN;
         return Kind.WALL;
+    }
+
+    /** A trapdoor with a way through it, up and down: the door to a loft or a cellar, not a shutter or a table's edge. */
+    private boolean hatch(BlockState s, int x, int y, int z) {
+        if (!(s.getBlock() instanceof TrapDoorBlock)) return false;
+        boolean through = !at(x, y + 1, z).isCollisionShapeFullBlock(level, cursor) && !at(x, y - 1, z).isCollisionShapeFullBlock(level, cursor);
+        at(x, y, z);   // the caller reads this cell on
+        return through;
+    }
+
+    @Override
+    public Step step(int x, int y, int z) {
+        BlockState s = at(x, y, z);
+        if (s.is(BlockTags.CLIMBABLE)) return Step.CLIMB;
+        if (s.getBlock() instanceof StairBlock && s.getValue(StairBlock.HALF) == Half.BOTTOM) return Step.valueOf(s.getValue(StairBlock.FACING).name());
+        if (s.getBlock() instanceof SlabBlock && s.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) return Step.HALF;
+        return Step.NONE;
     }
 
     /** Bare ground: dirt, sand, gravel, raw rock and ore, as the world made it ({@link RoomScan}'s unworked walls). */

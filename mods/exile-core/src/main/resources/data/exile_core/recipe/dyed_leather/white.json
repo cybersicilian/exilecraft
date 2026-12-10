@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "exile_core:dyed_leather",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "tag": "c:dyes/white"
+    }
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1,
+    "components": {
+      "minecraft:base_color": "white",
+      "minecraft:item_name": "{\"translate\": \"item.exile_core.dyed_leather\", \"with\": [{\"translate\": \"color.minecraft.white\"}]}"
+    }
+  }
+}

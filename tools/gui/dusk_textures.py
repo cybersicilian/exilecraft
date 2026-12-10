@@ -124,6 +124,11 @@ def widgets():
         a.fill(0, 0, 200, 20, "SLOT")
         a.box(0, 0, 200, 20, line)
         a.save(WIDGET + name, nine(200, 20, 1))
+    for name, fill in (("text_field", "SLOT"), ("text_field_disabled", "PANEL")):   # the anvil's, under its name
+        a = Art(110, 16)
+        a.fill(0, 0, 110, 16, fill)
+        a.box(0, 0, 110, 16, "SLOT_EDGE")
+        a.save("minecraft/textures/gui/sprites/container/anvil/" + name)
     for name, top, fill in (("tab", "SLOT_EDGE", 0x14100C), ("tab_highlighted", "GILT_DIM", 0x1B1510),
                             ("tab_selected", "GILT", "BUTTON"), ("tab_selected_highlighted", "GILT_HI", "BUTTON")):
         a = Art(130, 24)

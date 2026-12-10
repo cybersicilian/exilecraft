@@ -592,6 +592,78 @@
       "z": 2.0,
       "radius": 1.5,
       "xp": 9
+    },
+    {
+      "id": "brimstone_fumigant",
+      "kind": "draught",
+      "x": -4.04,
+      "y": -1.99,
+      "z": 1.0,
+      "radius": 1.5,
+      "xp": 6
+    },
+    {
+      "id": "potash_wash",
+      "kind": "draught",
+      "x": 4.3,
+      "y": 6.88,
+      "z": 1.0,
+      "radius": 1.5,
+      "xp": 6
+    },
+    {
+      "id": "charcoal_draught",
+      "kind": "draught",
+      "x": -5.16,
+      "y": 3.95,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 6
+    },
+    {
+      "id": "vitriol_flask",
+      "kind": "draught",
+      "x": -6.54,
+      "y": 0.76,
+      "z": -1.5,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "phosphor_draught",
+      "kind": "draught",
+      "x": 7.49,
+      "y": 3.62,
+      "z": 3.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "flare",
+      "kind": "draught",
+      "x": -0.37,
+      "y": -6.6,
+      "z": 1.25,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "slide_draught",
+      "kind": "draught",
+      "x": -2.87,
+      "y": 6.97,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "cool_draught",
+      "kind": "draught",
+      "x": 7.24,
+      "y": 0.61,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
     }
   ],
   "curdles": [

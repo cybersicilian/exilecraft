@@ -14,7 +14,25 @@ create,create:*crimsite*,"Crimsite palette (cut, polished, bricks, small bricks,
 create,create:*ochrum*,"Ochrum palette (cut, polished, bricks, small bricks, layered, pillar, slabs, stairs, walls)",block,1,Construction 5 at the masonry table; stonecut from ochrum,exile:masonry_table,construction,5,keep,none,,no source while the Overworld striated layers are off (exile-ores)
 create,create:*veridium*,"Veridium palette (cut, polished, bricks, small bricks, layered, pillar, slabs, stairs, walls)",block,1,Construction 5 at the masonry table; stonecut from veridium,exile:masonry_table,construction,5,keep,none,,no source while the Overworld striated layers are off (exile-ores)
 create,create:*_window,Wood windows,block,0,Construction 1 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,1,keep,none,,Logical completion: Every Compat gives other woods their Create windows (decor family)
+create,create:acacia_window,Acacia Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:bamboo_window,Bamboo Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:cherry_window,Cherry Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:crimson_window,Crimson Window,block,4,Construction 22 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,22,keep,none,,Split from create:*_window: its materials open at Act 4 (#2512)
+create,create:dark_oak_window,Dark Oak Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:jungle_window,Jungle Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:mangrove_window,Mangrove Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:spruce_window,Spruce Window,block,1,Construction 5 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window: its materials open at Act 1 (#2512)
+create,create:warped_window,Warped Window,block,4,Construction 22 at the carpentry bench; glass and planks,exile:carpentry_bench,construction,22,keep,none,,Split from create:*_window: its materials open at Act 4 (#2512)
 create,create:*_window_pane,Wood window panes,block,0,Construction 1 at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
+create,create:acacia_window_pane,Acacia Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:bamboo_window_pane,Bamboo Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:cherry_window_pane,Cherry Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:crimson_window_pane,Crimson Window Pane,block,4,Construction 22 at the carpentry bench,exile:carpentry_bench,construction,22,keep,none,,Split from create:*_window_pane: its materials open at Act 4 (#2512)
+create,create:dark_oak_window_pane,Dark Oak Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:jungle_window_pane,Jungle Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:mangrove_window_pane,Mangrove Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:spruce_window_pane,Spruce Window Pane,block,1,Construction 5 at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,Split from create:*_window_pane: its materials open at Act 1 (#2512)
+create,create:warped_window_pane,Warped Window Pane,block,4,Construction 22 at the carpentry bench,exile:carpentry_bench,construction,22,keep,none,,Split from create:*_window_pane: its materials open at Act 4 (#2512)
 create,create:*ornate_iron_window*,Ornate iron windows,block,1,Construction 5; iron,exile:masonry_table,construction,5,keep,none,,
 create,create:*industrial_iron_window*,Industrial iron windows,block,1,Construction 5; iron,exile:masonry_table,construction,5,keep,none,,
 create,create:*weathered_iron_window*,Weathered iron windows,block,1,"Construction 5; iron, washed",exile:masonry_table,construction,5,keep,none,,
@@ -79,7 +97,7 @@ create,create:rose_quartz_block,,block,4,Rose quartz,exile:masonry_table,constru
 create,create:rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:small_rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, redstone",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
-create,create:electron_tube,,item,2,Polished rose quartz and iron sheet,exile:workbench,engineering,10,keep,none,,paced: material-acts
+create,create:electron_tube,,item,2,"Glass pane, copper wire and iron sheet; or polished rose quartz (Act 4) and iron sheet",exile:workbench,engineering,10,recipe,datapack,,paced: material-acts; the glass tube is the Act 2 road (#1896)
 create,create:transmitter,,item,1,"Copper sheet, lightning rod, redstone",exile:workbench,engineering,5,keep,none,,
 create,create:precision_mechanism,,item,2,Sequenced assembly on gold sheet (gold is Act 2),create:deployer,engineering,10,keep,none,,"Gates arms, steam engines and speed controllers to Act 2: a new verb at the gold act"
 create,create:incomplete_precision_mechanism,,item,2,Sequenced assembly,create:deployer,engineering,10,keep,none,,
@@ -119,6 +137,11 @@ create,create:white_sail,Sail,block,0,Engineering 1; Wool,exile:workbench,engine
 create,create:mechanical_bearing,Mechanical Bearing,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
 create,create:turntable,Turntable,block,0,Engineering 1; Shaft and slab,exile:workbench,engineering,1,keep,none,,
 create,create:belt_connector,Mechanical Belt,item,0,Engineering 1; Dried kelp (raw rubber when it exists),exile:workbench,engineering,1,keep,none,,
+create,mechanic:belt_body:kelp,Kelp belt body,mechanic,0,Create's belt as it is; dried kelp re-laces a belt back to it,,,,keep,core-hook,,"verb: carry in a line: up to 64 RPM, one item a slot (#2392, compat/belt/BeltBodies, BeltBodyMixin)"
+create,mechanic:belt_body:brass_laced,Brass-laced belt body,mechanic,2,"A brass sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry faster: up to 128 RPM, one item a slot; even tunnel splits still to come (#2392)"
+create,mechanic:belt_body:steel_mesh,Steel mesh belt body,mechanic,4,"A steel sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry stacks: up to 256 RPM, a funnel's whole stack in a slot; hot ingots from the forge still to come (#2392)"
+create,mechanic:belt_body:sealed,Sealed belt body,mechanic,7,"A plastic sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry clean: steel mesh's, and the belt is a wall to the room scanner, so a clean or sealed room stays whole where it passes (#2392)"
+exile_core,exile_core:drive_pulley,Drive Pulley,item,3,"Engineering 15; two brass sheets, two copper spools and an andesite casing",exile:workbench,engineering,15,recipe,core-hook,,"verb: speed control. Fitted with a wrench (pulley in the off hand) in place of a belt's end pulley, it runs the belt from a wire with no shaft; a signal 0-15 beside it sets stopped to the body's cap (no signal source beside it: full), the wrench alone flips it. Draws the motor's FE for that RPM less its 15% loss (81.6 FE/t at 256 RPM) only while running, and never turns a shaft. Belt Mk1, in place of satiscraftory:belt_mk1 (#2383, docs/plans/belt-power.md)"
 create,create:belt,,block,0,Engineering 1; Placed belt,exile:workbench,engineering,1,keep,none,,
 create,create:basin,Basin,block,0,Engineering 1; Andesite alloy,exile:workbench,engineering,1,keep,none,,
 create,create:depot,Depot,block,0,Engineering 1; Andesite alloy and casing,exile:workbench,engineering,1,keep,none,,
@@ -214,7 +237,7 @@ create,create:package_filter,Package Filter,block,4,"Engineering 22; Zinc nugget
 create,create:display_board,Display Board,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:display_link,Display Link,block,2,"Engineering 10; Brass casing, transmitter",exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:content_observer,Smart Observer,block,2,Engineering 10; Observer (wiring may replace observers),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create,create:stockpile_switch,Threshold Switch,block,2,Engineering 10; Comparator (wiring may replace comparators),exile:workbench,engineering,10,keep,none,,paced: material-acts
+create,create:stockpile_switch,Threshold Switch,block,4,Engineering 22; Comparator (wiring may replace comparators),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:contraption_controls,,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:metal_bracket,,block,1,Engineering 5; Iron,exile:workbench,engineering,5,keep,none,,
 create,create:metal_girder,Metal Girder,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
@@ -243,12 +266,12 @@ create,create:desk_bell,Desk Bell,block,2,Engineering 10; Gold sheet,exile:workb
 create,create:lit_blaze_burner,,block,1,"Engineering 5; Flint and steel on an empty burner (decorative fire, no heat for recipes)",exile:workbench,engineering,5,keep,none,,
 create,create:super_glue,Super Glue,item,1,"Engineering 5; iron sheet, slime",exile:workbench,engineering,5,keep,none,,
 create,create:minecart_anchor,,block,1,Internal cart part,,,,keep,none,,
-create,create:pulse_repeater,,block,2,"Engineering 10; brass, redstone torch",exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates (#22),"Redstone logic: stays until Terraria-style wiring lands, then hidden; paced: factory-readouts"
-create,create:pulse_extender,,block,2,Engineering; redstone components,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); paced: factory-readouts
-create,create:pulse_timer,,block,3,Engineering; redstone components,exile:workbench,engineering,15,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
-create,create:powered_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
-create,create:powered_toggle_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
-create,create:redstone_contact,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
+create,create:pulse_repeater,,block,2,"Engineering 10; brass, redstone torch",exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates (#22),"Redstone logic: stays until Terraria-style wiring lands, then hidden; paced: factory-readouts. Tracked: #2498."
+create,create:pulse_extender,,block,2,Engineering; redstone components,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); paced: factory-readouts; Tracked: #2498.
+create,create:pulse_timer,,block,3,Engineering; redstone components,exile:workbench,engineering,15,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); Tracked: #2498.
+create,create:powered_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); Tracked: #2498.
+create,create:powered_toggle_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); Tracked: #2498.
+create,create:redstone_contact,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); Tracked: #2498.
 create,create:empty_blaze_burner,Empty Blaze Burner,block,1,Engineering 5; iron sheets round a campfire,exile:workbench,engineering,5,recipe,datapack,,Netherrack (Act 4) became a campfire
 create,create:blaze_burner,Blaze Burner (coal-fired),block,1,Engineering 5; empty burner and a coal block: burns coal for Heated,exile:workbench,engineering,5,recipe,datapack,,"New recipe create:crafting/kinetics/blaze_burner_from_coal. Superheated needs a blaze cake (cinder flour, Act 4). Catching a blaze still works at Act 4. Retexture/rename to a coal burner until it is fed a cake (hook, resource pack)"
 create,create:blaze_cake_base,,item,4,"Cinder flour (Nether), egg, sugar",create:mechanical_press,engineering,22,keep,none,,
@@ -261,7 +284,7 @@ create,create:track_observer,Train Observer,block,5,"Engineering 30; train casin
 create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,ring 5 recipe (#700)
 create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
-create,create:schedule,Train Schedule,item,4,Engineering 22; obsidian sheet and paper,exile:workbench,engineering,22,keep,none,,
+create,create:schedule,Train Schedule,item,5,Engineering 30; obsidian sheet and paper,exile:workbench,engineering,30,keep,none,,paced: train-schedule
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
 create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
 create,create:repackager,,block,4,Engineering 22; from a packager,exile:workbench,engineering,22,keep,none,,
@@ -334,7 +357,7 @@ create,mechanic:fan_smoking,,mechanic,1,Encased fan through fire,,,,keep,none,,
 create,mechanic:fan_blasting,,mechanic,1,Encased fan through lava,,,,keep,none,,
 create,mechanic:fan_haunting,,mechanic,4,Encased fan through soul fire (soul sand from the Nether),,,,recipe,datapack,,Haunting sand to soul sand and dirt to soul soil cut (infinite)
 create,mechanic:contraptions,,mechanic,0,"Bearings, pistons, chassis, glue",,,,keep,none,,
-create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,hook,core-hook,One pattern system shared with Oritech and AE2 (Exile Core #22),Crafters stay; Core will require a learned pattern and pay base cost (no skill bonus)
+create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,keep,core-hook,,"verb: runs learned patterns: a crafter runs a crafting recipe only once its owner has hand-crafted it enough times (6, one fewer per 20 skill levels, never under 2; data exile/patterns), base output, no skill extras (Exile Core recipes/Patterns, gate in compat/MachineRuns.mayRun from CrafterFirstRunMixin; PatternGateGameTest; #2570). Create's own mechanical_crafting recipes need no pattern. The same check gates AE2's molecular assembler (pushed or own pattern; AssemblerPatternMixin) and Oritech assembler recipes that make what a hand recipe makes (OritechPatternMixin, Patterns.machineMayMake; #2575)"
 create,mechanic:schematics,,mechanic,1,Schematic table and schematicannon,,,,keep,none,,Prints from real materials; Create: Pattern Schematics adds repeats
 create,mechanic:trains,,mechanic,5,"Train casing (cobalt), stations, schedules",,,,keep,none,,R2: Act 5 train rung; Steam 'n' Rails (vehicles) at 5 too
 create,mechanic:package_logistics,,mechanic,4,"Packagers (steel), frogports, stock links and tickers",,,,gate,datapack,,Act 4-5 storage ladder: links storehouses
@@ -447,7 +470,7 @@ create_connected,create_connected:fan_enriched_catalyst,,item,4,Engineering 22; 
 create_connected,create_connected:fan_resonance_catalyst,,item,3,Engineering 15; Amethyst,exile:workbench,engineering,15,keep,none,,
 create_connected,create_connected:item_silo,,item,3,"Engineering 15; Converted from an item vault (bronze, Act 3)",exile:workbench,engineering,15,gate,datapack,,Direct recipe removed; only the vault conversion stays; paced: material-acts
 create_connected,create_connected:kinetic_bridge_destination,,item,2,Engineering 10; Internal,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring timers (#22),
+create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring timers (#22),Tracked: #2498.
 create_connected,create_connected:creative_fluid_vessel,,item,0,Creative only,,,,hide,datapack,,
 create_connected,create_connected:music_disc_*,,item,1,Music discs (loot),,,,keep,none,,Keep as collectibles; the bosses family may place them in loot
 create_connected,mechanic:fan_catalysts,,mechanic,1,Fan catalysts per processing type and dye,,,,keep,none,,"Each catalyst is reachable at the act of its source block (soul fire 4, sculk 6, the End 8). Dyeing catalysts are cut: a Dragons Plus dye fluid source in front of the fan does it"
@@ -531,27 +554,49 @@ petrolsparts,petrolsparts:bevel_cogwheel/*,,item,1,Model,,,,keep,none,,paced: ki
 petrolsparts,petrolsparts:*assemblage*,,item,1,Engineering 5; shaft parts,exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:pneumatic_tube,Pneumatic Tube,item,-,Not offered: see replaced_by,,,,cut,config,"Create belts, chutes and chain conveyors",recipes.pneumaticTube = false: one item transport (redundancy audit)
 petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,"Engineering 22; high-friction compound (obsidian, superheated)",exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,Rule 2 (#432): a heated basin with no new verb; its recipe is off
-petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring (#22),paced: exotic-gearing
+petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring (#22),paced: exotic-gearing. Tracked: #2498.
 petrolsparts,petrolsparts:hydraulic_transmission,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:movement,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolpark,petrolpark:*,,item,1,Library content,,,,hide,datapack,,"Petrolpark's shared content is switched on only by a mod that asks for it (Destroy, not in the pack)"
 petrolpark,petrolpark:badge/*,,item,0,Developer badges,,,,hide,datapack,,Awarded to named people; never offered
-petrolpark,petrolpark:shared/redstone_programmer,,item,4,"Engineering 22; Petrol's Parts recipe (brass casing, precision mechanism, link)",exile:workbench,engineering,22,hook,core-hook,Exile Core wiring timers (#22),paced: material-acts
+petrolpark,petrolpark:shared/redstone_programmer,,item,4,"Engineering 22; Petrol's Parts recipe (brass casing, precision mechanism, link)",exile:workbench,engineering,22,hook,core-hook,Exile Core wiring timers (#22),paced: material-acts. Tracked: #2498.
 petrolpark,petrolpark:encased_crushing_wheel_controller,,item,1,Internal crushing wheel part,,,,keep,none,,
 createcasing,createcasing:*,Casing variants,block,1,Engineering 5; casing variant of a Create part,exile:workbench,engineering,5,keep,none,,"Looks, not systems: each variant runs the same job as its Create base (decor welcome)"
+createcasing,createcasing:mldeg_shaft,MLDEG Shaft,block,4,Engineering 22; casing variant of a Create part,exile:workbench,engineering,22,keep,none,,Split from createcasing:*: its materials open at Act 4 (#2512)
 createcasing,createcasing:oak_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
-createcasing,createcasing:spruce_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:spruce_*,,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,raised: its materials open at Act 1 (#2512)
 createcasing,createcasing:birch_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
 createcasing,createcasing:jungle_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:jungle_large_cogwheel,Jungle Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:jungle_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:jungle_shaft,Jungle Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:jungle_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:acacia_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:acacia_large_cogwheel,Acacia Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:acacia_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:acacia_shaft,Acacia Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:acacia_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:dark_oak_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:dark_oak_large_cogwheel,Dark Oak Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:dark_oak_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:dark_oak_shaft,Dark Oak Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:dark_oak_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:mangrove_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:mangrove_large_cogwheel,Mangrove Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:mangrove_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:mangrove_shaft,Mangrove Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:mangrove_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:cherry_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:cherry_large_cogwheel,Cherry Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:cherry_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:cherry_shaft,Cherry Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:cherry_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:bamboo_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:bamboo_large_cogwheel,Bamboo Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:bamboo_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:bamboo_shaft,Bamboo Shaft,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:bamboo_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:crimson_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:crimson_large_cogwheel,Crimson Large Cogwheel,block,4,Engineering 22; wood or andesite/copper variant,exile:workbench,engineering,22,keep,none,,Split from createcasing:crimson_*: its materials open at Act 4 (#2512)
+createcasing,createcasing:crimson_shaft,Crimson Shaft,block,4,Engineering 22; wood or andesite/copper variant,exile:workbench,engineering,22,keep,none,,Split from createcasing:crimson_*: its materials open at Act 4 (#2512)
 createcasing,createcasing:warped_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:warped_large_cogwheel,Warped Large Cogwheel,block,4,Engineering 22; wood or andesite/copper variant,exile:workbench,engineering,22,keep,none,,Split from createcasing:warped_*: its materials open at Act 4 (#2512)
+createcasing,createcasing:warped_shaft,Warped Shaft,block,4,Engineering 22; wood or andesite/copper variant,exile:workbench,engineering,22,keep,none,,Split from createcasing:warped_*: its materials open at Act 4 (#2512)
 createcasing,createcasing:andesite_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
 createcasing,createcasing:copper_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
+createcasing,createcasing:copper_chain_conveyor,Copper Chain Conveyor,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:copper_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:copper_cogwheel,Copper Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:copper_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:copper_depot,Copper Depot,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:copper_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:copper_gearbox,Copper Gearbox,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:copper_*: its materials open at Act 1 (#2512)
+createcasing,createcasing:copper_large_cogwheel,Copper Large Cogwheel,block,1,Engineering 5; wood or andesite/copper variant,exile:workbench,engineering,5,keep,none,,Split from createcasing:copper_*: its materials open at Act 1 (#2512)
 createcasing,createcasing:glass_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,
 createcasing,createcasing:*andesite_encased*,,block,0,Engineering 1; andesite casing,exile:workbench,engineering,1,keep,none,,
 createcasing,createcasing:*copper_encased*,,block,0,Engineering 1; copper casing,exile:workbench,engineering,1,keep,none,,
@@ -564,6 +609,7 @@ createcasing,createcasing:*_mixer,,block,1,Engineering 5; same as the Create mac
 createcasing,createcasing:*_deployer,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
 createcasing,createcasing:*_encased_fan,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
 createcasing,createcasing:*_mechanical_*,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
+createcasing,createcasing:creative_mechanical_*,,block,8,Engineering 55; same as the Create machine (Act 8),exile:workbench,engineering,55,keep,none,,Split from createcasing:*_mechanical_*: its materials open at Act 8 (#2512)
 createcasing,createcasing:*_portable_*,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
 createcasing,createcasing:*_clutch,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
 createcasing,createcasing:*_automatic_clutch,,block,1,Engineering 5; same as the Create machine (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -581,9 +627,25 @@ createcasing,createcasing:*_sheet,,item,1,Pressed,create:mechanical_press,engine
 createcasing,createcasing:*creative*,,block,7,Creative only,,,,hide,datapack,,
 createcasing,createcasing:*refined_radiance*,,block,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
 createcasing,createcasing:*shadow_steel*,,block,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
+createcasing,createcasing:shadow_steel_adjustable_chain_gearshift,Shadow Steel Adjustable Chain Gearshift,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_automatic_clutch,Shadow Steel Automatic Clutch,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_chain_conveyor,Shadow Steel Chain Conveyor,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_clutch,Shadow Steel Clutch,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_configurable_gearbox,Shadow Steel Configurable Gearbox,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_deployer,Shadow Steel Deployer,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_depot,Shadow Steel Depot,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_encased_chain_drive,Shadow Steel Encased Chain Drive,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_encased_fan,Shadow Steel Encased Fan,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_gearshift,Shadow Steel Gearshift,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_mechanical_*,,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_mixer,Shadow Steel Mixer,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_portable_storage_interface,Shadow Steel Portable Storage Interface,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_press,Shadow Steel Press,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
+createcasing,createcasing:shadow_steel_sheet,Shadow Steel Sheet,block,8,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,Split from createcasing:*shadow_steel*: its materials open at Act 8 (#2512)
 createcasing,createcasing:*chorium*,,block,7,Chorium: not on the materials table,,,,hide,datapack,,
 createcasing,createcasing:*slicer*,,block,7,Slice and Dice is not in the pack,,,,hide,datapack,,
 createcasing,createcasing:recaser*,,item,1,Engineering 5; swaps a part's casing,exile:workbench,engineering,5,keep,none,,
+createcasing,createcasing:recaser,Recaser,item,2,Engineering 10; swaps a part's casing,exile:workbench,engineering,10,keep,none,,Split from createcasing:recaser*: its materials open at Act 2 (#2512)
 create_mixed_casing,create_mixed_casing:*,Mixed casings,block,-,Not offered: see replaced_by,,,,cut,datapack,createcasing:* (the same casing part; Create Encased covers every wood),Wave 3: Mixed Casing duplicates Create Encased (four woods only); every recipe removed
 create_mixed_casing,create_mixed_casing:*andesite*,,block,-,Not offered: see replaced_by,,,,cut,datapack,createcasing:* (the same casing part; Create Encased covers every wood),Wave 3: Mixed Casing duplicates Create Encased (four woods only); every recipe removed
 create_mixed_casing,create_mixed_casing:*casing_plank*,,block,-,Not offered: see replaced_by,,,,cut,datapack,createcasing:* (the same casing part; Create Encased covers every wood),Wave 3: Mixed Casing duplicates Create Encased (four woods only); every recipe removed
@@ -708,7 +770,7 @@ create_things_and_misc,create_things_and_misc:crushed_magma,,item,-,Not offered:
 create_things_and_misc,create_things_and_misc:chorus_sail,,item,8,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:jaboticaba_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:ramboutan_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
-create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; amethyst,exile:workbench,engineering,15,hook,core-hook,Tinkers helmet goggles modifier (gear family),An inspection tool like the goggles; #1528
+create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; amethyst,exile:workbench,engineering,15,cut,core-hook,"create:goggles (worn, or set in a Tinkers helmet: exile_tinkers:goggles, #2503)",An inspection tool like the goggles; Cut: the goggles already read what it reads (#2647)
 create_things_and_misc,create_things_and_misc:*card*,,item,1,Engineering 5; keycards: a wiring trigger,exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,mechanic:things_recipe_format,,mechanic,0,Recipe removed: see replaced_by,,,,recipe,datapack,,"20 recipes rewritten to 1.21.1 results (id, not item); unverified in game"
 create_dragons_plus,create_dragons_plus:*,Dye fluids and buckets,item,0,Engineering 1; dye fluid from dye in a mixer,exile:workbench,engineering,1,keep,none,,Bulk colouring by fan
@@ -803,7 +865,7 @@ create_dragons_plus,create_dragons_plus:arts_and_crafts_bleached_*,,,1,Not offer
 create_things_and_misc,create_things_and_misc:slime_bucket,,,0,Not offered: see replaced_by,,,,merge,datapack,tconstruct:earth_slime_bucket,Wave 3b: the mixer now makes Tinkers' earth slime from #c:slime_balls; the slime cake takes #c:slime
 create_things_and_misc,create_things_and_misc:slime,,fluid,0,Not offered: see replaced_by,,,,merge,datapack,#c:slime (tconstruct:earth_slime fluid),Wave 3b: same fluid (#c:slime)
 create,mechanic:create_dye_blowing_sets,,mechanic,1,Fan through a dye fluid source (Garnished dye blowing),create:encased_fan,,,keep,datapack,,"Wave 3b: Garnished dye blowing for valve handles, postboxes, dyed table cloths and Tinkers' clear stained glass and panes (16 colours); washing returns the plain form. Toolboxes keep create:toolbox_dyeing (contents kept)"
-create,mechanic:sail_nixie_world_dyeing,,mechanic,0,Dye used on the placed block,,,,hook,core-hook,,"Wave 3b: Create's sails and nixie tubes are dyed by using a dye on the placed block (no dyed items exist, so no fan recipe can be written). Needs a Core hook to block in-world painting, or a ruling that keeps it; #1528"
+create,mechanic:sail_nixie_world_dyeing,,mechanic,0,Dye used on the placed block,,,,hook,core-hook,,"Wave 3b: Create's sails and nixie tubes are dyed by using a dye on the placed block (no dyed items exist, so no fan recipe can be written). Needs a Core hook to block in-world painting, or a ruling that keeps it; Tracked: #2647."
 numismatics,numismatics:vendor,Vendor,block,2,"Engineering 10; brass casing, electron tube and framed glass (Act 2)",exile:workbench,engineering,10,gate,core-hook,,"Done in the Exile Compat bridge (#507, #920): price in copper, paid from the Core purse, takings to the owner's Town Ledger account, BUY mode pays sellers from it. Owner-set prices, never indexed to the server price level; paced: shops"
 numismatics,numismatics:andesite_depositor,Andesite Depositor,block,2,Engineering 10; andesite casing and an iron plate,exile:workbench,engineering,10,gate,core-hook,,"Done (#507, #920): one coin's worth (1c to 10g) from the purse for a redstone pulse; the toll banks with the owner; paced: shops"
 numismatics,numismatics:brass_depositor,Brass Depositor,block,4,Engineering 22; sturdy sheet (Act 4),exile:workbench,engineering,22,gate,core-hook,,"Done (#507, #920): a set price in copper from the purse powers it (train tolls, paid doors); the toll banks with the owner"

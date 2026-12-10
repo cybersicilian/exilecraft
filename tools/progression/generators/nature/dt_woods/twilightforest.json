@@ -5,7 +5,7 @@
       "extra": { "max_branch_radius": 24, "generate_surface_root": true } },
     "canopy": { "mod": "twilightforest", "log": "twilightforest:canopy_log", "stripped_log": "twilightforest:stripped_canopy_log", "name": "Canopy Tree",
       "extra": { "max_branch_radius": 24, "generate_surface_root": true } },
-    "twilight_mangrove": { "mod": "twilightforest", "log": "twilightforest:mangrove_log", "stripped_log": "twilightforest:stripped_mangrove_log", "name": "Twilight Mangrove Tree" },
+    "twilight_mangrove": { "mod": "twilightforest", "log": "twilightforest:mangrove_log", "log_item": "minecraft:mangrove_log", "stripped_log": "twilightforest:stripped_mangrove_log", "name": "Twilight Mangrove Tree" },
     "darkwood": { "mod": "twilightforest", "log": "twilightforest:dark_log", "stripped_log": "twilightforest:stripped_dark_log", "name": "Darkwood Tree",
       "extra": { "max_branch_radius": 24, "generate_surface_root": true } },
     "mushgloom": { "mod": "twilightforest", "type": "dynamictreesplus:mushroom", "burns": false, "log": "twilightforest:huge_mushgloom_stem", "name": "Huge Mushgloom Stem",
@@ -15,7 +15,7 @@
     "twilight_oak": { "primitive": "twilightforest:twilight_oak_leaves" },
     "rainbow_oak": { "primitive": "twilightforest:rainbow_oak_leaves" },
     "canopy": { "primitive": "twilightforest:canopy_leaves" },
-    "twilight_mangrove": { "primitive": "twilightforest:mangrove_leaves", "extra": { "smother": 4 } },
+    "twilight_mangrove": { "primitive": "twilightforest:mangrove_leaves", "leaves_item": "minecraft:mangrove_leaves", "extra": { "smother": 4 } },
     "darkwood": { "primitive": "twilightforest:dark_leaves", "extra": { "cell_kit": "dynamictrees:dark_oak", "smother": 3 } }
   },
   "species": {

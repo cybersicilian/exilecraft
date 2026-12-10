@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -54,9 +55,22 @@ public class KindledCrucibleItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player) == null) {
+            return InteractionResultHolder.fail(stack);
+        }
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * The Regent bursts up beside {@code player}, its flues with it, and the fight starts: the summon's own half, after
+     * the Nether and the axis are checked. The operators' {@code /exile boss slag_regent} calls it too
+     * ({@link BossCallTable}).
+     */
+    public static SlagRegentEntity call(ServerLevel server, Player player) {
         SlagRegentEntity regent = FrontierRegistries.SLAG_REGENT.get().create(server);
         if (regent == null) {
-            return InteractionResultHolder.fail(stack);
+            return null;
         }
         BlockPos at = findStand(server, player);
         float yaw = (float) (Mth.atan2(player.getZ() - (at.getZ() + 0.5), player.getX() - (at.getX() + 0.5))
@@ -66,6 +80,7 @@ public class KindledCrucibleItem extends Item {
         regent.flues().build(server, at); // the stacks it breathes through (#1130), until the court is built
         regent.setTarget(player);
         server.addFreshEntity(regent);
+        regent.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)
 
         server.sendParticles(ParticleTypes.EXPLOSION, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 3, 0.8, 1.0, 0.8, 0.0);
         server.sendParticles(ParticleTypes.LAVA, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 60, 1.2, 1.5, 1.2, 0.2);
@@ -78,8 +93,7 @@ public class KindledCrucibleItem extends Item {
         server.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.4F);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.slag_regent.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return regent;
     }
 
     /**
@@ -126,7 +140,7 @@ public class KindledCrucibleItem extends Item {
         if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
         sp.playNotifySound(net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.8f);
         if (wantsRod) Cue.want(sp, Cue.hands(sp), new ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD));
-        else Cue.no(sp);
+        else Cue.no(sp, Why.PLACE);
     }
 
     @Override

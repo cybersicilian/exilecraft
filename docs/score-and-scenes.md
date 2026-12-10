@@ -95,8 +95,18 @@ below); **Music** the cue; **After** what the score does next.
 - **Nothing else on screen.** Chat, the HUD, toasts, name tags, the hand: all hidden while a scene, kill cam or act
   card plays (Ian, 2 Dec 2026; `scene/client/Cinematics`). The bars are thin, 5% of the screen each, and names stand on
   the lower one (`scene/client/Letterbox`). An act card with no scene behind it ends at a blow.
+- **A boss's reveal is a Borderlands-style intro** (Ian, 3 Dec 2026: "cinematic bars kinda like a Borderlands
+  intro"). Its bars are thick, 12% each, and its card stamps in: the name in capitals, large and tilted, slams in from
+  the left on a band of ink across the lower bar's edge, with a flash as it lands; the epithet follows in the bar under
+  it; both slide off at the end (`scene/client/IntroCard`, `"style": "intro"` in the scene file). The picture freezes
+  as the card comes up and runs again when it starts to leave, or after 3 s (Ian: "Yes, add freeze";
+  `scene/client/FreezeFrame`); sounds and the camera run on beneath, so the shot cuts on at the release. Kill cams, act
+  cards and every other scene keep the thin bars.
 - **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
-  already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
+  already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen. One
+  exception: leaving the Grove of Einhar for the first time (`exile_frontier:grove_leaving`) sets two short lines in
+  the letterbox as its cards, a reflection on a beginning, because Ian asked for one (2026-12-03;
+  [grove-of-einhar.md](grove-of-einhar.md) § Leaving it).
 - **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn
   in shot.
 - **Music is part of the scene.** Every scene names its cue, and the music director starts it on the scene's first
@@ -111,22 +121,23 @@ Five kinds; three are templates filled with data, so they cost per instance only
 |---|---|---|---|
 | **V** act vista | the player who reached the act | template: rise from the player, tilt to the sky (or a landmark), name in the letterbox | 10 (Acts 1-10) |
 | **A** arrival vista | the player arriving | template: the same rise, anchored at the portal exit | 12 (dimensions and Reaches) |
-| **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its name in the letterbox; the boss's own intro animation plays | 22 (every boss) |
+| **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its intro card stamped on the thick intro bars; the boss's own intro animation plays | 22 (every boss) |
 | **F** fall | everyone in the arena | template: the kill cam's boss shot made longer, plus an optional release beat (a star rising, a seal cracking) | 22 |
 | **G** glance | everyone in the arena | template: a 2-3 s pull-back to show an arena change, only inside an `ArenaScene` step where no attack can land | per boss plan; at most one per fight |
-| **W, S** story | as listed | bespoke | 7 |
+| **W, S** story | as listed | bespoke | 8 |
 
-The seven bespoke scenes:
+The eight bespoke scenes:
 
 | ID | Scene | Who | Length | What the camera does | Music |
 |---|---|---|---|---|---|
-| W1 | The Wake | the player, first login only | 15 s | Black. Hiss. First person through frosted glass as it clears. The door unseals. The camera drifts out of the pod and back along the row: eleven pods, some long open and empty. It turns back to the player standing in their open pod and hands over. | F02 |
+| W1 | The Wake | the player, first wake only | 22 s | Black. Hiss. First person through frosted glass as it clears; the door opens while they are still inside. The camera drifts out of the pod and slowly along the rows: eleven pods, some long open and empty, a lamp failing by one; something old creaks in the hall. It comes back to the player standing in their open pod and hands over; the Caretaker limps up and greets them. | F02 |
 | S1 | Eleven Names | the reader | 15 s | A slow push-in on the Archive's open ledger; the page turns to the eleven names, the reader's own last, with its Iteration count. The page then opens in the player's hands (`Cue.read`). | F10 |
 | S2 | The Seal Breaks | everyone at the fight | 20 s | The Dragon's fall shot, then the Seal Shard cracks in close-up; the camera tilts up as the End's sky splits along the seal's mark and the first meteor drops through. | F07 |
 | S3 | The Engine Wakes | everyone in the hangar | 12 s | Dust falls from the hangar roof; lamps come on in a row; the war engine's eye lights. Leads straight into its reveal. | the boss's intro bars |
-| S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the barrel swings; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
+| S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the bore lights from the bottom up and the Vigil's dead rise as ash; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
 | S5 | The Sky Fills With Stars | everyone in the Realm | 60 s | The Star's shell breaks; its hoard streams up and out. Cut (by fade) to each player back at their pod in the Wake Hall at night, the roof open; the camera rises through it and the sky fills with stars, one bell at a time. Credits follow. | F05 |
 | S6 | The Twelfth Pod | everyone in the emptied Realm | 20 s | Frost on a pod no one has seen; the Archon's hand on the glass; he stands. He speaks one line (a `Cue.say` bubble). | F09 |
+| S7 | The Archivist | the player, the first time they see him in his cell | 9 s | Over his shoulder, out through the bars at the sleeper; a cut to the nave and a slow push in through the hatch in his door onto his face, his name on the lower bar. He turns to them as it starts and speaks one line as it ends. | the Archive's ground track (none of its own yet) |
 
 **Credits (after S5).** A scrolling page, like vanilla's end credits, in the pack's parchment style. It is the
 group's story before the makers': each player's name with their Iterations (deaths), places they found first,
@@ -160,8 +171,7 @@ Place, Event and Boss music loop while they last.
 **Breath.** After a boss falls, an event ends or a story scene closes, no ground music for 90 s (60 s after a death).
 The bed comes back first, so the breath is quiet but never dead air.
 
-**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, while the Pod Log plays, and (later)
-while someone talks in Simple Voice Chat near you.
+**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, and while the Pod Log plays.
 
 **Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
 for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar
@@ -200,8 +210,6 @@ timeline for each scene.
   untouched; a scene's foley that should feel in the room (the pod's door, a page) is played at its block.
 - **One slider.** Music, beds and stings are all in the Music category; scene foley stays in its natural category
   (blocks, hostile, neutral). The letterbox's slide is silent.
-- **Voices.** Simple Voice Chat's voices are positional and stay above music; the director's ducking for them comes
-  later (#1256).
 
 ### Cueing
 
@@ -223,21 +231,25 @@ timeline for each scene.
 
 Seconds from the scene's start; *b* means a downbeat of the scene's track.
 
-**W1 The Wake** (15 s, the player, first login; built: `data/exile_frontier/exile/scenes/wake.json`)
+**W1 The Wake** (22 s, the player, a character's first wake; built: `data/exile_frontier/exile/scenes/wake.json`;
+reworked 2026-12-03, Ian: "play the musical cue, and make it more poignant")
 
 It rides the pod's own wake cycle (vent at 1.1 s, door unseals at 2.3 s, done at 3.5 s; `CryopodBlockEntity`), so
-the pod's sounds and blindness are the scene's first beats.
+the pod's sounds and blindness are the scene's first beats. It is slow on purpose: the first thing the pack says is
+that you are alone, and that someone kept the lights on for you anyway.
 
 | t | Camera | Sound | Music |
 |---|---|---|---|
-| 0 | the player's own eyes, inside the pod; black, the frost full; the letterbox closes over 1 s | room tone, then the pod's vent hiss at 1.1 | F02 fades in over 3 s |
-| 0.5-2 | black fades out; the pod's blindness still dims it | | |
-| 1.1-3 | the frost clears from the edges in | ice ticks on the glass | the handbell's three notes on *b* |
-| 2.3 | the door unseals | the latches and the seal's sigh (the pod's) | |
-| 2.8 | cut: just outside the open door at eye height, looking down the hall | | |
-| 2.8-5.5 | dolly forward and up out of the pod's alcove | | |
-| 5.5-11.5 | look left along the wall of pods, then right along the other: eleven pods, the open ones dark and long empty; FOV a touch wider | a lamp buzzes and flickers by an empty pod | F02's theme |
-| 11.5-15 | turn back and settle on the player standing in their open pod; the letterbox opens over 1.25 s; control returns at 15 with a cut to first person | | F02 plays on to its end, then 2 min of silence |
+| 0 | the player's own eyes, inside the pod; black, the frost full; the letterbox closes over 1.5 s | room tone, then the pod's vent hiss at 1.1 | F02 from the first frame (the scene's music cue) |
+| 0.7-3.2 | black fades out slowly; the pod's blindness still dims it | | |
+| 1.2-4 | the frost clears from the edges in | ice ticks on the glass, three times | the handbell's three notes |
+| 2.3-4.2 | still in their eyes: the door unseals and swings open in front of them | the latches and the seal's sigh (the pod's) | |
+| 4.2 | cut: just outside the open door at eye height, looking down the hall | | |
+| 4.2-7.5 | a slow dolly forward and up out of the pod's alcove | | |
+| 7.5-13 | look left along the wall of pods and push in on the empty ones; the place's name stands on the lower bar ("The Wake Hall", under it "above the Sunken Foundry") | a lamp by an empty pod clicks off, on, off | F02's theme |
+| 13-17.6 | look right along the other wall, and hold | far off, something old creaks (the Caretaker) | |
+| 17.6-22 | turn back and settle on the player standing in their open pod; the letterbox opens over 2 s; control returns at 22 with a cut to first person | | F02 plays on to its end (the director lets it finish, then loops the Wake Hall's F02) |
+| 23+ | the Caretaker, sent to their pod as the scene began (`CaretakerEntity.attend`), reaches it and greets them in a bubble: "There you are. Awake. Good." | its creak and a puff of steam | |
 
 **V act vista** (10 s, template; the arrival vista is the same anchored at the portal)
 
@@ -254,9 +266,9 @@ the pod's sounds and blindness are the scene's first beats.
 | t | Camera | Sound | Music |
 |---|---|---|---|
 | -2 to 0 | (the inhale; players still have control, but no attack can start) | world sounds dip 6 dB; the summon's own sound | ground fades out over 1 s |
-| 0 | letterbox closes; a low orbit from behind the group toward the boss | | the boss's intro section on *b* |
+| 0 | the intro bars close in; a low orbit from behind the group toward the boss | | the boss's intro section on *b* |
 | 0-4 | the boss's intro animation (its model's wake event) | the boss's signature sound on the 2nd *b* (the Ring's first toll, the Warden's heartbeat) | |
-| 3rd *b* | | | the boss's name in the letterbox |
+| 3rd *b* | | | the boss's intro card stamps in: name and epithet |
 | end | hard cut back to each player's own view on a *b*; the letterbox opens | world sounds back | phase 1 starts on that *b*; the fight's first tick |
 
 **F fall** (6-12 s, template, everyone in the arena)
@@ -283,8 +295,9 @@ come on in a row, one clunk per lamp on each *b* of the boss's intro; 9 the engi
 reveal, skipping the reveal's inhale.
 
 **S4 The Cannon** (30 s, everyone at the Cannon): 0 the camera faces the chargers; 0-8 the four chargers light one at
-a time, each on a *b*, each with its Reach's bell (F08's four strikes are the same notes); 8-14 the barrel swings, a
-rising hum; 14 the shot, white flash, the Cannon's blast sound, F08 at its peak; 14-26 the camera rides the beam up
+a time, each on a *b*, each with its Reach's bell (F08's four strikes are the same notes); 8-14 the bore lights
+turn by turn from the bottom of the world up, a rising hum, and the Vigil's dead lift off the Kneeling Ring as ash
+(the gun is the polar axis and never moves: [stellar-cannon.md](stellar-cannon.md)); 14 the shot, white flash, the Cannon's blast sound, F08 at its peak; 14-26 the camera rides the beam up
 until the Hollow Star fills the frame; 26-30 white, F08 swallowed by silence; the group arrives in the Dark Realm with
 only D12.
 
@@ -297,6 +310,12 @@ the whole sky, F05's last chorus; 60 the credits roll over F05's end.
 **S6 The Twelfth Pod** (20 s, everyone in the emptied Realm): 0 frost forming on a pod no one has seen, F09 in on *b*;
 6 a hand on the inside of the glass; 10 the seal hisses, the door opens; 14 the Archon stands on F09's choir chord;
 17 his one line as a `Cue.say` bubble (voiced, if Ian chooses a voice); 20 letterbox opens; F06 follows.
+
+**S7 The Archivist** (9 s, the player, the first sight of him; built: `data/exile_frontier/exile/scenes/archivist.json`,
+played by `ArchivistSighting` through Exile Core's `FirstSight`): 0 the player's eyes; 0.6 cut over his shoulder out
+through the bars at them, his chain shifting; 2 a page turns on his lectern; 3.8 cut to the nave, a slow push in
+through the hatch onto his face; 4.8 his name and title on the lower bar; 9 back to the player's eyes, and his one
+line (`Cue.say`). Once per player (`"seen": 0`).
 
 **G glance** (at most 3 s): the boss plan names the shot; it starts on the *b* of the section change the set piece
 already makes, and has no sound of its own.
@@ -329,14 +348,14 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 | Field | Meaning |
 |---|---|
 | `length` | ticks |
-| `letterbox` | `{"in": ticks, "out": ticks}`, or `false` for none |
+| `letterbox` | `{"in": ticks, "out": ticks, "style": "thin"}`, or `false` for none; `"style": "intro"` is a boss's reveal (thick bars, the card stamped in) |
 | `skippable` | default true; hold Sneak for 1 s to skip your own view |
 | `clip` | default true: the camera stops short of blocks between it and the anchor's eye |
 | `needs_sky` | wait (up to a minute) until the player can see the sky before playing |
 | `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
 | `track` | keys `{"t", "pos", "look", "fov"}`; `"eye": true` is the player's own view; `"cut": true` jumps instead of travelling; each run between cuts eases in and out at its ends |
 | `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
-| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "length"}` |
+| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` |
 
 Calls: `Scenes.play(id, anchor, players, onEnd)` plays now (the audience can't be hurt or newly targeted while it
 runs); `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment (on the ground, nothing open,

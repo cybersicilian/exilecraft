@@ -2,13 +2,6 @@
   "bucket": "tide:bluegill_bucket",
   "conditions": [
     {
-      "type": "tide:found_in",
-      "biomes": [
-        "#exile_frontier:fishing/temperate",
-        "#exile_frontier:fishing/warm"
-      ]
-    },
-    {
       "type": "tide:seasons",
       "seasons": [
         "spring",
@@ -32,6 +25,13 @@
     {
       "type": "tide:above",
       "y": 40
+    },
+    {
+      "type": "tide:found_in",
+      "biomes": [
+        "#exile_frontier:fishing/temperate",
+        "#exile_frontier:fishing/warm"
+      ]
     }
   ],
   "display_data": {

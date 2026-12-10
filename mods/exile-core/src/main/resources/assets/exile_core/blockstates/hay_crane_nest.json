@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "incubation:block/hay_nest"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_1"
+      },
+      "when": {
+        "eggs": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_2"
+      },
+      "when": {
+        "eggs": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_3"
+      },
+      "when": {
+        "eggs": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_4"
+      },
+      "when": {
+        "eggs": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_5"
+      },
+      "when": {
+        "eggs": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "exile_core:block/nest_eggs/crane_6"
+      },
+      "when": {
+        "eggs": "6"
+      }
+    }
+  ]
+}

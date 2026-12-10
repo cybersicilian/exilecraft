@@ -1,0 +1,7 @@
+# Current state moved from HANDOFF.md, 2026-12-03 (boss parts pass)
+
+Moved to keep the root handoff within its size budget. Status references describe the time they were written.
+
+2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
+
+2026-12-03: **Crime is whole in town and above it: realm warrants, a court's dungeon, bounty hunters; compiled, not seen ([#1427](https://github.com/cybersicilian/exilecraft/issues/1427)).** The offline crime session's law is landed (Commons `law/`, Core `lockpick/`, `pickpocket/`, `shop/`). A town's heat reaches its barony, duchy and crown by halves (exile-rules `crime/RealmLaw`), so a court's warrant makes you wanted in every town under it, on the reeve's board and as stars on the location banner. Outlaws go to the court's dungeon under its seat town; bounty hunters ride for them on open land (Legends `realm/law/`). [docs/crime/realm.md](docs/crime/realm.md); GameTests and client checks: [#1947](https://github.com/cybersicilian/exilecraft/issues/1947).

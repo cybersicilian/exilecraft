@@ -219,9 +219,9 @@ public final class Recurrence extends SavedData {
 
     /** The night and the storm hold while a run lasts. */
     private static void holdTheStorm(ServerLevel level, BlockPos arena) {
-        long time = level.getDayTime() % 24000L;
-        if (time < 13000L || time > 22500L) {
-            level.setDayTime(level.getDayTime() - time + 14000L);
+        // The arena's own night: under the local sky a vanilla clock hour is not night everywhere (#2695).
+        if (!com.cybersicilian.exile_core.sky.LocalSky.nightAt(level, arena)) {
+            com.cybersicilian.exile_core.sky.LocalSky.bringNight(level, arena);
         }
         // Over the arena, not the world: under Weather, Storms & Tornadoes storms are local (Core's Sky).
         if (!Sky.thunderingAt(level, arena)) {

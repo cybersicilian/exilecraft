@@ -1,0 +1,21 @@
+{
+  "_doc": "S7 The Archivist (docs/score-and-scenes.md), the first time a player sees him in his cell in the Archive (ArchivistSighting). Anchored at his feet, facing south out of his cell (+z, yaw 0): the bars stand 2 ahead, the hatch in them at head height. Over his shoulder out through the bars at the sleeper while his chain shifts and a page turns; a cut to the nave and a slow push in through the hatch onto his face, his name on the lower bar; back to the player's eyes, and he speaks. Plays once (seen 0). No music cue yet: it takes the Archive's ground track.",
+  "length": 180,
+  "letterbox": {"in": 12, "out": 15},
+  "seen": 0,
+  "track": [
+    {"t": 0,   "eye": true},
+    {"t": 12,  "pos": [0.55, 2.3, -0.45], "look": [0, 1.5, 5], "cut": true},
+    {"t": 70,  "pos": [0.35, 2.25, -0.3], "look": [0, 1.6, 5]},
+    {"t": 76,  "pos": [-1.1, 2.0, 4.6],   "look": [0, 1.5, 0], "cut": true},
+    {"t": 140, "pos": [-0.15, 1.6, 2.95], "look": [0, 1.52, 0], "fov": 0.85},
+    {"t": 168, "pos": [-0.1, 1.58, 2.85], "look": [0, 1.52, 0], "fov": 0.82},
+    {"t": 180, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 14,  "sound": "minecraft:block.chain.step", "at": "anchor", "source": "neutral", "volume": 0.9, "pitch": 0.7},
+    {"t": 42,  "sound": "minecraft:item.book.page_turn", "at": "anchor", "source": "neutral", "volume": 1.0, "pitch": 0.9},
+    {"t": 96,  "card": "exile_frontier.scene.archivist", "under": "exile_frontier.scene.archivist.under", "length": 64},
+    {"t": 120, "sound": "minecraft:block.chain.step", "at": "anchor", "source": "neutral", "volume": 0.8, "pitch": 0.6}
+  ]
+}

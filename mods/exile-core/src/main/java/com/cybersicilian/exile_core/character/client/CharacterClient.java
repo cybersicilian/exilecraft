@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -30,6 +31,7 @@ public final class CharacterClient {
 
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(CharacterClient::onPause);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> KnownFaces.forget());
         modBus.addListener((RegisterClientReloadListenersEvent e) -> {
             e.registerReloadListener(LookKitLoader.INSTANCE);
             e.registerReloadListener(Shapes.INSTANCE);
@@ -53,6 +55,10 @@ public final class CharacterClient {
 
     public static void open(CharacterNet.CreationView view) {
         Minecraft.getInstance().setScreen(new CreationScreen(view));
+    }
+
+    public static void open(CharacterNet.LookView view) {
+        Minecraft.getInstance().setScreen(new LookScreen(view));
     }
 
     public static void open(CharacterNet.RegisterView view) {

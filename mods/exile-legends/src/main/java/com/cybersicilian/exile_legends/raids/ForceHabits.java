@@ -79,7 +79,7 @@ public final class ForceHabits {
         RaidLeader leader = raid == null ? null : data.leaders.get(raid.leader);
         ServerLevel level = raid == null ? null : RaidManager.level(server, raid.dimension);
         if (leader == null || level == null) return;
-        Optional<Block> snare = RaidsInit.Forces.INSTANCE.get(leader.force).flatMap(RaidForce::snare).flatMap(RaidManager::block);
+        Optional<Block> snare = RaidsInit.Forces.INSTANCE.get(leader.force).flatMap(RaidForce::snare).flatMap(RaidLairs::block);
         if (snare.isEmpty()) return;
         BlockPos goal = new BlockPos(raid.targetX, raid.targetY, raid.targetZ);
         for (UUID u : raid.band) {

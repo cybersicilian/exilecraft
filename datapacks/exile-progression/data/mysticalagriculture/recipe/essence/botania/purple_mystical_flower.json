@@ -1,0 +1,27 @@
+{
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:mystical_flower_essence"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "modid": "botania",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "crop": "mysticalagriculture:mystical_flower",
+      "type": "mysticalagriculture:crop_enabled"
+    }
+  ],
+  "pattern": [
+    "  E",
+    "  E",
+    " E "
+  ],
+  "result": {
+    "count": 6,
+    "id": "botania:purple_mystical_flower"
+  },
+  "type": "cucumber:shaped_no_mirror"
+}

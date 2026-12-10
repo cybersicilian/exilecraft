@@ -1,0 +1,11 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "days": 2,
+  "days_of_use": 2,
+  "below": 0.25,
+  "min_regard": -25,
+  "reward": { "pay": 1.1, "regard": 8 },
+  "penalty": 0,
+  "forbids": ["errands:let_town_down"]
+}

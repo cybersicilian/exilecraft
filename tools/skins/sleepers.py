@@ -13,6 +13,8 @@ import features as F
 import folk_designs as D
 import hair_art as H
 from bake import CORE, LEGENDS, SEED, SEXES, body_image, draw_body, nice, only, png
+from forms import forms
+from physiques import PHYSIQUES
 from garments import (HAIR_COLOURS, IRISES, RAMPS, SKIN_TONES, SLEEPER_HAIR_COLOURS, SPECIES_EYES, SPECIES_IRISES,
                       SPECIES_TONES, hair_tint, tint_to)
 from shapes import Shape
@@ -38,9 +40,14 @@ SLOTS = [
     ("back", "ink", "tone", False, 50, 50, 14),
     ("odd_eye", "eyes", "", False, 4, 4, 1),
     ("outfit", "", "", True, 100, 100, 8),
+    ("physique", "", "", False, 35, 35, 0),
 ]
+# How firm each slot's boxes are: a box is cut round the boxes of a firmer part worn with it (carve.py). Hair yields to
+# everything, horns to nothing; a slot not named here is never cut and cuts nothing.
+FIRM = {"hair": 1, "beard": 2, "tail": 4, "back": 5, "face": 6, "ears": 7, "horns": 8}  # worn clothes are 3 (carve.CLOTHES)
 NAMES = {"makeup": "Make-up", "hide": "Markings", "scar": "Scars", "tattoo": "Tattoos", "paint": "Face paint", "odd_eye": "Odd eye"}
-VIEWS = {"hide": "body", "scar": "body", "tattoo": "body", "outfit": "body", "tail": "back", "back": "back"}  # the rest: the head
+VIEWS = {"hide": "body", "scar": "body", "tattoo": "body", "outfit": "body", "tail": "back", "back": "back",
+         "physique": "body"}  # the rest: the head
 TONED = ("ears", "horns", "face", "hide", "tail", "back")  # drawn in the skin's colour until given another
 
 # material -> how the game colours it; anything else is drawn as it is
@@ -173,6 +180,8 @@ def parts(kit: Kit):
             kit.part(slot, n, _boxes(B.DRAWN[slot][n], SEED + 3500 + i * 13), species)
     for side, columns in (("left", (2,)), ("right", (5,))):
         kit.part("odd_eye", side, lambda L, _: F.iris(columns, L))
+    for ident, build in PHYSIQUES.items():
+        kit.parts.append({"id": ident, "name": nice(ident), "slot": "physique", "layers": [], "build": build})
     for name in [n for n, _ in D.TOWNSFOLK[""]] + sorted(k for k in D.TOWNSFOLK if k not in ("", "guard")):
         kit.parts.append(outfit(name, "exile_commons"))
 
@@ -190,12 +199,13 @@ def sleeper_kit() -> dict[Path, bytes]:
         "palettes": palettes(),
         "slots": [{"id": i, "name": NAMES.get(i, nice(i)), **({"palette": p} if p else {}), **({"follows": f} if f else {}),
                    **({"required": True} if r else {}), "slender": sl, "broad": br, "z": z,
-                   "view": VIEWS.get(i, "head")}
+                   "view": VIEWS.get(i, "head"), **({"firm": FIRM[i]} if i in FIRM else {})}
                   for i, p, f, r, sl, br, z in SLOTS],
         "iris": kit.texture("iris", F.iris().render(PAINTS)),
     }
     parts(kit)
     table["parts"] = kit.parts
+    table["forms"] = forms(kit.parts)
     kit.files[CORE / "exile_appearance/sleepers.json"] = (json.dumps(table, indent=1) + "\n").encode()
     kit.files[CORE / "exile_shapes/sleepers.json"] = shapes_file(kit.shapes)
     travellers = {"parts": [outfit(n, "exile_legends") for n in D.TRAVELLERS]}

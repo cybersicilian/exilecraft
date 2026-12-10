@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.prefab;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.artefact.ArtefactSpecs;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.assembly.Plan;
 import com.cybersicilian.exile_tinkers.assembly.PlanSource;
@@ -122,16 +123,21 @@ public final class PrefabPlans extends SimpleJsonResourceReloadListener implemen
     public List<Plan> plans(Level level, List<ItemStack> laid) {
         List<Plan> out = new ArrayList<>();
         for (Spec spec : specs) {
-            List<Predicate<ItemStack>> wanted = new ArrayList<>();
-            for (IMaterialItem part : spec.parts()) {
-                wanted.add(stack -> stack.is(part.asItem())
-                        && part.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
-            }
-            wanted.addAll(spec.fittings());
-            ToolPlans.match(wanted, laid).ifPresent(ordered ->
-                    out.add(new PrefabPlan(spec, ordered.subList(0, spec.parts().size()))));
+            if (ArtefactSpecs.INSTANCE.craftedBy(spec.id()).isPresent()) continue;   // an Artefact's plan (ArtefactPlans)
+            match(spec, laid).ifPresent(out::add);
         }
         return out;
+    }
+
+    /** The prefab {@code spec} makes of the laid stacks, if they are its parts and fittings. */
+    public static Optional<PrefabPlan> match(Spec spec, List<ItemStack> laid) {
+        List<Predicate<ItemStack>> wanted = new ArrayList<>();
+        for (IMaterialItem part : spec.parts()) {
+            wanted.add(stack -> stack.is(part.asItem())
+                    && part.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
+        }
+        wanted.addAll(spec.fittings());
+        return ToolPlans.match(wanted, laid).map(ordered -> new PrefabPlan(spec, ordered.subList(0, spec.parts().size())));
     }
 
     @Override

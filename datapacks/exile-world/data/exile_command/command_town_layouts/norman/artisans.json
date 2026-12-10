@@ -1,0 +1,89 @@
+{
+ "style": "norman",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_plains",
+  "#c:is_forest"
+ ],
+ "never": [
+  "bakery",
+  "well",
+  "pigfarm",
+  "sheepchickenfarm",
+  "largefountain"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:norman/guildhouse",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:norman/carpenterhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/lumbermanhut",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/quarry",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/farm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/forge",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/fountain",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/glassblower",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/cattlefarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/lumbermanhut",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/quarry",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/alchemyworkshop",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/armoury",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/guardhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/presbytery",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/watchtower",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/weaverhouse",
+   "tier": "secondary"
+  }
+ ]
+}

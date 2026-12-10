@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:alchemy_bench",
+    "exile_core:cauldron",
+    "exile_core:clay_cauldron"
+  ]
+}

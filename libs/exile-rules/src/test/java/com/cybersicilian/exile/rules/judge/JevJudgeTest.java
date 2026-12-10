@@ -280,6 +280,7 @@ class JevJudgeTest {
         assertEquals(List.of(1.0, -25.0, true, false), ((List<?>) m.get("a")).subList(0, 4));
         assertEquals("x\"yé\n", m.get("b"));
         assertEquals("x\"yé\n", Json.parse(Json.quote("x\"yé\n")));
+        assertEquals(List.of(-8180130106109805254L, Long.MAX_VALUE, 9.0E15), Json.parse("[-8180130106109805254,9223372036854775807,9.0E15]"));
         assertFalse(Json.isValid("{\"a\":1} trailing"));
         assertFalse(Json.isValid("{\"a\":}"));
     }

@@ -9,26 +9,49 @@ it, and day and night follow the sun over you, not one world clock.
 
 ## The planet
 
-- **It spins round the Foundry.** The spin axis runs through the Foundry (90° N) and the Rising (90° S), once every
-  24,000 ticks, vanilla's day. The stars wheel round the point over the Foundry, which stands as high in the sky as
-  your latitude, toward the Foundry.
+- **It spins once every 24,000 ticks**, vanilla's day. The axis runs through the Foundry and the Rising at the equator's
+  reading, and is turned off them nearer the poles, so the Foundry has a day and a night (§ More day than night).
+  The stars wheel round the celestial pole.
 - **It is tilted like Earth**, 23.44° (Ian's card: "Foundry pole, start at equinox"). The sun goes round the ecliptic
   once a calendar year (168 days, [calendar.md](calendar.md)):
 
-  | Day | Sun | At the Foundry |
+  | Day | Sun | Day at the Foundry |
   |---|---|---|
-  | 7th of Sowing | spring equinox | the sun circles the horizon; the midnight sun begins |
-  | 7th of Highsun | longest day (summer solstice) | the sun circles 23.4° up all day |
-  | Harvest Home | autumn equinox | the sun circles the horizon; the long night begins |
-  | Hearthwatch, 7th of Longnight | longest night (winter solstice) | the sun circles 23.4° down |
+  | 7th of Sowing | spring equinox | 58% of the clock |
+  | 7th of Highsun | longest day (summer solstice) | 64% |
+  | Harvest Home | autumn equinox | 58% |
+  | Hearthwatch, 7th of Longnight | shortest day (winter solstice) | 53% |
 
-  Away from the poles the days lengthen toward summer and toward the pole; the south has its summer in Longnight.
-- **New worlds wake on the 1st of Sowing** (Serene Seasons `starting_sub_season = 2`), a week before the equinox: at
-  the Foundry the sun stands 5.5° under the horizon, so the Wake opens in twilight, too bright for monsters in the open,
-  and the midnight sun rises a week later.
+  Days lengthen toward summer; the south has its summer in Longnight, and the seasons go with the sun (§ Seasons).
+- **New worlds wake on the 1st of Sowing** (Serene Seasons `starting_sub_season = 2`), a week before the equinox, in the
+  morning: at the Foundry the sun stands 10° to 20° up.
 - **The moon** goes round its phases every 8 days, vanilla's: full when vanilla draws it full, with each phase 45° of
   elongation from the sun. Its orbit is tilted 5.14° to the ecliptic. It is no longer always opposite the sun: a
   waxing crescent follows the sun down in the evening.
+
+## More day than night
+
+Ian, 2026-12-02: the cycle should be "a little bit more "natural" at all latitudes, regardless of hyper realism", with
+"more daylight than night especially in the starting area". Three numbers in `SkyCalibration` bend the planet's plain
+sky; none of them touches the equator's own day.
+
+- **The pole is turned off the Foundry** (`poleTurn`, 50° by the sine of the latitude; `Sky.place`). Every time zone
+  meets at the spin pole, so a place there can have no day of its own. Turned, the Foundry has the sky of 40° north on
+  the prime meridian's clock: the sun rises in the map's east, stands in its south at noon and sets in its west.
+- **Half the seasonal climb** (`sunSwing`): the sun goes 11.7° either way through the year, not 23.4°. The seasons
+  themselves still use the full tilt (§ Seasons).
+- **The sun leans toward you** (`sunLean`, 20° by the sine of the sky latitude), so winter days stay longer than nights.
+
+| Where | Day (sun over 4° up), shortest to longest |
+|---|---|
+| Foundry, and the Rising half a year on | 53% to 64% |
+| 560 blocks north of the Foundry on the map | 53% to 70% |
+| Equator, every meridian | 54% all year |
+| Anywhere | over 51% all year (`SkyTest`) |
+
+**The still points.** A world with time zones has one place in each half where they meet. They lie on the far side's
+meridian (180°), 51° north and south: about 2,100 blocks north of the Foundry on the map, and as far from the Rising. Round
+them the sun circles above the horizon and it is hardly ever night; beds do not open there by day.
 
 ## Calibration
 
@@ -39,8 +62,8 @@ vanilla's time-of-day curve at that local time, the curve that lingers round noo
 - **On the prime meridian** (due south of the Foundry, where the map's compass and the globe's agree) the world clock
   is the local time: on its equator at an equinox the sun, the light and every darkness rule are vanilla's, tick for
   tick, and sleep ends at 24,000 as vanilla's does.
-- **Toward the poles** the curve fades to a steady turn (weighted by the cosine of the latitude), because local time
-  means nothing where the meridians meet; the sky stays continuous over the pole.
+- **Toward the still points** the curve fades to a steady turn (weighted by the cosine of the sky latitude), because
+  local time means nothing where the meridians meet; the sky stays continuous over them.
 - **Light is vanilla's formula on the real sun.** Every vanilla rule that reads the time of day (sky colour, light
   level, darkness, stars, fog, clouds) reads the time of day whose sun stands as high as the real one, on the same side
   of noon. Full day from 14.5° up, vanilla's "day" from about 4° up, full night from 14.5° down.
@@ -55,7 +78,9 @@ Ian's card: "Local sun drives the game".
   getting into bed. Monster spawning reads the sun over the very block. Anything asked outside a tick gets the world
   clock, the prime meridian's sun ([#1689](https://github.com/cybersicilian/exilecraft/issues/1689) moves our own
   night systems over).
-- **Sleep** opens by your local night. When everyone sleeping is asleep, the clock runs on to the last sleeper's own
+- **Sleep** opens by your local night. Half the players in a dimension asleep skip the night: a new world starts with
+  `playersSleepingPercentage` at 50 (`sky/SleepShare`, in place of Morpheus, Ian 2026-12-09; vanilla's default is 100,
+  and `/gamerule` still changes it). When enough are asleep, the clock runs on to the last sleeper's own
   morning: the sun as high as vanilla's at waking (12.4°), or its highest that day if it climbs no higher, at most a
   day. A sleeper in a polar night sleeps one day round. Asleep by day (through a storm), you wake the morning after the
   night to come, as in vanilla.
@@ -63,6 +88,35 @@ Ian's card: "Local sun drives the game".
   darkness 5).
 - **Client.** The camera's sky is worked out once per tick and chunk (`sky/client/ClientSky`); every colour and light
   level reads it, and the sky renderer turns the sun, moon and stars by its frame.
+
+## Seasons
+
+Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere" ([#1786](https://github.com/cybersicilian/exilecraft/issues/1786)).
+
+- **North of the equator** a place has the calendar's month. **South of it** the month is half the year on: Highsun's
+  weather comes in Longnight.
+- **The tropics fade.** Within 23.44° of the equator (the tilt) the swing shrinks with the latitude, down to none on
+  the equator, where it is midsummer all year. A place there goes only part of the way from midsummer to winter and
+  back, so the two halves meet without a seam, and a step of latitude never changes the season by more than a month.
+- **Whole months.** A place's season changes only when the calendar's month does.
+- **The calendar is one for the world**: months, feasts and dates ([calendar.md](calendar.md)). So is the weather's
+  frequency (one level has one rain) and the wet and dry seasons of Serene Seasons' tropical biomes, which go by biome.
+- **Off the globe** the season is the calendar's.
+
+| Reads the season where it stands | How |
+|---|---|
+| Temperature, snow, ice, rain or snow, room climate | `SeasonHooksMixin` (Serene Seasons' `getBiomeTemperature`) |
+| Melting | `RandomUpdateHandlerMixin`: the melt loop runs all year, each chunk at its own season's rate |
+| Crops, "In its season" | `ModFertilityMixin`, `Seasons.onHarvest` |
+| Grass, leaf and birch colours | `SeasonColorHandlersMixin`, `ModClientMixin` |
+| Season sensor | `SeasonSensorBlockMixin` |
+| Dynamic Trees' growth, fruit, seeds and melting | `SereneSeasonsSeasonProviderMixin` |
+| Wildfire, pollen | `Wildfires.season(level, pos)` |
+| Tide's fish | `SeasonsCompat.getSeason(level, pos)` (mods/tide FORK.md, change 13) |
+
+**For other systems:** `LocalSeasons.at(level, pos)` in Exile Core `sky/` (either side, any thread, with or without
+Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphereDay` (before the tropics' fading) and
+`swing` (0 on the equator, 1 from the tropics to the poles). The rule is `LocalSeason` in `libs/exile-rules` `sky/`.
 
 ## What draws it
 
@@ -80,10 +134,33 @@ Ian's card: "Local sun drives the game".
 - **Holds**: a place can hold the sun at one height for the camera, turning the whole sky up or down the sun's
   vertical circle (`ClientSky.hold`). The Scintillant Sands hold it 2.9° down, eternal dusk; the server's day goes on.
 
+## Dawn mist and rainbows (#1784)
+
+- **Dawn mist** lies in low ground (the ground 12 blocks round you against the ground 56 blocks round) from first
+  light until the sun stands about 16° up, where the biome is humid and the air cool; rain in the last twenty minutes
+  makes drier country misty too. Vanilla's fog closes round an eye in it; Exile Lantern draws it per pixel under its top,
+  so from a hill it lies in the valley (uniform `exileMist`: thickness, top). It is only ever nearer than the fog already
+  there. The cloud layer and WS&T's storm clouds draw above it.
+- **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
+  you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
+  storms are local.
+- Rules: `libs/exile-rules` `weather/DawnMist` and `weather/Rainbow` (`DawnMistRainbowTest`). Drawing: Exile Wilderness
+  `client/sky/DawnMistClient`, `client/sky/RainbowClient`. The mist reads sixteen heights a second, and only at dawn.
+
+## Moss on the shaded side (#1785)
+
+Rock faces and thick trunks in damp, mild country carry moss on the side away from the sun's path: toward the celestial
+pole north of the equator (the map's north round the Foundry), away from it south of it (`ShadedSide` in `libs/exile-rules`
+`sky/`, checked against the noon sun in `ShadedSideTest`). It thins toward the equator and the still points and is not laid
+within about 6 degrees of the equator. Exile Wilderness
+`world/moss/ShadeMossFeature` lays it once a chunk in the last generation step, on `#exile_wilderness:moss_rock` and on
+logs at least two across. The moss is Immersive Weathering's thin layer, the one owner of moss; without that mod none is
+laid. Land generated before this keeps its bare rocks.
+
 ## Where the code lives
 
 - `libs/exile-rules` `sky/`: `Sky` (the planet, calibration, views, time of day, waking), `SkyCalibration` (Earth's
-  tilt on the Reckoning of the Fall), `Rotation`, `Dir`. Tested in `SkyTest`.
+  tilt on the Reckoning of the Fall, and the three numbers of § More day than night), `Rotation`, `Dir`. Tested in `SkyTest`.
 - Exile Core `sky/LocalSky` (which levels, the day-of-year clock, per-chunk cache, sleep and phantoms),
   `sky/SkyContext` (the ticked place), `sky/client/ClientSky` (camera view and holds); mixins in `mixin/sky/` (Level,
   ServerLevel, ServerPlayer, block entity ticks, PhantomSpawner, LevelRenderer, FogRenderer) and
@@ -91,6 +168,9 @@ Ian's card: "Local sun drives the game".
 - A level's sun is local when it has sky light and a turning day, draws the overworld's sky (overworld effects, or a
   layer that shares them: the Welkin, registered by Exile Wilderness) and the globe has its frame. Anywhere else the
   sky is vanilla's.
+- `libs/exile-rules` `sky/LocalSeason` (tested in `LocalSeasonTest`), Exile Core `sky/LocalSeasons`,
+  `compat/sereneseasons/Seasons` and the mixins in `mixin/compat/sereneseasons/` and `mixin/compat/dynamictrees/`;
+  `LocalSeasonsGameTest` runs with `-PwithSereneSeasons`.
 - Exile Frontier's `client/SandsTwilight` is a hold.
 - Exile Lantern: `lib/common.glsl` (the uniforms), `lib/stars.glsl`.
 
@@ -100,7 +180,7 @@ Ian's card: "Local sun drives the game".
   CelesTech's do), so the night sky doesn't change with the seasons.
   [#1691](https://github.com/cybersicilian/exilecraft/issues/1691)
 - Headings (F3 Facing, the Ledger) keep the map's compass (#1630; Ian, [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)),
-  so the sun rises in the map's east only on the prime meridian. Elsewhere it rises in true east, as the sky shows.
+  so the sun rises in the map's east on the prime meridian and round the Foundry. Elsewhere it rises where the sky shows.
 - Not yet booted: [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) is the look and play check.
 
 ## Calls made by default
@@ -112,6 +192,11 @@ Ian's card: "Local sun drives the game".
 3. **The moon's lit limb faces the real sun**, and the moon's slot in shader packs stays opposite the sun, as packs
    expect for night shadows.
 4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe: "it never moves: the other stars wheel
-   round it", toward the Foundry, as high as your latitude. Below the horizon south of the equator. Off the globe it
+   round it", 40° up in the map's north at the Foundry. Below the horizon south of the equator. Off the globe it
    hangs in the north as before.
-5. **The Sands hold keeps the sun's bearing**: dusk where the sun really is, so in the morning it is a held dawn.
+5. **The equator is midsummer**, the one month Serene Seasons leaves temperature and colour alone, so a tropical place
+   is the biome as it was generated.
+6. **The sky's pole leaves the Foundry** (§ More day than night) rather than the sun being lifted over it: only a moved
+   pole gives the starting area a day and a night. The still points go to the far side, the farthest from the prime
+   meridian.
+7. **The Sands hold keeps the sun's bearing**: dusk where the sun really is, so in the morning it is a held dawn.

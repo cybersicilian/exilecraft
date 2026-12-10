@@ -34,6 +34,11 @@ public final class CoreStores {
         return present() ? ExileServices.stockpiles().contentsNear(level, near, radius) : Map.of();
     }
 
+    /** What the store at exactly {@code pos} holds (a building's chest, #2519), by item id; empty without Core. */
+    public static Map<ResourceLocation, Long> contentsAt(Level level, BlockPos pos) {
+        return present() ? ExileServices.stockpiles().contents(level, pos, pos) : Map.of();
+    }
+
     /** Takes up to {@code amount} matching items from the stores within {@code radius}; empty if none. */
     public static ItemStack take(Level level, BlockPos near, int radius, Predicate<ItemStack> filter, int amount) {
         return present() ? ExileServices.stockpiles().takeNear(level, near, radius, filter, amount, false) : ItemStack.EMPTY;
@@ -42,6 +47,12 @@ public final class CoreStores {
     /** Where within {@code radius} a matching item lies, to walk to before taking it; empty if none or without Core. */
     public static Optional<BlockPos> locate(Level level, BlockPos near, int radius, Predicate<ItemStack> filter) {
         return present() ? ExileServices.stockpiles().locateNear(level, near, radius, filter) : Optional.empty();
+    }
+
+    /** Puts a stack into the container at {@code crate} (a fed turret's, #1924); returns what didn't fit, all of it if none. */
+    public static ItemStack feed(Level level, BlockPos crate, ItemStack stack) {
+        net.neoforged.neoforge.items.IItemHandler h = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, crate, null);
+        return h == null ? stack : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, stack, false);
     }
 
     /** Stores a stack within {@code radius}; returns what didn't fit (all of it without Core). */

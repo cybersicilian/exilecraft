@@ -18,6 +18,7 @@ in Core names lang keys that resolve. --check writes nothing and exits 1 when an
 """
 import argparse, glob, importlib.util, json, os, re, sys
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from typing import Callable, Iterable
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
@@ -26,7 +27,7 @@ LANG = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/
 KINDS = ("monster", "boss", "creature", "critter", "townsfolk")
 DAMAGE = ("blunt", "blades", "piercing", "ranged", "fire", "cold", "lightning")  # the kinds docs/bestiary.md names
 MAX_ACT = 12
-MAX_LEVEL = 100
+MAX_LEVEL = 999  # Scaling.MAX_LEVEL (#1835)
 SUFFIXES = ("lore", "behaviour")
 ACCOUNTS = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_bestiary/lang/en_us.json")
 ACCOUNT = "exile_bestiary.account."  # a page whose lore starts with this is written by hand
@@ -35,7 +36,7 @@ KEPT = ("prey", "flees")  # written by hand on the page, not in a table
 
 @dataclass(frozen=True)
 class Species:
-    """One row: what a page says. Name and health come from the entity; level is act x 10 unless given."""
+    """One row: what a page says. Name and health come from the entity; level is act x 100 (to 999) unless given."""
     id: str
     kind: str
     act: int
@@ -201,22 +202,34 @@ def ledger_acts(path: str) -> dict[str, int]:
                 if r["kind"] in ("mob", "boss", "miniboss") and r["item"].startswith("mob:") and r["act"].strip().isdigit()}
 
 
-def json_table(table_path: str, ledger: str, namespaces: Iterable[str], label: str) -> Table:
+def act_of(mob: str, acts: dict[str, int]) -> int | None:
+    """The mob's act: its own ledger row, else a wildcard row that covers it (mob:ns:dread_* for the Dread undead)."""
+    if mob in acts:
+        return acts[mob]
+    return next((a for pattern, a in acts.items() if "*" in pattern and fnmatchcase(mob, pattern)), None)
+
+
+def json_table(table_path: str, ledger: str | Iterable[str], namespaces: Iterable[str], label: str) -> Table:
     """A Table from a hand-kept JSON of rows ({entity: {kind, habitat, lore, behaviour, weaknesses?, resistances?, level?}})
-    whose acts come from the family ledger. "_loot" lists the entities whose loot table has a pool."""
+    whose acts come from the family ledger, or several (a mod's bosses can sit in bosses.csv), exact rows first, then
+    wildcard rows. "_loot" lists the entities whose loot table has a pool."""
     with open(table_path, encoding="utf-8") as f:
         rows = json.load(f)
-    acts, species, missing = ledger_acts(ledger), [], []
+    acts, species, missing = {}, [], []
+    for path in [ledger] if isinstance(ledger, str) else ledger:
+        acts |= ledger_acts(path)
     for mob, r in rows.items():
         if mob.startswith("_"):
             continue
-        if mob not in acts:
+        act = act_of(mob, acts)
+        if act is None:
             missing.append(mob)
             continue
-        species.append(Species(mob, r["kind"], acts[mob], tuple(r["habitat"]), r["lore"], r["behaviour"],
+        species.append(Species(mob, r["kind"], act, tuple(r["habitat"]), r["lore"], r["behaviour"],
                                tuple(r.get("weaknesses", [])), tuple(r.get("resistances", [])), r.get("level")))
     if missing:
-        sys.exit(f"{label}: no mob row with an act in {os.path.relpath(ledger, ROOT)} for " + ", ".join(missing))
+        where = ", ".join(os.path.relpath(p, ROOT) for p in ([ledger] if isinstance(ledger, str) else ledger))
+        sys.exit(f"{label}: no mob row with an act in {where} for " + ", ".join(missing))
     loot = frozenset(rows.get("_loot", []))
     return Table(species, loot.__contains__, frozenset(namespaces), label)
 

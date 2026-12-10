@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "create:goggles"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:goggles",
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/helmets"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "exile_wilderness:block/guava_planks"
+  }
+}

@@ -1,0 +1,169 @@
+//! A push from the game, reconciled with what the clock has made of the world (docs/economy.md § What runs where).
+//! The game owns the world's shape: its goods and trades, its towns and who lives there, their levels, moods and
+//! appetites, and its roads. The clock owns what those people have done with it: stores, treasuries, purses, the
+//! step each one is at, and the caravans on the road. A town, market or person the database has never seen comes in
+//! with the game's figures; one it knows keeps its own. The game's local changes (a player's trade) come as deltas
+//! through `econ_sync`, never as a push.
+
+use crate::econ::rows::*;
+use crate::econ::snap;
+use spacetimedb::{ReducerContext, Table};
+use std::collections::BTreeMap;
+
+/// A caravan's pace in blocks a tick and the share of its cargo lost on the way, by the link's kind (Commons
+/// `Transport.Kind`: a trail is slow and lossy, a train fast and safe).
+pub fn road_kind(kind: &str) -> (f64, f64) {
+    match kind.to_ascii_lowercase().as_str() {
+        "trail" => (0.10, 0.15),
+        "river" => (0.20, 0.05),
+        "train" | "rail" => (0.60, 0.0),
+        _ => (0.15, 0.05),
+    }
+}
+
+pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
+    shape(ctx, w, s);
+    let old_towns: BTreeMap<String, EconTown> = ctx.db.econ_town().world().filter(w).map(|t| (t.town.clone(), t)).collect();
+    for t in &s.towns {
+        let row = EconTown {
+            id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(), population: t.population,
+            treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
+            wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
+        };
+        match old_towns.get(&t.id) {
+            Some(o) => {
+                ctx.db.econ_town().id().update(EconTown {
+                    id: o.id, treasury: o.treasury, wages: o.wages, spent: o.spent, alms: o.alms, purses: o.purses, ..row
+                });
+            }
+            None => {
+                ctx.db.econ_town().insert(row);
+            }
+        }
+    }
+    let here: std::collections::BTreeSet<&str> = s.towns.iter().map(|t| t.id.as_str()).collect();
+    for o in old_towns.values().filter(|o| !here.contains(o.town.as_str())) {
+        ctx.db.econ_town().id().delete(o.id);
+    }
+    markets(ctx, w, s);
+    people(ctx, w, s);
+}
+
+/// Goods, trades, demand drivers and roads: the game's, replaced whole (roads keep the tolls they owe).
+fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
+    ctx.db.econ_good().world().delete(w);
+    for g in &s.goods {
+        ctx.db.econ_good().insert(EconGood {
+            id: 0, world: w, good: g.id.clone(), base: g.base, kind: g.kind.clone(), food: g.food,
+            min_tier: g.min_tier.clone(), spoil: g.spoil,
+            season_yield: (!g.season_yield.is_empty()).then(|| serde_json::to_string(&g.season_yield).unwrap_or_default()),
+        });
+    }
+    ctx.db.econ_recipe().world().delete(w);
+    for r in &s.recipes {
+        ctx.db.econ_recipe().insert(EconRecipe {
+            id: 0, world: w, trade: r.trade.clone(), product: r.product.clone(), output: r.output,
+            inputs: serde_json::to_string(&r.inputs).unwrap_or_default(), stroke_ticks: r.stroke_ticks,
+            off_season: r.off_season.clone().filter(|o| !o.is_empty()), surplus: r.surplus,
+        });
+    }
+    ctx.db.econ_process().world().delete(w);
+    for r in &s.recipes {
+        let made = |p: &&exile_sim_rules::econ::steps::Process| {
+            let key = p.product.item.clone().or_else(|| p.product.tag.as_ref().map(|t| format!("#{}", t.trim_start_matches('#'))));
+            key.and_then(|k| s.items.get(&k)).is_some_and(|g| *g == r.product)
+        };
+        let tier = r.tier.max(1);
+        let Some(p) = s.processes.iter().filter(made).filter(|p| p.tier <= tier).max_by_key(|p| p.tier) else { continue };
+        let acts = p.acts(tier, &s.items);
+        ctx.db.econ_process().insert(EconProcess {
+            id: 0, world: w, trade: r.trade.clone(), acts: serde_json::to_string(&acts).unwrap_or_default(),
+        });
+    }
+    ctx.db.econ_driver().world().delete(w);
+    for t in &s.towns {
+        for d in &t.demand {
+            ctx.db.econ_driver().insert(EconDriver {
+                id: 0, world: w, town: t.id.clone(), trait_name: d.trait_name.clone(), people: d.people,
+                adds: serde_json::to_string(&d.adds).unwrap_or_default(), scale: d.scale,
+            });
+        }
+    }
+    let owed: BTreeMap<(String, String), (i64, i64)> =
+        ctx.db.econ_road().world().filter(w).map(|r| ((r.a, r.b), (r.owed_ab, r.owed_ba))).collect();
+    ctx.db.econ_road().world().delete(w);
+    for l in &s.links {
+        let (ab, ba) = owed.get(&(l.a.clone(), l.b.clone())).copied().unwrap_or((0, 0));
+        ctx.db.econ_road().insert(EconRoad {
+            id: 0, world: w, a: l.a.clone(), b: l.b.clone(), kind: l.kind.clone(), length: l.length, carries: l.carries,
+            cargo_per_day: l.cargo_per_day, owed: l.owed, pace: road_kind(&l.kind).0, owed_ab: ab, owed_ba: ba,
+            terrain: if l.terrain >= 1.0 { l.terrain } else { 1.0 }, sea: l.sea, pass: l.pass,
+        });
+    }
+}
+
+fn markets(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
+    let mut old: BTreeMap<(String, String), EconMarket> =
+        ctx.db.econ_market().world().filter(w).map(|m| ((m.town.clone(), m.good.clone()), m)).collect();
+    for t in &s.towns {
+        for m in &t.market {
+            let row = EconMarket {
+                id: 0, world: w, town: t.id.clone(), good: m.good.clone(), stock: m.stock, target: m.target,
+                per_day: m.per_day, makes: 0.0, need: m.need, ratio: m.ratio, price: m.price, reserve: m.reserve,
+                met: m.met.unwrap_or(-1.0),
+            };
+            match old.remove(&(t.id.clone(), m.good.clone())) {
+                Some(o) => {
+                    ctx.db.econ_market().id().update(EconMarket {
+                        id: o.id, stock: o.stock, makes: o.makes, ratio: o.ratio, price: o.price, met: o.met, ..row
+                    });
+                }
+                None => {
+                    ctx.db.econ_market().insert(row);
+                }
+            }
+        }
+    }
+    for o in old.into_values() {
+        ctx.db.econ_market().id().delete(o.id);
+    }
+}
+
+fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
+    let mut old: BTreeMap<String, EconPerson> =
+        ctx.db.econ_person().world().filter(w).map(|p| (p.person.clone(), p)).collect();
+    for t in &s.towns {
+        for p in &t.people {
+            // A trade the game works in the world makes no figure here (#2467): an empty trade makes nothing.
+            let trade = p.trade.clone().filter(|tr| !t.real_work.contains(tr)).unwrap_or_default();
+            let row = EconPerson {
+                id: 0, world: w, town: t.id.clone(), person: p.id.clone(), trade,
+                specialist: p.specialist.clone().unwrap_or_default(), child: p.child, level: p.level.max(1),
+                offset: p.offset, purse: p.purse, wage: p.wage, mood: p.mood, needs_met: p.needs_met.unwrap_or(-1.0),
+                wants_met: p.wants_met.unwrap_or(-1.0), fed: -1.0,
+                appetite: serde_json::to_string(&p.appetite).unwrap_or_default(), phase: String::new(),
+                step: "Idle".into(), step_left: 0, step_index: 0, made: 0.0,
+            };
+            match old.remove(&p.id) {
+                Some(o) => {
+                    let same_trade = o.trade == row.trade;
+                    ctx.db.econ_person().id().update(EconPerson {
+                        id: o.id, purse: o.purse, wage: o.wage, needs_met: o.needs_met, wants_met: o.wants_met,
+                        fed: o.fed, phase: o.phase,
+                        step: if same_trade { o.step } else { row.step.clone() },
+                        step_left: if same_trade { o.step_left } else { 0 },
+                        step_index: if same_trade { o.step_index } else { 0 },
+                        made: if same_trade { o.made } else { 0.0 },
+                        ..row
+                    });
+                }
+                None => {
+                    ctx.db.econ_person().insert(row);
+                }
+            }
+        }
+    }
+    for o in old.into_values() {
+        ctx.db.econ_person().id().delete(o.id);
+    }
+}

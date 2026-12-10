@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:spawns/crane",
+  "spawners": [
+    {
+      "type": "exile_wilderness:crane",
+      "weight": 3,
+      "minCount": 2,
+      "maxCount": 2
+    }
+  ]
+}

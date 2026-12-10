@@ -201,7 +201,13 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:potion"
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ]
         }
       ],
       "conditions": [
@@ -432,7 +438,13 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:potion"
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ]
         }
       ],
       "conditions": [
@@ -690,7 +702,13 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:potion"
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ]
         }
       ],
       "conditions": [
@@ -947,7 +965,13 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:potion"
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ]
         }
       ],
       "conditions": [
@@ -1226,7 +1250,13 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:potion"
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ]
         }
       ],
       "conditions": [

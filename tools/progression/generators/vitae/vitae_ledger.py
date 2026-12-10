@@ -220,10 +220,11 @@ for s, nm, kind, act, gate in [
         ("tenebrae_scribe_tool", "Inscription Tool: Tenebrae", "item", 7, "coal block on a tier 4 altar"),
         ("ritual_diviner", "Ritual Diviner", "item", 6, "the four elemental tools"),
         ("activation_crystal_weak", "Weak Activation Crystal", "item", 6, "lava crystal on a tier 3 altar"),
-        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, fire essence, Sands of Vitae"),
+        ("lava_crystal", "Lava Crystal", "item", 5, "glass, lava, obsidian, fire essence, Sands of Vitae"),
         ("inverted_master_ritual_stone", "Inverted Master Ritual Stone", "block", 7, "Demon Realm structure")]:
     r(n(s), nm, kind, act, gate, "hook", station=ALTAR if "scribe" in s or "crystal_weak" in s else "exile:arcana_bench",
-      skill="arcana", mech="core-hook", rep=BRAZIER, notes="Stand-in for the two Demon Realm rituals only")
+      skill="arcana", mech="core-hook", rep=BRAZIER, notes="Stand-in for the two Demon Realm rituals only" + (
+        ". Tracked: #2505.; paced: material-acts-2" if s == "lava_crystal" else ""))  # #2512: held back by its fire essence
 cut(n("deus_ritual_stone"), "Deus Ritual Stone", "block", BRAZIER, "Deus rituals cut")
 cut(n("imperfect_ritual_stone"), "Imperfect Ritual Stone", "block", BRAZIER, "Imperfect rituals cut")
 for s, nm in [("ritual_diviner_tenebrae", "Ritual Diviner [Tenebrae]"), ("ritual_diviner_deus", "Ritual Diviner [Deus]"),
@@ -330,12 +331,21 @@ r(n("test_energy_block"), "Test energy block", "block", 0, "debug", "hide", mech
 # ============================================================ decor, book
 r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", "keep",
   station="exile:masonry_table", notes="Decor now that the incense altar is cut")
-r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 0, "book + redstone", "keep", station="exile:workbench", mech="none",
-  notes="Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below)")
+# #2512: ids this glob places whose materials open later (act_audit.py --globs)
+r('neovitae:obsidian_brick_path', 'Obsidian Brick Path', 'block', 7, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 7 (#2512)')
+r('neovitae:stone_brick_path', 'Stone Brick Path', 'block', 6, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 6 (#2512)')
+r('neovitae:wood_brick_path', 'Wood Brick Path', 'block', 5, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 5 (#2512)')
+r('neovitae:worn_stone_brick_path', 'Worn Stone Brick Path', 'block', 7, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 7 (#2512)')
+r('neovitae:obsidian_tile_path', 'Obsidian Tile Path', 'block', 7, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 7 (#2512)')
+r('neovitae:stone_tile_path', 'Stone Tile Path', 'block', 6, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 6 (#2512)')
+r('neovitae:wood_tile_path', 'Wood Tile Path', 'block', 5, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 5 (#2512)')
+r('neovitae:worn_stone_tile_path', 'Worn Stone Tile Path', 'block', 7, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", 'keep', station='exile:masonry_table', mech='datapack', notes='Split from neovitae:*_path: its materials open at Act 7 (#2512)')
+r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 1, "book + redstone", "keep", station="exile:workbench", mech="none",
+  notes="Guide books stay until the Ledger (#45); vitae_guide.py drops its pages on cut content (#1366); paced: material-acts-2")
 r(n("guide_book_open"), "Scriptura Vitae (open model)", "item", 0, "model id", "hide")
 r(n("book"), "Book model", "item", 0, "model id", "hide")
-r("mechanic:guide_book_chapters", "Scriptura Vitae chapters on cut content", "mechanic", 0, "-", "hook", mech="core-hook",
-  rep="The Ledger (#45)", notes="Modonomicon category files could be overridden to drop the rituals, Spiritus, arrays and Tabula Vitae chapters")
+r("mechanic:guide_book_chapters", "Scriptura Vitae chapters on cut content", "mechanic", "-", "removed", "cut", mech="datapack",
+  rep="The Ledger (#45)", notes="vitae_guide.py overrides the book: every entry, page and chapter on cut content goes (#1366)")
 
 # ============================================================ Modonomicon
 r("mechanic:modonomicon_books", "Modonomicon book engine", "mechanic", 0, "-", "keep", mech="none", mod=MD,
@@ -345,7 +355,9 @@ r(f"{MD}:*", "Modonomicon base books and leaflet", "item", 0, "no recipe: books 
 
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 from ledger_rows import emit, render  # noqa: E402
-status = emit(OUT, render(COLS, rows, "\n"), f"vitae_ledger.py ({len(rows)} rows)")
+sys.path.insert(0, os.path.join(ROOT, "tools/progression/generators"))
+import hook_issues  # noqa: E402
+status = emit(OUT, hook_issues.tag_text(render(COLS, rows, "\n"), OUT), f"vitae_ledger.py ({len(rows)} rows)")
 if status:
     sys.exit(status)
 

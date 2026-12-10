@@ -1,6 +1,7 @@
 {
   "skill": "caravaneering",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Caravaneering. You walked beside a cart for nine miles. Heroic, in its way.",
   "trained_by": "travelling with a caravan until it arrives",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "caravaneering.damage_carts_guard",
-      "at99": 0.3,
-      "text": "less damage to carts you guard"
-    },
-    {
       "stat": "caravaneering.caravan_speed_travel",
       "at99": 0.2,
-      "text": "caravan speed while you travel with it"
+      "text": "caravan speed while you travel with it",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "load_check",
           "name": "Load Check",
           "text": "see what a caravan carries and which town wants it",
-          "level": 15
+          "level": 5,
+          "needs": "a caravan",
+          "how": "Look at a caravan to see what it carries and which town wants it."
         },
         {
           "id": "spare_wheel",
           "name": "Spare Wheel",
           "text": "a cart broken down on the road rolls again when you reach it",
-          "level": 30
+          "level": 25,
+          "needs": "a broken-down cart",
+          "how": "Reach a broken-down cart on the road and it rolls again."
         },
         {
           "id": "fair_share",
           "name": "Fair Share",
           "text": "the town a caravan of yours arrives at sells to you at the caravan's prices",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: the town a caravan of yours reaches sells to you at the caravan's prices."
         },
         {
           "id": "ambush_sense",
           "name": "Ambush Sense",
           "text": "you know a raider camp lies ahead on the road a minute before you reach it",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a minute before you reach a raider camp on the road, you know it lies ahead."
         },
         {
           "id": "partner",
           "name": "Partner",
           "text": "a caravan you've escorted three times takes you on, and a share of its trade comes to you each season",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Escort a caravan three times and it takes you on, with a share of its trade each season."
         }
       ]
     }

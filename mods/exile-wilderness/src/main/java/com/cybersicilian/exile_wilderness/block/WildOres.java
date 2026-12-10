@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.block;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -28,7 +29,8 @@ public final class WildOres {
     public static final DeferredItem<Item> ENDERITE_INGOT = WildBlocks.ITEMS.registerSimpleItem("enderite_ingot", new Item.Properties());
     public static final DeferredBlock<RubberLogBlock> RUBBER_LOG = WildBlocks.BLOCKS.register("rubber_log",
             () -> new RubberLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LOG)));
-    public static final DeferredItem<Item> LATEX = WildBlocks.ITEMS.registerSimpleItem("latex", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<Item> LATEX = WildBlocks.ITEMS.registerSimpleItem("latex",
+            new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL));   // the bowl it was tapped into comes back (#2618)
     public static final DeferredBlock<FumaroleBlock> FUMAROLE = WildBlocks.BLOCKS.register("fumarole",
             () -> new FumaroleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)));
 

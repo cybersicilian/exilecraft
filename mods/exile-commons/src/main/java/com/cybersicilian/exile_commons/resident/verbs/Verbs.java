@@ -51,7 +51,7 @@ public final class Verbs {
     }
 
     /** A price in copper after the market's price level and the speaker's mood, at least 1. */
-    static long price(Verb.Context c, long copper) {
+    public static long price(Verb.Context c, long copper) {
         return ShopLots.warePrice(copper, Market.priceLevel(), Mood.priceFactor(c.person().needs.mood()));
     }
 

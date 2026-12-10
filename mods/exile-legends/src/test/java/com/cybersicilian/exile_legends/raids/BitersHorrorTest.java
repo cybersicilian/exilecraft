@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionDefinition;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -46,7 +47,7 @@ class BitersHorrorTest {
         assertEquals(2, f.erupting(6, 0.4, 5), "a third of the band");
         assertEquals(1, f.erupting(1, 1, 7), "at least one");
         for (int i = 0; i < 30; i++) {
-            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidDirector.Role.SAPPER, 5, new Random(i)));
+            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidRole.SAPPER, 5, new Random(i)));
         }
     }
 
@@ -56,7 +57,7 @@ class BitersHorrorTest {
         assertTrue(smog.eruption().isPresent());
         assertTrue(smog.waves().stream().flatMap(w -> w.groups().stream())
                 .filter(g -> g.entity().equals("minetorio:burrower"))
-                .allMatch(g -> g.role() == InvasionDefinition.Role.ERUPTER));
+                .allMatch(g -> g.role() == RaidRole.ERUPTER));
         assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b", JsonParser.parseString(
                 "{\"waves\": [{\"groups\": [{\"entity\": \"a:c\", \"role\": \"erupter\"}]}]}").getAsJsonObject()),
                 "erupters need an eruption");

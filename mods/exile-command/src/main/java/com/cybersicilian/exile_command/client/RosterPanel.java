@@ -26,7 +26,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * The roster (Tab): a table of the units in sight with a town line and the town's squads ({@link SquadTable}) above
  * it. Click a row to select the unit and turn to it (shift adds rows); click a role to cycle it, for every selected
  * row when the clicked one is selected; click a squad to select the whole squad; click a header to sort by it (again
- * to reverse). The roster is the post's use out of combat.
+ * to reverse). The roster is the post's use out of combat. Its Districts tab ({@link DistrictTable}, #2463) lists the
+ * town's districts instead.
  */
 final class RosterPanel {
     private static final int X = 6, Y = 36, ROW = 11, HEADER = 12, PAD = 3;
@@ -54,6 +55,10 @@ final class RosterPanel {
     private final TacticalScreen screen;
     private final SquadTable squads;
     boolean open;
+    private final DistrictTable districtTab = new DistrictTable();
+    /** The Districts tab is showing instead of the units. */
+    private boolean districtsShown;
+    private static final int TAB_H = 12, TAB_W = 64;
     private Column sort = Column.DISTANCE;
     private boolean descending;
     private int scroll;
@@ -110,6 +115,13 @@ final class RosterPanel {
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
         if (!open) return;
+        tabs(g, font);
+        if (districtsShown) {
+            int rows = districtRows();
+            g.fill(X, Y, X + DistrictTable.WIDTH + PAD * 2, Y + districtTab.height(rows) + PAD * 2, BG);
+            districtTab.render(g, font, X + PAD, Y + PAD, rows, mouseX, mouseY);
+            return;
+        }
         List<PathfinderMob> rows = rows();
         scroll = Math.max(0, Math.min(scroll, rows.size() - visibleRows()));
         int shown = Math.min(rows.size() - scroll, visibleRows());
@@ -158,16 +170,17 @@ final class RosterPanel {
                 .map(st -> Component.translatable(st == SquadUpkeep.Status.UNFED ? "task.exile_command.unfed" : "task.exile_command.unpaid").getString());
     }
 
-    /** "Idle 3 · Working 5 · Sheltering 1 · Repairs 12" and, below it, "Stores lack: 4 Oak Planks, …". */
+    /** "Idle 3 · Working 5 · Sheltering 1 · Repairs 12 · To build 30" and, below it, "Stores lack: 4 Oak Planks, …". */
     private void townLine(GuiGraphics g, Font font) {
         int idle = 0, sheltering = 0, working = 0;
         for (PathfinderMob e : screen.inSight) {
             Task t = task(e);
-            if (t == Task.IDLE) idle++;
+            if (t.free()) idle++;                                       // at leisure counts as idle
             else if (t == Task.SHELTERING) sheltering++;
             else if (t != Task.ORDERED && t != Task.FIGHTING) working++; // under orders or in a fight is not work
         }
-        g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs()), X + PAD, Y + PAD, TEXT);
+        g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs(),
+                UnitBook.planned()), X + PAD, Y + PAD, TEXT);
         if (!UnitBook.lacking().isEmpty()) {
             String lack = Component.translatable("roster.exile_command.lacking", lacking()).getString();
             g.drawString(font, font.plainSubstrByWidth(lack, WIDTH - PAD * 2), X + PAD, Y + PAD + ROW, 0xFFFFB070);
@@ -190,28 +203,54 @@ final class RosterPanel {
         return Y + townHeight() + squads.height() + 1;
     }
 
-    /** True while a squad's name is being typed: the keys are the name's. */
+    /** The two tabs over the panel: Units and Districts. */
+    private void tabs(GuiGraphics g, Font font) {
+        for (int i = 0; i < 2; i++) {
+            boolean on = (i == 1) == districtsShown;
+            int x = X + i * TAB_W;
+            g.fill(x, Y - TAB_H, x + TAB_W - 2, Y, on ? HEAD_BG : BG);
+            g.drawCenteredString(font, Component.translatable(i == 1 ? "roster.exile_command.tab_districts" : "roster.exile_command.tab_units"),
+                    x + TAB_W / 2, Y - TAB_H + 2, on ? 0xFFFFD27F : DIM);
+        }
+    }
+
+    private int districtRows() {
+        return Math.max(1, (screen.height - Y - HEADER - 40) / ROW);
+    }
+
+    /** True while a squad's or a district's name is being typed: the keys are the name's. */
     boolean typing() {
-        return squads.typing();
+        return squads.typing() || districtTab.typing();
     }
 
     boolean key(int key) {
-        return squads.key(key);
+        return districtTab.key(key) || squads.key(key);
     }
 
     boolean typed(char c) {
-        return squads.typed(c);
+        return districtTab.typed(c) || squads.typed(c);
     }
 
     // --- input ---
 
     boolean contains(double x, double y) {
-        return open && x >= X && x < X + WIDTH && y >= Y && y < tableTop() + HEADER + visibleRows() * ROW + PAD;
+        if (!open) return false;
+        if (y >= Y - TAB_H && y < Y && x >= X && x < X + TAB_W * 2) return true;
+        if (districtsShown) return x >= X && x < X + DistrictTable.WIDTH + PAD * 2 && y >= Y && y < Y + districtTab.height(districtRows()) + PAD * 2;
+        return x >= X && x < X + WIDTH && y >= Y && y < tableTop() + HEADER + visibleRows() * ROW + PAD;
     }
 
     /** Handles a click inside the panel; returns false for a click elsewhere. */
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
+        if (y < Y) {
+            districtsShown = x >= X + TAB_W;
+            return true;
+        }
+        if (districtsShown) {
+            districtTab.click(x, y, X + PAD, Y + PAD, districtRows(), button);
+            return true;
+        }
         int top = tableTop();
         if (y < top) {
             squads.click(x, y, X + PAD, Y + townHeight());
@@ -268,7 +307,8 @@ final class RosterPanel {
 
     boolean scroll(double x, double y, double amount) {
         if (!contains(x, y)) return false;
-        scroll = Math.max(0, scroll - (int) Math.signum(amount));
+        if (districtsShown) districtTab.scroll(amount);
+        else scroll = Math.max(0, scroll - (int) Math.signum(amount));
         return true;
     }
 }

@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:snowball",
+    {"id": "irons_spellbooks:icicle", "required": false}
+  ]
+}

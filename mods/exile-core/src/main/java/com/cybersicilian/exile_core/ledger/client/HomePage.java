@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
@@ -30,7 +31,8 @@ final class HomePage {
     /** What each lack looks like: a small sketch of the thing, struck through in red ink. */
     private static final Map<String, Item> LACK = Map.of(
             "no_light", Items.LANTERN, "no_door", Items.OAK_DOOR, "too_low", Items.LADDER,
-            "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE);
+            "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE,
+            "unsealed", Items.IRON_DOOR);
 
     static final int ROW_H = 11, BED_RED = 0xFFA83030, GREEN_INK = 0xFF3E7A34;
     private static final int HEARTHS = 30, FIGURE = 34, MIN_PLAN = 90;
@@ -45,7 +47,11 @@ final class HomePage {
                 type.isEmpty() ? "?" : Character.toUpperCase(type.charAt(0)) + type.substring(1).replace('_', ' '));
     }
 
-    static String figure(double v) { return String.format(Locale.ROOT, "%.1f", v); }
+    /** A home's or room's score to a tenth, at your Precision (#2142): exact from Dead On, "ish" below. */
+    static String figure(double v) {
+        int level = com.cybersicilian.exile_core.skills.Senses.precision();
+        return Figures.exact(level) ? String.format(Locale.ROOT, "%.1f", v) : Figures.read(v, 1, false, level);
+    }
 
     static void draw(LedgerCtx c) {
         LedgerView.Home h = c.view().home();

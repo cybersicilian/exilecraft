@@ -1,0 +1,188 @@
+# Emergent dungeons and questlines
+
+Ian, 2026-12-05: "Emergent dungeons and questlines."
+
+A dungeon is a place the history made, and a questline is a reason the history gives to go there. A fallen keep is a
+dungeon because a war razed it; a questline starts because a real person with a real grievance writes to you. Nothing
+here is a fixed list: every room and every thing in it cites the event that put it there (lore-generation rule 4), and
+every quest objective inside it is met in a room the plan names.
+
+Status (2026-12-05): the pure rules run end to end and are tested. The game now plans every delve at world creation,
+keeps it with the world, and builds its interior in its own dimension on first entry (Exile Legends `delve`: a trapdoor
+at the site, or `/legends delve enter <site>`). Questlines are not played yet, the shell above ground and the Exile
+Portals window are not built, and the risen dead and grave goods are planned but not placed: those links are filed
+below. Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
+[#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
+
+## The pipeline
+
+```
+history event ─▶ site ─▶ delve (rooms, contents) ─▶ questline hooks ─▶ director pacing ─▶ letter ─▶ play ─▶ deeds
+  realm rules     site     story.delve (new)          story Hooks,        story Pacing,       Happenings   Legends   world
+  History.run     ledger   Delves, Anchors            SiteLeads, Arcs     Storyteller,        Letter       (#1660)   turn
+                                                                          Director budget                            (#1662)
+```
+
+| # | Link | What it does | Where | State |
+|---|---|---|---|---|
+| 1 | **History event** | 300 years of realm history: sieges, sacks, deaths, beasts, plots, heirlooms lost | `libs/exile-rules` `realm` (`History.run`), run at world creation in Exile Legends `RealmHistory` | Built and tested; runs at world creation (#1421) |
+| 2 | **Site** | Every event with a place names a site; a razed town becomes a ruin (`SiteFell RAZED`), a crypt fills, a battlefield gets its cairn, a beast takes a lair | `realm/model/Site`, `RealmState.sites`; in game `RealmData.sites` and `RealmData.spot` (a block position per site) | Built and tested (#1633, #1678, #1682, #1700); saved with the world |
+| 3 | **Delve** | A site worth going into is planned as a dungeon: shell, style, decay, act band, a tree of rooms, and contents that each cite a history event | `story/delve/Delve`, `Delves` | **Built 2026-12-05**, pure, tested (`StoryDelvesTest`) |
+| 4 | **Questline hooks** | Leads from grudges, claims, heirlooms, ruins and beasts; leads at storied sites get a `SITE` role and objectives there (reach, read, recover, slay) | `story/Hooks`, `Legacies`, `SiteLeads`, `Arcs`, `Checks` | Built and tested (#1655, #1680) |
+| 5 | **Anchors** | Each objective a questline sets at a site is met in one room of its delve: reach is the threshold, read the story room, recover and take the hoard, slay and find the den | `story/delve/Anchors` | **Built 2026-12-05**, tested |
+| 6 | **Director pacing** | At most two new questlines per realm a season; per player one event a day, quiet after loud, a sign before every strike; the town's tension holds trouble back | `story/Director`, `Pacing`, `Storyteller`, `EventBudget` | Built and tested (#1718, #1698); not wired in play |
+| 7 | **The letter** | A friend whose house holds the lead writes and asks; going opens the questline; each reply names its price | `story/Happenings` (`ASK`), `Letter` | Rules built and tested (#1698); letters in play are #1698's third step |
+| 8 | **Play** | Objectives tested by the server, the Journal, atlas pins, the party | Exile Legends | Not built ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660)) |
+| 9 | **The delve in the world** | The delve laid out at the site's spot when its chunk generates: shell by kind and culture, rooms by the plan, graves, stones, heirlooms and the beast placed | `story/delve/Layouts` (seeded layout), Exile Legends `delve` (`DelvePlans`, `DelveData`, `DelvePlots`, `DelveBuilder`, `DelveMouths`); shells: Exile Wilderness `template_site` (#2262) | **Interiors built 2026-12-05** in `exile_legends:delves`, entered by a trapdoor at the site; shell and portal window not built ([#1677](https://github.com/cybersicilian/exilecraft/issues/1677), [#2344](https://github.com/cybersicilian/exilecraft/issues/2344)) |
+| 10 | **Deeds back** | What players did becomes history; next season's hooks read it | `story` `Deed`, world turn | Not built ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)) |
+
+Link 3 was the gap: the history knew where its ruins were and the director sent players to them, but nothing said what
+a ruin *is* once you are inside it, so neither the game builder (#1677) nor the objective runtime (#1660) had anything to
+build or test against. The delve is that contract.
+
+## The delve
+
+`Delves.plan(StoryWorld, Site, Director.Config)` gives a `Delve`, or nothing for places that are lived in or walked on
+(a standing town, a mine, an order house, a road, a bridge). It uses no dice: one ledger gives one delve.
+
+| Site | Shell |
+|---|---|
+| Fallen seat | `KEEP`: a keep's shell over its undercroft |
+| Fallen hamlet | `VILLAGE`: a village's ruin over its cellars |
+| Battlefield | `BARROW`: the cairn above, the barrow of the dead below |
+| Tomb | `CRYPT`: its burial rooms go down one below another |
+| Watchtower | `TOWER` |
+| Lair | `DEN`: in a cave, a crater or a ruin |
+| Vault | `VAULT`: sealed rooms where a dying house hid its heirlooms |
+| Shrine | `SHRINE` |
+| Camp | `CAMP`: the cold camp of a house driven out |
+
+- **Style** is the people who built it (`Site.builder`; a lair's is `wild`). **Decay** is the years since it fell, or
+  since it was made while it stands: `FRESH` under 5, `WORN` within memory (30), `OLD` under 100, `ANCIENT` past that.
+  **Band** is the acts of the ring its land lies in, the same soft band questlines use.
+- **Rooms**, outward to inward, each one deeper than the room it hangs off:
+  1. `THRESHOLD`: where it is entered. It holds the **scars**: how it fell (burnt, ravaged, abandoned, cleared) and
+     any plague, flood or Starfall that killed three or more there.
+  2. `STORY`: a **telling** of the six loudest events at the site (the memorial stone, the keeper's log, the cairn).
+  3. `BURIAL`: the **graves** of those who died there, three to a room, at most three rooms; deaths by more than age
+     first, then the latest. A crypt's go down in a line; the rest branch off the story room.
+  4. `HOARD`: behind the dead, every heirloom the history **lost** there (`Artifact.lostIn`), with the event that
+     lost it.
+  5. `DEN`: deepest, the **lair** of the beast that holds the place, alive or slain, with the bones of the heroes it
+     killed there.
+- **Every content cites an event** in the history, every grave a ledger person, every heirloom one lost at this site,
+  every lair this site's beast. Text, loot and fights read from these, so a delve can only tell what happened.
+
+**Anchors.** `Anchors.of(delve, questline, world)` gives the room each objective of the questline is met in, and
+`Anchors.missed` lists any objective that happens there with no room (a questline the delve cannot hold). An objective
+happens in a delve when its target is the site, an heirloom lost there, or the beast that lairs there. The game tests
+an objective by the room's bounds, and the atlas pins the room.
+
+## Tested
+
+`StoryDelvesTest` over featured 300-year histories (`libs/exile-rules`, `../../gradlew test --tests '*StoryDelvesTest*'`,
+or through `tools/game-slot/build.py :exile-rules:test`):
+
+- **Every delve rests on the history**: over seeds 1 to 3, 614 delves (237 crypts, 124 barrows, 86 towers, 64 camps,
+  39 dens, 36 villages, 14 vaults, 13 shrines, 1 keep); the same ledger plans the same delves; each is a tree from its
+  threshold, no room past it is empty, and every content cites an event told at that site.
+- **Every questline at a site fits its delve**: every planned questline and every site lead's questline has a room for
+  each objective it sets there (540 anchored: reach, read, recover, slay).
+- **One event end to end** (the walkthrough below): a siege leaves a place (a razed town first, else the field it was
+  fought on); its delve tells it; the patron of the place's lead, a player's friend, sends an ask whose going opens
+  the questline; every objective it sets there has a room.
+
+**The walkthrough** (seed 3 of the featured fixture, 300 years; 183 site leads over seeds 1-16, 42 at places a siege
+left, 16 razed by one, 2 asked for by a friend's letter):
+
+```
+1. Year 272: siege of town 46, RAZED, 1 dead (event 15200)
+2. Site 13326, a HAMLET, falls RAZED by event 15201 (SiteFell)
+3. Delve: VILLAGE in the hollowed style, WORN (28 years), acts 3-4
+   room 0 THRESHOLD: the burning (15201)
+   room 1 STORY:     a telling of six events at the ruin, the siege among them
+   room 2 HOARD:     four heirlooms lost there, the obsidian crown among them
+4. Letter (ASK): Siv of House the Grey Lantern asks; "go" opens the questline, "decline" closes it
+5. Questline: RECOVERY, shaped as RESTORATION, acts 3-4, hook HEIRLOOM_LOST (year 282)
+   setup: talk to Siv · complication: read the ruin, then recover the obsidian crown
+   endings: return it to Siv (word) · keep it (seek) · lay it at the place (seek)
+6. Anchors: READ the ruin -> room 1 STORY; RECOVER the crown -> room 2 HOARD
+```
+
+## In the game (Exile Legends `delve`)
+
+- **Planned at creation.** The history's events are not kept once the world is made, so `DelvePlans` plans every delve
+  in `RealmLore.flesh` while they are in hand and keeps each as a `DelvePlanned` in `DelveData`
+  (`exile_legends_delves`): the plan, the site's spot, the names of its dead, one plain line per event its story room
+  tells, its risen dead (`Restless`) and its goods (`Goods`).
+- **Laid out by seed.** `Layouts.lay(delve, worldSeed)` gives each room a box, each passage a walkable corridor (stairs at
+  most one block a step) and each content a floor cell, the same for the same world and site (`StoryLayoutTest`).
+- **Built on first entry.** Each site has a 256-block cell in `exile_legends:delves`; `DelveBuilder` lays its rooms and
+  corridors in the palette of its shell and builders (`DelvePalette`), weathers them by decay, dresses each scar, and
+  places headstones carved with the dead's names, a lectern with the telling as a book, the hoard's chest and the lair.
+- **Entered at the site.** A trapdoor stands at the site's spot when its chunk loads; using it goes in, and sneak-using
+  the entrance inside comes back out. Ops have `/legends delve list|info|enter|leave`.
+
+## The story in Skald
+
+Ian, 2026-12-05: "we can use our quest writing dialect as well to help flesh out a story, narrative, characters, etc. in
+the dungeon". A delve's story is a Skald quest ([quest-script.md](quest-script.md)) cast from the plan, so the writer
+(#1656) and the checker work on it as on any questline. `tools/skald/samples/delve.skald` is the shape, and it passes
+`bun src/cli.ts check`:
+
+- **Cast from the delve**: the place, the story room's keeper, the event that felled it, the risen dead, the hoard's
+  heirloom and the dead's living kin (the last two optional, guarded with `when cast`).
+- **A beat per room**: the threshold shows its scar (a scene), the story room tells (a journal entry), the burial room
+  wakes the dead (their talk, by wrath).
+- **Two roads**: lay the dead to rest (their kin's house remembers it) or fight through and plunder (the heirloom is
+  yours, the kin's house holds it against you).
+- Every cue is a lang key with named roles, so text only says what the ledger holds (lore-generation rule 4).
+
+## Rules it keeps
+
+- **Text says only what happened** (lore-generation rule 4): no content without an event.
+- **Many roads** (README rule 13): no room is locked behind a single key; the questline's endings carry the choice.
+- **Soft gates** (rule 12): the band says where a delve belongs, never who may enter.
+- **Named caves stay cut** (Ian, 2026-12-04): a lair in a cave is a delve of a site the history made, never a cave
+  named for its own sake.
+- **Reuse**: `story.delve` knows nothing of Minecraft. A builder lays out any `Delve`; the Archive (#1428) and lore
+  books (#1634) read the same contents.
+
+## Calls (Ian's card, 2026-12-05)
+
+1. **A delve with no beast is held by its own dead**: the named dead in its graves rise. Lairs keep their beast.
+2. **Every storied site gets a delve, with its interior in a dimension of its own**: "doing interiors in a special
+   interior dimension that connects to rooms by immersive portals and is quasi procedurally generated". The shell
+   stands at the site; its doorway is an Exile Portals window (our own constrained see-through portals, #1572;
+   Immersive Portals stays out, #1228) into a plot in the interior dimension, as factory buildings claim theirs. The
+   plan fixes which rooms there are and what they hold; the layout is seeded by world seed and site id.
+3. **Template shell, code rooms**: shells are templates per shell and culture (`template_site`, structures from
+   models); rooms are laid in code from the plan (Exile Frontier's `FoundryLabyrinth` lattice is the nearest to reuse).
+
+So the in-game builder is: shell template at `RealmData.spot` → window at the threshold → interior plot laid from
+`Delves.plan` → room bounds saved for `Anchors`.
+
+**Builder notes** (orchestration session, docs/plans/strategy.md, 2026-12-05): our template sites (#2262) stay the
+default. Neo Vitae's Demon Realm (installed, procedural rooms) is a ready interior target, and Doomlike Dungeons
+(Forge 1.20.1, MIT) a port candidate for room geometry. The per-act residents (#1074) and one place per act (#2289)
+may ride the same delve contract. The director reads invasions as tension and never schedules them (the defence
+session owns arrivals, #2287); its battle reports are an input for deeds (#1662); the claim-to-arc mapping in
+`story/Hooks` is the CK3 session's.
+
+## Open work
+
+- [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Build each delve in the world at its site (the
+  shell, contents placed).
+- [#2344](https://github.com/cybersicilian/exilecraft/issues/2344) Interiors in their own dimension through Exile
+  Portals windows, laid quasi-procedurally from the plan.
+- [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead.
+- [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
+  place.
+- [#2329](https://github.com/cybersicilian/exilecraft/issues/2329) Grave goods and hoards from the history, never a
+  random table.
+- [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the
+  anchored room's bounds, the Journal, atlas pins.
+- [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.
+- [#1662](https://github.com/cybersicilian/exilecraft/issues/1662) Deeds back into the world turn.
+- [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) Letters answered in play.
+- [#2391](https://github.com/cybersicilian/exilecraft/issues/2391) A delve's story as a Skald quest cast from its plan.

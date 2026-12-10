@@ -1,0 +1,327 @@
+package com.cybersicilian.exile_core.recipes;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.recipes.page.Page;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import javax.annotation.Nullable;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Every recipe the Ledger can show: the pack's own pages, which any Exile mod adds with {@link #add}, and what other mods
+ * tell the recipe library ({@link #library}, set by {@code compat/jei} when JEI is here). A thing in
+ * {@code #c:hidden_from_recipe_viewers} is left out, and so is a recipe that only makes such things. Whether the
+ * character has met a thing is {@link Known}'s to say. Client side.
+ */
+public final class RecipeBook {
+    public static final TagKey<Item> HIDDEN = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers"));
+
+    /** Which way a thing is looked up: what makes it, or what it makes. */
+    public enum Look { MAKING, USING }
+
+    /** Where recipes come from. A null thing asks for all of a kind. */
+    public interface Source {
+        Collection<PageKind> kinds(@Nullable Thing t, Look look);
+
+        List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look);
+
+        /** What the kind's recipes are made at. */
+        List<Things> makers(PageKind kind);
+    }
+
+    /** What another mod's own screens show and take. */
+    public interface Screens {
+        /** The thing drawn under the mouse (a tank, a filter), or null. */
+        @Nullable
+        default Thing under(Screen screen, double mx, double my) { return null; }
+
+        /** Where a sketch of the thing can be put down (a filter, a pattern). */
+        default List<Target> targets(Screen screen, Thing t) { return List.of(); }
+
+        /** Laying a leaf that says nothing of the screen itself out on it, or null. */
+        @Nullable
+        default Leaf.Fill fill(AbstractContainerScreen<?> screen, Leaf leaf) { return null; }
+
+        /** Making a pattern of each leaf on the screen, or null when it makes none. */
+        @Nullable
+        default Runnable patterns(AbstractContainerScreen<?> screen, List<Leaf> leaves) { return null; }
+
+        /** Whether any crafting recipe can be laid out on it. */
+        default boolean crafts(AbstractContainerScreen<?> screen) { return false; }
+
+        /** What it crafts from besides what is carried. */
+        default List<Thing> holds(AbstractContainerScreen<?> screen) { return List.of(); }
+    }
+
+    /** The other mods' recipes, and every thing there is. */
+    public interface Library extends Source, Screens {
+        List<Thing> everything();
+
+        /** The thing with this key, of a kind only another mod knows, or null. */
+        @Nullable
+        Thing byKey(String key);
+    }
+
+    /** A place on an open screen that takes a sketch of a thing, in screen pixels, and giving it. */
+    public record Target(int x, int y, int w, int h, Runnable take) {
+        public boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
+    }
+
+    /** What a mod's pages are written with. */
+    public static final class Writer {
+        private final Map<PageKind, List<Page>> pages = new LinkedHashMap<>();
+        private final Map<ResourceLocation, List<Things>> makers = new LinkedHashMap<>();
+        private final List<Predicate<Leaf>> drops = new ArrayList<>();
+        private final Set<ResourceLocation> without = new HashSet<>();
+        private final List<Supplier<Page>> later = new ArrayList<>();
+
+        public void page(Page p) { pages.computeIfAbsent(p.kind(), k -> new ArrayList<>()).add(p); }
+
+        /** A page written once every mod has written its own. */
+        public void later(Supplier<Page> p) { later.add(p); }
+
+        /** Leaves out the page with this id, which another page says better. */
+        public void without(ResourceLocation id) { without.add(id); }
+
+        private void finish() {
+            later.forEach(p -> page(p.get()));
+            if (!without.isEmpty()) pages.values().forEach(l -> l.removeIf(p -> p.id() != null && without.contains(p.id())));
+        }
+
+        public void maker(PageKind kind, Things at) { maker(kind.id(), at); }
+
+        /** What another mod's kind of recipe is made at in this pack. */
+        public void maker(ResourceLocation kind, Things at) {
+            if (!at.isEmpty()) makers.computeIfAbsent(kind, k -> new ArrayList<>()).add(at);
+        }
+
+        /** Leaves other mods' recipes out: those a page here already shows. Test the kind first; outputs are slow to read. */
+        public void drop(Predicate<Leaf> which) { drops.add(which); }
+    }
+
+    private static final List<Consumer<Writer>> WRITERS = new ArrayList<>();
+    private static final List<Screens> SCREENS = new ArrayList<>();
+    private static final List<Source> SOURCES = new ArrayList<>();
+    private static final List<Predicate<ItemStack>> HIDE = new ArrayList<>();
+    private static final List<Function<ItemStack, List<Thing>>> LISTS = new ArrayList<>();
+    private static Library library;
+    private static Written written;
+    private static int edition, told;
+
+    private RecipeBook() {}
+
+    /** Adds a mod's pages; called again whenever the tables behind them change. Client setup. */
+    public static void add(Consumer<Writer> pages) { WRITERS.add(pages); }
+
+    /** Adds what a mod's screens show and take. Client setup. */
+    public static void screens(Screens s) { SCREENS.add(s); }
+
+    /** Adds recipes that are not written out beforehand. Client setup. */
+    public static void source(Source s) { SOURCES.add(s); }
+
+    /** The library other mods' recipes are read from, or null when there is none now. */
+    public static void library(@Nullable Library l) {
+        library = l;
+        reload();
+    }
+
+    @Nullable
+    public static Library library() { return library; }
+
+    /** The tables changed: the pages are written again when next looked at. */
+    public static void reload() {
+        written = null;
+        edition++;
+        Catalogue.reload();
+    }
+
+    private static Written written() {
+        if (written == null) {
+            Writer w = new Writer();
+            for (Consumer<Writer> add : WRITERS) {
+                try {
+                    add.accept(w);
+                } catch (RuntimeException e) {
+                    ExileCore.LOGGER.error("The Ledger could not write some recipe pages", e);
+                }
+            }
+            w.finish();
+            written = new Written(w);
+        }
+        return written;
+    }
+
+    /** A source has more to tell: what is open is read again. */
+    public static void more() { told++; }
+
+    /** Counts every time there was more to tell. */
+    public static int told() { return told; }
+
+    private static Stream<Source> sources() {
+        return Stream.concat(Stream.concat(Stream.of(written()), SOURCES.stream()), library == null ? Stream.empty() : Stream.of(library));
+    }
+
+    private static Stream<Screens> everyScreens() { return library == null ? SCREENS.stream() : Stream.concat(SCREENS.stream(), Stream.of(library)); }
+
+    /** Counts every change to what can be shown. */
+    public static int edition() { return edition; }
+
+    /** The pack's own pages. */
+    public static Collection<Page> pages() { return written().pages.values().stream().flatMap(List::stream).toList(); }
+
+    // ---- looking things up -------------------------------------------------------------------------------------
+
+    /** The kinds with a recipe for a thing, whether or not any can be shown. */
+    public static List<PageKind> kinds(@Nullable Thing t, Look look) {
+        Set<PageKind> out = new LinkedHashSet<>();
+        sources().forEach(s -> out.addAll(s.kinds(t, look)));
+        return List.copyOf(out);
+    }
+
+    /** A kind's recipes for a thing, whether or not they can be shown ({@link #shows}). */
+    public static List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look) {
+        return sources().flatMap(s -> s.leaves(kind, t, look).stream()).toList();
+    }
+
+    /** What a kind's recipes are made at, as far as the character has met them. */
+    public static List<Things> makers(PageKind kind) {
+        Set<String> seen = new LinkedHashSet<>();
+        return allMakers(kind).filter(m -> Known.knows(m) && seen.add(m.first().key())).toList();
+    }
+
+    private static Stream<Things> allMakers(PageKind kind) {
+        return sources().flatMap(s -> s.makers(kind).stream()).filter(m -> !m.isEmpty() && !hidden(m.first()));
+    }
+
+    /** The recipe with this id that makes a thing, or null. */
+    @Nullable
+    public static Leaf find(Thing t, ResourceLocation kind, ResourceLocation id) {
+        return sources().flatMap(s -> s.kinds(t, Look.MAKING).stream().filter(k -> k.id().equals(kind))
+                .flatMap(k -> s.leaves(k, t, Look.MAKING).stream())).filter(l -> id.equals(l.id())).findFirst().orElse(null);
+    }
+
+    /** The recipes that make a thing and can be counted with. */
+    public static List<Leaf> ways(Thing t) {
+        return kinds(t, Look.MAKING).stream().flatMap(k -> leaves(k, t, Look.MAKING).stream()).filter(l -> l.plans() && shows(l)).toList();
+    }
+
+    /** Reads the things still wanted off a written list another mod makes (a clipboard). Client setup. */
+    public static void lists(Function<ItemStack, List<Thing>> read) { LISTS.add(read); }
+
+    /** What a written list still wants; empty when the item is none. */
+    public static List<Thing> list(ItemStack stack) { return LISTS.stream().flatMap(l -> l.apply(stack).stream()).toList(); }
+
+    /** Leaves more things out than the tag names. Client setup. */
+    public static void hide(Predicate<ItemStack> which) { HIDE.add(which); }
+
+    public static boolean hidden(Thing t) {
+        ItemStack s = t.stack();
+        return s.is(HIDDEN) || !s.isEmpty() && HIDE.stream().anyMatch(h -> h.test(s));
+    }
+
+    // ---- other mods' screens ------------------------------------------------------------------------------------
+
+    /** The thing another mod draws under the mouse on its screen, or null. */
+    @Nullable
+    public static Thing under(Screen screen, double mx, double my) {
+        return everyScreens().map(s -> s.under(screen, mx, my)).filter(Objects::nonNull).findFirst().orElse(null);
+    }
+
+    /** Where on a screen a sketch of the thing can be put down. */
+    public static List<Target> targets(Screen screen, Thing t) { return everyScreens().flatMap(s -> s.targets(screen, t).stream()).toList(); }
+
+    /** Laying a leaf's things out on an open screen, or null when that screen does not make it. */
+    @Nullable
+    public static Leaf.Fill fill(AbstractContainerScreen<?> screen, Leaf leaf) {
+        Leaf.Fill own = leaf.fill(screen);
+        return own != null ? own : everyScreens().map(s -> s.fill(screen, leaf)).filter(Objects::nonNull).findFirst().orElse(null);
+    }
+
+    @Nullable
+    public static Runnable patterns(AbstractContainerScreen<?> screen, List<Leaf> leaves) {
+        return everyScreens().map(s -> s.patterns(screen, leaves)).filter(Objects::nonNull).findFirst().orElse(null);
+    }
+
+    public static boolean crafts(AbstractContainerScreen<?> screen) { return everyScreens().anyMatch(s -> s.crafts(screen)); }
+
+    public static List<Thing> holds(AbstractContainerScreen<?> screen) { return everyScreens().flatMap(s -> s.holds(screen).stream()).toList(); }
+
+    // ---- what shows --------------------------------------------------------------------------------------------
+
+    /**
+     * Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met,
+     * making at least one thing they have met (as {@link MakeNow} asks): a recipe for only unmet things stays hidden.
+     */
+    public static boolean shows(Leaf leaf) {
+        if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
+        List<Things> out = leaf.outputs();
+        if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
+        if (!Known.on()) return true;
+        if (!out.isEmpty() && out.stream().noneMatch(Known::knows)) return false;
+        if (!leaf.inputs().stream().allMatch(Known::knows)) return false;
+        List<Things> needs = leaf.catalysts();
+        if (!needs.isEmpty() && needs.stream().noneMatch(Known::knows)) return false;
+        if (leaf instanceof Page p && p.byHand()) return true;
+        List<Things> makers = allMakers(leaf.kind()).toList();
+        return makers.isEmpty() || makers.stream().anyMatch(Known::knows);
+    }
+
+    /** The pack's own pages, indexed by what they make and take. */
+    private static final class Written implements Source {
+        private final Map<PageKind, List<Page>> pages;
+        private final Map<ResourceLocation, List<Things>> makers;
+        private final List<Predicate<Leaf>> drops;
+        private final Map<String, Map<PageKind, Set<Leaf>>> making = new LinkedHashMap<>(), using = new LinkedHashMap<>();
+
+        Written(Writer w) {
+            pages = w.pages;
+            makers = w.makers;
+            drops = w.drops;
+            pages.forEach((kind, list) -> list.forEach(p -> {
+                p.outputs().forEach(o -> index(making, o, p));
+                p.inputs().forEach(i -> index(using, i, p));
+                p.catalysts().forEach(c -> index(using, c, p));
+            }));
+            pages.forEach((kind, list) -> makers.getOrDefault(kind.id(), List.of()).forEach(m -> list.forEach(p -> index(using, m, p))));
+        }
+
+        private static void index(Map<String, Map<PageKind, Set<Leaf>>> to, Things what, Page p) {
+            for (Thing t : what.options()) {
+                to.computeIfAbsent(t.key(), k -> new LinkedHashMap<>()).computeIfAbsent(p.kind(), k -> new LinkedHashSet<>()).add(p);
+            }
+        }
+
+        private Map<PageKind, Set<Leaf>> found(Thing t, Look look) {
+            return (look == Look.MAKING ? making : using).getOrDefault(t.key(), Map.of());
+        }
+
+        @Override
+        public Collection<PageKind> kinds(@Nullable Thing t, Look look) { return t == null ? pages.keySet() : found(t, look).keySet(); }
+
+        @Override
+        public List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look) {
+            return List.copyOf(t == null ? pages.getOrDefault(kind, List.of()) : found(t, look).getOrDefault(kind, Set.of()));
+        }
+
+        @Override
+        public List<Things> makers(PageKind kind) { return makers.getOrDefault(kind.id(), List.of()); }
+    }
+}

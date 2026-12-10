@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "tag": "exile_command:district_tools/pasture",
+      "rank": 10
+    },
+    {
+      "tag": "c:tools/shear",
+      "rank": 5
+    }
+  ],
+  "tiers": [
+    "#minecraft:wool"
+  ]
+}

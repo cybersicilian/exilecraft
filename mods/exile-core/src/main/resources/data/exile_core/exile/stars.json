@@ -1,0 +1,16 @@
+{
+  "_comment": "How big a job an ask is, one star to five (Ian, 2026-12-07), and what each star pays (libs/exile-rules ask/Stars, read by exile_core ask/AskStars). Stars = 1 + the verb's points + a point for each travel threshold passed (blocks from the giver) + a point for each worth threshold met (copper the job is worth) + a point for a rush (standing rush_days or fewer), held to five. The ladder's steps, one per star: pay and regard multiply the form's own; gift is the giver's own goods given on top, as a share of the pay; town_regard is what every other townsperson of the giver's town gains for you.",
+  "verbs": {
+    "relief": 0, "delivery": 0, "errand": 1, "hunt": 1, "commission": 1, "bounty": 2, "calling": 2, "undertaking": 3
+  },
+  "travel": [256, 1024],
+  "worth": [100, 400],
+  "rush_days": 2,
+  "ladder": [
+    {"pay": 1.0, "regard": 1.0},
+    {"pay": 1.2, "regard": 1.5},
+    {"pay": 1.4, "regard": 2.0, "gift": 0.5},
+    {"pay": 1.6, "regard": 2.5, "gift": 1.0, "town_regard": 1},
+    {"pay": 2.0, "regard": 3.0, "gift": 1.5, "town_regard": 2}
+  ]
+}

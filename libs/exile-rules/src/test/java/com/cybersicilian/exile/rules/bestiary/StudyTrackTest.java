@@ -30,6 +30,22 @@ class StudyTrackTest {
     }
 
     @Test
+    void progressRunsFromTheBareSketchToTheFullPage() {   // unlocks at 1, 2, 3, 5, 8
+        assertEquals(0, StudyTrack.of(RING, 0, 0, false).progress(), 1e-9);
+        assertEquals(0, StudyTrack.of(RING, 1, 0, false).progress(), 1e-9);
+        assertEquals(3 / 7.0, StudyTrack.of(RING, 4, 0, false).progress(), 1e-9);
+        assertEquals(1, StudyTrack.of(RING, 8, 0, false).progress(), 1e-9);
+        assertEquals(1, StudyTrack.of(RING, 30, 0, false).progress(), 1e-9);
+        assertEquals(1, StudyTrack.of(RING, 1, 0, true).progress(), 1e-9);   // one study shows everything
+        double last = -1;
+        for (int n = 0; n <= 10; n++) {
+            double now = StudyTrack.of(RING, n, 0, false).progress();
+            assertTrue(now >= last, "never falls back at " + n);
+            last = now;
+        }
+    }
+
+    @Test
     void aPageNeverStudiedStartsAtTheFirstUnlock() {
         StudyTrack t = StudyTrack.of(RING, 0, 0, false);
         assertEquals(0, t.reached());

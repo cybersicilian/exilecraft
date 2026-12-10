@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#hbm:rbmk_columns",
+    "hbm:rbmk_blank",
+    "hbm:rbmk_lid",
+    "hbm:rbmk_shield",
+    "hbm:rbmk_cooling_tower",
+    "hbm:rbmk_debris",
+    "hbm:rbmk_console",
+    "hbm:rbmk_az5",
+    "hbm:rbmk_gauge",
+    "hbm:rbmk_keypad",
+    "hbm:rbmk_lever",
+    "hbm:purex",
+    "hbm:waste_drum",
+    "hbm:rtg",
+    "hbm:pile_channel"
+  ]
+}

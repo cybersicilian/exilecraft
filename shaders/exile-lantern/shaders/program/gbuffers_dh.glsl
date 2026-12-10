@@ -16,7 +16,7 @@ out vec3 playerPos;
 void main() {
     lmUV = clamp((gl_TextureMatrix[1] * gl_MultiTexCoord1).xy * (33.05 / 32.0) - 1.05 / 32.0, 0.0, 1.0);
     glColor = gl_Color;
-    viewNormal = normalize(gl_NormalMatrix * gl_Normal);
+    viewNormal = safeNormalize(gl_NormalMatrix * gl_Normal, vec3(0.0, 0.0, 1.0));
     vec4 viewPos = gl_ModelViewMatrix * gl_Vertex;
     playerPos = (gbufferModelViewInverse * viewPos).xyz;
     gl_Position = ftransform();
@@ -48,7 +48,7 @@ void main() {
 
     Surface s;
     s.albedo = toLinear(glColor.rgb);
-    s.viewNormal = normalize(viewNormal);
+    s.viewNormal = safeNormalize(viewNormal, vec3(0.0, 0.0, 1.0));
     s.playerPos = playerPos; s.lm = lmUV; s.mat = MAT_NONE; s.ao = 1.0; s.screen = gl_FragCoord.xy;
     plainSurface(s);
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.List;
@@ -42,6 +43,7 @@ public final class StockpileView {
         for (StockpilePayloads.Entry e : entries) used += e.count();
         ToClient.send(player, new StockpilePayloads.View(post, used,
                 area.capacity() * StockpileData.get(level).perCell(area), area.height(), StockpileData.get(level).cap(area), entries));
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:board", "tally", com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(post), post));
     }
 
     static void take(ServerPlayer player, StockpilePayloads.Take msg) {
@@ -54,7 +56,7 @@ public final class StockpileView {
         if (item == Items.AIR) return;
         ItemStack got = StockpileService.INSTANCE.takeFromTop(level, area, item, msg.stack() ? new ItemStack(item).getMaxStackSize() : 1);
         if (got.isEmpty()) {
-            Cue.no(player, pos);   // none of it on top: it is buried under other piles
+            Cue.no(player, pos, Why.EMPTY);   // none of it on top: it is buried under other piles
         } else {
             if (!player.getInventory().add(got) && !got.isEmpty()) player.drop(got, false);
             InventoryLock.evict(player);

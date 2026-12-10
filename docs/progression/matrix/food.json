@@ -551,6 +551,62 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, Channeling"}
           ]}
       }
+    },
+    "pamhc2crops": {
+      "name": "Pam's HarvestCraft 2 - Crops",
+      "subsystems": {
+        "crops": {"name": "The crops the pack lacked", "pillar": "settle", "act": 0,
+          "role": "Forty-two crops no other mod grows (amaranth to zucchini), planted from seed and foraged from wild gardens; its other thirty-six crops merge into the pack's own through c:crops and c:seeds tags (#2494).",
+          "takes": [
+            {"from": "exile_wilderness:gardens", "via": "place", "what": "their seeds are foraged from wild gardens"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "each crop grows in its seasons"},
+            {"from": "exile_core:taxonomy", "via": "hook", "what": "a Systema name for every plant"},
+            {"from": "exile_core:skills", "via": "hook", "what": "harvesting trains Farming"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "pamhc2trees": {
+      "name": "Pam's HarvestCraft 2 - Trees",
+      "subsystems": {
+        "fruit": {"name": "Fruit trees settled per fruit", "pillar": "settle", "act": 0,
+          "role": "Twenty-one fruits and spices the orchard lacked (apricot to vanilla), on trees becoming Dynamic Trees species on another wood's stock (#2522); twenty-six more merge into Fruits Delight's fruit, Garnished's nuts and the pack's own.",
+          "takes": [
+            {"from": "dynamictrees:trees", "via": "hook", "what": "each kept tree a species of its stock's family"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "each tree fruits in one season"},
+            {"from": "exile_core:taxonomy", "via": "hook", "what": "a Systema name for every tree"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "pamhc2foodcore": {
+      "name": "Pam's HarvestCraft 2 - Food Core",
+      "subsystems": {
+        "dishes": {"name": "Staple dishes the Delights lack", "pillar": "survive", "act": 1,
+          "role": "Its dishes where no Delight makes the same one, at the prep table, with nine utensils kept as grid tools; ninety-six duplicates cut into the kept dish.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "pamhc2crops:crops", "via": "material", "what": "its crops, by c: tags"},
+            {"from": "pamhc2trees:fruit", "via": "material", "what": "its fruit, by c: tags"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the prep table owns grid dishes"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "pamhc2foodextended": {
+      "name": "Pam's HarvestCraft 2 - Food Extended",
+      "subsystems": {
+        "dishes": {"name": "The long dish list", "pillar": "survive", "act": 2,
+          "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table from Cooking 10.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "pamhc2foodcore:dishes", "via": "part", "what": "its staples and utensils"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the prep table"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 10"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
     }
   },
   "excluded": {

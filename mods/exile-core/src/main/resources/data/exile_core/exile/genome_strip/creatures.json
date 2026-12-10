@@ -1,0 +1,20 @@
+{
+  "_comment": "Per-creature saved keys a genome sample leaves out (#2611, critters/vat/GenomeStrips): what makes one creature an individual (a home, a hive, a bond, a collar, a grudge, a bucket it came from), beyond Genomes.INDIVIDUAL. Both the 1.20.5+ snake_case and older names are listed where vanilla renamed them. Breed data (Variant, colours, horse stats) stays: that is the genome. A creature id takes its own list and its namespace's ns:* list; a key ending in * strips every key with that prefix. Add modded creatures here as they are found keeping individual data.",
+  "minecraft:bee": ["hive_pos", "flower_pos", "HivePos", "FlowerPos", "HasNectar", "HasStung", "TicksSincePollination", "CannotEnterHiveTicks", "CropsGrownSincePollination", "AngerTime", "AngryAt"],
+  "minecraft:turtle": ["home_pos", "travel_pos", "has_egg", "HomePos*", "TravelPos*", "HasEgg", "GoingHome", "Travelling"],
+  "minecraft:fox": ["Trusted", "Sleeping", "Crouching"],
+  "minecraft:wolf": ["CollarColor", "AngerTime", "AngryAt"],
+  "minecraft:cat": ["CollarColor"],
+  "minecraft:axolotl": ["FromBucket"],
+  "minecraft:tadpole": ["FromBucket"],
+  "minecraft:cod": ["FromBucket"],
+  "minecraft:salmon": ["FromBucket"],
+  "minecraft:tropical_fish": ["FromBucket"],
+  "minecraft:pufferfish": ["FromBucket"],
+  "minecraft:horse": ["Tame", "Temper", "Bred", "EatingHaystack"],
+  "minecraft:donkey": ["Tame", "Temper", "Bred", "EatingHaystack"],
+  "minecraft:mule": ["Tame", "Temper", "Bred", "EatingHaystack"],
+  "minecraft:llama": ["Tame", "Temper", "Bred", "EatingHaystack"],
+  "minecraft:camel": ["Tame", "Temper", "Bred", "EatingHaystack", "LastPoseTick"],
+  "minecraft:goat": ["HasLeftHorn", "HasRightHorn"]
+}

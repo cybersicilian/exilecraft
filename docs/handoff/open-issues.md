@@ -59,7 +59,6 @@ Snapshot of every open issue in cybersicilian/exilecraft when the rebuild handof
 | [#69](https://github.com/cybersicilian/exilecraft/issues/69) | Draw the five embedded diagrams as plates in the Compendium |
 | [#71](https://github.com/cybersicilian/exilecraft/issues/71) | Redwoods: giant trees, grove biome, hollow elders (Exile Wilderness) |
 | [#72](https://github.com/cybersicilian/exilecraft/issues/72) | Create: Power Loader: gate or limit its chunk loading |
-| [#73](https://github.com/cybersicilian/exilecraft/issues/73) | Create Contraption Terminals: retool onto our storage instead of Tom's Simple Storage |
 | [#76](https://github.com/cybersicilian/exilecraft/issues/76) | Storage Drawers: fit drawers into stockpiles and the storage ladder |
 | [#79](https://github.com/cybersicilian/exilecraft/issues/79) | Jev judge: free-text fields, contest re-asks, one budget, live endpoint check |
 | [#80](https://github.com/cybersicilian/exilecraft/issues/80) | Body: First Aid pack config, sickness cures, callers to wire |
@@ -166,8 +165,6 @@ Snapshot of every open issue in cybersicilian/exilecraft when the rebuild handof
 | [#246](https://github.com/cybersicilian/exilecraft/issues/246) | Playtest the diegetic cues (ghosts, glance dial, Notes, carved text) |
 | [#247](https://github.com/cybersicilian/exilecraft/issues/247) | Decide: keep or replace title cards (cryopod "Iteration N", landmark discovery) |
 | [#250](https://github.com/cybersicilian/exilecraft/issues/250) | Exile Frontier: replace the remaining vanilla placeholder textures |
-| [#252](https://github.com/cybersicilian/exilecraft/issues/252) | EMI: play every hands-on page in a dev client, host and joined |
-| [#253](https://github.com/cybersicilian/exilecraft/issues/253) | EMI: pages for the remaining in-world verbs |
 
 ## Moved from HANDOFF.md Open work (2026-11-29, size limit)
 
@@ -182,7 +179,6 @@ Each line is an open GitHub issue filed before the 29 Nov wave; the issue has th
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
 - #72 Create: Power Loader: gate or limit its chunk loading
-- #73 Contraption Terminals: retool off Tom's Simple Storage
 - #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings

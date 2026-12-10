@@ -23,7 +23,10 @@ repositories {
         filter { includeGroup 'curse.maven' }
     }
     exclusiveContent {
-        forRepository { maven { name = 'Bawnorton'; url = 'https://maven.bawnorton.com/releases' } }
+        // maven-fallback/ holds MixinSquared 0.3.9 (MIT) for when maven.bawnorton.com is down (it was, 2026-12-07).
+        forRepositories(
+            maven { name = 'MixinSquaredFallback'; url = file('maven-fallback') },
+            maven { name = 'Bawnorton'; url = 'https://maven.bawnorton.com/releases' })
         filter { includeGroup 'com.github.bawnorton.mixinsquared' }
     }
 }
@@ -88,6 +91,8 @@ var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
 }
 
 dependencies {
+    // Handcrafted v4.0.3, pinned in pack/mods. The bench pilot retains its API and art from the installed mod.
+    compileOnly 'maven.modrinth:pJmCFF0p:JfqnpP2Z'
     // Only compiled against: the pack ships Sable itself (version as in pack/mods/).
     sableJar "maven.modrinth:sable:${sable_version}"
     compileOnly "maven.modrinth:sable:${sable_version}"
@@ -109,12 +114,6 @@ dependencies {
     // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT), the file pack/mods pins: only compiled
     // against, for its plugin API (unload.CutCropsPlugin, #1231).
     compileOnly 'maven.modrinth:C95ReXie:4Wc9oVPI'
-    // JEI 19.76.1.484 (project u6dRKJwZ, version Eynzc0hl; MIT), the file pack/mods/jei.pw.toml pins: only compiled
-    // against, for its plugin API (jei.EmiOnlyJei turns JEI's own GUI off beside EMI, #1263).
-    compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
-    // EMI 1.1.24 (project fRiHVvU7, version 5sIPA1To; MIT), the file pack/mods/emi.pw.toml pins: only compiled against,
-    // for the shared tag stacks (emi.SharedTagStacks, mixin/emi, #1358).
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
     // BetterF3 11.0.3 (project 8shC1gFX, version maXNB1dn; MIT) and GraveStone Mod 1.0.40 (project RYtXKJPr, version
     // rMGJpjaM), the files pack/mods pins: only compiled against, to show their coordinates as latitude, longitude and
     // altitude (mixin/betterf3, mixin/gravestone; docs/globe.md § Coordinates).
@@ -125,6 +124,10 @@ dependencies {
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
     compileOnly 'curse.maven:create-advanced-electricity-1743391:9482843'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
+    // MineTorio beta.112 (CurseForge 1771001, file 9862268: the jar pack/mods/minetorio.pw.toml pins), compiled against for
+    // multiblock plans (plan/, #2376): its blueprint tag, stamping, ghosts and tooltip preview. In the dev run only with
+    // -PwithMinetorio (runs PlanGameTest).
+    compileOnly 'curse.maven:minetorio-1771001:9862268'
     // Curios API, for the Terra Curio Demon Heart guard (terracurio.DemonHeartSlotGuardMixin)
     compileOnly "maven.modrinth:curios:9.6.1+1.21.1"
     compileOnly "maven.modrinth:create:${create_version}"
@@ -136,6 +139,9 @@ dependencies {
     // Manifold (mods/manifold, MIT; a project in the root build): only compiled against, for the pollution bridge
     // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
     compileOnly project(':manifold')
+    // Satiscraftory (mods/satiscraftory, GPLv3; a project in the root build): only compiled against, for the resource
+    // scanner's reading rule (satiscraftory.ScannerReading, #2370).
+    compileOnly project(':satiscraftory')
     // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; a project in the root build):
     // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
     compileOnly project(':monster-expansion')
@@ -155,6 +161,10 @@ dependencies {
     // CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4: the file pack/mods/cc-tweaked.pw.toml pins), in the dev run
     // only with -PwithCC (runs TabsOnDemandGameTest, #968). The two mixins name its classes by string: no compile dependency.
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
+    if (project.hasProperty('withMinetorio')) {
+        localRuntime project(':exile-core')
+        localRuntime 'curse.maven:minetorio-1771001:9862268'
+    }
     // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
     if (project.hasProperty('withNumismatics')) {
         localRuntime project(':exile-core')

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:pig",
+    {
+      "id": "naturalist:boar",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:warthog",
+      "required": false
+    }
+  ]
+}

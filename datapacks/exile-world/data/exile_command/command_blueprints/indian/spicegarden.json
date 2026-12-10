@@ -1,0 +1,193 @@
+{
+ "style": "indian",
+ "id": "spicegarden",
+ "category": "houses",
+ "district": "residential",
+ "max_count": 0,
+ "trades": [],
+ "residents": 0,
+ "town_hall": false,
+ "tags": [
+  "spicegarden"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "spicegarden"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/spicegarden/a_0",
+     "size": [
+      5,
+      3,
+      8
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        6
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        6
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/spicegarden/a_1",
+     "size": [
+      5,
+      3,
+      8
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

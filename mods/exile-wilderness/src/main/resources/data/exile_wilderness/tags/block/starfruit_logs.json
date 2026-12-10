@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:starfruit_log",
+    "exile_wilderness:stripped_starfruit_log",
+    "exile_wilderness:starfruit_wood",
+    "exile_wilderness:stripped_starfruit_wood"
+  ]
+}

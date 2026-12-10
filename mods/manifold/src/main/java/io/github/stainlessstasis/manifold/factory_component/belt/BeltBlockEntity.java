@@ -29,14 +29,12 @@ import java.util.List;
 
 public class BeltBlockEntity extends BlockEntity {
     // rendering stuff
-    private List<BeltLane.ItemSnapshot> previousSyncedItems = List.of();
-    private long previousSyncTick = 0;
-    private List<BeltLane.ItemSnapshot> currentSyncedItems = List.of();
-    private long currentSyncTick = 0;
+    private BeltClientLane syncedLane = BeltClientLane.EMPTY;
+    private @Nullable BeltClientLane.Motion syncedMotion;
+    private int syncedSegment = -1;
     private int ticksSinceSync = 0;
     private boolean frontJammed;
     private float baseScrollOffset;
-    private List<BlockPos> syncedLaneBlocks = List.of();
 
     /**
      * This belt's share of whatever it cost to place (for lane placement in SC)
@@ -212,27 +210,17 @@ public class BeltBlockEntity extends BlockEntity {
         }
     }
 
-    public List<BeltLane.ItemSnapshot> getCurrentSyncedItems() {
-        return currentSyncedItems;
-    }
-    public long getCurrentSyncTick() {
-        return currentSyncTick;
-    }
-    public List<BeltLane.ItemSnapshot> getPreviousSyncedItems() {
-        return previousSyncedItems;
-    }
-    public long getPreviousSyncTick() {
-        return previousSyncTick;
-    }
     public int getTicksSinceSync() {
         return ticksSinceSync;
     }
 
     public float getBaseScrollOffset() { return baseScrollOffset; }
 
-    public List<BlockPos> getSyncedLaneBlocks() {
-        return syncedLaneBlocks;
-    }
+    public BeltClientLane getSyncedLane() { return syncedLane; }
+
+    public @Nullable BeltClientLane.Motion getSyncedMotion() { return syncedMotion; }
+
+    public int getSyncedSegment() { return syncedSegment; }
 
     public boolean hasRefundShare() {
         return refundShare != null;
@@ -278,13 +266,11 @@ public class BeltBlockEntity extends BlockEntity {
         return saveWithoutMetadata(registries);
     }
 
-    public void applySync(List<BlockPos> laneBlocks, List<BeltLane.ItemSnapshot> items, long syncTick, boolean frontJammed) {
-        this.previousSyncedItems = this.currentSyncedItems;
-        this.previousSyncTick = this.currentSyncTick;
-        this.currentSyncedItems = items;
-        this.currentSyncTick = syncTick;
+    public void applySync(BeltClientLane lane, boolean frontJammed) {
+        this.syncedMotion = lane.motionAfter(this.syncedLane);
+        this.syncedLane = lane;
+        this.syncedSegment = lane.segment(getBlockPos());
         this.frontJammed = frontJammed;
         this.ticksSinceSync = 0;
-        this.syncedLaneBlocks = laneBlocks;
     }
 }

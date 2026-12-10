@@ -60,7 +60,8 @@ public final class Agility {
 
     /** What a move whose own cost is {@code base} costs this player: more in armour, less with Agility's bonus. */
     public static double staminaCost(ServerPlayer player, double base) {
-        double discount = FlatBonus.at(SkillTable.at99("agility.stamina_cost"), ExileXp.of(player).level(Skill.AGILITY));
+        double discount = FlatBonus.at(SkillTable.at99("agility.stamina_cost"), ExileXp.of(player).level(Skill.AGILITY),
+                com.cybersicilian.exile_core.skills.SkillLevels.of(player, Skill.AGILITY));
         return AgilityRules.staminaCost(base, player.getArmorValue(), discount, cfg());
     }
 

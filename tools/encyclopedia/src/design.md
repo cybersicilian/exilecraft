@@ -42,7 +42,7 @@ The pack today, one job per row, with the single choice that stays:
 | Ore processing | Create crushing and washing, Oritech chains, Mekanism's ore multiplication | One chain: Create's steps first, Oritech's later steps extend it | Mekanism's processing is cut |
 | Item transport | Create belts, chutes and funnels; Oritech and Mekanism pipes; AE2 | Create belts, chutes and trains, then AE2 at Act 7 | Item pipes are cut |
 | Fluid transport | Create pipes, Oritech and Mekanism pipes | Create pipes and tanks | Other fluid pipes are cut |
-| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Storage Drawers stays as a kind of stockpile, made with Resonium, with compacting drawers and the conversion and void upgrades; other drawer mods and separate backpacks are cut; the pack frames are the backpacks |
+| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Storage Drawers stays as a kind of stockpile, made with Resonium, with compacting drawers and the conversion and void upgrades; other drawer mods and backpack mods are cut; Sophisticated Backpacks is the one backpack, worn on the back, and is how your inventory grows (Inventory, below) |
 | Crafting | The vanilla grid, crafting-table mods, stations | Skill stations | The grid and crafting-table mods are gone |
 | Automation | Mechanical crafters, Oritech assemblers, AE2 molecular assemblers | One pattern system that all three use | None are cut, but they share patterns and research |
 | Enchanting | Vanilla, Apothic Enchanting, Ars, Create: Enchantment Industry | Apothic Enchanting through the Tinkers bridge, automated by Enchantment Industry | Vanilla enchanting screens are replaced |
@@ -55,7 +55,7 @@ The pack today, one job per row, with the single choice that stays:
 | Seasons and climate | Serene Seasons, other season or temperature mods | Serene Seasons plus Exile Core's climate | No second season mod |
 | Health | First Aid, other body or health mods | First Aid New | No second health mod |
 | Movement | Parkour mods, Smart Moving | One Agility fork | No second movement mod |
-| Recipe viewer | JEI, REI, EMI | EMI | JEI and REI are not added |
+| Recipe viewer | JEI, REI, EMI | The Ledger | JEI is only read for other mods' recipes; EMI and REI are not added |
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
@@ -141,11 +141,11 @@ Ian asked for an audit to make sure no mechanic or component is done in two simi
 | Flasks | Apotheosis potion charms; Exile Tinkers flasks | Cut charms | Config (#39) |
 | Mob spawners | Apotheosis' spawner module | Cut; fauna rules own spawning | Config |
 | Food effects | Farmer's Delight's Comfort and Nourishment; Core's home multiplier and calories | Cut both effects. Farmer's Delight keeps its stations and dishes | Config |
-| Storage, small | Supplementaries' sacks and safes; chests and pack frames | Cut sacks and safes | Config |
+| Storage, small | Supplementaries' sacks and safes; chests and backpacks | Cut sacks and safes | Config |
 | Weapons and maps, small | Supplementaries' cannon, slingshot and globe | Cut. Create Big Cannons, Tinkers and the Core map cover them | Config |
 | Redstone | Supplementaries' redstone blocks; wiring | Cut; wiring replaces redstone | Config |
 | Soap | Supplementaries' soap; chemistry's lye and soap | One soap, made from lye | Config and recipe |
-| Recipe viewers | EMI; Oritech's built-in JEI and REI support | EMI only; JEI and REI never ship | Pack (#4) |
+| Recipe viewers | EMI; Oritech's built-in JEI and REI support | The Ledger only; JEI is read unseen, EMI and REI never ship | Pack (#4, #1758) |
 | Money | Coins; PoE-style orbs | Kept: different jobs. Coins buy things; orbs are consumed in crafting. Neither turns into the other | Commons; Core |
 | Bestiary | Frontier's bestiary entries; Core's bestiary | One bestiary, in Core's format; Frontier ships the data | Core |
 
@@ -205,9 +205,9 @@ Ian's rule: no menus. Every interface is a surface in the world: a screen, dial,
 
 **The four menus that stay** (Ian, 2026-11-28). All of them are restyled in the parchment-and-brass UI kit at GUI scale 3:
 
-1. The player's own inventory, drawn as the pack frame.
+1. The player's own inventory. With a backpack worn, the backpack's own screen hosts it: your body on top, the backpack's rows and upgrades under it.
 2. Typing: signs, names and search boxes.
-3. EMI, as the out-of-character recipe reference.
+3. The Ledger's Catalogue, Recipes and Plan, as the recipe reference.
 4. The deeper AE2, Tinkers and Apotheosis screens. In-world surfaces still replace them where one gets built.
 
 Game settings, the pause screen and server lists are outside the world and stay menus.
@@ -226,7 +226,7 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 |
 | 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 |
-| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 |
+| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the way down to the Undergarden and the Nether under it; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 |
 | 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 |
 | 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 |
@@ -390,12 +390,12 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
 | A full inventory from the start | An inventory that grows with the acts | See "Inventory" below. |
-| Nether portals | The Descent under the Sunken Foundry | As the plan says. |
+| Nether portals | The Descent under the Sunken Foundry, through the Undergarden | As the plan says; the Descent lands in the Undergarden (`docs/globe.md`). |
 | Chunk loaders (Mekanism's anchor upgrade, FTB Chunks force-loading, any Create chunk-loading addon) | Towns and Outpost Deeds, paid for by the economy | The villages thread owns it. A town keeps its area loaded by tier; a Scribe's Outpost Deed binds a remote chunk for daily coin upkeep. Unlocks once a town reaches village tier with a Scribe (about Act 2). |
 
 ### Storage
 
-Placeable blocks take real space, as in Eco. Chests, barrels, shulker boxes, backpacks, Create vaults and AE2 cells hold only items you can't place. Blocks go in two places:
+Placeable blocks take real space, as in Eco. Chests, barrels, shulker boxes, placed backpacks, Create vaults and AE2 cells hold only items you can't place. A worn backpack is carried inventory and carries blocks, like your own rows. Blocks go in two places:
 
 - **Stockpiles.** A marked floor area where blocks stack as real blocks, a few high. Small stockpiles come at Act 0, and bigger and taller ones come with Construction levels.
 - **Storehouses.** Multiblock warehouses from Act 3 that hold blocks densely, but still take up floor space in proportion to what they hold.
@@ -422,7 +422,7 @@ Crafting happens at physical stations, as in Eco, and each station belongs to a 
 | Workbench (Act 0) | Construction | Basic tools' handles, baskets, the first stations |
 | Carpentry bench | Construction | Wood parts, furniture, frames |
 | Masonry table | Construction | Cut stone, bricks, chiseled blocks |
-| Loom and tailoring table | Farming | Cloth, rope, bandages, pack frames |
+| Loom and tailoring table | Farming | Cloth, rope, bandages, backpacks and their upgrades |
 | Kitchen stations (Farmer's Delight) | Cooking | Meals |
 | Forge, anvil and Tinkers stations | Smithing | Gear, through the forging step |
 | Engineering bench | Engineering | Create parts, machine parts, multiblock controllers |
@@ -440,7 +440,7 @@ How skills shape it:
 
 **Automation versus hand crafting.** Create's mechanical crafters and Oritech's assemblers work recipes at their base cost, with no skill bonus. Early on, crafting by hand with a good skill level beats automation; later, upgraded machines catch up and win on volume. Automation stays possible but never trivial, as the finite-world rules want.
 
-Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. EMI stays as the recipe viewer, and it shows each recipe's station and skill level.
+Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. The Ledger is the recipe viewer, and it shows each recipe's station and skill level.
 
 **Crafting in the world, not in menus.** The menu is for choosing what to make. Making it should happen in the world, with Minecraft's own tricks wherever they fit:
 
@@ -560,17 +560,21 @@ Vehicles carry goods and do work, as in Eco, and you build them yourself. There'
 
 ### Inventory
 
-Your inventory grows with the acts, so carrying more is something you earn:
+Your inventory grows with the acts, so carrying more is something you earn. The growth is the backpack (Ian, 28 Nov 2026: "Backpacks can be accessories, we do like Sophisticated Backpacks"): one Sophisticated backpack, worn in the Curios back slot, is the one system that grows what you carry. It takes the back, not the chest, so Tinkers armour still goes on the chest; the back holds a backpack or wings, not both. Pocket perks open more of your own rows too.
 
 | When | Slots | From |
 | --- | --- | --- |
 | Act 0 | Hotbar plus one row (18) | Your start |
-| Act 1 | A second row (27) | A leather-and-brass pack frame, made with the Tuned Core |
-| Act 4 | A third row (36, vanilla's full inventory) | A riveted frame made with the Keeper's Crucible |
-| Act 7 | A fourth row (45) | A pack with a Nether Star alloy frame |
-| Act 9 | A fifth row (54) | A space-tier pack with dimensional pockets |
+| Act 1 | A second row (27) | The Backpack (9 slots): leather, string, iron and the Tuned Core, sewn at the loom |
+| Act 4 | A third row (36, vanilla's full inventory) | The Iron Backpack (18 slots, 2 upgrade slots), made with the Keeper's Crucible |
+| Act 7 | A fourth row (45) | The Diamond Backpack (27 slots, 4 upgrade slots): brass and a Nether Star |
+| Act 9 | A fifth row (54) | The Netherite Backpack (36 slots, 6 upgrade slots): Prometheum and dimensional pockets |
 
-Curios slots (accessories) grow separately, from 3 to 6, as the plan says. Exploration and Construction perks add a few slots that hold only one kind of thing, like a block slot or an ore slot, so skills matter too. Backpacks follow the chest rule: they carry items you can't place, never blocks.
+The copper and gold backpacks fold into the next tier, and stack upgrades are cut: a bigger stack is a number, not a verb. A backpack is crafted only; none come in chest loot or on mobs. Only the worn backpack runs its upgrades. With it on, the inventory key opens the backpack's own screen, with your body (armour, offhand, your own grid, accessories) above its rows.
+
+**Upgrades** (Ian's rulings, #95 and #1369). Each is a verb, and its advanced version is folded into the base one. Kept: pickup, filter, deposit, restock, refill, magnet (Act 3), tank and pump (finite fluids), jukebox, tool swapper, void (Act 4) and compacting (Act 3, paid in Resonium as drawers are). The crafting upgrade is your own grid, 2x2 as made and 4x4 upgraded, sized by the same CraftGrid rules as the stations. The feeding upgrade picks the most varied food, so it respects calories and meal variety. The smoking upgrade burns fuel from the one fuels table in MJ. Cut: smelting, auto-smelting and blasting (the hearth is the one smelter), anvil, smithing and stonecutter (stations stay physical), alchemy, battery (Oritech stores power), experience pump, mob catcher, everlasting (the gravestone keeps your things), inception and infinity.
+
+Curios slots (accessories) grow separately, from 3 to 6, as the plan says. Exploration and Construction perks add a few slots that hold only one kind of thing, like a block slot or an ore slot, so skills matter too. A worn backpack is carried inventory, so it carries blocks. A placed backpack follows the chest rule: it holds only items you can't place.
 
 ### Finite world
 
@@ -759,7 +763,7 @@ As in Factorio, the pack measures energy in one set of units, and every fuel, ma
 
 **Conversion costs something.** Each step between rotation, electricity and heat goes through a machine with an efficiency below one (alternators, electric motors, boilers). Better tiers convert with less loss. That is the Eco rule again, and it means no loop makes free power. The power column of the redundancy audit stays: Create's rotation comes first, electricity starts at the Oritech tier, and both are measured in watts.
 
-**Where it shows.** Every tooltip, the factory planner, Create's goggles, the Oritech fork's screens and EMI all show the same units, through the UI kit. Machines show what they use and what they make (“Uses 90 kW”, “Makes 1.6 MW”). Fuels show their value (“Fuel value 4 MJ”). Vehicles show their engine power and their fuel per kilometre. Multiblocks show their rated power. The style guide sets the number format.
+**Where it shows.** Every tooltip, the factory planner, Create's goggles, the Oritech fork's screens and the Ledger's recipes all show the same units, through the UI kit. Machines show what they use and what they make (“Uses 90 kW”, “Makes 1.6 MW”). Fuels show their value (“Fuel value 4 MJ”). Vehicles show their engine power and their fuel per kilometre. Multiblocks show their rated power. The style guide sets the number format.
 
 ### Shaders and performance
 
@@ -887,7 +891,7 @@ The act line is the most important part: it tells players at a glance where an i
 - One pack theme across screens: dark parchment panels, brass trim, the Resonance blue-white for highlights.
 - The Ledger (Exile Core's book and screen) holds every progression surface: skills, meals, home score, talents, the progression map, and objectives. There is no separate quest book.
 - Numbers players need to plan with (multipliers, home score, pollution where you stand) are always one key away in the Ledger, never hidden in a debug screen.
-- EMI is the one recipe viewer, and every recipe shows its act.
+- The Ledger is the one recipe viewer, and every recipe shows its act.
 
 ## Integration pass
 

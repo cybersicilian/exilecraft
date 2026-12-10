@@ -37,13 +37,13 @@ record StudyInk(String labels) {
     void track(GuiGraphics g, Font font, StudyTrack t, int x, int y, int w, Hot hot) {
         int n = t.unlocks().size();
         if (n == 0) return;
-        int seg = (w - (n - 1) * 3) / n, reached = t.reached();
+        int gap = 5, seg = (w - (n - 1) * gap) / n, reached = t.reached();
         for (int i = 0; i < n; i++) {
             Unlock u = t.unlocks().get(i);
-            int sx = x + i * (seg + 3);
+            int sx = x + i * (seg + gap);
             LedgerInk.bar(g, sx, y, seg, 6, (float) t.filled(i), i < reached ? GOLD : RESONANT);
             String count = i < reached ? "" : i == reached ? t.studies() + "/" + u.at() : Integer.toString(u.at());
-            int room = seg - (count.isEmpty() ? 0 : font.width(count) + 3), colour = i < reached ? GOLD : i == reached ? INK : FADED;
+            int room = seg - (count.isEmpty() ? 0 : font.width(count) + 2), colour = i < reached ? GOLD : i == reached ? INK : FADED;
             LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(field(lead(u)).getString(), room)), sx, y + 8, colour);
             LedgerInk.right(g, font, count, sx + seg, y + 8, colour);
             hot.add(sx, y - 1, seg, 18, null, tip(t, u));

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -20,12 +23,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A basket's, sack's, crate's or gear rack's contents: a row of nine of which only {@link #openSlots()} take items (see {@link StorageRules}). */
-public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly {
+public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly, Moves, Shows {
+    /** An ammo crate's lid. */
+    public static final int LID = 0;
+    /** Lifts when someone comes this near (blocks). */
+    private static final double NEAR = 3;
     @Override
     public java.util.Set<String> spilledKeys() {
         return getBlockState().getBlock() instanceof StorageBoxBlock b && b.carried() ? java.util.Set.of("Overflow") : java.util.Set.of("Items", "Overflow");
     }
 
+    private final PartState parts = new PartState(1);
     private final int rows;
     private final int open;
     private final NonNullList<ItemStack> items;
@@ -38,6 +46,21 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         rows = b != null ? b.rows() : 1;
         open = b != null ? b.slots() : rows * 9;
         items = NonNullList.withSize(rows * 9, ItemStack.EMPTY);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** An ammo crate's lid lifts while someone stands near (on the client, which draws it). */
+    @Override
+    public float want(int part) {
+        return level != null && level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, NEAR, false) != null ? 1 : 0;
+    }
+
+    @Override
+    public java.util.List<Shown> shown() {
+        return getBlockState().getBlock() instanceof AmmoStoreBlock store ? store.shown(this) : java.util.List.of();
     }
 
     /** Slots that take items; the rest of the row is closed. */
@@ -98,20 +121,20 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
                 : Container.super.getMaxStackSize();
     }
 
-    private boolean shown() { return getBlockState().getBlock() instanceof StorageBoxBlock b && b.shown(); }
+    private boolean seen() { return getBlockState().getBlock() instanceof StorageBoxBlock b && b.shown(); }
 
     /** A rack or shelf shows what it holds, so its changes reach the clients that draw it. */
     @Override
     public void setChanged() {
         super.setChanged();
-        if (level != null && !level.isClientSide() && shown()) {
+        if (level != null && !level.isClientSide() && seen()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        if (!shown()) return super.getUpdateTag(registries);
+        if (!seen()) return super.getUpdateTag(registries);
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
         return tag;
@@ -119,7 +142,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
 
     @Override
     public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
-        return shown()
+        return seen()
                 ? net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this) : null;
     }
 

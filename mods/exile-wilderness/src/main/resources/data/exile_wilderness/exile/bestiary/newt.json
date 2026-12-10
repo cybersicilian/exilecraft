@@ -1,0 +1,15 @@
+{
+  "entity": "exile_wilderness:newt",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river",
+    "#c:is_swamp",
+    "#minecraft:is_forest",
+    "minecraft:lush_caves"
+  ],
+  "drops": "exile_wilderness:entities/newt",
+  "lore": "exile_bestiary.account.exile_wilderness.newt",
+  "behaviour": "exile_core.bestiary.exile_wilderness.newt.behaviour"
+}

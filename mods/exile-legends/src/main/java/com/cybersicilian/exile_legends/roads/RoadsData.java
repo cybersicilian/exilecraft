@@ -34,6 +34,7 @@ public final class RoadsData extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (Traveler t : travelers) {
+            if (t.caravan != null) continue; // the economy database's: read back from its rows, never saved here
             CompoundTag c = new CompoundTag();
             c.putUUID("id", t.id);
             c.putString("role", t.role.name());

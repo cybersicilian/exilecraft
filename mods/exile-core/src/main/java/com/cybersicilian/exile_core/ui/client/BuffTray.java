@@ -33,7 +33,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * Your buffs on the inventory: a dark tray hung under the panel ({@link BuffLayout}), one well each with its icon,
  * its level and its time, harmful ones last in red wells; point at one for its name and what it does. On every
  * inventory view ({@link InventoryViews}) and every screen vanilla draws effects on (creative, Curios'), in place of
- * vanilla's and EMI's frames ({@code mixin/EffectsInTrayMixin}).
+ * vanilla's frames ({@code mixin/EffectsInTrayMixin}).
  */
 public final class BuffTray {
     private static final ResourceLocation SHEET = sprite("sheet"), SLOT = sprite("slot");
@@ -75,13 +75,22 @@ public final class BuffTray {
         return c == MobEffectCategory.BENEFICIAL ? 0 : c == MobEffectCategory.NEUTRAL ? 1 : 2;
     }
 
-    private static int ticks(MobEffectInstance e) { return e.isInfiniteDuration() ? Integer.MAX_VALUE : e.getDuration(); }
+    /**
+     * Whether it has no end to count down to: infinite, or ambient, which a trait, a tool or a beacon keeps topping up
+     * for as long as it holds. An effect that does run out is never added ambient.
+     */
+    private static boolean held(MobEffectInstance e) { return e.isInfiniteDuration() || e.isAmbient(); }
+
+    private static Component forever() { return Component.translatable("effect.duration.infinite"); }
+
+    private static int ticks(MobEffectInstance e) { return held(e) ? Integer.MAX_VALUE : e.getDuration(); }
 
     @Nullable
     private static BuffLayout layout(AbstractContainerScreen<?> s, int n) {
         int top = InventoryViews.top(s), under = s instanceof CreativeModeInventoryScreen ? CREATIVE_TABS : 0;
         BuffLayout.Panel panel = new BuffLayout.Panel(s.getGuiLeft(), top, s.getXSize(), s.getGuiTop() + s.getYSize() + under - top);
-        return BuffLayout.of(n, panel, PurseClient.edge(s), NearbyPanel.right(s), s.width, s.height);
+        int left = com.cybersicilian.exile_core.ui.client.creative.CreativeTabList.left(s, PurseClient.edge(s));   // clear of creative's tab list
+        return BuffLayout.of(n, panel, left, NearbyPanel.right(s), s.width, s.height);
     }
 
     /** The tray's place on this screen, for a recipe viewer to keep clear of; null with none. */
@@ -142,8 +151,8 @@ public final class BuffTray {
             g.pose().popPose();
         }
         float rate = rate();
-        String time = e.isInfiniteDuration() ? Component.translatable("effect.duration.infinite").getString() : BuffLayout.time(e.getDuration(), rate);
-        boolean ending = !e.isInfiniteDuration() && e.getDuration() <= LAST_SECONDS * rate;
+        String time = held(e) ? forever().getString() : BuffLayout.time(e.getDuration(), rate);
+        boolean ending = !held(e) && e.getDuration() <= LAST_SECONDS * rate;
         g.drawString(mc.font, time, cx + (BuffLayout.CELL_W - mc.font.width(time) + 1) / 2, y + BuffLayout.WELL + 1,
                 ending ? harmInk : ink, false);
     }
@@ -161,7 +170,7 @@ public final class BuffTray {
     }
 
     private static MutableComponent clock(MobEffectInstance e) {
-        return MobEffectUtil.formatDuration(e, 1f, rate()).copy().withStyle(ChatFormatting.GRAY);
+        return (held(e) ? forever() : MobEffectUtil.formatDuration(e, 1f, rate())).copy().withStyle(ChatFormatting.GRAY);
     }
 
     /** Its name and level, its time, then each attribute it changes. */

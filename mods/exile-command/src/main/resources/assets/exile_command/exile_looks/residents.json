@@ -1,0 +1,55 @@
+{
+ "people": {
+  "exile_command:delve_guide": {
+   "look": {
+    "tone": "deep",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "tied",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "short"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/lamp_helmet",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/lamp_helmet.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

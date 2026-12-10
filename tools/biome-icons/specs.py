@@ -1,4 +1,4 @@
-"""One scene per biome that has no EMI Ores icon. Grammar: see scene.py's docstring."""
+"""One scene per biome. Grammar: see scene.py's docstring."""
 
 
 def T(kind, xs, size=1.0, leaf='F', wood='oak'):
@@ -154,6 +154,9 @@ S = {
                                      'feats': [('tufts', 4), ('rocks', ['3a3a40', '2a2a30'], [11], 1)]},
     'exile_wilderness:hazel_coppice': {'land': ('flat', 13, 0), 'feats': [
         T('bush', [2, 6, 10, 14]), T('round', [8], 0.8), ('flowers', ['yellow', 'white'], 4)]},
+    # The old coppice round the Sunken Foundry (docs/grove-of-einhar.md): oak standards over cut stools, bluebells.
+    'exile_wilderness:grove_of_einhar': {'land': ('flat', 13, 0), 'feats': [
+        T('round', [3, 12], 1.2), T('bush', [7, 9]), ('flowers', ['blue', 'white'], 5)]},
     'exile_wilderness:redwood_grove': {'land': ('flat', 13, 0), 'layers': 'podzol', 'feats': [
         T('tall', [3, 11], 1.6, ['2a4a22', '345a2a', '223e1c'], 'red'), T('bush', [7])]},
     'exile_wilderness:sedgemere': {'land': ('hills', 13, 1, 6), 'water': (13, 'river'),
@@ -169,6 +172,8 @@ S = {
                                  'feats': [T('cone', [2, 7, 12], 1.2, 'F', 'spruce'), ('rocks', 'moss', [10], 2)]},
     'exile_wilderness:banded_scarps': {'land': ('cliff', 8, 5, 13), 'layers': [(1, 'gravel'), (99, 'stone')],
                                        'strata': ['5a5a60', 'd8d0b8', 'b5502e', '5a5a60', '2e2e32', 'd8d0b8']},
+    'exile_wilderness:barrier_reef': {'water': (6, 'warm'), 'land': ('hills', 12, 2), 'layers': [(1, ['e0567a', 'e8b838', '8a4ad0']), (99, 'sand')],
+                                      'feats': [('dots', 6, ['f06a8a', 'f0c040', '9a50e0'], 9, 13)]},
     'exile_wilderness:saltcrust_flats': {'land': ('flat', 12, 0), 'layers': [(1, 'calcite'), (99, 'sand')],
                                          'feats': [('pool', 4, 7, ['c9a3a0', 'd8b4b0']), ('tufts', 2, '9ca38a')]},
     'exile_wilderness:sinkwater_karst': {'land': ('hills', 11, 1), 'layers': [(1, 'G'), (1, 'dirt'), (99, 'limestone')],
@@ -468,7 +473,101 @@ S.update({
                                               ('dots', 8, ['20e0e0', 'e020e0', '40f0f0'], 0, 11)]},
     'fishofthieves:tropical_island': {'land': ('island', 3, 12, 10, 12, 15), 'layers': 'sand', 'water': (12, 'warm'),
                                       'feats': [T('palm', [5, 11], 1.0, 'F', 'jungle'), ('rocks', ['8a6a3a', '6a4a2a'], [8], 1)]},
-    'streamsreflowing:stream': {'land': ('canyon', 11, 14, 5, 10), 'water': (12, 'river'),
-                                'feats': [T('round', [2], 0.8), ('reeds', 2), ('tufts', 3)]},
 })
 S.update(_undergarden())
+
+
+def _vanilla():
+    """The game's own biomes."""
+    G = [(2, 'G'), (3, 'dirt'), (99, 'stone')]
+    SNOW, STONE = [(1, 'snow'), (99, 'stone')], [(99, 'stone')]
+    NETHER = [(99, 'netherrack')]
+
+    def sea(kind, floor, deep=False, feats=(), **kw):
+        return {'land': ('hills', 15 if deep else 13, 1, 6), 'layers': floor, 'water': (6 if deep else 8, kind), 'feats': list(feats), **kw}
+
+    def wood(*feats, **kw):
+        return {'land': ('flat', 13, 0), 'feats': list(feats), **kw}
+
+    def peak(tops, layers, feats=(), **kw):
+        return {'land': ('peaks', tops, 14), 'layers': layers, 'feats': list(feats), **kw}
+
+    def isle(x0, x1, y, depth, feats=()):
+        return {'sky': 'end', 'land': ('float', x0, x1, y, depth), 'layers': [(99, 'end_stone')], 'feats': list(feats)}
+
+    CHORUS = [('columns', ['8e678d', '7a567a', 'a07aa0'], [5, 10], 5), ('dots', 4, ['f0d8f0', 'c8a0c8'], 3, 6)]
+    v = {
+        'plains': {'land': ('hills', 12, 1), 'feats': [('tufts', 5), ('flowers', ['yellow', 'red'], 3)]},
+        'sunflower_plains': {'land': ('hills', 12, 1), 'feats': [('reeds', 5, '5a8a2a', 'f6c81a'), ('tufts', 3)]},
+        'meadow': {'land': ('hills', 10, 2), 'layers': G, 'feats': [('flowers', ['white', 'blue', 'yellow', 'pink'], 9)]},
+        'forest': wood(T('round', [3, 12], 1.0), T('round', [8], 0.9, 'F', 'birch')),
+        'flower_forest': wood(T('round', [4, 12], 0.9), ('flowers', ['red', 'pink', 'white', 'blue', 'yellow', 'orange'], 9)),
+        'birch_forest': wood(T('round', [3, 8, 13], 1.0, 'F', 'birch')),
+        'old_growth_birch_forest': wood(T('tall', [3, 8, 13], 1.1, 'F', 'birch')),
+        'dark_forest': wood(T('big', [3, 12], 1.0, 'F', 'dark'), T('mushroom', [8], 0.8, 'red_cap', 'stem')),
+        'cherry_grove': {'land': ('hills', 12, 1), 'feats': [T('round', [4, 11], 1.1, 'cherry', 'cherry'), ('flowers', ['pink'], 7)]},
+        'taiga': wood(T('cone', [3, 8, 13], 1.0, 'F', 'spruce')),
+        'snowy_taiga': wood(T('cone', [3, 8, 13], 1.0, 'snowy', 'spruce'), layers='snow'),
+        'old_growth_pine_taiga': wood(T('tall', [3, 9], 1.2, 'F', 'spruce'), ('rocks', 'moss', [13]), layers='podzol'),
+        'old_growth_spruce_taiga': wood(T('cone', [4, 11], 1.4, 'F', 'spruce'), layers='podzol'),
+        'jungle': wood(T('big', [3, 12], 1.1, 'F', 'jungle'), T('bush', [8]), ('vines', '3f7a1c', [2, 13], 2, 4)),
+        'sparse_jungle': wood(T('round', [4], 1.1, 'F', 'jungle'), T('bush', [11]), ('tufts', 4)),
+        'bamboo_jungle': wood(('columns', ['6a9a22', '5a8a1a', '7aaa2e'], [2, 5, 9, 12], 3), ('dots', 6, ['8ac03a', '5a8a1a'], 2, 8), layers='podzol'),
+        'swamp': {'land': ('hills', 13, 1, 6), 'layers': 'mud', 'water': (13, 'swamp'), 'feats': [T('willow', [5], 1.0), ('reeds', 3)]},
+        'mangrove_swamp': {'land': ('hills', 14, 1, 5), 'layers': 'mud', 'water': (13, 'swamp'), 'feats': [T('willow', [4, 11], 1.0, 'F', 'red')]},
+        'savanna': wood(T('flat', [4, 12], 1.0, 'F', 'acacia'), ('tufts', 5)),
+        'savanna_plateau': {'land': ('plateau', 3, 13, 8, 12), 'layers': G, 'feats': [T('flat', [8], 0.9, 'F', 'acacia'), ('tufts', 4)]},
+        'windswept_savanna': {'land': ('cliff', 8, 6, 12), 'layers': G, 'feats': [T('flat', [4], 0.8, 'F', 'acacia'), ('rocks', 'stone', [12])]},
+        'windswept_hills': {'land': ('hills', 8, 3, 9), 'layers': [(1, 'G'), (99, 'stone')], 'feats': [T('cone', [4], 0.7, 'F', 'spruce')]},
+        'windswept_gravelly_hills': {'land': ('hills', 8, 3, 9), 'layers': 'gravel', 'feats': [T('cone', [12], 0.6, 'F', 'spruce')]},
+        'windswept_forest': {'land': ('hills', 9, 3, 9), 'layers': [(1, 'G'), (99, 'stone')], 'feats': [T('cone', [2, 6], 0.8, 'F', 'spruce'), T('round', [12], 0.8)]},
+        'stony_peaks': peak([(5, 3), (12, 6)], [(99, 'calcite')], [('rocks', 'stone', [8])]),
+        'jagged_peaks': peak([(3, 5), (8, 1), (13, 4)], SNOW, snow=8),
+        'frozen_peaks': peak([(5, 3), (12, 5)], [(1, 'snow'), (99, 'packed_ice')], snow=10),
+        'snowy_slopes': {'land': ('cliff', 9, 5, 13), 'layers': SNOW, 'snow': 16},
+        'grove': {'land': ('hills', 11, 3), 'layers': 'snow', 'feats': [T('cone', [3, 10], 1.0, 'snowy', 'spruce')]},
+        'snowy_plains': {'sky': 'overcast', 'land': ('hills', 12, 1), 'layers': 'snow', 'feats': [T('cone', [12], 0.7, 'snowy', 'spruce')]},
+        'ice_spikes': {'land': ('spires', 12, (3, 8, 13), 3), 'layers': [(99, 'packed_ice')]},
+        'desert': {'land': ('hills', 12, 1), 'layers': 'sand', 'feats': [('cactus', [4], 4), ('cactus', [11], 3)]},
+        'badlands': {'land': ('plateau', 4, 12, 5, 12), 'strata': TC, 'layers': [(1, 'red_sand'), (99, 'red_sandstone')]},
+        'eroded_badlands': {'land': ('spires', 13, (3, 7, 12), 4), 'strata': TC, 'layers': [(1, 'red_sand'), (99, 'red_sandstone')]},
+        'wooded_badlands': {'land': ('plateau', 3, 13, 8, 12), 'layers': [(1, 'G'), (99, TC)], 'feats': [T('round', [6, 11], 0.8)]},
+        'mushroom_fields': {'land': ('hills', 12, 1), 'layers': [(2, ['6f6265', '7b6d73', '635760', '857a7e']), (3, 'dirt'), (99, 'stone')],
+                            'feats': [T('mushroom', [4], 1.0, 'red_cap', 'stem'), T('mushroom', [11], 1.0, 'brown_cap', 'stem')]},
+        'beach': {'land': ('cliff', 8, 11, 15), 'layers': 'sand', 'water': (12, 'ocean')},
+        'snowy_beach': {'sky': 'overcast', 'land': ('cliff', 8, 11, 15), 'layers': [(1, 'snow'), (99, 'sand')], 'water': (12, 'cold')},
+        'stony_shore': {'land': ('cliff', 8, 8, 15), 'layers': STONE, 'water': (12, 'ocean')},
+        'river': {'land': ('canyon', 11, 14, 4, 11), 'water': (12, 'river'), 'feats': [('reeds', 3)]},
+        'frozen_river': {'land': ('canyon', 11, 14, 4, 11), 'layers': 'snow', 'water': (12, 'ice')},
+        'ocean': sea('ocean', 'gravel'), 'deep_ocean': sea('ocean', 'gravel', True),
+        'warm_ocean': sea('warm', 'sand', feats=[('dots', 5, ['f04a6a', 'f0c030', 'a050e0'], 12, 14)]),
+        'lukewarm_ocean': sea('warm', 'sand'), 'deep_lukewarm_ocean': sea('warm', 'sand', True),
+        'cold_ocean': sea('cold', 'gravel', sky='overcast'), 'deep_cold_ocean': sea('cold', 'gravel', True, sky='overcast'),
+        'frozen_ocean': sea('cold', 'gravel', sky='overcast', feats=[('rocks', 'packed_ice', [4, 11], 3)]),
+        'deep_frozen_ocean': sea('cold', 'gravel', True, sky='overcast', feats=[('rocks', 'packed_ice', [8], 4)]),
+        'dripstone_caves': cave('stone', [(99, ['866b5c', '7a6052', '947a6a'])], [('drips', ['866b5c', '7a6052'], [3, 6, 10, 13], 2, 4), ('spikes', ['866b5c', '947a6a'], [4, 11], 2, 4)]),
+        'lush_caves': cave('stone', 'moss', [('vines', '6aa02a', [3, 7, 12], 2, 5), ('dots', 4, ['f0a838', 'f0c060'], 3, 8), ('flowers', ['pink'], 3)], 'moss'),
+        'deep_dark': cave('deepslate', 'sculk', [('dots', 6, ['1a8a98', '2ab8c8'], 10, 15)]),
+        'nether_wastes': {'sky': 'nether', 'ceil': ('netherrack', 2, 1), 'land': ('canyon', 11, 14, 5, 10), 'layers': NETHER, 'water': (12, 'lava'),
+                          'feats': [('drips', ['f0c060', 'e0a040'], [4, 12], 1, 2)]},
+        'crimson_forest': {'sky': 'nether', 'land': ('flat', 13, 0), 'layers': [(1, 'crimson'), (99, 'netherrack')], 'feats': [T('mushroom', [4, 12], 1.0, 'crimson', 'crimson')]},
+        'warped_forest': {'sky': '1a0a1e', 'sun': False, 'land': ('flat', 13, 0), 'layers': [(1, 'warped'), (99, 'netherrack')], 'feats': [T('mushroom', [4, 12], 1.0, 'warped', 'warped')]},
+        'soul_sand_valley': {'sky': '1b4745', 'sun': False, 'land': ('canyon', 9, 13, 5, 10), 'layers': [(99, 'soul')], 'feats': [('columns', ['d8d2b0', 'c4be9c'], [12], 6)]},
+        'basalt_deltas': {'sky': '685f70', 'sun': False, 'land': ('spires', 13, (3, 7, 12), 5), 'layers': [(99, 'basalt')], 'feats': [('dots', 6, ['d14f0c', 'f0a030'], 12, 16)]},
+        'the_end': isle(1, 14, 10, 4, [('columns', 'obsidian', [4, 11], 3)]), 'end_highlands': isle(1, 14, 10, 5, CHORUS),
+        'end_midlands': isle(1, 14, 11, 4), 'end_barrens': isle(2, 9, 12, 3), 'small_end_islands': isle(5, 10, 8, 3),
+        'the_void': {'sky': 'void', 'land': ('float', 4, 11, 11, 1), 'layers': STONE},
+    }
+    return {f'minecraft:{k}': x for k, x in v.items()}
+
+
+S.update(_vanilla())
+
+S.update({
+    'exile_frontier:scintillant_sands': {'land': ('hills', 12, 1), 'layers': 'sand', 'feats': [('crystals', 'amethyst', [4, 11], 4), ('dots', 5, ['f4f4ff', 'b090f0', '40d0e0'], 11, 14)]},
+    'exile_wilderness:boundary_sea': {'sky': 'haze', 'land': ('hills', 15, 1, 6), 'layers': 'stone', 'water': (7, 'cold')},
+    'exile_wilderness:core': {'sky': '1a0604', 'sun': False, 'ceil': ('magma', 2, 1), 'land': ('canyon', 10, 14, 4, 11), 'layers': [(99, 'magma')], 'water': (12, 'lava')},
+    'exile_wilderness:foxfire_hollows': {'sky': 'night', 'land': ('canyon', 9, 13, 4, 11), 'layers': 'podzol', 'feats': [T('mushroom', [4], 0.8, 'glow', 'stem'), ('dots', 7, ['8af0d0', '50c0a0'], 8, 13)]},
+    'exile_wilderness:sky_isle': float_isle([T('round', [8], 0.9)]),
+    'exile_wilderness:welkin': {'sky': 'day', 'land': ('float', 5, 11, 11, 3), 'layers': 'grass', 'feats': [('cloud', 1, 6, 4), ('cloud', 10, 8, 4), ('cloud', 4, 14, 5)]},
+})

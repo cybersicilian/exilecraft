@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:rewinding_blade",
+  "act": 10,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "celestech:iridium_plate"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ]
+}

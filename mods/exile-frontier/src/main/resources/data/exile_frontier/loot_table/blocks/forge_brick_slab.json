@@ -30,10 +30,7 @@
           "condition": "minecraft:survives_explosion"
         },
         {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": "#exile_frontier:foundry_breakers"
-          }
+          "condition": "exile_frontier:foundry_breaker"
         }
       ]
     }

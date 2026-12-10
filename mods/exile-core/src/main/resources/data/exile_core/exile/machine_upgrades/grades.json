@@ -1,0 +1,124 @@
+{
+  "_comment": "The pack's own grades of machine upgrades and machine cores before Oritech's Act 7 (#2404; Ian, 2026-12-05: per-act grades; docs/plans/multiblock-upgrades.md). Grades at Acts 1, 3 and 5, framed in brass, bronze and cobalt; every figure stays below Oritech's Act 7 addon of the same kind. The extender has no figure to grow, so it comes once, at Act 1. A core's quality sets how far extenders reach; its act lifts the machine's grade, so a machine takes upgrades up to its best core's act (UpgradeSearch.grade). Agent defaults (rule 10), recorded in DESIGN-CALLS.md.",
+  "upgrades": [
+    {
+      "blocks": "exile_core:upgrade_extender",
+      "kind": "extender",
+      "act": 1,
+      "extender": true
+    },
+    {
+      "blocks": "exile_core:brass_speed_upgrade",
+      "kind": "speed",
+      "act": 1,
+      "speed": 0.15,
+      "efficiency": -0.1
+    },
+    {
+      "blocks": "exile_core:brass_efficiency_upgrade",
+      "kind": "efficiency",
+      "act": 1,
+      "efficiency": 0.05
+    },
+    {
+      "blocks": "exile_core:brass_capacity_upgrade",
+      "kind": "capacity",
+      "act": 1,
+      "capacity": 0.15
+    },
+    {
+      "blocks": "exile_core:brass_processing_upgrade",
+      "kind": "processing",
+      "act": 1,
+      "chambers": 1,
+      "efficiency": -0.9
+    },
+    {
+      "blocks": "exile_core:brass_yield_upgrade",
+      "kind": "yield",
+      "act": 1,
+      "yield": 0.03
+    },
+    {
+      "blocks": "exile_core:bronze_speed_upgrade",
+      "kind": "speed",
+      "act": 3,
+      "speed": 0.25,
+      "efficiency": -0.15
+    },
+    {
+      "blocks": "exile_core:bronze_efficiency_upgrade",
+      "kind": "efficiency",
+      "act": 3,
+      "efficiency": 0.1
+    },
+    {
+      "blocks": "exile_core:bronze_capacity_upgrade",
+      "kind": "capacity",
+      "act": 3,
+      "capacity": 0.25
+    },
+    {
+      "blocks": "exile_core:bronze_processing_upgrade",
+      "kind": "processing",
+      "act": 3,
+      "chambers": 1,
+      "efficiency": -0.75
+    },
+    {
+      "blocks": "exile_core:bronze_yield_upgrade",
+      "kind": "yield",
+      "act": 3,
+      "yield": 0.05
+    },
+    {
+      "blocks": "exile_core:cobalt_speed_upgrade",
+      "kind": "speed",
+      "act": 5,
+      "speed": 0.35,
+      "efficiency": -0.2
+    },
+    {
+      "blocks": "exile_core:cobalt_efficiency_upgrade",
+      "kind": "efficiency",
+      "act": 5,
+      "efficiency": 0.15
+    },
+    {
+      "blocks": "exile_core:cobalt_capacity_upgrade",
+      "kind": "capacity",
+      "act": 5,
+      "capacity": 0.35
+    },
+    {
+      "blocks": "exile_core:cobalt_processing_upgrade",
+      "kind": "processing",
+      "act": 5,
+      "chambers": 1,
+      "efficiency": -0.6
+    },
+    {
+      "blocks": "exile_core:cobalt_yield_upgrade",
+      "kind": "yield",
+      "act": 5,
+      "yield": 0.08
+    }
+  ],
+  "cores": [
+    {
+      "blocks": "exile_core:brass_machine_core",
+      "quality": 2,
+      "act": 1
+    },
+    {
+      "blocks": "exile_core:bronze_machine_core",
+      "quality": 3,
+      "act": 3
+    },
+    {
+      "blocks": "exile_core:cobalt_machine_core",
+      "quality": 4,
+      "act": 5
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "entity": "aquamirae:captain_cornelia",
   "kind": "boss",
   "act": 5,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "minecraft:deep_frozen_ocean",
     "minecraft:deep_cold_ocean"

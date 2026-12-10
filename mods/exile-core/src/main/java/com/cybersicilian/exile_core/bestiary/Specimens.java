@@ -94,10 +94,13 @@ public final class Specimens {
             String key = BestiaryEntry.firstKey(s.id(), stage);
             if (!ExileXp.of(p).progress().seen(key)) ExileXp.awardFirst(p, Skill.EXPLORATION, BestiaryConfig.studyXp(), key);
         }
-        if (after > before) p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
+        if (after > before) {
+            p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
+            if (s.kind().namedByStudy()) PlantLatin.sync(p);   // its name may now show in the world
+        }
     }
 
-    private static StudyTrack track(ServerPlayer p, Specimen s) {
+    static StudyTrack track(ServerPlayer p, Specimen s) {
         return s.track(Bestiary.studies(p).count(ResourceLocation.parse(s.id())), Bestiary.fillSpeed(p), Bestiary.oneStudy(p));
     }
 

@@ -2,13 +2,18 @@
 """Writes Exile Core's Fishing data from the Tide fork's fish data (#322): the water tags, and the food and kitchen rows.
 
 A fish's water is what the Fishing skill must open before it bites (libs/exile-rules FishingRules.Water):
-  sea          Tide's saltwater and underground fish (Fishing 30: "sea and deep-water fish")
+  cave         Tide's underground fish (Fishing 10: "cave fish in the dark pools underground", #2189)
+  sky          the Welkin's sky fish, frontier_waters.json "sky" (Fishing 20; they leave the cave water, #2189)
+  sea          Tide's saltwater fish (Fishing 30: "sea fish")
   lava         Tide's lava fish (Fishing 60)
   night_storm  fish that bite only at night, only in rain or storm, or only under a moon phase (Fishing 75)
   void         Tide's void fish (the Abyssal node)
   legendary    Tide's #tide:legendary_fish (Fishing 99)
 River and lake fish (Tide's freshwater, and vanilla fish) carry no tag. A fish in several tags counts as the hardest.
 crates.json takes Tide's #tide:crates. Entries are optional, so Exile Core loads without Tide.
+Other mods' fish ported from Tide Extra Compatibility (tools/fishing/port_tide_compat.py, listed in
+tide_compat_ported.json) take their water the same way, by folder, and their legal lengths load only with their own mod;
+their food stays their mod's own.
 
 Legal lengths (data_maps/item/legal_length.json, #817): each fish's typical low length in cm, Tide's 10th percentile, so
 about one catch in ten is undersized and may be let go at Fishing 45 (skills/FishRelease). Each entry loads only with Tide.
@@ -26,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 TIDE = ROOT / "mods/tide/src/generated-1.21.1/resources/data/tide"
 CORE = ROOT / "mods/exile-core/src/main/resources/data/exile_core"
 OUT = CORE / "tags/item/fishing"
+COMPAT = ROOT / "tools/fishing/tide_compat_ported.json"  # paths under mods/exile-core/src/main/resources/data/
 # dish -> (raw kcal, cooked kcal, protein raw/cooked, fat raw/cooked, kitchen seconds); vanilla cod is 200 raw, 300 cooked
 DISHES = {
     "small_cooked_fish": (90, 150, 4, 6, 1, 2, 4),
@@ -84,15 +90,18 @@ def optional(ids):
 
 
 def main():
-    tags = {"sea": [], "lava": [], "night_storm": [], "void": []}
+    tags = {"cave": [], "sky": [], "sea": [], "lava": [], "night_storm": [], "void": []}
     all_fish, legal = set(), {}
-    folder_water = {"saltwater": "sea", "underground": "sea", "lava": "lava", "void": "void"}
-    for f in sorted((TIDE / "fishing/fish").glob("*/*.json")):
+    folder_water = {"saltwater": "sea", "underground": "cave", "lava": "lava", "void": "void"}
+    sky = set(json.loads((ROOT / "tools/fishing/frontier_waters.json").read_text()).get("sky", {}).get("fish", []))
+    ported = [CORE.parent / rel for rel in json.loads(COMPAT.read_text()) if "/fishing/fish/" in rel]
+    for f in sorted((TIDE / "fishing/fish").glob("*/*.json")) + ported:
         data = json.loads(f.read_text())
-        all_fish.add(data["fish"])
+        if f.is_relative_to(TIDE):
+            all_fish.add(data["fish"])
         if "size" in data:
-            legal[data["fish"]] = data["size"]["typical_low_cm"]
-        water = folder_water.get(f.parent.name)
+            legal[data["fish"]] = (data["size"]["typical_low_cm"], data.get("associated_mods") or ["tide"])
+        water = "sky" if data["fish"] in sky else folder_water.get(f.parent.name)
         if water:
             tags[water].append(data["fish"])
         if is_night_or_storm(data.get("conditions", [])):
@@ -109,9 +118,11 @@ def main():
     maps = CORE / "data_maps/item"
     maps.mkdir(parents=True, exist_ok=True)
     # Conditions go on each entry: NeoForge reads them per value in a data map, not on the file.
-    tide = [{"type": "neoforge:mod_loaded", "modid": "tide"}]
+    def loaded(mods):
+        return [{"type": "neoforge:mod_loaded", "modid": m} for m in dict.fromkeys(["tide", *mods])]
     (maps / "legal_length.json").write_text(json.dumps({"values": {
-        fish: {"neoforge:conditions": tide, "value": cm} for fish, cm in sorted(legal.items())}}, indent=2) + "\n")
+        fish: {"neoforge:conditions": loaded(mods), "value": cm} for fish, (cm, mods) in sorted(legal.items())}},
+        indent=2) + "\n")
     print(f"legal lengths: {len(legal)}")
 
 

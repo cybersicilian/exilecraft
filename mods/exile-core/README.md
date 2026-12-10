@@ -19,6 +19,13 @@ On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe Syst
 (`jev/JevSetup`, client in `libs/exile-rules` `judge/`). It needs `TYPESAFE_API_KEY` in the server's environment;
 without it the judge is off and the rules decide. The key is never in config, logs or the pack. Tunables (endpoint,
 model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.toml` under `jev`.
+That daily budget is the pack's only one: mods that ask the judge (Commons' room typer) keep no cap of their own (#79).
+
+**Live check (#79):** on the server host, with the key in the environment, run from the mods folder
+`java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck` (add `--image room.png` for real
+room pictures, `--probe-rejection` to learn which code refuses a bad picture). It asks one room question as text and
+once with pictures, uncompressed, prints each status and answer (never the key), and exits 0 when both are valid
+choices. It spends two or three calls of the key's quota.
 
 ## Kill cam
 
@@ -185,49 +192,56 @@ inventory change. CelesTech's implant table is not hooked yet. No judge call: th
 
 ## Vanity (2026-11-29)
 
-Cosmetic slots in every inventory menu. Four vanity places (head, chest, legs, feet) mirror the armour rows and a
-cape place holds a cloak, each with its row's dye slot; what sits in a vanity place is drawn instead of the armour
-under it and gives nothing. Each view places them by its `vanity/VanityLayout` (#1564):
+Cosmetic slots in every inventory menu. Four vanity places (head, chest, legs, feet) mirror the armour rows, four
+more stand beside them (face, neck, waist, hands; 2026-12-03) for what armour has no slot for, and a cape place holds a
+cloak, each with its row's dye slot; what sits in a vanity place is drawn instead of the armour under it and gives
+nothing. Each place has an eye left of it that hides its row (`VanityHidePayload`, the `Hidden` bits of
+`VanityItems`): a hidden row draws nothing, not even the armour under it, and still gives its resistances. Each view places them by its `vanity/VanityLayout` (#1564):
 
-- Exile's inventory (`ExileInventoryMenu`, what survival opens): a two-column strip right of the panel, each place
-  beside its armour row with its dye, the cape's pair last (`InventoryLayout.VANITY`).
+- Exile's inventory (`ExileInventoryMenu`, what survival opens): a four-column strip right of the panel, each place
+  beside its armour row with its dye, the places beside the armour in the second pair of columns, the cape's pair last
+  (`InventoryLayout.VANITY`, `VanityLayout.strip`).
 - A worn backpack's (`PackInventoryMenu`): the same strip beside the body band for the four body rows (the band holds
   four; Sophisticated's settings tabs start below it), the cape's pair in the band's free row under the arrow and result.
-- Vanilla's (`InventoryMenuVanityMixin`, rarely shown now): the places right of the narrowed preview, the dyes left of
+- Vanilla's (`InventoryMenuVanityMixin`, rarely shown now; no room for the face, neck, waist and hand places, whose
+  slots are inactive there): the places right of the narrowed preview, the dyes left of
   them, the cape's pair under the crafting grid and the offhand moved beside it (152,62). Its recipe-book button,
-  which stood over the cape's dye, is gone (EMI is the recipe viewer; `InventoryScreenDyeMixin`).
+  which stood over the cape's dye, is gone (the Ledger shows recipes; `InventoryScreenDyeMixin`).
 
 - Storage: the `exile_core:vanity` attachment (`vanity/VanityItems`, copied on death), read through
-  `VanityContainer` by ten slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
+  `VanityContainer` by eighteen slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
   Shift-click is one rule for all three (`Vanity.quickMove`): out of a vanity or dye slot to the bag; from the bag a
   vanity-only cosmetic or a cloak to its free place, a dye to the first empty dye slot, one per click. A double-click
   gathering a stack leaves them alone. The creative inventory leaves the slots out (it lays slots out by index).
 - Frames, empty-slot tooltips and the strip's backing (`vanity/client/VanityClient`, the strip's pieces in Exile's
   inventory texture from `tools/gui/dusk_textures.py`) follow every `InventoryViews` view; the strip's width is the
-  views' right inset, so the nearby-storage sheet and EMI keep clear of it.
+  views' right inset, so the nearby-storage sheet keeps clear of it.
 - Drawing: `ArmorLayerVanityMixin` and `HeadLayerVanityMixin` swap the stack the armour and head layers draw.
   `VanityPayload` sends a player's vanity to everyone tracking them on start-tracking and on every change.
 - Cloaks: `exile_core:cloak` carries a banner's `base_color` and `banner_patterns`. Design the banner at the loom,
   then craft it with one `#exile_core:cordage` (special recipe `exile_core:cloak`). `CloakLayer` draws the banner flag
-  at cape size with vanilla's cape motion; a worn cloak hides the account cape. Cloaks are `#exile_core:capes`, the
+  at cape size with vanilla's cape motion; a worn cloak hides the account cape. Shears recut it (special recipe
+  `exile_core:cloak_cut`, the shears kept): cape, short, long, mantle, wide, round again (`CloakItem.Cut`, the
+  `exile_core:cloak_cut` component). Cloaks are `#exile_core:capes`, the
   only thing the cape slot takes.
-- Clothes ([docs/characters.md](../../docs/characters.md) § The Clothes page): 48 items for the other four places
+- Clothes ([docs/characters.md](../../docs/characters.md) § The Clothes page): 157 items for the other eight places
   (`Clothes`, read from `exile_core/clothes.json` in the jar; `ClothesItem`, using one wears it; `DyeClothesRecipe`).
   `ClothesLayer` draws them as three-dimensional meshes (`look/client/WornMesh`), each row in its dye. Written by
   `tools/skins/clothes.py`.
 - `#exile_core:vanity_only` (written by the fauna generator): the clothes, and cosmetic hats and hoods from the mob mods. Put on as
   armour, one moves to its vanity place, or back to the bag if that place is full.
-- `VanityGameTest`: the menu has the ten slots after vanilla's with the offhand moved; survival's inventory has them
+- `VanityGameTest`: the menu has the eighteen slots after vanilla's with the offhand moved; survival's inventory has them
   last and shift-clicks a dye into the first empty dye slot, a cloak onto the back, never a helmet into a vanity
   place, and a dye back out; vanity is shown over armour and only cloaks go on the back; a banner plus cordage makes
-  a cloak of its design.
+  a cloak of its design, and shears recut it; a hidden row shows nothing; the places beside the armour take their own
+  clothes.
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
 ## Wearable dyes (2026-12-01)
 
-Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
-#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/gen_wearable_dye_art.py`.
+Nine dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
+#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/textures/layered_drafts.py`.
 
 - `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced
   `exile_core:dye_kind` registry), what fits a dye slot, a stack's plain dye colour.
@@ -358,7 +372,7 @@ bench). Each grows from its 2x2 by bought cells exactly as the stump does; cell 
 Recipes up to 6x6 are `exile_core:shaped` (`GridShapedRecipe`: vanilla's shaped JSON with that type; NeoForge's
 pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is its longer side
 (`StationAssignments.ring`); one too big for the station it was assigned to goes to the smallest station that fits it
-(`StationKind.forRing`), unless its file's station is big enough. EMI draws them on a `side` x `side` page per station
+(`StationKind.forRing`), unless its file's station is big enough. The Ledger draws them on a `side` x `side` page per station
 (`StationPages.Grid.side`). `BigGridGameTest` covers parsing, routing and a placed workbench. Retooled third-party
 recipes come from `tools/progression/big_recipes.py`, which also writes each one's Create mechanical-crafting mirror.
 Not yet: multiblock caps, skill-level and part gates on rings 4-6, and drawn art (#723).
@@ -400,16 +414,23 @@ spreaders), so a pump loop can never make or lose Resonance.
   on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
   the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
 
-## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/exilecraft/issues/253))
+## The Ledger's recipes ([#253](https://github.com/cybersicilian/exilecraft/issues/253), [#1758](https://github.com/cybersicilian/exilecraft/issues/1758))
 
-Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
-recipe. The pattern for a new system:
+The Ledger is the pack's recipe viewer; there is no other. `recipes/` is the mechanism: a `Thing` (item, fluid, effect), a
+`Leaf` (one recipe as drawn), a `PageKind`, and `RecipeBook`, which joins the pack's own pages with other mods' recipes
+read through JEI (`compat/jei`; JEI's own screens are off). `recipes/page` draws the pack's pages, `recipes/found` asks the
+server for loot and ores, `ledger/client/{CataloguePage,RecipesPage,PlanPage,RecipeKeys}` are the pages and keys. The
+Plan's arithmetic and the Catalogue's search language are pure (`libs/exile-rules` `rules/recipes`). Another mod adds pages
+with `RecipeBook.add(writer -> …)`, screens it can fill or read with `RecipeBook.screens`, and written lists with
+`RecipeBook.lists`.
 
-- Extend `ExileEmi.Page` (it draws the paper; you draw the rest with `ExileEmi`'s ink, slot and block-top helpers).
+Every hands-on process gets a page, so a player can look up a verb the way they look up a recipe. For a new system:
+
+- Extend `recipes/page/Page`, or lay one out with `LaidPage` (it draws the paper; you draw the rest with `Paper`'s ink).
 - Read the numbers from the system's own data table, never copies of them, so the page follows a datapack change.
-- Add the page from the matching section of `ExileEmiPlugin` (or a new `category`), with the block or tool as the
-  workstation or catalyst, and its text under `exile_core.emi.*` in `en_us.json`.
-- Return `false` from `supportsRecipeTree` when the page is a verb rather than a recipe.
+- Add the page in `CorePages` (or a new `PageKind`), with the block or tool as the maker or catalyst, and its text under
+  `exile_core.recipes.*` (a kind's name under `recipe_kind.<ns>.<path>`) in `en_us.json`.
+- A page that is a verb rather than a recipe is left out of the Plan (`Leaf.plans`).
 
 Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,

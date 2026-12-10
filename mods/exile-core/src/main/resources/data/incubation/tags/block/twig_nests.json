@@ -38,11 +38,19 @@
       "required": false
     },
     {
+      "id": "exile_core:twig_crane_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:twig_crow_nest",
       "required": false
     },
     {
       "id": "exile_core:twig_dodo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_finch_nest",
       "required": false
     },
     {
@@ -54,7 +62,15 @@
       "required": false
     },
     {
+      "id": "exile_core:twig_heron_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:twig_hummingbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_kingfisher_nest",
       "required": false
     },
     {
@@ -79,6 +95,10 @@
     },
     {
       "id": "exile_core:twig_quackling_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_quail_nest",
       "required": false
     },
     {
@@ -110,11 +130,23 @@
       "required": false
     },
     {
+      "id": "exile_core:twig_thrush_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:twig_toucan_nest",
       "required": false
     },
     {
       "id": "exile_core:twig_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_woodpecker_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_wren_nest",
       "required": false
     },
     {

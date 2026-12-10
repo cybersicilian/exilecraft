@@ -1,8 +1,8 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
-botania,mechanic:mana_is_resonance,Botania mana is Resonance (100 mana = 1 R),mechanic,3,the first mana pool (Resonium),,arcana,15,hook,core-hook,Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382),Lang override renames pool and spreader to Resonance pool and spreader (#32)
+botania,mechanic:mana_is_resonance,Botania mana is Resonance (100 mana = 1 R),mechanic,3,the first mana pool (Resonium),,arcana,15,keep,core-hook,Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382),"Lang override renames pool and spreader to Resonance pool and spreader (#32); Built (#32 lang override, #382 bridge); flipped from hook (#2644)"
 botania,mechanic:mana_items_on_body_bar,Mana requests draw on the body bar,mechanic,3,Resonance Bridge,,,,keep,core-hook,,"Exile Core ManaItemsBodyBar (#383): a player's mana requests (rods, rings, tools) come off Iron's bar at 100 mana = 1 R before Botania's mana items; the tablet, bands and mirror are cut"
-botania,mechanic:garden_flower_xp,"Planting, harvesting and first run of garden flowers",mechanic,3,-,,farming,15,hook,core-hook,"Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)",
-botania,mechanic:endoflame_pollution,Endoflame burning adds pollution,mechanic,3,-,,,,hook,core-hook,Exile Core pollution counts Endoflame burns like a furnace (#382),Endoflame is a finite-world fuel sink
+botania,mechanic:garden_flower_xp,"Planting, harvesting and first run of garden flowers",mechanic,3,-,,farming,15,keep,core-hook,,"verb: trains Farming and Arcana: picking a wild or fertilized mystical flower trains Farming (skill_xp/botania.json; a flower a player set down pays nothing, PlacedBlocks); a kept generating flower's first mana pays its planter once in Arcana (machine_xp/botania.json, recipe_skills/botania.json, mixin compat/botania/FlowerFirstRunMixin; #2499). Planting pays nothing, as with crops."
+botania,mechanic:endoflame_pollution,Endoflame burning adds pollution,mechanic,3,-,,,,keep,core-hook,,"verb: smokes: an Endoflame burning fuel adds 2 air a minute to its chunk, like the kiln's hatch (compat/botania/EndoflameSmoke reads its burn time; tools/pollution/emitters.csv botania rows, #382, #2506)"
 botania,mechanic:generating_flowers,Generating flowers (five kept),mechanic,3,petal apothecary,,farming,15,keep,none,,"Endoflame (fuel), Hydroangeas (water), Munchdew (leaves), Gourmaryllis (food) Act 3; Thermalily (lava) Act 4. Every other one cut"
 botania,mechanic:mana_bursts,Mana spreaders and bursts: the one wireless carrier,mechanic,3,mana spreader (Resonium),,,,keep,none,,"magic-roots.md Hold: sparks and corporea are cut, spreaders stay"
 botania,mechanic:mana_pool_infusion,Mana pool infusion: the one single-item infuser,mechanic,3,mana pool (Resonium),botania:mana_pool,arcana,15,keep,none,,Receives Ars imbuement and Neo Vitae altar crafting (their auditors' folders)
@@ -87,6 +87,9 @@ botania,botania:cellular_block,Cellular Block,block,0,-,,,,hide,datapack,,Only t
 botania,botania:*corporea*,Corporea network and corporea building blocks,block,-,removed,,,,cut,datapack,AE2 (Act 7) and Create logistics (Act 4); livingrock bricks for the look,AE2 owns item networks (magic-roots.md Hold). The decor needs a corporea spark
 botania,botania:petal_apothecary,Petal Apothecary,block,3,"cobblestone, petals, Resonium (Act 3)",exile:arcana_bench,arcana,15,recipe,datapack,,Grows garden flowers from petals; making flowers in it trains Arcana
 botania,botania:*_petal_apothecary,Petal apothecary stone variants,block,3,"its stone, petals, Resonium",,arcana,15,recipe,datapack,,Metamorphic variants wait for their stone (Act 4)
+botania,botania:blackstone_petal_apothecary,Blackstone Petal Apothecary,block,4,"its stone, petals, Resonium",,arcana,22,recipe,datapack,,Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)
+botania,botania:nether_brick_petal_apothecary,Nether Brick Petal Apothecary,block,4,"its stone, petals, Resonium",,arcana,22,recipe,datapack,,Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)
+botania,botania:red_nether_brick_petal_apothecary,Red Nether Brick Petal Apothecary,block,4,"its stone, petals, Resonium",,arcana,22,recipe,datapack,,Split from botania:*_petal_apothecary: its materials open at Act 4 (#2512)
 botania,botania:cataclasite_petal_apothecary,Cataclasite petal apothecary,block,4,"cataclasite (Act 4), petals, Resonium",,arcana,22,recipe,datapack,,
 botania,botania:fuchsite_petal_apothecary,Fuchsite petal apothecary,block,4,"fuchsite (Act 4), petals, Resonium",,arcana,22,recipe,datapack,,
 botania,botania:gneiss_petal_apothecary,Gneiss petal apothecary,block,4,"gneiss (Act 4), petals, Resonium",,arcana,22,recipe,datapack,,
@@ -229,7 +232,7 @@ botania,botania:rune_of_lust,Rune of Lust,item,6,two mana diamonds and mana quar
 botania,botania:rune_of_pride,Rune of Pride,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_sloth,Rune of Sloth,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_wrath,Rune of Wrath,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
-botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hook,core-hook,The Ledger (#45),Guide books stay until the Ledger holds them (rule 11)
+botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hook,core-hook,The Ledger (#45),Guide books stay until the Ledger holds them (rule 11). Tracked: #45.
 botania,botania:lexica_botania_elven,Elven Lexica Botania,item,-,removed,,,,cut,datapack,lexica_botania,Made only by the elven trade
 botania,botania:wand_of_the_forest*,Wand of the Forest,item,3,livingwood twigs and petals,,arcana,15,keep,datapack,,Binds flowers and spreaders
 botania,botania:wand_of_the_elven_forest*,Wand of the Elven Forest,item,6,dreamwood twigs and petals,,,,keep,datapack,,
@@ -245,7 +248,7 @@ botania,botania:biscuit_of_totality,Biscuit of Totality,item,3,a cookie in a poo
 botania,botania:phantom_ink,Phantom Ink,item,3,a mana pearl and dye,,,,keep,datapack,,verb: applied: hides a block's face (code)
 botania,botania:cosmetic_*,Cosmetic overrides (31),item,3,petals and mana string,,,,keep,datapack,,"Looks only, attach to accessories"
 botania,botania:manaseer_monocle,Manaseer Monocle,item,4,"managlass, manasteel, gold",,,,keep,datapack,,Shows mana in blocks
-botania,botania:the_spectator,The Spectator,item,3,"iron, an ender eye, amethyst (was emerald)",,,,recipe,datapack,,Finds items in nearby containers
+botania,botania:the_spectator,The Spectator,item,4,"iron, an ender eye, amethyst (was emerald)",,,,recipe,datapack,,Finds items in nearby containers; paced: material-acts-2
 botania,botania:trinket_case*,Trinket Case,item,4,"manasteel, a chest, gold",,,,keep,datapack,,Opens the trinket slots
 botania,botania:ring_of_correction,Ring of Correction,item,4,manasteel and clay,,,,keep,datapack,,Swaps to the right tool
 botania,botania:cirrus_amulet,Cirrus Amulet,item,4,"manasteel, air and autumn runes",,agility,22,keep,datapack,,Double jump
@@ -254,7 +257,7 @@ botania,botania:third_eye,Third Eye,item,6,"mana diamond, ender eye, earth rune"
 botania,botania:hand_of_ender,Hand of Ender,item,4,an ender chest and a mana pearl,,,,keep,datapack,,Opens your ender chest anywhere; pickpocket off
 botania,botania:worldshapers_sextant,Worldshaper's Sextant,item,4,manasteel and twigs,,construction,22,keep,datapack,,Draws circles to build by
 botania,botania:slime_in_a_bottle*,Slime in a Bottle,item,6,"elementium, alfglass, slime ball",,,,keep,datapack,,Slime chunk detector
-botania,botania:extrapolated_bucket,Extrapolated Bucket,item,6,elementium and ender essence,,,,keep,datapack,,Unverified: the jar has no description; in #c:buckets/extrapolating
+botania,botania:extrapolated_bucket,Extrapolated Bucket,item,8,elementium and ender essence,,,,keep,datapack,,Unverified: the jar has no description; in #c:buckets/extrapolating; paced: material-acts-2
 botania,botania:cacophonium,Cacophonium,item,3,copper and a note block,,,,keep,datapack,,
 botania,botania:mana_lens,Mana Lens,item,4,manasteel and glass,,,,keep,datapack,,Lenses shape the carrier's bursts
 botania,botania:velocity_lens,Lens: Velocity,item,4,a mana lens and air rune,,,,keep,datapack,,Changes how a burst carries

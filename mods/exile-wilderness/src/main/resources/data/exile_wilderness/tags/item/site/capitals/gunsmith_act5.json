@@ -1,0 +1,148 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:gun_barrel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:gun_lock",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:gun_stock",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:antigravity_powder_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bayonet_attachment_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:blackpowder_charge_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bloodletting_tip_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:breaching_shell_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:buffer_spring_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:chain_shot_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:clockwork_components",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:enchanted_bullet_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:frozen_jacket_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:gas_vent_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:gun_oil_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:hair_trigger_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:hook_shot_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:incendiary_tip_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:lead_core_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:mechanical_accelerator_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:mechanical_components",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:mechanical_repeater_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:overcharged_powder_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:scattershot_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:scope_attachment_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:seeking_powder_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:simple_mechanical_components",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:singularity_charge_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:soulfire_coin_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:spiral_tip_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:steel_core_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:suppressor_attachment_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:trick_bullet_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:venom_capsule_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:voltaic_core_modifier",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:wind_chamber_modifier",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "_comment": "The amphibians' reagents (#1779), by mods/exile-wilderness/tools/gen_wild_creatures.py. Defaults, open to tuning.",
+  "ingredients": {
+    "salamander_milk": {
+      "items": [
+        "exile_wilderness:salamander_milk"
+      ],
+      "path": [
+        [
+          -0.6,
+          -1.4
+        ],
+        [
+          -1.1,
+          0.3
+        ]
+      ]
+    },
+    "eye_of_newt": {
+      "items": [
+        "exile_wilderness:eye_of_newt"
+      ],
+      "path": [
+        [
+          0.7,
+          1.1
+        ],
+        [
+          0.9,
+          -0.4
+        ]
+      ]
+    },
+    "tree_frog_slime": {
+      "items": [
+        "exile_wilderness:tree_frog_slime"
+      ],
+      "path": [
+        [
+          -0.9,
+          0.8
+        ],
+        [
+          0.2,
+          1.2
+        ]
+      ]
+    }
+  }
+}

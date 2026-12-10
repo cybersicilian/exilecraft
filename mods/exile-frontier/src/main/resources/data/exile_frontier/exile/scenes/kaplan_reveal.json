@@ -1,0 +1,33 @@
+{
+  "_doc": "R reveal of Kaplan (docs/score-and-scenes.md, R; docs/bosses/23-kaplan.md, The call). 80 bpm (a beat is 15 ticks), 17 beats (about 13 s), the clock his theme must keep. Anchored at his feet where he kneels on the King's Bay, z toward the players he turned to face (they come onto bay 0, about 55 to 60 blocks out); blocks, x his right. It hides his size until the pull-out (Ian, 2026-12-04): three tight shots of him kneeling, each framed on him alone against the dark (no player, no deck, no doorway): his fist closed on the haft, his clawed left hand hanging over his raised knee (seen from below, claws against his shin), the mask under the brim (beats 0 to 6). His kneel loop runs from spawn, so these shots meet it at any phase; check them with kaplan_reveal_preview.py --phase. The camera pulls back from the mask down the whole Span, its field of view opening from 0.38 to 1.1, to a low shot from the landing's corner with the players small in front of a giant on one knee (beats 6 to 10). The card stamps on that frame (beat 10); when its freeze lifts he rises to his full height (beat 12, KaplanEntity.RISE_TAIL = 75 ticks before the end) and the view cuts back to the players' eyes as he stands. The sounds play to each viewer, not at his feet: the listener is 50 blocks away by the end. No short form: he wakes once in his life.",
+  "clock": "beats", "bpm": 80,
+  "length": 17,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "track": [
+    {"t": 0,    "pos": [11, 12, 27],        "look": [6.2, 21.5, 13.5], "fov": 0.45},
+    {"t": 2,    "pos": [10.2, 13, 25],      "look": [6.2, 22, 13.5],   "fov": 0.43},
+    {"t": 2,    "pos": [-3, 8.5, 28],       "look": [-4.8, 12.5, 13],  "fov": 0.55, "cut": true},
+    {"t": 4,    "pos": [-3.2, 8.8, 26.4],   "look": [-4.8, 12.6, 13],  "fov": 0.52},
+    {"t": 4,    "pos": [1.5, 15, 24],       "look": [0, 22.2, 10],     "fov": 0.4, "cut": true},
+    {"t": 6,    "pos": [1.2, 15.8, 21.5],   "look": [0, 22.2, 10],     "fov": 0.38},
+    {"t": 6,    "pos": [1.2, 15.8, 21.5],   "look": [0, 22.2, 10],     "fov": 0.38, "cut": true},
+    {"t": 7.6,  "pos": [-5, 10, 38],        "look": [0, 18, 12],       "fov": 0.65},
+    {"t": 10,   "pos": [-15, 2.8, 64],      "look": [4, 10, 22],       "fov": 1.1},
+    {"t": 12,   "pos": [-15, 2.8, 64],      "look": [4, 10, 22],       "fov": 1.1, "cut": true},
+    {"t": 16.5, "pos": [-14.5, 3.4, 64.6],  "look": [3.5, 13, 18],     "fov": 1.14},
+    {"t": 17, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,    "sound": "exile_frontier:entity.kaplan.vent_cough", "source": "hostile", "volume": 0.8, "pitch": 0.6},
+    {"t": 0.3,  "sound": "exile_frontier:entity.kaplan.breath", "source": "hostile", "volume": 0.9, "pitch": 0.45},
+    {"t": 2,    "sound": "exile_frontier:entity.kaplan.grip", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 3,    "sound": "exile_frontier:entity.kaplan.fingers", "source": "hostile", "volume": 0.8, "pitch": 0.5},
+    {"t": 3.4,  "sound": "exile_frontier:entity.kaplan.fingers", "source": "hostile", "volume": 0.7, "pitch": 0.45},
+    {"t": 4,    "sound": "exile_frontier:entity.kaplan.vent", "source": "hostile", "volume": 0.8, "pitch": 0.5},
+    {"t": 6,    "sound": "exile_frontier:entity.kaplan.cage_chain", "source": "hostile", "volume": 1.0, "pitch": 0.5},
+    {"t": 10,   "card": "entity.exile_frontier.kaplan", "under": "entity.exile_frontier.kaplan.epithet", "length": 2.5},
+    {"t": 10,   "sound": "exile_frontier:entity.kaplan.stamp", "source": "hostile", "volume": 0.9, "pitch": 0.5},
+    {"t": 12.1, "sound": "exile_frontier:entity.kaplan.breath", "source": "hostile", "volume": 1.0, "pitch": 0.4},
+    {"t": 16.1, "sound": "exile_frontier:entity.kaplan.plant", "source": "hostile", "volume": 1.0, "pitch": 0.4}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_mushroom/chanterelle",
+  "features": "exile_wilderness:mushroom/chanterelle",
+  "step": "vegetal_decoration"
+}

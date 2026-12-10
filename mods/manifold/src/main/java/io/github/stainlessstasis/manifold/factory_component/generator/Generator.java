@@ -126,6 +126,20 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         tryStartBurning();
     }
 
+    /** Holds what a line replayed elsewhere left in the burner (#2215); the burn under way was the replay's. */
+    public void restoreHeld(@Nullable ResourceLocation itemId, int count) {
+        cancelScheduledTask();
+        burning = false;
+        heldItemId = count > 0 ? itemId : null;
+        heldCount = heldItemId == null ? 0 : Math.min(count, capacityFor(heldItemId));
+        tryStartBurning();
+    }
+
+    /** Stops the burn under way without finishing it, for a line handed elsewhere (#2215). */
+    public void suspend() {
+        cancelScheduledTask();
+    }
+
     public void cancelScheduledTask() {
         if (burnTask != null) {
             burnTask.cancel();

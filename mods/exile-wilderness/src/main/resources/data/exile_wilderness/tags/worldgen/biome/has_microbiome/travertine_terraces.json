@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:is_hill",
+      "required": false
+    },
+    {
+      "id": "#c:is_mountain_slope",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sinkwater_karst",
+      "required": false
+    },
+    {
+      "id": "terralith:yellowstone",
+      "required": false
+    }
+  ]
+}

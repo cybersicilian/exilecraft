@@ -1,0 +1,7 @@
+{
+  "_note": "The joinery (docs/crafting-stations.md): the bench family's room. No table and no workshop recipes; its kinds are the parts the bench ladder (exile/station_ladders/joinery.json) asks to touch a bench: a carpenter's table at tier 2 (#2415), a Create press and deployer at the grand assembly table's tier 4. Read by crafting/tier/StationTiers through WorkshopScanner.room.",
+  "skill": "construction",
+  "skills": ["construction", "engineering"],
+  "heat": false,
+  "max_blocks": 32
+}

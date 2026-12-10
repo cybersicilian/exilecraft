@@ -128,6 +128,7 @@ def wipe(base, letters, old, new, era_new, f):
 
 
 def frames():
+    """(image, milliseconds, era index) per frame; a wipe counts as the era it leaves."""
     base = Image.open(ASSETS / "exilecraft_logo.png").convert("RGBA")
     base = base.resize((WIDTH, round(base.height * WIDTH / base.width)), Image.LANCZOS)
     letters, cracks = masks(base)
@@ -138,19 +139,19 @@ def frames():
         steps = {None: [(0.0, 1500)], "glint": [(k / 10, 90) for k in range(11)] + [(1.0, 500)],
                  "arcs": [(k / 8, 110) for k in range(14)], "pulse": [(k / 10, 120) for k in range(10)]}[effect]
         for t, ms in steps:
-            out.append((compose(base, [paint(base, letters, cracks, era, t, rng)]), ms))
+            out.append((compose(base, [paint(base, letters, cracks, era, t, rng)]), ms, i))
         nxt = ERAS[(i + 1) % len(ERAS)]
         old = paint(base, letters, cracks, era, steps[-1][0], rng)
         new = paint(base, letters, cracks, nxt, 0.0, rng)
         for k in range(1, WIPE_FRAMES + 1):
-            out.append((compose(base, [wipe(base, letters, old, new, nxt, k / (WIPE_FRAMES + 1))]), WIPE_MS))
+            out.append((compose(base, [wipe(base, letters, old, new, nxt, k / (WIPE_FRAMES + 1))]), WIPE_MS, i))
     return out
 
 
 if __name__ == "__main__":
     seq = frames()
-    first, rest = seq[0][0], [f for f, _ in seq[1:]]
+    first, rest = seq[0][0], [f for f, *_ in seq[1:]]
     dest = ASSETS / "exilecraft_logo.apng"
-    first.save(dest, format="PNG", save_all=True, append_images=rest, duration=[ms for _, ms in seq], loop=0,
+    first.save(dest, format="PNG", save_all=True, append_images=rest, duration=[s[1] for s in seq], loop=0,
                disposal=0, blend=0, optimize=True)
-    print(f"wrote {dest.name}: {len(seq)} frames, {sum(ms for _, ms in seq) / 1000:.1f} s, {dest.stat().st_size // 1024} KiB")
+    print(f"wrote {dest.name}: {len(seq)} frames, {sum(s[1] for s in seq) / 1000:.1f} s, {dest.stat().st_size // 1024} KiB")

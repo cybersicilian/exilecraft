@@ -1,0 +1,3 @@
+# Moved from HANDOFF.md Current state, 2026-12-02, twenty-sixth pass
+
+2026-12-02: **Speech bubbles are dark panels with cream words, and Jade's box is at the top left** (Ian: "light text on light background for the caretaker", "the Jade box ... I want it in a different place"). The bubble's paper was drawn in front of its words and covered them within about four blocks; `cue/client/SpeechRenderer` draws the panel itself now, words in front. The pack ships `config/jade/jade.json` (`pack/config/jade`), clear of the compass bar. Compiled, not yet seen in a client (on [#672](https://github.com/cybersicilian/exilecraft/issues/672)'s checklist).

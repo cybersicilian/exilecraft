@@ -312,8 +312,8 @@ row(O, "mechanic:oritech:particle_accelerator_portals", 8, "none", "config", "Ac
 row(O, "mechanic:oritech:augments", "-", "none", "cut", "Player augments", "mechanic", mechanism="datapack",
     replaced_by="celestech implants", notes="All 29 oritech:augment/* definitions removed.")
 row(O, "mechanic:oritech:enchanting", "-", "none", "cut", "Soul enchanting", "mechanic", mechanism="datapack", replaced_by="apotheosis via exile:arcana_bench")
-row(O, "mechanic:oritech:jei_rei", "-", "none", "cut", "JEI and REI plugins", "mechanic", mechanism="none", replaced_by="emi",
-    notes="Never loads: neither JEI nor REI ships (#4). The fork may strip the plugins.")
+row(O, "mechanic:oritech:jei_rei", "-", "none", "cut", "REI plugin", "mechanic", mechanism="none", replaced_by="exile_core:ledger",
+    notes="REI does not ship. The JEI plugin is read for the Ledger's recipe pages (#1758).")
 row(O, "mechanic:oritech:units_and_screens", 7, "none", "hook", "FE, RF/t and machine GUIs", "mechanic", mechanism="fork",
     replaced_by="J and W (#35) on in-world screens (#38)", notes="Fork work from #8.")
 row(O, "mechanic:oritech:pollution", 7, "none", "hook", "Generators and processors pollute", "mechanic", mechanism="core-hook",
@@ -710,7 +710,7 @@ for i in cids:
 for (it, nm, act, ch, gate, rb, notes, sk) in [
     ("mob:celestech:combat_drone", "Combat drone", 9, "keep", "Summoning 65; the drone hangar", "", "A sentry you build and command: Summoning, only while commanded.", "summoning"),
     ("mob:celestech:drone_bolt", "Drone bolt", 9, "keep", "Fired by drones", "", "Projectile.", ""),
-    ("mob:celestech:stellar_alien", "Stellar alien", 9, "hook", "Arrives with star matter", "Exile Core level band 75-85", "Where it spawns is code-side; its level band and drops must match Act 9.", ""),
+    ("mob:celestech:stellar_alien", "Stellar alien", 9, "hook", "Arrives with star matter", "Exile Core level band 750-850", "Where it spawns is code-side; its level band and drops must match Act 9.", ""),
     ("mechanic:celestech:star_power", "Star power", 9, "keep", "Star radar, cannon and star generators", "", "The pack's fusion (materials). Stars wear out (vidaAstros stays true).", "engineering"),
     ("mechanic:celestech:asteroid_mining", "Asteroid mining missions", 8, "hook", "Rocket shipyard and launch platform", "asteroid loot tables in the fork", "Returns only what maps don't drop; the Act 8 source of End and asteroid ores.", "engineering"),
     ("mechanic:celestech:implants", "Implants", 9, "hook", "Implant table, surgery chair", "Exile Core stats, body parts, Curios slots", "The one implant system (audit).", "engineering"),

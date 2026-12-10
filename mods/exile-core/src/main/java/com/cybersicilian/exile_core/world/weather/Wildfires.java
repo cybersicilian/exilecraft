@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -43,14 +43,14 @@ public final class Wildfires {
 
     private static final Map<ResourceKey<Level>, List<Front>> FRONTS = new HashMap<>();
     /** The season where a world stands; Serene Seasons' compat installs the real one. */
-    private static Function<Level, Wildfire.Season> seasons = level -> Wildfire.Season.NONE;
+    private static BiFunction<Level, BlockPos, Wildfire.Season> seasons = (level, pos) -> Wildfire.Season.NONE;
 
     private Wildfires() {}
 
-    public static void installSeasons(Function<Level, Wildfire.Season> s) { seasons = s; }
+    public static void installSeasons(BiFunction<Level, BlockPos, Wildfire.Season> s) { seasons = s; }
 
-    /** The season where {@code level} is, from the seasons compat; {@code NONE} without one. */
-    public static Wildfire.Season season(Level level) { return seasons.apply(level); }
+    /** The season at a place (docs/sky.md § Seasons), from the seasons compat; {@code NONE} without one. */
+    public static Wildfire.Season season(Level level, BlockPos pos) { return seasons.apply(level, pos); }
 
     static long cellKey(BlockPos pos) {
         return WeatherSaved.key(Math.floorDiv(pos.getX(), CELL), Math.floorDiv(pos.getZ(), CELL));
@@ -88,7 +88,7 @@ public final class Wildfires {
     public static boolean tinder(ServerLevel level, BlockPos pos) {
         Biome.ClimateSettings climate = level.getBiome(pos).value().getModifiedClimateSettings();
         return Wildfire.tinder(WeatherTable.rules().wildfire(), ticksSinceRain(level, pos), climate.temperature(),
-                climate.downfall(), seasons.apply(level));
+                climate.downfall(), seasons.apply(level, pos));
     }
 
     /** Lightning struck {@code pos}: on tinder-dry land it starts a wildfire. True when one started. */

@@ -2,7 +2,7 @@
   "entity": "eternalnether:piglin_hunter",
   "kind": "monster",
   "act": 4,
-  "level": 34,
+  "level": 340,
   "habitat": [
     "eternalnether:piglin_manor",
     "minecraft:crimson_forest"

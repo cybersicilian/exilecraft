@@ -1,0 +1,15 @@
+{
+  "handler": "station",
+  "place": "fermentation",
+  "trades": [
+    "brewer"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "brewinandchewin:beer",
+  "fitting": {
+    "station": "brewinandchewin:keg",
+    "sample": "minecraft:wheat",
+    "order": "brewinandchewin:beer"
+  }
+}

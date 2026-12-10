@@ -15,6 +15,8 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
  *       leaves it. A strike near the end of
  *       the sway ({@code |sway| >= }{@value #WOBBLE_AT}) also knocks it one step the way it was swinging, unless the
  *       smith has steady hands.</li>
+ *   <li><b>True</b> (a soft mallet, #2690): between the seat and the first drive, a tap moves the head one step back
+ *       toward straight without driving it or marking it; once it is driven, only the hammer moves it.</li>
  *   <li><b>Lock</b>: the last drive locks the joint; the fit grade comes from how far it leans.</li>
  * </ul>
  * Tilt is in steps, positive leaning to the smith's right. Pure Java, tested here; Exile Tinkers' assembly block runs
@@ -88,6 +90,19 @@ public final class Fitting {
             tilt += sway > 0 ? 1 : -1;
         }
         return new Joint(true, tilt, joint.driven() + 1, joint.drives());
+    }
+
+    /** Whether a soft mallet can true this joint: seated, not yet driven, and leaning. */
+    public static boolean trues(Joint joint) {
+        return joint.seated() && joint.driven() == 0 && joint.tilt() != 0;
+    }
+
+    /** One soft-mallet tap: the seated head one step back toward straight, nothing driven; unchanged when it can't. */
+    public static Joint tap(Joint joint) {
+        if (!trues(joint)) {
+            return joint;
+        }
+        return new Joint(true, joint.tilt() - Integer.signum(joint.tilt()), 0, joint.drives());
     }
 
     /** The fit of a locked joint: straight is a masterwork fit, a grade down per step of lean. */

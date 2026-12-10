@@ -24,10 +24,10 @@ aquamirae,aquamirae:tempest_trident,Tempest Trident,item,-,removed: all gear is 
 aquamirae,aquamirae:jawbreaker,Jawbreaker,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 aquamirae,aquamirae:dreadwake,Dreadwake,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Dreadwake (execute below a threshold); recipe off, out of every loot table"
 aquamirae,aquamirae:rune_of_the_storm,Rune of the Storm,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Storm Rune (stronger in cold biomes); its rune smithing recipe is off; recipe off, out of every loot table"
-aquamirae,aquamirae:salvager_boots,Salvager Boots,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-aquamirae,aquamirae:salvager_helmet,Salvager Helmet,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-aquamirae,aquamirae:salvager_suit,Salvager Suit,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-aquamirae,aquamirae:salvager_waders,Salvager Waders,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+aquamirae,aquamirae:salvager_boots,Salvager Boots,item,-,removed: diving gear,,,,cut,datapack,Tinkers boots with Depth Strider (gear family),"recipe off, out of every loot table"
+aquamirae,aquamirae:salvager_helmet,Salvager Helmet,item,-,removed: diving gear,,,,cut,datapack,Tinkers helmet with Respiration (gear family),"recipe off, out of every loot table"
+aquamirae,aquamirae:salvager_suit,Salvager Suit,item,-,removed: diving gear,,,,cut,datapack,Tinkers armor (gear family),"recipe off, out of every loot table"
+aquamirae,aquamirae:salvager_waders,Salvager Waders,item,-,removed: diving gear,,,,cut,datapack,Tinkers boots with Depth Strider (gear family),"recipe off, out of every loot table"
 aquamirae,aquamirae:fin,Fin,item,3,Ice Maze fish and eels,,,,keep,none,,Tinkers material candidate (#347)
 aquamirae,aquamirae:esca,Esca,item,3,Anglerfish lure; ship stores,,,,keep,none,,light-giving lure: lamps and bubbles
 aquamirae,aquamirae:sharp_bones,Sharp Bones,item,3,Maze creatures,,,,keep,none,,Tinkers material candidate (#347); bone meal
@@ -67,17 +67,17 @@ aquamirae,aquamirae:painting_oxyhelium,Collectible Painting,block,5,the frozen c
 aquamirae,aquamirae:painting_tortured_soul,Collectible Painting,block,5,the frozen chest,,,,keep,none,,"collectible painting: decor 2 (furniture row), a museum piece"
 aquamirae,aquamirae:oxygen_tank,Oxygen Tank,item,0,a name with no item: Aquamirae registers none,,,,hide,none,,translation key only (lang); nothing to obtain
 aquamirae,aquamirae:*_spawn_egg,Aquamirae spawn eggs,item,0,creative only,,,,hide,datapack,,
-aquamirae,mob:aquamirae:golden_moth,Golden Moth,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze arches; level band 20-28,,,,loot,datapack,,drops gold; jar_catchable; bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:scuttler,Scuttler,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze ice; level band 20-28,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:shellback,Shellback,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze shallows; level band 20-28,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:spinefish,Spinefish,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze water; level band 20-28,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:maw,Maw,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze water; level band 20-28,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:abyssal_scyphoid,Abyssal Scyphoid,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:anglerfish,Anglerfish,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:eel,Eel,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): burrows in the maze floor; level band 28-36,,,,loot,datapack,,bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:tortured_soul,Tortured Soul,mob,4,"the Ice Maze (Aquamirae's frozen-ocean biome): pirate shelters; level band 28-36; and the Wreckers, landing at seaside towns (#1172)",,,,loot,datapack,,verb: drops a soul bead (#1237): the key to the Soulsight draught; bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:maze_mother,Maze Mother,miniboss,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36,,,,loot,datapack,,drops abyssal amethyst: the Act 4 maze prize; bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:captain_cornelia,Ghost of Captain Cornelia,boss,5,the Ice Maze (Aquamirae's frozen-ocean biome): called with the Shell Horn near maze water; level band 36-45,,,,loot,datapack,,"drops the Frozen Key, treasure pouches, cobalt and gold coins; bestiary page in Exile Frontier"
+aquamirae,mob:aquamirae:golden_moth,Golden Moth,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze arches; level band 200-280,,,,loot,datapack,,drops gold; jar_catchable; bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:scuttler,Scuttler,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze ice; level band 200-280,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:shellback,Shellback,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze shallows; level band 200-280,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:spinefish,Spinefish,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze water; level band 200-280,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:maw,Maw,mob,3,the Ice Maze (Aquamirae's frozen-ocean biome): maze water; level band 200-280,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:abyssal_scyphoid,Abyssal Scyphoid,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 280-360,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:anglerfish,Anglerfish,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 280-360,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:eel,Eel,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): burrows in the maze floor; level band 280-360,,,,loot,datapack,,bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:tortured_soul,Tortured Soul,mob,4,"the Ice Maze (Aquamirae's frozen-ocean biome): pirate shelters; level band 280-360; and the Wreckers, landing at seaside towns (#1172)",,,,loot,datapack,,verb: drops a soul bead (#1237): the key to the Soulsight draught; bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:maze_mother,Maze Mother,miniboss,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 280-360,,,,loot,datapack,,drops abyssal amethyst: the Act 4 maze prize; bestiary page in Exile Frontier
+aquamirae,mob:aquamirae:captain_cornelia,Ghost of Captain Cornelia,boss,5,the Ice Maze (Aquamirae's frozen-ocean biome): called with the Shell Horn near maze water; level band 360-450,,,,loot,datapack,,"drops the Frozen Key, treasure pouches, cobalt and gold coins; bestiary page in Exile Frontier"
 aquamirae,mechanic:aquamirae:shipbreaker,The Shipbreaker,mechanic,4,"the Ice Maze (Aquamirae's frozen-ocean biome): a roaming leviathan encounter you survive, not a mob you kill",,,,keep,none,,leaves the Ship Graveyard Echo; no bestiary page (it is not an entity)
 aquamirae,structure:aquamirae:pirate_ship,Pirate Ship,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:pirate_outpost,Pirate Outpost,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
@@ -129,17 +129,17 @@ deeperdarker,enchantment:deeperdarker:catalysis,Catalysis,enchantment,-,not in t
 deeperdarker,enchantment:deeperdarker:reverberation,Reverberation,enchantment,-,not in the enchanting tags (they are replace:true lists),,,,cut,datapack,Tinkers modifier (gear family),
 deeperdarker,enchantment:deeperdarker:sculk_smite,Sculk Smite,enchantment,-,not in the enchanting tags (they are replace:true lists),,,,cut,datapack,Tinkers modifier (gear family),
 deeperdarker,enchantment:deeperdarker:volume,Volume,enchantment,-,not in the enchanting tags (they are replace:true lists),,,,cut,datapack,Tinkers modifier (gear family),
-deeperdarker,mob:deeperdarker:sculk_snapper,Sculk Snapper,mob,6,Otherside; tames with a bone; level band 45-55,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sculk_leech,Sculk Leech,mob,6,Otherside sculk; level band 45-55,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sculk_centipede,Sculk Centipede,mob,6,Otherside; level band 45-55,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:shattered,Shattered,mob,6,"Otherside; blind, hunts by sound; level band 45-55",,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:shriek_worm,Shriek Worm,mob,6,Otherside floors; level band 45-55,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sludge,Sludge,mob,6,Otherside; level band 45-55,,,,keep,none,,drops resonarium; bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:angler_fish,Angler Fish,mob,6,Otherside water; level band 45-55,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:anger_pot,Anger Pot,mob,6,ancient temples; level band 45-55,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:fear_pot,Fear Pot,mob,6,ancient temples; level band 45-55,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sorrow_pot,Sorrow Pot,mob,6,ancient temples; level band 45-55,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:stalker,Stalker,miniboss,6,ancient temples; level band 45-55,,,,keep,none,,drops a soul crystal; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sculk_snapper,Sculk Snapper,mob,6,Otherside; tames with a bone; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sculk_leech,Sculk Leech,mob,6,Otherside sculk; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sculk_centipede,Sculk Centipede,mob,6,Otherside; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:shattered,Shattered,mob,6,"Otherside; blind, hunts by sound; level band 450-550",,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:shriek_worm,Shriek Worm,mob,6,Otherside floors; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sludge,Sludge,mob,6,Otherside; level band 450-550,,,,keep,none,,drops resonarium; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:angler_fish,Angler Fish,mob,6,Otherside water; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:anger_pot,Anger Pot,mob,6,ancient temples; level band 450-550,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:fear_pot,Fear Pot,mob,6,ancient temples; level band 450-550,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sorrow_pot,Sorrow Pot,mob,6,ancient temples; level band 450-550,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:stalker,Stalker,miniboss,6,ancient temples; level band 450-550,,,,keep,none,,drops a soul crystal; bestiary page in Exile Frontier
 deeperdarker,dimension:deeperdarker:otherside,The Otherside,dimension,6,"the Otherside: the Ancient City portal lit with the Heart of the Deep, the Warden's drop (Act 6)",,,,keep,none,,"The Warden's realm (#328). Small, not a pillar: the Reaches stay the big dimensions"
 deeperdarker,structure:deeperdarker:ancient_temple,Ancient Temple,structure,6,the Otherside,,,,loot,datapack,,
 deeperdarker,loot:deeperdarker:*,Deeper and Darker chests and drops,loot,6,the Otherside,,,,loot,datapack,,"diamond gear and templates out (Act 6 materials in their place), enchantments stripped"
@@ -230,13 +230,13 @@ alexscaves,alexscaves:sweetish_fish_yellow,Yellow Sweetish Fish,item,5,cooked at
 alexscaves,alexscaves:gelatin_yellow,Yellow Gelatin,item,5,cooked at the kitchen,exile:kitchen,cooking,30,keep,none,,food row (exile_core foods/alexscaves.json); food family to review
 alexscaves,alexscaves:sweetish_fish_pink,Pink Sweetish Fish,item,5,cooked at the kitchen,exile:kitchen,cooking,30,keep,none,,food row (exile_core foods/alexscaves.json); food family to review
 alexscaves,alexscaves:gelatin_pink,Pink Gelatin,item,5,cooked at the kitchen,exile:kitchen,cooking,30,keep,none,,food row (exile_core foods/alexscaves.json); food family to review
-alexscaves,mob:alexscaves:trilocaris,Trilocaris,mob,2,the Primordial Caves: cave water; level band 12-20,,,,keep,none,,tail: food; Systema Trilocaris primordialis (bestiary request)
-alexscaves,mob:alexscaves:subterranodon,Subterranodon,mob,2,the Primordial Caves: cave air; level band 12-20,,,,keep,none,,tameable flying mount; Systema Subterranodon volans (bestiary request)
-alexscaves,mob:alexscaves:vallumraptor,Vallumraptor,mob,2,the Primordial Caves: packs; level band 12-20,,,,keep,none,,"verb: tamed: hatched from its egg, a raptor pack that fights for you; tameable; Systema Vallumraptor velox (bestiary request)"
-alexscaves,mob:alexscaves:grottoceratops,Grottoceratops,mob,2,the Primordial Caves: herds; level band 12-20,,,,keep,none,,tough hide; tameable; Systema Grottoceratops speluncae (bestiary request)
-alexscaves,mob:alexscaves:relicheirus,Relicheirus,mob,2,the Primordial Caves: pewen groves; level band 12-20,,,,keep,none,,fells trees when fed soup; Systema Relicheirus falcatus (bestiary request)
-alexscaves,mob:alexscaves:tremorsaurus,Tremorsaurus,mob,2,the Primordial Caves: the caves' apex predator; level band 12-20,,,,keep,none,,tameable mount; Systema Tremorsaurus rex (bestiary request)
-alexscaves,mob:alexscaves:atlatitan,Atlatitan,mob,4,the Primordial Caves: only after the Luxtructosaurus falls (Act 4); level band 28-36,,,,keep,none,,a temporary mount on serene salad; Systema Atlatitan aeternus (bestiary request)
+alexscaves,mob:alexscaves:trilocaris,Trilocaris,mob,2,the Primordial Caves: cave water; level band 120-200,,,,keep,none,,tail: food; Systema Trilocaris primordialis (bestiary request)
+alexscaves,mob:alexscaves:subterranodon,Subterranodon,mob,2,the Primordial Caves: cave air; level band 120-200,,,,keep,none,,tameable flying mount; Systema Subterranodon volans (bestiary request)
+alexscaves,mob:alexscaves:vallumraptor,Vallumraptor,mob,2,the Primordial Caves: packs; level band 120-200,,,,keep,none,,"verb: tamed: hatched from its egg, a raptor pack that fights for you; tameable; Systema Vallumraptor velox (bestiary request)"
+alexscaves,mob:alexscaves:grottoceratops,Grottoceratops,mob,2,the Primordial Caves: herds; level band 120-200,,,,keep,none,,tough hide; tameable; Systema Grottoceratops speluncae (bestiary request)
+alexscaves,mob:alexscaves:relicheirus,Relicheirus,mob,2,the Primordial Caves: pewen groves; level band 120-200,,,,keep,none,,fells trees when fed soup; Systema Relicheirus falcatus (bestiary request)
+alexscaves,mob:alexscaves:tremorsaurus,Tremorsaurus,mob,2,the Primordial Caves: the caves' apex predator; level band 120-200,,,,keep,none,,tameable mount; Systema Tremorsaurus rex (bestiary request)
+alexscaves,mob:alexscaves:atlatitan,Atlatitan,mob,4,the Primordial Caves: only after the Luxtructosaurus falls (Act 4); level band 280-360,,,,keep,none,,a temporary mount on serene salad; Systema Atlatitan aeternus (bestiary request)
 alexscaves,alexscaves:raw_scarlet_neodymium,Raw Scarlet Neodymium,item,3,scarlet neodymium crystals; Teletors,,mining,15,keep,none,,neodymium's role: polarity (attract)
 alexscaves,alexscaves:raw_azure_neodymium,Raw Azure Neodymium,item,3,azure neodymium crystals; Teletors,,mining,15,keep,none,,neodymium's role: polarity (repel)
 alexscaves,alexscaves:scarlet_neodymium_ingot,Scarlet Neodymium Ingot,item,3,three raw scarlet neodymium and three iron,exile:forge,smithing,15,keep,none,,magnets; Tinkers material candidate (Seeking)
@@ -348,42 +348,42 @@ alexscaves,biome:alexscaves:toxic_caves,Toxic Caves,biome,5,Under any ring: cave
 alexscaves,mechanic:alexscaves:cave_biome_placement,Cave biome placement,mechanic,2,"alexscaves_biome_generation defaults kept: under the terrain, ring-agnostic like the Ice Maze",,,,keep,none,,"check against Tectonic, Terralith and Lithostitched in a test world (#574)"
 alexscaves,mechanic:alexscaves:nuke,Nuclear explosions,mechanic,8,"the nuclear bomb, Nucleepers, a critical nuclear furnace",,,,config,config,,nuke_max_block_explosion_resistance = 0: no blocks break; damage and Irradiated stay
 alexscaves,mechanic:alexscaves:tremorzilla_beam,Tremorzilla's beam,mechanic,8,a tamed or angered Tremorzilla,,,,config,config,,tremorzilla_beam_breaks_blocks = false
-alexscaves,mechanic:alexscaves:irradiated,Irradiated,mechanic,8,"uranium, waste, nukes, radgill",,,,hook,core-hook,Exile Core radiation hazard (late-tech #?: one radiation effect),"AC's Irradiated should be the effect Core's radiation hazard applies, so the pack has one radiation status; #1169"
-alexscaves,mechanic:alexscaves:edible_terrain,Eating candy blocks,mechanic,5,the Candy Cavity's blocks are eaten in place,,,,hook,core-hook,Exile Core food table (food family),block bites bypass the item food table; Core should read foods/alexscaves.json for them; #1528
+alexscaves,mechanic:alexscaves:irradiated,Irradiated,mechanic,8,"uranium, waste, nukes, radgill",,,,hook,core-hook,Exile Core radiation hazard (late-tech #?: one radiation effect),"AC's Irradiated should be the effect Core's radiation hazard applies, so the pack has one radiation status; #1169; Tracked: #2524. (one radiation status from the hazard system)"
+alexscaves,mechanic:alexscaves:edible_terrain,Eating candy blocks,mechanic,5,the Candy Cavity's blocks are eaten in place,,,,keep,core-hook,Exile Core food table (food family),"block bites bypass the item food table; Core should read foods/alexscaves.json for them; Built (food/FoodBites: each bite of a placed dinosaur chop feeds a quarter of the chop from the food table, mixin/DinosaurChopBiteMixin); flipped from hook (#2647)"
 alexscaves,mechanic:alexscaves:sugar_rush,Sugar Rush,mechanic,5,candy,,,,config,config,,sugar_rush_slows_time = false: it changed the server tick rate near the player
 alexscaves,mechanic:alexscaves:cabin_map_trades,Cabin maps from cartographers and wandering traders,mechanic,-,emerald trades,,,,cut,config,mineshaft chest cabin maps (kept),cartographers_sell_cabin_maps and wandering_traders_sell_cabin_maps false
 alexscaves,enchantment:alexscaves:*,Alex's Caves enchantments (60),enchantment,-,their gear is cut; out of loot by config,,,,cut,config,Tinkers modifiers (gear family),enchantments_in_loot = false; the vanilla family's replace:true enchanting tags leave them out
 alexscaves,loot:alexscaves:*,"Alex's Caves chests, drops and barters",loot,2,per table: the cave's act,,,,loot,datapack,,"gear out (act materials in its place), XP and the Compendium out, enchantments stripped"
 alexscaves,biome:alexscaves:forlorn_hollows,Forlorn Hollows,biome,6,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays pure darkness, shadow silk; its chests and mobs drop Act 6 materials (gen_loot rules)"
 alexscaves,mob:alexscaves:luxtructosaurus,Luxtructosaurus,mob,2,Primordial Caves' volcano,,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
-alexscaves,mob:alexscaves:teletor,Teletor,mob,3,the Magnetic Caves: magnetic caves; level band 20-28,,,,keep,none,,drops neodymium and telecores; Systema Teletor magneticus (bestiary request)
-alexscaves,mob:alexscaves:ferrouslime,Ferrouslime,mob,3,the Magnetic Caves: magnetic caves; level band 20-28,,,,keep,none,,ferrouslime balls; Systema Ferrogelus magneticus (bestiary request)
-alexscaves,mob:alexscaves:notor,Notor,mob,3,the Magnetic Caves: magnetic caves; level band 20-28,,,,keep,none,,Notor gizmos; Systema Notor volitans (bestiary request)
-alexscaves,mob:alexscaves:boundroid,Boundroid,mob,3,the Magnetic Caves: magnetic caves; level band 20-28,,,,keep,none,,heavyweights; Systema Ferrobotus catenatus (bestiary request)
-alexscaves,mob:alexscaves:magnetron,Magnetron,miniboss,3,the Magnetic Caves: builds a body from nearby metal; level band 20-28,,,,loot,datapack,,30-100 HP; drops the heart of iron; Systema Magnetronus ferrivorus (bestiary request); for the bosses family (docs/bosses/): epic and fair plan wanted
-alexscaves,mob:alexscaves:lanternfish,Lanternfish,mob,4,"the Abyssal Chasm, under deep ocean: chasm water; level band 28-36",,,,keep,none,,food; Systema Myctophum lucernum (bestiary request)
-alexscaves,mob:alexscaves:tripodfish,Tripodfish,mob,4,"the Abyssal Chasm, under deep ocean: chasm floor; level band 28-36",,,,keep,none,,food; Systema Bathypterois tripodis (bestiary request)
-alexscaves,mob:alexscaves:sea_pig,Sea Pig,mob,4,"the Abyssal Chasm, under deep ocean: chasm floor; level band 28-36",,,,loot,datapack,,digests muck into pearls and marine snow; Systema Scotoplanes porcellus (bestiary request)
-alexscaves,mob:alexscaves:gossamer_worm,Gossamer Worm,mob,4,"the Abyssal Chasm, under deep ocean: chasm water; level band 28-36",,,,keep,none,,bioluminescence; Systema Bioluminaria gossamera (bestiary request)
-alexscaves,mob:alexscaves:mine_guardian,Mine Guardian,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 28-36",,,,keep,none,,explodes; depth charges; Systema Minaguardia abyssalis (bestiary request)
-alexscaves,mob:alexscaves:deep_one,Deep One,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 28-36",,,,loot,datapack,,barters (Trade): its table is held to Act 4; Systema Bathyanthropus abyssalis (bestiary request)
-alexscaves,mob:alexscaves:deep_one_knight,Deep One Knight,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 28-36",,,,loot,datapack,,barters; gear out of its table; Systema Bathyanthropus eques (bestiary request)
-alexscaves,mob:alexscaves:deep_one_mage,Deep One Mage,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 28-36",,,,loot,datapack,,barters; XP and gear out of its table; Systema Bathyanthropus magus (bestiary request)
+alexscaves,mob:alexscaves:teletor,Teletor,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,drops neodymium and telecores; Systema Teletor magneticus (bestiary request)
+alexscaves,mob:alexscaves:ferrouslime,Ferrouslime,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,ferrouslime balls; Systema Ferrogelus magneticus (bestiary request)
+alexscaves,mob:alexscaves:notor,Notor,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,Notor gizmos; Systema Notor volitans (bestiary request)
+alexscaves,mob:alexscaves:boundroid,Boundroid,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,heavyweights; Systema Ferrobotus catenatus (bestiary request)
+alexscaves,mob:alexscaves:magnetron,Magnetron,miniboss,3,the Magnetic Caves: builds a body from nearby metal; level band 200-280,,,,loot,datapack,,30-100 HP; drops the heart of iron; Systema Magnetronus ferrivorus (bestiary request); for the bosses family (docs/bosses/): epic and fair plan wanted
+alexscaves,mob:alexscaves:lanternfish,Lanternfish,mob,4,"the Abyssal Chasm, under deep ocean: chasm water; level band 280-360",,,,keep,none,,food; Systema Myctophum lucernum (bestiary request)
+alexscaves,mob:alexscaves:tripodfish,Tripodfish,mob,4,"the Abyssal Chasm, under deep ocean: chasm floor; level band 280-360",,,,keep,none,,food; Systema Bathypterois tripodis (bestiary request)
+alexscaves,mob:alexscaves:sea_pig,Sea Pig,mob,4,"the Abyssal Chasm, under deep ocean: chasm floor; level band 280-360",,,,loot,datapack,,digests muck into pearls and marine snow; Systema Scotoplanes porcellus (bestiary request)
+alexscaves,mob:alexscaves:gossamer_worm,Gossamer Worm,mob,4,"the Abyssal Chasm, under deep ocean: chasm water; level band 280-360",,,,keep,none,,bioluminescence; Systema Bioluminaria gossamera (bestiary request)
+alexscaves,mob:alexscaves:mine_guardian,Mine Guardian,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 280-360",,,,keep,none,,explodes; depth charges; Systema Minaguardia abyssalis (bestiary request)
+alexscaves,mob:alexscaves:deep_one,Deep One,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 280-360",,,,loot,datapack,,barters (Trade): its table is held to Act 4; Systema Bathyanthropus abyssalis (bestiary request)
+alexscaves,mob:alexscaves:deep_one_knight,Deep One Knight,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 280-360",,,,loot,datapack,,barters; gear out of its table; Systema Bathyanthropus eques (bestiary request)
+alexscaves,mob:alexscaves:deep_one_mage,Deep One Mage,mob,4,"the Abyssal Chasm, under deep ocean: abyssal ruins; level band 280-360",,,,loot,datapack,,barters; XP and gear out of its table; Systema Bathyanthropus magus (bestiary request)
 alexscaves,mob:alexscaves:hullbreaker,Hullbreaker,mob,4,Abyssal Chasm,,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
-alexscaves,mob:alexscaves:gingerbread_man,Gingerbread Man,mob,5,the Candy Cavity: gingerbread towns; level band 36-45,,,,keep,none,,crumbs; stash items in gingerbarrels; Systema Zingiberanthropus glacitus (bestiary request)
-alexscaves,mob:alexscaves:caniac,Caniac,mob,5,the Candy Cavity: candy cavity; level band 36-45,,,,loot,datapack,,candy canes; Systema Caniacus saccharinus (bestiary request)
-alexscaves,mob:alexscaves:candicorn,Candicorn,mob,5,the Candy Cavity: candy cavity; level band 36-45,,,,keep,none,,sweet puffs; rideable; Systema Saccharicornis candidus (bestiary request)
-alexscaves,mob:alexscaves:caramel_cube,Caramel Cube,mob,5,the Candy Cavity: candy cavity; level band 36-45,,,,keep,none,,caramel; Systema Caramellum cubicum (bestiary request)
-alexscaves,mob:alexscaves:gumbeeper,Gumbeeper,mob,5,the Candy Cavity: candy cavity; level band 36-45,,,,keep,none,,explodes into gumballs; Systema Gummicreepus displodens (bestiary request)
-alexscaves,mob:alexscaves:gummy_bear,Gummy Bear,mob,5,the Candy Cavity: candy cavity; level band 36-45,,,,keep,none,,gelatin; Systema Gummiursus gelatinus (bestiary request)
-alexscaves,mob:alexscaves:sweetish_fish,Sweetish Fish,mob,5,the Candy Cavity: soda lakes; level band 36-45,,,,keep,none,,food; Systema Dulcipiscis gelatinus (bestiary request)
-alexscaves,mob:alexscaves:licowitch,Licowitch,mob,5,the Candy Cavity: licowitch towers; level band 36-45,,,,loot,datapack,,radiant essence; Systema Glycyrrhiza venefica (bestiary request)
-alexscaves,mob:alexscaves:gum_worm,Gum Worm,miniboss,5,the Candy Cavity: burrows through cake; a gobthumper calls it; level band 36-45,,,,loot,datapack,,150 HP; drops the sweet tooth; Systema Gummivermis colossus (bestiary request); for the bosses family (docs/bosses/): epic and fair plan wanted
-alexscaves,mob:alexscaves:gloomoth,Gloomoth,mob,6,the Forlorn Hollows: the hollows' lights; level band 45-55,,,,keep,none,,moth dust; jar_catchable candidate (bug collecting); Systema Tenebrolepis gloomi (bestiary request)
-alexscaves,mob:alexscaves:vesper,Vesper,mob,6,the Forlorn Hollows: the hollows' ceilings; level band 45-55,,,,keep,none,,guano and wings; Systema Vespertilio umbrarum (bestiary request)
-alexscaves,mob:alexscaves:corrodent,Corrodent,mob,6,the Forlorn Hollows: burrows; level band 45-55,,,,keep,none,,corrodent teeth; Systema Corrodens subterraneus (bestiary request)
-alexscaves,mob:alexscaves:underzealot,Underzealot,mob,6,the Forlorn Hollows: forlorn ruins; level band 45-55,,,,loot,datapack,,turns Vespers into Forsaken by ritual; Systema Zelotes subterraneus (bestiary request)
-alexscaves,mob:alexscaves:watcher,Watcher,mob,6,the Forlorn Hollows: forlorn canyons; level band 45-55,,,,keep,none,,takes the camera (possession); occult gems; Systema Spectator occultus (bestiary request)
+alexscaves,mob:alexscaves:gingerbread_man,Gingerbread Man,mob,5,the Candy Cavity: gingerbread towns; level band 360-450,,,,keep,none,,crumbs; stash items in gingerbarrels; Systema Zingiberanthropus glacitus (bestiary request)
+alexscaves,mob:alexscaves:caniac,Caniac,mob,5,the Candy Cavity: candy cavity; level band 360-450,,,,loot,datapack,,candy canes; Systema Caniacus saccharinus (bestiary request)
+alexscaves,mob:alexscaves:candicorn,Candicorn,mob,5,the Candy Cavity: candy cavity; level band 360-450,,,,keep,none,,sweet puffs; rideable; Systema Saccharicornis candidus (bestiary request)
+alexscaves,mob:alexscaves:caramel_cube,Caramel Cube,mob,5,the Candy Cavity: candy cavity; level band 360-450,,,,keep,none,,caramel; Systema Caramellum cubicum (bestiary request)
+alexscaves,mob:alexscaves:gumbeeper,Gumbeeper,mob,5,the Candy Cavity: candy cavity; level band 360-450,,,,keep,none,,explodes into gumballs; Systema Gummicreepus displodens (bestiary request)
+alexscaves,mob:alexscaves:gummy_bear,Gummy Bear,mob,5,the Candy Cavity: candy cavity; level band 360-450,,,,keep,none,,gelatin; Systema Gummiursus gelatinus (bestiary request)
+alexscaves,mob:alexscaves:sweetish_fish,Sweetish Fish,mob,5,the Candy Cavity: soda lakes; level band 360-450,,,,keep,none,,food; Systema Dulcipiscis gelatinus (bestiary request)
+alexscaves,mob:alexscaves:licowitch,Licowitch,mob,5,the Candy Cavity: licowitch towers; level band 360-450,,,,loot,datapack,,radiant essence; Systema Glycyrrhiza venefica (bestiary request)
+alexscaves,mob:alexscaves:gum_worm,Gum Worm,miniboss,5,the Candy Cavity: burrows through cake; a gobthumper calls it; level band 360-450,,,,loot,datapack,,150 HP; drops the sweet tooth; Systema Gummivermis colossus (bestiary request); for the bosses family (docs/bosses/): epic and fair plan wanted
+alexscaves,mob:alexscaves:gloomoth,Gloomoth,mob,6,the Forlorn Hollows: the hollows' lights; level band 450-550,,,,keep,none,,moth dust; jar_catchable candidate (bug collecting); Systema Tenebrolepis gloomi (bestiary request)
+alexscaves,mob:alexscaves:vesper,Vesper,mob,6,the Forlorn Hollows: the hollows' ceilings; level band 450-550,,,,keep,none,,guano and wings; Systema Vespertilio umbrarum (bestiary request)
+alexscaves,mob:alexscaves:corrodent,Corrodent,mob,6,the Forlorn Hollows: burrows; level band 450-550,,,,keep,none,,corrodent teeth; Systema Corrodens subterraneus (bestiary request)
+alexscaves,mob:alexscaves:underzealot,Underzealot,mob,6,the Forlorn Hollows: forlorn ruins; level band 450-550,,,,loot,datapack,,turns Vespers into Forsaken by ritual; Systema Zelotes subterraneus (bestiary request)
+alexscaves,mob:alexscaves:watcher,Watcher,mob,6,the Forlorn Hollows: forlorn canyons; level band 450-550,,,,keep,none,,takes the camera (possession); occult gems; Systema Spectator occultus (bestiary request)
 alexscaves,mob:alexscaves:tremorzilla,Tremorzilla,mob,5,"Toxic Caves: hatched from an egg and tamed, its beam breaks no blocks",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
 alexscaves,structure:alexscaves:dino_bowl,Dino Bowl,structure,2,the Primordial Caves,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:volcano,Volcano,structure,2,the Primordial Caves,,,,keep,none,,the Luxtructosaurus wakes here (Act 4)
@@ -400,11 +400,11 @@ alexscaves,structure:alexscaves:forlorn_bridge,Forlorn Bridge,structure,6,the Fo
 alexscaves,structure:alexscaves:forlorn_canyon,Forlorn Canyon,structure,6,the Forlorn Hollows,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:acid_pit,Acid Pit,structure,8,the Toxic Caves,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,mob:alexscaves:forsaken,Forsaken,mob,6,"Forlorn Hollows, called with the ominous catalyst",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
-alexscaves,mob:alexscaves:nucleeper,Nucleeper,mob,8,the Toxic Caves: toxic caves; level band 65-75,,,,keep,none,,fissile cores; a radioactive blast (no block damage: config); Systema Nucleocreeperus fissilis (bestiary request)
-alexscaves,mob:alexscaves:raycat,Raycat,mob,8,the Toxic Caves: toxic caves; level band 65-75,,,,keep,none,,tameable; Systema Felis radians (bestiary request)
-alexscaves,mob:alexscaves:gammaroach,Gammaroach,mob,8,the Toxic Caves: toxic caves; level band 65-75,,,,keep,none,,toxic paste; Systema Blatta gammaradians (bestiary request)
-alexscaves,mob:alexscaves:radgill,Radgill,mob,8,the Toxic Caves: acid pools; level band 65-75,,,,keep,none,,food; Systema Radiobranchus viridis (bestiary request)
-alexscaves,mob:alexscaves:brainiac,Brainiac,mob,8,the Toxic Caves: toxic ruins; level band 65-75,,,,keep,none,,charred remnants; throws waste drums; Systema Encephalomys mutatus (bestiary request)
+alexscaves,mob:alexscaves:nucleeper,Nucleeper,mob,8,the Toxic Caves: toxic caves; level band 650-750,,,,keep,none,,fissile cores; a radioactive blast (no block damage: config); Systema Nucleocreeperus fissilis (bestiary request)
+alexscaves,mob:alexscaves:raycat,Raycat,mob,8,the Toxic Caves: toxic caves; level band 650-750,,,,keep,none,,tameable; Systema Felis radians (bestiary request)
+alexscaves,mob:alexscaves:gammaroach,Gammaroach,mob,8,the Toxic Caves: toxic caves; level band 650-750,,,,keep,none,,toxic paste; Systema Blatta gammaradians (bestiary request)
+alexscaves,mob:alexscaves:radgill,Radgill,mob,8,the Toxic Caves: acid pools; level band 650-750,,,,keep,none,,food; Systema Radiobranchus viridis (bestiary request)
+alexscaves,mob:alexscaves:brainiac,Brainiac,mob,8,the Toxic Caves: toxic ruins; level band 650-750,,,,keep,none,,charred remnants; throws waste drums; Systema Encephalomys mutatus (bestiary request)
 alexscaves,alexscaves:primitive_club,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Stun (dazes on a heavy hit); recipe off, out of every loot table"
 alexscaves,alexscaves:limestone_spear,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:extinction_spear,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Extinction (fang strikes from the ground); recipe off, out of every loot table"
@@ -454,7 +454,7 @@ alexscaves,alexscaves:galena_gauntlet,Galena Gauntlet,item,-,removed: all gear i
 alexscaves,alexscaves:resistor_shield,Resistor Shield,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Polarity pulse (heart of iron); recipe off, out of every loot table"
 alexscaves,alexscaves:seeking_arrow,Seeking Arrow,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers arrow modifier idea: Seeking (scarlet neodymium); recipe off, out of every loot table"
 alexscaves,alexscaves:polarity_armor_trim_smithing_template,Polarity Armor Trim Smithing Template,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"armour trims go with vanilla armour; recipe off, out of every loot table"
-alexscaves,alexscaves:diving_*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Create's copper diving gear does the job (create:copper_diving_helmet),"Create's copper diving gear does the job (create:copper_diving_helmet); recipe off, out of every loot table"
+alexscaves,alexscaves:diving_*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers armor with Respiration and Depth Strider (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:ortholance*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Wave charge; recipe off, out of every loot table"
 alexscaves,alexscaves:sea_staff*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Iron's Spells' water school (magic family),"Iron's Spells' water school (magic family); recipe off, out of every loot table"
 alexscaves,alexscaves:magic_conch,Magic Conch,item,-,removed: all gear is Tinkers,,,,cut,datapack,Iron's Spells summoning (magic family),"Iron's Spells summoning (magic family); recipe off, out of every loot table"
@@ -473,10 +473,10 @@ alexscaves,alexscaves:gingerbread_boots,Gingerbread Boots,item,-,removed: all ge
 alexscaves,alexscaves:rainbounce_boots,Rainbounce Boots,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Rainbounce (bounce instead of fall damage); recipe off, out of every loot table"
 alexscaves,alexscaves:hood_of_darkness,Hood of Darkness,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armour modifier idea: Shadow flight (pure darkness); recipe off, out of every loot table"
 alexscaves,alexscaves:cloak_of_darkness,Cloak of Darkness,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
-alexscaves,alexscaves:diving_helmet,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-alexscaves,alexscaves:diving_chestplate,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-alexscaves,alexscaves:diving_leggings,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
-alexscaves,alexscaves:diving_boots,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_helmet,,item,-,removed: diving gear,,,,cut,datapack,Tinkers helmet with Respiration (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_chestplate,,item,-,removed: diving gear,,,,cut,datapack,Tinkers armor (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_leggings,,item,-,removed: diving gear,,,,cut,datapack,Tinkers armor (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_boots,,item,-,removed: diving gear,,,,cut,datapack,Tinkers boots with Depth Strider (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:hazmat_mask,Hazmat Mask,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers lead lining (Exile Core radiation hazard); recipe off, out of every loot table"
 alexscaves,alexscaves:hazmat_chestplate,Hazmat Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:hazmat_leggings,Hazmat Leggings,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"

@@ -1,7 +1,7 @@
 {
   "entity": "alexscaves:hullbreaker",
   "kind": "boss",
-  "act": 5,
+  "act": 4,
   "habitat": [
     "alexscaves:abyssal_chasm"
   ],

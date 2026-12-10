@@ -24,10 +24,17 @@ public final class SkyLayer {
         NeoForge.EVENT_BUS.addListener(WelkinCommands::register);
         // Thunderheads over the cloud sea (#1608): the Welkin's own weather, which the overworld-only engine never makes.
         WelkinSky.register();
+        // Rain starting and stopping over a player, for the client's rainbow and wet ground (#1784).
+        RainSync.init();
+        modBus.addListener(RainSync::register);
+        // The weather the cloud sea shows from above: the Welkin's thunderheads and the overworld's storms underneath.
+        SeaStorms.init();
+        modBus.addListener(SeaStorms::register);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             SkyCrossing.onServerStopped();
             SkyWiring.onServerStopped();
             WelkinSky.reset();
+            CloudLine.reset();
         });
     }
 
@@ -37,6 +44,9 @@ public final class SkyLayer {
         }
         if (level.dimension() == Level.OVERWORLD) {
             SkyWiring.installOverworld(level);
+            if (SkyWiring.config().on()) {
+                CloudLine.install(level); // the snow line is the cloud line (#1888)
+            }
         } else if (Welkin.is(level)) {
             SkyWiring.installWelkin(level);
         }

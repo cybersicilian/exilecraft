@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sealed=false": {
+      "model": "exile_core:block/pickling_crock_open"
+    },
+    "sealed=true": {
+      "model": "exile_core:block/pickling_crock_sealed"
+    }
+  }
+}

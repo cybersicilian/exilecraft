@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -79,7 +80,7 @@ public final class Discoveries extends SavedData {
         boolean first = !d.firsts.contains(key);
         if (first) {
             CompoundTag e = new CompoundTag();
-            e.putString("by", player.getGameProfile().getName());
+            e.putString("by", Characters.name(player));
             e.putUUID("uuid", player.getUUID());
             e.putLong("day", server.overworld().getDayTime() / 24000L);
             d.firsts.put(key, e);
@@ -93,7 +94,7 @@ public final class Discoveries extends SavedData {
                 kind, first ? " first on the server" : "", Math.round(xp));
         String by = d.firsts.getCompound(key).getString("by");
         Component line = label.copy();
-        String in = kind.equals("region") ? null : LandmarkDiscovery.regionOf(player, at);
+        String in = PlaceDiscovery.area(kind) ? null : LandmarkDiscovery.regionOf(player, at);
         if (in != null) { // places nest: a landmark, village, peak or river lies in a region
             line = Component.translatable("exile_wilderness.place_in", label, in);
         }
@@ -111,7 +112,8 @@ public final class Discoveries extends SavedData {
             int border = RingInstaller.borderRadius() > 0 ? RingInstaller.borderRadius() : 10000;
             unit = rule.unit(g.regions().cells(), border);
         }
-        int ring = player.level() == player.server.overworld() ? g.regions().cells().ringOf(g.regions().cells().cellAt(at.getX(), at.getZ())) : 0;
+        int ring = player.level() == player.server.overworld()
+                ? DiscoveryXp.ring(g.regions().cells(), at.getX(), at.getZ()) : rule.offMapRing();
         return rule.xp(unit, kind, ring, first);
     }
 }

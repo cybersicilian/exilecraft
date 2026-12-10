@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SXS",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "X": {
+      "tag": "c:ingots/thorium"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_fuel_th232",
+    "count": 1
+  }
+}

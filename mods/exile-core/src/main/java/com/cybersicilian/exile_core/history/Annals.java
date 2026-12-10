@@ -26,6 +26,9 @@ public final class Annals implements INBTSerializable<CompoundTag> {
     /** True the first time, when it isn't known already. */
     boolean glimpse(long id) { return !known.contains(id) && glimpsed.add(id); }
 
+    /** How many entries are known, so a change can be noticed without walking the Chronicle. */
+    int knownCount() { return known.size(); }
+
     boolean full() { return known.size() + glimpsed.size() > PRUNE_AT; }
 
     void keep(LongSet ids) {

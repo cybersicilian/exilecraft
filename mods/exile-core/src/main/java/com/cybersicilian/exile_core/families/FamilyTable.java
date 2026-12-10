@@ -17,8 +17,8 @@ import net.neoforged.fml.ModList;
 
 /**
  * Checks declared members against the actual loaded item registry and its resolved tags. Members and tags of mods that
- * aren't loaded are skipped (#343, #546), so Core's own GameTest run checks only what it loads; `c:` tags are always
- * checked, and a loaded mod's missing item or tag is still a gap.
+ * aren't loaded are skipped (#343, #546), so Core's own GameTest run checks only what it loads; so is a member whose
+ * {@code "requires"} mod isn't loaded. `c:` tags are always checked, and a loaded mod's missing item or tag is still a gap.
  */
 public final class FamilyTable extends SimpleJsonResourceReloadListener {
     public static final FamilyTable INSTANCE = new FamilyTable();
@@ -51,9 +51,11 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
                 if (root.get("version").getAsInt() != 1) throw new IllegalArgumentException("unknown version");
                 for (var family : root.getAsJsonObject("families").entrySet()) {
                     JsonObject spec = family.getValue().getAsJsonObject();
+                    if (!spec.has("variants")) continue;
                     for (var variant : spec.getAsJsonObject("variants").entrySet()) {
                         String prefix = family.getKey() + "/" + variant.getKey();
                         JsonObject members = variant.getValue().getAsJsonObject().getAsJsonObject("members");
+                        if (members == null) continue; // a variant cut whole
                         // Inventory completeness is checked by tools/pack-audit; an
                         // unlisted member has no namespace to check at runtime.
                         for (var member : members.entrySet()) {
@@ -67,9 +69,16 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
         });
     }
 
+    /**
+     * A member that names an item is checked; one that is cut, open on an issue, or proved by a data file, recipe or
+     * repository file (tools/pack-audit/check.py checks those offline) has nothing to check in the registry.
+     */
     void checkMember(List<String> gaps, String prefix, JsonObject member) {
+        if (!member.has("item")) return;
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
         if (!present(id)) return; // its mod isn't here
+        // ours, but only made with another mod (a Dynamic Trees seed whose family is only_if_loaded it, #1764)
+        if (member.has("requires") && !ModList.get().isLoaded(member.get("requires").getAsString())) return;
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             gaps.add(prefix + ": missing item " + id);
             return;

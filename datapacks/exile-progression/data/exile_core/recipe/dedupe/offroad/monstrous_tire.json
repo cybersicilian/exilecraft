@@ -1,0 +1,28 @@
+{
+  "_comment": "#2231: replaces offroad:monstrous_tire, which took the same items as another recipe.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "category": "misc",
+  "key": {
+    "K": {
+      "tag": "c:ingots/rubber"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "KSK",
+    "KKK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:monstrous_tire"
+  },
+  "type": "minecraft:crafting_shaped"
+}

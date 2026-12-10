@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:thrush",
+    "exile_wilderness:wren",
+    "exile_wilderness:finch",
+    "exile_wilderness:woodpecker",
+    "exile_wilderness:kingfisher",
+    "exile_wilderness:quail"
+  ]
+}

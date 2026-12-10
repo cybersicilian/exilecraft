@@ -1,0 +1,6 @@
+{
+  "parent": "incubation:block/four_chicken_eggs",
+  "textures": {
+    "eggs": "exile_core:block/nest_eggs/kingfisher"
+  }
+}

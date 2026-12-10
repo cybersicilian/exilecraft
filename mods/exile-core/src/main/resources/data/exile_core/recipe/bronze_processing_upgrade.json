@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/bronze"
+    },
+    "K": {
+      "item": "exile_core:brass_processing_upgrade"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_processing_upgrade",
+    "count": 1
+  }
+}

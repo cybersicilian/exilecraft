@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.passive.Passive;
+import com.cybersicilian.exile_core.skills.passive.PassiveWork;
+import com.cybersicilian.exile_core.skills.passive.Passives;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -25,11 +28,13 @@ public final class PassiveVerbsGameTest {
     @GameTest(template = "empty")
     public static void aCrystalClusterIsArcanasYield(GameTestHelper h) {
         BlockPos at = h.absolutePos(new BlockPos(1, 2, 1));
-        ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
         List<ItemEntity> shards = List.of(new ItemEntity(h.getLevel(), at.getX(), at.getY(), at.getZ(), new ItemStack(Items.AMETHYST_SHARD, 4)));
         List<ItemEntity> silk = List.of(new ItemEntity(h.getLevel(), at.getX(), at.getY(), at.getZ(), new ItemStack(Items.AMETHYST_CLUSTER)));
-        h.assertValueEqual("arcana.crystal_yield", SkillPassives.dropStat(Blocks.AMETHYST_CLUSTER.defaultBlockState(), pick, shards), "shards");
-        h.assertTrue(SkillPassives.dropStat(Blocks.AMETHYST_CLUSTER.defaultBlockState(), pick, silk) == null, "silk touch adds nothing");
+        Passive arcana = Passives.of(Passive.Kind.DROPS).stream().filter(pv -> pv.stat().equals("arcana.crystal_yield")).findFirst().orElse(null);
+        h.assertTrue(arcana != null, "Arcana's yield is a drops passive");
+        h.assertTrue(PassiveWork.fromBlock(arcana, Blocks.AMETHYST_CLUSTER.defaultBlockState(), shards), "shards");
+        h.assertTrue(!PassiveWork.fromBlock(arcana, Blocks.AMETHYST_CLUSTER.defaultBlockState(), silk), "silk touch adds nothing");
+        h.assertTrue(!PassiveWork.fromBlock(arcana, Blocks.STONE.defaultBlockState(), shards), "stone is no cluster");
         h.succeed();
     }
 

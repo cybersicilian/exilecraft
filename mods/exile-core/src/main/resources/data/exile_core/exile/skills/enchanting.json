@@ -1,6 +1,8 @@
 {
   "skill": "enchanting",
   "area": "make",
+  "importance": 2,
+  "foundation": "arcana",
   "trained_by": "enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses",
   "stations": "Enchanting table, Tinkers worktable",
   "root": {
@@ -11,12 +13,16 @@
     {
       "stat": "enchanting.cost",
       "at99": 0.3,
-      "text": "less Resonance per enchantment"
+      "text": "less Resonance per enchantment",
+      "kind": "custom",
+      "pending": "#2421"
     },
     {
       "stat": "enchanting.shelf_power",
       "at99": 0.3,
-      "text": "shelf power"
+      "text": "shelf power",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -50,31 +56,41 @@
           "id": "eterna_sense",
           "name": "Eterna Sense",
           "text": "see enchanting stats in the world",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: enchanting stats show in the world on shelves and the table."
         },
         {
           "id": "bridgework",
           "name": "Bridgework",
           "text": "choose which modifier an enchantment becomes",
-          "level": 30
+          "level": 25,
+          "needs": "an enchanted item and a worktable",
+          "how": "Choose which modifier an enchantment becomes at the worktable."
         },
         {
           "id": "lift",
           "name": "Lift",
           "text": "move an enchantment from one item to another, one level lower",
-          "level": 50
+          "level": 40,
+          "needs": "two items and an enchanting table",
+          "how": "Sneak-use the enchanting table with the enchanted item in your off hand and the target in your main hand: its first enchantment moves across, one level lower."
         },
         {
           "id": "arcane_mending",
           "name": "Arcane Mending",
           "text": "enchanted gear repairs itself slowly",
-          "level": 70
+          "level": 65,
+          "needs": "enchanted gear",
+          "how": "Works by itself: enchanted gear you carry repairs itself slowly."
         },
         {
           "id": "runesmith",
           "name": "Runesmith",
           "text": "inscribe a rune that fuses two enchantments into a new effect",
-          "level": 90
+          "level": 90,
+          "needs": "two enchantments and an enchanting table",
+          "how": "Inscribe a rune that fuses two enchantments into a new effect."
         }
       ]
     },
@@ -86,31 +102,41 @@
           "id": "read_curse",
           "name": "Read Curse",
           "text": "see a curse before you pick an item up",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a cursed item on the ground near you gives off dark motes only you see."
         },
         {
           "id": "break_curse",
           "name": "Break Curse",
           "text": "strip a curse at the table, losing one enchantment",
-          "level": 30
+          "level": 25,
+          "needs": "a cursed item and an enchanting table",
+          "how": "Sneak-use the enchanting table with a cursed item: its curses go, and one other enchantment with them."
         },
         {
           "id": "turn_curse",
           "name": "Turn Curse",
           "text": "a cursed weapon's curse falls on what it hits instead of you",
-          "level": 50
+          "level": 40,
+          "needs": "a cursed weapon",
+          "how": "Works by itself: a cursed weapon's curse falls on what you hit instead of you."
         },
         {
           "id": "hex_ward",
           "name": "Hex Ward",
           "text": "a warded item can't be cursed",
-          "level": 70
+          "level": 65,
+          "needs": "an uncursed item, lapis and an enchanting table",
+          "how": "Crouch and use the enchanting table with the item in your main hand and lapis in your off hand; it can never be cursed after."
         },
         {
           "id": "curse_forge",
           "name": "Curse Forge",
           "text": "make a cursed enchantment on purpose, a strong effect with a drawback you choose",
-          "level": 90
+          "level": 90,
+          "needs": "an enchanting table",
+          "how": "Make a cursed enchantment at the table: a strong effect with a drawback you choose."
         }
       ]
     },
@@ -122,31 +148,41 @@
           "id": "catalogue",
           "name": "Catalogue",
           "text": "the Ledger lists every enchantment you've seen and where",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the Ledger lists every enchantment you have seen and where."
         },
         {
           "id": "reroll",
           "name": "Reroll",
           "text": "change an enchanting table's offers once per item",
-          "level": 30
+          "level": 25,
+          "needs": "an enchanting table",
+          "how": "Sneak-use the enchanting table with an item to change its offers, once per item."
         },
         {
           "id": "mirror_shelf",
           "name": "Mirror Shelf",
           "text": "a shelf that copies the shelf beside it",
-          "level": 50
+          "level": 40,
+          "needs": "a bookshelf",
+          "how": "Place a shelf that copies the shelf beside it."
         },
         {
           "id": "index",
           "name": "Index",
           "text": "a lectern linked to the enchanting library pulls any stored book by name",
-          "level": 70
+          "level": 65,
+          "needs": "a lectern and an enchanting library",
+          "how": "Use a lectern linked to the enchanting library to pull a stored book by name."
         },
         {
           "id": "grand_library",
           "name": "Grand Library",
           "text": "a room with every kind of shelf lets the table offer one enchantment you choose from your Catalogue",
-          "level": 90
+          "level": 90,
+          "needs": "a room of every shelf kind and an enchanting table",
+          "how": "Enchant in a room with every kind of shelf and pick one enchantment from your Catalogue."
         }
       ]
     }

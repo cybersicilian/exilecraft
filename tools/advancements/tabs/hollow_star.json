@@ -7,77 +7,98 @@
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
   "gaps": {
-    "required": "9: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+    "required": "10: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+  },
+  "signature": {
+    "node": "lens",
+    "type": "synthesis",
+    "challenge": "Every earlier discipline in one build: Prismium alloyed at Starfire heat from Pyrrhium coils, ground clean, and carried up the bore to the Cannon's crown.",
+    "keystones": [
+      "exile_frontier:starlit_lens"
+    ]
   },
   "nodes": {
-    "loom_core": {
+    "leviathan_core": {
       "pillar": "fight",
       "frame": "goal",
       "exists": [
-        "exile_frontier:loom_core"
+        "exile_frontier:leviathan_core"
       ],
-      "icon": "exile_frontier:loom_core",
-      "title": "The Loom Core",
-      "description": "The Loom's heart came out of its beam still shuttling, reading a card nobody punched.",
+      "icon": "exile_frontier:leviathan_core",
+      "title": "The Leviathan Core",
+      "description": "The Leviathan's heart came out of its rings still beating, a bronze-barred knot that wants to stretch.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:loom_core"
+          "match": "exile_frontier:leviathan_core"
         }
       ]
     },
-    "walker_core": {
+    "foreman_core": {
       "pillar": "fight",
       "frame": "goal",
       "exists": [
-        "exile_frontier:walker_core"
+        "exile_frontier:foreman_core"
       ],
-      "icon": "exile_frontier:walker_core",
-      "title": "The Walker Core",
-      "description": "Out of the gun deck's chest, it ticks like a ranging clock counting down to a shot that never comes.",
+      "icon": "exile_frontier:foreman_core",
+      "title": "The Foreman Core",
+      "description": "Out of the Foreman's cab, it ticks like a tally board counting down to a job nobody posted.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:walker_core"
+          "match": "exile_frontier:foreman_core"
         }
       ]
     },
-    "abbot_core": {
+    "harrier_core": {
       "pillar": "fight",
       "frame": "goal",
       "exists": [
-        "exile_frontier:abbot_core"
+        "exile_frontier:harrier_core"
       ],
-      "icon": "exile_frontier:abbot_core",
-      "title": "The Abbot Core",
-      "description": "The Abbot's heart came up out of the spoil wrapped in its own tally chain, still counting.",
+      "icon": "exile_frontier:harrier_core",
+      "title": "The Harrier Core",
+      "description": "Off the Harrier's roost, it beats under its sail-ribs, still riding a draft that is gone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:abbot_core"
+          "match": "exile_frontier:harrier_core"
         }
       ]
     },
     "stellar_cannon": {
-      "pillar": "power",
+      "pillar": "explore",
       "frame": "goal",
-      "icon": "celestech:stellar_cannon",
-      "title": "Four Chargers",
-      "description": "The cannon that breaks stars has four chargers, one for each Reach's key. Loaded and fired, it should open a way to the star that never fell.",
+      "icon": "minecraft:lodestone",
+      "title": "The Stellar Cannon",
+      "description": "Reach the Stellar Cannon at the south pole: sail due south from the Foundry to the Boundary Seas, or climb the Rising. Its four chargers on the crown take the Reaches' keys.",
       "criteria": [
         {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "celestech:stellar_cannon"
+          "kind": "raw",
+          "say": "Reach the Stellar Cannon",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "exile_wilderness:stellar_cannon"
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     },
     "escapement": {
       "pillar": "fight",
       "after": [
-        "loom_core",
-        "walker_core",
-        "abbot_core"
+        "leviathan_core",
+        "foreman_core",
+        "harrier_core"
       ],
       "frame": "challenge",
       "exists": [
@@ -96,9 +117,9 @@
     "crucible_wyrm": {
       "pillar": "fight",
       "after": [
-        "loom_core",
-        "walker_core",
-        "abbot_core"
+        "leviathan_core",
+        "foreman_core",
+        "harrier_core"
       ],
       "frame": "challenge",
       "exists": [
@@ -117,9 +138,9 @@
     "arc_tyrant": {
       "pillar": "fight",
       "after": [
-        "loom_core",
-        "walker_core",
-        "abbot_core"
+        "leviathan_core",
+        "foreman_core",
+        "harrier_core"
       ],
       "frame": "challenge",
       "exists": [
@@ -138,9 +159,9 @@
     "prism_choir": {
       "pillar": "fight",
       "after": [
-        "loom_core",
-        "walker_core",
-        "abbot_core"
+        "leviathan_core",
+        "foreman_core",
+        "harrier_core"
       ],
       "frame": "challenge",
       "exists": [
@@ -156,6 +177,27 @@
         }
       ]
     },
+    "lens": {
+      "pillar": "make",
+      "after": [
+        "crucible_wyrm",
+        "prism_choir"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:starlit_lens"
+      ],
+      "icon": "minecraft:amethyst_shard",
+      "title": "The Cannon's Lens",
+      "description": "Prismium from the Prism, alloyed at Starfire heat in a furnace ringed with Pyrrhium coils and ground in a clean room, makes the lens the Stellar Cannon's crown is missing.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:starlit_lens",
+          "say": "The Starlit Lens"
+        }
+      ]
+    },
     "hollow_star": {
       "pillar": "fight",
       "after": [
@@ -163,7 +205,8 @@
         "crucible_wyrm",
         "arc_tyrant",
         "prism_choir",
-        "stellar_cannon"
+        "stellar_cannon",
+        "lens"
       ],
       "frame": "challenge",
       "exists": [

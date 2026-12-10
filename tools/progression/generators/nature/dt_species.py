@@ -17,7 +17,7 @@ mods/exile-core/src/main/resources:
 
 Textures come from the wood's own mod, read from its jar in the pack run (default pack-run/client/mods): the log's
 model gives bark and rings, the primitive leaves' blockstate gives the leaves model, the primitive sapling's item model
-gives the seed sprite. A wood whose mod has no jar there is written with the conventional paths and reported.
+gives the seed sprite (our own textures/item/<species>_seed.png, drawn by tools/textures/item_drafts.py, wins). A wood whose mod has no jar there is written with the conventional paths and reported.
 World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept: they are choices per biome.
 
 dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
@@ -27,7 +27,8 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  log_item? (what felled branches drop, default the log), drops? (loot entries added to the felled
                  branches' table, rolled once a tree: amber, resin); extra.generate_surface_root writes the root's model
   leaves.<id>:   primitive, type?, model? (the primitive's model when its first blockstate variant is not the plain
-                 leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin);
+                 leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin), leaves_item?
+                 (what sheared leaves drop, default the primitive: the kept leaves when the primitive was merged);
                  type dynamictrees:palm writes the frond blockstate and models, their sprite frond? (default the
                  leaves texture; ours are drawn by tools/textures/designs_palms.py for the fronds' UV, #1313);
                  type dynamictrees:wart (a fungus's cap, like crimson) is the block <id>_wart, which drops its primitive
@@ -36,7 +37,9 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  fruit? (a fruits entry the species hangs from its leaves), season? (spring, summer, autumn or winter:
                  when the fruit sets, as a Serene Seasons offset), seed_drop? (an item id its leaves and voluntary
                  drops give instead of its own seed, or false for none: a grafted tree doesn't come true from seed),
-                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), jo_codes? (a species whose
+                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), sapling_textures? (its
+                 textures, default leaves and log: a cactus's are bottom, side and top), fruit_feature? (the feature
+                 that sets its fruit, default fruit; a cactus's is dynamictreesplus:cactus_fruit), jo_codes? (a species whose
                  JoCodes, read from the pack run's jars, this one grows from in world generation, or a list of
                  "radius:code" lines; Dynamic Trees generates nothing for a species without codes, so a species
                  without the field takes its shape's default donor (default_jo_codes, #1370); roots codes, lines
@@ -440,7 +443,8 @@ def build(woods, jars):
             put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
                 f"blocks/{lid}_leaves",
                 pool({"type": "minecraft:alternatives", "children": [
-                    {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, *([seed] if seed else [])]}),
+                    {"type": "minecraft:item", "name": l.get("leaves_item", l["primitive"]), "conditions": [SHEARS_OR_SILK]},
+                    *([seed] if seed else [])]}),
                 pool(STICKS, conditions=not_sheared), *extra))
         put(f"data/{NS}/loot_table/trees/leaves/{lid}.json",
             table(f"trees/leaves/{lid}", *([pool(seed)] if seed else []), pool(STICKS), *extra))
@@ -467,7 +471,8 @@ def build(woods, jars):
         sp.update(s.get("extra", {}))
         if s.get("fruit"):
             sp["fruits"] = [f"{NS}:{s['fruit']}"]
-            sp["features"] = sp.get("features", []) + [{"name": "fruit", "properties": {"fruit": f"{NS}:{s['fruit']}"}}]
+            sp["features"] = sp.get("features", []) + [{"name": s.get("fruit_feature", "fruit"),
+                                                         "properties": {"fruit": f"{NS}:{s['fruit']}"}}]
         if s.get("season"):
             sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
@@ -486,13 +491,16 @@ def build(woods, jars):
         if cap:   # a mushroom's sapling is a small cap on a stem, as Dynamic Trees+'s
             textures, parent = {"cap": cap_faces.get(cap, (bark,))[0], "stem": bark}, "dynamictrees:block/smartmodel/mushroom_round"
         else:
-            textures = {"leaves": leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark, "log": bark}
+            textures = s.get("sapling_textures") or {
+                "leaves": leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark, "log": bark}
             parent = "dynamictrees:block/smartmodel/sapling"
         put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
         put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": s.get("sapling_model", parent),
                                                                "render_type": "minecraft:cutout_mipped", "textures": textures})
+        own = os.path.exists(os.path.join(RES, f"assets/{NS}/textures/item/{sid}_seed.png"))  # drawn: item_drafts.py
         put(f"assets/{NS}/models/item/{sid}_seed.json", {"parent": "dynamictrees:item/standard_seed",
-                                                          "textures": {"layer0": jars.sprite(s["sapling"]) if s.get("sapling")
+                                                          "textures": {"layer0": f"{NS}:item/{sid}_seed" if own
+                                                                       else jars.sprite(s["sapling"]) if s.get("sapling")
                                                                        else "dynamictrees:item/oak_seed"}})
         drop = s.get("seed_drop", f"{NS}:{sid}_seed")
         put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", *([pool(

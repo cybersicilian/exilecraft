@@ -1,0 +1,66 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_freezing",
+    {
+      "id": "apothic_attributes:cold_damage",
+      "required": false
+    },
+    {
+      "id": "aether:ice_crystal",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:frost",
+      "required": false
+    },
+    {
+      "id": "garnished:fan_freezing",
+      "required": false
+    },
+    {
+      "id": "goety:frost_breath",
+      "required": false
+    },
+    {
+      "id": "goety:direct_freeze",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_freeze",
+      "required": false
+    },
+    {
+      "id": "goety:ice_bouquet",
+      "required": false
+    },
+    {
+      "id": "goety:ice_spike",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_magic",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_cold_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_cold_ranged",
+      "required": false
+    },
+    {
+      "id": "twilightforest:chilling_breath",
+      "required": false
+    },
+    {
+      "id": "twilightforest:frozen",
+      "required": false
+    },
+    {
+      "id": "twilightforest:falling_ice",
+      "required": false
+    }
+  ]
+}

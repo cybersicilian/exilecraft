@@ -1,31 +1,7 @@
 {
-  "heat_requirement": "heated",
-  "ingredients": [
-    {
-      "item": "createcafe:mana_berries"
-    },
-    {
-      "amount": 250,
-      "tag": "c:milk",
-      "type": "neoforge:tag"
-    },
-    {
-      "amount": 250,
-      "fluid": "create_confectionery:caramel",
-      "type": "neoforge:single"
-    }
-  ],
   "neoforge:conditions": [
     {
-      "modid": "botania",
-      "type": "neoforge:mod_loaded"
+      "type": "neoforge:false"
     }
-  ],
-  "results": [
-    {
-      "amount": 500,
-      "id": "createcafe:mana_tea"
-    }
-  ],
-  "type": "create:mixing"
+  ]
 }

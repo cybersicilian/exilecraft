@@ -37,7 +37,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * someone plainly sees them. The meter shows only as the shadows deepening round the edge of the screen
  * ({@code client/StealthClient}); there is no gauge.
  *
- * <p>For Stealth Strike and Vanish (throwing code, #1446): {@link #full}, {@link #spend} and {@link #vanish}. The meter
+ * <p>Stealth Strike and Vanish ({@link StealthStrike}, #1446, #2421) call {@link #spend} and {@link #vanish}. The meter
  * lives in memory and starts empty after a relog.
  */
 public final class Stealth {
@@ -78,6 +78,7 @@ public final class Stealth {
             if (e.getEntity() instanceof ServerPlayer sp) state(sp).hurtAt = sp.level().getGameTime();
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> STATES.remove(e.getEntity().getUUID()));
+        StealthStrike.init();
     }
 
     /** Whether {@code e} watches for hiders: hostiles, villagers and townsfolk (anything that talks). */

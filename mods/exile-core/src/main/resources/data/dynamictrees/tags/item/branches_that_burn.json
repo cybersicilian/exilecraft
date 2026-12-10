@@ -106,6 +106,10 @@
       "required": false
     },
     {
+      "id": "exile_core:guava_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:hawthorn_branch",
       "required": false
     },
@@ -146,7 +150,15 @@
       "required": false
     },
     {
+      "id": "exile_core:olive_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:pawpaw_branch",
       "required": false
     },
     {
@@ -187,6 +199,10 @@
     },
     {
       "id": "exile_core:smogstem_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:starfruit_branch",
       "required": false
     },
     {

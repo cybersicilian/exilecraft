@@ -281,4 +281,15 @@ class LooksTest {
         s.keepWatch();
         assertEquals(1, s.people.stream().filter(p -> Duties.GUARD.equals(p.profession)).count(), "stood down");
     }
+
+    @Test
+    void guardPostsDraftGuardsButNeverMoreThanAThirdOfTheTown() {
+        assertEquals(2, Duties.guardsWanted(16, 0, 0), "no posts: the usual watch");
+        assertEquals(4, Duties.guardsWanted(16, 0, 4), "every post wants a guard");
+        assertEquals(5, Duties.guardsWanted(16, 0, 9), "but a town of 16 drafts at most 5");
+        Settlement s = new Settlement(UUID.randomUUID(), "Posts", 0);
+        double bare = s.safetyWithGuards();
+        s.postsManned = 2;
+        assertEquals(bare + 2 * Settlement.SAFETY_PER_POST, s.safetyWithGuards(), 1e-9, "manned posts make the town feel safer");
+    }
 }

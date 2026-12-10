@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:gate_wand",
+  "act": 8,
+  "skill": "arcana",
+  "parts": [
+    "exile_tinkers:focus_crystal",
+    "exile_tinkers:wand_shaft",
+    "exile_tinkers:wand_binding"
+  ],
+  "fittings": [
+    {
+      "item": "exile_wilderness:enderite_ingot"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ]
+}

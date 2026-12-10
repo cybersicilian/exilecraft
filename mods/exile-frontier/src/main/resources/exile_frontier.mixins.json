@@ -4,9 +4,7 @@
   "package": "com.cybersicilian.exile_frontier.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ChunkAccessAccessor",
-    "ChunkGeneratorMixin",
-    "StructureCheckMixin"
+    "ChunkAccessAccessor"
   ],
   "client": [],
   "injectors": {

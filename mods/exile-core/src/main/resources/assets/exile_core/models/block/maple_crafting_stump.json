@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "autumnity:block/maple_log",
+    "end": "autumnity:block/maple_log_top"
+  }
+}

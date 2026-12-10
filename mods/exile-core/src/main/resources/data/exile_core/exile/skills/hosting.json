@@ -1,6 +1,7 @@
 {
   "skill": "hosting",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Hosting. You made too much food. On purpose.",
   "trained_by": "friends eating or sleeping in your home",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "hosting.calories_guests_eating",
       "at99": 0.3,
-      "text": "calories for guests eating your food"
-    },
-    {
-      "stat": "hosting.food_home_turns",
-      "at99": 0.3,
-      "text": "food in your home turns slower"
+      "text": "calories for guests eating your food",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "welcome_mat",
           "name": "Welcome Mat",
           "text": "townsfolk who visit your home leave liking you more",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: townsfolk who visit your home leave liking you more."
         },
         {
           "id": "doorbell",
           "name": "Doorbell",
           "text": "you know when anyone walks into your home, wherever you are",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you hear when anyone walks into your home, wherever you are."
         },
         {
           "id": "dinner_party",
           "name": "Dinner Party",
           "text": "invite up to four townsfolk by name and they walk over at dusk",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Invite up to four townsfolk by name; they walk over at dusk."
         },
         {
           "id": "next_day_stew",
           "name": "Next-Day Stew",
           "text": "food left after a meal at your table becomes a pot of stew by morning",
-          "level": 70
+          "level": 65,
+          "needs": "a pot",
+          "how": "Works by itself: food left after a meal at your table becomes a pot of stew by morning."
         },
         {
           "id": "regulars",
           "name": "Regulars",
           "text": "a guest who has eaten at your table three times fights beside you once",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a guest who has eaten at your table three times fights beside you once."
         }
       ]
     }

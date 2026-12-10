@@ -1,0 +1,64 @@
+package com.cybersicilian.exile_core.combat;
+
+import com.cybersicilian.exile.rules.Scaling;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Ordinary mobs scale with players near at spawn (#2476): a zombie spawned naturally beside one player keeps its
+ * health and comes alone; beside four it has x1.75 health, and one or two more of its kind join it.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class PartyMobsGameTest {
+    private PartyMobsGameTest() {}
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void fourPlayersMakeATougherBiggerPack(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        List<ServerPlayer> party = new ArrayList<>();
+        try {
+            for (int i = 0; i < 4; i++) {
+                ServerPlayer p = MockPlayers.join(helper, "party" + i);
+                p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+                party.add(p);
+            }
+            for (int i = 1; i < 4; i++) party.get(i).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+            Zombie solo = EntityType.ZOMBIE.spawn(helper.getLevel(), at, MobSpawnType.NATURAL);
+            helper.assertTrue(solo != null, "a zombie spawns");
+            double base = solo.getMaxHealth();
+            helper.assertTrue(solo.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)
+                    .getModifier(PartyMobs.MODIFIER) == null, "alone (spectators don't count): no party health");
+            for (int i = 1; i < 4; i++) party.get(i).setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            AABB room = new AABB(at).inflate(8);
+            int before = helper.getLevel().getEntitiesOfClass(Zombie.class, room).size();
+            Zombie pack = EntityType.ZOMBIE.spawn(helper.getLevel(), at, MobSpawnType.NATURAL);
+            helper.assertTrue(pack != null, "a second zombie spawns");
+            double want = base * Scaling.partyMobHealth(4);
+            helper.assertTrue(Math.abs(pack.getMaxHealth() - want) < 0.01, "four players near: x1.75 health, " + pack.getMaxHealth() + " of " + want);
+            helper.assertTrue(pack.getHealth() == pack.getMaxHealth(), "it spawns at full health");
+            helper.runAfterDelay(5, () -> {
+                int joined = helper.getLevel().getEntitiesOfClass(Zombie.class, room).size() - before - 1;
+                helper.assertTrue(joined >= 1 && joined <= 2, "one or two join the party's zombie: " + joined);
+                helper.getLevel().getEntitiesOfClass(Zombie.class, room).forEach(Zombie::discard);
+                party.forEach(MockPlayers::leave);
+                helper.succeed();
+            });
+        } catch (RuntimeException e) {
+            party.forEach(MockPlayers::leave);
+            throw e;
+        }
+    }
+}

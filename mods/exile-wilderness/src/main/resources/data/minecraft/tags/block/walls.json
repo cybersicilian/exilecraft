@@ -3,6 +3,10 @@
   "values": [
     "exile_wilderness:chalk_wall",
     "exile_wilderness:polished_chalk_wall",
-    "exile_wilderness:chalk_brick_wall"
+    "exile_wilderness:chalk_brick_wall",
+    "exile_wilderness:cobbled_petrified_wood_wall",
+    "exile_wilderness:polished_petrified_wood_wall",
+    "exile_wilderness:petrified_wood_brick_wall",
+    "exile_wilderness:petrified_wood_tile_wall"
   ]
 }
