@@ -193,6 +193,13 @@ mod tests {
         let (daemon, socket) = start(&folder);
         let mut game = Client::connect(&socket).unwrap();
         assert_eq!(game.call("log.checkout", vec![Value::Text(CANON.into())]).unwrap().1, Ok(int(1000)));
+        // A turn's worth of rows as one batch: one wait for the disk, not one a row.
+        let batch: Vec<Value> = (0..1000u64).map(|i| Value::List(vec![int(7), int(i), int(0), Value::List(vec![]), Value::List(vec![int(999 + i)]), Value::Bytes(vec![1, 2, 3])])).collect();
+        let started = std::time::Instant::now();
+        assert_eq!(game.call("log.append_batch", batch).unwrap().1, Ok(int(1000)));
+        println!("a batch of 1000 rows over the socket: {:?}", started.elapsed());
+        let Ok(Value::List(head)) = game.call("log.head", vec![]).unwrap().1 else { panic!("a head") };
+        assert_eq!(head[0], int(2000));
         assert_eq!(game.call("daemon.stop", vec![]).unwrap().1, Ok(Value::Nil));
         daemon.join().unwrap();
         std::fs::remove_dir_all(&folder).unwrap();

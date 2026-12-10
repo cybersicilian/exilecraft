@@ -6,6 +6,7 @@
 //!
 //! ```text
 //! log.append   [kind, time, precision, [[role, entity]..], [cause..], payload]   -> seq
+//! log.append_batch [[kind, time, ..]..]  -> the first row's seq; one write and one wait for the disk
 //! log.seal     []                       -> segment id, or nil when nothing was unsealed
 //! log.head     []                       -> [next seq, head id, branch name]
 //! log.rows     [from, to]               -> parts of up to 256 rows (each a row's bytes), then the count
@@ -26,7 +27,7 @@ pub mod net;
 use annal_det::{Hash, Value};
 use annal_proto::Fault;
 use annal_store::dir::{Dir, Res, StoreError};
-use annal_store::Log;
+use annal_store::{Draft, Log};
 
 pub const BAD_ARGS: u32 = 1;
 pub const STORE: u32 = 2;
@@ -68,6 +69,15 @@ fn id(h: Hash) -> Value {
     Value::Bytes(h.0.to_vec())
 }
 
+/// `[kind, time, precision, [[role, entity]..], [cause..], payload]` as a draft event.
+fn draft(v: &Value) -> Result<Draft, Fault> {
+    let a = list(v, 6)?;
+    let (Value::List(roles), Value::List(causes), Value::Bytes(payload)) = (&a[3], &a[4], &a[5]) else { return Err(bad()) };
+    let roles = roles.iter().map(|r| list(r, 2).and_then(|p| Ok((small(&p[0])?, num(&p[1])?)))).collect::<Result<Vec<(u32, u64)>, Fault>>()?;
+    let causes = causes.iter().map(num).collect::<Result<Vec<u64>, Fault>>()?;
+    Ok(Draft { kind: small(&a[0])?, time: small(&a[1])?, precision: small(&a[2])?, roles, causes, payload: payload.clone() })
+}
+
 pub struct World<D: Dir> {
     log: Option<Log<D>>,
 }
@@ -87,11 +97,13 @@ impl<D: Dir> World<D> {
         let log = self.log.as_mut().ok_or_else(closed)?;
         match method {
             "log.append" => {
-                let a = list(args, 6)?;
-                let (Value::List(roles), Value::List(causes), Value::Bytes(payload)) = (&a[3], &a[4], &a[5]) else { return Err(bad()) };
-                let roles = roles.iter().map(|r| list(r, 2).and_then(|p| Ok((small(&p[0])?, num(&p[1])?)))).collect::<Result<Vec<(u32, u64)>, Fault>>()?;
-                let causes = causes.iter().map(num).collect::<Result<Vec<u64>, Fault>>()?;
-                log.append(small(&a[0])?, small(&a[1])?, small(&a[2])?, roles, causes, payload.clone()).map(int).map_err(store)
+                let d = draft(args)?;
+                log.append(d.kind, d.time, d.precision, d.roles, d.causes, d.payload).map(int).map_err(store)
+            }
+            "log.append_batch" => {
+                let Value::List(items) = args else { return Err(bad()) };
+                let drafts = items.iter().map(draft).collect::<Result<Vec<Draft>, Fault>>()?;
+                log.append_batch(drafts).map(int).map_err(store)
             }
             "log.seal" => {
                 list(args, 0)?;

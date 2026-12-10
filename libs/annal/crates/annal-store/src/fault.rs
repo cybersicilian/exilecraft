@@ -198,6 +198,38 @@ mod tests {
         }
     }
 
+    /// Batches under crashes: what is acknowledged survives whole, and of the batch the crash caught, only its
+    /// first rows can remain, in order.
+    #[test]
+    fn a_crashed_batch_leaves_at_most_its_first_rows() {
+        use crate::log::Draft;
+        for case in 0..3000u64 {
+            let s = Stream::new(0xBA7C4, case);
+            let mut log = Log::open(FaultDir::new(MemDir::default(), 1 + s.below(0, 40), case)).unwrap();
+            let disk = log.dir().disk();
+            let (mut acked, mut caught): (Vec<u32>, Vec<u32>) = (vec![], vec![]);
+            for op in 0..60u64 {
+                if s.below(100 + op, 5) == 0 {
+                    if log.seal().is_err() {
+                        break;
+                    }
+                    continue;
+                }
+                let batch: Vec<u32> = (0..1 + s.below(200 + op, 20)).map(|i| (op * 100 + i) as u32).collect();
+                let drafts = batch.iter().map(|&kind| Draft { kind, ..Draft::default() }).collect();
+                if log.append_batch(drafts).is_err() {
+                    caught = batch;
+                    break;
+                }
+                acked.extend(batch);
+            }
+            drop(log);
+            let got: Vec<u32> = Log::open(disk.borrow().clone()).unwrap().rows().unwrap().iter().map(|r| r.kind).collect();
+            let all: Vec<u32> = acked.iter().chain(&caught).copied().collect();
+            assert!(got.len() >= acked.len() && got[..] == all[..got.len()], "case {case}: holds {} rows, acknowledged {}", got.len(), acked.len());
+        }
+    }
+
     #[test]
     fn a_failed_write_poisons_the_log() {
         let mut log = Log::open(FaultDir::new(MemDir::default(), 2, 1)).unwrap();

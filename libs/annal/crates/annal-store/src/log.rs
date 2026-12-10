@@ -131,6 +131,17 @@ impl Manifest {
     }
 }
 
+/// An event before it has a place in the log.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Draft {
+    pub kind: u32,
+    pub time: u32,
+    pub precision: u8,
+    pub roles: Vec<(u32, u64)>,
+    pub causes: Vec<u64>,
+    pub payload: Vec<u8>,
+}
+
 pub struct Log<D: Dir> {
     pub(crate) dir: D,
     pub(crate) manifest: Manifest,
@@ -209,6 +220,33 @@ impl<D: Dir> Log<D> {
         self.hot.push(row);
         self.next_seq += 1;
         Ok(self.next_seq - 1)
+    }
+
+    /// Appends several events with one write and one wait for the disk, and returns the first one's sequence
+    /// number. A later draft may name an earlier one of the batch as a cause. Nothing is acknowledged unless all of
+    /// it is written; after a crash the log may hold the batch's first rows without its last, so a batch that must
+    /// stand or fall together ends with a row saying it is whole.
+    pub fn append_batch(&mut self, drafts: Vec<Draft>) -> Res<u64> {
+        self.usable()?;
+        let first = self.next_seq;
+        let mut rows = Vec::with_capacity(drafts.len());
+        for (i, d) in drafts.into_iter().enumerate() {
+            if d.kind == crate::retain::CULLED {
+                return Err(StoreError::Row("a reserved kind"));
+            }
+            let row = Row { seq: first + i as u64, kind: d.kind, time: d.time, precision: d.precision, roles: d.roles, causes: d.causes, payload: d.payload };
+            row.check()?;
+            rows.push(row);
+        }
+        if rows.is_empty() {
+            return Ok(first);
+        }
+        let frames: Vec<u8> = rows.iter().flat_map(tail::frame).collect();
+        let wrote = self.dir.append(&tail_file(&self.manifest.current), &frames);
+        self.guard(wrote)?;
+        self.next_seq += rows.len() as u64;
+        self.hot.extend(rows);
+        Ok(first)
     }
 
     /// Seals the tail's rows into a segment. The segment is written first, then the manifest, then the tail is
