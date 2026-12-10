@@ -53,8 +53,15 @@ public final class Settlement {
      * is a trait of the town's folk ({@code TownWants.traits}); {@code cavern:} features say what its site scored.
      */
     public static final String CAVERN = "site:cavern";
-    /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
-    public double safety = 50;
+    /**
+     * 0 to 100, raised by won raids, lowered by lost ones, crimes, disasters and deaths in town; it settles back toward
+     * {@link #SAFETY_BASE} a little each day ({@link #settleSafety}). Guards add on top ({@link #safetyWithGuards}).
+     */
+    public double safety = SAFETY_BASE;
+    /** Where safety rests with nothing happening, and how far it settles back toward it a day (#2937). */
+    public static final double SAFETY_BASE = 50, SAFETY_SETTLE = 1;
+    /** Safety a townsperson's death on the town's ground takes off (#2937). */
+    public static final double SAFETY_PER_DEATH = 3;
     /** Safety each powered guard golem adds, and the most guards can add together. */
     public static final double SAFETY_PER_GUARD = 5, GUARD_SAFETY_CAP = 25;
     /** Powered guard golems in town today (Exile Core automata, guard duty), counted by the world glue each day. */
@@ -204,6 +211,7 @@ public final class Settlement {
         keepWatch();
         keepLamps();
         drift();
+        settleSafety();
         comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
@@ -444,6 +452,19 @@ public final class Settlement {
                 else e.setValue(v);
             }
         }
+    }
+
+    /**
+     * Safety settles {@link #SAFETY_SETTLE} a day back toward {@link #SAFETY_BASE}, as feelings fade ({@link #drift}):
+     * a lost raid's fear and a won one's confidence both wear off in about two weeks (#2937).
+     */
+    public void settleSafety() {
+        safety = safety > SAFETY_BASE ? Math.max(SAFETY_BASE, safety - SAFETY_SETTLE) : Math.min(SAFETY_BASE, safety + SAFETY_SETTLE);
+    }
+
+    /** A townsperson died on the town's ground: the town feels less safe ({@link #SAFETY_PER_DEATH}, #2937). */
+    public void mourn() {
+        safety = Math.max(0, safety - SAFETY_PER_DEATH);
     }
 
     /** Keeps {@link Duties#guardsWanted} guards ({@link #keepDuty}). */

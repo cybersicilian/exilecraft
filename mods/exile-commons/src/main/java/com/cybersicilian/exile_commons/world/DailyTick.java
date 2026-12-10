@@ -251,6 +251,7 @@ public final class DailyTick {
             if (removed.isPresent()) {
                 Townsperson person = removed.get();
                 if (person.specialist != null) town.specialistReturnDay.put(person.specialist, town.settlement.day + 3);
+                if (town.contains(level, entity.blockPosition())) town.settlement.mourn();   // a death in town (#2937)
                 data.setDirty();
                 return;
             }
