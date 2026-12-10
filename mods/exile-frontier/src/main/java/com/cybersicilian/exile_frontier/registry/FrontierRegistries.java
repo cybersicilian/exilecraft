@@ -152,6 +152,12 @@ public final class FrontierRegistries {
                     com.cybersicilian.exile_frontier.boss.hollowstar.HoardStarEntity::new, MobCategory.MISC)
                     .sized(0.8F, 0.8F).fireImmune().noSave().clientTrackingRange(12).updateInterval(1)
                     .build(ExileFrontier.MOD_ID + ":hoard_star"));
+    /** A pattern the Archon's Count took: a frost outline, broken by a hit (#3112). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.archon.ArchonPattern>> ARCHON_PATTERN =
+            ENTITIES.register("archon_pattern", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.archon.ArchonPattern>of(
+                    com.cybersicilian.exile_frontier.boss.archon.ArchonPattern::new, MobCategory.MISC)
+                    .sized(0.6F, 1.8F).fireImmune().noSave().clientTrackingRange(12).updateInterval(2)
+                    .build(ExileFrontier.MOD_ID + ":archon_pattern"));
     // The Echoes (Afterlight, docs/bosses/21-echoes.md): the Remembered Fall, the Broken Chord and the First Voice, one
     // class (boss/echoes/EchoEntity) by its EchoesRig.Echo.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> REMEMBERED_FALL =

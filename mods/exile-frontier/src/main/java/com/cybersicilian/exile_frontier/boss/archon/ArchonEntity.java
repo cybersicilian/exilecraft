@@ -39,13 +39,16 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * out every second, the Take at five, the Put back at zero, then it lights again), his three phases by health (65%,
  * 30%; Iteration One takes the shell off), his wake as summon and omen, his death and flag, and his finisher (Counted
  * Out, {@link ArchonFinisher}), his limbs ({@link ArchonRig#LIMBS}: the left forearm and the Long Fork break, a shin
- * brought down at the knee keeps him on it). The patterns (frost outlines of each player and the put-back), the pods and their
- * vents, the attacks and their scheduler, and Dissonant's Over Again are slice 2: they call {@link #act}.
+ * brought down at the knee keeps him on it). Slice 2 so far: the patterns and the put-back ({@link ArchonPatterns},
+ * {@link ArchonPattern}), his own pattern in phase 2. Still to come (#3112): the pods and their vents, the attacks and
+ * their scheduler, and Dissonant's Over Again; they call {@link #act}.
  */
 public class ArchonEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/archon";
     static final float PHASE_2 = 0.65F, PHASE_3 = 0.30F;
     static final double SEAL = 28.0;
+    /** How far round him the Count takes players: the room. */
+    static final double ROOM = 32.0;
 
     private static final EntityDataAccessor<Integer> COUNT =
             SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.INT);
@@ -54,6 +57,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int countTick;
+    private final ArchonPatterns patterns = new ArchonPatterns(this);
 
     public ArchonEntity(EntityType<? extends ArchonEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_12, SEAL);
@@ -111,9 +115,20 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
         count(level);
+        patterns.tick(level);
     }
 
-    /** The Count: one lamp out a second; the Take at five, the Put back at zero (slice 2 lays and keeps the patterns). */
+    /** The players in his room (within the seal's reach), who the Count takes. */
+    java.util.List<Player> players() {
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(ROOM, 12.0, ROOM),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    ArchonPatterns patterns() {
+        return patterns;
+    }
+
+    /** The Count: one lamp out a second; the Take at five lays the patterns ({@link ArchonPatterns}), zero puts back. */
     private void count(ServerLevel level) {
         if (++countTick < ArchonRig.COUNT_STEP) return;
         countTick = 0;
@@ -124,9 +139,11 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         if (lit == ArchonRig.TAKE_AT) {
             act(Act.TAKE);
             BossSound.play(level, position(), ArchonRig.S_TAKE, 3.0F, 1.0F);
+            patterns.take(level, phase() == 2); // phase 2: his own pattern too
         } else if (lit == 0) {
             act(Act.PUT_BACK);
             BossSound.play(level, position(), ArchonRig.S_PUT_BACK, 3.0F, 1.0F);
+            patterns.putBack(level);
         }
     }
 
@@ -166,6 +183,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        patterns.clear();
         if (level() instanceof ServerLevel server) {
             BossSound.play(server, position(), ArchonRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);

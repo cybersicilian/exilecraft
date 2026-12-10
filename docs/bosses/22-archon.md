@@ -311,6 +311,14 @@ Archon's stone to plain Foundry stone. The casing stays, empty, its panel readin
 
 ## Build plan
 
+**Built, slice 2 part 1 (2026-12-10, #3112, not yet compiled).** The patterns live in `ArchonPatterns` (the plan's
+`ArchonCount` work, kept beside the Count's lamp clock in `ArchonEntity`). At the Take each player in the room leaves an
+`ArchonPattern` that holds where they stood, their facing, health, burning and Rime; one hit of 1 or more breaks it.
+At zero each unbroken pattern puts its player back (with a streak, and moved off his body by up to 1.5 blocks), and
+it shatters. A dead owner's pattern shatters with them. In phase 2 he takes his own (6 hits, 3 solo, 8 for eight).
+Patterns are drawn as rime particles until the frost-tinted player model exists. Still to come: per-limb health, the
+pods and vents, his attacks and scheduler, Over Again, the Hollow retake, and Counted Out's free.
+
 **Classes** (Exile Frontier, `boss/archon/`, each under 600 lines):
 - `ArchonEntity`: phases as synced data, the attack scheduler, transitions (Iteration One), the leash, drops and
   Resonance hooks.
