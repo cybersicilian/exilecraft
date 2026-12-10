@@ -2,14 +2,14 @@ package com.cybersicilian.exile_core.sim;
 
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile.rules.sim.SpacetimeLogin;
+import com.cybersicilian.exile.rules.sim.SpacetimeWebLogin;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.brigadier.CommandDispatcher;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.attribute.PosixFilePermissions;
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
@@ -17,9 +17,12 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,12 +34,20 @@ import net.neoforged.fml.loading.FMLPaths;
  * server's {@code exile-<uuid>} on Maincloud (made on the first run, updated in place after) as the SpacetimeDB account
  * this machine is logged in as ({@link SpacetimeLogin}); sets the database's gate with the server's key, made once into
  * {@code exile-sim.key}; names the database in {@code config/exile_core-sim.toml}; and links the running server at once.
- * For operators, the server console and the singleplayer host.
+ * A machine with no login (a rented server) signs in from here (#2234): the operator gets the sign-in link
+ * {@code spacetime login} would open ({@link SpacetimeWebLogin}), and the account token comes back to the server alone,
+ * kept owner-only in {@code exile-sim.account} beside the key, never in chat or the log. For operators, the server
+ * console and the singleplayer host.
  */
 final class SimCommand {
     static final String MAINCLOUD = "https://maincloud.spacetimedb.com";
     /** Put in the jar by Exile Core's build (simModuleResource). */
     static final String MODULE = "/exile_core/sim/exile_sim_module.wasm";
+    /** The account token an in-game sign-in got, in the game directory beside the key file: never in config/. */
+    static final String ACCOUNT_FILE = "exile-sim.account";
+    /** How long a sign-in link stays good for before setup gives up on it. */
+    private static final Duration SIGN_IN_WAIT = Duration.ofMinutes(10);
+    private static final AtomicBoolean SIGNING_IN = new AtomicBoolean();
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Exile sim setup");
         t.setDaemon(true);
@@ -90,26 +101,63 @@ final class SimCommand {
     }
 
     private static int setup(CommandSourceStack src) {
-        Optional<String> account = SpacetimeLogin.token();
-        if (account.isEmpty()) {
-            fail(src, "This machine has no SpacetimeDB login: run spacetime login here once, or set "
-                    + SpacetimeLogin.ENV + " for the server.");
-            return 0;
-        }
         byte[] wasm = module();
         if (wasm == null) {
             fail(src, "This Exile Core was built without the simulation module (no rustup cargo when it was built).");
             return 0;
         }
+        Optional<String> account = SpacetimeLogin.token(accountFile());
+        if (account.isEmpty()) return signIn(src, wasm);
+        publish(src, wasm, account.get());
+        return 1;
+    }
+
+    /**
+     * Signs this machine in to a SpacetimeDB account from the game: the operator gets the link, and once they approve
+     * it the server keeps the account token and setup goes on. Its own thread waits, so {@code /exile sim} still answers.
+     */
+    private static int signIn(CommandSourceStack src, byte[] wasm) {
+        if (!SIGNING_IN.compareAndSet(false, true)) {
+            fail(src, "A SpacetimeDB sign-in is already waiting: follow the link it gave.");
+            return 0;
+        }
+        say(src, "This machine has no SpacetimeDB login. Asking for a sign-in link...");
+        MinecraftServer server = src.getServer();
+        Thread t = new Thread(() -> {
+            try (SpacetimeWebLogin login = SpacetimeWebLogin.begin(SpacetimeWebLogin.AUTH_HOST)) {
+                String link = login.link();
+                server.execute(() -> src.sendSuccess(() -> Component.literal("Sign in to SpacetimeDB to give this server its database"
+                        + " (good for " + SIGN_IN_WAIT.toMinutes() + " minutes): ").append(Component.literal(link)
+                        .withStyle(s -> s.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, link))
+                                .withColor(ChatFormatting.AQUA).withUnderlined(true))), false));
+                String token = login.await(SIGN_IN_WAIT, Duration.ofSeconds(1));
+                SpacetimeLogin.store(accountFile(), token);
+                server.execute(() -> {
+                    say(src, "Signed in; this server keeps the login. Setting up...");
+                    publish(src, wasm, token);
+                });
+            } catch (IOException | RuntimeException e) {
+                ExileCore.LOGGER.warn("/exile sim setup sign-in: {}", e.toString());
+                server.execute(() -> fail(src, "Sign-in failed: " + e.getMessage() + ". /exile sim setup tries again."));
+            } finally {
+                SIGNING_IN.set(false);
+            }
+        }, "Exile sim sign-in");
+        t.setDaemon(true);
+        t.start();
+        return 1;
+    }
+
+    private static void publish(CommandSourceStack src, byte[] wasm, String account) {
         SimSetup.Target t = SimSetup.target().filter(x -> x.database().startsWith("exile-"))
                 .orElseGet(() -> new SimSetup.Target(MAINCLOUD, "exile-" + UUID.randomUUID()));
         say(src, "Publishing " + t.database() + "...");
         MinecraftServer server = src.getServer();
         WORK.execute(() -> {
             try {
-                SpacetimeLink.publish(t.url(), t.database(), wasm, account.get());
+                SpacetimeLink.publish(t.url(), t.database(), wasm, account);
                 String key = key();
-                SpacetimeLink l = new SpacetimeLink(t.url(), t.database(), account.get());
+                SpacetimeLink l = new SpacetimeLink(t.url(), t.database(), account);
                 String refused;
                 try {
                     refused = l.call("set_gate", List.of(key)).refusal();
@@ -123,10 +171,15 @@ final class SimCommand {
                 });
             } catch (IOException | RuntimeException e) {
                 ExileCore.LOGGER.warn("/exile sim setup: {}", e.toString());
-                server.execute(() -> fail(src, "Setup failed: " + e.getMessage()));
+                boolean forgot = String.valueOf(e.getMessage()).contains("HTTP 401") && SpacetimeLogin.forget(accountFile(), account);
+                server.execute(() -> fail(src, "Setup failed: " + e.getMessage()
+                        + (forgot ? ". The saved SpacetimeDB login was refused and is forgotten: /exile sim setup signs in again." : "")));
             }
         });
-        return 1;
+    }
+
+    private static Path accountFile() {
+        return FMLPaths.GAMEDIR.get().resolve(ACCOUNT_FILE);
     }
 
     /** The server's key, made once into its key file (owner-only where the file system allows). */
@@ -136,13 +189,7 @@ final class SimCommand {
         byte[] b = new byte[24];
         new SecureRandom().nextBytes(b);
         k = HexFormat.of().formatHex(b);
-        Path f = FMLPaths.GAMEDIR.get().resolve(SimSetup.KEY_FILE);
-        try {
-            Files.createFile(f, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
-        } catch (UnsupportedOperationException e) {
-            Files.createFile(f);
-        }
-        Files.writeString(f, k + "\n");
+        SpacetimeLogin.writeOwnerOnly(FMLPaths.GAMEDIR.get().resolve(SimSetup.KEY_FILE), k + "\n");
         return k;
     }
 
