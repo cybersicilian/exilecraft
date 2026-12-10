@@ -1,0 +1,10 @@
+{
+  "kind": "treatise",
+  "title": "Simple Orders",
+  "author": "The Order’s Working Papers",
+  "act": 2,
+  "text": [
+    "A construct follows the last order it understood. Give one order at a time, short and plain."
+  ],
+  "skill": "summoning"
+}

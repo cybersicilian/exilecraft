@@ -1,0 +1,10 @@
+{
+  "kind": "treatise",
+  "title": "The Shield Wall",
+  "author": "The Order’s Working Papers",
+  "act": 4,
+  "text": [
+    "Overlap your shield with the next, left over right. A wall that holds breaks a charge; a wall with a gap breaks itself."
+  ],
+  "skill": "defense"
+}

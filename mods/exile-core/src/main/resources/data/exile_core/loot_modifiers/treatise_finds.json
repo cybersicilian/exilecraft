@@ -1,0 +1,27 @@
+{
+  "type": "exile_core:treatise_finds",
+  "conditions": [],
+  "chance": 0.06,
+  "rings": {
+    "wake": [
+      0,
+      0
+    ],
+    "settling": [
+      1,
+      2
+    ],
+    "frontier": [
+      3,
+      4
+    ],
+    "hardlands": [
+      5,
+      6
+    ],
+    "outlands": [
+      7,
+      9
+    ]
+  }
+}

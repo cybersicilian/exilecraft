@@ -56,6 +56,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.rockhound.OreSamples.init(modBus);   // surface ore samples over shallow veins (#792)
         com.cybersicilian.exile_core.holder.Holders.init(modBus);   // one-kind holders that keep each thing whole (docs/holders.md)
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
+        com.cybersicilian.exile_core.lore.TreatiseFinds.init(modBus); // treatises in their act's chests (#2926)
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);

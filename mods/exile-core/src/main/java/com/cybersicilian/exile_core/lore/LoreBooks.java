@@ -110,6 +110,14 @@ public final class LoreBooks {
         else WORLD.put(source, Map.copyOf(byId));
     }
 
+    /** The pack's treatises whose act lies in {@code [from, to]} (#2926: a chest of a ring may hold one). */
+    public static List<Definition> treatises(int from, int to) {
+        List<Definition> out = new ArrayList<>();
+        for (Definition d : DEFINITIONS.values())
+            if (d.kind().equals("treatise") && d.act() >= from && d.act() <= to) out.add(d);
+        return out;
+    }
+
     /** A pack book by id, else a world's. */
     private static Definition definition(ResourceLocation key) {
         if (key == null) return null;

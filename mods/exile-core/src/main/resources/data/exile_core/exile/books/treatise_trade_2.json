@@ -1,0 +1,10 @@
+{
+  "kind": "treatise",
+  "title": "Weights and Honesty",
+  "author": "The Order’s Working Papers",
+  "act": 2,
+  "text": [
+    "Check your scales against a sealed weight each market day. A merchant known for honest weight sells first and sells longest."
+  ],
+  "skill": "trade"
+}

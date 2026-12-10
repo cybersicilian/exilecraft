@@ -1,0 +1,10 @@
+{
+  "kind": "treatise",
+  "title": "Fletching True",
+  "author": "The Order’s Working Papers",
+  "act": 2,
+  "text": [
+    "Three feathers from the same wing, set evenly. An arrow with mismatched feathers flies true only by luck."
+  ],
+  "skill": "archery"
+}
