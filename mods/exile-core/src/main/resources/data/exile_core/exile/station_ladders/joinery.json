@@ -4,7 +4,7 @@
   "tiers": [
     {
       "station": "exile_core:workbench",
-      "act": 1,
+      "act": 0,
       "skill": "construction",
       "level": 0,
       "ring": 3,
@@ -26,7 +26,7 @@
     },
     {
       "station": "exile_core:engineering_bench",
-      "act": 4,
+      "act": 5,
       "skill": "engineering",
       "level": 45,
       "ring": 5,

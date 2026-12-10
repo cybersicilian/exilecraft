@@ -10,7 +10,7 @@ IO's names where it had them (`exile_core:conduit_binder`, `exile_core:conduit_f
 
 | Thing | Act | Made | Notes |
 | --- | --- | --- | --- |
-| Red, Blue, Green, Yellow Energy Wire | 3 | 5 conduit binder, 2 copper wire, 1 dye, 1 lead plate → 8 (engineering bench, Engineering 15) | Each colour is its own FE network. All four share one tile and never join. 10,000 FE/t per connection (20 MW) |
+| Red, Blue, Green, Yellow Energy Wire | 3 | 5 conduit binder, 2 copper wire, 1 dye, 1 lead plate → 8 (workbench, Engineering 15) | Each colour is its own FE network. All four share one tile and never join. 10,000 FE/t per connection (20 MW) |
 | Conduit Binder | 3 | gravel, sand and clay (the composite), fired in a furnace | Only wires and facades use it |
 | Conduit Facade, Transparent Conduit Facade | 3 | 8 binder (and clear glass) | Hide wires inside a wall |
 | Hardened facades | 4 | add obsidian dust | Blast-proof (obsidian's resistance and hardness) |

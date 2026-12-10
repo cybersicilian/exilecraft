@@ -4,7 +4,7 @@
   "tiers": [
     {
       "station": "chipped:loom_table",
-      "act": 1,
+      "act": 0,
       "skill": "tailoring",
       "level": 0,
       "grade": "plain",

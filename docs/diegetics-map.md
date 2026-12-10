@@ -71,7 +71,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | System | Player does | Blocks and items | Act · skill | In → out | Status | Source |
 |---|---|---|---|---|---|---|
 | Prep table and handwork | Lays an ingredient on a cell, strokes it with a tool (pestle, rolling pin, knife) | `prep_table`, `mortar_and_pestle`, kitchen tools | 0 · Cooking | grain → flour; nuts, spices | Built; tray ladder #2129 | kitchen-by-hand.md:40-68 |
-| Cook's Table kitchen | Builds the room; picks a card; the board recooks the last dish | `cooks_table` + tagged appliances | 1 · Cooking | ingredients → dishes | Built; not Workable (#1233) | workshops.md:60 |
+| Cook's Table kitchen | Builds the room; picks a card; the board recooks the last dish | `cooks_table` + tagged appliances | 0 · Cooking | ingredients → dishes | Built; not Workable (#1233) | workshops.md:60 |
 | In-world vessels | Loads one by one, stirs, ladles or pours | Farmer's Delight pot, Brewin' keg (`HandFed`) | 1 · Cooking, Fermentation | → dishes, drinks | Part: pot built, keg by hand, kettle and barrel to come (#1097) | kitchen-by-hand.md:70 |
 | Mod stations | Cuts, rolls, churns, smokes, ages cheese | cutting board, baking mat, bowl, smoker, cheese cask | 0-2 · Cooking | — | Part: Cooking XP still to hook on mat and board | kitchen-by-hand.md:24 |
 | Larder, ice box, smokehouse | Cures, chills, smokes | — | 1-5 · Preserving | → kept food | **Designed** (#706, #84, #1402, #980) | kitchen-by-hand.md:33 |
@@ -97,7 +97,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | Racks and shelves | Points and puts; empty hand takes | `weapon_rack`, `armour_rack`, bench shelves (six places) | 0-1 | — | Built (#1862); more tables #1863 | Core `GearRackBlock` |
 | Crates, baskets, hide sack | Empty hand stands its tray up (take a picture, sneak for the stack); use with something in hand puts it in | `<wood>_crate`, `basket`, `hide_sack`, `bound_chest` | 0-1 | items-only storage | Built (#167) | Core `storage/BoxTray`, `client/TrayBoard` |
 | Ammo stores | Refills worn ammo with an empty hand; turrets draw from neighbours | `arrow_rack`, `ammo_crate`, `munitions_rack` | 0-3 · Archery, Gunnery | → ammo | Built | ammo-and-turrets.md |
-| Storehouse | Rings the desk to recount | `storehouse_controller` | 2+ · Logistics | — | Built | Core `multiblock/storehouse/` |
+| Storehouse | Rings the desk to recount | `storehouse_controller` | 0 · Logistics | — | Built | Core `multiblock/storehouse/` |
 | Station work and Work Crates | Assigns a worker at the Command Post, chalks crates in/out, sets the lid sample | `work_crate` | 1 · worker's trade | crates ↔ station | Built (#687-#693) | station-work.md |
 | Golem automata | Slots a Resonance cell, winds it from mana; golem keeps its post | tuff, copper, iron, nautilus golems | 0-3 · Engineering | 1 R/min → carry, press, guard | Built | automata.md |
 | Pack animals | Loads a mammoth or llama pack | — | 1+ · Husbandry | — | Part (#1715) | — |
@@ -111,7 +111,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | Husbandry | Breeds, shears, milks (vanilla verbs pay acts) | — | 0 · Husbandry | — | **Designed** as a station (#316) | — |
 | Critter net and gilding | Nets a critter into an item; brushes gilt | `NettedCritterItem`, `GiltBrushing` | 0+ · Exploration, Naturalist | critter → netted critter, bestiary study | Built | Core `critters/` |
 | Terrarium room | Keeps netted critters in jars and tanks | jars, tanks | 0-1 · Curating | → room bonus, collection | **Designed** (#1181, #1480) | — |
-| Fishing rod holder, night lines | Sets a rod in a holder overnight | `rod_holder` | 0 · Fishing | → fish | Built | Core `fishing/RodHolderBlock` |
+| Fishing rod holder, night lines | Sets a rod in a holder overnight | `rod_holder` | 9 · Fishing | → fish | Built | Core `fishing/RodHolderBlock` |
 | Coppice, rubber tapping, spore paper | Cuts a coppice stool; taps a rubber log; lays spore paper | `CoppiceStool`, rubber log | 0-2 · Logging, Foraging | → poles, latex, spores | Built | `mods/exile-wilderness` |
 
 ### 2.7 Power, industry and defence

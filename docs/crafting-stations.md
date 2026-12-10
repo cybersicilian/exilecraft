@@ -96,9 +96,9 @@ and wakes again, and the room scan (`BenchTierGameTest` written, not run).
 
 | Tier | Station | Act | Skill | Grid it works to | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Workbench | 1 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
+| 1 | Workbench | 0 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
 | 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a carpenter's table touching it, the workroom | The same block: build the room, set Chipped's carpenter's table at its side (the vanilla grindstone is cut, #2415) |
-| 3 | Engineering bench | 4 | Engineering 45 | 5x5 | Superior | the workroom | Made by its recipe from the workbench |
+| 3 | Engineering bench | 5 | Engineering 45 | 5x5 | Superior | the workroom | Made by its recipe from the workbench |
 | 4 | Grand assembly table (formed, [#2301](https://github.com/cybersicilian/exilecraft/issues/2301)) | 7 | Engineering 70 | 6x6 | Masterwork | formed as `exile_core:grand_assembly` (iron or steel table ends either side, a Create mechanical press over one, a deployer over the other), the workroom | Made from the engineering bench, then struck with the hammer. The table is a kept cell, so its grid works as before; an empty hand on the press or arm works the whole batch at once (`crafting/GrandAssemblyForm`). Unformed, or with a loose press and deployer beside it, it works as tier 3 (#723's "one ring lower") |
 
 Materials follow the station recipes that exist: wood and cordage (workbench), Create's sturdy sheet, brass and
@@ -213,7 +213,7 @@ the loom's own menu (rule 4, `world/TableSides`), and its picks send a courier t
 
 | Tier | Station | Act | Skill | Grade | Parts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The loom table (Chipped's; weaves the banners) | 1 | Tailoring 0 | Plain | none |
+| 1 | The loom table (Chipped's; weaves the banners) | 0 | Tailoring 0 | Plain | none |
 | 2 | Loom table in its room | 2 | Tailoring 20 | Fine | a dye vat, the workroom |
 | 3 | With a sewing kit and a drying rack | 4 | Tailoring 45 | Superior | those, the workroom |
 | 4 | Power loom | 6 | Tailoring 70 | Masterwork | those and a Create drive (shaft, cogwheel, gearbox or chain drive), the workroom |
@@ -332,7 +332,7 @@ schema. The npc-economy lane writes both readers: Rust `econ::steps`, and Java i
 - **Consistency (rule 3).** One ladder per family, every wood's stump and every bench on the same grid rule, every
   artisan station on the same tray and step rule.
 - **Material roles (rule 11).** Tiers use the materials the stations' recipes already name, each in its role.
-- **Early game.** Tier 1 needs nothing new. The workbench is still Act 1, and the stump is untouched.
+- **Early game.** Tier 1 needs nothing new. The workbench is Act 0, made on the stump, and the stump is untouched (#2251).
 
 ## Ian's calls
 

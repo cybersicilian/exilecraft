@@ -11754,3 +11754,29 @@ district a greenhouse. Draft number under rule 10; tune in playtest.
 3. **Projectiles count as PIERCING** (arrows, bolts, thrown weapons and gun rounds alike), and take the held weapon's
    element only when that weapon is itself PIERCING (the launcher). Options were: (a) projectiles PIERCING; (b) keep
    upstream's read of whatever is in hand when the shot lands. Default applied: (a).
+
+## Stations arrive at one act: ledger, ladders and docs agree (2026-12-09, agent defaults, #2251)
+
+The ledger, the station ladders (`exile/station_ladders/*.json`) and the docs named different acts for the same
+stations and parts, so the master list flagged 253 Act 0 parts "made at the workbench (Act 1)". Each pair settled to
+one act (rule 10, don't block on balance); the ledger's act won wherever its recipe and the parts made there back it:
+
+1. **Workbench: Act 0.** It is made on the stump from planks, logs and cordage, and 253 Act 0 parts are made at it.
+   Joinery tier 1 is Act 0. Like every other Act 0 first tier (the stump, prep table, apothecary, lab), it takes no
+   machine upgrade (the first grade is Act 1); upgrades light from tier 2, the workbench in its joinery (Act 2).
+   `BenchTierGameTest.aSpeedUpgradeCutsTheStrokes` now tries the brass speed upgrade on the Arcana bench (tier 1, Act 1).
+2. **Engineering bench: Act 5** (its recipe takes an electric motor and brass casings; no part made at it opens
+   earlier). Joinery tier 3 is Act 5.
+3. **Chipped's loom table: Act 0**, the same case as the workbench: its ledger row and its 76 Act 0 wool, carpet and
+   cushion parts. Textile tier 1 is Act 0.
+4. **Resonance cell: Act 3**, at the workbench (electrum is Act 3; the recipe is a 3x3 grid). `docs/automata.md` said
+   the engineering bench at Act 2.
+5. **Cook's Table: Act 0** (the kitchen's first dishes are Act 0); the diegetics map said 1.
+6. **Rod holder: Act 9** at Fishing 70 (Night Lines); the diegetics map said 0.
+7. **Storehouse controller: Act 0**, made at the stump (#1339); the diegetics map said 2+.
+8. **Energy wires: the workbench**, Engineering 15 (a 3x3 grid recipe; the engineering bench is Act 5, after the
+   wires' Act 3); `docs/wiring-conduits.md` said the engineering bench.
+9. **Alternator: Act 3**, already settled in the ledger by the pacing pass (18658295), matching the power ladder.
+
+Options were: (a) move the stations later and the parts with them; (b) move the ladders and docs to the ledger.
+Default applied: (b). Ian can overrule any row.

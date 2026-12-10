@@ -29,7 +29,7 @@ metal and dog golems take armour as upgrades; the Golem Slicing Axe stays for it
 ## The Resonance cell
 
 - **Made** from a flask body (glass holds and shows) and two electrum nuggets (electrum carries Resonance) at the
-  Engineering bench, Act 2.
+  Workbench, Act 3 (electrum's act; #2251).
 - **Holds** 100 R, one ordinary mana bar (1 R = 1 Iron's mana = 100 Botania mana; `magic-roots.md`).
 - **Charged** by holding use to wind it from your own mana bar (Iron's Spells; `compat/irons/IronsMana`), or, from
   Act 3, by dropping an empty one in a mana pool (`resonance_cell_from_mana_pool`, 10,000 mana).
@@ -70,6 +70,6 @@ placement to `AutomataClient.BACKS` so the cell is drawn.
 
 - Client look check: the cell's placement on each golem's back, the glow, the item model (#444; Lens tour
   `mods/exile-lens/tours/golems.json`).
-- Act, recipe and drain tuning: whether the cell belongs at Act 2, the drain rate, a guard's Safety (#445).
+- Drain tuning (the cell's act is settled at 3, #2251): the drain rate, a guard's Safety (#445).
 - The nautilus golem is a GeckoLib model, so `AutomataClient.BACKS` can't hang its cell (only hierarchical models): it works, but the cell isn't drawn until a GeckoLib render layer exists (#676).
 - Friends&Foes' other mobs (Iceologer, Wildfire, crab, glare and the rest) still need ledger rows (#446).

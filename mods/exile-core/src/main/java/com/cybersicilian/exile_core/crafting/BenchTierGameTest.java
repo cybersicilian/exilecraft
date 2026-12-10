@@ -166,22 +166,23 @@ public final class BenchTierGameTest {
     }
 
     /**
-     * Machine upgrades (#2406): a speed upgrade touching a tier 1 workbench (the station block is the footprint: its room
-     * grows) cuts the strokes a set takes: the brass speed upgrade, Act 1 like the workbench's first tier (#2404).
+     * Machine upgrades (#2406): a speed upgrade touching a tier 1 Arcana bench (the station block is the footprint: its
+     * room grows) cuts the strokes a set takes: the brass speed upgrade, Act 1 like the Arcana bench's first tier (#2404).
+     * Not the workbench: its first tier is Act 0 (#2251), so like the stump it takes no upgrade until its joinery.
      */
     @GameTest(template = "stockpile_ground")
     public static void aSpeedUpgradeCutsTheStrokes(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
-        h.setBlock(pos, CraftingRegistry.STATIONS.get(StationKind.WORKBENCH).get());
-        if (!(h.getBlockEntity(pos) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no workbench entity");
+        h.setBlock(pos, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
+        if (!(h.getBlockEntity(pos) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no Arcana bench entity");
         int units = 1024;   // enough for several strokes at any units-per-stroke
         StationTiers.forget(h.getLevel(), bench.getBlockPos());
-        int bare = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("a workbench has no ladder")).strokes(units);
+        int bare = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("an Arcana bench has no ladder")).strokes(units);
         h.setBlock(pos.east(), KilnGameTest.upgrade("brass_speed_upgrade"));
         StationTiers.forget(h.getLevel(), bench.getBlockPos());
-        StationTiers.Standing up = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("a workbench has no ladder"));
+        StationTiers.Standing up = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("an Arcana bench has no ladder"));
         if (up.upgrades().count() != 1 || bare < 2 || up.strokes(units) >= bare) {
-            throw new GameTestAssertException("a brass speed upgrade touching the workbench left " + units + " units at "
+            throw new GameTestAssertException("a brass speed upgrade touching the Arcana bench left " + units + " units at "
                     + up.strokes(units) + " strokes of " + bare + " (" + up.upgrades().count() + " upgrades read)");
         }
         h.succeed();
