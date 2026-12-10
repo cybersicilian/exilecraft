@@ -265,7 +265,12 @@ The Aether's own (`aether:entity.slider.*`: ambient, awaken, collide, move, hurt
 ## The Valkyrie Queen
 
 **Side boss beside rung 6 / Act 6 / level band 45-55 (the Queen is level 50).** **Fight:** about 4 minutes, 2 phases
-(a third in Dissonant). **Status:** the Aether's fight; this plan reworks it.
+(a third in Dissonant). **Status:** first slice built, uncompiled and not booted (#731): Exile Core's `ParryWindow`
+(rule, hook, GameTest, the `exile_core:through_guard` damage that no shield stops), the shown turn order
+(`ChallengeOrder`), her lunge on a tell, the lunge pair, the Salute and the Tilt (`exile-compat` `aether.QueenFight`,
+a mixin on the jar's `ValkyrieQueen`). Still the jar's: thunder crystal (single), blink, melee. Not yet built: wing
+beat, pillar strike, crystal pair, the hall dimming for the Tilt, the model layer and animations, our own sounds and
+particles (vanilla stand-ins now), Dissonant, Hollow's feint, the arena's outside-damage rule, drops and scaling.
 **Signature verb:** parry her lunge. Raise your guard on the flash of her lance and she is thrown off balance; dodge and
 you only survive.
 

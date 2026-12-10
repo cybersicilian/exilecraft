@@ -30,6 +30,7 @@
     "tradingpost.TradingPostHallMixin",
     "undergarden.DenizenSpearGoalMixin",
     "undergarden.DenizenThrowMixin",
+    "aether.ValkyrieQueenMixin",
     "moremobvariants.ServerPayloadsMixin",
     "ntgl.ConfigListingMixin",
     "cctweaked.StartupTabsMixin",

@@ -1,0 +1,7 @@
+{
+  "_doc": "A duelist's blow on a held guard drives its blocked share through the shield (ParryWindow, #731).",
+  "replace": false,
+  "values": [
+    "exile_core:through_guard"
+  ]
+}

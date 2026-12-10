@@ -39,6 +39,11 @@ public enum CompatPatch {
      */
     UNDERGARDEN_DENIZEN_SPEARS(Set.of("DenizenSpearGoalMixin", "DenizenThrowMixin"), Set.of(), Mods.UNDERGARDEN),
     /**
+     * The Aether's Valkyrie Queen duels by turns and is parried (#731; {@code aether.QueenFight}): the shown challenge
+     * order, her lunge on a tell, the Salute and the Tilt, judged by Exile Core's parry window.
+     */
+    AETHER_VALKYRIE_QUEEN("ValkyrieQueenMixin", null, Mods.AETHER, Mods.EXILE_CORE),
+    /**
      * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
      * dedicated server; there they're registered with server-side handlers instead (#631).
      */
@@ -382,6 +387,7 @@ public enum CompatPatch {
         public static final String EXILE_COMMONS = "exile_commons";
         public static final String TRADING_POST = "tradingpost";
         public static final String UNDERGARDEN = "undergarden";
+        public static final String AETHER = "aether";
         public static final String MORE_MOB_VARIANTS = "moremobvariants";
         public static final String NTGL = "ntgl";
         public static final String WEATHER2 = "weather2";
