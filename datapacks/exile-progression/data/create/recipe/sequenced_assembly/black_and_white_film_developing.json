@@ -35,7 +35,23 @@
           "item": "exposure:black_and_white_film"
         },
         {
-          "tag": "c:dusts/sodium_chloride"
+          "item": "exile_core:tannin"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:black_and_white_film"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposure:black_and_white_film"
+        },
+        {
+          "item": "exile_core:hypo"
         }
       ],
       "results": [

@@ -17,12 +17,17 @@
     ],
     [
       {
+        "item": "exile_core:tannin"
+      }
+    ],
+    [
+      {
         "tag": "c:dusts/potassium_hydroxide"
       }
     ],
     [
       {
-        "tag": "c:dusts/sodium_chloride"
+        "item": "exile_core:hypo"
       }
     ]
   ],

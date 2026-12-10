@@ -35,7 +35,23 @@
           "item": "exposure:high_sensitivity_black_and_white_film"
         },
         {
-          "tag": "c:dusts/sodium_chloride"
+          "item": "exile_core:tannin"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:high_sensitivity_black_and_white_film"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposure:high_sensitivity_black_and_white_film"
+        },
+        {
+          "item": "exile_core:hypo"
         }
       ],
       "results": [

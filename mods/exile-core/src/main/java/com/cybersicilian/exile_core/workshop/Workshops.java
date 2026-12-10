@@ -77,6 +77,10 @@ public final class Workshops {
     /** Bark strips soaked in the lab's tub: the tannin iron-gall ink is made from (chemistry-early.md §3). */
     public static final DeferredItem<Item> TANNIN = ITEMS.registerSimpleItem("tannin");
 
+    /** Sulfur boiled in the cell's lye: hypo, sodium thiosulfate, the photographer's fixer (#987, Herschel). Film
+     *  developed with it keeps; salt alone only stabilises, and its prints fade in sunlight (chemistry/PhotoFixing). */
+    public static final DeferredItem<Item> HYPO = ITEMS.registerSimpleItem("hypo");
+
     public static final Supplier<BlockEntityType<WorkshopTableBlockEntity>> TABLE_BE = BLOCK_ENTITIES.register("workshop_table",
             () -> BlockEntityType.Builder.of(WorkshopTableBlockEntity::new,
                     TABLES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
@@ -125,7 +129,9 @@ public final class Workshops {
             APPLIANCE_ITEMS.values().forEach(i -> e.accept(i.get()));
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(TANNIN.get());
+            if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+            e.accept(TANNIN.get());
+            e.accept(HYPO.get());
         });
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.output());

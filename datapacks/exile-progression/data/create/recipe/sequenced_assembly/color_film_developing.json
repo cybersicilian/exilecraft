@@ -35,6 +35,22 @@
           "item": "exposure:color_film"
         },
         {
+          "item": "exile_core:tannin"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:color_film"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposure:color_film"
+        },
+        {
           "tag": "c:dusts/potassium_hydroxide"
         }
       ],
@@ -51,7 +67,7 @@
           "item": "exposure:color_film"
         },
         {
-          "tag": "c:dusts/sodium_chloride"
+          "item": "exile_core:hypo"
         }
       ],
       "results": [

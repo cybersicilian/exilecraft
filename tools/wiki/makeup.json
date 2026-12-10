@@ -10,6 +10,7 @@
     "exile_core:malachite": "Malachite Cu₂CO₃(OH)₂",
     "exile_core:geode_nodule": "Agate SiO₂",
     "exile_core:rough_opal": "Opal SiO₂·nH₂O (in petrified wood)",
+    "exile_core:rough_jet": "Jet, lignite C (in peat)",
     "exile_core:fossil": "Calcite CaCO₃ (a fossil shell)",
     "exile_core:beryl_crystal": "Beryl Be₃Al₂Si₆O₁₈",
     "minecraft:coal_ore": "Coal, C with some S",
@@ -49,6 +50,7 @@
   "formulas": {
     "exile_core:sea_salt": "NaCl",
     "exile_core:rock_salt": "NaCl",
+    "exile_core:hypo": "Na₂S₂O₃",
     "culturaldelights:salt": "NaCl",
     "culturaldelights:salt_block": "NaCl",
     "expandeddelight:salt": "NaCl",
@@ -114,6 +116,7 @@
     "exile_core:malachite": "Cu C O H",
     "exile_core:geode_nodule": "Si O",
     "exile_core:rough_opal": "Si O H",
+    "exile_core:rough_jet": "C H O",
     "exile_core:fossil": "Ca C O",
     "exile_core:beryl_crystal": "Be Al Si O",
     "minecraft:air": "N O",

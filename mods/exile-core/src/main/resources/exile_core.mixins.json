@@ -55,6 +55,7 @@
     "CuttingBoardWorkMixin",
     "FarmersItemDropMixin",
     "BakingMatWorkMixin",
+    "LightroomFixMixin",
     "CheeseFormWorkMixin",
     "CheeseFormTakeMixin",
     "EatEffectMixin",

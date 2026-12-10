@@ -1,5 +1,5 @@
 {
-  "_note": "Photographic film in the Chemist's lab (#859, families/pastimes.md): the silver-halide emulsion is chemistry, so the four Exposure films are poured here, not laid on a grid (their grid recipes are switched off in the exile-progression data pack). Same materials as the old grid recipes: a silver nugget for the halide, bone meal as the gelatin (or lapis for the colour layers), gunpowder as the nitrate base (prismarine crystals for the fast films), dried kelp for the backing and two iron ingots for the canister, worked in the tub's water over a fire. Developing stays a grid recipe at the workbench, since it carries the exposed frames over to the developed roll (Exposure's FilmDevelopingRecipe), and pays Chemistry (recipe_skills/photography_developing.json).",
+  "_note": "Photographic chemistry in the Chemist's lab (#859, #987, families/pastimes.md): the silver-halide emulsion is chemistry, so the four Exposure films are poured here, not laid on a grid (their grid recipes are switched off in the exile-progression data pack). A silver nugget and salt make the silver chloride, bone meal is the gelatin (or lapis for the colour layers), gunpowder the nitrate base (prismarine crystals for the fast films), dried kelp the backing and two iron ingots the canister, worked in the tub's water over a fire. Hypo (sodium thiosulfate, Herschel's fixer) is sulfur boiled in the cell's lye at Act 3. Developing stays a grid recipe at the workbench, since it carries the exposed frames over to the developed roll (Exposure's FilmDevelopingRecipe), and pays Chemistry (recipe_skills/photography_developing.json): tannin is the developer (gallic acid, as in Talbot's calotype); salt only stabilises (Act 2), so its prints fade in sunlight (chemistry/PhotoFixing), and hypo fixes for good.",
   "exile_core:lab/black_and_white_film": {
     "result": {
       "item": "exposure:black_and_white_film",
@@ -8,6 +8,9 @@
     "ingredients": [
       {
         "tag": "c:nuggets/silver"
+      },
+      {
+        "tag": "c:dusts/sodium_chloride"
       },
       {
         "item": "minecraft:bone_meal",
@@ -46,6 +49,9 @@
         "tag": "c:nuggets/silver"
       },
       {
+        "tag": "c:dusts/sodium_chloride"
+      },
+      {
         "item": "minecraft:bone_meal",
         "count": 2
       },
@@ -80,6 +86,9 @@
     "ingredients": [
       {
         "tag": "c:nuggets/silver"
+      },
+      {
+        "tag": "c:dusts/sodium_chloride"
       },
       {
         "item": "minecraft:lapis_lazuli",
@@ -118,6 +127,9 @@
         "tag": "c:nuggets/silver"
       },
       {
+        "tag": "c:dusts/sodium_chloride"
+      },
+      {
         "item": "minecraft:lapis_lazuli",
         "count": 2
       },
@@ -143,5 +155,28 @@
     "calories": 15,
     "first_xp": 30,
     "xp": 6
+  },
+  "exile_core:lab/hypo": {
+    "result": {
+      "item": "exile_core:hypo",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "item": "chemlib:sulfur_dust"
+      },
+      {
+        "item": "chemlib:sodium_hydroxide_dust"
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 10,
+    "first_xp": 30,
+    "xp": 4
   }
 }

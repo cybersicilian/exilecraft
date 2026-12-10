@@ -17,11 +17,21 @@
     ],
     [
       {
+        "item": "exile_core:tannin"
+      }
+    ],
+    [
+      {
         "tag": "c:dusts/sodium_chloride"
       }
     ]
   ],
   "result": {
-    "id": "exposure:developed_black_and_white_film"
+    "id": "exposure:developed_black_and_white_film",
+    "components": {
+      "minecraft:custom_data": {
+        "exile_core:unfixed": 1
+      }
+    }
   }
 }

@@ -81,12 +81,19 @@ Brass horn and Lute (#542). Immersive Melodies' instruments only play songs, whi
    `exile/stations/workbench.json`; the camera trains Engineering 10 and developing Chemistry 10
    (`exile/recipe_skills/photography_*.json`). The four films are poured in the Chemist's lab
    (`exile/workshop_recipes/lab/photography.json`: tub and fire), their grid recipes switched off in the data pack.
+5. **Developer and fixer (done, #987).** Tannin is the developer (gallic acid, as in Talbot's calotype) and the films'
+   emulsion takes salt beside the silver (silver chloride). Salt alone only stabilises a roll (Act 2): the roll and
+   the lightroom's prints from it carry an unfixed mark, and a print carried in daylight under open sky ages after
+   six minutes (`chemistry/PhotoFixing`, `mixin/LightroomFixMixin`). Hypo (sodium thiosulfate, `exile_core:hypo`:
+   sulfur boiled in the cell's lye, Act 3) fixes for good: `exposure:black_and_white_film_developing_hypo`, colour
+   developing and both Create lines use it.
 
 ## In-game checks
 
 - Exposure's `[lightroom]` section name in `exposure-server.toml` was read from the jar's bytecode, not a generated
   file: on first launch check that a print gives no XP and NeoForge logs no correction for those keys.
-- Colour developing with lye and salt in the crafting grid, and both Create sequenced assemblies, load and develop.
+- Developing with tannin and salt (unfixed), tannin and hypo, colour with tannin, lye and hypo, and the Create
+  sequenced assemblies load and develop; an unfixed print carried in sunlight ages, a fixed one does not (#987).
 - The light bulb fits the camera's flash slot.
 
 ## Design calls

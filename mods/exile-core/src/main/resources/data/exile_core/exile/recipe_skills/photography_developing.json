@@ -5,6 +5,7 @@
   "xp": 3,
   "recipes": [
     "exposure:black_and_white_film_developing",
+    "exposure:black_and_white_film_developing_hypo",
     "exposure:color_film_developing"
   ]
 }
