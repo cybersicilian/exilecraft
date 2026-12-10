@@ -82,11 +82,12 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
         pose.popPose();
     }
 
-    /** The Iteration on the panel above the door, facing out. */
+    /** The Iteration on the panel above the door, facing out, and a heart with the count fitted (#1176). */
     private void renderPanel(CryopodBlockEntity pod, PoseStack pose, MultiBufferSource buffers) {
         Component line = pod.iteration() > 0
                 ? Component.translatable("exile_frontier.cryo.panel", pod.iteration())
                 : Component.translatable("exile_frontier.cryo.panel.empty");
+        if (pod.hearts() > 0) line = line.copy().append(Component.literal("  \u2764 " + pod.hearts()));
         pose.pushPose();
         // The panel is the front face of the top cap, 30-32 px up, at z = 0 (north).
         pose.translate(0.5, 31.0 / 16.0, -0.005);

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.vitals.PodFitting;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A cryopod's machinery. It runs the wake cycle (shut, hiss, frost venting, unseal, the door swings open) and
- * keeps the last sleeper's name and Iteration (how many times they've woken here) for the panel over the door.
+ * keeps the last sleeper's name and Iteration (how many times they've woken here) for the panel over the door, with
+ * the Heart Containers fitted into their pattern (#1176).
  */
 @KeepsState.Exempt("An unbreakable Wake Hall fixture with no item.")
 public class CryopodBlockEntity extends BlockEntity {
@@ -39,6 +41,8 @@ public class CryopodBlockEntity extends BlockEntity {
     private UUID sleeper;
     private String sleeperName = "";
     private int iteration;
+    /** Heart Containers fitted into the shown sleeper's pattern ({@link PodFitting}). */
+    private int hearts;
     private int cycle = -1;
     /** Client only: the game time the door began to open, for the animation. */
     long openedAt = Long.MIN_VALUE;
@@ -60,6 +64,10 @@ public class CryopodBlockEntity extends BlockEntity {
         return sleeperName;
     }
 
+    public int hearts() {
+        return hearts;
+    }
+
     boolean busy() {
         return cycle >= 0;
     }
@@ -74,6 +82,7 @@ public class CryopodBlockEntity extends BlockEntity {
         this.sleeper = player.getUUID();
         this.sleeperName = com.cybersicilian.exile_core.character.Characters.name(player);
         this.iteration = iteration;
+        this.hearts = PodFitting.fitted(player);
         this.cycle = 0;
         CryopodBlock.setOpen(level, worldPosition, false);
         Direction out = facing();
@@ -85,6 +94,17 @@ public class CryopodBlockEntity extends BlockEntity {
         // No title card (#247): the dark, the hiss and the frost are the wake; the Iteration is on the panel.
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    /** A Heart Container was fitted here: the panel shows this sleeper, their Iteration and their hearts. */
+    void fitted(ServerPlayer player) {
+        this.sleeper = player.getUUID();
+        this.sleeperName = com.cybersicilian.exile_core.character.Characters.name(player);
+        int now = CryoData.get(player.server).iteration(com.cybersicilian.exile_core.character.Characters.id(player));
+        if (now > 0) this.iteration = now;
+        this.hearts = PodFitting.fitted(player);
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CryopodBlockEntity pod) {
@@ -160,6 +180,7 @@ public class CryopodBlockEntity extends BlockEntity {
         }
         tag.putString("SleeperName", sleeperName);
         tag.putInt("Iteration", iteration);
+        tag.putInt("Hearts", hearts);
     }
 
     @Override
@@ -168,6 +189,7 @@ public class CryopodBlockEntity extends BlockEntity {
         sleeper = tag.hasUUID("Sleeper") ? tag.getUUID("Sleeper") : null;
         sleeperName = tag.getString("SleeperName");
         iteration = tag.getInt("Iteration");
+        hearts = tag.getInt("Hearts");
     }
 
     @Override
@@ -175,6 +197,7 @@ public class CryopodBlockEntity extends BlockEntity {
         CompoundTag tag = new CompoundTag();
         tag.putString("SleeperName", sleeperName);
         tag.putInt("Iteration", iteration);
+        tag.putInt("Hearts", hearts);
         return tag;
     }
 
