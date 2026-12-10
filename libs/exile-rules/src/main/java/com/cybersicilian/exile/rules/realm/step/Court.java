@@ -6,10 +6,13 @@ import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Chartered;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.CompanyRaised;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HeirSucceeded;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HoldingChangedHands;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseEnded;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseJoined;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlayerSeated;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotHatched;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.SworeFealty;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.Why;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.CompanyHouse;
@@ -42,12 +45,17 @@ import java.util.Set;
  * ({@code WorldView.companies}); this step gives each a house and each character a person in it, moves characters who
  * changed company, hands a house's titles to its leader, ends houses whose company disbanded, and charters a free
  * barony on wild land where a company's seat town stands. Then it reads the orders only players give: FABRICATE a
- * claim, SCHEME a murder, STEAL an heirloom, each with the same motives an NPC's plot needs. It runs last so no
- * other step's salt or ids move in a world without players; what it records takes effect from the next season.
+ * claim, SCHEME a murder, STEAL an heirloom, each with the same motives an NPC's plot needs, and SWEAR an oath. It
+ * runs last so no other step's salt or ids move in a world without players; what it records takes effect from the
+ * next season.
  */
 final class Court {
     /** A character comes into the records this many seasons past coming of age. */
     static final int SEATED_PAST_ADULT = 8;
+    /** A sworn realm's opinion of its new liege, as an NPC barony's oath gives ({@link Unrest}). */
+    static final int OATH_OPINION = 20;
+    /** A grantee's opinion of the liege who granted it land. */
+    static final int GRANT_OPINION = 50;
 
     private Court() {
     }
@@ -167,6 +175,7 @@ final class Court {
                 case FABRICATE -> fabricate(x, o.house(), new HoldingId(o.target()), seats.get(o.house()));
                 case SCHEME -> scheme(x, o.house(), plotter(ix, o.house(), leader), new PersonId(o.target()));
                 case STEAL -> steal(x, o.house(), plotter(ix, o.house(), leader), new ArtifactId(o.target()));
+                case SWEAR -> swear(x, o.house(), new HoldingId(o.target()), seats.get(o.house()), leader);
                 default -> { }
             }
         }
@@ -186,6 +195,34 @@ final class Court {
         if (g == null) return;
         Optional<LandId> home = ix.realm(h).map(ix::seat).or(() -> Optional.ofNullable(companySeat));
         if (home.isPresent() && Claims.forgeable(x, h, g, home.get())) Claims.forge(x, h, g);
+    }
+
+    /**
+     * An oath (C3, #2311): a house with a free realm swears it to a greater realm within reach of its seat; a landless
+     * house swears to the realm its seat town stands in, and that realm's ruler, if no player, grants it the barony
+     * under the town when the ruler holds that barony directly and it is not the realm's seat. A liege takes any oath
+     * from a house it is not at war with.
+     */
+    private static void swear(Ctx x, HouseId h, HoldingId to, LandId companySeat, Map<HouseId, PersonId> leader) {
+        Index ix = x.ix;
+        Holding n = ix.holding(to);
+        Optional<HouseId> nh = n == null || n.liege().isPresent() ? Optional.empty() : ix.houseOf(n);
+        if (nh.isEmpty() || nh.get().equals(h) || x.rel().atWar(h, nh.get())) return;
+        Optional<Holding> own = ix.realm(h);
+        if (own.isPresent()) {
+            Holding b = own.get();
+            if (b.rank().compareTo(n.rank()) >= 0 || ix.geo.hops(ix.seat(b), ix.seat(n)) > x.t.reachHops()) return;
+            x.emit(new SworeFealty(x.head(Ctx.sal(35, b.rank()), ix.seat(b), h.v(), b.id().v(), n.id().v()), b.id(),
+                    n.id(), OATH_OPINION, Tithe.rateFor(ix, n, ix.culture(b.culture()))));
+            return;
+        }
+        PersonId p = leader.get(h);
+        Holding g = companySeat == null ? null : ix.barony(companySeat).orElse(null);
+        if (p == null || g == null || x.player(nh.get()) || g.liege().isEmpty() || !ix.top(g).id().equals(n.id())) return;
+        if (!g.holder().equals(n.holder()) || g.lands().contains(ix.seat(n))) return;
+        x.emit(new HoldingChangedHands(x.head(Ctx.sal(30, g.rank()), ix.seat(g), p.v(), g.id().v()), g.id(),
+                Optional.of(p), g.liege(), GRANT_OPINION, Tithe.rateFor(ix, n, ix.culture(g.culture())), 100,
+                Why.GRANTED));
     }
 
     /** A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house. */

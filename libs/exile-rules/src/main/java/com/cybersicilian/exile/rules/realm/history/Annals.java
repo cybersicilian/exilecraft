@@ -196,6 +196,7 @@ public final class Annals {
                         case LIEGE_TOOK -> ", its liege";
                         case ESCHEAT -> ", a reeve of the land";
                         case ELECTED -> " by election";
+                        case GRANTED -> ", by grant of its liege";
                     };
             case Usurped u -> who(u.title().holder().get()) + (u.from().isPresent() ? " usurped " : " raised ")
                     + holding(u.title().id());

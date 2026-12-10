@@ -2,13 +2,13 @@
 //! this step gives each a house and each character a person in it, moves characters who changed company, hands a
 //! house's titles to its leader, ends houses whose company disbanded, and charters a free barony on wild land where a
 //! company's seat town stands. Then it reads the orders only players give: fabricate a claim, scheme a murder, steal an
-//! heirloom, each with the motives an NPC's plot needs. It runs last, so in a world without players no other step's
-//! salt or ids move.
+//! heirloom, each with the motives an NPC's plot needs, and swear an oath. It runs last, so in a world without players
+//! no other step's salt or ids move.
 
 use super::ctx::{Ctx, sal};
-use super::{claims, plots};
+use super::{claims, plots, tithe};
 use crate::dice;
-use crate::realm::event::{Cause, Event};
+use crate::realm::event::{Cause, Event, Why};
 use crate::realm::ids::{ArtifactId, CultureId, HoldingId, HouseId, LandId, PersonId, PlotId};
 use crate::realm::index::Index;
 use crate::realm::model::{CompanyHouse, Holding, House, Method, Motive, Person, Plot, PlotKind, Rank, Seat};
@@ -17,6 +17,10 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// A character comes into the records this many seasons past coming of age.
 const SEATED_PAST_ADULT: i32 = 8;
+/// A sworn realm's opinion of its new liege, as an NPC barony's oath gives (unrest).
+const OATH_OPINION: i32 = 20;
+/// A grantee's opinion of the liege who granted it land.
+const GRANT_OPINION: i32 = 50;
 
 pub fn run(x: &mut Ctx) {
     let ix = x.ix;
@@ -203,6 +207,7 @@ fn orders(x: &mut Ctx, leader: &BTreeMap<HouseId, PersonId>, seats: &BTreeMap<Ho
             OrderKind::Fabricate => fabricate(x, o.house, HoldingId::new(o.target), seats.get(&o.house).copied()),
             OrderKind::Scheme => scheme(x, o.house, plotter(ix, o.house, leader), PersonId::new(o.target)),
             OrderKind::Steal => steal(x, o.house, plotter(ix, o.house, leader), ArtifactId::new(o.target)),
+            OrderKind::Swear => swear(x, o.house, HoldingId::new(o.target), seats.get(&o.house).copied(), leader),
             _ => {}
         }
     }
@@ -224,6 +229,45 @@ fn fabricate(x: &mut Ctx, h: HouseId, on: HoldingId, company_seat: Option<LandId
     if claims::forgeable(x, h, g, home) {
         claims::forge(x, h, g);
     }
+}
+
+/// An oath (C3, #2311): a house with a free realm swears it to a greater realm within reach of its seat; a landless house
+/// swears to the realm its seat town stands in, and that realm's ruler, if no player, grants it the barony under the
+/// town when the ruler holds that barony directly and it is not the realm's seat. A liege takes any oath from a house it
+/// is not at war with.
+fn swear(x: &mut Ctx, h: HouseId, to: HoldingId, company_seat: Option<LandId>, leader: &BTreeMap<HouseId, PersonId>) {
+    let ix = x.ix;
+    let Some(n) = ix.holding(to).filter(|n| n.liege.is_none()) else { return };
+    let Some(nh) = ix.house_of(n).filter(|nh| *nh != h && !ix.at_war(h, *nh)) else { return };
+    if let Some(b) = ix.realm(h) {
+        if b.rank >= n.rank || ix.geo.hops(ix.seat(b), ix.seat(n)) > x.t.reach_hops {
+            return;
+        }
+        let head = x.head(sal(35, b.rank), ix.seat(b), &[], &[h.l(), b.id.l(), n.id.l()]);
+        let rate = tithe::rate_for(ix, n, ix.culture(&b.culture));
+        x.emit(head, Event::SworeFealty { vassal: b.id, liege: n.id, opinion: OATH_OPINION, rate });
+        return;
+    }
+    let (Some(&p), Some(g)) = (leader.get(&h), company_seat.and_then(|l| ix.barony(l))) else { return };
+    if x.player(nh) || g.liege.is_none() || ix.top(g).id != n.id {
+        return;
+    }
+    if g.holder != n.holder || g.lands.contains(&ix.seat(n)) {
+        return;
+    }
+    let head = x.head(sal(30, g.rank), ix.seat(g), &[], &[p.l(), g.id.l()]);
+    let rate = tithe::rate_for(ix, n, ix.culture(&g.culture));
+    let why = Why::Granted;
+    let event = Event::HoldingChangedHands {
+        holding: g.id,
+        holder: Some(p),
+        liege: g.liege,
+        opinion: GRANT_OPINION,
+        rate,
+        legitimacy: 100,
+        why,
+    };
+    x.emit(head, event);
 }
 
 /// A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house.

@@ -19,7 +19,7 @@ in play calls it. **None** = not built.
 | Houses and dynasties | `House` (culture, banner, founded, ended), founders, reeve families raised on masterless seats, extinction | Run (history), Sim | A players' house was never made: only test fixtures flagged one ([#1849](https://github.com/cybersicilian/exilecraft/issues/1849)). **Built in the rules** (§ Built): a company becomes a house |
 | Characters | `Person` with traits, family, deeds, epithets | Run, Sim | Players were not people in the records, so nothing could marry, plot on or inherit through them. **Built in the rules**: `Seat` |
 | Joining a house | Companies in Exile Core (party and house, docs/companies.md) | Run (game only) | The realm never heard of them. **Built in the rules**: the report of companies; nothing in play sends it yet (C1) |
-| Titles | Barony, duchy, kingdom; de jure map, elevation, usurpation, charters (`chartered` flag) | Run, Sim | A player house got land only in fixtures. **Built in the rules**: a company's seat town on wild land is chartered as a free barony. Grants from a liege and swearing a player city are not built (C3, [#1426](https://github.com/cybersicilian/exilecraft/issues/1426)) |
+| Titles | Barony, duchy, kingdom; de jure map, elevation, usurpation, charters (`chartered` flag) | Run, Sim | A player house got land only in fixtures. **Built in the rules**: a company's seat town on wild land is chartered as a free barony. **Built** (C3): a landless company that SWEARs to the realm its seat town stands in is granted the barony under the town when the ruler holds it directly and it is not the realm's seat (`Why.GRANTED`). A grant to a seated person of standing (Champion, R8) is not built: the turn does not hear standing ([#1426](https://github.com/cybersicilian/exilecraft/issues/1426)) |
 | Claims | Blood, marriage, lost, de jure; NPC wars press them | Sim | A player's DECLARE was a claim war on anything, with no claim. **Fixed**: it needs a claim (or, in reach, a conquering people's or hated neighbour's land), as an NPC's does. **Built**: FABRICATE, a forged claim in reach; NPC rulers who are crafty or ambitious forge by the same rule (C4, `step/Claims`) |
 | Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). A player house's own law and a named heir are not built (C10) |
 | Wars | Casus, allies, sieges, peace terms, truces | Sim; sieges near players Run | Nothing in play sends a DECLARE (C2) |
@@ -27,7 +27,7 @@ in play calls it. **None** = not built.
 | Schemes | NPC murder and theft plots from a grudge, a claim or an heirloom; found, strike, secret; a plot on a player house signs a season ahead | Sim | Players could not plot. **Built**: SCHEME (murder) and STEAL (theft) with the motives an NPC needs. Other kinds (sway, befriend, abduct, expose) are not built (C8); staging a strike in play is not built (C9) |
 | Opinion | A holding's opinion of its liege; standing between realms (`Relations.tie`) | Sim | No opinion between people (C6) |
 | Factions | Vassals who share a grudge press a demand; GRANT and REFUSE orders | Sim | Nothing in play sends them (C2) |
-| Fealty | A small free barony may swear to a strong friendly neighbour | Sim | Not open to player houses (C3, [#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
+| Fealty | A small free barony may swear to a strong friendly neighbour | Sim | **Built** (C3): a player house's free realm SWEARs to a greater realm in reach (any liege not at war with it takes the oath); NPC small baronies swear to a player realm of duchy rank or above as to any ([#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
 | Council, court days, map table | Built once and parked by Ian on 2026-12-02 ([#1927](https://github.com/cybersicilian/exilecraft/issues/1927), [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)) | None | Unparked by Ian on 2026-12-05 (C7) |
 | Secrets and hooks | A plot that struck unseen stays a secret while its plotter lives | Sim | Hooks as leverage are parked with the court |
 | Prestige, piety, renown, lifestyles | — | — | Cut (realm-politics-deepening § CK3 mapped to ours): standing comes from deeds, skills are the game's own |
@@ -84,6 +84,10 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   records takes effect from the next season.
 - **A player's war needs a reason** (the same goals an NPC's has), so pressing a claim means having one. The two live
   goldens were rewritten for it.
+- **Oaths and grants** (C3, 2026-12-09): SWEAR (target a realm's top holding) swears a player house's free realm to a
+  greater realm within reach, or, for a landless house, to the realm its seat town stands in, whose ruler (no player)
+  grants it the barony under the town if the ruler holds it directly and it is not the seat. A liege takes any oath
+  from a house it is not at war with; a player liege's own grants are not built. Court golden orders now include SWEAR.
 - **Every house forges** (C4, 2026-12-09): a crafty or ambitious NPC ruler forges a claim on a barony of another realm
   in reach of its seat on 4% of seasons, with the gap, the quarter chance of being found and the grudge a player's
   FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with

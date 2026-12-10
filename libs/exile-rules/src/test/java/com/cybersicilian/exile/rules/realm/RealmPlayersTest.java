@@ -13,6 +13,7 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.CompanyView;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
@@ -26,6 +27,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
  * Players in the realm records (docs/plans/ck3-layer.md): companies get houses and characters people; joining moves a
@@ -177,5 +179,55 @@ class RealmPlayersTest {
         History.run(f.genesis(), f.world(), f.config(), 120, (r, w) -> all.addAll(r.events()));
         assertTrue(all.stream().anyMatch(e -> e instanceof RealmEvent.ClaimGained g
                 && g.claim().kind() == Claim.Kind.FORGED), "a crafty or ambitious ruler forges a claim (#2312)");
+    }
+
+    @Test
+    void aLandlessHouseSwearsAndIsGrantedTheBaronyUnderItsTown() {
+        Run r = start();
+        Index ix0 = r.ix();
+        Optional<Holding> demesne = r.s().holdings().stream().filter(g -> g.rank() == Rank.BARONY
+                && g.liege().isPresent() && g.holder().equals(ix0.top(g).holder())
+                && !g.lands().contains(ix0.seat(ix0.top(g)))).findFirst();
+        assumeTrue(demesne.isPresent(), "the fixture has a ruler holding a barony that is not their seat");
+        LandId land = demesne.get().lands().get(0);
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(land), List.of(m(A, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        Index ix = r.ix();
+        Holding g = ix.barony(land).orElseThrow();
+        Holding liege = ix.top(g);
+        assumeTrue(g.holder().equals(liege.holder()) && g.liege().isPresent(), "still the ruler's own barony");
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.SWEAR, liege.id().v())), e);
+        assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.HoldingChangedHands c && c.holding().equals(g.id())
+                && c.why() == RealmEvent.Why.GRANTED), "the liege grants the barony under the town");
+        Holding after = r.ix().barony(land).orElseThrow();
+        assertEquals(Optional.of(r.person(A)), after.holder(), "the house's leader holds it");
+        assertEquals(g.liege(), after.liege(), "as the liege's vassal");
+    }
+
+    @Test
+    void aFreeChartedBaronySwearsToAGreaterRealmInReach() {
+        Run r = start();
+        Index ix0 = r.ix();
+        Geo geo = r.geo();
+        int reach = r.c().tuning().reachHops();
+        Optional<LandId> wild = r.w().lands().stream().map(l -> l.id()).filter(l -> ix0.barony(l).isEmpty())
+                .filter(l -> ix0.tops().stream().anyMatch(t -> t.rank().compareTo(Rank.BARONY) > 0
+                        && geo.hops(l, ix0.seat(t)) <= reach)).findFirst();
+        assumeTrue(wild.isPresent(), "the fixture has wild land in reach of a duchy or kingdom");
+        List<CompanyView> roster = List.of(new CompanyView("house-1", wild, List.of(m(A, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        Index ix = r.ix();
+        Holding own = ix.barony(wild.get()).orElseThrow();
+        Holding to = ix.tops().stream().filter(t -> t.rank().compareTo(Rank.BARONY) > 0)
+                .filter(t -> geo.hops(wild.get(), ix.seat(t)) <= reach).findFirst().orElseThrow();
+        assumeTrue(ix.houseOf(to).map(o -> !ix.rel().atWar(h, o)).orElse(false), "a liege at peace with it");
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.SWEAR, to.id().v())), e);
+        assertTrue(e.stream().anyMatch(x -> x instanceof RealmEvent.SworeFealty f && f.vassal().equals(own.id())
+                && f.liege().equals(to.id())), "the oath is taken");
+        assertEquals(Optional.of(to.id()), r.ix().barony(wild.get()).orElseThrow().liege());
     }
 }

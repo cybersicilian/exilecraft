@@ -244,7 +244,8 @@ final class Golden {
         for (House h : s.houses()) {
             if (!h.player() || !h.living()) continue;
             PlayerOrder.Kind[] kinds = {PlayerOrder.Kind.FABRICATE, PlayerOrder.Kind.SCHEME, PlayerOrder.Kind.STEAL,
-                    PlayerOrder.Kind.DECLARE, PlayerOrder.Kind.MARRY, PlayerOrder.Kind.FABRICATE};
+                    PlayerOrder.Kind.DECLARE, PlayerOrder.Kind.MARRY, PlayerOrder.Kind.FABRICATE,
+                    PlayerOrder.Kind.SWEAR};
             PlayerOrder.Kind k = kinds[Dice.pick(seed, turn, STEP, h.id().v(), 7, kinds.length)];
             int target = switch (k) {
                 case FABRICATE -> near(ix, s, h, seed, turn, i == 0 ? held : wild);
@@ -254,6 +255,9 @@ final class Golden {
                 case DECLARE -> s.claims().stream().filter(cl -> cl.house().equals(h.id())).map(cl -> cl.on().v())
                         .findFirst().orElse(0);
                 case MARRY -> match(ix, s, h, seed, turn);
+                case SWEAR -> liege(ix, h, companies.stream().filter(cv -> s.companies().stream().anyMatch(ch ->
+                        ch.company().equals(cv.company()) && ch.house().equals(h.id()))).findFirst()
+                        .flatMap(CompanyView::seat).orElse(held));
                 default -> 0;
             };
             orders.add(new PlayerOrder(h.id(), k, target));
@@ -266,6 +270,21 @@ final class Golden {
         LandId home = ix.realm(h.id()).map(ix::seat).orElse(fallback);
         List<Holding> in = s.holdings().stream().filter(g -> ix.geo.hops(home, ix.seat(g)) <= 2).toList();
         return in.isEmpty() ? 0 : in.get(Dice.pick(seed, turn, STEP, h.id().v(), 9, in.size())).id().v();
+    }
+
+    /**
+     * Whom the house swears to: a landed house the nearest greater realm (so the oath is taken), a landless one the
+     * realm its seat town stands in (so the barony under the town may be granted).
+     */
+    private static int liege(Index ix, House h, LandId seat) {
+        Optional<Holding> own = ix.realm(h.id());
+        if (own.isEmpty()) return ix.barony(seat).map(b -> ix.top(b).id().v()).orElse(0);
+        LandId home = ix.seat(own.get());
+        return ix.tops().stream().filter(t -> t.rank().compareTo(own.get().rank()) > 0)
+                .filter(t -> !ix.houseOf(t).equals(Optional.of(h.id())))
+                .min(java.util.Comparator.comparingInt((Holding t) -> ix.geo.hops(home, ix.seat(t)))
+                        .thenComparing(Holding::id))
+                .map(t -> t.id().v()).orElse(0);
     }
 
     /** The holder of something the house claims, else anyone of another house. */

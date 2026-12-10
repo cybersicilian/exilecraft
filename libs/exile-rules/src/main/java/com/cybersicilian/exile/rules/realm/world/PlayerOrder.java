@@ -8,9 +8,11 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
  * house has a reason to fight for, as any house needs: a claim, or a hostile or conquered border; HOLD_PEACE: never
  * declare). The court step reads the rest (docs/plans/ck3-layer.md): FABRICATE works a forged claim on a holding in
  * reach (target holding id), SCHEME plots a murder (target person id) and STEAL a theft (target artifact id), each
- * only with a motive the ledger holds, as an NPC's plot needs. A player house with no order this season does nothing
+ * only with a motive the ledger holds, as an NPC's plot needs, and SWEAR (target a realm's top holding id) swears
+ * the house's free realm to a greater one in reach, or, for a landless house, swears to the realm its seat town stands
+ * in, whose ruler grants it the barony under the town (#2311). A player house with no order this season does nothing
  * in those steps.
  */
 public record PlayerOrder(HouseId house, Kind kind, int target) {
-    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL }
+    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR }
 }

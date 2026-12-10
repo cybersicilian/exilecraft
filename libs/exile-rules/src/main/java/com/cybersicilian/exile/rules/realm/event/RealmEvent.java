@@ -66,7 +66,7 @@ public sealed interface RealmEvent {
 
     enum Term { CEDE, TRIBUTE, MARRIAGE, ARTIFACT, WHITE }
 
-    enum Why { CEDED, LIEGE_TOOK, ESCHEAT, ELECTED }
+    enum Why { CEDED, LIEGE_TOOK, ESCHEAT, ELECTED, GRANTED }
 
     /** What an heirloom was commissioned to mark. */
     enum Occasion { CORONATION, VICTORY, WEDDING, FOUNDING }

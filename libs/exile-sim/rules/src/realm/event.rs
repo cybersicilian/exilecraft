@@ -111,6 +111,8 @@ pub enum Why {
     LiegeTook,
     Escheat,
     Elected,
+    /// A liege granted it to a sworn players' house (#2311).
+    Granted,
 }
 
 /// What an heirloom was commissioned to mark.

@@ -218,6 +218,9 @@ pub enum OrderKind {
     Scheme,
     /// A theft; the target is an heirloom.
     Steal,
+    /// An oath to a realm; the target is its top holding. A landless house's liege grants it the barony under its seat
+    /// town (#2311).
+    Swear,
 }
 
 /// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat
