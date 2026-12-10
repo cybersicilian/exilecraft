@@ -35,6 +35,8 @@
     "exile_tinkers:artefacts/act_10/exile_frontier__entities__prism_choir",
     "exile_tinkers:artefacts/act_10/exile_frontier__entities__hollow_star",
     "exile_tinkers:artefacts/act_10/exile_frontier__entities__kaplan",
+    "exile_tinkers:legendary/immersive_armors/bone/village__village_weaponsmith",
+    "exile_tinkers:legendary/immersive_armors/bone/jungle_temple",
     "exile_tinkers:legendary/immersive_armors/wither/jungle_temple",
     "exile_tinkers:legendary/immersive_armors/wither/ruined_portal",
     "exile_tinkers:legendary/immersive_armors/wither/bastion_other",
@@ -42,10 +44,15 @@
     "exile_tinkers:legendary/immersive_armors/warrior/shipwreck_supply",
     "exile_tinkers:legendary/immersive_armors/heavy/village__village_armorer",
     "exile_tinkers:legendary/immersive_armors/heavy/stronghold_crossing",
+    "exile_tinkers:legendary/immersive_armors/robe/village__village_shepherd",
+    "exile_tinkers:legendary/immersive_armors/robe/woodland_mansion",
+    "exile_tinkers:legendary/immersive_armors/robe/igloo_chest",
     "exile_tinkers:legendary/immersive_armors/divine/village__village_temple",
     "exile_tinkers:legendary/immersive_armors/divine/bastion_treasure",
     "exile_tinkers:legendary/immersive_armors/divine/woodland_mansion",
     "exile_tinkers:legendary/immersive_armors/divine/desert_pyramid",
+    "exile_tinkers:legendary/immersive_armors/prismarine/underwater_ruin_big",
+    "exile_tinkers:legendary/immersive_armors/prismarine/underwater_ruin_small",
     "exile_tinkers:legendary/immersive_armors/wooden/village__village_fletcher"
   ]
 }

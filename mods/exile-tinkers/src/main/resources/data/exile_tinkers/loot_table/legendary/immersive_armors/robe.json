@@ -1,0 +1,127 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_tinkers:robe_helmet"
+    }
+  ],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:robe_helmet",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:robe_chestplate",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:robe_leggings",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:robe_boots",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 3
+                  }
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

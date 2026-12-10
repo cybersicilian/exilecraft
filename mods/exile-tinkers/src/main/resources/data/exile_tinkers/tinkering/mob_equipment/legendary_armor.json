@@ -425,6 +425,118 @@
           }
         }
       ]
+    },
+    {
+      "chance": 0.025,
+      "slot": "head",
+      "priority": 60,
+      "tool": "exile_tinkers:prismarine_helmet",
+      "match": {
+        "type": "mantle:set",
+        "items": [
+          "minecraft:diamond_helmet"
+        ]
+      },
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        }
+      ]
+    },
+    {
+      "chance": 0.025,
+      "slot": "chest",
+      "priority": 60,
+      "tool": "exile_tinkers:prismarine_chestplate",
+      "match": {
+        "type": "mantle:set",
+        "items": [
+          "minecraft:diamond_chestplate"
+        ]
+      },
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        }
+      ]
+    },
+    {
+      "chance": 0.025,
+      "slot": "legs",
+      "priority": 60,
+      "tool": "exile_tinkers:prismarine_leggings",
+      "match": {
+        "type": "mantle:set",
+        "items": [
+          "minecraft:diamond_leggings"
+        ]
+      },
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        }
+      ]
+    },
+    {
+      "chance": 0.025,
+      "slot": "feet",
+      "priority": 60,
+      "tool": "exile_tinkers:prismarine_boots",
+      "match": {
+        "type": "mantle:set",
+        "items": [
+          "minecraft:diamond_boots"
+        ]
+      },
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": {
+            "min": 2,
+            "max": 3
+          }
+        }
+      ]
     }
   ]
 }

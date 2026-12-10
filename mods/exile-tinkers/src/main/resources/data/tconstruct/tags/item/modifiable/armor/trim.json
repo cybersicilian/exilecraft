@@ -82,6 +82,18 @@
     "exile_tinkers:wooden_helmet",
     "exile_tinkers:wooden_chestplate",
     "exile_tinkers:wooden_leggings",
-    "exile_tinkers:wooden_boots"
+    "exile_tinkers:wooden_boots",
+    "exile_tinkers:prismarine_helmet",
+    "exile_tinkers:prismarine_chestplate",
+    "exile_tinkers:prismarine_leggings",
+    "exile_tinkers:prismarine_boots",
+    "exile_tinkers:robe_helmet",
+    "exile_tinkers:robe_chestplate",
+    "exile_tinkers:robe_leggings",
+    "exile_tinkers:robe_boots",
+    "exile_tinkers:bone_helmet",
+    "exile_tinkers:bone_chestplate",
+    "exile_tinkers:bone_leggings",
+    "exile_tinkers:bone_boots"
   ]
 }

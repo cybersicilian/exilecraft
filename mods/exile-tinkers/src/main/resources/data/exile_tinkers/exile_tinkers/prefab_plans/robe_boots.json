@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:robe_boots",
+  "act": 4,
+  "skill": "arcana",
+  "parts": [
+    "tconstruct:boots_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ]
+}

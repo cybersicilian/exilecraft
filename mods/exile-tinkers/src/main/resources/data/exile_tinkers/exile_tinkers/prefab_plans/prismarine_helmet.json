@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:prismarine_helmet",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ]
+}

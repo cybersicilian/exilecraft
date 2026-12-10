@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:prismarine_leggings",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ]
+}

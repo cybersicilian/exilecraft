@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:prismarine_chestplate",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ]
+}

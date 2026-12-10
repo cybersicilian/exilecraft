@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:robe_helmet",
+  "act": 4,
+  "skill": "arcana",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ]
+}

@@ -73,6 +73,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.modifier.RagingPlate.register();   // the Warrior prefab's Raging on armour (#3018)
         com.cybersicilian.exile_tinkers.modifier.ArrowCatching.register();   // the Wooden prefab's caught arrows (#3018)
+        com.cybersicilian.exile_tinkers.modifier.Spellward.register();   // the Robe prefab's fire on attackers (#3019)
+        com.cybersicilian.exile_tinkers.modifier.SkeletonGuise.register();   // the Bone prefab's guise (#3019)
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);

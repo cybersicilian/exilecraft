@@ -21,6 +21,9 @@
     "exile_tinkers:wither_chestplate",
     "exile_tinkers:warrior_chestplate",
     "exile_tinkers:heavy_chestplate",
-    "exile_tinkers:wooden_chestplate"
+    "exile_tinkers:wooden_chestplate",
+    "exile_tinkers:prismarine_chestplate",
+    "exile_tinkers:robe_chestplate",
+    "exile_tinkers:bone_chestplate"
   ]
 }

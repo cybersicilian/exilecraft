@@ -90,6 +90,9 @@ public final class Prefabs {
             // Withering, Raging on armour (RagingPlate), Immovable and Arrow-catching
             Set.full("wither", immersive("wither")), Set.full("warrior", immersive("warrior")),
             Set.full("heavy", immersive("heavy")), Set.full("wooden", immersive("wooden")),
+            // Prismarine, Robe and Bone (#3019): Tideborn, Spellward and Skeleton guise
+            Set.full("prismarine", immersive("prismarine")), Set.full("robe", immersive("robe")),
+            Set.full("bone", immersive("bone")),
             Set.full("fur", null),
             Set.worn("bloomwrap", "hexalia", prefixed("bloomwrap", slots("hat", "robes", "leggings", "boots"))),
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),

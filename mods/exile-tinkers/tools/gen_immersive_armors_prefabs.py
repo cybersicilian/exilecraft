@@ -1,4 +1,4 @@
-"""Immersive Armors' sets as Tinkers prefabs (DESIGN-CALLS gear call 10, Ian 30 Nov 2026; #1007, #3018).
+"""Immersive Armors' sets as Tinkers prefabs (DESIGN-CALLS gear call 10, Ian 30 Nov 2026; #1007, #3018, #3019).
 
 Same shape as the divine set and gen_iceandfire_prefabs.py's armour: each piece is Tinkers plate armour of one fixed
 design (prefab/Prefabs.SETS registers the items, Set.full with the `immersive_armors:<set>` look), with 2 defense and
@@ -40,6 +40,17 @@ SETS = {
     "wooden": (["exile_tinkers:arrow_catching"], 0, "construction",
                [{"tag": "minecraft:planks"}, {"tag": "minecraft:planks"}],
                "Wooden", "Arrows can lodge in the boards and do you no harm."),
+    # #3019: Prismarine (Tideborn), Robe (Spellward) and Bone (Skeleton guise)
+    "prismarine": (["exile_tinkers:tideborn"], 3, "smithing",
+                   [{"item": "minecraft:prismarine_shard"}, {"item": "minecraft:prismarine_shard"},
+                    {"item": "minecraft:prismarine_shard"}],
+                   "Prismarine", "You swim faster and hold your breath longer."),
+    "robe": (["exile_tinkers:spellward"], 4, "arcana",
+             [{"tag": "minecraft:wool"}, {"tag": "minecraft:wool"}, {"item": "minecraft:blaze_powder"}],
+             "Robe", "Takes the edge off magic, and whoever strikes you catches fire."),
+    "bone": (["exile_tinkers:skeleton_guise"], 1, "smithing",
+             [{"tag": "c:bones"}, {"tag": "c:bones"}, {"tag": "c:bones"}],
+             "Bone", "With the full set on, skeletons and strays take you for one of their own until you hit one."),
 }
 
 MODIFIER_LANG = {
@@ -52,6 +63,19 @@ MODIFIER_LANG = {
     "modifier.exile_tinkers.arrow_catching.flavor": "Stuck in the boards",
     "modifier.exile_tinkers.arrow_catching.description": ("Each piece gives an arrow that hits you a 20% chance to "
                                                           "lodge in the wood and do no harm; you keep the arrow."),
+    "modifier.exile_tinkers.tideborn": "Tideborn",
+    "modifier.exile_tinkers.tideborn.flavor": "At home in the swell",
+    "modifier.exile_tinkers.tideborn.description": ("Each piece makes you swim 10% faster and adds a level of "
+                                                    "breath, like Respiration."),
+    "modifier.exile_tinkers.spellward": "Spellward",
+    "modifier.exile_tinkers.spellward.flavor": "Warded cloth",
+    "modifier.exile_tinkers.spellward.description": ("Each piece takes about a tenth off magic damage and sets a "
+                                                     "creature that strikes you alight for 2 seconds."),
+    "modifier.exile_tinkers.skeleton_guise": "Skeleton guise",
+    "modifier.exile_tinkers.skeleton_guise.flavor": "One of their own",
+    "modifier.exile_tinkers.skeleton_guise.description": ("With all four pieces, skeletons and strays won't take "
+                                                          "aim at you. Hit one and they all see through it for 30 "
+                                                          "seconds."),
 }
 
 
@@ -155,7 +179,8 @@ PIECE_CHANCE = 0.025   # a piece's chance per unit of weight, as Immersive Armor
 MOB_CHANCE = 0.025     # a slot's chance, as its upstream mobEntityUseImmersiveArmorChance
 # Rolled material tiers by set (plating and maille), after the act the set is made at; the wooden set is always wood
 # plating and cordage maille, the Act 0 armour it is.
-TIERS = {"heavy": (1, 2), "warrior": (1, 2), "divine": (1, 2), "wither": (2, 3)}
+TIERS = {"heavy": (1, 2), "warrior": (1, 2), "divine": (1, 2), "wither": (2, 3), "bone": (1, 2), "prismarine": (2, 3),
+         "robe": (2, 3)}
 FIXED = {"wooden": ["tconstruct:wood", "exile_tinkers:cordage"]}
 MOB_SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
 

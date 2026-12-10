@@ -12,9 +12,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
@@ -28,11 +31,15 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * and then recharges, and never turns a hit with no attacker; Withering (wither, R3) withers a weapon's target and keeps
  * Wither I off whoever wears it; Fur-lined (the fur prefab, #1363) keeps its wearer from freezing; Raging on armour
  * (warrior) makes a hurt wearer's blows land harder; a full Immovable set (heavy) can't be shoved; Arrow-catching
- * (wooden) lodges arrows by the piece (#3018).
+ * (wooden) lodges arrows by the piece (#3018); Tideborn (prismarine) swims faster and holds its breath, Spellward
+ * (robe) dulls magic and burns attackers, and a full Skeleton guise (bone) isn't aimed at until it hits one (#3019).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
 public final class SetGimmickGameTest {
+    /** The Prismarine prefab's born trait: data only, swim speed and breath ({@code modifiers/tideborn.json}). */
+    private static final ModifierId TIDEBORN = new ModifierId(ExileTinkers.id("tideborn"));
+
     private SetGimmickGameTest() {
     }
 
@@ -129,6 +136,62 @@ public final class SetGimmickGameTest {
         helper.assertTrue(!ArrowCatching.catches(0, helper.getLevel().random), "no wooden piece catches nothing");
         helper.assertTrue(Math.abs(ArrowCatching.chance(1) - 0.2F) < 1e-6, "one piece catches one arrow in five");
         helper.assertTrue(Math.abs(ArrowCatching.chance(4) - 0.8F) < 1e-6, "a full set catches four in five");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tidebornSwimsFasterAndHoldsBreath(GameTestHelper helper) {
+        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Pig bare = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
+        wearer.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", TIDEBORN));
+        // Worn attributes are applied when the equipment change is seen, on the wearer's next tick.
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(wearer.getAttributeValue(NeoForgeMod.SWIM_SPEED) > bare.getAttributeValue(NeoForgeMod.SWIM_SPEED),
+                    "a Tideborn piece swims faster");
+            helper.assertTrue(wearer.getAttributeValue(Attributes.OXYGEN_BONUS) >= 1
+                    && bare.getAttributeValue(Attributes.OXYGEN_BONUS) < 1, "a Tideborn piece adds a level of breath");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void spellwardBurnsAttackersAndDullsMagic(GameTestHelper helper) {
+        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Pig bare = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 3));
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 1, 1));
+        wearer.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", Spellward.SPELLWARD));
+        helper.assertTrue(!attacker.isOnFire(), "the husk starts unlit");
+        wearer.hurt(helper.getLevel().damageSources().mobAttack(attacker), 1);
+        helper.assertTrue(attacker.isOnFire(), "striking a Spellward wearer sets the attacker alight");
+        wearer.invulnerableTime = 0;
+        float wearerBefore = wearer.getHealth();
+        float bareBefore = bare.getHealth();
+        wearer.hurt(helper.getLevel().damageSources().magic(), 4);
+        bare.hurt(helper.getLevel().damageSources().magic(), 4);
+        helper.assertTrue(wearerBefore - wearer.getHealth() < bareBefore - bare.getHealth(),
+                "Spellward takes some of the magic damage off");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void fullBoneSetFoolsSkeletonsUntilHit(GameTestHelper helper) {
+        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(4, 1, 1));
+        String[] pieces = {"tconstruct:plate_helmet", "tconstruct:plate_chestplate", "tconstruct:plate_leggings",
+                "tconstruct:plate_boots"};
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (int i = 0; i < 3; i++) {
+            wearer.setItemSlot(slots[i], withModifier(helper, pieces[i], SkeletonGuise.SKELETON_GUISE));
+        }
+        skeleton.setTarget(wearer);
+        helper.assertTrue(skeleton.getTarget() == wearer, "three pieces don't fool a skeleton");
+        skeleton.setTarget(null);
+        wearer.setItemSlot(slots[3], withModifier(helper, pieces[3], SkeletonGuise.SKELETON_GUISE));
+        skeleton.setTarget(wearer);
+        helper.assertTrue(skeleton.getTarget() == null, "a full bone set isn't aimed at");
+        skeleton.hurt(helper.getLevel().damageSources().mobAttack(wearer), 1);
+        skeleton.setTarget(wearer);
+        helper.assertTrue(skeleton.getTarget() == wearer, "hitting a skeleton breaks the guise");
         helper.succeed();
     }
 
