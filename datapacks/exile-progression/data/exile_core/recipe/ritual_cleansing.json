@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "_comment": "The Ritual of Cleansing's tablet (#2989, magic-industry seam 3), assembled at the enchanting apparatus: charcoal and leaves that soak up smoke, air and water essence. Burnt at the ritual brazier (Act 5) it spends jar Resonance to clear its chunk's air (compat/ars/CleansingRitual).",
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "ars_nouveau:green_archwood_log"
+  },
+  "pedestalItems": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "item": "ars_nouveau:water_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:ritual_cleansing"
+  },
+  "sourceCost": 1000
+}

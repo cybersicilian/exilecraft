@@ -137,6 +137,7 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.irons.SpellshockPerks.init();   // Dead Air, Drink It In, Prickle (#2421)
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
+        if (mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.CleansingRitual.init();   // Ritual of Cleansing (#2989)
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarActs.init();   // blood altar trains Arcana (#1030)
         if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigils.init(modBus);   // Animus' cleansing and mending sigils (#874)

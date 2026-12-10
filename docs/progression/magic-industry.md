@@ -57,7 +57,9 @@ The data-only seams come first, and the blocked ones wait:
 2. Seam 2: the Resonance Coil. Built, and its GameTest passes.
 3. Seams 1 and 4: weave rows in; in-game checks left.
 4. Seam 7: three implant items, with #2969.
-5. Seam 3: the ritual (pollution exists now).
+5. Seam 3: the ritual. Built (#2989): `compat/ars/CleansingRitual` (tablet `exile_core:ritual_cleansing` at the apparatus;
+   20 R every 5 seconds from jars within 6 blocks, 0.5 air per R, until the chunk is clean or the jars are dry). Its
+   GameTest (`compat/CleansingRitualGameTest`) has not run yet, and its tablet sprite is still to be drawn.
 6. Seam 8, after the foci and the Reach redraft (#2286).
 
 Tracked in #558.

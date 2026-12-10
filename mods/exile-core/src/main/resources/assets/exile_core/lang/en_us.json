@@ -39,6 +39,8 @@
   "item.exile_core.ritual_hell_highway": "Highway to Hell",
   "exile_core.ritual_desc.ritual_edge_breach": "Opens the Antechamber of the Demon Realm. A pillar rises 3 blocks north of the brazier and carries you in; a pillar inside brings you back.",
   "exile_core.ritual_desc.ritual_hell_highway": "Opens the endless dungeon of the Demon Realm: the Mines and the Foreman. A pillar rises 3 blocks north of the brazier and stays as a way in.",
+  "item.exile_core.ritual_cleansing": "Ritual of Cleansing",
+  "exile_core.ritual_desc.ritual_cleansing": "Burns Resonance from the Source jars within 6 blocks of the brazier to clear the air of its chunk: each R clears half a unit of air, 20 R every 5 seconds. Ends when the air is clean or the jars run dry.",
   "exile_core.ritual.demon_realm.blocked": "Clear the 4 blocks 3 north of the brazier, from its level up.",
   "exile_core.ritual.demon_realm.inside": "Not from inside the Demon Realm.",
   "item.exile_core.geiger_counter.desc": "Hold it: it clicks faster the stronger the radiation where you stand",
