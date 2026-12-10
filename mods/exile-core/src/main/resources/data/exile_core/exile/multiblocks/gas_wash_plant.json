@@ -1,0 +1,50 @@
+{
+  "_comment": "The gas-wash plant (#2340, rescoped by #2490 M10; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed; docs/progression/processing-ladders.md § Ore): Act 6. In a row: a copper gas manifold (M, its face takes oxygen, and at the Act 7 grade hydrochloric acid, from pipes and buckets), an iron reaction drum two high (D, the controller, and X; raw ore and ore load there) and a hopper output chute (C, the ingots land there; funnels and hoppers take them), with a redstone power port (E, FE in) over the manifold. Each ore washed with oxygen gives three of its smelted metal; once an Act 7 upgrade counts on it (its acid grade: a machine core of Act 7 lifts its grade so Act 7 upgrades count, as every machine's per-act grades) it takes acid instead for four (properties.gas_wash: the gas, power and yields). Every tier still starts from raw ore. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "D",
+  "layers": [
+    [
+      "MDC"
+    ],
+    [
+      "EX "
+    ]
+  ],
+  "keys": {
+    "M": [
+      "minecraft:cut_copper",
+      "#c:storage_blocks/copper"
+    ],
+    "D": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron"
+    ],
+    "X": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/iron"
+    ],
+    "C": "minecraft:hopper",
+    "E": "minecraft:redstone_block"
+  },
+  "form": {
+    "parts": {
+      "M": "manifold",
+      "D": "drum",
+      "X": "drum",
+      "C": "chute",
+      "E": "power"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 6
+  },
+  "properties": {
+    "gas_wash": {
+      "gas_mb": 250,
+      "fe": 2000,
+      "oxygen_yield": 3,
+      "acid_yield": 4,
+      "acid_grade_act": 7
+    }
+  }
+}
