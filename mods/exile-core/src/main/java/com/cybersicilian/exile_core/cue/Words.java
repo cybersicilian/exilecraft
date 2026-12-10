@@ -64,15 +64,20 @@ public final class Words {
 
     /**
      * Server to client: open a parchment with these lines (the client lays them out into pages). Those from {@code from}
-     * on are in {@code heard}'s tongue; a title and its author before them are in ours.
+     * on are in {@code heard}'s tongue; a title and its author before them are in ours. Bit {@code n} of {@code plain}
+     * keeps line {@code n} in ours too: a page that points to a place (#1725, docs/languages.md).
      */
-    public record Read(List<Component> lines, Heard heard, int from, boolean sheet) implements CustomPacketPayload {
+    public record Read(List<Component> lines, Heard heard, int from, boolean sheet, long plain) implements CustomPacketPayload {
         public static final Type<Read> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "read"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Read> CODEC = StreamCodec.composite(
                 ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list(MAX_LINES)), Read::lines,
-                Heard.CODEC, Read::heard, ByteBufCodecs.VAR_INT, Read::from, ByteBufCodecs.BOOL, Read::sheet, Read::new);
+                Heard.CODEC, Read::heard, ByteBufCodecs.VAR_INT, Read::from, ByteBufCodecs.BOOL, Read::sheet,
+                ByteBufCodecs.VAR_LONG, Read::plain, Read::new);
 
-        public Read(List<Component> lines, Heard heard, int from) { this(lines, heard, from, false); }
+        public Read(List<Component> lines, Heard heard, int from) { this(lines, heard, from, false, 0L); }
+
+        /** Whether line {@code n} reads in the common tongue whatever the reader knows. */
+        public boolean plainAt(int n) { return n < from || n < Long.SIZE && (plain >>> n & 1L) != 0; }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -128,10 +133,15 @@ public final class Words {
      * way ({@code cue.client.LetterScreen}, #2272), rather than a book's pages.
      */
     public static void read(ServerPlayer player, List<? extends Component> lines, Heard heard, int from, boolean sheet) {
+        read(player, lines, heard, from, sheet, 0L);
+    }
+
+    /** The same, with the lines whose bit is set in {@code plain} kept in the common tongue ({@link Read#plainAt}). */
+    public static void read(ServerPlayer player, List<? extends Component> lines, Heard heard, int from, boolean sheet, long plain) {
         if (lines.isEmpty()) return;
         List<Component> out = new ArrayList<>(lines.subList(0, Math.min(lines.size(), MAX_LINES)));
         player.playNotifySound(sheet ? SoundEvents.BOOK_PUT : SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.6f, sheet ? 1.3f : 1.0f);
-        ToClient.send(player, new Read(out, heard, from, sheet));
+        ToClient.send(player, new Read(out, heard, from, sheet, plain));
     }
 
     public static void read(ServerPlayer player, Component... lines) { read(player, List.of(lines)); }
@@ -153,6 +163,14 @@ public final class Words {
      * the reader clicks to answer. Without replies it is a plain letter.
      */
     public static void letter(ServerPlayer player, String title, String from, Component body, List<Reply> replies) {
+        letter(player, title, from, body, replies, "");
+    }
+
+    /**
+     * A letter from another people, written in their {@code tongue} (#1725): it reads as far as the reader knows it
+     * ({@link com.cybersicilian.exile_core.tongue.TongueBooks}); the replies stay in the reader's own words. "" is ours.
+     */
+    public static void letter(ServerPlayer player, String title, String from, Component body, List<Reply> replies, String tongue) {
         List<Filterable<Component>> pages = new ArrayList<>();
         pages.add(Filterable.passThrough(body));
         if (!replies.isEmpty()) {
@@ -167,6 +185,9 @@ public final class Words {
         ItemStack letter = new ItemStack(Items.WRITTEN_BOOK);
         letter.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(title), from, 0,
                 pages, true));
+        if (!tongue.isEmpty()) {   // the replies' page, when there is one, is the reader's own
+            com.cybersicilian.exile_core.tongue.TongueBooks.write(letter, tongue, replies.isEmpty() ? new int[0] : new int[] {1});
+        }
         if (!player.getInventory().add(letter)) player.drop(letter, false);
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.7f);
     }

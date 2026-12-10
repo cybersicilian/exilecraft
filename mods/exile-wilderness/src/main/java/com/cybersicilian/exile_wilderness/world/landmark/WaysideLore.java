@@ -8,7 +8,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Books for the wayside, in the same voice as {@link LandmarkLore}: practical, weary, and pointing at the Foundry.
  * The survey note is the field-note kind (docs/worldgen.md, "Lore books"): it gives a bearing and a distance, which
- * the Ledger can turn into a map mark later (#45).
+ * the Ledger can turn into a map mark later (#45). The order's books are in its Cant, their bearings in the common tongue
+ * ({@link LandmarkLore#inTongue}, #1725).
  */
 final class WaysideLore {
     private WaysideLore() {
@@ -32,7 +33,9 @@ final class WaysideLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Recalled to the Foundry. Leaving the charts. Follow the pylons.\n\n- " + p.keeper);
-        return Charting.mark(LandmarkLore.book("Survey Note, " + p.name, p.keeper, pages), p, 3); // the survey left its charts
+        // the survey left its charts
+        return LandmarkLore.inTongue(Charting.mark(LandmarkLore.book("Survey Note, " + p.name, p.keeper, pages), p, 3),
+                LandmarkLore.CANT, pages, toward);
     }
 
     /**
@@ -58,7 +61,8 @@ final class WaysideLore {
         }
         pages.add("Night " + night + ". The crown rang on with the ground still. The chain parted at the third hour and it "
                 + "did not fall. It is up there now, over the tower, keeping time. Nobody goes up.\n\n- " + p.keeper);
-        return LandmarkLore.book("Tuner's Log, " + p.name, p.keeper, pages);
+        return LandmarkLore.inTongue(LandmarkLore.book("Tuner's Log, " + p.name, p.keeper, pages), LandmarkLore.CANT, pages,
+                p.towardFoundry());
     }
 
     /**
@@ -80,6 +84,6 @@ final class WaysideLore {
         }
         pages.add("Day " + day + ". The bench shaft has seized the same as the wheel. I have laid the cog down. If it is the "
                 + "brass then every machine below is the same, and if it is not the brass then");
-        return LandmarkLore.book("Day Book, " + p.name, p.keeper, pages);
+        return LandmarkLore.inTongue(LandmarkLore.book("Day Book, " + p.name, p.keeper, pages), LandmarkLore.CANT, pages, null);
     }
 }

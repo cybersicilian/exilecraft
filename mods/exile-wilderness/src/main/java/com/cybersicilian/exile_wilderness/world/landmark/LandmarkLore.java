@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_core.tongue.TongueBooks;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.network.Filterable;
@@ -15,9 +17,25 @@ import net.minecraft.world.item.component.WrittenBookContent;
  * from its kind's pool, so no two read the same but all tell one story. The Starfall: a light that wandered the
  * sky for generations, watched by the Starwatch and paid for by the Artificers, who wanted to tune its Resonance,
  * until it fell into the Foundry. The books point toward the Foundry. Exile Core logs them in the Ledger later (#45).
+ * The Starwatch write in Vigil, the order in its Cant and the Hollowed in Hollowtongue ({@link #inTongue}, #1725); a
+ * page that gives a bearing stays in the common tongue, so no book hides where a place is (docs/languages.md).
  */
 public final class LandmarkLore {
+    /** The tongues the landmarks' peoples write in (exile_core/exile/tongues). */
+    static final String VIGIL = "starwatch", CANT = "cant", HOLLOW = "hollowed";
+
     private LandmarkLore() {
+    }
+
+    /**
+     * Writes a landmark's book in its people's tongue (#1725). Every page that names {@code bearing} stays in the
+     * common tongue; with no bearing ("" or null) every page is in the tongue. Call after {@link Charting#mark}, which
+     * sets the book's custom data whole.
+     */
+    static ItemStack inTongue(ItemStack book, String tongue, List<String> pages, String bearing) {
+        int[] plain = bearing == null || bearing.isEmpty() ? new int[0]
+                : IntStream.range(0, pages.size()).filter(i -> pages.get(i).contains(bearing)).toArray();
+        return TongueBooks.write(book, tongue, plain);
     }
 
     public static ItemStack observatoryLog(LandmarkPiece p, RandomSource rnd) {
@@ -39,7 +57,7 @@ public final class LandmarkLore {
         }
         pages.add("It is not falling toward us. It is falling toward the Foundry, to the " + toward
                 + ". We are leaving the instruments as they are. Someone should know where it went.\n\n- " + p.keeper + ", last keeper");
-        return Charting.mark(book("Night Log of " + p.name, p.keeper, pages), p, 2);
+        return inTongue(Charting.mark(book("Night Log of " + p.name, p.keeper, pages), p, 2), VIGIL, pages, toward);
     }
 
     /** The hedge hut: a swamp alchemist's notes. Alchemy's first steps, and why the Foundry's water tastes of copper. */
@@ -77,7 +95,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Recommendation: abandon the outer gates. Seal this one. Return to the " + toward + " and dig.\n\n- " + p.keeper + ", for the Order");
-        return Charting.mark(book("Gate " + attempt + ": " + p.name, p.keeper, pages), p, 2);
+        return inTongue(Charting.mark(book("Gate " + attempt + ": " + p.name, p.keeper, pages), p, 2), CANT, pages, toward);
     }
 
     /** The sealed gate: the order's record of the one gate that opened, and why its eyes were taken. */
@@ -95,7 +113,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("If you have come this far, the Foundry lies " + toward + ". Finish what is there before you open this.\n\n- " + p.keeper + ", for the Order");
-        return Charting.mark(book("The Sealed Gate: " + p.name, p.keeper, pages), p, 2);
+        return inTongue(Charting.mark(book("The Sealed Gate: " + p.name, p.keeper, pages), p, 2), CANT, pages, toward);
     }
 
     /** The Hollowed watch: a scrap of the raiders' creed. The first the player hears of the Hollow Star. */
@@ -112,7 +130,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Watch well. Light nothing.\n\n- " + p.keeper);
-        return Charting.mark(book("Creed of the Unlit", p.keeper, pages), p, 2);
+        return inTongue(Charting.mark(book("Creed of the Unlit", p.keeper, pages), p, 2), HOLLOW, pages, null);
     }
 
     /** The reliquary: the funeral rite of an Artificer buried with a tuning fork in each hand. */
@@ -129,7 +147,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Sealed by " + p.keeper + ". May the note leave you.");
-        return Charting.mark(book("Rite of " + p.founder.split(" ")[0], p.keeper, pages), p, 2);
+        return inTongue(Charting.mark(book("Rite of " + p.founder.split(" ")[0], p.keeper, pages), p, 2), CANT, pages, toward);
     }
 
     /** The trapper's lodge: a winter journal. The cold comes from the Outlands, and something walks in it. */

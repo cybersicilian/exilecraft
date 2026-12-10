@@ -124,10 +124,11 @@ public final class ReadingPerks {
         remember(p, e.getItemStack());
     }
 
-    /** Photographic Memory: the library keeps this written book. */
+    /** Photographic Memory: the library keeps this written book; one in another tongue is not kept in ours (#1725). */
     static void remember(ServerPlayer p, ItemStack book) {
         WrittenBookContent content = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
-        if (content != null && ExileSkills.has(p, PHOTOGRAPHIC_MEMORY)) com.cybersicilian.exile_core.lore.LoreBooks.remember(p, content);
+        if (content != null && com.cybersicilian.exile_core.tongue.TongueBooks.tongue(book).isEmpty()
+                && ExileSkills.has(p, PHOTOGRAPHIC_MEMORY)) com.cybersicilian.exile_core.lore.LoreBooks.remember(p, content);
     }
 
     /** Once a second: Read Aloud for a sign looked at or a lectern read; Fine Hand marks books just signed. */

@@ -54,6 +54,7 @@ public final class Hearing {
         ATTACHMENTS.register(modBus);
         ViewerTables.share(Tongues.FOLDER, Tongues.INSTANCE::load);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(Tongues.INSTANCE));
+        TongueBooks.init();
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % MUTTER_EVERY == 0 && NicheActs.real(p)
                     && p.getRandom().nextInt(MUTTER_ODDS) == 0) mutter(p);
