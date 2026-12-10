@@ -26,6 +26,9 @@ class AskTest {
         assertEquals(Ask.Share.PARTY, ask(Ask.Kind.BOUNTY, 0, 1).share());
         assertEquals(Ask.Share.PARTY, ask(Ask.Kind.UNDERTAKING, 0, 1).share());
         assertEquals(Ask.Share.GIVER, ask(Ask.Kind.RELIEF, 0, 1).share());
+        assertEquals(Ask.Share.PARTY, Ask.share(Ask.Kind.HUNT));
+        assertEquals(Ask.Share.PARTY, Ask.share(Ask.Kind.CLEAR));
+        assertEquals(Ask.Share.GIVER, Ask.share(Ask.Kind.CALLING), "a calling's goods credit whoever hands them in");
         assertEquals(2, ask(Ask.Kind.ERRAND, 2, 1).remaining());
     }
 }

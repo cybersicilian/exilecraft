@@ -23,6 +23,7 @@ minute to accept. No menu. A banner tells each side what happened. (Sneaking wit
 | Map and compass | Members in your dimension show as small blue figures on the compass bar and the minimap, each second. |
 | Progress | A criterion of the act and trade tabs (`ProgressTabs`) one member earns, every member earns; those away on their return. Joining merges: everyone gets the union. Leaving keeps what you earned. |
 | Bounties | A raid leader's bounty (Bounty Hunting) pays every member near the body. |
+| Asks (#1847) | A shared ask (a bounty, hunt, undertaking or clear) credits every member within `shareRange` of where it was met: a town hunt's head counts on each member's own promise of that hunt, as a cleared place does. Goods handed in (relief, deliveries, errands, commissions, callings) credit whoever handed them. One rule, `Ask.share` read through Core's `Asks.credited`. |
 | Team | Members are on one vanilla scoreboard team (`party_…`, `PartyTeams`), so whatever asks "allied?" sees the party: area blows, spells and verbs spare members, Superb Warfare's IFF marks them, crime's Share and Divide the Spoils count them. Teams are the account's, so the awake character's party decides. An admin's `/team` stands, and a party's team opens no locks (a house's members do). |
 
 At most `size` (8) characters. The leader hands the lead to someone (Ledger), and when the leader leaves, the highest
@@ -86,8 +87,9 @@ Character slots per player are in `exile_core-characters-server.toml` (docs/char
 
 ## Limits
 
-- Not booted yet (Ian runs tests himself): the GameTest for shared progress in #262 is still to write.
-- Questlines (`Undertaking`, Exile AI #1649) don't exist in play yet; party credit for them is #1847, with town asks and
-  callings.
+- Not booted yet (Ian runs tests himself): the GameTest for shared progress in #262 is still to write;
+  `CompanyGameTest` covers shared asks and the party team.
+- Questlines (`Undertaking`, Exile AI #1649) don't exist in play yet; when they do, their stages credit through
+  `Asks.credited` like hunts. No source makes bounty asks yet either.
 - The house banner shows on the Ledger page only; on cloaks, nameplates and the atlas screen is #1848.
 - The bridge to the realm model's `House` record (rank climb, seat) is #1849.

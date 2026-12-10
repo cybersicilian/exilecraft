@@ -2,13 +2,9 @@ package com.cybersicilian.exile_core.ask;
 
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile.rules.ask.Errand;
-import com.cybersicilian.exile_core.calendar.WorldCalendar;
-import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.company.Fellows;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -96,18 +92,9 @@ public final class Places {
 
     /**
      * {@code player} cleared the place {@code placeId}: every promised CLEAR errand on it counts, theirs and their party's
-     * near them (a clear is shared, {@link Ask.Share#PARTY}).
+     * near them (a clear is shared, {@link Ask.Share#PARTY}, through {@link Asks#advance}).
      */
     public static void cleared(ServerPlayer player, String placeId) {
-        long today = WorldCalendar.today(player.server);
-        Errands book = Errands.get(player.server);
-        for (ServerPlayer p : Fellows.partyNear(player, player.position(), 64)) count(book, Characters.id(p), placeId, today);
-    }
-
-    private static void count(Errands book, UUID who, String placeId, long today) {
-        for (Map.Entry<String, Errands.Promise> e : book.promises(who).entrySet()) {
-            Ask a = e.getValue().ask();
-            if (a.kind() == Ask.Kind.CLEAR && a.want().equals(placeId) && a.stands(today)) book.count(who, e.getKey(), 1);
-        }
+        Asks.advance(player, Ask.Kind.CLEAR, player.position(), a -> a.want().equals(placeId));
     }
 }

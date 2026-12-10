@@ -56,6 +56,11 @@ public record Ask(Kind kind, String id, UUID giver, UUID town, String want, int 
     }
 
     public Share share() {
+        return share(kind);
+    }
+
+    /** Who an ask of {@code kind} credits when met or advanced (#1847). */
+    public static Share share(Kind kind) {
         return switch (kind) {
             case BOUNTY, HUNT, UNDERTAKING, CLEAR -> Share.PARTY;
             default -> Share.GIVER;
