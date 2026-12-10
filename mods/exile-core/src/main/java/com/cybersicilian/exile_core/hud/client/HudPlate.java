@@ -36,18 +36,22 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The HUD, as a crown over the hotbar (Ian, 2026-12-02: "simpler; more aesthetic"; docs/feedback.md):
+ * The HUD, as a crown over the hotbar (Ian, 2026-12-02: "simpler; more aesthetic"; docs/feedback.md), shaped since
+ * 2026-12-10 as angular wings off the hotbar that say which bar is which, on a spine that shows the character level:
  *
  * <pre>
- *      ϟ ━━━━                        ━━━━ ◍     secondary readings, while they matter
- *      ♥ ██████████████████  ◆  ██████████ ◆    health and mana
- *      ϟ ━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━ ●    stamina and calories
- *  ☺ ┌─┐┌──────────── hotbar ────────────┐ ▣▣   the body when it's hurt; gear when it's failing
+ *        [◍]/////                              \\\\[◍]     secondary feathers, while they matter
+ *      [♥]////////////////                ////////////////[◆]   health and mana
+ *        [ϟ]──────────────── ‹ 42 › ────────────────[●]       stamina and calories, the level plaque
+ *  ☺ ┌─┐ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ┌─┐ ▣▣     the level's spine: the way to the next level
+ *        └─────────────────── hotbar ───────────────────┘
  * </pre>
  *
- * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
- * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits; each names
- * itself with its glyph at the outer end, in a column with the secondary rows'. Everything else
+ * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall feathers, stamina and
+ * calories thin ones under them. Every feather leans outward as it rises ({@link CrownLayout#sweep}) and ends in a
+ * socket holding its glyph in its own colour ({@link HudWing#socket}), and its empty track is its own colour in
+ * shadow, so each bar says what it is even when it is empty. The spine across the hotbar fills toward the next
+ * character level, and the plaque on it gives the level; the plaque turns red while a level-up draft waits. Everything else
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
  * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
  * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
@@ -248,11 +252,12 @@ public final class HudPlate {
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
             if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
-        middle(g, w / 2, (CrownLayout.bigY(h) + CrownLayout.thinY(h) + CrownLayout.THIN_H) / 2, now);
+        middle(g, w, h, dt, now);
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
-        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rightRows) + 4, now);
+        int[] quill = CrownLayout.quill(w, h, rightRows);
+        LedgerHud.quillAbove(g, quill[0], quill[1], now);
         int[] at = CrownLayout.standing(w, h);
         leftWing = new Bounds(at[0], at[1], at[2]);
     }
@@ -261,40 +266,40 @@ public final class HudPlate {
     static final Map<ResourceLocation, HudGlyph> VITAL_GLYPHS = new HashMap<>();
 
     /**
-     * One vital's bar, tall or the thin line under it, with its glyph at the outer end (Ian, 2026-12-04: "small icons
-     * indicating what each bar is"). A low one is ringed, so it doesn't rest on its colour.
+     * One vital's feather, tall or the thin one under it, with its glyph in the socket at its tip (Ian, 2026-12-04:
+     * "small icons indicating what each bar is"; 2026-12-10: "clearly indicate which bar is which"). A low one is
+     * ringed and breathes, so it doesn't rest on its colour.
      */
     static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now) {
-        int x = CrownLayout.vitalX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
-        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H, bw = CrownLayout.VITAL_W;
-        int gx = CrownLayout.rowGlyphX(w, left), gy = CrownLayout.vitalGlyphY(h, big);
+        int top = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h), tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H;
         HudGauge.Reading r = row.reading;
         if (r == null) {
-            DuskArt.bar(g, x, y, bw, tall, 0f, 0, !left);
             HudGlyph last = VITAL_GLYPHS.get(row.id);
-            if (last != null) glyph(g, gx, gy, last, DuskArt.argb(Dusk.TEXT, 90));
+            int colour = VITAL_COLOURS.getOrDefault(row.id, Dusk.MARK);
+            HudWing.Feather f = new HudWing.Feather(top, tall, CrownLayout.BAR_W, 0f, colour);
+            HudWing.feather(g, w, h, left, f, 0, 0);
+            if (last != null) HudWing.socket(g, w, h, left, f, last, DuskArt.argb(Dusk.TEXT, 90), 0);
             return;
         }
         VITAL_GLYPHS.put(row.id, r.glyph());
-        int dx = shake(r, now);
-        x += dx;
-        int sense = Senses.selfAwareness();
+        VITAL_COLOURS.put(row.id, r.colour());
+        int dx = shake(r, now), sense = Senses.selfAwareness();
         float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
-        inked(g, gx + dx, gy, r, breath);
-        DuskArt.bar(g, x, y, bw, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
-        if (r.low()) DuskArt.box(g, x - 1, y - 1, bw + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        int colour = Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f);
+        int ring = r.low() ? DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)) : 0;
+        HudWing.Feather f = new HudWing.Feather(top, tall, CrownLayout.BAR_W, shown, colour);
+        HudWing.feather(g, w, h, left, f, dx, ring);
+        HudWing.socket(g, w, h, left, f, r.glyph(), ink(r, breath), dx);
         float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
-        if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) {
-            int n = Math.round(bw * ahead), mx = left ? x + n : x + bw - n;
-            mx = Mth.clamp(mx, x, x + bw - 1);
-            g.fill(mx, y - 1, mx + 1, y + tall + 1, DuskArt.argb(Dusk.GILT_HI, 150));
-        }
+        if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) HudWing.mark(g, w, h, left, f, ahead, dx, DuskArt.argb(Dusk.GILT_HI, 150));
     }
 
-    /** A reading's glyph in its bar's colour softened toward the text, shadowed, brightening with a low one's breath. */
-    static void inked(GuiGraphics g, int x, int y, HudGauge.Reading r, float breath) {
-        glyph(g, x + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
-        glyph(g, x, y, r.glyph(), Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f));
+    /** Each vital's last colour, so an empty feather keeps its own tint. */
+    static final Map<ResourceLocation, Integer> VITAL_COLOURS = new HashMap<>();
+
+    /** A glyph's ink: its bar's colour softened toward the text, brightening with a low one's breath. */
+    static int ink(HudGauge.Reading r, float breath) {
+        return Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f);
     }
 
     /** How fast a vital's true value moves, per millisecond, smoothed over a few readings a second. */
@@ -324,30 +329,39 @@ public final class HudPlate {
         return t.perMs;
     }
 
-    /** One secondary row: its glyph at the outer end, then a short line toward the middle. */
+    /** One secondary feather: a short slanted line, its glyph in the socket at its tip; a ready one shows a gilt point. */
     static void row(GuiGraphics g, Row row, int i, boolean left, int w, int h, float dt, long now) {
         HudGauge.Reading r = row.reading;
-        int y = CrownLayout.rowY(h, i), dx = shake(r, now);
+        int dx = shake(r, now);
         float breath = r.low() ? pulse(now, 900) : 0f;
-        int lx = CrownLayout.rowLineX(w, left) + dx;
-        inked(g, CrownLayout.rowGlyphX(w, left) + dx, y, r, breath);
-        DuskArt.bar(g, lx, y + 2, CrownLayout.ROW_W, 2, ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
+        int ring = r.low() ? DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)) : 0;
+        HudWing.Feather f = new HudWing.Feather(CrownLayout.rowLineY(h, i), CrownLayout.ROW_LINE, CrownLayout.ROW_W,
+                ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f));
+        HudWing.feather(g, w, h, left, f, dx, ring);
+        HudWing.socket(g, w, h, left, f, r.glyph(), ink(r, breath), dx);
         if (r.signal() == HudGauge.Signal.READY) {
-            DuskArt.diamond(g, left ? lx + CrownLayout.ROW_W + 2 : lx - 3, y + 2, 1, DuskArt.argb(Dusk.GILT_HI, Math.round(140 + 115 * pulse(now, 700))));
+            int inner = CrownLayout.rowOuter(h, f.top()) - CrownLayout.ROW_W - 3;
+            int[] s = CrownLayout.span(w, left, inner, inner + 1);
+            DuskArt.diamond(g, s[0], f.top(), 1, DuskArt.argb(Dusk.GILT_HI, Math.round(140 + 115 * pulse(now, 700))));
         }
     }
 
     /**
-     * The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. At rest
-     * Self Awareness's Body Clock tints it with the time of day ({@link InnerEar#bodyClock}).
+     * The level's spine across the hotbar and the plaque on it (Ian, 2026-12-10: "an XP bar ... reworked to show
+     * player level and progress towards the next real level"): the spine fills toward the next character level, the
+     * plaque gives the level. While a level-up draft waits the plaque's face is red, beating when the draft is new; at
+     * rest Self Awareness's Body Clock tints it with the time of day ({@link InnerEar#bodyClock}).
      */
-    static void middle(GuiGraphics g, int cx, int cy, long now) {
+    static void middle(GuiGraphics g, int w, int h, float dt, long now) {
+        HudWing.spine(g, w, h, ease(SPINE, LedgerHud.characterProgress(), dt));
         boolean waiting = LedgerHud.draftWaiting();
-        DuskArt.diamond(g, cx, cy, 4, DuskArt.argb(Dusk.EDGE, 220));
-        DuskArt.diamond(g, cx, cy, 3, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT));
-        int core = !waiting ? InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI)) :Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
-        DuskArt.diamond(g, cx, cy, 2, core);
+        int face = !waiting ? InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI))
+                : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
+        HudWing.plaque(g, w, h, LedgerHud.characterLevel(), DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT), face,
+                DuskArt.opaque(waiting ? Dusk.TEXT : Dusk.HEADING));
     }
+
+    static final ResourceLocation SPINE = id("level");
 
     /** The body, when something is wrong with it: the hurt limbs, the sickness drops, the downed countdown. */
     static void body(GuiGraphics g, LocalPlayer p, int x, int y, long now) {

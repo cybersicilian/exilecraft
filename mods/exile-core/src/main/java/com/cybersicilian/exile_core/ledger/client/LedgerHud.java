@@ -39,6 +39,9 @@ public final class LedgerHud {
     /** Your character's level, 0 until the server has said. */
     public static int characterLevel() { return hud.level(); }
 
+    /** How far your character is toward the next level, 0..1 (the crown's level spine). */
+    public static float characterProgress() { return hud.progress(); }
+
     static void hud(Ledger.Hud h) {
         boolean more = h.drafts() > hud.drafts();
         // a higher level right after a skill's is earned; one without is another character's or a login
