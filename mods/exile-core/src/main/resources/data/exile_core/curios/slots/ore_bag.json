@@ -1,7 +1,7 @@
 {
   "size": 0,
   "operation": "SET",
-  "icon": "minecraft:item/empty_slot_quartz",
+  "icon": "exile_core:item/empty_slot_ore_bag",
   "add_cosmetic": false,
   "render_toggle": false
 }

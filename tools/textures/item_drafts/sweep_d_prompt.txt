@@ -1,0 +1,8 @@
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 3 columns by 2 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 hypo: a small twist of white paper spilling clear white crystals.
+2 charge cell: an upright glass cylinder with brass caps at both ends, glowing pale blue charge inside.
+3 road tamper: a hand punner on the diagonal, a long wooden handle with a heavy square iron foot at the lower end.
+4 ore bag slot mark: the flat silhouette of a small drawstring sack, drawn ONLY in very pale grey with a slightly darker pale grey outline, no other colour (an empty-slot hint like Minecraft's).
+5 hod slot mark: the flat silhouette of a builder's brick hod (a V-shaped trough on a pole), drawn ONLY in very pale grey with a slightly darker pale grey outline, no other colour.
