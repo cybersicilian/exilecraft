@@ -118,6 +118,14 @@ in the Dissonant third phase; everything cools out over the 3 s death clip.
   (cool blue-grey) instead of `cast_iron`, apart from the Regent's warm blackened and rusted iron. Its clips were
   keyed for the old body: `anim.py --ground` shows the walk lifting 1.4 px and the summon and vault dipping 1.8 and
   3.6 px, left to the animation audit (`tools/textures/anim_audit.py`, audit-2026-12-09.md).
+- **Walk solved, hobbles unwrapped (2026-12-09, the animation audit).** The keyed walk beat twice the ladder's median
+  for its height and skated its planted feet. `stride()` in `foundry_keeper_rig.py` now solves it: a 1.5 s cycle,
+  two-bone IK putting each planted ankle on the floor as it travels 28 px back, the swing foot lifted at once into a
+  5 px arc, the hips riding as high as the planted leg reaches (lowest at heel strike), grounded on the legs. The apron
+  and the hip ledger swing out of the forward thigh's way; each arm swings back as its own foot comes forward. The
+  hobbles were re-solved with `kneel.py`'s Euler unwrap (their 160-188 degree whips are gone). `anim_audit.py` scores
+  `walk`, `hobble_left` and `hobble_right` 0. Re-baked with `tools/textures/bake_clips.py`, which re-bakes only the
+  clips whose choreography changed instead of the whole boss.
 - **Look (2026-12-03, Ian: "the foundry keeper also looks like shit").** Superseded by the redraw above. Kept the bones Java names; added a
   `visor` (a sooted cast plate with a brow and cheek flanges where the flat face plate was; the eyes burn through it),
   a gate and sprue stub and a parting fin on the crown, copper `*_pauldron` rims and ridges on the shoulder caps, an

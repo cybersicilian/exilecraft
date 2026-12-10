@@ -37,6 +37,7 @@ rung on beat 4 with the reveal scene.
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 
@@ -125,6 +126,62 @@ def key(t: float, ease: str | None, *parts: dict, **bones) -> dict:
     return k
 
 
+# The walk, solved rather than keyed (2026-12-09, the animation audit: the hand-keyed walk skated its planted feet and
+# beat twice the ladder's median for its height). A 1.5 s cycle; each planted ankle travels STEP px back in half of
+# it, 37 px/s: near the floor speed of its MOVEMENT_SPEED 0.26 (47 px/s) without a stride its 23 px legs can't make.
+# Two-bone IK (thigh and shin, 11.5 px each, the ankle 7 px over the sole) puts the ankles on their paths: the planted
+# one on the floor, the swinging one lifted at once into an arc LIFT px high. The hips ride as high as the planted leg
+# reaches, so they are lowest at heel strike and highest over the planted foot, as a walker's are; the clip is grounded
+# on its legs, so the root carries that bob. The apron and the hip ledger swing out of the forward thigh's way, the
+# boots stay level to the floor, each arm swings back as its own side's foot comes forward, and the torso twists
+# against the hips.
+THIGH, SHIN, ANKLE, STEP, LIFT, CYCLE, SAMPLES = 11.5, 11.5, 7.0, 28.0, 5.0, 1.5, 12
+
+
+def leg_ik(z: float, y: float, hip: float) -> tuple[float, float]:
+    """Thigh and shin pitch (GeckoLib degrees, +X back) that put the ankle ``z`` back of the hip and ``y`` up."""
+    d = min(THIGH + SHIN - 1e-3, math.hypot(z, hip - y))
+    line = math.atan2(z, hip - y)
+    at_hip = math.acos((THIGH ** 2 + d ** 2 - SHIN ** 2) / (2 * THIGH * d))
+    at_knee = math.acos((THIGH ** 2 + SHIN ** 2 - d ** 2) / (2 * THIGH * SHIN))
+    return math.degrees(line - at_hip), math.degrees(math.pi - at_knee)
+
+
+def ankle(u: float) -> tuple[float, float]:
+    """A foot ``u`` of the way round its cycle: planted for the first half, travelling back; swinging for the second."""
+    if u < 0.5:
+        return -STEP / 2 + STEP * u * 2, ANKLE
+    v = (u - 0.5) * 2
+    eased = v * v * (3 - 2 * v)
+    return STEP / 2 - STEP * eased, ANKLE + LIFT * math.sin(math.pi * v) ** 0.6  # off the floor at once
+
+
+def stride() -> dict:
+    reach = (THIGH + SHIN) * 0.995
+    keys = []
+    for k in range(SAMPLES + 1):
+        t = CYCLE * k / SAMPLES
+        u = (k % SAMPLES) / SAMPLES
+        feet = {"left": ankle(u), "right": ankle((u + 0.5) % 1.0)}
+        planted = min(feet.values(), key=lambda f: f[1])
+        hip = ANKLE + math.sqrt(max(0.0, reach ** 2 - planted[0] ** 2))
+        pose: dict = {}
+        for side, (z, y) in feet.items():
+            thigh, knee = leg_ik(z, y, hip)
+            pose[f"{side}_leg"] = [round(thigh, 2), 0, 0]
+            pose[f"{side}_shin"] = [round(knee, 2), 0, 0]
+            pose[f"{side}_boot"] = [round(-thigh - knee, 2), 0, 0]
+        # The apron is pushed out by whichever thigh is forward, and the ledger hung over the left hip rides that thigh.
+        lead = min(pose["left_leg"][0], pose["right_leg"][0])
+        pose["apron"] = [round(min(0.0, lead) * 0.85, 2), 0, 0]
+        pose["ledger"] = [round(min(0.0, pose["left_leg"][0]) * 0.9, 2), 0, 0]
+        swing = math.cos(2 * math.pi * u)  # +1 with the left foot forward at heel strike
+        pose["left_arm"], pose["right_arm"] = [round(16 * swing, 2), 0, 0], [round(-16 * swing, 2), 0, 0]
+        pose["torso"] = [0, round(4 * swing, 2), 0]
+        keys.append({"t": round(t, 4), "ease": "linear", "pose": pose})
+    return {"length": CYCLE, "loop": True, "ground": {"on": ["left_leg", "right_leg"]}, "keys": keys}
+
+
 def clips() -> dict:
     idle = {"length": 4.0, "loop": True, "keys": [
         key(0.0, None),
@@ -134,13 +191,7 @@ def clips() -> dict:
             crucible={"scale": [1.025, 1.0, 1.025]}, head=[-3, 0, 0]),
         key(3.0, "in_out", head=[0, 5, 0], torso=[-1, 0, 0]),
         key(4.0, "in_out")]}
-    step = {"position": [0, -0.75, 0]}
-    walk = {"length": 1.0, "loop": True, "keys": [
-        key(0.0, None, legs(-22, 18), arms(14), torso=[0, 3, 0]),
-        key(0.25, "in_out", legs(0, 0), arms(0), body=step),
-        key(0.5, "in_out", legs(18, -22), arms(-14), torso=[0, -3, 0]),
-        key(0.75, "in_out", legs(0, 0), arms(0), body=step),
-        key(1.0, "in_out", legs(-22, 18), arms(14), torso=[0, 3, 0])]}
+    walk = stride()
     # The clap: both arms come up half way and swing out wide and back, jaws open, then sweep in and shut across its
     # front at a player's head and chest. Raised arms turn about the vertical: +y (arms()) sweeps both inward, -y out.
     wide = pose(arms(-55, 0, -100), jaws(32), torso=[-6, 0, 0], head=[-8, 0, 0], body={"position": [0, -0.5, 0]},
@@ -315,7 +366,8 @@ def choreo() -> dict:
     out = {"_doc": "The Foundry Keeper's clips as key poses (tools/textures/anim.py), written by "
                     "foundry_keeper_rig.py. Impact frames match the server's tells (FoundryKeeperEntity); a clip's "
                     "marks are those timings for tools/textures/geo_viewer.",
-            "model": "foundry_keeper", "fps": 20, "springs": springs, "clips": clips()}
+            "model": "foundry_keeper", "fps": 20, "springs": springs,
+            "clips": clips()}
     return kneeling(out, "foundry_keeper")  # its kneel, drag and kneel strike for broken legs (#2093)
 
 
