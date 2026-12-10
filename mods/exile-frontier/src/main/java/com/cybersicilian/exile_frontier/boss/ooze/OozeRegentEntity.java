@@ -111,6 +111,8 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
     private @Nullable Player shadowOf;
     private double shadowRadius;
     private boolean woke, testing, still;
+    /** Nucleus damage from inside since its Subsume marked someone, toward {@link OozeFinisher#SPIT_AT} (#3023). */
+    private float struckInside;
 
     public OozeRegentEntity(EntityType<? extends OozeRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -341,14 +343,28 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
         return beneath() || sounding > 0 || level().getGameTime() < wakeUntil || super.isInvulnerableTo(source);
     }
 
-    /** The nucleus is reached only from inside: a blow from outside meets the gel first, and the nucleus refuses it. */
+    /**
+     * The nucleus is reached only from inside: a blow from outside meets the gel first, and the nucleus refuses it. While
+     * its Subsume marks or holds, {@link OozeFinisher#SPIT_AT} of its health struck there from inside (the held player's
+     * own blows, or a diver's) is its verb: it spits them out.
+     */
     @Override
     public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
-        if (part instanceof BossPartEntity<?> box && OozeRig.NUCLEUS.equals(box.bone())
-                && !inside.holds(source.getEntity())) {
-            return false;
+        boolean nucleus = part instanceof BossPartEntity<?> box && OozeRig.NUCLEUS.equals(box.bone());
+        if (nucleus && !inside.holds(source.getEntity())) return false;
+        float before = getHealth();
+        boolean hit = super.hurtPart(part, source, amount);
+        if (hit && nucleus && finisher().busy()) {
+            struckInside += Math.max(0.0F, before - getHealth());
+            if (struckInside >= getMaxHealth() * OozeFinisher.SPIT_AT) finisher().free();
         }
-        return super.hurtPart(part, source, amount);
+        return hit;
+    }
+
+    /** No Subsume while it sounds, lies beneath, hops, drinks or wakes its nucleus. */
+    @Override
+    protected boolean canFinish() {
+        return sounding == 0 && !beneath() && !flying() && level().getGameTime() >= wakeUntil && super.canFinish();
     }
 
     @Override
@@ -382,6 +398,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
             woke = true;
         }
         if (revealing()) return;
+        if (!finisher().busy()) struckInside = 0.0F;
         if (resetIfEmpty(level)) return;
         ground.tick(level);
         tickHop();

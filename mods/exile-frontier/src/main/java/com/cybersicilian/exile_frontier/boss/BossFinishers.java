@@ -89,6 +89,8 @@ final class BossFinishers {
                         sound(level, at, SoundEvents.WOOL_PLACE, 2.0F, 0.6F); // her silk, then her bite
                         sound(level, at, SoundEvents.AMETHYST_CLUSTER_BREAK, 3.0F, 0.6F);
                     }),
+            // Subsume: it gulps them to its middle beside the nucleus; 3% struck there from inside spits them out.
+            "ooze_regent", com.cybersicilian.exile_frontier.boss.ooze.OozeFinisher.SPEC,
             // Hoof-Pinned: it rears and grinds them under a forehoof; any push that moves it skids the hoof off.
             "selenarch", com.cybersicilian.exile_frontier.boss.selenarch.SelenarchFinisher.SPEC);
 

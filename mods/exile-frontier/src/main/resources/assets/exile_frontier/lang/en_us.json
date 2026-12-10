@@ -5,6 +5,7 @@
   "exile_frontier.scene.grove_leaving.plant": "Somebody has to plant it.",
   "exile_frontier.scene.grove_leaving.plant.under": "Einhar's Tally",
   "death.exile_frontier.finisher.tolling_ring": "%1$s was rung out by %2$s",
+  "death.exile_frontier.finisher.ooze_regent": "%1$s was subsumed by %2$s",
   "death.exile_frontier.finisher.foundry_keeper": "%1$s was cast in place by %2$s",
   "death.exile_frontier.finisher.slag_regent": "%1$s was hammered flat by %2$s",
   "death.exile_frontier.finisher.gale_orrery": "%1$s was struck down at the apogee by %2$s",

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.ooze;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -28,6 +29,9 @@ import org.jetbrains.annotations.Nullable;
  *   always walk out through any face.</li>
  *   <li>A Clench expels everyone inside {@link #EXPEL} blocks out through the nearest open face (the front when none),
  *   and those still inside take its damage ({@link #clench}). A Half-Clench does it to the half behind the septum.</li>
+ *   <li>Its finisher, Subsume ({@link OozeFinisher}), holds a spent player at its middle: they are <b>held</b>, inside
+ *   whatever faces are open, so their blows reach the nucleus. Nothing pushes them, the pressure and the Clench pass
+ *   them by (the finisher is their death), and when it lets go of them alive it spits them out of its front.</li>
  * </ul>
  */
 final class OozeInside {
@@ -46,6 +50,8 @@ final class OozeInside {
     private final Set<Face> open = new HashSet<>();
     private final Set<UUID> inside = new HashSet<>();
     private final Map<UUID, Integer> since = new HashMap<>();
+    /** Players its Subsume holds at its middle ({@link BossFinisher#pinned}), spat out when it lets go. */
+    private final Set<UUID> held = new HashSet<>();
 
     OozeInside(OozeRegentEntity regent) {
         this.regent = regent;
@@ -123,6 +129,15 @@ final class OozeInside {
             Vec3 l = local(p.position());
             boolean in = within(l);
             UUID id = p.getUUID();
+            if (regent.finisher().busy() && BossFinisher.pinned(p)) { // gulped: inside, however full or shut
+                if (!inside.contains(id)) enter(p);
+                held.add(id);
+                continue;
+            }
+            if (held.remove(id)) { // let go alive: it spits them out
+                spit(p);
+                continue;
+            }
             if (inside.contains(id)) {
                 if (!in) leave(p);
                 else if (since.merge(id, 1, Integer::sum) % 20 == 0) {
@@ -140,6 +155,7 @@ final class OozeInside {
             if (p == null || !p.isAlive()) return true;
             return false;
         });
+        held.retainAll(inside);
     }
 
     private void enter(Player p) {
@@ -176,7 +192,7 @@ final class OozeInside {
         boolean any = false;
         for (UUID id : List.copyOf(inside)) {
             Player p = level.getPlayerByUUID(id);
-            if (p == null) continue;
+            if (p == null || held.contains(id)) continue;
             Vec3 l = local(p.position());
             if (half == Face.FRONT && l.z > 0.0 || half == Face.BACK && l.z < 0.0) continue;
             Face out = open.isEmpty() ? Face.FRONT : open.stream().min((a, b) -> Double.compare(
@@ -196,13 +212,28 @@ final class OozeInside {
     void release(ServerLevel level) {
         for (UUID id : List.copyOf(inside)) {
             Player p = level.getPlayerByUUID(id);
-            if (p == null) continue;
-            leave(p);
-            Vec3 to = world(normal(Face.FRONT).scale(HALF + EXPEL));
-            p.teleportTo(to.x, regent.getY() + 0.2, to.z);
+            if (p != null) out(p);
         }
         inside.clear();
+        held.clear();
         open.clear();
+    }
+
+    /** Out of its front, unhurt. */
+    private void out(Player p) {
+        leave(p);
+        Vec3 to = world(normal(Face.FRONT).scale(HALF + EXPEL));
+        p.teleportTo(to.x, regent.getY() + 0.2, to.z);
+        p.resetFallDistance();
+    }
+
+    /** Subsume let go of {@code p} alive (its verb, a way out): spat out of its front. */
+    private void spit(Player p) {
+        out(p);
+        OozeRig.sound(p.level(), p.position(), "slap", 1.2F, 0.8F);
+        if (p.level() instanceof ServerLevel level) {
+            level.sendParticles(OozeRig.fx(OozeRig.P_GLOB), p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.4, 0.3, 0.1);
+        }
     }
 
     /** Where the open face is, on the ground, for its glow and the corks (the front when none is open). */
