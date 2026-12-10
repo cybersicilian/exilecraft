@@ -37,6 +37,7 @@ public final class FoodClient {
     public static void init(IEventBus modBus) {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
+        KeepsTooltip.init();   // where food in an open container keeps (#2923)
         modBus.addListener(FoodClient::drinkFluids);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, VesselRenderer::register);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, LarderRenderer::register);

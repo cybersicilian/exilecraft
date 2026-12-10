@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Spoilage;
-import com.cybersicilian.exile_core.world.RoomClimates;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -72,7 +71,10 @@ public final class StoredFood {
 
     @SubscribeEvent
     public void onOpen(PlayerContainerEvent.Open e) {
-        if (e.getEntity() instanceof ServerPlayer p) settleMenu(p, e.getContainer(), clicks.remove(p.getUUID()));
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Set<BlockEntity> blocks = settleMenu(p, e.getContainer(), clicks.remove(p.getUUID()));
+        // the food tooltip shows where it keeps (#2923): one room for the menu, the first block's
+        if (!blocks.isEmpty()) StoredRoom.tell(p, e.getContainer().containerId, blocks.iterator().next());
     }
 
     @SubscribeEvent
@@ -80,9 +82,9 @@ public final class StoredFood {
         if (e.getEntity() instanceof ServerPlayer p && e.getContainer() != p.inventoryMenu) settleMenu(p, e.getContainer(), null);
     }
 
-    /** Settles every container block behind the menu's slots (both halves of a double chest). */
-    private static void settleMenu(ServerPlayer p, AbstractContainerMenu menu, Click click) {
-        if (!(p.level() instanceof ServerLevel level) || menu == p.inventoryMenu) return;
+    /** Settles every container block behind the menu's slots (both halves of a double chest); returns them. */
+    private static Set<BlockEntity> settleMenu(ServerPlayer p, AbstractContainerMenu menu, Click click) {
+        if (!(p.level() instanceof ServerLevel level) || menu == p.inventoryMenu) return Set.of();
         Set<BlockEntity> blocks = new LinkedHashSet<>();
         for (Slot slot : menu.slots) {
             Container c = slot.container;
@@ -92,6 +94,7 @@ public final class StoredFood {
                     && click.tick() == level.getGameTime()) halves(level, click.pos(), both, blocks);
         }
         for (BlockEntity be : blocks) settle(level, be, (Container) be);
+        return blocks;
     }
 
     /** The clicked block and its neighbours that make up a compound container (a double chest's two halves). */
@@ -107,7 +110,7 @@ public final class StoredFood {
         long since = be.hasData(SETTLED_DAY) ? be.getData(SETTLED_DAY) : Long.MIN_VALUE;
         boolean changed = false;
         if (since != Long.MIN_VALUE && today > since) {
-            double rate = RoomClimates.nearby(level, be.getBlockPos(), false, RoomClimate.AVERAGE_SUN).storage().rate();
+            double rate = StoredRoom.of(level, be).rate();
             for (int i = 0; i < c.getContainerSize(); i++) {
                 ItemStack stack = c.getItem(i);
                 FoodStamp s = stack.get(ExileFood.STAMP.get());
