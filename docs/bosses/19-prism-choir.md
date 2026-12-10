@@ -342,8 +342,8 @@ a group of four can do. The curtain seals the door.
   reflectors (facing, front or back, locked, fogged, tint) and the blockers, it returns the path segments, the first
   player hit and whether the beam was returned. It has no world access, so it can be unit-tested, and it syncs a path
   for clients to draw. The Prism Reach's door puzzles ("turn mirrors to send a beam that opens doors") use the same
-  `ChoirMirrorBlock` and tracer. So the Reach teaches the mirrors, the Occultor tests holding a beam, and the Choir
-  tests returning one. The Gleam Consort's prism lance could also move onto it.
+  `ChoirMirrorBlock` and tracer. So the Reach teaches the mirrors, the Occultor tests setting a beam's path ahead of
+  a moving target, and the Choir tests returning one. The Gleam Consort's prism lance could also move onto it.
 - **New: `Toll`**, pulled out of `TollingRingEntity.toll()`: a tell, a land tick and a catch predicate (on the ground
   or off it, for the Ring's toll and Hush). The Choir needs it only for the bronze rhyme: the echo bells' small toll.
 
@@ -363,17 +363,23 @@ target two players at once.
 
 **What it is.** The thing that eclipses the light at the Chantry's gate (named in the roster). It is a dark orb with
 a corona, sitting in the Umbra Nave: a hall 40 blocks long and 16 wide, lit by one fixed beam from a ceiling lens at
-the north end. Level 88, 2-3 minutes, 2 phases. **Its verb: keep it lit.** It is hurt only while a beam is on it,
-and it drifts. The group chains the Nave's four mirrors (the same `ChoirMirrorBlock`) so that the lens beam follows
-it. That is tracking a moving target, where the Choir is returning a timed beam, and it teaches the beam rules
-before the Belfry.
+the north end. Level 88, 2-3 minutes, 2 phases. **Its verb: pin its shadow.** Light does not hurt it, and it cannot be
+hurt at all while it drifts. A beam that passes through the orb goes on as its **shadow**, a dark ray in the beam's
+path, and stops where the beam would. Four **shadow pins** (silver plates, 2 by 2, two set in the floor and two in
+the walls) wait along the Nave. When the shadow ray ends on a pin, the Occultor is **pinned**: it stops, its iris
+turns white, and for 100 ticks anything can hurt it. Then it tears free, and that pin goes dull for 400 ticks. The
+group sets the Nave's four mirrors (the same `ChoirMirrorBlock`) ahead of it, so that the beam's path crosses its drift line
+and runs on to a lit pin. That is leading a target with a path set beforehand, an ambush: the light is never held on
+the boss, which is the Keeper of the Meridian's verb (`aether-side-bosses.md`), and nothing is returned, which is the
+Choir's. It teaches the beam rules before the Belfry: mirrors aim, a back face or a block stops the beam, and a player
+standing in the path stops it before it reaches the orb.
 
 **Model.** A stepped sphere: 32×16×32 middle, 24×8×24 above and below, 16×4×16 caps (2 blocks wide, 2.5 tall). It
 has 12 corona rays 2×10×2 (glow, no hitbox) and an iris 8×8×1 on the front that turns to its target. 128×64 sheet;
 ink black #15131C with a silver rim #B8BCC8. One entity, hitbox 2×2.5×2.
 
-**Attacks.** It drifts the Nave's length at 0.15 blocks a tick, so a mirror's 8 facings cover it only on certain
-lines, and the mirrors must keep turning.
+**Attacks.** It drifts the Nave's length at 0.15 blocks a tick, so a set path crosses its line only for a moment,
+and the group sets the next one while it is pinned.
 - **Eclipse:** every 300 ticks. Tell: 30 ticks, the corona folds inward with a falling hum. The lens beam and the
   lamps go out for 60 ticks, and 2 shadow stalkers step out of the dark (cap 4).
 - **Umbral Lash:** tell 20 ticks, the floor darkens along a 3-block-wide line toward a player. Effect: 18%.

@@ -125,7 +125,11 @@ a tag or share naming an unregistered entity or item would fail to load):
   inside a lock, not jumping, so it can stay; consider a different threshold.
 - **Ladder texture.** Six bosses ask the group to work an arena device: Keeper sluices, Regent dampers, Dragon winches,
   Tyrant breakers, Choir mirrors and Loom cards (the cards left with the Loom on 2026-12-03, so five remain). Each
-  verb is distinct, but a seventh would be one too many. Second
+  verb is distinct, but a seventh would be one too many. The Reach mid-bosses also work devices (the Escapement
+  Governor's brakes, the Arc Tyrant Capacitor's insulation, the Occultor's mirrors and shadow pins). They are short
+  gate fights that rehearse their capstone's own device, so they count with that capstone, not as a seventh (#1168).
+  The Occultor's verb was changed on 2026-12-09 from "keep it lit" to "pin its shadow" (set a beam's path ahead of it),
+  so it no longer shares the Keeper of the Meridian's held light. Second
   Starfall star visuals recur at the Ring (cosmetic), the Dragon and the Consort; that is the story of Act 9 and fine.
 - **Kaplan (drop the floor under him) against the Drill Abbot, the Keeper and the arena devices** (2026-12-03). The
   Abbot's floor is dug for cover and nothing falls. The Keeper is lured under a sluice the arena works. Kaplan's keys

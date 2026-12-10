@@ -188,7 +188,7 @@ The ranked gaps from all five slices, merged and deduplicated. *State* is Ian's 
 | 20 | The Hollow relic | all | Prove it in Hollow | S | Frontier | #1167 | not kept (#1167 closed) |
 | 21 | Named quest fish of the day; regional crates | 0 to 5 | Catch today's fish; fish a region for its goods | S | Tide, Commons | #1182 | default |
 | 22 | Terrarium room, festivals, town pets, underground trader, blade in the stone, biome music disks | 0 to 3 | Small town life and finds | S each | Core, Commons, Legends, Wilderness | #1181 | default; music becomes **biome music disks** (Ian's own option) |
-| 23 | The Occultor and the Meridian share a verb | 7, 10 | (collision fix) | S | Frontier | #1168 | default: the Occultor changes |
+| 23 | The Occultor and the Meridian share a verb | 7, 10 | (collision fix) | S | Frontier | #1168 | done: the Occultor now pins its shadow (2026-12-09) |
 | 24 | Starfall nights: race to the hot crater | 1, 8 | Get there before it cools | M | Frontier | #952 (comment) | already planned |
 | 25 | Wiring, lean first slice | 3 | Wire a signal to a door or a block | L | Core | #22 (comment) | already planned |
 | 26 | The trap-filled pyramid | 3, 4 | Read each trap's tell; solve the star chart | M | Wilderness | #1196 | kept: retheme YUNG's, no guardian |
