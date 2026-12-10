@@ -1,0 +1,103 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_tinkers:wooden_helmet"
+    }
+  ],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:wooden_helmet",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "exile_tinkers:cordage"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:wooden_chestplate",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "exile_tinkers:cordage"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:wooden_leggings",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "exile_tinkers:cordage"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:wooden_boots",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "exile_tinkers:cordage"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

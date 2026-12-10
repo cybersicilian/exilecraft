@@ -11,6 +11,14 @@ template). Lang lines go into en_us.json with `--lang FILE` (only keys it lacks,
     python3 mods/exile-tinkers/tools/gen_immersive_armors_prefabs.py mods/exile-tinkers/src/main/resources
     python3 mods/exile-tinkers/tools/gen_immersive_armors_prefabs.py --lang <en_us.json>
 The Java side is prefab/Prefabs.SETS; `--names` prints the sets this file makes.
+
+Legendaries (#3021): `--legendaries <resources>` writes the loot that takes over Immersive Armors' own chest loot and
+mob armour, which stay off in pack/config/immersive_armors.json because its pieces are hidden. Each chest table that
+carried a set (LOOT, read from Immersive Armors 1.7.7's Items.lootLookup) adds one piece of its prefab set at
+PIECE_CHANCE * 4 * the set's weight there, of rolled materials and graded (`exile_tinkers:legendary_grade`). Mobs that
+spawn in vanilla armour (Tinkers' mob equipment) wear, per slot at MOB_CHANCE, the prefab piece of the set Immersive
+Armors put on that armour tier (MOB_SETS), graded as they join the world (bridge/TinkersBuilds). Sets with no prefab yet
+(LOOT and MOB_SETS name them) are skipped until they are added to prefab/Prefabs.SETS.
 """
 import copy, glob, json, os, sys
 
@@ -128,9 +136,88 @@ def main(root):
             join_tags(root, f"exile_tinkers:{piece}", f"exile_tinkers:divine_{slot}")
 
 
+# Immersive Armors' chest loot by set: (chest table, weight); each piece rolled lootChance * weight there.
+LOOT = {
+    "bone": [("village/village_weaponsmith", 1.0), ("jungle_temple", 1.0)],
+    "wither": [("jungle_temple", 0.5), ("ruined_portal", 1.0), ("bastion_other", 1.0)],
+    "warrior": [("village/village_armorer", 1.0), ("shipwreck_supply", 1.0)],
+    "heavy": [("village/village_armorer", 1.0), ("stronghold_crossing", 1.0)],
+    "robe": [("village/village_shepherd", 0.25), ("woodland_mansion", 1.0), ("igloo_chest", 1.0)],
+    "divine": [("village/village_temple", 0.4), ("bastion_treasure", 0.25), ("woodland_mansion", 0.25),
+               ("desert_pyramid", 1.0)],
+    "prismarine": [("underwater_ruin_big", 1.0), ("underwater_ruin_small", 0.5)],
+    "wooden": [("village/village_fletcher", 0.25)],
+    "steampunk": [("village/village_toolsmith", 0.25), ("shipwreck_treasure", 1.0)],
+}
+# Immersive Armors' mob armour: the vanilla tier a mob was dressed in -> the set it wore instead.
+MOB_SETS = {"leather": "wooden", "golden": "warrior", "chainmail": "heavy", "iron": "divine", "diamond": "prismarine"}
+PIECE_CHANCE = 0.025   # a piece's chance per unit of weight, as Immersive Armors' upstream lootChance
+MOB_CHANCE = 0.025     # a slot's chance, as its upstream mobEntityUseImmersiveArmorChance
+# Rolled material tiers by set (plating and maille), after the act the set is made at; the wooden set is always wood
+# plating and cordage maille, the Act 0 armour it is.
+TIERS = {"heavy": (1, 2), "warrior": (1, 2), "divine": (1, 2), "wither": (2, 3)}
+FIXED = {"wooden": ["tconstruct:wood", "exile_tinkers:cordage"]}
+MOB_SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
+
+
+def prefab_sets():
+    """Sets that are prefabs today: this file's own and divine (Prefabs.SETS)."""
+    return set(SETS) | {"divine"}
+
+
+def materials(set_name):
+    if set_name in FIXED:
+        return [{"type": "tconstruct:fixed", "material": m} for m in FIXED[set_name]]
+    lo, hi = TIERS.get(set_name, (1, 2))
+    return [{"type": "tconstruct:random", "tier": {"min": lo, "max": hi}}] * 2
+
+
+def legendaries(root):
+    made = prefab_sets()
+    entries = []
+    for name, chests in LOOT.items():
+        if name not in made:
+            continue
+        table = f"legendary/immersive_armors/{name}"
+        w(root, f"data/exile_tinkers/loot_table/{table}.json", {
+            "neoforge:conditions": [{"type": "neoforge:item_exists", "item": f"exile_tinkers:{name}_helmet"}],
+            "pools": [{"rolls": 1, "entries": [{
+                "type": "minecraft:item", "name": f"exile_tinkers:{name}_{slot}",
+                "functions": [{"function": "tconstruct:add_tool_data", "materials": materials(name)},
+                              {"function": "exile_tinkers:legendary_grade"}]} for slot in SLOTS]}]})
+        for chest, weight in chests:
+            mod = f"{table}/{chest.replace('/', '__')}"
+            w(root, f"data/exile_tinkers/loot_modifiers/{mod}.json", {
+                "type": "neoforge:add_table", "table": f"exile_tinkers:{table}",
+                "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": f"minecraft:chests/{chest}"},
+                               {"condition": "minecraft:random_chance",
+                                "chance": round(PIECE_CHANCE * len(SLOTS) * weight, 4)}]})
+            entries.append(f"exile_tinkers:{mod}")
+    glm = os.path.join(root, "data/neoforge/loot_modifiers/global_loot_modifiers.json")
+    d = read(glm)
+    d["entries"] = [e for e in d["entries"] if not e.startswith("exile_tinkers:legendary/immersive_armors/")] + entries
+    with open(glm, "w") as f:
+        json.dump(d, f, indent=2)
+        f.write("\n")
+    equip = []
+    for tier, name in MOB_SETS.items():
+        if name not in made:
+            continue
+        for slot, mob_slot in MOB_SLOTS.items():
+            equip.append({"chance": MOB_CHANCE, "slot": mob_slot, "priority": 60, "tool": f"exile_tinkers:{name}_{slot}",
+                          "match": {"type": "mantle:set", "items": [f"minecraft:{tier}_{slot}"]},
+                          "materials": materials(name)})
+    w(root, "data/exile_tinkers/tinkering/mob_equipment/legendary_armor.json", {
+        "_comment": "Generated by mods/exile-tinkers/tools/gen_immersive_armors_prefabs.py --legendaries: Immersive "
+                    "Armors' mob armour as prefab legendaries (#3021); priority 60 rolls before vanilla_armor.json's 50",
+        "entity": "#exile_tinkers:spawns_with/vanilla_armor", "equip": equip})
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "--names":
         print(list(SETS))
+    elif sys.argv[1] == "--legendaries":
+        legendaries(sys.argv[2])
     elif sys.argv[1] == "--lang":
         merge_lang(sys.argv[2])
     else:

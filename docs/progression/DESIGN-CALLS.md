@@ -391,8 +391,11 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     - **Steampunk: all four gadgets, one per piece, on steam.** A radar helmet, a clock chestplate, double-jump
       leggings and steam-jet boots that stop fall damage.
     - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
-      rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
-      so no hidden piece drops.
+      rolled materials and grade (#3021): each chest Immersive Armors stocked adds one piece of the set it carried
+      (its own table and weights, 10% per unit of weight), and mobs dressed in leather, gold, chainmail or iron wear a
+      wooden, warrior, heavy or divine piece instead at 2.5% a slot, graded as they spawn
+      (`tools/gen_immersive_armors_prefabs.py --legendaries`). Its own loot and mob armor stay off
+      (`pack/config/immersive_armors.json`) so no hidden piece drops; a set with no prefab yet has no legendaries.
     **Fur (Ian, 1 Dec 2026, #1363): "fur armour returns as a prefab Tinkers piece with a cold-weather trait."**
     Meadow's cut fur set comes back as the fur prefab (`exile_tinkers:fur_*`): plating, maille and two furs
     (`#exile_tinkers:furs`: Naturalist fur, polar bear hide) on the assembly bench, Act 1, Tailoring. It is born with

@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_tinkers:legendary/immersive_armors/divine",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/bastion_treasure"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.025
+    }
+  ]
+}

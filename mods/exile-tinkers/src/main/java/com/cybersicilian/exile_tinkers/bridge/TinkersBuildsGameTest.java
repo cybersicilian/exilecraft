@@ -6,14 +6,18 @@ import com.cybersicilian.exile_tinkers.modifier.GoggleLens;
 import com.cybersicilian.exile_tinkers.modifier.Spectralibur;
 import com.mojang.authlib.GameProfile;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -21,11 +25,16 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /** #2503's hooks: affix loot and elites' gear as Tinkers builds, goggles in a helmet, and Spectralibur's souls. */
@@ -88,6 +97,33 @@ public final class TinkersBuildsGameTest {
         h.assertTrue(Spectralibur.souls(blade) == 0, "and the sword is empty");
         h.assertTrue(Spectralibur.release(p, blade, null) == 0, "an empty sword lets nothing out");
         h.succeed();
+    }
+
+    /** #3021: Immersive Armors' chests and mob armour give prefab legendaries, graded. */
+    @GameTest(template = "empty")
+    public static void immersiveArmorsLootGivesGradedPrefabs(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        LootTable table = level.getServer().reloadableRegistries().getLootTable(
+                ResourceKey.create(Registries.LOOT_TABLE, ExileTinkers.id("legendary/immersive_armors/heavy")));
+        List<ItemStack> drops = table.getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
+        h.assertTrue(drops.size() == 1, "one heavy piece: " + drops);
+        ItemStack piece = drops.get(0);
+        h.assertTrue(BuiltInRegistries.ITEM.getKey(piece.getItem()).getPath().startsWith("heavy_"), "a heavy prefab: " + piece);
+        h.assertTrue(graded(piece), "a found legendary is graded: " + ToolStack.from(piece).getModifiers());
+
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        Item helmet = BuiltInRegistries.ITEM.get(ExileTinkers.id("heavy_helmet"));
+        h.assertTrue(helmet instanceof IModifiable, "the heavy helmet is a Tinkers piece");
+        z.setItemSlot(EquipmentSlot.HEAD, ToolBuildHandler.buildItemRandomMaterials((IModifiable) helmet, level.random));
+        h.assertTrue(TinkersBuilds.gradeLegendaries(z) == 1, "a prefab a mob spawns in is graded");
+        h.assertTrue(graded(z.getItemBySlot(EquipmentSlot.HEAD)), "and it keeps the grade");
+        h.assertTrue(TinkersBuilds.gradeLegendaries(z) == 0, "a graded piece is left alone");
+        h.succeed();
+    }
+
+    private static boolean graded(ItemStack stack) {
+        return ToolStack.from(stack).getModifiers().getModifiers().stream()
+                .anyMatch(m -> m.getId().getPath().startsWith("quality_"));
     }
 
     private static Item tinkers(GameTestHelper h, String path) {

@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
 import com.cybersicilian.exile_core.gear.Wares;
+import com.cybersicilian.exile_tinkers.prefab.LegendaryLoot;
+import com.cybersicilian.exile_tinkers.prefab.Prefabs;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
@@ -43,6 +47,10 @@ public final class TinkersBuilds {
     /** The metal an affixed find is made of, by Apotheosis' world tier (which follows the act, {@link WorldTiers}). */
     static final Map<WorldTier, String> TIER_METAL = Map.of(WorldTier.HAVEN, "copper", WorldTier.FRONTIER, "iron",
             WorldTier.ASCENT, "steel", WorldTier.SUMMIT, "cobalt", WorldTier.PINNACLE, "manyullyn");
+
+    /** Every prefab item, read once the registries are frozen. */
+    @Nullable
+    private static volatile Set<Item> PREFABS;
 
     private TinkersBuilds() {}
 
@@ -116,7 +124,43 @@ public final class TinkersBuilds {
 
     /** A mob new to the world sheds its vanilla gear; one loaded from disk was dressed when it first came. */
     private static void onJoin(EntityJoinLevelEvent e) {
-        if (!e.loadedFromDisk() && !e.getLevel().isClientSide() && e.getEntity() instanceof Mob mob) dress(mob);
+        if (!e.loadedFromDisk() && !e.getLevel().isClientSide() && e.getEntity() instanceof Mob mob) {
+            dress(mob);
+            gradeLegendaries(mob);
+        }
+    }
+
+    /**
+     * Grades the prefab pieces {@code mob} spawned in as found legendaries (Fine, Superior or Masterwork,
+     * {@link LegendaryLoot#grade}): Immersive Armors' mob armour, now prefab sets (#3021,
+     * {@code tinkering/mob_equipment/legendary_armor.json}), which Tinkers' mob equipment builds without a grade.
+     * A piece already graded is left alone. How many it graded.
+     */
+    public static int gradeLegendaries(Mob mob) {
+        int n = 0;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = mob.getItemBySlot(slot);
+            if (prefab(stack) && !graded(stack)) {
+                LegendaryLoot.grade(stack, mob.getRandom());
+                n++;
+            }
+        }
+        return n;
+    }
+
+    private static boolean prefab(ItemStack stack) {
+        if (!(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) return false;
+        Set<Item> prefabs = PREFABS;
+        if (prefabs == null) {
+            prefabs = Prefabs.items().stream().map(i -> i.get().asItem()).collect(Collectors.toUnmodifiableSet());
+            PREFABS = prefabs;
+        }
+        return prefabs.contains(stack.getItem());
+    }
+
+    private static boolean graded(ItemStack stack) {
+        return ToolStack.from(stack).getModifiers().getModifiers().stream()
+                .anyMatch(m -> m.getId().getPath().startsWith("quality_"));
     }
 
     /** Apotheosis' own data on {@code from} (rarity, affixes, sockets, gems) and its name go onto {@code to}. */

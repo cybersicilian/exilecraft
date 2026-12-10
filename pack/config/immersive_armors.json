@@ -1,5 +1,5 @@
 {
-  "_documentation": "Exile pack (#1007): Immersive Armors' own pieces are hidden; its sets are Exile Tinkers prefabs. Its chest loot and mob armor are off so hidden pieces never drop; prefab legendaries take those chests and mobs over (DESIGN-CALLS gear call 10). Upstream docs: https://github.com/Luke100000/ImmersiveArmors/blob/HEAD/config.md",
+  "_documentation": "Exile pack (#1007, #3021): Immersive Armors' own pieces are hidden; its sets are Exile Tinkers prefabs. Its chest loot and mob armor stay off, so a hidden piece never drops: prefab legendaries took both over (exile_tinkers loot_modifiers/legendary/immersive_armors and tinkering/mob_equipment/legendary_armor.json, from mods/exile-tinkers/tools/gen_immersive_armors_prefabs.py --legendaries; DESIGN-CALLS gear call 10). Upstream docs: https://github.com/Luke100000/ImmersiveArmors/blob/HEAD/config.md",
   "lootChance": 0.0,
   "mobEntityUseImmersiveArmorChance": 0.0
 }
