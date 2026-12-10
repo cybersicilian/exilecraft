@@ -65,7 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-10 Prism Array design pass** ([#464](https://github.com/cybersicilian/exilecraft/issues/464), incomplete): design.md records the mirror ring, focus, light threshold and Cannon interlock; matrix adds the CelesTech dependency. No gate, Reach entry, Cannon interlock or shell adapter exists yet. Set ring geometry and radar range from CelesTech source, verify #443/#324 budgets, implement and test the shell and integrations. The CelesTech fork is not in this checkout.
+**2026-12-10 Prism Array** ([#464](https://github.com/cybersicilian/exilecraft/issues/464), superseded): its build is frozen pending the Act 10 redraft [#2286](https://github.com/cybersicilian/exilecraft/issues/2286). Ian chose rifts held open by a stabilizer (#2378); Cannon charging follows #1962. The previous Array interlock proposal is not implemented.
 
 **2026-12-10 trial chambers folded into the delves** (unbuilt, [#3155](https://github.com/cybersicilian/exilecraft/issues/3155)): vanilla trial chambers no longer generate (`structure_spread.py` `SWITCHED_OFF`). Their fight is how a delve's restless dead rise (#2346): a burial room's named dead climb out of their graves the first time a player stands in it, a party brings nameless dead besides, the last death drops a Grave Key per player who fought, and a strongbox vault in the hoard opens once per key. Rules `story/delve/Rising` (`StoryRisingTest`), game `DelveRising`/`DelveRisings` in Exile Legends; docs/emergent-dungeons.md § The rising.
 

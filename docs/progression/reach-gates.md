@@ -1,5 +1,7 @@
 # The Reach gates: what each one tests
 
+> Historical proposal: the gate builds are frozen pending the Act 10 redraft (#2286). Ian chose rifts held open by a stabilizer (#2378), and the Cannon uses four chargers (#1962); the Array interlock below is superseded. The thresholds are retained as design inputs, not implemented requirements.
+
 The four Reach gates (Act 10, `exile_frontier:reach_gates`) are the mega multiblocks of #461 to #464, with Pyrrhium's
 coils in #448. This page is what each gate **tests**: the quantity delivered into it, how much opens its Reach, and
 three example roads that deliver it (#1131). It follows the many-roads principle in `README.md` § Principles: test

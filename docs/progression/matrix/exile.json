@@ -329,8 +329,7 @@
             {"from": "celestech:stellar", "via": "power", "what": "star power runs the four mega multiblocks"},
             {"from": "create:kinetics", "via": "gate", "what": "the Great Flywheel's kinetic gate (the Gearward)"},
             {"from": "tconstruct:smeltery", "via": "gate", "what": "the Mega Foundry's foundry gate (the Kiln)"},
-            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"},
-            {"from": "celestech:stellar", "via": "gate", "what": "the Prism Array focuses a radar star with nebula gas; a held focus aims the Stellar Cannon (#464)"}
+            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"}
           ]},
         "reaches": {"name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism", "pillar": "explore", "act": 10,
           "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
@@ -345,7 +344,7 @@
           "gap": "#434: not built yet",
           "takes": [
             {"from": "exile_frontier:reaches", "via": "drop", "what": "the four Reach keys"},
-            {"from": "celestech:stellar", "via": "gate", "what": "stellar materials support the Stellar Cannon; a focused Prism Array aims its shot (#464)"},
+            {"from": "celestech:stellar", "via": "gate", "what": "star matter wakes the Stellar Cannon chargers (#1962)"},
             {"from": "exile_frontier:bosses", "via": "place", "what": "the Hollow Star, the Echoes and the Archon (docs/bosses/20-22)"}
           ]}
       }
