@@ -119,6 +119,11 @@ public final class RealmData extends SavedData {
         return get(server).made.map(m -> m.survey().at(site));
     }
 
+    /** An heirloom's title as the Chronicle told it ({@code Annals#titles}), by its artifact id; empty if untold. */
+    public static Optional<String> heirloomTitle(MinecraftServer server, int artifact) {
+        return Optional.ofNullable(get(server).titles.get(artifact)).filter(t -> !t.isBlank());
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("owed", owed);

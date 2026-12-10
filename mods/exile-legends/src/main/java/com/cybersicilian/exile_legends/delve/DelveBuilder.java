@@ -38,8 +38,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * Lays one delve's interior into its empty plot (docs/emergent-dungeons.md § Calls 2, #1677, #2344): every room's box and
  * every corridor gets a shell in the palette of its shell and people ({@link DelvePalette}), weathered by its decay;
  * the room that holds a scar shows how the place fell; each content stands at its cell (headstones with the names of the
- * dead, the telling on a lectern, the lost heirloom's chest, the lair). Walls go down first and air after, so no shell
- * closes another room. Deterministic: every choice is a hash of the site and the cell, never a shared random.
+ * dead and their goods buried before them, the telling on a lectern, the lost heirloom's chest, the lair). Walls go
+ * down first and air after, so no shell closes another room. Deterministic: every choice is a hash of the site and
+ * the cell, never a shared random.
  *
  * <p>Blocks are set without neighbour or shape updates ({@link #FLAGS}) and only inside the plot, so building never
  * touches a chunk outside it. Nothing placed falls or flows out: water lies in a dent with clay under it, and gravel
@@ -431,12 +432,24 @@ public final class DelveBuilder {
             Block earth = den ? Blocks.BONE_BLOCK : r < 0.5 ? Blocks.COARSE_DIRT : Blocks.ROOTED_DIRT;
             set(front.x(), front.y() - 1, front.z(), earth.defaultBlockState());
         }
+        bury(b.contains(front) ? front : at, grave);
         int person = grave.dead().v();
         String name = planned.names().get(Long.valueOf(person));
         if (name == null || name.isBlank()) return;
         if (level.getBlockEntity(pos(at.x(), at.y(), at.z())) instanceof HeadstoneBlockEntity carved) {
             carved.set(departed(person), name.strip());
         }
+    }
+
+    /**
+     * The grave goods (#2329), in a chest under the grave's earth (or under the stone, with no earth in the room):
+     * dig the grave to find them. No chest when the history gives the dead nothing.
+     */
+    private void bury(Cell grave, Content.Grave dead) {
+        BlockPos at = pos(grave.x(), grave.y() - 2, grave.z());
+        List<ItemStack> goods = DelveGoods.of(level, at, planned, dead);
+        if (goods.isEmpty() || !set(grave.x(), grave.y() - 2, grave.z(), Blocks.CHEST.defaultBlockState())) return;
+        DelveGoods.fill(level, at, goods);
     }
 
     /**
@@ -502,12 +515,9 @@ public final class DelveBuilder {
         stock(level, pos(at.x(), at.y(), at.z()), planned, lost);
     }
 
-    /**
-     * Fills a lost heirloom's chest. Nothing yet: goods come from the history (the heirloom itself and what its owner
-     * would have kept with it), never a random table.
-     */
+    /** Fills a lost heirloom's chest with the heirloom the history lost here (#2329), never a random table. */
     static void stock(ServerLevel level, BlockPos chest, DelvePlanned planned, Content.Lost lost) {
-        // goods: #2329
+        DelveGoods.fill(level, chest, DelveGoods.of(level, chest, planned, lost));
     }
 
     /**

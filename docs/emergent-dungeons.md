@@ -10,8 +10,8 @@ every quest objective inside it is met in a room the plan names.
 Status (2026-12-05): the pure rules run end to end and are tested. The game now plans every delve at world creation,
 keeps it with the world, and builds its interior in its own dimension on first entry (Exile Legends `delve`: a trapdoor
 at the site, or `/legends delve enter <site>`). Questlines are not played yet, the shell above ground and the Exile
-Portals window are not built, and the risen dead and grave goods are planned but not placed: those links are filed
-below. Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
+Portals window are not built, and the risen dead are planned but not placed: those links are filed below. Grave
+goods and the hoard are placed (#2329, 2026-12-10). Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
 [#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
 
 ## The pipeline
@@ -120,6 +120,11 @@ left, 16 razed by one, 2 asked for by a friend's letter):
 - **Built on first entry.** Each site has a 256-block cell in `exile_legends:delves`; `DelveBuilder` lays its rooms and
   corridors in the palette of its shell and builders (`DelvePalette`), weathers them by decay, dresses each scar, and
   places headstones carved with the dead's names, a lectern with the telling as a book, the hoard's chest and the lair.
+- **Goods from the history** (#2329). `DelveGoods` turns each planned good into items: a grave's goods lie in a chest
+  under its turned earth (dig the grave), the lost heirloom in the hoard's chest, named with its Chronicle title and
+  marked `exile_heirloom` with its artifact id. The items are data, `exile_legends:delve/goods/<kind>[/<people>]/act_<n>`
+  (nearest act at or below the good's grade; relics fall back to gear), written by `tools/progression/delve_goods.py`
+  and rolled with a seed of the site and the good, so a delve always holds the same things. No coins, no XP.
 - **Entered at the site.** A trapdoor stands at the site's spot when its chunk loads; using it goes in, and sneak-using
   the entrance inside comes back out. Ops have `/legends delve list|info|enter|leave`.
 
@@ -178,8 +183,6 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
 - [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
   place.
-- [#2329](https://github.com/cybersicilian/exilecraft/issues/2329) Grave goods and hoards from the history, never a
-  random table.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the
   anchored room's bounds, the Journal, atlas pins.
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.
