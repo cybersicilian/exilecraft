@@ -415,12 +415,12 @@ impl<D: Dir> Log<D> {
                 continue;
             }
             let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
-            let rows = segment::open(&bytes)?.rows;
+            let mut places = Vec::new();
             while next < seqs.len() && seqs[next] < seg.end() {
-                let offset = seqs[next].checked_sub(seg.first_seq).ok_or(ORDER)?;
-                out.push(rows.get(offset as usize).ok_or(ORDER)?.clone());
+                places.push(seqs[next].checked_sub(seg.first_seq).ok_or(ORDER)?);
                 next += 1;
             }
+            out.extend(segment::pick(&bytes, &places)?);
         }
         let first_hot = self.hot.first().map_or(self.next_seq, |row| row.seq);
         for &seq in &seqs[next..] {

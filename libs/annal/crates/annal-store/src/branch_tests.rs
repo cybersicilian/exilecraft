@@ -163,3 +163,19 @@ fn rows_by_number_are_the_rows_and_each_segment_is_read_once() {
         assert!(log.rows_at(&bad).is_err(), "{bad:?}");
     }
 }
+
+#[test]
+fn picked_rows_are_the_opened_segments_rows() {
+    use crate::dir::Dir;
+    let log = fixture::build(31, 900, 400).unwrap();
+    let seg = &log.segments()[1];
+    let bytes = log.dir().read(&seg.file()).unwrap().unwrap();
+    let all = crate::segment::open(&bytes).unwrap().rows;
+    for places in [vec![], vec![0], vec![399], vec![0, 1, 2, 200, 398, 399], (0..400).collect::<Vec<u64>>(), (3..400).step_by(11).collect()] {
+        let want: Vec<Row> = places.iter().map(|p| all[*p as usize].clone()).collect();
+        assert_eq!(crate::segment::pick(&bytes, &places).unwrap(), want, "{places:?}");
+    }
+    for bad in [vec![400], vec![7, 7], vec![9, 2]] {
+        assert!(crate::segment::pick(&bytes, &bad).is_err(), "{bad:?}");
+    }
+}
