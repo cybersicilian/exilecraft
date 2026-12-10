@@ -25,8 +25,7 @@ import net.minecraft.world.phys.Vec3;
  *   <li>The Sealed Royal Comb, 3 x 5, in the north wall ({@link #comb}); a 3-wide tunnel out through the south wall,
  *   its door cells just inside the wall ({@link #door}).</li>
  * </ul>
- * {@link #build} lays it all; it stands alone in jungle and the Verdigris Wilds until the Waxen Hollow is built round
- * it (#53).
+ * {@link #build} lays it all; worlds build it as the deepest room of a Waxen Hollow ({@link WaxenHollow}, #53).
  */
 public final class RoyalChamber {
     public static final int R = 16, DOME = 14, EAVES = 8, SHELL = 2, POT_R = 10, PILLAR_R = 8;

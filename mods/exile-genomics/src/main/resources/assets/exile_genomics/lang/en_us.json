@@ -58,5 +58,19 @@
   "exile_genomics.condition.wetness.normal": "Neither dry nor damp",
   "exile_genomics.condition.wetness.damp": "Damp",
   "exile_genomics.condition.soil": "On %s",
-  "exile_genomics.condition.resonance": "%s R stored within 8 blocks"
+  "exile_genomics.condition.resonance": "%s R stored within 8 blocks",
+  "species.complicated_bees.exile:waxen": "Waxen",
+  "species.complicated_bees.exile:waxen.genus": "Apis",
+  "species.complicated_bees.exile:waxen.species_taxonomy": "A. cerea",
+  "species.complicated_bees.exile:waxen.authority": "the Hollow's keepers",
+  "species.complicated_bees.exile:waxen.flavor_text": "Builds pale comb in the dark of the Waxen Hollow and works without the sky.",
+  "species.complicated_bees.exile:waxen.flavor_author": "a keeper's tally board",
+  "species.complicated_bees.exile:verdigris": "Verdigris",
+  "species.complicated_bees.exile:verdigris.genus": "Apis",
+  "species.complicated_bees.exile:verdigris.species_taxonomy": "A. aeruginosa",
+  "species.complicated_bees.exile:verdigris.authority": "the Hollow's keepers",
+  "species.complicated_bees.exile:verdigris.flavor_text": "Green as old copper. Keeps to the Verdigris Wilds and the azalea in bloom there.",
+  "species.complicated_bees.exile:verdigris.flavor_author": "a keeper's tally board",
+  "flower.complicated_bees.exile:waxen": "Hollow Blooms",
+  "flower.complicated_bees.exile:verdigris": "Flowering Azalea"
 }

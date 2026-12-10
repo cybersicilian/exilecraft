@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_frontier:has_waxen_hollow",
+  "features": "exile_frontier:waxen_hollow",
+  "step": "underground_structures"
+}

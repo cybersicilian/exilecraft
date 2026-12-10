@@ -9,10 +9,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * The Royal Chamber as a world feature (#2580): a comb mound in jungle climates (the Verdigris Wilds is one), rare
- * ({@code placed_feature/royal_chamber.json}). It is built at the middle of its chunk so all of it falls in the
- * chunks a feature may write (radius 19 from the middle reaches 11 blocks into each neighbour), its floor at the
- * ground's height there, and not on water. It stands alone until the Waxen Hollow is built round it (#53).
+ * The Royal Chamber alone as a feature (#2580), a comb mound at the ground: {@code /place feature
+ * exile_frontier:royal_chamber} for a quick arena. Worlds place it inside a Waxen Hollow ({@link WaxenHollowFeature},
+ * #53). It is built at the middle of its chunk so all of it falls in the chunks a feature may write (radius 19 from the
+ * middle reaches 11 blocks into each neighbour), its floor at the ground's height there, and not on water.
  */
 public final class RoyalChamberFeature extends Feature<NoneFeatureConfiguration> {
     public RoyalChamberFeature(Codec<NoneFeatureConfiguration> codec) {

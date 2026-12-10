@@ -10,8 +10,8 @@ and the danced spoke is drawn on the floor. Slice 2 (#2581, 2026-12-07, also unc
 (`ThrumFlood`, a state of the dial with honey's slow and no jump until the chamber's wax exists); Dissonant's Cluster
 (second curtain, band 3's outer half); Hollow's lean (`ThrumHabits`); the 20-tick big-hit grace; the glow by alpha; and
 GameTests 4, 8 and 9. The Royal Chamber (#2580, 2026-12-07, uncompiled): `RoyalChamber` lays the dial, pillars,
-pots, dome lights, the Sealed Royal Comb and the south tunnel, placed rarely in jungle climates by
-`RoyalChamberFeature` (standing alone until the Waxen Hollow, #53); the Uncapping Knife opens the comb, which hums 60
+pots, dome lights, the Sealed Royal Comb and the south tunnel, built as the deepest room of a Waxen Hollow
+(`WaxenHollowFeature`, #53, 2026-12-10, uncompiled; `RoyalChamberFeature` is the bare chamber for `/place`); the Uncapping Knife opens the comb, which hums 60
 ticks and lets her out; `ThrumChamber` carries the smoke (dances, stings, darts and the curtain keep out of it; the Fan
 puts pots out), the Swarming's covered lights, honeyed wax (her honey and the charge's wall patches), the soft-wax door
 (Hollow's can't be broken), the arena blocks' no-mining rule and the wax-over of placed blocks; a reset sends her back
@@ -35,8 +35,14 @@ sending them at you.
 
 ## Summon and arena
 
-- **Where:** the Royal Chamber, the deepest room of a Waxen Hollow (jungle and Verdigris Wilds climates). Each Hollow
-  has one chamber. It is a structure template that Frontier places, separate from the bee fork's hive placement.
+- **Where:** the Royal Chamber, the deepest room of a Waxen Hollow (jungles, the Verdigris Wilds and, for the
+  Settling ring, the Heathmoor; Terraria audit F1). Each Hollow has one chamber, 30 blocks under the ground. Over its
+  dome lie five honeycomb-lined gallery rooms (moss floors, azalea and heather on them, spore blossoms and amber
+  lights overhead), a mouth up to the ground from the south room, and a stair from the west room down to the chamber's
+  south tunnel (`WaxenHollow`). Wild hives hang from the gallery ceilings: Waxen bees (`exile:waxen`) everywhere, with
+  Verdigris bees (`exile:verdigris`) in the Wilds. Frontier places no hive block itself; each hive is a Complicated
+  Bees nest feature named in the Hollow's configured feature (`hives`, `hives_per_room`, `surface`), in the pack's
+  datapack with the species and their flowers (`exile_core:bee_flowers/waxen` and `/verdigris`).
 - **Summon:** an **Uncapping Knife** (a brass sheet, a stick and a Starglass shard, Act 1 materials), used on the
   **Sealed Royal Comb**, a 3 × 5 block cell set in the chamber's north wall. Uncapping takes 40 ticks of use. Then the
   comb hums for 60 ticks, rising in pitch, and she crawls out over 40 ticks. Players have 100 ticks to get into place.

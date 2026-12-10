@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_jungle",
-  "features": "exile_frontier:royal_chamber",
-  "step": "surface_structures"
-}

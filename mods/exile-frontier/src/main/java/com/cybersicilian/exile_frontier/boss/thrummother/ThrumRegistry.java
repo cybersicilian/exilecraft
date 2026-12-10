@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Thrummother's own registers (#2581, #2580), so the Frontier's main registry stays as it is: her curtain of bees,
- * the Royal Chamber's blocks ({@link ThrumChamberBlocks}), the Uncapping Knife and the chamber's feature. The arena
+ * the Royal Chamber's blocks ({@link ThrumChamberBlocks}), the Uncapping Knife and the chamber's and Hollow's features. The arena
  * blocks are in {@code exile_frontier:boss_arena}: unbreakable while she lives ({@link ThrumChamberEvents}).
  */
 public final class ThrumRegistry {
@@ -100,9 +100,12 @@ public final class ThrumRegistry {
     public static final DeferredItem<Item> QUEENS_PIPE = ITEMS.registerSimpleItem("queens_pipe",
             new Item.Properties().stacksTo(16));
 
-    /** The Royal Chamber, standing in jungle and the Verdigris Wilds until the Waxen Hollow is built round it (#53). */
+    /** The Royal Chamber alone, at the ground ({@code /place feature exile_frontier:royal_chamber}); worlds get it in a Hollow. */
     public static final Supplier<RoyalChamberFeature> ROYAL_CHAMBER = FEATURES.register("royal_chamber",
             () -> new RoyalChamberFeature(NoneFeatureConfiguration.CODEC));
+    /** The Waxen Hollow round its Royal Chamber, in jungles, the Verdigris Wilds and the Heathmoor (#53). */
+    public static final Supplier<WaxenHollowFeature> WAXEN_HOLLOW = FEATURES.register("waxen_hollow",
+            () -> new WaxenHollowFeature(WaxenHollowFeature.Config.CODEC));
 
     private ThrumRegistry() {
     }

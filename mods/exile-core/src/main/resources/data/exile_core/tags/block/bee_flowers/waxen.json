@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:spore_blossom",
+    "minecraft:flowering_azalea",
+    "minecraft:allium",
+    "minecraft:lilac"
+  ]
+}

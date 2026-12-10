@@ -263,6 +263,7 @@ superboss (Primordial Wyrm; lean), Rage (one meter).
 ## Findings outside the gaps
 
 - **F1. The Thrummother is off its act** (thin spot 4): an Act 2 side boss whose only sites are in the Acts 3-4 ring.
+  Answered 2026-12-10 (#53): Waxen Hollows also place in the Heathmoor, which is now guaranteed in the Settling ring.
 - **F2. The Occultor and the Keeper of the Meridian share a verb.** The Occultor (`19-prism-choir.md`, "Citadel
   mid-boss"): "keep it lit. It is hurt only while a beam is on it, and it drifts." The Meridian
   (`aether-side-bosses.md` verb check): "she can be struck only inside ambrosium light, and she snuffs any light that

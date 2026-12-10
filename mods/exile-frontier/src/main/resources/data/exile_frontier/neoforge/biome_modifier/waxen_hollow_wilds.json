@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "exile_frontier:verdigris_wilds",
+  "features": "exile_frontier:waxen_hollow_wilds",
+  "step": "underground_structures"
+}

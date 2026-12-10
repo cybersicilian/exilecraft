@@ -1,0 +1,57 @@
+{
+  "type": "exile_frontier:waxen_hollow",
+  "config": {
+    "wall": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:honeycomb_block"
+      }
+    },
+    "light": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:ochre_froglight",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    },
+    "floor_flora": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:flowering_azalea"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:allium"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:azalea"
+          }
+        }
+      ]
+    },
+    "ceiling_flora": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:spore_blossom"
+      }
+    },
+    "hives": [
+      {
+        "feature": "exile:waxen_hive",
+        "weight": 1
+      }
+    ],
+    "hives_per_room": 2,
+    "surface": "ceiling"
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "feature": "exile_frontier:royal_chamber",
+  "feature": "exile_frontier:waxen_hollow",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 600
+      "chance": 500
     },
     {
       "type": "minecraft:in_square"
