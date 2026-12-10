@@ -29,7 +29,7 @@ STAMP="$(date +%Y-%m-%d-%H%M)"
 mkdir -p "$GAME/backups"
 tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config $(cd "$GAME" && ls -d moonlight-global-datapacks 2>/dev/null)
 
-(cd "$ROOT/pack" && packwiz refresh)
+(cd "$ROOT/pack" && "$ROOT/pack/tools/packwiz-lock.sh" packwiz refresh)  # one packwiz at a time (#3156)
 (cd "$GAME" && java -jar packwiz-installer-bootstrap.jar -g -s client "file://$ROOT/pack/pack.toml" | tee "install-$STAMP.log" | tail -3)
 
 python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$GAME/mods" --track \
