@@ -45,6 +45,8 @@ class EdgeWalkTest {
         int unloadedFrom = Integer.MAX_VALUE;
         /** Spots a listening drum hears (#1946). */
         final Set<Long> drummed = new HashSet<>();
+        /** Spots with a trap a walker would cross (#1912). */
+        final Set<Long> trapped = new HashSet<>();
 
         Grid() {
             for (int r = 0; r <= OUTER + 1; r++) column(r, -8, -1, Cell.DIRT);
@@ -78,6 +80,7 @@ class EdgeWalkTest {
         @Override public int guns(int r, int y) { return guns; }
         @Override public boolean overhangs(int r, int y) { return coping.contains(((long) r << 32) | (y & 0xffffffffL)); }
         @Override public boolean heard(int r, int y) { return drummed.contains(((long) r << 32) | (y & 0xffffffffL)); }
+        @Override public int traps(int r, int y) { return trapped.contains(((long) r << 32) | (y & 0xffffffffL)) ? 1 : 0; }
 
         Grid coping(int r, int y) {
             set(r, y, Cell.STONE);
@@ -123,6 +126,19 @@ class EdgeWalkTest {
         Front f = walk(g);
         assertTrue(f.heard() && f.sapperAnswered(), "a drum that hears under the wall answers the sapper: " + f);
         assertEquals(0, f.footing(), "the footing is as shallow as ever");
+    }
+
+    @Test
+    void trapsOnTheWayInAreCountedUpToTheWall() {
+        Grid g = new Grid().column(10, 0, 2, Cell.STONE);
+        for (int r = 11; r <= 14; r++) g.trapped.add((long) r << 32); // wire at the walker's feet, outside the wall
+        g.trapped.add(6L << 32); // and one inside, which the walk never reaches
+        assertEquals(4, walk(g).traps(), "the killing ground before the wall");
+        Grid open = new Grid();
+        open.trapped.add(8L << 32);
+        Front f = walk(open);
+        assertEquals(1, f.traps());
+        assertFalse(f.walled());
     }
 
     @Test

@@ -106,6 +106,14 @@ public final class Alarms {
      * this bell, and invaders near it glow a moment. Rung twice within {@link #BELL_COOLDOWN} ticks, it tolls once.
      */
     public static void ring(ServerLevel level, BlockPos bell) {
+        ring(level, bell, false);
+    }
+
+    /**
+     * As {@link #ring(ServerLevel, BlockPos)}; a bell a player rang ({@code lure}: by hand, with an arrow or by wire, not
+     * a guard's or a drum's) also lures the raiders' next wave to its side of the town (#1912, through {@link Defences}).
+     */
+    public static void ring(ServerLevel level, BlockPos bell, boolean lure) {
         long now = level.getGameTime();
         GlobalPos at = GlobalPos.of(level.dimension(), bell.immutable());
         Long last = RUNG.get(at);
@@ -118,6 +126,7 @@ public final class Alarms {
         book.entry(town).muster = at.pos();
         book.setDirty();
         move(level, town, Alarm.Cause.BELL, null);
+        if (lure) Defences.lure(level, at.pos(), town);
         Readout.changed(level, town);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(bell).inflate(RESONATE), Defences::invader)) {
             e.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW));

@@ -337,7 +337,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Defences | Doors, stairs, fences and turrets in plans | C1 | Doc | #1921 |
 | Defences | Coping, listening drum, bound chest, alarm bell | tower-defence P2, #556 | Reachable | #1907 |
 | Defences | Pitch arrows, storm lens, damper, spotter's glass | invasions-and-defense § New pieces | Doc | #556 |
-| Defences | Killing grounds (traps on a stretch) and lures (a rung bell turns the next wave) | tower-defence P7 | Doc | #1912 |
+| Defences | Killing grounds (traps on a stretch) and lures (a rung bell turns the next wave) | tower-defence P7 | **Landed 2026-12-09**, unbuilt: `Front.traps` from Legends `WallSurvey`; a bell a player rings (hand, arrow, wire) lures the invasion's next wave (`Defences.Lure`) | #1912 |
 | Defences | Turrets: arrow, coin, CBC fire control | ammo-and-turrets | Reachable | #477 (CBC pack run), #478 (gun turret) |
 | Defences | **Turret cards**: whom it shoots first (invaders, nearest, fliers, strongest), hold fire, fed or not | C4 | **Landed**: exile-rules `Turrets.Priority` (JUnit), Core `TurretBlockEntity.Settings` (saved, travels on the item), Command `client/TurretCard`, `SetTurret` | #1924 |
 | Defences | **Ammo supply**: haulers keep a fed turret's crate in rounds from the stores, before any work crate; a new turret is fed | C4, ammo-and-turrets | **Landed**: `role/work/Hauler` (FEED trip), `compat/CoreTurrets`; `TurretFeedGameTest` | #1924 |

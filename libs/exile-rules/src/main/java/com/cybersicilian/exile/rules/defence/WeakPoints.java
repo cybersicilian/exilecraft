@@ -17,6 +17,8 @@ public final class WeakPoints {
     public static final double UNREAD = 0.5;
     /** How much one covering gun weighs against those who must come into its reach. */
     public static final double PER_GUN = 0.5;
+    /** How much one trap on the way in weighs against fighters, who must walk through it: half a gun (#1912). */
+    public static final double PER_TRAP = 0.25;
     /** A specialist where there's no wall for it to work on: as open as any fighter's ground, no more. */
     static final double NOTHING_TO_WORK = 0.5;
     /** Fighters at a wall they can't pass, beside one they can. */
@@ -28,8 +30,8 @@ public final class WeakPoints {
     /** How hard {@code role} pulls toward stretch {@code f}, 0 to 1. */
     public static double pull(RaidRole role, Front f) {
         return switch (role) {
-            // The body of the force goes where it can walk in and the fewest guns reach.
-            case FIGHTER -> (f.walled() ? WALLED_FIGHTERS : 1.0) * exposed(f);
+            // The body of the force goes where it can walk in, the fewest guns reach and the fewest traps lie (#1912).
+            case FIGHTER -> (f.walled() ? WALLED_FIGHTERS : 1.0) * exposed(f) * snared(f);
             // Archers and fliers pass over walls; only guns hold them off.
             case RANGED, FLIER -> exposed(f);
             // Shields are raised where the guns are thick.
@@ -45,6 +47,11 @@ public final class WeakPoints {
     /** 1 with no gun on a stretch, falling as guns are added: 1 / (1 + {@link #PER_GUN} x guns). */
     static double exposed(Front f) {
         return 1 / (1 + PER_GUN * f.guns());
+    }
+
+    /** 1 with no trap before a stretch, falling as traps are laid: 1 / (1 + {@link #PER_TRAP} x traps). */
+    static double snared(Front f) {
+        return 1 / (1 + PER_TRAP * f.traps());
     }
 
     /**

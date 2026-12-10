@@ -7,7 +7,8 @@ package com.cybersicilian.exile.rules.defence;
  * block no taller than one, and stops at the first thing it can't pass. That thing is the stretch's {@link Front}: how
  * high it stands above the walker's feet, whether every block of it is too tough for a breacher, whether its outer face
  * has a lip at the top (an overhang beside it, or a block whose own lip hangs out), how deep a footing a sapper meets
- * under it (and whether a listening drum hears digging there), and the guns covering its top. A bearing that reaches the town's middle with nothing in the way reads as
+ * under it (and whether a listening drum hears digging there), the guns covering its top, and the traps the walker
+ * crossed on its way in. A bearing that reaches the town's middle with nothing in the way reads as
  * open. No Minecraft types: the world answers through
  * {@link Bearing} (Legends' {@code WallSurvey}).
  */
@@ -61,6 +62,11 @@ public final class EdgeWalk {
         default boolean heard(int r, int y) {
             return false;
         }
+
+        /** Traps a walker standing at this spot walks through: barbed wire, a mine (#1912). */
+        default int traps(int r, int y) {
+            return 0;
+        }
     }
 
     /** One stretch as read, and the column its barrier stands in: -1 when nothing stops a walker on the bearing. */
@@ -77,6 +83,7 @@ public final class EdgeWalk {
         if (outer <= inner) throw new IllegalArgumentException("the walk goes inward");
         if (!b.loaded(outer)) return new Reach(Front.OPEN, -1);
         int foot = b.ground(outer);
+        int traps = b.traps(outer, foot); // the killing ground: traps on the walk in, up to the barrier (#1912)
         for (int r = outer - 1; r >= inner; r--) {
             if (!b.loaded(r)) return new Reach(Front.OPEN, -1);
             if (!b.solid(r, foot) && !b.solid(r, foot + 1)) {
@@ -84,10 +91,11 @@ public final class EdgeWalk {
             } else if (b.solid(r, foot) && b.rise(r, foot) <= 1 && !b.solid(r, foot + 1) && !b.solid(r, foot + 2)) {
                 foot++; // a step up
             } else {
-                return new Reach(barrier(b, r, foot), r);
+                return new Reach(barrier(b, r, foot, traps), r);
             }
+            traps += b.traps(r, foot);
         }
-        return new Reach(Front.OPEN.withGuns(b.guns(inner, foot)), -1);
+        return new Reach(new Front(0, false, false, 0, b.guns(inner, foot), false, traps), -1);
     }
 
     /** Where a walker that came into column {@code r} at {@code foot} ends up: down on the ground, or on the water. */
@@ -98,7 +106,7 @@ public final class EdgeWalk {
     }
 
     /** The barrier standing in column {@code r} before a walker at {@code foot} in column {@code r + 1}. */
-    private static Front barrier(Bearing b, int r, int foot) {
+    private static Front barrier(Bearing b, int r, int foot, int traps) {
         int y = foot;
         while (y < foot + TALL && !b.solid(r, y)) y++; // a gap at the feet, under a lintel at head height
         boolean hard = true;
@@ -114,6 +122,6 @@ public final class EdgeWalk {
         int footing = 0;
         while (footing < Front.DEEP && b.deep(r, foot - 1 - footing)) footing++;
         // A drum that hears a dig just under the wall's foot hears any sapper working there (#1946).
-        return new Front(wall, hard, lip, footing, b.guns(r, top), b.heard(r, foot - 1));
+        return new Front(wall, hard, lip, footing, b.guns(r, top), b.heard(r, foot - 1), traps);
     }
 }

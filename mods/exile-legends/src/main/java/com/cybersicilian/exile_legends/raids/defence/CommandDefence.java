@@ -12,6 +12,7 @@ import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionMuster;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -38,7 +39,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * and roles a herald or the night's invasion brings, where each role aims, the turrets, the stores a thief would take
  * from and the roofs a fire-thrower would light, and the shore, ground and stand-offs {@link OffWall} reads), who counts
  * as an invader, and moves the town's alarm with the invasion: a herald sets alert, each wave battle, the end peace; a
- * listening drum that hears a sapper rings the nearest bell ({@link #dug}).
+ * listening drum that hears a sapper rings the nearest bell ({@link #dug}); a bell a player rings lures the next wave
+ * to its side ({@link #lure}).
  */
 public final class CommandDefence {
     /** How far round the town's middle the post counts roofs that burn. */
@@ -54,6 +56,16 @@ public final class CommandDefence {
     /** Puts the survey and the invader test into the post's hook (at setup, by {@link DefenceHooks}). */
     static void install() {
         Defences.install(CommandDefence::survey, e -> InvasionManager.invader(e) || RaidManager.inBand(e) || RaiderRoles.marching(e));
+        Defences.installLure(CommandDefence::lure);
+    }
+
+    /** A bell rung as a lure in {@code town} (#1912): the town's invasion under way sends its next wave to the bell's side. */
+    static void lure(ServerLevel level, BlockPos bell, UUID town) {
+        InvasionData data = InvasionData.get(level.getServer());
+        InvasionData.Active a = data.active;
+        if (a == null || !a.town.equals(town) || !level.dimension().location().toString().equals(a.dimension)) return;
+        InvasionMuster.lure(a, bell);
+        data.setDirty();
     }
 
     /** A herald named the town ({@code standing}), or its word lapsed. */

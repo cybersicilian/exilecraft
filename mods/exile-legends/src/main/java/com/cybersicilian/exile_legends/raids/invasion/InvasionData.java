@@ -75,6 +75,8 @@ public final class InvasionData extends SavedData {
         public final List<RaidRole> named = new ArrayList<>();
         /** The side (eighths round from {@link #firstAngle}) the last wave came from: the next comes from another. */
         public int lastSide;
+        /** The side a bell rung as a lure draws the next wave to (#1912), or -1. */
+        public int lure = -1;
 
         public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
                       double firstAngle) {
@@ -164,6 +166,7 @@ public final class InvasionData extends SavedData {
             if (a.leader != null) c.putUUID("leader", a.leader);
             c.putString("named", roles(a.named));
             c.putInt("lastSide", a.lastSide);
+            c.putInt("lure", a.lure);
             tag.put("active", c);
         }
         return tag;
@@ -206,6 +209,7 @@ public final class InvasionData extends SavedData {
                 if (c.hasUUID("leader")) a.leader = c.getUUID("leader");
                 a.named.addAll(roles(c.getString("named")));
                 a.lastSide = c.getInt("lastSide");
+                a.lure = c.contains("lure") ? c.getInt("lure") : -1;
                 d.active = a;
             }
         }

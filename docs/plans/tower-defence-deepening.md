@@ -225,7 +225,7 @@ Command Post's side, is in [command-post-rts.md](command-post-rts.md) §12.
 | 4. Aftermath | Doc | #1909 |
 | 5. On-screen siege | Doc; waits on the CK3 lane's `SiegeRaised` hand-over | #1910 |
 | 6. Biters and robots | **Landed 2026-12-05:** every nightly band, biters included, musters on the side its roles pull hardest toward (`Approach.weakest`, `raids/defence/BandMuster`), and its horn and end move the town's alarm. Robots sharing the repair list is open (#1336 answered) | #1911 |
-| 7. Killing grounds and lures | Doc | #1912 |
+| 7. Killing grounds and lures | **Landed 2026-12-09**, unbuilt: `Front.traps` (barbed wire blocks and claymores in `#exile_legends:traps` on the walk in) lowers the fighters' pull (`WeakPoints.PER_TRAP`, half a gun); a bell rung by hand, a player's arrow or wire lures an invasion's next wave after the first to its side (`Alarms.ring(.., lure)`, `Defences.Lure`, `InvasionMuster.lure`); JUnit `KillingGroundTest`, `InvasionMusterTest`. Nightly bands don't heed lures | #1912 |
 | 8. War engines and crews | Doc | #1913 |
 
 `RaidManager` is over the 600-line limit; the band changes live in `BandMuster` and the split is #2308.

@@ -85,13 +85,14 @@ public final class AlarmBellBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server) Alarms.ring(server, pos);
+        if (level instanceof ServerLevel server) Alarms.ring(server, pos, true); // a lure (#1912)
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
-        if (level instanceof ServerLevel server) Alarms.ring(server, hit.getBlockPos());
+        // A player's arrow at the bell is a lure arrow (#1912); a raider's stray one only rings it.
+        if (level instanceof ServerLevel server) Alarms.ring(server, hit.getBlockPos(), projectile.getOwner() instanceof Player);
     }
 
     /** A wire rings it on the rising edge, as a vanilla bell. */
@@ -99,7 +100,7 @@ public final class AlarmBellBlock extends HorizontalDirectionalBlock {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos, boolean moving) {
         boolean power = level.hasNeighborSignal(pos);
         if (power == state.getValue(POWERED)) return;
-        if (power && level instanceof ServerLevel server) Alarms.ring(server, pos);
+        if (power && level instanceof ServerLevel server) Alarms.ring(server, pos, true);
         level.setBlock(pos, state.setValue(POWERED, power), Block.UPDATE_ALL);
     }
 

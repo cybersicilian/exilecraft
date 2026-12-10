@@ -19,9 +19,10 @@ import net.minecraft.server.level.ServerLevel;
  * Invasions reading a town's walls (docs/invasions-and-defense.md, "The muster reads the walls"). The herald names the
  * roles the night brings, read from the walls as they stand; a muster file's waves are bought only among those, from the
  * walls as they stand when each comes; and each wave after the first strikes the side its roles pull hardest, never the
- * side the wave before came from. From the water, the edge isn't read and the waves keep the old turn round the shore.
+ * side the wave before came from, unless the town lured it with a bell (#1912). From the water, the edge isn't read and
+ * the waves keep the old turn round the shore.
  */
-final class InvasionMuster {
+public final class InvasionMuster {
     private InvasionMuster() {
     }
 
@@ -70,8 +71,17 @@ final class InvasionMuster {
     static int side(InvasionData.Active a, int w, List<Front> fronts, InvasionDefinition.Wave wave) {
         Map<RaidRole, Integer> points = new EnumMap<>(RaidRole.class);
         for (InvasionDefinition.Group g : wave.groups()) points.merge(g.role(), g.count() * Math.max(1, g.points()), Integer::sum);
-        int side = Approach.side(w, a.lastSide, fronts, points);
+        int side = Approach.side(w, a.lastSide, fronts, points, a.lure);
         a.lastSide = side;
+        if (w > 0) a.lure = -1; // a lure turns one wave
         return side;
+    }
+
+    /**
+     * A bell rung as a lure at {@code bell} (#1912): the next wave after the herald's first comes on the bell's side of
+     * the town, the side nearest its bearing from the centre. The last ring before a wave is sent is the one it heeds.
+     */
+    public static void lure(InvasionData.Active a, BlockPos bell) {
+        a.lure = Approach.nearest(a.firstAngle, Math.atan2(bell.getZ() - a.centerZ, bell.getX() - a.centerX));
     }
 }

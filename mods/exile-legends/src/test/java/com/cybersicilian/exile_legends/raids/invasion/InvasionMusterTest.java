@@ -105,4 +105,20 @@ class InvasionMusterTest {
             last = side;
         }
     }
+
+    @Test
+    void aBellRungAsALureTurnsTheNextWaveOnce() {
+        // #1912: a town centred at the origin, the herald's side to the east; a bell rung on the north side.
+        InvasionData.Active a = new InvasionData.Active(java.util.UUID.randomUUID(), "exile_legends:grey_warband",
+                java.util.UUID.randomUUID(), "minecraft:overworld", 0, 64, 0, 0, 0.0);
+        List<Front> fronts = Collections.nCopies(Approach.SIDES, Front.OPEN);
+        InvasionDefinition.Wave fighters = new InvasionDefinition.Wave(List.of(
+                new InvasionDefinition.Group("minecraft:vindicator", 4, 2, RaidRole.FIGHTER)));
+        assertEquals(0, InvasionMuster.side(a, 0, fronts, fighters), "the first wave comes on the herald's side");
+        InvasionMuster.lure(a, new net.minecraft.core.BlockPos(0, 64, -30));
+        assertEquals(6, a.lure, "north is three quarters round from east");
+        assertEquals(6, InvasionMuster.side(a, 1, fronts, fighters), "the lured wave comes on the bell's side");
+        assertEquals(-1, a.lure, "the lure is spent");
+        assertFalse(InvasionMuster.side(a, 2, fronts, fighters) == 6, "the wave after turns on as before");
+    }
 }

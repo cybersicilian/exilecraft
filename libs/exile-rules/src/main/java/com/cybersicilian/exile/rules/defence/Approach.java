@@ -7,7 +7,8 @@ import java.util.Map;
  * Which side of a town a wave strikes (docs/invasions-and-defense.md: waves come from different sides, so one wall isn't
  * enough). Sides are eighths of a turn counted from the side the herald named, which the first wave keeps. Each wave
  * after it comes from another side than the wave before, the one its roles pull hardest ({@link #pull}): fighters where
- * they can walk in under the fewest guns, climbers where the wall has no lip, sappers where its footing is shallow.
+ * they can walk in under the fewest guns over the fewest traps, climbers where the wall has no lip, sappers where its
+ * footing is shallow, unless the town lured it to a side of its choosing (#1912).
  * Where the walls don't choose (an unread edge, no walls yet, every side alike) it steps {@link #STEP} eighths round, the
  * 135 degrees waves have always turned, so a town with no walls sees the waves come as before. No Minecraft types.
  */
@@ -59,6 +60,21 @@ public final class Approach {
             }
         }
         return most - least <= EVEN ? -1 : best;
+    }
+
+    /** The side (eighths round from {@code first}) nearest the bearing {@code angle} (radians, 0 east). */
+    public static int nearest(double first, double angle) {
+        return Math.floorMod((int) Math.round((angle - first) / (Math.PI * 2 / SIDES)), SIDES);
+    }
+
+    /**
+     * As {@link #side(int, int, List, Map)}, with a lure (#1912): a side the town drew the next wave to (an alarm bell
+     * rung by hand, arrow or wire), or -1. A lure turns any wave after the herald's first, even back to the side the
+     * last came from: the town chose where to fight.
+     */
+    public static int side(int wave, int last, List<Front> fronts, Map<RaidRole, Integer> points, int lure) {
+        if (wave > 0 && lure >= 0 && lure < SIDES) return lure;
+        return side(wave, last, fronts, points);
     }
 
     /**

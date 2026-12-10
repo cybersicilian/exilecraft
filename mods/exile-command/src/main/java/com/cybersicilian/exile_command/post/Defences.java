@@ -39,7 +39,14 @@ public final class Defences {
         Optional<Survey> survey(ServerLevel level, BlockPos center, UUID town);
     }
 
+    /** What a raid mod makes of a bell a player rang by hand, arrow or wire (#1912): a lure for its next wave. */
+    public interface Lure {
+        void rung(ServerLevel level, BlockPos bell, UUID town);
+    }
+
     private static Surveyor surveyor = (level, center, town) -> Optional.empty();
+    private static Lure lure = (level, bell, town) -> {
+    };
     /** Vanilla raiders in a raid until a raid mod says who else is coming. */
     private static Predicate<Entity> invaders = e -> e instanceof Raider r && r.hasActiveRaid();
 
@@ -50,6 +57,16 @@ public final class Defences {
     public static void install(Surveyor s, Predicate<Entity> invader) {
         surveyor = s;
         invaders = invader;
+    }
+
+    /** Called once by the raid mod at load: what a bell rung as a lure does to its waves. */
+    public static void installLure(Lure l) {
+        lure = l;
+    }
+
+    /** The bell at {@code bell} in {@code town} was rung as a lure. */
+    public static void lure(ServerLevel level, BlockPos bell, UUID town) {
+        lure.rung(level, bell, town);
     }
 
     public static Optional<Survey> survey(ServerLevel level, BlockPos center, UUID town) {
