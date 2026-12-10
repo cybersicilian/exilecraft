@@ -11,16 +11,19 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -43,8 +46,13 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * <ul>
  *   <li>Never while anyone can be hurt. {@link #playWhenSafe} waits until no mob hunts the player, they stand on the
  *       ground with nothing open (and under the sky, if the scene asks), then plays; after a minute it gives up.</li>
- *   <li>Everyone watching is held for the scene's length: they take no damage and no mob takes them as a new
- *       target. A caller that paused a fight gets {@code onEnd} when the longest view ends.</li>
+ *   <li>Everyone watching is held as a group until the longest view ends, even one who skipped or saw the short
+ *       form: they take no damage and no mob takes them as a new target. A caller that paused a fight gets
+ *       {@code onEnd} when that longest view ends.</li>
+ *   <li>Lines said ({@code "say"}) and world events ({@code "event"}, handled by whoever registered them with
+ *       {@link #on}) happen on the server at their tick, once per playing, for everyone near.</li>
+ *   <li>A seen scene can be watched again from the Ledger's Library ({@link #replay}): whole, through the safe
+ *       wait, without its lines or events happening again.</li>
  *   <li>A scene a player has seen plays its short form, or not at all ({@code "seen"} in the file). What each
  *       player has seen is kept on them through death.</li>
  * </ul>
@@ -92,15 +100,27 @@ public final class Scenes {
     static final Supplier<AttachmentType<List<String>>> SEEN = ATTACHMENTS.register("scenes_seen",
             () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf()).copyOnDeath().build());
 
+    /**
+     * What a scene's {@code "event"} cue does in the world, registered by the mod that owns it ({@link #on}).
+     * {@code at} is the entity the anchor follows, if it still stands; {@code audience} are those watching.
+     */
+    @FunctionalInterface
+    public interface SceneEvent {
+        void fire(ServerLevel level, Anchor anchor, @Nullable Entity at, List<ServerPlayer> audience);
+    }
+
     /** A minute: how long {@link #playWhenSafe} waits for a safe moment. */
     static final int SAFE_WAIT = 1200;
 
     private record Waiting(ResourceLocation id, Function<ServerPlayer, Anchor> anchor,
-            BiConsumer<ServerPlayer, Boolean> started, @Nullable Consumer<ServerPlayer> onEnd, long until) {}
+            BiConsumer<ServerPlayer, Boolean> started, @Nullable Consumer<ServerPlayer> onEnd, long until,
+            boolean replay) {}
 
     private static final Map<UUID, Long> HELD = new HashMap<>();
     private static final Map<UUID, List<Waiting>> WAITING = new HashMap<>();
-    private static final List<Map.Entry<Long, Runnable>> ENDINGS = new ArrayList<>();
+    /** What runs at a server tick: scene endings and the world cues of scenes playing. */
+    private static final List<Map.Entry<Long, Runnable>> TIMELINE = new ArrayList<>();
+    private static final Map<ResourceLocation, SceneEvent> EVENTS = new ConcurrentHashMap<>();
     /** Set by the client at setup; does nothing on a dedicated server. */
     private static Consumer<Play> onClient = p -> {};
 
@@ -127,28 +147,99 @@ public final class Scenes {
 
     public static boolean exists(ResourceLocation id) { return SceneTable.INSTANCE.get(id) != null; }
 
+    /** Registers what a scene's {@code {"event": "<id>"}} cue does. One handler per id; a later one replaces it. */
+    public static void on(ResourceLocation event, SceneEvent handler) { EVENTS.put(event, handler); }
+
     /**
      * Plays a scene now to everyone in {@code audience} and holds them for it. Returns how many ticks the longest
      * view lasts (0 when nobody watches: an unknown scene, or everyone has seen one that has no short form).
      * {@code onEnd}, if given, runs on the server thread when that view ends (next tick when it is 0).
      */
     public static int play(ResourceLocation id, Anchor anchor, Collection<ServerPlayer> audience, @Nullable Runnable onEnd) {
+        return play(id, anchor, audience, onEnd, false);
+    }
+
+    /** {@code replay}: everyone sees it whole, and its lines and world events do not happen again. */
+    private static int play(ResourceLocation id, Anchor anchor, Collection<ServerPlayer> audience, @Nullable Runnable onEnd,
+            boolean replay) {
         SceneTable.Entry entry = SceneTable.INSTANCE.get(id);
         int longest = 0;
         long now = -1;
+        List<ServerPlayer> watching = new ArrayList<>();
         for (ServerPlayer p : audience) {
             if (entry == null) break;
             now = p.getServer().getTickCount();
-            int len = viewLength(p, id, entry.spec());
+            int len = replay ? entry.spec().length() : viewLength(p, id, entry.spec());
             if (len <= 0) continue;
             boolean shortForm = len < entry.spec().length();
             if (!ToClient.send(p, new Play(id, entry.json(), anchor, shortForm))) continue;
             markSeen(p, id);
-            HELD.merge(p.getUUID(), now + len, Math::max);
+            watching.add(p);
             longest = Math.max(longest, len);
         }
-        if (onEnd != null) ENDINGS.add(Map.entry(Math.max(now, 0) + longest, onEnd));
+        // The audience resumes as a group, not when an individual's short form ends or their view is skipped.
+        // This also protects audience members whose seen form has no view at all.
+        if (longest > 0) {
+            long until = now + longest;
+            for (ServerPlayer p : audience) HELD.merge(p.getUUID(), until, Math::max);
+            if (!replay) world(entry.spec(), anchor, watching, now, longest);
+        }
+        if (onEnd != null) at(Math.max(now, 0) + longest, onEnd);
         return longest;
+    }
+
+    /**
+     * Plays a scene this player has seen again, whole, where they stand, once it is safe ({@link #safe}); for the
+     * Ledger Library's "Watch again". Their seen record stays. False when they haven't seen it or it is gone.
+     */
+    public static boolean replay(ServerPlayer player, @Nullable ResourceLocation id) {
+        if (id == null || !exists(id) || !seen(player, id)) return false;
+        List<Waiting> queue = WAITING.computeIfAbsent(player.getUUID(), u -> new ArrayList<>());
+        if (queue.stream().anyMatch(w -> w.replay() && w.id().equals(id))) return true;
+        queue.add(new Waiting(id, Anchor::of, (p, played) -> {}, null, player.getServer().getTickCount() + SAFE_WAIT, true));
+        return true;
+    }
+
+    /** The scenes this player has seen, with the lang key that names each (its first card), or "" when it has none. */
+    public static List<Map.Entry<ResourceLocation, String>> seenScenes(ServerPlayer player) {
+        List<Map.Entry<ResourceLocation, String>> out = new ArrayList<>();
+        for (String s : player.getData(SEEN)) {
+            ResourceLocation id = ResourceLocation.tryParse(s);
+            SceneTable.Entry entry = id == null ? null : SceneTable.INSTANCE.get(id);
+            if (entry == null) continue;
+            String title = entry.spec().cues().stream().filter(c -> c instanceof SceneSpec.Card)
+                    .map(c -> ((SceneSpec.Card) c).key()).findFirst().orElse("");
+            out.add(Map.entry(id, title));
+        }
+        return out;
+    }
+
+    private static void at(long tick, Runnable run) { TIMELINE.add(Map.entry(tick, run)); }
+
+    /** Schedules the scene's world cues (lines said, events) inside the longest view. */
+    private static void world(SceneSpec spec, Anchor anchor, List<ServerPlayer> watching, long now, int longest) {
+        ServerLevel level = watching.get(0).serverLevel();
+        List<ServerPlayer> audience = List.copyOf(watching);
+        for (SceneSpec.Cue cue : spec.cues()) {
+            if (cue.world() && cue.tick() < longest) at(now + cue.tick(), () -> fire(cue, level, anchor, audience));
+        }
+    }
+
+    private static void fire(SceneSpec.Cue cue, ServerLevel level, Anchor anchor, List<ServerPlayer> audience) {
+        Entity at = anchor.entity() < 0 ? null : level.getEntity(anchor.entity());
+        if (at != null && !at.isAlive()) at = null;
+        switch (cue) {
+            case SceneSpec.Say say -> {
+                // Speech is a world bubble over the speaker, never letterbox text; a scene with no speaker says nothing.
+                if (at != null) com.cybersicilian.exile_core.cue.Cue.say(at, Component.translatable(say.key()));
+            }
+            case SceneSpec.Event event -> {
+                SceneEvent handler = EVENTS.get(event.id());
+                if (handler == null) ExileCore.LOGGER.warn("Scene event {} has no handler", event.id());
+                else handler.fire(level, anchor, at, audience.stream().filter(p -> !p.hasDisconnected()).toList());
+            }
+            default -> { }
+        }
     }
 
     /**
@@ -171,7 +262,7 @@ public final class Scenes {
         }
         long until = player.getServer().getTickCount() + SAFE_WAIT;
         WAITING.computeIfAbsent(player.getUUID(), u -> new ArrayList<>())
-                .add(new Waiting(id, anchor, started, onEnd, until));
+                .add(new Waiting(id, anchor, started, onEnd, until, false));
     }
 
     /** True while a scene holds this player (no damage, no new hunters). */
@@ -224,12 +315,15 @@ public final class Scenes {
     private static void tick(MinecraftServer server) {
         long now = server.getTickCount();
         HELD.values().removeIf(until -> until <= now);
-        for (Iterator<Map.Entry<Long, Runnable>> it = ENDINGS.iterator(); it.hasNext(); ) {
-            Map.Entry<Long, Runnable> end = it.next();
-            if (end.getKey() > now) continue;
+        List<Runnable> due = new ArrayList<>();
+        for (Iterator<Map.Entry<Long, Runnable>> it = TIMELINE.iterator(); it.hasNext(); ) {
+            Map.Entry<Long, Runnable> next = it.next();
+            if (next.getKey() > now) continue;
             it.remove();
-            end.getValue().run();
+            due.add(next.getValue());
         }
+        // Run after the walk: an ending may start another scene, which adds to the timeline.
+        due.forEach(Runnable::run);
         if (now % 10 != 0 || WAITING.isEmpty()) return;
         for (Iterator<Map.Entry<UUID, List<Waiting>>> it = WAITING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, List<Waiting>> e = it.next();
@@ -240,15 +334,15 @@ public final class Scenes {
             }
             Waiting w = e.getValue().get(0);
             SceneTable.Entry entry = SceneTable.INSTANCE.get(w.id());
-            if (entry != null && safe(p, entry.spec().needsSky())) {
+            if (entry == null || now >= w.until()) {
+                e.getValue().remove(0);
+                w.started().accept(p, false);
+            } else if (safe(p, entry.spec().needsSky())) {
                 e.getValue().remove(0);
                 Consumer<ServerPlayer> onEnd = w.onEnd();
                 boolean played = play(w.id(), w.anchor().apply(p), List.of(p),
-                        onEnd == null ? null : () -> onEnd.accept(p)) > 0;
+                        onEnd == null ? null : () -> onEnd.accept(p), w.replay()) > 0;
                 w.started().accept(p, played);
-            } else if (entry == null || now >= w.until()) {
-                e.getValue().remove(0);
-                w.started().accept(p, false);
             }
         }
     }

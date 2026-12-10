@@ -1653,6 +1653,8 @@
   "exile_core.ledger.tab.library": "Library",
   "exile_core.ledger.library.empty": "Books you read are kept here.",
   "exile_core.ledger.library.read": "Read again",
+  "exile_core.ledger.library.watch": "Watch again",
+  "exile_core.ledger.library.kind.scene": "Scenes",
   "exile_core.ledger.library.found": "Found: %s (%s)",
   "exile_core.ledger.library.by": "by %s",
   "exile_core.ledger.library.kind.journal": "Journals",

@@ -254,7 +254,7 @@ public final class Ledger {
 
     static void act(ServerPlayer player, Act act) {
         if (act.action() == Action.READ_BOOK) {
-            com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
+            if (!LibraryPage.watch(player, act.arg())) com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
             return;
         }
         if (act.action() == Action.HISTORY_YEARS) {

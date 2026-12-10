@@ -8,15 +8,20 @@ import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
-/** An index of the books read, searched and filtered. Selecting a title exposes its provenance and reread action. */
+/**
+ * An index of the books read and scenes seen, searched and filtered. Selecting a title exposes its provenance and
+ * reread action; a scene's is "Watch again", which closes the Ledger and plays it whole once it is safe.
+ */
 final class LibraryPage {
     private static final Map<String, ItemLike> KINDS = new LinkedHashMap<>();
 
@@ -26,10 +31,11 @@ final class LibraryPage {
         KINDS.put("field_notes", Items.WRITABLE_BOOK);
         KINDS.put("treatise", Items.ENCHANTED_BOOK);
         KINDS.put("written", Items.WRITTEN_BOOK);   // books kept by Reading's Photographic Memory (#2140)
+        KINDS.put(com.cybersicilian.exile_core.ledger.LibraryPage.SCENE_KIND, Items.PAINTING);   // scenes seen (#1255)
     }
 
     private String selected;
-    final ListSearch<Book> search = new ListSearch<>(b -> b.title() + " " + b.author() + " " + kind(b.kind()).getString() + " " + GeoText.dimension(b.dimension()).getString());
+    final ListSearch<Book> search = new ListSearch<>(b -> title(b).getString() + " " + b.author() + " " + kind(b.kind()).getString() + " " + GeoText.dimension(b.dimension()).getString());
 
     void draw(GuiGraphics g, Font font, List<Book> books,
               int lx, int rx, int top, int bottom, Hot hot, Consumer<String> read) {
@@ -49,17 +55,25 @@ final class LibraryPage {
         int rows = Math.max(1, (bottom - 11 - y) / 11), from = search.scroll().from(kept.size(), rows, lx, y, pageW() - 6, bottom - y);
         for (int i = from; i < Math.min(kept.size(), from + rows); i++) {
             var b = kept.get(i);
-            String title = font.plainSubstrByWidth((b == open ? "> " : "  ") + b.title(), pageW() - 6);
+            String title = font.plainSubstrByWidth((b == open ? "> " : "  ") + title(b).getString(), pageW() - 6);
             line(g, font, Component.literal(title), lx, y, b == open ? GOLD : INK);
-            hot.add(lx, y - 1, pageW() - 6, 10, () -> selected = b.id(), List.of(Component.literal(b.title())));
+            hot.add(lx, y - 1, pageW() - 6, 10, () -> selected = b.id(), List.of(title(b)));
             y += 11;
         }
         search.scroll().arrows(g, font, lx, bottom - 9, rows, hot);
         y = top;
-        for (var text : font.split(Component.literal(open.title()), pageW() - 6)) {
+        for (var text : font.split(title(open), pageW() - 6)) {
             g.drawString(font, text, rx, y, INK, false); y += 10;
         }
         y += 6;
+        if (scene(open)) {
+            line(g, font, Component.translatable("exile_core.ledger.library.watch"), rx, y, GOLD);
+            hot.add(rx, y - 1, pageW() - 6, 10, () -> {
+                read.accept(open.id());
+                Minecraft.getInstance().setScreen(null);   // the scene waits for nothing open
+            }, null);
+            return;
+        }
         line(g, font, Component.translatable("exile_core.ledger.library.by", open.author()), rx, y, FADED);
         y += 14;
         Component location = Component.translatable("exile_core.ledger.library.found", GeoText.dimension(open.dimension()),
@@ -70,6 +84,16 @@ final class LibraryPage {
         y += 8;
         line(g, font, Component.translatable("exile_core.ledger.library.read"), rx, y, GOLD);
         hot.add(rx, y - 1, pageW() - 6, 10, () -> read.accept(open.id()), null);
+    }
+
+    private static boolean scene(Book b) { return com.cybersicilian.exile_core.ledger.LibraryPage.SCENE_KIND.equals(b.kind()); }
+
+    /** A book's own title; a scene's card name (a lang key), else its id's name. */
+    private static Component title(Book b) {
+        if (!scene(b)) return Component.literal(b.title());
+        if (!b.title().isEmpty()) return Component.translatable(b.title());
+        String path = b.id().substring(b.id().lastIndexOf(':') + 1).replace('_', ' ');
+        return Component.literal(path.isEmpty() ? path : path.substring(0, 1).toUpperCase(Locale.ROOT) + path.substring(1));
     }
 
     private static Component kind(String id) { return Component.translatable("exile_core.ledger.library.kind." + id); }

@@ -381,7 +381,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put(RealmPage.KEY, RealmPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
         t.put("specimens", Specimens.view(player).write());
-        t.put("library", com.cybersicilian.exile_core.lore.LoreBooks.writeLibrary(player));
+        net.minecraft.nbt.ListTag library = com.cybersicilian.exile_core.lore.LoreBooks.writeLibrary(player);
+        library.addAll(LibraryPage.writeScenes(player));
+        t.put("library", library);
         return t;
     }
 

@@ -360,11 +360,15 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 | `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
 | `track` | keys `{"t", "pos", "look", "fov"}`; `"eye": true` is the player's own view; `"cut": true` jumps instead of travelling; each run between cuts eases in and out at its ends |
 | `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
-| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` |
+| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` (each viewer's client); `{"t", "say": "<lang key>"}` (the entity the anchor follows says it in a world bubble; nothing without one) or `{"t", "event": "<ns:id>"}` (a world event, done by the handler registered with `Scenes.on`): these two run on the server once per playing, for everyone near, inside the longest view |
 
-Calls: `Scenes.play(id, anchor, players, onEnd)` plays now (the audience can't be hurt or newly targeted while it
-runs); `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment (on the ground, nothing open,
-nothing hunting them). `/exile scene play|forget|list` (operators) films and tunes them. Built so far: W1 (Frontier's
+Calls: `Scenes.play(id, anchor, players, onEnd)` plays now; the whole audience is held as a group until the
+longest view ends (no damage, no new hunters), even one who skipped or saw only the short form, and `onEnd` runs
+then (it may start another scene). `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment
+(on the ground, nothing open, nothing hunting them) and gives up after a minute. `Scenes.on(eventId, handler)`
+registers what an `"event"` cue does. Seen scenes stand in the Ledger's Library (kind Scenes, named by their first
+card); "Watch again" closes the Ledger and plays the scene whole at the player through the safe wait
+(`Scenes.replay`), keeping their seen record and without its lines or events happening again. `/exile scene play|forget|list` (operators) films and tunes them. Built so far: W1 (Frontier's
 `CryoWake`, first wake only) and the act vista template `exile_core:act_vista` (any act; `act_vista_<n>` overrides
 one act), which `ActCard` plays before its card.
 

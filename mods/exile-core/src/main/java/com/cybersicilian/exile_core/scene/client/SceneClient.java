@@ -177,6 +177,8 @@ public final class SceneClient {
                             SoundInstance.createUnseededRandom(), false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true));
                 }
             }
+            case SceneSpec.Say say -> { }       // said in the world by the server (Scenes), seen as a bubble
+            case SceneSpec.Event event -> { }   // done in the world by the server
         }
     }
 

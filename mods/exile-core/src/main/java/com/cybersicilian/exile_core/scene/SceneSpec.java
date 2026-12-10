@@ -29,7 +29,9 @@ import org.jetbrains.annotations.Nullable;
  *   "cues": [{"t": 0, "sound": "exile_core:music.f02", "music": true},
  *            {"t": 10, "sound": "minecraft:block.bell.use", "at": "anchor", "source": "blocks"},
  *            {"t": 20, "card": "exile_core.scene.card.example", "under": "exile_core.scene.card.example.under",
- *             "length": 80}]
+ *             "length": 80},
+ *            {"t": 30, "say": "exile_core.scene.say.example"},   // the anchor's entity says it, in a world bubble
+ *            {"t": 40, "event": "exile_frontier:roar"}]          // a world event, handled by Scenes.on
  * }</pre>
  * Points are in the scene's frame: x right, y up, z forward from the anchor ({@code docs/score-and-scenes.md}).
  */
@@ -46,8 +48,11 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
     public static final int ALWAYS_WHOLE = -1;
 
     /** Something that happens at a tick of the scene. */
-    public sealed interface Cue permits Sound, Card {
+    public sealed interface Cue permits Sound, Card, Say, Event {
         int tick();
+
+        /** True for a cue the server plays once in the world for everyone near, not each viewer's client. */
+        default boolean world() { return false; }
     }
 
     /**
@@ -62,6 +67,18 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
      * (a lang key too: a boss's epithet, a place's realm). Names and titles only: no narration.
      */
     public record Card(int tick, String key, @Nullable String under, int length) implements Cue {}
+
+    /** A line (a lang key) the entity the anchor follows says aloud, in a bubble over its head; none without one. */
+    public record Say(int tick, String key) implements Cue {
+        @Override
+        public boolean world() { return true; }
+    }
+
+    /** Something that happens in the world at this tick, done by the handler registered for {@code id} ({@code Scenes.on}). */
+    public record Event(int tick, ResourceLocation id) implements Cue {
+        @Override
+        public boolean world() { return true; }
+    }
 
     public static SceneSpec parse(JsonObject o) {
         double unit = "beats".equals(GsonHelper.getAsString(o, "clock", "ticks"))
@@ -128,8 +145,12 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
             } else if (c.has("card")) {
                 out.add(new Card(t, GsonHelper.getAsString(c, "card"), GsonHelper.getAsString(c, "under", null),
                         ticks(GsonHelper.getAsDouble(c, "length", 80), unit)));
+            } else if (c.has("say")) {
+                out.add(new Say(t, GsonHelper.getAsString(c, "say")));
+            } else if (c.has("event")) {
+                out.add(new Event(t, ResourceLocation.parse(GsonHelper.getAsString(c, "event"))));
             } else {
-                throw new IllegalArgumentException("a cue needs \"sound\" or \"card\": " + c);
+                throw new IllegalArgumentException("a cue needs \"sound\", \"card\", \"say\" or \"event\": " + c);
             }
         }
         return List.copyOf(out);
