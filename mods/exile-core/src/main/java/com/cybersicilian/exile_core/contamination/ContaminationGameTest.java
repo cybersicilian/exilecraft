@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.mixin.AbstractFurnaceAccess;
 import com.mojang.authlib.GameProfile;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -23,12 +24,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.food.husbandry.abattoir.Abattoir;
+import com.cybersicilian.exile_core.world.SaltLicks;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -293,6 +298,45 @@ public final class ContaminationGameTest {
             near(helper, meatLoad(level, grazer), dose, "off the land its beef still carries its load");
             GrazeDose.set(grazer, dose, now - (long) (Contamination.CLEAR_HALF_DAYS * DAY));
             near(helper, meatLoad(level, grazer), dose / 2, "four days off the land, half");
+        } finally {
+            data.clear(chunk);
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #2828, done when: a mob tagged {@code #exile_core:livestock} or {@code #exile_core:grazers} takes a body load
+     * from grazing hot land. A mod's tagged mob is preferred (the pack's: Meadow's cattle, Wilder Nature's minisheep,
+     * the poultry mods), else a tagged vanilla one, so the test also runs where only Exile Core is loaded. An untagged
+     * mob that is not an {@code Animal} (a zombie) carries none.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void aTaggedMobTakesABodyLoad(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(AT);
+        long chunk = LandContamination.chunk(at);
+        ContaminationData data = ContaminationData.get(level);
+        EntityType<?> tagged = BuiltInRegistries.ENTITY_TYPE.stream()
+                .filter(t -> t.is(Abattoir.LIVESTOCK) || t.is(SaltLicks.GRAZERS))
+                .min(Comparator.comparing(
+                        (EntityType<?> t) -> "minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace())))
+                .orElse(null);
+        helper.assertTrue(tagged != null, "the livestock and grazer tags list some mob");
+        try {
+            data.clear(chunk);
+            LandContamination.add(level, at, Kind.SPILL, 20);
+            double land = LandContamination.at(level, at);
+            Entity grazer = helper.spawn(tagged, AT);
+            Entity zombie = helper.spawn(EntityType.ZOMBIE, AT.east());
+            helper.assertTrue(grazer instanceof Mob && GrazeDose.bodied(grazer),
+                    BuiltInRegistries.ENTITY_TYPE.getKey(tagged) + " is tagged, so it carries a body load");
+            helper.assertTrue(!GrazeDose.bodied(zombie), "an untagged mob that is not an animal carries none");
+            Mob mob = (Mob) grazer;
+            long now = LandContamination.now(level);
+            GrazeDose.set(mob, 0, now - DAY);
+            LandContamination.graze(level, chunk, land, (int) DAY);
+            close(helper, GrazeDose.of(mob, now), Contamination.grazed(0, 0, 1, land),
+                    BuiltInRegistries.ENTITY_TYPE.getKey(tagged) + "'s day of grazing");
         } finally {
             data.clear(chunk);
         }

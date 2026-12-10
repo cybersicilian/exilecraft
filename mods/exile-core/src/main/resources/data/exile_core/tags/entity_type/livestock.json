@@ -9,6 +9,58 @@
     "minecraft:chicken",
     "minecraft:goat",
     "minecraft:rabbit",
-    "minecraft:llama"
+    "minecraft:llama",
+    {
+      "id": "meadow:water_buffalo",
+      "required": false
+    },
+    {
+      "id": "meadow:wooly_cow",
+      "required": false
+    },
+    {
+      "id": "meadow:umbra_cow",
+      "required": false
+    },
+    {
+      "id": "meadow:warped_cow",
+      "required": false
+    },
+    {
+      "id": "wildernature:minisheep",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:rooster",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:goose",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:guinea_fowl",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "duckling:duck",
+      "required": false
+    },
+    {
+      "id": "aether:phyg",
+      "required": false
+    },
+    {
+      "id": "aether:flying_cow",
+      "required": false
+    },
+    {
+      "id": "aether:sheepuff",
+      "required": false
+    }
   ]
 }

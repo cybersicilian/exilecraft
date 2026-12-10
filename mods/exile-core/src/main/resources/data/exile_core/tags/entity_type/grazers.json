@@ -1,4 +1,5 @@
 {
+  "_comment": "Hoofed grazers a salt lick draws (world/SaltLicks); they also take a grazing body load (GrazeDose.bodied, #2822, #2828).",
   "replace": false,
   "values": [
     "minecraft:cow",
@@ -39,6 +40,18 @@
     },
     {
       "id": "meadow:wooly_cow",
+      "required": false
+    },
+    {
+      "id": "twilightforest:deer",
+      "required": false
+    },
+    {
+      "id": "twilightforest:bighorn_sheep",
+      "required": false
+    },
+    {
+      "id": "naturalist:zebra",
       "required": false
     }
   ]
