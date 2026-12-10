@@ -71,4 +71,17 @@ public final class Rebuilding {
         current = null;
         return true;
     }
+
+    /** In-progress job as {kind ordinal, site, daysLeft}, or empty when idle (for the save). */
+    public long[] progress() {
+        return current == null ? new long[0] : new long[] {current.ordinal(), site, daysLeft};
+    }
+
+    /** Restore {@link #progress()} from a save. */
+    public void restore(long[] p) {
+        if (p.length != 3 || p[0] < 0 || p[0] >= Kind.values().length) return;
+        current = Kind.values()[(int) p[0]];
+        site = p[1];
+        daysLeft = (int) p[2];
+    }
 }

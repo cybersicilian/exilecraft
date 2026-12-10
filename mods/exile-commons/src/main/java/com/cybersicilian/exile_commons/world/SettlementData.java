@@ -486,12 +486,34 @@ public final class SettlementData extends SavedData {
         });
         tag.put("folk", folk);
         if (!t.districts.all().isEmpty()) tag.put("districts", com.cybersicilian.exile_commons.town.TownDistricts.save(t.districts));
+        CompoundTag rb = new CompoundTag();
+        rb.putLongArray("derelicts", s.rebuilding.derelicts.stream().mapToLong(Long::longValue).toArray());
+        rb.putLongArray("plots", s.rebuilding.plots.stream().mapToLong(Long::longValue).toArray());
+        long[] jobs = new long[s.rebuilding.pending.size() * 2];
+        for (int i = 0; i < s.rebuilding.pending.size(); i++) {
+            jobs[2 * i] = s.rebuilding.pending.get(i).kind().ordinal();
+            jobs[2 * i + 1] = s.rebuilding.pending.get(i).site();
+        }
+        rb.putLongArray("pending", jobs);
+        rb.putLongArray("current", s.rebuilding.progress());
+        tag.put("rebuilding", rb);
         return tag;
     }
 
     private static Town readTown(CompoundTag tag) {
         Settlement s = new Settlement(tag.getUUID("id"), tag.getString("name"), tag.getLong("treasury"));
         s.freeBedrooms = tag.getInt("freeBedrooms");
+        CompoundTag rb = tag.getCompound("rebuilding");
+        for (long d : rb.getLongArray("derelicts")) s.rebuilding.derelicts.add(d);
+        for (long d : rb.getLongArray("plots")) s.rebuilding.plots.add(d);
+        long[] jobs = rb.getLongArray("pending");
+        var kinds = com.cybersicilian.exile_commons.town.Rebuilding.Kind.values();
+        for (int i = 0; i + 1 < jobs.length; i += 2) {
+            if (jobs[i] >= 0 && jobs[i] < kinds.length) {
+                s.rebuilding.pending.add(new com.cybersicilian.exile_commons.town.Rebuilding.Job(kinds[(int) jobs[i]], jobs[i + 1]));
+            }
+        }
+        s.rebuilding.restore(rb.getLongArray("current"));
         s.safety = tag.getDouble("safety");
         s.community = tag.getDouble("community");
         try {
