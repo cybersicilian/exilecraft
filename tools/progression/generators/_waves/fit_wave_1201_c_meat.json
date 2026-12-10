@@ -1,8 +1,5 @@
 {
  "written": [
-  "datapacks/exile-progression/data/crittersandcompanions/loot_table/entities/ferret.json",
-  "datapacks/exile-progression/data/crittersandcompanions/loot_table/entities/otter.json",
-  "datapacks/exile-progression/data/crittersandcompanions/loot_table/entities/red_panda.json",
   "datapacks/exile-progression/data/dropthemeat/loot_modifiers/exile/butchery/fowl.json",
   "datapacks/exile-progression/data/dropthemeat/loot_modifiers/exile/butchery/game.json",
   "datapacks/exile-progression/data/dropthemeat/loot_modifiers/exile/butchery/predator.json",
@@ -31,24 +28,9 @@
   "datapacks/exile-progression/data/dropthemeat/recipe/exile/cutting/raw_turtle.json",
   "datapacks/exile-progression/data/dropthemeat/recipe/exile/cutting/raw_wolf.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/dropthemeat.json",
-  "datapacks/exile-progression/data/friendsandfoes/loot_table/entities/mauler.json",
-  "datapacks/exile-progression/data/mobs_of_mythology/loot_table/entities/pegasus.json",
   "datapacks/exile-progression/data/neoforge/loot_modifiers/global_loot_modifiers.json",
-  "datapacks/exile-progression/data/quark/loot_table/entities/shiba.json",
-  "datapacks/exile-progression/data/spawn/loot_table/entities/hamster.json",
-  "datapacks/exile-progression/data/spawn/loot_table/entities/iguana.json",
-  "datapacks/exile-progression/data/spawn/loot_table/entities/marine_iguana.json",
-  "datapacks/exile-progression/data/spawn/loot_table/entities/seal.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/birt.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/cliff_hanger.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/cruncher.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/flaminco.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/goober.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/leaf_hanger.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/mammutilation.json",
-  "datapacks/exile-progression/data/species/loot_table/entities/springling.json",
+  "datapacks/exile-progression/data/wildernature/loot_table/entities/lion.json",
   "docs/progression/ledger/food.csv",
-  "docs/progression/matrix/food.json",
   "mods/exile-core/src/main/resources/data/exile_core/exile/foods/dropthemeat.json"
  ]
 }

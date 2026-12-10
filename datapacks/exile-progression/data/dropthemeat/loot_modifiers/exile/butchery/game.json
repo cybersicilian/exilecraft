@@ -15,6 +15,22 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "undergarden:entities/brute"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/elephant"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/giraffe"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/hippo"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/mammutilation"
         }
       ]
     }

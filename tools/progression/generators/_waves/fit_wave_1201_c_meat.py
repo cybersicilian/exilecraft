@@ -52,10 +52,16 @@ CUT_NUGGET = {"frozen_golem_nugget": "a snow golem is player-built from snow: en
 # The extension. Cut by Systema class and order; Alex's Mobs and Alex's Caves are their Delights' butchery, vanilla
 # is Drop the Meat's own tables, Exile mods keep their own drops; people (Primates) are never meat.
 OWNED_ELSEWHERE = {"alexsmobs", "alexscaves", "minecraft", "exile_commons", "exile_legends", "exile_frontier",
-                   "exile_scp", "exile_wilderness", "ribbits", "butterflies"}
-SKIP_WORDS = ("summon", "peacemaker", "_player", "follower")
+                   "exile_scp", "exile_wilderness", "ribbits", "butterflies",
+                   "goety"}  # Goety's beasts are summons, servants and undead, not game (#3131)
+SKIP_WORDS = ("summon", "peacemaker", "_player", "follower", "servant", "_part", "_tail", "piglin")
 # an undead witch's cat; a cow variant that drops beef; a boss with its own feast; the quest ram (one per world)
-SKIP = {"enderzoology:wither_cat", "meadow:wooly_cow", "twilightforest:minoshroom", "twilightforest:quest_ram"}
+SKIP = {"enderzoology:wither_cat", "meadow:wooly_cow", "twilightforest:minoshroom", "twilightforest:quest_ram",
+        # #3131: bosses with their own worth-money tables, summoned or undead beasts, familiars, people and mounts
+        "monsterexpansion:ignathos", "monsterexpansion:leivekilth", "monsterexpansion:rakoth",
+        "monsterexpansion:arborix", "goety:hellhound", "goety:stormhound", "goety:cerberus", "goety:black_beast",
+        "goety:ravaged", "goety:armored_ravager", "goety:vampire_bat", "ars_nouveau:lily", "ars_nouveau:nook",
+        "iceandfire:siren", "iceandfire:hippogryph", "aether:aerwhale", "mobs_of_mythology:pegasus", "quark:shiba"}
 SMALL = {"Rodentia", "Lagomorpha", "Eulipotyphla", "Chiroptera", "Cingulata"}
 COUNT = {"game": (1, 2), "predator": (1, 2), "small_game": (1, 1), "fowl": (1, 1), "reptile": (1, 2)}
 MEATY = ("meat", "beef", "pork", "mutton", "chicken", "venison", "ribs", "fillet", "steak", "_cut", "haunch",
@@ -119,7 +125,9 @@ def animals(tables):
                 c = cut_for(g[1], g[2])
                 if c:
                     found[eid] = c
-    return {e: c for e, c in sorted(found.items()) if not has_meat(tables, table_id(e))}
+    indexed = {t.split(":")[0] for t in tables}  # a mod whose jar the index lacks is left alone (#3131)
+    return {e: c for e, c in sorted(found.items())
+            if e.split(":")[0] in indexed and not has_meat(tables, table_id(e))}
 
 
 def table_id(eid):
@@ -149,7 +157,13 @@ def write_extension(found, tables):
         for e in mobs:  # an animal with no loot table of its own gets one: the cut alone
             if table_id(e) not in tables:
                 ns, mob = e.split(":")
-                w.write(os.path.join(w.DP, ns, "loot_table/entities", mob + ".json"), cut_table(cut))
+                if not any(t.startswith(ns + ":") for t in tables):
+                    continue  # the index lacks this mod's jar: its own table may hold meat (#3131)
+                path = os.path.join(w.DP, ns, "loot_table/entities", mob + ".json")
+                if os.path.exists(path):  # never overwrite a table the data pack already has (#3131): add to it
+                    have.append(table_id(e))
+                    continue
+                w.write(path, cut_table(cut))
         if have:
             terms = [{"condition": "neoforge:loot_table_id", "loot_table_id": t} for t in have]
             w.write(os.path.join(w.DP, NS, "loot_modifiers/exile/butchery", cut + ".json"), {
@@ -158,7 +172,8 @@ def write_extension(found, tables):
             mods.append(f"{NS}:exile/butchery/{cut}")
     glm = os.path.join(w.DP, "neoforge/loot_modifiers/global_loot_modifiers.json")
     cur = json.load(open(glm, encoding="utf-8"))
-    cur["entries"] = [e for e in cur["entries"] if not e.startswith(f"{NS}:exile/")] + mods
+    keep = [e for e in cur["entries"] if not e.startswith(f"{NS}:exile/") or e in mods]  # existing order stays
+    cur["entries"] = keep + [m for m in mods if m not in keep]
     w.write(glm, cur)
     return by_cut
 
@@ -225,16 +240,23 @@ def ledger(by_cut):
     return len(rows)
 
 
-def write_matrix():
-    w.write_matrix("food", NS, {"name": "Drop the Meat (extended to the pack's animals)", "subsystems": {"meat": w.sub(
+MATRIX = {"name": "Drop the Meat (extended to the pack's animals)", "subsystems": {"meat": w.sub(
         "Meat from every animal", "survive", 0,
         "Every animal you kill feeds you: vanilla animals drop their own meat, every pack animal with none drops "
         "the butchery cut of its kind, and the meats break into Farmer's Delight's cuts on the cutting board.",
         [w.take("exile_core:taxonomy", "gate", "Systema class and order pick the cut"),
-         w.take("amcdelight:butchery", "part", "the five cuts (game, predator, small game, fowl, reptile)"),
-         w.take("farmersdelight:kitchen", "part", "cutting board: minced beef, mutton chops, chicken cuts"),
+         w.take("amcdelight:dishes", "hook", "the butchery hands out its five cuts (game, predator, small game, fowl, "
+                "reptile) through loot modifiers, for every pack animal with no meat of its own"),
+         w.take("farmersdelight:kitchen", "gate", "the cutting board, where its meats are cut"),
          w.take("exile_core:food", "hook", "calories and spoilage")],
-        leaf="Ends in the body.")}})
+        leaf="Ends in the body.")}}
+
+
+def write_matrix():
+    path = os.path.join(w.ROOT, "docs/progression/matrix/food.json")
+    if json.load(open(path, encoding="utf-8")).get("mods", {}).get(NS) == MATRIX:
+        return  # unchanged: leave the hand-laid file as it is (#3131)
+    w.write_matrix("food", NS, MATRIX)
 
 
 def main(argv):

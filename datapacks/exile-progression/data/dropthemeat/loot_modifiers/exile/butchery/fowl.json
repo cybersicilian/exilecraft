@@ -6,6 +6,14 @@
       "terms": [
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "aether:entities/cockatrice"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "aether:entities/moa"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "crittersandcompanions:entities/shima_enaga"
         },
         {
@@ -22,11 +30,27 @@
         },
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "hybrid_birds:entities/albatross"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "hybrid_birds:entities/peacock"
         },
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "hybrid_birds:entities/pelican"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "hybrid_birds:entities/seagull"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "hybrid_birds:entities/swan"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "iceandfire:entities/stymphalian_bird"
         },
         {
           "condition": "neoforge:loot_table_id",
@@ -47,6 +71,14 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "twilightforest:entities/tiny_bird"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/birt"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/flaminco"
         }
       ]
     }

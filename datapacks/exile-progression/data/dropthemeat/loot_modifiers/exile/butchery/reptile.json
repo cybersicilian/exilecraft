@@ -19,6 +19,38 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "species:entities/wraptor"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "friendsandfoes:entities/mauler"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "spawn:entities/iguana"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "spawn:entities/marine_iguana"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/cliff_hanger"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/cruncher"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/goober"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/leaf_hanger"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "species:entities/springling"
         }
       ]
     }

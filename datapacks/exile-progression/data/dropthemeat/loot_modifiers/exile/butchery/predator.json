@@ -46,7 +46,27 @@
         },
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/raccoon"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "wildernature:entities/swift_fox"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "crittersandcompanions:entities/ferret"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "crittersandcompanions:entities/otter"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "crittersandcompanions:entities/red_panda"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "spawn:entities/seal"
         }
       ]
     }
