@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>The <b>ruby rod</b>: every laser emitter's recipe takes one (the Enderic Laser's, between its silver mirrors).
  *       Cut from red corundum, found (Act 2) or grown on the superheated mixer (Act 7, #1527); the saw stands in for
  *       the lapidary wheel until #683 builds it.</li>
- *   <li><b>Sapphire glass</b> and its pane: blue or white corundum pressed hot into a window. They are the only glass
+ *   <li><b>Sapphire glass</b> and its pane: blue corundum pressed hot into a window. They are the only glass
  *       in {@code #oritech:laser_passthrough} (the exile-progression datapack replaces the tag), so a beam crosses them
  *       unburnt into a sealed room and cuts ordinary glass. Everything else they stop as glass does; harder than
  *       glass (corundum is 9 on Mohs), and they drop themselves when broken.</li>
