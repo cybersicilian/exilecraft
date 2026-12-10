@@ -11568,3 +11568,21 @@ spellcraft.md § 2b (Psi) and magic-roots.md § Borrowed from ChromatiCraft.
 4. **The one open option is Psi's sensors.** Options were: (a) cut, as Ars' reactive enchantment is; (b) a Contingency
    trinket holding one card that casts itself on a short event list (struck, falling, set alight, low health), Act 7.
    Default applied: (a). (b) is a small add on the deck runtime if Ian wants it.
+
+## Meat and fish, brews: the family inventory (2026-12-09, agent defaults, #1833)
+
+The family manifest (`exile_core/exile/families/pack.json`) now lists both families' variants.
+
+- **Meat and fish, by the animal's cut:** the nine vanilla meats and fish, Meadow's buffalo, the hunted game animals
+  with a meat of their own (venison from Naturalist's deer, goat, reindeer, mammoth, kangaroo, cassowary, polar bear)
+  and the fish with their own pages (bass, catfish, tuna). Raw, cooked and Twilight Forest's jerky are filled from the
+  content index (`family_fill.py` has the naming rules); `bestiary_drop` is the creature's bestiary page with its
+  `drops` table. Cured and smoked exist only for pork (Wok and Bowl's cured meat off Farm & Charm's drying rack,
+  Farmer's Delight's smoked ham); the rest, jerky past Twilight Forest's, and the shellfish, monster meats and Tide's
+  catch are open on #3127.
+- **Stock is merged:** Farmer's Delight's bone broth is the one stock for every meat. Stock comes from bones, not the
+  cut, so a stock per animal would differ only in its name (rules 2 and 11). Cut per variant with that reason.
+- **Brews by kind, not by effect:** a finish is a component on Exile Core's one brew item, and `AlchemyFinish` says
+  which kinds take it, so the variants are the three kinds (flask, draught, coating), each member proved by that rule.
+  Splash and lingering fit draughts only: a flask or coating that is thrown would be a draught, so those are cut. A
+  new effect needs no manifest row.

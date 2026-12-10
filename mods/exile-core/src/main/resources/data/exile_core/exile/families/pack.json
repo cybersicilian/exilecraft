@@ -10798,8 +10798,743 @@
         "stock",
         "bestiary_drop"
       ],
-      "variants": {},
-      "open": "#1833"
+      "variants": {
+        "beef": {
+          "members": {
+            "raw": {
+              "item": "minecraft:beef"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_beef"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:beef_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/cow.json"
+            }
+          }
+        },
+        "pork": {
+          "members": {
+            "raw": {
+              "item": "minecraft:porkchop"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_porkchop"
+            },
+            "cured": {
+              "item": "wok_and_bowl:cured_meat"
+            },
+            "smoked": {
+              "item": "farmersdelight:smoked_ham"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:pork_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/pig.json"
+            }
+          }
+        },
+        "chicken": {
+          "members": {
+            "raw": {
+              "item": "minecraft:chicken"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_chicken"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:chicken_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/chicken.json"
+            }
+          }
+        },
+        "mutton": {
+          "members": {
+            "raw": {
+              "item": "minecraft:mutton"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_mutton"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:mutton_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/sheep.json"
+            }
+          }
+        },
+        "rabbit": {
+          "members": {
+            "raw": {
+              "item": "minecraft:rabbit"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_rabbit"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:rabbit_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/rabbit.json"
+            }
+          }
+        },
+        "cod": {
+          "members": {
+            "raw": {
+              "item": "minecraft:cod"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_cod"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:cod_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/cod.json"
+            }
+          }
+        },
+        "salmon": {
+          "members": {
+            "raw": {
+              "item": "minecraft:salmon"
+            },
+            "cooked": {
+              "item": "minecraft:cooked_salmon"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:salmon_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/salmon.json"
+            }
+          }
+        },
+        "tropical_fish": {
+          "members": {
+            "raw": {
+              "item": "minecraft:tropical_fish"
+            },
+            "cooked": {
+              "item": "crabbersdelight:cooked_tropical_fish"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:tropical_fish_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/tropical_fish.json"
+            }
+          }
+        },
+        "pufferfish": {
+          "members": {
+            "raw": {
+              "item": "minecraft:pufferfish"
+            },
+            "cooked": {
+              "open": "#3127"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:fugu_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/pufferfish.json"
+            }
+          }
+        },
+        "venison": {
+          "members": {
+            "raw": {
+              "item": "naturalist:venison"
+            },
+            "cooked": {
+              "item": "naturalist:cooked_venison"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "item": "twilightforest:venison_jerky"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/deer.json"
+            }
+          }
+        },
+        "buffalo": {
+          "members": {
+            "raw": {
+              "item": "meadow:raw_buffalo_meat"
+            },
+            "cooked": {
+              "item": "meadow:cooked_buffalo_meat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/meadow/exile/bestiary/water_buffalo.json"
+            }
+          }
+        },
+        "goat": {
+          "members": {
+            "raw": {
+              "item": "dropthemeat:raw_goat"
+            },
+            "cooked": {
+              "item": "dropthemeat:cooked_goat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "open": "#3127"
+            }
+          }
+        },
+        "reindeer": {
+          "members": {
+            "raw": {
+              "item": "alpinewhispers:reindeer"
+            },
+            "cooked": {
+              "item": "alpinewhispers:cooked_reindeer"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alpinewhispers/exile/bestiary/reindeer.json"
+            }
+          }
+        },
+        "mammoth": {
+          "members": {
+            "raw": {
+              "item": "naturalist:mammoth_meat"
+            },
+            "cooked": {
+              "item": "naturalist:cooked_mammoth_meat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/mammoth.json"
+            }
+          }
+        },
+        "kangaroo": {
+          "members": {
+            "raw": {
+              "item": "alexsmobs:kangaroo_meat"
+            },
+            "cooked": {
+              "item": "alexsmobs:cooked_kangaroo_meat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alexsmobs/exile/bestiary/kangaroo.json"
+            }
+          }
+        },
+        "cassowary": {
+          "members": {
+            "raw": {
+              "item": "wildernature:cassowary_meat"
+            },
+            "cooked": {
+              "item": "wildernature:cooked_cassowary_meat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/wildernature/exile/bestiary/cassowary.json"
+            }
+          }
+        },
+        "polar_bear": {
+          "members": {
+            "raw": {
+              "item": "garnished:raw_polar_bear_meat"
+            },
+            "cooked": {
+              "item": "garnished:cooked_polar_bear_meat"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/polar_bear.json"
+            }
+          }
+        },
+        "bass": {
+          "members": {
+            "raw": {
+              "item": "naturalist:bass"
+            },
+            "cooked": {
+              "item": "naturalist:cooked_bass"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/bass.json"
+            }
+          }
+        },
+        "catfish": {
+          "members": {
+            "raw": {
+              "item": "alexsmobs:raw_catfish"
+            },
+            "cooked": {
+              "item": "alexsmobs:cooked_catfish"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alexsmobs/exile/bestiary/catfish.json"
+            }
+          }
+        },
+        "tuna": {
+          "members": {
+            "raw": {
+              "item": "spawn:tuna_chunk"
+            },
+            "cooked": {
+              "item": "spawn:cooked_tuna_chunk"
+            },
+            "cured": {
+              "open": "#3127"
+            },
+            "smoked": {
+              "open": "#3127"
+            },
+            "jerky_or_salted": {
+              "open": "#3127"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/spawn/exile/bestiary/tuna.json"
+            }
+          }
+        },
+        "crab": {
+          "open": "#3127",
+          "members": {}
+        },
+        "lobster": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "amcdelight:lobster_meat"
+            },
+            "cooked": {
+              "item": "amcdelight:cooked_lobster_meat"
+            }
+          }
+        },
+        "clam": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "crabbersdelight:raw_clam_meat"
+            },
+            "cooked": {
+              "item": "spawn:cooked_clam"
+            }
+          }
+        },
+        "mussel": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "beachparty:raw_mussel_meat"
+            },
+            "cooked": {
+              "item": "alexscaves:cooked_mussel"
+            }
+          }
+        },
+        "squid": {
+          "open": "#3127",
+          "members": {}
+        },
+        "bushmeat": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "naturalist:bushmeat"
+            },
+            "cooked": {
+              "item": "naturalist:cooked_bushmeat"
+            }
+          }
+        },
+        "naga": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "twilightdelight:raw_naga_meat"
+            },
+            "cooked": {
+              "item": "twilightdelight:cooked_naga_meat"
+            }
+          }
+        },
+        "yeti": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "twilightdelight:raw_yeti_meat"
+            },
+            "cooked": {
+              "item": "twilightdelight:cooked_yeti_meat"
+            }
+          }
+        },
+        "tenebrous": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "garnished:raw_tenebrous_meat"
+            },
+            "cooked": {
+              "item": "garnished:cooked_tenebrous_meat"
+            }
+          }
+        },
+        "chupacabra": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "mobs_of_mythology:chupacabra_meat"
+            },
+            "cooked": {
+              "item": "mobs_of_mythology:cooked_chupacabra_meat"
+            }
+          }
+        },
+        "trilocaris": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "accdelight:trilocaris_meat"
+            },
+            "cooked": {
+              "item": "accdelight:cooked_trilocaris_meat"
+            }
+          }
+        },
+        "grub": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "accdelight:grub_meat"
+            }
+          }
+        },
+        "dweller": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "undergarden:raw_dweller_meat"
+            }
+          }
+        },
+        "brook_trout": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:brook_trout"
+            }
+          }
+        },
+        "rainbow_trout": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:rainbow_trout"
+            }
+          }
+        },
+        "smallmouth_bass": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:smallmouth_bass"
+            }
+          }
+        },
+        "largemouth_bass": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:largemouth_bass"
+            }
+          }
+        },
+        "blossom_bass": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:blossom_bass"
+            }
+          }
+        },
+        "windbass": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:windbass"
+            }
+          }
+        },
+        "chorus_cod": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:chorus_cod"
+            }
+          }
+        },
+        "slimy_salmon": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:slimy_salmon"
+            }
+          }
+        },
+        "cave_eel": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:cave_eel"
+            }
+          }
+        },
+        "chasm_eel": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:chasm_eel"
+            }
+          }
+        },
+        "mirage_catfish": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:mirage_catfish"
+            }
+          }
+        },
+        "volcano_tuna": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:volcano_tuna"
+            }
+          }
+        },
+        "elytrout": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:elytrout"
+            }
+          }
+        },
+        "snatcher_squid": {
+          "open": "#3127",
+          "members": {
+            "raw": {
+              "item": "tide:snatcher_squid"
+            }
+          }
+        }
+      }
     },
     "grain": {
       "required": [
@@ -10984,8 +11719,56 @@
         "lingering",
         "other_finishes"
       ],
-      "variants": {},
-      "open": "#1833"
+      "variants": {
+        "flask": {
+          "members": {
+            "sealed": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            },
+            "splash": {
+              "cut": "a flask is never thrown: splash and lingering fit draughts only (AlchemyFinish), and a thrown flask would be a draught"
+            },
+            "lingering": {
+              "cut": "a flask is never thrown: splash and lingering fit draughts only (AlchemyFinish), and a thrown flask would be a draught"
+            },
+            "other_finishes": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            }
+          }
+        },
+        "draught": {
+          "members": {
+            "sealed": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            },
+            "splash": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            },
+            "lingering": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            },
+            "other_finishes": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            }
+          }
+        },
+        "coating": {
+          "members": {
+            "sealed": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            },
+            "splash": {
+              "cut": "a coating is never thrown: splash and lingering fit draughts only (AlchemyFinish), and a thrown coating would be a draught"
+            },
+            "lingering": {
+              "cut": "a coating is never thrown: splash and lingering fit draughts only (AlchemyFinish), and a thrown coating would be a draught"
+            },
+            "other_finishes": {
+              "source": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/alchemy/AlchemyFinish.java"
+            }
+          }
+        }
+      }
     },
     "magic_school": {
       "required": [

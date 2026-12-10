@@ -110,8 +110,16 @@ MILK = {'milk': ['*:{v}_milk_bucket', '*:wooden_{v}_milk_bucket'], 'butter': ['*
 MAGIC = {'wand': ['*:{v}_wand'], 'staff': ['*:{v}_staff'], 'construct': ['*:{v}_construct'],
          'sentry': ['*:{v}_sentry'], 'pages': ['irons_spellbooks:scroll_{v}', '*:{v}_pages']}
 FLUID = {'bucket': ['minecraft:{v}_bucket']}
+# A meat's stem is its cut (beef, venison, buffalo); vanilla's odd names (porkchop for pork) are listed by hand, and
+# `bestiary_drop` is the creature's page with its `drops` table (a `source`), also by hand. Brews (`brew`) have no
+# rules: a finish is a component on Exile Core's one brew item, so each kind's members are proved by the finish rule
+# (`source`, libs/exile-rules AlchemyFinish), not an item.
+MEAT = {'raw': ['{ns}:{v}', '*:raw_{v}', '*:raw_{v}_meat', '*:{v}_meat', '*:{v}'],
+        'cooked': ['{ns}:cooked_{v}', '*:cooked_{v}', '*:cooked_{v}_meat'], 'cured': ['*:cured_{v}'],
+        'smoked': ['*:smoked_{v}'], 'jerky_or_salted': ['twilightforest:{v}_jerky', '*:{v}_jerky', '*:salted_{v}'],
+        'stock': ['*:{v}_stock', '*:{v}_broth']}
 RULES = {'wood': WOOD, 'stone': STONE, 'metal': METAL, 'gem_crystal': GEM, 'glass_dye': GLASS, 'fruit': FRUIT,
-         'grain': GRAIN, 'milk': MILK, 'magic_school': MAGIC, 'fluid': FLUID}
+         'grain': GRAIN, 'milk': MILK, 'magic_school': MAGIC, 'fluid': FLUID, 'meat_fish': MEAT}
 # Each variant's id stem and home namespace, where they aren't the variant's key and `minecraft`.
 STEM = {'wood': {'redwood': 'exile_wilderness', 'rubber': 'exile_wilderness', 'mango': 'exile_wilderness',
                  'date_palm': 'exile_wilderness'},
